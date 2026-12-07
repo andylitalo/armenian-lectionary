@@ -2064,50 +2064,92 @@ def _presentation_eve_composite(d, tables=None):
 # --------------------------------------------------------------------------- #
 # First-Volume movable ordinary-time continua (winter arc)
 #
-# The after-Theophany winter continua (Tōnats'oyts First Volume pp.457-460, reading
-# 1-2 Timothy + John) and its line-75 bridge into the after-Vardavar continua (pp.517-519,
-# reading 1 Corinthians + Matthew/Mark), plus the Aṙajawor Barekendan proper (p.462). These
-# positions are reached only in the latest-Easter winters (2011, 2022), so they are
-# single-sample in the 2001-2026 cache and the strict learner leaves them blank. The
-# readings here are taken from the First Volume directly (source-confirmed byte-for-byte;
-# see reports/blank_sourcing.md) and ship best-guess. Keyed by Easter offset -- the
-# coordinate that fixes the position within the fixed-length (70-day) pre-Lent interval;
-# offsets -79..-70 always fall in this Jan/Feb window. This is the interim "A" wiring: the
-# general continua model (a dual-anchor walk of the source laydown that also covers the
-# summer after-Transfiguration arc, e.g. 2008) is left to a later source-modeling pass.
+# After the octave of the Nativity the First Volume prints three Sundays, three
+# Wednesdays and three Fridays of its own (1-2 Timothy + John, p459.077-p460.051) and
+# then stops: "If here, as the year letter shows, a Fourth Sunday is needed, see the
+# Second Sunday after Vardavar; but see the Harts' in the year letter" (p460.052-054).
+# The Second Volume's calendars for the latest year types (Ր, Ց, Ւ, Փ: Easter-70 on
+# Feb 11-14) count a Third, a Fourth and a Fifth Sunday before the Fast of the
+# Catechumens and hand the weeks between them to the same place: "See what is set below
+# in the First Volume after Vardavar; but see the Harts' and the tones here" (p627.036-038,
+# p630.035-038, p633.009-012, p635.056-059), followed by Cyprian, Athenogenes, the
+# Forefathers and the Sons and Grandsons in the week after the Third Sunday (the First
+# Volume's week after the Second Sunday after Vardavar, p517.052-p518.049) and by the
+# Maccabees, the Twelve Prophets and Sophia in the week before the Barekendan (its week
+# after the Third Sunday after Vardavar, p518.061-p519.040). The year types with four
+# Sundays (Չ ... Տ) borrow that second week only (e.g. Ջ, p615.013-024).
+#
+# So, once the three Wednesdays and three Fridays of pp.459-460 are spent:
+#   Easter-79  Friday of the Cyprian week        p518.023-028  (five-Sunday winters)
+#   Easter-77  the Fourth Sunday                 p517.037-047  (five-Sunday winters)
+#   Easter-74  Wednesday of the Maccabees week   p519.017-023  (four or five Sundays)
+#   Easter-72  Friday of the Maccabees week      p519.035-040  (four or five Sundays)
+#   Easter-70  Barekendan of the Catechumens     p462.038-049  (its own proper, always)
+# The table is keyed by Easter offset because the Barekendan is Easter-70, and each row
+# carries the two conditions that make the offset the position named: how many Sundays
+# the winter has, and that the weekday is at least the fourth of its kind since the
+# octave. (Whether a borrowed week's Wednesday or Friday yields to a still-unread "Third
+# Wednesday/Friday" of p.460 the book does not say outright; sacredtradition.am reads the
+# unread one first. The second condition keeps this tier to the days where both readings
+# of the rubric give the same answer, which is every day it has ever served.)
+# These days are reached only in the latest-Easter winters, so the cache saw each at
+# most twice; the readings are the print's, checked on the line images. See
+# docs/sources/verification-verify-prelent.md.
 # --------------------------------------------------------------------------- #
 
 _FV_WINTER_CONTINUA = {
-    # Easter offset -> First-Volume movable readings (verbatim, GT-format)
-    -79: ["St. Paul's First Epistle to the Corinthians 5.9-6.10",     # p.518 (Friday)
-          "Matthew 18.23-35"],
-    -77: ["Isaiah 3.16-4.1",                                          # p.517 (2nd Sun. a. Vardavar)
-          "St. Paul's First Epistle to the Corinthians 1.25-30",
-          "Matthew 18.10-14"],
-    -74: ["St. Paul's First Epistle to the Corinthians 7.25-35",      # p.519 (Wednesday)
-          "Matthew 19.13-26"],
-    -72: ["St. Paul's First Epistle to the Corinthians 11.1-16",      # p.519 (Friday; 2011+2022)
-          "Mark 1.35-45"],
-    -70: ["Isaiah 61.10-62.9",                                        # p.462 Aṙajawor Barekendan
-          "St. Paul's Second Epistle to Timothy 2.15-26",
-          "John 6.15-21"],
+    # Easter offset -> (fewest Sundays the winter must count up to and including the
+    #                   Barekendan of the Catechumens, First-Volume readings in GT format)
+    -79: (5, ["St. Paul's First Epistle to the Corinthians 5.9-6.10",    # p518.023-028
+              "Matthew 18.23-35"]),
+    -77: (5, ["Isaiah 3.16-4.1",                                         # p517.037-047
+              "St. Paul's First Epistle to the Corinthians 1.25-30",
+              "Matthew 18.10-14"]),
+    -74: (4, ["St. Paul's First Epistle to the Corinthians 7.25-35",     # p519.017-023
+              "Matthew 19.13-26"]),
+    -72: (4, ["St. Paul's First Epistle to the Corinthians 11.1-16",     # p519.035-040
+              "Mark 1.35-45"]),
+    -70: (1, ["Isaiah 61.10-62.9",                                       # p462.038-049
+              "St. Paul's Second Epistle to Timothy 2.15-26",
+              "John 6.15-21"]),
 }
+
+
+def _winter_sundays(year):
+    """How many Sundays the winter counts from the first one after the octave of the
+    Nativity (Jan 14 or later) up to and including the Barekendan of the Catechumens
+    (Easter-70) -- the ordinal the Second Volume prints against that Sunday ("Չորրորդ։
+    Բարեկենդան Առաջաւորաց", "Հինգերորդ։ ... Բարեկենդան Առաջաւորաց")."""
+    first = datetime.date(year, 1, 14)
+    first += datetime.timedelta(days=(6 - first.weekday()) % 7)
+    eve = _fast_of_catechumens_eve(year)
+    return (eve - first).days // 7 + 1 if eve >= first else 0
 
 
 def _first_volume_continua(d):
     """Source-derived readings for a First-Volume movable ordinary-time day in the
-    after-Theophany winter interval that the strict table leaves single-sample. Keyed by
-    Easter offset (the fixed-length pre-Lent interval fixes the continua position). Returns
-    a list of refs or None. Best-guess, never validated -- so it can never break the
-    0-wrong contract."""
+    after-Theophany winter interval that the strict table leaves single-sample: the
+    Fourth Sunday, the Wednesday/Friday of a week borrowed from after Vardavar, or the
+    Barekendan of the Catechumens (see the block comment above for the rubrics). Returns
+    a list of refs or None. Never validated against the cache -- so it can never break
+    the 0-wrong contract."""
     # Only after the Nativity octave: in the earliest-Easter years the same offsets fall on
     # early-January feasts (e.g. offset -70 = Jan 13, the octave, when Easter is Mar 23),
     # which have their own resolvers -- the winter continua proper begins after the octave.
-    if d <= datetime.date(d.year, 1, 13):
+    octave = datetime.date(d.year, 1, 13)
+    if d <= octave:
         return None
     e_off = (d - calculate_gregorian_easter(d.year)).days
-    refs = _FV_WINTER_CONTINUA.get(e_off)
-    return list(refs) if refs else None
+    entry = _FV_WINTER_CONTINUA.get(e_off)
+    if entry is None:
+        return None
+    min_sundays, refs = entry
+    if _winter_sundays(d.year) < min_sundays:
+        return None
+    # A Wednesday/Friday is a borrowed one only after the three of pp.459-460.
+    if d.weekday() != 6 and (d - octave - datetime.timedelta(days=1)).days // 7 + 1 < 4:
+        return None
+    return list(refs)
 
 
 # The summer counterpart: the after-Transfiguration Sundays reached as a blank only in the
@@ -2355,6 +2397,39 @@ def _prelent_cohort_layout(year):
 def _prelent_cohort(d):
     """Source-derived pre-Lent cohort feast for ``d``: (id, label, readings) or None."""
     return _prelent_cohort_layout(d.year).get(d)
+
+
+def _prelent_cohort_confidence(d):
+    """``Confidence`` of a pre-Lent cohort day.
+
+    ``source-derived``: the canon's readings are the First Volume's (pp.464-465, every
+    chapter numeral and verse number checked on the line images) and its day is the one
+    the First Volume's order gives, which the Second Volume's calendar for the year type
+    either leaves alone or moves the way the layout does.
+
+    ``best-guess`` on the few days where that calendar sets the day out differently from
+    the layout, and the difference is not modelled yet (see
+    docs/sources/verification-verify-prelent.md, "Not built"):
+
+      * Դ (Easter-70 = Jan 14): the Nativity of John the Forerunner takes Sarkis's
+        Saturday and Sarkis joins the Atomians on Monday (p564.023-030); the layout
+        still keeps Sarkis on the Saturday.
+      * Ս (Feb 14 = Easter-64): the joint Monday is printed "of the Atomian Generals,
+        and of Sarkis" (p619.064-065), Atomians first; the layout reads Sarkis's proper.
+      * Ը (Feb 14 = Easter-43): St. Theodore joins the Atomians (p573.049-050).
+      * Ձ (Feb 14 = Easter-52): Mark/Pionius join the Atomians (p593.010-012).
+      * Ո (Feb 14 = Easter-59): the Voskians join the Sukiasians (p608.018-019).
+
+    On the last three the readings served are those of the first-named canon, which is
+    what sacredtradition.am reads on every joint day it publishes; what is unsettled is
+    the second canon's name and whether anything of its proper is read."""
+    e = calculate_gregorian_easter(d.year)
+    off = (d - e).days
+    feb14 = (datetime.date(d.year, 2, 14) - e).days
+    unmodelled = {-64: (-62,), -43: (-62,), -52: (-62,), -59: (-61,)}.get(feb14, ())
+    if _fast_of_catechumens_eve(d.year) == datetime.date(d.year, 1, 14):
+        unmodelled = (-64, -62)
+    return "best-guess" if off in unmodelled else "source-derived"
 
 
 # Date windows (days relative to anchor) where each keyspace may apply, to keep
@@ -3563,7 +3638,8 @@ def _tier_prelent_cohort(d):
     _sid, label, refs = pc
     return _TierResult(
         label=label, season="Pre-Lent", readings=refs,
-        source="first-volume-cohort", note=_NOTE_PRELENT_COHORT)
+        source="first-volume-cohort", confidence=_prelent_cohort_confidence(d),
+        note=_NOTE_PRELENT_COHORT)
 
 
 def _tier_validated_table(d):
@@ -3718,14 +3794,15 @@ def _tier_presentation_eve(d):
 def _tier_first_volume_winter_continua(d):
     # First-Volume movable ordinary-time continua (winter arc): a single-sample
     # after-Theophany day (latest-Easter winters 2011/2022) the strict table can't cover.
-    # Source-derived from the First Volume (pp.458-460/462/517-519); best-guess, never
-    # validated. See _first_volume_continua.
+    # Source-derived from the First Volume (p460.052-054 with pp.517-519, and p462.038-049)
+    # at the position the Second Volume's calendar for the year type gives it; never
+    # cache-validated. See _first_volume_continua.
     fv = _first_volume_continua(d)
     if fv is None:
         return None
     return _TierResult(
         label="(movable ordinary-time reading)", season="After Theophany",
-        readings=fv, source="first-volume-continua", confidence="best-guess",
+        readings=fv, source="first-volume-continua", confidence="source-derived",
         note=_NOTE_FIRST_VOLUME_WINTER_CONTINUA)
 
 
