@@ -6,6 +6,32 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 
 ## [Unreleased]
 
+### Changed
+- **February 13 (eve of the Presentation) is source-derived, and never withheld.** The
+  canon of the Presentation (Tōnatsooyts First Volume p. 462–463) states the day's shape —
+  the day's own readings at the Midday hour, then the six readings of the eve — so the 369
+  days of 2001–2532 formerly served as `generative-composite` / `best-guess` are now
+  `Source: "first-volume-composite"`, `Confidence: "source-derived"`, with the same
+  readings. The 5 years with Easter on April 25 (2038, 2190, 2258, 2326, 2410), formerly
+  `algorithmic-estimate` with no readings, are served: Sts. Thaddeus and Sandukht (Second
+  Volume, year type Փ) followed by the eve. **A new `Source` value** — consumers that
+  switch on `Source` should add it.
+
+### Fixed
+- **January 13 is the Eighth day of the Nativity in every year type but one.** On a Friday
+  before the Barekendan of the Catechumens (Easter−72, 15 years in 2001–2532, first 2062)
+  the engine served a ferial "Friday Fast"; on the second day of the Fast of the
+  Catechumens (Easter−68, 4 years, first 2285) it served a day with no readings. The
+  Tōnatsooyts keeps the octave day on both. Only the Barekendan Sunday itself (Easter−70,
+  e.g. 2008) is unchanged, still a labeled best guess.
+- **The Nativity of John the Forerunner, moved to the Saturday after the Fast of the
+  Catechumens,** is served in the two earliest year types as it already was in the third
+  (2285-01-17 and three more years served "Sts. Peter the Patriarch, Blaise and Absalom").
+- **The eve of the Presentation on the Ghevondians' Monday (Easter−55, 19 years incl. 2012
+  and 2023)** carried only the first of its six readings — a truncated record in the test
+  oracle, learned into the validated table. Completed from the canon, on read
+  (`dev/source_corrections.py`).
+
 ## [2.1.0] — 2026-09-05
 
 ### Added

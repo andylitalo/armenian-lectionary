@@ -76,6 +76,43 @@ def apply_reading_order(date_iso, readings):
 
 
 # --------------------------------------------------------------------------- #
+# The eve of the Presentation, cut short on the Ghevondians' day
+#
+# On Feb 13 sacredtradition.am appends the six readings of the eve of the Presentation
+# (Leviticus 12.6-8, Proverbs 8.22-34, Ezekiel 44.1-2, Malachi 3.1-4, Galatians 3.24-29,
+# Luke 2.22-40) to the day's own readings: on 23 of the 26 cached years all six. On the
+# three years the day's own observance is the Ghevondian priests (2007, Easter-54; 2012 and
+# 2023, Easter-55) it prints the first of the six and stops -- one record, cut short, reused.
+#
+# The Tōnats'oyts leaves no room for a one-reading eve. The canon of the Presentation
+# (First Volume p462.056-082) sets the eve office on "the 13th day of February, in the
+# evening" with all six readings, for a feast "always kept on February 14"; its only
+# provision for the day it meets is that in a fast the day's Books move to the Midday hour
+# (p463.001-009). The Second Volume names the Ghevondians on Feb 13 in year type Ճ
+# (p597.049) and changes nothing else. A lone Leviticus 12.6-8 -- no Gospel -- is not an
+# office the book describes. So the source's record is completed, on read, to the canon's
+# eve. Applied only where the readings END with the block's first reading and carry none of
+# the other five, so a corrected upstream record passes through untouched.
+# --------------------------------------------------------------------------- #
+PRESENTATION_EVE_BLOCK = (
+    "Leviticus 12.6-8", "Proverbs 8.22-34", "Ezekiel 44.1-2", "Malachi 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29", "Luke 2.22-40",
+)
+PRESENTATION_EVE_TRUNCATED = {"2007-02-13", "2012-02-13", "2023-02-13"}
+
+
+def apply_presentation_eve_completion(date_iso, readings):
+    """Complete the eve of the Presentation where the source cut it to its first reading.
+    Returns ``readings`` unchanged for any other date or shape."""
+    if date_iso not in PRESENTATION_EVE_TRUNCATED or not readings:
+        return readings
+    first, rest = PRESENTATION_EVE_BLOCK[0], PRESENTATION_EVE_BLOCK[1:]
+    if readings[-1] != first or any(r in readings for r in rest):
+        return readings
+    return list(readings) + list(rest)
+
+
+# --------------------------------------------------------------------------- #
 # Feast-NAME canonicalization (for tests/test_observance.py)
 #
 # The engine serves the feast/fast name of the day as "Liturgical Day". The test
@@ -680,12 +717,15 @@ def apply_source_corrections(day):
     """Apply the on-read source corrections to a cached reference-day dict, in place.
 
     Single home for the corrections every reference_data reader must apply identically:
-    the Easter-Sunday reading-order fix, the Malachi book-name typo fold, the reviewed
+    the Easter-Sunday reading-order fix, the Malachi book-name typo fold, the completion of
+    the eve of the Presentation where the source cut it short, the reviewed
     ground-truth names, and the Cyrillic-homoglyph fold on the English feast text. Returns
     ``day`` for convenience. (Caches are git-ignored/local and may predate these fixes, so
     they are applied on read, not assumed baked into the cache.)"""
     day["readings"] = apply_reading_order(day.get("date", ""), day.get("readings", []))
     day["readings"] = apply_book_name_fixes(day.get("readings", []))
+    day["readings"] = apply_presentation_eve_completion(
+        day.get("date", ""), day.get("readings", []))
     day["feast"] = normalize_position_label(
         normalize_confusables(apply_ground_truth(day.get("feast", ""))),
         day.get("date", ""))

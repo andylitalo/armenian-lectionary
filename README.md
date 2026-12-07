@@ -348,6 +348,10 @@ Because the output blends tiers of differing certainty, **gate on the `Source` f
 
 - `validated-*` — cross-year-validated against the authoritative Tōnatsooyts;
   never wrong across all 9,495 tested days.
+- `first-volume-composite` (`Confidence: "source-derived"`) — February 13 at an Easter
+  offset the cache never validated: the day's own readings followed by the six readings of
+  the eve of the Presentation, as the Tōnatsooyts canon lays the day out (First Volume
+  pp. 462–463). The rule is the book's; the year type is not cross-year validated.
 - `second-volume-cycle` / `generative-continua` / other generative tiers —
   best-guess readings derived from the source laydown, flagged as such.
 - `algorithmic-estimate` — no readings confidently derivable; `"ReadingsList"`
