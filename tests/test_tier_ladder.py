@@ -83,7 +83,10 @@ PRECEDENCE_PINS = (
      "second-volume-cycle"),
     ("2002-07-30", "cycle_saint", "fallback", "second-volume-cycle"),
     ("2008-07-23", "generative_continua", "fallback", "generative-continua"),
-    ("2001-04-07", "annunciation", "fallback", "generative-composite"),
+    # Source was "generative-composite" until the Annunciation tier was re-derived from
+    # the Canon of the Annunciation (First Volume p486.055-p487.041): Lazarus Saturday
+    # (2001, Easter-8) is one of the offsets the canon settles, so it is source-derived.
+    ("2001-04-07", "annunciation", "fallback", "first-volume-canon"),
     ("2011-02-13", "presentation_eve", "first_volume_winter_continua",  # adjacent, n=1
      "generative-composite"),
     ("2001-02-13", "presentation_eve", "fallback", "generative-composite"),

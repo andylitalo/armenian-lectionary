@@ -99,6 +99,14 @@ def classify_day(d, occ):
         rec.update(tier="BEST-GUESS",
                    why="labeled best-guess (%s); unvalidated by construction" % src)
         return rec
+    if src == "first-volume-canon":
+        # Derived from a printed rubric (the Canon of the Annunciation, First Volume
+        # pp.486-487), not from cross-year agreement in the cache -- so by this audit's
+        # measure, which grades cache support only, it sits with the unvalidated tiers.
+        rec.update(tier="BEST-GUESS",
+                   why="source-derived from the printed canon (%s); not cross-year "
+                       "validated against the cache" % src)
+        return rec
     if src == "validated-composite":
         rec.update(tier="GUARANTEED", matched_ks="composite",
                    why="Easter-independent embedded fixed-feast composite (civil-date proper)")

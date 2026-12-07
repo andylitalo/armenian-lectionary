@@ -350,6 +350,10 @@ Because the output blends tiers of differing certainty, **gate on the `Source` f
   never wrong across all 9,495 tested days.
 - `second-volume-cycle` / `generative-continua` / other generative tiers —
   best-guess readings derived from the source laydown, flagged as such.
+- `first-volume-canon` (`Confidence: source-derived`) — the Annunciation (Apr 7) in
+  the years the validated table does not cover, combined with the day it falls on as the
+  printed Canon of the Annunciation directs (First Volume pp.486–487); see
+  [`docs/sources/verification-verify-annunciation.md`](docs/sources/verification-verify-annunciation.md).
 - `algorithmic-estimate` — no readings confidently derivable; `"ReadingsList"`
   (and `"ReadingsRefs"`) is empty. Gate on an empty list rather than expecting an
   error.

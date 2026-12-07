@@ -1137,21 +1137,33 @@ def _embedded_composite(d, tables):
 #
 # The Annunciation is a fixed-date feast (Apr 7) whose readings the Tonatsooyts
 # prescribes by COMBINING a fixed proper with the movable Lent / Holy Week /
-# Eastertide day it lands on, ordered by the rank of that day. Source rubric:
-# Tonatsooyts pp. 486-488 (see docs/sources/tonatsooyts-annunciation-canon.md).
+# Eastertide day it lands on. Source: the "Canon of the Annunciation", Tonatsooyts
+# First Volume p.486 line 55 - p.487 line 41 (line ids p486.055-p487.041), checked
+# line by line against the print; full record, with the rubric quoted clause by
+# clause, in docs/sources/verification-verify-annunciation.md.
 #
-# The strict pipeline already learns the cross-year-consistent buckets via the
-# AnnE keyspace (keyed on the civil date + Easter offset) and ships them VALIDATED
-# for every offset observed in >=2 agreeing years. This composite is the BEST-GUESS
-# fallback for the offsets AnnE cannot validate -- single-sample collisions and
-# Easter offsets never seen in 2001-2026 (e.g. 2027, where Apr 7 = Easter+10). It
-# is labeled generative/best-guess, never validated: the reading ORDER follows the
-# rubric deterministically, but the published calendar liturgically REDUCES the day
-# portion (e.g. Eastertide keeps only a Gospel; a Lenten day drops its vespers set) in
-# a way the flat E/EB slots cannot express -- which sub-run is Matins vs Liturgy vs
-# vespers is not recorded anywhere reachable. So the composite does not attempt that
-# reduction: it errs toward a SUPERSET (extra day readings are acceptable) and only
-# guarantees it never DROPS a reading the calendar keeps. See _annunciation_composite.
+# The strict pipeline learns the cross-year-consistent buckets via the AnnE keyspace
+# (civil date + Easter offset) and ships them VALIDATED for every offset observed in
+# >=2 agreeing years. This composite serves every other offset, from the canon itself:
+#
+#   * The feast's own office (p486.065-p487.008): the seven proper readings are read
+#     at the night office, and "at the Midday office the Psalm, Book and Gospel are the
+#     morning's" (p487.005-006). So wherever the canon names no exception, the movable
+#     day's MIDDAY readings give way to the proper.
+#   * Palm Sunday, Great Thursday, Great Friday, Great Saturday, Easter (p487.009-017):
+#     the proper is read first, "and then begin the day's own order" -- proper, then
+#     the whole day.
+#   * Lazarus Saturday, Great Monday/Tuesday/Wednesday (p487.017-028): "read the day's
+#     Book and Gospel ... and then begin to keep the feast of the Annunciation ... and
+#     the rest" -- the day's MORNING readings, then the proper; the day's Midday
+#     readings are replaced (only Lazarus Saturday has any), its evening readings stand.
+#   * The Fifty Days (p487.028-041): "do likewise", but "read the day's Gospel after the
+#     Annunciation's Book and Gospel", and "at Midday and in the evening the psalms,
+#     Books and Gospels are of the Resurrection" -- the proper, then the whole day.
+#
+# Which readings of a movable day are its morning, Midday and evening ones is printed in
+# the First Volume under the day itself; the flat E/EB slots do not record it, so the few
+# boundaries the rule needs are stated below, each with its lines.
 # --------------------------------------------------------------------------- #
 
 _ANNUNCIATION_PROPER = (
@@ -1160,15 +1172,36 @@ _ANNUNCIATION_PROPER = (
     "St. Paul's Second Epistle to the Corinthians 6.16-7.1", "Luke 1.26-38",
 )
 
-# Easter offset of Apr 7 -> combination order (Tonatsooyts pp. 486-488):
-#   day -> proper : Lazarus Saturday (-8), Great Mon/Tue/Wed (-6/-5/-4), and deep-Lent
-#                   SUNDAYS (offset <= -9 and offset % 7 == 0), which have a Liturgy.
-#   proper -> day : Palm Sunday (-7), Great Thu/Fri (-3/-2), Holy Sat (-1), Easter (0),
-#                   and all of Eastertide / Yinants (offset >= +1).
-#   proper alone  : aliturgical deep-Lent WEEKDAY ferias (offset <= -9, non-Sunday),
-#                   which have no Liturgy readings, so the feast proper stands alone.
+# Easter offset of Apr 7 -> combination order (canon lines as cited above):
+#   day -> proper : Lazarus Saturday (-8), Great Mon/Tue/Wed (-6/-5/-4).
+#   proper -> day : Palm Sunday (-7), Great Thu/Fri (-3/-2), Great Sat (-1), Easter (0),
+#                   and all of the Fifty Days (offset >= +1).
+#   proper alone  : Lenten weekdays before Lazarus Saturday (offset <= -9), whose only
+#                   readings are Midday ones.
 _ANN_DAY_FIRST = frozenset({-8, -6, -5, -4})
 _ANN_PROPER_FIRST = frozenset({-7, -3, -2, -1, 0})
+
+# How many readings at the head of the movable day's slot are read BEFORE its Midday
+# office (the rest of the slot being its Midday readings, which the proper replaces):
+#   -14  Sixth Sunday of Great Lent: the Sunday morning Gospel (p470.046-048); its
+#        Midday Prophet, Apostle and Gospel follow (p470.048-056).
+#    -8  Lazarus Saturday: morning Book, Apostle and Gospel (p471.007-015); its Midday
+#        Book and Gospel follow (p471.021-028; the Apostle there repeats the morning's).
+_ANN_DAY_MORNING_LEN = {-14: 1, -8: 3}
+
+# How many readings at the head of the movable day's slot are morning BOOKS, read before
+# the proper under "do likewise" (p487.028), the day's Gospel alone moving after it
+# (p487.029-031). Only the Saturday of Easter week has any: the Beheading of the
+# Forerunner's three Books and Acts (p486.018-026).
+_ANN_DAY_MORNING_BOOKS = {6: 4}
+
+# The day's own evening Gospel where the print has one the validated slot lacks: the
+# Saturday of Easter week, "in the evening ... Gospel John 21.1-14" (p486.041-046).
+_ANN_DAY_EVENING_GOSPEL = {6: ("John 21.1-14",)}
+
+# Offsets the canon does not fully settle; they stay best-guess (see
+# _annunciation_is_canon_settled).
+_ANN_UNSETTLED = frozenset({-15, -14})
 
 
 def _movable_slot_entry(d, tables=None, with_band=True):
@@ -1957,47 +1990,62 @@ def _eve_observance_id(d: datetime.date):
     return _eve_id_label_and_coordinate(d)[0]
 
 
-def _annunciation_composite(d, tables=None):
-    """Best-guess Annunciation (Apr 7) readings via the Tonatsooyts collision rule,
-    for offsets the validated AnnE keyspace does not cover. Returns a list of refs
-    or None (None only if the date is not Apr 7).
+def _annunciation_is_canon_settled(d):
+    """Whether the Canon of the Annunciation (First Volume p486.055-p487.041) by itself
+    fixes Apr 7's readings at this year's Easter offset. Two offsets are left out:
 
-    The flat E/EB slots carry no service structure, so the co-celebration reductions
-    the printed calendar applies (dropping a day's Matins/vespers set, keeping only a
-    Gospel) cannot be reproduced from the data. Rather than risk DROPPING a reading the
-    calendar keeps, this best-guess errs toward a superset: it may carry a few extra day
-    readings the published calendar omits, but it never omits one the calendar keeps
-    (verified: GT is a subset of the output for every cached Apr-7 collision, 2001-2026)."""
+      -15  the Saturday of St. Gregory's Descent into the Pit. The canon is silent; the
+           Second Volume (p628.017-025, Easter Apr 22) keeps the Annunciation alone on
+           Apr 7 and moves St. Gregory to the third Saturday, a transfer the engine does
+           not yet make -- so the day's NAME still carries St. Gregory.
+      -14  the Sixth Sunday of Great Lent. The canon gives a Lenten Sunday its own hymn
+           (p486.088-089) and no reading; that the Sunday's morning Gospel is still read
+           rests on the Sunday office and on one cached year (2019), not on a rubric."""
+    e_off = (d - calculate_gregorian_easter(d.year)).days
+    return e_off not in _ANN_UNSETTLED
+
+
+def _annunciation_composite(d, tables=None):
+    """Annunciation (Apr 7) readings by the Canon of the Annunciation (Tonatsooyts First
+    Volume p486.055-p487.041), for the Easter offsets the validated AnnE keyspace does
+    not cover. Returns a list of refs, or None if the date is not Apr 7.
+
+    The clauses, the lines they stand on and the service boundaries are set out above
+    _ANNUNCIATION_PROPER; docs/sources/verification-verify-annunciation.md has the
+    rubric quoted and each offset's verdict."""
     if (d.month, d.day) != (4, 7):
         return None
     proper = list(_ANNUNCIATION_PROPER)
     e_off = (d - calculate_gregorian_easter(d.year)).days
     day = _movable_slot_readings(d, tables) or []
     if e_off <= -9:
-        # Deep Lent: an aliturgical WEEKDAY feria has no Liturgy readings, so the feast
-        # proper stands alone. A Lenten SUNDAY (offset % 7 == 0) has a Divine Liturgy
-        # whose readings co-celebrate -- do not suppress them.
-        return (day + proper) if e_off % 7 == 0 else proper
+        # Before Lazarus Saturday the canon names no exception but the Lenten Sunday's
+        # hymn, so the feast's own order stands: the proper at the night office and again
+        # at Midday (p487.005-006), in place of the day's Midday readings -- which are all
+        # a Lenten weekday has. A Sunday keeps the morning Gospel of its own office.
+        return day[:_ANN_DAY_MORNING_LEN.get(e_off, 0)] + proper
     if e_off in _ANN_DAY_FIRST:
-        return day + proper                             # day -> proper
+        # "Read the day's Book and Gospel ... and then begin to keep the feast of the
+        # Annunciation ... and the rest" (p487.017-028): the day's morning readings, then
+        # the proper, which also takes the Midday office. Great Monday-Wednesday have no
+        # Midday readings (p473.093-p474.003), and their evening ones stand.
+        keep = _ANN_DAY_MORNING_LEN.get(e_off)
+        return (day if keep is None else day[:keep]) + proper     # day -> proper
     if e_off >= 1:
-        # Eastertide. The digitized Tonatsooyts collision rubric (pp.486-488; auto-OCR
-        # in grabar-ocr runs/auto__proj__trocr500__gemini-min page_0487) prescribes:
-        # read the Annunciation Book+Gospel, then "the Gospel of the day"; and "in the
-        # Midday and in the Evening the Psalm, Book, and Gospels are of the Resurrection"
-        # -- i.e. the day keeps its own Eastertide readings. So the day's readings are
-        # proper ++ the day's movable slot, and NOTHING is taken from the eve: Apr 6 (the
-        # Nakhatonak pre-festive) is celebrated on Apr 6 alone. The one exception is the
-        # Easter OCTAVE (e_off <= 8), where the octave repeats the feast-day resurrection
-        # Gospel, so the eve's Gospel is co-read; outside the octave (e.g. 2027, where
-        # Apr 7 = Easter+10) folding the eve Gospels in over-reads, so we drop them.
-        if e_off <= 8:
-            eve = _movable_slot_readings(d - datetime.timedelta(days=1), tables) or []
-            extra = [r for r in eve if _classify_reading(r) == "Gospel"
-                     and r not in day and r not in proper]
-            return proper + day + extra
-        return proper + day
-    return proper + day                                 # proper -> day (Holy Week supreme days)
+        # The Fifty Days (p487.028-041): "do likewise. But read the day's Gospel after
+        # the Annunciation's Book and Gospel", and "at Midday and in the evening the
+        # psalms, Books and Gospels are of the Resurrection" -- the day keeps all of its
+        # own readings, after the proper. On the Sunday of the World Church the Book and
+        # Gospel of the andastan come "after the Annunciation's Gospel", then the day's
+        # Gospel (p487.031-036), which is the order the slot already has. Nothing is taken
+        # from Apr 6: the eve is hymns, a proclamation and a prayer (p486.059-064).
+        books = _ANN_DAY_MORNING_BOOKS.get(e_off, 0)
+        evening = [r for r in _ANN_DAY_EVENING_GOSPEL.get(e_off, ())
+                   if r not in day and r not in proper]
+        return day[:books] + proper + day[books:] + evening
+    # Palm Sunday, Great Thursday/Friday/Saturday, Easter (p487.009-017): the proper
+    # "before the Blessing", "and then begin the day's own order".
+    return proper + day                                 # proper -> day
 
 
 # --------------------------------------------------------------------------- #
@@ -3507,6 +3555,13 @@ _NOTE_ANNUNCIATION = (
     "reduced, so this is not cross-year validated. Filter on Source/Confidence if "
     "you need only validated readings.")
 
+_NOTE_ANNUNCIATION_CANON = (
+    "Readings by the Canon of the Annunciation (Tonatsooyts First Volume "
+    "pp.486-487): the feast's seven proper readings, combined with the readings of "
+    "the Lent, Holy Week or Eastertide day April 7 falls on as the canon directs "
+    "for that day. Derived from the printed rubric, not cross-year validated "
+    "against sacredtradition.am.")
+
 _NOTE_PRESENTATION_EVE = (
     "Best-guess readings for the eve of the Presentation of the Lord (Feb 14): the "
     "day's own base proper combined with the fixed Presentation-eve block "
@@ -3664,11 +3719,12 @@ def _tier_generative_continua(d):
 
 
 def _tier_annunciation(d):
-    # Annunciation (Apr 7) collision composite best-guess: the validated AnnE
-    # keyspace had no entry for this year's Easter offset (a single-sample or unseen
-    # collision). The Tonatsooyts canon (pp. 486-488) prescribes the readings
-    # deterministically by combining the fixed proper with the movable day it lands
-    # on; we ship that, labeled best-guess. See _annunciation_composite.
+    # Annunciation (Apr 7) collision composite: the validated AnnE keyspace had no
+    # entry for this year's Easter offset (a single-sample or unseen collision). The
+    # Canon of the Annunciation (First Volume p486.055-p487.041) prescribes the readings
+    # by combining the fixed proper with the movable day it lands on; we ship that as
+    # source-derived, except at the two offsets the canon does not settle by itself,
+    # which stay best-guess. See _annunciation_composite.
     ac = _annunciation_composite(d)
     if ac is None:
         return None
@@ -3687,6 +3743,11 @@ def _tier_annunciation(d):
             _annun, lambda _: True).render()
     else:                                         # Lent/Holy Week: the movable day leads
         _name = ObservanceName.parse(_base).with_tail(_annun).render()
+    if _annunciation_is_canon_settled(d):
+        return _TierResult(
+            label=_name, season="Annunciation", readings=ac,
+            source="first-volume-canon", confidence="source-derived",
+            note=_NOTE_ANNUNCIATION_CANON)
     return _TierResult(
         label=_name, season="Annunciation", readings=ac,
         source="generative-composite", confidence="best-guess",
