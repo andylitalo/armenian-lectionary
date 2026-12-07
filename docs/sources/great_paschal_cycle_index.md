@@ -38,18 +38,28 @@ Easter date**, one letter per possible date across the 35-day Paschal range:
 
 Position *k* (Ա = 1 … Փ = 35) ⇒ Julian Easter on **March 21 + k**. In a leap year the
 **second** letter is this Easter-date code; the first is the bissextile (solar /
-weekday) adjustment.
+weekday) adjustment, always the **next** letter (e.g. 1912 ԵԴ, 2064 ԻԺ), with **Ք** after
+Փ (Ք is Փ's leap-year twin; see [`second_volume_index.md`](second_volume_index.md)).
 
 This is a **closed form** — `dev/paschal_index.py::taregir_for(year)` computes it from
-the Julian Easter algorithm with no table at all.
+the Julian Easter algorithm with no table at all, and `taregir_pair_for(year)` the whole
+cell, both letters of a leap pair.
 
 ### Validation (and one OCR correction)
 
-`taregir_for` reproduces **all 171 transcribed years** (1909–2079). It originally
-disagreed on exactly one: **2034**, where the OCR read **Ջ** but the Julian Easter
-(Mar 27 Julian = Apr 9 Gregorian) is **Զ**. Independently confirmed — 2062, also a
-genuine **Ջ** year, has Julian Easter Apr 17 — so 2034 was a transcription error and
-has been **corrected to Զ** in the CSV. The table now validates 171/171.
+`taregir_pair_for` reproduces **all 171 transcribed years** (1909–2079). It originally
+disagreed on three:
+
+- **2034**, where the OCR read **Ջ** but the Julian Easter (Mar 27 Julian = Apr 9
+  Gregorian) is **Զ**. Independently confirmed — 2062, also a genuine **Ջ** year, has
+  Julian Easter Apr 17 — so 2034 was a transcription error and has been **corrected to
+  Զ** in the CSV.
+- **1956** and **2040**, read **ԻՑ**; the pair is **ՒՑ** (Ւ is the letter after Ց). The
+  validator used to check only the second letter of a leap pair, so these went unseen
+  until grabar-ocr's closed form for the same table flagged them. The printed table
+  (grabar-ocr's p. 641) shows ՒՑ at 4× zoom: the glyph has Ւ's tail. **Corrected to ՒՑ**.
+
+The table now validates 171/171, both letters of every leap pair.
 
 > Practical upshot: because the Taregir is a closed form, the table can be regenerated
 > or extended to any year, and any future OCR can be checked against it automatically
@@ -115,5 +125,5 @@ to obtain next — and this index is the key that unlocks it.
 
 ## Files
 
-- [`great_paschal_cycle_index.csv`](great_paschal_cycle_index.csv) — `year, taregir, veradir` (1909–2079), validated, 2034 corrected.
-- [`../../dev/paschal_index.py`](../../dev/paschal_index.py) — `taregir_for`, `julian_easter[_gregorian]`, `validate_csv`; run directly to re-validate.
+- [`great_paschal_cycle_index.csv`](great_paschal_cycle_index.csv) — `year, taregir, veradir` (1909–2079), validated; 2034, 1956 and 2040 corrected.
+- [`../../dev/paschal_index.py`](../../dev/paschal_index.py) — `taregir_for`, `taregir_pair_for`, `julian_easter[_gregorian]`, `validate_csv`; run directly to re-validate.
