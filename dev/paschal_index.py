@@ -76,7 +76,7 @@ def taregir_for(year: int) -> str:
     Do NOT use this to pick which Second Volume SECTION a civil year serves for the
     dev/build_second_volume_cycles.py floating-saint schedule -- that answers a different
     question and gives a different letter in EVERY supported year (0/27 agree, checked).
-    `taregir_for` reports what the OLD Julian perpetual table (p.637) would have called
+    `taregir_for` reports what the OLD Julian perpetual table (printed p.637; p.641 of the scanned PDF) would have called
     `year`; the engine serves the REFORMED Gregorian Easter instead (Armenian since 1923,
     see engine.calculate_gregorian_easter), so the section to use is the one whose OWN
     printed Easter label -- itself just an alphabetic encoding of "days after March 21"
