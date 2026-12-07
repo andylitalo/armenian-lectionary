@@ -337,11 +337,13 @@ The catalog comes **before** the table, not after: `dev/build_table.py` stamps a
 `observance_ids` list onto every entry and fails loudly on a component the catalog does not
 cover. And `observance_name_review.py` comes first, because a correction that introduces new
 served text needs a row (and an id) before anything downstream can resolve it.
-`dev/build_second_volume_cycles.py` used to be excluded from that list for not reproducing
-its checked-in artifact; it does now, and `tests/test_second_volume_cycles.py` keeps it that
-way by re-running the build and comparing. It stays out of the *routine* order only because
-it reads the grabar-ocr translation rather than anything in this repo, so nothing above can
-invalidate it. It refuses to run without `dev/reference_data/`: the cache-consistency filter
+`second_volume_cycles.json` is built by `dev/build_cycles_from_laydown.py` from
+`docs/sources/second_volume_laydown.tsv` (one row per printed Second Volume day, with line
+ids); `tests/test_second_volume_cycles.py` keeps the two in step. To change what the cycle
+tier serves, edit the laydown row and rebuild. `dev/build_second_volume_cycles.py` is the
+superseded generator (it parsed the old OCR's English translation) and must not be run: it
+would overwrite the artifact. It read the grabar-ocr translation rather than anything in
+this repo. It refuses to run without `dev/reference_data/`: the cache-consistency filter
 is the only thing keeping the tier honest, and it used to skip silently and ship ~269
 entries ground truth contradicts.
 

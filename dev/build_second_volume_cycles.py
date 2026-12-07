@@ -1,4 +1,11 @@
-"""Distill the Tonatsoyts Second Volume cycles into a committed, offline data file
+"""SUPERSEDED -- do not run. ``second_volume_cycles.json`` is now built by
+``dev/build_cycles_from_laydown.py`` from ``docs/sources/second_volume_laydown.tsv``;
+running this script would overwrite it with the old derivation, which names a different
+saint from the printed line in year-types the cache never saw
+(docs/sources/verification-verify-second-volume.md). Kept for its parser, which
+``tests/test_parser.py`` still exercises, and as the record of the earlier method.
+
+Distill the Tonatsoyts Second Volume cycles into a committed, offline data file
 `dev/second_volume_cycles.json` consumed by the engine's cycle-lookup tier.
 
 Output shape:  { easter_md_julian : { "MM-DD" : [zone, saint_id] } }

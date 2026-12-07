@@ -1,3664 +1,6874 @@
 {
-"03-22": {
-"01-12": [
-"As",
-"seventh_day_of"
-],
-"01-17": [
-"As",
-"john_the_forerunner"
-],
-"07-18": [
-"Tr",
-"peter_the_patriarch"
-],
-"07-20": [
-"Tr",
-"hermit_saints_anton"
-],
-"07-21": [
-"Tr",
-"theodosius_and_the"
-],
-"07-23": [
-"Tr",
-"cyricus_and_his"
-],
-"07-25": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"07-27": [
-"Tr",
-"vahan_of_goghtn"
-],
-"07-28": [
-"Tr",
-"hermits_saints_triphon"
-],
-"07-30": [
-"Tr",
-"eugenios_makarios_valerian"
-],
-"11-09": [
-"Ex",
-"andrew_the_general"
-],
-"11-10": [
-"Ex",
-"adrian_and_his"
-],
-"11-12": [
-"Ex",
-"abraham_and_khoren"
-]
-},
-"03-23": {
-"07-05": [
-"Tr",
-"thaddeus_apostle_of"
-],
-"07-07": [
-"Tr",
-"cyprian_the_bishop"
-],
-"07-08": [
-"Tr",
-"athenogenes_the_bishop"
-],
-"07-10": [
-"Tr",
-"forefathers_adam_abel"
-],
-"07-12": [
-"Tr",
-"gregory_the_illuminator"
-],
-"07-14": [
-"Tr",
-"maccabees_eleazar_the"
-],
-"07-15": [
-"Tr",
-"twelve_prophets_hosea"
-],
-"07-17": [
-"Tr",
-"sophia_and_her"
-],
-"07-19": [
-"Tr",
-"peter_the_patriarch"
-],
-"07-21": [
-"Tr",
-"hermit_saints_anton"
-],
-"07-22": [
-"Tr",
-"theodosius_and_the"
-],
-"07-24": [
-"Tr",
-"cyricus_and_his"
-],
-"07-26": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"07-28": [
-"Tr",
-"vahan_of_goghtn"
-],
-"07-29": [
-"Tr",
-"hermits_saints_triphon"
-],
-"07-31": [
-"Tr",
-"eugenia_the_virgin"
-],
-"08-02": [
-"Tr",
-"gregory_of_theologian"
-],
-"08-04": [
-"Tr",
-"eugenios_makarios_valerian"
-],
-"08-05": [
-"Tr",
-"andrew_the_general"
-],
-"08-07": [
-"Tr",
-"adrian_and_his"
-],
-"08-09": [
-"Tr",
-"200_fathers_of"
-],
-"12-22": [
-"As",
-"abraham_and_khoren"
-]
-},
-"03-24": {
-"01-19": [
-"As",
-"john_the_forerunner"
-],
-"04-07": [
-"Tr",
-"third_day_of"
-],
-"07-20": [
-"Tr",
-"peter_the_patriarch"
-],
-"07-22": [
-"Tr",
-"hermit_saints_anton"
-],
-"07-23": [
-"Tr",
-"theodosius_and_the"
-],
-"07-25": [
-"Tr",
-"cyricus_and_his"
-],
-"07-27": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"07-29": [
-"Tr",
-"vahan_of_goghtn"
-],
-"07-30": [
-"Tr",
-"hermits_saints_triphon"
-],
-"08-01": [
-"Tr",
-"eugenios_makarios_valerian"
-],
-"08-11": [
-"As",
-"seventh_day_of"
-],
-"11-11": [
-"Ex",
-"andrew_the_general"
-],
-"11-12": [
-"Ex",
-"adrian_and_his"
-],
-"11-14": [
-"Ex",
-"abraham_and_khoren"
-]
-},
-"03-25": {
-"01-20": [
-"As",
-"john_the_forerunner"
-],
-"03-08": [
-"As",
-"joachim_and_anna"
-],
-"03-16": [
-"Tr",
-"second_day_of"
-],
-"03-23": [
-"Tr",
-"third_day_of"
-],
-"03-24": [
-"Ex",
-"fast_daysaints_mamas"
-],
-"03-26": [
-"Tr",
-"third_day_of"
-],
-"03-30": [
-"Tr",
-"second_day_of"
-],
-"07-01": [
-"Tr",
-"third_day_of"
-],
-"07-21": [
-"PN",
-"peter_the_patriarch"
-],
-"07-23": [
-"Tr",
-"hermit_saints_anton"
-],
-"07-24": [
-"Tr",
-"theodosius_and_the"
-],
-"07-26": [
-"Tr",
-"cyricus_and_his"
-],
-"07-28": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"07-30": [
-"Tr",
-"vahan_of_goghtn"
-],
-"07-31": [
-"Tr",
-"hermits_saints_triphon"
-],
-"08-02": [
-"Tr",
-"eugenios_makarios_valerian"
-],
-"09-02": [
-"Tr",
-"third_day_of"
-],
-"09-03": [
-"Tr",
-"second_day_of"
-],
-"09-04": [
-"Tr",
-"second_day_of"
-],
-"09-06": [
-"Tr",
-"second_day_of"
-],
-"10-07": [
-"Tr",
-"third_day_of"
-],
-"10-14": [
-"Tr",
-"second_day_of"
-],
-"10-21": [
-"Tr",
-"second_day_of"
-],
-"10-28": [
-"As",
-"seventh_day_of"
-],
-"10-30": [
-"Tr",
-"second_day_of"
-],
-"10-31": [
-"Tr",
-"third_day_of"
-],
-"11-02": [
-"Tr",
-"second_day_of"
-],
-"11-04": [
-"Tr",
-"third_day_of"
-],
-"11-05": [
-"Tr",
-"second_day_of"
-],
-"11-06": [
-"Tr",
-"third_day_of"
-],
-"11-12": [
-"Tr",
-"third_day_of"
-],
-"11-13": [
-"Ex",
-"adrian_and_his"
-],
-"11-15": [
-"Ex",
-"abraham_and_khoren"
-],
-"11-22": [
-"Tr",
-"third_day_of"
-],
-"11-23": [
-"PN",
-"hermits_saints_anton"
-],
-"11-24": [
-"PN",
-"theodosius_and_the"
-],
-"11-26": [
-"Tr",
-"second_day_of"
-],
-"11-28": [
-"Tr",
-"second_day_of"
-],
-"11-29": [
-"Tr",
-"third_day_of"
-],
-"11-30": [
-"PN",
-"vahan_of_goghtn"
-],
-"11-31": [
-"PN",
-"hermits_saints_triphon"
-]
-},
-"03-26": {
-"01-14": [
-"As",
-"john_the_forerunner"
-],
-"05-01": [
-"PN",
-"hermits_saints_triphon"
-],
-"05-03": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"05-22": [
-"PN",
-"peter_the_patriarch"
-],
-"05-24": [
-"PN",
-"hermits_saints_anton"
-],
-"05-25": [
-"PN",
-"theodosius_and_the"
-],
-"05-26": [
-"As",
-"apostles_thomas_james"
-],
-"05-29": [
-"Ex",
-"fast_daysaint_patriarchs"
-],
-"05-31": [
-"PN",
-"vahan_of_goghtn"
-],
-"07-22": [
-"Tr",
-"peter_the_patriarch"
-],
-"07-24": [
-"Tr",
-"hermit_saints_anton"
-],
-"07-25": [
-"Tr",
-"theodosius_and_the"
-],
-"07-27": [
-"Tr",
-"cyricus_and_his"
-],
-"07-29": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"07-31": [
-"Tr",
-"vahan_of_goghtn"
-],
-"08-01": [
-"Tr",
-"hermits_saints_triphon"
-],
-"08-03": [
-"Tr",
-"eugenios_makarios_valerian"
-],
-"09-02": [
-"As",
-"apostles_thomas_james"
-],
-"09-04": [
-"PN",
-"andrew_the_general"
-],
-"09-05": [
-"PN",
-"adrian_and_his"
-],
-"09-07": [
-"As",
-"abraham_and_khoren"
-],
-"11-13": [
-"Ex",
-"andrew_the_general"
-],
-"11-14": [
-"Ex",
-"adrian_and_his"
-],
-"11-16": [
-"Ex",
-"abraham_and_khoren"
-],
-"12-02": [
-"Tr",
-"second_day_of"
-],
-"12-03": [
-"As",
-"apostles_thomas_james"
-],
-"12-09": [
-"Tr",
-"third_day_of"
-]
-},
-"03-27": {
-"01-16": {
-"leap": [
-"PN",
-"peter_the_patriarch"
-]
-},
-"07-23": {
-"common": [
-"PN",
-"peter_the_patriarch"
-],
-"leap": [
-"Tr",
-"fathers_saints_athanasius"
-]
-},
-"07-25": [
-"PN",
-"hermits_saints_anton"
-],
-"07-26": [
-"PN",
-"theodosius_and_the"
-],
-"07-28": [
-"Tr",
-"cyricus_and_his"
-],
-"07-30": {
-"common": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"leap": [
-"Tr",
-"gregory_of_theologian"
-]
-},
-"08-01": [
-"PN",
-"vahan_of_goghtn"
-],
-"08-02": [
-"PN",
-"hermits_saints_triphon"
-],
-"08-04": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"11-14": [
-"PN",
-"andrew_the_general"
-],
-"11-17": [
-"As",
-"abraham_and_khoren"
-]
-},
-"03-28": {
-"01-06": [
-"PN",
-"twelve_prophets_hosea"
-],
-"01-14": [
-"As",
-"john_the_forerunner"
-],
-"01-16": [
-"PN",
-"peter_the_patriarch"
-],
-"01-17": {
-"leap": [
-"PN",
-"peter_the_patriarch"
-]
-},
-"02-14": [
-"Tr",
-"second_day_of"
-],
-"07-04": [
-"Tr",
-"second_day_of"
-],
-"07-24": [
-"Tr",
-"hermit_saints_anton"
-],
-"07-26": [
-"Tr",
-"theodosius_and_the"
-],
-"07-27": [
-"Tr",
-"cyricus_and_his"
-],
-"07-29": [
-"Tr",
-"vahan_of_goghtn"
-],
-"07-31": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"08-02": [
-"Tr",
-"eugenia_the_virgin"
-],
-"08-03": [
-"Tr",
-"hermits_saints_triphon"
-],
-"08-05": [
-"Tr",
-"eugenios_makarios_valerian"
-],
-"11-15": [
-"Ex",
-"andrew_the_general"
-],
-"11-16": [
-"Ex",
-"adrian_and_his"
-],
-"11-18": [
-"Ex",
-"abraham_and_khoren"
-]
-},
-"03-29": {
-"01-15": [
-"As",
-"john_the_forerunner"
-],
-"01-17": [
-"PN",
-"peter_the_patriarch"
-],
-"07-25": [
-"Tr",
-"peter_the_patriarch"
-],
-"07-27": [
-"Tr",
-"hermit_saints_anton"
-],
-"07-28": [
-"Tr",
-"theodosius_and_the"
-],
-"07-30": [
-"Tr",
-"cyricus_and_his"
-],
-"08-01": [
-"PN",
-"fathers_saints_athanasius"
-],
-"08-03": [
-"Tr",
-"vahan_of_goghtn"
-],
-"08-04": [
-"PN",
-"andrew_the_general"
-],
-"08-06": [
-"PN",
-"adrian_and_his"
-],
-"08-08": [
-"Ex",
-"fast_daysaint_patriarchs"
-],
-"09-08": [
-"As",
-"joachim_and_anna"
-],
-"09-20": [
-"Tr",
-"second_day_of"
-],
-"09-21": [
-"Ex",
-"fast_daysaints_mamas"
-],
-"09-27": [
-"Tr",
-"third_day_of"
-],
-"10-25": [
-"As",
-"seventh_day_of"
-],
-"10-27": [
-"PN",
-"theodosius_and_the"
-],
-"10-30": [
-"PN",
-"vahan_of_goghtn"
-],
-"10-31": [
-"Tr",
-"third_day_of"
-],
-"11-09": [
-"Ex",
-"andrew_the_general"
-],
-"11-10": [
-"Ex",
-"adrian_and_his"
-],
-"11-12": [
-"Ex",
-"abraham_and_khoren"
-]
-},
-"03-30": {
-"01-03": [
-"As",
-"seventh_day_of"
-],
-"01-14": [
-"As",
-"john_the_forerunner"
-],
-"01-15": {
-"leap": [
-"PN",
-"peter_the_patriarch"
-]
-},
-"01-16": [
-"PN",
-"peter_the_patriarch"
-],
-"01-17": {
-"leap": [
-"PN",
-"hermits_saints_anton"
-]
-},
-"01-18": [
-"PN",
-"hermits_saints_anton"
-],
-"01-19": {
-"leap": [
-"PN",
-"theodosius_and_the"
-]
-},
-"07-26": [
-"Tr",
-"peter_the_patriarch"
-],
-"07-28": [
-"Tr",
-"hermit_saints_anton"
-],
-"07-29": [
-"Tr",
-"theodosius_and_the"
-],
-"07-31": [
-"Tr",
-"cyricus_and_his"
-],
-"08-02": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"08-04": [
-"Tr",
-"vahan_of_goghtn"
-],
-"08-05": [
-"Tr",
-"hermits_saints_triphon"
-],
-"08-07": [
-"Tr",
-"eugenios_makarios_valerian"
-],
-"11-10": [
-"Ex",
-"andrew_the_general"
-],
-"11-11": [
-"Ex",
-"adrian_and_his"
-],
-"11-13": [
-"Ex",
-"abraham_and_khoren"
-],
-"11-29": [
-"Tr",
-"second_day_of"
-],
-"12-05": [
-"Ex",
-"fast_daysaint_patriarchs"
-]
-},
-"03-31": {
-"01-16": {
-"leap": [
-"PN",
-"peter_the_patriarch"
-]
-},
-"01-18": {
-"leap": [
-"PN",
-"hermits_saints_anton"
-]
-},
-"01-20": {
-"leap": [
-"PN",
-"theodosius_and_the"
-]
-},
-"07-13": [
-"Tr",
-"thaddeus_apostle_of"
-],
-"07-15": [
-"Tr",
-"cyprian_the_bishop"
-],
-"07-16": [
-"Tr",
-"athenogenes_the_bishop"
-],
-"07-18": [
-"Tr",
-"forefathers_adam_abel"
-],
-"07-20": [
-"Tr",
-"gregory_the_illuminator"
-],
-"07-22": [
-"Tr",
-"maccabees_eleazar_the"
-],
-"07-23": [
-"Tr",
-"twelve_prophets_hosea"
-],
-"07-25": [
-"Tr",
-"sophia_and_her"
-],
-"07-27": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"07-29": [
-"Tr",
-"cyricus_and_his"
-],
-"07-30": [
-"Tr",
-"vahan_of_goghtn"
-],
-"08-01": [
-"Tr",
-"hermits_saints_triphon"
-],
-"08-03": [
-"Tr",
-"gregory_of_theologian"
-],
-"08-05": [
-"Tr",
-"eugenios_makarios_valerian"
-],
-"08-06": [
-"Tr",
-"andrew_the_general"
-],
-"08-08": [
-"Tr",
-"adrian_and_his"
-],
-"08-10": [
-"Tr",
-"200_fathers_of"
-],
-"09-23": [
-"Ex",
-"fast_daysaints_mamas"
-]
-},
-"04-01": {
-"01-16": [
-"PN",
-"peter_the_patriarch"
-],
-"01-17": {
-"leap": [
-"PN",
-"hermits_saints_anton"
-]
-},
-"01-18": [
-"PN",
-"hermits_saints_anton"
-],
-"01-19": {
-"leap": [
-"PN",
-"theodosius_and_the"
-]
-},
-"01-20": [
-"PN",
-"theodosius_and_the"
-],
-"01-21": {
-"leap": [
-"PN",
-"fathers_saints_athanasius"
-]
-},
-"07-28": [
-"PN",
-"fathers_saints_athanasius"
-],
-"07-31": [
-"PN",
-"vahan_of_goghtn"
-],
-"08-02": [
-"PN",
-"eugenios_makarios_valerian"
-]
-},
-"04-02": {
-"01-05": [
-"Tr",
-"second_day_of"
-],
-"01-14": [
-"As",
-"john_the_forerunner"
-],
-"01-16": [
-"PN",
-"peter_the_patriarch"
-],
-"01-17": {
-"common": [
-"PN",
-"hermits_saints_anton"
-],
-"leap": [
-"PN",
-"peter_the_patriarch"
-]
-},
-"01-18": {
-"leap": [
-"PN",
-"hermits_saints_anton"
-]
-},
-"01-19": [
-"PN",
-"theodosius_and_the"
-],
-"01-20": {
-"leap": [
-"PN",
-"theodosius_and_the"
-]
-},
-"01-21": [
-"PN",
-"fathers_saints_athanasius"
-],
-"01-22": {
-"leap": [
-"PN",
-"fathers_saints_athanasius"
-]
-},
-"02-12": [
-"Tr",
-"second_day_of"
-],
-"04-07": [
-"Tr",
-"second_day_of"
-],
-"07-09": [
-"Tr",
-"second_day_of"
-],
-"07-29": [
-"Tr",
-"second_day_of"
-],
-"07-30": [
-"Tr",
-"second_day_of"
-],
-"07-31": [
-"Tr",
-"hermit_saints_anton"
-],
-"08-01": [
-"PN",
-"vahan_of_goghtn"
-],
-"08-03": [
-"Tr",
-"cyricus_and_his"
-],
-"08-05": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"08-07": [
-"Tr",
-"vahan_of_goghtn"
-],
-"08-08": [
-"Tr",
-"hermits_saints_triphon"
-],
-"08-10": [
-"Tr",
-"eugenios_makarios_valerian"
-],
-"11-13": [
-"Ex",
-"andrew_the_general"
-],
-"11-14": [
-"Ex",
-"adrian_and_his"
-],
-"11-16": [
-"Ex",
-"abraham_and_khoren"
-]
-},
-"04-03": {
-"01-15": [
-"As",
-"john_the_forerunner"
-],
-"01-17": [
-"PN",
-"peter_the_patriarch"
-],
-"01-18": [
-"PN",
-"hermits_saints_anton"
-],
-"01-20": [
-"PN",
-"theodosius_and_the"
-],
-"01-22": [
-"PN",
-"fathers_saints_athanasius"
-],
-"01-23": [
-"Tr",
-"second_day_of"
-],
-"07-10": [
-"Tr",
-"third_day_of"
-],
-"07-30": [
-"PN",
-"gregory_of_theologian"
-],
-"08-01": [
-"Tr",
-"hermit_saints_anton"
-],
-"08-02": [
-"Tr",
-"theodosius_and_the"
-],
-"08-04": [
-"Tr",
-"cyricus_and_his"
-],
-"08-06": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"08-08": [
-"Tr",
-"vahan_of_goghtn"
-],
-"08-09": [
-"Tr",
-"hermits_saints_triphon"
-],
-"08-11": [
-"Tr",
-"eugenios_makarios_valerian"
-],
-"11-14": [
-"Ex",
-"andrew_the_general"
-],
-"11-15": [
-"Ex",
-"adrian_and_his"
-],
-"11-17": [
-"Ex",
-"abraham_and_khoren"
-]
-},
-"04-04": {
-"01-16": [
-"PN",
-"peter_the_patriarch"
-],
-"01-18": [
-"PN",
-"hermits_saints_anton"
-],
-"01-19": [
-"PN",
-"theodosius_and_the"
-],
-"01-23": [
-"PN",
-"fathers_saints_athanasius"
-],
-"07-31": [
-"PN",
-"gregory_of_theologian"
-],
-"08-02": [
-"PN",
-"vahan_of_goghtn"
-],
-"08-03": [
-"PN",
-"eugenia_the_virgin"
-],
-"08-05": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"11-15": [
-"Ex",
-"andrew_the_general"
-],
-"11-16": [
-"Ex",
-"adrian_and_his"
-],
-"11-18": [
-"Ex",
-"abraham_and_khoren"
-]
-},
-"04-05": {
-"01-16": {
-"leap": [
-"PN",
-"peter_the_patriarch"
-]
-},
-"01-17": [
-"PN",
-"peter_the_patriarch"
-],
-"01-18": {
-"leap": [
-"PN",
-"hermits_saints_anton"
-]
-},
-"01-20": {
-"leap": [
-"PN",
-"theodosius_and_the"
-]
-},
-"01-21": {
-"leap": [
-"PN",
-"fathers_saints_athanasius"
-]
-},
-"01-23": {
-"leap": [
-"PN",
-"cyricus_and_his"
-]
-},
-"01-25": {
-"leap": [
-"PN",
-"vahan_of_goghtn"
-]
-},
-"07-18": [
-"Tr",
-"thaddeus_apostle_of"
-],
-"07-20": [
-"Tr",
-"cyprian_the_bishop"
-],
-"07-21": [
-"Tr",
-"athenogenes_the_bishop"
-],
-"07-23": [
-"Tr",
-"forefathers_adam_abel"
-],
-"07-25": [
-"Tr",
-"gregory_the_illuminator"
-],
-"07-27": [
-"Tr",
-"maccabees_eleazar_the"
-],
-"07-28": [
-"Tr",
-"twelve_prophets_hosea"
-],
-"07-30": [
-"Tr",
-"sophia_and_her"
-],
-"08-01": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"08-03": [
-"Tr",
-"eugenia_the_virgin"
-],
-"08-04": [
-"Tr",
-"andrew_the_general"
-],
-"08-06": [
-"Tr",
-"adrian_and_his"
-],
-"08-08": [
-"Tr",
-"200_fathers_of"
-]
-},
-"04-06": {
-"01-03": [
-"As",
-"seventh_day_of"
-],
-"01-14": [
-"As",
-"john_the_forerunner"
-],
-"01-15": {
-"leap": [
-"PN",
-"peter_the_patriarch"
-]
-},
-"01-16": [
-"PN",
-"peter_the_patriarch"
-],
-"01-17": {
-"leap": [
-"PN",
-"hermits_saints_anton"
-]
-},
-"01-18": [
-"PN",
-"hermits_saints_anton"
-],
-"01-19": {
-"leap": [
-"PN",
-"theodosius_and_the"
-]
-},
-"01-20": [
-"PN",
-"theodosius_and_the"
-],
-"01-21": {
-"common": [
-"PN",
-"gregory_the_illuminator"
-],
-"leap": [
-"PN",
-"fathers_saints_athanasius"
-]
-},
-"01-22": {
-"leap": [
-"PN",
-"cyricus_and_his"
-]
-},
-"01-23": [
-"PN",
-"cyricus_and_his"
-],
-"01-24": {
-"leap": [
-"PN",
-"vahan_of_goghtn"
-]
-},
-"01-25": [
-"PN",
-"vahan_of_goghtn"
-],
-"01-26": {
-"leap": [
-"PN",
-"eugenios_makarios_valerian"
-]
-},
-"08-02": [
-"Tr",
-"peter_the_patriarch"
-],
-"08-04": [
-"Tr",
-"hermit_saints_anton"
-],
-"08-05": [
-"Tr",
-"theodosius_and_the"
-],
-"08-07": [
-"Tr",
-"cyricus_and_his"
-],
-"08-09": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"08-11": [
-"Tr",
-"vahan_of_goghtn"
-],
-"08-12": [
-"Tr",
-"hermits_saints_triphon"
-],
-"08-14": [
-"Tr",
-"eugenios_makarios_valerian"
-],
-"11-10": [
-"Ex",
-"andrew_the_general"
-],
-"11-11": [
-"Ex",
-"adrian_and_his"
-],
-"11-13": [
-"Ex",
-"abraham_and_khoren"
-],
-"12-06": [
-"Tr",
-"third_day_of"
-],
-"12-09": [
-"As",
-"joachim_and_anna"
-],
-"12-21": [
-"As",
-"abraham_and_khoren"
-],
-"12-24": [
-"As",
-"apostles_thomas_james"
-]
-},
-"04-07": {
-"01-01": [
-"Tr",
-"second_day_of"
-],
-"01-04": [
-"As",
-"seventh_day_of"
-],
-"01-05": [
-"As",
-"seventh_day_of"
-],
-"01-08": [
-"Tr",
-"third_day_of"
-],
-"01-14": [
-"As",
-"john_the_forerunner"
-],
-"01-15": [
-"PN",
-"peter_the_patriarch"
-],
-"01-16": {
-"leap": [
-"PN",
-"peter_the_patriarch"
-]
-},
-"01-17": [
-"PN",
-"hermits_saints_anton"
-],
-"01-18": {
-"leap": [
-"PN",
-"hermits_saints_anton"
-]
-},
-"01-19": [
-"PN",
-"theodosius_and_the"
-],
-"01-20": {
-"leap": [
-"PN",
-"theodosius_and_the"
-]
-},
-"01-21": [
-"PN",
-"gregory_the_illuminator"
-],
-"01-22": {
-"common": [
-"PN",
-"vahan_of_goghtn"
-],
-"leap": [
-"PN",
-"fathers_saints_athanasius"
-]
-},
-"01-23": {
-"common": [
-"Ex",
-"fast_daysaints_mamas"
-],
-"leap": [
-"PN",
-"cyricus_and_his"
-]
-},
-"01-24": [
-"PN",
-"vahan_of_goghtn"
-],
-"01-25": {
-"leap": [
-"PN",
-"vahan_of_goghtn"
-]
-},
-"01-26": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"01-27": {
-"common": [
-"As",
-"seventh_day_of"
-],
-"leap": [
-"PN",
-"eugenios_makarios_valerian"
-]
-},
-"01-29": [
-"Tr",
-"third_day_of"
-],
-"08-03": [
-"Tr",
-"peter_the_patriarch"
-],
-"08-05": [
-"Tr",
-"hermit_saints_anton"
-],
-"08-06": [
-"Tr",
-"theodosius_and_the"
-],
-"08-08": [
-"Tr",
-"cyricus_and_his"
-],
-"08-10": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"08-12": [
-"Tr",
-"vahan_of_goghtn"
-],
-"08-13": [
-"Tr",
-"hermits_saints_triphon"
-],
-"08-15": [
-"Tr",
-"eugenios_makarios_valerian"
-],
-"11-11": [
-"Ex",
-"andrew_the_general"
-],
-"11-12": [
-"Ex",
-"adrian_and_his"
-],
-"11-14": [
-"Ex",
-"abraham_and_khoren"
-],
-"12-02": [
-"Ex",
-"longinus_the_centurion"
-],
-"12-07": [
-"Tr",
-"third_day_of"
-],
-"12-09": [
-"As",
-"joachim_and_anna"
-],
-"12-22": [
-"As",
-"abraham_and_khoren"
-],
-"12-23": [
-"As",
-"apostles_thomas_james"
-],
-"12-29": [
-"As",
-"apostles_thomas_james"
-]
-},
-"04-08": {
-"01-16": [
-"PN",
-"peter_the_patriarch"
-],
-"01-17": {
-"leap": [
-"PN",
-"hermits_saints_anton"
-]
-},
-"01-19": {
-"leap": [
-"PN",
-"theodosius_and_the"
-]
-},
-"01-21": {
-"leap": [
-"PN",
-"fathers_saints_athanasius"
-]
-},
-"01-24": {
-"leap": [
-"PN",
-"vahan_of_goghtn"
-]
-},
-"01-26": {
-"leap": [
-"PN",
-"eugenios_makarios_valerian"
-]
-},
-"01-28": {
-"leap": [
-"PN",
-"gregory_of_theologian"
-]
-}
-},
-"04-09": {
-"01-16": [
-"PN",
-"peter_the_patriarch"
-],
-"01-17": [
-"PN",
-"hermits_saints_anton"
-],
-"01-19": [
-"PN",
-"theodosius_and_the"
-],
-"01-24": [
-"PN",
-"vahan_of_goghtn"
-],
-"01-26": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"01-28": [
-"PN",
-"gregory_of_theologian"
-]
-},
-"04-10": {
-"01-15": [
-"As",
-"john_the_forerunner"
-],
-"01-16": {
-"leap": [
-"PN",
-"peter_the_patriarch"
-]
-},
-"01-17": [
-"PN",
-"peter_the_patriarch"
-],
-"01-18": [
-"PN",
-"hermits_saints_anton"
-],
-"01-19": {
-"leap": [
-"PN",
-"theodosius_and_the"
-]
-},
-"01-20": [
-"PN",
-"theodosius_and_the"
-],
-"01-21": {
-"leap": [
-"PN",
-"fathers_saints_athanasius"
-]
-},
-"01-22": [
-"PN",
-"fathers_saints_athanasius"
-],
-"01-23": {
-"leap": [
-"PN",
-"cyricus_and_his"
-]
-},
-"01-24": [
-"PN",
-"cyricus_and_his"
-],
-"01-25": [
-"PN",
-"vahan_of_goghtn"
-],
-"01-26": {
-"leap": [
-"PN",
-"eugenios_makarios_valerian"
-]
-},
-"01-27": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"01-28": {
-"leap": [
-"PN",
-"gregory_of_theologian"
-]
-},
-"01-29": [
-"PN",
-"gregory_of_theologian"
-],
-"01-30": {
-"common": [
-"Tr",
-"third_day_of"
-],
-"leap": [
-"PN",
-"cyprian_the_bishop"
-]
-},
-"02-07": [
-"Ex",
-"evangelists_matthew_mark"
-],
-"08-06": [
-"Tr",
-"peter_the_patriarch"
-],
-"08-08": [
-"Tr",
-"hermit_saints_anton"
-],
-"08-09": [
-"Tr",
-"theodosius_and_the"
-],
-"08-11": [
-"Tr",
-"cyricus_and_his"
-],
-"08-13": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"08-15": [
-"Tr",
-"vahan_of_goghtn"
-],
-"08-16": [
-"Tr",
-"hermits_saints_triphon"
-],
-"08-18": [
-"Tr",
-"eugenios_makarios_valerian"
-],
-"11-14": [
-"Ex",
-"andrew_the_general"
-],
-"11-15": [
-"Ex",
-"adrian_and_his"
-],
-"11-17": [
-"Ex",
-"abraham_and_khoren"
-]
-},
-"04-11": {
-"01-16": [
-"PN",
-"peter_the_patriarch"
-],
-"01-17": {
-"leap": [
-"PN",
-"peter_the_patriarch"
-]
-},
-"01-18": [
-"PN",
-"hermits_saints_anton"
-],
-"01-19": {
-"common": [
-"PN",
-"theodosius_and_the"
-],
-"leap": [
-"PN",
-"hermits_saints_anton"
-]
-},
-"01-20": {
-"leap": [
-"PN",
-"theodosius_and_the"
-]
-},
-"01-21": [
-"PN",
-"cyricus_and_his"
-],
-"01-22": {
-"leap": [
-"PN",
-"cyricus_and_his"
-]
-},
-"01-23": [
-"PN",
-"fathers_saints_athanasius"
-],
-"01-24": {
-"common": [
-"Tr",
-"second_day_of"
-],
-"leap": [
-"PN",
-"fathers_saints_athanasius"
-]
-},
-"01-25": [
-"PN",
-"vahan_of_goghtn"
-],
-"01-26": {
-"common": [
-"PN",
-"eugenia_the_virgin"
-],
-"leap": [
-"PN",
-"vahan_of_goghtn"
-]
-},
-"01-27": {
-"leap": [
-"PN",
-"eugenia_the_virgin"
-]
-},
-"01-28": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"01-29": {
-"leap": [
-"PN",
-"eugenios_makarios_valerian"
-]
-},
-"11-15": {
-"common": [
-"Ex",
-"andrew_the_general"
-],
-"leap": [
-"Ex",
-"abraham_and_khoren"
-]
-},
-"11-16": {
-"common": [
-"Ex",
-"adrian_and_his"
-],
-"leap": [
-"Ex",
-"andrew_the_general"
-]
-},
-"11-18": {
-"common": [
-"Ex",
-"abraham_and_khoren"
-],
-"leap": [
-"Ex",
-"adrian_and_his"
-]
-}
-},
-"04-12": {
-"01-16": {
-"leap": [
-"PN",
-"peter_the_patriarch"
-]
-},
-"01-17": [
-"PN",
-"peter_the_patriarch"
-],
-"01-18": {
-"leap": [
-"PN",
-"hermits_saints_anton"
-]
-},
-"01-19": [
-"PN",
-"hermits_saints_anton"
-],
-"01-20": [
-"PN",
-"theodosius_and_the"
-],
-"01-21": {
-"leap": [
-"PN",
-"cyricus_and_his"
-]
-},
-"01-22": [
-"PN",
-"cyricus_and_his"
-],
-"01-24": [
-"PN",
-"fathers_saints_athanasius"
-],
-"01-26": [
-"PN",
-"vahan_of_goghtn"
-],
-"01-27": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"01-29": [
-"PN",
-"adrian_and_his"
-]
-},
-"04-13": {
-"01-03": [
-"As",
-"seventh_day_of"
-],
-"01-14": [
-"As",
-"john_the_forerunner"
-],
-"01-15": {
-"leap": [
-"PN",
-"peter_the_patriarch"
-]
-},
-"01-16": [
-"PN",
-"peter_the_patriarch"
-],
-"01-17": {
-"leap": [
-"PN",
-"hermits_saints_anton"
-]
-},
-"01-18": [
-"PN",
-"hermits_saints_anton"
-],
-"01-19": {
-"leap": [
-"PN",
-"theodosius_and_the"
-]
-},
-"01-20": [
-"PN",
-"theodosius_and_the"
-],
-"01-21": [
-"PN",
-"fathers_saints_athanasius"
-],
-"01-22": {
-"leap": [
-"PN",
-"cyricus_and_his"
-]
-},
-"01-23": [
-"PN",
-"cyricus_and_his"
-],
-"01-24": {
-"leap": [
-"PN",
-"vahan_of_goghtn"
-]
-},
-"01-25": [
-"PN",
-"vahan_of_goghtn"
-],
-"01-26": {
-"leap": [
-"PN",
-"eugenios_makarios_valerian"
-]
-},
-"01-27": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"01-28": [
-"PN",
-"gregory_of_theologian"
-],
-"01-29": {
-"leap": [
-"PN",
-"cyprian_the_bishop"
-]
-},
-"01-30": [
-"PN",
-"cyprian_the_bishop"
-],
-"01-31": {
-"leap": [
-"PN",
-"athenogenes_the_bishop"
-]
-},
-"02-01": [
-"PN",
-"athenogenes_the_bishop"
-],
-"02-02": {
-"leap": [
-"PN",
-"forefathers_adam_abel"
-]
-},
-"08-09": [
-"Tr",
-"peter_the_patriarch"
-],
-"08-11": [
-"Tr",
-"hermit_saints_anton"
-],
-"08-12": [
-"Tr",
-"theodosius_and_the"
-],
-"08-14": [
-"Tr",
-"cyricus_and_his"
-],
-"08-16": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"08-18": [
-"Tr",
-"vahan_of_goghtn"
-],
-"08-19": [
-"Tr",
-"hermits_saints_triphon"
-],
-"08-21": [
-"Tr",
-"eugenios_makarios_valerian"
-],
-"11-10": [
-"Ex",
-"andrew_the_general"
-],
-"11-11": [
-"Ex",
-"adrian_and_his"
-],
-"11-13": [
-"Ex",
-"abraham_and_khoren"
-],
-"12-05": [
-"Ex",
-"fast_daysaint_patriarchs"
-],
-"12-06": [
-"As",
-"apostles_thomas_james"
-],
-"12-09": [
-"As",
-"joachim_and_anna"
-],
-"12-21": [
-"As",
-"abraham_and_khoren"
-],
-"12-24": [
-"As",
-"apostles_thomas_james"
-],
-"12-29": [
-"As",
-"apostles_thomas_james"
-]
-},
-"04-14": {
-"01-05": [
-"As",
-"seventh_day_of"
-],
-"01-15": [
-"PN",
-"peter_the_patriarch"
-],
-"01-17": [
-"PN",
-"hermits_saints_anton"
-],
-"01-19": [
-"PN",
-"theodosius_and_the"
-],
-"01-21": [
-"PN",
-"fathers_saints_athanasius"
-],
-"01-22": [
-"PN",
-"cyricus_and_his"
-],
-"01-24": [
-"PN",
-"vahan_of_goghtn"
-],
-"01-26": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"01-28": [
-"PN",
-"gregory_of_theologian"
-],
-"01-29": [
-"PN",
-"cyprian_the_bishop"
-],
-"01-31": [
-"PN",
-"athenogenes_the_bishop"
-],
-"02-02": [
-"PN",
-"forefathers_adam_abel"
-],
-"08-10": [
-"Tr",
-"peter_the_patriarch"
-],
-"08-12": [
-"Tr",
-"hermit_saints_anton"
-],
-"08-13": [
-"Tr",
-"theodosius_and_the"
-],
-"08-15": [
-"Tr",
-"cyricus_and_his"
-],
-"08-17": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"08-19": [
-"Tr",
-"vahan_of_goghtn"
-],
-"08-20": [
-"Tr",
-"hermits_saints_triphon"
-],
-"08-22": [
-"Tr",
-"eugenios_makarios_valerian"
-],
-"11-11": [
-"Ex",
-"andrew_the_general"
-],
-"11-12": [
-"Ex",
-"adrian_and_his"
-],
-"11-14": [
-"Ex",
-"abraham_and_khoren"
-],
-"11-25": [
-"As",
-"abraham_and_khoren"
-],
-"12-01": [
-"Tr",
-"second_day_of"
-],
-"12-02": [
-"As",
-"apostles_thomas_james"
-],
-"12-08": [
-"Tr",
-"third_day_of"
-],
-"12-09": [
-"As",
-"joachim_and_anna"
-],
-"12-23": [
-"As",
-"apostles_thomas_james"
-]
-},
-"04-15": {
-"01-16": [
-"PN",
-"peter_the_patriarch"
-],
-"01-17": {
-"leap": [
-"PN",
-"hermits_saints_anton"
-]
-},
-"01-18": [
-"PN",
-"hermits_saints_anton"
-],
-"01-19": {
-"leap": [
-"PN",
-"theodosius_and_the"
-]
-},
-"01-20": [
-"PN",
-"theodosius_and_the"
-],
-"01-21": {
-"leap": [
-"PN",
-"fathers_saints_athanasius"
-]
-},
-"01-23": {
-"common": [
-"PN",
-"vahan_of_goghtn"
-],
-"leap": [
-"PN",
-"cyricus_and_his"
-]
-},
-"01-24": {
-"leap": [
-"PN",
-"vahan_of_goghtn"
-]
-},
-"01-25": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"01-26": {
-"leap": [
-"PN",
-"eugenios_makarios_valerian"
-]
-},
-"01-28": {
-"leap": [
-"PN",
-"gregory_of_theologian"
-]
-},
-"01-29": [
-"PN",
-"maccabees_eleazar_the"
-],
-"01-30": {
-"common": [
-"PN",
-"twelve_prophets_hosea"
-],
-"leap": [
-"PN",
-"cyprian_the_bishop"
-]
-},
-"01-31": {
-"leap": [
-"PN",
-"athenogenes_the_bishop"
-]
-},
-"02-01": [
-"PN",
-"sophia_and_her"
-],
-"02-02": {
-"leap": [
-"PN",
-"forefathers_adam_abel"
-]
-},
-"02-04": {
-"leap": [
-"PN",
-"gregory_the_illuminator"
-]
-}
-},
-"04-16": {
-"01-16": [
-"PN",
-"peter_the_patriarch"
-],
-"01-17": {
-"common": [
-"PN",
-"hermits_saints_anton"
-],
-"leap": [
-"PN",
-"peter_the_patriarch"
-]
-},
-"01-18": {
-"leap": [
-"PN",
-"hermits_saints_anton"
-]
-},
-"01-19": [
-"PN",
-"theodosius_and_the"
-],
-"01-20": {
-"leap": [
-"PN",
-"theodosius_and_the"
-]
-},
-"01-22": {
-"leap": [
-"PN",
-"fathers_saints_athanasius"
-]
-},
-"01-23": [
-"PN",
-"cyricus_and_his"
-],
-"01-24": {
-"common": [
-"PN",
-"vahan_of_goghtn"
-],
-"leap": [
-"PN",
-"cyricus_and_his"
-]
-},
-"01-25": {
-"leap": [
-"PN",
-"vahan_of_goghtn"
-]
-},
-"01-26": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"01-27": {
-"leap": [
-"PN",
-"eugenios_makarios_valerian"
-]
-},
-"01-28": [
-"PN",
-"gregory_of_theologian"
-],
-"01-29": {
-"leap": [
-"PN",
-"gregory_of_theologian"
-]
-},
-"01-30": [
-"PN",
-"maccabees_eleazar_the"
-],
-"01-31": {
-"common": [
-"PN",
-"twelve_prophets_hosea"
-],
-"leap": [
-"PN",
-"cyprian_the_bishop"
-]
-},
-"02-01": {
-"leap": [
-"PN",
-"athenogenes_the_bishop"
-]
-},
-"02-02": [
-"PN",
-"sophia_and_her"
-],
-"02-03": {
-"leap": [
-"PN",
-"forefathers_adam_abel"
-]
-},
-"02-04": [
-"PN",
-"gregory_the_illuminator"
-],
-"02-05": {
-"leap": [
-"PN",
-"gregory_the_illuminator"
-]
-}
-},
-"04-17": {
-"01-16": {
-"leap": [
-"PN",
-"peter_the_patriarch"
-]
-},
-"01-17": [
-"PN",
-"peter_the_patriarch"
-],
-"01-18": [
-"PN",
-"hermits_saints_anton"
-],
-"01-19": {
-"leap": [
-"PN",
-"theodosius_and_the"
-]
-},
-"01-20": [
-"PN",
-"theodosius_and_the"
-],
-"01-21": {
-"leap": [
-"PN",
-"fathers_saints_athanasius"
-]
-},
-"01-22": [
-"PN",
-"fathers_saints_athanasius"
-],
-"01-23": {
-"leap": [
-"PN",
-"cyricus_and_his"
-]
-},
-"01-24": [
-"PN",
-"cyricus_and_his"
-],
-"01-25": [
-"PN",
-"vahan_of_goghtn"
-],
-"01-26": {
-"leap": [
-"PN",
-"eugenios_makarios_valerian"
-]
-},
-"01-27": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"01-28": {
-"leap": [
-"PN",
-"gregory_of_theologian"
-]
-},
-"01-29": [
-"PN",
-"gregory_of_theologian"
-],
-"01-30": {
-"leap": [
-"PN",
-"cyprian_the_bishop"
-]
-},
-"02-02": {
-"leap": [
-"PN",
-"forefathers_adam_abel"
-]
-},
-"02-04": {
-"leap": [
-"PN",
-"gregory_the_illuminator"
-]
-},
-"02-05": [
-"PN",
-"gregory_the_illuminator"
-],
-"02-06": {
-"leap": [
-"PN",
-"maccabees_eleazar_the"
-]
-},
-"11-14": [
-"PN",
-"andrew_the_general"
-],
-"11-17": [
-"As",
-"abraham_and_khoren"
-]
-},
-"04-18": {
-"01-14": [
-"As",
-"john_the_forerunner"
-],
-"01-16": [
-"PN",
-"peter_the_patriarch"
-],
-"01-17": {
-"leap": [
-"PN",
-"peter_the_patriarch"
-]
-},
-"01-18": [
-"PN",
-"hermits_saints_anton"
-],
-"01-19": {
-"common": [
-"PN",
-"theodosius_and_the"
-],
-"leap": [
-"PN",
-"hermits_saints_anton"
-]
-},
-"01-20": {
-"leap": [
-"PN",
-"theodosius_and_the"
-]
-},
-"01-21": [
-"PN",
-"fathers_saints_athanasius"
-],
-"01-22": {
-"leap": [
-"PN",
-"fathers_saints_athanasius"
-]
-},
-"01-23": [
-"Ex",
-"fast_daysaint_patriarchs"
-],
-"01-24": {
-"common": [
-"Tr",
-"second_day_of"
-],
-"leap": [
-"PN",
-"cyricus_and_his"
-]
-},
-"01-25": [
-"PN",
-"vahan_of_goghtn"
-],
-"01-26": {
-"common": [
-"PN",
-"hermits_saints_triphon"
-],
-"leap": [
-"PN",
-"vahan_of_goghtn"
-]
-},
-"01-27": {
-"leap": [
-"PN",
-"eugenios_makarios_valerian"
-]
-},
-"01-28": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"01-29": {
-"leap": [
-"PN",
-"gregory_of_theologian"
-]
-},
-"01-30": [
-"PN",
-"gregory_of_theologian"
-],
-"01-31": {
-"common": [
-"Tr",
-"third_day_of"
-],
-"leap": [
-"PN",
-"cyprian_the_bishop"
-]
-},
-"02-01": [
-"PN",
-"maccabees_eleazar_the"
-],
-"02-02": {
-"common": [
-"PN",
-"twelve_prophets_hosea"
-],
-"leap": [
-"PN",
-"athenogenes_the_bishop"
-]
-},
-"02-03": {
-"leap": [
-"PN",
-"forefathers_adam_abel"
-]
-},
-"02-04": [
-"PN",
-"sophia_and_her"
-],
-"02-05": {
-"leap": [
-"PN",
-"gregory_the_illuminator"
-]
-},
-"02-06": [
-"PN",
-"maccabees_eleazar_the"
-],
-"02-07": {
-"leap": [
-"PN",
-"maccabees_eleazar_the"
-]
-},
-"08-14": [
-"Tr",
-"peter_the_patriarch"
-],
-"08-16": [
-"Tr",
-"hermit_saints_anton"
-],
-"08-17": [
-"Tr",
-"theodosius_and_the"
-],
-"08-19": [
-"Tr",
-"cyricus_and_his"
-],
-"08-21": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"08-23": [
-"Tr",
-"vahan_of_goghtn"
-],
-"08-24": [
-"Tr",
-"hermits_saints_triphon"
-],
-"08-26": [
-"Tr",
-"eugenios_makarios_valerian"
-],
-"11-15": [
-"Ex",
-"andrew_the_general"
-],
-"11-16": [
-"Ex",
-"adrian_and_his"
-],
-"11-18": [
-"Ex",
-"abraham_and_khoren"
-]
-},
-"04-19": {
-"01-15": [
-"As",
-"john_the_forerunner"
-],
-"01-16": {
-"leap": [
-"PN",
-"peter_the_patriarch"
-]
-},
-"01-17": [
-"PN",
-"peter_the_patriarch"
-],
-"01-18": {
-"leap": [
-"PN",
-"hermits_saints_anton"
-]
-},
-"01-19": [
-"PN",
-"hermits_saints_anton"
-],
-"01-20": [
-"PN",
-"theodosius_and_the"
-],
-"01-21": {
-"leap": [
-"PN",
-"fathers_saints_athanasius"
-]
-},
-"01-22": [
-"PN",
-"gregory_the_illuminator"
-],
-"01-23": {
-"leap": [
-"PN",
-"cyricus_and_his"
-]
-},
-"01-24": [
-"Ex",
-"fast_daysaint_patriarchs"
-],
-"01-25": {
-"common": [
-"Tr",
-"second_day_of"
-],
-"leap": [
-"PN",
-"vahan_of_goghtn"
-]
-},
-"01-26": [
-"PN",
-"vahan_of_goghtn"
-],
-"01-27": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"01-28": {
-"leap": [
-"PN",
-"gregory_of_theologian"
-]
-},
-"01-29": [
-"PN",
-"adrian_and_his"
-],
-"01-30": {
-"leap": [
-"PN",
-"cyprian_the_bishop"
-]
-},
-"01-31": [
-"PN",
-"gregory_of_theologian"
-],
-"02-01": {
-"common": [
-"Tr",
-"third_day_of"
-],
-"leap": [
-"PN",
-"athenogenes_the_bishop"
-]
-},
-"02-02": [
-"PN",
-"maccabees_eleazar_the"
-],
-"02-03": {
-"common": [
-"PN",
-"twelve_prophets_hosea"
-],
-"leap": [
-"PN",
-"forefathers_adam_abel"
-]
-},
-"02-04": {
-"leap": [
-"PN",
-"gregory_the_illuminator"
-]
-},
-"02-05": [
-"PN",
-"sophia_and_her"
-],
-"02-06": {
-"leap": [
-"PN",
-"maccabees_eleazar_the"
-]
-},
-"02-07": [
-"PN",
-"maccabees_eleazar_the"
-],
-"02-08": {
-"leap": [
-"PN",
-"twelve_prophets_hosea"
-]
-},
-"03-03": [
-"As",
-"seventh_day_of"
-],
-"03-06": [
-"Tr",
-"third_day_of"
-],
-"03-09": [
-"As",
-"joachim_and_anna"
-],
-"03-21": [
-"As",
-"abraham_and_khoren"
-],
-"03-24": [
-"As",
-"apostles_thomas_james"
-],
-"03-29": [
-"Tr",
-"second_day_of"
-],
-"08-15": [
-"Tr",
-"peter_the_patriarch"
-],
-"08-17": [
-"Tr",
-"hermit_saints_anton"
-],
-"08-18": [
-"Tr",
-"theodosius_and_the"
-],
-"08-20": [
-"Tr",
-"cyricus_and_his"
-],
-"08-22": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"08-24": [
-"Tr",
-"vahan_of_goghtn"
-],
-"08-25": [
-"Tr",
-"hermits_saints_triphon"
-],
-"08-27": [
-"Tr",
-"eugenios_makarios_valerian"
-],
-"11-09": [
-"Ex",
-"andrew_the_general"
-],
-"11-10": [
-"Ex",
-"adrian_and_his"
-],
-"11-12": [
-"Ex",
-"abraham_and_khoren"
-]
-},
-"04-20": {
-"01-16": [
-"PN",
-"peter_the_patriarch"
-],
-"01-18": [
-"PN",
-"hermits_saints_anton"
-],
-"01-20": [
-"PN",
-"theodosius_and_the"
-],
-"01-23": [
-"PN",
-"vahan_of_goghtn"
-],
-"01-25": [
-"PN",
-"fathers_saints_athanasius"
-],
-"01-27": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"01-28": [
-"PN",
-"andrew_the_general"
-],
-"02-01": [
-"PN",
-"gregory_of_theologian"
-],
-"02-03": [
-"PN",
-"maccabees_eleazar_the"
-],
-"02-04": [
-"PN",
-"twelve_prophets_hosea"
-],
-"02-06": [
-"PN",
-"sophia_and_her"
-]
-},
-"04-21": {
-"01-15": [
-"PN",
-"peter_the_patriarch"
-],
-"01-16": {
-"leap": [
-"PN",
-"peter_the_patriarch"
-]
-},
-"01-17": [
-"PN",
-"hermits_saints_anton"
-],
-"01-18": {
-"leap": [
-"PN",
-"hermits_saints_anton"
-]
-},
-"01-19": [
-"PN",
-"theodosius_and_the"
-],
-"01-20": {
-"leap": [
-"PN",
-"theodosius_and_the"
-]
-},
-"01-21": [
-"PN",
-"cyricus_and_his"
-],
-"01-22": {
-"leap": [
-"PN",
-"fathers_saints_athanasius"
-]
-},
-"01-23": {
-"leap": [
-"PN",
-"cyricus_and_his"
-]
-},
-"01-24": [
-"PN",
-"hermits_saints_triphon"
-],
-"01-25": {
-"leap": [
-"PN",
-"vahan_of_goghtn"
-]
-},
-"01-26": [
-"PN",
-"fathers_saints_athanasius"
-],
-"01-27": {
-"leap": [
-"PN",
-"eugenios_makarios_valerian"
-]
-},
-"01-28": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"01-29": {
-"common": [
-"PN",
-"andrew_the_general"
-],
-"leap": [
-"PN",
-"gregory_of_theologian"
-]
-},
-"01-30": {
-"leap": [
-"PN",
-"cyprian_the_bishop"
-]
-},
-"01-31": [
-"PN",
-"adrian_and_his"
-],
-"02-01": {
-"leap": [
-"PN",
-"athenogenes_the_bishop"
-]
-},
-"02-02": [
-"PN",
-"gregory_of_theologian"
-],
-"02-03": {
-"leap": [
-"PN",
-"forefathers_adam_abel"
-]
-},
-"02-04": [
-"PN",
-"maccabees_eleazar_the"
-],
-"02-05": {
-"common": [
-"PN",
-"twelve_prophets_hosea"
-],
-"leap": [
-"PN",
-"gregory_the_illuminator"
-]
-},
-"02-06": {
-"leap": [
-"PN",
-"maccabees_eleazar_the"
-]
-},
-"02-08": {
-"leap": [
-"PN",
-"twelve_prophets_hosea"
-]
-},
-"02-10": {
-"leap": [
-"PN",
-"sophia_and_her"
-]
-}
-},
-"04-22": {
-"01-16": [
-"PN",
-"peter_the_patriarch"
-],
-"01-17": {
-"leap": [
-"PN",
-"hermits_saints_anton"
-]
-},
-"01-18": [
-"PN",
-"hermits_saints_anton"
-],
-"01-19": {
-"leap": [
-"PN",
-"theodosius_and_the"
-]
-},
-"01-20": [
-"PN",
-"theodosius_and_the"
-],
-"01-21": {
-"leap": [
-"PN",
-"fathers_saints_athanasius"
-]
-},
-"01-22": [
-"PN",
-"fathers_saints_athanasius"
-],
-"01-23": [
-"PN",
-"cyricus_and_his"
-],
-"01-24": {
-"leap": [
-"PN",
-"vahan_of_goghtn"
-]
-},
-"01-25": [
-"PN",
-"vahan_of_goghtn"
-],
-"01-26": {
-"leap": [
-"PN",
-"eugenios_makarios_valerian"
-]
-},
-"01-27": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"01-28": {
-"leap": [
-"PN",
-"gregory_of_theologian"
-]
-},
-"01-29": [
-"PN",
-"gregory_of_theologian"
-],
-"01-30": [
-"PN",
-"cyprian_the_bishop"
-],
-"01-31": {
-"leap": [
-"PN",
-"athenogenes_the_bishop"
-]
-},
-"02-01": [
-"PN",
-"athenogenes_the_bishop"
-],
-"02-02": {
-"leap": [
-"PN",
-"forefathers_adam_abel"
-]
-},
-"02-03": [
-"PN",
-"forefathers_adam_abel"
-],
-"02-04": {
-"leap": [
-"PN",
-"gregory_the_illuminator"
-]
-},
-"02-05": [
-"PN",
-"gregory_the_illuminator"
-],
-"02-06": [
-"PN",
-"maccabees_eleazar_the"
-],
-"02-07": {
-"leap": [
-"PN",
-"twelve_prophets_hosea"
-]
-},
-"02-08": [
-"PN",
-"twelve_prophets_hosea"
-],
-"02-09": {
-"leap": [
-"PN",
-"sophia_and_her"
-]
-},
-"02-10": [
-"PN",
-"sophia_and_her"
-],
-"02-11": {
-"leap": [
-"PN",
-"thaddeus_apostle_of"
-]
-},
-"08-18": [
-"Tr",
-"peter_the_patriarch"
-],
-"08-20": [
-"Tr",
-"hermit_saints_anton"
-],
-"08-21": [
-"Tr",
-"theodosius_and_the"
-],
-"08-23": [
-"Tr",
-"cyricus_and_his"
-],
-"08-25": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"08-27": [
-"Tr",
-"vahan_of_goghtn"
-],
-"08-28": [
-"Tr",
-"hermits_saints_triphon"
-],
-"08-30": [
-"Tr",
-"eugenios_makarios_valerian"
-],
-"11-12": [
-"Ex",
-"andrew_the_general"
-],
-"11-13": [
-"Ex",
-"adrian_and_his"
-],
-"11-15": [
-"Ex",
-"abraham_and_khoren"
-]
-},
-"04-23": {
-"01-14": [
-"As",
-"john_the_forerunner"
-],
-"01-16": [
-"PN",
-"peter_the_patriarch"
-],
-"01-17": [
-"PN",
-"hermits_saints_anton"
-],
-"01-19": [
-"PN",
-"theodosius_and_the"
-],
-"01-21": [
-"Ex",
-"fast_daysaint_patriarchs"
-],
-"01-22": [
-"Tr",
-"second_day_of"
-],
-"01-23": [
-"PN",
-"cyricus_and_his"
-],
-"01-24": [
-"PN",
-"vahan_of_goghtn"
-],
-"01-26": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"01-28": [
-"PN",
-"gregory_of_theologian"
-],
-"01-29": [
-"Tr",
-"third_day_of"
-],
-"01-30": [
-"PN",
-"cyprian_the_bishop"
-],
-"01-31": [
-"PN",
-"athenogenes_the_bishop"
-],
-"02-02": [
-"PN",
-"forefathers_adam_abel"
-],
-"02-04": [
-"PN",
-"gregory_the_illuminator"
-],
-"02-06": [
-"PN",
-"maccabees_eleazar_the"
-],
-"02-07": [
-"PN",
-"twelve_prophets_hosea"
-],
-"02-09": [
-"PN",
-"sophia_and_her"
-],
-"02-11": [
-"PN",
-"thaddeus_apostle_of"
-],
-"07-30": [
-"PN",
-"cyprian_the_bishop"
-],
-"07-31": [
-"PN",
-"athenogenes_the_bishop"
-],
-"08-02": [
-"PN",
-"forefathers_adam_abel"
-],
-"08-04": [
-"PN",
-"gregory_the_illuminator"
-],
-"08-06": [
-"PN",
-"maccabees_eleazar_the"
-],
-"08-07": [
-"PN",
-"twelve_prophets_hosea"
-],
-"08-09": [
-"PN",
-"sophia_and_her"
-],
-"08-11": [
-"PN",
-"thaddeus_apostle_of"
-],
-"08-19": [
-"Tr",
-"peter_the_patriarch"
-],
-"08-21": [
-"Tr",
-"hermit_saints_anton"
-],
-"08-22": [
-"Tr",
-"theodosius_and_the"
-],
-"08-24": [
-"Tr",
-"cyricus_and_his"
-],
-"08-26": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"08-28": [
-"Tr",
-"vahan_of_goghtn"
-],
-"08-29": [
-"Tr",
-"hermits_saints_triphon"
-],
-"08-31": [
-"Tr",
-"eugenios_makarios_valerian"
-],
-"11-13": [
-"Ex",
-"andrew_the_general"
-],
-"11-14": [
-"Ex",
-"adrian_and_his"
-],
-"11-16": [
-"Ex",
-"abraham_and_khoren"
-]
-},
-"04-24": {
-"01-17": [
-"PN",
-"peter_the_patriarch"
-],
-"01-20": [
-"PN",
-"theodosius_and_the"
-],
-"01-22": [
-"PN",
-"fathers_saints_athanasius"
-],
-"01-24": [
-"PN",
-"cyricus_and_his"
-],
-"01-25": [
-"PN",
-"vahan_of_goghtn"
-],
-"01-27": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"01-29": [
-"PN",
-"gregory_of_theologian"
-],
-"01-31": [
-"PN",
-"cyprian_the_bishop"
-],
-"02-01": [
-"PN",
-"athenogenes_the_bishop"
-],
-"02-03": [
-"PN",
-"forefathers_adam_abel"
-],
-"02-05": [
-"PN",
-"gregory_the_illuminator"
-],
-"02-07": [
-"PN",
-"maccabees_eleazar_the"
-],
-"02-08": [
-"PN",
-"twelve_prophets_hosea"
-],
-"02-10": [
-"PN",
-"sophia_and_her"
-],
-"02-12": [
-"PN",
-"thaddeus_apostle_of"
-],
-"11-14": [
-"Ex",
-"andrew_the_general"
-],
-"11-15": [
-"Ex",
-"adrian_and_his"
-],
-"11-17": [
-"Ex",
-"abraham_and_khoren"
-]
-},
-"04-25": {
-"01-14": [
-"As",
-"john_the_forerunner"
-],
-"01-16": [
-"PN",
-"peter_the_patriarch"
-],
-"01-18": [
-"PN",
-"hermits_saints_anton"
-],
-"01-19": [
-"PN",
-"theodosius_and_the"
-],
-"01-21": [
-"PN",
-"theodosius_and_the"
-],
-"01-23": [
-"PN",
-"fathers_saints_athanasius"
-],
-"01-24": [
-"Tr",
-"second_day_of"
-],
-"01-25": [
-"PN",
-"vahan_of_goghtn"
-],
-"01-26": [
-"PN",
-"hermits_saints_triphon"
-],
-"01-28": [
-"PN",
-"eugenios_makarios_valerian"
-],
-"01-30": [
-"PN",
-"gregory_of_theologian"
-],
-"01-31": [
-"Tr",
-"third_day_of"
-],
-"02-01": [
-"PN",
-"cyprian_the_bishop"
-],
-"02-02": [
-"PN",
-"athenogenes_the_bishop"
-],
-"02-04": [
-"PN",
-"forefathers_adam_abel"
-],
-"02-06": [
-"PN",
-"maccabees_eleazar_the"
-],
-"02-08": [
-"PN",
-"twelve_prophets_hosea"
-],
-"02-09": [
-"PN",
-"sophia_and_her"
-],
-"02-11": [
-"PN",
-"thaddeus_apostle_of"
-],
-"08-21": [
-"Tr",
-"peter_the_patriarch"
-],
-"08-23": [
-"Tr",
-"hermit_saints_anton"
-],
-"08-24": [
-"Tr",
-"theodosius_and_the"
-],
-"08-26": [
-"Tr",
-"cyricus_and_his"
-],
-"08-28": [
-"Tr",
-"fathers_saints_athanasius"
-],
-"08-30": [
-"Tr",
-"vahan_of_goghtn"
-],
-"08-31": [
-"Tr",
-"hermits_saints_triphon"
-],
-"09-02": [
-"Tr",
-"eugenios_makarios_valerian"
-],
-"11-15": [
-"Ex",
-"andrew_the_general"
-],
-"11-16": [
-"Ex",
-"adrian_and_his"
-],
-"11-18": [
-"Ex",
-"abraham_and_khoren"
-],
-"11-29": [
-"Ex",
-"fast_daysaints_virgins"
-],
-"12-05": [
-"Tr",
-"second_day_of"
-],
-"12-09": [
-"As",
-"joachim_and_anna"
-],
-"12-12": [
-"Tr",
-"third_day_of"
-]
-}
+ "03-22": {
+  "07-06": [
+   "Tr",
+   "cyprian_the_bishop",
+   [
+    "cyprian_martyrs_and_virgins"
+   ]
+  ],
+  "07-07": [
+   "Tr",
+   "athenogenes_the_bishop",
+   [
+    "athenogenes_the_bishop_disciples_martyrs"
+   ]
+  ],
+  "07-09": [
+   "Tr",
+   "forefathers_adam_abel",
+   [
+    "forefathers_adam_abel_seth"
+   ]
+  ],
+  "07-11": [
+   "Tr",
+   "gregory_the_illuminator",
+   [
+    "gregory_the_illuminator_sons_and_grandsons"
+   ]
+  ],
+  "07-13": [
+   "Tr",
+   "maccabees_eleazar_the",
+   [
+    "maccabees_eleazar_the_priest"
+   ]
+  ],
+  "07-14": [
+   "Tr",
+   "twelve_prophets_hosea",
+   [
+    "twelve_prophets_hosea_amos"
+   ]
+  ],
+  "07-16": [
+   "Tr",
+   "sophia_and_her",
+   [
+    "sophia_and_her_three_daughters"
+   ]
+  ],
+  "07-18": [
+   "Tr",
+   "peter_the_patriarch",
+   [
+    "peter_the_patriarch_blaise"
+   ]
+  ],
+  "07-20": [
+   "Tr",
+   "hermit_saints_anton",
+   [
+    "hermit_st_anton"
+   ]
+  ],
+  "07-21": [
+   "Tr",
+   "theodosius_and_the",
+   [
+    "theodosius_and_the_children"
+   ]
+  ],
+  "07-23": [
+   "Tr",
+   "cyricus_and_his",
+   [
+    "cyricus_and_his_mother"
+   ]
+  ],
+  "07-25": [
+   "Tr",
+   "fathers_saints_athanasius",
+   [
+    "fathers_athanasius_and_cyril"
+   ]
+  ],
+  "07-27": [
+   "Tr",
+   "vahan_of_goghtn",
+   [
+    "vahan_of_goghtn",
+    "gordius_polyeuctus_and_grigoris"
+   ]
+  ],
+  "07-28": [
+   "Tr",
+   "hermits_saints_triphon",
+   [
+    "hermit_sts_tryphon_barsauma"
+   ]
+  ],
+  "07-30": [
+   "Tr",
+   "eugenia_the_virgin",
+   [
+    "eugenia_the_virgin_and_family"
+   ]
+  ],
+  "08-01": [
+   "Tr",
+   "gregory_of_theologian",
+   [
+    "gregory_the_theologian"
+   ]
+  ],
+  "08-03": [
+   "Tr",
+   "eugenios_makarios_valerian",
+   [
+    "eugenius_macarius_valerius_candidus"
+   ]
+  ],
+  "08-04": [
+   "Tr",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "08-06": [
+   "Tr",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "08-08": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ]
+ },
+ "03-23": {
+  "07-07": [
+   "Tr",
+   "cyprian_the_bishop",
+   [
+    "cyprian_martyrs_and_virgins"
+   ]
+  ],
+  "07-08": [
+   "Tr",
+   "athenogenes_the_bishop",
+   [
+    "athenogenes_the_bishop_disciples_martyrs"
+   ]
+  ],
+  "07-10": [
+   "Tr",
+   "forefathers_adam_abel",
+   [
+    "forefathers_adam_abel_seth"
+   ]
+  ],
+  "07-12": [
+   "Tr",
+   "gregory_the_illuminator",
+   [
+    "gregory_the_illuminator_sons_and_grandsons"
+   ]
+  ],
+  "07-14": [
+   "Tr",
+   "maccabees_eleazar_the",
+   [
+    "maccabees_eleazar_the_priest"
+   ]
+  ],
+  "07-15": [
+   "Tr",
+   "twelve_prophets_hosea",
+   [
+    "twelve_prophets_hosea_amos"
+   ]
+  ],
+  "07-17": [
+   "Tr",
+   "sophia_and_her",
+   [
+    "sophia_and_her_three_daughters"
+   ]
+  ],
+  "07-19": [
+   "Tr",
+   "peter_the_patriarch",
+   [
+    "peter_the_patriarch_blaise"
+   ]
+  ],
+  "07-21": [
+   "Tr",
+   "hermit_saints_anton",
+   [
+    "hermit_st_anton"
+   ]
+  ],
+  "07-22": [
+   "Tr",
+   "theodosius_and_the",
+   [
+    "theodosius_and_the_children"
+   ]
+  ],
+  "07-24": [
+   "Tr",
+   "cyricus_and_his",
+   [
+    "cyricus_and_his_mother"
+   ]
+  ],
+  "07-26": [
+   "Tr",
+   "fathers_saints_athanasius",
+   [
+    "fathers_athanasius_and_cyril"
+   ]
+  ],
+  "07-28": [
+   "Tr",
+   "vahan_of_goghtn",
+   [
+    "vahan_of_goghtn",
+    "gordius_polyeuctus_and_grigoris"
+   ]
+  ],
+  "07-29": [
+   "Tr",
+   "hermits_saints_triphon",
+   [
+    "hermit_sts_tryphon_barsauma"
+   ]
+  ],
+  "07-31": [
+   "Tr",
+   "eugenia_the_virgin",
+   [
+    "eugenia_the_virgin_and_family"
+   ]
+  ],
+  "08-02": [
+   "Tr",
+   "gregory_of_theologian",
+   [
+    "gregory_the_theologian"
+   ]
+  ],
+  "08-04": [
+   "Tr",
+   "eugenios_makarios_valerian",
+   [
+    "eugenius_macarius_valerius_candidus"
+   ]
+  ],
+  "08-05": [
+   "Tr",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "08-07": [
+   "Tr",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "08-09": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ]
+ },
+ "03-24": {
+  "07-08": [
+   "Tr",
+   "cyprian_the_bishop",
+   [
+    "cyprian_martyrs_and_virgins"
+   ]
+  ],
+  "07-09": [
+   "Tr",
+   "athenogenes_the_bishop",
+   [
+    "athenogenes_the_bishop_disciples_martyrs"
+   ]
+  ],
+  "07-11": [
+   "Tr",
+   "forefathers_adam_abel",
+   [
+    "forefathers_adam_abel_seth"
+   ]
+  ],
+  "07-13": [
+   "Tr",
+   "gregory_the_illuminator",
+   [
+    "gregory_the_illuminator_sons_and_grandsons"
+   ]
+  ],
+  "07-15": [
+   "Tr",
+   "maccabees_eleazar_the",
+   [
+    "maccabees_eleazar_the_priest"
+   ]
+  ],
+  "07-16": [
+   "Tr",
+   "twelve_prophets_hosea",
+   [
+    "twelve_prophets_hosea_amos"
+   ]
+  ],
+  "07-18": [
+   "Tr",
+   "sophia_and_her",
+   [
+    "sophia_and_her_three_daughters"
+   ]
+  ],
+  "07-20": [
+   "Tr",
+   "peter_the_patriarch",
+   [
+    "peter_the_patriarch_blaise"
+   ]
+  ],
+  "07-22": [
+   "Tr",
+   "hermit_saints_anton",
+   [
+    "hermit_st_anton"
+   ]
+  ],
+  "07-23": [
+   "Tr",
+   "theodosius_and_the",
+   [
+    "theodosius_and_the_children"
+   ]
+  ],
+  "07-25": [
+   "Tr",
+   "cyricus_and_his",
+   [
+    "cyricus_and_his_mother"
+   ]
+  ],
+  "07-27": [
+   "Tr",
+   "fathers_saints_athanasius",
+   [
+    "fathers_athanasius_and_cyril"
+   ]
+  ],
+  "07-29": [
+   "Tr",
+   "vahan_of_goghtn",
+   [
+    "vahan_of_goghtn",
+    "gordius_polyeuctus_and_grigoris"
+   ]
+  ],
+  "07-30": [
+   "Tr",
+   "hermits_saints_triphon",
+   [
+    "hermit_sts_tryphon_barsauma"
+   ]
+  ],
+  "08-01": [
+   "Tr",
+   "eugenia_the_virgin",
+   [
+    "eugenia_the_virgin_and_family"
+   ]
+  ],
+  "08-03": [
+   "Tr",
+   "gregory_of_theologian",
+   [
+    "gregory_the_theologian"
+   ]
+  ],
+  "08-05": [
+   "Tr",
+   "eugenios_makarios_valerian",
+   [
+    "eugenius_macarius_valerius_candidus"
+   ]
+  ],
+  "08-06": [
+   "Tr",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "08-08": [
+   "Tr",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "08-10": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ]
+ },
+ "03-25": {
+  "07-21": [
+   "Tr",
+   "peter_the_patriarch",
+   [
+    "peter_the_patriarch_blaise"
+   ]
+  ],
+  "07-23": [
+   "Tr",
+   "hermit_saints_anton",
+   [
+    "hermit_st_anton"
+   ]
+  ],
+  "07-24": [
+   "Tr",
+   "theodosius_and_the",
+   [
+    "theodosius_and_the_children"
+   ]
+  ],
+  "07-26": [
+   "Tr",
+   "cyricus_and_his",
+   [
+    "cyricus_and_his_mother",
+    "gordius_polyeuctus_and_grigoris"
+   ]
+  ],
+  "07-28": [
+   "Tr",
+   "fathers_saints_athanasius",
+   [
+    "fathers_athanasius_and_cyril",
+    "gregory_the_theologian"
+   ]
+  ],
+  "07-30": [
+   "Tr",
+   "vahan_of_goghtn",
+   [
+    "vahan_of_goghtn",
+    "eugenia_the_virgin_and_family"
+   ]
+  ],
+  "07-31": [
+   "Tr",
+   "hermits_saints_triphon",
+   [
+    "hermit_sts_tryphon_barsauma"
+   ]
+  ],
+  "08-02": [
+   "Tr",
+   "eugenios_makarios_valerian",
+   [
+    "eugenius_macarius_valerius_candidus"
+   ]
+  ],
+  "08-04": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ],
+  "09-03": [
+   "As",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "09-04": [
+   "As",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "09-06": [
+   "As",
+   "abraham_and_khoren",
+   [
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ]
+  ]
+ },
+ "03-26": {
+  "07-22": [
+   "Tr",
+   "peter_the_patriarch",
+   [
+    "peter_the_patriarch_blaise"
+   ]
+  ],
+  "07-24": [
+   "Tr",
+   "hermit_saints_anton",
+   [
+    "hermit_st_anton"
+   ]
+  ],
+  "07-25": [
+   "Tr",
+   "theodosius_and_the",
+   [
+    "theodosius_and_the_children"
+   ]
+  ],
+  "07-27": [
+   "Tr",
+   "cyricus_and_his",
+   [
+    "cyricus_and_his_mother",
+    "gordius_polyeuctus_and_grigoris"
+   ]
+  ],
+  "07-29": [
+   "Tr",
+   "fathers_saints_athanasius",
+   [
+    "fathers_athanasius_and_cyril",
+    "gregory_the_theologian"
+   ]
+  ],
+  "07-31": [
+   "Tr",
+   "vahan_of_goghtn",
+   [
+    "vahan_of_goghtn",
+    "eugenia_the_virgin_and_family"
+   ]
+  ],
+  "08-01": [
+   "Tr",
+   "hermits_saints_triphon",
+   [
+    "hermit_sts_tryphon_barsauma"
+   ]
+  ],
+  "08-03": [
+   "Tr",
+   "eugenios_makarios_valerian",
+   [
+    "eugenius_macarius_valerius_candidus"
+   ]
+  ],
+  "08-05": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ],
+  "09-04": [
+   "As",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "09-05": [
+   "As",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "09-07": [
+   "As",
+   "abraham_and_khoren",
+   [
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ]
+  ]
+ },
+ "03-27": {
+  "01-16": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "07-23": {
+   "common": [
+    "Tr",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": [
+    "Tr",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "07-25": [
+   "Tr",
+   "hermit_saints_anton",
+   [
+    "hermit_st_anton"
+   ]
+  ],
+  "07-26": [
+   "Tr",
+   "theodosius_and_the",
+   [
+    "theodosius_and_the_children"
+   ]
+  ],
+  "07-28": [
+   "Tr",
+   "cyricus_and_his",
+   [
+    "cyricus_and_his_mother",
+    "gordius_polyeuctus_and_grigoris"
+   ]
+  ],
+  "07-30": {
+   "common": [
+    "Tr",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril",
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": [
+    "Tr",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ]
+  },
+  "08-01": [
+   "Tr",
+   "vahan_of_goghtn",
+   [
+    "vahan_of_goghtn",
+    "eugenia_the_virgin_and_family"
+   ]
+  ],
+  "08-02": [
+   "Tr",
+   "hermits_saints_triphon",
+   [
+    "hermit_sts_tryphon_barsauma"
+   ]
+  ],
+  "08-04": [
+   "Tr",
+   "eugenios_makarios_valerian",
+   [
+    "eugenius_macarius_valerius_candidus"
+   ]
+  ],
+  "08-06": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ],
+  "11-14": [
+   "Ex",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "11-15": [
+   "Ex",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "11-17": [
+   "Ex",
+   "abraham_and_khoren",
+   [
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ]
+  ]
+ },
+ "03-28": {
+  "01-16": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-17": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "07-24": [
+   "Tr",
+   "hermit_saints_anton",
+   [
+    "hermit_st_anton"
+   ]
+  ],
+  "07-26": [
+   "Tr",
+   "theodosius_and_the",
+   [
+    "theodosius_and_the_children"
+   ]
+  ],
+  "07-27": [
+   "Tr",
+   "cyricus_and_his",
+   [
+    "cyricus_and_his_mother"
+   ]
+  ],
+  "07-29": [
+   "Tr",
+   "vahan_of_goghtn",
+   [
+    "vahan_of_goghtn",
+    "gordius_polyeuctus_and_grigoris"
+   ]
+  ],
+  "07-31": [
+   "Tr",
+   "fathers_saints_athanasius",
+   [
+    "fathers_athanasius_and_cyril",
+    "gregory_the_theologian"
+   ]
+  ],
+  "08-02": [
+   "Tr",
+   "eugenia_the_virgin",
+   [
+    "eugenia_the_virgin_and_family"
+   ]
+  ],
+  "08-03": [
+   "Tr",
+   "hermits_saints_triphon",
+   [
+    "hermit_sts_tryphon_barsauma"
+   ]
+  ],
+  "08-05": [
+   "Tr",
+   "eugenios_makarios_valerian",
+   [
+    "eugenius_macarius_valerius_candidus"
+   ]
+  ],
+  "08-07": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ],
+  "11-15": [
+   "Ex",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "11-16": [
+   "Ex",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "11-18": [
+   "Ex",
+   "abraham_and_khoren",
+   [
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ]
+  ]
+ },
+ "03-29": {
+  "01-16": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-17": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-18": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton"
+    ]
+   ]
+  },
+  "07-25": {
+   "common": [
+    "Tr",
+    "hermit_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": [
+    "Tr",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "07-27": {
+   "common": [
+    "Tr",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": [
+    "Tr",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "07-28": {
+   "common": [
+    "Tr",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ],
+   "leap": [
+    "Tr",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "07-30": {
+   "common": [
+    "Tr",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ],
+   "leap": [
+    "Tr",
+    "hermits_saints_triphon",
+    [
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "08-01": [
+   "Tr",
+   "fathers_saints_athanasius",
+   [
+    "fathers_athanasius_and_cyril",
+    "gregory_the_theologian"
+   ]
+  ],
+  "08-03": [
+   "Tr",
+   "eugenios_makarios_valerian",
+   [
+    "eugenius_macarius_valerius_candidus"
+   ]
+  ],
+  "08-04": [
+   "Tr",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "08-06": [
+   "Tr",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "08-08": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ]
+ },
+ "03-30": {
+  "01-15": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-16": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-17": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton"
+    ]
+   ]
+  },
+  "01-18": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton"
+    ]
+   ],
+   "leap": null
+  },
+  "01-19": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "07-26": {
+   "common": [
+    "Tr",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": [
+    "Tr",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "07-28": [
+   "Tr",
+   "cyricus_and_his",
+   [
+    "cyricus_and_his_mother",
+    "gordius_polyeuctus_and_grigoris"
+   ]
+  ],
+  "07-29": [
+   "Tr",
+   "vahan_of_goghtn",
+   [
+    "vahan_of_goghtn",
+    "eugenia_the_virgin_and_family"
+   ]
+  ],
+  "07-31": [
+   "Tr",
+   "hermits_saints_triphon",
+   [
+    "hermit_sts_tryphon_barsauma"
+   ]
+  ],
+  "08-02": {
+   "common": [
+    "Tr",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril",
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": [
+    "Tr",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ]
+  },
+  "08-04": [
+   "Tr",
+   "eugenios_makarios_valerian",
+   [
+    "eugenius_macarius_valerius_candidus"
+   ]
+  ],
+  "08-05": [
+   "Tr",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "08-07": [
+   "Tr",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "08-09": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ]
+ },
+ "03-31": {
+  "01-15": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-16": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-17": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton"
+    ]
+   ],
+   "leap": null
+  },
+  "01-18": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-19": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": null
+  },
+  "01-20": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "07-27": [
+   "Tr",
+   "fathers_saints_athanasius",
+   [
+    "fathers_athanasius_and_cyril"
+   ]
+  ],
+  "07-29": [
+   "Tr",
+   "cyricus_and_his",
+   [
+    "cyricus_and_his_mother",
+    "gordius_polyeuctus_and_grigoris"
+   ]
+  ],
+  "07-30": [
+   "Tr",
+   "vahan_of_goghtn",
+   [
+    "vahan_of_goghtn",
+    "eugenia_the_virgin_and_family"
+   ]
+  ],
+  "08-01": [
+   "Tr",
+   "hermits_saints_triphon",
+   [
+    "hermit_sts_tryphon_barsauma"
+   ]
+  ],
+  "08-03": [
+   "Tr",
+   "gregory_of_theologian",
+   [
+    "gregory_the_theologian"
+   ]
+  ],
+  "08-05": [
+   "Tr",
+   "eugenios_makarios_valerian",
+   [
+    "eugenius_macarius_valerius_candidus"
+   ]
+  ],
+  "08-06": [
+   "Tr",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "08-08": [
+   "Tr",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "08-10": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ]
+ },
+ "04-01": {
+  "01-16": [
+   "PN",
+   "peter_the_patriarch",
+   [
+    "peter_the_patriarch_blaise"
+   ]
+  ],
+  "01-17": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-18": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": null
+  },
+  "01-19": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-20": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": null
+  },
+  "01-21": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "07-28": {
+   "common": [
+    "Tr",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril",
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": [
+    "Tr",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ]
+  },
+  "07-30": [
+   "Tr",
+   "cyricus_and_his",
+   [
+    "cyricus_and_his_mother",
+    "gordius_polyeuctus_and_grigoris"
+   ]
+  ],
+  "07-31": [
+   "Tr",
+   "vahan_of_goghtn",
+   [
+    "vahan_of_goghtn",
+    "eugenia_the_virgin_and_family"
+   ]
+  ],
+  "08-02": [
+   "Tr",
+   "eugenios_makarios_valerian",
+   [
+    "eugenius_macarius_valerius_candidus"
+   ]
+  ],
+  "08-04": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ],
+  "09-03": [
+   "As",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "09-04": [
+   "As",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "09-06": [
+   "As",
+   "abraham_and_khoren",
+   [
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ]
+  ]
+ },
+ "04-02": {
+  "01-16": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-17": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-18": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-19": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": null
+  },
+  "01-20": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-21": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ],
+   "leap": null
+  },
+  "01-22": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "07-29": [
+   "Tr",
+   "gregory_of_theologian",
+   [
+    "gregory_the_theologian"
+   ]
+  ],
+  "07-31": [
+   "Tr",
+   "cyricus_and_his",
+   [
+    "cyricus_and_his_mother",
+    "gordius_polyeuctus_and_grigoris"
+   ]
+  ],
+  "08-01": [
+   "Tr",
+   "vahan_of_goghtn",
+   [
+    "vahan_of_goghtn",
+    "eugenia_the_virgin_and_family"
+   ]
+  ],
+  "08-03": [
+   "Tr",
+   "eugenios_makarios_valerian",
+   [
+    "eugenius_macarius_valerius_candidus"
+   ]
+  ],
+  "08-05": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ],
+  "09-04": [
+   "As",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "09-05": [
+   "As",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "09-07": [
+   "As",
+   "abraham_and_khoren",
+   [
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ]
+  ]
+ },
+ "04-03": {
+  "01-16": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-17": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-18": [
+   "PN",
+   "hermits_saints_anton",
+   [
+    "hermit_st_anton",
+    "hermit_sts_tryphon_barsauma"
+   ]
+  ],
+  "01-19": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-20": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": null
+  },
+  "01-21": {
+   "common": null,
+   "leap": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother"
+    ]
+   ]
+  },
+  "01-22": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ],
+   "leap": null
+  },
+  "01-23": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "07-30": [
+   "Tr",
+   "gregory_of_theologian",
+   [
+    "gregory_the_theologian"
+   ]
+  ],
+  "08-01": {
+   "common": [
+    "Tr",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ],
+   "leap": [
+    "Tr",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "08-02": {
+   "common": [
+    "Tr",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ],
+   "leap": [
+    "Tr",
+    "eugenia_the_virgin",
+    [
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "08-04": [
+   "Tr",
+   "eugenios_makarios_valerian",
+   [
+    "eugenius_macarius_valerius_candidus"
+   ]
+  ],
+  "08-06": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ],
+  "11-14": [
+   "Ex",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "11-15": [
+   "Ex",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "11-17": [
+   "Ex",
+   "abraham_and_khoren",
+   [
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ]
+  ]
+ },
+ "04-04": {
+  "01-16": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-17": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-18": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": null
+  },
+  "01-19": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-20": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-21": {
+   "common": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother"
+    ]
+   ],
+   "leap": null
+  },
+  "01-22": {
+   "common": null,
+   "leap": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "vahan_of_goghtn",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "01-23": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ],
+   "leap": null
+  },
+  "01-24": {
+   "common": null,
+   "leap": [
+    "PN",
+    "150_fathers_participating",
+    [
+     "150_fathers_constantinople"
+    ]
+   ]
+  },
+  "07-31": [
+   "Tr",
+   "gregory_of_theologian",
+   [
+    "gregory_the_theologian"
+   ]
+  ],
+  "08-02": [
+   "Tr",
+   "vahan_of_goghtn",
+   [
+    "vahan_of_goghtn",
+    "gordius_polyeuctus_and_grigoris"
+   ]
+  ],
+  "08-03": [
+   "Tr",
+   "eugenia_the_virgin",
+   [
+    "eugenia_the_virgin_and_family"
+   ]
+  ],
+  "08-05": [
+   "Tr",
+   "eugenios_makarios_valerian",
+   [
+    "eugenius_macarius_valerius_candidus"
+   ]
+  ],
+  "08-07": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ],
+  "11-15": [
+   "Ex",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "11-16": [
+   "Ex",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "11-18": [
+   "Ex",
+   "abraham_and_khoren",
+   [
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ]
+  ]
+ },
+ "04-05": {
+  "01-16": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-17": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-18": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-19": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": null
+  },
+  "01-20": [
+   "PN",
+   "theodosius_and_the",
+   [
+    "theodosius_and_the_children"
+   ]
+  ],
+  "01-21": {
+   "common": null,
+   "leap": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "01-22": {
+   "common": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "vahan_of_goghtn",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ],
+   "leap": null
+  },
+  "01-23": {
+   "common": null,
+   "leap": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "01-24": {
+   "common": [
+    "PN",
+    "150_fathers_participating",
+    [
+     "150_fathers_constantinople"
+    ]
+   ],
+   "leap": null
+  },
+  "01-25": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "08-01": [
+   "Tr",
+   "fathers_saints_athanasius",
+   [
+    "fathers_athanasius_and_cyril",
+    "gregory_the_theologian"
+   ]
+  ],
+  "08-03": [
+   "Tr",
+   "eugenia_the_virgin",
+   [
+    "eugenia_the_virgin_and_family",
+    "eugenius_macarius_valerius_candidus"
+   ]
+  ],
+  "08-04": [
+   "Tr",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "08-06": [
+   "Tr",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "08-08": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ]
+ },
+ "04-06": {
+  "01-15": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-16": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-17": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton"
+    ]
+   ]
+  },
+  "01-18": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": null
+  },
+  "01-19": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-20": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": null
+  },
+  "01-21": [
+   "PN",
+   "cyricus_and_his",
+   [
+    "cyricus_and_his_mother",
+    "gordius_polyeuctus_and_grigoris"
+   ]
+  ],
+  "01-22": {
+   "common": null,
+   "leap": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "01-23": {
+   "common": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ],
+   "leap": null
+  },
+  "01-24": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_triphon",
+    [
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-25": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ],
+   "leap": null
+  },
+  "01-26": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "08-02": [
+   "Tr",
+   "gregory_of_theologian",
+   [
+    "gregory_the_theologian"
+   ]
+  ],
+  "08-04": [
+   "Tr",
+   "eugenios_makarios_valerian",
+   [
+    "eugenius_macarius_valerius_candidus"
+   ]
+  ],
+  "08-05": [
+   "Tr",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "08-07": [
+   "Tr",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "08-09": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ]
+ },
+ "04-07": {
+  "01-15": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-16": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-17": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton"
+    ]
+   ],
+   "leap": null
+  },
+  "01-18": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-19": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": null
+  },
+  "01-20": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-21": {
+   "common": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ],
+   "leap": null
+  },
+  "01-22": {
+   "common": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "01-23": {
+   "common": null,
+   "leap": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "01-24": {
+   "common": [
+    "PN",
+    "hermits_saints_triphon",
+    [
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": null
+  },
+  "01-25": {
+   "common": null,
+   "leap": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ]
+  },
+  "01-26": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ],
+   "leap": null
+  },
+  "01-27": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril",
+     "gregory_the_theologian"
+    ]
+   ]
+  },
+  "08-03": [
+   "Tr",
+   "gregory_of_theologian",
+   [
+    "gregory_the_theologian"
+   ]
+  ],
+  "08-05": {
+   "common": [
+    "Tr",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ],
+   "leap": [
+    "As",
+    "abraham_and_khoren",
+    [
+     "abraham_and_khoren_moneyless_and_theodoron"
+    ]
+   ]
+  },
+  "08-06": [
+   "Tr",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "08-08": [
+   "Tr",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "08-10": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ]
+ },
+ "04-08": {
+  "01-16": [
+   "PN",
+   "peter_the_patriarch",
+   [
+    "peter_the_patriarch_blaise"
+   ]
+  ],
+  "01-17": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-18": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": null
+  },
+  "01-19": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-20": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": null
+  },
+  "01-21": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "01-22": {
+   "common": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ],
+   "leap": null
+  },
+  "01-23": {
+   "common": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "01-24": {
+   "common": null,
+   "leap": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "01-25": {
+   "common": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ],
+   "leap": null
+  },
+  "01-26": {
+   "common": null,
+   "leap": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ]
+  },
+  "01-27": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril",
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": null
+  },
+  "01-28": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ]
+  },
+  "09-03": [
+   "As",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "09-04": [
+   "As",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "09-06": [
+   "As",
+   "abraham_and_khoren",
+   [
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ]
+  ]
+ },
+ "04-09": {
+  "01-16": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-17": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-18": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-19": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": null
+  },
+  "01-20": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-21": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ],
+   "leap": null
+  },
+  "01-22": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "01-23": {
+   "common": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ],
+   "leap": null
+  },
+  "01-24": {
+   "common": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "01-25": {
+   "common": null,
+   "leap": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "01-26": {
+   "common": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ],
+   "leap": null
+  },
+  "01-27": {
+   "common": null,
+   "leap": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ]
+  },
+  "01-28": {
+   "common": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": null
+  },
+  "01-29": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ]
+  },
+  "09-04": [
+   "As",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "09-05": [
+   "As",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "09-07": [
+   "As",
+   "abraham_and_khoren",
+   [
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ]
+  ]
+ },
+ "04-10": {
+  "01-16": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-17": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-18": [
+   "PN",
+   "hermits_saints_anton",
+   [
+    "hermit_st_anton",
+    "hermit_sts_tryphon_barsauma"
+   ]
+  ],
+  "01-19": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-20": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": null
+  },
+  "01-21": {
+   "common": null,
+   "leap": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "01-22": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ],
+   "leap": null
+  },
+  "01-23": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "01-24": {
+   "common": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ],
+   "leap": null
+  },
+  "01-25": {
+   "common": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn"
+    ]
+   ]
+  },
+  "01-26": {
+   "common": null,
+   "leap": [
+    "PN",
+    "eugenia_the_virgin",
+    [
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "01-27": {
+   "common": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ],
+   "leap": null
+  },
+  "01-28": {
+   "common": null,
+   "leap": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ]
+  },
+  "01-29": {
+   "common": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": null
+  },
+  "01-30": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ]
+  },
+  "11-14": [
+   "Ex",
+   "abraham_and_khoren",
+   [
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ]
+  ],
+  "11-15": [
+   "Ex",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "11-17": [
+   "Ex",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ]
+ },
+ "04-11": {
+  "01-16": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-17": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-18": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": null
+  },
+  "01-19": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-20": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-21": {
+   "common": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ],
+   "leap": null
+  },
+  "01-22": {
+   "common": null,
+   "leap": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "01-23": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ],
+   "leap": null
+  },
+  "01-24": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril",
+     "gregory_the_theologian"
+    ]
+   ]
+  },
+  "01-25": {
+   "common": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn"
+    ]
+   ],
+   "leap": null
+  },
+  "01-26": {
+   "common": [
+    "PN",
+    "eugenia_the_virgin",
+    [
+     "eugenia_the_virgin_and_family"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn"
+    ]
+   ]
+  },
+  "01-27": {
+   "common": null,
+   "leap": [
+    "PN",
+    "eugenia_the_virgin",
+    [
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "01-28": {
+   "common": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ],
+   "leap": null
+  },
+  "01-29": {
+   "common": null,
+   "leap": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ]
+  },
+  "01-30": {
+   "common": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": null
+  },
+  "11-15": [
+   "Ex",
+   "abraham_and_khoren",
+   [
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ]
+  ],
+  "11-16": [
+   "Ex",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "11-18": [
+   "Ex",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ]
+ },
+ "04-12": {
+  "01-16": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-17": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-18": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-19": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": null
+  },
+  "01-20": [
+   "PN",
+   "theodosius_and_the",
+   [
+    "theodosius_and_the_children"
+   ]
+  ],
+  "01-21": {
+   "common": null,
+   "leap": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "01-22": {
+   "common": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ],
+   "leap": null
+  },
+  "01-23": {
+   "common": null,
+   "leap": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "01-24": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril",
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": null
+  },
+  "01-25": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "01-26": {
+   "common": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ],
+   "leap": null
+  },
+  "01-27": {
+   "common": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus",
+     "andrew_the_general_and_martyrs"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ]
+  },
+  "01-28": {
+   "common": null,
+   "leap": [
+    "PN",
+    "andrew_the_general",
+    [
+     "andrew_the_general_and_martyrs"
+    ]
+   ]
+  },
+  "01-29": {
+   "common": [
+    "PN",
+    "adrian_and_his",
+    [
+     "adrian_and_his_wife"
+    ]
+   ],
+   "leap": null
+  },
+  "01-30": {
+   "common": null,
+   "leap": [
+    "PN",
+    "adrian_and_his",
+    [
+     "adrian_and_his_wife"
+    ]
+   ]
+  },
+  "02-01": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ]
+  }
+ },
+ "04-13": {
+  "01-15": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-16": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-17": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton"
+    ]
+   ]
+  },
+  "01-18": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": null
+  },
+  "01-19": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-20": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": null
+  },
+  "01-21": [
+   "PN",
+   "cyricus_and_his",
+   [
+    "cyricus_and_his_mother",
+    "gordius_polyeuctus_and_grigoris"
+   ]
+  ],
+  "01-22": {
+   "common": null,
+   "leap": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "01-23": {
+   "common": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ],
+   "leap": null
+  },
+  "01-24": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_triphon",
+    [
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-25": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ],
+   "leap": null
+  },
+  "01-26": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "01-27": {
+   "common": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ],
+   "leap": null
+  },
+  "01-28": {
+   "common": [
+    "PN",
+    "andrew_the_general",
+    [
+     "andrew_the_general_and_martyrs"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ]
+  },
+  "01-29": {
+   "common": null,
+   "leap": [
+    "PN",
+    "andrew_the_general",
+    [
+     "andrew_the_general_and_martyrs"
+    ]
+   ]
+  },
+  "01-30": {
+   "common": [
+    "PN",
+    "adrian_and_his",
+    [
+     "adrian_and_his_wife"
+    ]
+   ],
+   "leap": null
+  },
+  "01-31": {
+   "common": null,
+   "leap": [
+    "PN",
+    "adrian_and_his",
+    [
+     "adrian_and_his_wife"
+    ]
+   ]
+  },
+  "02-01": {
+   "common": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": null
+  },
+  "02-02": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ]
+  }
+ },
+ "04-14": {
+  "01-15": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-16": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-17": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton"
+    ]
+   ],
+   "leap": null
+  },
+  "01-18": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-19": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": null
+  },
+  "01-20": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-21": {
+   "common": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ],
+   "leap": null
+  },
+  "01-22": {
+   "common": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "01-23": {
+   "common": null,
+   "leap": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn"
+    ]
+   ]
+  },
+  "01-24": {
+   "common": [
+    "PN",
+    "hermits_saints_triphon",
+    [
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": null
+  },
+  "01-25": {
+   "common": null,
+   "leap": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ]
+  },
+  "01-26": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ],
+   "leap": null
+  },
+  "01-27": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "01-28": {
+   "common": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ],
+   "leap": null
+  },
+  "01-29": {
+   "common": [
+    "PN",
+    "andrew_the_general",
+    [
+     "andrew_the_general_and_martyrs"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "eugenia_the_virgin",
+    [
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "01-30": {
+   "common": null,
+   "leap": [
+    "PN",
+    "andrew_the_general",
+    [
+     "andrew_the_general_and_martyrs"
+    ]
+   ]
+  },
+  "01-31": {
+   "common": [
+    "PN",
+    "adrian_and_his",
+    [
+     "adrian_and_his_wife"
+    ]
+   ],
+   "leap": null
+  },
+  "02-01": {
+   "common": null,
+   "leap": [
+    "PN",
+    "adrian_and_his",
+    [
+     "adrian_and_his_wife"
+    ]
+   ]
+  },
+  "02-02": {
+   "common": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": null
+  },
+  "02-03": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ]
+  }
+ },
+ "04-15": {
+  "01-16": [
+   "PN",
+   "peter_the_patriarch",
+   [
+    "peter_the_patriarch_blaise"
+   ]
+  ],
+  "01-17": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-18": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": null
+  },
+  "01-19": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-20": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": null
+  },
+  "01-21": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "01-22": {
+   "common": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ],
+   "leap": null
+  },
+  "01-23": {
+   "common": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "01-24": {
+   "common": null,
+   "leap": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "01-25": {
+   "common": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ],
+   "leap": null
+  },
+  "01-26": {
+   "common": null,
+   "leap": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ]
+  },
+  "01-27": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril",
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": null
+  },
+  "01-28": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ]
+  },
+  "01-29": {
+   "common": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ],
+   "leap": null
+  },
+  "01-30": {
+   "common": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ]
+  },
+  "01-31": {
+   "common": null,
+   "leap": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ]
+  },
+  "02-01": {
+   "common": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ],
+   "leap": null
+  },
+  "02-02": {
+   "common": null,
+   "leap": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ]
+  },
+  "02-03": {
+   "common": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ],
+   "leap": null
+  },
+  "02-04": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ]
+  },
+  "08-04": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ],
+  "09-03": [
+   "As",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "09-04": [
+   "As",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "09-06": [
+   "As",
+   "abraham_and_khoren",
+   [
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ]
+  ]
+ },
+ "04-16": {
+  "01-16": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-17": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-18": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-19": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": null
+  },
+  "01-20": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-21": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ],
+   "leap": null
+  },
+  "01-22": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "01-23": {
+   "common": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ],
+   "leap": null
+  },
+  "01-24": {
+   "common": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "01-25": {
+   "common": null,
+   "leap": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "01-26": {
+   "common": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ],
+   "leap": null
+  },
+  "01-27": {
+   "common": null,
+   "leap": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ]
+  },
+  "01-28": {
+   "common": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": null
+  },
+  "01-29": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ]
+  },
+  "01-30": {
+   "common": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ],
+   "leap": null
+  },
+  "01-31": {
+   "common": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ]
+  },
+  "02-01": {
+   "common": null,
+   "leap": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ]
+  },
+  "02-02": {
+   "common": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ],
+   "leap": null
+  },
+  "02-03": {
+   "common": null,
+   "leap": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ]
+  },
+  "02-04": {
+   "common": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ],
+   "leap": null
+  },
+  "02-05": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ]
+  },
+  "08-05": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ],
+  "09-04": [
+   "As",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "09-05": [
+   "As",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "09-07": [
+   "As",
+   "abraham_and_khoren",
+   [
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ]
+  ]
+ },
+ "04-17": {
+  "01-16": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-17": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-18": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton"
+    ]
+   ]
+  },
+  "01-19": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-20": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": null
+  },
+  "01-21": {
+   "common": null,
+   "leap": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "01-22": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ],
+   "leap": null
+  },
+  "01-23": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "01-24": {
+   "common": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ],
+   "leap": null
+  },
+  "01-25": [
+   "PN",
+   "vahan_of_goghtn",
+   [
+    "vahan_of_goghtn",
+    "eugenia_the_virgin_and_family"
+   ]
+  ],
+  "01-26": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_triphon",
+    [
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-27": {
+   "common": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ],
+   "leap": null
+  },
+  "01-28": {
+   "common": null,
+   "leap": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ]
+  },
+  "01-29": {
+   "common": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": null
+  },
+  "01-30": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ]
+  },
+  "01-31": {
+   "common": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ],
+   "leap": null
+  },
+  "02-01": {
+   "common": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ]
+  },
+  "02-02": {
+   "common": null,
+   "leap": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ]
+  },
+  "02-03": {
+   "common": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ],
+   "leap": null
+  },
+  "02-04": {
+   "common": null,
+   "leap": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ]
+  },
+  "02-05": {
+   "common": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ],
+   "leap": null
+  },
+  "02-06": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ]
+  },
+  "08-06": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ],
+  "11-14": [
+   "Ex",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "11-15": [
+   "Ex",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "11-17": [
+   "Ex",
+   "abraham_and_khoren",
+   [
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ]
+  ]
+ },
+ "04-18": {
+  "01-16": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-17": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-18": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton"
+    ]
+   ],
+   "leap": null
+  },
+  "01-19": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-20": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-21": {
+   "common": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ],
+   "leap": null
+  },
+  "01-22": {
+   "common": null,
+   "leap": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "01-23": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ],
+   "leap": null
+  },
+  "01-24": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "01-25": {
+   "common": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ],
+   "leap": null
+  },
+  "01-26": {
+   "common": [
+    "PN",
+    "hermits_saints_triphon",
+    [
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn"
+    ]
+   ]
+  },
+  "01-27": {
+   "common": null,
+   "leap": [
+    "PN",
+    "eugenia_the_virgin",
+    [
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "01-28": {
+   "common": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ],
+   "leap": null
+  },
+  "01-29": {
+   "common": null,
+   "leap": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ]
+  },
+  "01-30": {
+   "common": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": null
+  },
+  "01-31": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ]
+  },
+  "02-01": {
+   "common": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ],
+   "leap": null
+  },
+  "02-02": {
+   "common": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ]
+  },
+  "02-03": {
+   "common": null,
+   "leap": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ]
+  },
+  "02-04": {
+   "common": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ],
+   "leap": null
+  },
+  "02-05": {
+   "common": null,
+   "leap": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ]
+  },
+  "02-06": {
+   "common": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ],
+   "leap": null
+  },
+  "02-07": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ]
+  },
+  "08-07": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ],
+  "11-15": [
+   "Ex",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "11-16": [
+   "Ex",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "11-18": [
+   "Ex",
+   "abraham_and_khoren",
+   [
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ]
+  ]
+ },
+ "04-19": {
+  "01-16": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-17": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-18": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-19": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": null
+  },
+  "01-20": [
+   "PN",
+   "theodosius_and_the",
+   [
+    "theodosius_and_the_children"
+   ]
+  ],
+  "01-21": {
+   "common": null,
+   "leap": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "01-22": {
+   "common": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ],
+   "leap": null
+  },
+  "01-23": {
+   "common": null,
+   "leap": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "01-24": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ],
+   "leap": null
+  },
+  "01-25": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "01-26": {
+   "common": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ],
+   "leap": null
+  },
+  "01-27": {
+   "common": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus",
+     "andrew_the_general_and_martyrs"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ]
+  },
+  "01-28": {
+   "common": null,
+   "leap": [
+    "PN",
+    "andrew_the_general",
+    [
+     "andrew_the_general_and_martyrs"
+    ]
+   ]
+  },
+  "01-29": {
+   "common": [
+    "PN",
+    "adrian_and_his",
+    [
+     "adrian_and_his_wife"
+    ]
+   ],
+   "leap": null
+  },
+  "01-30": {
+   "common": null,
+   "leap": [
+    "PN",
+    "adrian_and_his",
+    [
+     "adrian_and_his_wife"
+    ]
+   ]
+  },
+  "01-31": {
+   "common": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": null
+  },
+  "02-01": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ]
+  },
+  "02-02": {
+   "common": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ],
+   "leap": null
+  },
+  "02-03": {
+   "common": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ]
+  },
+  "02-04": {
+   "common": null,
+   "leap": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ]
+  },
+  "02-05": {
+   "common": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ],
+   "leap": null
+  },
+  "02-06": {
+   "common": null,
+   "leap": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ]
+  },
+  "02-07": {
+   "common": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ],
+   "leap": null
+  },
+  "02-08": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ]
+  },
+  "08-08": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ]
+ },
+ "04-20": {
+  "01-15": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-16": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-17": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton"
+    ]
+   ]
+  },
+  "01-18": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": null
+  },
+  "01-19": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-20": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": null
+  },
+  "01-21": [
+   "PN",
+   "cyricus_and_his",
+   [
+    "cyricus_and_his_mother",
+    "gordius_polyeuctus_and_grigoris"
+   ]
+  ],
+  "01-22": {
+   "common": null,
+   "leap": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "01-23": {
+   "common": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ],
+   "leap": null
+  },
+  "01-24": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_triphon",
+    [
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-25": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ],
+   "leap": null
+  },
+  "01-26": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "01-27": {
+   "common": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ],
+   "leap": null
+  },
+  "01-28": {
+   "common": [
+    "PN",
+    "andrew_the_general",
+    [
+     "andrew_the_general_and_martyrs"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ]
+  },
+  "01-29": {
+   "common": null,
+   "leap": [
+    "PN",
+    "andrew_the_general",
+    [
+     "andrew_the_general_and_martyrs"
+    ]
+   ]
+  },
+  "01-30": {
+   "common": [
+    "PN",
+    "adrian_and_his",
+    [
+     "adrian_and_his_wife"
+    ]
+   ],
+   "leap": null
+  },
+  "01-31": {
+   "common": null,
+   "leap": [
+    "PN",
+    "adrian_and_his",
+    [
+     "adrian_and_his_wife"
+    ]
+   ]
+  },
+  "02-01": {
+   "common": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": null
+  },
+  "02-02": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ]
+  },
+  "02-03": {
+   "common": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ],
+   "leap": null
+  },
+  "02-04": {
+   "common": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ]
+  },
+  "02-05": {
+   "common": null,
+   "leap": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ]
+  },
+  "02-06": {
+   "common": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ],
+   "leap": null
+  },
+  "02-07": {
+   "common": null,
+   "leap": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ]
+  },
+  "02-08": {
+   "common": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ],
+   "leap": null
+  },
+  "02-09": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ]
+  },
+  "08-09": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ]
+ },
+ "04-21": {
+  "01-15": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-16": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-17": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton"
+    ]
+   ],
+   "leap": null
+  },
+  "01-18": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-19": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": null
+  },
+  "01-20": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-21": {
+   "common": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ],
+   "leap": null
+  },
+  "01-22": {
+   "common": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "01-23": {
+   "common": null,
+   "leap": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn"
+    ]
+   ]
+  },
+  "01-24": {
+   "common": [
+    "PN",
+    "hermits_saints_triphon",
+    [
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": null
+  },
+  "01-25": {
+   "common": null,
+   "leap": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ]
+  },
+  "01-26": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ],
+   "leap": null
+  },
+  "01-27": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "01-28": {
+   "common": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ],
+   "leap": null
+  },
+  "01-29": {
+   "common": [
+    "PN",
+    "andrew_the_general",
+    [
+     "andrew_the_general_and_martyrs"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "eugenia_the_virgin",
+    [
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "01-30": {
+   "common": null,
+   "leap": [
+    "PN",
+    "andrew_the_general",
+    [
+     "andrew_the_general_and_martyrs"
+    ]
+   ]
+  },
+  "01-31": {
+   "common": [
+    "PN",
+    "adrian_and_his",
+    [
+     "adrian_and_his_wife"
+    ]
+   ],
+   "leap": null
+  },
+  "02-01": {
+   "common": null,
+   "leap": [
+    "PN",
+    "adrian_and_his",
+    [
+     "adrian_and_his_wife"
+    ]
+   ]
+  },
+  "02-02": {
+   "common": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": null
+  },
+  "02-03": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ]
+  },
+  "02-04": {
+   "common": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ],
+   "leap": null
+  },
+  "02-05": {
+   "common": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ]
+  },
+  "02-06": {
+   "common": null,
+   "leap": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ]
+  },
+  "02-07": {
+   "common": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ],
+   "leap": null
+  },
+  "02-08": {
+   "common": null,
+   "leap": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ]
+  },
+  "02-09": {
+   "common": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ],
+   "leap": null
+  },
+  "02-10": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ]
+  },
+  "08-10": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ]
+ },
+ "04-22": {
+  "01-16": [
+   "PN",
+   "peter_the_patriarch",
+   [
+    "peter_the_patriarch_blaise"
+   ]
+  ],
+  "01-17": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-18": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": null
+  },
+  "01-19": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-20": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": null
+  },
+  "01-21": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "01-22": {
+   "common": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ],
+   "leap": null
+  },
+  "01-23": {
+   "common": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "01-24": {
+   "common": null,
+   "leap": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "01-25": {
+   "common": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ],
+   "leap": null
+  },
+  "01-26": {
+   "common": null,
+   "leap": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ]
+  },
+  "01-27": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril",
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": null
+  },
+  "01-28": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ]
+  },
+  "01-29": {
+   "common": [
+    "PN",
+    "cyprian_the_bishop",
+    [
+     "cyprian_martyrs_and_virgins"
+    ]
+   ],
+   "leap": null
+  },
+  "01-30": {
+   "common": [
+    "PN",
+    "athenogenes_the_bishop",
+    [
+     "athenogenes_the_bishop_disciples_martyrs"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "cyprian_the_bishop",
+    [
+     "cyprian_martyrs_and_virgins"
+    ]
+   ]
+  },
+  "01-31": {
+   "common": null,
+   "leap": [
+    "PN",
+    "athenogenes_the_bishop",
+    [
+     "athenogenes_the_bishop_disciples_martyrs"
+    ]
+   ]
+  },
+  "02-01": {
+   "common": [
+    "PN",
+    "forefathers_adam_abel",
+    [
+     "forefathers_adam_abel_seth"
+    ]
+   ],
+   "leap": null
+  },
+  "02-02": {
+   "common": null,
+   "leap": [
+    "PN",
+    "forefathers_adam_abel",
+    [
+     "forefathers_adam_abel_seth"
+    ]
+   ]
+  },
+  "02-03": {
+   "common": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ],
+   "leap": null
+  },
+  "02-04": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ]
+  },
+  "02-05": {
+   "common": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ],
+   "leap": null
+  },
+  "02-06": {
+   "common": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ]
+  },
+  "02-07": {
+   "common": null,
+   "leap": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ]
+  },
+  "02-08": {
+   "common": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ],
+   "leap": null
+  },
+  "02-09": {
+   "common": null,
+   "leap": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ]
+  },
+  "02-10": {
+   "common": [
+    "PN",
+    "thaddeus_apostle_of",
+    [
+     "thaddeus_and_sandoukht"
+    ]
+   ],
+   "leap": null
+  },
+  "02-11": {
+   "common": null,
+   "leap": [
+    "PN",
+    "thaddeus_apostle_of",
+    [
+     "thaddeus_and_sandoukht"
+    ]
+   ]
+  },
+  "08-04": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ],
+  "09-03": [
+   "As",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "09-04": [
+   "As",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "09-06": [
+   "As",
+   "abraham_and_khoren",
+   [
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ]
+  ]
+ },
+ "04-23": {
+  "01-16": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-17": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-18": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-19": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": null
+  },
+  "01-20": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-21": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ],
+   "leap": null
+  },
+  "01-22": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "01-23": {
+   "common": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ],
+   "leap": null
+  },
+  "01-24": {
+   "common": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "01-25": {
+   "common": null,
+   "leap": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "01-26": {
+   "common": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ],
+   "leap": null
+  },
+  "01-27": {
+   "common": null,
+   "leap": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ]
+  },
+  "01-28": {
+   "common": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": null
+  },
+  "01-29": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ]
+  },
+  "01-30": {
+   "common": [
+    "PN",
+    "cyprian_the_bishop",
+    [
+     "cyprian_martyrs_and_virgins"
+    ]
+   ],
+   "leap": null
+  },
+  "01-31": {
+   "common": [
+    "PN",
+    "athenogenes_the_bishop",
+    [
+     "athenogenes_the_bishop_disciples_martyrs"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "cyprian_the_bishop",
+    [
+     "cyprian_martyrs_and_virgins"
+    ]
+   ]
+  },
+  "02-01": {
+   "common": null,
+   "leap": [
+    "PN",
+    "athenogenes_the_bishop",
+    [
+     "athenogenes_the_bishop_disciples_martyrs"
+    ]
+   ]
+  },
+  "02-02": {
+   "common": [
+    "PN",
+    "forefathers_adam_abel",
+    [
+     "forefathers_adam_abel_seth"
+    ]
+   ],
+   "leap": null
+  },
+  "02-03": {
+   "common": null,
+   "leap": [
+    "PN",
+    "forefathers_adam_abel",
+    [
+     "forefathers_adam_abel_seth"
+    ]
+   ]
+  },
+  "02-04": {
+   "common": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ],
+   "leap": null
+  },
+  "02-05": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ]
+  },
+  "02-06": {
+   "common": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ],
+   "leap": null
+  },
+  "02-07": {
+   "common": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ]
+  },
+  "02-08": {
+   "common": null,
+   "leap": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ]
+  },
+  "02-09": {
+   "common": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ],
+   "leap": null
+  },
+  "02-10": {
+   "common": null,
+   "leap": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ]
+  },
+  "02-11": {
+   "common": [
+    "PN",
+    "thaddeus_apostle_of",
+    [
+     "thaddeus_and_sandoukht"
+    ]
+   ],
+   "leap": null
+  },
+  "02-12": {
+   "common": null,
+   "leap": [
+    "PN",
+    "thaddeus_apostle_of",
+    [
+     "thaddeus_and_sandoukht"
+    ]
+   ]
+  },
+  "08-05": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ],
+  "09-04": [
+   "As",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "09-05": [
+   "As",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "09-07": [
+   "As",
+   "abraham_and_khoren",
+   [
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ]
+  ]
+ },
+ "04-24": {
+  "01-16": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-17": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-18": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton",
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton"
+    ]
+   ]
+  },
+  "01-19": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-20": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": null
+  },
+  "01-21": {
+   "common": null,
+   "leap": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "01-22": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ],
+   "leap": null
+  },
+  "01-23": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "01-24": {
+   "common": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ],
+   "leap": null
+  },
+  "01-25": [
+   "PN",
+   "vahan_of_goghtn",
+   [
+    "vahan_of_goghtn",
+    "eugenia_the_virgin_and_family"
+   ]
+  ],
+  "01-26": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_triphon",
+    [
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-27": {
+   "common": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ],
+   "leap": null
+  },
+  "01-28": {
+   "common": null,
+   "leap": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ]
+  },
+  "01-29": {
+   "common": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": null
+  },
+  "01-30": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ]
+  },
+  "01-31": {
+   "common": [
+    "PN",
+    "cyprian_the_bishop",
+    [
+     "cyprian_martyrs_and_virgins"
+    ]
+   ],
+   "leap": null
+  },
+  "02-01": {
+   "common": [
+    "PN",
+    "athenogenes_the_bishop",
+    [
+     "athenogenes_the_bishop_disciples_martyrs"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "cyprian_the_bishop",
+    [
+     "cyprian_martyrs_and_virgins"
+    ]
+   ]
+  },
+  "02-02": {
+   "common": null,
+   "leap": [
+    "PN",
+    "athenogenes_the_bishop",
+    [
+     "athenogenes_the_bishop_disciples_martyrs"
+    ]
+   ]
+  },
+  "02-03": {
+   "common": [
+    "PN",
+    "forefathers_adam_abel",
+    [
+     "forefathers_adam_abel_seth"
+    ]
+   ],
+   "leap": null
+  },
+  "02-04": {
+   "common": null,
+   "leap": [
+    "PN",
+    "forefathers_adam_abel",
+    [
+     "forefathers_adam_abel_seth"
+    ]
+   ]
+  },
+  "02-05": {
+   "common": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ],
+   "leap": null
+  },
+  "02-06": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ]
+  },
+  "02-07": {
+   "common": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ],
+   "leap": null
+  },
+  "02-08": {
+   "common": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ]
+  },
+  "02-09": {
+   "common": null,
+   "leap": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ]
+  },
+  "02-10": {
+   "common": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ],
+   "leap": null
+  },
+  "02-11": {
+   "common": null,
+   "leap": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ]
+  },
+  "02-12": {
+   "common": [
+    "PN",
+    "thaddeus_apostle_of",
+    [
+     "thaddeus_and_sandoukht"
+    ]
+   ],
+   "leap": null
+  },
+  "02-13": {
+   "common": null,
+   "leap": [
+    "PN",
+    "thaddeus_apostle_of",
+    [
+     "thaddeus_and_sandoukht"
+    ]
+   ]
+  },
+  "08-06": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ],
+  "11-14": [
+   "Ex",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "11-15": [
+   "Ex",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "11-17": [
+   "Ex",
+   "abraham_and_khoren",
+   [
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ]
+  ]
+ },
+ "04-25": {
+  "01-16": {
+   "common": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ],
+   "leap": null
+  },
+  "01-17": {
+   "common": null,
+   "leap": [
+    "PN",
+    "peter_the_patriarch",
+    [
+     "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-18": {
+   "common": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton"
+    ]
+   ],
+   "leap": null
+  },
+  "01-19": {
+   "common": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "hermits_saints_anton",
+    [
+     "hermit_st_anton"
+    ]
+   ]
+  },
+  "01-20": {
+   "common": null,
+   "leap": [
+    "PN",
+    "theodosius_and_the",
+    [
+     "theodosius_and_the_children"
+    ]
+   ]
+  },
+  "01-21": {
+   "common": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ],
+   "leap": null
+  },
+  "01-22": {
+   "common": null,
+   "leap": [
+    "PN",
+    "cyricus_and_his",
+    [
+     "cyricus_and_his_mother",
+     "gordius_polyeuctus_and_grigoris"
+    ]
+   ]
+  },
+  "01-23": {
+   "common": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril"
+    ]
+   ],
+   "leap": null
+  },
+  "01-24": {
+   "common": null,
+   "leap": [
+    "PN",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril",
+     "gregory_the_theologian"
+    ]
+   ]
+  },
+  "01-25": {
+   "common": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ],
+   "leap": null
+  },
+  "01-26": {
+   "common": [
+    "PN",
+    "hermits_saints_triphon",
+    [
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "vahan_of_goghtn",
+    [
+     "vahan_of_goghtn",
+     "eugenia_the_virgin_and_family"
+    ]
+   ]
+  },
+  "01-27": {
+   "common": null,
+   "leap": [
+    "PN",
+    "hermits_saints_triphon",
+    [
+     "hermit_sts_tryphon_barsauma"
+    ]
+   ]
+  },
+  "01-28": {
+   "common": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ],
+   "leap": null
+  },
+  "01-29": {
+   "common": null,
+   "leap": [
+    "PN",
+    "eugenios_makarios_valerian",
+    [
+     "eugenius_macarius_valerius_candidus"
+    ]
+   ]
+  },
+  "01-30": {
+   "common": [
+    "PN",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": null
+  },
+  "01-31": {
+   "common": null,
+   "leap": [
+    "PN",
+    "thaddeus_apostle_of",
+    [
+     "thaddeus_and_sandoukht"
+    ]
+   ]
+  },
+  "02-01": {
+   "common": [
+    "PN",
+    "cyprian_the_bishop",
+    [
+     "cyprian_martyrs_and_virgins"
+    ]
+   ],
+   "leap": null
+  },
+  "02-02": {
+   "common": [
+    "PN",
+    "athenogenes_the_bishop",
+    [
+     "athenogenes_the_bishop_disciples_martyrs"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "cyprian_the_bishop",
+    [
+     "cyprian_martyrs_and_virgins"
+    ]
+   ]
+  },
+  "02-03": {
+   "common": null,
+   "leap": [
+    "PN",
+    "athenogenes_the_bishop",
+    [
+     "athenogenes_the_bishop_disciples_martyrs"
+    ]
+   ]
+  },
+  "02-04": {
+   "common": [
+    "PN",
+    "forefathers_adam_abel",
+    [
+     "forefathers_adam_abel_seth"
+    ]
+   ],
+   "leap": null
+  },
+  "02-05": {
+   "common": null,
+   "leap": [
+    "PN",
+    "forefathers_adam_abel",
+    [
+     "forefathers_adam_abel_seth",
+     "abraham_and_khoren_moneyless"
+    ]
+   ]
+  },
+  "02-06": {
+   "common": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ],
+   "leap": null
+  },
+  "02-07": {
+   "common": null,
+   "leap": [
+    "PN",
+    "gregory_the_illuminator",
+    [
+     "gregory_the_illuminator_sons_and_grandsons"
+    ]
+   ]
+  },
+  "02-08": {
+   "common": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ],
+   "leap": null
+  },
+  "02-09": {
+   "common": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ],
+   "leap": [
+    "PN",
+    "maccabees_eleazar_the",
+    [
+     "maccabees_eleazar_the_priest"
+    ]
+   ]
+  },
+  "02-10": {
+   "common": null,
+   "leap": [
+    "PN",
+    "twelve_prophets_hosea",
+    [
+     "twelve_prophets_hosea_amos"
+    ]
+   ]
+  },
+  "02-11": {
+   "common": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ],
+   "leap": null
+  },
+  "02-12": {
+   "common": null,
+   "leap": [
+    "PN",
+    "sophia_and_her",
+    [
+     "sophia_and_her_three_daughters"
+    ]
+   ]
+  },
+  "02-13": {
+   "common": [
+    "PN",
+    "thaddeus_apostle_of",
+    [
+     "thaddeus_and_sandoukht"
+    ]
+   ],
+   "leap": null
+  },
+  "02-28": {
+   "common": null,
+   "leap": [
+    "PN",
+    "sahak_i_the",
+    [
+     "sahak_i_the_parthian"
+    ]
+   ]
+  },
+  "08-07": [
+   "Tr",
+   "200_fathers_of",
+   [
+    "200_fathers_ephesus"
+   ]
+  ],
+  "11-15": [
+   "Ex",
+   "andrew_the_general",
+   [
+    "andrew_the_general_and_martyrs"
+   ]
+  ],
+  "11-16": [
+   "Ex",
+   "adrian_and_his",
+   [
+    "adrian_and_his_wife"
+   ]
+  ],
+  "11-18": [
+   "Ex",
+   "abraham_and_khoren",
+   [
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ]
+  ]
+ }
 }

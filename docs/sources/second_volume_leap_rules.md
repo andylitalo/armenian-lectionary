@@ -6,6 +6,13 @@
 > translation. Codes resolved against `great_paschal_cycle_index.csv` (year→taregir)
 > and `second_volume_index.csv` (taregir→page).
 >
+> **Superseded 2026-12.** All nine printed leap notes are now rows of
+> `docs/sources/second_volume_laydown.tsv` (parity `leap`), and a leap year reads January
+> and February from its first letter's section. Two statements below are wrong and are kept
+> only as history: 2016 is not pair ՍՌ (by its Gregorian Easter, March 27, it reads section
+> Զ, pair ԷԶ, which has no printed note), and the Չ note reads ՉՈ on the page (p610.038).
+> See `docs/sources/verification-verify-second-volume.md`.
+>
 > **Status: partially wired (2026-07-03).** The one in-window leap taregir that produces a
 > genuine leap/non-leap *divergence* on a shared Gregorian Easter date — **ՍՌ** (Easter
 > 03-27, served by leap 2016 and non-leap 2005) — is now encoded as a leap-parity summer
