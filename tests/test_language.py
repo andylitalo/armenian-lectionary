@@ -623,15 +623,16 @@ class TestWeeklyFastWeekdaySplit(unittest.TestCase):
                 self.assertNotIn(text("wednesday_fast"), served, served)
                 self.assertIn("day of the Fast of", served)
 
-    def test_the_generative_continua_tier_does_not_suppress_the_split(self):
+    def test_the_summer_continua_tier_does_not_suppress_the_split(self):
         """The one tier that named a calendar-derived component in its own words.
 
-        ``_generative_continua`` returned a frozen "Fast day" for the Fast-of-the-Assumption
-        Wed/Fri tail. The marker satisfies ``_POSITION_COMPONENT_RE``, so it was taken for
-        an already-resolved position and the split never ran -- on 16 summer Wed/Fri days
-        across the supported range. The tier now asks ``_position_label``, so it cannot
-        disagree with the rule that names every other Wed/Fri (``test_coordinate_index``
-        checks that agreement across the whole range).
+        The tier serving the after-Vardavar Wed/Fri tail once returned a frozen "Fast day".
+        The marker satisfies ``_POSITION_COMPONENT_RE``, so it was taken for an
+        already-resolved position and the split never ran -- on 16 summer Wed/Fri days
+        across the supported range. Its successor, ``_first_volume_summer_continua``, asks
+        ``_position_label`` as that tier came to, so it cannot disagree with the rule that
+        names every other Wed/Fri (``test_coordinate_index`` checks that agreement across
+        the whole range).
         """
         for d in (datetime.date(2026, 8, 5), datetime.date(2026, 8, 7)):
             with self.subTest(date=d):

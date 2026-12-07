@@ -2,7 +2,7 @@
 
 ``_compute_lectionary`` used to be 13 sequential ``if``/``return`` blocks, so precedence
 was the physical order of 25-line paragraphs: moving one was a conspicuous edit a reviewer
-could not miss. It is now a tuple of thirteen names (``engine._TIERS``), and reordering it
+could not miss. It is now a tuple of twelve names (``engine._TIERS``), and reordering it
 is a one-token change that reads like tidying.
 
 That would be fine if the suite defended it. It did not. Swapping the first two adapters
@@ -14,7 +14,7 @@ different ``Source``, and the whole suite stayed GREEN in CI. Swapping
 Each is caught by a single ground-truth test, and ``dev/reference_data/`` is git-ignored,
 so ``.github/workflows/ci.yml`` skips those (80 of 301 tests) on every push.
 
-Worse, the tuple looks more forgiving than it is: 8 of its 12 adjacent swaps are silent
+Worse, the tuple looks more forgiving than it is: 7 of its 11 adjacent swaps are silent
 no-ops, because those tiers never claim the same date. Someone reordering it would get
 away with it two times in three.
 
@@ -25,7 +25,7 @@ So this file states the ladder as an assertion instead of as a layout:
   keeps the file readable top-to-bottom as the precedence it implements;
 * the unconditional fallback is last, which is load-bearing in ``engine.py`` and was
   otherwise only a comment;
-* each of the 21 real precedence relations is pinned to a date where BOTH tiers apply, so
+* each of the 19 real precedence relations is pinned to a date where BOTH tiers apply, so
   a pin fails on a reorder rather than merely restating coverage.
 
 Needs no ground-truth cache; runs in CI. That is the point of it.
@@ -72,17 +72,15 @@ PRECEDENCE_PINS = (
     ("2001-02-10", "prelent_cohort", "fallback", "first-volume-cohort"),
     ("2001-01-16", "validated_table", "cycle_saint", "validated-table"),
     ("2001-01-16", "validated_table", "generative_saint", "validated-table"),
-    ("2001-07-25", "validated_table", "generative_continua", "validated-table"),
     ("2002-04-07", "validated_table", "annunciation", "validated-table"),
     ("2002-02-13", "validated_table", "presentation_eve", "validated-table"),
     ("2001-01-26", "validated_table", "first_volume_winter_continua", "validated-table"),
-    ("2001-08-12", "validated_table", "first_volume_summer_continua", "validated-table"),
+    ("2010-08-01", "validated_table", "first_volume_summer_continua", "validated-table"),
     ("2001-01-01", "validated_table", "fallback", "validated-table"),
     ("2001-09-08", "embedded_composite", "fallback", "validated-composite"),
     ("2002-07-30", "cycle_saint", "generative_saint",                # adjacent, n=69
      "second-volume-cycle"),
     ("2002-07-30", "cycle_saint", "fallback", "second-volume-cycle"),
-    ("2008-07-23", "generative_continua", "fallback", "generative-continua"),
     ("2001-04-07", "annunciation", "fallback", "generative-composite"),
     ("2011-02-13", "presentation_eve", "first_volume_winter_continua",  # adjacent, n=1
      "generative-composite"),

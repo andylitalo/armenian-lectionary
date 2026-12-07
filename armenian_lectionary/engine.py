@@ -759,23 +759,6 @@ def _load_cycle_saints():
 
 _CYCLE_SAINTS = _load_cycle_saints()
 
-CONTINUA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                             "data", "continua_sequence.json")
-
-
-def _load_continua():
-    """Modal reading per (span, index, weekday) for the Fast-of-Assumption Wed/Fri
-    continua. Consumed ONLY by the labeled generative best-guess tier; absent in a
-    thin checkout -> {} -> those days stay estimate, exactly as before."""
-    try:
-        with open(CONTINUA_PATH, encoding="utf-8") as f:
-            return json.load(f)
-    except FileNotFoundError:
-        return {}
-
-
-_CONTINUA = _load_continua()
-
 # id -> human label per zone, for the generative tier's feast name.
 _SAINT_LABEL = {
     zone: {e["id"]: e.get("label", e["id"])
@@ -791,6 +774,38 @@ _SAINT_ZONES = {
     "Tr": {"coord": "TrSaint", "window": _summer_saint_window, "skip_john": False},
     "As": {"coord": "AsSaint", "window": _autumn_saint_window, "skip_john": False},
     "Ex": {"coord": "ExSaint", "window": _postex_saint_window, "skip_john": False},
+}
+
+
+# --------------------------------------------------------------------------- #
+# Pinned-Saturday windows taken from the source instead of the mined schedule
+#
+# A pin's window in saint_schedule.json is the earliest and latest civil date the
+# reference years happened to put that Saturday on. They never reach the earliest Easter
+# (March 22), so the mined floor is one day late for both summer Saturdays the First
+# Volume prints after Vardavar: the replay could not place Thaddeus on July 4, moved him a
+# week on, and slid every saint behind him one slot down.
+#
+# The First Volume sets both Saturdays by the week, not the date: Thaddeus and Sandukht on
+# the Saturday of Vardavar week (p517.016-017) and the Sons and Grandsons of the
+# Illuminator on the Saturday after the Second Sunday (p518.029-032). Its note at
+# p517.010-015 says these Saturdays do sometimes move, «որպէս տեսանես ՚ի Չ տարեգրոյն
+# մինչեւ ՚ի Ք» ("as you see from the letter Չ to Ք"; the letter is hard to tell from Զ in
+# the print, but Չ, Easter April 15, is where the Second Volume first moves one), which is
+# why they are pins with a window and not fixed offsets. The window is therefore the span
+# of dates those Saturdays can fall on:
+#   * earliest, Easter March 22 (letter Ա): Vardavar June 28, so July 4 and July 11 --
+#     and p558.030 prints «11. Շբ. ... Որդւոց եւ Թոռանց սրբոյն Գրիգորի Լուսաւորչին»;
+#   * latest: Thaddeus keeps his Saturday while the interval is two weeks or more (Easter
+#     April 21, August 3); the Sons and Grandsons keep theirs while it is three weeks or
+#     more (Easter April 14, August 3) -- under a two-week interval the Second Volume
+#     sends the reader to itself on that Saturday for the Council of Ephesus (e.g.
+#     p611.002-008).
+# --------------------------------------------------------------------------- #
+
+_PIN_WINDOWS_FROM_SOURCE = {
+    ("Tr", "thaddeus_apostle_of"): ("07-04", "08-03"),
+    ("Tr", "gregory_the_illuminator"): ("07-11", "08-03"),
 }
 
 
@@ -839,8 +854,10 @@ def _zone_saint_replay(zone, year, full=False):
     pins = [e for e in seq if e["anchor"] == "pin:Sat"]
     placed_pins = set()
     for e in pins:
-        lo = tuple(int(x) for x in e["date_lo"].split("-"))
-        hi = tuple(int(x) for x in e["date_hi"].split("-"))
+        date_lo, date_hi = _PIN_WINDOWS_FROM_SOURCE.get(
+            (zone, e["id"]), (e["date_lo"], e["date_hi"]))
+        lo = tuple(int(x) for x in date_lo.split("-"))
+        hi = tuple(int(x) for x in date_hi.split("-"))
         for dd in slots:
             if (dd.weekday() == 5 and dd not in used
                     and lo <= (dd.month, dd.day) <= hi):
@@ -885,6 +902,55 @@ def _zone_saint_replay(zone, year, full=False):
     return assigned
 
 
+# --------------------------------------------------------------------------- #
+# Second Volume sections that are printed as a cross-reference to another section
+#
+# Preface, Second (p555.041-056): to keep the book short, where a movable interval comes
+# out the same under several year-letters it is printed in full under one of them and the
+# others say "see that letter". For the Vardavar -> Assumption interval the book does this
+# for its first three sections, which all have a six-week interval:
+#
+#   Բ (Easter 03-23), p561.003-006: «Զամենայն որպէսն միջոցիս՝ մինչեւ ՚ի սուրբ Խաչն, տես ՚ի
+#     Ա տարեգիրն, միայն զամսաթիւն միով թուով աւելի կալ» -- "for everything about this
+#     interval, up to the Holy Cross, see the letter Ա, only take the day of the month one
+#     higher";
+#   Գ (Easter 03-24), p562.050-053: «... տես ՚ի Ա տարեգիրն մինչեւ ՚ի յԱստուածածնի
+#     բարեկենդանն, միայն զամսաթիւսն երկու թուով աւելի կալ» -- the same, two higher.
+#
+# So the three sections are one calendar on three sets of dates. The engine's cycle data
+# holds it under 03-23, the only one of the three the reference years reach (2008), where
+# every saint-weekday is checked against that year. Reading 03-22 and 03-24 from it, one
+# day later and one day earlier, is the book's own instruction. It is used here only for a
+# saint-weekday that neither the validated table nor the cycle tier covers: the generic
+# laydown below it does not know this march and put the Hermits where p558.071 has
+# Eugenius, Macarius and their companions.
+# --------------------------------------------------------------------------- #
+
+_SUMMER_SECTION_CROSS_REFERENCES = {
+    # this year's Easter md -> (Easter md the calendar is held under, days to add to d)
+    "03-22": ("03-23", 1),
+    "03-24": ("03-23", -1),
+}
+
+
+def _cross_referenced_summer_saint(d: datetime.date):
+    """The saint id the Second Volume gives a summer saint-weekday of a year whose section
+    is the same calendar as another section's on shifted dates
+    (_SUMMER_SECTION_CROSS_REFERENCES), or None."""
+    e = calculate_gregorian_easter(d.year)
+    ref = _SUMMER_SECTION_CROSS_REFERENCES.get(f"{e.month:02d}-{e.day:02d}")
+    if ref is None:
+        return None
+    emd, shift = ref
+    other = d + datetime.timedelta(days=shift)
+    rec = _CYCLE_SAINTS.get(emd, {}).get(f"{other.month:02d}-{other.day:02d}")
+    if isinstance(rec, dict):
+        # The three sections carry no leap-year note for this interval, so either parity
+        # of the held calendar is the same march.
+        rec = rec.get("common") or rec.get("leap")
+    return rec[1] if rec else None
+
+
 def _generative_saint(d: datetime.date):
     """Labeled best-guess for a saint-weekday the validated table can't cover:
     run the FULL laydown for d's zone and ship the placed saint's intrinsic
@@ -896,7 +962,8 @@ def _generative_saint(d: datetime.date):
         start, end = _SAINT_ZONES[zone]["window"](d.year)
         if not (start <= d <= end):
             continue
-        sid = _zone_saint_replay(zone, d.year, full=True).get(d)
+        sid = (_cross_referenced_summer_saint(d) if zone == "Tr" else None) \
+            or _zone_saint_replay(zone, d.year, full=True).get(d)
         if not sid:
             return None
         refs = _SAINT_READINGS.get(zone, {}).get(sid)
@@ -949,25 +1016,6 @@ def _cycle_saint(d: datetime.date):
                 stored_zone, {}).get(sid, sid)
             return z, sid, label, list(refs)
     return None
-
-
-def _generative_continua(d: datetime.date):
-    """Labeled best-guess for a Fast-of-the-Assumption Wed/Fri day the validated
-    table can't cover: the post-Transfiguration lectio-continua's deep tail. Ship
-    the modal reading for this (summer-span, forward-Wed/Fri-index, weekday)
-    bucket. Returns a readings list or None. ~85% correct on the cache."""
-    if d.weekday() not in (2, 4) or not _CONTINUA:
-        return None
-    a = _hinge_anchors(d.year)
-    if not (a["TR"] < d < a["AS"]):             # Transfiguration -> Assumption
-        return None
-    span = (a["SUMMER_EVE"] - a["TR"]).days
-    idx = _count_wf(a["TR"], d)
-    e = calculate_gregorian_easter(d.year)
-    emd = f"{e.month:02d}-{e.day:02d}"
-    refs = _CONTINUA.get("TrFast", {}).get("buckets", {}).get(
-        f"{emd}:{span}:{idx}:{d.weekday()}")
-    return list(refs) if refs else None
 
 
 def coords_for(d: datetime.date) -> dict:
@@ -1185,7 +1233,8 @@ def _movable_slot_entry(d, tables=None, with_band=True):
         if e_off is not None and WINDOWS["E"][0] <= e_off <= WINDOWS["E"][1]:
             cs["EB"] = f"{_easter_band(d.year)}:{e_off}"
     for ks in PRECEDENCE:
-        if ks in ("C", "CF", "AnnE") or ks in _REPLACE_KS or ks not in cs:
+        if (ks in ("C", "CF", "AnnE") or ks in _REPLACE_KS or ks not in cs
+                or not _easter_keys_apply(ks, d)):
             continue
         key = cs[ks]
         win = WINDOWS[ks]
@@ -2110,35 +2159,142 @@ def _first_volume_continua(d):
     return list(refs) if refs else None
 
 
-# The summer counterpart: the after-Transfiguration Sundays reached as a blank only in the
-# earliest-Easter years (Easter Mar 23 -> 2008), where the winter continua overflows its
-# grid and the source bridges it forward onto the "Nth Sunday after Transfiguration" via the
-# p.460/line-75 rubric (see reports/blank_sourcing.md lines 171-173). Normal-Easter years
-# cover these offsets in the validated summer grid, so this tier is reached only when the
-# strict table has no entry. Single-sample -> source-derived best-guess, byte-matching GT.
-# Keyed by Easter offset -> (liturgical-day label, First-Volume movable readings, verbatim).
-_FV_SUMMER_CONTINUA = {
-    119: ("fourth_sunday_of_the_transfiguration", "Fourth Sunday of the Transfiguration",
-          ["Luke 4.14-30", "Isaiah 54.1-13",
-           "St. Paul's First Epistle to Timothy 1.1-11", "John 2.1-11"]),
-    126: ("fifth_sunday_of_the_transfiguration", "Fifth Sunday of the Transfiguration",
-          ["Isaiah 58.13-59.7",
-           "St. Paul's First Epistle to Timothy 4.12-5.10", "John 3.13-21"]),
-    133: ("sixth_sunday_of_the_transfiguration", "Sixth Sunday of the Transfiguration",
-          ["Isaiah 62.1-11",
-           "St. Paul's Second Epistle to Timothy 2.15-19", "John 6.39-47"]),
+# --------------------------------------------------------------------------- #
+# The after-Vardavar weeks that are read from the after-octave pattern
+#
+# The First Volume prints three weeks of ordinary readings after Vardavar (pp.516-519: the
+# Second and Third Sundays and their Wednesdays and Fridays, reading 1 Corinthians with
+# Matthew), then the eve of the Fast of the Assumption. An early Easter leaves more weeks
+# than that before the fast. The rubric that closes the printed weeks says what is read in
+# them (p519.041-049):
+#
+#   «Եթէ աստ ըստ ցուցանելոյ տարեգրոյն չորրորդ կիւրակէ հարկաւորեսցի՝ տես զկնի ութօրէից
+#   երկրորդ կիւրակէն. եթէ հինգերորդ եւս հարկաւորեսցի՝ տես զկնի ութօրէից երրորդ կիւրակէն։
+#   Իսկ եթէ վեցերորդ եւս հարկաւորեսցի՝ յայնժամ զկնի ութօրէից զառաջին կիւրակէն դիր աստ ՚ի
+#   տեղի չորրորդին. զերկրորդ կիւրակէն դիր աստ ՚ի տեղի հինգերորդին, եւ զերրորդ կիւրակէն
+#   դիր աստ ՚ի տեղի վեցերորդին. բայց զհարցսն ՚ի տարեգիրն տես։»
+#
+#   "If, as the year-letter shows, a fourth Sunday is needed here, see the second Sunday
+#   after the Octave; if a fifth is needed too, see the third Sunday after the Octave. But
+#   if a sixth is needed too, then put the first Sunday after the Octave here in the place
+#   of the fourth, the second in the place of the fifth and the third in the place of the
+#   sixth; but see the Harts' in the year-letter."
+#
+# "After the Octave" is the pattern printed after the Theophany octave (p459.077-p460.051):
+# three Sundays, each followed by its Wednesday and its Friday, reading 1-2 Timothy with
+# John. The Second Volume confirms the six-week case in its own words: under Ա the Fourth,
+# Fifth and Sixth Sundays are marked «Ապայից առաջին / երկրորդ / երրորդ կիրակէ» (p558.045,
+# p558.055, p558.069-070), "first / second / third Sunday of the Apa's" -- its name for the
+# after-octave pattern, whose feasts are each introduced by «Ապա» (preface, Seventh,
+# p556.034: «Զկնի Ծննդեան ապայիւ գրեալ տօնքն»). How many Sundays a year needs is the
+# interval the Second Volume states on its Vardavar line («Միջոց ուտիքն ... շաբաթ է»): it
+# is the number of weeks from Vardavar to the Assumption, less one for the fast.
+#
+# The weekdays. The pattern prints its Wednesdays and Fridays in the same run and numbers
+# them like the Sundays («Առաջին չորեքշաբաթ», «Երկրորդ ուրբաթ», ...), and p459.074-076 says
+# they go where the year-letter puts the Sundays: «Նոյնպէս զկիւրակէսն, զչորեքշաբաթս և
+# զուրբաթսն դոցա ... գիր տարւոյն ցուցանէ քեզ. զպատճէնն աստ տեսցես» ("likewise their
+# Sundays, Wednesdays and Fridays ... the letter of the year shows you; the pattern you will
+# see here"). So the Wednesday and Friday after a borrowed Sunday are the pattern's
+# Wednesday and Friday of the same number. Every reference year agrees wherever those two
+# have not been read already that year.
+#
+# One thing the book does not say. In January the same pattern is read by number from the
+# end of the octave, and when Easter falls on April 1-7 the January interval is long enough
+# to reach the Second Wednesday or the Second Friday before the Fast of the Catechumens
+# begins. The one week borrowed after Vardavar in those years is the second, so by the
+# letter of the rubric that reading would come round twice in the year. The reference
+# calendar never repeats it: it reads the next one not yet read (2010 and 2021 read the
+# Third Friday; 2015 and 2026 the Third Wednesday and the Third Friday; 2018, whose January
+# reached neither, reads the Second of each). The book states the same principle for the
+# saints of this pattern, in each of its leap-year notes (e.g. p574.006-009: «զԱնտոնն մի՛
+# տօնիցես, զի տօնեցաւ յառաջին գիրն Թ յետ ծննդեանն», "do not keep Anton, for he was kept
+# under the first letter after the Nativity"), but not for the readings. The engine follows
+# the reference calendar and marks these days best-guess; a day read exactly as the rubric
+# has it is source-derived. See docs/sources/verification-verify-summer.md.
+#
+# The validated table already holds most of these days (every year-type the reference
+# years reach, except the weekdays above and the whole of the six-week case); it outranks
+# this tier, and tests/test_summer_continua.py checks that the rule reproduces every
+# reference year.
+# --------------------------------------------------------------------------- #
+
+# The after-octave pattern, by number (verbatim, GT-format citations).
+_APA_SUNDAYS = {
+    1: ["Luke 4.14-30", "Isaiah 54.1-13",                       # p459.077-090
+        "St. Paul's First Epistle to Timothy 1.1-11", "John 2.1-11"],
+    2: ["Isaiah 58.13-59.7",                                     # p460.012-019
+        "St. Paul's First Epistle to Timothy 4.12-5.10", "John 3.13-21"],
+    3: ["Isaiah 62.1-11",                                        # p460.031-039
+        "St. Paul's Second Epistle to Timothy 2.15-19", "John 6.39-47"],
+}
+_APA_WEDNESDAYS = {
+    1: ["St. Paul's First Epistle to Timothy 2.8-3.13", "John 2.12-22"],     # p459.091-p460.004
+    2: ["St. Paul's First Epistle to Timothy 5.17-6.5", "John 3.22-36"],     # p460.020-025
+    3: ["St. Paul's Second Epistle to Timothy 2.20-26", "John 6.48-54"],     # p460.040-045
+}
+_APA_FRIDAYS = {
+    1: ["St. Paul's First Epistle to Timothy 4.1-12", "John 2.23-3.12"],     # p460.005-011
+    2: ["St. Paul's Second Epistle to Timothy 2.3-14", "John 5.31-47"],      # p460.026-030
+    3: ["St. Paul's Second Epistle to Timothy 3.1-7", "John 6.64-71"],       # p460.046-051
+}
+
+# p519.041-049, as a table: the number of the last Sunday the year needs before the eve of
+# the fast -> {Sunday after Vardavar -> Sunday of the after-octave pattern}.
+_APA_SUNDAY_FOR = {
+    4: {4: 2},
+    5: {4: 2, 5: 3},
+    6: {4: 1, 5: 2, 6: 3},
+}
+
+_TRANSFIGURATION_SUNDAYS = {
+    4: ("fourth_sunday_of_the_transfiguration", "Fourth Sunday of the Transfiguration"),
+    5: ("fifth_sunday_of_the_transfiguration", "Fifth Sunday of the Transfiguration"),
+    6: ("sixth_sunday_of_the_transfiguration", "Sixth Sunday of the Transfiguration"),
 }
 
 
+def _apa_weekdays_read_after_theophany(year: int) -> dict:
+    """How many Wednesdays and Fridays of the after-octave pattern January reads: the
+    Wednesdays and Fridays after the Theophany octave (January 13) and before the eve of
+    the Fast of the Catechumens. Returns {weekday: count} for weekdays 2 and 4."""
+    read = {2: 0, 4: 0}
+    d = datetime.date(year, 1, 14)
+    eve = _fast_of_catechumens_eve(year)
+    while d < eve:
+        if d.weekday() in read:
+            read[d.weekday()] += 1
+        d += datetime.timedelta(days=1)
+    return read
+
+
 def _first_volume_summer_continua(d):
-    """Source-derived readings for an after-Transfiguration summer Sunday the strict table
-    leaves single-sample (only the earliest-Easter years reach these positions as a blank).
-    Keyed by Easter offset. Returns (label, refs) or None. Best-guess, never validated."""
-    entry = _FV_SUMMER_CONTINUA.get((d - calculate_gregorian_easter(d.year)).days)
-    if entry is None:
+    """Readings for a Sunday, Wednesday or Friday of the after-Vardavar weeks that the
+    First Volume reads from the after-octave pattern (p519.041-049; see the note above).
+
+    Returns ``(label, refs, as_printed)`` or None. ``as_printed`` is False for a Wednesday
+    or Friday that takes a later reading of the pattern than the rubric names, because
+    January already read that one."""
+    wd = d.weekday()
+    if wd not in (2, 4, 6):
         return None
-    sid, name, refs = entry
-    return (_catalog_text(sid, name), list(refs))
+    a = _hinge_anchors(d.year)
+    if not (a["TR"] < d < a["SUMMER_EVE"]):
+        return None
+    last_sunday = (a["AS"] - a["TR"]).days // 7 - 1
+    days = (d - a["TR"]).days
+    sunday = days // 7 + 1                       # the Sunday whose week d falls in
+    apa = _APA_SUNDAY_FOR.get(last_sunday, {}).get(sunday)
+    if apa is None:
+        return None
+    if wd == 6:
+        sid, name = _TRANSFIGURATION_SUNDAYS[sunday]
+        return (_catalog_text(sid, name), list(_APA_SUNDAYS[apa]), True)
+    number = max(apa, _apa_weekdays_read_after_theophany(d.year)[wd] + 1)
+    refs = (_APA_WEDNESDAYS if wd == 2 else _APA_FRIDAYS).get(number)
+    if refs is None:
+        return None
+    return (_position_label(d) or "Fast day", list(refs), number == apa)
 
 
 def _fast_of_catechumens_eve(year: int) -> datetime.date:
@@ -2502,6 +2658,32 @@ def _load_table():
 _TABLES = _load_table()
 
 
+# Easter-offset keys (E, EB) and the weeks after the Transfiguration
+#
+# Those weeks are counted to the Assumption as much as from Easter -- the First Volume
+# prints three of them and its rubric adds or drops weeks "as the year-letter shows"
+# (p519.041-049) -- so the same Easter offset is a different day in years whose interval
+# differs. The E window runs to +116 and the table carries EB keys that far. A pn_len
+# band of the EB sub-key usually holds a single interval, but not always: Easter April 14
+# (and leap April 13) shares band 5 with April 15-17, whose fast begins a week sooner, so
+# those years were being served the Council of Ephesus, the eve and four days of the Fast
+# of the Assumption a week early. Their section, Ո, has a three-week interval read from
+# the First Volume, the Third Sunday on August 4, the eve of the fast on August 11 and the
+# fast from August 12 (p608.043-059).
+#
+# So an Easter-offset key is not consulted for an ordinary day of these weeks -- one after
+# the Transfiguration and before the Saturday that precedes the eve of the fast. The hinge
+# keyspaces (Tr*), which carry the interval, hold those days, and over 2001-2532 they give
+# the same name and readings on every one of them except the days above. From that
+# Saturday on, the keys are left as they were: there they agree with the hinge keys in
+# every year and carry the reference calendar's fuller name for the eve.
+def _easter_keys_apply(keyspace, d) -> bool:
+    if keyspace not in ("E", "EB"):
+        return True
+    a = _hinge_anchors(d.year)
+    return not (a["TR"] < d < a["SUMMER_EVE"] - datetime.timedelta(days=1))
+
+
 def _lookup(d: datetime.date, tables=None):
     if tables is None:
         tables = _TABLES
@@ -2514,6 +2696,8 @@ def _lookup(d: datetime.date, tables=None):
             key = f"{m:02d}-{dd:02d}"
         else:
             if ks not in cs:           # winter keyspace not applicable to this date
+                continue
+            if not _easter_keys_apply(ks, d):
                 continue
             key = cs[ks]
             win = WINDOWS[ks]
@@ -3469,7 +3653,7 @@ class _TierResult:
 #
 # A tier's Note is the prose it hands the consumer to explain the provenance and
 # the confidence of what it served. They are hoisted here so the ladder itself
-# reads as thirteen short decisions rather than thirteen paragraphs of text.
+# reads as twelve short decisions rather than twelve paragraphs of text.
 # --------------------------------------------------------------------------- #
 
 _NOTE_PRELENT_COHORT = (
@@ -3492,11 +3676,6 @@ _NOTE_CYCLE_SAINT = (
 _NOTE_GENERATIVE_SAINT = (
     "Best-guess readings from the canonical saint laydown; not cross-year validated "
     "(this saint-weekday is under-sampled in the reference data). Filter on "
-    "Source/Confidence if you need only provably-validated readings.")
-
-_NOTE_GENERATIVE_CONTINUA = (
-    "Best-guess readings from the Fast-of-the-Assumption lectio-continua (modal "
-    "reading for this fast-day position); not cross-year validated. Filter on "
     "Source/Confidence if you need only provably-validated readings.")
 
 _NOTE_ANNUNCIATION = (
@@ -3524,13 +3703,21 @@ _NOTE_FIRST_VOLUME_WINTER_CONTINUA = (
     "Source/Confidence if you need only validated readings.")
 
 _NOTE_FIRST_VOLUME_SUMMER_CONTINUA = (
-    "Source-derived readings from the Tōnats'oyts First-Volume movable ordinary-time "
-    "continua (after-Transfiguration summer arc: the winter 1-2 Timothy + John "
-    "continua bridged forward per the p.460/line-75 rubric, pp.458-460). This position "
-    "is reached only in the earliest-Easter years (e.g. 2008), so it is single-sample "
-    "in the cache and not cross-year validated; the readings are taken from the source "
-    "directly and byte-match the ground truth. Filter on Source/Confidence if you need "
-    "only validated readings.")
+    "Readings from the Tōnats'oyts First Volume. This year has more weeks between the "
+    "Transfiguration and the Fast of the Assumption than the First Volume prints, and "
+    "its rubric (p.519) fills them from the pattern printed after the Theophany octave "
+    "(pp.459-460, 1-2 Timothy with John): this day is read as that rubric names it. "
+    "Source-derived, not cross-year validated against the reference calendar.")
+
+_NOTE_FIRST_VOLUME_SUMMER_CONTINUA_NEXT_UNREAD = (
+    "Best-guess readings. This year has more weeks between the Transfiguration and the "
+    "Fast of the Assumption than the Tōnats'oyts First Volume prints, and its rubric "
+    "(p.519) fills them from the pattern printed after the Theophany octave (pp.459-460, "
+    "1-2 Timothy with John). The reading the rubric names for this day was already read "
+    "in January this year, so the next reading of the pattern is given instead. That "
+    "follows the published calendar in every year it can be checked; the Tōnats'oyts "
+    "itself does not state it. Filter on Source/Confidence if you need only validated "
+    "readings.")
 
 _NOTE_JOHN_FORERUNNER = (
     "Nativity of John the Forerunner (nominal Jan 14) transferred to this "
@@ -3641,28 +3828,6 @@ def _tier_generative_saint(d):
         note=_NOTE_GENERATIVE_SAINT)
 
 
-def _tier_generative_continua(d):
-    # Generative continua best-guess: the Fast-of-the-Assumption Wed/Fri continua
-    # tail (a window no grid slot covers, whose deep positions carry long-summer
-    # variants the strict filter cannot ship). Labeled, never validated.
-    gc = _generative_continua(d)
-    if gc is None:
-        return None
-    return _TierResult(
-        # The position label, not a frozen "Fast day": this is a calendar-derived
-        # component, and a readings tier stating one in its own words is the defect
-        # build_table.unanimous_feast exists to prevent -- it just was not reachable
-        # from the table, so nothing caught it. The literal was correct until the
-        # weekly fast learned its weekday, at which point these 16 Wed/Fri days
-        # disagreed with the rule that names every other one of them, and the marker
-        # (matching _POSITION_COMPONENT_RE) suppressed the split rather than losing
-        # to it. Asking _position_label makes drift impossible by construction.
-        # The fallback keeps the contract that a served name is never empty.
-        label=_position_label(d) or "Fast day", season="Fast of the Assumption",
-        readings=gc, source="generative-continua", confidence="best-guess",
-        note=_NOTE_GENERATIVE_CONTINUA)
-
-
 def _tier_annunciation(d):
     # Annunciation (Apr 7) collision composite best-guess: the validated AnnE
     # keyspace had no entry for this year's Easter offset (a single-sample or unseen
@@ -3730,18 +3895,21 @@ def _tier_first_volume_winter_continua(d):
 
 
 def _tier_first_volume_summer_continua(d):
-    # First-Volume movable ordinary-time continua (summer arc): the after-Transfiguration
-    # Sundays reached as a blank only in the earliest-Easter years (2008). Source-derived
-    # from the First Volume (winter 1-2 Timothy + John continua bridged forward per the
-    # p.460/line-75 rubric); best-guess, never validated. See _first_volume_summer_continua.
+    # The after-Vardavar weeks the First Volume reads from the after-octave pattern
+    # (p519.041-049): the Fourth to Sixth Sundays and their Wednesdays and Fridays in the
+    # year-types the validated table does not hold. Source-derived where the day is read
+    # as the rubric names it; best-guess where it takes the next reading of the pattern
+    # because January read that one. See _first_volume_summer_continua.
     sv = _first_volume_summer_continua(d)
     if sv is None:
         return None
-    label, refs = sv
+    label, refs, as_printed = sv
     return _TierResult(
         label=label, season="After Transfiguration", readings=refs,
-        source="first-volume-continua", confidence="best-guess",
-        note=_NOTE_FIRST_VOLUME_SUMMER_CONTINUA)
+        source="first-volume-continua",
+        confidence="source-derived" if as_printed else "best-guess",
+        note=(_NOTE_FIRST_VOLUME_SUMMER_CONTINUA if as_printed
+              else _NOTE_FIRST_VOLUME_SUMMER_CONTINUA_NEXT_UNREAD))
 
 
 def _tier_john_forerunner(d):
@@ -3797,7 +3965,7 @@ def _tier_fallback(d):
 
 _TIERS = (
     _tier_prelent_cohort, _tier_validated_table, _tier_embedded_composite,
-    _tier_cycle_saint, _tier_generative_saint, _tier_generative_continua,
+    _tier_cycle_saint, _tier_generative_saint,
     _tier_annunciation, _tier_presentation_eve,
     _tier_first_volume_winter_continua, _tier_first_volume_summer_continua,
     _tier_john_forerunner, _tier_nativity_octave, _tier_fallback,

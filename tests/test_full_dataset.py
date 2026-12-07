@@ -28,11 +28,11 @@ from tests._reference_cache import requires_reference_cache  # noqa: E402
 # Structurally-validated tiers (bound by the 0-wrong contract) vs. the labeled tiers
 # that ship readings but are not cache cross-year validated (tracked separately).
 VALIDATED = {"validated-table", "validated-composite", "first-volume-cohort"}
-# Best-effort tiers: the generative best-guess laydown/continua, and the Second-Volume
+# Best-effort tiers: the generative best-guess laydown, and the Second-Volume
 # directory cycle. The cycle tier is build-time checked for cache consistency
 # (dev/build_second_volume_cycles.py drops any entry contradicted by ground truth), so
 # it ships 0 wrong on the cache -- asserted below.
-BEST_EFFORT = {"generative-saint", "generative-continua", "second-volume-cycle"}
+BEST_EFFORT = {"generative-saint", "second-volume-cycle"}
 DIRECTORY = {"second-volume-cycle"}
 
 # Raised per chunk as coverage climbs toward 100%. Chunk 4 (length-classed
@@ -55,8 +55,8 @@ COVERAGE_PCT_FLOOR = float(os.environ.get("COVERAGE_PCT_FLOOR", "98.9"))
 # Lower bound on processed reference days; guards against silent data loss.
 EXPECTED_TOTAL_DAYS = int(os.environ.get("EXPECTED_TOTAL_DAYS", "9495"))
 # Floor on the fraction of all days that ship ANY readings (validated + best-guess).
-# chunk 15 (generative-continua: Fast-of-Assumption Wed/Fri lectio-continua tail)
-# lifts coverage to ~99.4%.
+# chunk 15 (the after-Vardavar Wed/Fri continua tail, since 2026-12 served by the
+# First-Volume rule in _first_volume_summer_continua) lifts coverage to ~99.4%.
 COVERAGE_ANY_PCT_FLOOR = float(os.environ.get("COVERAGE_ANY_PCT_FLOOR", "99.4"))
 # chunk 16 (Second-Volume directory cycle tier: per-year-type saint resolved from the
 # Tonatsoyts Second Volume, matched by Easter date) adds 16 cache-exact, 0-wrong days

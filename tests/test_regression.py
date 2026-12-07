@@ -363,16 +363,18 @@ class TestWinterSourceMarch(unittest.TestCase):
 
 @requires_reference_cache
 class TestAssumptionFastContinua(unittest.TestCase):
-    """Locks the Easter-md banding of the Fast-of-the-Assumption Wed/Fri continua: at span-28
-    index 7 the same (span, idx, wd) bucket conflated 2Tim 2.20-26 (Easter 04-05, taregir Թ)
-    with 1Tim 5.17-6.5 (Easter 04-04); the modal shipped the wrong one to 2015/2026. Banding
-    by Gregorian Easter date separates them."""
+    """The Wednesday of the fourth week after Vardavar reads the Third Wednesday of the
+    after-octave pattern (2 Tim 2.20-26) when Easter is April 5, and the Second (1 Tim
+    5.17-6.5) when it is April 4: January reached the Second Wednesday in the first case
+    and not in the second. The tier that serves it is the First-Volume rule
+    (``_first_volume_summer_continua``); it replaced a per-Easter-date modal table that
+    held the same two answers without the reason."""
 
     def test_2015_2026_08_05_continua(self):
         expected = ["St. Paul's Second Epistle to Timothy 2.20-26", "John 6.48-54"]
         for y in (2015, 2026):
             res = compute_armenian_lectionary(datetime.date(y, 8, 5))
-            self.assertEqual(res["Source"], "generative-continua",
+            self.assertEqual(res["Source"], "first-volume-continua",
                              f"{y}-08-05 should ship from the continua tier")
             self.assertEqual(res["ReadingsList"], expected)
             self.assertEqual(res["ReadingsList"], list(_ref_readings(y, 8, 5)),
