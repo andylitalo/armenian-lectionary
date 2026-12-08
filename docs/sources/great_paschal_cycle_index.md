@@ -45,7 +45,7 @@ This is a **closed form** — `dev/paschal_index.py::taregir_for(year)` computes
 the Julian Easter algorithm with no table at all, and `taregir_pair_for(year)` the whole
 cell, both letters of a leap pair.
 
-### Validation (and one OCR correction)
+### Validation (and three transcription corrections)
 
 `taregir_pair_for` reproduces **all 171 transcribed years** (1909–2079). It originally
 disagreed on three:
