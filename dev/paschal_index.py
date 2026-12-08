@@ -17,10 +17,13 @@ Easter date**. Letter position k (Ա=1 … Փ=35) == Julian Easter on (March 21 
 
 i.e. the 35 possible Julian Easter dates in order. Leap years carry **two** letters;
 the *second* is the Easter-date code, the first is the bissextile/solar (weekday)
-adjustment. This is verified against the OCR'd CSV: 170 / 171 years agree with the
-closed-form ``taregir_for`` below; the lone exception (2034, CSV ``Ջ`` vs computed
-``Զ``) is a transcription error — independently confirmed because 2062 (also ``Ջ``)
-has Julian Easter Apr 17, the true ``Ջ`` date.
+adjustment: always the letter after the second, with ``Ք`` (the leap-year twin of ``Փ``,
+see ``docs/sources/second_volume_index.md``) after ``Փ``. ``taregir_pair_for`` gives
+both. This is verified against the OCR'd CSV, now 171 / 171. The transcription had
+three errors the closed form caught: 2034 (CSV ``Ջ`` vs computed ``Զ``; independently
+confirmed because 2062, also ``Ջ``, has Julian Easter Apr 17, the true ``Ջ`` date), and
+1956 and 2040 (CSV ``ԻՑ`` vs ``ՒՑ``: the first letter of a leap pair, which this
+validator once left unchecked).
 
 Consequence for the engine (Julian vs Gregorian)
 ------------------------------------------------
@@ -48,6 +51,9 @@ import os
 
 # Armenian alphabet, in order; position k (1-based) == Julian Easter on Mar 21 + k.
 ALPHA = "ԱԲԳԴԵԶԷԸԹԺԻԼԽԾԿՀՁՂՃՄՅՆՇՈՉՊՋՌՍՎՏՐՑՒՓ"
+# The 36 calendar letters (as dev/second_volume_index.py): ALPHA plus Ք, which is never an
+# Easter-date code, only the first letter of the leap pair whose second is Փ.
+LEAP_ALPHA = ALPHA + "Ք"
 
 CSV_PATH = os.path.join(os.path.dirname(__file__), os.pardir,
                         "docs", "sources", "great_paschal_cycle_index.csv")
@@ -87,9 +93,18 @@ def taregir_for(year: int) -> str:
     return ALPHA[k - 1]
 
 
-def validate_csv(path: str = CSV_PATH):
-    """Compare the closed-form Taregir against the OCR'd CSV; return list of
-    (year, csv_taregir, csv_easter_letter, expected_letter) mismatches."""
+def taregir_pair_for(year: int) -> str:
+    """The Taregir as the table prints it: one letter in a common year; in a Julian leap
+    year two, the letter after ``taregir_for(year)`` (Ք after Փ) and then that letter."""
+    code = taregir_for(year)
+    if year % 4:
+        return code
+    return LEAP_ALPHA[LEAP_ALPHA.index(code) + 1] + code
+
+
+def validate_csv(path: str = CSV_PATH) -> list[tuple[int, str, str]]:
+    """Compare the closed-form Taregir against the OCR'd CSV, both letters of a leap
+    pair; return the list of (year, csv_taregir, expected_taregir) mismatches."""
     mism = []
     with open(path, encoding="utf-8") as f:
         next(f)
@@ -97,9 +112,9 @@ def validate_csv(path: str = CSV_PATH):
             if not row or not row[0].strip():
                 continue
             year, tar = int(row[0]), row[1].strip()
-            exp = taregir_for(year)
-            if tar[-1] != exp:                       # leap: 2nd letter is the code
-                mism.append((year, tar, tar[-1], exp))
+            exp = taregir_pair_for(year)
+            if tar != exp:
+                mism.append((year, tar, exp))
     return mism
 
 
@@ -107,7 +122,7 @@ if __name__ == "__main__":
     bad = validate_csv()
     n = sum(1 for _ in open(CSV_PATH, encoding="utf-8")) - 1
     print(f"validated {n} years; {len(bad)} mismatch(es)")
-    for year, tar, got, exp in bad:
+    for year, tar, exp in bad:
         je = julian_easter_gregorian(year)
-        print(f"  {year}: CSV {tar!r} (last {got!r}) vs computed {exp!r} "
+        print(f"  {year}: CSV {tar!r} vs computed {exp!r} "
               f"[Julian Easter = {je:%b %d} Gregorian]")
