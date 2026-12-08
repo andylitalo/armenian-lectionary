@@ -21,7 +21,7 @@ For every civil year, two Armenian-letter codes:
 - **Taregir** (Տարեգիր, the *year-letter* / Dominical letter) — see below. Leap years
   carry **two** Taregir letters.
 
-The page header states the layout explicitly: «ՅԱՌԱՋՆՈՒՄ ՏՈՂԻ … ԵՆ **ՎԵՐԱԴԻՐՔ**, ԻՍԿ
+The page header states the layout explicitly: «ՅԱՌԱՋՆՈՒՄ ՏՈՂԻ … ԵՆ **ՎԵՐԱԴԻՐՔ** ԻՍԿ
 Ի ՏՈՒՓՍ ԵՆ **ՏԱՐԵԳԻՐՔ**» — *"in the topmost line are the Epacts; in the boxes are the
 Year-letters."* Rows step by 19 years; each row holds 19 consecutive years.
 
