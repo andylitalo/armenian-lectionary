@@ -4,7 +4,7 @@
   "entries_per_keyspace": {
    "C": 9,
    "CF": 0,
-   "AnnE": 16,
+   "AnnE": 13,
    "PrLE": 8,
    "EB": 1299,
    "E": 171,
@@ -28,7 +28,7 @@
    "PnFer": 2,
    "AdvSatL": 165,
    "AdvSatBL": 165,
-   "AdvSat": 13,
+   "AdvSat": 14,
    "AdvSatB": 6,
    "PnSaintMD": 36,
    "PnSaintB": 44,
@@ -77,7 +77,7 @@
    "AS": 28,
    "EX": 67,
    "HEB": 294,
-   "HE": 29,
+   "HE": 30,
    "HEpB": 90,
    "HEp": 8,
    "TH": 0,
@@ -227,24 +227,6 @@
   },
   "CF": {},
   "AnnE": {
-   "04-07:2": {
-    "feast": "Third day of Easter — Annunciation to the Virgin Mary",
-    "observance_ids": [
-     "third_day_of_easter",
-     "annunciation_to_the_virgin"
-    ],
-    "readings": [
-     "Song of Solomon 1.2-11",
-     "Proverbs 11.30-12.4",
-     "Isaiah 52.7-10",
-     "Zechariah 2.10-13",
-     "Malachi 3.1-2",
-     "St. Paul's Second Epistle to the Corinthians 6.16-7.1",
-     "Luke 1.26-38",
-     "Luke 24.13-35",
-     "Luke 24.1-12"
-    ]
-   },
    "04-06:2": {
     "feast": "Third day of Easter",
     "observance_ids": [
@@ -291,24 +273,6 @@
      "Proverbs 1.2-9",
      "Isaiah 40.1-8",
      "Matthew 20.17-28"
-    ]
-   },
-   "04-07:3": {
-    "feast": "Fourth day of Easter — Annunciation to the Virgin Mary",
-    "observance_ids": [
-     "fourth_day_of_easter",
-     "annunciation_to_the_virgin"
-    ],
-    "readings": [
-     "Song of Solomon 1.2-11",
-     "Proverbs 11.30-12.4",
-     "Isaiah 52.7-10",
-     "Zechariah 2.10-13",
-     "Malachi 3.1-2",
-     "St. Paul's Second Epistle to the Corinthians 6.16-7.1",
-     "Luke 1.26-38",
-     "Luke 24.36-40",
-     "Luke 24.13-35"
     ]
    },
    "04-06:1": {
@@ -467,26 +431,6 @@
      "Mark 1.35-45"
     ]
    },
-   "04-07:11": {
-    "feast": "Twelfth day of Eastertide — Annunciation to the Virgin Mary",
-    "observance_ids": [
-     "twelfth_day_of_eastertide",
-     "annunciation_to_the_virgin"
-    ],
-    "readings": [
-     "Song of Solomon 1.2-11",
-     "Proverbs 11.30-12.4",
-     "Isaiah 52.7-10",
-     "Zechariah 2.10-13",
-     "Malachi 3.1-2",
-     "St. Paul's Second Epistle to the Corinthians 6.16-7.1",
-     "Luke 1.26-38",
-     "Luke 5.17-26",
-     "John 1.43-51",
-     "Matthew 6.1-21",
-     "Mark 2.1-12"
-    ]
-   },
    "04-07:7": {
     "feast": "Octave of Easter (New Sunday) — Annunciation to the Virgin Mary",
     "observance_ids": [
@@ -523,7 +467,7 @@
      "Acts of the Apostles 13.25-33",
      "Mark 6.14-29",
      "Acts of the Apostles 5.12-33",
-     "St. James General Epistle 2.14-20",
+     "St. James General Epistle 2.14-26",
      "John 21.15-25"
     ]
    }
@@ -805,7 +749,7 @@
      "Acts of the Apostles 13.25-33",
      "Mark 6.14-29",
      "Acts of the Apostles 5.12-33",
-     "St. James General Epistle 2.14-20",
+     "St. James General Epistle 2.14-26",
      "John 21.15-25"
     ]
    },
@@ -5833,7 +5777,7 @@
      "Acts of the Apostles 13.25-33",
      "Mark 6.14-29",
      "Acts of the Apostles 5.12-33",
-     "St. James General Epistle 2.14-20",
+     "St. James General Epistle 2.14-26",
      "John 21.15-25"
     ]
    },
@@ -9902,7 +9846,7 @@
      "Acts of the Apostles 13.25-33",
      "Mark 6.14-29",
      "Acts of the Apostles 5.12-33",
-     "St. James General Epistle 2.14-20",
+     "St. James General Epistle 2.14-26",
      "John 21.15-25"
     ]
    },
@@ -11072,7 +11016,7 @@
      "Acts of the Apostles 13.25-33",
      "Mark 6.14-29",
      "Acts of the Apostles 5.12-33",
-     "St. James General Epistle 2.14-20",
+     "St. James General Epistle 2.14-26",
      "John 21.15-25"
     ]
    },
@@ -11898,7 +11842,7 @@
      "Acts of the Apostles 13.25-33",
      "Mark 6.14-29",
      "Acts of the Apostles 5.12-33",
-     "St. James General Epistle 2.14-20",
+     "St. James General Epistle 2.14-26",
      "John 21.15-25"
     ]
    },
@@ -13122,7 +13066,7 @@
      "Acts of the Apostles 13.25-33",
      "Mark 6.14-29",
      "Acts of the Apostles 5.12-33",
-     "St. James General Epistle 2.14-20",
+     "St. James General Epistle 2.14-26",
      "John 21.15-25"
     ]
    },
@@ -17246,7 +17190,7 @@
      "Acts of the Apostles 13.25-33",
      "Mark 6.14-29",
      "Acts of the Apostles 5.12-33",
-     "St. James General Epistle 2.14-20",
+     "St. James General Epistle 2.14-26",
      "John 21.15-25"
     ]
    }
@@ -17398,7 +17342,7 @@
      "Acts of the Apostles 13.25-33",
      "Mark 6.14-29",
      "Acts of the Apostles 5.12-33",
-     "St. James General Epistle 2.14-20",
+     "St. James General Epistle 2.14-26",
      "John 21.15-25"
     ]
    },
@@ -22680,15 +22624,15 @@
     ]
    },
    "52:2:Sat": {
-    "feast": "Sts. Gregory and Nicholas the Wonderworkers, and the Other Nicholas the Bishop and Myron the Bishop",
+    "feast": "St. Nicholas the Wonderworker, Bishop of Myra — Sts. Gregory the Wonderworker, Nicholas the Bishop and Myron the Bishop",
     "observance_ids": [
-     "gregory_and_nicholas_wonderworkers"
+     "nicholas_wonderworker_the_bishop",
+     "gregory_the_wonderworker"
     ],
     "readings": [
-     "Wisdom 10.9-12",
-     "John 10.11-16",
-     "Malachi 2.5-7",
-     "St. Peter's First Epistle General 5.1-7"
+     "Ezekiel 3.16-19",
+     "St. Paul's Second Epistle to Timothy 3.10-15",
+     "John 10.11-16"
     ]
    },
    "48:2:Tue": {
@@ -24657,15 +24601,15 @@
     ]
    },
    "52:4:Sat": {
-    "feast": "Sts. Gregory and Nicholas the Wonderworkers, and the Other Nicholas the Bishop and Myron the Bishop",
+    "feast": "St. Nicholas the Wonderworker, Bishop of Myra — Sts. Gregory the Wonderworker, Nicholas the Bishop and Myron the Bishop",
     "observance_ids": [
-     "gregory_and_nicholas_wonderworkers"
+     "nicholas_wonderworker_the_bishop",
+     "gregory_the_wonderworker"
     ],
     "readings": [
-     "Wisdom 10.9-12",
-     "John 10.11-16",
-     "Malachi 2.5-7",
-     "St. Peter's First Epistle General 5.1-7"
+     "Ezekiel 3.16-19",
+     "St. Paul's Second Epistle to Timothy 3.10-15",
+     "John 10.11-16"
     ]
    },
    "48:4:Tue": {
@@ -25699,6 +25643,17 @@
    }
   },
   "AdvSat": {
+   "2:Sat": {
+    "feast": "St. Nicholas the Wonderworker, Bishop of Myra",
+    "observance_ids": [
+     "nicholas_wonderworker_the_bishop"
+    ],
+    "readings": [
+     "Ezekiel 3.16-19",
+     "St. Paul's Second Epistle to Timothy 3.10-15",
+     "John 10.11-16"
+    ]
+   },
    "3:Sat": {
     "feast": "Sts. James of Nisibis, Marouke the Hermit and Mellitus the Bishop",
     "observance_ids": [
@@ -26177,7 +26132,7 @@
      "Proverbs 8.33-36",
      "Hosea 10.12",
      "Amos 5.10-14",
-     "Acts of the Apostles 2.25-32",
+     "Acts of the Apostles 20.25-32",
      "John 10.11-16"
     ]
    },
@@ -26265,7 +26220,7 @@
      "Proverbs 8.33-36",
      "Hosea 10.12",
      "Amos 5.10-14",
-     "Acts of the Apostles 2.25-32",
+     "Acts of the Apostles 20.25-32",
      "John 10.11-16"
     ]
    },
@@ -26290,7 +26245,7 @@
      "Proverbs 8.33-36",
      "Hosea 10.12",
      "Amos 5.10-14",
-     "Acts of the Apostles 2.25-32",
+     "Acts of the Apostles 20.25-32",
      "John 10.11-16"
     ]
    },
@@ -26733,7 +26688,7 @@
      "Proverbs 8.33-36",
      "Hosea 10.12",
      "Amos 5.10-14",
-     "Acts of the Apostles 2.25-32",
+     "Acts of the Apostles 20.25-32",
      "John 10.11-16"
     ]
    },
@@ -26848,7 +26803,7 @@
      "Proverbs 8.33-36",
      "Hosea 10.12",
      "Amos 5.10-14",
-     "Acts of the Apostles 2.25-32",
+     "Acts of the Apostles 20.25-32",
      "John 10.11-16"
     ]
    },
@@ -26910,7 +26865,7 @@
      "Proverbs 8.33-36",
      "Hosea 10.12",
      "Amos 5.10-14",
-     "Acts of the Apostles 2.25-32",
+     "Acts of the Apostles 20.25-32",
      "John 10.11-16"
     ]
    },
@@ -27453,7 +27408,7 @@
      "Proverbs 8.33-36",
      "Hosea 10.12",
      "Amos 5.10-14",
-     "Acts of the Apostles 2.25-32",
+     "Acts of the Apostles 20.25-32",
      "John 10.11-16"
     ]
    },
@@ -27516,7 +27471,7 @@
      "Proverbs 8.33-36",
      "Hosea 10.12",
      "Amos 5.10-14",
-     "Acts of the Apostles 2.25-32",
+     "Acts of the Apostles 20.25-32",
      "John 10.11-16"
     ]
    },
@@ -27654,7 +27609,7 @@
      "Proverbs 8.33-36",
      "Hosea 10.12",
      "Amos 5.10-14",
-     "Acts of the Apostles 2.25-32",
+     "Acts of the Apostles 20.25-32",
      "John 10.11-16"
     ]
    },
@@ -28180,7 +28135,7 @@
      "Proverbs 8.33-36",
      "Hosea 10.12",
      "Amos 5.10-14",
-     "Acts of the Apostles 2.25-32",
+     "Acts of the Apostles 20.25-32",
      "John 10.11-16"
     ]
    },
@@ -28243,7 +28198,7 @@
      "Proverbs 8.33-36",
      "Hosea 10.12",
      "Amos 5.10-14",
-     "Acts of the Apostles 2.25-32",
+     "Acts of the Apostles 20.25-32",
      "John 10.11-16"
     ]
    },
@@ -28381,7 +28336,7 @@
      "Proverbs 8.33-36",
      "Hosea 10.12",
      "Amos 5.10-14",
-     "Acts of the Apostles 2.25-32",
+     "Acts of the Apostles 20.25-32",
      "John 10.11-16"
     ]
    },
@@ -31408,7 +31363,7 @@
      "Proverbs 8.33-36",
      "Hosea 10.12",
      "Amos 5.10-14",
-     "Acts of the Apostles 2.25-32",
+     "Acts of the Apostles 20.25-32",
      "John 10.11-16"
     ]
    },
@@ -31537,7 +31492,7 @@
      "Proverbs 8.33-36",
      "Hosea 10.12",
      "Amos 5.10-14",
-     "Acts of the Apostles 2.25-32",
+     "Acts of the Apostles 20.25-32",
      "John 10.11-16"
     ]
    },
@@ -32759,7 +32714,7 @@
      "Proverbs 8.33-36",
      "Hosea 10.12",
      "Amos 5.10-14",
-     "Acts of the Apostles 2.25-32",
+     "Acts of the Apostles 20.25-32",
      "John 10.11-16"
     ]
    },
@@ -52894,15 +52849,15 @@
     ]
    },
    "52:20": {
-    "feast": "Sts. Gregory and Nicholas the Wonderworkers, and the Other Nicholas the Bishop and Myron the Bishop",
+    "feast": "St. Nicholas the Wonderworker, Bishop of Myra — Sts. Gregory the Wonderworker, Nicholas the Bishop and Myron the Bishop",
     "observance_ids": [
-     "gregory_and_nicholas_wonderworkers"
+     "nicholas_wonderworker_the_bishop",
+     "gregory_the_wonderworker"
     ],
     "readings": [
-     "Wisdom 10.9-12",
-     "John 10.11-16",
-     "Malachi 2.5-7",
-     "St. Peter's First Epistle General 5.1-7"
+     "Ezekiel 3.16-19",
+     "St. Paul's Second Epistle to Timothy 3.10-15",
+     "John 10.11-16"
     ]
    },
    "48:16": {
@@ -54548,6 +54503,17 @@
      "Luke 12.13-31"
     ]
    },
+   "20": {
+    "feast": "St. Nicholas the Wonderworker, Bishop of Myra",
+    "observance_ids": [
+     "nicholas_wonderworker_the_bishop"
+    ],
+    "readings": [
+     "Ezekiel 3.16-19",
+     "St. Paul's Second Epistle to Timothy 3.10-15",
+     "John 10.11-16"
+    ]
+   },
    "3": {
     "feast": "Third day of the Fast of Advent",
     "observance_ids": [
@@ -55508,7 +55474,7 @@
      "Proverbs 8.33-36",
      "Hosea 10.12",
      "Amos 5.10-14",
-     "Acts of the Apostles 2.25-32",
+     "Acts of the Apostles 20.25-32",
      "John 10.11-16"
     ]
    },

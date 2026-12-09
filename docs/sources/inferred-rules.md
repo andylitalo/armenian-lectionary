@@ -28,10 +28,10 @@ book's own.
 | IR-1 | In a leap year no pooled saint is kept twice and none is omitted | adopted 2026-12-09 |
 | IR-2 | On a day printed "A, — and B" the first-named canon's readings are read | adopted 2026-12-09, confirmed by the Antelias Օրացոյց |
 | IR-3 | In the borrowed summer week, a Wednesday or Friday already read in January gives way to the next unread one | adopted 2026-12-09 |
-| IR-4 | The Nativity octave day on the Barekendan Sunday of the Catechumens | proposed; waiting for the 2008 Օրացոյց |
-| IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel | proposed; waiting for the 2019 Օրացոյց |
+| IR-4 | The Nativity octave day on the Barekendan Sunday of the Catechumens | adopted 2026-12-09; the 2008 Օրացոյց is still wanted |
+| IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel and its Midday readings | adopted 2026-12-09; the 2019 Օրացոյց is still wanted |
 | IR-6 | The Great Paschal table's two cells for 1956 and 2040 are corrected by its pattern | adopted 2026-12-09 |
-| IR-7 | The Presentation on the Bun Barekendan Sunday reads the feast's Midday and then the Sunday's | adopted 2026-12-09, on the Antelias Օրացոյց |
+| IR-7 | The Presentation on a Barekendan Sunday reads the feast's Midday and then the Sunday's | adopted 2026-12-09, on the Antelias Օրացոյց; extended the same day to the Barekendan of the Catechumens |
 
 ---
 
@@ -172,7 +172,10 @@ sacredtradition.am pending the Օրացոյց.
 
 ## Proposed and lately decided
 
-IR-2 to IR-7 are adopted. IR-4 and IR-5 were adopted on 2026-12-09 and are not yet built. Each is an open question from the verification of
+IR-2 to IR-7 are adopted and built. A day the engine serves by IR-3, IR-4, IR-5 or IR-7
+carries `Confidence: "inferred-rule"` and a `Note` that names the rule and this file
+(`tests/test_print_corrections.py` counts them: 156, 7, 20 and 26 days in 2001–2532).
+Each is an open question from the verification of
 2026-12; the write-ups and line images are in the review report
 (`church/docs/lectionary-verification/report/`).
 
@@ -209,6 +212,8 @@ again. The same logic as IR-1.
 **Would confirm.** The Օրացոյց for 2021-08-06 (to hand), 2015-08-05 or 2026-08-07.
 **Status.** Adopted by the maintainer, 2026-12-09. **Confirmed** the same day by the Antelias
 Օրացոյց for 2021-08-06 (2 Timothy 3.1–7; John 6.64–72).
+**Applied.** `engine._first_volume_summer_continua`; the 156 days are labelled
+`inferred-rule` (they were `best-guess`).
 
 ### IR-4. The Nativity octave day on the Barekendan Sunday of the Catechumens
 
@@ -230,6 +235,9 @@ the feast's first, which is what the engine serves now as a best guess.
 **Would confirm.** The Օրացոյց for 2008-01-13.
 **Status.** Adopted by the maintainer, 2026-12-09, as candidate (iii): both sets whole, the
 octave's first. No dated calendar yet stands behind it; the 2008 Օրացոյց is still wanted.
+**Applied.** `engine._nativity_octave_composite`: Luke 2.8–14, Luke 2.15–20, Luke 3.1–4.13,
+Colossians 2.8–15, Luke 2.21, then Isaiah 61.10–62.9, 2 Timothy 2.15–26, John 6.15–21.
+Seven days in 2001–2532 (January 13 at Easter−70), labelled `inferred-rule`.
 
 ### IR-5. The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel
 
@@ -251,16 +259,35 @@ Annunciation's seven, then Luke 21.5–38, Isaiah 66.1–24, Colossians 2.8–3.
 readings are kept in every source; they differ only in order.
 **Would confirm.** The Օրացոյց for 2019-04-07.
 **Status.** Adopted by the maintainer, 2026-12-09: the Sunday's morning Gospel and its
-three Midday readings are kept beside the Annunciation's seven. The order stays as the
-engine has it (the Sunday's first) until the 2019 Օրացոյց is read.
+three Midday readings are kept beside the Annunciation's seven.
+**Applied.** `engine._annunciation_composite` (`_ANN_DAY_MIDDAY_KEPT`): Luke 21.5–38, the
+Annunciation's seven, then Isaiah 66.1–24, Colossians 2.8–3.17, Matthew 22.34–23.39. Twenty
+days in 2001–2532, labelled `inferred-rule`. The order (morning Gospel, feast, the Sunday's
+Midday) is the order of the offices; the sources differ on it and the 2019 Օրացոյց would
+settle it. sacredtradition.am has the first eight readings on 2019-04-07; the three added
+are registered in `dev/source_corrections.INFERRED_RULE_ADDITIONS`.
 
 **IR-2 applied to December 5 (2026-12-09).** When St. Nicholas and Gregory the
 Wonderworker are joined on a Saturday, the print names Nicholas first (p575.024, p559.070),
 so his readings are the day's: Ezekiel 3.16–19, 2 Timothy 3.10–15, John 10.11–16. The
 Etchmiadzin Օրացոյց for 2026-12-05 prints exactly this. sacredtradition.am and the engine
 name Gregory first and serve the other canon on 2020-12-05 and 2026-12-05. The maintainer
-decided to follow the print and the Օրացոյց; not yet built, since it changes validated
-entries.
+decided to follow the print and the Օրացոյց.
+
+Built 2026-12-09 as a correction of the source on read
+(`dev/source_corrections.apply_nicholas_joined_saturday`): on a December 5 that is a
+Saturday the day is named by its two canons, Nicholas of Myra (First Volume p545.060–071)
+and then Gregory the Wonderworker (p544.001–013), and reads Nicholas's three. Served years:
+2009, 2015, 2020, 2026. The November 25 joined day (Advent beginning November 19; 2006,
+2017, 2023) names Gregory first in all five sections that have it (p568.018, p583.058,
+p598.065, p613.084, p631.085) and keeps his readings.
+
+Five sections have the December 5 Saturday. Four name Nicholas first: Ա (p559.070), Ը
+(p575.024), Կ (p590.016), Ն (p605.021). The fifth, Ս (Easter April 19), prints "5. Sat.
+Gregory and Nicholas" (p621.024, read on the line image). The correction is applied to
+all five alike, because December 5 is Nicholas's own Saturday in each. No year of section
+Ս falls in 2001–2027 (the next is 2071). An Օրացոյց for 1981, 1987 or 1992 would show
+whether the Church followed that row's order.
 
 ### IR-6. Two cells of the Great Paschal table corrected by its pattern
 
@@ -290,7 +317,23 @@ canon says what becomes of the Sunday's Midday (p466.059–069).
 reading on that day, and neither has the engine (validated entry).
 
 **Would change.** Three readings added on 1999-, 2010- and 2021-02-14 and every later
-year of the type. Not built yet; it changes a validated entry.
+year of the type.
+
+**Extended to the Barekendan of the Catechumens (2026-12-09).** When Easter is April 25,
+February 14 is the Fifth Sunday and the Barekendan of the Fast of the Catechumens (1943,
+2038, 2190, 2258, 2326, 2410). Section Փ names all of them on the day (p636.017–019) and
+gives no order of readings. By analogy with the Antelias entry for 2021-02-14 and with
+IR-4, the feast's readings are read as on any February 14 and then that Sunday's three:
+Isaiah 61.10–62.9, 2 Timothy 2.15–26, John 6.15–21. No calendar stands behind this case;
+the Օրացոյց for 1943 would confirm it.
+
+**Applied.** `engine._presentation_on_barekendan`, served by its own tier above the
+validated table (`_tier_presentation_on_barekendan`), by Easter offset: −49 (21 days in
+2001–2532, including leap years with Easter April 3) and −70 (5 days). The Sunday's own
+morning Gospel is not read; the feast's morning takes its place (p463.045–047). The two
+cached days leave the validated tier, and what the engine adds to the source on them is
+registered in `dev/source_corrections.INFERRED_RULE_ADDITIONS`. Citations are the
+engine's own for those Sundays (Romans 13.11–14.26 in its numbering).
 
 **Would confirm.** The Etchmiadzin Օրացոյց for 2021, 2010 or 1999, February 14.
 

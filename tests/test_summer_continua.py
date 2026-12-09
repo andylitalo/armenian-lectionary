@@ -107,9 +107,13 @@ class TestFourWeekInterval(unittest.TestCase):
                     self.assertEqual(r["ReadingsList"], table[number])
                     if r["Source"] != "validated-table":
                         self.assertEqual(r["Source"], "first-volume-continua")
-                        # As the rubric names it -> source-derived; moved on -> best-guess.
+                        # As the rubric names it -> source-derived; moved on to the
+                        # next unread one -> inferred rule IR-3.
                         self.assertEqual(r["Confidence"],
-                                         "source-derived" if number == 2 else "best-guess")
+                                         "source-derived" if number == 2 else "inferred-rule")
+                        if number != 2:
+                            self.assertIn("IR-3", r["Note"])
+                            self.assertIn("docs/sources/inferred-rules.md", r["Note"])
 
     def test_no_day_of_these_weeks_is_withheld(self):
         """164 Wednesdays and Fridays of 2001-2532 used to be served without readings."""
