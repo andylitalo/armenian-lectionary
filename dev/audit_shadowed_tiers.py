@@ -1,7 +1,7 @@
 """DEV-ONLY: what the tiers that never win in range actually serve, and whether it holds up.
 
-``_tier_generative_saint`` and ``_tier_fallback`` win on no date in ``MIN_YEAR``-
-``MAX_YEAR``, so every reading test in the suite -- all of which compare the SERVED answer
+``_tier_second_volume_row``, ``_tier_generative_saint`` and ``_tier_fallback`` win on no
+date in ``MIN_YEAR``-``MAX_YEAR``, so every reading test in the suite -- all of which compare the SERVED answer
 to ground truth -- says nothing about either body. Neither is dead code: the range is
 env-overridable and ``_compute_lectionary`` has no range guard.
 
@@ -15,6 +15,15 @@ and classifies what it serves against the validated table:
   attested    no twin, but the saint identity the tier placed has a dominant reading set
               across its own validated-table days, and the tier serves that set.
   no-claim    no readings at all -- ``_tier_fallback``'s whole contract.
+  printed     ``_tier_second_volume_row`` only. That tier serves the Second Volume's row
+              INSTEAD of the table, in year types the table was never compared on, so the
+              table cannot attest it; its oracle is the laydown
+              (``docs/sources/second_volume_laydown.tsv``, laid onto year types by
+              ``dev/build_cycles_from_laydown.py``). The day's first commemoration is the
+              first canon of the row that file has for the year type and date.
+  inferred-rule  the same, for a row the print does not have: it rests on an inferred
+              rule registered in ``docs/sources/inferred-rules.md``, and the day is served
+              with ``Confidence: inferred-rule``.
   unverified  none of the above: the tier serving a reading nothing attests.
 
 Run this before widening ``LECTIONARY_MAX_YEAR``; ``--to`` the new bound must report
@@ -49,6 +58,9 @@ PROBE_TO = 2130
 
 VALIDATED = "validated-table"
 ATTESTED = {"twin", "attested"}
+# Verdicts of the Second Volume row tier, whose oracle is the laydown, not the table.
+SOURCED = {"printed", "inferred-rule"}
+SECOND_VOLUME_ROW = "_tier_second_volume_row"
 
 
 @dataclass(frozen=True)
@@ -177,11 +189,45 @@ def _claim(d, tier_name, probe_to):
                   served["Liturgical Day"], tuple(served["ReadingsList"]))
 
 
+_LAYDOWN = None
+
+
+def _laydown_record(d):
+    """The record the laydown TSV gives ``d``'s year type for the date, laid out afresh by
+    the build (not read from the shipped artifact), or None."""
+    global _LAYDOWN
+    if _LAYDOWN is None:
+        from dev import build_cycles_from_laydown as build
+        _LAYDOWN = build.build(build.load_laydown())
+    easter, leap = engine._year_type(d.year)
+    rec = _LAYDOWN.get(easter, {}).get(f"{d.month:02d}-{d.day:02d}")
+    if isinstance(rec, dict):
+        rec = rec.get("leap" if leap else "common")
+    return rec or None
+
+
+def _classify_second_volume_row(claim, win):
+    """Judge a day the Second Volume row tier served against the laydown."""
+    rec = _laydown_record(claim.date)
+    if rec is None:
+        return win("unverified", "the laydown has no row for this year type and date")
+    served = engine._observance_ids(claim.name)
+    if rec[2][0] not in served:
+        return win("unverified", f"the laydown row names {rec[2]}, not what is served")
+    rule = rec[3] if len(rec) > 3 else None
+    if rule:
+        return win("inferred-rule", f"laydown row {'+'.join(rec[2])}, resting on {rule}")
+    return win("printed", f"laydown row {'+'.join(rec[2])}")
+
+
 def _classify(claim, twins, attest):
     """Judge a claim against the validated table. Routes are in the module docstring."""
     def win(verdict, detail):
         return WinDay(claim.date, claim.tier, claim.coordinate, claim.name,
                       claim.readings, verdict, detail)
+
+    if claim.tier == SECOND_VOLUME_ROW:
+        return _classify_second_volume_row(claim, win)
 
     if not claim.readings:
         # _tier_fallback: an explicit "not yet modeled", with no readings to be wrong about.
@@ -275,7 +321,7 @@ def main():
                   f"        {day.name}\n        {day.detail}")
 
     unverified = [day for days in report.win_days.values() for day in days
-                  if day.verdict not in ATTESTED and day.verdict != "no-claim"]
+                  if day.verdict not in ATTESTED | SOURCED and day.verdict != "no-claim"]
     print(f"\nUnverified win days: {len(unverified)}")
     for day in unverified:
         print(f"  {day.date.isoformat()} {day.tier}: {day.detail}")

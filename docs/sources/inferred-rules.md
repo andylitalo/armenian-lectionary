@@ -122,11 +122,14 @@ The rows quoted in the table were read on the line images on 2026-12-09. The com
 all 35 pairs was made from the laydown, whose rows the verification branch read from the
 transcription and, in part, the images.
 
-**Not yet served.** The rows are in `second_volume_cycles.json`, but on these days the
-validated table answers first, so nothing the engine serves has changed. 2016 and 2024
-already match the rule in their readings. The rest wait for the planned Second Volume tier
-that sits above the validated table for year types the cache never saw
-(`verification-verify-second-volume.md`, section 6.2). What will change then:
+**Served.** The rows are in `second_volume_cycles.json`, each record carrying the rule's
+id. In the pairs with no cached year (ՂՁ, ՀԿ, ԿԾ) the Second Volume tier that sits above
+the validated table serves them (`verification-verify-second-volume.md`, section 6.4), as
+`Confidence: inferred-rule` with a Note that names this rule. In the two pairs with a
+cached year (ԷԶ, ԻԺ) that tier is not consulted: 2016 and 2024 already match the rule in
+their readings, July 23 and 30 of the ԷԶ years come from the cycle tier and are still
+labelled `source-derived`, and January 18 of the ԻԺ years comes from the table and still
+names Tryphon. What changed when the tier was built:
 
 - readings: August 1 in 2048, 2268, 2336 and 2420 (the Theologian's proper in
   place of Athanasius and Cyril's), and July 31, 2488 (Athanasius and Cyril's in place of
@@ -181,8 +184,9 @@ print) and never says whose Midday readings are read.
 (p615.034 against p564.030).
 **Precedent.** sacredtradition.am reads the first-named canon's on about 120 cached days,
 with none against.
-**Would change.** 18 days in type Ս (first 2060), where the print names the Atomians
-before Sargis and the engine reads Sargis's. 165 days rest on it.
+**Changed.** 18 days in type Ս (first 2060), where the print names the Atomians
+before Sargis and the engine read Sargis's; the printed row is now served, with the
+Atomians' readings. 165 days rest on it.
 **Would confirm.** Any Օրացոյց entry with readings for a joined day: 2022-02-15 and
 2023-02-06 (both to hand).
 **Checked 2026-12-09.** The Antelias Օրացոյց lists only the first-named canon's readings on

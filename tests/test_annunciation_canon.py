@@ -126,7 +126,11 @@ class TestSourceAndConfidence(unittest.TestCase):
                 res = _served(y)
                 if res["Source"] == "validated-table":
                     continue
-                if off in (-15, -14):
+                if off == -15:
+                    # Easter April 22: the Second Volume's own row for April 7 is served
+                    # (p628.024-025, the Annunciation alone; tests/test_second_volume_row).
+                    want = ("second-volume-cycle", "source-derived")
+                elif off == -14:
                     want = ("generative-composite", "best-guess")
                 else:
                     want = ("first-volume-canon", "source-derived")

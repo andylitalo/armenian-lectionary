@@ -1,7 +1,7 @@
-"""The two tiers that never win in range: that their bodies run, and what they serve.
+"""The tiers that never win in range: that their bodies run, and what they serve.
 
-``_tier_generative_saint`` and ``_tier_fallback`` win on no date in ``MIN_YEAR``-
-``MAX_YEAR``, so every reading test here -- all of which compare the SERVED answer to
+``_tier_second_volume_row``, ``_tier_generative_saint`` and ``_tier_fallback`` win on no
+date in ``MIN_YEAR``-``MAX_YEAR``, so every reading test here -- all of which compare the SERVED answer to
 ground truth -- says nothing about either body. ``tests/test_tier_ladder.py`` asserts their
 PLACE on the ladder, not that either produces anything. Neither is dead code: the range is
 env-overridable and ``_compute_lectionary`` has no range guard, so both run for real
@@ -25,7 +25,7 @@ from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from dev.audit_shadowed_tiers import ATTESTED, PROBE_TO, collect             # noqa: E402
+from dev.audit_shadowed_tiers import ATTESTED, PROBE_TO, SOURCED, collect    # noqa: E402
 from armenian_lectionary import engine                                       # noqa: E402
 
 _REPORT = None
@@ -145,6 +145,28 @@ class TestWhatTheGenerativeSaintTierServesIsAttested(TierScan):
                               f"{day.date.isoformat()} ({day.coordinate}) serves "
                               f"{day.name!r} with readings the validated table does not "
                               f"attest: {day.detail}")
+
+
+class TestWhatTheSecondVolumeRowTierServesIsInTheLaydown(TierScan):
+    """It wins on no date in range by design: it is consulted only for year types with no
+    year in the reference cache. It serves the print in place of the table, so the table
+    cannot attest it; every day it wins is held to the laydown instead
+    (docs/sources/second_volume_laydown.tsv), laid onto year types afresh."""
+
+    def test_every_win_day_is_a_laydown_row(self):
+        days = self.report.win_days["_tier_second_volume_row"]
+        self.assertTrue(days, "the Second Volume row tier wins nowhere in the scan")
+        for day in days:
+            with self.subTest(date=day.date.isoformat()):
+                self.assertIn(day.verdict, SOURCED, day.detail)
+
+    def test_an_inferred_rule_day_is_among_them_and_says_so(self):
+        days = [day for day in self.report.win_days["_tier_second_volume_row"]
+                if day.verdict == "inferred-rule"]
+        self.assertTrue(days)
+        for day in days:
+            served = engine._compute_lectionary(day.date)
+            self.assertEqual("inferred-rule", served["Confidence"], day.date)
 
 
 class TestTheFallbackNeverInventsReadings(TierScan):

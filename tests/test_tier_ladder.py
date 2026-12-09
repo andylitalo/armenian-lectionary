@@ -67,6 +67,19 @@ def _applicable(d):
 # the only swaps in _TIERS that change any served day at all.
 PRECEDENCE_PINS = (
     # (date, winner, loser, Source served)
+    # The Second Volume's printed row outranks everything, but only in a year type with
+    # no year in the reference cache (2001-2026), so its pins lie past MAX_YEAR --
+    # _compute_lectionary has no range guard. 2043 (Easter March 29, section Ը): the
+    # Atomians' Monday is printed with Theodore joined (p573.049-050). 2032 (leap, Easter
+    # March 28, January from section Ը): p573.042-044 has Peter where the table replays
+    # Theodosius. 2057 (Easter April 22, section Ր): the Annunciation alone (p628.024-025).
+    ("2043-01-26", "second_volume_row", "prelent_cohort",            # adjacent
+     "second-volume-cycle"),
+    ("2032-01-17", "second_volume_row", "validated_table", "second-volume-cycle"),
+    ("2032-01-17", "second_volume_row", "cycle_saint", "second-volume-cycle"),
+    ("2032-01-17", "second_volume_row", "generative_saint", "second-volume-cycle"),
+    ("2057-04-07", "second_volume_row", "annunciation", "second-volume-cycle"),
+    ("2032-01-17", "second_volume_row", "fallback", "second-volume-cycle"),
     ("2001-02-10", "prelent_cohort", "validated_table",              # adjacent, n=117
      "first-volume-cohort"),
     ("2001-02-10", "prelent_cohort", "fallback", "first-volume-cohort"),
@@ -99,6 +112,7 @@ PRECEDENCE_PINS = (
 
 # The adjacencies that are contended, and so the only ones a swap could change output on.
 CONTENDED_ADJACENCIES = (
+    ("_tier_second_volume_row", "_tier_prelent_cohort"),
     ("_tier_prelent_cohort", "_tier_validated_table"),
     ("_tier_cycle_saint", "_tier_generative_saint"),
     ("_tier_presentation_eve", "_tier_first_volume_winter_continua"),

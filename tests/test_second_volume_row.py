@@ -1,0 +1,442 @@
+"""The Second Volume's printed row, served in the year types the reference cache never saw.
+
+``engine._tier_second_volume_row`` is first on the ladder and is consulted only for a year
+type -- an Easter month-day and a leap parity -- with no year in 2001-2026. There the
+validated table can only replay a coordinate it was never compared on, and on the movable
+saint days it replayed a saint the year type's own section of the Tōnats'oyts Second
+Volume does not put on that date (docs/sources/verification-verify-second-volume.md,
+sections 6.2-6.4). The rows are ``docs/sources/second_volume_laydown.tsv``.
+
+Every case below states a printed line (its ids are in the laydown) and what is served on
+it. The year types are those of the section 6.2 table, the rows those of section 6.3, and
+the leap-year rows of inferred rule IR-1 (docs/sources/inferred-rules.md).
+
+Needs no ground-truth cache: the oracle is the printed book. ``_compute_lectionary`` has
+no range guard, which is how years past ``MAX_YEAR`` are reached.
+"""
+import calendar
+import csv
+import datetime
+import json
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from armenian_lectionary import engine  # noqa: E402
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ARTIFACT = os.path.join(REPO, "armenian_lectionary", "data", "second_volume_cycles.json")
+LAYDOWN = os.path.join(REPO, "docs", "sources", "second_volume_laydown.tsv")
+LAST_YEAR = 2532          # the end of the Great Paschal cycle the verification covered
+
+D = datetime.date
+SOURCE = "second-volume-cycle"
+
+# The first reading of each canon's proper, as the engine cites it (First Volume lines in
+# verification-verify-second-volume.md section 3 and verification-verify-prelent.md).
+FIRST_READING = {
+    "peter_the_patriarch_blaise": "Wisdom 5.1-8",
+    "hermit_st_anton": "Proverbs 21.15-24",
+    "theodosius_and_the_children": "Wisdom 6.1-9",
+    "cyricus_and_his_mother": "Proverbs 14.1-6",
+    "vahan_of_goghtn": "Proverbs 7.1-7",
+    "hermit_sts_tryphon_barsauma": "Isaiah 41.15-20",
+    "fathers_athanasius_and_cyril": "Proverbs 11.2-11",
+    "eugenia_the_virgin_and_family": "Proverbs 1.20-25",
+    "gregory_the_theologian": "Proverbs 8.33-36",
+    "eugenius_macarius_valerius_candidus": "Zephaniah 3.19-20",
+    "andrew_the_general_and_martyrs": "Proverbs 4.10-27",
+    "adrian_and_his_wife": "Lamentations 3.22-56",
+    "abraham_and_khoren_moneyless_and_theodoron": "Wisdom 5.15-17",
+}
+
+
+def _day(d):
+    return engine._compute_lectionary(d)
+
+
+def _name(*ids):
+    return engine._OBSERVANCE_SEP.join(engine._OBSERVANCE_CATALOG[i]["en"] for i in ids)
+
+
+def _served_ids(d):
+    """The observance ids of the day as served, i.e. after the name overlay that drops a
+    packed companion the year gave a day of its own."""
+    return engine._observance_ids(
+        engine._drop_owned_companions(_day(d)["Liturgical Day"], d))
+
+
+class TestOnlyYearTypesTheCacheNeverSaw(unittest.TestCase):
+    def test_the_reference_cache_has_twenty_year_types(self):
+        self.assertEqual(range(2001, 2027), engine._REFERENCE_CACHE_YEARS)
+        self.assertEqual(20, len(engine._REFERENCE_CACHE_YEAR_TYPES))
+        # A leap year and a common year with one Easter date are different year types:
+        # 2016 (leap, March 27) and 2005 (common, March 27) are both in the cache, 2024
+        # (leap, March 31) is, and a leap year with Easter April 1 (2040) is not although
+        # the common year 2018 is.
+        self.assertIn(("03-27", True), engine._REFERENCE_CACHE_YEAR_TYPES)
+        self.assertIn(("04-01", False), engine._REFERENCE_CACHE_YEAR_TYPES)
+        self.assertNotIn(("04-01", True), engine._REFERENCE_CACHE_YEAR_TYPES)
+
+    def test_the_tier_is_silent_in_every_year_of_a_cached_year_type(self):
+        """Which is what keeps "0 wrong table hits" untouched: in 2001-2026, and in every
+        later year of one of those twenty types, the ladder is what it was."""
+        for year in range(2001, LAST_YEAR + 1):
+            if engine._year_type(year) not in engine._REFERENCE_CACHE_YEAR_TYPES:
+                continue
+            d = D(year, 1, 1)
+            while d.year == year:
+                if engine._tier_second_volume_row(d) is not None:
+                    self.fail(f"the Second Volume row tier fires on {d}, a cached year type")
+                d += datetime.timedelta(days=1)
+
+    def test_the_range_does_not_follow_the_supported_range(self):
+        """MIN_YEAR/MAX_YEAR are env-overridable; what the table was validated against is
+        not. 2027 is in the supported range and is not a cached year type."""
+        self.assertNotIn(engine._year_type(2027), engine._REFERENCE_CACHE_YEAR_TYPES)
+
+    def test_a_row_the_ladder_already_serves_keeps_its_provenance(self):
+        """Where the table (or any tier below) already gives the printed row, name and
+        readings, the tier stands aside: two witnesses agree and nothing is corrected.
+        2027 (Easter March 28) reads section Է; January 16 is Peter there (p571.010-012)
+        and in the table."""
+        d = D(2027, 1, 16)
+        self.assertIsNotNone(engine._second_volume_row(d))
+        self.assertIsNone(engine._tier_second_volume_row(d))
+        self.assertEqual("validated-table", _day(d)["Source"])
+        # ... and 2285-01-17, where the John the Forerunner tier already makes the
+        # transfer section Ա prints (p557.021-022).
+        d = D(2285, 1, 17)
+        self.assertIsNotNone(engine._second_volume_row(d))
+        self.assertEqual("validated-composite", _day(d)["Source"])
+        self.assertEqual(_name("feast_of_the_birth_of_st_john_the_forerunner"),
+                         _day(d)["Liturgical Day"])
+
+    def test_february_13_is_left_to_the_presentation_eve(self):
+        # Easter April 25 (2038): p636.015-016, Thaddeus with the eve's block.
+        self.assertIsNone(engine._tier_second_volume_row(D(2038, 2, 13)))
+        self.assertEqual("first-volume-composite", _day(D(2038, 2, 13))["Source"])
+
+
+class TestThePoolSaintsOfSection62(unittest.TestCase):
+    """One year of each year type in the section 6.2 table, with the days the table used
+    to replay differently. (year, {(month, day): canons the printed line names})."""
+
+    CASES = (
+        # Easter March 25, common; section Դ, p564: Peter on July 21, not Anton.
+        (2035, {(7, 21): ("peter_the_patriarch_blaise",)}),
+        # Easter March 26, common and leap; section Ե.
+        (2062, {(7, 22): ("peter_the_patriarch_blaise",)}),
+        (2084, {(7, 22): ("peter_the_patriarch_blaise",)}),
+        # Easter March 28, leap: January from section Ը, the rest from Է.
+        (2032, {(1, 17): ("peter_the_patriarch_blaise",),
+                (7, 24): ("hermit_st_anton",),
+                (7, 31): ("fathers_athanasius_and_cyril", "gregory_the_theologian"),
+                (8, 3): ("hermit_sts_tryphon_barsauma",),
+                (8, 5): ("eugenius_macarius_valerius_candidus",)}),
+        # Easter March 29, common; section Ը.
+        (2043, {(1, 17): ("peter_the_patriarch_blaise",),
+                (7, 25): ("hermit_st_anton", "hermit_sts_tryphon_barsauma"),
+                (7, 27): ("theodosius_and_the_children",),
+                (8, 1): ("fathers_athanasius_and_cyril", "gregory_the_theologian")}),
+        # Easter March 29, leap: January from Թ, summer from Ը with the ԹԸ note.
+        (2116, {(1, 18): ("hermit_st_anton",),
+                (7, 25): ("theodosius_and_the_children",),
+                (8, 1): ("fathers_athanasius_and_cyril", "gregory_the_theologian")}),
+        # Easter March 30, common; section Թ.
+        (2059, {(1, 18): ("hermit_st_anton",),
+                (7, 26): ("theodosius_and_the_children",),
+                (8, 2): ("fathers_athanasius_and_cyril", "gregory_the_theologian")}),
+        # Easter April 6, leap (January from Ձ) and April 7, common (Ձ).
+        (2064, {(1, 24): ("hermit_sts_tryphon_barsauma",)}),
+        (2075, {(1, 24): ("hermit_sts_tryphon_barsauma",)}),
+        # Easter April 10, common; section Մ, the last week before Advent (p600.063-073).
+        (2039, {(11, 14): ("abraham_and_khoren_moneyless_and_theodoron",),
+                (11, 15): ("andrew_the_general_and_martyrs",),
+                (11, 17): ("adrian_and_his_wife",)}),
+        # Easter April 10, leap: January from Յ.
+        (2072, {(1, 26): ("eugenia_the_virgin_and_family",),
+                (11, 14): ("abraham_and_khoren_moneyless_and_theodoron",),
+                (11, 15): ("andrew_the_general_and_martyrs",),
+                (11, 17): ("adrian_and_his_wife",)}),
+        # Easter April 11, common; section Յ.
+        (2066, {(1, 26): ("eugenia_the_virgin_and_family",)}),
+        # Easter April 13, leap (January from Ո) and April 14, common (Ո).
+        (2036, {(1, 24): ("hermit_sts_tryphon_barsauma",),
+                (2, 2): ("gregory_the_theologian",)}),
+        (2047, {(1, 24): ("hermit_sts_tryphon_barsauma",),
+                (2, 2): ("gregory_the_theologian",)}),
+        # Easter April 14, leap: January from Չ with the ՉՈ note (p610.034-051).
+        (2120, {(1, 29): ("eugenia_the_virgin_and_family",),
+                (1, 30): ("andrew_the_general_and_martyrs",),
+                (2, 1): ("adrian_and_his_wife",),
+                (2, 3): ("gregory_the_theologian",)}),
+        # Easter April 17, leap (January from Ռ) and April 18, common (Ռ).
+        (2044, {(1, 26): ("hermit_sts_tryphon_barsauma",)}),
+        (2049, {(1, 26): ("hermit_sts_tryphon_barsauma",)}),
+        # Easter April 18, leap (January from Ս) and April 19, common (Ս).
+        (2060, {(1, 31): ("gregory_the_theologian",)}),
+        (2071, {(1, 31): ("gregory_the_theologian",)}),
+        # Easter April 25, common; section Փ.
+        (2038, {(1, 26): ("hermit_sts_tryphon_barsauma",)}),
+    )
+
+    def test_each_year_type_serves_the_printed_saint(self):
+        for year, days in self.CASES:
+            self.assertNotIn(engine._year_type(year), engine._REFERENCE_CACHE_YEAR_TYPES)
+            for (month, day), canons in days.items():
+                d = D(year, month, day)
+                with self.subTest(date=d.isoformat()):
+                    served = _day(d)
+                    self.assertEqual(SOURCE, served["Source"])
+                    self.assertEqual("source-derived", served["Confidence"])
+                    self.assertEqual(engine._NOTE_SECOND_VOLUME_ROW, served["Note"])
+                    self.assertEqual(_name(*canons), served["Liturgical Day"])
+                    # A joined line reads the first-named canon's proper.
+                    self.assertEqual(FIRST_READING[canons[0]], served["ReadingsList"][0])
+
+    def test_the_cases_cover_every_year_type_of_the_table(self):
+        """Twenty of the table's twenty-one year types. The twenty-first, Easter March 22
+        in a common year, no longer differs: the summer pins were since taken from the
+        source and the table now agrees with section Ա (p558.016-043)."""
+        self.assertEqual(20, len({engine._year_type(year) for year, _ in self.CASES}))
+        for (month, day), canon in {(7, 6): "cyprian_martyrs_and_virgins",
+                                    (7, 18): "peter_the_patriarch_blaise"}.items():
+            self.assertEqual(_name(canon), _day(D(2285, month, day))["Liturgical Day"])
+
+    def test_no_pool_saint_is_kept_twice_in_these_years(self):
+        """What the replayed coordinates used to do: Eugenius on January 24 and again on
+        the 28th (2036), Theodosius in January and in July (2032)."""
+        for year, _ in self.CASES:
+            seen = {}
+            d = D(year, 1, 1)
+            while d.year == year:
+                for sid in _served_ids(d):
+                    if engine.packed_pool(sid) is not None:
+                        self.assertNotIn(sid, seen, f"{sid} on {seen.get(sid)} and {d}")
+                        seen[sid] = d
+                d += datetime.timedelta(days=1)
+
+
+class TestRowsThatRestOnAnInferredRule(unittest.TestCase):
+    """IR-1: in a leap year no pooled saint is kept twice and none is omitted. Its rows
+    are not printed, and the day says so."""
+
+    CASES = (
+        # pair ՀԿ (Easter April 5, leap): the Theologian alone on August 1; Vahan alone
+        # on January 23.
+        (D(2048, 8, 1), ("gregory_the_theologian",)),
+        (D(2048, 1, 23), ("vahan_of_goghtn",)),
+        # pair ԿԾ (Easter April 4, leap; only 2488).
+        (D(2488, 7, 31), ("fathers_athanasius_and_cyril", "gregory_the_theologian")),
+        (D(2488, 1, 22), ("cyricus_and_his_mother",)),
+        # pair ՂՁ (Easter April 7, leap): Athanasius and Cyril alone on January 27.
+        (D(2080, 1, 27), ("fathers_athanasius_and_cyril",)),
+    )
+
+    def test_the_day_is_marked_as_an_inferred_rule_and_names_it(self):
+        for d, canons in self.CASES:
+            with self.subTest(date=d.isoformat()):
+                served = _day(d)
+                self.assertEqual(SOURCE, served["Source"])
+                self.assertEqual("inferred-rule", served["Confidence"])
+                self.assertIn("IR-1", served["Note"])
+                self.assertIn("docs/sources/inferred-rules.md", served["Note"])
+                self.assertNotIn("printed line names", served["Note"])
+                self.assertEqual(_name(*canons), served["Liturgical Day"])
+                self.assertEqual(FIRST_READING[canons[0]], served["ReadingsList"][0])
+
+    def test_the_readings_the_register_said_would_change(self):
+        """inferred-rules.md, IR-1, "Not yet served": August 1 in the ՀԿ years takes the
+        Theologian's proper, July 31, 2488 Athanasius and Cyril's."""
+        for year in (2048, 2268, 2336, 2420):
+            self.assertEqual("Proverbs 8.33-36", _day(D(year, 8, 1))["ReadingsList"][0])
+        self.assertEqual("Proverbs 11.2-11", _day(D(2488, 7, 31))["ReadingsList"][0])
+
+    def test_every_rule_in_the_artifact_has_a_note_and_a_laydown_basis(self):
+        with open(ARTIFACT, encoding="utf-8") as fh:
+            artifact = json.load(fh)
+        rules = set()
+        for section in artifact.values():
+            for rec in section.values():
+                for one in (rec.values() if isinstance(rec, dict) else (rec,)):
+                    if one and len(one) > 3:
+                        rules.add(one[3])
+        self.assertEqual({"IR-1"}, rules)
+        self.assertEqual(rules, set(engine._NOTE_SECOND_VOLUME_INFERRED_RULES))
+        with open(LAYDOWN, encoding="utf-8", newline="") as fh:
+            unprinted = [row for row in csv.DictReader(fh, delimiter="\t")
+                         if not row["line_ids"]]
+        self.assertTrue(unprinted)
+        for row in unprinted:
+            self.assertTrue(row["basis"].startswith("not printed: inferred rule IR-1"))
+
+    def test_the_two_cached_pairs_are_not_touched(self):
+        """Pairs ԷԶ (2016) and ԻԺ (2024) are cached year types: the tier does not fire in
+        any of their years, so what they serve is what it was."""
+        for d in (D(2016, 7, 23), D(2016, 7, 30), D(2024, 1, 18), D(2168, 7, 23),
+                  D(2176, 1, 18)):
+            self.assertTrue(calendar.isleap(d.year))
+            self.assertIsNone(engine._tier_second_volume_row(d), d)
+
+
+class TestPrintedTransfersAndJoinedDays(unittest.TestCase):
+    """Section 6.3 and the pre-Lent cohort days that were a best guess: rows that move or
+    join a feast outside the saint pools. Each feast's readings are its own First Volume
+    canon; a joined line reads the first-named canon's (IR-2)."""
+
+    SARKIS = ["Proverbs 3.13-17", "Isaiah 41.1-3",
+              "St. Paul's Epistle to the Ephesians 6.10-17", "Luke 21.10-19"]
+    ATOM = ["Wisdom 6.12-21", "Isaiah 18.7-19.7",
+            "St. Paul's Second Epistle to the Corinthians 4.10-5.5", "John 16.1-5"]
+    SUKIASIAN = ["Proverbs 22.1-12", "Isaiah 56.6-7",
+                 "St. Paul's Epistle to the Hebrews 11.32-40", "Luke 12.4-8"]
+    # p460.064-074 (the print numbers Malachi 4.5-7; the engine cites it as the site does).
+    JOHN = ["Proverbs 8.4-11", "Malachi 4.4-6", "Isaiah 40.3-5",
+            "Acts of the Apostles 13.25-33", "Luke 1.57-80"]
+    # p465.073-080.
+    VARDANANK = ["Wisdom 3.1-8", "Isaiah 49.8-9",
+                 "St. Paul's Epistle to the Hebrews 12.1-7", "Luke 6.20-26"]
+    # p468.036-043.
+    CYRIL = ["Proverbs 11.2-11", "Isaiah 61.3-7",
+             "St. Paul's Second Epistle to Timothy 4.1-8", "John 10.11-16"]
+    # p470.034-042.
+    PIT = ["Wisdom 1.15-2.22", "Micah 7.7-10",
+           "St. Paul's Epistle to the Philippians 1.12-21", "Matthew 16.24-28"]
+    # p486.065-p487.008, the seven of the Annunciation's proper.
+    ANNUNCIATION = ["Song of Solomon 1.2-11", "Proverbs 11.30-12.4", "Isaiah 52.7-10",
+                    "Zechariah 2.10-13", "Malachi 3.1-2",
+                    "St. Paul's Second Epistle to the Corinthians 6.16-7.1", "Luke 1.26-38"]
+
+    CYRIL_AND_JOHNS = ("cyril_of_jerusalem_cyril_and_anna",
+                       "john_the_patriarch_of_jerusalem")
+    JOHN_ID = "feast_of_the_birth_of_st_john_the_forerunner"
+
+    def _assert(self, d, canons, readings):
+        with self.subTest(date=d.isoformat()):
+            served = _day(d)
+            self.assertEqual(SOURCE, served["Source"])
+            self.assertEqual("source-derived", served["Confidence"])
+            self.assertEqual(_name(*canons), served["Liturgical Day"])
+            self.assertEqual(readings, served["ReadingsList"])
+
+    def _kept_once(self, year, sid):
+        days = []
+        d = D(year, 1, 1)
+        while d < D(year, 6, 1):
+            if sid in _served_ids(d):
+                days.append(d)
+            d += datetime.timedelta(days=1)
+        self.assertEqual(1, len(days), f"{sid} in {year}: {days}")
+        return days[0]
+
+    def test_section_a_cyril_joins_the_patriarchs_john(self):
+        # Ա p557.039-044 (Easter March 22): February 14, Cyril's Saturday, is the
+        # Presentation (p557.038); he is kept with the patriarchs John on the 21st.
+        self._assert(D(2285, 2, 21), self.CYRIL_AND_JOHNS, self.CYRIL)
+        self.assertEqual(D(2285, 2, 21), self._kept_once(2285, self.CYRIL_AND_JOHNS[0]))
+
+    def test_section_d_john_takes_sargis_saturday(self):
+        # Դ p564.023-030 (Easter March 25): "20. Sat. St. John the Forerunner"; "22. Mon.
+        # Sargis ..., - and the Atomian Generals". A common year, and the same section in
+        # no leap year (none has Easter March 24).
+        for year in (2035, 2046):
+            self._assert(D(year, 1, 20), (self.JOHN_ID,), self.JOHN)
+            self._assert(D(year, 1, 22), ("sarkis", "atom"), self.SARKIS)
+            self._kept_once(year, self.JOHN_ID)
+            self._kept_once(year, "sarkis")
+
+    def test_section_e_theodore_joins_the_atomians(self):
+        # Ը p573.049-050 (Easter March 29; printed "28. Mon.", the Monday is the 26th):
+        # Theodore's Saturday is February 14, the Presentation (p573.054). 2032 is a leap
+        # year with Easter March 28, which reads January from Ը.
+        for year in (2043, 2032):
+            self._assert(D(year, 1, 26), ("atom", "theodore_the_tyron"), self.ATOM)
+            self.assertEqual(D(year, 1, 26), self._kept_once(year, "theodore_the_tyron"))
+            # Mark and his companions keep their own Monday, a week on.
+            self.assertEqual(D(year, 2, 2), self._kept_once(year, "mark_the_bishop_pionius"))
+
+    def test_section_dz_the_vardanank_on_monday(self):
+        # Ձ p593.010-014 (Easter April 7): "4. Mon. The Atomian Generals, - and Bishop
+        # Mark, Pionius, and the rest. 11. Mon. The Vardanank Generals. 14. Thu. The
+        # Presentation." 2064 is a leap year with Easter April 6.
+        for year in (2075, 2064):
+            self._assert(D(year, 2, 4), ("atom", "mark_the_bishop_pionius"), self.ATOM)
+            self._assert(D(year, 2, 11), ("vartan_the_general",), self.VARDANANK)
+            self.assertEqual(D(year, 2, 11), self._kept_once(year, "vartan_the_general"))
+            self.assertEqual(D(year, 2, 4), self._kept_once(year, "mark_the_bishop_pionius"))
+
+    def test_section_o_the_voskians_join_the_sukiasians(self):
+        # Ո p608.018-020 (Easter April 14): the Voskians' Thursday is the Presentation.
+        # 2036 is a leap year with Easter April 13.
+        for year in (2047, 2036):
+            self._assert(D(year, 2, 12), ("sukiasian", "voskian"), self.SUKIASIAN)
+            self.assertEqual(D(year, 2, 12), self._kept_once(year, "voskian"))
+
+    def test_section_s_the_atomians_are_named_before_sargis(self):
+        # Ս p619.062-065 (Easter April 19): "14. Sat. The Presentation ... 16. Mon. The
+        # Atomian Generals, - and Sargis and his son, and the rest." The first-named
+        # canon's readings are read (IR-2). 2060 is a leap year with Easter April 18.
+        for year in (2071, 2060):
+            self._assert(D(year, 2, 16), ("atom", "sarkis"), self.ATOM)
+            self.assertEqual(D(year, 2, 16), self._kept_once(year, "sarkis"))
+
+    def test_section_r_the_pit_moves_and_the_annunciation_stands_alone(self):
+        # Ր p628.017-025 (Easter April 22, both parities; printed "7. Sat." for the
+        # 17th): Cyril with the patriarchs John on March 17, the Descent into the Pit on
+        # March 24, the Annunciation on April 7.
+        for year in (2057, 2068):
+            self._assert(D(year, 3, 17), self.CYRIL_AND_JOHNS, self.CYRIL)
+            self._assert(D(year, 3, 24), ("gregory_the_illuminator_descent",), self.PIT)
+            self._assert(D(year, 4, 7), ("annunciation_to_the_virgin",), self.ANNUNCIATION)
+            # Each moved feast is withdrawn from the day it left.
+            self.assertEqual(D(year, 3, 24),
+                             self._kept_once(year, "gregory_the_illuminator_descent"))
+            self.assertEqual(D(year, 3, 17),
+                             self._kept_once(year, "john_the_patriarch_of_jerusalem"))
+            self.assertEqual(D(year, 4, 7),
+                             self._kept_once(year, "annunciation_to_the_virgin"))
+
+    def test_every_april_7_of_that_year_type_is_the_annunciation_alone(self):
+        """Thirteen years of 2001-2532 have Easter April 22. Each used to be served as a
+        best guess naming St. Gregory's Descent into the Pit beside the Annunciation."""
+        years = [y for y in range(2001, LAST_YEAR + 1)
+                 if engine._year_type(y)[0] == "04-22"]
+        self.assertEqual(13, len(years))
+        for year in years:
+            self._assert(D(year, 4, 7), ("annunciation_to_the_virgin",), self.ANNUNCIATION)
+
+
+class TestTheCanonsBehindTheRows(unittest.TestCase):
+    def test_a_table_held_canon_is_that_canons_entry(self):
+        """A feast row's readings are the validated table's entry at the canon's usual
+        coordinate. The entry must name that canon, or the row is not served."""
+        for canon, held in engine._SECOND_VOLUME_FEAST_CANONS.items():
+            if held[0] != "table":
+                continue
+            entry = engine._TABLES[held[1]][held[2]]
+            self.assertIn(canon, entry["observance_ids"], canon)
+            self.assertEqual(entry["readings"],
+                             engine._second_volume_feast_readings(canon, D(2057, 3, 24)))
+
+    def test_every_feast_row_is_headed_by_a_canon_the_engine_can_read(self):
+        with open(ARTIFACT, encoding="utf-8") as fh:
+            artifact = json.load(fh)
+        heads = set()
+        for section in artifact.values():
+            for rec in section.values():
+                for one in (rec.values() if isinstance(rec, dict) else (rec,)):
+                    if one and one[0] == engine._SECOND_VOLUME_FEAST_ZONE:
+                        heads.add(one[1])
+        self.assertEqual(heads, set(engine._SECOND_VOLUME_FEAST_CANONS))
+
+    def test_the_older_cycle_tier_does_not_read_a_feast_row(self):
+        """``_cycle_saint`` knows the saint pools only; a feast row means nothing to it."""
+        self.assertIsNone(engine._cycle_saint(D(2075, 2, 11)))
+        self.assertIsNone(engine._cycle_saint(D(2057, 3, 24)))
+
+
+if __name__ == "__main__":
+    unittest.main()

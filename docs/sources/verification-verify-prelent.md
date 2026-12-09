@@ -5,7 +5,7 @@ Branch `verify/prelent`. Two sub-classes of days were checked against the printe
 
 | Sub-class | Tier | Days | Before | After |
 |---|---|--:|---|---|
-| The pre-Lent cohort (Sargis, Atomians, Sukiasians, Voskians, Ghevondians) | `first-volume-cohort` | 2,465 | no `Confidence` | 2,371 `source-derived`, 94 `best-guess` |
+| The pre-Lent cohort (Sargis, Atomians, Sukiasians, Voskians, Ghevondians) | `first-volume-cohort` | 2,465 | no `Confidence` | 2,371 `source-derived`, 94 `best-guess` (the 94 since served from the Second Volume's rows; see "Since built") |
 | Winter continua (Fourth Sunday, borrowed Wednesdays/Fridays, Barekendan of the Catechumens) | `first-volume-continua` | 108 | `best-guess` | 108 `source-derived` |
 
 No reading and no name changes on any day of 2001–2532. The per-case evidence, with the
@@ -70,6 +70,20 @@ only.
 | Պ | «13. Բշ. Ատովմեանց. - և Սուքիասանց։ 14. Գշ. Տեառնընդառաջ» | p613.004–005 | same (validated table; the Presentation-eve class) | confirmed, not this tier |
 | Ջ | «14. Բշ. Տեառնընդառաջ։ 15. Գշ. Ատովմեանց, - և Սուքիասանց։ Հարց գկ. Զինուորութիւնք» | p615.032–035 | same; Atomians' readings | confirmed (18 days) |
 | **Ս** | «14. Շբ. Տեառնընդառաջ … 16. Բշ. Ատովմեանց զօրավարացն. - և Սարգսի եւ որդւոյն, եւայլն» | p619.062–065 | names Sargis first, Sargis's readings | **needs decision** (18 days) |
+
+### Since built (branch `build/tier`)
+
+The 94 days below, and the Vardanank's Monday in Ձ, are now served from the printed rows
+themselves: the laydown (`second_volume_laydown.tsv`) holds each row with its line ids and
+`_tier_second_volume_row` serves it above this tier, as `Source: second-volume-cycle`,
+`Confidence: source-derived`. Դ: John the Forerunner on January 20, Sargis with the
+Atomians on the 22nd. Ը: the Atomians with Theodore. Ձ: the Atomians with Mark on February
+4, the Vardanank on the 11th. Ո: the Sukiasians with the Voskians. Ս: the Atomians named
+first, and their readings (IR-2). The readings are the first-named canon's on every joint
+day. Details and counts: `verification-verify-second-volume.md`, sections 6.3 and 6.4.
+`_prelent_cohort_confidence` is unchanged and is reached on these days only where the
+laydown artifact is absent. The sections "Confidence, as built" and "Errors found, not
+built" are kept as the record of this branch.
 
 ### Confidence, as built
 
