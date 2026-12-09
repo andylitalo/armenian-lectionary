@@ -352,7 +352,7 @@ Because the output blends tiers of differing certainty, **gate on the `Source` f
   offset the cache never validated: the day's own readings followed by the six readings of
   the eve of the Presentation, as the Tōnatsooyts canon lays the day out (First Volume
   pp. 462–463). The rule is the book's; the year type is not cross-year validated.
-- `second-volume-cycle` / `generative-continua` / other generative tiers —
+- `second-volume-cycle` / `generative-saint` / other generative tiers —
   best-guess readings derived from the source laydown, flagged as such.
 - `first-volume-canon` (`Confidence: source-derived`) — the Annunciation (Apr 7) in
   the years the validated table does not cover, combined with the day it falls on as the
@@ -393,7 +393,7 @@ Scales to zero (~$0/month at < 1000 req/day). A custom domain is attached via
 | `armenian_lectionary/engine.py` | Offline engine: calendar coordinates + table lookup. Public entry: `compute_armenian_lectionary`. |
 | `armenian_lectionary/cli.py` | `armenian-lectionary` console entry point. |
 | `armenian_lectionary/data/lectionary_data.json` | Embedded, validated readings table (shipped in the wheel). |
-| `armenian_lectionary/data/{second_volume_cycles,saint_readings,saint_schedule,continua_sequence}.json` | Shipped source-derived saint & continua data (Tōnats'oyts Second Volume laydown + Fast-of-Assumption continua) feeding the `second-volume-cycle` and `generative-continua` tiers. |
+| `armenian_lectionary/data/{second_volume_cycles,saint_readings,saint_schedule}.json` | Shipped source-derived saint data (Tōnats'oyts Second Volume laydown) feeding the `second-volume-cycle` and `generative-saint` tiers. |
 | `app.py` | Flask app (one endpoint); imports the package. |
 | `Dockerfile` | Container image for Cloud Run (`pip install .` + gunicorn). |
 | `dev/` | **Dev-only** tooling: ground-truth fetcher, analysis, table builder, comparison harness. Not used at runtime; not shipped in the package. |

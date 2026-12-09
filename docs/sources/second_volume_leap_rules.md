@@ -129,5 +129,9 @@ in August/September (e.g. taregir Ր), so it ships only where the cache agrees.
 Separately, the two continua misses (2015/2026-08-05) were a **bucket collision**, not a
 saint march: the Fast-of-the-Assumption Wed/Fri continua at span-28 index 7 carries a
 genuine per-type variant (`2Tim 2.20-26` for Easter 04-05 vs `1Tim 5.17-6.5` for 04-04)
-that the old `(span, idx, wd)` modal shipped wrong. `dev/build_continua.py` now bands the
-bucket by Gregorian Easter md as well, separating them (0 ambiguous buckets).
+that the old `(span, idx, wd)` modal shipped wrong. `dev/build_continua.py` then banded the
+bucket by Gregorian Easter md as well. That modal table and its build script are retired:
+the two readings differ because January reaches the Second Wednesday of the after-octave
+pattern when Easter is April 5 and not when it is April 4, and
+`engine._first_volume_summer_continua` now computes that from the First Volume's rubric
+(see `verification-verify-summer.md`).

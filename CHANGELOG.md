@@ -16,6 +16,15 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
   `algorithmic-estimate` with no readings, are served: Sts. Thaddeus and Sandukht (Second
   Volume, year type Փ) followed by the eve. **A new `Source` value** — consumers that
   switch on `Source` should add it.
+- **The weeks between the Transfiguration and the Fast of the Assumption follow the First
+  Volume's rubric (p.519) instead of a modal table.** The Fourth to Sixth Sundays and their
+  Wednesdays and Fridays are read from the pattern printed after the Theophany octave
+  (pp.459-460). 164 Wednesdays and Fridays of 2001-2532 that were served without readings
+  now have them. The `generative-continua` source is retired: those days are
+  `first-volume-continua`, `source-derived` where read as the rubric names them and
+  `best-guess` where the reading moves on because January already read it. No served
+  reading in 2001-2027 changes. `continua_sequence.json` and `dev/build_continua.py` are
+  removed. See `docs/sources/verification-verify-summer.md`.
 
 ### Fixed
 - **January 13 is the Eighth day of the Nativity in every year type but one.** On a Friday
@@ -31,6 +40,10 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
   and 2023)** carried only the first of its six readings — a truncated record in the test
   oracle, learned into the validated table. Completed from the canon, on read
   (`dev/source_corrections.py`).
+- Years outside the reference range only: Easter April 14 (and leap April 13) no longer
+  begins the Fast of the Assumption a week early; Easter March 22 keeps Thaddeus and the
+  Sons and Grandsons on their Saturdays; Easter March 22 and 24 serve Eugenius, not the
+  Hermits, on the Monday of the sixth week.
 
 ## [2.1.0] — 2026-09-05
 
