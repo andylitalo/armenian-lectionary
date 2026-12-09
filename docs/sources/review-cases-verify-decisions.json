@@ -1,0 +1,3012 @@
+[
+ {
+  "id": "q6-preface-named-means-changed",
+  "title": "Q6. The preface's principle: what the Second Volume names changes in that year; what it does not name is read from the First Volume",
+  "kind": "confirmed",
+  "resolution": "resolved-by-print",
+  "coordinate": "Preface to the Second Volume, First point (p555.003-040)",
+  "days_2001_2532": 0,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "all",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "Not a day; a rule of the book."
+  },
+  "engine_before": {
+   "source": null,
+   "confidence": null,
+   "name": null,
+   "readings": []
+  },
+  "engine_after": {
+   "source": null,
+   "confidence": null,
+   "name": null,
+   "readings": []
+  },
+  "difference": "No engine output is at stake. The principle is printed, in three parts: (1) the Second Volume shows the movable intervals and feasts and does not mention the immovable ones, sending the reader to the First Volume; (2) inside those intervals it names 'some of the feasts which sometimes change place at the demand of the year-letter'; what it mentions changes in that year; (3) it ALSO mentions things only for the Harts', the dates and the tones of the days; and what it leaves out is read from the First Volume in order. Part (3) is the limit the fixes must respect: a named row is not always a moved feast.",
+  "evidence": [
+   {
+    "role": "preface, First: the movable is shown, the immovable is not mentioned",
+    "page": 555,
+    "line_ids": [
+     "p555.003",
+     "p555.004",
+     "p555.005",
+     "p555.006",
+     "p555.007",
+     "p555.008",
+     "p555.009",
+     "p555.010",
+     "p555.011",
+     "p555.012",
+     "p555.013",
+     "p555.014",
+     "p555.015",
+     "p555.016",
+     "p555.017",
+     "p555.018",
+     "p555.019",
+     "p555.020"
+    ],
+    "grabar": [
+     "Գիտեա աստանօր նախապէս, զի",
+     "Երկրորդ հատորս այս քանոն եւ",
+     "կառավարիչ ասացաւ առաջնոյ հատորին։",
+     "Վասն զի զայն միջոցսն՝ որք յաւելուն",
+     "եւ նուազին, եւ զորոց որքանութիւնսն",
+     "ոչ կարէ ցուցանել Առաջին հատորն,",
+     "նոյնպէս եւ զտօնսն որք յայսպիսի մի-",
+     "ջոցս եդեալք են՝ եւ շարժական գոլով,",
+     "ոչ կարեն ՚ի նոյն տեղւոջն տօնիլ, զայս-",
+     "պիսիս ցուցանէ այս Երկրորդ հատորս՝",
+     "կանոնաւորեալ ամենայն պարագայիւքն,",
+     "որպէս տեսանես։ Իսկ այն միջոցք եւ",
+     "տօնք՝ որք անշարժք են, եւ որպէս 'ի",
+     "յԱռաջին հատորն եդեալք են՝ 'ի նոյնու-",
+     "թեան մնան միշտ անշարժ, զայս ոչ յիշէ",
+     "Երկրորդ հատորս եւ ոչ ցուցանէ. այլ",
+     "՚ի յԱռաջին հատորն տեսանել գրէ յիւ-",
+     "րաքանչիւր տեղւոջն, որպէս տեսանես։"
+    ],
+    "english": "Know here first of all that this Second Volume was called the rule and governor of the First Volume. For those intervals which grow and shrink, and whose lengths the First Volume cannot show, and likewise the feasts which are set in such intervals and, being movable, cannot be kept in the same place: such this Second Volume shows, regulated with every circumstance, as you see. But those intervals and feasts which are immovable, and remain always unmoved in the same state as they are set in the First Volume, this the Second Volume does not mention and does not show; but it writes in each place to see in the First Volume, as you see.",
+    "image_checked": true
+   },
+   {
+    "role": "preface, First: feasts that sometimes change place are named",
+    "page": 555,
+    "line_ids": [
+     "p555.021",
+     "p555.022",
+     "p555.023",
+     "p555.024",
+     "p555.025"
+    ],
+    "grabar": [
+     "Բայց եւ յայսոսիկ միջոցս՝ զոմանս 'ի",
+     "տօնից՝ որք տեղափոխին երբեմն 'ի պա-",
+     "հանջելոյ Տարեգրոյն, եւ ոչ մնան 'ի",
+     "նոյնութեան, դնէ յանուանէ եւ յիշէ այս",
+     "Երկրորդ հատորս։"
+    ],
+    "english": "But also in these intervals, some of the feasts which sometimes change place at the demand of the year-letter and do not remain in the same state, this Second Volume sets down by name and mentions.",
+    "image_checked": true
+   },
+   {
+    "role": "preface, First: what the Second Volume names, and what it leaves out",
+    "page": 555,
+    "line_ids": [
+     "p555.026",
+     "p555.027",
+     "p555.028",
+     "p555.029",
+     "p555.030",
+     "p555.031",
+     "p555.032",
+     "p555.033",
+     "p555.034",
+     "p555.035",
+     "p555.036",
+     "p555.037",
+     "p555.038",
+     "p555.039",
+     "p555.040"
+    ],
+    "grabar": [
+     "Ուրեմն ընդ այսպիսիս մի՛ տարակուսի-",
+     "ցիս, զի զորս յիշէ այս Երկրորդ հա-",
+     "տորս, գիտացիր զի փոփոխին այնպի-",
+     "սիքն յայնմ ամի։ Նաեւ յիշէ վասն հար-",
+     "ցից, եւ ամսաթուոց, եւ աւուրց ձայնից,",
+     "զի գիտասցես. եւ զորս թողու եւ ոչ",
+     "յիշէ, պարտիս 'ի յառաջին հատորն տե-",
+     "սանել, եւ ըստ կարգին վարիլ։ Վասն",
+     "այսորիկ եւ գրեցաւ ՚ի յԵրկրորդ հատո-",
+     "րոջս ՚ի բազում տեղիս թէ՝ տես ՚ի յԱռա-",
+     "ջին հատորն պահելով զկարգ տեղւոյս. զի գի-",
+     "տասցես՝ թէ պարտիս միշտ զխորան Տա-",
+     "րեգրոյն ՚ի ձեռին ունել յԵրկրորդ հա-",
+     "տորոջս, եւ ըստ ցուցման նորին վարիլ",
+     "յԱռաջին հատորոջն։"
+    ],
+    "english": "So then do not be in doubt over such things, for those which this Second Volume mentions, know that such change in that year. It also mentions for the sake of the Harts' [Հարց], and the dates of the month, and the tones of the days, that you may know; and those which it leaves and does not mention, you must see in the First Volume and proceed according to the order. For this reason it was written in this Second Volume in many places, 'see in the First Volume, keeping the order of this place', that you may know that you must always have the frame of the year-letter in hand in this Second Volume, and proceed in the First Volume according to its showing.",
+    "image_checked": true,
+    "reading_note": "p555.035-036 are set in small cursive (նօտր); read on the image as transcribed."
+   },
+   {
+    "role": "preface, Third: a leap-year note binds only that leap year",
+    "page": 576,
+    "line_ids": [
+     "p576.019",
+     "p576.020",
+     "p576.021",
+     "p576.022",
+     "p576.023",
+     "p576.024",
+     "p576.025",
+     "p576.026",
+     "p576.027",
+     "p576.028",
+     "p576.029",
+     "p576.030"
+    ],
+    "grabar": [
+     "26. Շբ. ԴՁ. Թէոդոսի թագաւորին եւ",
+     "մանկանցն Եփեսոսի։ Գիտեա զի",
+     "յորժամ տարին Նահանջ իցէ, և տա-",
+     "րեգիրն ԺԹ, յայս շաբաթի օրս ըզ-",
+     "Թէոդոսն մի՛ տօնեսցես, զի տօնեցաւ",
+     "դա յառաջին տարեգիրն Ժ յետ Ծնըն-",
+     "դեանն. այլ զԿիւրեղ և զԱթանաս",
+     "հայրապետն տօնեսցես, թողլով զԱս-",
+     "տուածաբանն ՚ի միւս շաբաթի օրն։",
+     "Իսկ յայլտարիսն՝ որպէս եդեալսդ են,",
+     "այնպէս տօնեսցես անտարակոյս։",
+     "27. Կիր. ԴԿ. Չորրորդ։ Հարց բկ. Որ"
+    ],
+    "english": "26. Saturday. Tone ԴՁ. Of King Theodosius and the Children of Ephesus. Know that when the year is a leap year and the year-letter ԺԹ, on this Saturday do not keep Theodosius, for he was kept under the first year-letter Ժ after the Nativity; but keep the patriarchs Cyril and Athanasius, leaving the Theologian to the next Saturday. But in the other years, as these are set, so keep them without doubt. 27. Sunday. Tone ԴԿ. Fourth. Harts' ԲԿ: 'Who' […]",
+    "image_checked": true,
+    "reading_note": "Example of the notes the preface's Third point (p555.057-073, read from the transcription, not opened) speaks of; small cursive, read on the image."
+   }
+  ],
+  "reasoning": "The sentence the fixes cite is p555.026-029: «զորս յիշէ այս Երկրորդ հատորս, գիտացիր զի փոփոխին այնպիսիքն յայնմ ամի». It is real and is quoted in full above with its context. Two cautions follow from the same passage. First, the very next sentence (p555.029-031) says the volume also mentions things 'for the Harts', the dates and the tones of the days, that you may know': so a row that only carries a date, a tone or a Harts' (most Sunday rows; the Presentation's row in every section) is not evidence of a change. Second, 'those which it leaves and does not mention, you must see in the First Volume and proceed according to the order' (p555.031-033) is a positive rule: an unnamed feast stays where the First Volume's order puts it. It does NOT say an unnamed feast is dropped. So a fix may rest on 'named in this year-type = moved in this year-type' only where the row names a feast at a place other than its First Volume place; and a feast absent from a section is to be read at its First Volume place, counted from the section's last named anchor ('keeping the order of this place').",
+  "status": "confirmed; no change",
+  "decision_needed": null,
+  "confidence": "high: every line opened on its image"
+ },
+ {
+  "id": "q1-two-canon-day-both-kept",
+  "title": "Q1a. A day printed 'A, — and B': both canons are kept that day, and the office takes parts from each",
+  "kind": "confirmed",
+  "resolution": "resolved-by-print",
+  "coordinate": "Every Second Volume row joined by «- և» (about 200 rows in the 36 sections)",
+  "days_2001_2532": 165,
+  "example_dates": [
+   "2008-01-21",
+   "2022-02-15",
+   "2012-02-06"
+  ],
+  "years_in_served_range": [
+   "2006",
+   "2008",
+   "2012",
+   "2017",
+   "2022",
+   "2023"
+  ],
+  "year_types": "all (pre-Lent: Ա, Գ, Դ, Ը, Ձ, Ճ, Մ, Ո, Պ, Ջ, Ս; Lent: Ա, Ր; and the summer, autumn and Advent pools in every section)",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2008-01-21",
+    "2022-02-15",
+    "2009-12-05",
+    "2006-11-25"
+   ],
+   "readings": [
+    "Proverbs 3.13-17",
+    "Isaiah 41.1-3",
+    "St. Paul's Epistle to the Ephesians 6.10-17",
+    "Luke 21.10-19"
+   ],
+   "note": "The site names both canons on such days (the readings shown are 2008-01-21's). It has no hymns, so it cannot show the mixed office."
+  },
+  "engine_before": {
+   "source": "first-volume-cohort",
+   "confidence": null,
+   "name": "St. Sarkis the Warrior and His Son Mardiros and His Fourteen Soldiers — Sts. Atom and His Soldiers",
+   "readings": [
+    "Proverbs 3.13-17",
+    "Isaiah 41.1-3",
+    "St. Paul's Epistle to the Ephesians 6.10-17",
+    "Luke 21.10-19"
+   ]
+  },
+  "engine_after": {
+   "source": "first-volume-cohort",
+   "confidence": null,
+   "name": "St. Sarkis the Warrior and His Son Mardiros and His Fourteen Soldiers — Sts. Atom and His Soldiers",
+   "readings": [
+    "Proverbs 3.13-17",
+    "Isaiah 41.1-3",
+    "St. Paul's Epistle to the Ephesians 6.10-17",
+    "Luke 21.10-19"
+   ]
+  },
+  "difference": "No difference in what is served: the engine already names both canons. This case settles the narrower point the agents left open: the second-named canon is not a bare mention. The days count is the 148 pre-Lent joint days plus the 17 Lenten ones (St. Cyril with the patriarchs John).",
+  "evidence": [
+   {
+    "role": "editors' note (1915): what «- և» means in the Second Volume tables",
+    "page": 643,
+    "line_ids": [
+     "p643.001",
+     "p643.002",
+     "p643.003",
+     "p643.004",
+     "p643.005"
+    ],
+    "grabar": [
+     "Ի ցուցակս տարեգրոց երկրորդի հատորի Տօնացու-",
+     "ցին, հետեւեցաք արձակ պարզութեան. նախադասելով",
+     "զայն խճողեալ դրութեան խորանաց եւ սիւնակաց։ Եւ",
+     "ուր միաւորեալ էին տօնք սրբոց, զատուցաք զայնս (- և)",
+     "յաւելմամբ։"
+    ],
+    "english": "In the tables of the year-letters of the second volume of the Tōnats'oyts' we followed open simplicity, preferring it to the crowded arrangement of frames and columns. And where feasts of saints were united, we set them apart by the addition of (— և) ['— and'].",
+    "image_checked": true
+   },
+   {
+    "role": "First Volume: a rubric that joins two canons on one day",
+    "page": 540,
+    "line_ids": [
+     "p540.009",
+     "p540.010",
+     "p540.011",
+     "p540.012",
+     "p540.013",
+     "p540.014",
+     "p540.015"
+    ],
+    "grabar": [
+     "Յորժամ ուտիք միջոցիս ութն շաբաթ լինիցի. ըստ",
+     "կարգին որպէս եդեալք են տօնք այս շաբաթուս.",
+     "այդպէս տօնեսցես։ Իսկ եթէ եօթն շաբաթ լինիցի,",
+     "զՍեւերիանոսն ընդ Հիպերիքեանցն տօնեսցես. եւ 'ի",
+     "հինգշաբաթի օրն զՅովհան Ոսկեբերանն, եւ ՚ի շա-",
+     "բաթի օրն զտօն Ամենայն սրբոցն տօնեսցես անպատ-",
+     "ճառ. որպէս ցուցանէ քեզ Տարեգիրն։"
+    ],
+    "english": "When this interval of eating meat is eight weeks, keep the feasts of this week in order as they are set. But if it is seven weeks, keep Severianus with the Hyperichians [զՍեւերիանոսն ընդ Հիպերիքեանցն տօնեսցես]; and on the Thursday keep John Chrysostom, and on the Saturday the feast of All Saints, without fail, as the year-letter shows you.",
+    "image_checked": true
+   },
+   {
+    "role": "First Volume: a joined day printed in the First Volume itself, with a pointer to the two canons' texts",
+    "page": 527,
+    "line_ids": [
+     "p527.037",
+     "p527.038",
+     "p527.039",
+     "p527.040",
+     "p527.041"
+    ],
+    "grabar": [
+     "Հինգշաբաթ. Սրբոցն՝ Աբրահամու, եւ",
+     "Խորենայ, եւ անարծաթ բժշկացն՝ Կոզ-",
+     "մայի, եւ Դամիանոսի, եւ Աստուածատրոյ",
+     "վկային։ Զպատճէնն սոցա ՚ի վերջն, նախ քան",
+     "զաւագ տօնսն տեսցես։"
+    ],
+    "english": "Thursday. Of the Saints Abraham and Khoren, and the unmercenary physicians Cosmas and Damian, and Astuatsatur the martyr. Their pattern [զպատճէնն սոցա] you will see at the end, before the great feasts.",
+    "image_checked": true,
+    "reading_note": "p527.040-041 are small cursive. The transcription has «Զպատճէսն» (Gemini) and «Զպատճէնս» (GPT); on the image I read «Զպատճէնն». The sense is the same."
+   },
+   {
+    "role": "…and at the end the two are separate canons, each with its own Midday set",
+    "page": 547,
+    "line_ids": [
+     "p547.090",
+     "p547.091",
+     "p547.092",
+     "p548.001",
+     "p548.010",
+     "p548.011"
+    ],
+    "grabar": [
+     "Երկուշաբաթ. Սրբոցն՝ Աբրահամու, եւ",
+     "Խորենայ, եւ անարծաթ ժշկացն՝ Կող-",
+     "մայի եւ Դամիանոսի։ Հարց մարտիրոսաց։",
+     "Ճաշու սաղ. ՃԺԵ. Պատուական է։ Առակ.",
+     "Երեքշաբաթ. Սրբոյն Աստուածատրոյ",
+     "վկային։ Հարց մարտիրոսաց։ Ճաշու սաղ."
+    ],
+    "english": "Monday. Of the Saints Abraham and Khoren, and the unmercenary physicians Cosmas and Damian. Harts' of the martyrs. Midday psalm 115, 'Precious is'. Proverbs [… own readings]. Tuesday. Of Saint Astuatsatur the martyr. Harts' of the martyrs. Midday psalm [… own readings].",
+    "image_checked": true,
+    "reading_note": "The readings that follow each heading (p548.002-009, .012-019) were read from the transcription only and are not quoted."
+   },
+   {
+    "role": "Gregory the Wonderworker's canon: Mankunk' and Midday hymn 'Or lusov'",
+    "page": 544,
+    "line_ids": [
+     "p544.001",
+     "p544.002",
+     "p544.003",
+     "p544.004",
+     "p544.005"
+    ],
+    "grabar": [
+     "Շաբաթ. Սրբոցն՝ Գրիգորի սքանչելա-",
+     "գործին, Նիկողայոսի հայրապետին, եւ",
+     "Միւռոնայ եպիսկոպոսին։ ահ. ակ. Որք",
+     "զարդարեցին. իւր սարօքն։ Մկք. եւ Ճա-",
+     "շու բձ. Որ լուսով։ Ճաշու սաղ. ՃԼԱ."
+    ],
+    "english": "Saturday. Of the Saints Gregory the Wonderworker, Nicholas the patriarch, and Myron the bishop. Blessing [ահ.] tone ԱԿ, 'Ork' zardarets'in', with its set. Mankunk' [Մկք.] and Midday [Ճաշու], tone ԲՁ, 'Or lusov'. Midday psalm 131.",
+    "image_checked": true
+   },
+   {
+    "role": "Nicholas of Myra's canon: Mankunk' 'Hiats'an'",
+    "page": 545,
+    "line_ids": [
+     "p545.060",
+     "p545.061",
+     "p545.062",
+     "p545.063",
+     "p545.064"
+    ],
+    "grabar": [
+     "Շաբաթ. Սրբոյն Նիկողայոսի զմիւռ-",
+     "նացւոյ սքանչելագործ հայրապետին։ ահ.",
+     "ակ. Որք զարդարեցին. իւր սարօքն։",
+     "Մկք. ստեղի. Հիացան անմարմինքն։ Ճա-",
+     "շու ժամամուտ, Զհայրապետականն։ Սաղ."
+    ],
+    "english": "Saturday. Of Saint Nicholas of Myra, the wonderworking patriarch. Blessing tone ԱԿ, 'Ork' zardarets'in', with its set. Mankunk' [Մկք.], steghi, 'Hiats'an anmarmink'n'. Midday introit, 'Zhayrapetakann'. Psalm",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume: the two joined, Nicholas named first (5 December): Mankunk' from Nicholas's canon, Midday hymn from Gregory's",
+    "page": 575,
+    "line_ids": [
+     "p575.024",
+     "p575.025",
+     "p575.026",
+     "p575.027",
+     "p575.028",
+     "p575.029"
+    ],
+    "grabar": [
+     "5. Շբ. ԲԿ. Սրբոցն Նիկողայոսի, - և",
+     "Գրիգորի սքանչելագործ հայրա-",
+     "պետացն. եւ միւս Նիկողայոսի",
+     "հայրապետին, եւ Միւռոնայ եպիս-",
+     "կոպոսին։ Մկք. ստեղի. Հիացան։",
+     "Ճաշու շարական բձ. Որ լուսով։"
+    ],
+    "english": "5. Saturday. Tone ԲԿ. Of the Saints Nicholas, — and Gregory, the wonderworking patriarchs; and the other Nicholas the patriarch, and Myron the bishop. Mankunk', steghi, 'Hiats'an'. Midday hymn [Ճաշու շարական] tone ԲՁ, 'Or lusov'.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume: the same two joined, Gregory named first (25 November): the same two hymns",
+    "page": 568,
+    "line_ids": [
+     "p568.018",
+     "p568.019",
+     "p568.020",
+     "p568.021",
+     "p568.022",
+     "p568.023"
+    ],
+    "grabar": [
+     "25. Շբ. ԳՁ. Գրիգորի եւ Նիկողայոսի",
+     "սքանչելագործ հայրապետացն, եւ",
+     "միւս Նիկողայոսի հայրապետին,",
+     "եւ Միւռոնայ եպիսկոպոսին։ Մկք.",
+     "ստեղի. Հիացան։ Ճաշու շարա-",
+     "կան. բձ. Որ լուսով։"
+    ],
+    "english": "25. Saturday. Tone ԳՁ. Of Gregory and Nicholas the wonderworking patriarchs, and the other Nicholas the patriarch, and Myron the bishop. Mankunk', steghi, 'Hiats'an'. Midday hymn tone ԲՁ, 'Or lusov'.",
+    "image_checked": true,
+    "reading_note": "p568.022: the transcription has «ստեզի»; the image shows «ստեղի». This row has no «- և»."
+   },
+   {
+    "role": "Second Volume Դ: Sargis first, the Atomians second, and the Atomians' Mankunk' prescribed",
+    "page": 564,
+    "line_ids": [
+     "p564.027",
+     "p564.028",
+     "p564.029",
+     "p564.030"
+    ],
+    "grabar": [
+     "22. Բշ. ԱՁ. Սարգսի եւ որդւոյն Մար-",
+     "տիրոսի, եւ չորեքտասան զինուո-",
+     "րացն. - և Ատոմեանց զօրավա-",
+     "րացն։ Մանկունք ակ. Աղաչեմք։"
+    ],
+    "english": "22. Monday. Tone ԱՁ. Of Sargis and his son Martiros, and the fourteen soldiers, — and of the Atomian generals. Mankunk' tone ԱԿ, 'Aghach'emk''.",
+    "image_checked": true
+   },
+   {
+    "role": "the Atomians' canon: Mankunk' 'Aghach'emk''",
+    "page": 464,
+    "line_ids": [
+     "p464.046",
+     "p464.047",
+     "p464.048",
+     "p464.049"
+    ],
+    "grabar": [
+     "Երկուշաբաթ. սրբոց Ատովմեանց զօ-",
+     "րավարացն։ ահ. Մարտիրոսաց. Հարց",
+     "գկ. Զինուորութիւնք։ Մկք. եւ Համբար-",
+     "ձի ակ. Աղաչեմք զքեզ։ Ճաշու Սաղ."
+    ],
+    "english": "Monday. Of the holy Atomian generals. Blessing of the martyrs. Harts' tone ԳԿ, 'Zinuorut'iwnk''. Mankunk' and Hambardzi tone ԱԿ, 'Aghach'emk' zk'ez'. Midday psalm",
+    "image_checked": true
+   },
+   {
+    "role": "Sargis's canon: Mankunk' 'Zinaworn K'ristosi'",
+    "page": 464,
+    "line_ids": [
+     "p464.011",
+     "p464.012",
+     "p464.013",
+     "p464.014",
+     "p464.015",
+     "p464.016"
+    ],
+    "grabar": [
+     "Շաբաթ սրբոցն՝ Սարգսի զօրավարին,",
+     "եւ որդւոյ նորա Մարտիրոսին, եւ չորեք-",
+     "տասան զինուորացն։ ահ, ակ. Ամենա-",
+     "սուրբ երրորդութեանն։ Հարց գկ. Զի-",
+     "նուորութիւնք։ Մկք. աձ. Զինաւորն",
+     "քրիստոսի։ Ճաշու ժամամուտ, Զօրական։"
+    ],
+    "english": "Saturday. Of the Saints Sargis the general, and his son Martiros, and the fourteen soldiers. Blessing tone ԱԿ, 'Amenasurb errordut'eann'. Harts' tone ԳԿ, 'Zinuorut'iwnk''. Mankunk' tone ԱՁ, 'Zinaworn K'ristosi'. Midday introit, 'Zorakan'.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "1. The editors say «- և» marks feasts that were 'united' (p643.004), and the First Volume orders such unions in so many words: 'keep Severianus with the Hyperichians' (p540.011-012). The verb is 'keep' (տօնել), not 'mention'. 2. Where the Second Volume adds hymns to a joined row, they come from both canons at once. On the Gregory–Nicholas Saturday the Mankunk' is Nicholas's (p545.063) and the Midday hymn is Gregory's (p544.004-005), and this is so whichever of the two is named first (p575.024-029 against p568.018-023; the same pair of hymns stands in ten sections). On the Sargis–Atomians Monday of type Դ the Mankunk' is the second-named canon's (p564.030 with p464.048-049 against p464.015). 3. So on a joined day both canons are kept and the office is mixed. The preface's Sixth point is about companions inside one canon and is not the rule for this.",
+  "status": "confirmed; no change",
+  "decision_needed": null,
+  "confidence": "high for 'both are kept'; it says nothing yet about the Midday readings (next case)"
+ },
+ {
+  "id": "q1-two-canon-day-whose-readings",
+  "title": "Q1b. A day printed 'A, — and B': whose Midday readings are read",
+  "kind": "needs-decision",
+  "resolution": "unresolved",
+  "coordinate": "Every pre-Lent and Lenten day printed 'A, — and B' (Easter−62, −61; Saturdays of Lent in types Ա and Ր)",
+  "days_2001_2532": 165,
+  "example_dates": [
+   "2008-01-21",
+   "2022-02-15",
+   "2012-02-06",
+   "2060-02-16",
+   "2038-03-17"
+  ],
+  "years_in_served_range": [
+   "2006",
+   "2008",
+   "2012",
+   "2017",
+   "2022",
+   "2023"
+  ],
+  "year_types": "Ա, Գ, Դ (Sargis — Atomians); Ս (Atomians — Sargis); Պ, Ջ (Atomians — Sukiasians); Ձ, Ճ, Մ (Atomians — Mark); Ը (Atomians — Theodore); Ո (Sukiasians — Voskians); Ա, Ր (Cyril — the patriarchs John)",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2008-01-21",
+    "2022-02-15",
+    "2012-02-06",
+    "2023-02-06",
+    "2006-02-13",
+    "2017-02-13",
+    "2009-12-05",
+    "2001-10-30",
+    "2002-07-29",
+    "2001-01-23",
+    "2001-09-06",
+    "2002-11-25",
+    "2001-12-03"
+   ],
+   "readings": [
+    "Proverbs 3.13-17",
+    "Isaiah 41.1-3",
+    "St. Paul's Epistle to the Ephesians 6.10-17",
+    "Luke 21.10-19"
+   ],
+   "note": "On every joined day in the cache the site reads one canon's set only, the one its own title names first: Sargis+Atomians 1 day; Atomians+Sukiasians 3; Atomians+Mark 2; Hyperichians+Severianus 19; Cyricus+Gordius 23; Vahan+Eugenia 20; Vahan+Gordius 3; Abraham+Astuatsatur 18; Juliana+Abraham 4; Januarius+James 22; Gregory+Nicholas 7. No exception in about 120 days. It never reads two sets. Two things limit this: (i) on 2022-02-15 and 2008-01-21 the first-named is the displaced canon, so the site is following name order, not 'whose own day it is'; (ii) on 5 December (2009, 2015, 2020, 2026) the site names Gregory first and reads Gregory's set, where the print names Nicholas first (p575.024, p559.070): the site's order is its own, not always the print's. The readings shown are 2008-01-21's."
+  },
+  "engine_before": {
+   "source": "first-volume-cohort",
+   "confidence": null,
+   "name": "St. Sarkis the Warrior and His Son Mardiros and His Fourteen Soldiers — Sts. Atom and His Soldiers",
+   "readings": [
+    "Proverbs 3.13-17",
+    "Isaiah 41.1-3",
+    "St. Paul's Epistle to the Ephesians 6.10-17",
+    "Luke 21.10-19"
+   ]
+  },
+  "engine_after": {
+   "source": "first-volume-cohort",
+   "confidence": "best-guess",
+   "name": "unchanged (plan: first-named in the print's own order)",
+   "readings": [
+    "Proverbs 3.13-17",
+    "Isaiah 41.1-3",
+    "St. Paul's Epistle to the Ephesians 6.10-17",
+    "Luke 21.10-19"
+   ]
+  },
+  "difference": "The engine and the site read the first-named canon's readings. The print never says whose readings are read on a joined day. If the recommendation is taken, the only change against today's engine is type Ս (18 days, first 2060), where the print names the Atomians first and the engine reads Sargis's set.",
+  "evidence": [
+   {
+    "role": "editors' note (1915): what «- և» means in the Second Volume tables",
+    "page": 643,
+    "line_ids": [
+     "p643.001",
+     "p643.002",
+     "p643.003",
+     "p643.004",
+     "p643.005"
+    ],
+    "grabar": [
+     "Ի ցուցակս տարեգրոց երկրորդի հատորի Տօնացու-",
+     "ցին, հետեւեցաք արձակ պարզութեան. նախադասելով",
+     "զայն խճողեալ դրութեան խորանաց եւ սիւնակաց։ Եւ",
+     "ուր միաւորեալ էին տօնք սրբոց, զատուցաք զայնս (- և)",
+     "յաւելմամբ։"
+    ],
+    "english": "In the tables of the year-letters of the second volume of the Tōnats'oyts' we followed open simplicity, preferring it to the crowded arrangement of frames and columns. And where feasts of saints were united, we set them apart by the addition of (— և) ['— and'].",
+    "image_checked": true
+   },
+   {
+    "role": "preface, First: what the Second Volume names, and what it leaves out",
+    "page": 555,
+    "line_ids": [
+     "p555.026",
+     "p555.027",
+     "p555.028",
+     "p555.029",
+     "p555.030",
+     "p555.031",
+     "p555.032",
+     "p555.033",
+     "p555.034",
+     "p555.035",
+     "p555.036",
+     "p555.037",
+     "p555.038",
+     "p555.039",
+     "p555.040"
+    ],
+    "grabar": [
+     "Ուրեմն ընդ այսպիսիս մի՛ տարակուսի-",
+     "ցիս, զի զորս յիշէ այս Երկրորդ հա-",
+     "տորս, գիտացիր զի փոփոխին այնպի-",
+     "սիքն յայնմ ամի։ Նաեւ յիշէ վասն հար-",
+     "ցից, եւ ամսաթուոց, եւ աւուրց ձայնից,",
+     "զի գիտասցես. եւ զորս թողու եւ ոչ",
+     "յիշէ, պարտիս 'ի յառաջին հատորն տե-",
+     "սանել, եւ ըստ կարգին վարիլ։ Վասն",
+     "այսորիկ եւ գրեցաւ ՚ի յԵրկրորդ հատո-",
+     "րոջս ՚ի բազում տեղիս թէ՝ տես ՚ի յԱռա-",
+     "ջին հատորն պահելով զկարգ տեղւոյս. զի գի-",
+     "տասցես՝ թէ պարտիս միշտ զխորան Տա-",
+     "րեգրոյն ՚ի ձեռին ունել յԵրկրորդ հա-",
+     "տորոջս, եւ ըստ ցուցման նորին վարիլ",
+     "յԱռաջին հատորոջն։"
+    ],
+    "english": "So then do not be in doubt over such things, for those which this Second Volume mentions, know that such change in that year. It also mentions for the sake of the Harts' [Հարց], and the dates of the month, and the tones of the days, that you may know; and those which it leaves and does not mention, you must see in the First Volume and proceed according to the order. For this reason it was written in this Second Volume in many places, 'see in the First Volume, keeping the order of this place', that you may know that you must always have the frame of the year-letter in hand in this Second Volume, and proceed in the First Volume according to its showing.",
+    "image_checked": true,
+    "reading_note": "p555.035-036 are set in small cursive (նօտր); read on the image as transcribed."
+   },
+   {
+    "role": "where a canon has no readings of its own in its place, the Second Volume does name the readings",
+    "page": 567,
+    "line_ids": [
+     "p567.068",
+     "p567.069",
+     "p567.070",
+     "p567.071"
+    ],
+    "grabar": [
+     "2. Շբ. ԱՁ. Առաքելոցն Յակոբայ եւ",
+     "Շմաւոնի։ Զգիրք և զաւետարանն",
+     "սուրբ Յակոբայ պահոց երեքշաբաթի",
+     "աւուրն կարդա։"
+    ],
+    "english": "2. Saturday. Tone ԱՁ. Of the Apostles James and Simeon. Read the Book and the Gospel of the Tuesday of the fast of Saint James.",
+    "image_checked": true,
+    "reading_note": "Small cursive from «Զգիրք». The same note stands in five sections (p583.019, p598.024, p613.043, p631.044: read from the transcription)."
+   },
+   {
+    "role": "…likewise for King Abgar, on the day after a joined row that has no such note",
+    "page": 583,
+    "line_ids": [
+     "p583.075",
+     "p583.076",
+     "p583.077",
+     "p583.078"
+    ],
+    "grabar": [
+     "4. Բշ. ԴՁ. Գենարիոսի, և Մերկեռիոսի,",
+     "- և Յակովկայ եւ Իրաւափառայ։",
+     "5. Գշ. ԴԿ. Աբգարու թագաւորին։",
+     "Գիրք և աւետարան Թէոդոսինն է։"
+    ],
+    "english": "4. Monday. Tone ԴՁ. Of Januarius and Mercurius, — and of James and Irawap'ar. 5. Tuesday. Tone ԴԿ. Of King Abgar. The Book and Gospel are Theodosius's.",
+    "image_checked": true
+   },
+   {
+    "role": "type Ս: the Atomians named first, Sargis second",
+    "page": 619,
+    "line_ids": [
+     "p619.064",
+     "p619.065"
+    ],
+    "grabar": [
+     "16. Բշ. Ատովմեանց զօրավարացն. -",
+     "և Սարգսի եւ որդւոյն, եւայլն։"
+    ],
+    "english": "16. Monday. Of the Atomian generals, — and of Sargis and his son, and the rest.",
+    "image_checked": true
+   },
+   {
+    "role": "type Ջ: the Atomians (displaced) named first on the Sukiasians' own Tuesday, with the Atomians' Harts'",
+    "page": 615,
+    "line_ids": [
+     "p615.033",
+     "p615.034",
+     "p615.035"
+    ],
+    "grabar": [
+     "15. Գշ. ԳՁ. Ատովմեանց, - և Սու-",
+     "քիասանց։ Հարց գկ. Զինուորու-",
+     "թիւնք։"
+    ],
+    "english": "15. Tuesday. Tone ԳՁ. Of the Atomians, — and of the Sukiasians. Harts' tone ԳԿ, 'Zinuorut'iwnk''.",
+    "image_checked": true
+   },
+   {
+    "role": "the Sukiasians' canon takes the martyrs' Harts' in rotation, not 'Zinuorut'iwnk''",
+    "page": 464,
+    "line_ids": [
+     "p464.060",
+     "p464.061",
+     "p464.062",
+     "p464.063",
+     "p464.064"
+    ],
+    "grabar": [
+     "Երեքշաբաթ. սրբոց Սուքիասանց վը-",
+     "կայից։ ահ. եւ Հարց Մարտիրոսաց,",
+     "զկարգ հարցիցն ուր թողեալես՝ անտի ասա կարգաւ.",
+     "Մկք. եւ Համբարձի, բձ. Ստուգութեամբ",
+     "տեղե։ Ճաշու Սաղ. ԽԱ. Որպէս փա-"
+    ],
+    "english": "Tuesday. Of the holy Sukiasian martyrs. Blessing and Harts' of the martyrs; say the order of the Harts' in sequence from where you left off. Mankunk' and Hambardzi tone ԲՁ, 'Stugut'eamb tegh.'. Midday psalm 41, 'As [the hart] longs'.",
+    "image_checked": true
+   },
+   {
+    "role": "type Ը",
+    "page": 573,
+    "line_ids": [
+     "p573.049",
+     "p573.050"
+    ],
+    "grabar": [
+     "28. Բշ. Ատովմեանց, - և Թէոդորոսի",
+     "զինաւորին։ Եւ զայլսն տես յԱռա-"
+    ],
+    "english": "28 [sic]. Monday. Of the Atomians, — and of Theodore the soldier. And the rest see in the First [Volume]",
+    "image_checked": true,
+    "reading_note": "«28» is a print typo for 26 (recorded by the pre-Lent branch)."
+   },
+   {
+    "role": "type Ո",
+    "page": 608,
+    "line_ids": [
+     "p608.018",
+     "p608.019"
+    ],
+    "grabar": [
+     "12. Գշ. Սուքիասանց. - և Ոսկեանց քա-",
+     "հանայիցն։"
+    ],
+    "english": "12. Tuesday. Of the Sukiasians, — and of the Voskian priests.",
+    "image_checked": true
+   },
+   {
+    "role": "type Ձ",
+    "page": 593,
+    "line_ids": [
+     "p593.010",
+     "p593.011",
+     "p593.012",
+     "p593.013"
+    ],
+    "grabar": [
+     "4. Բշ. Ատոմեանց զօրավարաց. - և",
+     "Մարկոսի եպիսկոպոսին, Պիոնի,",
+     "եւայլն։",
+     "11. Բշ. Վարդանանց զօրավարացն։"
+    ],
+    "english": "4. Monday. Of the Atomian generals, — and of Mark the bishop, Pionius, and the rest. 11. Monday. Of the Vardanank' generals.",
+    "image_checked": true
+   },
+   {
+    "role": "type Պ",
+    "page": 613,
+    "line_ids": [
+     "p613.004"
+    ],
+    "grabar": [
+     "13. Բշ. Ատովմեանց. - և Սուքիասանց։"
+    ],
+    "english": "13. Monday. Of the Atomians, — and of the Sukiasians.",
+    "image_checked": true
+   },
+   {
+    "role": "type Ա: Cyril with the patriarchs John",
+    "page": 557,
+    "line_ids": [
+     "p557.039",
+     "p557.040",
+     "p557.041",
+     "p557.042",
+     "p557.043",
+     "p557.044"
+    ],
+    "grabar": [
+     "21. Շբ. ԲԿ. Կիւրղի Երուսաղեմայ հայ-",
+     "րապետի, և միւս Կիւրղի, և մօրն",
+     "Աննայի. - և Հայրապետացն՝ Յով-",
+     "հաննու Երուսաղեմայ, Յովհաննու",
+     "Օձնեցւոյ, Յովհաննու Որոտնեցւոյ,",
+     "եւ Գրիգորի Տաթեւացւոյ։"
+    ],
+    "english": "21. Saturday. Tone ԲԿ. Of Cyril patriarch of Jerusalem, and the other Cyril, and his mother Anna, — and of the Patriarchs John of Jerusalem, John of Odzun, John of Orotn, and Gregory of Tat'ew.",
+    "image_checked": true
+   },
+   {
+    "role": "type Ր: Cyril with the patriarchs John",
+    "page": 628,
+    "line_ids": [
+     "p628.017",
+     "p628.018",
+     "p628.019",
+     "p628.020"
+    ],
+    "grabar": [
+     "7. Շբ. ԳՁ. Կիւրղի Երուսաղեմայ, եւ-",
+     "այլն. - և Հայրապետացն՝ Յով-",
+     "հաննու. Երուսաղեմայ, Յովհան-",
+     "նու Օձնեցւոյն, եւայլն։"
+    ],
+    "english": "7 [sic]. Saturday. Tone ԳՁ. Of Cyril of Jerusalem, and the rest, — and of the Patriarchs John of Jerusalem, John of Odzun, and the rest.",
+    "image_checked": true,
+    "reading_note": "«7» is a print typo for 17 (recorded by the Annunciation branch)."
+   }
+  ],
+  "reasoning": "What was searched: the whole preface (pp.553-556, all seven points); every First Volume note found by «Ծանիր», «Գիտեա», «Դարձեալ», «Եթէ», «Յորժամ», «հանդիպ-», «պատահ-», «տես» (125 lines, read in context at pp.457-464, 486-487, 506, 509, 519, 526-527, 540, 542-543, 548-550); every Second Volume row with «- և» (201 rows) and every Second Volume line with «եթէ», «յորժամ», «գիտեա», «մի՛», «բայց», «գիրք», «աւետարան», «Ճաշու» (193 lines); pp.640, 642-643. Result: no sentence says whose Midday readings a joined day takes. For the first-named: nothing printed; the site's uniform practice. For 'the day's own canon': nothing printed; the site contradicts it twice. For both sets: nothing printed; and the book is explicit wherever it wants two sets read on one day (the Annunciation canon p487.017-036, the eve of the Presentation p463.001-009, the James-and-Simeon and Abgar notes above), while about 200 joined rows carry no such instruction. The hymns on joined days come from both canons (case q1-two-canon-day-both-kept), which shows the office is shared but not which canon gives the readings: on the Gregory–Nicholas Saturday the Midday hymn is Gregory's whether he is named first or second. The preface's 'what it leaves and does not mention, see in the First Volume and proceed in order' (p555.031-033) sends the reader to the First Volume, where each canon has its own set; it does not choose between them.",
+  "status": "needs maintainer decision",
+  "decision_needed": "Whose Midday readings on a day printed 'A, — and B'? (a) the first-named canon's, taking the order from the print in each section (so type Ս reads the Atomians', and the Cyril Saturdays read Cyril's); (b) the canon whose own day it is; (c) both sets. Recommendation: (a). It is the only attested practice (about 120 cached days, none against), and (c) would need an instruction the book gives elsewhere and withholds here. The days should stay marked best-guess as to readings, source-derived as to names. It unblocks: verify/prelent plans Ը, Ո, Ս and Դ; verify/presentation-eve plan A; verify/annunciation plans 1 and 2 (the Cyril Saturdays).",
+  "confidence": "low as a statement about the print (it is silent); high as a statement about sacredtradition's practice"
+ },
+ {
+  "id": "q2-jan12-13-in-the-fast",
+  "title": "Q2a. January 12 and 13 inside the Fast of the Catechumens (types Ա, Բ): the octave day's own readings",
+  "kind": "confirmed",
+  "resolution": "resolved-by-print",
+  "coordinate": "January 13 = Easter−68 (Ա), Easter−69 (Բ); January 12 = Easter−69 (Ա)",
+  "days_2001_2532": 8,
+  "example_dates": [
+   "2285-01-12",
+   "2285-01-13"
+  ],
+  "years_in_served_range": [],
+  "year_types": "Ա (Easter March 22 common: 2285, 2353, 2437, 2505); Բ does not occur in 2001-2532",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "No cached year of this type."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": "validated",
+   "name": "Second day of the Fast of the Catechumens",
+   "readings": []
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Eighth day of Nativity — Feast of the Naming of Our Lord Jesus Christ",
+   "readings": [
+    "Luke 2.8-14",
+    "Luke 2.15-20",
+    "Luke 3.1-4.13",
+    "St. Paul's Epistle to the Colossians 2.8-15",
+    "Luke 2.21"
+   ]
+  },
+  "difference": "As built on verify/presentation-eve (commit 310d974) for January 13: the octave day's readings replace the empty fast day. The same rubric covers January 12 in type Ա (seventh day). The count is 4 years × 2 days.",
+  "evidence": [
+   {
+    "role": "the rubric on the octave and the Fast of the Catechumens",
+    "page": 464,
+    "line_ids": [
+     "p464.003",
+     "p464.004",
+     "p464.005",
+     "p464.006",
+     "p464.007",
+     "p464.008",
+     "p464.009",
+     "p464.010"
+    ],
+    "grabar": [
+     "Դարձեալ և զայս գիտեա. զի յորժամ գիր տարւոյն",
+     "Ա լինիցի, ութօրեակ Ծննդեան Քրիստոսի զերկու օրն",
+     "՚ի պահոցս առնու, եւ թէ Բ լինիցի գիր տարւոյն զմի",
+     "օր առնու ՚ի պահոցս, յորս թէպէտ պաշտամամբ և",
+     "պատարագօք Ծննդեան տօն կատարին. բայց պահք",
+     "են անլուծանելի։ Այլ եւ աստի մինչեւ ՚ի Բուն բա-",
+     "րեկենդանն՝ թէպէտ դնին տօնք որպէս անշարժք,",
+     "սակայն դու զտարեգիրն ՚ի ձեռաց մի թողուր։"
+    ],
+    "english": "Again know this also: that when the letter of the year is Ա, the octave of the Nativity of Christ takes two days from this fast, and if the letter of the year is Բ it takes one day from this fast; on which, although they keep the feast of the Nativity with office and Liturgies [պաշտամամբ և պատարագօք], yet they are fast days not to be broken. Moreover from here until the Great Barekendan, although feasts are set down as immovable, yet do not let the year-letter out of your hands.",
+    "image_checked": true,
+    "reading_note": "p464.004: the transcription runs the letter into the verb («Ալինիցի»); the image shows Ա, then լինիցի."
+   },
+   {
+    "role": "Second Volume Ա",
+    "page": 557,
+    "line_ids": [
+     "p557.008",
+     "p557.009",
+     "p557.010",
+     "p557.011",
+     "p557.012",
+     "p557.013",
+     "p557.014"
+    ],
+    "grabar": [
+     "11. Կիր. ԱՁ. Բարեկենդան Առաջաւորի",
+     "պահոցն։ Վեցերորդ օր Ծննդեան",
+     "Քրիստոսի։",
+     "12. Բշ. ԱԿ. պահոց։ Եօթներորդ օր",
+     "Ծննդեան Քրիստոսի։",
+     "13. Գշ. ԲՁ. պահոց։ Ութերորդ օր",
+     "Ծննդեան Քրիստոսի։"
+    ],
+    "english": "11. Sunday. Tone ԱՁ. Barekendan of the Fast of the Catechumens. Sixth day of the Nativity of Christ. 12. Monday. Tone ԱԿ. Of the fast. Seventh day of the Nativity of Christ. 13. Tuesday. Tone ԲՁ. Of the fast. Eighth day of the Nativity of Christ.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume Բ",
+    "page": 560,
+    "line_ids": [
+     "p560.026",
+     "p560.027",
+     "p560.028",
+     "p560.029",
+     "p560.030",
+     "p560.031"
+    ],
+    "grabar": [
+     "12. Կիր. ԱՁ. Բարեկենդան Առաջաւորի",
+     "պահոցն։ - Է. օր ծննդեան Քրիս-",
+     "տոսի։",
+     "13. Բշ. ԱԿ. Պահք Առաջաւորին, -",
+     "Տօն Ծննդեան եւ ութօրեայ Թըլ-",
+     "փատութեան Քրիստոսի։"
+    ],
+    "english": "12. Sunday. Tone ԱՁ. Barekendan of the Fast of the Catechumens. — Seventh day of the Nativity of Christ. 13. Monday. Tone ԱԿ. Fast of the Catechumens, — Feast of the Nativity and of the eighth-day Circumcision of Christ.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "The rubric is explicit: on the days the octave takes from the fast the Nativity is kept 'with office and Liturgies', and the fast is kept as a fast. The fast's own days have no readings (p463.081-083, read from the transcription), so the octave day's readings are the day's readings.",
+  "status": "built on verify/presentation-eve (310d974) for January 13; January 12 in type Ա should be checked against the same rule when that branch is merged",
+  "decision_needed": null,
+  "confidence": "high"
+ },
+ {
+  "id": "q2-octave-on-barekendan-sunday",
+  "title": "Q2b. The octave day on the Barekendan Sunday of the Catechumens (January 13 in type Գ; January 11 in Ա; January 12 in Բ)",
+  "kind": "planned",
+  "resolution": "resolved-by-analogy",
+  "coordinate": "January 13 = Easter−70 (Գ); January 11 = Easter−70 (Ա); January 12 = Easter−70 (Բ)",
+  "days_2001_2532": 11,
+  "example_dates": [
+   "2008-01-13",
+   "2160-01-13",
+   "2285-01-11"
+  ],
+  "years_in_served_range": [
+   "2008"
+  ],
+  "year_types": "Գ (Easter March 24 common / March 23 leap), 7 years; Ա, 4 years; Բ, none",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2008-01-13",
+    "2002-01-13",
+    "2013-01-13",
+    "2019-01-13",
+    "2009-01-11",
+    "2010-01-10",
+    "2011-01-09",
+    "2012-01-08",
+    "2010-02-14",
+    "2016-02-14",
+    "2021-02-14"
+   ],
+   "readings": [
+    "Luke 2.8-14",
+    "Luke 2.15-20",
+    "Luke 3.1-4.13",
+    "Isaiah 61.10-62.9",
+    "St. Paul's Second Epistle to Timothy 2.15-26",
+    "John 6.15-21"
+   ],
+   "note": "One cached year of the type, 2008: the octave's night and morning Gospels, then the Barekendan Sunday's Midday; the octave's Midday pair (Colossians 2.8-15, Luke 2.21) is dropped. The site is not consistent with itself on the principle: on every other Sunday inside the octave (2002, 2009, 2010, 2011, 2012, 2013, 2019) it reads the octave day alone, and when the Presentation falls on a Sunday, including the Great Barekendan Sunday (2010, 2021) and the Second Sunday of Lent (2016), it reads the feast alone and drops the Sunday's Midday."
+  },
+  "engine_before": {
+   "source": "generative-composite",
+   "confidence": "best-guess",
+   "name": "Feast of the Naming of Our Lord Jesus Christ",
+   "readings": [
+    "Luke 2.8-14",
+    "Luke 2.15-20",
+    "Luke 3.1-4.13",
+    "St. Paul's Epistle to the Colossians 2.8-15",
+    "Luke 2.21",
+    "Isaiah 61.10-62.9",
+    "St. Paul's Second Epistle to Timothy 2.15-26",
+    "John 6.15-21"
+   ]
+  },
+  "engine_after": {
+   "source": "first-volume-canon (plan)",
+   "confidence": "source-derived",
+   "name": "Eighth day of Nativity — Feast of the Naming of Our Lord Jesus Christ — Barekendan of the Fast of the Catechumens",
+   "readings": [
+    "Luke 2.8-14",
+    "Luke 2.15-20",
+    "Luke 3.1-4.13",
+    "St. Paul's Epistle to the Colossians 2.8-15",
+    "Luke 2.21"
+   ]
+  },
+  "difference": "Engine now (January 13, type Գ): the octave's five readings and the Barekendan Sunday's three (a superset). Site 2008: octave's three Gospels and the Barekendan's three. Plan: the octave day's five readings only, as the engine already serves January 11 in type Ա. Against the site, the plan keeps Colossians 2.8-15 and Luke 2.21 and drops Isaiah 61.10-62.9, 2 Timothy 2.15-26 and John 6.15-21.",
+  "evidence": [
+   {
+    "role": "the rubric on the octave and the Fast of the Catechumens",
+    "page": 464,
+    "line_ids": [
+     "p464.003",
+     "p464.004",
+     "p464.005",
+     "p464.006",
+     "p464.007",
+     "p464.008",
+     "p464.009",
+     "p464.010"
+    ],
+    "grabar": [
+     "Դարձեալ և զայս գիտեա. զի յորժամ գիր տարւոյն",
+     "Ա լինիցի, ութօրեակ Ծննդեան Քրիստոսի զերկու օրն",
+     "՚ի պահոցս առնու, եւ թէ Բ լինիցի գիր տարւոյն զմի",
+     "օր առնու ՚ի պահոցս, յորս թէպէտ պաշտամամբ և",
+     "պատարագօք Ծննդեան տօն կատարին. բայց պահք",
+     "են անլուծանելի։ Այլ եւ աստի մինչեւ ՚ի Բուն բա-",
+     "րեկենդանն՝ թէպէտ դնին տօնք որպէս անշարժք,",
+     "սակայն դու զտարեգիրն ՚ի ձեռաց մի թողուր։"
+    ],
+    "english": "Again know this also: that when the letter of the year is Ա, the octave of the Nativity of Christ takes two days from this fast, and if the letter of the year is Բ it takes one day from this fast; on which, although they keep the feast of the Nativity with office and Liturgies [պաշտամամբ և պատարագօք], yet they are fast days not to be broken. Moreover from here until the Great Barekendan, although feasts are set down as immovable, yet do not let the year-letter out of your hands.",
+    "image_checked": true,
+    "reading_note": "p464.004: the transcription runs the letter into the verb («Ալինիցի»); the image shows Ա, then լինիցի."
+   },
+   {
+    "role": "Second Volume Գ: both names on the Sunday, and no Sunday Harts'",
+    "page": 562,
+    "line_ids": [
+     "p562.006",
+     "p562.007",
+     "p562.008"
+    ],
+    "grabar": [
+     "13. Կիր. ԱՁ. Բարեկենդան Առաջաւորի",
+     "պահոց։ Ը. օր Ծննդեան եւ Թըլ-",
+     "փատութիւն Քրիստոսի։"
+    ],
+    "english": "13. Sunday. Tone ԱՁ. Barekendan of the Fast of the Catechumens. Eighth day of the Nativity and Circumcision of Christ.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume Գ: the Barekendan's own Harts' ('P'arraworelov') is said a week later",
+    "page": 562,
+    "line_ids": [
+     "p562.013",
+     "p562.014"
+    ],
+    "grabar": [
+     "20. Կիր. ԴԿ. Հարց դձ. Փառաւորելով։",
+     "Հմբ. դկ. Փառք յարութեան։"
+    ],
+    "english": "20. Sunday. Tone ԴԿ. Harts' tone ԴՁ, 'P'arraworelov'. Hambardzi tone ԴԿ, 'P'arrk' harut'ean'.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume Ա: the same",
+    "page": 557,
+    "line_ids": [
+     "p557.023",
+     "p557.024"
+    ],
+    "grabar": [
+     "18. Կիր. ԴԿ. Յարութեան։ Հարց դձ.",
+     "Փառաւորելով։ Համբարձի դկ."
+    ],
+    "english": "18. Sunday. Tone ԴԿ. Of the Resurrection. Harts' tone ԴՁ, 'P'arraworelov'. Hambardzi tone ԴԿ.",
+    "image_checked": true
+   },
+   {
+    "role": "contrast, Second Volume Դ: when the Barekendan falls outside the octave it has a Sunday Harts'",
+    "page": 564,
+    "line_ids": [
+     "p564.017",
+     "p564.018",
+     "p564.019",
+     "p564.020"
+    ],
+    "grabar": [
+     "13. Շբ. ԴԿ. Ը. օր Ծննդեան, եւ Թըլ-",
+     "փատութիւն Քրիստոսի։",
+     "14. Կիր. ԱՁ. Բարեկենդան Առաջաւորին։",
+     "Հարց դձ. Ծագումն միածնի։"
+    ],
+    "english": "13. Saturday. Tone ԴԿ. Eighth day of the Nativity, and Circumcision of Christ. 14. Sunday. Tone ԱՁ. Barekendan of the Catechumens. Harts' tone ԴՁ, 'Tsagumn miatsni'.",
+    "image_checked": true
+   },
+   {
+    "role": "the Barekendan Sunday's canon assigns it 'P'arraworelov'",
+    "page": 462,
+    "line_ids": [
+     "p462.038",
+     "p462.039",
+     "p462.040",
+     "p462.041"
+    ],
+    "grabar": [
+     "Իսկ յԱռաջաւորի բարեկենդանի կիւրա-",
+     "կէին զյետին դձ. Հարցն ասա, Փառաւո-",
+     "րելով։ Մեծ. դձ. Ուրախացիր աստուա-",
+     "ծածին վերօրհ։ Ճաշու Սաղ. ԿԴ. Քեզ"
+    ],
+    "english": "But on the Barekendan Sunday of the Catechumens say the last Harts' of tone ԴՁ, 'P'arraworelov'. Metsats'usts'ē tone ԴՁ, 'Urakhats'ir astuatsatsin'. Midday psalm 64, 'To you'",
+    "image_checked": true
+   },
+   {
+    "role": "the eighth day is a feast with its own office",
+    "page": 459,
+    "line_ids": [
+     "p459.044",
+     "p459.045",
+     "p459.046"
+    ],
+    "grabar": [
+     "Ութերորդ աւուրն տօն է՝ Յայտնութեան",
+     "եւ Թլփատութեան տեառն մերոյ յիսուսի",
+     "քրիստոսի. ահ. դձ. Լոյս ՚ի լուսոյ. իւր"
+    ],
+    "english": "The eighth day is the feast of the Manifestation and Circumcision of our Lord Jesus Christ. Blessing tone ԴՁ, 'Loys i lusoy', with its",
+    "image_checked": true
+   },
+   {
+    "role": "the first Sunday with readings of its own is 'after the octave'",
+    "page": 459,
+    "line_ids": [
+     "p459.077",
+     "p459.078"
+    ],
+    "grabar": [
+     "Զկնի ութօրէից Առաջին կիւրակէին՝",
+     "Հարց դձ. Ծագումն միածնի։ Ա-"
+    ],
+    "english": "On the First Sunday after the octave, Harts' tone ԴՁ, 'Tsagumn miatsni'.",
+    "image_checked": true
+   },
+   {
+    "role": "the Nativity on a Sunday: the Sunday gives the Myrrhbearers' Gospel…",
+    "page": 457,
+    "line_ids": [
+     "p457.028",
+     "p457.029"
+    ],
+    "grabar": [
+     "Իսկ թէ ՚ի կիւրակէի հանդիպի, Իւղա-",
+     "բերից աւետարանն կարդասցեն։ Քարոզ."
+    ],
+    "english": "But if it falls on a Sunday, let them read the Myrrhbearers' Gospel. Proclamation.",
+    "image_checked": true
+   },
+   {
+    "role": "…and 'Norasteghtseal'; nothing else",
+    "page": 457,
+    "line_ids": [
+     "p457.050",
+     "p457.051",
+     "p457.052"
+    ],
+    "grabar": [
+     "Թ է ՚ի կիւրակէի հանդիպի, Նորաստեղ-",
+     "ծեալ ասասցեն, եւ թէ յայլում աւուր՝",
+     "զԱրարչականն ըստ աւուրն, եւ զկնի՝"
+    ],
+    "english": "If it falls on a Sunday, let them say 'Norasteghtseal', and if on another day, the 'Ararch'akan' according to the day, and after",
+    "image_checked": true
+   },
+   {
+    "role": "the Presentation on a Sunday: the same single change",
+    "page": 463,
+    "line_ids": [
+     "p463.045",
+     "p463.046",
+     "p463.047"
+    ],
+    "grabar": [
+     "ցըն իւր սարօքն։ Եւ եթէ ՚ի կիւրակէի",
+     "հանդիպի, Իւղաբերից աւետարան կար-",
+     "դա։ Երգ, Արեգակն արդարութեան։"
+    ],
+    "english": "[…] with its set. And if it falls on a Sunday, read the Myrrhbearers' Gospel. Song, 'Sun of righteousness'.",
+    "image_checked": true
+   },
+   {
+    "role": "the eighth day is kept as a Sunday",
+    "page": 551,
+    "line_ids": [
+     "p551.007",
+     "p551.008",
+     "p551.009",
+     "p551.010",
+     "p551.011"
+    ],
+    "grabar": [
+     "Խրատ վասն կիւրակէ պահելոյ աւուրց։",
+     "Բաց ՚ի բնական կիւրակէից՝ այլ կիւրա-",
+     "կէ պահելի աւուրքն են սոքա։",
+     "Ծննդեան եւ Յայտնութեան երկրորդ եւ",
+     "ութերորդ աւուրքն։"
+    ],
+    "english": "Instruction on the days to be kept as Sunday. Besides the natural Sundays, the other days to be kept as Sunday are these. The second and eighth days of the Nativity and Manifestation.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "The book prints no sentence for this Sunday, so this is an argument by analogy and is stated as one. 1. The octave's readings are given by the number of the day, with no Sunday form; the first Sunday that has readings of its own is the one 'after the octave' (p459.077). A Sunday inside the octave is therefore read as its octave day every year. 2. Where the octave runs into the Catechumens' cycle, the book's one statement is that the Nativity is kept 'with office and Liturgies' (p464.006-007). It is said of the fast days, which have no readings of their own, so it does not by itself displace the Barekendan's Midday; that is the gap the analogy fills. 3. The Second Volume treats the Barekendan Sunday inside the octave as an octave day in its hymns: in Ա and Գ it gives that Sunday no Sunday Harts', and moves the Barekendan's own Harts' 'P'arraworelov' (p462.039) to the following Sunday (p557.023-024, p562.013); in Դ, where the Barekendan is outside the octave, it has a Sunday Harts' (p564.020). 4. Wherever the book provides for a feast of the Lord on a Sunday (Nativity p457.028-029, .050-052; Presentation p463.045-047) the Sunday gives only the Myrrhbearers' Gospel and 'Norasteghtseal'; the feast's Midday stands. The eighth day is called a feast (p459.044) and is on the list of days kept as Sunday (p551.010-011). Inference: on the Barekendan Sunday inside the octave the Midday is the octave day's; the Barekendan's own Sunday lessons are not read that year, as the First to Third Sundays' are not. What weighs against: the Barekendan canon (p462.038-049) is unconditional, the Second Volume names the Barekendan first on the row, and the one cached year reads the Barekendan's Midday.",
+  "status": "planned, not built",
+  "decision_needed": "Resolved by analogy, not by a printed sentence, and it departs from sacredtradition's only year of the type (2008, in the served range). Confirm before building: (c) octave day's readings only (recommended); (b) follow 2008; (a) keep the superset as best-guess. What to build if (c): in the Nativity-octave tier let the octave day own Easter−70 when January 13 (or 11, 12) falls there, dropping the Barekendan's three readings and keeping its name; branch verify/presentation-eve plan B.",
+  "confidence": "medium; a typikon or parish Chashots' for 13 January 2008 would raise it"
+ },
+ {
+  "id": "q3-borrowed-sunday-repeats",
+  "title": "Q3a. A borrowed Sunday whose pattern Sunday was already read that year (leap years with Easter April 7): it is read again",
+  "kind": "confirmed",
+  "resolution": "resolved-by-print",
+  "coordinate": "Transfiguration +21 (Fourth Sunday), leap years with Easter April 7",
+  "days_2001_2532": 6,
+  "example_dates": [
+   "2080-08-04"
+  ],
+  "years_in_served_range": [],
+  "year_types": "Easter April 7, leap (year-letters ՂՁ)",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "No cached leap year with Easter April 7. In every cached four-week year the Fourth Sunday reads the pattern's Second Sunday (2010, 2015, 2018, 2021, 2026)."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Fourth Sunday of the Transfiguration",
+   "readings": [
+    "Isaiah 58.13-59.7",
+    "St. Paul's First Epistle to Timothy 4.12-5.10",
+    "John 3.13-21"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Fourth Sunday of the Transfiguration",
+   "readings": [
+    "Isaiah 58.13-59.7",
+    "St. Paul's First Epistle to Timothy 4.12-5.10",
+    "John 3.13-21"
+   ]
+  },
+  "difference": "No change. The engine reads the pattern's Second Sunday, as the rubric says, although 21 January of the same year (under the first letter Ղ) already read it.",
+  "evidence": [
+   {
+    "role": "the summer rubric: which Sundays are borrowed",
+    "page": 519,
+    "line_ids": [
+     "p519.041",
+     "p519.042",
+     "p519.043",
+     "p519.044",
+     "p519.045",
+     "p519.046",
+     "p519.047",
+     "p519.048",
+     "p519.049"
+    ],
+    "grabar": [
+     "Եթէ աստ ըստ ցուցանելոյ տարեգրոյն չորրորդ կիւ.",
+     "րակէ հարկաւորեսցի՝ տես զկնի ութօրէից երկրորդ",
+     "կիւրակէն. եթէ հիներորդ եւս հարկաւորեսցի՝ տես",
+     "զկնի ութօրէից երրորդ կիւրակէն։ Իսկ եթէ վե-",
+     "ցերորդ եւս հարկաւորեսցի՝ յայնժամ զկնի ութօ-",
+     "րէից զառաջին կիւրակէն դիր աստ ՚ի տեղի չորրոր-",
+     "դին. զերկրորդ կիւրակէն դիր աստ ՚ի տեղի հինգե-",
+     "րորդին, եւ զերրորդ կիւրակէն դիր աստ ՚ի տեղի",
+     "վեցերորդին. բայց զհարցսն ՚ի տարեգիրն տես։"
+    ],
+    "english": "If here, by the showing of the year-letter, a fourth Sunday is needed, see the second Sunday after the octave; if a fifth is needed as well, see the third Sunday after the octave. But if a sixth is needed as well, then put the first Sunday after the octave here in the place of the fourth, put the second Sunday here in the place of the fifth, and the third Sunday here in the place of the sixth; but see the Harts' in the year-letter.",
+    "image_checked": true,
+    "reading_note": "p519.043 prints «հիներորդ» for հինգերորդ (print typo, recorded by the summer branch)."
+   },
+   {
+    "role": "Second Volume Ձ (Easter April 7): the Fourth Sunday, and the leap-year note for letters ՂՁ on the very next day",
+    "page": 593,
+    "line_ids": [
+     "p593.030",
+     "p593.031",
+     "p593.032",
+     "p593.033",
+     "p593.034",
+     "p593.041",
+     "p593.042",
+     "p593.043",
+     "p593.044",
+     "p593.045",
+     "p593.046",
+     "p593.047",
+     "p593.048",
+     "p593.049",
+     "p593.050",
+     "p593.051",
+     "p593.052",
+     "p593.053",
+     "p593.054",
+     "p593.055",
+     "p593.056"
+    ],
+    "grabar": [
+     "14. Կիր. ԲՁ. Վարդավառ։ Միջոց ուտիքն",
+     "չորս շաբաթ է։ Տես յԱռաջին հա-",
+     "տորն մինչեւ յերրորդ շաբաթու ուրբաթ",
+     "օրն, և շաբաթ օրն եկ աստ. բայց ըզ-",
+     "հարցս կիւրակէիցն աստ տեսցես։",
+     "3. Շբ. ԴՁ. Գրիգորի Աստուածաբանին։",
+     "4. Կիր. ԴԿ. Չորրորդ։ Հարց գձ. Փա-",
+     "ռաւորեմք։",
+     "5. Բշ. ԱՁ. Եւգինէոսի, Մակարիոսի,",
+     "եւայլն։ Հարց դձ. Սուրբ ես տէր",
+     "զօրութեանց։ Բայց գիտեա, զի եթէ",
+     "տարին նահանջ պատահիցի, և տարե-",
+     "գիրքն ՂՁ, զԵւգինէոսն և զՄակա-",
+     "րիոսն աստ մի՛ տօնիցես, զի տօնին դոքա",
+     "յառաջին տարեգիրն Ղ յետ Ծնըն-",
+     "դեանն՝ որպէս տեսանես. այլ ՚ի տեղի",
+     "դոցա զԱբրահամն և զԽորէնն և զԱս-",
+     "տուածատուրն տօնեսցես, որք ՚ի ստորև",
+     "եդեալ են ընդ Յուլիանեայ կուսին։",
+     "Իսկ յայլ տարիսն որպէս եդեալդ են",
+     "տօնեսցես անտարակոյս։"
+    ],
+    "english": "14. Sunday. Tone ԲՁ. Vardavar. The interval of eating meat is four weeks. See in the First Volume until the Friday of the third week, and on the Saturday come here; but the Harts' of the Sundays you will see here. […] 3. Saturday. Tone ԴՁ. Of Gregory the Theologian. 4. Sunday. Tone ԴԿ. Fourth. Harts' tone ԳՁ, 'P'arraworemk''. 5. Monday. Tone ԱՁ. Of Eugenius, Macarius, and the rest. Harts' tone ԴՁ, 'Holy are you, Lord of hosts'. But know that if the year happens to be a leap year, and the year-letters ՂՁ, do not keep Eugenius and Macarius here, for they are kept under the first year-letter Ղ after the Nativity, as you see; but in their place keep Abraham and Khoren and Astuatsatur, who are set below with Juliana the virgin. But in the other years keep them as they are set, without doubt.",
+    "image_checked": true,
+    "reading_note": "The note is small cursive; the letters ՂՁ and Ղ were read on the image."
+   },
+   {
+    "role": "the winter rubric",
+    "page": 460,
+    "line_ids": [
+     "p460.052",
+     "p460.053",
+     "p460.054"
+    ],
+    "grabar": [
+     "Եթէ աստ ըստ ցուցանելոյ տարեգրոյն Չորրորդ կիւ-",
+     "րակէ հարկաւորեսցի, տես զկնի Վարդավառի երկ-",
+     "րորդ կիւրակէն. բայց զՀարցն ՚ի տարեգիրն տես։"
+    ],
+    "english": "If here, by the showing of the year-letter, a Fourth Sunday is needed, see the second Sunday after Vardavar; but see the Harts' in the year-letter.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume Ւ: the winter's borrowed days",
+    "page": 633,
+    "line_ids": [
+     "p633.007",
+     "p633.008",
+     "p633.009",
+     "p633.010",
+     "p633.011",
+     "p633.012"
+    ],
+    "grabar": [
+     "30. Կիր. ԳԿ. Երրորդ։ Հարց գձ. Արա-",
+     "րիչդ արարածոց։ Համբ. գկ. Տե-",
+     "սիլ փայլակնաձեւ։ Զ՚ի ներքոյ ե-",
+     "դեալսդ յԱռաջին հատորն տես զկնի",
+     "Վարդավառին. բայց զհարցսն և ըղ-",
+     "ձայնսն աստ տեսցես։"
+    ],
+    "english": "30. Sunday. Tone ԳԿ. Third. Harts' tone ԳՁ, 'Ararich'd ararats'ots''. Hambardzi tone ԳԿ, 'Tesil p'aylaknadzew'. Those set below see in the First Volume after Vardavar; but the Harts' and the tones you will see here.",
+    "image_checked": true,
+    "reading_note": "p633.009: the transcription has «Զի ներքոյ»; the image shows «Զ՚ի ներքոյ»."
+   }
+  ],
+  "reasoning": "1. The rubric is unconditional: a fourth Sunday 'see the second Sunday after the octave' (p519.041-043). 2. The compilers had this exact year before them. The section for Easter April 7 carries a leap-year note for letters ՂՁ on the Monday after the Fourth Sunday (p593.046-056): Eugenius is not kept again 'for he is kept under the first letter Ղ after the Nativity'. They removed the repeated saint and left the Sunday row beside it (p593.042-043) as it is. In section Ղ the January Sundays are '14, First' and '21, Second' (p595.006, .016, read from the transcription), so the Second Sunday is indeed read twice in such a year. 3. Repeating a borrowed Sunday inside one year is built into the book: the winter's Fourth Sunday is 'the second Sunday after Vardavar' (p460.052-054), and that Sunday is read again in its own place every summer. 4. By the preface (p555.031-033) what the section does not mention is read as the First Volume orders. So the Sunday is repeated; 'next unread' is the book's rule for saints, not for Sundays.",
+  "status": "confirmed; no change. The position can be stated as source-derived on verify/summer.",
+  "decision_needed": null,
+  "confidence": "high for the print; no cached year can be compared"
+ },
+ {
+  "id": "q3-winter-wed-fri-by-ordinal",
+  "title": "Q3b. The winter Wednesdays and Fridays: the first, second and third of each after the octave read the pattern's First, Second and Third; later ones read the borrowed week's",
+  "kind": "confirmed",
+  "resolution": "resolved-by-print",
+  "coordinate": "Wednesdays and Fridays from January 14 to the Barekendan of the Catechumens",
+  "days_2001_2532": 2155,
+  "example_dates": [
+   "2011-01-14",
+   "2011-02-02",
+   "2011-02-04",
+   "2022-02-02"
+  ],
+  "years_in_served_range": [
+   "2001",
+   "2003",
+   "2006",
+   "2011",
+   "2014",
+   "2017",
+   "2019",
+   "2022",
+   "2025"
+  ],
+  "year_types": "all; the case that raised the question is Easter April 22-25 (e.g. 2011)",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2011-01-14",
+    "2011-01-19",
+    "2011-01-21",
+    "2011-01-26",
+    "2011-01-28",
+    "2011-02-02",
+    "2011-02-04",
+    "2011-02-09",
+    "2011-02-11"
+   ],
+   "readings": [
+    "St. Paul's Second Epistle to Timothy 2.20-26",
+    "John 6.48-54"
+   ],
+   "note": "Every pattern Sunday, Wednesday and Friday of January in 2001-2026 was compared: 166 days, 0 exceptions to 'the n-th Wednesday (Friday, Sunday) after the octave reads the pattern's n-th'. A Friday that falls before the first Sunday reads 'First Friday' (2011-01-14). In 2011 the third Wednesday is February 2, in the borrowed week of Cyprian, and reads 'Third Wednesday' (shown here); the fourth Friday, February 4, reads the borrowed week's own Friday (1 Corinthians 5.9-6.10, Matthew 18.23-35)."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Wednesday Fast",
+   "readings": [
+    "St. Paul's Second Epistle to Timothy 2.20-26",
+    "John 6.48-54"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Wednesday Fast",
+   "readings": [
+    "St. Paul's Second Epistle to Timothy 2.20-26",
+    "John 6.48-54"
+   ]
+  },
+  "difference": "No change. The validated table and the pre-Lent branch's position rule ('a borrowed Wednesday/Friday must be at least the fourth of its kind since the octave') already do this. This case supplies the printed ground, which that branch left open.",
+  "evidence": [
+   {
+    "role": "the pattern's Sundays, Wednesdays and Fridays are three series the year-letter places",
+    "page": 459,
+    "line_ids": [
+     "p459.071",
+     "p459.072",
+     "p459.073",
+     "p459.074",
+     "p459.075",
+     "p459.076"
+    ],
+    "grabar": [
+     "Աստի մինչեւ ՚ի յԱռաջաւորի բարեկենդանն՝ միշտ",
+     "՚ի տարեգիրն տեսցես զմիջոցիդ որքանութիւնն, եւ",
+     "զառաջիկայ եդեալ տօնսդ՝ թէ որպէս, եւ ուր պար-",
+     "տին տօնիլ։ Նոյնպէս զկիւրակէսն, զչորեքշաբաթս և",
+     "զուրբաթսն դոցա հանդերձ Հարցիւքն իւրեանց՝ գիր",
+     "տարւոյն ցուցանէ քեզ. զպատճէնն աստ տեսցես։"
+    ],
+    "english": "From here until the Barekendan of the Catechumens always see in the year-letter the length of this interval, and the feasts set ahead, how and where they must be kept. Likewise their Sundays, Wednesdays and Fridays with their Harts' the letter of the year shows you; the pattern you will see here.",
+    "image_checked": true
+   },
+   {
+    "role": "the pattern's headings: ordinals of the weekday",
+    "page": 459,
+    "line_ids": [
+     "p459.091",
+     "p460.005",
+     "p460.012",
+     "p460.020",
+     "p460.026",
+     "p460.031",
+     "p460.040",
+     "p460.046"
+    ],
+    "grabar": [
+     "Առաջին չորեքշաբաթ։ Ճաշու Սաղմոս",
+     "Առաջին ուրբաթ։ Ճաշու Սաղ. ՂԷ. կց.",
+     "Երկրորդ Կիւրակէ։ Ճաշու Սաղ. ԿԴ.",
+     "Երկրորդ չորեքշաբաթ։ Ճաշու Սաղմոս",
+     "Երկրորդ ուրբաթ. Ճաշու Սաղ. ՂԷ.",
+     "Երրորդ Կիւրակէ. Ճաշու Սաղ. Քեզ",
+     "Երրորդ չորեքշաբաթ. Ճաշու Սաղ. ՁԵ.",
+     "Երրորդ ուրբաթ. Ճաշու Սաղ. ՂԷ."
+    ],
+    "english": "First Wednesday. Midday psalm […] First Friday. Midday psalm 97 […] Second Sunday. Midday psalm 64. Second Wednesday. Midday psalm […] Second Friday. Midday psalm 97. Third Sunday. Midday psalm 'To you'. Third Wednesday. Midday psalm 85. Third Friday. Midday psalm 97.",
+    "image_checked": true,
+    "reading_note": "Headings only; the readings under them were checked on the images by the summer branch."
+   },
+   {
+    "role": "contrast: when the book means 'the Friday of week N' it says so",
+    "page": 574,
+    "line_ids": [
+     "p574.001",
+     "p574.002",
+     "p574.003"
+    ],
+    "grabar": [
+     "մինչեւ յերրորդ շաբաթու ուրբաթ օրն.",
+     "և ՚ի շաբաթ օրն եկ աստ, և զայսոսիկ",
+     "տօնեա, որք են յետ ութօրէից։"
+    ],
+    "english": "[See in the other volume] until the Friday of the third week [յերրորդ շաբաթու ուրբաթ օրն]; and on the Saturday come here, and keep these, which are after the octave.",
+    "image_checked": true,
+    "reading_note": "Small cursive; read on the image."
+   },
+   {
+    "role": "Second Volume Ւ: the borrowed winter days, and a Wednesday row with no ordinal",
+    "page": 633,
+    "line_ids": [
+     "p633.007",
+     "p633.008",
+     "p633.009",
+     "p633.010",
+     "p633.011",
+     "p633.012",
+     "p633.019"
+    ],
+    "grabar": [
+     "30. Կիր. ԳԿ. Երրորդ։ Հարց գձ. Արա-",
+     "րիչդ արարածոց։ Համբ. գկ. Տե-",
+     "սիլ փայլակնաձեւ։ Զ՚ի ներքոյ ե-",
+     "դեալսդ յԱռաջին հատորն տես զկնի",
+     "Վարդավառին. բայց զհարցսն և ըղ-",
+     "ձայնսն աստ տեսցես։",
+     "2. Դշ. ԱՁ. Հարց աղց. բձ. Որ ահաւոր։"
+    ],
+    "english": "30. Sunday. Tone ԳԿ. Third. […] Those set below see in the First Volume after Vardavar; but the Harts' and the tones you will see here. […] 2. Wednesday. Tone ԱՁ. Harts' aghts'. tone ԲՁ, 'Or ahawor'.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "1. The First Volume gives the interval three Sundays, three Wednesdays and three Fridays and names them as three series (p459.074-075), each heading an ordinal of the weekday: 'First Wednesday', 'Third Friday' (p459.091-p460.046). Where the book means a weekday of a numbered week it writes 'the Friday of the third week' (p574.001). 2. The Second Volume numbers the Sundays in each section and gives the Wednesdays and Fridays no number, only a Harts'. So the Wednesday's reading is found by its own count. 3. A Friday before the first Sunday can only be 'First Friday'; no other reading exists for it. 4. Hence on 2 February 2011, the third Wednesday after the octave, 'Third Wednesday' is read although the week is a borrowed one; and the fourth Friday, having no pattern reading left, takes the borrowed week's Friday, which is what 'those set below see after Vardavar' (p633.009-011) provides. This is not a 'next unread' rule; it is the count the headings state. Inferred, not printed in a sentence: that the headings count weekdays and not weeks. The contrast in point 1 and the 166 agreeing days support it.",
+  "status": "confirmed; no change. verify/prelent may cite this for its winter position rule.",
+  "decision_needed": null,
+  "confidence": "high"
+ },
+ {
+  "id": "q3-summer-wed-fri-already-read",
+  "title": "Q3c. The Wednesday or Friday of the borrowed summer week when January already read the Second one",
+  "kind": "needs-decision",
+  "resolution": "unresolved",
+  "coordinate": "Transfiguration +24 (Wednesday), +26 (Friday), four-week interval",
+  "days_2001_2532": 156,
+  "example_dates": [
+   "2010-08-06",
+   "2015-08-05",
+   "2015-08-07",
+   "2021-08-06",
+   "2026-08-05",
+   "2026-08-07"
+  ],
+  "years_in_served_range": [
+   "2010",
+   "2015",
+   "2021",
+   "2026"
+  ],
+  "year_types": "Friday: Easter April 2 leap, April 3-7. Wednesday: Easter April 4 leap, April 5-7",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2010-08-06",
+    "2021-08-06",
+    "2015-08-05",
+    "2015-08-07",
+    "2026-08-05",
+    "2026-08-07",
+    "2005-07-27",
+    "2005-08-03",
+    "2018-08-01",
+    "2018-08-03"
+   ],
+   "readings": [
+    "St. Paul's Second Epistle to Timothy 3.1-7",
+    "John 6.64-71"
+   ],
+   "note": "Six cached days in four years read the Third where January had read the Second (2010 and 2021 Friday; 2015 and 2026 Wednesday and Friday); none repeats. The site's rule is neither pure 'next unread' nor pure 'same number as the Sunday': in 2005 and 2016 January read no Wednesday, and the summer read the Second and Third, never the First. It is 'the borrowed Sunday's number, or the next unread if that one was read'. The readings shown are 2010-08-06's."
+  },
+  "engine_before": {
+   "source": "generative-continua",
+   "confidence": "best-guess",
+   "name": "Friday Fast",
+   "readings": [
+    "St. Paul's Second Epistle to Timothy 3.1-7",
+    "John 6.64-71"
+   ]
+  },
+  "engine_after": {
+   "source": "first-volume-continua",
+   "confidence": "best-guess",
+   "name": "Friday Fast",
+   "readings": [
+    "St. Paul's Second Epistle to Timothy 3.1-7",
+    "John 6.64-71"
+   ]
+  },
+  "difference": "As on verify/summer (commit d338568): the Third is read (the site's practice), marked best-guess. By the letter of the Sunday rubric the week is the Second, whose Wednesday and Friday would be 1 Timothy 5.17-6.5 / John 3.22-36 and 2 Timothy 2.3-14 / John 5.31-47.",
+  "evidence": [
+   {
+    "role": "the summer rubric: which Sundays are borrowed",
+    "page": 519,
+    "line_ids": [
+     "p519.041",
+     "p519.042",
+     "p519.043",
+     "p519.044",
+     "p519.045",
+     "p519.046",
+     "p519.047",
+     "p519.048",
+     "p519.049"
+    ],
+    "grabar": [
+     "Եթէ աստ ըստ ցուցանելոյ տարեգրոյն չորրորդ կիւ.",
+     "րակէ հարկաւորեսցի՝ տես զկնի ութօրէից երկրորդ",
+     "կիւրակէն. եթէ հիներորդ եւս հարկաւորեսցի՝ տես",
+     "զկնի ութօրէից երրորդ կիւրակէն։ Իսկ եթէ վե-",
+     "ցերորդ եւս հարկաւորեսցի՝ յայնժամ զկնի ութօ-",
+     "րէից զառաջին կիւրակէն դիր աստ ՚ի տեղի չորրոր-",
+     "դին. զերկրորդ կիւրակէն դիր աստ ՚ի տեղի հինգե-",
+     "րորդին, եւ զերրորդ կիւրակէն դիր աստ ՚ի տեղի",
+     "վեցերորդին. բայց զհարցսն ՚ի տարեգիրն տես։"
+    ],
+    "english": "If here, by the showing of the year-letter, a fourth Sunday is needed, see the second Sunday after the octave; if a fifth is needed as well, see the third Sunday after the octave. But if a sixth is needed as well, then put the first Sunday after the octave here in the place of the fourth, put the second Sunday here in the place of the fifth, and the third Sunday here in the place of the sixth; but see the Harts' in the year-letter.",
+    "image_checked": true,
+    "reading_note": "p519.043 prints «հիներորդ» for հինգերորդ (print typo, recorded by the summer branch)."
+   },
+   {
+    "role": "the pattern's Sundays, Wednesdays and Fridays are three series the year-letter places",
+    "page": 459,
+    "line_ids": [
+     "p459.071",
+     "p459.072",
+     "p459.073",
+     "p459.074",
+     "p459.075",
+     "p459.076"
+    ],
+    "grabar": [
+     "Աստի մինչեւ ՚ի յԱռաջաւորի բարեկենդանն՝ միշտ",
+     "՚ի տարեգիրն տեսցես զմիջոցիդ որքանութիւնն, եւ",
+     "զառաջիկայ եդեալ տօնսդ՝ թէ որպէս, եւ ուր պար-",
+     "տին տօնիլ։ Նոյնպէս զկիւրակէսն, զչորեքշաբաթս և",
+     "զուրբաթսն դոցա հանդերձ Հարցիւքն իւրեանց՝ գիր",
+     "տարւոյն ցուցանէ քեզ. զպատճէնն աստ տեսցես։"
+    ],
+    "english": "From here until the Barekendan of the Catechumens always see in the year-letter the length of this interval, and the feasts set ahead, how and where they must be kept. Likewise their Sundays, Wednesdays and Fridays with their Harts' the letter of the year shows you; the pattern you will see here.",
+    "image_checked": true
+   },
+   {
+    "role": "the pattern's headings: ordinals of the weekday",
+    "page": 459,
+    "line_ids": [
+     "p459.091",
+     "p460.005",
+     "p460.012",
+     "p460.020",
+     "p460.026",
+     "p460.031",
+     "p460.040",
+     "p460.046"
+    ],
+    "grabar": [
+     "Առաջին չորեքշաբաթ։ Ճաշու Սաղմոս",
+     "Առաջին ուրբաթ։ Ճաշու Սաղ. ՂԷ. կց.",
+     "Երկրորդ Կիւրակէ։ Ճաշու Սաղ. ԿԴ.",
+     "Երկրորդ չորեքշաբաթ։ Ճաշու Սաղմոս",
+     "Երկրորդ ուրբաթ. Ճաշու Սաղ. ՂԷ.",
+     "Երրորդ Կիւրակէ. Ճաշու Սաղ. Քեզ",
+     "Երրորդ չորեքշաբաթ. Ճաշու Սաղ. ՁԵ.",
+     "Երրորդ ուրբաթ. Ճաշու Սաղ. ՂԷ."
+    ],
+    "english": "First Wednesday. Midday psalm […] First Friday. Midday psalm 97 […] Second Sunday. Midday psalm 64. Second Wednesday. Midday psalm […] Second Friday. Midday psalm 97. Third Sunday. Midday psalm 'To you'. Third Wednesday. Midday psalm 85. Third Friday. Midday psalm 97.",
+    "image_checked": true,
+    "reading_note": "Headings only; the readings under them were checked on the images by the summer branch."
+   },
+   {
+    "role": "Second Volume Ձ (Easter April 7): the Fourth Sunday, and the leap-year note for letters ՂՁ on the very next day",
+    "page": 593,
+    "line_ids": [
+     "p593.030",
+     "p593.031",
+     "p593.032",
+     "p593.033",
+     "p593.034",
+     "p593.041",
+     "p593.042",
+     "p593.043",
+     "p593.044",
+     "p593.045",
+     "p593.046",
+     "p593.047",
+     "p593.048",
+     "p593.049",
+     "p593.050",
+     "p593.051",
+     "p593.052",
+     "p593.053",
+     "p593.054",
+     "p593.055",
+     "p593.056"
+    ],
+    "grabar": [
+     "14. Կիր. ԲՁ. Վարդավառ։ Միջոց ուտիքն",
+     "չորս շաբաթ է։ Տես յԱռաջին հա-",
+     "տորն մինչեւ յերրորդ շաբաթու ուրբաթ",
+     "օրն, և շաբաթ օրն եկ աստ. բայց ըզ-",
+     "հարցս կիւրակէիցն աստ տեսցես։",
+     "3. Շբ. ԴՁ. Գրիգորի Աստուածաբանին։",
+     "4. Կիր. ԴԿ. Չորրորդ։ Հարց գձ. Փա-",
+     "ռաւորեմք։",
+     "5. Բշ. ԱՁ. Եւգինէոսի, Մակարիոսի,",
+     "եւայլն։ Հարց դձ. Սուրբ ես տէր",
+     "զօրութեանց։ Բայց գիտեա, զի եթէ",
+     "տարին նահանջ պատահիցի, և տարե-",
+     "գիրքն ՂՁ, զԵւգինէոսն և զՄակա-",
+     "րիոսն աստ մի՛ տօնիցես, զի տօնին դոքա",
+     "յառաջին տարեգիրն Ղ յետ Ծնըն-",
+     "դեանն՝ որպէս տեսանես. այլ ՚ի տեղի",
+     "դոցա զԱբրահամն և զԽորէնն և զԱս-",
+     "տուածատուրն տօնեսցես, որք ՚ի ստորև",
+     "եդեալ են ընդ Յուլիանեայ կուսին։",
+     "Իսկ յայլ տարիսն որպէս եդեալդ են",
+     "տօնեսցես անտարակոյս։"
+    ],
+    "english": "14. Sunday. Tone ԲՁ. Vardavar. The interval of eating meat is four weeks. See in the First Volume until the Friday of the third week, and on the Saturday come here; but the Harts' of the Sundays you will see here. […] 3. Saturday. Tone ԴՁ. Of Gregory the Theologian. 4. Sunday. Tone ԴԿ. Fourth. Harts' tone ԳՁ, 'P'arraworemk''. 5. Monday. Tone ԱՁ. Of Eugenius, Macarius, and the rest. Harts' tone ԴՁ, 'Holy are you, Lord of hosts'. But know that if the year happens to be a leap year, and the year-letters ՂՁ, do not keep Eugenius and Macarius here, for they are kept under the first year-letter Ղ after the Nativity, as you see; but in their place keep Abraham and Khoren and Astuatsatur, who are set below with Juliana the virgin. But in the other years keep them as they are set, without doubt.",
+    "image_checked": true,
+    "reading_note": "The note is small cursive; the letters ՂՁ and Ղ were read on the image."
+   }
+  ],
+  "reasoning": "What was searched: the same sweep as in case q1-two-canon-day-whose-readings, and every Second Volume summer block that begins 'on the Saturday come here' (sections Է to Ղ) with its leap-year note. Result: the summer rubric names Sundays only (p519.041-049). The Second Volume's summer blocks speak of the feasts 'which are after the octave' and give the Wednesdays a Harts' and no number. Nothing says which pattern Wednesday or Friday goes with a borrowed summer Sunday. Evidence for repeating the Second: the Sunday itself is repeated when it was already read (case q3-borrowed-sunday-repeats), and the leap notes take out repeated saints only. Evidence for the Third: in winter the Wednesdays and Fridays run by their own count, not by the Sunday's week (case q3-winter-wed-fri-by-ordinal), so a count that January left at two would go on to three; and the site does so on all six days. Neither is a printed rule for the summer.",
+  "status": "needs maintainer decision; built as best-guess on verify/summer",
+  "decision_needed": "(a) read the Third, as sacredtradition does and as built (recommended, kept best-guess); (b) repeat the Second with its Sunday. The print supports neither over the other. It unblocks nothing further: verify/summer already serves (a).",
+  "confidence": "medium for the site's practice (6 days, none against); low for the print"
+ },
+ {
+  "id": "q4-annunciation-sixth-sunday-morning-gospel",
+  "title": "Q4a. The Annunciation on the Sixth Sunday of Lent: the Sunday's morning Gospel",
+  "kind": "planned",
+  "resolution": "resolved-by-analogy",
+  "coordinate": "April 7 = Easter−14",
+  "days_2001_2532": 20,
+  "example_dates": [
+   "2019-04-07"
+  ],
+  "years_in_served_range": [
+   "2019"
+  ],
+  "year_types": "Easter April 21",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2019-04-07",
+    "2016-02-14",
+    "2010-02-14",
+    "2021-02-14"
+   ],
+   "readings": [
+    "Luke 21.5-38",
+    "Song of Solomon 1.2-11",
+    "Proverbs 11.30-12.4",
+    "Isaiah 52.7-10",
+    "Zechariah 2.10-13",
+    "Malachi 3.1-2",
+    "St. Paul's Second Epistle to the Corinthians 6.16-7.1",
+    "Luke 1.26-38"
+   ],
+   "note": "One cached year, 2019: the Sunday's morning Gospel, then the proper. The site does the opposite when the Presentation falls on a Sunday that has a printed morning Gospel (Second Sunday of Lent 2016; Great Barekendan 2010 and 2021): there it lists the feast alone."
+  },
+  "engine_before": {
+   "source": "generative-composite",
+   "confidence": "best-guess",
+   "name": "Sixth Sunday of Great Lent: Sunday of the Advent — Annunciation to the Virgin Mary",
+   "readings": [
+    "Luke 21.5-38",
+    "Isaiah 66.1-24",
+    "St. Paul's Epistle to the Colossians 2.8-3.17",
+    "Matthew 22.34-23.39",
+    "Song of Solomon 1.2-11",
+    "Proverbs 11.30-12.4",
+    "Isaiah 52.7-10",
+    "Zechariah 2.10-13",
+    "Malachi 3.1-2",
+    "St. Paul's Second Epistle to the Corinthians 6.16-7.1",
+    "Luke 1.26-38"
+   ]
+  },
+  "engine_after": {
+   "source": "first-volume-canon (plan)",
+   "confidence": "source-derived",
+   "name": "Sixth Sunday of Great Lent: Sunday of the Advent — Annunciation to the Virgin Mary",
+   "readings": [
+    "Song of Solomon 1.2-11",
+    "Proverbs 11.30-12.4",
+    "Isaiah 52.7-10",
+    "Zechariah 2.10-13",
+    "Malachi 3.1-2",
+    "St. Paul's Second Epistle to the Corinthians 6.16-7.1",
+    "Luke 1.26-38"
+   ]
+  },
+  "difference": "main: the Sunday's four readings, then the proper. verify/annunciation (7a4325d): Luke 21.5-38, then the proper (as the site, 2019). Plan here: the proper alone; Luke 21.5-38 is dropped as well. The print supports dropping the Sunday's Midday (already done); on the morning Gospel it has no sentence, and the analogy below points to dropping it.",
+  "evidence": [
+   {
+    "role": "the canon: the only thing said of a Sunday of the fast",
+    "page": 486,
+    "line_ids": [
+     "p486.088",
+     "p486.089",
+     "p487.001",
+     "p487.002"
+    ],
+    "grabar": [
+     "Եւ եթէ ՚ի պահոց կիւրակէն հանդիպիցի,",
+     "զՆորաստեղծեալի երկու տունն ասա։ Իսկ",
+     "եթէ յայլ աւուրսն՝ զԱրարչական երգն",
+     "ասա. եւ զկնի՝ Ծածկեալ խորհուրդն ծա։"
+    ],
+    "english": "And if it falls on a Sunday of the fast, say the two stanzas of 'Norasteghtseal'. But if on the other days, say the 'Ararch'akan' song, and after it 'Tsatskeal khorhurdn'.",
+    "image_checked": true,
+    "reading_note": "p487.002: two of the three correctors read «աստ»; the image shows «ասա»."
+   },
+   {
+    "role": "the canon: the feast's Midday reads the morning's readings",
+    "page": 487,
+    "line_ids": [
+     "p487.003",
+     "p487.004",
+     "p487.005",
+     "p487.006",
+     "p487.007",
+     "p487.008"
+    ],
+    "grabar": [
+     "Ճաշու ժամամուտ, Աստուածածին ան-",
+     "հարս։ փոխ, Մեծացուսցէ։ Շարական գկ.",
+     "Աստուածածին խորան։ Սաղմոս եւ Գիրք",
+     "եւ Աւետարան՝ առաւօտեանն է։ Ալէ. Ու-",
+     "րախ լեր բերկ։ Սրբասացութիւն՝ Բազ-",
+     "մութիւն։"
+    ],
+    "english": "Midday introit, 'Astuatsatsin anhars'. Antiphon, 'Metsats'usts'ē'. Hymn tone ԳԿ, 'Astuatsatsin khoran'. Psalm and Book and Gospel are the morning's. Alleluia, 'Rejoice, be glad'. Hagiology, 'Bazmut'iwn'.",
+    "image_checked": true
+   },
+   {
+    "role": "the order of a Sunday of the fast: Myrrhbearers' Gospel, morning Gospel, two stanzas of 'Norasteghtseal'",
+    "page": 466,
+    "line_ids": [
+     "p466.044",
+     "p466.045",
+     "p466.046",
+     "p466.047",
+     "p466.048",
+     "p466.049",
+     "p466.050",
+     "p466.051",
+     "p466.052",
+     "p466.053",
+     "p466.054",
+     "p466.055",
+     "p466.056",
+     "p466.057",
+     "p466.058",
+     "p466.059"
+    ],
+    "grabar": [
+     "Ահ. դկ. Բանն որ ընդ հօր. իւր սարօքն։",
+     "Իւղաբերից աւետարան Մատթ. ԻԷ. 57.",
+     "Եւ իբրեւ երեկոյ եղեւ. վ. 61. հանդէպ",
+     "գերեզմանին։ Ի մեծ պահոց կիւրակէսն՝ Իւ-",
+     "ղաբերից աւետարան՝ զթաղմանն միայն կարդա.",
+     "զկնի զայս ասա երեք անգամ։ Զամենայն",
+     "աւուրս կենաց իմոց, ես ոչ դադարեցայց",
+     "օրհնել զքեզ, քրիստոս, փրկիչդ աշխարհի.",
+     "բայց զյետինն բարձր։ Մինչեւ ՚ի Զատկի կիւ-",
+     "րակէն այսպէս ասա. և յետոյ զԻ գիշերի ասա",
+     "թիւ։ Առաւօտու աւետարան Մատթ. Զ.",
+     "22. Ճրագ մարմնոյ ակն է. վ. Է. 27. եւ",
+     "էր կործանումն նորա մեծ յոյժ։ Եւ Նո-",
+     "րաստեղծեալի զառաջին երկու տունն մի-",
+     "այն ասա. զկնի՝ Կեցո, առանց աւետա-",
+     "րանի։ Պահոց կիւրակէից կարգն այս է։ Ճաշու"
+    ],
+    "english": "Blessing tone ԴԿ, 'Bann or ĕnd hōr', with its set. Myrrhbearers' Gospel, Matthew 27.57, 'And when evening came', to verse 61, 'opposite the tomb'. On the Sundays of the Great Fast read as the Myrrhbearers' Gospel that of the Burial only; after it say this three times: 'All the days of my life I will not cease to bless you, Christ, Saviour of the world'; but the last time loudly. Say thus until the Sunday of Easter, and afterwards say 'I gisheri'. Morning Gospel, Matthew 6.22, 'The lamp of the body is the eye', to 7.27, 'and great was its fall'. And say only the first two stanzas of 'Norasteghtseal'; after it 'Kets'o', without a Gospel. This is the order of the Sundays of the fast. Midday",
+    "image_checked": true,
+    "reading_note": "p466.047-049 and .052-054 are small cursive; read on the image."
+   },
+   {
+    "role": "the Sixth Sunday's morning Gospel",
+    "page": 470,
+    "line_ids": [
+     "p470.044",
+     "p470.045",
+     "p470.046",
+     "p470.047",
+     "p470.048"
+    ],
+    "grabar": [
+     "Վեցերորդ կիւրակէ մեծի պահոց. ահ,",
+     "բձ. Որ զխորհուրդ. իւր սարօքն։",
+     "Սաղ. ՃԺԲ. Եղիցի անուն։ Աւետարան",
+     "Ղուկ. ԻԱ. 5. Եւ յասել ոմանց վ. 38.",
+     "լսել ՚ի նմանէ։ Ճաշու Սաղ. կց. Քեզ"
+    ],
+    "english": "Sixth Sunday of the Great Fast. Blessing tone ԲՁ, 'Or zkhorhurd', with its set. Psalm 112, 'Let the name be'. Gospel, Luke 21.5, 'And as some were saying', to verse 38, 'to hear him'. Midday psalm, 'To you'",
+    "image_checked": true
+   },
+   {
+    "role": "the canon: Lazarus Saturday, Great Monday to Wednesday, the Fifty Days, the Sunday of the World Church",
+    "page": 487,
+    "line_ids": [
+     "p487.017",
+     "p487.018",
+     "p487.019",
+     "p487.020",
+     "p487.021",
+     "p487.022",
+     "p487.023",
+     "p487.024",
+     "p487.025",
+     "p487.026",
+     "p487.027",
+     "p487.028",
+     "p487.029",
+     "p487.030",
+     "p487.031",
+     "p487.032",
+     "p487.033",
+     "p487.034",
+     "p487.035",
+     "p487.036",
+     "p487.037",
+     "p487.038",
+     "p487.039",
+     "p487.040",
+     "p487.041"
+    ],
+    "grabar": [
+     "սկսեա՛ զաւուր պատշաճն։ Եւ եթէ յա-",
+     "ւուր Ղազարու շաբաթին, կամ յաւագ",
+     "Երկուշաբաթին, յԵրեքշաբաթին, եւ կամ",
+     "'ի Չորեքշաբաթին հանդիպիցի, յառաջ",
+     "քան զօրհնութիւնն՝ ՚ի տեղի պաշտաման",
+     "շարականին, զաւուր օրհնութիւնն հան-",
+     "դերձ իւր սարօքն քաղեա. զաւուր գիրք",
+     "եւ զաւետարանն կարդա. զերգն Ներսիսի",
+     "եւ զՀոգւոցն ասա։ Եւ ապա սկսեա՛ զտօն",
+     "Աւետեացն կատարել, ասելով օրհնութիւն,",
+     "Խորհուրդն անճառ, ըստ կարգին, եւ",
+     "զայլսն։ Սոյնպէս արա եւ եթէ Յինանցն",
+     "հանդիպիցի։ Բայց զաւուր աւետարանն",
+     "յետ Աւետեաց գրքոյն եւ աւետարանին",
+     "կարդա. ապա Կեցո։ Նոյնպէս եթէ",
+     "յԱշխարհամատրան Կիւրակէին հանդիպի-",
+     "ցի, զկնի Աւետեաց աւետարանին զգիրք",
+     "եւ զաւետարանն անդաստանին կարդա,",
+     "եւ անդաստան արա. եւ ապա զաւուր",
+     "աւետարանն, եւ Նորաստեղծեալ եւ Կեցո։",
+     "Իսկ 'ի ճաշուն եւ յերեկոյին՝ սաղմոսք եւ",
+     "գիրք եւ աւետարանք յարութեան են.",
+     "իսկ համբարձին՝ ՚ի շաբաթ երեկոյսն ըզ-",
+     "Գալստեանն ասա, եւ յայլ աւուրսն՝ զԱւե-",
+     "տեացն, հանդերձ Մայր սուրբիւն։"
+    ],
+    "english": "[…] And if it falls on the day of Lazarus Saturday, or on Great Monday, on Tuesday, or on Wednesday: before the Blessing, in the place of the office hymn, gather the day's Blessing with its set; read the day's Book and Gospel; say the song of Nerses and the 'Hogwots''. And then begin to keep the feast of the Annunciation, saying the Blessing 'Khorhurdn anchar', in order, and the rest. Do the same also if it falls in the Fifty Days. But read the day's Gospel after the Annunciation's Book and Gospel; then 'Kets'o'. Likewise if it falls on the Sunday of the World Church, after the Annunciation's Gospel read the Book and the Gospel of the blessing of the fields, and bless the fields; and then the day's Gospel, and 'Norasteghtseal' and 'Kets'o'. But at the Midday and in the evening the psalms and Books and Gospels are of the Resurrection; and for the Hambardzi, on Saturday evenings say that of the Coming, and on the other days that of the Annunciation, with 'Mayr surb'.",
+    "image_checked": true
+   },
+   {
+    "role": "the Presentation on a Sunday: the Myrrhbearers' Gospel only",
+    "page": 463,
+    "line_ids": [
+     "p463.045",
+     "p463.046",
+     "p463.047"
+    ],
+    "grabar": [
+     "ցըն իւր սարօքն։ Եւ եթէ ՚ի կիւրակէի",
+     "հանդիպի, Իւղաբերից աւետարան կար-",
+     "դա։ Երգ, Արեգակն արդարութեան։"
+    ],
+    "english": "[…] with its set. And if it falls on a Sunday, read the Myrrhbearers' Gospel. Song, 'Sun of righteousness'.",
+    "image_checked": true
+   },
+   {
+    "role": "the Nativity on a Sunday: the same",
+    "page": 457,
+    "line_ids": [
+     "p457.028",
+     "p457.029"
+    ],
+    "grabar": [
+     "Իսկ թէ ՚ի կիւրակէի հանդիպի, Իւղա-",
+     "բերից աւետարանն կարդասցեն։ Քարոզ."
+    ],
+    "english": "But if it falls on a Sunday, let them read the Myrrhbearers' Gospel. Proclamation.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "By analogy, and stated as such. 1. A Sunday of the fast has, in order, the Myrrhbearers' Gospel, a morning Gospel with Psalm 112, and two stanzas of 'Norasteghtseal' (p466.045-059; p470.046-048). 2. The Annunciation's canon puts its own psalm, Books and Gospel in the morning Gospel's place and then says: on a Sunday of the fast say the two stanzas of 'Norasteghtseal' (p486.088-089). It names that one Sunday element and no Gospel. 3. The same canon, when it wants the day's morning Gospel kept beside the feast's, says so and gives the order: Lazarus Saturday and Great Monday to Wednesday ('read the day's Book and Gospel', then the feast), the Fifty Days ('read the day's Gospel after the Annunciation's Book and Gospel'), the Sunday of the World Church ('and then the day's Gospel, and Norasteghtseal'). For the Sunday of the fast it does not. 4. The parallel canons say what a Sunday adds to a feast of the Lord: the Myrrhbearers' Gospel (Nativity p457.028-029, Presentation p463.045-047), not the morning Gospel. Inference: on the Sixth Sunday the Sunday's morning Gospel, Luke 21.5-38, is not read; the day's readings are the proper (with the Burial Gospel in the night office, which the engine models nowhere). What weighs against: the canon's clause for a Sunday of the fast is short and could be read as changing the song only and leaving the Sunday's order otherwise in place; and the one cached year keeps Luke 21.5-38.",
+  "status": "planned, not built",
+  "decision_needed": "Resolved by analogy, and it departs from sacredtradition's only year (2019, in the served range) and from what verify/annunciation built. Confirm before building: (b) the proper alone (recommended on the print); (a) keep Luke 21.5-38 first, as 2019. What to build if (b): on verify/annunciation, in the April 7 canon rule, drop the Sunday's morning Gospel at Easter−14 and move the position to first-volume-canon / source-derived.",
+  "confidence": "medium; a printed Chashots' or the Jerusalem calendar for 7 April 2019 would raise it"
+ },
+ {
+  "id": "q4-annunciation-easter-saturday-mark",
+  "title": "Q4b. The Annunciation on the Saturday of Easter week: Mark 6.14-29 is read after the proper",
+  "kind": "confirmed",
+  "resolution": "resolved-by-print",
+  "coordinate": "April 7 = Easter+6",
+  "days_2001_2532": 17,
+  "example_dates": [
+   "2018-04-07"
+  ],
+  "years_in_served_range": [
+   "2018"
+  ],
+  "year_types": "Easter April 1",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2018-04-07"
+   ],
+   "readings": [
+    "Proverbs 8.4-11",
+    "Isaiah 40.3-8",
+    "Malachi 4.4-6",
+    "Acts of the Apostles 13.25-33",
+    "Mark 6.14-29",
+    "Song of Solomon 1.2-11",
+    "Proverbs 11.30-12.4",
+    "Isaiah 52.7-10",
+    "Zechariah 2.10-13",
+    "Malachi 3.1-2",
+    "St. Paul's Second Epistle to the Corinthians 6.16-7.1",
+    "Luke 1.26-38",
+    "John 21.1-14",
+    "John 21.15-25"
+   ],
+   "note": "One cached year. The site keeps Mark 6.14-29 with the Beheading's Books, before the proper, and has no Midday Acts or James."
+  },
+  "engine_before": {
+   "source": "generative-composite",
+   "confidence": "best-guess",
+   "name": "Seventh day of Easter — Annunciation to the Virgin Mary — Beheading of St. John the Forerunner (Baptist)",
+   "readings": [
+    "Song of Solomon 1.2-11",
+    "Proverbs 11.30-12.4",
+    "Isaiah 52.7-10",
+    "Zechariah 2.10-13",
+    "Malachi 3.1-2",
+    "St. Paul's Second Epistle to the Corinthians 6.16-7.1",
+    "Luke 1.26-38",
+    "Proverbs 8.4-11",
+    "Isaiah 40.3-8",
+    "Malachi 4.4-6",
+    "Acts of the Apostles 13.25-33",
+    "Mark 6.14-29",
+    "Acts of the Apostles 5.12-33",
+    "St. James General Epistle 2.14-20",
+    "John 21.15-25",
+    "John 21.1-14",
+    "Matthew 5.1-12"
+   ]
+  },
+  "engine_after": {
+   "source": "first-volume-canon",
+   "confidence": "source-derived",
+   "name": "Seventh day of Easter — Annunciation to the Virgin Mary — Beheading of St. John the Forerunner (Baptist)",
+   "readings": [
+    "Proverbs 8.4-11",
+    "Isaiah 40.3-8",
+    "Malachi 4.4-6",
+    "Acts of the Apostles 13.25-33",
+    "Song of Solomon 1.2-11",
+    "Proverbs 11.30-12.4",
+    "Isaiah 52.7-10",
+    "Zechariah 2.10-13",
+    "Malachi 3.1-2",
+    "St. Paul's Second Epistle to the Corinthians 6.16-7.1",
+    "Luke 1.26-38",
+    "Mark 6.14-29",
+    "Acts of the Apostles 5.12-33",
+    "St. James General Epistle 2.14-20",
+    "John 21.15-25",
+    "John 21.1-14"
+   ]
+  },
+  "difference": "As built on verify/annunciation (7a4325d): the day's four Books, the proper, then Mark 6.14-29, then the Midday and evening readings. The site puts Mark 6.14-29 before the proper. The set is the same; the print decides the order.",
+  "evidence": [
+   {
+    "role": "the canon: Lazarus Saturday, Great Monday to Wednesday, the Fifty Days, the Sunday of the World Church",
+    "page": 487,
+    "line_ids": [
+     "p487.017",
+     "p487.018",
+     "p487.019",
+     "p487.020",
+     "p487.021",
+     "p487.022",
+     "p487.023",
+     "p487.024",
+     "p487.025",
+     "p487.026",
+     "p487.027",
+     "p487.028",
+     "p487.029",
+     "p487.030",
+     "p487.031",
+     "p487.032",
+     "p487.033",
+     "p487.034",
+     "p487.035",
+     "p487.036",
+     "p487.037",
+     "p487.038",
+     "p487.039",
+     "p487.040",
+     "p487.041"
+    ],
+    "grabar": [
+     "սկսեա՛ զաւուր պատշաճն։ Եւ եթէ յա-",
+     "ւուր Ղազարու շաբաթին, կամ յաւագ",
+     "Երկուշաբաթին, յԵրեքշաբաթին, եւ կամ",
+     "'ի Չորեքշաբաթին հանդիպիցի, յառաջ",
+     "քան զօրհնութիւնն՝ ՚ի տեղի պաշտաման",
+     "շարականին, զաւուր օրհնութիւնն հան-",
+     "դերձ իւր սարօքն քաղեա. զաւուր գիրք",
+     "եւ զաւետարանն կարդա. զերգն Ներսիսի",
+     "եւ զՀոգւոցն ասա։ Եւ ապա սկսեա՛ զտօն",
+     "Աւետեացն կատարել, ասելով օրհնութիւն,",
+     "Խորհուրդն անճառ, ըստ կարգին, եւ",
+     "զայլսն։ Սոյնպէս արա եւ եթէ Յինանցն",
+     "հանդիպիցի։ Բայց զաւուր աւետարանն",
+     "յետ Աւետեաց գրքոյն եւ աւետարանին",
+     "կարդա. ապա Կեցո։ Նոյնպէս եթէ",
+     "յԱշխարհամատրան Կիւրակէին հանդիպի-",
+     "ցի, զկնի Աւետեաց աւետարանին զգիրք",
+     "եւ զաւետարանն անդաստանին կարդա,",
+     "եւ անդաստան արա. եւ ապա զաւուր",
+     "աւետարանն, եւ Նորաստեղծեալ եւ Կեցո։",
+     "Իսկ 'ի ճաշուն եւ յերեկոյին՝ սաղմոսք եւ",
+     "գիրք եւ աւետարանք յարութեան են.",
+     "իսկ համբարձին՝ ՚ի շաբաթ երեկոյսն ըզ-",
+     "Գալստեանն ասա, եւ յայլ աւուրսն՝ զԱւե-",
+     "տեացն, հանդերձ Մայր սուրբիւն։"
+    ],
+    "english": "[…] And if it falls on the day of Lazarus Saturday, or on Great Monday, on Tuesday, or on Wednesday: before the Blessing, in the place of the office hymn, gather the day's Blessing with its set; read the day's Book and Gospel; say the song of Nerses and the 'Hogwots''. And then begin to keep the feast of the Annunciation, saying the Blessing 'Khorhurdn anchar', in order, and the rest. Do the same also if it falls in the Fifty Days. But read the day's Gospel after the Annunciation's Book and Gospel; then 'Kets'o'. Likewise if it falls on the Sunday of the World Church, after the Annunciation's Gospel read the Book and the Gospel of the blessing of the fields, and bless the fields; and then the day's Gospel, and 'Norasteghtseal' and 'Kets'o'. But at the Midday and in the evening the psalms and Books and Gospels are of the Resurrection; and for the Hambardzi, on Saturday evenings say that of the Coming, and on the other days that of the Annunciation, with 'Mayr surb'.",
+    "image_checked": true
+   },
+   {
+    "role": "the Saturday's morning Books and Gospel",
+    "page": 486,
+    "line_ids": [
+     "p486.014",
+     "p486.015",
+     "p486.016",
+     "p486.017",
+     "p486.018",
+     "p486.019",
+     "p486.020",
+     "p486.021",
+     "p486.022",
+     "p486.023",
+     "p486.024",
+     "p486.025",
+     "p486.026",
+     "p486.027",
+     "p486.028",
+     "p486.029"
+    ],
+    "grabar": [
+     "Շաբաթ. յիշատակ է գլխատման սրբոյն",
+     "Յովհաննու Մկրտչին։ ահ. դձ. Փառա-",
+     "բանակից։ Հարց աձ. Նախայաւիտեան.",
+     "իւր սարօքն. և ամենայն ինչ յարութեան է։",
+     "Առաւօտու սաղ. ՁԸ. Աստուած փառաւո-",
+     "րեալ է. փոխ, Զողորմութիւնս քո։ Ա-",
+     "ռակ. Ը. 4. Զձեզ աղաչեմ. վ. 11. չար-",
+     "ժէ զնա։ Մարգարէ Եսայ. Խ. 3. Ձայն",
+     "բարբառոյ. վ. 8. մնայ յաւիտեան։",
+     "Մարգարէ Մաղաք Դ. 4 Այսպէս ասէ",
+     "տէր. վ. 6. եւ զիրաւունս։ Գործք ԺԳ.",
+     "26. Եւ իբրեւ լնոյր վ. 33. յարուցեալ",
+     "զյիսուս։ Ալէ. Դու մանուկ մարգարէ։",
+     "Աւետարան Մարկ. Զ. 14 Եւ լուաւ",
+     "արքայ. վ. 29. եւ եդին ՚ի գերեզմա-",
+     "նի։ Քարոզ, Խնդրեսցուք. Կեցո։ Ա-"
+    ],
+    "english": "Saturday. It is the memorial of the beheading of Saint John the Baptist. Blessing tone ԴՁ, 'P'arrabanakits''. Harts' tone ԱՁ, 'Nakhayawitean', with its set; and everything is of the Resurrection. Morning psalm 88, 'God is glorified'; antiphon, 'Your mercies'. Proverbs 8.4, 'I beseech you', to verse 11, 'is not worth it'. Prophet Isaiah 40.3, 'A voice of one crying', to verse 8, 'abides for ever'. Prophet Malachi 4.4, 'Thus says the Lord', to verse 6, 'and the ordinances'. Acts 13.26, 'And as he was fulfilling', to verse 33, 'having raised Jesus'. Alleluia, 'You, child, a prophet'. Gospel, Mark 6.14, 'And the king heard', to verse 29, 'and laid it in a tomb'. Proclamation, 'Let us ask', 'Kets'o'.",
+    "image_checked": true,
+    "reading_note": "p486.024: the transcription has «Գործք ԺԴ.»; the image shows «ԺԳ.» (recorded by the Annunciation branch). p486.017, second half, is small cursive."
+   }
+  ],
+  "reasoning": "'Do the same also if it falls in the Fifty Days' (p487.028-029) refers to the clause before it, where the day's Book and Gospel are read first and the feast begun afterwards. The next sentence changes one thing: 'But read the day's Gospel after the Annunciation's Book and Gospel; then Kets'o' (p487.029-031). On this Saturday the day's Gospel is Mark 6.14-29 (p486.027-028). So Mark 6.14-29 stands after Luke 1.26-38: printed. That the day's four Books stay before the proper rests on 'do the same' not being withdrawn for them; it is the plain reading, and the only day in the Fifty Days with morning Books is this one.",
+  "status": "built on verify/annunciation (7a4325d); confirmed",
+  "decision_needed": null,
+  "confidence": "high for the Gospel's place; medium-high for the Books' place"
+ },
+ {
+  "id": "q4-annunciation-great-mon-wed-order",
+  "title": "Q4c. The Annunciation on Great Monday to Wednesday: the day's morning Gospel, then the proper; the day's evening Books and Gospel belong to the evening",
+  "kind": "planned",
+  "resolution": "resolved-by-print",
+  "coordinate": "April 7 = Easter−6, −5, −4",
+  "days_2001_2532": 38,
+  "example_dates": [
+   "2004-04-07",
+   "2031-04-07",
+   "2009-04-07"
+  ],
+  "years_in_served_range": [
+   "2004",
+   "2009",
+   "2020"
+  ],
+  "year_types": "Easter April 13 (Monday), April 12 (Tuesday, validated entry; its days are not in the 38), April 11 (Wednesday)",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2004-04-07"
+   ],
+   "readings": [
+    "Mark 14.1-11",
+    "Genesis 18.1-19.30",
+    "Proverbs 1.10-19",
+    "Zechariah 11.11-14",
+    "Matthew 26.3-16",
+    "Song of Solomon 1.2-11",
+    "Proverbs 11.30-12.4",
+    "Isaiah 52.7-10",
+    "Zechariah 2.10-13",
+    "Malachi 3.1-2",
+    "St. Paul's Second Epistle to the Corinthians 6.16-7.1",
+    "Luke 1.26-38"
+   ],
+   "note": "2004 (Great Wednesday): the whole of the day (morning Gospel, evening Books, evening Gospel) and then the proper. The validated Great Tuesday entry (2009, 2020) has the same shape."
+  },
+  "engine_before": {
+   "source": "generative-composite",
+   "confidence": "best-guess",
+   "name": "Great Wednesday — Fast day — Annunciation to the Virgin Mary",
+   "readings": [
+    "Mark 14.1-11",
+    "Genesis 18.1-19.30",
+    "Proverbs 1.10-19",
+    "Zechariah 11.11-14",
+    "Matthew 26.3-16",
+    "Song of Solomon 1.2-11",
+    "Proverbs 11.30-12.4",
+    "Isaiah 52.7-10",
+    "Zechariah 2.10-13",
+    "Malachi 3.1-2",
+    "St. Paul's Second Epistle to the Corinthians 6.16-7.1",
+    "Luke 1.26-38"
+   ]
+  },
+  "engine_after": {
+   "source": "first-volume-canon",
+   "confidence": "source-derived",
+   "name": "Great Wednesday — Fast day — Annunciation to the Virgin Mary",
+   "readings": [
+    "Mark 14.1-11",
+    "Song of Solomon 1.2-11",
+    "Proverbs 11.30-12.4",
+    "Isaiah 52.7-10",
+    "Zechariah 2.10-13",
+    "Malachi 3.1-2",
+    "St. Paul's Second Epistle to the Corinthians 6.16-7.1",
+    "Luke 1.26-38",
+    "Genesis 18.1-19.30",
+    "Proverbs 1.10-19",
+    "Zechariah 11.11-14",
+    "Matthew 26.3-16"
+   ]
+  },
+  "difference": "The set does not change. verify/annunciation (7a4325d) keeps the site's order: all of the day, then the proper. By the print the order of the offices is: the day's morning Gospel; the Annunciation's proper (morning, and again at the Midday); then in the evening the day's Books and its evening Gospel. engine_after shows that order for Great Wednesday.",
+  "evidence": [
+   {
+    "role": "the canon: Lazarus Saturday, Great Monday to Wednesday, the Fifty Days, the Sunday of the World Church",
+    "page": 487,
+    "line_ids": [
+     "p487.017",
+     "p487.018",
+     "p487.019",
+     "p487.020",
+     "p487.021",
+     "p487.022",
+     "p487.023",
+     "p487.024",
+     "p487.025",
+     "p487.026",
+     "p487.027",
+     "p487.028",
+     "p487.029",
+     "p487.030",
+     "p487.031",
+     "p487.032",
+     "p487.033",
+     "p487.034",
+     "p487.035",
+     "p487.036",
+     "p487.037",
+     "p487.038",
+     "p487.039",
+     "p487.040",
+     "p487.041"
+    ],
+    "grabar": [
+     "սկսեա՛ զաւուր պատշաճն։ Եւ եթէ յա-",
+     "ւուր Ղազարու շաբաթին, կամ յաւագ",
+     "Երկուշաբաթին, յԵրեքշաբաթին, եւ կամ",
+     "'ի Չորեքշաբաթին հանդիպիցի, յառաջ",
+     "քան զօրհնութիւնն՝ ՚ի տեղի պաշտաման",
+     "շարականին, զաւուր օրհնութիւնն հան-",
+     "դերձ իւր սարօքն քաղեա. զաւուր գիրք",
+     "եւ զաւետարանն կարդա. զերգն Ներսիսի",
+     "եւ զՀոգւոցն ասա։ Եւ ապա սկսեա՛ զտօն",
+     "Աւետեացն կատարել, ասելով օրհնութիւն,",
+     "Խորհուրդն անճառ, ըստ կարգին, եւ",
+     "զայլսն։ Սոյնպէս արա եւ եթէ Յինանցն",
+     "հանդիպիցի։ Բայց զաւուր աւետարանն",
+     "յետ Աւետեաց գրքոյն եւ աւետարանին",
+     "կարդա. ապա Կեցո։ Նոյնպէս եթէ",
+     "յԱշխարհամատրան Կիւրակէին հանդիպի-",
+     "ցի, զկնի Աւետեաց աւետարանին զգիրք",
+     "եւ զաւետարանն անդաստանին կարդա,",
+     "եւ անդաստան արա. եւ ապա զաւուր",
+     "աւետարանն, եւ Նորաստեղծեալ եւ Կեցո։",
+     "Իսկ 'ի ճաշուն եւ յերեկոյին՝ սաղմոսք եւ",
+     "գիրք եւ աւետարանք յարութեան են.",
+     "իսկ համբարձին՝ ՚ի շաբաթ երեկոյսն ըզ-",
+     "Գալստեանն ասա, եւ յայլ աւուրսն՝ զԱւե-",
+     "տեացն, հանդերձ Մայր սուրբիւն։"
+    ],
+    "english": "[…] And if it falls on the day of Lazarus Saturday, or on Great Monday, on Tuesday, or on Wednesday: before the Blessing, in the place of the office hymn, gather the day's Blessing with its set; read the day's Book and Gospel; say the song of Nerses and the 'Hogwots''. And then begin to keep the feast of the Annunciation, saying the Blessing 'Khorhurdn anchar', in order, and the rest. Do the same also if it falls in the Fifty Days. But read the day's Gospel after the Annunciation's Book and Gospel; then 'Kets'o'. Likewise if it falls on the Sunday of the World Church, after the Annunciation's Gospel read the Book and the Gospel of the blessing of the fields, and bless the fields; and then the day's Gospel, and 'Norasteghtseal' and 'Kets'o'. But at the Midday and in the evening the psalms and Books and Gospels are of the Resurrection; and for the Hambardzi, on Saturday evenings say that of the Coming, and on the other days that of the Annunciation, with 'Mayr surb'.",
+    "image_checked": true
+   },
+   {
+    "role": "Great Monday: the morning Gospel; no Midday readings on these three days",
+    "page": 473,
+    "line_ids": [
+     "p473.086",
+     "p473.087",
+     "p473.088",
+     "p473.089",
+     "p473.090",
+     "p473.091",
+     "p473.092",
+     "p473.093",
+     "p473.094"
+    ],
+    "grabar": [
+     "իմ զտէր։ Աւետարան Մատթ. ԻԱ. 18.",
+     "Եւ այգուցն իբրեւ. վ. ԻԲ. 14. եւ սա-",
+     "կաւք են ընտրեալք։ Եւ զԱրարչականն",
+     "ասա ըստ պատշաճի։ Զկնի Քարոզ՝ Խնդրես-",
+     "ցուք. Կեցո։ Աղօթք, Քում ամենազօր",
+     "եւ հրաշալի գալստեանդ։ Զմաղթանքն եւս",
+     "գալստեանն աստ մինչեւ ՚ի յուրբաթ օրն։",
+     "Իսկ յայս երիս աւուրս արեւագալի կանոն ոչ",
+     "գոյ, և ոչ Տէր ամենակալի, և ոչ պատարագ"
+    ],
+    "english": "[…] Gospel, Matthew 21.18, 'And in the morning as', to 22.14, 'and few are chosen'. And say the 'Ararch'akan' as fits. After it the Proclamation 'Let us ask', 'Kets'o'. Prayer, 'To your almighty and wondrous coming'. Say the petitions of the Coming also here until the Friday. But on these three days there is no canon of the Sunrise office, nor 'Lord almighty', nor offering of the Liturgy",
+    "image_checked": true,
+    "reading_note": "p473.093-094 are small cursive; read on the image."
+   },
+   {
+    "role": "…and the Books and second Gospel are read in the evening",
+    "page": 474,
+    "line_ids": [
+     "p474.001",
+     "p474.002",
+     "p474.003",
+     "p474.004",
+     "p474.005",
+     "p474.006",
+     "p474.007",
+     "p474.008",
+     "p474.009",
+     "p474.010",
+     "p474.011",
+     "p474.012",
+     "p474.013",
+     "p474.014",
+     "p474.015",
+     "p474.016",
+     "p474.017",
+     "p474.018",
+     "p474.019"
+    ],
+    "grabar": [
+     "մատուցանելոյ. և ոչ մեծ Քարոզից և Աղօթիցն։",
+     "Ճաշուն զերեք Ողորմեայսն ասասցես.",
+     "զկնի՝ Հանգստեան շարական, եւ Հոգւոց։",
+     "Իսկ յերեկոյին՝ Խոնարհեցո եւ Ապրեցո։",
+     "Մեսեդի, Բերան արդարոյ։ փոխ, Մի՛ նա-",
+     "խանձիր։ Գիրք Ծննդոց. Ա. 1։ Ի սկըզ-",
+     "բանէ արար աստուած. վ. Գ. 24. ծա-",
+     "ռոյն կենաց։ Առակ. Ա. 1. Ճանաչել զի-",
+     "մաստութիւն. վ. 9. 'ի պարանոցի քում։",
+     "Մարգարէ Եսայ. Խ. 1. Մխիթարեցէք.",
+     "վ. 8. մնայ յաւիտեան։ Եւ ապա զՈւղիղ",
+     "եղիցին ասա։ Քարոզ, Աղաչեսցուք զամ։",
+     "Սուրբ աստուած, որ եկիր եւ։ Հմբ. բձ.",
+     "Որ յանէից։ Քարոզ, Վասն խաղաղու։",
+     "Աղօթք, Հայր գթած։ Սաղ. ԿԴ. Լուր",
+     "մեզ։ փոխ, Քեզ վայել է։ Աւետարան",
+     "Մատթ. Ի. 17. Իբրեւ ելանէր յիսուս.",
+     "վ. 28. փոխանակ բազմաց։ Քարոզ,",
+     "Խնդրեսցուք. Կեցո։ Աղօթք, Թագաւոր։"
+    ],
+    "english": "[…] nor the great Proclamations and Prayers. At the Midday say the three 'Have mercy'; after it the hymn of Repose, and 'Hogwots''. But in the evening, 'Khonarhets'o' and 'Aprets'o'. Mesedi, 'The mouth of the righteous'; antiphon, 'Do not be envious'. Book of Genesis 1.1, 'In the beginning God made', to 3.24, 'of the tree of life'. Proverbs 1.1, 'To know wisdom', to verse 9, 'on your neck'. Prophet Isaiah 40.1, 'Comfort', to verse 8, 'abides for ever'. And then say 'Ughigh eghits'in'. Proclamation […] Psalm 64 […] Gospel, Matthew 20.17, 'As Jesus was going up', to verse 28, 'a ransom for many'. Proclamation, 'Let us ask', 'Kets'o'. Prayer, 'King'.",
+    "image_checked": true,
+    "reading_note": "p474.001 is small cursive."
+   },
+   {
+    "role": "the canon: the feast's Midday reads the morning's readings",
+    "page": 487,
+    "line_ids": [
+     "p487.003",
+     "p487.004",
+     "p487.005",
+     "p487.006",
+     "p487.007",
+     "p487.008"
+    ],
+    "grabar": [
+     "Ճաշու ժամամուտ, Աստուածածին ան-",
+     "հարս։ փոխ, Մեծացուսցէ։ Շարական գկ.",
+     "Աստուածածին խորան։ Սաղմոս եւ Գիրք",
+     "եւ Աւետարան՝ առաւօտեանն է։ Ալէ. Ու-",
+     "րախ լեր բերկ։ Սրբասացութիւն՝ Բազ-",
+     "մութիւն։"
+    ],
+    "english": "Midday introit, 'Astuatsatsin anhars'. Antiphon, 'Metsats'usts'ē'. Hymn tone ԳԿ, 'Astuatsatsin khoran'. Psalm and Book and Gospel are the morning's. Alleluia, 'Rejoice, be glad'. Hagiology, 'Bazmut'iwn'.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "The canon orders the morning: the day's Blessing, 'read the day's Book and Gospel', the song of Nerses and 'Hogwots'', 'and then begin to keep the feast of the Annunciation … and the rest' (p487.020-028). On these three days the only morning reading is the Gospel (p473.086-088); the Books and the second Gospel are printed under 'But in the evening' (p474.004-018). The feast's Midday repeats the morning's readings (p487.005-006). So in the order of the offices the proper stands between the day's morning Gospel and the day's evening readings. The site's list puts the evening readings before the proper; that is a listing choice, not the order of the service.",
+  "status": "planned, not built (order only)",
+  "decision_needed": "None on the print. One choice of convention: the engine lists a day's readings in the order of the offices elsewhere (the Saturday of Easter week on the same branch), so the same order should be used here: build on verify/annunciation for Easter−6 and −4. The validated Great Tuesday entry (Easter−5; 2009, 2020) has the site's order; reordering it changes a validated entry's order though not its set, and should be done only with the maintainer's leave.",
+  "confidence": "high for the order of the offices"
+ },
+ {
+  "id": "q5-presentation-eve-not-shortened",
+  "title": "Q5. The eve of the Presentation on a saint's day (the Ghevondians): no rubric shortens the eve to one reading",
+  "kind": "confirmed",
+  "resolution": "resolved-by-print",
+  "coordinate": "February 13 = Easter−55 (type Ճ) and Easter−54 (type Ղ)",
+  "days_2001_2532": 35,
+  "example_dates": [
+   "2012-02-13",
+   "2023-02-13",
+   "2007-02-13"
+  ],
+  "years_in_served_range": [
+   "2007",
+   "2012",
+   "2018",
+   "2023"
+  ],
+  "year_types": "Ճ (Easter April 9 common / April 8 leap), 19 days; Ղ (Easter April 8 common / April 7 leap), 16 days",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2007-02-13",
+    "2012-02-13",
+    "2023-02-13",
+    "2006-02-13",
+    "2017-02-13",
+    "2001-02-13"
+   ],
+   "readings": [
+    "Wisdom 5.15-22",
+    "Isaiah 35.1-2",
+    "Isaiah 61.6-7",
+    "St. Peter's First Epistle General 1.3-9",
+    "Luke 12.4-10",
+    "Leviticus 12.6-8"
+   ],
+   "note": "2007, 2012 and 2023 carry one identical record: the Ghevondians' five readings and then Leviticus 12.6-8 alone. On the other cached February 13ths that fall on a saint's day the site prints all six eve readings after the saint's (2006 and 2017 Atomians; 2001 Sukiasians), so the site is inconsistent with itself."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Sts. Ghevond the Priest and His Companions",
+   "readings": [
+    "Wisdom 5.15-22",
+    "Isaiah 35.1-2",
+    "Isaiah 61.6-7",
+    "St. Peter's First Epistle General 1.3-9",
+    "Luke 12.4-10",
+    "Leviticus 12.6-8"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Sts. Ghevond the Priest and His Companions",
+   "readings": [
+    "Wisdom 5.15-22",
+    "Isaiah 35.1-2",
+    "Isaiah 61.6-7",
+    "St. Peter's First Epistle General 1.3-9",
+    "Luke 12.4-10",
+    "Leviticus 12.6-8",
+    "Proverbs 8.22-34",
+    "Ezekiel 44.1-2",
+    "Malachi 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29",
+    "Luke 2.22-40"
+   ]
+  },
+  "difference": "As built on verify/presentation-eve (310d974): the five missing eve readings are added (Proverbs 8.22-34, Ezekiel 44.1-2, Malachi 3.1-4, Galatians 3.24-29, Luke 2.22-40). The print supports this: it knows one form of the eve, with six readings.",
+  "evidence": [
+   {
+    "role": "the canon: the feast is always on February 14 and its eve office is on the 13th",
+    "page": 462,
+    "line_ids": [
+     "p462.052",
+     "p462.053",
+     "p462.054",
+     "p462.055",
+     "p462.056"
+    ],
+    "grabar": [
+     "Իսկ զտօն Քառասնօրեայ Գալստեանն",
+     "քրիստոսի ՚ի տաճարն աստ եդաք,",
+     "որ ասի Տեառնընդառաջ, եւ կատարի",
+     "միշտ ՚ի փետրուարի 14. զոր պարտիս",
+     "այսպէս առնել։ Ի փետրուարի 13 աւուր."
+    ],
+    "english": "Now the feast of the Forty-day Coming of Christ into the temple we have set here, which is called Tearrnĕndarraj, and it is always kept on February 14; which you must do thus. On the 13th day of February,",
+    "image_checked": true
+   },
+   {
+    "role": "the eve's six readings",
+    "page": 462,
+    "line_ids": [
+     "p462.069",
+     "p462.070",
+     "p462.071",
+     "p462.072",
+     "p462.073",
+     "p462.074",
+     "p462.075",
+     "p462.076",
+     "p462.077",
+     "p462.078",
+     "p462.079",
+     "p462.080",
+     "p462.081",
+     "p462.082"
+    ],
+    "grabar": [
+     "սարօքն։ Եւ յաւարտիլ շարականին Սաղ.",
+     "ՂԷ. Տեսին ամենայն ծագք։ փոխ. Օրհ-",
+     "նեցէք զտէր։ Գիրք, Ղեւտացւոց. ԺԲ. 6.",
+     "Եւ ասէ տէր ցմովսէս. վ. 8. եւ սրբեսցի։",
+     "Առակ. Ը. 22. Տէր ստացաւ զիս. վ. 24.",
+     "որ զճանապարհս իմ պահիցէ։ Մարգարէ",
+     "Եզեկ. ԽԴ. 1. Եւ դարձոյց. վ. 2. եւ",
+     "եղիցի փակեալ։ Մարգարէ Մաղաք. Գ. 1.",
+     "Այսպէս ասէ տէր. վ. 4. և որպէս յամսն",
+     "յառաջինս։ Առաքեալն Գաղա. Գ. 24. Ապա",
+     "օրէնքն դաստիարակք. վ. 29. ըստ աւե-",
+     "տեացն ժառանգք։ Ալէ. Օրհնեալ որ գալոց։",
+     "Աւետարան Ղուկ։ Բ. 22. Եւ իբրեւ լը-",
+     "ցան. վ. 40. էին 'ի վերայ նորա։ Քարոզ,"
+    ],
+    "english": "[…] its set. And when the hymn is ended, psalm 97, 'All the ends have seen'; antiphon, 'Bless the Lord'. Book, Leviticus 12.6, 'And the Lord said to Moses', to verse 8, 'and she shall be clean'. Proverbs 8.22, 'The Lord acquired me', to verse 24 [sic], 'who shall keep my ways'. Prophet Ezekiel 44.1, 'And he turned', to verse 2, 'and it shall be shut'. Prophet Malachi 3.1, 'Thus says the Lord', to verse 4, 'and as in the former years'. The Apostle, Galatians 3.24, 'So the law was a tutor', to verse 29, 'heirs according to the promise'. Alleluia, 'Blessed is he who is to come'. Gospel, Luke 2.22, 'And when [the days] were fulfilled', to verse 40, 'were upon him'. Proclamation,",
+    "image_checked": true,
+    "reading_note": "p462.073 «վ. 24» is the known print typo for 34."
+   },
+   {
+    "role": "the only provision for the day the eve falls on: a fast day's Midday is said first, then the eve 'according to the instruction written above'",
+    "page": 463,
+    "line_ids": [
+     "p463.001",
+     "p463.002",
+     "p463.003",
+     "p463.004",
+     "p463.005",
+     "p463.006",
+     "p463.007",
+     "p463.008",
+     "p463.009"
+    ],
+    "grabar": [
+     "Իսկ եթէ 'ի յառաջաւորի պահոցն հան-",
+     "դիպի, եւ կամ թէ ՚ի մեծի պահոցն, 'ի",
+     "փետրուարի 13 ին, ՚ի Ճաշու ժամուն՝",
+     "զերիս Ողորմեայսն ըստ կարգի աւուրն",
+     "ասասցեն. եւ զաւուր Գիրքն ընթեռնու-",
+     "ցուն. ասասցեն զՀոգւոցն, եւ արձակես-",
+     "ցին. թողլով զԽոնարհեցոն եւ զԱպրե-",
+     "ցոն։ Ապա յերեկոյին Խոնարհեցո եւ Ապ-",
+     "րեցո եւ այլն ըստ վերոյգրեալ խրատուն։"
+    ],
+    "english": "But if it falls in the Fast of the Catechumens, or else in the Great Fast, on the 13th of February, at the Midday hour let them say the three 'Have mercy' according to the order of the day, and read the day's Books; let them say the 'Hogwots'' and be dismissed, leaving out 'Khonarhets'o' and 'Aprets'o'. Then in the evening 'Khonarhets'o' and 'Aprets'o' and the rest according to the instruction written above.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume Ճ: the Ghevondians on Monday the 13th, nothing added",
+    "page": 597,
+    "line_ids": [
+     "p597.049",
+     "p597.050"
+    ],
+    "grabar": [
+     "13. Բշ. Ղեւոնդեանց։",
+     "14. Գշ. Տեառնընդառաջ։"
+    ],
+    "english": "13. Monday. Of the Ghevondians. 14. Tuesday. Tearrnĕndarraj.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume Ղ: February 13 is not even named (the Ghevondians' own Tuesday)",
+    "page": 595,
+    "line_ids": [
+     "p595.031",
+     "p595.032",
+     "p595.033"
+    ],
+    "grabar": [
+     "Փետրուար",
+     "14. Դշ. Տեառնընդառաջ։",
+     "18. Կիր. ԴԿ. Բուն բարեկենդան։ Տե-"
+    ],
+    "english": "February. 14. Wednesday. Tearrnĕndarraj. 18. Sunday. Tone ԴԿ. Great Barekendan. See",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "Searched: the Presentation's canon whole (p462.050-p463.075); every other mention of the feast in the First Volume (p466.078, p533.049, p551.012: none concerns the eve's readings); 'Leviticus' in the whole book (only p462.071, and a rubric at p475.084); the February rows of all 36 Second Volume sections for the 13th and 14th (read from the transcription; types Ճ and Ղ opened); the Ghevondians' canon (p465.042-057, transcription). The canon's only variation is for a fast day, and even there the eve is said in full, 'according to the instruction written above'. A saint's day is not provided for at all, so the eve stands as written after the saint's own Midday. No office of one reading without a Gospel is described anywhere in the book.",
+  "status": "built on verify/presentation-eve (310d974); confirmed",
+  "decision_needed": null,
+  "confidence": "high for the print. Whether the site's three-year record is a data slip or a local use cannot be told from the book."
+ },
+ {
+  "id": "q7-leap-pair-without-note",
+  "title": "Q7. A leap pair with no printed note (ԷԶ, 2016): the preface limits each leap note to its named pair and orders every other year, leap or not, kept as the section sets it",
+  "kind": "planned",
+  "resolution": "resolved-by-print",
+  "coordinate": "July 23 and July 30 in leap years with Easter March 27 (January-February from section Է, March onward from section Զ)",
+  "days_2001_2532": 12,
+  "example_dates": [
+   "2016-07-23",
+   "2016-07-30",
+   "2168-07-23",
+   "2472-07-30"
+  ],
+  "years_in_served_range": [
+   "2016"
+  ],
+  "year_types": "Easter March 27, leap (pair ԷԶ); 6 years, 2 days each",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2016-01-16",
+    "2016-07-23",
+    "2016-07-25",
+    "2016-07-26",
+    "2016-07-28",
+    "2016-07-30",
+    "2005-07-23",
+    "2005-07-30",
+    "2024-01-18",
+    "2024-08-01",
+    "2018-01-18",
+    "2007-01-18"
+   ],
+   "readings": [
+    "Proverbs 11.2-11",
+    "Isaiah 61.3-7",
+    "St. Paul's Epistle to the Hebrews 13.7-9",
+    "John 16.33-17.8"
+   ],
+   "note": "2016 is the only cached year of the pair. The site keeps Peter on January 16 (as section Է), then on July 23 keeps Athanasius and Cyril (readings shown) and on July 30 the Theologian alone (Proverbs 8.33-36, Hosea 10.12, Amos 5.10-14, Acts 2.25-32, John 10.11-16); July 25, 26 and 28 are as section Զ prints. That is not the next saint in order (Anton follows on the 25th): it is the move the printed ԺԹ note makes (Athanasius and Cyril on the Saturday, the Theologian left to the next). In the common year 2005 the site follows section Զ (Peter on July 23; Athanasius, Cyril and the Theologian on July 30). The other cached leap pair that has a repeat and no note is ԻԺ (2024): there too the site avoids the repeat, by a different move: it names Anton alone on January 18 (2018 and 2007, common years, name Anton with Tryphon) and keeps Tryphon on August 1 as section Ժ prints. So the site avoids a repeat both times (2 of 2), by its own arrangement each time."
+  },
+  "engine_before": {
+   "source": "second-volume-cycle",
+   "confidence": null,
+   "name": "Holy Fathers Sts. Athanasius and Cyril of Alexandria",
+   "readings": [
+    "Proverbs 11.2-11",
+    "Isaiah 61.3-7",
+    "St. Paul's Epistle to the Hebrews 13.7-9",
+    "John 16.33-17.8"
+   ]
+  },
+  "engine_after": {
+   "source": "second-volume-cycle (plan)",
+   "confidence": "source-derived",
+   "name": "Sts. Peter the Patriarch, Blaise the Bishop and Absalom the Deacon",
+   "readings": [
+    "Wisdom 5.1-8",
+    "Baruch 3.31-4.4",
+    "St. Paul's Epistle to the Romans 8.28-39",
+    "John 10.11-16"
+   ]
+  },
+  "difference": "Engine (main and verify/second-volume) = sacredtradition: July 23 Athanasius and Cyril; July 30 the Theologian alone. The print, by the preface's rule, gives section Զ as it stands: July 23 Peter, Blaise and Absalom (Wisdom 5.1-8, Baruch 3.31-4.4, Romans 8.28-39, John 10.11-16), although Peter was kept on January 16 under Է; July 30 'Athanasius and Cyril, — and Gregory the Theologian' (the first-named set: Proverbs 11.2-11, Isaiah 61.3-7, Hebrews 13.7-9, John 16.33-17.8). engine_before and engine_after show July 23. Both days change against a validated, served year.",
+  "evidence": [
+   {
+    "role": "preface, Third: a leap note binds only its own pair; every other year, leap or not, is kept as each letter sets it",
+    "page": 555,
+    "line_ids": [
+     "p555.057",
+     "p555.058",
+     "p555.059",
+     "p555.060",
+     "p555.061",
+     "p555.062",
+     "p555.063",
+     "p555.064",
+     "p555.065",
+     "p555.066",
+     "p555.067",
+     "p555.068",
+     "p555.069",
+     "p555.070",
+     "p555.071",
+     "p555.072",
+     "p555.073"
+    ],
+    "grabar": [
+     "Երրորդ. Յերկրորդ հատորոջս յոմանս",
+     "գիրս վասն նահանջ ամացն սակաւ ինչ",
+     "խրատս գրեցաք. զայնոսիկ խրատսն",
+     "միայն ՚ի նոյն նահանջ ամին պարտիս",
+     "պահել՝ յորում նոյն տառքն լինին տա-",
+     "րեգիրք, եւ ոչ այլ տարիս։ Զոր օրինակ,",
+     "՚ի Թ տարեգիրն գրեցաւ նօտր գրով թէ՝",
+     "Յորժամ տարին նահանջ պատահիցի, և գիր",
+     "տարւոյ ԺԹ լինիցի, յայս շաբաթի օրս զԹէո-",
+     "դոսն մի՛ տօնիցիս. եւայլն։ Զայս խրատս",
+     "միայն 'ի նոյն տարին պարտիս պահել՝ որ",
+     "իցէ նահանջ, եւ գիր տարւոյ ԺԹ։ Իսկ",
+     "յայլ տարիսն, եթէ նահանջ եւ թէ ոչ,",
+     "այնպէս տօնել անտարակոյս՝ որպէս յիւ-",
+     "րաքանչիւր գիրսն եդեալ են։ Զսոյն կանոն",
+     "եւ յամենայն գիրս պահեա, ուր այսպիսի",
+     "խրատք գոն գրեալ վասն նահանջ գրոցն։"
+    ],
+    "english": "Third. In this Second Volume, in some letters, we wrote a few instructions [սակաւ ինչ խրատս] for the leap years; those instructions you must keep only in that same leap year in which those same letters are the year-letters, and not in other years. For example, in year-letter Թ it was written in small type: 'When the year happens to be a leap year, and the letter of the year is ԺԹ, on this Saturday do not keep Theodosius', and so on. This instruction you must keep only in that year which is a leap year with year-letter ԺԹ. But in the other years, whether leap or not [եթէ նահանջ եւ թէ ոչ], keep them without doubt just as they are set in each of the letters [որպէս յիւրաքանչիւր գիրսն եդեալ են]. Keep this same rule in all the letters where such instructions are written for the leap letters.",
+    "image_checked": true,
+    "reading_note": "p555.064-066 (the quoted note) are small cursive; read on the image."
+   },
+   {
+    "role": "the leap-only section Ք: the first letter serves to the end of February",
+    "page": 639,
+    "line_ids": [
+     "p639.042",
+     "p639.043",
+     "p639.044",
+     "p639.045",
+     "p639.046"
+    ],
+    "grabar": [
+     "28. Շբ. ԱՁ. Սահակայ Պարթեւի։ Աստի",
+     "յառաջ տես ՚ի Փ տարեգիրն, զի Ք",
+     "տարեգիրն միայն ՚ի նահանջ տարին",
+     "լինի, և մինչեւ ՚ի վերջ փետրուարի",
+     "՚ի գործ ածի։"
+    ],
+    "english": "28. Saturday. Tone ԱՁ. Of Sahak the Parthian. From here onward see in year-letter Փ, for year-letter Ք occurs only in a leap year, and is used until the end of February.",
+    "image_checked": true,
+    "reading_note": "Small cursive from «Աստի»; read on the image."
+   },
+   {
+    "role": "section Է, January: Peter is kept on the 16th",
+    "page": 571,
+    "line_ids": [
+     "p571.007",
+     "p571.008",
+     "p571.009",
+     "p571.010",
+     "p571.011",
+     "p571.012"
+    ],
+    "grabar": [
+     "13. Դշ. Ութօրէք Ծննդեան, եւ Թըլ-",
+     "փատութիւն Քրիստոսի։",
+     "14. Եշ. Յովհաննու Կարապետին։",
+     "16. Շբ. Պետրոսի հայրապետին, Վլա-",
+     "սայ եպիսկոպոսին, եւ Աբիսողո-",
+     "մայ սարկաւագին։"
+    ],
+    "english": "13. Wednesday. Octave of the Nativity, and Circumcision of Christ. 14. Thursday. Of John the Forerunner. 16. Saturday. Of Peter the patriarch, Blaise the bishop, and Absalom the deacon.",
+    "image_checked": true
+   },
+   {
+    "role": "section Զ, summer: Peter again on July 23; no note anywhere in the section",
+    "page": 569,
+    "line_ids": [
+     "p569.025",
+     "p569.026",
+     "p569.027",
+     "p569.028",
+     "p569.029",
+     "p569.030",
+     "p569.031",
+     "p569.032",
+     "p569.033",
+     "p569.034"
+    ],
+    "grabar": [
+     "3. Կիր. ԲՁ. Վարդավառ։ Միջոց ուտիքն",
+     "հինգ շաբաթ է։ Տես յԱռաջին հա-",
+     "տորն մինչեւ յերրորդ շաբաթու ուր-",
+     "բաթ օրն, որ է իննեւտասն օր, և",
+     "՚ի շաբաթի օրն եկ աստ, և տօնեա զի",
+     "ներքոյ եդեալ տօնսդ, որք են զկնի",
+     "Ծննդեան ութօրէիցն։",
+     "23. Շբ. ԴՁ. Պետրոսի հայրապետին,",
+     "Վլասայ եպիսկոպոսին, եւ Աբիսո-",
+     "ղոմայ սարկաւագին։"
+    ],
+    "english": "3. Sunday. Tone ԲՁ. Vardavar. The interval of eating meat is five weeks. See in the First Volume until the Friday of the third week, which is nineteen days, and on the Saturday come here, and keep these feasts set below, which are after the octave of the Nativity. 23. Saturday. Tone ԴՁ. Of Peter the patriarch, Blaise the bishop, and Absalom the deacon.",
+    "image_checked": true,
+    "reading_note": "p569.025-031 partly small cursive; read on the image."
+   },
+   {
+    "role": "section Զ: July 30",
+    "page": 569,
+    "line_ids": [
+     "p569.045",
+     "p569.046"
+    ],
+    "grabar": [
+     "30. Շբ. ԳԿ. Աթանասի եւ Կիւրղի, -",
+     "և Գրիգորի Աստուածաբանին։"
+    ],
+    "english": "30. Saturday. Tone ԳԿ. Of Athanasius and Cyril, — and of Gregory the Theologian.",
+    "image_checked": true
+   },
+   {
+    "role": "a printed leap note, for comparison (pair ԹԸ): the reason given, and its closing limit",
+    "page": 574,
+    "line_ids": [
+     "p574.004",
+     "p574.005",
+     "p574.006",
+     "p574.007",
+     "p574.008",
+     "p574.009",
+     "p574.010",
+     "p574.011",
+     "p574.012",
+     "p574.013",
+     "p574.014",
+     "p574.015"
+    ],
+    "grabar": [
+     "25. Շբ. ԴՁ. Անտոնի, - և Տրիփոնի,",
+     "Պարսամայ եւ Ոնոփրիոսի ճգնա-",
+     "ւորացն։ Եթէ նահանջ ամի ԹԸ իցեն",
+     "տարեգիրքն, դու յայս շաբաթի օրս",
+     "զԱնտոնն մի՛ տօնիցես, զի տօնեցա-",
+     "յառաջին գիրն Թ յետ ծննդեանն.",
+     "այլ ՚ի շաբաթի օրն զԹէոդոսն. յեր-",
+     "կուշաբաթին՝ զԿիրակոսն. յերեքշաբա-",
+     "թին՝ զՎահանն, և ՚ի հինգշաբաթին՝",
+     "զՏրիփոնն տօնեսցես իւրեանց ընկերօքն։",
+     "Իսկ ՚ի հասարակ ամս, որպէս եդեալքս",
+     "են, այսպէս տօնեա։"
+    ],
+    "english": "25. Saturday. Tone ԴՁ. Of Anton, — and of Tryphon, Barsauma and Onuphrius the hermits. If in a leap year the year-letters are ԹԸ, on this Saturday do not keep Anton, for he was kept under the first letter Թ after the Nativity; but on the Saturday keep Theodosius, on the Monday Cyricus, on the Tuesday Vahan, and on the Thursday Tryphon, with their companions. But in a common year, keep them as they are set.",
+    "image_checked": true,
+    "reading_note": "Small cursive from «Եթէ»; the letters ԹԸ and Թ were read on the image."
+   },
+   {
+    "role": "a second pair with a repeat and no note (ԻԺ, 2024): section Ի keeps Tryphon with Anton in January…",
+    "page": 580,
+    "line_ids": [
+     "p580.013",
+     "p580.014",
+     "p580.015"
+    ],
+    "grabar": [
+     "18. Եշ. Անտոնի, - և Տրիփոնի, Պար-",
+     "սամայ, եւ Ոնոփրիոսի ճգնաւո-",
+     "րացն։"
+    ],
+    "english": "18. Thursday. Of Anton, — and of Tryphon, Barsauma, and Onuphrius the hermits.",
+    "image_checked": true
+   },
+   {
+    "role": "…and section Ժ keeps Tryphon again in August",
+    "page": 578,
+    "line_ids": [
+     "p578.039",
+     "p578.040"
+    ],
+    "grabar": [
+     "1. Եշ. ԲԿ. Տրիփոնի, Պարսամայ եւ",
+     "Ոնոփրիոսի ճգնաւորացն։"
+    ],
+    "english": "1. Thursday. Tone ԲԿ. Of Tryphon, Barsauma and Onuphrius the hermits.",
+    "image_checked": true
+   },
+   {
+    "role": "a third (ԿԾ): section Կ's January keeps Vahan with Cyricus, and a Council on the Saturday in the place of Athanasius and Cyril…",
+    "page": 588,
+    "line_ids": [
+     "p588.039",
+     "p588.040",
+     "p588.041",
+     "p588.042",
+     "p588.043",
+     "p588.044",
+     "p588.045"
+    ],
+    "grabar": [
+     "22. Եշ. Կիրակոսի եւ Յուղիտայի, -",
+     "և Վահանայ Գողթնացւոյն, և",
+     "Գորդիոսի, Պողիքտոսի եւ Գրի-",
+     "գորիսի։",
+     "24. Շբ. Կոստանդնուպոլսոյ սուրբ Ժո-",
+     "ղովոյն հարիւր յիսուն հայրա-",
+     "պետացն։"
+    ],
+    "english": "22. Thursday. Of Cyricus and Julitta, — and of Vahan of Goght'n, and of Gordius, Polyeuctus and Grigoris. 24. Saturday. Of the holy Council of Constantinople, of the hundred and fifty patriarchs.",
+    "image_checked": true
+   },
+   {
+    "role": "…and section Ծ's summer keeps Vahan again and has no Athanasius and Cyril at all",
+    "page": 587,
+    "line_ids": [
+     "p587.015",
+     "p587.016",
+     "p587.017",
+     "p587.018",
+     "p587.019",
+     "p587.020",
+     "p587.021",
+     "p587.022",
+     "p587.023",
+     "p587.024",
+     "p587.025",
+     "p587.026",
+     "p587.027",
+     "p587.028"
+    ],
+    "grabar": [
+     "31. Շբ. ԴՁ. Գրիգորի Աստուածաբա-",
+     "նին։ ահ. ակ. Որք զարդարեցին.",
+     "իւր սարօքն։ Մկք բձ. Որ լուսով։",
+     "Օգոստոս",
+     "1. Կիր. ԴԿ. Չորրորդ։ Հարց բկ. Որ",
+     "յերկնային զին։ Համբ. դկ. Յոր-",
+     "ժամ եկին. և Էջ հրեշտակն։",
+     "2. Բշ. ԱՁ. Վահանայ Գողթնացւոյն,-",
+     "և Գորդիոսի, Պողիքտոսի և Գրի-",
+     "գորիսի։ Հարց դձ. Սուրբ ես տէր։",
+     "3. Գշ. ԱԿ. Եւգինեայ կուսին, եւայլն։",
+     "Հարց դկ. Առ քեզ աստուած։",
+     "5. Եշ. ԲԿ. Եւգինէոսի, Մակարիոսի,",
+     "եւայլն։ Հարց դկ. Որ զհրաշա։"
+    ],
+    "english": "31. Saturday. Tone ԴՁ. Of Gregory the Theologian. Blessing tone ԱԿ, 'Ork' zardarets'in', with its set. Mankunk' tone ԲՁ, 'Or lusov'. August. 1. Sunday. Tone ԴԿ. Fourth. Harts' tone ԲԿ, 'Or yerknayin zin.'. Hambardzi tone ԴԿ, 'Yorzham ekin' and 'Ēj hreshtakn'. 2. Monday. Tone ԱՁ. Of Vahan of Goght'n, — and of Gordius, Polyeuctus and Grigoris. Harts' tone ԴՁ, 'Holy are you, Lord'. 3. Tuesday. Tone ԱԿ. Of Eugenia the virgin, and the rest. Harts' tone ԴԿ, 'Arr k'ez astuats'. 5. Thursday. Tone ԲԿ. Of Eugenius, Macarius, and the rest. Harts' tone ԴԿ, 'Or zhrasha.'.",
+    "image_checked": true
+   },
+   {
+    "role": "a fourth (ՀԿ, e.g. 2048): section Հ's January keeps Eugenia with Vahan, and Athanasius and Cyril…",
+    "page": 590,
+    "line_ids": [
+     "p590.071",
+     "p591.001",
+     "p591.002",
+     "p591.003",
+     "p591.004"
+    ],
+    "grabar": [
+     "21. Գշ. Կիրակոսի եւ Յուղիտայի. -",
+     "23. Եշ. Վահանայ Գողթնացւոյն, - և",
+     "Եւգինեայ կուսին, եւայլն։",
+     "25. Շբ. Հայրապետացն Աթանասի եւ",
+     "Կիւրղի։"
+    ],
+    "english": "21. Tuesday. Of Cyricus and Julitta, — [and of Gordius, Polyeuctus and Grigoris.] 23. Thursday. Of Vahan of Goght'n, — and of Eugenia the virgin, and the rest. 25. Saturday. Of the Patriarchs Athanasius and Cyril.",
+    "image_checked": true,
+    "reading_note": "The continuation of the January 21 row (p590.072-073) was read from the transcription."
+   },
+   {
+    "role": "…and section Կ's summer keeps all three again",
+    "page": 589,
+    "line_ids": [
+     "p589.010",
+     "p589.011",
+     "p589.012",
+     "p589.013",
+     "p589.014",
+     "p589.015",
+     "p589.016",
+     "p589.017",
+     "p589.018",
+     "p589.019"
+    ],
+    "grabar": [
+     "1. Շբ. ԴՁ. Հայրապետացն Աթանասի",
+     "եւ Կիւրղի. - և Գրիգորի Աս-",
+     "տուածաբանին։",
+     "2. Կիր. ԴԿ. Չորրորդ։ Հարց բկ. Որ",
+     "յերկնային զին։ Համբ դկ. Յոր-",
+     "ժամ եկին. և Էջ հրեշտակն։",
+     "3. Բշ. ԱՁ. Եւգինեայ կուսին, եւայլն։",
+     "- և Վկայիցն՝ Եւգինէոսի, Մա-",
+     "կարիոսի, եւն։ Հարց դձ. Սուրբ",
+     "ես տէր զօրութեանց։"
+    ],
+    "english": "1. Saturday. Tone ԴՁ. Of the Patriarchs Athanasius and Cyril, — and of Gregory the Theologian. 2. Sunday. Tone ԴԿ. Fourth. Harts' tone ԲԿ, 'Or yerknayin zin.'. Hambardzi tone ԴԿ, 'Yorzham ekin' and 'Ēj hreshtakn'. 3. Monday. Tone ԱՁ. Of Eugenia the virgin, and the rest, — and of the Martyrs Eugenius, Macarius, and the rest. Harts' tone ԴՁ, 'Holy are you, Lord of hosts'.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "1. The book states the leap mechanism once, for Ք (p639.042-046), and every leap note assumes it ('kept under the first letter Թ after the Nativity', p574.008-009): January and February from the first letter's section, the rest from the second's. 2. The preface's Third point is the only general statement about leap years, and it gives no 'move on' rule. It says the notes are few and written 'in some letters'; each is kept 'only in that same leap year in which those same letters are the year-letters, and not in other years'; and 'in the other years, whether leap or not, keep them without doubt just as they are set in each of the letters' (p555.068-071). The words 'whether leap or not' and 'in each of the letters' (plural) cannot be about section Թ alone, since no other leap year reads Թ's summer; they are a general default. The ԹԸ note ends the same way: 'in a common year keep them as they are set'. 3. Section Զ (p568.068-p570) has no leap note; the nine notes stand in Ը, Թ, Ի, Խ, Ձ, Ն, Չ, Ս, Ր (every line of the book containing «նահանջ» was listed; there are no others). So by the print pair ԷԶ is kept as Է and Զ set it: Peter on January 16 and again on July 23; Athanasius, Cyril and the Theologian together on July 30. 4. The ԺԹ note cannot be carried to ԷԶ by analogy without going against the sentence that limits it; that is why this is resolved by the print and the analogy is rejected, not weighed. 5. What weighs the other way, plainly: (i) the reason each note gives ('for he was kept under the first letter') holds for Peter in ԷԶ just as well, so the absence of a note looks like an oversight, not a design; (ii) I laid January of each first letter against the summer of each second for all 35 pairs: besides the nine noted, four pairs have a repeat and no note: ԷԶ (Peter), ԻԺ (Tryphon, as Anton's companion), ԿԾ (Vahan twice, and Athanasius and Cyril not kept at all that year), ՀԿ (Athanasius, Cyril and Eugenia twice). The ԿԾ case shows the letter of the book can lose a feast for a year, which the compilers can hardly have meant; (iii) the site avoids the repeat in both cached years (2016, 2024). So the print's answer is clear as a text, and probably not what a careful sacristan would do. The pair table was made from the transcription and the second-volume branch's laydown; only the rows quoted here were opened on the images.",
+  "status": "planned, not built",
+  "decision_needed": "The print settles the question as asked: there is no general rule to move on; each note is limited to its named pair; an unnoted pair is kept as its two sections print. Building that changes two validated days in the served range (2016-07-23 to Peter; 2016-07-30 to Athanasius and Cyril with the Theologian), so confirm first: (a) follow the print (the answer the book gives); (b) keep sacredtradition's 2016 arrangement as a recorded departure from the print, on the ground that the compilers' own reason for the nine notes applies. If (a): on verify/second-volume replace the two inferred leap rows for Զ (those without line ids) by the printed rows p569.032-034 and p569.045-046, and add a source correction for the two 2016 days. The same choice then governs ԻԺ (2024-01-18: name Tryphon with Anton as p580.013-015 prints; readings unchanged), ԿԾ and ՀԿ (2048). Recommendation: (a) for consistency with the instruction to follow the book, but this is the one case here where I would not be surprised if the maintainer preferred (b).",
+  "confidence": "high that the preface says this; medium that the compilers foresaw pair ԷԶ"
+ }
+]
