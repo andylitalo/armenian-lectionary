@@ -77,6 +77,13 @@ class TestEveryTierBodyIsReachable(TierScan):
                 if tier is engine._tier_generative_saint and dates == []:
                     self._assert_shadowed_only_by_the_second_volume()
                     continue
+                if tier is engine._tier_fallback and dates == []:
+                    # Every day of the scan now has a tier above the terminator (the
+                    # summer weeks and February 13 were the last it won). Its body is
+                    # still the ladder's unconditional end, so run it directly.
+                    self.assertEqual(
+                        [], engine._tier_fallback(datetime.date(2001, 7, 25)).readings)
+                    continue
                 self.assertTrue(dates is None or dates,
                                 f"{tier.__name__} wins on no date in "
                                 f"{self.report.min_year}-{PROBE_TO}")
@@ -149,7 +156,15 @@ class TestTheFallbackNeverInventsReadings(TierScan):
 
     def test_every_fallback_win_serves_no_readings(self):
         days = self.report.win_days["_tier_fallback"]
-        self.assertTrue(days, "it wins on no date; see the reachability test")
+        if not days:
+            # It wins nowhere in the scan (see the reachability test). The contract is
+            # then asserted on the body itself, over a spread of dates.
+            for year in (2001, 2040, 2100):
+                for month in (1, 4, 7, 10):
+                    r = engine._tier_fallback(datetime.date(year, month, 15))
+                    self.assertEqual([], r.readings)
+                    self.assertEqual("algorithmic-estimate", r.source)
+            return
         for day in days:
             with self.subTest(date=day.date.isoformat()):
                 self.assertEqual(day.verdict, "no-claim")

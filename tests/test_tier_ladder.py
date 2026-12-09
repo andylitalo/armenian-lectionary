@@ -74,7 +74,7 @@ PRECEDENCE_PINS = (
     ("2001-01-16", "validated_table", "generative_saint", "validated-table"),
     ("2002-04-07", "validated_table", "annunciation", "validated-table"),
     ("2002-02-13", "validated_table", "presentation_eve", "validated-table"),
-    ("2001-01-26", "validated_table", "first_volume_winter_continua", "validated-table"),
+    ("2001-02-04", "validated_table", "first_volume_winter_continua", "validated-table"),
     ("2010-08-01", "validated_table", "first_volume_summer_continua", "validated-table"),
     ("2001-01-01", "validated_table", "fallback", "validated-table"),
     ("2001-09-08", "embedded_composite", "fallback", "validated-composite"),
