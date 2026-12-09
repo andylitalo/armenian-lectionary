@@ -44,7 +44,7 @@ from dev.observance_ids import (                                    # noqa: E402
     is_added_text, is_declined_en, pool_of_text)
 from dev.source_corrections import canonical_commem                 # noqa: E402
 from armenian_lectionary.engine import (                            # noqa: E402
-    _OBSERVANCE_SEP, compute_armenian_lectionary, MAX_YEAR, MIN_YEAR,
+    _OBSERVANCE_SEP, compute_armenian_lectionary, REFERENCE_MAX_YEAR as MAX_YEAR, REFERENCE_MIN_YEAR as MIN_YEAR,
 )
 
 OUT_PATH = os.path.join(

@@ -95,7 +95,7 @@ from dev.source_corrections import (                                   # noqa: E
     apply_ground_truth, normalize_confusables, normalize_position_label,
 )
 from armenian_lectionary.engine import (                                # noqa: E402
-    _OBSERVANCE_SEP, MAX_YEAR, MIN_YEAR, _eve_label, _position_label,
+    _OBSERVANCE_SEP, REFERENCE_MAX_YEAR as MAX_YEAR, REFERENCE_MIN_YEAR as MIN_YEAR, _eve_label, _position_label,
     fixed_date_label,
 )
 

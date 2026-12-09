@@ -46,7 +46,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from armenian_lectionary import engine                                       # noqa: E402
 from armenian_lectionary.engine import (                                     # noqa: E402
-    MAX_YEAR, MIN_YEAR, coords_for,
+    REFERENCE_MAX_YEAR as MAX_YEAR, REFERENCE_MIN_YEAR as MIN_YEAR, coords_for,
 )
 
 # How far past MAX_YEAR the assertions reach. Both of _tier_generative_saint's live
@@ -108,12 +108,12 @@ def widened_range(probe_to):
     The guard is a plain comparison against the module global, which is exactly what
     ``LECTIONARY_MAX_YEAR`` sets. Restored on exit.
     """
-    saved = engine.MAX_YEAR
-    engine.MAX_YEAR = max(saved, probe_to)
+    saved = engine.REFERENCE_MAX_YEAR
+    engine.REFERENCE_MAX_YEAR = max(saved, probe_to)
     try:
         yield
     finally:
-        engine.MAX_YEAR = saved
+        engine.REFERENCE_MAX_YEAR = saved
 
 
 def _days(first_year, last_year):

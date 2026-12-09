@@ -42,7 +42,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from dev.observance_ids import ids_for_text, recurs_by_design                # noqa: E402
 from armenian_lectionary.engine import (                                     # noqa: E402
-    MAX_YEAR, MIN_YEAR, _liturgical_year, compute_armenian_lectionary,
+    REFERENCE_MAX_YEAR as MAX_YEAR, REFERENCE_MIN_YEAR as MIN_YEAR, _liturgical_year, compute_armenian_lectionary,
 )
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

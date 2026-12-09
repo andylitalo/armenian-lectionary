@@ -56,7 +56,7 @@ class TestCycleSelectionIsGregorianNotTrueTaregir(unittest.TestCase):
 
         from dev.paschal_index import ALPHA, taregir_for
         from armenian_lectionary.engine import (
-            MAX_YEAR, MIN_YEAR, calculate_gregorian_easter,
+            REFERENCE_MAX_YEAR as MAX_YEAR, REFERENCE_MIN_YEAR as MIN_YEAR, calculate_gregorian_easter,
         )
 
         agree = 0

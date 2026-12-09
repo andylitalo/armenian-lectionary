@@ -15,11 +15,16 @@ from armenian_lectionary import (
     compute_armenian_lectionary, MAX_YEAR, MIN_YEAR, SUPPORTED_LANGUAGES,
 )
 
-# Supported date range. Readings are validated for 2001-2027 so far; the range is
-# env-overridable (LECTIONARY_MIN_YEAR / LECTIONARY_MAX_YEAR) so it can widen later without
-# a code change. Imported from the engine rather than redefined here: the engine enforces
+# Supported date range: 1924 (the Armenian Church's adoption of the Gregorian calendar)
+# onward, with no upper limit unless LECTIONARY_MAX_YEAR sets one. Both ends are
+# env-overridable (LECTIONARY_MIN_YEAR / LECTIONARY_MAX_YEAR). Imported from the engine rather than redefined here: the engine enforces
 # the same bound and would raise, so a second copy could only ever drift into a 500.
 # What this endpoint adds is the HTTP shape -- a 400 with the range spelled out.
+# max_year is null when there is no upper limit.
+_SUPPORTED_RANGE = {
+    "min_year": MIN_YEAR,
+    "max_year": None if MAX_YEAR >= datetime.MAXYEAR - 1 else MAX_YEAR,
+}
 
 # Per-client rate limits (abuse protection). Semicolon-separated, env-overridable.
 RATE_LIMITS = [
@@ -76,7 +81,7 @@ def index():
             "date": "YYYY-MM-DD (optional; defaults to today)",
             "language": "en (default) or hy for Armenian (optional; alias: lang)",
         },
-        "supported_range": {"min_year": MIN_YEAR, "max_year": MAX_YEAR},
+        "supported_range": _SUPPORTED_RANGE,
         "example": "/readings?date=2026-04-05&language=hy"
     })
 
@@ -106,9 +111,9 @@ def readings():
     if not (MIN_YEAR <= target_date.year <= MAX_YEAR):
         return jsonify({
             "error": f"Date {target_date.isoformat()} is outside the supported range.",
-            "supported_range": {"min_year": MIN_YEAR, "max_year": MAX_YEAR},
-            "note": (f"Readings are currently validated for {MIN_YEAR}-{MAX_YEAR}; "
-                     "the range is planned to expand in the future.")
+            "supported_range": _SUPPORTED_RANGE,
+            "note": ("The Armenian Church adopted the Gregorian calendar on "
+                     "1 January 1924; earlier dates are not served.")
         }), 400
 
     language = request.args.get("language", request.args.get("lang", "en"))

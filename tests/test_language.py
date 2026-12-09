@@ -814,8 +814,8 @@ class TestEveryReadingsIndexedIdResolvesThroughTheCatalog(unittest.TestCase):
             raise unittest.SkipTest("observance catalog or readings index not present")
         target_hashes = set(engine._OBSERVANCE_ID_BY_READINGS)
         cls.date_for_hash = {}
-        d = datetime.date(engine.MIN_YEAR, 1, 1)
-        end = datetime.date(engine.MAX_YEAR, 12, 31)
+        d = datetime.date(engine.REFERENCE_MIN_YEAR, 1, 1)
+        end = datetime.date(engine.REFERENCE_MAX_YEAR, 12, 31)
         while d <= end and len(cls.date_for_hash) < len(target_hashes):
             readings = compute_armenian_lectionary(d).get("ReadingsList")
             # A hash is namespaced by "position" or "eve" (engine.
@@ -856,7 +856,7 @@ class TestEveryReadingsIndexedIdResolvesThroughTheCatalog(unittest.TestCase):
         self.assertEqual(
             unreachable, set(),
             f"{len(unreachable)} readings-index id(s) have no date producing their hash "
-            f"in {engine.MIN_YEAR}-{engine.MAX_YEAR}")
+            f"in {engine.REFERENCE_MIN_YEAR}-{engine.REFERENCE_MAX_YEAR}")
 
     def test_every_indexed_id_overrides_on_its_representative_date(self):
         failures = []

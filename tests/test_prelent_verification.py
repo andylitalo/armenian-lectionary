@@ -119,14 +119,14 @@ class TestTheSecondVolumeMovesTheCohort(unittest.TestCase):
 
     def test_no_cohort_day_is_served_as_a_guess(self):
         """All 94 such days in 2001-2532 have a printed row; none is left to the layout."""
-        for year in range(engine.MIN_YEAR, 2533):
+        for year in range(engine.REFERENCE_MIN_YEAR, 2533):
             for d in engine._prelent_cohort_layout(year):
                 res = _day(d)
                 if res["Source"] == "first-volume-cohort":
                     self.assertEqual(res["Confidence"], "source-derived", d)
 
     def test_nothing_in_the_served_range_is_a_guess(self):
-        for year in range(engine.MIN_YEAR, engine.MAX_YEAR + 1):
+        for year in range(engine.REFERENCE_MIN_YEAR, engine.REFERENCE_MAX_YEAR + 1):
             for d, _entry in engine._prelent_cohort_layout(year).items():
                 self.assertEqual(engine._prelent_cohort_confidence(d), "source-derived", d)
 

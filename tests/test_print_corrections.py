@@ -24,8 +24,8 @@ from tests._reference_cache import reference_day, requires_reference_cache  # no
 
 
 def _days(first=None, last=None):
-    d = datetime.date(first or engine.MIN_YEAR, 1, 1)
-    end = datetime.date(last or engine.MAX_YEAR, 12, 31)
+    d = datetime.date(first or engine.REFERENCE_MIN_YEAR, 1, 1)
+    end = datetime.date(last or engine.REFERENCE_MAX_YEAR, 12, 31)
     while d <= end:
         yield d
         d += datetime.timedelta(days=1)
@@ -71,7 +71,7 @@ class TestSaturdayOfEasterWeekReadsJamesToVerse26(unittest.TestCase):
     """First Volume p486.036-037: the Midday Catholic epistle ends «վ. 26 մեռեալ են»."""
 
     def test_every_saturday_of_easter_week(self):
-        for year in range(engine.MIN_YEAR, engine.MAX_YEAR + 1):
+        for year in range(engine.REFERENCE_MIN_YEAR, engine.REFERENCE_MAX_YEAR + 1):
             d = engine.calculate_gregorian_easter(year) + datetime.timedelta(days=6)
             got = engine._compute_lectionary(d)["ReadingsList"]
             self.assertIn("St. James General Epistle 2.14-26", got, d.isoformat())
@@ -155,7 +155,7 @@ class TestDecember5NicholasIsNamedFirstAndRead(unittest.TestCase):
     JOINED_YEARS = (2009, 2015, 2020, 2026)
 
     def _saturdays(self):
-        for year in range(engine.MIN_YEAR, engine.MAX_YEAR + 1):
+        for year in range(engine.REFERENCE_MIN_YEAR, engine.REFERENCE_MAX_YEAR + 1):
             d = datetime.date(year, 12, 5)
             if d.weekday() == 5:
                 yield d

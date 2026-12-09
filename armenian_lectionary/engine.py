@@ -71,8 +71,29 @@ SUPPORTED_LANGUAGES = ("en", "hy")
 # Env-overridable under the names app.py already used, so the range can widen without a code
 # change; app.py now imports these rather than defining its own copy. Read once at import,
 # like every other configuration here.
-MIN_YEAR = int(os.environ.get("LECTIONARY_MIN_YEAR", "2001"))
-MAX_YEAR = int(os.environ.get("LECTIONARY_MAX_YEAR", "2027"))
+# The served range. The Armenian Church has kept the Gregorian calendar since 1 January
+# 1924 (encyclical of Catholicos Gevorg V, November 1923; the Patriarchate of Jerusalem
+# stayed on the Julian calendar and is not modeled). There is no upper limit: the day's
+# readings depend on the year type (the date of Easter and whether the year is leap), and
+# every year type is served. Both ends stay env-overridable for a deployment that wants a
+# narrower window.
+MIN_YEAR = int(os.environ.get("LECTIONARY_MIN_YEAR", "1924"))
+# "No upper limit" is the last year the date type can serve: a day's coordinates look one
+# year ahead, so the final representable year (9999) cannot be computed.
+LAST_SERVABLE_YEAR = datetime.MAXYEAR - 1
+MAX_YEAR = int(os.environ.get("LECTIONARY_MAX_YEAR", str(LAST_SERVABLE_YEAR)))
+# The reference range: the years compared day by day with the published calendar
+# (sacredtradition.am; 2027 held out). Not overridable -- it is a fact about the evidence,
+# and the tests and build tools that sweep "every checked day" walk it.
+REFERENCE_MIN_YEAR = 2001
+REFERENCE_MAX_YEAR = 2027
+
+
+def _supported_range_text():
+    """The served range in words: "1924 onward", or "A-B" when an upper limit is set."""
+    if MAX_YEAR >= LAST_SERVABLE_YEAR:
+        return f"{MIN_YEAR} onward"
+    return f"{MIN_YEAR}-{MAX_YEAR}"
 
 # Canonical order of the Armenian Church's eight-mode (ութ ձայն) cycle.  Immutable
 # strings preserve the public API; public results are fresh dictionaries.
@@ -4013,11 +4034,10 @@ def compute_armenian_lectionary(target_date: datetime.date,
     means "this day did not resolve" and nothing else -- check it before reading the
     attributes, as on a thin checkout (no ``observance_catalog.json``) every day is ``[]``.
 
-    Raises ``ValueError`` for a date outside ``MIN_YEAR``-``MAX_YEAR``. Outside that window
-    the engine has no validated data and would otherwise return an internal absence-marker
-    dressed as a name -- the very strings ``tests/test_observance_contract.py`` forbids inside
-    it. :func:`calculate_liturgical_mode` is NOT restricted this way; it is pure arithmetic
-    on the paschal cycle and correct for any date.
+    Raises ``ValueError`` for a date outside ``MIN_YEAR``-``MAX_YEAR``: by default, before
+    1924, the year the Armenian Church adopted the Gregorian calendar. There is no upper
+    limit by default. :func:`calculate_liturgical_mode` is NOT restricted this way; it is
+    pure arithmetic on the paschal cycle and correct for any date.
     """
     if language not in SUPPORTED_LANGUAGES:
         raise ValueError(
@@ -4026,7 +4046,8 @@ def compute_armenian_lectionary(target_date: datetime.date,
     if not MIN_YEAR <= target_date.year <= MAX_YEAR:
         raise ValueError(
             f"date {target_date.isoformat()} is outside the supported range "
-            f"{MIN_YEAR}-{MAX_YEAR}; readings are validated only for those years "
+            f"({_supported_range_text()}); the Armenian Church adopted the Gregorian "
+            f"calendar on 1 January 1924 "
             f"(override with LECTIONARY_MIN_YEAR / LECTIONARY_MAX_YEAR)")
     result = _compute_lectionary(target_date)
     readings = result.get("ReadingsList", [])

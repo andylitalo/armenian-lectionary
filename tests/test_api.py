@@ -91,11 +91,11 @@ class TestReadingsAPI(unittest.TestCase):
         the grounds that "the engine handles it", the engine's ValueError would surface as a
         500 with no explanation of the supported window.
         """
-        response = self.client.get("/readings?date=2038-02-28")
+        response = self.client.get("/readings?date=1923-12-31")
         self.assertEqual(response.status_code, 400)
         payload = response.get_json()
         self.assertIn("supported_range", payload)
-        self.assertEqual(payload["supported_range"], {"min_year": 2001, "max_year": 2027})
+        self.assertEqual(payload["supported_range"], {"min_year": 1924, "max_year": None})
 
     def test_the_endpoint_and_the_engine_agree_on_the_boundary(self):
         """One definition, imported -- not two copies that can drift apart."""
@@ -104,9 +104,11 @@ class TestReadingsAPI(unittest.TestCase):
         self.assertEqual((app_module.MIN_YEAR, app_module.MAX_YEAR),
                          (MIN_YEAR, MAX_YEAR))
         self.assertEqual(
-            self.client.get(f"/readings?date={MAX_YEAR}-12-31").status_code, 200)
+            self.client.get(f"/readings?date={MIN_YEAR}-01-01").status_code, 200)
         self.assertEqual(
-            self.client.get(f"/readings?date={MAX_YEAR + 1}-01-01").status_code, 400)
+            self.client.get(f"/readings?date={MIN_YEAR - 1}-12-31").status_code, 400)
+        self.assertEqual(
+            self.client.get("/readings?date=2532-12-31").status_code, 200)
 
     def test_readings_refs_survives_json_boundary_in_both_languages(self):
         for language in ("en", "hy"):

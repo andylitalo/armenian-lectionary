@@ -69,7 +69,7 @@ from armenian_lectionary.engine import (                              # noqa: E4
     _OBSERVANCE_SEP, _ORDINAL_WORDS, _compute_lectionary, _eve_label,
     _eve_coordinate, _observance_id_from_coordinate, _observance_id_from_readings,
     _position_coordinate, generated_observance_id,
-    _position_label, compute_armenian_lectionary, MAX_YEAR, MIN_YEAR, fixed_date_label,
+    _position_label, compute_armenian_lectionary, REFERENCE_MAX_YEAR as MAX_YEAR, REFERENCE_MIN_YEAR as MIN_YEAR, fixed_date_label,
 )
 
 DEV_DIR = os.path.dirname(os.path.abspath(__file__))

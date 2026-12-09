@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from dev.audit_duplicate_commemorations import findings                # noqa: E402
 from armenian_lectionary.engine import (                               # noqa: E402
-    MAX_YEAR, MIN_YEAR, _OBSERVANCE_SEP, _canons_with_own_day, compute_armenian_lectionary,
+    REFERENCE_MAX_YEAR as MAX_YEAR, REFERENCE_MIN_YEAR as MIN_YEAR, _OBSERVANCE_SEP, _canons_with_own_day, compute_armenian_lectionary,
 )
 from tests._catalog_expectations import text                           # noqa: E402
 

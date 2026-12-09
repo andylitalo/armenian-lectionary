@@ -50,8 +50,8 @@ _SAMPLES = 3
 def _dates_by_eve_id():
     """``{declared eve id: [every date it falls on, in range]}``."""
     out = {}
-    d = datetime.date(engine.MIN_YEAR, 1, 1)
-    end = datetime.date(engine.MAX_YEAR, 12, 31)
+    d = datetime.date(engine.REFERENCE_MIN_YEAR, 1, 1)
+    end = datetime.date(engine.REFERENCE_MAX_YEAR, 12, 31)
     while d <= end:
         sid = engine._eve_observance_id(d)
         if sid:
@@ -120,8 +120,8 @@ class TestEveRenamesReachTheServedName(unittest.TestCase):
 def _dates_by_position_id():
     """``{declared position id: [every date it is served on, in range]}``."""
     out = {}
-    d = datetime.date(engine.MIN_YEAR, 1, 1)
-    end = datetime.date(engine.MAX_YEAR, 12, 31)
+    d = datetime.date(engine.REFERENCE_MIN_YEAR, 1, 1)
+    end = datetime.date(engine.REFERENCE_MAX_YEAR, 12, 31)
     while d <= end:
         sid = engine._position_observance_id(d)
         if sid:
@@ -153,8 +153,8 @@ class TestPositionRenamesReachTheServedName(TestEveRenamesReachTheServedName):
         rename: change the wording in ``_POSITION_FAMILIES`` without adding the entry to
         ``_POSITION_IDS`` and the label turns up here with no id.
         """
-        d = datetime.date(engine.MIN_YEAR, 1, 1)
-        end = datetime.date(engine.MAX_YEAR, 12, 31)
+        d = datetime.date(engine.REFERENCE_MIN_YEAR, 1, 1)
+        end = datetime.date(engine.REFERENCE_MAX_YEAR, 12, 31)
         uncovered = {}
         while d <= end:
             label = engine._position_label(d)
