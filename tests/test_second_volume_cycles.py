@@ -200,7 +200,7 @@ class TestTheLaydownIsWhatThePrintSays(unittest.TestCase):
         sacredtradition.am serves on 2010-02-13 and 2021-02-13 for the saint of those
         years. Before, the day was an unnamed estimate with no readings."""
         served = _day(2038, 2, 13)
-        self.assertEqual("generative-composite", served["Source"])
+        self.assertEqual("first-volume-composite", served["Source"])
         self.assertEqual(_name("thaddeus_and_sandoukht"), served["Liturgical Day"])
         self.assertEqual(
             ["Wisdom 1.1-7", "Jeremiah 16.16-21",
