@@ -129,11 +129,16 @@ def apply_presentation_eve_completion(date_iso, readings):
 #     explicit are those of Acts 20.25 and 20.32. The site has chapter 2 on all 18 cached
 #     days. The Antelias Օրացոյց (2020, 2021, 2022, 2023, 2025) and the Etchmiadzin
 #     Օրացոյց (2020, 2025) list Acts 20.25-32.
+#   * The Saturday of Easter week. The Midday reading runs from «Զինչ օգուտ իցէ» to «վ. 26
+#     մեռեալ են», "are dead" (First Volume p486.036-037); the site stops at verse 20 on all 25
+#     cached days. Both calendars list James 2.14-26 in every year supplied.
 # --------------------------------------------------------------------------- #
 CITATION_CORRECTIONS = (
     # (the source's citation, the corrected citation, readings that mark the canon)
     ("Acts of the Apostles 2.25-32", "Acts of the Apostles 20.25-32",
      ("Proverbs 8.33-36", "Hosea 10.12", "Amos 5.10-14", "John 10.11-16")),
+    ("St. James General Epistle 2.14-20", "St. James General Epistle 2.14-26",
+     ("Acts of the Apostles 5.12-33", "John 21.15-25")),
 )
 
 

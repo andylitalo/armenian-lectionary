@@ -65,5 +65,33 @@ class TestGregoryTheTheologianReadsActs20(unittest.TestCase):
         self.assertEqual(fix(alone), alone)
 
 
+class TestSaturdayOfEasterWeekReadsJamesToVerse26(unittest.TestCase):
+    """First Volume p486.036-037: the Midday Catholic epistle ends «վ. 26 մեռեալ են»."""
+
+    def test_every_saturday_of_easter_week(self):
+        for year in range(engine.MIN_YEAR, engine.MAX_YEAR + 1):
+            d = engine.calculate_gregorian_easter(year) + datetime.timedelta(days=6)
+            got = engine._compute_lectionary(d)["ReadingsList"]
+            self.assertIn("St. James General Epistle 2.14-26", got, d.isoformat())
+            self.assertNotIn("St. James General Epistle 2.14-20", got, d.isoformat())
+            # Between the day's Acts and its Midday Gospel, as the print has it.
+            i = got.index("St. James General Epistle 2.14-26")
+            self.assertEqual(got[i - 1], "Acts of the Apostles 5.12-33", d.isoformat())
+            self.assertEqual(got[i + 1], "John 21.15-25", d.isoformat())
+
+    def test_the_short_reading_is_served_on_no_day(self):
+        for d in _days():
+            self.assertNotIn("St. James General Epistle 2.14-20",
+                             engine._compute_lectionary(d)["ReadingsList"], d.isoformat())
+
+    def test_the_source_is_corrected_only_on_that_day(self):
+        fix = source_corrections.apply_citation_corrections
+        site = ["Acts of the Apostles 5.12-33", "St. James General Epistle 2.14-20",
+                "John 21.15-25"]
+        self.assertEqual(fix(site)[1], "St. James General Epistle 2.14-26")
+        alone = ["St. James General Epistle 2.14-20"]
+        self.assertEqual(fix(alone), alone)
+
+
 if __name__ == "__main__":
     unittest.main()
