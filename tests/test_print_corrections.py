@@ -376,5 +376,91 @@ class TestInferredRuleDaysSayWhichRule(unittest.TestCase):
                                "2026-08-05", "2026-08-07"])
 
 
+class TestPackedDaysAreNamedByTheYearsSecondVolumeRow(unittest.TestCase):
+    """A validated saint-day keeps the table's readings and is named as the Second Volume
+    row for the year's own type names it (verification-verify-second-volume.md, 6.5)."""
+
+    VAHAN, EUGENIA = "vahan_of_goghtn", "eugenia_the_virgin_and_family"
+    CYRICUS, GORDIUS = "cyricus_and_his_mother", "gordius_polyeuctus_and_grigoris"
+    ATHANASIUS, THEOLOGIAN = "fathers_athanasius_and_cyril", "gregory_the_theologian"
+
+    def _ids(self, iso):
+        return [i for i in _served(iso)["ObservanceIds"]
+                if engine.packed_pool(i) is not None]
+
+    def test_the_four_days(self):
+        # Ն p603.046-047; Կ p588.039-042 (twice); Ի p580.051-052.
+        self.assertEqual(self._ids("2009-01-26"), [self.VAHAN, self.EUGENIA])
+        self.assertEqual(self._ids("2015-01-22"), [self.CYRICUS, self.VAHAN, self.GORDIUS])
+        self.assertEqual(self._ids("2026-01-22"), [self.CYRICUS, self.VAHAN, self.GORDIUS])
+        self.assertEqual(self._ids("2018-07-28"), [self.ATHANASIUS, self.THEOLOGIAN])
+
+    def test_the_readings_are_the_head_canons_and_the_tier_is_unchanged(self):
+        for iso, head in (("2009-01-26", "Proverbs 7.1-7"), ("2015-01-22", "Proverbs 14.1-6"),
+                          ("2018-07-28", "Proverbs 11.2-11")):
+            res = _served(iso)
+            self.assertEqual(res["Source"], "validated-table", iso)
+            self.assertEqual(res["ReadingsList"][0], head, iso)
+
+    def test_2024_01_18_is_anton_alone(self):
+        # Inferred rule IR-1 (b): Tryphon keeps his own day, August 1.
+        self.assertEqual(self._ids("2024-01-18"), ["hermit_st_anton"])
+        self.assertEqual(self._ids("2024-08-01"), ["hermit_sts_tryphon_barsauma"])
+
+    def test_2022_02_15_names_the_atomians_and_the_sukiasians(self):
+        self.assertEqual(_served("2022-02-15")["ObservanceIds"], ["atom", "sukiasian"])
+
+    def test_a_row_with_another_head_or_other_readings_changes_nothing(self):
+        f = engine._named_by_second_volume_row
+        d = datetime.date(2015, 1, 22)
+        label = engine._TABLES["PnSaintMD"]["cyricus_and_his:01-22"]["feast"]
+        self.assertEqual(f(label, d, ["Genesis 1.1-5"]), label)
+        self.assertEqual(f("St. Vahan of Goghtn", d, engine._cycle_saint(d)[3]),
+                         "St. Vahan of Goghtn")
+        self.assertEqual(f("Wednesday Fast", d, []), "Wednesday Fast")
+
+    def test_a_row_that_names_fewer_canons_withdraws_nothing(self):
+        # Withdrawing a companion is _drop_owned_companions' decision, which checks that
+        # the canon really has a day of its own that year.
+        d = datetime.date(2024, 1, 18)
+        row = engine._cycle_saint(d)
+        self.assertEqual(row[2], "The Hermit St. Anton")
+        both = engine._TABLES["PnSaintMD"]["hermits_saints_anton:01-18"]["feast"]
+        self.assertEqual(len(engine._pool_components(both)), 2)
+        self.assertEqual(engine._named_by_second_volume_row(both, d, row[3]), both)
+
+    def test_no_day_to_2532_loses_a_canon_by_the_row(self):
+        for d in _days(2001, 2532):
+            if d.weekday() not in (0, 1, 3, 5):
+                continue
+            ks, key, entry = engine._lookup(d)
+            if entry is None or not entry["readings"]:
+                continue
+            stored = {s for _t, s in engine._pool_components(entry["feast"] or "")}
+            if not stored:
+                continue
+            named = engine._named_by_second_volume_row(entry["feast"], d, entry["readings"])
+            self.assertLessEqual(stored, {s for _t, s in engine._pool_components(named)},
+                                 d.isoformat())
+
+    @requires_reference_cache
+    def test_every_cached_day_with_a_row_names_the_canons_the_source_names(self):
+        from armenian_lectionary.observance_name import ObservanceName
+        checked = 0
+        for d in _days(2001, 2026):
+            row = engine._cycle_saint(d)
+            if row is None:
+                continue
+            res = engine._compute_lectionary(d)
+            if res["Source"] != "validated-table":
+                continue
+            pool = lambda text: [sid for _t, sid in engine._pool_components(text)]
+            site = reference_day(d.isoformat())["feast"]
+            served = engine.compute_armenian_lectionary(d)["Liturgical Day"]
+            self.assertEqual(pool(served), pool(site), d.isoformat())
+            checked += 1
+        self.assertEqual(checked, 282)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -3577,6 +3577,48 @@ def _drop_owned_companions(label: str, d: datetime.date) -> str:
     return ObservanceName.parse(label).without(drop).render()
 
 
+# --------------------------------------------------------------------------- #
+# A packed day is named as the year's own Second Volume row names it
+#
+# Which pool canons share a day varies by year-type (see _PACKED_POOLS), and a table key
+# is a coordinate shared by several year-types, so the entry stores the name most of its
+# years print. Where the Second Volume row for THIS year's type is laid down
+# (second_volume_laydown.tsv -> _CYCLE_SAINTS) and keeps the same head canon with the same
+# readings, the row is the better witness for the companions: it is the printed line for
+# the year, e.g. "Cyricus and Julitta, Vahan of Goghtn, Gordius ..." on January 22 of
+# section Կ (p588.039-042), where the stored name lacks Vahan. On every cached day that
+# has such a row (282 days, 2001-2026) the row's canons are the ones sacredtradition.am
+# names. The readings are untouched: they are the head canon's either way.
+#
+# The row only ever ADDS a companion here. Where it names fewer canons than the stored
+# name, the companion it leaves out has a day of its own in the row's year-type, and
+# withdrawing it is _drop_owned_companions' decision: that overlay checks that the engine
+# really does lay the canon down elsewhere in the year, which for a year-type the cache
+# never saw it may not yet do.
+# --------------------------------------------------------------------------- #
+
+
+def _named_by_second_volume_row(label: str, d: datetime.date, readings) -> str:
+    """``label`` named as this year's Second Volume row names the day, when that row has
+    the same head canon and the same readings and names every canon ``label`` has plus at
+    least one more. Returns ``label`` unchanged in every other case (no row, another
+    head, a row with fewer canons, a label that carries anything besides pool canons, or
+    a row the catalog cannot resolve)."""
+    stored = _pool_components(label)
+    if not stored or len(stored) != len(ObservanceName.parse(label)):
+        return label
+    row = _cycle_saint(d)
+    if row is None or row[3] != list(readings) or not row[2]:
+        return label
+    printed = _pool_components(row[2])
+    if (len(printed) != len(ObservanceName.parse(row[2]))
+            or printed[0][1] != stored[0][1]):
+        return label
+    if not {sid for _text, sid in stored} < {sid for _text, sid in printed}:
+        return label
+    return row[2]
+
+
 def _stored_generated_component(name, sid, has_shape):
     """The component of ``name`` that IS the observance ``sid``, else the first whose text
     has the right shape.
@@ -4075,6 +4117,8 @@ def _tier_validated_table(d):
         return _TierResult(
             label=label, season=season, readings=refs, source="validated-table",
             confidence="validated", note=_NOTE_ALITURGICAL)
+    # A packed saint-day carries the companions this year's Second Volume row names.
+    label = _named_by_second_volume_row(label, d, refs)
     return _TierResult(label=label, season=season, readings=refs,
                        source="validated-table")
 
