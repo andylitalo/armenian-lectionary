@@ -26,11 +26,12 @@ book's own.
 |---|---|---|
 | IR-0 | The Great Paschal table continues by its 532-year pattern | adopted 2026-12-07 |
 | IR-1 | In a leap year no pooled saint is kept twice and none is omitted | adopted 2026-12-09 |
-| IR-2 | On a day printed "A, — and B" the first-named canon's readings are read | proposed; confirmed by the Antelias Օրացոյց 2026-12-09, awaiting adoption |
+| IR-2 | On a day printed "A, — and B" the first-named canon's readings are read | adopted 2026-12-09, confirmed by the Antelias Օրացոյց |
 | IR-3 | In the borrowed summer week, a Wednesday or Friday already read in January gives way to the next unread one | adopted 2026-12-09 |
 | IR-4 | The Nativity octave day on the Barekendan Sunday of the Catechumens | proposed; waiting for the 2008 Օրացոյց |
 | IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel | proposed; waiting for the 2019 Օրացոյց |
 | IR-6 | The Great Paschal table's two cells for 1956 and 2040 are corrected by its pattern | adopted 2026-12-09 |
+| IR-7 | The Presentation on the Bun Barekendan Sunday reads the feast's Midday and then the Sunday's | adopted 2026-12-09, on the Antelias Օրացոյց |
 
 ---
 
@@ -141,7 +142,8 @@ Eugenia, 2 Tryphon, 4 Eugenius. sacredtradition.am does not do this in 2016: it 
 smaller change in (a), and the rule follows it. The saints kept are the same either way;
 six days differ in which saint falls on which day.
 
-**Would confirm or overturn.** The Mother See's Օրացոյց for 2016, July 23 to August 4
+**Would confirm or overturn.** An Օրացոյց for 1996, January 27 and August 3 (pair ՂՁ, the
+only past year of that pair), and for 1932 (pair ԷԶ). The Mother See's Օրացոյց for 2016, July 23 to August 4
 (decides between (a) and the alternative), and for 2024, January 18 and August 1 (decides
 (b)). No calendar yet printed can show ՂՁ, ՀԿ or ԿԾ; the first is 2048.
 
@@ -152,7 +154,7 @@ sacredtradition.am pending the Օրացոյց.
 
 ## Proposed and lately decided
 
-IR-3 and IR-6 are adopted; IR-2, IR-4 and IR-5 are proposed and nothing is built on them. Each is an open question from the verification of
+IR-2, IR-3, IR-6 and IR-7 are adopted; IR-4 and IR-5 are proposed and nothing is built on them. Each is an open question from the verification of
 2026-12; the write-ups and line images are in the review report
 (`church/docs/lectionary-verification/report/`).
 
@@ -170,7 +172,9 @@ before Sargis and the engine reads Sargis's. 165 days rest on it.
 2023-02-06 (both to hand).
 **Checked 2026-12-09.** The Antelias Օրացոյց lists only the first-named canon's readings on
 both days (Wisdom 6.12–21; Isaiah 18.7–19.7; 2 Corinthians 4.10–5.5; John 16.1–5). The rule
-is confirmed on the days checked and waits for the maintainer's word to be adopted.
+is confirmed on the days checked.
+**Status.** Adopted by the maintainer, 2026-12-09. An Etchmiadzin Օրացոյց for either day
+would back it from the Mother See as well.
 IR-1 (b) leans on this rule: dropping a companion's name changes no reading only if the
 first-named canon's are the ones read.
 
@@ -224,3 +228,27 @@ not such a pair and ՒՑ is.
 engine chooses the section by the Gregorian Easter date).
 **Status.** Adopted by the maintainer, 2026-12-09; both cells corrected to ՒՑ on branch
 `data/paschal-table-full` (`Origin` = `corrected`). The 2040 cell was not re-read on the image.
+
+### IR-7. The Presentation on the Bun Barekendan Sunday reads both Middays
+
+**Rule.** When February 14 is the Bun Barekendan Sunday (Easter April 4 in a common year),
+the Midday has the Presentation's four readings and then the Sunday's three (Isaiah
+58.1–14; Romans 13.11–14.25; Matthew 6.1–21).
+
+**Not printed.** The Second Volume names both on the day and sends the reader to the
+First ("14. Sunday. Bun Barekendan. — Presentation. See in order in the First Volume",
+p586.064–066). The Presentation canon's only sentence for a Sunday concerns the morning:
+"and if it falls on a Sunday, read the Gospel of the Myrrhbearers" (p463.045–047). Neither
+canon says what becomes of the Sunday's Midday (p466.059–069).
+
+**Precedent.** The Antelias Օրացոյց for 2021-02-14 lists the feast's four and then, under
+«Գիրք եւ Աւետարան Բարեկենդանի», the Sunday's three. sacredtradition.am has no Barekendan
+reading on that day, and neither has the engine (validated entry).
+
+**Would change.** Three readings added on 1999-, 2010- and 2021-02-14 and every later
+year of the type. Not built yet; it changes a validated entry.
+
+**Would confirm.** The Etchmiadzin Օրացոյց for 2021, 2010 or 1999, February 14.
+
+**Status.** Adopted by the maintainer, 2026-12-09, on the Antelias entry. It is also the
+nearest precedent for IR-4.
