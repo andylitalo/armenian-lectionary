@@ -36,7 +36,12 @@ def _expected(res, readings):
 # Current baseline; regressions below this fail. Overridable via env so a
 # pre-backfill checkout (smaller cache) can lower it without editing source.
 # Counts VALIDATED-tier exact matches only (the provably-safe core).
-COVERAGE_RATCHET = int(os.environ.get("COVERAGE_RATCHET", "9392"))
+#
+# Lowered once, deliberately, 9392 -> 9387 (2026-12): six cached days of the Annunciation
+# in Eastertide left the validated table for the canon tier, because the source's list
+# for them lacks the day's Midday Books (dev/source_corrections.WITHHELD_TABLE_KEYS).
+# They are still served, with more readings, under first-volume-canon.
+COVERAGE_RATCHET = int(os.environ.get("COVERAGE_RATCHET", "9387"))
 
 
 @requires_reference_cache

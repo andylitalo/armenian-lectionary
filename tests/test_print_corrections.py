@@ -1,7 +1,8 @@
 """Corrections decided on 2026-12-09 from the printed Տօնացոյց and the official Օրացոյց.
 
 One class per correction. Each states what the print has, on which lines, and checks the
-engine over the whole supported range; none needs the reference cache. The decisions and
+engine over the whole supported range. The few tests that compare with the source
+skip without the reference cache. The decisions and
 the calendar entries behind them are in ``docs/sources/inferred-rules.md`` and, outside
 this repository, ``church/docs/lectionary-verification/`` (``decisions.json``,
 ``oratsuyts-checks.md``).
@@ -19,6 +20,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 
 from armenian_lectionary import engine  # noqa: E402
 from dev import source_corrections  # noqa: E402
+from tests._reference_cache import reference_day, requires_reference_cache  # noqa: E402
 
 
 def _days(first=None, last=None):
@@ -91,6 +93,53 @@ class TestSaturdayOfEasterWeekReadsJamesToVerse26(unittest.TestCase):
         self.assertEqual(fix(site)[1], "St. James General Epistle 2.14-26")
         alone = ["St. James General Epistle 2.14-20"]
         self.assertEqual(fix(alone), alone)
+
+
+class TestAnnunciationInEastertideKeepsTheDaysBooks(unittest.TestCase):
+    """Canon of the Annunciation, First Volume p487.037-038: in the Fifty Days the Midday
+    Books "are of the Resurrection". The three table keys that lacked them are withheld
+    (source_corrections.WITHHELD_TABLE_KEYS); this pins what the engine now serves beyond
+    the source on each of the six cached days."""
+
+    PROPER = list(engine._ANNUNCIATION_PROPER)
+    ADDED = {
+        "2015-04-07": ["Acts of the Apostles 2.42-3.21"],
+        "2026-04-07": ["Acts of the Apostles 2.42-3.21"],
+        "2010-04-07": ["Acts of the Apostles 3.22-4.12", "St. James General Epistle 1.1-12"],
+        "2021-04-07": ["Acts of the Apostles 3.22-4.12", "St. James General Epistle 1.1-12"],
+        "2005-04-07": ["Acts of the Apostles 8.14-25", "St. James General Epistle 5.12-20"],
+        "2016-04-07": ["Acts of the Apostles 8.14-25", "St. James General Epistle 5.12-20"],
+    }
+
+    def test_the_keys_are_not_in_the_shipped_table(self):
+        for ks, key in source_corrections.WITHHELD_TABLE_KEYS:
+            self.assertNotIn(key, engine._TABLES.get(ks, {}), (ks, key))
+
+    def test_the_days_books_are_served_with_the_seven(self):
+        for iso, added in self.ADDED.items():
+            res = _served(iso)
+            got = res["ReadingsList"]
+            self.assertEqual(got[:7], self.PROPER, iso)
+            for r in added:
+                self.assertIn(r, got, iso)
+            self.assertEqual((res["Source"], res["Confidence"]),
+                             ("first-volume-canon", "source-derived"), iso)
+
+    @requires_reference_cache
+    def test_the_engine_differs_from_the_source_by_exactly_those_books(self):
+        for iso, added in self.ADDED.items():
+            got = _served(iso)["ReadingsList"]
+            site = reference_day(iso)["readings"]
+            self.assertEqual([r for r in got if r not in added], site, iso)
+            self.assertEqual(len(got), len(site) + len(added), iso)
+
+    def test_antelias_2021(self):
+        # Antelias Օրացոյց 2021-04-07: Acts 3.22-4.12, James 1.1-12, Luke 24.36-40 and the
+        # Annunciation's seven (the calendar lists the day's three first).
+        got = _served("2021-04-07")["ReadingsList"]
+        for r in ("Acts of the Apostles 3.22-4.12", "St. James General Epistle 1.1-12",
+                  "Luke 24.36-40"):
+            self.assertIn(r, got)
 
 
 if __name__ == "__main__":

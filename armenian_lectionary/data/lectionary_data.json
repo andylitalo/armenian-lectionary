@@ -4,7 +4,7 @@
   "entries_per_keyspace": {
    "C": 9,
    "CF": 0,
-   "AnnE": 16,
+   "AnnE": 13,
    "PrLE": 8,
    "EB": 1299,
    "E": 171,
@@ -227,24 +227,6 @@
   },
   "CF": {},
   "AnnE": {
-   "04-07:2": {
-    "feast": "Third day of Easter — Annunciation to the Virgin Mary",
-    "observance_ids": [
-     "third_day_of_easter",
-     "annunciation_to_the_virgin"
-    ],
-    "readings": [
-     "Song of Solomon 1.2-11",
-     "Proverbs 11.30-12.4",
-     "Isaiah 52.7-10",
-     "Zechariah 2.10-13",
-     "Malachi 3.1-2",
-     "St. Paul's Second Epistle to the Corinthians 6.16-7.1",
-     "Luke 1.26-38",
-     "Luke 24.13-35",
-     "Luke 24.1-12"
-    ]
-   },
    "04-06:2": {
     "feast": "Third day of Easter",
     "observance_ids": [
@@ -291,24 +273,6 @@
      "Proverbs 1.2-9",
      "Isaiah 40.1-8",
      "Matthew 20.17-28"
-    ]
-   },
-   "04-07:3": {
-    "feast": "Fourth day of Easter — Annunciation to the Virgin Mary",
-    "observance_ids": [
-     "fourth_day_of_easter",
-     "annunciation_to_the_virgin"
-    ],
-    "readings": [
-     "Song of Solomon 1.2-11",
-     "Proverbs 11.30-12.4",
-     "Isaiah 52.7-10",
-     "Zechariah 2.10-13",
-     "Malachi 3.1-2",
-     "St. Paul's Second Epistle to the Corinthians 6.16-7.1",
-     "Luke 1.26-38",
-     "Luke 24.36-40",
-     "Luke 24.13-35"
     ]
    },
    "04-06:1": {
@@ -465,26 +429,6 @@
      "John 1.35-42",
      "Matthew 5.17-48",
      "Mark 1.35-45"
-    ]
-   },
-   "04-07:11": {
-    "feast": "Twelfth day of Eastertide — Annunciation to the Virgin Mary",
-    "observance_ids": [
-     "twelfth_day_of_eastertide",
-     "annunciation_to_the_virgin"
-    ],
-    "readings": [
-     "Song of Solomon 1.2-11",
-     "Proverbs 11.30-12.4",
-     "Isaiah 52.7-10",
-     "Zechariah 2.10-13",
-     "Malachi 3.1-2",
-     "St. Paul's Second Epistle to the Corinthians 6.16-7.1",
-     "Luke 1.26-38",
-     "Luke 5.17-26",
-     "John 1.43-51",
-     "Matthew 6.1-21",
-     "Mark 2.1-12"
     ]
    },
    "04-07:7": {

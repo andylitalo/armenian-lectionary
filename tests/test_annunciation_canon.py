@@ -8,8 +8,9 @@ and checks the engine against that. The rubric is quoted clause by clause in
 docs/sources/verification-verify-annunciation.md.
 
 Positions served from the validated table are checked only for the properties the canon
-and the table share; where they differ (three Eastertide positions drop the day's Midday
-Acts and Catholic epistle) the table stands and the difference is pinned as known.
+and the table share. Three Eastertide positions (Easter+2, +3, +11) used to be served
+from the table without the day's Midday Acts and Catholic epistle; they are withheld from
+the table build (dev/source_corrections.WITHHELD_TABLE_KEYS) and served by the canon.
 """
 import datetime
 import os
@@ -136,27 +137,37 @@ class TestSourceAndConfidence(unittest.TestCase):
     def test_the_validated_positions_are_unchanged(self):
         validated = sorted(off for off, ys in YEARS.items()
                            if _served(ys[0])["Source"] == "validated-table")
-        self.assertEqual(validated, [-13, -9, -5, -1, 2, 3, 7, 11])
+        # Easter+2, +3 and +11 were validated entries until 2026-12; see
+        # dev/source_corrections.WITHHELD_TABLE_KEYS.
+        self.assertEqual(validated, [-13, -9, -5, -1, 7])
 
 
-class TestWhereTheValidatedTableAndTheCanonDiffer(unittest.TestCase):
-    """Recorded, not corrected: a validated entry is never changed here. The canon keeps
-    the Eastertide day's Midday Books (p487.037-038, "psalms and Books and Gospels are of
-    the Resurrection"); sacredtradition.am drops Acts and the Catholic epistle on three of
-    the four Eastertide positions it published twice, and keeps them on the fourth."""
+class TestTheEastertideDayKeepsItsMiddayBooks(unittest.TestCase):
+    """The canon keeps the Eastertide day's Midday Books (p487.037-038, "psalms and Books
+    and Gospels are of the Resurrection"). sacredtradition.am drops Acts and the Catholic
+    epistle on three of the four Eastertide positions it published twice, and keeps them
+    on the fourth; the Antelias Օրացոյց for 2021-04-07 lists them. The three positions are
+    withheld from the table and follow the canon like their neighbours."""
 
-    def test_three_positions_drop_the_midday_books_and_one_keeps_them(self):
-        dropped = {}
-        for off in (2, 3, 7, 11):
-            y = YEARS[off][0]
-            res = _served(y)
-            self.assertEqual(res["Source"], "validated-table", off)
-            dropped[off] = [r for r in _day(y) if r not in res["ReadingsList"]]
-        self.assertEqual(dropped[7], [])
+    def test_no_eastertide_position_drops_a_reading_of_the_day(self):
+        for off in range(1, 17):
+            for y in YEARS[off]:
+                res = _served(y)
+                missing = [r for r in _day(y) if r not in res["ReadingsList"]]
+                self.assertEqual(missing, [], f"{y} ({off:+d})")
+
+    def test_the_three_positions_are_served_by_the_canon(self):
         for off in (2, 3, 11):
-            self.assertTrue(dropped[off], off)
-            for r in dropped[off]:
-                self.assertEqual(engine._classify_reading(r) == "Gospel", False, (off, r))
+            for y in YEARS[off]:
+                res = _served(y)
+                self.assertEqual(res["Source"], "first-volume-canon", f"{y} ({off:+d})")
+                self.assertEqual(res["ReadingsList"], PROPER + _day(y), f"{y} ({off:+d})")
+
+    def test_new_sunday_is_still_the_validated_entry_and_agrees(self):
+        y = YEARS[7][0]
+        res = _served(y)
+        self.assertEqual(res["Source"], "validated-table")
+        self.assertEqual(res["ReadingsList"], PROPER + _day(y))
 
 
 class TestTheEveIsTheDayItself(unittest.TestCase):

@@ -154,6 +154,38 @@ def apply_citation_corrections(readings):
 
 
 # --------------------------------------------------------------------------- #
+# Table keys withheld from the validated build
+#
+# A coordinate listed here is cross-year consistent in the source and would be learned by
+# dev/build_table as a validated entry, but the source's readings for it are not the
+# print's, and the engine has a rule that derives the print's. Withholding the key lets
+# the day fall to that rule's tier, under that tier's own Source and Confidence, instead
+# of serving the source's list as "validated". dev/build_table.build reads this registry
+# and counts each key as dropped.
+#
+# The Annunciation in Eastertide (decided 2026-12-09). The Canon of the Annunciation says
+# that in the Fifty Days "at the Midday and in the evening the psalms and Books and
+# Gospels are of the Resurrection" (First Volume p487.037-038), so the day's own Acts and
+# Catholic epistle are read with the Annunciation's seven readings. On three positions
+# sacredtradition.am gives the seven and the day's Gospels only:
+#
+#   Easter+2  (2015, 2026)  lacks Acts 2.42-3.21
+#   Easter+3  (2010, 2021)  lacks Acts 3.22-4.12 and James 1.1-12
+#   Easter+11 (2005, 2016)  lacks Acts 8.14-25 and James 5.12-20
+#
+# while it keeps the day's Books on Easter+7. The Antelias Օրացոյց for 2021-04-07 lists
+# Acts 3.22-4.12 and James 1.1-12 with the Annunciation's readings. With the keys withheld
+# these days are served by engine._annunciation_composite (Source first-volume-canon).
+# tests/test_print_corrections.py pins what the engine adds to the source on each.
+# --------------------------------------------------------------------------- #
+WITHHELD_TABLE_KEYS = {
+    ("AnnE", "04-07:2"): "Annunciation on the Tuesday of Easter week: canon p487.037-038",
+    ("AnnE", "04-07:3"): "Annunciation on the Wednesday of Easter week: canon p487.037-038",
+    ("AnnE", "04-07:11"): "Annunciation on the second Thursday: canon p487.037-038",
+}
+
+
+# --------------------------------------------------------------------------- #
 # Feast-NAME canonicalization (for tests/test_observance.py)
 #
 # The engine serves the feast/fast name of the day as "Liturgical Day". The test
