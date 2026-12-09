@@ -204,10 +204,13 @@ class TestFirstVolumeContinua(unittest.TestCase):
     def _gt(self, iso):
         return reference_day(iso)["readings"]
 
-    def test_winter_continua_days_exact_and_best_guess(self):
+    def test_winter_continua_days_exact_and_source_derived(self):
+        # Promoted from best-guess once each reading and the position rule were checked
+        # on the print (p460.052-054, pp.517-519): docs/sources/verification-verify-prelent.md.
         for iso in self._DAYS:
             res = compute_armenian_lectionary(datetime.date.fromisoformat(iso))
             self.assertEqual(res["Source"], "first-volume-continua", iso)
+            self.assertEqual(res["Confidence"], "source-derived", iso)
             self.assertNotIn(res["Source"], VALIDATED, iso)   # never validated -> never WRONG
             self.assertEqual(res["ReadingsList"], self._gt(iso),
                              f"{iso} should match source-confirmed GT")
