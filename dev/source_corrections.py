@@ -113,6 +113,42 @@ def apply_presentation_eve_completion(date_iso, readings):
 
 
 # --------------------------------------------------------------------------- #
+# A citation the source prints wrongly, corrected to the print and the Օրացոյց
+#
+# Each entry is one reading of one canon that sacredtradition.am cites differently from
+# the Tōnats'oyts (Jerusalem, 1915), where the difference is in the READING ITSELF (other
+# verses), not in the verse numbering, and where an official Օրացոյց agrees with the
+# print. Decided by the maintainer on 2026-12-09; the calendar entries are in
+# church/docs/lectionary-verification/oratsuyts-checks.md.
+#
+# A correction is applied only inside its own canon: the wrong citation must stand beside
+# the canon's other readings ("with"), so the same string on another day is untouched.
+#
+#   * St. Gregory the Theologian. The canon prints «Գործք. Ի. 25. Եւ արդ ահաւասիկ. վ. 32.
+#     ընդ սուրբսն ամենայն» (First Volume p462.023-025): chapter Ի is 20, and the incipit and
+#     explicit are those of Acts 20.25 and 20.32. The site has chapter 2 on all 18 cached
+#     days. The Antelias Օրացոյց (2020, 2021, 2022, 2023, 2025) and the Etchmiadzin
+#     Օրացոյց (2020, 2025) list Acts 20.25-32.
+# --------------------------------------------------------------------------- #
+CITATION_CORRECTIONS = (
+    # (the source's citation, the corrected citation, readings that mark the canon)
+    ("Acts of the Apostles 2.25-32", "Acts of the Apostles 20.25-32",
+     ("Proverbs 8.33-36", "Hosea 10.12", "Amos 5.10-14", "John 10.11-16")),
+)
+
+
+def apply_citation_corrections(readings):
+    """Replace a citation the source prints wrongly (CITATION_CORRECTIONS) with the
+    print's, where it stands in its own canon. Idempotent; any other list is returned
+    unchanged."""
+    out = list(readings)
+    for wrong, right, canon in CITATION_CORRECTIONS:
+        if wrong in out and all(r in out for r in canon):
+            out = [right if r == wrong else r for r in out]
+    return out
+
+
+# --------------------------------------------------------------------------- #
 # Feast-NAME canonicalization (for tests/test_observance.py)
 #
 # The engine serves the feast/fast name of the day as "Liturgical Day". The test
@@ -718,7 +754,8 @@ def apply_source_corrections(day):
 
     Single home for the corrections every reference_data reader must apply identically:
     the Easter-Sunday reading-order fix, the Malachi book-name typo fold, the completion of
-    the eve of the Presentation where the source cut it short, the reviewed
+    the eve of the Presentation where the source cut it short, the citations corrected to
+    the print (CITATION_CORRECTIONS), the reviewed
     ground-truth names, and the Cyrillic-homoglyph fold on the English feast text. Returns
     ``day`` for convenience. (Caches are git-ignored/local and may predate these fixes, so
     they are applied on read, not assumed baked into the cache.)"""
@@ -726,6 +763,7 @@ def apply_source_corrections(day):
     day["readings"] = apply_book_name_fixes(day.get("readings", []))
     day["readings"] = apply_presentation_eve_completion(
         day.get("date", ""), day.get("readings", []))
+    day["readings"] = apply_citation_corrections(day.get("readings", []))
     day["feast"] = normalize_position_label(
         normalize_confusables(apply_ground_truth(day.get("feast", ""))),
         day.get("date", ""))
