@@ -1019,8 +1019,26 @@ def coords_for(d: datetime.date) -> dict:
     # Fast of Catechumens (Easter-70) the movable eve displaces the octave. Emit a
     # dedicated constant key for every year EXCEPT that collision, so the octave
     # ships and the eve year falls through to its Easter-anchored slot / estimate.
+    #
+    # On every other Jan 13 the octave day is the day's office, whatever movable day
+    # it meets, so the Easter-anchored keys are withheld (they outrank the winter
+    # grid in PRECEDENCE and would otherwise claim it):
+    #   * Easter-72 / -71 (the Friday / Saturday before the Barekendan of the
+    #     Catechumens): the Second Volume prints "13. Ուր. Ութերորդ օր Ծննդեան, եւ
+    #     Թլփատութիւն Քրիստոսի" (taregir Ե, p566.058) and "13. Շբ. ... Ը. օր Ծննդեան"
+    #     (Դ, p564.017), not a ferial Friday;
+    #   * Easter-69 / -68 (the first two days of the Fast of the Catechumens, year
+    #     letters Բ and Ա): "the octave of the Nativity of Christ takes two days from
+    #     this fast [Ա] ... one day [Բ] ... on which, although they keep the feast of
+    #     the Nativity with office and Liturgies, the fast is not to be broken"
+    #     (First Volume p464.003-008; Second Volume p557.013 "13. Գշ. ԲՁ. պահոց։
+    #     Ութերորդ օր Ծննդեան Քրիստոսի", p560.029-031). The four fast days have no
+    #     readings of their own (p463.083), so the day's readings are the octave's.
+    # See docs/sources/verification-verify-presentation-eve.md.
     if md == (1, 13) and e_off != -70:
         cs["PnOct"] = "01-13"
+        cs.pop("E", None)
+        cs.pop("EB", None)
     # Annunciation eve (Apr 6): an extra Easter-offset coordinate so its Holy-Week
     # reorder buckets ship validated, while leaving its normal E coordinate intact
     # (single-sample extreme years fall through to E exactly as before).
@@ -1028,6 +1046,15 @@ def coords_for(d: datetime.date) -> dict:
         cs["AnnE"] = f"{d.month:02d}-{d.day:02d}:{e_off}"
     cs.update(winter_coords(d))                 # winter grid slots (string keys)
     cs.update(hinge_coords(d))                  # summer/autumn grid slots
+    if _john_forerunner_displaced_by_fast(d):
+        # The Nativity of John the Forerunner, moved out of the Fast of the Catechumens
+        # to the Saturday after it (year letters Ա, Բ, Գ: Second Volume p557.021-022
+        # "17. Շբ. ԴՁ. Տօն ծննդեան սրբոյն Յովհաննու Կարապետին", p560.034-035, p562.011-012).
+        # The post-Nativity window is empty in these years, so the winter grid emits no
+        # PnJohn slot and the generic Advent-tail count (HEpB/HEp/TH) would otherwise
+        # claim the Saturday for whichever saint sits at that count in a normal year.
+        # Withhold every anchored key; _tier_john_forerunner serves the day.
+        return {"C": cs["C"]}
     return cs
 
 
@@ -1082,9 +1109,9 @@ def _movable_coords(d: datetime.date) -> dict:
 # readings ++ that slot's readings). Saturday (a saint/vigil day) is always
 # displaced. The proper blocks below are the cross-year-invariant prefix mined
 # from ground truth (see dev/composite_probe.py). Only feasts whose composite
-# is deterministic under this rule are listed; irregular ones (Annunciation
-# Apr 7, the Presentation eve Feb 13) are intentionally absent and stay flagged
-# estimates so the 0-wrong contract holds.
+# is deterministic under this rule are listed; the Annunciation (Apr 7) and the eve
+# of the Presentation (Feb 13) follow their own canons and have their own resolvers
+# (_annunciation_composite, _presentation_eve_composite).
 # --------------------------------------------------------------------------- #
 
 EMBEDDED_PROPER = {
@@ -2048,20 +2075,33 @@ def _annunciation_composite(d, tables=None):
 
 
 # --------------------------------------------------------------------------- #
-# Presentation-eve (Feb 13) collision composite
+# Eve of the Presentation of the Lord (Feb 13)
 #
-# Feb 14 is the Presentation of the Lord (Tearnndaraj); its eve (Feb 13) co-celebrates
-# the day's own base proper with a FIXED Presentation-eve block -- the Feb-14 feast
-# readings, laid out in the Tōnats'oyts First Volume p.462, whose rubric there directs
-# that when Feb 14 falls in the Fast of Catechumens / Great Lent the day's own Scriptures
-# are read on Feb 13 at Midday and the eve service follows. The strict pipeline learns the
-# cross-year-consistent buckets via the
-# PrLE keyspace (civil date + Easter offset) and ships them VALIDATED. This composite
-# is the BEST-GUESS fallback for the offsets PrLE cannot validate -- single-sample
-# near-Easter years where Feb 13 lands on a coordinate seen in no other cache year.
-# Like _annunciation_composite it composes deterministically and errs toward a
-# SUPERSET (it never drops a reading GT keeps), so it is labeled best-guess, never
-# validated.
+# Feb 14 is the Presentation of the Lord (Tearnendaraj), "always kept on February 14"
+# (Tōnats'oyts First Volume p462.052-056), and its canon opens on "the 13th day of
+# February, in the evening" with six readings (p462.071-082): Leviticus 12.6-8,
+# Proverbs 8.22-34 (the print's "վ. 24" is a typo -- the explicit it quotes, "որ
+# զճանապարհս իմ պահիցէ", is not at verse 24; grabar-ocr corpus/TYPOS.md), Ezekiel 44.1-2,
+# Malachi 3.1-4, Galatians 3.24-29, Luke 2.22-40. That eve office is unconditional. The
+# day's own readings are untouched by it: they belong to the Midday hour, the eve to the
+# evening -- and where the day is a fast day the canon says so in as many words
+# (p463.001-009): "if it falls in the Fast of the Catechumens, or in the Great Fast, on
+# February 13 at the Midday hour let them say the three 'Have mercy' in the order of the
+# day and read the day's Books ... then in the evening ... the rest as instructed
+# above". So Feb 13 = the day's own readings, in their own order, THEN the six eve
+# readings; nothing of either is dropped, and nothing else is added.
+#
+# What "the day's own" is, is the First Volume's order for the movable day, EXCEPT where
+# the Second Volume's calendar for the year type names something else on Feb 13 (its
+# preface, First, p555.021-033: a feast the Second Volume names is one that moves in that
+# year; what it does not name follows the First Volume). It does so four times in the 36
+# calendars (_PRESENTATION_EVE_SECOND_VOLUME below). The Sukiasians it adds beside the
+# Atomian Generals at Easter-62 (Պ, p613.004) bring no readings of their own.
+#
+# The strict pipeline learns the cross-year-consistent buckets via the PrLE keyspace
+# (civil date + Easter offset) and ships them as validated-table; this rule serves the
+# offsets the 2001-2026 cache never saw twice. tests/test_presentation_eve.py holds the
+# two to each other. See docs/sources/verification-verify-presentation-eve.md.
 # --------------------------------------------------------------------------- #
 
 _PRESENTATION_EVE_BLOCK = (
@@ -2069,30 +2109,48 @@ _PRESENTATION_EVE_BLOCK = (
     "St. Paul's Epistle to the Galatians 3.24-29", "Luke 2.22-40",
 )
 
+# Easter offset of Feb 13 -> what the Second Volume names on Feb 13 in that year type,
+# in place of the First Volume's movable day. ("next-day", None): the observance of the
+# movable day Feb 14 falls on, moved back a day because the Presentation takes its own.
+# ("saint", id): a saint of the post-Nativity laydown (saint_readings.json, zone PN).
+_PRESENTATION_EVE_SECOND_VOLUME = {
+    # Ճ (Easter Apr 9) p597.049-050: "13. Բշ. Ղեւոնդեանց։ / 14. Գշ. Տեառնընդառաջ։" --
+    # the Ghevondian priests, whose Tuesday (Easter-54) is the Presentation.
+    -55: ("next-day", None),
+    # Վ (Apr 20) p622.060-062: "13. Եշ. ԴԿ. Յիշատակ Յովնանու մարգարէին։ / 14. Ուր. ԱՁ.
+    # Պահոց. Տեառնընդառաջ։" -- the Friday memorial of Jonah (p463.086), kept on Thursday.
+    -66: ("next-day", None),
+    # Փ (Apr 25) p636.015-019: "13. Շբ. ԲՁ. Թադէոսի առաքելոյն եւ Սանդխտոյ կուսին։ / 14.
+    # Կիր. ԲԿ. Հինգերորդ։ Տեառնընդառաջ։ Բարեկենդան Առաջաւորաց պահոցն։" Proper: First Volume
+    # p517.016-034 (Wisdom 1.1-7, Jeremiah 16.16-21, 1 Corinthians 12.28-13.10, Luke 9.1-6).
+    -71: ("saint", "thaddeus_apostle_of"),
+}
 
-def _presentation_eve_composite(d, tables=None):
-    """Best-guess Presentation-eve (Feb 13) readings via the co-celebration rule, for
-    offsets the validated PrLE keyspace does not cover. Returns a list of refs, or None
-    (None if the date is not Feb 13, or its movable base cannot be resolved).
 
-    Base = the day's own movable/saint proper (the readings it would carry without the
-    eve); the fixed Presentation-eve block is appended. The base resolves via the movable
-    slot for a Sunday/ferial/saint the strict table already carries; when that is a
-    single-sample coordinate it falls back to the pre-Lent cohort martyr co-celebrating
-    the eve (Easter-offset-keyed). If neither resolves (an extreme-Easter movable Sunday
-    the table cannot reach, e.g. the Easter-70 Fast-of-Catechumens eve) it returns None
-    and the day stays an honest blank rather than shipping a subset."""
-    if (d.month, d.day) != (2, 13):
-        return None
+def _presentation_eve_base(d, tables=None):
+    """The day's OWN observance on a Feb 13 -- ``(label, readings)`` -- before the eve of
+    the Presentation is added, or None if it cannot be resolved. ``label`` may be None
+    (a day named only by its position label, which the overlays add)."""
     if tables is None:
         tables = _TABLES
+    e_off = (d - calculate_gregorian_easter(d.year)).days
+    kind, sid = _PRESENTATION_EVE_SECOND_VOLUME.get(e_off, (None, None))
+    if kind == "saint":
+        refs = _SAINT_READINGS.get("PN", {}).get(sid)
+        if not refs:
+            return None
+        return _SAINT_LABEL.get("PN", {}).get(sid), list(refs)
+    if kind == "next-day":
+        nxt = d + datetime.timedelta(days=1)
+        refs = _movable_slot_readings(nxt, tables)
+        if refs is None:
+            return None
+        return _collision_base_observance(nxt, tables), refs
     base = _movable_slot_readings(d, tables)
     if base is None:
-        # A pre-Lent cohort martyr (Sargis/Atom/Sukias/Voskian/Ghevond) co-celebrating
-        # the eve: its proper is Easter-offset-keyed (its movable slot is single-sample
-        # here). Uses the source versification, which may differ from the cache by a
-        # verse convention -- so this ships best-guess, not validated.
-        e_off = (d - calculate_gregorian_easter(d.year)).days
+        # A pre-Lent cohort martyr (Sargis/Atom/Sukias/Voskian/Ghevond) whose movable
+        # slot the table does not carry at this offset: its First Volume proper
+        # (pp.464-465), in the source versification.
         for _sid, off, _ms, _label, reads in _PRELENT_COHORT:
             if off == e_off:
                 base = list(reads)
@@ -2105,13 +2163,25 @@ def _presentation_eve_composite(d, tables=None):
             base = list(cycle[3])
     if base is None:
         # The Aṙajawor Barekendan (Feb 13 = Easter-70): its Sunday proper is the
-        # First-Volume movable continua base (p.462), onto which the eve block appends.
+        # First-Volume movable continua base (p462.038-049).
         base = _first_volume_continua(d)
     if base is None:
         return None
-    # Superset-safe append: keep GT order (base, then the eve block) without duplicating
-    # a reading the base already carries.
-    return list(base) + [r for r in _PRESENTATION_EVE_BLOCK if r not in base]
+    return _collision_base_observance(d, tables), base
+
+
+def _presentation_eve_composite(d, tables=None):
+    """Feb 13 readings by the canon of the Presentation (First Volume p462.056-p463.009):
+    the day's own readings, then the six readings of the eve. Returns a list of refs, or
+    None (the date is not Feb 13, or the day's own observance cannot be resolved)."""
+    if (d.month, d.day) != (2, 13):
+        return None
+    base = _presentation_eve_base(d, tables)
+    if base is None:
+        return None
+    own = base[1]
+    # The day's own, then the eve -- without repeating a reading the day already has.
+    return list(own) + [r for r in _PRESENTATION_EVE_BLOCK if r not in own]
 
 
 # --------------------------------------------------------------------------- #
@@ -2256,6 +2326,18 @@ def _john_forerunner_date(year: int) -> datetime.date:
     return _next_saint_weekday(start)
 
 
+def _john_forerunner_displaced_by_fast(d: datetime.date) -> bool:
+    """True on the one day a year the Nativity of John the Forerunner is kept after
+    being moved out of the Fast of the Catechumens (Jan 14 inside the fast week), i.e.
+    only in the three earliest year types (Easter-70 on Jan 11, 12 or 13)."""
+    if d.month != 1 or not 15 <= d.day <= 31:
+        return False
+    jan14 = datetime.date(d.year, 1, 14)
+    eve = _fast_of_catechumens_eve(d.year)
+    fast_end = eve + datetime.timedelta(days=5)
+    return eve < jan14 <= fast_end and d == _john_forerunner_date(d.year)
+
+
 def _john_forerunner_composite(d, tables=None):
     """Nativity of John the Forerunner readings when its feast is transferred INTO an
     extreme-early-Easter January by the Fast of Catechumens encroachment (the winter
@@ -2264,13 +2346,10 @@ def _john_forerunner_composite(d, tables=None):
     date. Returns the reading list or None."""
     if tables is None:
         tables = _TABLES
-    jan14 = datetime.date(d.year, 1, 14)
-    eve = _fast_of_catechumens_eve(d.year)
-    fast_end = eve + datetime.timedelta(days=5)
     # Only fires in the encroachment year, where Jan 14 lands inside the aliturgical
     # fast week so the feast is displaced out of it; a normal year's Jan 14 is handled
     # by the winter grid and must be left untouched.
-    if eve < jan14 <= fast_end and d == _john_forerunner_date(d.year):
+    if _john_forerunner_displaced_by_fast(d):
         entry = tables.get("PnJohn", {}).get("John")
         if entry:
             return list(entry["readings"])
@@ -3643,12 +3722,12 @@ _NOTE_ANNUNCIATION_CANON = (
     "against sacredtradition.am.")
 
 _NOTE_PRESENTATION_EVE = (
-    "Best-guess readings for the eve of the Presentation of the Lord (Feb 14): the "
-    "day's own base proper combined with the fixed Presentation-eve block "
-    "(Tonats'oyts First Vol p.462). This year's Easter offset is single-sample, so "
-    "the strict PrLE keyspace could not validate it; the composite errs toward a "
-    "superset and is not cross-year validated. Filter on Source/Confidence if you "
-    "need only validated readings.")
+    "Readings for February 13 by the canon of the Presentation of the Lord (Tonats'oyts "
+    "First Volume pp.462-463): the day's own readings, read at the Midday hour, followed "
+    "by the six readings of the eve of the Presentation, read in the evening. The day's "
+    "own observance follows the First Volume, or the Second Volume's calendar for the "
+    "year type where it names one for February 13. Source-derived: this year's Easter "
+    "offset is not cross-year validated against sacredtradition.am.")
 
 _NOTE_FIRST_VOLUME_WINTER_CONTINUA = (
     "Source-derived readings from the Tōnats'oyts First-Volume movable ordinary-time "
@@ -3827,24 +3906,27 @@ def _tier_annunciation(d):
 
 
 def _tier_presentation_eve(d):
-    # Presentation-eve (Feb 13) collision composite best-guess: the validated PrLE
-    # keyspace had no entry for this year's Easter offset (a single-sample near-Easter
-    # year). Compose the day's base proper with the fixed Presentation-eve block
-    # (Tonats'oyts First Vol p.464/467); labeled best-guess. See _presentation_eve_composite.
-    pe = _presentation_eve_composite(d)
-    if pe is None:
+    # Eve of the Presentation of the Lord (Feb 13) at an Easter offset the validated PrLE
+    # keyspace has no entry for: the day's own readings, then the six eve readings, as
+    # the canon lays the day out (Tonats'oyts First Volume p462.056-p463.009). The rule
+    # is the book's, so the day is source-derived rather than a guess. See
+    # _presentation_eve_composite.
+    if (d.month, d.day) != (2, 13):
         return None
-    # Name the day by its movable/base commemoration (the pre-Lent cohort martyr, or
-    # the Lenten day it falls on) the way the source does -- the Presentation eve is
-    # a co-celebrated reading block, not the day's headline. When no base commemoration
-    # resolves (an extreme-Easter ferial) the day is left to its regenerated position
-    # label alone: the source names 2011-02-13 "Fifth Sunday after Nativity — Eve of
-    # Fast of Catechumens" and never "Eve of the Presentation of the Lord", so
-    # inventing that eve here shipped a name the source contradicts.
-    _name = _collision_base_observance(d) or ""
+    base = _presentation_eve_base(d)
+    if base is None:
+        return None
+    # Name the day by its own observance (the pre-Lent cohort martyr, the saint the
+    # Second Volume sets on it, or the Lenten day it falls on) the way the source does --
+    # the eve of the Presentation is an evening office, not the day's headline. When the
+    # day has no commemoration of its own (an extreme-Easter ferial) it is left to its
+    # regenerated position label alone: the source names 2011-02-13 "Fifth Sunday after
+    # Nativity — Eve of Fast of Catechumens" and never "Eve of the Presentation of the
+    # Lord", so inventing that eve here shipped a name the source contradicts.
     return _TierResult(
-        label=_name, season="Presentation", readings=pe,
-        source="generative-composite", confidence="best-guess",
+        label=base[0] or "", season="Presentation",
+        readings=_presentation_eve_composite(d),
+        source="first-volume-composite", confidence="source-derived",
         note=_NOTE_PRESENTATION_EVE)
 
 

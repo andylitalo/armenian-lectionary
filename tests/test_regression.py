@@ -113,28 +113,32 @@ class TestCocelebrationResolvers(unittest.TestCase):
 
 @requires_reference_cache
 class TestPresentationEveComposite(unittest.TestCase):
-    """Locks Fix A: the Presentation-eve (Feb 13) composite best-guess for single-sample
-    Easter offsets the PrLE keyspace cannot validate. Base proper (movable slot or
-    pre-Lent cohort) ++ the fixed Presentation-eve block; labeled generative-composite,
-    never validated. See reports/blank_sourcing.md."""
+    """Locks the eve of the Presentation (Feb 13) at the Easter offsets the PrLE keyspace
+    cannot validate: the day's own readings (movable slot, pre-Lent cohort, or the saint
+    the Second Volume sets on the day) ++ the six eve readings, as the canon of the
+    Presentation lays the day out (First Volume p462.056-p463.009). Source-derived, never
+    validated. See docs/sources/verification-verify-presentation-eve.md."""
 
     _EVE = [
         "Leviticus 12.6-8", "Proverbs 8.22-34", "Ezekiel 44.1-2", "Malachi 3.1-4",
         "St. Paul's Epistle to the Galatians 3.24-29", "Luke 2.22-40",
     ]
-    # Days whose base resolves and whose GT carries the full eve block -> exact match.
-    _EXACT = ("2005-02-13", "2008-02-13", "2016-02-13", "2019-02-13",
+    # Days whose GT carries the full eve block -> exact match. 2007 is exact against the
+    # source as corrected on read: sacredtradition.am cuts the eve to its first reading
+    # on the Ghevondians' day (dev/source_corrections.PRESENTATION_EVE_TRUNCATED).
+    _EXACT = ("2005-02-13", "2007-02-13", "2008-02-13", "2016-02-13", "2019-02-13",
               "2020-02-13", "2022-02-13")
 
     def _gt(self, iso):
         return reference_day(iso)["readings"]
 
-    def test_exact_matches_ship_best_guess(self):
+    def test_exact_matches_ship_source_derived(self):
         for iso in self._EXACT:
             res = compute_armenian_lectionary(datetime.date.fromisoformat(iso))
             # Never validated -> can never count against the 0-wrong contract.
             self.assertNotIn(res["Source"], VALIDATED, iso)
-            self.assertEqual(res["Source"], "generative-composite", iso)
+            self.assertEqual(res["Source"], "first-volume-composite", iso)
+            self.assertEqual(res["Confidence"], "source-derived", iso)
             self.assertEqual(res["ReadingsList"], self._gt(iso),
                              f"{iso} should exact-match ground truth")
 

@@ -95,6 +95,12 @@ def classify_day(d, occ):
     if src == "algorithmic-estimate":
         rec.update(tier="NONE", why="no cross-year-consistent coordinate; readings withheld")
         return rec
+    if src == "first-volume-composite":
+        # Not a guess -- the canon of the Presentation lays the day out -- but this tool
+        # grades what the CACHE proves, and the cache never saw this offset twice.
+        rec.update(tier="BEST-GUESS",
+                   why="source-derived (%s); not cross-year validated" % src)
+        return rec
     if src in ("generative-saint", "generative-continua", "generative-composite"):
         rec.update(tier="BEST-GUESS",
                    why="labeled best-guess (%s); unvalidated by construction" % src)

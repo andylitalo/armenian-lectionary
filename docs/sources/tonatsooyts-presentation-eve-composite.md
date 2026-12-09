@@ -1,5 +1,12 @@
 # Presentation-eve (Feb 13) collision composite
 
+> **Superseded in part (2026-12):** the rule below is no longer a best guess. The canon
+> itself states how Feb 13 is composed (First Volume p463.001-009), so the tier now serves
+> `Source: "first-volume-composite"`, `Confidence: "source-derived"`, and the five formerly
+> withheld years (Easter-71) are served. The full source record, by Easter offset, is
+> [verification-verify-presentation-eve.md](verification-verify-presentation-eve.md); read
+> "`generative-composite` / best-guess" below as history.
+
 > **Source / provenance:** Տօնացոյց (*Tōnats'oyts'*, the Armenian Church
 > Calendar/Typikon), **p. 462** — the canon "Of the Forty-Day Coming of Christ our God
 > into the Temple" (Candlemas / Տեառնընդառաջ), whose rubric states the feast is "always

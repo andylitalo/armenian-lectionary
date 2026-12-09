@@ -88,8 +88,8 @@ PRECEDENCE_PINS = (
     # (2001, Easter-8) is one of the offsets the canon settles, so it is source-derived.
     ("2001-04-07", "annunciation", "fallback", "first-volume-canon"),
     ("2011-02-13", "presentation_eve", "first_volume_winter_continua",  # adjacent, n=1
-     "generative-composite"),
-    ("2001-02-13", "presentation_eve", "fallback", "generative-composite"),
+     "first-volume-composite"),
+    ("2001-02-13", "presentation_eve", "fallback", "first-volume-composite"),
     ("2011-02-04", "first_volume_winter_continua", "fallback",
      "first-volume-continua"),
     ("2008-07-20", "first_volume_summer_continua", "fallback",
