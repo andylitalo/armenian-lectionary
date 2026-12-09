@@ -1724,7 +1724,10 @@ _POSITION_FAMILIES = (
     # number; only the weekdays are counted as days of the fast.
     ("THn", (-7, -2), _MON_TO_SAT, "days", 8, "{ord} day of the Fast of Nativity"),
     ("TH", (1, 7), None, "days", 1, "{ord} day of Nativity"),
-    ("TH", (8, 52), _SUN, "sundays", -1, "{ord} Sunday after Nativity"),
+    # Upper bound 54: the Sunday at Easter-56 is February 28 when Easter is April 25
+    # (TH 53; 1943, 2038) and February 29 in a leap year of that type (TH 54). The
+    # Second Volume counts it with the rest (section Փ, p636.024, the "middle" Sunday).
+    ("TH", (8, 54), _SUN, "sundays", -1, "{ord} Sunday after Nativity"),
     # On the Presentation of the Theotokos (Nov 21) the source drops "the Fast of" and
     # writes plainly "Nth day of Advent" -- the same count, a different wording, on that
     # civil date only (19 occurrences, no counter-example).
