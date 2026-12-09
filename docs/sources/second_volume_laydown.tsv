@@ -1,0 +1,539 @@
+taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
+Ա	03-22	both	07-06	Mon	cyprian_martyrs_and_virgins	p558.016 p558.017 p558.018 p558.019 p558.020 p558.021	printed	
+Ա	03-22	both	07-07	Tue	athenogenes_the_bishop_disciples_martyrs	p558.022 p558.023 p558.024 p558.025	printed	
+Ա	03-22	both	07-09	Thu	forefathers_adam_abel_seth	p558.028 p558.029	printed	
+Ա	03-22	both	07-11	Sat	gregory_the_illuminator_sons_and_grandsons	p558.030 p558.031	printed	
+Ա	03-22	both	07-13	Mon	maccabees_eleazar_the_priest	p558.034 p558.035	printed	
+Ա	03-22	both	07-14	Tue	twelve_prophets_hosea_amos	p558.036 p558.037	printed	
+Ա	03-22	both	07-16	Thu	sophia_and_her_three_daughters	p558.038 p558.039	printed	
+Ա	03-22	both	07-18	Sat	peter_the_patriarch_blaise	p558.040 p558.041 p558.042 p558.043	printed	
+Ա	03-22	both	07-20	Mon	hermit_st_anton	p558.046	printed	
+Ա	03-22	both	07-21	Tue	theodosius_and_the_children	p558.047 p558.048	printed	
+Ա	03-22	both	07-23	Thu	cyricus_and_his_mother	p558.049 p558.050	printed	
+Ա	03-22	both	07-25	Sat	fathers_athanasius_and_cyril	p558.051 p558.052	printed	
+Ա	03-22	both	07-27	Mon	vahan_of_goghtn+gordius_polyeuctus_and_grigoris	p558.056 p558.057 p558.058	printed	
+Ա	03-22	both	07-28	Tue	hermit_sts_tryphon_barsauma	p558.059 p558.060	printed	
+Ա	03-22	both	07-30	Thu	eugenia_the_virgin_and_family	p558.061 p558.062 p558.063	printed	
+Ա	03-22	both	08-01	Sat	gregory_the_theologian	p558.065 p558.066	printed	
+Ա	03-22	both	08-03	Mon	eugenius_macarius_valerius_candidus	p558.071 p558.072 p558.073 p558.074	printed	
+Ա	03-22	both	08-04	Tue	andrew_the_general_and_martyrs	p558.075 p558.076	printed	
+Ա	03-22	both	08-06	Thu	adrian_and_his_wife	p558.079 p558.080	printed	
+Ա	03-22	both	08-08	Sat	200_fathers_ephesus	p558.081 p558.082	printed	
+Բ	03-23	both	07-07	Mon	cyprian_martyrs_and_virgins	p558.016 p558.017 p558.018 p558.019 p558.020 p558.021	cross-reference p561.002-006: as in Ա, dates +1	
+Բ	03-23	both	07-08	Tue	athenogenes_the_bishop_disciples_martyrs	p558.022 p558.023 p558.024 p558.025	cross-reference p561.002-006: as in Ա, dates +1	
+Բ	03-23	both	07-10	Thu	forefathers_adam_abel_seth	p558.028 p558.029	cross-reference p561.002-006: as in Ա, dates +1	
+Բ	03-23	both	07-12	Sat	gregory_the_illuminator_sons_and_grandsons	p558.030 p558.031	cross-reference p561.002-006: as in Ա, dates +1	
+Բ	03-23	both	07-14	Mon	maccabees_eleazar_the_priest	p558.034 p558.035	cross-reference p561.002-006: as in Ա, dates +1	
+Բ	03-23	both	07-15	Tue	twelve_prophets_hosea_amos	p558.036 p558.037	cross-reference p561.002-006: as in Ա, dates +1	
+Բ	03-23	both	07-17	Thu	sophia_and_her_three_daughters	p558.038 p558.039	cross-reference p561.002-006: as in Ա, dates +1	
+Բ	03-23	both	07-19	Sat	peter_the_patriarch_blaise	p558.040 p558.041 p558.042 p558.043	cross-reference p561.002-006: as in Ա, dates +1	
+Բ	03-23	both	07-21	Mon	hermit_st_anton	p558.046	cross-reference p561.002-006: as in Ա, dates +1	
+Բ	03-23	both	07-22	Tue	theodosius_and_the_children	p558.047 p558.048	cross-reference p561.002-006: as in Ա, dates +1	
+Բ	03-23	both	07-24	Thu	cyricus_and_his_mother	p558.049 p558.050	cross-reference p561.002-006: as in Ա, dates +1	
+Բ	03-23	both	07-26	Sat	fathers_athanasius_and_cyril	p558.051 p558.052	cross-reference p561.002-006: as in Ա, dates +1	
+Բ	03-23	both	07-28	Mon	vahan_of_goghtn+gordius_polyeuctus_and_grigoris	p558.056 p558.057 p558.058	cross-reference p561.002-006: as in Ա, dates +1	
+Բ	03-23	both	07-29	Tue	hermit_sts_tryphon_barsauma	p558.059 p558.060	cross-reference p561.002-006: as in Ա, dates +1	
+Բ	03-23	both	07-31	Thu	eugenia_the_virgin_and_family	p558.061 p558.062 p558.063	cross-reference p561.002-006: as in Ա, dates +1	
+Բ	03-23	both	08-02	Sat	gregory_the_theologian	p558.065 p558.066	cross-reference p561.002-006: as in Ա, dates +1	
+Բ	03-23	both	08-04	Mon	eugenius_macarius_valerius_candidus	p558.071 p558.072 p558.073 p558.074	cross-reference p561.002-006: as in Ա, dates +1	
+Բ	03-23	both	08-05	Tue	andrew_the_general_and_martyrs	p558.075 p558.076	cross-reference p561.002-006: as in Ա, dates +1	
+Բ	03-23	both	08-07	Thu	adrian_and_his_wife	p558.079 p558.080	cross-reference p561.002-006: as in Ա, dates +1	
+Բ	03-23	both	08-09	Sat	200_fathers_ephesus	p558.081 p558.082	cross-reference p561.002-006: as in Ա, dates +1	
+Գ	03-24	both	07-08	Mon	cyprian_martyrs_and_virgins	p558.016 p558.017 p558.018 p558.019 p558.020 p558.021	cross-reference p562.049-053: as in Ա, dates +2	
+Գ	03-24	both	07-09	Tue	athenogenes_the_bishop_disciples_martyrs	p558.022 p558.023 p558.024 p558.025	cross-reference p562.049-053: as in Ա, dates +2	
+Գ	03-24	both	07-11	Thu	forefathers_adam_abel_seth	p558.028 p558.029	cross-reference p562.049-053: as in Ա, dates +2	
+Գ	03-24	both	07-13	Sat	gregory_the_illuminator_sons_and_grandsons	p558.030 p558.031	cross-reference p562.049-053: as in Ա, dates +2	
+Գ	03-24	both	07-15	Mon	maccabees_eleazar_the_priest	p558.034 p558.035	cross-reference p562.049-053: as in Ա, dates +2	
+Գ	03-24	both	07-16	Tue	twelve_prophets_hosea_amos	p558.036 p558.037	cross-reference p562.049-053: as in Ա, dates +2	
+Գ	03-24	both	07-18	Thu	sophia_and_her_three_daughters	p558.038 p558.039	cross-reference p562.049-053: as in Ա, dates +2	
+Գ	03-24	both	07-20	Sat	peter_the_patriarch_blaise	p558.040 p558.041 p558.042 p558.043	cross-reference p562.049-053: as in Ա, dates +2	
+Գ	03-24	both	07-22	Mon	hermit_st_anton	p558.046	cross-reference p562.049-053: as in Ա, dates +2	
+Գ	03-24	both	07-23	Tue	theodosius_and_the_children	p558.047 p558.048	cross-reference p562.049-053: as in Ա, dates +2	
+Գ	03-24	both	07-25	Thu	cyricus_and_his_mother	p558.049 p558.050	cross-reference p562.049-053: as in Ա, dates +2	
+Գ	03-24	both	07-27	Sat	fathers_athanasius_and_cyril	p558.051 p558.052	cross-reference p562.049-053: as in Ա, dates +2	
+Գ	03-24	both	07-29	Mon	vahan_of_goghtn+gordius_polyeuctus_and_grigoris	p558.056 p558.057 p558.058	cross-reference p562.049-053: as in Ա, dates +2	
+Գ	03-24	both	07-30	Tue	hermit_sts_tryphon_barsauma	p558.059 p558.060	cross-reference p562.049-053: as in Ա, dates +2	
+Գ	03-24	both	08-01	Thu	eugenia_the_virgin_and_family	p558.061 p558.062 p558.063	cross-reference p562.049-053: as in Ա, dates +2	
+Գ	03-24	both	08-03	Sat	gregory_the_theologian	p558.065 p558.066	cross-reference p562.049-053: as in Ա, dates +2	
+Գ	03-24	both	08-05	Mon	eugenius_macarius_valerius_candidus	p558.071 p558.072 p558.073 p558.074	cross-reference p562.049-053: as in Ա, dates +2	
+Գ	03-24	both	08-06	Tue	andrew_the_general_and_martyrs	p558.075 p558.076	cross-reference p562.049-053: as in Ա, dates +2	
+Գ	03-24	both	08-08	Thu	adrian_and_his_wife	p558.079 p558.080	cross-reference p562.049-053: as in Ա, dates +2	
+Գ	03-24	both	08-10	Sat	200_fathers_ephesus	p558.081 p558.082	cross-reference p562.049-053: as in Ա, dates +2	
+Դ	03-25	both	07-21	Sat	peter_the_patriarch_blaise	p564.061 p564.062 p564.063	printed	
+Դ	03-25	both	07-23	Mon	hermit_st_anton	p565.001	printed	
+Դ	03-25	both	07-24	Tue	theodosius_and_the_children	p565.002 p565.003	printed	
+Դ	03-25	both	07-26	Thu	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p565.004 p565.005 p565.006	printed	
+Դ	03-25	both	07-28	Sat	fathers_athanasius_and_cyril+gregory_the_theologian	p565.007 p565.008	printed	
+Դ	03-25	both	07-30	Mon	vahan_of_goghtn+eugenia_the_virgin_and_family	p565.012 p565.013 p565.014	printed	
+Դ	03-25	both	07-31	Tue	hermit_sts_tryphon_barsauma	p565.015 p565.016 p565.017	printed	
+Դ	03-25	both	08-02	Thu	eugenius_macarius_valerius_candidus	p565.019 p565.020	printed	
+Դ	03-25	both	08-04	Sat	200_fathers_ephesus	p565.021 p565.022	printed	
+Դ	03-25	both	09-03	Mon	andrew_the_general_and_martyrs	p565.039 p565.040	printed	
+Դ	03-25	both	09-04	Tue	adrian_and_his_wife	p565.041 p565.042 p565.043	printed	
+Դ	03-25	both	09-06	Thu	abraham_and_khoren_moneyless+theodoron_the_martyr	p565.044 p565.045 p565.046 p565.047	printed	
+Ե	03-26	both	07-22	Sat	peter_the_patriarch_blaise	p567.023 p567.024 p567.025	printed	
+Ե	03-26	both	07-24	Mon	hermit_st_anton	p567.029	printed	
+Ե	03-26	both	07-25	Tue	theodosius_and_the_children	p567.030 p567.031	printed	
+Ե	03-26	both	07-27	Thu	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p567.032 p567.033 p567.034 p567.035	printed	
+Ե	03-26	both	07-29	Sat	fathers_athanasius_and_cyril+gregory_the_theologian	p567.036 p567.037 p567.038	printed	
+Ե	03-26	both	07-31	Mon	vahan_of_goghtn+eugenia_the_virgin_and_family	p567.042 p567.043 p567.044	printed	
+Ե	03-26	both	08-01	Tue	hermit_sts_tryphon_barsauma	p567.046 p567.047	printed	
+Ե	03-26	both	08-03	Thu	eugenius_macarius_valerius_candidus	p567.048 p567.049	printed	
+Ե	03-26	both	08-05	Sat	200_fathers_ephesus	p567.050 p567.051	printed	
+Ե	03-26	both	09-04	Mon	andrew_the_general_and_martyrs	p567.075 p567.076	printed	
+Ե	03-26	both	09-05	Tue	adrian_and_his_wife	p567.077 p567.078 p567.079	printed	
+Ե	03-26	both	09-07	Thu	abraham_and_khoren_moneyless+theodoron_the_martyr	p567.080 p567.081 p567.082 p567.083	printed	
+Զ	03-27	both	07-23	Sat	peter_the_patriarch_blaise	p569.032 p569.033 p569.034	printed	
+Զ	03-27	leap	07-23	Sat	fathers_athanasius_and_cyril		not printed: inferred rule IR-1; sacredtradition.am 2016	pair ԷԶ: Peter was kept on January 16 under Է (p571.010-012), so he is not kept again; Athanasius and Cyril move up and the Theologian stands alone, as the ԺԹ note does (p576.019-029). See docs/sources/inferred-rules.md
+Զ	03-27	both	07-25	Mon	hermit_st_anton	p569.038	printed	
+Զ	03-27	both	07-26	Tue	theodosius_and_the_children	p569.039 p569.040	printed	
+Զ	03-27	both	07-28	Thu	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p569.041 p569.042 p569.043 p569.044	printed	
+Զ	03-27	both	07-30	Sat	fathers_athanasius_and_cyril+gregory_the_theologian	p569.045 p569.046	printed	
+Զ	03-27	leap	07-30	Sat	gregory_the_theologian		not printed: inferred rule IR-1; sacredtradition.am 2016	pair ԷԶ: Peter was kept on January 16 under Է (p571.010-012), so he is not kept again; Athanasius and Cyril move up and the Theologian stands alone, as the ԺԹ note does (p576.019-029). See docs/sources/inferred-rules.md
+Զ	03-27	both	08-01	Mon	vahan_of_goghtn+eugenia_the_virgin_and_family	p569.051 p569.052 p569.053 p569.054	printed	
+Զ	03-27	both	08-02	Tue	hermit_sts_tryphon_barsauma	p569.055 p569.056	printed	
+Զ	03-27	both	08-04	Thu	eugenius_macarius_valerius_candidus	p569.057 p569.058 p569.059	printed	
+Զ	03-27	both	08-06	Sat	200_fathers_ephesus	p569.060 p569.061	printed	
+Զ	03-27	both	11-14	Mon	andrew_the_general_and_martyrs	p570.031 p570.032	printed	
+Զ	03-27	both	11-15	Tue	adrian_and_his_wife	p570.033 p570.034 p570.035	printed	
+Զ	03-27	both	11-17	Thu	abraham_and_khoren_moneyless+theodoron_the_martyr	p570.037 p570.038 p570.039 p570.040	printed	
+Է	03-28	both	01-16	Sat	peter_the_patriarch_blaise	p571.010 p571.011 p571.012	printed	
+Է	03-28	both	07-24	Sat	hermit_st_anton	p571.047	printed	
+Է	03-28	both	07-26	Mon	theodosius_and_the_children	p571.051 p571.052	printed	
+Է	03-28	both	07-27	Tue	cyricus_and_his_mother	p571.053 p571.054	printed	
+Է	03-28	both	07-29	Thu	vahan_of_goghtn+gordius_polyeuctus_and_grigoris	p571.055 p571.056 p571.057 p571.058	printed	
+Է	03-28	both	07-31	Sat	fathers_athanasius_and_cyril+gregory_the_theologian	p571.059 p571.060 p571.061	printed	
+Է	03-28	both	08-02	Mon	eugenia_the_virgin_and_family	p571.066 p571.067	printed	
+Է	03-28	both	08-03	Tue	hermit_sts_tryphon_barsauma	p571.068 p571.069	printed	
+Է	03-28	both	08-05	Thu	eugenius_macarius_valerius_candidus	p571.070 p571.071	printed	
+Է	03-28	both	08-07	Sat	200_fathers_ephesus	p572.001 p572.002	printed	
+Է	03-28	both	11-15	Mon	andrew_the_general_and_martyrs	p572.056 p572.057	printed	
+Է	03-28	both	11-16	Tue	adrian_and_his_wife	p572.058 p572.059	printed	
+Է	03-28	both	11-18	Thu	abraham_and_khoren_moneyless+theodoron_the_martyr	p572.062 p572.063 p572.064 p572.065	printed	
+Ը	03-29	both	01-17	Sat	peter_the_patriarch_blaise	p573.042 p573.043 p573.044	printed	
+Ը	03-29	both	07-25	Sat	hermit_st_anton+hermit_sts_tryphon_barsauma	p574.004 p574.005 p574.006 p574.007 p574.008 p574.009 p574.010 p574.011 p574.012 p574.013 p574.014 p574.015	printed	
+Ը	03-29	leap	07-25	Sat	theodosius_and_the_children	p574.004 p574.005 p574.006 p574.007 p574.008 p574.009 p574.010 p574.011 p574.012 p574.013 p574.014 p574.015	leap note ԹԸ	
+Ը	03-29	both	07-27	Mon	theodosius_and_the_children	p574.019 p574.020	printed	
+Ը	03-29	leap	07-27	Mon	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p574.004 p574.005 p574.006 p574.007 p574.008 p574.009 p574.010 p574.011 p574.012 p574.013 p574.014 p574.015	leap note ԹԸ	companion Gordius kept as printed with Cyricus (p574.021-024): «իւրեանց ընկերօքն»
+Ը	03-29	both	07-28	Tue	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p574.021 p574.022 p574.023 p574.024	printed	
+Ը	03-29	leap	07-28	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p574.004 p574.005 p574.006 p574.007 p574.008 p574.009 p574.010 p574.011 p574.012 p574.013 p574.014 p574.015	leap note ԹԸ	companion Eugenia kept as printed with Vahan (p574.025-027): «իւրեանց ընկերօքն»
+Ը	03-29	both	07-30	Thu	vahan_of_goghtn+eugenia_the_virgin_and_family	p574.025 p574.026 p574.027	printed	
+Ը	03-29	leap	07-30	Thu	hermit_sts_tryphon_barsauma	p574.004 p574.005 p574.006 p574.007 p574.008 p574.009 p574.010 p574.011 p574.012 p574.013 p574.014 p574.015	leap note ԹԸ	
+Ը	03-29	both	08-01	Sat	fathers_athanasius_and_cyril+gregory_the_theologian	p574.029 p574.030	printed	
+Ը	03-29	both	08-03	Mon	eugenius_macarius_valerius_candidus	p574.034 p574.035	printed	
+Ը	03-29	both	08-04	Tue	andrew_the_general_and_martyrs	p574.036 p574.037	printed	
+Ը	03-29	both	08-06	Thu	adrian_and_his_wife	p574.038 p574.039 p574.040	printed	
+Ը	03-29	both	08-08	Sat	200_fathers_ephesus	p574.041 p574.042	printed	
+Թ	03-30	both	01-16	Thu	peter_the_patriarch_blaise	p575.066	printed	
+Թ	03-30	both	01-18	Sat	hermit_st_anton	p575.067	printed	
+Թ	03-30	both	07-26	Sat	theodosius_and_the_children	p576.019 p576.020 p576.021 p576.022 p576.023 p576.024 p576.025 p576.026 p576.027 p576.028 p576.029	printed	
+Թ	03-30	leap	07-26	Sat	fathers_athanasius_and_cyril	p576.019 p576.020 p576.021 p576.022 p576.023 p576.024 p576.025 p576.026 p576.027 p576.028 p576.029	leap note ԺԹ	
+Թ	03-30	both	07-28	Mon	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p576.033 p576.034 p576.035 p576.036	printed	
+Թ	03-30	both	07-29	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p576.037 p576.038 p576.039	printed	
+Թ	03-30	both	07-31	Thu	hermit_sts_tryphon_barsauma	p576.042 p576.043 p576.044	printed	
+Թ	03-30	both	08-02	Sat	fathers_athanasius_and_cyril+gregory_the_theologian	p576.046 p576.047 p576.048	printed	
+Թ	03-30	leap	08-02	Sat	gregory_the_theologian	p576.019 p576.020 p576.021 p576.022 p576.023 p576.024 p576.025 p576.026 p576.027 p576.028 p576.029	leap note ԺԹ	
+Թ	03-30	both	08-04	Mon	eugenius_macarius_valerius_candidus	p576.052 p576.053	printed	
+Թ	03-30	both	08-05	Tue	andrew_the_general_and_martyrs	p576.054 p576.055	printed	
+Թ	03-30	both	08-07	Thu	adrian_and_his_wife	p576.056 p576.057	printed	
+Թ	03-30	both	08-09	Sat	200_fathers_ephesus	p576.058 p576.059	printed	
+Ժ	03-31	both	01-15	Tue	peter_the_patriarch_blaise	p577.060 p577.061	printed	
+Ժ	03-31	both	01-17	Thu	hermit_st_anton	p577.062	printed	
+Ժ	03-31	both	01-19	Sat	theodosius_and_the_children	p577.063 p577.064	printed	
+Ժ	03-31	both	07-27	Sat	fathers_athanasius_and_cyril	p578.027 p578.028	printed	
+Ժ	03-31	both	07-29	Mon	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p578.032 p578.033 p578.034	printed	
+Ժ	03-31	both	07-30	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p578.035 p578.036 p578.037	printed	
+Ժ	03-31	both	08-01	Thu	hermit_sts_tryphon_barsauma	p578.039 p578.040	printed	
+Ժ	03-31	both	08-03	Sat	gregory_the_theologian	p578.041	printed	
+Ժ	03-31	both	08-05	Mon	eugenius_macarius_valerius_candidus	p578.045 p578.046	printed	
+Ժ	03-31	both	08-06	Tue	andrew_the_general_and_martyrs	p578.047 p578.048	printed	
+Ժ	03-31	both	08-08	Thu	adrian_and_his_wife	p578.049 p578.050	printed	
+Ժ	03-31	both	08-10	Sat	200_fathers_ephesus	p578.051 p578.052	printed	
+Ի	04-01	both	01-16	Tue	peter_the_patriarch_blaise	p580.011 p580.012	printed	
+Ի	04-01	both	01-18	Thu	hermit_st_anton+hermit_sts_tryphon_barsauma	p580.013 p580.014 p580.015	printed	
+Ի	04-01	leap	01-18	Thu	hermit_st_anton		not printed: inferred rule IR-1; sacredtradition.am 2024	pair ԻԺ: Tryphon has his own day on August 1 under Ժ (p578.039-040), so the companion mention printed here (p580.013-015) is dropped, as the ՉՈ note un-joins a January pair (p610.034-051)
+Ի	04-01	both	01-20	Sat	theodosius_and_the_children	p580.016 p580.017	printed	
+Ի	04-01	both	07-28	Sat	fathers_athanasius_and_cyril+gregory_the_theologian	p580.051 p580.052	printed	
+Ի	04-01	leap	07-28	Sat	gregory_the_theologian	p580.039 p580.040 p580.041 p580.042 p580.043 p580.044 p580.045 p580.046 p580.047 p580.048 p580.049 p580.050	leap note ԼԻ	
+Ի	04-01	both	07-30	Mon	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p580.056 p580.057 p580.058 p580.059	printed	
+Ի	04-01	both	07-31	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p580.060 p580.061 p580.062	printed	
+Ի	04-01	both	08-02	Thu	eugenius_macarius_valerius_candidus	p580.064 p580.065	printed	
+Ի	04-01	both	08-04	Sat	200_fathers_ephesus	p580.066 p580.067	printed	
+Ի	04-01	both	09-03	Mon	andrew_the_general_and_martyrs	p581.009 p581.010	printed	
+Ի	04-01	both	09-04	Tue	adrian_and_his_wife	p581.011 p581.012 p581.013	printed	
+Ի	04-01	both	09-06	Thu	abraham_and_khoren_moneyless+theodoron_the_martyr	p581.014 p581.015 p581.016 p581.017	printed	
+Լ	04-02	both	01-16	Mon	peter_the_patriarch_blaise	p582.025 p582.026	printed	
+Լ	04-02	both	01-17	Tue	hermit_st_anton+hermit_sts_tryphon_barsauma	p582.027 p582.028	printed	
+Լ	04-02	both	01-19	Thu	theodosius_and_the_children	p582.029 p582.030	printed	
+Լ	04-02	both	01-21	Sat	fathers_athanasius_and_cyril	p582.031 p582.032	printed	
+Լ	04-02	both	07-29	Sat	gregory_the_theologian	p582.057	printed	
+Լ	04-02	both	07-31	Mon	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p582.061 p582.062 p582.063 p582.064	printed	
+Լ	04-02	both	08-01	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p582.066 p582.067 p582.068	printed	
+Լ	04-02	both	08-03	Thu	eugenius_macarius_valerius_candidus	p583.001 p583.002	printed	
+Լ	04-02	both	08-05	Sat	200_fathers_ephesus	p583.003 p583.004	printed	
+Լ	04-02	both	09-04	Mon	andrew_the_general_and_martyrs	p583.025 p583.026	printed	
+Լ	04-02	both	09-05	Tue	adrian_and_his_wife	p583.027 p583.028 p583.029	printed	
+Լ	04-02	both	09-07	Thu	abraham_and_khoren_moneyless+theodoron_the_martyr	p583.030 p583.031 p583.032 p583.033	printed	
+Խ	04-03	both	01-17	Mon	peter_the_patriarch_blaise	p584.025 p584.026	printed	
+Խ	04-03	both	01-18	Tue	hermit_st_anton+hermit_sts_tryphon_barsauma	p584.027 p584.028	printed	
+Խ	04-03	both	01-20	Thu	theodosius_and_the_children	p584.029 p584.030	printed	
+Խ	04-03	both	01-22	Sat	fathers_athanasius_and_cyril	p584.031 p584.032	printed	
+Խ	04-03	both	07-30	Sat	gregory_the_theologian	p584.067	printed	
+Խ	04-03	both	08-01	Mon	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p585.002 p585.003 p585.004 p585.005	printed	
+Խ	04-03	leap	08-01	Mon	vahan_of_goghtn+gordius_polyeuctus_and_grigoris	p584.055 p584.056 p584.057 p584.058 p584.059 p584.060 p584.061 p584.062 p584.063 p584.064 p584.065 p584.066	leap note ԾԽ	
+Խ	04-03	both	08-02	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p585.006 p585.007 p585.008 p585.009	printed	
+Խ	04-03	leap	08-02	Tue	eugenia_the_virgin_and_family	p584.055 p584.056 p584.057 p584.058 p584.059 p584.060 p584.061 p584.062 p584.063 p584.064 p584.065 p584.066	leap note ԾԽ	inferred: Vahan moves to Monday, so Tuesday keeps only Eugenia
+Խ	04-03	both	08-04	Thu	eugenius_macarius_valerius_candidus	p585.010 p585.011	printed	
+Խ	04-03	both	08-06	Sat	200_fathers_ephesus	p585.012 p585.013	printed	
+Խ	04-03	both	11-14	Mon	andrew_the_general_and_martyrs	p585.068 p585.069	printed	
+Խ	04-03	both	11-15	Tue	adrian_and_his_wife	p585.070 p585.071	printed	
+Խ	04-03	both	11-17	Thu	abraham_and_khoren_moneyless+theodoron_the_martyr	p585.074 p585.075 p585.076 p585.077	printed	
+Ծ	04-04	both	01-16	Sat	peter_the_patriarch_blaise	p586.048 p586.049	printed	
+Ծ	04-04	both	01-18	Mon	hermit_st_anton+hermit_sts_tryphon_barsauma	p586.052 p586.053	printed	
+Ծ	04-04	both	01-19	Tue	theodosius_and_the_children	p586.054 p586.055	printed	
+Ծ	04-04	both	01-21	Thu	cyricus_and_his_mother	p586.056	printed	
+Ծ	04-04	both	01-23	Sat	fathers_athanasius_and_cyril	p586.057 p586.058	printed	
+Ծ	04-04	both	07-31	Sat	gregory_the_theologian	p587.015 p587.016 p587.017	printed	
+Ծ	04-04	leap	07-31	Sat	fathers_athanasius_and_cyril+gregory_the_theologian		not printed: inferred rule IR-1	pair ԿԾ: Կ keeps the Council on January 24 (p588.043-045) in the place where Ծ keeps Athanasius and Cyril, so they would not be kept at all that year; they join the Theologian (printed row p587.015-016) as Կ itself joins them (p589.010-012). No cached year (only 2488)
+Ծ	04-04	both	08-02	Mon	vahan_of_goghtn+gordius_polyeuctus_and_grigoris	p587.022 p587.023 p587.024	printed	
+Ծ	04-04	both	08-03	Tue	eugenia_the_virgin_and_family	p587.025 p587.026	printed	
+Ծ	04-04	both	08-05	Thu	eugenius_macarius_valerius_candidus	p587.027 p587.028	printed	
+Ծ	04-04	both	08-07	Sat	200_fathers_ephesus	p587.029 p587.030	printed	
+Ծ	04-04	both	11-15	Mon	andrew_the_general_and_martyrs	p585.068 p585.069	cross-reference p587.050-056: last week's feasts as in Խ, own dates (+1)	
+Ծ	04-04	both	11-16	Tue	adrian_and_his_wife	p585.070 p585.071	cross-reference p587.050-056: last week's feasts as in Խ, own dates (+1)	
+Ծ	04-04	both	11-18	Thu	abraham_and_khoren_moneyless+theodoron_the_martyr	p585.074 p585.075 p585.076 p585.077	cross-reference p587.050-056: last week's feasts as in Խ, own dates (+1)	
+Կ	04-05	both	01-17	Sat	peter_the_patriarch_blaise	p588.031 p588.032	printed	
+Կ	04-05	both	01-19	Mon	hermit_st_anton+hermit_sts_tryphon_barsauma	p588.035 p588.036	printed	
+Կ	04-05	both	01-20	Tue	theodosius_and_the_children	p588.037 p588.038	printed	
+Կ	04-05	both	01-22	Thu	cyricus_and_his_mother+vahan_of_goghtn+gordius_polyeuctus_and_grigoris	p588.039 p588.040 p588.041 p588.042	printed	
+Կ	04-05	leap	01-22	Thu	cyricus_and_his_mother		not printed: inferred rule IR-1	pair ԿԾ: Vahan and Gordius are kept on August 2 under Ծ (p587.022-024), so the companion mention printed here (p588.039-042) is dropped. No cached year (only 2488)
+Կ	04-05	both	01-24	Sat	150_fathers_constantinople	p588.043 p588.044 p588.045	printed	
+Կ	04-05	both	08-01	Sat	fathers_athanasius_and_cyril+gregory_the_theologian	p589.010 p589.011 p589.012	printed	
+Կ	04-05	leap	08-01	Sat	gregory_the_theologian		not printed: inferred rule IR-1	pair ՀԿ: Athanasius and Cyril were kept on January 25 under Հ (p591.003-004), so the Theologian stands alone here (printed row p589.010-012), exactly as the ԼԻ note orders (p580.039-050). No cached year (first 2048)
+Կ	04-05	both	08-03	Mon	eugenia_the_virgin_and_family+eugenius_macarius_valerius_candidus	p589.016 p589.017 p589.018 p589.019	printed	
+Կ	04-05	both	08-04	Tue	andrew_the_general_and_martyrs	p589.020 p589.021	printed	
+Կ	04-05	both	08-06	Thu	adrian_and_his_wife	p589.022 p589.023	printed	
+Կ	04-05	both	08-08	Sat	200_fathers_ephesus	p589.024 p589.025	printed	
+Հ	04-06	both	01-16	Thu	peter_the_patriarch_blaise	p590.062 p590.063	printed	
+Հ	04-06	both	01-18	Sat	hermit_st_anton+hermit_sts_tryphon_barsauma	p590.064 p590.065 p590.066	printed	
+Հ	04-06	both	01-20	Mon	theodosius_and_the_children	p590.069 p590.070	printed	
+Հ	04-06	both	01-21	Tue	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p590.071 p590.072 p590.073	printed	
+Հ	04-06	both	01-23	Thu	vahan_of_goghtn+eugenia_the_virgin_and_family	p591.001 p591.002	printed	
+Հ	04-06	leap	01-23	Thu	vahan_of_goghtn		not printed: inferred rule IR-1	pair ՀԿ: Eugenia is kept on August 3 under Կ (p589.016-018), so the companion mention printed here (p591.001-002) is dropped, as the ՉՈ note does for this same pair of canons (p610.034-051). No cached year (first 2048)
+Հ	04-06	both	01-25	Sat	fathers_athanasius_and_cyril	p591.003 p591.004	printed	
+Հ	04-06	both	08-02	Sat	gregory_the_theologian	p591.035	printed	
+Հ	04-06	both	08-04	Mon	eugenius_macarius_valerius_candidus	p591.039 p591.040 p591.041	printed	
+Հ	04-06	both	08-05	Tue	andrew_the_general_and_martyrs	p591.042 p591.043	printed	
+Հ	04-06	both	08-07	Thu	adrian_and_his_wife	p591.044 p591.045	printed	
+Հ	04-06	both	08-09	Sat	200_fathers_ephesus	p591.046 p591.047	printed	
+Ձ	04-07	both	01-15	Tue	peter_the_patriarch_blaise	p592.059 p592.060	printed	
+Ձ	04-07	both	01-17	Thu	hermit_st_anton	p592.061	printed	
+Ձ	04-07	both	01-19	Sat	theodosius_and_the_children	p592.062 p592.063	printed	
+Ձ	04-07	both	01-21	Mon	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p592.066 p592.067 p592.068	printed	
+Ձ	04-07	both	01-22	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p592.069 p592.070	printed	
+Ձ	04-07	both	01-24	Thu	hermit_sts_tryphon_barsauma	p593.001 p593.002	printed	
+Ձ	04-07	both	01-26	Sat	fathers_athanasius_and_cyril	p593.003 p593.004	printed	
+Ձ	04-07	both	08-03	Sat	gregory_the_theologian	p593.041	printed	
+Ձ	04-07	both	08-05	Mon	eugenius_macarius_valerius_candidus	p593.044 p593.045 p593.046 p593.047 p593.048 p593.049 p593.050 p593.051 p593.052 p593.053 p593.054 p593.055 p593.056	printed	
+Ձ	04-07	leap	08-05	Mon	abraham_and_khoren_moneyless+theodoron_the_martyr	p593.044 p593.045 p593.046 p593.047 p593.048 p593.049 p593.050 p593.051 p593.052 p593.053 p593.054 p593.055 p593.056	leap note ՂՁ	
+Ձ	04-07	both	08-06	Tue	andrew_the_general_and_martyrs	p593.057 p593.058	printed	
+Ձ	04-07	both	08-08	Thu	adrian_and_his_wife	p593.059 p593.060 p593.061	printed	
+Ձ	04-07	both	08-10	Sat	200_fathers_ephesus	p593.062 p593.063	printed	
+Ղ	04-08	both	01-16	Tue	peter_the_patriarch_blaise	p595.009 p595.010	printed	
+Ղ	04-08	both	01-18	Thu	hermit_st_anton+hermit_sts_tryphon_barsauma	p595.011 p595.012 p595.013	printed	
+Ղ	04-08	both	01-20	Sat	theodosius_and_the_children	p595.014 p595.015	printed	
+Ղ	04-08	both	01-22	Mon	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p595.018 p595.019 p595.020	printed	
+Ղ	04-08	both	01-23	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p595.021 p595.022	printed	
+Ղ	04-08	both	01-25	Thu	eugenius_macarius_valerius_candidus	p595.023	printed	
+Ղ	04-08	both	01-27	Sat	fathers_athanasius_and_cyril+gregory_the_theologian	p595.024 p595.025 p595.026	printed	
+Ղ	04-08	leap	01-27	Sat	fathers_athanasius_and_cyril		not printed: inferred rule IR-1	pair ՂՁ: the Theologian has his own day on August 3 under Ձ (p593.041), so the companion mention printed here (p595.024-026) is dropped, as the ՉՈ note does for this same pair of canons (p610.034-051). No cached year (first 2080)
+Ղ	04-08	both	09-03	Mon	andrew_the_general_and_martyrs	p596.004 p596.005	printed	
+Ղ	04-08	both	09-04	Tue	adrian_and_his_wife	p596.006 p596.007 p596.008	printed	
+Ղ	04-08	both	09-06	Thu	abraham_and_khoren_moneyless+theodoron_the_martyr	p596.011 p596.012 p596.013 p596.014	printed	
+Ճ	04-09	both	01-16	Mon	peter_the_patriarch_blaise	p597.024 p597.025	printed	
+Ճ	04-09	both	01-17	Tue	hermit_st_anton+hermit_sts_tryphon_barsauma	p597.026 p597.027	printed	
+Ճ	04-09	both	01-19	Thu	theodosius_and_the_children	p597.028 p597.029	printed	
+Ճ	04-09	both	01-21	Sat	fathers_athanasius_and_cyril	p597.030 p597.031	printed	
+Ճ	04-09	both	01-23	Mon	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p597.034 p597.035 p597.036	printed	
+Ճ	04-09	both	01-24	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p597.037 p597.038	printed	
+Ճ	04-09	both	01-26	Thu	eugenius_macarius_valerius_candidus	p597.039	printed	
+Ճ	04-09	both	01-28	Sat	gregory_the_theologian	p597.040	printed	
+Ճ	04-09	both	09-04	Mon	andrew_the_general_and_martyrs	p598.030 p598.031	printed	
+Ճ	04-09	both	09-05	Tue	adrian_and_his_wife	p598.032 p598.033 p598.034	printed	
+Ճ	04-09	both	09-07	Thu	abraham_and_khoren_moneyless+theodoron_the_martyr	p598.035 p598.036 p598.037 p598.038	printed	
+Մ	04-10	both	01-17	Mon	peter_the_patriarch_blaise	p597.024 p597.025	cross-reference p599.034-037: as in Ճ, own dates (+1)	
+Մ	04-10	both	01-18	Tue	hermit_st_anton+hermit_sts_tryphon_barsauma	p597.026 p597.027	cross-reference p599.034-037: as in Ճ, own dates (+1)	
+Մ	04-10	both	01-20	Thu	theodosius_and_the_children	p597.028 p597.029	cross-reference p599.034-037: as in Ճ, own dates (+1)	
+Մ	04-10	both	01-22	Sat	fathers_athanasius_and_cyril	p597.030 p597.031	cross-reference p599.034-037: as in Ճ, own dates (+1)	
+Մ	04-10	both	01-24	Mon	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p597.034 p597.035 p597.036	cross-reference p599.034-037: as in Ճ, own dates (+1)	
+Մ	04-10	both	01-25	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p597.037 p597.038	cross-reference p599.034-037: as in Ճ, own dates (+1)	
+Մ	04-10	both	01-27	Thu	eugenius_macarius_valerius_candidus	p597.039	cross-reference p599.034-037: as in Ճ, own dates (+1)	
+Մ	04-10	both	01-29	Sat	gregory_the_theologian	p597.040	cross-reference p599.034-037: as in Ճ, own dates (+1)	
+Մ	04-10	both	11-14	Mon	abraham_and_khoren_moneyless+theodoron_the_martyr	p600.063 p600.064 p600.065 p600.066	printed	
+Մ	04-10	both	11-15	Tue	andrew_the_general_and_martyrs	p600.067 p600.068	printed	
+Մ	04-10	both	11-17	Thu	adrian_and_his_wife	p600.071 p600.072 p600.073	printed	
+Յ	04-11	both	01-16	Sat	peter_the_patriarch_blaise	p601.044 p601.045	printed	
+Յ	04-11	both	01-18	Mon	hermit_st_anton+hermit_sts_tryphon_barsauma	p601.048 p601.049	printed	
+Յ	04-11	both	01-19	Tue	theodosius_and_the_children	p601.050 p601.051	printed	
+Յ	04-11	both	01-21	Thu	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p601.052 p601.053 p601.054	printed	
+Յ	04-11	both	01-23	Sat	fathers_athanasius_and_cyril	p601.055 p601.056	printed	
+Յ	04-11	both	01-25	Mon	vahan_of_goghtn	p601.059	printed	
+Յ	04-11	both	01-26	Tue	eugenia_the_virgin_and_family	p601.060 p601.061	printed	
+Յ	04-11	both	01-28	Thu	eugenius_macarius_valerius_candidus	p601.062	printed	
+Յ	04-11	both	01-30	Sat	gregory_the_theologian	p601.063	printed	
+Յ	04-11	both	11-15	Mon	abraham_and_khoren_moneyless+theodoron_the_martyr	p600.063 p600.064 p600.065 p600.066	cross-reference p602.046-052: last week's feasts as in Մ, own dates (+1)	
+Յ	04-11	both	11-16	Tue	andrew_the_general_and_martyrs	p600.067 p600.068	cross-reference p602.046-052: last week's feasts as in Մ, own dates (+1)	
+Յ	04-11	both	11-18	Thu	adrian_and_his_wife	p600.071 p600.072 p600.073	cross-reference p602.046-052: last week's feasts as in Մ, own dates (+1)	
+Ն	04-12	both	01-17	Sat	peter_the_patriarch_blaise	p603.031 p603.032	printed	
+Ն	04-12	both	01-19	Mon	hermit_st_anton+hermit_sts_tryphon_barsauma	p603.035 p603.036	printed	
+Ն	04-12	both	01-20	Tue	theodosius_and_the_children	p603.037 p603.038	printed	
+Ն	04-12	both	01-22	Thu	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p603.039 p603.040 p603.041	printed	
+Ն	04-12	both	01-24	Sat	fathers_athanasius_and_cyril+gregory_the_theologian	p603.042 p603.043	printed	
+Ն	04-12	both	01-26	Mon	vahan_of_goghtn+eugenia_the_virgin_and_family	p603.046 p603.047	printed	
+Ն	04-12	leap	01-26	Mon	vahan_of_goghtn	p603.051 p603.052 p603.053 p603.054 p603.055 p603.056 p603.057 p603.058 p603.059 p603.060 p603.061 p603.062 p603.063	leap note ՆՅ	
+Ն	04-12	both	01-27	Tue	eugenius_macarius_valerius_candidus+andrew_the_general_and_martyrs	p603.048 p603.049 p603.050	printed	
+Ն	04-12	leap	01-27	Tue	eugenia_the_virgin_and_family	p603.051 p603.052 p603.053 p603.054 p603.055 p603.056 p603.057 p603.058 p603.059 p603.060 p603.061 p603.062 p603.063	leap note ՆՅ	
+Ն	04-12	both	01-29	Thu	adrian_and_his_wife	p603.051 p603.052 p603.053 p603.054 p603.055 p603.056 p603.057 p603.058 p603.059 p603.060 p603.061 p603.062 p603.063	printed	
+Ն	04-12	leap	01-29	Thu	eugenius_macarius_valerius_candidus	p603.051 p603.052 p603.053 p603.054 p603.055 p603.056 p603.057 p603.058 p603.059 p603.060 p603.061 p603.062 p603.063	leap note ՆՅ	
+Շ	04-13	both	01-16	Thu	peter_the_patriarch_blaise	p605.065 p605.066	printed	
+Շ	04-13	both	01-18	Sat	hermit_st_anton+hermit_sts_tryphon_barsauma	p605.067 p605.068	printed	printed weekday does not fit the section grid (print typo); date kept
+Շ	04-13	both	01-20	Mon	theodosius_and_the_children	p606.001 p606.002	printed	
+Շ	04-13	both	01-21	Tue	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p606.003 p606.004 p606.005	printed	
+Շ	04-13	both	01-23	Thu	vahan_of_goghtn+eugenia_the_virgin_and_family	p606.006 p606.007 p606.008	printed	
+Շ	04-13	both	01-25	Sat	fathers_athanasius_and_cyril	p606.009 p606.010	printed	
+Շ	04-13	both	01-27	Mon	eugenius_macarius_valerius_candidus	p606.013	printed	
+Շ	04-13	both	01-28	Tue	andrew_the_general_and_martyrs	p606.014 p606.015	printed	
+Շ	04-13	both	01-30	Thu	adrian_and_his_wife	p606.016 p606.017	printed	
+Շ	04-13	both	02-01	Sat	gregory_the_theologian	p606.019	printed	
+Ո	04-14	both	01-15	Tue	peter_the_patriarch_blaise	p607.063 p607.064	printed	
+Ո	04-14	both	01-17	Thu	hermit_st_anton	p607.065	printed	
+Ո	04-14	both	01-19	Sat	theodosius_and_the_children	p607.066 p607.067	printed	
+Ո	04-14	both	01-21	Mon	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p607.070 p607.071 p607.072	printed	
+Ո	04-14	both	01-22	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p608.001 p608.002	printed	
+Ո	04-14	both	01-24	Thu	hermit_sts_tryphon_barsauma	p608.003 p608.004	printed	
+Ո	04-14	both	01-26	Sat	fathers_athanasius_and_cyril	p608.005 p608.006	printed	
+Ո	04-14	both	01-28	Mon	eugenius_macarius_valerius_candidus	p608.009	printed	
+Ո	04-14	both	01-29	Tue	andrew_the_general_and_martyrs	p608.010 p608.011	printed	
+Ո	04-14	both	01-31	Thu	adrian_and_his_wife	p608.012 p608.013	printed	
+Ո	04-14	both	02-02	Sat	gregory_the_theologian	p608.015	printed	
+Չ	04-15	both	01-16	Tue	peter_the_patriarch_blaise	p610.009 p610.010	printed	
+Չ	04-15	both	01-18	Thu	hermit_st_anton+hermit_sts_tryphon_barsauma	p610.011 p610.012 p610.013	printed	
+Չ	04-15	both	01-20	Sat	theodosius_and_the_children	p610.014 p610.015	printed	
+Չ	04-15	both	01-22	Mon	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p610.018 p610.019 p610.020	printed	
+Չ	04-15	both	01-23	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p610.021 p610.022	printed	printed weekday does not fit the section grid (print typo); date kept
+Չ	04-15	leap	01-23	Tue	vahan_of_goghtn	p610.034 p610.035 p610.036 p610.037 p610.038 p610.039 p610.040 p610.041 p610.042 p610.043 p610.044 p610.045 p610.046 p610.047 p610.048 p610.049 p610.050 p610.051	leap note ՉՈ	inferred: Eugenia is moved to Monday Jan 29, so Vahan stands alone
+Չ	04-15	both	01-25	Thu	eugenius_macarius_valerius_candidus	p610.023	printed	
+Չ	04-15	both	01-27	Sat	fathers_athanasius_and_cyril+gregory_the_theologian	p610.024 p610.025 p610.026	printed	
+Չ	04-15	leap	01-27	Sat	fathers_athanasius_and_cyril	p610.034 p610.035 p610.036 p610.037 p610.038 p610.039 p610.040 p610.041 p610.042 p610.043 p610.044 p610.045 p610.046 p610.047 p610.048 p610.049 p610.050 p610.051	leap note ՉՈ	inferred: the Theologian is moved to Saturday Feb 3, so Athanasius and Cyril stand alone
+Չ	04-15	both	01-29	Mon	maccabees_eleazar_the_priest	p610.028 p610.029	printed	
+Չ	04-15	leap	01-29	Mon	eugenia_the_virgin_and_family	p610.034 p610.035 p610.036 p610.037 p610.038 p610.039 p610.040 p610.041 p610.042 p610.043 p610.044 p610.045 p610.046 p610.047 p610.048 p610.049 p610.050 p610.051	leap note ՉՈ	
+Չ	04-15	both	01-30	Tue	twelve_prophets_hosea_amos	p610.030 p610.031	printed	
+Չ	04-15	leap	01-30	Tue	andrew_the_general_and_martyrs	p610.034 p610.035 p610.036 p610.037 p610.038 p610.039 p610.040 p610.041 p610.042 p610.043 p610.044 p610.045 p610.046 p610.047 p610.048 p610.049 p610.050 p610.051	leap note ՉՈ	
+Չ	04-15	both	02-01	Thu	sophia_and_her_three_daughters	p610.033	printed	
+Չ	04-15	leap	02-01	Thu	adrian_and_his_wife	p610.034 p610.035 p610.036 p610.037 p610.038 p610.039 p610.040 p610.041 p610.042 p610.043 p610.044 p610.045 p610.046 p610.047 p610.048 p610.049 p610.050 p610.051	leap note ՉՈ	
+Չ	04-15	both	02-03	Sat	gregory_the_illuminator_sons_and_grandsons	p610.034 p610.035 p610.036 p610.037 p610.038 p610.039 p610.040 p610.041 p610.042 p610.043 p610.044 p610.045 p610.046 p610.047 p610.048 p610.049 p610.050 p610.051	printed	
+Չ	04-15	leap	02-03	Sat	gregory_the_theologian	p610.034 p610.035 p610.036 p610.037 p610.038 p610.039 p610.040 p610.041 p610.042 p610.043 p610.044 p610.045 p610.046 p610.047 p610.048 p610.049 p610.050 p610.051	leap note ՉՈ	
+Չ	04-15	both	08-04	Sat	200_fathers_ephesus	p611.007 p611.008	printed	
+Չ	04-15	both	09-03	Mon	andrew_the_general_and_martyrs	p611.024 p611.025	printed	
+Չ	04-15	both	09-04	Tue	adrian_and_his_wife	p611.026 p611.027 p611.028	printed	
+Չ	04-15	both	09-06	Thu	abraham_and_khoren_moneyless+theodoron_the_martyr	p611.029 p611.030 p611.031 p611.032	printed	
+Պ	04-16	both	01-16	Mon	peter_the_patriarch_blaise	p612.042 p612.043	printed	
+Պ	04-16	both	01-17	Tue	hermit_st_anton+hermit_sts_tryphon_barsauma	p612.044 p612.045 p612.046	printed	
+Պ	04-16	both	01-19	Thu	theodosius_and_the_children	p612.047 p612.048	printed	
+Պ	04-16	both	01-21	Sat	fathers_athanasius_and_cyril	p612.049 p612.050	printed	
+Պ	04-16	both	01-23	Mon	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p612.053 p612.054 p612.055	printed	
+Պ	04-16	both	01-24	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p612.056 p612.057	printed	
+Պ	04-16	both	01-26	Thu	eugenius_macarius_valerius_candidus	p612.058	printed	
+Պ	04-16	both	01-28	Sat	gregory_the_theologian	p612.059	printed	
+Պ	04-16	both	01-30	Mon	maccabees_eleazar_the_priest	p612.064 p612.065	printed	
+Պ	04-16	both	01-31	Tue	twelve_prophets_hosea_amos	p612.066 p612.067	printed	
+Պ	04-16	both	02-02	Thu	sophia_and_her_three_daughters	p612.069	printed	
+Պ	04-16	both	02-04	Sat	gregory_the_illuminator_sons_and_grandsons	p612.070 p612.071	printed	
+Պ	04-16	both	08-05	Sat	200_fathers_ephesus	p613.028 p613.029	printed	
+Պ	04-16	both	09-04	Mon	andrew_the_general_and_martyrs	p613.049 p613.050	printed	
+Պ	04-16	both	09-05	Tue	adrian_and_his_wife	p613.051 p613.052 p613.053	printed	
+Պ	04-16	both	09-07	Thu	abraham_and_khoren_moneyless+theodoron_the_martyr	p613.054 p613.055 p613.056 p613.057	printed	
+Ջ	04-17	both	01-17	Mon	peter_the_patriarch_blaise	p614.057 p614.058	printed	
+Ջ	04-17	both	01-18	Tue	hermit_st_anton+hermit_sts_tryphon_barsauma	p614.059 p614.060 p614.061	printed	
+Ջ	04-17	both	01-20	Thu	theodosius_and_the_children	p614.064 p614.065	printed	
+Ջ	04-17	both	01-22	Sat	fathers_athanasius_and_cyril	p614.066 p614.067	printed	
+Ջ	04-17	both	01-24	Mon	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p615.003 p615.004 p615.005 p615.006	printed	
+Ջ	04-17	both	01-25	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p615.007 p615.008 p615.009	printed	
+Ջ	04-17	both	01-27	Thu	eugenius_macarius_valerius_candidus	p615.010 p615.011	printed	
+Ջ	04-17	both	01-29	Sat	gregory_the_theologian	p615.012	printed	
+Ջ	04-17	both	01-31	Mon	maccabees_eleazar_the_priest	p615.015 p615.016 p615.017	printed	
+Ջ	04-17	both	02-01	Tue	twelve_prophets_hosea_amos	p615.019 p615.020	printed	
+Ջ	04-17	both	02-03	Thu	sophia_and_her_three_daughters	p615.021 p615.022	printed	
+Ջ	04-17	both	02-05	Sat	gregory_the_illuminator_sons_and_grandsons	p615.023 p615.024	printed	
+Ջ	04-17	both	08-06	Sat	200_fathers_ephesus	p615.069 p615.070	printed	
+Ջ	04-17	both	11-14	Mon	andrew_the_general_and_martyrs	p616.038 p616.039	printed	
+Ջ	04-17	both	11-15	Tue	adrian_and_his_wife	p616.040 p616.041 p616.042	printed	
+Ջ	04-17	both	11-17	Thu	abraham_and_khoren_moneyless+theodoron_the_martyr	p616.043 p616.044 p616.045 p616.046	printed	
+Ռ	04-18	both	01-16	Sat	peter_the_patriarch_blaise	p617.017 p617.018	printed	
+Ռ	04-18	both	01-18	Mon	hermit_st_anton	p617.021	printed	
+Ռ	04-18	both	01-19	Tue	theodosius_and_the_children	p617.022 p617.023	printed	
+Ռ	04-18	both	01-21	Thu	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p617.024 p617.025 p617.026	printed	
+Ռ	04-18	both	01-23	Sat	fathers_athanasius_and_cyril	p617.027 p617.028	printed	
+Ռ	04-18	both	01-25	Mon	vahan_of_goghtn+eugenia_the_virgin_and_family	p617.031 p617.032	printed	
+Ռ	04-18	both	01-26	Tue	hermit_sts_tryphon_barsauma	p617.033 p617.034	printed	
+Ռ	04-18	both	01-28	Thu	eugenius_macarius_valerius_candidus	p617.035	printed	
+Ռ	04-18	both	01-30	Sat	gregory_the_theologian	p617.036	printed	
+Ռ	04-18	both	02-01	Mon	maccabees_eleazar_the_priest	p617.042 p617.043	printed	
+Ռ	04-18	both	02-02	Tue	twelve_prophets_hosea_amos	p617.044 p617.045	printed	
+Ռ	04-18	both	02-04	Thu	sophia_and_her_three_daughters	p617.046	printed	
+Ռ	04-18	both	02-06	Sat	gregory_the_illuminator_sons_and_grandsons	p617.047 p617.048	printed	
+Ռ	04-18	both	08-07	Sat	200_fathers_ephesus	p618.017 p618.018	printed	
+Ռ	04-18	both	11-15	Mon	andrew_the_general_and_martyrs	p570.031 p570.032	cross-reference p618.037-043: last week's feasts as in Զ, own dates (+1)	the page reads Զ (image checked); the neighbouring letter Ջ (p616.038-046) prints the same three saints on the same dates
+Ռ	04-18	both	11-16	Tue	adrian_and_his_wife	p570.033 p570.034 p570.035	cross-reference p618.037-043: last week's feasts as in Զ, own dates (+1)	the page reads Զ (image checked); the neighbouring letter Ջ (p616.038-046) prints the same three saints on the same dates
+Ռ	04-18	both	11-18	Thu	abraham_and_khoren_moneyless+theodoron_the_martyr	p570.037 p570.038 p570.039 p570.040	cross-reference p618.037-043: last week's feasts as in Զ, own dates (+1)	the page reads Զ (image checked); the neighbouring letter Ջ (p616.038-046) prints the same three saints on the same dates
+Ս	04-19	both	01-17	Sat	peter_the_patriarch_blaise	p619.014 p619.015	printed	
+Ս	04-19	both	01-19	Mon	hermit_st_anton+hermit_sts_tryphon_barsauma	p619.018 p619.019	printed	
+Ս	04-19	both	01-20	Tue	theodosius_and_the_children	p619.020 p619.021	printed	
+Ս	04-19	both	01-22	Thu	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p619.022 p619.023 p619.024	printed	
+Ս	04-19	both	01-24	Sat	fathers_athanasius_and_cyril	p619.025 p619.026	printed	
+Ս	04-19	both	01-26	Mon	vahan_of_goghtn+eugenia_the_virgin_and_family	p619.029 p619.030	printed	
+Ս	04-19	leap	01-26	Mon	vahan_of_goghtn	p619.036 p619.037 p619.038 p619.039 p619.040 p619.041 p619.042 p619.043 p619.044 p619.045 p619.046 p619.047	leap note ՍՌ	
+Ս	04-19	both	01-27	Tue	eugenius_macarius_valerius_candidus+andrew_the_general_and_martyrs	p619.031 p619.032 p619.033	printed	
+Ս	04-19	leap	01-27	Tue	eugenia_the_virgin_and_family	p619.036 p619.037 p619.038 p619.039 p619.040 p619.041 p619.042 p619.043 p619.044 p619.045 p619.046 p619.047	leap note ՍՌ	
+Ս	04-19	both	01-29	Thu	adrian_and_his_wife	p619.034 p619.035	printed	
+Ս	04-19	leap	01-29	Thu	eugenius_macarius_valerius_candidus	p619.036 p619.037 p619.038 p619.039 p619.040 p619.041 p619.042 p619.043 p619.044 p619.045 p619.046 p619.047	leap note ՍՌ	
+Ս	04-19	both	01-31	Sat	gregory_the_theologian	p619.036 p619.037 p619.038 p619.039 p619.040 p619.041 p619.042 p619.043 p619.044 p619.045 p619.046 p619.047	printed	
+Ս	04-19	both	02-02	Mon	maccabees_eleazar_the_priest	p619.053 p619.054	printed	
+Ս	04-19	both	02-03	Tue	twelve_prophets_hosea_amos	p619.055 p619.056	printed	
+Ս	04-19	both	02-05	Thu	sophia_and_her_three_daughters	p619.057	printed	
+Ս	04-19	both	02-07	Sat	gregory_the_illuminator_sons_and_grandsons	p619.058 p619.059	printed	
+Ս	04-19	both	08-08	Sat	200_fathers_ephesus	p620.029 p620.030	printed	
+Վ	04-20	both	01-16	Thu	peter_the_patriarch_blaise	p622.009 p622.010	printed	
+Վ	04-20	both	01-18	Sat	hermit_st_anton+hermit_sts_tryphon_barsauma	p622.011 p622.012 p622.013	printed	
+Վ	04-20	both	01-20	Mon	theodosius_and_the_children	p622.017 p622.018	printed	
+Վ	04-20	both	01-21	Tue	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p622.019 p622.020 p622.021 p622.022	printed	
+Վ	04-20	both	01-23	Thu	vahan_of_goghtn+eugenia_the_virgin_and_family	p622.023 p622.024 p622.025 p622.026	printed	
+Վ	04-20	both	01-25	Sat	fathers_athanasius_and_cyril	p622.027 p622.028	printed	
+Վ	04-20	both	01-27	Mon	eugenius_macarius_valerius_candidus	p622.032 p622.033	printed	
+Վ	04-20	both	01-28	Tue	andrew_the_general_and_martyrs	p622.034 p622.035	printed	
+Վ	04-20	both	01-30	Thu	adrian_and_his_wife	p622.036 p622.037 p622.038	printed	
+Վ	04-20	both	02-01	Sat	gregory_the_theologian	p622.040	printed	
+Վ	04-20	both	02-03	Mon	maccabees_eleazar_the_priest	p622.046 p622.047 p622.048	printed	
+Վ	04-20	both	02-04	Tue	twelve_prophets_hosea_amos	p622.049 p622.050	printed	
+Վ	04-20	both	02-06	Thu	sophia_and_her_three_daughters	p622.051 p622.052	printed	
+Վ	04-20	both	02-08	Sat	gregory_the_illuminator_sons_and_grandsons	p622.053 p622.054	printed	
+Վ	04-20	both	08-09	Sat	200_fathers_ephesus	p623.022 p623.023	printed	
+Տ	04-21	both	01-15	Tue	peter_the_patriarch_blaise	p624.029 p624.030	printed	
+Տ	04-21	both	01-17	Thu	hermit_st_anton	p624.033	printed	
+Տ	04-21	both	01-19	Sat	theodosius_and_the_children	p624.034 p624.035	printed	
+Տ	04-21	both	01-21	Mon	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p624.038 p624.039 p624.040 p624.041	printed	
+Տ	04-21	both	01-22	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p624.042 p624.043 p624.044	printed	
+Տ	04-21	both	01-24	Thu	hermit_sts_tryphon_barsauma	p624.045 p624.046	printed	
+Տ	04-21	both	01-26	Sat	fathers_athanasius_and_cyril	p624.047 p624.048	printed	
+Տ	04-21	both	01-28	Mon	eugenius_macarius_valerius_candidus	p624.052 p624.053	printed	
+Տ	04-21	both	01-29	Tue	andrew_the_general_and_martyrs	p624.054 p624.055	printed	
+Տ	04-21	both	01-31	Thu	adrian_and_his_wife	p624.056 p624.057 p624.058	printed	
+Տ	04-21	both	02-02	Sat	gregory_the_theologian	p624.060	printed	
+Տ	04-21	both	02-04	Mon	maccabees_eleazar_the_priest	p624.064 p624.065 p624.066	printed	
+Տ	04-21	both	02-05	Tue	twelve_prophets_hosea_amos	p624.067 p624.068	printed	
+Տ	04-21	both	02-07	Thu	sophia_and_her_three_daughters	p625.001 p625.002 p625.003	printed	
+Տ	04-21	both	02-09	Sat	gregory_the_illuminator_sons_and_grandsons	p625.004 p625.005	printed	
+Տ	04-21	both	08-10	Sat	200_fathers_ephesus	p625.048 p625.049	printed	
+Ր	04-22	both	01-16	Tue	peter_the_patriarch_blaise	p627.009 p627.010	printed	
+Ր	04-22	both	01-18	Thu	hermit_st_anton+hermit_sts_tryphon_barsauma	p627.013 p627.014 p627.015	printed	
+Ր	04-22	both	01-20	Sat	theodosius_and_the_children	p627.016 p627.017	printed	
+Ր	04-22	both	01-22	Mon	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p627.021 p627.022 p627.023	printed	
+Ր	04-22	both	01-23	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p627.024 p627.025 p627.026 p627.027	printed	
+Ր	04-22	leap	01-23	Tue	vahan_of_goghtn	p627.034 p627.035 p627.036 p627.037 p627.038 p627.039 p627.040 p627.041 p627.042 p627.043 p627.044 p627.045 p627.046 p627.047 p627.048 p627.049 p627.050 p627.051 p627.052 p627.053 p627.054	leap note ՐՏ	inferred: Eugenia is moved to Monday Jan 29, so Vahan stands alone
+Ր	04-22	both	01-25	Thu	eugenius_macarius_valerius_candidus	p627.028 p627.029 p627.030	printed	
+Ր	04-22	both	01-27	Sat	fathers_athanasius_and_cyril+gregory_the_theologian	p627.031 p627.032 p627.033	printed	
+Ր	04-22	leap	01-27	Sat	fathers_athanasius_and_cyril	p627.034 p627.035 p627.036 p627.037 p627.038 p627.039 p627.040 p627.041 p627.042 p627.043 p627.044 p627.045 p627.046 p627.047 p627.048 p627.049 p627.050 p627.051 p627.052 p627.053 p627.054	leap note ՐՏ	inferred: the Theologian is moved to Saturday Feb 10, so Athanasius and Cyril stand alone
+Ր	04-22	both	01-29	Mon	cyprian_martyrs_and_virgins	p627.055 p627.056	printed	
+Ր	04-22	leap	01-29	Mon	eugenia_the_virgin_and_family	p627.034 p627.035 p627.036 p627.037 p627.038 p627.039 p627.040 p627.041 p627.042 p627.043 p627.044 p627.045 p627.046 p627.047 p627.048 p627.049 p627.050 p627.051 p627.052 p627.053 p627.054	leap note ՐՏ	
+Ր	04-22	both	01-30	Tue	athenogenes_the_bishop_disciples_martyrs	p627.057 p627.058 p627.059	printed	
+Ր	04-22	leap	01-30	Tue	andrew_the_general_and_martyrs	p627.034 p627.035 p627.036 p627.037 p627.038 p627.039 p627.040 p627.041 p627.042 p627.043 p627.044 p627.045 p627.046 p627.047 p627.048 p627.049 p627.050 p627.051 p627.052 p627.053 p627.054	leap note ՐՏ	
+Ր	04-22	both	02-01	Thu	forefathers_adam_abel_seth	p627.061 p627.062	printed	
+Ր	04-22	leap	02-01	Thu	adrian_and_his_wife	p627.034 p627.035 p627.036 p627.037 p627.038 p627.039 p627.040 p627.041 p627.042 p627.043 p627.044 p627.045 p627.046 p627.047 p627.048 p627.049 p627.050 p627.051 p627.052 p627.053 p627.054	leap note ՐՏ	
+Ր	04-22	both	02-03	Sat	gregory_the_illuminator_sons_and_grandsons	p627.063 p627.064	printed	
+Ր	04-22	both	02-05	Mon	maccabees_eleazar_the_priest	p627.067 p627.068 p627.069	printed	
+Ր	04-22	both	02-06	Tue	twelve_prophets_hosea_amos	p627.070 p627.071	printed	
+Ր	04-22	both	02-08	Thu	sophia_and_her_three_daughters	p627.072 p627.073 p627.074	printed	
+Ր	04-22	both	02-10	Sat	thaddeus_and_sandoukht	p628.001 p628.002	printed	
+Ր	04-22	leap	02-10	Sat	gregory_the_theologian	p627.034 p627.035 p627.036 p627.037 p627.038 p627.039 p627.040 p627.041 p627.042 p627.043 p627.044 p627.045 p627.046 p627.047 p627.048 p627.049 p627.050 p627.051 p627.052 p627.053 p627.054	leap note ՐՏ	
+Ր	04-22	both	08-04	Sat	200_fathers_ephesus	p628.048 p628.049	printed	
+Ր	04-22	both	09-03	Mon	andrew_the_general_and_martyrs	p628.065 p628.066	printed	
+Ր	04-22	both	09-04	Tue	adrian_and_his_wife	p628.067 p628.068 p628.069	printed	
+Ր	04-22	both	09-06	Thu	abraham_and_khoren_moneyless+theodoron_the_martyr	p628.072 p628.073 p628.074 p628.075	printed	
+Ց	04-23	both	01-16	Mon	peter_the_patriarch_blaise	p630.009 p630.010	printed	
+Ց	04-23	both	01-17	Tue	hermit_st_anton+hermit_sts_tryphon_barsauma	p630.011 p630.012 p630.013	printed	
+Ց	04-23	both	01-19	Thu	theodosius_and_the_children	p630.016 p630.017	printed	
+Ց	04-23	both	01-21	Sat	fathers_athanasius_and_cyril	p630.018 p630.019	printed	
+Ց	04-23	both	01-23	Mon	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p630.023 p630.024 p630.025 p630.026	printed	
+Ց	04-23	both	01-24	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p630.027 p630.028 p630.029	printed	
+Ց	04-23	both	01-26	Thu	eugenius_macarius_valerius_candidus	p630.030 p630.031	printed	
+Ց	04-23	both	01-28	Sat	gregory_the_theologian	p630.032	printed	
+Ց	04-23	both	01-30	Mon	cyprian_martyrs_and_virgins	p630.039 p630.040 p630.041	printed	
+Ց	04-23	both	01-31	Tue	athenogenes_the_bishop_disciples_martyrs	p630.042 p630.043 p630.044	printed	
+Ց	04-23	both	02-02	Thu	forefathers_adam_abel_seth	p630.048 p630.049	printed	
+Ց	04-23	both	02-04	Sat	gregory_the_illuminator_sons_and_grandsons	p630.050 p630.051	printed	
+Ց	04-23	both	02-06	Mon	maccabees_eleazar_the_priest	p630.054 p630.055 p630.056	printed	
+Ց	04-23	both	02-07	Tue	twelve_prophets_hosea_amos	p630.057 p630.058	printed	
+Ց	04-23	both	02-09	Thu	sophia_and_her_three_daughters	p630.060 p630.061	printed	
+Ց	04-23	both	02-11	Sat	thaddeus_and_sandoukht	p630.062 p630.063	printed	
+Ց	04-23	both	08-05	Sat	200_fathers_ephesus	p631.024 p631.025	printed	
+Ց	04-23	both	09-04	Mon	andrew_the_general_and_martyrs	p631.050 p631.051	printed	
+Ց	04-23	both	09-05	Tue	adrian_and_his_wife	p631.052 p631.053 p631.054	printed	
+Ց	04-23	both	09-07	Thu	abraham_and_khoren_moneyless+theodoron_the_martyr	p631.055 p631.056 p631.057 p631.058	printed	
+Ւ	04-24	both	01-17	Mon	peter_the_patriarch_blaise	p632.054 p632.055	printed	
+Ւ	04-24	both	01-18	Tue	hermit_st_anton+hermit_sts_tryphon_barsauma	p632.056 p632.057 p632.058	printed	
+Ւ	04-24	both	01-20	Thu	theodosius_and_the_children	p632.061 p632.062	printed	
+Ւ	04-24	both	01-22	Sat	fathers_athanasius_and_cyril	p632.063 p632.064	printed	
+Ւ	04-24	both	01-24	Mon	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p632.068 p632.069 p632.070 p632.071	printed	
+Ւ	04-24	both	01-25	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p633.001 p633.002 p633.003	printed	
+Ւ	04-24	both	01-27	Thu	eugenius_macarius_valerius_candidus	p633.004 p633.005	printed	
+Ւ	04-24	both	01-29	Sat	gregory_the_theologian	p633.006	printed	
+Ւ	04-24	both	01-31	Mon	cyprian_martyrs_and_virgins	p633.013 p633.014	printed	
+Ւ	04-24	both	02-01	Tue	athenogenes_the_bishop_disciples_martyrs	p633.016 p633.017 p633.018	printed	
+Ւ	04-24	both	02-03	Thu	forefathers_adam_abel_seth	p633.020 p633.021	printed	
+Ւ	04-24	both	02-05	Sat	gregory_the_illuminator_sons_and_grandsons	p633.022 p633.023	printed	
+Ւ	04-24	both	02-07	Mon	maccabees_eleazar_the_priest	p633.026 p633.027 p633.028	printed	
+Ւ	04-24	both	02-08	Tue	twelve_prophets_hosea_amos	p633.029 p633.030	printed	
+Ւ	04-24	both	02-10	Thu	sophia_and_her_three_daughters	p633.033 p633.034	printed	
+Ւ	04-24	both	02-12	Sat	thaddeus_and_sandoukht	p633.035 p633.036	printed	
+Ւ	04-24	both	08-06	Sat	200_fathers_ephesus	p633.076 p633.077	printed	
+Ւ	04-24	both	11-14	Mon	andrew_the_general_and_martyrs	p634.047 p634.048	printed	
+Ւ	04-24	both	11-15	Tue	adrian_and_his_wife	p634.049 p634.050	printed	
+Ւ	04-24	both	11-17	Thu	abraham_and_khoren_moneyless+theodoron_the_martyr	p634.053 p634.054 p634.055 p634.056	printed	
+Փ	04-25	both	01-16	Sat	peter_the_patriarch_blaise	p635.026 p635.027	printed	
+Փ	04-25	both	01-18	Mon	hermit_st_anton	p635.030	printed	
+Փ	04-25	both	01-19	Tue	theodosius_and_the_children	p635.031 p635.032	printed	
+Փ	04-25	both	01-21	Thu	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p635.035 p635.036 p635.037 p635.038	printed	
+Փ	04-25	both	01-23	Sat	fathers_athanasius_and_cyril	p635.039 p635.040	printed	
+Փ	04-25	both	01-25	Mon	vahan_of_goghtn+eugenia_the_virgin_and_family	p635.044 p635.045 p635.046	printed	
+Փ	04-25	both	01-26	Tue	hermit_sts_tryphon_barsauma	p635.047 p635.048	printed	
+Փ	04-25	both	01-28	Thu	eugenius_macarius_valerius_candidus	p635.051 p635.052	printed	
+Փ	04-25	both	01-30	Sat	gregory_the_theologian	p635.053	printed	
+Փ	04-25	both	02-01	Mon	cyprian_martyrs_and_virgins	p635.061 p635.062	printed	
+Փ	04-25	both	02-02	Tue	athenogenes_the_bishop_disciples_martyrs	p635.063 p635.064 p635.065	printed	
+Փ	04-25	both	02-04	Thu	forefathers_adam_abel_seth	p635.068 p635.069	printed	
+Փ	04-25	both	02-06	Sat	gregory_the_illuminator_sons_and_grandsons	p636.001 p636.002	printed	
+Փ	04-25	both	02-08	Mon	maccabees_eleazar_the_priest	p636.006 p636.007 p636.008	printed	
+Փ	04-25	both	02-09	Tue	twelve_prophets_hosea_amos	p636.009 p636.010	printed	
+Փ	04-25	both	02-11	Thu	sophia_and_her_three_daughters	p636.013 p636.014	printed	
+Փ	04-25	both	02-13	Sat	thaddeus_and_sandoukht	p636.015 p636.016	printed	
+Փ	04-25	both	08-07	Sat	200_fathers_ephesus	p636.055 p636.056	printed	
+Փ	04-25	both	11-15	Mon	andrew_the_general_and_martyrs	p634.047 p634.048	cross-reference p636.079-085: last week's feasts as in Ւ, own dates (+1)	
+Փ	04-25	both	11-16	Tue	adrian_and_his_wife	p634.049 p634.050	cross-reference p636.079-085: last week's feasts as in Ւ, own dates (+1)	
+Փ	04-25	both	11-18	Thu	abraham_and_khoren_moneyless+theodoron_the_martyr	p634.053 p634.054 p634.055 p634.056	cross-reference p636.079-085: last week's feasts as in Ւ, own dates (+1)	
+Ք		both	01-17	Sat	peter_the_patriarch_blaise	p638.012 p638.013 p638.014	printed	
+Ք		both	01-19	Mon	hermit_st_anton	p638.018	printed	
+Ք		both	01-20	Tue	theodosius_and_the_children	p638.019 p638.020	printed	
+Ք		both	01-22	Thu	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p638.024 p638.025 p638.026 p638.027 p638.028	printed	
+Ք		both	01-24	Sat	fathers_athanasius_and_cyril+gregory_the_theologian	p638.029 p638.030 p638.031	printed	
+Ք		both	01-26	Mon	vahan_of_goghtn+eugenia_the_virgin_and_family	p638.036 p638.037 p638.038 p638.039 p638.040 p638.041 p638.042 p638.043	printed	
+Ք		both	01-27	Tue	hermit_sts_tryphon_barsauma	p638.044 p638.045	printed	
+Ք		both	01-29	Thu	eugenius_macarius_valerius_candidus	p638.049 p638.050 p638.051 p638.052 p638.053	printed	
+Ք		both	01-31	Sat	thaddeus_and_sandoukht	p638.054 p638.055 p638.056 p638.057 p638.058 p638.059	printed	
+Ք		both	02-02	Mon	cyprian_martyrs_and_virgins	p638.065 p638.066 p638.067 p638.068 p638.069 p638.070	printed	
+Ք		both	02-03	Tue	athenogenes_the_bishop_disciples_martyrs	p638.071 p638.072 p638.073 p638.074	printed	
+Ք		both	02-05	Thu	forefathers_adam_abel_seth+abraham_and_khoren_moneyless	p639.001 p639.002 p639.003 p639.004 p639.005 p639.006 p639.007 p639.008 p639.009	printed	
+Ք		both	02-07	Sat	gregory_the_illuminator_sons_and_grandsons	p639.010 p639.011 p639.012 p639.013	printed	
+Ք		both	02-09	Mon	maccabees_eleazar_the_priest	p639.018 p639.019 p639.020 p639.021	printed	
+Ք		both	02-10	Tue	twelve_prophets_hosea_amos	p639.022 p639.023 p639.024 p639.025 p639.026	printed	
+Ք		both	02-12	Thu	sophia_and_her_three_daughters	p639.029 p639.030 p639.031 p639.032	printed	
+Ք		both	02-28	Sat	sahak_i_the_parthian	p639.042 p639.043 p639.044 p639.045 p639.046	printed	

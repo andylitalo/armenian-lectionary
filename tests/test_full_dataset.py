@@ -29,9 +29,9 @@ from tests._reference_cache import requires_reference_cache  # noqa: E402
 # that ship readings but are not cache cross-year validated (tracked separately).
 VALIDATED = {"validated-table", "validated-composite", "first-volume-cohort"}
 # Best-effort tiers: the generative best-guess laydown/continua, and the Second-Volume
-# directory cycle. The cycle tier is build-time checked for cache consistency
-# (dev/build_second_volume_cycles.py drops any entry contradicted by ground truth), so
-# it ships 0 wrong on the cache -- asserted below.
+# directory cycle. The cycle tier is the printed Second Volume laydown
+# (docs/sources/second_volume_laydown.tsv); the print and the cache agree on every cached
+# day it serves, so it ships 0 wrong on the cache -- asserted below.
 BEST_EFFORT = {"generative-saint", "generative-continua", "second-volume-cycle"}
 DIRECTORY = {"second-volume-cycle"}
 

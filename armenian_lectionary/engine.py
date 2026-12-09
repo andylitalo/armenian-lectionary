@@ -487,37 +487,6 @@ _TR_SAINT_ID_OVERRIDES = {
     ("03-28", "07-26"): "theodosius_and_the",
 }
 
-# --------------------------------------------------------------------------- #
-# Second-volume-cycle companion append -- a narrow fix for the one-id-per-date
-# limit of second_volume_cycles.json (docs section 7c: "Vahan's own stored
-# label has no way to gain Gordius without a schema change to the
-# second-volume-cycle tier"). Rather than widen that schema for every march,
-# this appends a companion's catalog text to the cycle tier's served label for
-# the single, cited (Easter-md, civil-date) pair the source packs onto one
-# line -- same idiom as _TR_SAINT_ID_OVERRIDES above. The companion never
-# heads a day (packed_pool / _PACKED_POOLS), so its readings are never its
-# own: the day's readings stay the head canon's, unchanged, exactly as every
-# other packed day already works (docs section 7, "What the readings evidence
-# settled").
-# --------------------------------------------------------------------------- #
-
-_TR_SAINT_COMPANION_OVERRIDES = {
-    # p.571: "29. Thursday. Vahan of Goghtn, and Gordius, Polyeuctus, and
-    # Gregory." -- the second-volume-cycle tier serves only the head
-    # (vahan_of_goghtn) today; gordius_polyeuctus_and_grigoris is served on no
-    # other day of 2027 (verified: 0 hits across the whole supported year).
-    ("03-28", "07-29"): ["gordius_polyeuctus_and_grigoris"],
-}
-
-
-def _tr_saint_companions(d: datetime.date):
-    """Companion catalog ids to append to this date's second-volume-cycle label,
-    per _TR_SAINT_COMPANION_OVERRIDES, or an empty list."""
-    e = calculate_gregorian_easter(d.year)
-    key = (f"{e.month:02d}-{e.day:02d}", f"{d.month:02d}-{d.day:02d}")
-    return _TR_SAINT_COMPANION_OVERRIDES.get(key, [])
-
-
 def _tr_saint_identity(d: datetime.date):
     """The TrSaint* identity for a summer saint-weekday: _TR_SAINT_ID_OVERRIDES if this
     (Easter-md, civil-date) pair is a known table-collision (see above), else the generic
@@ -745,8 +714,8 @@ SECOND_VOLUME_CYCLES_PATH = os.path.join(
 
 def _load_cycle_saints():
     """Per-year-type saint placements distilled from the Tonatsoyts Second Volume,
-    keyed by Julian Easter date -> {"MM-DD": [zone, saint_id]} (see
-    dev/build_second_volume_cycles.py). A Gregorian year is matched to the cycle whose
+    keyed by Julian Easter date -> {"MM-DD": [zone, saint_id, [canon ids]]} (see
+    dev/build_cycles_from_laydown.py and docs/sources/second_volume_laydown.tsv). A Gregorian year is matched to the cycle whose
     Julian Easter equals its Gregorian Easter date -- valid because Easter (a Sunday)
     fixes the year's weekday grid for post-Feb-29 dates. Absent in a thin checkout ->
     {} -> the cycle tier is inert and the engine behaves exactly as before."""
@@ -907,7 +876,22 @@ def _generative_saint(d: datetime.date):
     return None
 
 
-def _cycle_saint(d: datetime.date):
+def _cycle_label(canons):
+    """The day's name as the Second Volume line states it: each named canon's catalog
+    text, in printed order. None on a thin checkout (no catalog) or an older artifact
+    without the canon list, where the caller falls back to the mined schedule label."""
+    if not canons:
+        return None
+    texts = [_OBSERVANCE_CATALOG.get(cid, {}).get("en") for cid in canons]
+    if not all(texts):
+        return None
+    name = ObservanceName.parse(texts[0])
+    for text in texts[1:]:
+        name = name.with_tail(text)
+    return name.render()
+
+
+def _cycle_saint(d: datetime.date, on_presentation_eve: bool = False):
     """Authoritative saint for a saint-weekday from the Tonatsoyts Second Volume cycle
     matched to this year's Easter. Returns (zone, sid, label, readings) or None.
 
@@ -920,9 +904,15 @@ def _cycle_saint(d: datetime.date):
     Deliberately Gregorian, not the year's true (Julian-computed) Taregir letter --
     dev/paschal_index.taregir_for answers a different question and disagrees with the
     section actually served in every supported year. See
-    dev/build_second_volume_cycles.py's module docstring for why, and
+    dev/build_cycles_from_laydown.py's module docstring for why, and
     docs/observance-name-corrections.md section 7d for the ground-truth proof."""
     if d.weekday() not in _SAINT_WD or not _CYCLE_SAINTS or not _SAINT_READINGS:
+        return None
+    if (d.month, d.day) == (2, 13) and not on_presentation_eve:
+        # February 13 also carries the eve of the Presentation (First Volume p462.052-056),
+        # so the saint's canon alone is not the day. The printed identity (Easter April 25:
+        # Thaddeus and Sandoukht, p636.015) is the BASE _presentation_eve_composite adds
+        # the eve's block to; only that caller asks for it.
         return None
     e = calculate_gregorian_easter(d.year)
     cyc = _CYCLE_SAINTS.get(f"{e.month:02d}-{e.day:02d}")
@@ -935,7 +925,10 @@ def _cycle_saint(d: datetime.date):
         rec = rec.get("leap" if calendar.isleap(d.year) else "common")
     if not rec:
         return None
-    stored_zone, sid = rec
+    stored_zone, sid = rec[0], rec[1]
+    # The canons the printed line names, in order (observance ids). The head supplies the
+    # readings; the rest are the companions the Second Volume joins to it on that day.
+    canons = rec[2] if len(rec) > 2 else None
     # Fire only inside an actual saint zone (PN/Tr/As/Ex), where d's saint readings live.
     runtime_zone = next((z for z, zd in _SAINT_ZONES.items()
                          if zd["window"](d.year)[0] <= d <= zd["window"](d.year)[1]),
@@ -945,8 +938,8 @@ def _cycle_saint(d: datetime.date):
     for z in (runtime_zone, stored_zone):
         refs = _SAINT_READINGS.get(z, {}).get(sid)
         if refs:
-            label = _SAINT_LABEL.get(z, {}).get(sid) or _SAINT_LABEL.get(
-                stored_zone, {}).get(sid, sid)
+            label = _cycle_label(canons) or _SAINT_LABEL.get(z, {}).get(sid) or \
+                _SAINT_LABEL.get(stored_zone, {}).get(sid, sid)
             return z, sid, label, list(refs)
     return None
 
@@ -1214,7 +1207,13 @@ def _collision_base_observance(d, tables=None):
         if off == e_off:
             return _catalog_text(sid, label)
     entry = _movable_slot_entry(d, tables)
-    return entry["feast"] if entry is not None else None
+    if entry is not None:
+        return entry["feast"]
+    if (d.month, d.day) == (2, 13):
+        cycle = _cycle_saint(d, on_presentation_eve=True)
+        if cycle is not None:
+            return cycle[2]
+    return None
 
 
 # Separator between the components the source packs into one feast name (calendar-position
@@ -2050,6 +2049,12 @@ def _presentation_eve_composite(d, tables=None):
             if off == e_off:
                 base = list(reads)
                 break
+    if base is None:
+        # A movable saint the Second Volume lays on February 13 (Easter April 25, p636.015:
+        # Thaddeus and Sandoukht), which the table never saw: its First Volume canon.
+        cycle = _cycle_saint(d, on_presentation_eve=True)
+        if cycle is not None:
+            base = list(cycle[3])
     if base is None:
         # The Aṙajawor Barekendan (Feb 13 = Easter-70): its Sunday proper is the
         # First-Volume movable continua base (p.462), onto which the eve block appends.
@@ -3610,15 +3615,6 @@ def _tier_cycle_saint(d):
     if cy is None:
         return None
     zone, sid, label, refs = cy
-    companions = _tr_saint_companions(d)
-    if companions and label:
-        companion_text = [_OBSERVANCE_CATALOG.get(csid, {}).get("en")
-                           for csid in companions]
-        if all(companion_text):
-            name = ObservanceName.parse(label)
-            for text in companion_text:
-                name = name.with_tail(text)
-            label = name.render()
     return _TierResult(
         label=label or "(commemoration)", season=season_for(zone + "Saint", sid),
         readings=refs, source="second-volume-cycle", confidence="source-derived",
