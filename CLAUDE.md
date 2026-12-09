@@ -351,6 +351,28 @@ a `basis` that starts `not printed: inferred rule IR-n`, and `test_second_volume
 fails if the register has no such entry. Never present an inferred rule as a printed rubric,
 in a docstring, a `Source` value or a report.
 
+A day the engine serves by an adopted inferred rule says so in the response:
+`Confidence: "inferred-rule"`, with a `Note` that names the rule id and
+`docs/sources/inferred-rules.md` (IR-3, IR-4, IR-5, IR-7; counted by
+`tests/test_print_corrections.py`). Where such a rule adds readings to a day the source
+publishes, the addition is listed in `dev/source_corrections.INFERRED_RULE_ADDITIONS`.
+
+### Departing from the source's readings
+
+Three registries in `dev/source_corrections.py`, each read by the table build or by the
+oracle tests, so a reading that differs from sacredtradition.am is always stated:
+
+- `CITATION_CORRECTIONS` and `apply_nicholas_joined_saturday`: the source's day is
+  corrected when the cache is read, so the table is built from the print's reading and
+  the day stays `validated-table`.
+- `WITHHELD_TABLE_KEYS`: a key the source states consistently is kept out of the table,
+  so a rule of the engine serves the day under its own `Source`.
+- `INFERRED_RULE_ADDITIONS`: readings an inferred rule adds; not applied on read.
+
+After a change that alters a day's readings, run `build_table.py`, then
+`build_observance_catalog.py`, then `build_table.py` again: the readings index is keyed
+on the served readings, and the table stamps ids through it. Stop when neither changes.
+
 `second_volume_cycles.json` is built by `dev/build_cycles_from_laydown.py` from
 `docs/sources/second_volume_laydown.tsv` (one row per printed Second Volume day, with line
 ids); `tests/test_second_volume_cycles.py` keeps the two in step. To change what the cycle

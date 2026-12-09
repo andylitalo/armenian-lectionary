@@ -67,6 +67,11 @@ def _applicable(d):
 # the only swaps in _TIERS that change any served day at all.
 PRECEDENCE_PINS = (
     # (date, winner, loser, Source served)
+    # The Presentation on the Bun Barekendan Sunday (inferred rule IR-7) adds the Sunday's
+    # Midday readings to the table's entry for February 14; n=2 in range (2010, 2021).
+    ("2021-02-14", "presentation_on_barekendan", "validated_table",
+     "generative-composite"),
+    ("2021-02-14", "presentation_on_barekendan", "fallback", "generative-composite"),
     ("2001-02-10", "prelent_cohort", "validated_table",              # adjacent, n=117
      "first-volume-cohort"),
     ("2001-02-10", "prelent_cohort", "fallback", "first-volume-cohort"),

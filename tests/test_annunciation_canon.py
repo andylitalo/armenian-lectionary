@@ -75,10 +75,16 @@ class TestTheCanonPerPosition(unittest.TestCase):
         for off, y, res in self._composite_years(weekdays):
             self.assertEqual(res["ReadingsList"], PROPER, f"{y} ({off:+d})")
 
-    def test_sixth_sunday_keeps_only_its_morning_gospel(self):
-        # p470.046-048 (morning Gospel), p470.048-056 (Midday readings, replaced).
+    def test_sixth_sunday_reads_its_gospel_the_proper_then_its_midday(self):
+        # Inferred rule IR-5 (not printed; adopted 2026-12-09): the Sunday's morning
+        # Gospel (p470.046-048), the proper, then the Sunday's Midday Prophet, Apostle
+        # and Gospel (p470.048-056).
         for off, y, res in self._composite_years([-14]):
-            self.assertEqual(res["ReadingsList"], ["Luke 21.5-38"] + PROPER, str(y))
+            self.assertEqual(
+                res["ReadingsList"],
+                ["Luke 21.5-38"] + PROPER
+                + ["Isaiah 66.1-24", "St. Paul's Epistle to the Colossians 2.8-3.17",
+                   "Matthew 22.34-23.39"], str(y))
 
     def test_lazarus_saturday_is_its_morning_readings_then_the_proper(self):
         # p487.017-028; morning p471.007-015, Midday p471.021-028 (replaced).
@@ -121,13 +127,18 @@ class TestTheCanonPerPosition(unittest.TestCase):
 
 
 class TestSourceAndConfidence(unittest.TestCase):
-    def test_only_the_two_unsettled_positions_stay_best_guess(self):
+    def test_the_two_positions_the_canon_does_not_settle(self):
         for off, years in YEARS.items():
             for y in years:
                 res = _served(y)
                 if res["Source"] == "validated-table":
                     continue
-                if off in (-15, -14):
+                if off == -14:
+                    # Inferred rule IR-5.
+                    want = ("generative-composite", "inferred-rule")
+                    self.assertIn("IR-5", res["Note"])
+                    self.assertIn("docs/sources/inferred-rules.md", res["Note"])
+                elif off == -15:
                     want = ("generative-composite", "best-guess")
                 else:
                     want = ("first-volume-canon", "source-derived")

@@ -41,7 +41,10 @@ def _expected(res, readings):
 # in Eastertide left the validated table for the canon tier, because the source's list
 # for them lacks the day's Midday Books (dev/source_corrections.WITHHELD_TABLE_KEYS).
 # They are still served, with more readings, under first-volume-canon.
-COVERAGE_RATCHET = int(os.environ.get("COVERAGE_RATCHET", "9387"))
+# And 9387 -> 9385: the Presentation on the Bun Barekendan Sunday (2010-02-14, 2021-02-14)
+# is served by inferred rule IR-7, with the Sunday's three Midday readings after the
+# validated entry's (dev/source_corrections.INFERRED_RULE_ADDITIONS).
+COVERAGE_RATCHET = int(os.environ.get("COVERAGE_RATCHET", "9385"))
 
 
 @requires_reference_cache
@@ -416,12 +419,18 @@ class TestAnnunciationCompositeCompleteness(unittest.TestCase):
             missing = [r for r in day["readings"] if r not in out]
             self.assertEqual(missing, [], f"{iso} dropped calendar reading(s): {missing}")
 
-    def test_2019_lenten_sunday_is_morning_gospel_then_proper(self):
-        # Sixth Sunday of Lent: the Sunday's morning Gospel stays, its Midday readings
-        # give way to the proper (p487.005-006). Was a superset carrying the three Midday
-        # readings; the cache agrees with the canon, so this is now exact.
+    def test_2019_lenten_sunday_is_morning_gospel_proper_then_the_sundays_midday(self):
+        # Sixth Sunday of Lent, inferred rule IR-5 (adopted 2026-12-09): the Sunday's
+        # morning Gospel, the proper, then the Sunday's three Midday readings. The source
+        # has the first eight; the three are registered in
+        # dev/source_corrections.INFERRED_RULE_ADDITIONS.
+        from dev.source_corrections import apply_inferred_rule_additions
         res = compute_armenian_lectionary(datetime.date(2019, 4, 7))
-        self.assertEqual(res["ReadingsList"], list(_ref_readings(2019, 4, 7)))
+        self.assertEqual(res["Confidence"], "inferred-rule")
+        self.assertEqual(
+            res["ReadingsList"],
+            apply_inferred_rule_additions("2019-04-07", list(_ref_readings(2019, 4, 7))))
+        self.assertEqual(len(res["ReadingsList"]), len(_ref_readings(2019, 4, 7)) + 3)
 
     def test_2001_lazarus_saturday_drops_its_midday_readings(self):
         # Lazarus Saturday: "read the day's Book and Gospel ... then begin the feast of

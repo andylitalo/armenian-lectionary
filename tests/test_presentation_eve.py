@@ -184,12 +184,21 @@ class TestEighthDayOfTheNativity(unittest.TestCase):
             res = engine._compute_lectionary(datetime.date(y, 1, day))
             self.assertEqual(res["ReadingsList"], [], day)
 
-    def test_the_barekendan_collision_stays_a_labeled_best_guess(self):
+    def test_the_barekendan_collision_follows_inferred_rule_ir4(self):
         # Գ p562.006-008 names both on the day and prints no rubric for which Midday
-        # is read, so the superset is not promoted.
-        res = engine._compute_lectionary(datetime.date(JAN13[-70][0], 1, 13))
-        self.assertEqual(res["Source"], "generative-composite")
-        self.assertEqual(res["Confidence"], "best-guess")
+        # is read. Inferred rule IR-4 (adopted 2026-12-09): both sets whole, the octave
+        # day's first, then the Barekendan's three.
+        for y in JAN13[-70]:
+            res = engine._compute_lectionary(datetime.date(y, 1, 13))
+            self.assertEqual(res["Source"], "generative-composite")
+            self.assertEqual(res["Confidence"], "inferred-rule")
+            self.assertIn("IR-4", res["Note"])
+            self.assertIn("docs/sources/inferred-rules.md", res["Note"])
+            self.assertEqual(res["ReadingsList"], [
+                "Luke 2.8-14", "Luke 2.15-20", "Luke 3.1-4.13",
+                "St. Paul's Epistle to the Colossians 2.8-15", "Luke 2.21",
+                "Isaiah 61.10-62.9", "St. Paul's Second Epistle to Timothy 2.15-26",
+                "John 6.15-21"], y)
 
 
 class TestJohnTheForerunnerMovedOutOfTheFast(unittest.TestCase):

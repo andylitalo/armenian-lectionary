@@ -234,6 +234,46 @@ def apply_nicholas_joined_saturday(day):
 
 
 # --------------------------------------------------------------------------- #
+# Readings an adopted inferred rule adds to the source's day
+#
+# Where a feast of the Lord or of the Mother of God meets a Sunday that has Midday
+# readings of its own, the print names both and is silent on the Sunday's readings.
+# The maintainer adopted two inferred rules for this on 2026-12-09
+# (docs/sources/inferred-rules.md), each resting on an official Օրացոյց or on the nearest
+# one by analogy. On the cached days they reach, the engine serves the source's list and
+# then the readings below, under Confidence "inferred-rule":
+#
+#   IR-7  the Presentation (Feb 14) on the Bun Barekendan Sunday: the Sunday's three
+#         Midday readings after the feast's. Antelias Օրացոյց 2021-02-14.
+#   IR-5  the Annunciation (Apr 7) on the Sixth Sunday of Great Lent: the Sunday's three
+#         Midday readings after the Annunciation's seven.
+#
+# These are NOT applied when the cache is read (the table is built from what the source
+# has). The oracle tests that compare a non-validated day with the source apply them to
+# the source's list first (``apply_inferred_rule_additions``), so the difference is
+# stated here and nowhere passes silently.
+# --------------------------------------------------------------------------- #
+INFERRED_RULE_ADDITIONS = {
+    "2010-02-14": ("IR-7", ("Isaiah 58.1-14",
+                            "St. Paul's Epistle to the Romans 13.11-14.26",
+                            "Matthew 6.1-21")),
+    "2021-02-14": ("IR-7", ("Isaiah 58.1-14",
+                            "St. Paul's Epistle to the Romans 13.11-14.26",
+                            "Matthew 6.1-21")),
+    "2019-04-07": ("IR-5", ("Isaiah 66.1-24",
+                            "St. Paul's Epistle to the Colossians 2.8-3.17",
+                            "Matthew 22.34-23.39")),
+}
+
+
+def apply_inferred_rule_additions(date_iso, readings):
+    """The source's readings for ``date_iso`` followed by what an adopted inferred rule
+    adds on that day (INFERRED_RULE_ADDITIONS); ``readings`` unchanged on any other day."""
+    _rule, added = INFERRED_RULE_ADDITIONS.get(date_iso, (None, ()))
+    return list(readings) + [r for r in added if r not in readings]
+
+
+# --------------------------------------------------------------------------- #
 # Table keys withheld from the validated build
 #
 # A coordinate listed here is cross-year consistent in the source and would be learned by
