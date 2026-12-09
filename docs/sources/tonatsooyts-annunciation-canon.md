@@ -13,6 +13,14 @@
 > **Feast:** Annunciation to the Theotokos — fixed date **April 7** (eve **April 6**,
 > the Նախатонак / pre-festive). Celebrated for **seven days**.
 
+> **Superseded (2026-12-07).** This page was made from the old OCR and its rendering of
+> the rubric is wrong in four places: there is no "seven days" (the print says the feast
+> "is kept on April seven"), the psalm is 67 and not 109, the Song of Songs reading is
+> missing, and nothing in the canon folds the eve's Gospels into April 7. The engine no
+> longer follows the "superset" approach described under "How the engine uses this
+> rubric". The canon as printed, quoted by line id, and what the engine now serves at
+> every position: [`verification-verify-annunciation.md`](verification-verify-annunciation.md).
+
 ---
 
 ## The rubric (as received)
