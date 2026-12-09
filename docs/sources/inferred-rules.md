@@ -169,7 +169,7 @@ sacredtradition.am pending the Օրացոյց.
 
 ## Proposed and lately decided
 
-IR-2, IR-3, IR-6 and IR-7 are adopted; IR-4 and IR-5 are proposed and nothing is built on them. Each is an open question from the verification of
+IR-2 to IR-7 are adopted. IR-4 and IR-5 were adopted on 2026-12-09 and are not yet built. Each is an open question from the verification of
 2026-12; the write-ups and line images are in the review report
 (`church/docs/lectionary-verification/report/`).
 
@@ -224,6 +224,8 @@ the feast's first, which is what the engine serves now as a best guess.
 (iii) on 2008-01-13: Colossians 2.8–15, Luke 2.21, then Isaiah 61.10–62.9, 2 Timothy
 2.15–26, John 6.15–21. Its author's inference, not a calendar.
 **Would confirm.** The Օրացոյց for 2008-01-13.
+**Status.** Adopted by the maintainer, 2026-12-09, as candidate (iii): both sets whole, the
+octave's first. No dated calendar yet stands behind it; the 2008 Օրացոյց is still wanted.
 
 ### IR-5. The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel
 
@@ -244,6 +246,17 @@ calendar.
 Annunciation's seven, then Luke 21.5–38, Isaiah 66.1–24, Colossians 2.8–3.17. The Sunday's
 readings are kept in every source; they differ only in order.
 **Would confirm.** The Օրացոյց for 2019-04-07.
+**Status.** Adopted by the maintainer, 2026-12-09: the Sunday's morning Gospel and its
+three Midday readings are kept beside the Annunciation's seven. The order stays as the
+engine has it (the Sunday's first) until the 2019 Օրացոյց is read.
+
+**IR-2 applied to December 5 (2026-12-09).** When St. Nicholas and Gregory the
+Wonderworker are joined on a Saturday, the print names Nicholas first (p575.024, p559.070),
+so his readings are the day's: Ezekiel 3.16–19, 2 Timothy 3.10–15, John 10.11–16. The
+Etchmiadzin Օրացոյց for 2026-12-05 prints exactly this. sacredtradition.am and the engine
+name Gregory first and serve the other canon on 2020-12-05 and 2026-12-05. The maintainer
+decided to follow the print and the Օրացոյց; not yet built, since it changes validated
+entries.
 
 ### IR-6. Two cells of the Great Paschal table corrected by its pattern
 
