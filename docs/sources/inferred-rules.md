@@ -147,6 +147,14 @@ only past year of that pair), and for 1932 (pair ԷԶ). The Mother See's Օրա�
 (decides between (a) and the alternative), and for 2024, January 18 and August 1 (decides
 (b)). No calendar yet printed can show ՂՁ, ՀԿ or ԿԾ; the first is 2048.
 
+**A second reading of the print (2026-12-09).** The Armenian Liturgical Companion
+(companion.achrct.org), an independent digitization of the Տօնացոյց, does not apply this
+rule: on 2016-07-23 it keeps St. Peter again, on 2024-01-18 and 2024-08-01 Tryphon twice,
+on 1996-01-27 and 1996-08-03 the Theologian twice. It lays the second letter's section down
+as printed, which confirms the transcription and is no evidence of what the Church
+published. The rule still rests on sacredtradition.am for 2016 alone; the Օրացոյց for 2016
+(or 1932), 2024 and 1996 would settle it either way.
+
 **Status.** Adopted by the maintainer, 2026-12-09. Fill convention (a) follows
 sacredtradition.am pending the Օրացոյց.
 
@@ -205,6 +213,9 @@ precedent disagree here, so this one needs the Օրացոյց more than the othe
 Barekendan Sunday; the Antelias Օրացոյց reads the feast's four readings and then the
 Sunday's three. That is a third candidate, and the best attested: (iii) both sets whole,
 the feast's first, which is what the engine serves now as a best guess.
+**A second reading of the print (2026-12-09).** The Armenian Liturgical Companion reads
+(iii) on 2008-01-13: Colossians 2.8–15, Luke 2.21, then Isaiah 61.10–62.9, 2 Timothy
+2.15–26, John 6.15–21. Its author's inference, not a calendar.
 **Would confirm.** The Օրացոյց for 2008-01-13.
 
 ### IR-5. The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel
@@ -216,6 +227,12 @@ no sentence on the morning Gospel, Luke 21.5–38.
 canon's weekday cases.
 **Precedent.** One cached day, 2019-04-07, for (i).
 **Would change.** 20 days; 2019-04-07 under (ii).
+**A second reading of the print (2026-12-09).** The Armenian Liturgical Companion on
+2019-04-07 has Luke 21.5–38 in the morning, and at Midday the Annunciation's seven
+readings followed by the Sunday's three (Isaiah 66.1–24, Colossians 2.8–3.17, Matthew
+22.34–23.39). So it keeps the morning Gospel, as (i), and also the Sunday's Midday, as the
+Antelias Օրացոյց does for the Presentation on 2021-02-14. Its author's inference, not a
+calendar.
 **Would confirm.** The Օրացոյց for 2019-04-07.
 
 ### IR-6. Two cells of the Great Paschal table corrected by its pattern
