@@ -155,6 +155,13 @@ as printed, which confirms the transcription and is no evidence of what the Chur
 published. The rule still rests on sacredtradition.am for 2016 alone; the Օրացոյց for 2016
 (or 1932), 2024 and 1996 would settle it either way.
 
+**A second publication (2026-12-09).** The Eastern Diocese's Vemkar Daily Lectionary,
+posted day by day in 2016, has Athanasius and Cyril's readings on July 23, the
+Theologian's on July 30, and the other six days to August 4 as (a) lays them. On
+2024-01-18 it names Tryphon with Anton, and again on August 1, against (b) and against
+sacredtradition.am; the readings do not differ. Part (b) changes names only and still
+wants the 2024 Օրացոյց.
+
 **Status.** Adopted by the maintainer, 2026-12-09. Fill convention (a) follows
 sacredtradition.am pending the Օրացոյց.
 
@@ -233,6 +240,9 @@ readings followed by the Sunday's three (Isaiah 66.1–24, Colossians 2.8–3.17
 22.34–23.39). So it keeps the morning Gospel, as (i), and also the Sunday's Midday, as the
 Antelias Օրացոյց does for the Presentation on 2021-02-14. Its author's inference, not a
 calendar.
+**A second publication (2026-12-09).** Vemkar's post of 2019-04-07 lists the
+Annunciation's seven, then Luke 21.5–38, Isaiah 66.1–24, Colossians 2.8–3.17. The Sunday's
+readings are kept in every source; they differ only in order.
 **Would confirm.** The Օրացոյց for 2019-04-07.
 
 ### IR-6. Two cells of the Great Paschal table corrected by its pattern
