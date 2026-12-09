@@ -26,7 +26,7 @@ book's own.
 |---|---|---|
 | IR-0 | The Great Paschal table continues by its 532-year pattern | adopted 2026-12-07 |
 | IR-1 | In a leap year no pooled saint is kept twice and none is omitted | adopted 2026-12-09 |
-| IR-2 | On a day printed "A, — and B" the first-named canon's readings are read | proposed; waiting for the Օրացոյց (2026-12-09) |
+| IR-2 | On a day printed "A, — and B" the first-named canon's readings are read | proposed; confirmed by the Antelias Օրացոյց 2026-12-09, awaiting adoption |
 | IR-3 | In the borrowed summer week, a Wednesday or Friday already read in January gives way to the next unread one | adopted 2026-12-09 |
 | IR-4 | The Nativity octave day on the Barekendan Sunday of the Catechumens | proposed; waiting for the 2008 Օրացոյց |
 | IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel | proposed; waiting for the 2019 Օրացոյց |
@@ -167,7 +167,10 @@ with none against.
 **Would change.** 18 days in type Ս (first 2060), where the print names the Atomians
 before Sargis and the engine reads Sargis's. 165 days rest on it.
 **Would confirm.** Any Օրացոյց entry with readings for a joined day: 2022-02-15 and
-2023-02-06 (both to hand). The maintainer is waiting for that check.
+2023-02-06 (both to hand).
+**Checked 2026-12-09.** The Antelias Օրացոյց lists only the first-named canon's readings on
+both days (Wisdom 6.12–21; Isaiah 18.7–19.7; 2 Corinthians 4.10–5.5; John 16.1–5). The rule
+is confirmed on the days checked and waits for the maintainer's word to be adopted.
 IR-1 (b) leans on this rule: dropping a companion's name changes no reading only if the
 first-named canon's are the ones read.
 
@@ -181,8 +184,8 @@ again. The same logic as IR-1.
 **Precedent.** sacredtradition.am reads the Third on 6 cached days, none against.
 **Would change.** Nothing; `verify/summer` already serves it as a best guess. 156 days.
 **Would confirm.** The Օրացոյց for 2021-08-06 (to hand), 2015-08-05 or 2026-08-07.
-**Status.** Adopted by the maintainer, 2026-12-09. The days stay marked best-guess until an
-Օրացոյց confirms them.
+**Status.** Adopted by the maintainer, 2026-12-09. **Confirmed** the same day by the Antelias
+Օրացոյց for 2021-08-06 (2 Timothy 3.1–7; John 6.64–72).
 
 ### IR-4. The Nativity octave day on the Barekendan Sunday of the Catechumens
 
@@ -194,6 +197,10 @@ three Gospels and the Barekendan's three readings.
 **Precedent.** One cached day, 2008-01-13, for (ii). The logic of the book and the
 precedent disagree here, so this one needs the Օրացոյց more than the others.
 **Would change.** 11 days; 2008-01-13 under (i).
+**Neighbouring precedent (2026-12-09).** On 2021-02-14 the Presentation fell on the Bun
+Barekendan Sunday; the Antelias Օրացոյց reads the feast's four readings and then the
+Sunday's three. That is a third candidate, and the best attested: (iii) both sets whole,
+the feast's first, which is what the engine serves now as a best guess.
 **Would confirm.** The Օրացոյց for 2008-01-13.
 
 ### IR-5. The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel
