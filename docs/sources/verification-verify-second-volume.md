@@ -217,7 +217,7 @@ Level of each fix: data (the laydown row), not code. The three engine changes ar
 the name comes from the record's canon list; February 13 composes the printed saint with
 the eve; the companion override is gone.
 
-## 6. Found and not fixed
+## 6. Found here; 6.2 to 6.4 since built
 
 ### 6.1 Leap years with Easter March 27 (2016): no printed note
 Section Զ prints Peter on July 23 (p569.032–034) and Athanasius, Cyril and the Theologian on
@@ -227,12 +227,20 @@ and Cyril on July 23 and the Theologian alone on July 30, the move the print wri
 the pair ԺԹ. The branch keeps the site's answer in two laydown rows with no line ids, basis
 "not printed". Decided 2026-12-09: the site is kept, under inferred rule IR-1 (`inferred-rules.md`).
 
-### 6.2 The validated table replays saints the print does not put there
-These days belong to the validated-table tier, so they are outside this class and unchanged.
+### 6.2 The validated table replays saints the print does not put there (built)
 In year-types with no cached year, the table's `{Zone}Saint` coordinate names one saint and
 the printed section another: 375 days, 48 day-cells, 21 year-types (after discounting
-differences that are only a companion in the name). The printed rows are already in the
-laydown; they do not fire because the table is asked first.
+differences that are only a companion in the name). The printed rows were already in the
+laydown; they did not fire because the table was asked first.
+
+**Built** (branch `build/tier`): the tier of section 6.4 serves the printed row on these
+days. Of the 375, the 28 of Easter March 22 had already come right when the summer pins
+were taken from the source; the other 347, in 20 year-types, changed saint and readings.
+Five more days changed readings on a leap row of inferred rule IR-1 (August 1 in 2048,
+2268, 2336 and 2420; July 31, 2488), and 95 days changed only a companion in the name
+(for example January 17 or 18 in 55 years, where the table named Tryphon beside Anton and
+the section keeps Tryphon on a day of his own). The table below is the record of what the
+engine served before; "print" is what it serves now.
 
 | Year-type | Days | Dates: engine vs print |
 |---|---|---|
@@ -258,12 +266,12 @@ laydown; they do not fire because the table is asked first.
 | April 19, common | 13 | January 31: engine «St. Sahak I the Parthian, Patriarch of Armenia»; print gregory_the_theologian |
 | April 25, common | 5 | January 26: engine «Sts. Eugenius, Macarius, Valerius, Candidus and Aquila»; print hermit_sts_tryphon_barsauma |
 
-### 6.3 Printed transfers and joined days the engine does not make
+### 6.3 Printed transfers and joined days the engine did not make (built)
 Outside the three windows. The preface (p555.026–029, image checked): «զորս յիշէ այս Երկրորդ
 հատորս, գիտացիր զի փոփոխին այնպիսիքն յայնմ ամի» ("those which this Second Volume mentions
 are the ones that change in that year"). All rows below were read on the images.
 
-| Section (Easter) | Printed | Lines | Engine, a year of the type |
+| Section (Easter) | Printed | Lines | Engine before, a year of the type |
 |---|---|---|---|
 | Ա (Mar 22) | Jan 17 Sat: Birth of John the Forerunner | p557.021–022 | 2285: Peter, Blaise, Absalom; the Forerunner is not named that January |
 | Ա (Mar 22) | Feb 21 Sat: Cyril of Jerusalem, joined with the patriarchs John | p557.039–044 | 2285: the patriarchs John only |
@@ -280,21 +288,71 @@ and leap years' January–February (read from the next section), were not compar
 joined days the engine already makes (for example Ձ Feb 4, Atomians with Mark; Ն Jan 31,
 Sahak moved because of the Presentation) passed.
 
-### 6.4 One rule for 6.2 and 6.3 (plan, not built)
-A Second Volume tier above the validated table, consulted only for year-types the cache
-never saw (an Easter month-day and parity with no year in 2001–2026). It reads a full
-laydown of the section's printed rows, not only the saint pools.
+**Built.** All seven are served as printed. The first (Ա, January 17) had already been made
+by the John the Forerunner tier on branch `verify/presentation-eve`. The rows are in the
+laydown with their line ids, twelve in all, each with a note saying whose day the moved
+feast left: the eleven days of the table above and section Ս's joint Monday (p619.064–065,
+Atomians named before Sargis, decided under IR-2). They cover the 94 pre-Lent cohort days
+`verification-verify-prelent.md` left as a best guess.
+
+| Row | Days in 2001–2532 | Readings | Changed |
+|---|--:|---|---|
+| Ա Feb 21: Cyril, — and the patriarchs John | 4 | Cyril's (p468.030–043) | name and readings |
+| Դ Jan 20: John the Forerunner | 12 | John's (p460.056–074) | name and readings |
+| Դ Jan 22: Sargis, — and the Atomians | 12 | Sargis's (p464.011–025) | name and readings |
+| Ը Jan 26: Atomians, — and Theodore | 18 | Atomians' (p464.046–059) | name |
+| Ձ Feb 4: Atomians, — and Mark | 15 | Atomians' | name |
+| Ձ Feb 11: Vardanank | 15 | Vardanank's (p465.065–080) | name and readings |
+| Ո Feb 12: Sukiasians, — and the Voskians | 19 | Sukiasians' (p464.060–073) | name |
+| Ս Feb 16: Atomians, — and Sargis | 18 | Atomians' | name and readings |
+| Ր Mar 17: Cyril, — and the patriarchs John | 13 | Cyril's | name |
+| Ր Mar 24: Descent into the Pit | 13 | the Pit's (p470.020–042) | name and readings |
+| Ր Apr 7: the Annunciation | 13 | the Annunciation's seven (p486.065–p487.008) | name; was a best guess naming the Pit too |
+
+The readings of each moved feast are its own First Volume canon, which the engine already
+held at the feast's usual coordinate in the validated table (John, the Vardanank, Cyril,
+the Pit), in the pre-Lent cohort (Sargis, the Atomians, the Sukiasians) or in the Canon of
+the Annunciation. The canon lines above were compared with the held readings in the
+transcription, not on the images; John's Malachi reading is printed Դ. 5–7 and cited 4.4–6
+as the site numbers it.
+
+Withdrawal. In every case the day a moved feast leaves is itself a printed row or the
+Presentation, so the row on that day is what withdraws it: in Ր the Pit's row takes the
+patriarchs' Saturday and the Annunciation's row takes the Pit's; in Ձ the Vardanank's row
+takes Mark's Monday. No feast of these rows is kept twice or dropped in any year of its
+type (`tests/test_second_volume_row.py`), and over the whole of 2001–2532 the count of
+commemorations kept twice in one liturgical year fell from 199 to 0.
+
+### 6.4 One rule for 6.2 and 6.3 (built)
+`_tier_second_volume_row`, first on the ladder, consulted only for year-types the cache
+never saw (an Easter month-day and parity with no year in 2001–2026; 42 of the 62 types,
+300 of the 532 years). A leap year's January and February are read from the first letter's
+section, as section 2 explains.
 
 1. A printed row naming a feast on a date outranks the table's replayed coordinate there.
-2. A feast the row moves is withdrawn from its usual coordinate in that year.
+2. A feast the row moves is withdrawn from its usual coordinate in that year. As built,
+   the print's own row on the vacated day does this (see 6.3); there is no separate
+   withdrawal rule, because no case needs one.
 3. Feasts joined on one line (the dash «— և») are served together, readings from the
    first-named, as the cycle tier already does for the pools.
+4. Where the ladder below already serves the row, with the same name and readings and not
+   as a best guess, the tier stands aside and the day keeps its `Source` (2,300 or so table
+   days, and the cycle tier's own).
+5. A day served from a printed row is `Source: second-volume-cycle`, `Confidence:
+   source-derived`. A day that rests on a row the print does not have is `Confidence:
+   inferred-rule`, with a Note naming IR-1 and `inferred-rules.md` (16 days: pairs ՂՁ, ՀԿ
+   and ԿԾ).
 
 Year-types the cache has seen keep the table untouched, so "0 wrong table hits" is not
-weakened. Work needed first: extend the laydown from the pools to every printed row
-(about 1,800 more rows, most of them Sundays and fixed feasts that need no rule), and trace
-the First Volume canon of each moved feast. It changes tier precedence, so it needs the
-maintainer's decision.
+weakened: no day of 2001–2027 changes. In all, 618 days of 2028–2532 changed.
+
+Not done: the laydown was not extended to every printed row (about 1,800 more, most of
+them Sundays and fixed feasts that need no rule). It holds the saint pools and the twelve
+rows of 6.3. The survey behind 6.3 compared some forty non-pool feasts by name and did not
+compare a leap year's January and February; a transfer outside that survey would still be
+served from the table. Two leap pairs with a cached year (ԷԶ, 2016; ԻԺ, 2024) are not
+touched by this tier, so their IR-1 days are served as before: July 23 and 30 by the cycle
+tier as `source-derived`, January 18 by the table.
 
 ### 6.5 Served-range names on table days (not this tier)
 2009-01-26 (print and site: Vahan with Eugenia, p603.046–047; engine: Vahan), 2015-01-22 and

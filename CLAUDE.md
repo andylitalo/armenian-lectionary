@@ -122,6 +122,18 @@ Working rules:
 - **The ladder ends in a `for`/`else` that raises.** Unreachable while `_tier_fallback` is
   last and unconditional, and stated so that a bad reorder fails naming the date and the
   ladder rather than as an `AttributeError` on `None` three lines later.
+- **`_tier_second_volume_row` is first, and fires only outside the reference cache.** It
+  serves the Second Volume's printed row (`second_volume_laydown.tsv`) in a year type --
+  Easter month-day and leap parity -- with no year in 2001-2026
+  (`_REFERENCE_CACHE_YEAR_TYPES`, fixed, not `MIN_YEAR`/`MAX_YEAR`), where the table only
+  replays a coordinate. It returns `None` in every cached year type, and wherever the
+  ladder below already serves the row, so its pins lie past `MAX_YEAR`. A row resting on
+  an inferred rule is served as `Confidence: "inferred-rule"` with a Note naming the rule.
+  A row headed by a canon outside the saint pools needs an entry in
+  `_SECOND_VOLUME_FEAST_CANONS`, or the build refuses it. Stated per year type and per
+  row in `tests/test_second_volume_row.py`; `dev/audit_shadowed_tiers.py` holds each of
+  its win days to the laydown (verdicts `printed` / `inferred-rule`), not to the table; plan and counts in
+  `docs/sources/verification-verify-second-volume.md` section 6.4.
 - **A new tier needs a pin.** `test_the_pins_cover_every_contended_adjacency` fails if a
   new adapter makes a fifth adjacency contended and nothing pins it. Find the date by
   scanning the range for days where more than one tier returns non-`None`.
