@@ -2,8 +2,9 @@
 
 Input: ``docs/sources/second_volume_laydown.tsv`` -- one row per printed day of the
 Tonatsoyts Second Volume (pp.557-639) that names a canon of the movable saint pools, with
-the line ids it was read from (grabar-ocr book-wide run, 2026-12-04). That table is the
-digitization; this script only lays it onto year-types. It reads nothing else, so it needs
+the line ids it was read from (grabar-ocr book-wide run, 2026-12-04), and the printed rows
+that move or join a feast outside the pools (verification-verify-second-volume.md, section
+6.3). That table is the digitization; this script only lays it onto year-types. It reads nothing else, so it needs
 neither the OCR nor the ground-truth cache, and it supersedes
 ``dev/build_second_volume_cycles.py`` (which read the old OCR's English translation).
 
@@ -12,6 +13,15 @@ the section printing that Easter date)::
 
     { "MM-DD": [zone, saint_id, [observance ids of the canons the line names, in order]] }
     { "MM-DD": {"common": <record or null>, "leap": <record or null>} }   # where they differ
+
+Two variants of the record:
+
+* a row whose first-named canon is not a pool saint is ``["FV", canon_id, [ids]]``: the
+  day's readings are that canon's own, which the engine holds elsewhere
+  (``engine._SECOND_VOLUME_FEAST_CANONS``), not in ``saint_readings.json``;
+* a row the print does not have, resting on an inferred rule (``basis`` starts ``not
+  printed: inferred rule IR-n``), carries the rule's id as a fourth element, so the engine
+  can say what the day rests on.
 
 How a year-type is assembled (preface, Third, p555.057-073; section Ք, p639.042-046):
 
@@ -28,6 +38,7 @@ import csv
 import datetime
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -37,6 +48,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LAYDOWN = os.path.join(HERE, os.pardir, "docs", "sources", "second_volume_laydown.tsv")
 OUT = L.SECOND_VOLUME_CYCLES_PATH
 LEAP_ONLY = "04-26"     # section Ք: no Easter of its own, the first letter of ՔՓ
+FEAST_ZONE = L._SECOND_VOLUME_FEAST_ZONE
 
 # observance (canon) id -> saint identity in saint_readings.json. The head canon of a line
 # supplies the day's readings; Gordius and Theodoron never head a line.
@@ -72,7 +84,25 @@ JOINED = {("abraham_and_khoren_moneyless", "theodoron_the_martyr"):
           "abraham_and_khoren_moneyless_and_theodoron"}
 
 
-def _record(date, canons):
+def _feast_record(canons):
+    """A row whose head is not a pool saint: its canon is named, not a saint_readings id."""
+    head = canons[0]
+    if head not in L._SECOND_VOLUME_FEAST_CANONS:
+        raise SystemExit(f"laydown row headed by {head!r}: neither a pool saint (SID) nor "
+                         f"a canon engine._SECOND_VOLUME_FEAST_CANONS can read")
+    return [FEAST_ZONE, head, list(canons)]
+
+
+def _record(date, canons, rule=None):
+    for canon in canons:
+        if canon not in L._OBSERVANCE_CATALOG:
+            raise SystemExit(f"laydown canon {canon!r} is not an observance id")
+    rec = (_pool_record(date, canons)
+           if canons[0] in SID or canons[0] == "hermit_st_anton" else _feast_record(canons))
+    return rec + [rule] if rule else rec
+
+
+def _pool_record(date, canons):
     month = int(date[:2])
     head = canons[0]
     want = ZONE_BY_MONTH[month]
@@ -96,8 +126,14 @@ def _record(date, canons):
     return [zone, sid, ids]
 
 
+def _rule(basis):
+    """The inferred rule a row rests on (``"IR-1"``), or None for a printed row."""
+    m = re.match(r"not printed: inferred rule (IR-\d+)", basis)
+    return m.group(1) if m else None
+
+
 def load_laydown(path=LAYDOWN):
-    """{section easter md: {"both": {date: canons}, "leap": {date: canons}}}"""
+    """{section easter md: {"both": {date: (canons, rule)}, "leap": {date: (canons, rule)}}}"""
     sections = {}
     with open(path, encoding="utf-8", newline="") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
@@ -106,7 +142,8 @@ def load_laydown(path=LAYDOWN):
             if row["date"] in sec[row["parity"]]:
                 raise SystemExit(f"duplicate laydown row: {row['taregir']} {row['date']} "
                                  f"{row['parity']}")
-            sec[row["parity"]][row["date"]] = row["canons"].split("+")
+            sec[row["parity"]][row["date"]] = (row["canons"].split("+"),
+                                               _rule(row["basis"]))
     return sections
 
 
@@ -125,8 +162,8 @@ def build(sections):
         leap.update({d: c for d, c in {**own["both"], **own["leap"]}.items() if d >= "03"})
         cyc = {}
         for date in sorted(set(common) | set(leap)):
-            c = _record(date, common[date]) if date in common else None
-            lp = _record(date, leap[date]) if date in leap else None
+            c = _record(date, *common[date]) if date in common else None
+            lp = _record(date, *leap[date]) if date in leap else None
             cyc[date] = c if c == lp else {"common": c, "leap": lp}
         out[md] = cyc
     return out

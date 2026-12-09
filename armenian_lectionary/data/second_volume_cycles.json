@@ -1,5 +1,26 @@
 {
  "03-22": {
+  "01-17": {
+   "common": [
+    "FV",
+    "feast_of_the_birth_of_st_john_the_forerunner",
+    [
+     "feast_of_the_birth_of_st_john_the_forerunner"
+    ]
+   ],
+   "leap": null
+  },
+  "02-21": {
+   "common": [
+    "FV",
+    "cyril_of_jerusalem_cyril_and_anna",
+    [
+     "cyril_of_jerusalem_cyril_and_anna",
+     "john_the_patriarch_of_jerusalem"
+    ]
+   ],
+   "leap": null
+  },
   "07-06": [
    "Tr",
    "cyprian_the_bishop",
@@ -286,6 +307,27 @@
   ]
  },
  "03-24": {
+  "01-20": {
+   "common": null,
+   "leap": [
+    "FV",
+    "feast_of_the_birth_of_st_john_the_forerunner",
+    [
+     "feast_of_the_birth_of_st_john_the_forerunner"
+    ]
+   ]
+  },
+  "01-22": {
+   "common": null,
+   "leap": [
+    "FV",
+    "sarkis",
+    [
+     "sarkis",
+     "atom"
+    ]
+   ]
+  },
   "07-08": [
    "Tr",
    "cyprian_the_bishop",
@@ -429,6 +471,27 @@
   ]
  },
  "03-25": {
+  "01-20": {
+   "common": [
+    "FV",
+    "feast_of_the_birth_of_st_john_the_forerunner",
+    [
+     "feast_of_the_birth_of_st_john_the_forerunner"
+    ]
+   ],
+   "leap": null
+  },
+  "01-22": {
+   "common": [
+    "FV",
+    "sarkis",
+    [
+     "sarkis",
+     "atom"
+    ]
+   ],
+   "leap": null
+  },
   "07-21": [
    "Tr",
    "peter_the_patriarch",
@@ -630,7 +693,8 @@
     "fathers_saints_athanasius",
     [
      "fathers_athanasius_and_cyril"
-    ]
+    ],
+    "IR-1"
    ]
   },
   "07-25": [
@@ -669,7 +733,8 @@
     "gregory_of_theologian",
     [
      "gregory_the_theologian"
-    ]
+    ],
+    "IR-1"
    ]
   },
   "08-01": [
@@ -741,6 +806,17 @@
     "peter_the_patriarch",
     [
      "peter_the_patriarch_blaise"
+    ]
+   ]
+  },
+  "01-26": {
+   "common": null,
+   "leap": [
+    "FV",
+    "atom",
+    [
+     "atom",
+     "theodore_the_tyron"
     ]
    ]
   },
@@ -861,6 +937,17 @@
      "hermit_st_anton"
     ]
    ]
+  },
+  "01-26": {
+   "common": [
+    "FV",
+    "atom",
+    [
+     "atom",
+     "theodore_the_tyron"
+    ]
+   ],
+   "leap": null
   },
   "07-25": {
    "common": [
@@ -1142,7 +1229,8 @@
     "hermits_saints_anton",
     [
      "hermit_st_anton"
-    ]
+    ],
+    "IR-1"
    ]
   },
   "01-19": {
@@ -1731,7 +1819,8 @@
     "cyricus_and_his",
     [
      "cyricus_and_his_mother"
-    ]
+    ],
+    "IR-1"
    ]
   },
   "01-23": {
@@ -1768,7 +1857,8 @@
     [
      "fathers_athanasius_and_cyril",
      "gregory_the_theologian"
-    ]
+    ],
+    "IR-1"
    ]
   },
   "08-02": [
@@ -1902,7 +1992,8 @@
     "vahan_of_goghtn",
     [
      "vahan_of_goghtn"
-    ]
+    ],
+    "IR-1"
    ]
   },
   "01-24": {
@@ -1939,7 +2030,8 @@
     "gregory_of_theologian",
     [
      "gregory_the_theologian"
-    ]
+    ],
+    "IR-1"
    ]
   },
   "08-03": [
@@ -2091,6 +2183,27 @@
     "fathers_saints_athanasius",
     [
      "fathers_athanasius_and_cyril"
+    ]
+   ]
+  },
+  "02-04": {
+   "common": null,
+   "leap": [
+    "FV",
+    "atom",
+    [
+     "atom",
+     "mark_the_bishop_pionius"
+    ]
+   ]
+  },
+  "02-11": {
+   "common": null,
+   "leap": [
+    "FV",
+    "vartan_the_general",
+    [
+     "vartan_the_general"
     ]
    ]
   },
@@ -2269,8 +2382,30 @@
     "fathers_saints_athanasius",
     [
      "fathers_athanasius_and_cyril"
-    ]
+    ],
+    "IR-1"
    ]
+  },
+  "02-04": {
+   "common": [
+    "FV",
+    "atom",
+    [
+     "atom",
+     "mark_the_bishop_pionius"
+    ]
+   ],
+   "leap": null
+  },
+  "02-11": {
+   "common": [
+    "FV",
+    "vartan_the_general",
+    [
+     "vartan_the_general"
+    ]
+   ],
+   "leap": null
   },
   "08-03": [
    "Tr",
@@ -3401,6 +3536,17 @@
      "gregory_the_theologian"
     ]
    ]
+  },
+  "02-12": {
+   "common": null,
+   "leap": [
+    "FV",
+    "sukiasian",
+    [
+     "sukiasian",
+     "voskian"
+    ]
+   ]
   }
  },
  "04-14": {
@@ -3619,6 +3765,17 @@
      "gregory_the_theologian"
     ]
    ]
+  },
+  "02-12": {
+   "common": [
+    "FV",
+    "sukiasian",
+    [
+     "sukiasian",
+     "voskian"
+    ]
+   ],
+   "leap": null
   }
  },
  "04-15": {
@@ -4647,6 +4804,17 @@
     ]
    ]
   },
+  "02-16": {
+   "common": null,
+   "leap": [
+    "FV",
+    "atom",
+    [
+     "atom",
+     "sarkis"
+    ]
+   ]
+  },
   "08-07": [
    "Tr",
    "200_fathers_of",
@@ -4932,6 +5100,17 @@
      "gregory_the_illuminator_sons_and_grandsons"
     ]
    ]
+  },
+  "02-16": {
+   "common": [
+    "FV",
+    "atom",
+    [
+     "atom",
+     "sarkis"
+    ]
+   ],
+   "leap": null
   },
   "08-08": [
    "Tr",
@@ -5817,6 +5996,28 @@
     ]
    ]
   },
+  "03-17": [
+   "FV",
+   "cyril_of_jerusalem_cyril_and_anna",
+   [
+    "cyril_of_jerusalem_cyril_and_anna",
+    "john_the_patriarch_of_jerusalem"
+   ]
+  ],
+  "03-24": [
+   "FV",
+   "gregory_the_illuminator_descent",
+   [
+    "gregory_the_illuminator_descent"
+   ]
+  ],
+  "04-07": [
+   "FV",
+   "annunciation_to_the_virgin",
+   [
+    "annunciation_to_the_virgin"
+   ]
+  ],
   "08-04": [
    "Tr",
    "200_fathers_of",

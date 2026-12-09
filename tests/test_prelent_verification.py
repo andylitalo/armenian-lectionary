@@ -99,17 +99,31 @@ class TestTheSecondVolumeMovesTheCohort(unittest.TestCase):
         for d in (D(2036, 2, 14), D(2006, 2, 14)):
             self.assertNotEqual(_day(d)["Source"], "first-volume-cohort", d)
 
-    def test_days_the_layout_does_not_model_yet_are_not_called_source_derived(self):
+    def test_days_the_layout_does_not_model_are_served_from_the_printed_row(self):
+        """The five year types whose section sets a cohort day out differently from the
+        layout. The layout still calls them a best guess; the Second Volume row above it
+        on the ladder is what is served (tests/test_second_volume_row.py states each)."""
         cases = (
-            (D(2035, 1, 20), "sarkis"),    # Դ p564.023-030: John's day, Sarkis moves
-            (D(2035, 1, 22), "atom"),      # Դ: Sarkis and the Atomians
-            (D(2060, 2, 16), "sarkis"),    # Ս p619.064-065: Atomians named first
-            (D(2032, 1, 26), "atom"),      # Ը p573.049-050: and Theodore
-            (D(2064, 2, 4), "atom"),       # Ձ p593.010-012: and Mark, Pionius
-            (D(2036, 2, 12), "sukiasian"),  # Ո p608.018-019: and the Voskians
+            D(2035, 1, 20),    # Դ p564.023-030: John's day, Sarkis moves
+            D(2035, 1, 22),    # Դ: Sarkis and the Atomians
+            D(2060, 2, 16),    # Ս p619.064-065: Atomians named first
+            D(2032, 1, 26),    # Ը p573.049-050: and Theodore
+            D(2064, 2, 4),     # Ձ p593.010-012: and Mark, Pionius
+            D(2036, 2, 12),    # Ո p608.018-019: and the Voskians
         )
-        for d, sid in cases:
-            self._cohort(d, readings_of=sid, confidence="best-guess")
+        for d in cases:
+            self.assertEqual(engine._prelent_cohort_confidence(d), "best-guess", d)
+            res = _day(d)
+            self.assertEqual(res["Source"], "second-volume-cycle", d)
+            self.assertEqual(res["Confidence"], "source-derived", d)
+
+    def test_no_cohort_day_is_served_as_a_guess(self):
+        """All 94 such days in 2001-2532 have a printed row; none is left to the layout."""
+        for year in range(engine.MIN_YEAR, 2533):
+            for d in engine._prelent_cohort_layout(year):
+                res = _day(d)
+                if res["Source"] == "first-volume-cohort":
+                    self.assertEqual(res["Confidence"], "source-derived", d)
 
     def test_nothing_in_the_served_range_is_a_guess(self):
         for year in range(engine.MIN_YEAR, engine.MAX_YEAR + 1):

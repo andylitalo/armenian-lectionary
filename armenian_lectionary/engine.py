@@ -715,7 +715,10 @@ SECOND_VOLUME_CYCLES_PATH = os.path.join(
 def _load_cycle_saints():
     """Per-year-type saint placements distilled from the Tonatsoyts Second Volume,
     keyed by Julian Easter date -> {"MM-DD": [zone, saint_id, [canon ids]]} (see
-    dev/build_cycles_from_laydown.py and docs/sources/second_volume_laydown.tsv). A Gregorian year is matched to the cycle whose
+    dev/build_cycles_from_laydown.py and docs/sources/second_volume_laydown.tsv). A record
+    whose zone is _SECOND_VOLUME_FEAST_ZONE names a canon outside the saint pools, and a
+    fourth element names the inferred rule a row rests on; only _second_volume_row reads
+    either. A Gregorian year is matched to the cycle whose
     Julian Easter equals its Gregorian Easter date -- valid because Easter (a Sunday)
     fixes the year's weekday grid for post-Feb-29 dates. Absent in a thin checkout ->
     {} -> the cycle tier is inert and the engine behaves exactly as before."""
@@ -958,6 +961,22 @@ def _cycle_label(canons):
     return name.render()
 
 
+def _cycle_record(d: datetime.date):
+    """The laydown record for ``d`` in the Second Volume section of its year type --
+    ``[zone, saint_id, [canon ids]]``, with the inferred rule's id as a fourth element
+    where the row rests on one -- or None where that section has no row for the date."""
+    e = calculate_gregorian_easter(d.year)
+    cyc = _CYCLE_SAINTS.get(f"{e.month:02d}-{e.day:02d}")
+    if not cyc:
+        return None
+    rec = cyc.get(f"{d.month:02d}-{d.day:02d}")
+    if isinstance(rec, dict):
+        # Leap-conditional placement: a leap year advances the summer Saturday chain, so
+        # the same Easter date ships a distinct leap-parity saint (build-time keyed).
+        rec = rec.get("leap" if calendar.isleap(d.year) else "common")
+    return rec or None
+
+
 def _cycle_saint(d: datetime.date, on_presentation_eve: bool = False):
     """Authoritative saint for a saint-weekday from the Tonatsoyts Second Volume cycle
     matched to this year's Easter. Returns (zone, sid, label, readings) or None.
@@ -981,15 +1000,7 @@ def _cycle_saint(d: datetime.date, on_presentation_eve: bool = False):
         # Thaddeus and Sandoukht, p636.015) is the BASE _presentation_eve_composite adds
         # the eve's block to; only that caller asks for it.
         return None
-    e = calculate_gregorian_easter(d.year)
-    cyc = _CYCLE_SAINTS.get(f"{e.month:02d}-{e.day:02d}")
-    if not cyc:
-        return None
-    rec = cyc.get(f"{d.month:02d}-{d.day:02d}")
-    if isinstance(rec, dict):
-        # Leap-conditional placement: a leap year advances the summer Saturday chain, so
-        # the same Easter date ships a distinct leap-parity saint (build-time keyed).
-        rec = rec.get("leap" if calendar.isleap(d.year) else "common")
+    rec = _cycle_record(d)
     if not rec:
         return None
     stored_zone, sid = rec[0], rec[1]
@@ -1009,6 +1020,111 @@ def _cycle_saint(d: datetime.date, on_presentation_eve: bool = False):
                 _SAINT_LABEL.get(stored_zone, {}).get(sid, sid)
             return z, sid, label, list(refs)
     return None
+
+
+# --------------------------------------------------------------------------- #
+# The Second Volume's printed row, in a year type the reference calendar never saw
+#
+# The validated table is keyed by liturgical coordinate and learned from the reference
+# years 2001-2026. A year type -- an Easter month-day and a leap parity -- with no year in
+# that range was never compared with it: there the table only replays a coordinate, and on
+# the movable saint days it replays a saint the year type's own Second Volume section does
+# not put on that date (docs/sources/verification-verify-second-volume.md, sections 6.2 and
+# 6.3). In those year types the printed row is served instead (_tier_second_volume_row).
+# The book says as much of itself (preface, First, p555.026-033): what the Second Volume
+# names is what changes in that year; what it does not name follows the First Volume.
+#
+# The rows are the laydown's (docs/sources/second_volume_laydown.tsv, built into
+# second_volume_cycles.json): the pool saints of every section, and the printed rows that
+# move or join a feast outside the pools. A row that moves a feast onto a date is the
+# print's; so is the row on the date the feast left (section Ր: the Descent into the Pit
+# on March 24, and the Annunciation alone on April 7), so the feast is not kept twice.
+# --------------------------------------------------------------------------- #
+
+# The years of the sacredtradition.am reference cache (dev/reference_data). Fixed: it is a
+# fact about what the validated table was compared with, not the supported range, which is
+# env-overridable.
+_REFERENCE_CACHE_YEARS = range(2001, 2027)
+
+
+def _year_type(year: int):
+    """(Easter "MM-DD", is leap): what fixes which Second Volume rows a civil year reads.
+    A leap year reads January and February from the next section (its first letter) and
+    the rest from its own, so the two parities of one Easter date are different years."""
+    e = calculate_gregorian_easter(year)
+    return f"{e.month:02d}-{e.day:02d}", calendar.isleap(year)
+
+
+_REFERENCE_CACHE_YEAR_TYPES = frozenset(_year_type(y) for y in _REFERENCE_CACHE_YEARS)
+
+# Zone marker of a laydown record whose first-named canon is not a pool saint: its
+# readings are a First Volume canon held elsewhere in the engine, named below.
+_SECOND_VOLUME_FEAST_ZONE = "FV"
+
+# Canon id -> where the engine holds that canon's readings. Every canon that heads a
+# non-pool laydown row is here (dev/build_cycles_from_laydown.py refuses a row otherwise):
+#   ("table", keyspace, key)  the validated table's entry at the canon's usual coordinate
+#   ("cohort",)               the pre-Lent cohort's First Volume proper (_PRELENT_COHORT)
+#   ("annunciation",)         the Canon of the Annunciation for the day April 7 falls on
+# The First Volume lines of each canon, against which the held readings were compared:
+_SECOND_VOLUME_FEAST_CANONS = {
+    "feast_of_the_birth_of_st_john_the_forerunner": ("table", "PnJohn", "John"),  # p460.056-074
+    "sarkis": ("cohort",),                                          # p464.011-025
+    "atom": ("cohort",),                                            # p464.046-059
+    "sukiasian": ("cohort",),                                       # p464.060-073
+    "vartan_the_general": ("table", "E", -52),                      # p465.065-080
+    "cyril_of_jerusalem_cyril_and_anna": ("table", "E", -36),       # p468.030-043
+    "gregory_the_illuminator_descent": ("table", "E", -15),         # p470.020-042
+    "annunciation_to_the_virgin": ("annunciation",),                # p486.055-p487.041
+}
+
+
+def _second_volume_feast_readings(canon: str, d: datetime.date):
+    """The readings of a canon outside the saint pools that a Second Volume row puts on
+    ``d``, or None if the engine cannot produce them (then the row is not served)."""
+    held = _SECOND_VOLUME_FEAST_CANONS.get(canon)
+    if held is None:
+        return None
+    if held[0] == "table":
+        entry = _TABLES.get(held[1], {}).get(held[2])
+        # The entry must be that canon's: a rebuilt table that moved it must not lend
+        # another observance's readings to this name.
+        if not entry or canon not in entry.get("observance_ids", ()):
+            return None
+        return list(entry["readings"])
+    if held[0] == "cohort":
+        return next((list(reads) for sid, _off, _shift, _label, reads in _PRELENT_COHORT
+                     if sid == canon), None)
+    return _annunciation_composite(d)
+
+
+def _second_volume_row(d: datetime.date):
+    """What the Second Volume section of ``d``'s year type prints for the date, if no year
+    of that type is in the reference cache: ``(label, readings, season, rule)`` or None.
+
+    ``season`` is None for a canon outside the saint pools (the caller keeps the day's
+    own). ``rule`` is the id of the inferred rule the row rests on ("IR-1"), None for a
+    printed row. February 13 is left to the Presentation-eve composite, which takes the
+    printed saint as its base."""
+    if not _CYCLE_SAINTS or (d.month, d.day) == (2, 13):
+        return None
+    if _year_type(d.year) in _REFERENCE_CACHE_YEAR_TYPES:
+        return None
+    rec = _cycle_record(d)
+    if not rec:
+        return None
+    rule = rec[3] if len(rec) > 3 else None
+    if rec[0] == _SECOND_VOLUME_FEAST_ZONE:
+        label = _cycle_label(rec[2])
+        refs = _second_volume_feast_readings(rec[1], d)
+        if not label or not refs:
+            return None
+        return label, refs, None, rule
+    cy = _cycle_saint(d)
+    if cy is None:
+        return None
+    zone, sid, label, refs = cy
+    return label, refs, season_for(zone + "Saint", sid), rule
 
 
 def coords_for(d: datetime.date) -> dict:
@@ -2696,8 +2812,10 @@ def _prelent_cohort_confidence(d):
     either leaves alone or moves the way the layout does.
 
     ``best-guess`` on the few days where that calendar sets the day out differently from
-    the layout, and the difference is not modelled yet (see
-    docs/sources/verification-verify-prelent.md, "Not built"):
+    the layout. The layout does not model them; the Second Volume's own rows do, and
+    _tier_second_volume_row serves those above this tier, so this answer is reached only
+    where second_volume_cycles.json is absent (see
+    docs/sources/verification-verify-prelent.md):
 
       * Դ (Easter-70 = Jan 14): the Nativity of John the Forerunner takes Sarkis's
         Saturday and Sarkis joins the Atomians on Monday (p564.023-030); the layout
@@ -3863,6 +3981,26 @@ class _TierResult:
 # reads as twelve short decisions rather than twelve paragraphs of text.
 # --------------------------------------------------------------------------- #
 
+_NOTE_SECOND_VOLUME_ROW = (
+    "Day set by the Tonatsoyts Second Volume calendar for this year type (matched by this "
+    "year's Easter date; a leap year reads January and February from the next section, as "
+    "the book directs): the observance the printed line names, with its own proper "
+    "readings -- on a line that joins two, those of the first named. No year of this type "
+    "is in the reference calendar, so the printed line is served in place of the validated "
+    "table's entry for the day. Source-derived, not cross-year cache-validated.")
+
+_NOTE_SECOND_VOLUME_IR_1 = (
+    "Day set by inferred rule IR-1 (docs/sources/inferred-rules.md), not by a printed "
+    "line. A leap year reads the Tonatsoyts Second Volume from two sections; where the two "
+    "as printed would keep a saint of the post-Nativity pool twice, or not at all, the "
+    "saint is kept once, as the book's own leap-year notes do for the pairs they name. The "
+    "readings are the proper of the first saint named. Not printed and not cross-year "
+    "cache-validated; filter on Source/Confidence if you need only printed or validated "
+    "days.")
+
+# Inferred rule id (the fourth element of a laydown record) -> the Note that names it.
+_NOTE_SECOND_VOLUME_INFERRED_RULES = {"IR-1": _NOTE_SECOND_VOLUME_IR_1}
+
 _NOTE_PRELENT_COHORT = (
     "Readings from the Tōnats'oyts First Volume (pp.464-465); the Second Volume "
     "names this feast per year-type and defers its readings there. Verse ranges "
@@ -3950,6 +4088,35 @@ _NOTE_NATIVITY_OCTAVE = (
 _NOTE_FALLBACK = (
     "This day falls in the winter ferial zone whose ordered saint/fast tracks are not "
     "yet modeled; readings unavailable.")
+
+
+def _tier_second_volume_row(d):
+    # The Second Volume's own row for the date, in a year type (Easter month-day and leap
+    # parity) with no year in the reference cache -- where the validated table below can
+    # only replay a coordinate it was never compared on. First on the ladder for that
+    # reason, and above the pre-Lent cohort because the rows that join or move a cohort
+    # feast are the Second Volume's too. See _second_volume_row.
+    row = _second_volume_row(d)
+    if row is None:
+        return None
+    label, refs, season, rule = row
+    below = next(r for r in (tier(d) for tier in _TIERS[_TIERS.index(
+        _tier_second_volume_row) + 1:]) if r is not None)
+    if rule is not None:
+        # A row the print does not have: never passed off as the table's or the print's.
+        return _TierResult(
+            label=label, season=season or below.season, readings=refs,
+            source="second-volume-cycle", confidence="inferred-rule",
+            note=_NOTE_SECOND_VOLUME_INFERRED_RULES[rule])
+    if (below.label == label and below.readings == refs
+            and below.confidence != "best-guess"):
+        # The ladder below already serves the printed row, name and readings: the day
+        # keeps the provenance it has (two witnesses agree; nothing is being corrected).
+        return None
+    return _TierResult(
+        label=label, season=season or below.season, readings=refs,
+        source="second-volume-cycle", confidence="source-derived",
+        note=_NOTE_SECOND_VOLUME_ROW)
 
 
 def _tier_prelent_cohort(d):
@@ -4180,6 +4347,7 @@ def _tier_fallback(d):
 
 
 _TIERS = (
+    _tier_second_volume_row,
     _tier_prelent_cohort, _tier_validated_table, _tier_embedded_composite,
     _tier_cycle_saint, _tier_generative_saint,
     _tier_annunciation, _tier_presentation_eve,
