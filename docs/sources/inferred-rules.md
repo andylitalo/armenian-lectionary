@@ -26,11 +26,11 @@ book's own.
 |---|---|---|
 | IR-0 | The Great Paschal table continues by its 532-year pattern | adopted 2026-12-07 |
 | IR-1 | In a leap year no pooled saint is kept twice and none is omitted | adopted 2026-12-09 |
-| IR-2 | On a day printed "A, — and B" the first-named canon's readings are read | proposed |
-| IR-3 | In the borrowed summer week, a Wednesday or Friday already read in January gives way to the next unread one | proposed |
-| IR-4 | The Nativity octave day on the Barekendan Sunday of the Catechumens | proposed |
-| IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel | proposed |
-| IR-6 | The Great Paschal table's two cells for 1956 and 2040 are corrected by its pattern | proposed |
+| IR-2 | On a day printed "A, — and B" the first-named canon's readings are read | proposed; waiting for the Օրացոյց (2026-12-09) |
+| IR-3 | In the borrowed summer week, a Wednesday or Friday already read in January gives way to the next unread one | adopted 2026-12-09 |
+| IR-4 | The Nativity octave day on the Barekendan Sunday of the Catechumens | proposed; waiting for the 2008 Օրացոյց |
+| IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel | proposed; waiting for the 2019 Օրացոյց |
+| IR-6 | The Great Paschal table's two cells for 1956 and 2040 are corrected by its pattern | adopted 2026-12-09 |
 
 ---
 
@@ -150,9 +150,9 @@ sacredtradition.am pending the Օրացոյց.
 
 ---
 
-## Proposed
+## Proposed and lately decided
 
-None of these is built as a rule. Each is an open question from the verification of
+IR-3 and IR-6 are adopted; IR-2, IR-4 and IR-5 are proposed and nothing is built on them. Each is an open question from the verification of
 2026-12; the write-ups and line images are in the review report
 (`church/docs/lectionary-verification/report/`).
 
@@ -166,7 +166,8 @@ print) and never says whose Midday readings are read.
 with none against.
 **Would change.** 18 days in type Ս (first 2060), where the print names the Atomians
 before Sargis and the engine reads Sargis's. 165 days rest on it.
-**Would confirm.** Any Օրացոյց entry with readings for a joined day, e.g. 2022-02-15.
+**Would confirm.** Any Օրացոյց entry with readings for a joined day: 2022-02-15 and
+2023-02-06 (both to hand). The maintainer is waiting for that check.
 IR-1 (b) leans on this rule: dropping a companion's name changes no reading only if the
 first-named canon's are the ones read.
 
@@ -179,7 +180,9 @@ which are after the octave of the Nativity", p569.025–031): what January used 
 again. The same logic as IR-1.
 **Precedent.** sacredtradition.am reads the Third on 6 cached days, none against.
 **Would change.** Nothing; `verify/summer` already serves it as a best guess. 156 days.
-**Would confirm.** The Օրացոյց for 2015-08-05 or 2026-08-07.
+**Would confirm.** The Օրացոյց for 2021-08-06 (to hand), 2015-08-05 or 2026-08-07.
+**Status.** Adopted by the maintainer, 2026-12-09. The days stay marked best-guess until an
+Օրացոյց confirms them.
 
 ### IR-4. The Nativity octave day on the Barekendan Sunday of the Catechumens
 
@@ -212,4 +215,5 @@ pattern and the page image suggest ՒՑ.
 not such a pair and ՒՑ is.
 **Would change.** Two cells of `great_paschal_cycle_index.csv`; no served reading (the
 engine chooses the section by the Gregorian Easter date).
-**Would confirm.** A second look at the two cells on the page image.
+**Status.** Adopted by the maintainer, 2026-12-09; both cells corrected to ՒՑ on branch
+`data/paschal-table-full` (`Origin` = `corrected`). The 2040 cell was not re-read on the image.
