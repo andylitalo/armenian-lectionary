@@ -72,11 +72,12 @@ Checks made against the page image: the first 8 columns of all 19 generated rows
 cells, read at reduced size) agree with the computation, and the 2268 cell reads `ՔՓ`.
 The other 209 generated cells have **not** been compared with the print.
 
-The leap rule reproduces every transcribed leap year but two: **1956 and 2040**, which the
-CSV has as `ԻՑ` where the rule gives `ՒՑ`. On the image the 1956 cell's first letter has
-its arm at mid-height, like Ւ, not Ի; these look like slips in typing, since Ի and Ւ are
-near-identical in this face. The transcribed rows are left as typed, pending the owner's
-decision.
+The leap rule reproduces every transcribed leap year but two: **1956 and 2040**, which
+were typed as `ԻՑ` where the rule gives `ՒՑ`. Every leap pair in the table is two
+consecutive letters in reverse order; `ԻՑ` is not such a pair and `ՒՑ` is. On the image the
+1956 cell's first letter has its arm at mid-height, like Ւ, not Ի; the two letters are
+near-identical in this face. Both cells now read `ՒՑ`, with `Origin` = `corrected`
+(maintainer's decision, 2026-12-09). The 2040 cell was not re-read on the image.
 
 > Practical upshot: because the Taregir is a closed form, the table can be regenerated
 > or extended to any year, and any future OCR can be checked against it automatically
@@ -142,5 +143,5 @@ to obtain next — and this index is the key that unlocks it.
 
 ## Files
 
-- [`great_paschal_cycle_index.csv`](great_paschal_cycle_index.csv) — `Year, Taregir, Veradir, Origin` (1909–2440: 1909–2079 transcribed with 2034 corrected, 2080–2440 generated), validated 532/532 on the Easter letter.
+- [`great_paschal_cycle_index.csv`](great_paschal_cycle_index.csv) — `Year, Taregir, Veradir, Origin` (1909–2440: 1909–2079 transcribed with 2034 corrected and the 1956 and 2040 leap pairs corrected to `ՒՑ`, 2080–2440 generated), validated 532/532 on the Easter letter.
 - [`../../dev/paschal_index.py`](../../dev/paschal_index.py) — `taregir_for`, `julian_easter[_gregorian]`, `validate_csv`; run directly to re-validate.
