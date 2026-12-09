@@ -28,7 +28,7 @@
    "PnFer": 2,
    "AdvSatL": 165,
    "AdvSatBL": 165,
-   "AdvSat": 13,
+   "AdvSat": 14,
    "AdvSatB": 6,
    "PnSaintMD": 36,
    "PnSaintB": 44,
@@ -77,7 +77,7 @@
    "AS": 28,
    "EX": 67,
    "HEB": 294,
-   "HE": 29,
+   "HE": 30,
    "HEpB": 90,
    "HEp": 8,
    "TH": 0,
@@ -22624,15 +22624,15 @@
     ]
    },
    "52:2:Sat": {
-    "feast": "Sts. Gregory and Nicholas the Wonderworkers, and the Other Nicholas the Bishop and Myron the Bishop",
+    "feast": "St. Nicholas the Wonderworker, Bishop of Myra — Sts. Gregory the Wonderworker, Nicholas the Bishop and Myron the Bishop",
     "observance_ids": [
-     "gregory_and_nicholas_wonderworkers"
+     "nicholas_wonderworker_the_bishop",
+     "gregory_the_wonderworker"
     ],
     "readings": [
-     "Wisdom 10.9-12",
-     "John 10.11-16",
-     "Malachi 2.5-7",
-     "St. Peter's First Epistle General 5.1-7"
+     "Ezekiel 3.16-19",
+     "St. Paul's Second Epistle to Timothy 3.10-15",
+     "John 10.11-16"
     ]
    },
    "48:2:Tue": {
@@ -24601,15 +24601,15 @@
     ]
    },
    "52:4:Sat": {
-    "feast": "Sts. Gregory and Nicholas the Wonderworkers, and the Other Nicholas the Bishop and Myron the Bishop",
+    "feast": "St. Nicholas the Wonderworker, Bishop of Myra — Sts. Gregory the Wonderworker, Nicholas the Bishop and Myron the Bishop",
     "observance_ids": [
-     "gregory_and_nicholas_wonderworkers"
+     "nicholas_wonderworker_the_bishop",
+     "gregory_the_wonderworker"
     ],
     "readings": [
-     "Wisdom 10.9-12",
-     "John 10.11-16",
-     "Malachi 2.5-7",
-     "St. Peter's First Epistle General 5.1-7"
+     "Ezekiel 3.16-19",
+     "St. Paul's Second Epistle to Timothy 3.10-15",
+     "John 10.11-16"
     ]
    },
    "48:4:Tue": {
@@ -25643,6 +25643,17 @@
    }
   },
   "AdvSat": {
+   "2:Sat": {
+    "feast": "St. Nicholas the Wonderworker, Bishop of Myra",
+    "observance_ids": [
+     "nicholas_wonderworker_the_bishop"
+    ],
+    "readings": [
+     "Ezekiel 3.16-19",
+     "St. Paul's Second Epistle to Timothy 3.10-15",
+     "John 10.11-16"
+    ]
+   },
    "3:Sat": {
     "feast": "Sts. James of Nisibis, Marouke the Hermit and Mellitus the Bishop",
     "observance_ids": [
@@ -52838,15 +52849,15 @@
     ]
    },
    "52:20": {
-    "feast": "Sts. Gregory and Nicholas the Wonderworkers, and the Other Nicholas the Bishop and Myron the Bishop",
+    "feast": "St. Nicholas the Wonderworker, Bishop of Myra — Sts. Gregory the Wonderworker, Nicholas the Bishop and Myron the Bishop",
     "observance_ids": [
-     "gregory_and_nicholas_wonderworkers"
+     "nicholas_wonderworker_the_bishop",
+     "gregory_the_wonderworker"
     ],
     "readings": [
-     "Wisdom 10.9-12",
-     "John 10.11-16",
-     "Malachi 2.5-7",
-     "St. Peter's First Epistle General 5.1-7"
+     "Ezekiel 3.16-19",
+     "St. Paul's Second Epistle to Timothy 3.10-15",
+     "John 10.11-16"
     ]
    },
    "48:16": {
@@ -54490,6 +54501,17 @@
      "Isaiah 36.1-9",
      "St. Paul's First Epistle to the Thessalonians 1.1-10",
      "Luke 12.13-31"
+    ]
+   },
+   "20": {
+    "feast": "St. Nicholas the Wonderworker, Bishop of Myra",
+    "observance_ids": [
+     "nicholas_wonderworker_the_bishop"
+    ],
+    "readings": [
+     "Ezekiel 3.16-19",
+     "St. Paul's Second Epistle to Timothy 3.10-15",
+     "John 10.11-16"
     ]
    },
    "3": {

@@ -255,8 +255,22 @@ Wonderworker are joined on a Saturday, the print names Nicholas first (p575.024,
 so his readings are the day's: Ezekiel 3.16–19, 2 Timothy 3.10–15, John 10.11–16. The
 Etchmiadzin Օրացոյց for 2026-12-05 prints exactly this. sacredtradition.am and the engine
 name Gregory first and serve the other canon on 2020-12-05 and 2026-12-05. The maintainer
-decided to follow the print and the Օրացոյց; not yet built, since it changes validated
-entries.
+decided to follow the print and the Օրացոյց.
+
+Built 2026-12-09 as a correction of the source on read
+(`dev/source_corrections.apply_nicholas_joined_saturday`): on a December 5 that is a
+Saturday the day is named by its two canons, Nicholas of Myra (First Volume p545.060–071)
+and then Gregory the Wonderworker (p544.001–013), and reads Nicholas's three. Served years:
+2009, 2015, 2020, 2026. The November 25 joined day (Advent beginning November 19; 2006,
+2017, 2023) names Gregory first in all five sections that have it (p568.018, p583.058,
+p598.065, p613.084, p631.085) and keeps his readings.
+
+Five sections have the December 5 Saturday. Four name Nicholas first: Ա (p559.070), Ը
+(p575.024), Կ (p590.016), Ն (p605.021). The fifth, Ս (Easter April 19), prints "5. Sat.
+Gregory and Nicholas" (p621.024, read on the line image). The correction is applied to
+all five alike, because December 5 is Nicholas's own Saturday in each. No year of section
+Ս falls in 2001–2027 (the next is 2071). An Օրացոյց for 1981, 1987 or 1992 would show
+whether the Church followed that row's order.
 
 ### IR-6. Two cells of the Great Paschal table corrected by its pattern
 

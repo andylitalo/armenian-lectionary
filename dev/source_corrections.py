@@ -154,6 +154,86 @@ def apply_citation_corrections(readings):
 
 
 # --------------------------------------------------------------------------- #
+# December 5: St. Nicholas joined with Gregory the Wonderworker
+#
+# The First Volume has two canons in Advent: Sts. Gregory the Wonderworker, Nicholas the
+# Patriarch and Myron the Bishop on the Saturday before the First Sunday (p544.001-013:
+# Wisdom 10.9-12, Malachi 2.5-7, 1 Peter 5.1-7, John 10.11-16), and St. Nicholas of Myra on
+# the Saturday before the Third Sunday (p545.060-071: Ezekiel 3.16-19, 2 Timothy 3.10-15,
+# John 10.11-16). The Second Volume joins them twice:
+#
+#   * when Advent begins on November 19, Nicholas's Saturday is December 9, the Conception
+#     of the Virgin, and he is joined to Gregory's Saturday, November 25: "Gregory and
+#     Nicholas the wonderworker patriarchs, and the other Nicholas the patriarch and Myron
+#     the bishop" (p568.018, p583.058, p598.065, p613.084, p631.085). Gregory is named
+#     first and the source gives his readings. Nothing is changed there.
+#   * when Advent begins on November 15, Gregory's Saturday is November 21, the
+#     Presentation of the Mother of God, and he is joined to Nicholas's Saturday,
+#     December 5: "Nicholas, - and Gregory the wonderworker patriarchs, and the other
+#     Nicholas ..." (p559.070, p575.024, p590.016, p605.021). Nicholas is named first.
+#
+# sacredtradition.am gives December 5 the same English name and the same readings as
+# November 25 (2009, 2015, 2020, 2026). By inferred rule IR-2 the first-named canon's
+# readings are read, and the Etchmiadzin Օրացոյց for 2026-12-05 names Nicholas first and
+# lists Ezekiel 3.16-19, 2 Timothy 3.10-15, John 10.11-16. Decided by the maintainer,
+# 2026-12-09 (docs/sources/inferred-rules.md, "IR-2 applied to December 5").
+#
+# So on a December 5 that is a Saturday the source's day is corrected on read: the name
+# becomes the two canons in the print's order, each under its own observance id, and the
+# readings become Nicholas's.
+#
+# One printed row disagrees: section Ս (Easter April 19) has "5. Sat. Gregory and
+# Nicholas ..." (p621.024, read on the line image). The table key for this Saturday is
+# shared by every year whose Advent begins on November 15, so the correction is applied
+# to all five sections alike; no year of section Ս falls in 2001-2027.
+# --------------------------------------------------------------------------- #
+_JOINED_WONDERWORKERS = ("gregory_and_nicholas_wonderworkers",
+                         "Sts. Gregory and Nicholas the Wonderworkers, and the Other "
+                         "Nicholas the Bishop and Myron the Bishop")
+_NICHOLAS_OF_MYRA = ("nicholas_wonderworker_the_bishop",
+                     "St. Nicholas the Wonderworker, Bishop of Myra")
+_GREGORY_THE_WONDERWORKER = ("gregory_the_wonderworker",
+                             "Sts. Gregory the Wonderworker, Nicholas the Bishop and "
+                             "Myron the Bishop")
+GREGORY_THE_WONDERWORKER_READINGS = (
+    "Wisdom 10.9-12", "Malachi 2.5-7", "St. Peter's First Epistle General 5.1-7",
+    "John 10.11-16")
+NICHOLAS_OF_MYRA_READINGS = (
+    "Ezekiel 3.16-19", "St. Paul's Second Epistle to Timothy 3.10-15", "John 10.11-16")
+
+
+def is_nicholas_joined_saturday(date_iso):
+    """True on a December 5 that is a Saturday: Nicholas's own Saturday in a year whose
+    Advent begins on November 15, when Gregory the Wonderworker is joined to him."""
+    try:
+        d = datetime.date.fromisoformat(date_iso)
+    except ValueError:
+        return False
+    return (d.month, d.day) == (12, 5) and d.weekday() == 5
+
+
+def apply_nicholas_joined_saturday(day):
+    """Correct the source's December 5 joined day, in place: Nicholas named first and
+    his readings. Applied only where the source has the joined name with Gregory's
+    readings, so a corrected upstream record passes through untouched. Expects the feast
+    text already folded to approved names (``apply_ground_truth``)."""
+    if not is_nicholas_joined_saturday(day.get("date", "")):
+        return day
+    joined = _catalog_text(*_JOINED_WONDERWORKERS)
+    parts = (day.get("feast") or "").split(_OBSERVANCE_SEP)
+    if joined not in parts:
+        return day
+    if sorted(day.get("readings", [])) != sorted(GREGORY_THE_WONDERWORKER_READINGS):
+        return day
+    i = parts.index(joined)
+    parts[i:i + 1] = [_catalog_text(*_NICHOLAS_OF_MYRA),
+                      _catalog_text(*_GREGORY_THE_WONDERWORKER)]
+    day["feast"] = _OBSERVANCE_SEP.join(parts)
+    day["readings"] = list(NICHOLAS_OF_MYRA_READINGS)
+    return day
+
+
+# --------------------------------------------------------------------------- #
 # Table keys withheld from the validated build
 #
 # A coordinate listed here is cross-year consistent in the source and would be learned by
@@ -792,7 +872,7 @@ def apply_source_corrections(day):
     Single home for the corrections every reference_data reader must apply identically:
     the Easter-Sunday reading-order fix, the Malachi book-name typo fold, the completion of
     the eve of the Presentation where the source cut it short, the citations corrected to
-    the print (CITATION_CORRECTIONS), the reviewed
+    the print (CITATION_CORRECTIONS), the December 5 joined day, the reviewed
     ground-truth names, and the Cyrillic-homoglyph fold on the English feast text. Returns
     ``day`` for convenience. (Caches are git-ignored/local and may predate these fixes, so
     they are applied on read, not assumed baked into the cache.)"""
@@ -804,6 +884,7 @@ def apply_source_corrections(day):
     day["feast"] = normalize_position_label(
         normalize_confusables(apply_ground_truth(day.get("feast", ""))),
         day.get("date", ""))
+    apply_nicholas_joined_saturday(day)
     return day
 
 

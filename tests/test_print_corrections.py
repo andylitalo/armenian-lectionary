@@ -142,5 +142,91 @@ class TestAnnunciationInEastertideKeepsTheDaysBooks(unittest.TestCase):
             self.assertIn(r, got)
 
 
+class TestDecember5NicholasIsNamedFirstAndRead(unittest.TestCase):
+    """Second Volume p559.070, p575.024, p590.016, p605.021: "5. Sat. Nicholas, - and
+    Gregory the wonderworker patriarchs ...". Nicholas's canon is First Volume
+    p545.060-071; by inferred rule IR-2 the first-named canon's readings are read, and the
+    Etchmiadzin Օրացոյց for 2026-12-05 lists exactly these three."""
+
+    NICHOLAS = ["Ezekiel 3.16-19", "St. Paul's Second Epistle to Timothy 3.10-15",
+                "John 10.11-16"]
+    GREGORY = ["Wisdom 10.9-12", "Malachi 2.5-7",
+               "St. Peter's First Epistle General 5.1-7", "John 10.11-16"]
+    JOINED_YEARS = (2009, 2015, 2020, 2026)
+
+    def _saturdays(self):
+        for year in range(engine.MIN_YEAR, engine.MAX_YEAR + 1):
+            d = datetime.date(year, 12, 5)
+            if d.weekday() == 5:
+                yield d
+
+    def test_the_joined_years_are_those_whose_advent_begins_on_november_15(self):
+        years = [d.year for d in self._saturdays()]
+        self.assertEqual(tuple(years), self.JOINED_YEARS)
+        for y in years:
+            self.assertEqual(engine.anchors(y)["HE"], datetime.date(y, 11, 15))
+            # Gregory's own Saturday is the Presentation of the Mother of God that year.
+            self.assertNotIn("gregory_the_wonderworker",
+                             _served(f"{y}-11-21")["ObservanceIds"])
+
+    def test_nicholas_first_with_his_readings(self):
+        for d in self._saturdays():
+            res = engine.compute_armenian_lectionary(d)
+            self.assertEqual(res["ObservanceIds"],
+                             ["nicholas_wonderworker_the_bishop", "gregory_the_wonderworker"],
+                             d.isoformat())
+            self.assertEqual(res["ReadingsList"], self.NICHOLAS, d.isoformat())
+
+    def test_his_readings_are_those_of_his_own_saturday(self):
+        self.assertEqual(_served("2025-12-06")["ReadingsList"], self.NICHOLAS)
+        self.assertEqual(_served("2025-12-06")["ObservanceIds"],
+                         ["nicholas_wonderworker_the_bishop"])
+
+    def test_november_25_keeps_gregory_first_and_his_readings(self):
+        # p568.018 and its four parallels: Gregory named first on his own Saturday.
+        for iso in ("2006-11-25", "2017-11-25", "2023-11-25"):
+            res = _served(iso)
+            self.assertEqual(res["ObservanceIds"], ["gregory_and_nicholas_wonderworkers"])
+            self.assertEqual(sorted(res["ReadingsList"]), sorted(self.GREGORY), iso)
+
+    def test_each_canon_is_kept_once_in_those_years(self):
+        for y in self.JOINED_YEARS:
+            seen = []
+            d = datetime.date(y, 11, 15)
+            while d <= datetime.date(y, 12, 31):
+                seen += engine.compute_armenian_lectionary(d)["ObservanceIds"]
+                d += datetime.timedelta(days=1)
+            for sid in ("nicholas_wonderworker_the_bishop", "gregory_the_wonderworker"):
+                self.assertEqual(seen.count(sid), 1, (y, sid))
+            self.assertNotIn("gregory_and_nicholas_wonderworkers", seen, y)
+
+    def test_the_source_is_corrected_on_that_saturday_only(self):
+        joined = ("Sts. Gregory and Nicholas the Wonderworkers, and the Other Nicholas "
+                  "the Bishop and Myron the Bishop")
+        site = ["Wisdom 10.9-12", "John 10.11-16", "Malachi 2.5-7",
+                "St. Peter's First Epistle General 5.1-7"]
+        fix = source_corrections.apply_nicholas_joined_saturday
+        day = fix({"date": "2026-12-05", "feast": joined, "readings": list(site)})
+        self.assertEqual(day["readings"], self.NICHOLAS)
+        self.assertEqual(day["feast"].split(engine._OBSERVANCE_SEP),
+                         ["St. Nicholas the Wonderworker, Bishop of Myra",
+                          "Sts. Gregory the Wonderworker, Nicholas the Bishop and Myron "
+                          "the Bishop"])
+        # idempotent, and November 25 is left as the source has it
+        self.assertEqual(fix(dict(day)), day)
+        nov = {"date": "2023-11-25", "feast": joined, "readings": list(site)}
+        self.assertEqual(fix(dict(nov)), nov)
+
+    @requires_reference_cache
+    def test_the_source_has_the_other_canon_on_all_four_days(self):
+        import json
+        from tests._reference_cache import REF_DIR
+        for y in self.JOINED_YEARS:
+            with open(os.path.join(REF_DIR, f"{y}-12-05.json"), encoding="utf-8") as fh:
+                raw = json.load(fh)
+            self.assertEqual(sorted(raw["readings"]), sorted(self.GREGORY), y)
+            self.assertEqual(reference_day(f"{y}-12-05")["readings"], self.NICHOLAS, y)
+
+
 if __name__ == "__main__":
     unittest.main()
