@@ -225,7 +225,7 @@ July 30 (p569.045–046), both image checked, and has no leap note. A leap year 
 kept Peter on January 16 under Է (p571.010–012). sacredtradition.am 2016 serves Athanasius
 and Cyril on July 23 and the Theologian alone on July 30, the move the print writes out for
 the pair ԺԹ. The branch keeps the site's answer in two laydown rows with no line ids, basis
-"not printed". Decision needed: keep the site, or follow Զ to the letter.
+"not printed". Decided 2026-12-09: the site is kept, under inferred rule IR-1 (`inferred-rules.md`).
 
 ### 6.2 The validated table replays saints the print does not put there
 These days belong to the validated-table tier, so they are outside this class and unchanged.

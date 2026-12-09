@@ -1,0 +1,215 @@
+# Inferred rules
+
+Rules the engine follows that the Տօնացոյց (Jerusalem, 1915) does **not** print. Each is
+inferred from the logic of the book and from precedent, and is recorded here so that nobody
+mistakes it for a printed rubric and so that it can be checked against an official
+Օրացոյց when one is to hand.
+
+A rule belongs here when all three hold:
+
+1. the print has no sentence that states it, or the nearest sentence does not reach the case;
+2. the book's own practice elsewhere points to it (printed notes, parallel sections, the
+   stated reason for a printed exception);
+3. it has precedent outside the book: what sacredtradition.am serves, and, when available,
+   the Mother See's Օրացոյց for a year of the type.
+
+Every entry states: the rule, why it is not printed, the printed precedents with line ids,
+the precedent outside the book, every place it is applied, what would confirm or overturn
+it, and its status. Data that rests on an inferred rule says so where it lives (a laydown
+row's `basis` starts `not printed: inferred rule IR-n`). A rule is `adopted` only on the
+maintainer's decision; until then it is `proposed` and nothing is built on it.
+
+Line ids (`p569.032`) are those of the grabar-ocr book-wide run; page numbers are the
+book's own.
+
+| Id | Rule | Status |
+|---|---|---|
+| IR-0 | The Great Paschal table continues by its 532-year pattern | adopted 2026-12-07 |
+| IR-1 | In a leap year no pooled saint is kept twice and none is omitted | adopted 2026-12-09 |
+| IR-2 | On a day printed "A, — and B" the first-named canon's readings are read | proposed |
+| IR-3 | In the borrowed summer week, a Wednesday or Friday already read in January gives way to the next unread one | proposed |
+| IR-4 | The Nativity octave day on the Barekendan Sunday of the Catechumens | proposed |
+| IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel | proposed |
+| IR-6 | The Great Paschal table's two cells for 1956 and 2040 are corrected by its pattern | proposed |
+
+---
+
+## IR-0. The Great Paschal table continues by its pattern
+
+**Rule.** Rows of the Paschal table that were not transcribed by hand (2080–2440) are
+generated from the table's own 532-year pattern.
+
+**Why it is not printed.** The rows are printed (p.637 of the book, p.641 of the PDF); they
+were not all transcribed. The inference is that the untranscribed rows follow the pattern
+the transcribed ones show.
+
+**Basis.** 152 generated cells and the 2268 row were checked on the page image and agree;
+209 were not checked.
+
+**Applied.** `docs/sources/great_paschal_cycle_index.csv`, column `Origin` (`generated`),
+branch `data/paschal-table-full`.
+
+**Would confirm.** Reading the remaining 209 cells on the image.
+
+**Status.** Adopted by the maintainer, 2026-12-07.
+
+---
+
+## IR-1. In a leap year no pooled saint is kept twice and none is omitted
+
+**Rule.** A leap year reads January and February from its first letter's section and the
+rest of the year from its second's. Where the two sections as printed would keep a saint
+of the post-Nativity pool twice, or not at all, and no printed leap note covers the pair:
+
+- (a) **A saint kept on his own day in January is not kept again in the summer.** The
+  vacated day is filled by un-joining the nearest joined day of the same kind, so that no
+  pool day is left empty.
+- (b) **A saint who is only a companion in January and has his own day later keeps the
+  later day.** The January row drops the companion's name and stands for its first-named
+  canon alone.
+- (c) **A saint neither section would keep is joined to the canon he is joined to in the
+  first letter's own section.**
+
+**Why it is not printed.** The book has nine leap notes, in sections Ը, Թ, Ի, Խ, Ձ, Ն, Չ,
+Ս and Ր, each for one named pair. The preface says each is kept only in its own pair and
+that "in the other years, whether leap or not, keep them without doubt just as they are set
+in each of the letters" (p555.057–073). Read to the letter, a pair with no note is kept as
+printed, repeat and all. The maintainer's reading (2026-12-09) is that this sentence warns
+against applying a note in the wrong year; it does not order a repeat the compilers did not
+notice.
+
+**Basis in the book.**
+
+- Every note that drops a saint gives the same reason: he was already kept. "Do not keep
+  Anton, for he was kept under the first letter Թ after the Nativity" (ԹԸ, p574.004–015);
+  likewise ԺԹ (p576.019–029), ԼԻ (p580.039–050), ՂՁ (p593.044–056).
+- (a) is the ԺԹ note: Theodosius was kept in January, so on his summer Saturday
+  "keep Cyril and Athanasius, leaving the Theologian to the next Saturday".
+- (b) is what the ՉՈ and ՐՏ notes do in January: the joined rows "Vahan, — and Eugenia" and
+  "Athanasius and Cyril, — and the Theologian" are un-joined, the second-named saint going
+  to a day of his own later (p610.034–051, p627.034–054).
+- (c) follows the ԼԻ note read backwards: there the Theologian stands alone because
+  Athanasius and Cyril were kept in January; where they were not, they stand with him, as
+  section Կ itself prints (p589.010–012).
+- Without the rule the letter of the book loses a feast: in pair ԿԾ Athanasius and Cyril
+  would not be kept at all (Կ keeps the Council of Constantinople on their January
+  Saturday, p588.043–045, and Ծ's summer has the Theologian alone, p587.015–016).
+
+**Precedent outside the book.** sacredtradition.am avoids the repeat in both cached years:
+2016 (Athanasius and Cyril on July 23, the Theologian alone on July 30) and 2024 (Anton
+alone on January 18, Tryphon on August 1; in the common year 2018 the same January row
+names both).
+
+**Applied.** All 35 leap pairs were laid against each other from
+`second_volume_laydown.tsv` (January and February of the first letter against March
+onward of the second, with the printed notes applied). Five pairs break the rule; one of
+them has a printed note that does not cover the saint in question. The rows are in the
+laydown with `parity = leap`.
+
+| Pair | Easter | Years 2001–2532 | As printed | By the rule | Part |
+|---|---|---|---|---|---|
+| ԷԶ | March 27 | 2016, 2168, 2236, … (6) | Peter on Jan 16 (p571.010–012) and again Jul 23 (p569.032–034) | Jul 23 Athanasius and Cyril; Jul 30 the Theologian alone | (a) |
+| ԻԺ | March 31 | 2024, 2176, 2244, … (6) | Tryphon with Anton on Jan 18 (p580.013–015) and again Aug 1 (p578.039–040) | Jan 18 Anton alone | (b) |
+| ՂՁ | April 7 | 2080, 2148, 2216, … (6) | the Theologian with Athanasius and Cyril on Jan 27 (p595.024–026) and again Aug 3 (p593.041); the ՂՁ note covers Eugenius only | Jan 27 Athanasius and Cyril alone | (b) |
+| ՀԿ | April 5 | 2048, 2268, 2336, 2420 (4) | Eugenia with Vahan on Jan 23 (p591.001–002) and again Aug 3 (p589.016–018); Athanasius and Cyril on Jan 25 (p591.003–004) and again Aug 1 (p589.010–012) | Jan 23 Vahan alone; Aug 1 the Theologian alone | (b), (a) |
+| ԿԾ | April 4 | 2488 (1) | Vahan and Gordius with Cyricus on Jan 22 (p588.039–042) and again Aug 2 (p587.022–024); Athanasius and Cyril not kept | Jan 22 Cyricus alone; Jul 31 Athanasius and Cyril with the Theologian | (b), (c) |
+
+Pair ՔՓ (Easter April 25 in a leap year) would keep Abraham and Khoren twice. No such year
+falls in 2001–2532, so no row was written.
+
+The rows quoted in the table were read on the line images on 2026-12-09. The comparison of
+all 35 pairs was made from the laydown, whose rows the verification branch read from the
+transcription and, in part, the images.
+
+**Not yet served.** The rows are in `second_volume_cycles.json`, but on these days the
+validated table answers first, so nothing the engine serves has changed. 2016 and 2024
+already match the rule in their readings. The rest wait for the planned Second Volume tier
+that sits above the validated table for year types the cache never saw
+(`verification-verify-second-volume.md`, section 6.2). What will change then:
+
+- readings: August 1 in 2048, 2268, 2336 and 2420 (the Theologian's proper in
+  place of Athanasius and Cyril's), and July 31, 2488 (Athanasius and Cyril's in place of
+  the Theologian's);
+- names only: January 18 in the ԻԺ years (the engine names Tryphon on 2024-01-18; the site
+  does not), January 27 in the ՂՁ years, January 23 in the ՀԿ years, January 22, 2488.
+
+**An alternative the Օրացոյց could decide.** In four printed notes (ԹԸ, ԺԹ, ԼԻ, ԾԽ) the
+leap summer comes out identical, day for day, to the *first* letter's own summer. By that
+pattern 2016 would read section Է's order on Զ's dates: July 23 Anton, 25 Theodosius, 26
+Cyricus, 28 Vahan and Gordius, 30 Athanasius and Cyril with the Theologian, August 1
+Eugenia, 2 Tryphon, 4 Eugenius. sacredtradition.am does not do this in 2016: it makes the
+smaller change in (a), and the rule follows it. The saints kept are the same either way;
+six days differ in which saint falls on which day.
+
+**Would confirm or overturn.** The Mother See's Օրացոյց for 2016, July 23 to August 4
+(decides between (a) and the alternative), and for 2024, January 18 and August 1 (decides
+(b)). No calendar yet printed can show ՂՁ, ՀԿ or ԿԾ; the first is 2048.
+
+**Status.** Adopted by the maintainer, 2026-12-09. Fill convention (a) follows
+sacredtradition.am pending the Օրացոյց.
+
+---
+
+## Proposed
+
+None of these is built as a rule. Each is an open question from the verification of
+2026-12; the write-ups and line images are in the review report
+(`church/docs/lectionary-verification/report/`).
+
+### IR-2. On a day printed "A, — and B" the first-named canon's readings are read
+
+**Not printed.** The book keeps both commemorations on a joined day (settled from the
+print) and never says whose Midday readings are read.
+**Basis in the book.** None either way; hymn rubrics on joined days point both ways
+(p615.034 against p564.030).
+**Precedent.** sacredtradition.am reads the first-named canon's on about 120 cached days,
+with none against.
+**Would change.** 18 days in type Ս (first 2060), where the print names the Atomians
+before Sargis and the engine reads Sargis's. 165 days rest on it.
+**Would confirm.** Any Օրացոյց entry with readings for a joined day, e.g. 2022-02-15.
+IR-1 (b) leans on this rule: dropping a companion's name changes no reading only if the
+first-named canon's are the ones read.
+
+### IR-3. The borrowed summer week: the next unread Wednesday or Friday
+
+**Not printed.** The Sunday rubric says which week is borrowed after Theophany; it is
+silent on a Wednesday or Friday that January already read.
+**Basis in the book.** The pool of saints works this way ("keep these feasts set below,
+which are after the octave of the Nativity", p569.025–031): what January used is not used
+again. The same logic as IR-1.
+**Precedent.** sacredtradition.am reads the Third on 6 cached days, none against.
+**Would change.** Nothing; `verify/summer` already serves it as a best guess. 156 days.
+**Would confirm.** The Օրացոյց for 2015-08-05 or 2026-08-07.
+
+### IR-4. The Nativity octave day on the Barekendan Sunday of the Catechumens
+
+**Not printed.** Section Գ names both on January 13 (p562.006–008) and gives no order of
+readings.
+**Two candidates.** (i) By analogy with a dominical day on another Sunday, the octave
+day's five readings alone. (ii) What sacredtradition.am serves on 2008-01-13: the octave's
+three Gospels and the Barekendan's three readings.
+**Precedent.** One cached day, 2008-01-13, for (ii). The logic of the book and the
+precedent disagree here, so this one needs the Օրացոյց more than the others.
+**Would change.** 11 days; 2008-01-13 under (i).
+**Would confirm.** The Օրացոյց for 2008-01-13.
+
+### IR-5. The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel
+
+**Not printed.** The canon drops the Sunday's Midday for the proper (p487.005–006) and has
+no sentence on the morning Gospel, Luke 21.5–38.
+**Two candidates.** (i) The Gospel is read before the proper, as sacredtradition.am does on
+2019-04-07 and as `verify/annunciation` built. (ii) The proper alone, by analogy with the
+canon's weekday cases.
+**Precedent.** One cached day, 2019-04-07, for (i).
+**Would change.** 20 days; 2019-04-07 under (ii).
+**Would confirm.** The Օրացոյց for 2019-04-07.
+
+### IR-6. Two cells of the Great Paschal table corrected by its pattern
+
+**Not printed as such.** The hand transcription has ԻՑ for 1956 and 2040; the table's
+pattern and the page image suggest ՒՑ.
+**Basis.** The leap pairs of the table are always consecutive letters in reverse; ԻՑ is
+not such a pair and ՒՑ is.
+**Would change.** Two cells of `great_paschal_cycle_index.csv`; no served reading (the
+engine chooses the section by the Gregorian Easter date).
+**Would confirm.** A second look at the two cells on the page image.

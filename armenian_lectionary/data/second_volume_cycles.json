@@ -1141,8 +1141,7 @@
     "PN",
     "hermits_saints_anton",
     [
-     "hermit_st_anton",
-     "hermit_sts_tryphon_barsauma"
+     "hermit_st_anton"
     ]
    ]
   },
@@ -1731,9 +1730,7 @@
     "PN",
     "cyricus_and_his",
     [
-     "cyricus_and_his_mother",
-     "vahan_of_goghtn",
-     "gordius_polyeuctus_and_grigoris"
+     "cyricus_and_his_mother"
     ]
    ]
   },
@@ -1757,13 +1754,23 @@
     ]
    ]
   },
-  "07-31": [
-   "Tr",
-   "gregory_of_theologian",
-   [
-    "gregory_the_theologian"
+  "07-31": {
+   "common": [
+    "Tr",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": [
+    "Tr",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril",
+     "gregory_the_theologian"
+    ]
    ]
-  ],
+  },
   "08-02": [
    "Tr",
    "vahan_of_goghtn",
@@ -1894,8 +1901,7 @@
     "PN",
     "vahan_of_goghtn",
     [
-     "vahan_of_goghtn",
-     "eugenia_the_virgin_and_family"
+     "vahan_of_goghtn"
     ]
    ]
   },
@@ -1919,14 +1925,23 @@
     ]
    ]
   },
-  "08-01": [
-   "Tr",
-   "fathers_saints_athanasius",
-   [
-    "fathers_athanasius_and_cyril",
-    "gregory_the_theologian"
+  "08-01": {
+   "common": [
+    "Tr",
+    "fathers_saints_athanasius",
+    [
+     "fathers_athanasius_and_cyril",
+     "gregory_the_theologian"
+    ]
+   ],
+   "leap": [
+    "Tr",
+    "gregory_of_theologian",
+    [
+     "gregory_the_theologian"
+    ]
    ]
-  ],
+  },
   "08-03": [
    "Tr",
    "eugenia_the_virgin",
@@ -2253,8 +2268,7 @@
     "PN",
     "fathers_saints_athanasius",
     [
-     "fathers_athanasius_and_cyril",
-     "gregory_the_theologian"
+     "fathers_athanasius_and_cyril"
     ]
    ]
   },

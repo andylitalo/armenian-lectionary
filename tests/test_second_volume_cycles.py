@@ -24,6 +24,7 @@ import csv
 import datetime
 import json
 import os
+import re
 import sys
 import unittest
 
@@ -33,6 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARTIFACT = os.path.join(REPO, "armenian_lectionary", "data", "second_volume_cycles.json")
 LAYDOWN = os.path.join(REPO, "docs", "sources", "second_volume_laydown.tsv")
+INFERRED_RULES = os.path.join(REPO, "docs", "sources", "inferred-rules.md")
 
 
 class TestCycleSelectionIsGregorianNotTrueTaregir(unittest.TestCase):
@@ -100,9 +102,11 @@ class TestSecondVolumeCyclesReproduce(unittest.TestCase):
 
     def test_every_printed_row_cites_its_lines(self):
         """A laydown row is a reading of the print, so it names the lines it was read
-        from. The only rows without any are the two the print does not have at all (the
-        leap pair of Easter March 27, kept from sacredtradition.am 2016 pending the
-        maintainer's decision), and they say so in ``basis``."""
+        from. The only rows without any are leap-year rows the print does not have: they
+        rest on an inferred rule, name it in ``basis``, and the rule is written up in
+        docs/sources/inferred-rules.md."""
+        with open(INFERRED_RULES, encoding="utf-8") as fh:
+            register = fh.read()
         with open(LAYDOWN, encoding="utf-8", newline="") as fh:
             rows = list(csv.DictReader(fh, delimiter="\t"))
         self.assertTrue(rows)
@@ -112,8 +116,11 @@ class TestSecondVolumeCyclesReproduce(unittest.TestCase):
                     for lid in row["line_ids"].split():
                         self.assertRegex(lid, r"^p\d{3}\.\d{3}$")
                 else:
-                    self.assertTrue(row["basis"].startswith("not printed"))
-                    self.assertEqual(("03-27", "leap"), (row["easter_md"], row["parity"]))
+                    self.assertRegex(row["basis"], r"^not printed: inferred rule IR-\d+")
+                    self.assertEqual("leap", row["parity"])
+                    rule = re.match(r"not printed: inferred rule (IR-\d+)", row["basis"]).group(1)
+                    self.assertIn(f"## {rule}.", register)
+                    self.assertTrue(row["note"])
 
 
 def _day(y, m, d):

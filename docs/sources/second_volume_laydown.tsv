@@ -84,12 +84,12 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ե	03-26	both	09-05	Tue	adrian_and_his_wife	p567.077 p567.078 p567.079	printed	
 Ե	03-26	both	09-07	Thu	abraham_and_khoren_moneyless+theodoron_the_martyr	p567.080 p567.081 p567.082 p567.083	printed	
 Զ	03-27	both	07-23	Sat	peter_the_patriarch_blaise	p569.032 p569.033 p569.034	printed	
-Զ	03-27	leap	07-23	Sat	fathers_athanasius_and_cyril		not printed: sacredtradition.am 2016	by analogy with the ԺԹ note (p576.019-029); the print has no note for ԷԶ; maintainer decision pending
+Զ	03-27	leap	07-23	Sat	fathers_athanasius_and_cyril		not printed: inferred rule IR-1; sacredtradition.am 2016	pair ԷԶ: Peter was kept on January 16 under Է (p571.010-012), so he is not kept again; Athanasius and Cyril move up and the Theologian stands alone, as the ԺԹ note does (p576.019-029). See docs/sources/inferred-rules.md
 Զ	03-27	both	07-25	Mon	hermit_st_anton	p569.038	printed	
 Զ	03-27	both	07-26	Tue	theodosius_and_the_children	p569.039 p569.040	printed	
 Զ	03-27	both	07-28	Thu	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p569.041 p569.042 p569.043 p569.044	printed	
 Զ	03-27	both	07-30	Sat	fathers_athanasius_and_cyril+gregory_the_theologian	p569.045 p569.046	printed	
-Զ	03-27	leap	07-30	Sat	gregory_the_theologian		not printed: sacredtradition.am 2016	by analogy with the ԺԹ note (p576.019-029); the print has no note for ԷԶ; maintainer decision pending
+Զ	03-27	leap	07-30	Sat	gregory_the_theologian		not printed: inferred rule IR-1; sacredtradition.am 2016	pair ԷԶ: Peter was kept on January 16 under Է (p571.010-012), so he is not kept again; Athanasius and Cyril move up and the Theologian stands alone, as the ԺԹ note does (p576.019-029). See docs/sources/inferred-rules.md
 Զ	03-27	both	08-01	Mon	vahan_of_goghtn+eugenia_the_virgin_and_family	p569.051 p569.052 p569.053 p569.054	printed	
 Զ	03-27	both	08-02	Tue	hermit_sts_tryphon_barsauma	p569.055 p569.056	printed	
 Զ	03-27	both	08-04	Thu	eugenius_macarius_valerius_candidus	p569.057 p569.058 p569.059	printed	
@@ -151,6 +151,7 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ժ	03-31	both	08-10	Sat	200_fathers_ephesus	p578.051 p578.052	printed	
 Ի	04-01	both	01-16	Tue	peter_the_patriarch_blaise	p580.011 p580.012	printed	
 Ի	04-01	both	01-18	Thu	hermit_st_anton+hermit_sts_tryphon_barsauma	p580.013 p580.014 p580.015	printed	
+Ի	04-01	leap	01-18	Thu	hermit_st_anton		not printed: inferred rule IR-1; sacredtradition.am 2024	pair ԻԺ: Tryphon has his own day on August 1 under Ժ (p578.039-040), so the companion mention printed here (p580.013-015) is dropped, as the ՉՈ note un-joins a January pair (p610.034-051)
 Ի	04-01	both	01-20	Sat	theodosius_and_the_children	p580.016 p580.017	printed	
 Ի	04-01	both	07-28	Sat	fathers_athanasius_and_cyril+gregory_the_theologian	p580.051 p580.052	printed	
 Ի	04-01	leap	07-28	Sat	gregory_the_theologian	p580.039 p580.040 p580.041 p580.042 p580.043 p580.044 p580.045 p580.046 p580.047 p580.048 p580.049 p580.050	leap note ԼԻ	
@@ -193,6 +194,7 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ծ	04-04	both	01-21	Thu	cyricus_and_his_mother	p586.056	printed	
 Ծ	04-04	both	01-23	Sat	fathers_athanasius_and_cyril	p586.057 p586.058	printed	
 Ծ	04-04	both	07-31	Sat	gregory_the_theologian	p587.015 p587.016 p587.017	printed	
+Ծ	04-04	leap	07-31	Sat	fathers_athanasius_and_cyril+gregory_the_theologian		not printed: inferred rule IR-1	pair ԿԾ: Կ keeps the Council on January 24 (p588.043-045) in the place where Ծ keeps Athanasius and Cyril, so they would not be kept at all that year; they join the Theologian (printed row p587.015-016) as Կ itself joins them (p589.010-012). No cached year (only 2488)
 Ծ	04-04	both	08-02	Mon	vahan_of_goghtn+gordius_polyeuctus_and_grigoris	p587.022 p587.023 p587.024	printed	
 Ծ	04-04	both	08-03	Tue	eugenia_the_virgin_and_family	p587.025 p587.026	printed	
 Ծ	04-04	both	08-05	Thu	eugenius_macarius_valerius_candidus	p587.027 p587.028	printed	
@@ -204,8 +206,10 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Կ	04-05	both	01-19	Mon	hermit_st_anton+hermit_sts_tryphon_barsauma	p588.035 p588.036	printed	
 Կ	04-05	both	01-20	Tue	theodosius_and_the_children	p588.037 p588.038	printed	
 Կ	04-05	both	01-22	Thu	cyricus_and_his_mother+vahan_of_goghtn+gordius_polyeuctus_and_grigoris	p588.039 p588.040 p588.041 p588.042	printed	
+Կ	04-05	leap	01-22	Thu	cyricus_and_his_mother		not printed: inferred rule IR-1	pair ԿԾ: Vahan and Gordius are kept on August 2 under Ծ (p587.022-024), so the companion mention printed here (p588.039-042) is dropped. No cached year (only 2488)
 Կ	04-05	both	01-24	Sat	150_fathers_constantinople	p588.043 p588.044 p588.045	printed	
 Կ	04-05	both	08-01	Sat	fathers_athanasius_and_cyril+gregory_the_theologian	p589.010 p589.011 p589.012	printed	
+Կ	04-05	leap	08-01	Sat	gregory_the_theologian		not printed: inferred rule IR-1	pair ՀԿ: Athanasius and Cyril were kept on January 25 under Հ (p591.003-004), so the Theologian stands alone here (printed row p589.010-012), exactly as the ԼԻ note orders (p580.039-050). No cached year (first 2048)
 Կ	04-05	both	08-03	Mon	eugenia_the_virgin_and_family+eugenius_macarius_valerius_candidus	p589.016 p589.017 p589.018 p589.019	printed	
 Կ	04-05	both	08-04	Tue	andrew_the_general_and_martyrs	p589.020 p589.021	printed	
 Կ	04-05	both	08-06	Thu	adrian_and_his_wife	p589.022 p589.023	printed	
@@ -215,6 +219,7 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Հ	04-06	both	01-20	Mon	theodosius_and_the_children	p590.069 p590.070	printed	
 Հ	04-06	both	01-21	Tue	cyricus_and_his_mother+gordius_polyeuctus_and_grigoris	p590.071 p590.072 p590.073	printed	
 Հ	04-06	both	01-23	Thu	vahan_of_goghtn+eugenia_the_virgin_and_family	p591.001 p591.002	printed	
+Հ	04-06	leap	01-23	Thu	vahan_of_goghtn		not printed: inferred rule IR-1	pair ՀԿ: Eugenia is kept on August 3 under Կ (p589.016-018), so the companion mention printed here (p591.001-002) is dropped, as the ՉՈ note does for this same pair of canons (p610.034-051). No cached year (first 2048)
 Հ	04-06	both	01-25	Sat	fathers_athanasius_and_cyril	p591.003 p591.004	printed	
 Հ	04-06	both	08-02	Sat	gregory_the_theologian	p591.035	printed	
 Հ	04-06	both	08-04	Mon	eugenius_macarius_valerius_candidus	p591.039 p591.040 p591.041	printed	
@@ -241,6 +246,7 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ղ	04-08	both	01-23	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p595.021 p595.022	printed	
 Ղ	04-08	both	01-25	Thu	eugenius_macarius_valerius_candidus	p595.023	printed	
 Ղ	04-08	both	01-27	Sat	fathers_athanasius_and_cyril+gregory_the_theologian	p595.024 p595.025 p595.026	printed	
+Ղ	04-08	leap	01-27	Sat	fathers_athanasius_and_cyril		not printed: inferred rule IR-1	pair ՂՁ: the Theologian has his own day on August 3 under Ձ (p593.041), so the companion mention printed here (p595.024-026) is dropped, as the ՉՈ note does for this same pair of canons (p610.034-051). No cached year (first 2080)
 Ղ	04-08	both	09-03	Mon	andrew_the_general_and_martyrs	p596.004 p596.005	printed	
 Ղ	04-08	both	09-04	Tue	adrian_and_his_wife	p596.006 p596.007 p596.008	printed	
 Ղ	04-08	both	09-06	Thu	abraham_and_khoren_moneyless+theodoron_the_martyr	p596.011 p596.012 p596.013 p596.014	printed	

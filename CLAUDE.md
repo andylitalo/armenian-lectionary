@@ -337,6 +337,20 @@ The catalog comes **before** the table, not after: `dev/build_table.py` stamps a
 `observance_ids` list onto every entry and fails loudly on a component the catalog does not
 cover. And `observance_name_review.py` comes first, because a correction that introduces new
 served text needs a row (and an id) before anything downstream can resolve it.
+### An inferred rule is registered, not buried
+
+Some days cannot be settled from the print: the Տօնացոյց is silent, or its nearest sentence
+does not reach the case. Where the logic of the book and precedent (sacredtradition.am, and
+an official Օրացոյց when one is to hand) point to an answer, that answer is an **inferred
+rule**, and it is written up in [`docs/sources/inferred-rules.md`](docs/sources/inferred-rules.md)
+before anything is built on it: the rule, why it is not printed, the printed precedents
+with line ids, the outside precedent, every place it is applied, and what would confirm or
+overturn it. A rule is `adopted` only on the maintainer's decision; a `proposed` one ships
+nothing. Data that rests on one says so where it lives: a laydown row without line ids has
+a `basis` that starts `not printed: inferred rule IR-n`, and `test_second_volume_cycles`
+fails if the register has no such entry. Never present an inferred rule as a printed rubric,
+in a docstring, a `Source` value or a report.
+
 `second_volume_cycles.json` is built by `dev/build_cycles_from_laydown.py` from
 `docs/sources/second_volume_laydown.tsv` (one row per printed Second Volume day, with line
 ids); `tests/test_second_volume_cycles.py` keeps the two in step. To change what the cycle
