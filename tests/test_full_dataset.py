@@ -59,7 +59,9 @@ DIRECTORY = {"second-volume-cycle"}
 # And eight cached Decembers 9th on a plain Wednesday or Friday are served by inferred
 # rule IR-8, the Conception's four without the weekly fast's pair
 # (dev/source_corrections.INFERRED_RULE_OMISSIONS): 9377 / 9496 = 98.75%.
-COVERAGE_PCT_FLOOR = float(os.environ.get("COVERAGE_PCT_FLOOR", "98.74"))
+# And three cached Septembers 8th on a plain Friday (2006, 2017, 2023), the Birth of the
+# Virgin by the same rule: 9374 / 9496 = 98.72%.
+COVERAGE_PCT_FLOOR = float(os.environ.get("COVERAGE_PCT_FLOOR", "98.71"))
 # Lower bound on processed reference days; guards against silent data loss.
 EXPECTED_TOTAL_DAYS = int(os.environ.get("EXPECTED_TOTAL_DAYS", "9495"))
 # Floor on the fraction of all days that ship ANY readings (validated + best-guess).

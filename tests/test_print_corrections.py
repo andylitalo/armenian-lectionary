@@ -442,15 +442,16 @@ class TestInferredRuleDaysSayWhichRule(unittest.TestCase):
     Note names the rule and the register. Counts are over 2001-2532."""
 
     # IR-1 has sixteen days in all; five fall in the months this scan visits (the summer).
-    EXPECTED = {"IR-1": 5, "IR-3": 156, "IR-4": 7, "IR-5": 20, "IR-7": 26, "IR-8": 153}
+    EXPECTED = {"IR-1": 5, "IR-3": 156, "IR-4": 7, "IR-5": 20, "IR-7": 26, "IR-8": 227}
 
     def test_counts_and_notes(self):
         import re
         counts = {}
         d, end = datetime.date(2001, 1, 1), datetime.date(2532, 12, 31)
-        # Only the days these rules can reach: Jan 13, Feb 14, Apr 7, Dec 9, the summer.
+        # Only the days these rules can reach: Jan 13, Feb 14, Apr 7, Sep 8, Dec 9, the summer.
         while d <= end:
-            if (d.month, d.day) in ((1, 13), (2, 14), (4, 7), (12, 9)) or d.month in (7, 8):
+            if ((d.month, d.day) in ((1, 13), (2, 14), (4, 7), (9, 8), (12, 9))
+                    or d.month in (7, 8)):
                 res = engine._compute_lectionary(d)
                 if res.get("Confidence") == "inferred-rule":
                     self.assertIn("docs/sources/inferred-rules.md", res["Note"], d)
@@ -462,11 +463,12 @@ class TestInferredRuleDaysSayWhichRule(unittest.TestCase):
     def test_no_other_day_in_the_served_range_is_so_labelled(self):
         got = [d.isoformat() for d in _days()
                if engine._compute_lectionary(d).get("Confidence") == "inferred-rule"]
-        self.assertEqual(got, ["2005-12-09", "2008-01-13", "2009-12-09", "2010-02-14",
-                               "2010-08-06", "2011-12-09", "2015-08-05", "2015-08-07",
-                               "2015-12-09", "2016-12-09", "2019-04-07", "2020-12-09",
-                               "2021-02-14", "2021-08-06", "2022-12-09", "2026-08-05",
-                               "2026-08-07", "2026-12-09"])
+        self.assertEqual(got, ["2005-12-09", "2006-09-08", "2008-01-13", "2009-12-09",
+                               "2010-02-14", "2010-08-06", "2011-12-09", "2015-08-05",
+                               "2015-08-07", "2015-12-09", "2016-12-09", "2017-09-08",
+                               "2019-04-07", "2020-12-09", "2021-02-14", "2021-08-06",
+                               "2022-12-09", "2023-09-08", "2026-08-05", "2026-08-07",
+                               "2026-12-09"])
 
 
 class TestPackedDaysAreNamedByTheYearsSecondVolumeRow(unittest.TestCase):
@@ -638,12 +640,48 @@ class TestConceptionOnAWeeklyFastDay(unittest.TestCase):
             self.assertEqual(res["ReadingsList"][:4], self.FEAST, iso)
             self.assertEqual(len(res["ReadingsList"]), 7, iso)
 
-    def test_the_birth_of_the_virgin_is_not_decided(self):
-        # Sep 8 on a plain Friday keeps the weekly fast's pair (2023: one Antelias entry).
-        self.assertEqual(len(_served("2023-09-08")["ReadingsList"]), 6)
+    def test_the_omissions_are_registered_against_the_source(self):
+        self.assertEqual(sorted(k for k in source_corrections.INFERRED_RULE_OMISSIONS
+                                if k.endswith("-12-09")), list(self.DAYS))
+
+    @requires_reference_cache
+    def test_the_source_with_the_rule_is_what_is_served(self):
+        for iso in self.DAYS:
+            self.assertEqual(
+                source_corrections.apply_inferred_rules(iso, _raw_source(iso)["readings"]),
+                _served(iso)["ReadingsList"], iso)
+
+
+class TestBirthOfTheVirginOnAWeeklyFastDay(unittest.TestCase):
+    """IR-8 extended to Sep 8 (decided 2026-12-10). On a plain Friday after the
+    Assumption the Birth of the Virgin's four are read alone: Antelias Օրացոյց 2023-09-08.
+    In the Holy Cross fast's week the fast day's own pair is still read with them."""
+
+    FEAST = ["Proverbs 31.29-31", "Isaiah 61.9",
+             "St. Paul's Epistle to the Galatians 3.24-29", "Matthew 1.1-17"]
+    DAYS = ("2006-09-08", "2017-09-08", "2023-09-08")
+
+    def test_the_three_days(self):
+        got = [d.isoformat() for d in _days() if (d.month, d.day) == (9, 8)
+               and engine._compute_lectionary(d).get("Confidence") == "inferred-rule"]
+        self.assertEqual(tuple(got), self.DAYS)
+        for iso in self.DAYS:
+            res = _served(iso)
+            self.assertEqual(res["ReadingsList"], self.FEAST, iso)
+            self.assertEqual((res["Source"], res["Confidence"]),
+                             ("generative-composite", "inferred-rule"), iso)
+            self.assertIn("IR-8", res["Note"])
+
+    def test_the_holy_cross_fast_keeps_its_pair(self):
+        # 2020-09-08, a Tuesday in the Holy Cross fast: both calendars read the pair too.
+        res = _served("2020-09-08")
+        self.assertEqual(res["ReadingsList"][:4], self.FEAST)
+        self.assertEqual(len(res["ReadingsList"]), 6)
+        self.assertEqual(res["Source"], "validated-composite")
 
     def test_the_omissions_are_registered_against_the_source(self):
-        self.assertEqual(sorted(source_corrections.INFERRED_RULE_OMISSIONS), list(self.DAYS))
+        self.assertEqual(sorted(k for k in source_corrections.INFERRED_RULE_OMISSIONS
+                                if k.endswith("-09-08")), list(self.DAYS))
 
     @requires_reference_cache
     def test_the_source_with_the_rule_is_what_is_served(self):

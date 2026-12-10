@@ -299,7 +299,7 @@ on December 5, where the print names him first.)
 | Birth of the Virgin in the Holy Cross fast (2020-09-08, 2021, 2022, 2025) | the fast day's two, then the feast's four | the feast's four (2020, 2025) | both |
 | Presentation of the Virgin in Advent (2022, 2023, 2025-11-21) | the fast day's two, then the feast's seven | the feast's readings in the morning, the fast day's at Midday (2025) | both |
 | **Conception of the Virgin on a plain Wednesday or Friday (2020-12-09, 2022-12-09)** | the feast's four | the feast's four (2020) | both; **the feast's four since 2026-12-10 (IR-8)** |
-| **Birth of the Virgin on a plain Friday (2023-09-08)** | the feast's four | — | **both** |
+| **Birth of the Virgin on a plain Friday (2023-09-08)** | the feast's four | — | both; **the feast's four since 2026-12-10 (IR-8)** |
 
 The Annunciation canon puts the feast's readings at Midday («Սաղմոս եւ Գիրք եւ Աւետարան՝
 առաւօտեանն է», p487.005–006); the Presentation's has no sentence for a weekday. The engine
@@ -322,12 +322,13 @@ already served the four on the other weekdays, which are saints' days the feast
 displaces (2025-12-09, a Tuesday). On the four Sundays (2001, 2007, 2012, 2018) the engine
 keeps the Third Sunday of Advent's three after the feast's. These are the Sundays the
 decision leaves alone: a feast on a Sunday is another case, with its own readings to keep,
-and IR-7 reads both sets there; no calendar for those years is to hand.
+and IR-7 reads both sets there; no calendar for those years is to hand. Kept so, decided
+2026-12-10 (decision 8).
 
 The Birth of the Virgin on a plain Friday (2006, 2017, 2023 in range) has the same shape,
 with one entry, Antelias 2023. It was not caught at first: that day also differs on
-Isaiah 61.9–10, so it was counted with the span differences. It is not decided
-(decision 6).
+Isaiah 61.9–10, so it was counted with the span differences. IR-8 was extended to it on
+2026-12-10 (decision 6): the three days now serve the feast's four.
 
 ### 5.5 The Apostles James and Simon on September 2
 
@@ -372,8 +373,8 @@ The witnesses:
   through the end of the addition. Its "24" implies a numbering that continues the chapter
   past 14, which none of our Bibles shows (8:14 and six verses would end at 20).
 
-Decided 2026-12-10: recorded, and handled in 3.0.0 (decision 4). How 3.0.0 cites it is
-decision 7.
+Decided 2026-12-10: recorded now, and served in 3.0.0 under its own name, with the 1895
+numbering and no KJV alignment (decisions 4 and 7).
 
 ## 6. Decisions (2026-12-10)
 
@@ -392,20 +393,24 @@ decision 7.
 4. **The Song of Songs addition.** Recorded (5.6); handled in 3.0.0 (decision 7).
 5. **IR-2.** Kept. Antelias 2020–2022's practice is recorded in its write-up as a
    counter-precedent the publisher has since dropped.
-6. **Open: the Birth of the Virgin on a plain Friday** (2006, 2017, 2023 in range). The
-   same shape as decision 3, one calendar entry (Antelias 2023, the feast's four alone).
-   *Recommendation:* extend IR-8 to September 8. The rule's reasoning (the weekly
-   running reading gives way; a named fast's own day does not) covers it, and both
-   calendars hold to that line on every day either prints.
-7. **Open: how 3.0.0 cites the addition.** *Recommendation:* follow the Azariah precedent,
-   the engine's one other passage that has no KJV counterpart and is served under its own
-   name and numbers ("Daniel 3.1-23, Azariah. 1-68"). Serve "Song of Solomon, Armenian
-   addition 6" on the Assumption (and "Song of Solomon 8.14" with "Song of Solomon,
-   Armenian addition 1-6" on the virgins' days). Number the verses as the 1895 text does,
-   the only witness that has them. Give the reference no KJV alignment, and give it a
-   note: "after 8:14 in the Grabar Bible; printed as Ը. 14; not in the KJV or Nor
-   Ejmiatsin". An English reader then gets no wrong verse, and an Armenian reader gets the
-   Grabar text.
+6. **The Birth of the Virgin on a plain Friday: the feast's four alone.** The same shape
+   as decision 3, one calendar entry (Antelias 2023). **IR-8 extended** to September 8:
+   2006, 2017, 2023 in 2001–2027, 74 days in 2001–2532 (always a Friday). Registered in
+   `INFERRED_RULE_OMISSIONS`.
+7. **How 3.0.0 cites the addition.** Decided: as the engine already serves the Song of
+   Azariah ("Daniel 3.1-23, Azariah. 1-68"), the one other passage with no KJV
+   counterpart. "Song of Solomon, Armenian addition 6" on the Assumption and its fourth
+   and seventh days; "Song of Solomon 8.14" with "Song of Solomon, Armenian addition 1-6"
+   on the virgins' days. The verses are numbered as the 1895 text numbers them, the only
+   witness that has them; the reference has no KJV alignment, and a note says: "after
+   8:14 in the Grabar Bible; printed as Ը. 14; not in the KJV or Nor Ejmiatsin". Nothing
+   changes before 3.0.0.
+8. **The Conception on a Sunday** (2001, 2007, 2012, 2018) keeps the Third Sunday of
+   Advent's three readings after the feast's, until a calendar for one of those years
+   says otherwise.
+9. **James and Simon, Mark 6.6 or 6.7.** Antelias 2023 begins the Gospel at 6.7, the
+   engine at 6.6, the Tuesday's own citation. Left to the 3.0.0 print pass, which serves
+   the print's span numbered where its words sit.
 
 The rest needs no change: the calendars' departures and misprints (section 4 and
 `oratsoyts-errata.md`), the Barekendan Sundays, the joined Saturday before Advent, and the

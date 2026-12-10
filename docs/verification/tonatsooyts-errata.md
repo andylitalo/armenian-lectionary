@@ -91,8 +91,8 @@ check met are these:
 | 1 Corinthians 1.1 «… վ. 6» | p516.074-076 | to 1:7 | ledger §7 |
 | 1 Corinthians 15.20 «… վ. 32. բանք չարք» | p520.002-004 | to 15:33 | ledger §7 |
 | Isaiah 13.1 «Այսպէս ասէ տէր … վ. 11» | p527.055-056 | the formula only; 13:1 is the heading «Տեսիլ» | 13.2-11, as served |
-| Song of Songs «Ը. 14. Տէր արար զքեզ … անտխեղծ» | p523.019-022 | the Armenian addition after 8:14 (the 1895 text numbers it a second 8:6); not in the KJV or in Nor Ejmiatsin | 3.0.0; see `oratsoyts.md` §5.6 |
-| Song of Songs «Ը. 14. Փախիր եղբօրորդի. վ. 24. անտխեղծ» | p544.027-028 | 8:14 and the whole addition after it | the engine serves 8.14 alone; 3.0.0 |
+| Song of Songs «Ը. 14. Տէր արար զքեզ … անտխեղծ» | p523.019-022 | the Armenian addition after 8:14 (the 1895 text numbers it a second 8:6); not in the KJV or in Nor Ejmiatsin | 3.0.0 serves it as "Song of Solomon, Armenian addition 6" (`oratsoyts.md` §5.6, decision 7) |
+| Song of Songs «Ը. 14. Փախիր եղբօրորդի. վ. 24. անտխեղծ» | p544.027-028 | 8:14 and the whole addition after it | the engine serves 8.14 alone; 3.0.0 serves 8.14 and the addition, 1-6 (`oratsoyts.md` decision 7) |
 
 ## 5. The transcription, not the print
 

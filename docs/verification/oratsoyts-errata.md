@@ -17,7 +17,7 @@ The same lists are kept beside each edition's PDF on the maintainer's machine, a
 | Antelias 2020 | 16 | 14 | 2 |
 | Antelias 2021 | 21 | 12 | 3 |
 | Antelias 2022 | 15 | 13 | 4 |
-| Antelias 2023 | 15 | 14 | 2 |
+| Antelias 2023 | 15 | 14 | 1 |
 | Antelias 2025 | 15 | 12 | 2 |
 | Etchmiadzin 2020 | 1 | 1 | 0 |
 | Etchmiadzin 2025 | 2 | 1 | 0 |
@@ -226,7 +226,7 @@ The same lists are kept beside each edition's PDF on the maintainer's machine, a
 
 ## Antelias 2023
 
-15 misprints; 14 spans that differ from the Տօնացոյց every year; 2 practices that differ from its logic.
+15 misprints; 14 spans that differ from the Տօնացոյց every year; 1 practices that differ from its logic.
 
 ### Punctuation in a citation
 
@@ -291,7 +291,6 @@ The same lists are kept beside each edition's PDF on the maintainer's machine, a
 
 | Days | What the edition reads | See |
 |---|---|---|
-| 2023-09-08 | The Birth of the Virgin on a plain Friday: the feast's four alone (the engine adds the weekly pair; not decided) | oratsoyts.md §5.4, IR-8 |
 | 2023-11-25 | On the joined Saturday before Advent, St. Nicholas's canon | oratsoyts.md §5.3 |
 
 ## Antelias 2025

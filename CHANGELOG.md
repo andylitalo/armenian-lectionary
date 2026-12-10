@@ -24,10 +24,10 @@ was compared with the engine, and each disagreement taken back to the Տօնաց
 - **The Apostles James and Simon on September 2 read the Tuesday of St. James's fast**
   (Wisdom 1.1-7; Jeremiah 16.16-21; Acts 1.12-14; Mark 6.6-13), as the Second Volume's
   rubric says, not Thomas's canon.
-- **The Conception of the Virgin (December 9) on a plain Wednesday or Friday reads the
-  feast's four readings alone**, without the weekly fast's pair (inferred rule IR-8;
-  `Confidence: "inferred-rule"`, `Source: generative-composite`; 8 days in 2001–2027,
-  153 in 2001–2532).
+- **The Conception of the Virgin (December 9) and the Birth of the Virgin (September 8) on
+  a plain Wednesday or Friday read the feast's four readings alone**, without the weekly
+  fast's pair (inferred rule IR-8; `Confidence: "inferred-rule"`,
+  `Source: generative-composite`; 11 days in 2001–2027, 227 in 2001–2532).
 
 ## [2.2.0] — 2026-12-10
 

@@ -34,7 +34,7 @@ as the canon prints it, p544.006-013). Registered in `READING_ORDER_FIXES`.
 | The Annunciation in Eastertide (Easter+2, +3, +11) | the site lacks the day's Acts and Catholic epistle; the canon reads them (p487.037-038) | `WITHHELD_TABLE_KEYS` |
 | The Presentation on a Barekendan Sunday (2010, 2021) | the engine adds the Sunday's three, by IR-7 | `INFERRED_RULE_ADDITIONS` |
 | The Annunciation on the Sixth Sunday of Lent (2019) | the engine adds the Sunday's readings, by IR-5 | `INFERRED_RULE_ADDITIONS` |
-| The Conception on a plain Wednesday or Friday (8 days) | the engine leaves out the weekly fast's pair, by IR-8 | `INFERRED_RULE_OMISSIONS` |
+| The Conception and the Birth of the Virgin on a plain Wednesday or Friday (11 days) | the engine leaves out the weekly fast's pair, by IR-8 | `INFERRED_RULE_OMISSIONS` |
 
 The inferred rules are written up in `docs/sources/inferred-rules.md`.
 
