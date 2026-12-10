@@ -6,7 +6,7 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 
 ## [Unreleased]
 
-## [2.2.0] — 2026-12-09
+## [2.2.0] — 2026-12-10
 
 The engine was verified against the printed Տօնացոյց (Jerusalem, 1915) for every year type,
 and against official Օրացոյց where the print is silent. How each day is derived, and the
@@ -56,6 +56,10 @@ inferred rules, are in the README and `docs/sources/`.
   `inferred-rule` (IR-3) where the reading moves on because January already read it. No served
   reading in 2001-2027 changes. `continua_sequence.json` and `dev/build_continua.py` are
   removed. See `docs/sources/verification-verify-summer.md`.
+
+- The package's author name is corrected to Andy Ylitalo. `docs/sources/`, which quotes
+  the Տօնացոյց corpus, is licensed CC BY-NC 4.0; the code stays Apache-2.0, and the wheel
+  ships no part of `docs/`.
 
 ### Fixed
 - **St. Gregory the Theologian reads Acts 20.25–32** (was 2.25–32), as the print and seven
