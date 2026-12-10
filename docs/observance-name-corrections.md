@@ -103,6 +103,10 @@ the better English. The rule:
 
 Each adopted row's note reads `3.0.0: wording adopted from the ACHRCT Armenian Liturgical
 Companion`, followed by why, and then `previously:` with any earlier correction's note.
+Two ids name a whole merged day rather than one commemoration
+(`virgins_juliana_and_basilla_with_abraham_and_khoren`, 2024-11-25, and
+`patriarchs_ignatius_the_bishop_and_companions`, 2027-12-20). They are recomposed from their
+parts' current wording, so 74 English names change in all.
 
 ## 1. Factual — the English contradicts the Armenian
 

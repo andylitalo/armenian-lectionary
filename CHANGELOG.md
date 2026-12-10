@@ -11,9 +11,11 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
   (companion.achrct.org). Every commemoration served in 2026, and the eleven that do not
   fall in 2026 on a year where they do, was compared with the Companion in both languages.
   Its wording is served where it is clearer or more correct than ours: where it identifies
-  a saint (a see, a role, a missing name) or follows the Armenian more closely. **72
-  observances change their English name**; in 25 of them a misspelling in the Companion's
-  text is corrected (`Cilcia` → `Cilicia`, `Bythnia` → `Bithynia`, …). Differences of
+  a saint (a see, a role, a missing name) or follows the Armenian more closely. **74
+  observances change their English name**: 72 take the Companion's wording, in 25 of
+  them with a misspelling in its text corrected (`Cilcia` → `Cilicia`, `Bythnia` →
+  `Bithynia`, …), and two days that merge several commemorations (2024-11-25 and
+  2027-12-20) are recomposed from their parts' new wording. Differences of
   style alone keep ours, as does every great feast's capitalized name. One Armenian name
   changes: `apostles_ananias_matthias_barnabas` now reads `Մատաթիայ … Սիղուանոսի`,
   matching its English (Matthias, Silvanus). Ids do not change, so a consumer keyed on
