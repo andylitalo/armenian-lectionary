@@ -33,6 +33,33 @@ book's own.
 | IR-6 | The Great Paschal table's two cells for 1956 and 2040 are corrected by its pattern | adopted 2026-12-09 |
 | IR-7 | The Presentation on a Barekendan Sunday reads the feast's Midday and then the Sunday's | adopted 2026-12-09, on the Antelias Օրացոյց; extended the same day to the Barekendan of the Catechumens |
 
+
+## Reading order: the order of the offices
+
+Not an inferred rule, but a listing convention, recorded here because the sources list
+the same readings in different orders. Where one day joins a feast's readings to the
+movable day's, the engine lists them **in the order of the offices** (morning, Midday,
+evening), as the print lays the day out. It never changes which readings are read.
+
+- The Canon of the Annunciation (First Volume p487.017–041) sets the order. On Lazarus
+  Saturday and Great Monday to Wednesday the day's morning Book and Gospel are read, "and
+  then begin to keep the feast". In the Fifty Days the proper comes first and "the day's
+  Gospel after the Annunciation's Book and Gospel". On Palm Sunday and the great days the
+  proper comes first, "and then begin the day's own order".
+- Great Monday to Wednesday have one morning Gospel and no Liturgy (p473.086–094). Their
+  Books and second Gospel are printed under "But in the evening" (p474.004–073). So with
+  the Annunciation the day is listed as: morning Gospel, the feast's seven, the evening
+  Books and Gospel. That is 38 days in 2001–2532, served in 2004, 2009 and 2020. The
+  Etchmiadzin Օրացոյց for 2020-04-07 lays the day out the same way. sacredtradition.am
+  lists all of the day's readings first; the difference is registered in
+  `dev/source_corrections.READING_ORDER_FIXES` (verification-verify-decisions.md Q4c).
+- The same convention gives IR-5's order (morning Gospel, the feast, the Sunday's Midday).
+  It also gives the Presentation eve's order (the day's Midday, then the eve's six) and the
+  Saturday of Easter week's (morning Books, the proper, the day's Gospels).
+- The Antelias Օրացոյց groups a joined day by observance, the primary heading first. That
+  is a layout, not a different order of service. sacredtradition.am mostly lists the
+  movable day first.
+
 ---
 
 ## IR-0. The Great Paschal table continues by its pattern

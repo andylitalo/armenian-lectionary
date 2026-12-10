@@ -1361,7 +1361,8 @@ def _embedded_composite(d, tables):
 #   * Lazarus Saturday, Great Monday/Tuesday/Wednesday (p487.017-028): "read the day's
 #     Book and Gospel ... and then begin to keep the feast of the Annunciation ... and
 #     the rest" -- the day's MORNING readings, then the proper; the day's Midday
-#     readings are replaced (only Lazarus Saturday has any), its evening readings stand.
+#     readings are replaced (only Lazarus Saturday has any), its evening readings stand,
+#     and are listed after the proper because the evening office follows the Midday.
 #   * The Fifty Days (p487.028-041): "do likewise", but "read the day's Gospel after the
 #     Annunciation's Book and Gospel", and "at Midday and in the evening the psalms,
 #     Books and Gospels are of the Resurrection" -- the proper, then the whole day.
@@ -1378,7 +1379,8 @@ _ANNUNCIATION_PROPER = (
 )
 
 # Easter offset of Apr 7 -> combination order (canon lines as cited above):
-#   day -> proper : Lazarus Saturday (-8), Great Mon/Tue/Wed (-6/-5/-4).
+#   day -> proper : Lazarus Saturday (-8): the morning readings, then the proper.
+#   morning -> proper -> evening : Great Mon/Tue/Wed (-6/-5/-4).
 #   proper -> day : Palm Sunday (-7), Great Thu/Fri (-3/-2), Great Sat (-1), Easter (0),
 #                   and all of the Fifty Days (offset >= +1).
 #   proper alone  : Lenten weekdays before Lazarus Saturday (offset <= -9), whose only
@@ -1395,7 +1397,16 @@ _ANN_PROPER_FIRST = frozenset({-7, -3, -2, -1, 0})
 #        Midday Prophet, Apostle and Gospel follow (p470.048-056).
 #    -8  Lazarus Saturday: morning Book, Apostle and Gospel (p471.007-015); its Midday
 #        Book and Gospel follow (p471.021-028; the Apostle there repeats the morning's).
-_ANN_DAY_MORNING_LEN = {-14: 1, -8: 3}
+#    -6, -5, -4  Great Monday, Tuesday, Wednesday: the morning Gospel alone (p473.086-088,
+#        p474.024-026, p474.054-055); "on these three days there is no ... Liturgy"
+#        (p473.093-094), and the Books and second Gospel are printed under "But in the
+#        evening" (p474.004-018, p474.029-046, p474.059-073).
+_ANN_DAY_MORNING_LEN = {-14: 1, -8: 3, -6: 1, -5: 1, -4: 1}
+
+# Offsets whose readings after the morning ones are EVENING readings, which stand and are
+# listed after the proper -- readings are listed in the order of the offices (morning,
+# Midday, evening). Lazarus Saturday's are Midday readings, which the proper replaces.
+_ANN_DAY_EVENING_KEPT = frozenset({-6, -5, -4})
 
 # How many readings at the head of the movable day's slot are morning BOOKS, read before
 # the proper under "do likewise" (p487.028), the day's Gospel alone moving after it
@@ -2256,9 +2267,11 @@ def _annunciation_composite(d, tables=None):
         # "Read the day's Book and Gospel ... and then begin to keep the feast of the
         # Annunciation ... and the rest" (p487.017-028): the day's morning readings, then
         # the proper, which also takes the Midday office. Great Monday-Wednesday have no
-        # Midday readings (p473.093-p474.003), and their evening ones stand.
-        keep = _ANN_DAY_MORNING_LEN.get(e_off)
-        return (day if keep is None else day[:keep]) + proper     # day -> proper
+        # Midday readings (p473.093-p474.003), and their evening ones stand, after the
+        # proper: the morning Gospel, the proper, then the evening Books and Gospel.
+        keep = _ANN_DAY_MORNING_LEN.get(e_off, len(day))
+        evening = day[keep:] if e_off in _ANN_DAY_EVENING_KEPT else []
+        return day[:keep] + proper + evening      # day's morning -> proper -> evening
     if e_off >= 1:
         # The Fifty Days (p487.028-041): "do likewise. But read the day's Gospel after
         # the Annunciation's Book and Gospel", and "at Midday and in the evening the

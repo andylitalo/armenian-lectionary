@@ -94,10 +94,25 @@ class TestTheCanonPerPosition(unittest.TestCase):
             self.assertEqual(day[2], "John 11.1-54")
             self.assertNotIn("John 11.55-12.11", res["ReadingsList"])
 
-    def test_great_monday_to_wednesday_are_the_day_then_the_proper(self):
-        # p487.017-028; these days have no Midday readings (p473.093-p474.003).
+    def test_great_monday_to_wednesday_are_morning_proper_evening(self):
+        # p487.017-028; these days have no Midday readings (p473.093-p474.003). Listed in
+        # the order of the offices: the morning Gospel, the proper, the evening Books and
+        # Gospel (p474.004-073).
         for off, y, res in self._composite_years([-6, -5, -4]):
-            self.assertEqual(res["ReadingsList"], _day(y) + PROPER, f"{y} ({off:+d})")
+            day = _day(y)
+            self.assertEqual(res["ReadingsList"], day[:1] + PROPER + day[1:],
+                             f"{y} ({off:+d})")
+
+    def test_great_tuesday_validated_entry_is_in_the_order_of_the_offices(self):
+        # Easter-5 is served by the validated table (2009, 2020), corrected on read to the
+        # same order (dev/source_corrections.READING_ORDER_FIXES).
+        for y in (2009, 2020):
+            res = engine.compute_armenian_lectionary(datetime.date(y, 4, 7))
+            self.assertEqual(
+                res["ReadingsList"],
+                ["Mark 12.13-44"] + PROPER
+                + ["Genesis 6.9-9.17", "Proverbs 9.1-10.6", "Isaiah 40.9-17",
+                   "Matthew 24.1-26.2"], str(y))
 
     def test_the_great_days_are_the_proper_then_the_whole_day(self):
         # p487.009-017: Palm Sunday, Great Thursday, Friday, Saturday, Easter.

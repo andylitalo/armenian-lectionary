@@ -33,6 +33,9 @@ inferred rules, are in the README and `docs/sources/`.
   year (was 199 such days).
 - **Annunciation on the Sixth Sunday of Lent** (e.g. 2019): the Sunday's Gospel, the
   feast's seven, then the Sunday's three Midday readings (IR-5).
+- **Annunciation on Great Monday to Wednesday** (2004, 2009, 2020) lists its readings in the
+  order of the offices: the day's morning Gospel, the feast's seven, then the day's evening
+  Books and Gospel. Same readings, new order.
 - Packed saint-days name the companion the year's Second Volume row names (e.g.
   2026-01-22 adds Vahan of Goghtn). Names only.
 - **February 13 (eve of the Presentation) is source-derived, and never withheld.** The

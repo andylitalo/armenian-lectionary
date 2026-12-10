@@ -316,7 +316,7 @@ sacredtradition.am. 2004 (Great Wednesday): the whole of the day (morning Gospel
 
 Difference. The set does not change. verify/annunciation (7a4325d) keeps the site's order: all of the day, then the proper. By the print the order of the offices is: the day's morning Gospel; the Annunciation's proper (morning, and again at the Midday); then in the evening the day's Books and its evening Gospel. engine_after shows that order for Great Wednesday.
 
-Status: planned, not built (order only).
+Status: built 2026-12-09 (engine `_ANN_DAY_EVENING_KEPT`; Easter-5's validated entry reordered on read by `dev/source_corrections.READING_ORDER_FIXES`, with the maintainer's leave). The listing convention is recorded in inferred-rules.md, "Reading order".
 
 For the maintainer. None on the print. One choice of convention: the engine lists a day's readings in the order of the offices elsewhere (the Saturday of Easter week on the same branch), so the same order should be used here: build on verify/annunciation for Easter−6 and −4. The validated Great Tuesday entry (Easter−5; 2009, 2020) has the site's order; reordering it changes a validated entry's order though not its set, and should be done only with the maintainer's leave.
 

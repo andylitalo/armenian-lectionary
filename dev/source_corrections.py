@@ -55,8 +55,29 @@ def apply_cohort_corrections(readings):
 # Easter-Sunday coverage (its "RESURRECTION..." name and readings fall through to the
 # estimate tier). Restore the consensus order so a freshly re-fetched cache rebuilds the
 # shipped artifacts identically. Applied by dev/analyze.load_all on the SAME reading set only.
+#
+# The Annunciation on Great Monday, Tuesday or Wednesday (2004, 2009, 2020) is listed in
+# the order of the offices, as the Canon of the Annunciation lays the day out (First
+# Volume p487.017-028): the day's morning Gospel, then the feast's seven, then the day's
+# evening Books and Gospel (printed under "But in the evening", p474.004-073). The source
+# lists all of the day's readings first. Same set, reordered; the Etchmiadzin Օրացոյց for
+# 2020-04-07 lays the day out the same way. docs/sources/verification-verify-decisions.md
+# Q4c; docs/sources/inferred-rules.md ("Reading order").
 # --------------------------------------------------------------------------- #
+_ANNUNCIATION_PROPER_READINGS = [
+    "Song of Solomon 1.2-11", "Proverbs 11.30-12.4", "Isaiah 52.7-10",
+    "Zechariah 2.10-13", "Malachi 3.1-2",
+    "St. Paul's Second Epistle to the Corinthians 6.16-7.1", "Luke 1.26-38",
+]
+_GREAT_TUESDAY_ANNUNCIATION = (
+    ["Mark 12.13-44"] + _ANNUNCIATION_PROPER_READINGS
+    + ["Genesis 6.9-9.17", "Proverbs 9.1-10.6", "Isaiah 40.9-17", "Matthew 24.1-26.2"])
 READING_ORDER_FIXES = {
+    "2004-04-07": (["Mark 14.1-11"] + _ANNUNCIATION_PROPER_READINGS
+                   + ["Genesis 18.1-19.30", "Proverbs 1.10-19", "Zechariah 11.11-14",
+                      "Matthew 26.3-16"]),
+    "2009-04-07": _GREAT_TUESDAY_ANNUNCIATION,
+    "2020-04-07": _GREAT_TUESDAY_ANNUNCIATION,
     "2011-04-24": [
         "John 20.1-18", "Acts of the Apostles 1.1-8", "Mark 16.2-8", "John 19.38-42",
         "Luke 23.50-56", "Mark 15.42-16.1", "Matthew 27.57-66", "John 19.16-22",
