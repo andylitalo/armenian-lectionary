@@ -171,6 +171,9 @@ CLEARED_TOKENS = {
                                   # Simeon called the Relative of Christ -- three people
     ("Theodore", "Theodoret"),    # Theodore the Tyron / Stratelates; Theodoret the
                                   # Priest of Antioch -- different saints
+    ("Persia", "Persian"),        # the country and the adjective
+    ("Mother", "other"),          # "Holy Mother of God" vs. "and other Patriarchs"
+    ("mother", "other"),          # "his mother Julitta" vs. "the other disciples"
 }
 
 
