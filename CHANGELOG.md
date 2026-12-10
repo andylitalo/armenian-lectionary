@@ -6,7 +6,35 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 
 ## [Unreleased]
 
+## [2.2.0] — 2026-12-09
+
+The engine was verified against the printed Տօնացոյց (Jerusalem, 1915) for every year type,
+and against official Օրացոյց where the print is silent. How each day is derived, and the
+inferred rules, are in the README and `docs/sources/`.
+
+### Added
+- **Any date from 1924 is served.** `MIN_YEAR` is 1924, the year the Armenian Church
+  adopted the Gregorian calendar; there is no upper limit (`MAX_YEAR` is the last year the
+  date type can compute). `REFERENCE_MIN_YEAR` / `REFERENCE_MAX_YEAR` (2001–2027) name the
+  years checked day by day. The API's `supported_range.max_year` is `null`.
+- **`Confidence: "inferred-rule"`**, with a `Note` naming the rule, on days the print does
+  not state and an adopted rule of `docs/sources/inferred-rules.md` decides (225 days in
+  2001–2532). `"best-guess"` is no longer served on any day from 1924 to 2532.
+- **New `Source` values** `first-volume-composite`, `first-volume-canon`; consumers that
+  switch on `Source` should add them. `generative-continua` is retired.
+
 ### Changed
+- **In year types with no year in the 2001–2026 reference calendar, the engine serves the
+  row the Տօնացոյց Second Volume prints for the date**, not the validated table's replayed
+  coordinate (new first tier; `Source: second-volume-cycle`). 618 days in 2032–2532 change,
+  none in 2001–2027: 347 movable-saint days take the printed saint and readings, and 152
+  take printed transfers and joined days (e.g. Easter April 22: the Descent into the Pit on
+  March 24, the Annunciation alone on April 7). No saint is kept twice in one liturgical
+  year (was 199 such days).
+- **Annunciation on the Sixth Sunday of Lent** (e.g. 2019): the Sunday's Gospel, the
+  feast's seven, then the Sunday's three Midday readings (IR-5).
+- Packed saint-days name the companion the year's Second Volume row names (e.g.
+  2026-01-22 adds Vahan of Goghtn). Names only.
 - **February 13 (eve of the Presentation) is source-derived, and never withheld.** The
   canon of the Presentation (Tōnatsooyts First Volume p. 462–463) states the day's shape —
   the day's own readings at the Midday hour, then the six readings of the eve — so the 369
@@ -22,17 +50,30 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
   (pp.459-460). 164 Wednesdays and Fridays of 2001-2532 that were served without readings
   now have them. The `generative-continua` source is retired: those days are
   `first-volume-continua`, `source-derived` where read as the rubric names them and
-  `best-guess` where the reading moves on because January already read it. No served
+  `inferred-rule` (IR-3) where the reading moves on because January already read it. No served
   reading in 2001-2027 changes. `continua_sequence.json` and `dev/build_continua.py` are
   removed. See `docs/sources/verification-verify-summer.md`.
 
 ### Fixed
+- **St. Gregory the Theologian reads Acts 20.25–32** (was 2.25–32), as the print and seven
+  official calendars have it.
+- **Saturday of Easter week reads James 2.14–26** (was 2.14–20).
+- **The Annunciation in Easter week and the week after** (Easter+2, +3, +11) reads the
+  day's own Acts, James and Gospel with the feast's seven; `Source` is `first-volume-canon`.
+- **The Presentation (February 14) on a Barekendan Sunday** adds that Sunday's three Midday
+  readings (IR-7; e.g. 2010, 2021, and 2038 for the Barekendan of the Catechumens).
+- **December 5, when St. Nicholas and St. Gregory the Wonderworker share a Saturday**
+  (2009, 2015, 2020, 2026): Nicholas is named first and his readings are read (Ezekiel
+  3.16–19, 2 Timothy 3.10–15, John 10.11–16), as the print and the Etchmiadzin Օրացոյց have
+  it.
+- **Easter April 25 (1943, 2038):** the Sunday of February 28 was served as
+  "(commemoration)"; it is the Seventh Sunday after Nativity.
 - **January 13 is the Eighth day of the Nativity in every year type but one.** On a Friday
   before the Barekendan of the Catechumens (Easter−72, 15 years in 2001–2532, first 2062)
   the engine served a ferial "Friday Fast"; on the second day of the Fast of the
   Catechumens (Easter−68, 4 years, first 2285) it served a day with no readings. The
   Tōnatsooyts keeps the octave day on both. Only the Barekendan Sunday itself (Easter−70,
-  e.g. 2008) is unchanged, still a labeled best guess.
+  e.g. 2008) reads both sets, the octave's first (inferred rule IR-4).
 - **The Nativity of John the Forerunner, moved to the Saturday after the Fast of the
   Catechumens,** is served in the two earliest year types as it already was in the third
   (2285-01-17 and three more years served "Sts. Peter the Patriarch, Blaise and Absalom").

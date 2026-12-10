@@ -1031,7 +1031,7 @@ it groups the residue by family, which the test does not.
 
 | Var | Default | Effect |
 |-----|---------|--------|
-| `LECTIONARY_MIN_YEAR` / `LECTIONARY_MAX_YEAR` | `2001` / `2027` | Supported date range, read by the engine (`ValueError` outside it) and imported by `app.py`, which turns it into HTTP 400. `calculate_liturgical_mode` is exempt — pure arithmetic. |
+| `LECTIONARY_MIN_YEAR` / `LECTIONARY_MAX_YEAR` | `1924` / none (`9998`) | Served date range, read by the engine (`ValueError` outside it) and imported by `app.py`, which turns it into HTTP 400. Not the reference range: tests and build tools sweep `engine.REFERENCE_MIN_YEAR`–`REFERENCE_MAX_YEAR` (2001–2027, fixed). `calculate_liturgical_mode` is exempt — pure arithmetic. |
 | `LECTIONARY_RATE_LIMITS` | `60 per minute;600 per hour` | Per-client-IP limits (semicolon-separated). |
 | `LECTIONARY_RATELIMIT_STORAGE_URI` | `memory://` | Rate-limit counter store. Set to a shared backend (e.g. `redis://…`) for exact global limits across instances. |
 | `PORT` | `8080` (container) | Bind port; set by Cloud Run. |
@@ -1066,7 +1066,7 @@ gcloud run services update lectionary --region us-central1 \
 Verify after deploy:
 ```bash
 curl -s -o /dev/null -w "%{http_code}\n" https://lectionary.andylitalo.com/readings   # 200
-curl -s "https://lectionary.andylitalo.com/readings?date=2030-01-01"                  # 400 + range note
+curl -s "https://lectionary.andylitalo.com/readings?date=1923-12-31"                  # 400 + range note
 ```
 
 ### One-time setup (already done; for reference / disaster recovery)

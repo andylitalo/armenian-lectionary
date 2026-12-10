@@ -27,7 +27,7 @@ from .engine import (
     SUPPORTED_LANGUAGES,
 )
 
-__version__ = "2.1.0"
+__version__ = "2.2.0"
 __all__ = [
     "compute_armenian_lectionary",
     "calculate_gregorian_easter",
