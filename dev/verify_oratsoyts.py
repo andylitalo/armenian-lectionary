@@ -4,7 +4,7 @@ liturgical calendar), given as the plain text copied out of the publication.
 Dev-only. The publication's text is NOT committed (it is the publisher's
 copyright); pass the path of your local copy:
 
-    python dev/verify_oratsoyts.py ~/church/resources/antelias_oratsoyts_2025.txt
+    python dev/verify_oratsoyts.py ~/church/resources/oratsoyts/etchmiadzin_2025.txt
 
 What a printed Օրացոյց lets us check, per new-calendar day:
 
@@ -18,8 +18,9 @@ What a printed Օրացոյց lets us check, per new-calendar day:
               ``Liturgical Day``, reported for reading (wording differs
               legitimately; not scored).
 
-Only the new-calendar (Gregorian) section is read; the old-calendar section
-that some editions append (``ՆԱՀԱՆՋ ... Ըստ հին տոմարի``) is skipped.
+Only the new-calendar (Gregorian) year is read: parsing stops after Dec 31, so
+the old-calendar section some editions append (``Ըստ հին տոմարի``) is skipped.
+Text copied from an ArmSCII-8 PDF must go through ``dev/armscii8.py`` first.
 """
 from __future__ import annotations
 
@@ -34,56 +35,92 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from armenian_lectionary import compute_armenian_lectionary  # noqa: E402
 
 WEEKDAYS = ["Բշ", "Գշ", "Դշ", "Եշ", "Ուր", "Շբ", "Կիր"]  # Monday=0, as date.weekday()
+# Holy Week spelled out (Antelias: "ԱՒԱԳ ԵՐԿՈՒՇԱԲԹԻ. ԲՁ.") -> the abbreviation.
+_SPELLED = {"ԵՐԿՈՒՇԱԲԹԻ": "Բշ", "ԵՐԵՔՇԱԲԹԻ": "Գշ", "ՉՈՐԵՔՇԱԲԹԻ": "Դշ",
+            "ՀԻՆԳՇԱԲԹԻ": "Եշ", "ՈՒՐԲԱԹ": "Ուր", "ՇԱԲԱԹ": "Շբ"}
 MONTHS = ["ՅՈՒՆՈՒԱՐ", "ՓԵՏՐՈՒԱՐ", "ՄԱՐՏ", "ԱՊՐԻԼ", "ՄԱՅԻՍ", "ՅՈՒՆԻՍ",
           "ՅՈՒԼԻՍ", "ՕԳՈՍՏՈՍ", "ՍԵՊՏԵՄԲԵՐ", "ՀՈԿՏԵՄԲԵՐ", "ՆՈՅԵՄԲԵՐ", "ԴԵԿՏԵՄԲԵՐ"]
 
-# Printed abbreviation -> the engine's canonical English book head.
-BOOKS = {
-    "Ծննդ": "Genesis", "Ելք": "Exodus", "Ղեւտ": "Leviticus", "Թուոց": "Numbers",
-    "Բ Օրին": "Deuteronomy", "Յս": "Joshua", "Յեսու": "Joshua",
-    "Ա Թագ": "1 Samuel", "Բ Թագ": "2 Samuel", "Գ Թագ": "1 Kings", "Դ Թագ": "2 Kings",
-    "Բ Մնաց": "2 Chronicles", "Յոբ": "Job", "Առակ": "Proverbs", "Ժող": "Ecclesiastes",
-    "Երգ": "Song of Solomon", "Իմաստ": "Wisdom", "Ես": "Isaiah", "Երեմ": "Jeremiah",
-    "Բարուք": "Baruch", "Ողբ": "Lamentations", "Եզեկ": "Ezekiel", "Դան": "Daniel",
-    "Ովսէ": "Hosea", "Յովէլ": "Joel", "Ամովս": "Amos", "Աբդ": "Obadiah",
-    "Յովն": "Jonah", "Միք": "Micah", "Նաւում": "Nahum", "Ամբակ": "Habakkuk",
-    "Սոփ": "Zephaniah", "Անգ": "Haggai", "Զաք": "Zechariah", "Մաղաք": "Malachi",
-    "Մատթ": "Matthew", "Մարկ": "Mark", "Ղուկ": "Luke", "Ղկ": "Luke", "Յովհ": "John",
-    "Գործ": "Acts of the Apostles", "Յակ": "St. James General Epistle",
-    "Ա Պետր": "St. Peter's First Epistle General", "Բ Պետր": "St. Peter's Second Epistle General",
-    "Բ Պետ": "St. Peter's Second Epistle General",
-    "Ա Յովհ": "St. John's First Epistle General", "Բ Յովհ": "St. John's Second Epistle General",
-    "Գ Յովհ": "St. John's Third Epistle", "Յուդա": "St. Jude's General Epistle",
-    "Հռոմ": "St. Paul's Epistle to the Romans",
-    "Ա Կորնթ": "St. Paul's First Epistle to the Corinthians",
-    "Բ Կորնթ": "St. Paul's Second Epistle to the Corinthians",
-    "Գաղ": "St. Paul's Epistle to the Galatians", "Եփես": "St. Paul's Epistle to the Ephesians",
-    "Փիլ": "St. Paul's Epistle to the Philippians", "Կող": "St. Paul's Epistle to the Colossians",
-    "Ա Թեսաղ": "St. Paul's First Epistle to the Thessalonians",
-    "Ա Թես": "St. Paul's First Epistle to the Thessalonians",
-    "Բ Թեսաղ": "St. Paul's Second Epistle to the Thessalonians",
-    "Ա Տիմ": "St. Paul's First Epistle to Timothy", "Բ Տիմ": "St. Paul's Second Epistle to Timothy",
-    "Տիտ": "St. Paul's Epistle to Titus", "Եբր": "St. Paul's Epistle to the Hebrews",
+# The engine's canonical English book head -> every printed abbreviation seen
+# for it, written as printed. Lookups ignore periods and spaces, so "Բ Կորնթ.",
+# "Բ.Կր" and "Բ Կր." need only be listed once each by their letters.
+_BOOK_ABBREVIATIONS = {
+    "Genesis": "Ծննդ Ծն", "Exodus": "Ելք", "Leviticus": "Ղեւտ Ղւ", "Numbers": "Թուոց Թւ",
+    "Deuteronomy": "ԲՕրին ԲՕր", "Joshua": "Յեսու Յես Յս",
+    "1 Samuel": "ԱԹագ ԱԹգ", "2 Samuel": "ԲԹագ ԲԹգ", "1 Kings": "ԳԹագ ԳԹգ", "2 Kings": "ԴԹագ ԴԹգ",
+    "2 Chronicles": "ԲՄնաց ԲՄն", "Esther": "Եսթ", "Judith": "Յդթ", "2 Maccabees": "ԲՄկ",
+    "Job": "Յոբ", "Proverbs": "Առակ Առ", "Ecclesiastes": "Ժող", "Song of Solomon": "Երգ",
+    "Wisdom": "Իմաստ Իմստ Իմս", "Isaiah": "Ես", "Jeremiah": "Երեմ Եր", "Baruch": "Բարուք Բրք",
+    "Lamentations": "Ողբ", "Ezekiel": "Եզեկ Եզկ Եզ", "Daniel": "Դան Դն",
+    "Hosea": "Ովսէ Ովս", "Joel": "Յովէլ Յվլ", "Amos": "Ամովս Ամս", "Obadiah": "Աբդ",
+    "Jonah": "Յովն Յվն", "Micah": "Միք Մք", "Nahum": "Նաւում Նւ Նհ", "Habakkuk": "Ամբակ Ամբ",
+    "Zephaniah": "Սոփ Սփ", "Haggai": "Անգ", "Zechariah": "Զաք Զք", "Malachi": "Մաղաք Մղք Մղ",
+    "Matthew": "Մատթ Մտ", "Mark": "Մարկ Մր", "Luke": "Ղուկ Ղկ", "John": "Յովհ Յվհ Յհ",
+    "Acts of the Apostles": "Գործ Գրծ",
+    "St. James General Epistle": "Յակ Յկ",
+    "St. Peter's First Epistle General": "ԱՊետր ԱՊտ",
+    "St. Peter's Second Epistle General": "ԲՊետր ԲՊետ ԲՊտ",
+    "St. John's First Epistle General": "ԱՅովհ ԱՅհ",
+    "St. John's Second Epistle General": "ԲՅովհ ԲՅհ",
+    "St. John's Third Epistle": "ԳՅովհ ԳՅհ",
+    "St. Jude's General Epistle": "Յուդա Յդ",
+    "St. Paul's Epistle to the Romans": "Հռոմ Հռ",
+    "St. Paul's First Epistle to the Corinthians": "ԱԿորնթ ԱԿր",
+    "St. Paul's Second Epistle to the Corinthians": "ԲԿորնթ ԲԿր",
+    "St. Paul's Epistle to the Galatians": "Գաղ Գղ",
+    "St. Paul's Epistle to the Ephesians": "Եփես Եփս Եփ",
+    "St. Paul's Epistle to the Philippians": "Փիլ Փլպ Փպ",
+    "St. Paul's Epistle to the Colossians": "Կող Կղ",
+    "St. Paul's First Epistle to the Thessalonians": "ԱԹեսաղ ԱԹես ԱԹս",
+    "St. Paul's Second Epistle to the Thessalonians": "ԲԹեսաղ ԲԹս",
+    "St. Paul's First Epistle to Timothy": "ԱՏիմ ԱՏմ",
+    "St. Paul's Second Epistle to Timothy": "ԲՏիմ ԲՏմ",
+    "St. Paul's Epistle to Titus": "Տիտ",
+    "St. Paul's Epistle to the Hebrews": "Եբր",
 }
+BOOKS = {abbr: book for book, abbrs in _BOOK_ABBREVIATIONS.items() for abbr in abbrs.split()}
+
+
+def book_of(printed: str) -> str | None:
+    return BOOKS.get(re.sub(r"[.\s]", "", printed))
+
 
 # Page furniture interleaved with the day entries.
-_JUNK = re.compile(
-    r"^(?:\d+|(?:Օ Լ ?)?(?:(?:%s) \d+|\d+ (?:%s))?|\d+ - Պաշտօնական Օրացոյց \d{4})\s*$"
-    % ("|".join(MONTHS), "|".join(MONTHS)), re.M)
-_DAY = re.compile(r"(\d{1,2})?\s*(†)?\s*(%s)\.\s*([ԱԲԳԴ])\s?([ՁԿ])\." % "|".join(WEEKDAYS))
+# Page furniture interleaved with the day entries: a line made only of the
+# running head's tokens -- "Օ Լ", "Օ 22 ՅՈՒՆՈՒԱՐ", "Օ. ՅՈՒՆՈՒԱՐ 19 Լ.", a page number.
+_HEAD_TOKEN = r"(?:[ՕԼ0]\.?|%s|\d+)" % "|".join(MONTHS)   # Antelias sets Օ as a zero
+_JUNK = re.compile(r"^(?:%s(?:\s+%s)*|\d+ - Պաշտօնական Օրացոյց \d{4})\s*$"
+                   % (_HEAD_TOKEN, _HEAD_TOKEN), re.M)
+_DAY = re.compile(r"(\d{1,2})?\s*(†)?\s*(%s|ԱՒԱԳ (?:%s))\.\s*([ԱԲԳԴ])\s?([ՁԿ])\."
+                  % ("|".join(WEEKDAYS), "|".join(_SPELLED)))
 _READ = re.compile(r"Ճշ\.\s*ընթ\.\s*\((.*?)\)", re.S)
-_CIT = re.compile(r"^(?:((?:[ԱԲԳԴ] )?[^\d\s.]+)\.?\s+)?(\d+)\.(\d+)(?:-(?:(\d+)\.)?(\d+))?$")
-_BOOK_AHEAD = r"(?:[ԱԲԳԴ] )?[^\W\d_]+\.?\s+\d"
+_CIT = re.compile(r"^(?:(\D+?)\s*)?(\d+)\.(\d+)(?:-(?:(\d+)\.)?(\d+))?$")
+_BOOK_AHEAD = r"(?:[ԱԲԳԴ][.\s]\s?)?[^\W\d_]+\.?\s*\d"
 # Where the day's heading ends and its rubrics begin.
 _RUBRIC = re.compile(r"\b(?:Պահք|Օրհ|Հետ|Զկնի|Ի գիշերին|Հրց|Ժմտ|Ճշ|Մնկ|Ընթ)\b|Պահք:")
 
 
 def clean(text: str) -> str:
-    text = re.sub("\u00ad ?", "", text)          # soft hyphens (+ the space the copy adds)
-    text = text.split("ՆԱՀԱՆՋ ԹՈՒԱԿԱՆԻՆ")[0]   # new-calendar section only
-    start = re.search(r"\nՅՈՒՆՈՒԱՐ\n\(?31 ՕՐ\)?\n", text)
+    text = re.sub("\u00ad ?", "", text)                 # soft hyphens (+ the space the copy adds)
+    text = re.sub(r"(?<=[^\W\d_])-\n(?=[^\W\d_])", "", text)  # words hyphenated at line end
+    start = re.search(r"\nՅՈՒՆՈՒԱՐ\n\(?3\s?1(?: ՕՐ)?\)?\n", text)
     text = text[start.start():]
     return _JUNK.sub("", text)
+
+
+# Range punctuation the print got wrong, repaired so the reading can be compared.
+# Each repair is recorded on the reading ("repaired"), never silent.
+_PRINT_REPAIRS = [
+    (re.compile(r"\b(\d+)\.(\d+)\.(\d+)-(\d+)\b"), r"\1.\2-\3.\4"),  # 20.29.21-17
+    (re.compile(r"\b(\d+)\.(\d+)\.(\d+)\b(?![-.]\d)"), r"\1.\2-\3"),  # 8.3.13
+    (re.compile(r"\b(\d+)-(\d+)-(\d+)\b"), r"\1.\2-\3"),                  # 9-11-15
+]
+
+
+def _repair(part: str) -> str:
+    for pattern, repl in _PRINT_REPAIRS:
+        part = pattern.sub(repl, part)
+    return part
 
 
 def parse_citations(group: str) -> list[dict]:
@@ -91,21 +128,24 @@ def parse_citations(group: str) -> list[dict]:
     no book continues the previous one's; a part that does not parse is kept
     with ``error`` set, so it surfaces as a disagreement rather than vanishing."""
     group = re.sub(r"\s+", " ", group)
+    group = re.sub(r"[^:։,()]*\.-\s*", "", group)   # "Նախատօնակի Աւետարան.- Ղկ 2.22-40"
     group = re.sub(r"(?<=\d)\s*([-.])\s*(?=\d)", r"\1", group)   # "4.2- 6" -> "4.2-6"
     group = re.sub(r"(?<=\d) (?=%s)" % _BOOK_AHEAD, ":", group)     # a colon the print dropped
     out, book = [], None
-    for part in (p.strip() for p in re.split(r"[:։]", group)):
+    for part in (p.strip() for p in re.split(r"[:։,]", group)):
         if not part:
             continue
-        c = _CIT.match(part)
+        fixed = _repair(part)
+        c = _CIT.match(fixed)
         if not c:
             out.append({"raw": part, "error": "unparsed"})
             continue
         abbr, sc, sv, ec, ev = c.groups()
         if abbr:
-            book = BOOKS.get(abbr, f"?{abbr}")
+            book = book_of(abbr) or f"?{abbr}"
         out.append({"raw": part, "book": book, "sc": int(sc), "sv": int(sv),
-                    "ec": int(ec or sc), "ev": int(ev or sv)})
+                    "ec": int(ec or sc), "ev": int(ev or sv),
+                    **({"repaired": fixed} if fixed != part else {})})
     return out
 
 
@@ -114,15 +154,18 @@ def parse(text: str, year: int) -> list[dict]:
     heads = list(_DAY.finditer(text))
     days, date = [], datetime.date(year, 1, 1)
     for i, m in enumerate(heads):
+        if date.year != year:      # an old-calendar section or appendix follows Dec 31
+            break
         body = text[m.end(): heads[i + 1].start() if i + 1 < len(heads) else len(text)]
         num, _, wd, t1, t2 = m.groups()
+        wd = _SPELLED.get(wd.removeprefix("ԱՒԱԳ "), wd)
         problems = []
         if WEEKDAYS[date.weekday()] != wd:
             problems.append(f"weekday {wd} != {WEEKDAYS[date.weekday()]}")
         if num and int(num) != date.day:
             problems.append(f"printed day {num}")
-        r = _READ.search(body)
-        readings = parse_citations(r.group(1)) if r else None
+        groups = _READ.findall(body)
+        readings = [x for g in groups for x in parse_citations(g)] if groups else None
         head = re.sub(r"\s+", " ", body)
         cut = _RUBRIC.search(head)
         days.append({"date": date, "tone": t1 + t2, "great": bool(m.group(2)),
@@ -144,7 +187,7 @@ def _overlaps(a: tuple, b: tuple) -> bool:
 def compare(days: list[dict]) -> dict:
     out = {"days": len(days), "parse_problems": [], "tone_mismatch": [],
            "readings_checked": 0, "readings_exact": [], "readings_subset": [],
-           "readings_reordered": [],
+           "readings_reordered": [], "print_repairs": [],
            "readings_mismatch": [], "names": []}
     for d in days:
         e = compute_armenian_lectionary(d["date"], language="hy")
@@ -156,6 +199,8 @@ def compare(days: list[dict]) -> dict:
         if d["readings"] is None:
             continue
         out["readings_checked"] += 1
+        out["print_repairs"] += [(str(d["date"]), r["raw"], r["repaired"])
+                                 for r in d["readings"] if "repaired" in r]
         eng = [(x["book"], x["start_chapter"], x["start_verse"], x["end_chapter"], x["end_verse"])
                for x in e["ReadingsRefs"]]
         printed = [key(r) if "book" in r else r["raw"] for r in d["readings"]]
@@ -199,6 +244,9 @@ def main() -> None:
     kinds = [k for row in res["readings_mismatch"] for _, k in row[5]]
     print(f"    disagreeing readings: {kinds.count('boundary')} same passage with a different "
           f"first/last verse, {kinds.count('no counterpart')} with no counterpart in the engine")
+    print(f"  print typos repaired before comparing: {len(res['print_repairs'])}")
+    for date, raw, fixed in res["print_repairs"]:
+        print(f"  TYPO  {date} {raw!r} read as {fixed!r}")
     for p in res["parse_problems"]:
         print("  PARSE", *p)
     for t in res["tone_mismatch"]:
