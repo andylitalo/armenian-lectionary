@@ -25,7 +25,7 @@ For every civil year, two Armenian-letter codes:
 - **Taregir** (Տարեգիր, the *year-letter* / Dominical letter) — see below. Leap years
   carry **two** Taregir letters.
 
-The page header states the layout explicitly: «ՅԱՌԱՋՆՈՒՄ ՏՈՂԻ … ԵՆ **ՎԵՐԱԴԻՐՔ**, ԻՍԿ
+The page header states the layout explicitly: «ՅԱՌԱՋՆՈՒՄ ՏՈՂԻ … ԵՆ **ՎԵՐԱԴԻՐՔ** ԻՍԿ
 Ի ՏՈՒՓՍ ԵՆ **ՏԱՐԵԳԻՐՔ**» — *"in the topmost line are the Epacts; in the boxes are the
 Year-letters."* Rows step by 19 years; each row holds 19 consecutive years.
 
@@ -42,18 +42,28 @@ Easter date**, one letter per possible date across the 35-day Paschal range:
 
 Position *k* (Ա = 1 … Փ = 35) ⇒ Julian Easter on **March 21 + k**. In a leap year the
 **second** letter is this Easter-date code; the first is the bissextile (solar /
-weekday) adjustment.
+weekday) adjustment, always the **next** letter (e.g. 1912 ԵԴ, 2064 ԻԺ), with **Ք** after
+Փ (Ք is Փ's leap-year twin; see [`second_volume_index.md`](second_volume_index.md)).
 
 This is a **closed form** — `dev/paschal_index.py::taregir_for(year)` computes it from
-the Julian Easter algorithm with no table at all.
+the Julian Easter algorithm with no table at all, and `taregir_pair_for(year)` the whole
+cell, both letters of a leap pair.
 
-### Validation (and one OCR correction)
+### Validation (and three transcription corrections)
 
-`taregir_for` reproduces **all 171 transcribed years** (1909–2079). It originally
-disagreed on exactly one: **2034**, where the OCR read **Ջ** but the Julian Easter
-(Mar 27 Julian = Apr 9 Gregorian) is **Զ**. Independently confirmed — 2062, also a
-genuine **Ջ** year, has Julian Easter Apr 17 — so 2034 was a transcription error and
-has been **corrected to Զ** in the CSV. The table now validates 171/171.
+`taregir_pair_for` reproduces **all 171 transcribed years** (1909–2079). It originally
+disagreed on three:
+
+- **2034**, where the OCR read **Ջ** but the Julian Easter (Mar 27 Julian = Apr 9
+  Gregorian) is **Զ**. Independently confirmed — 2062, also a genuine **Ջ** year, has
+  Julian Easter Apr 17 — so 2034 was a transcription error and has been **corrected to
+  Զ** in the CSV.
+- **1956** and **2040**, read **ԻՑ**; the pair is **ՒՑ** (Ւ is the letter after Ց). The
+  validator used to check only the second letter of a leap pair, so these went unseen
+  until grabar-ocr's closed form for the same table flagged them. The printed table
+  (grabar-ocr's p. 641) shows ՒՑ at 4× zoom: the glyph has Ւ's tail. **Corrected to ՒՑ**.
+
+The table now validates 171/171, both letters of every leap pair.
 
 ### Generated rows (2080–2440)
 
@@ -72,12 +82,8 @@ Checks made against the page image: the first 8 columns of all 19 generated rows
 cells, read at reduced size) agree with the computation, and the 2268 cell reads `ՔՓ`.
 The other 209 generated cells have **not** been compared with the print.
 
-The leap rule reproduces every transcribed leap year but two: **1956 and 2040**, which
-were typed as `ԻՑ` where the rule gives `ՒՑ`. Every leap pair in the table is two
-consecutive letters in reverse order; `ԻՑ` is not such a pair and `ՒՑ` is. On the image the
-1956 cell's first letter has its arm at mid-height, like Ւ, not Ի; the two letters are
-near-identical in this face. Both cells now read `ՒՑ`, with `Origin` = `corrected`
-(maintainer's decision, 2026-12-09). The 2040 cell was not re-read on the image.
+The leap rule reproduces every transcribed leap year, 1956 and 2040 included once
+corrected to `ՒՑ` (see Validation above); those two rows carry `Origin` = `corrected`.
 
 > Practical upshot: because the Taregir is a closed form, the table can be regenerated
 > or extended to any year, and any future OCR can be checked against it automatically
@@ -144,4 +150,4 @@ to obtain next — and this index is the key that unlocks it.
 ## Files
 
 - [`great_paschal_cycle_index.csv`](great_paschal_cycle_index.csv) — `Year, Taregir, Veradir, Origin` (1909–2440: 1909–2079 transcribed with 2034 corrected and the 1956 and 2040 leap pairs corrected to `ՒՑ`, 2080–2440 generated), validated 532/532 on the Easter letter.
-- [`../../dev/paschal_index.py`](../../dev/paschal_index.py) — `taregir_for`, `julian_easter[_gregorian]`, `validate_csv`; run directly to re-validate.
+- [`../../dev/paschal_index.py`](../../dev/paschal_index.py) — `taregir_for`, `taregir_pair_for`, `julian_easter[_gregorian]`, `validate_csv`; run directly to re-validate.
