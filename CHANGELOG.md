@@ -6,6 +6,32 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 
 ## [Unreleased]
 
+### Changed (breaking for consumers that match on display text; ids are unchanged)
+- **Clearer saint and feast names, from the ACHRCT Armenian Liturgical Companion**
+  (companion.achrct.org). Every commemoration served in 2026, and the eleven that do not
+  fall in 2026 on a year where they do, was compared with the Companion in both languages.
+  Its wording is served where it is clearer or more correct than ours: where it identifies
+  a saint (a see, a role, a missing name) or follows the Armenian more closely. **72
+  observances change their English name**; in 25 of them a misspelling in the Companion's
+  text is corrected (`Cilcia` → `Cilicia`, `Bythnia` → `Bithynia`, …). Differences of
+  style alone keep ours, as does every great feast's capitalized name. One Armenian name
+  changes: `apostles_ananias_matthias_barnabas` now reads `Մատաթիայ … Սիղուանոսի`,
+  matching its English (Matthias, Silvanus). Ids do not change, so a consumer keyed on
+  `Observances[].id` / `ObservanceIds` is unaffected; one that stored `"Liturgical Day"`
+  or `name` text is not. Examples:
+  - `St. Vartan the General and His Holy Companions - the 1036 Martyrs Who Died in the Great Battle`
+    → `Sts. Vartan the General and his companions, the 1036 Martyrs who died in the Battle of Avarayr`
+  - `Sts. Atom and His Soldiers` → `Sts. Adom the General and his soldiers`
+  - `The Hermit Sts. Tryphon, Barsauma and Onuphrius` → `St. Tryphon, Martyr of Phrygia, St. Barsauma of Edessa, and St. Onuphrius, Hermit of Thebes`
+  - `Sts. James the Apostle and His Brother John the Evangelist` → `Sts. James the Apostle and John the Evangelist, the Sons of Thunder`
+
+  The full mapping is the `approved_en` column of `dev/observance_name_review.tsv`, each
+  changed row noted `3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion`.
+- The fixed-feast names served from engine literals (Birth, Presentation and Conception of
+  the Mother of God, and the Genocide Remembrance on Apr 24) and the Annunciation composite
+  now resolve through the observance catalog by id, like the pre-Lent cohort already did,
+  so a rename in the review TSV reaches them without an `engine.py` edit.
+
 ## [2.2.0] — 2026-12-10
 
 The engine was verified against the printed Տօնացոյց (Jerusalem, 1915) for every year type,
