@@ -311,10 +311,13 @@ p598.065, p613.084, p631.085) and keeps his readings.
 
 Five sections have the December 5 Saturday. Four name Nicholas first: Ա (p559.070), Ը
 (p575.024), Կ (p590.016), Ն (p605.021). The fifth, Ս (Easter April 19), prints "5. Sat.
-Gregory and Nicholas" (p621.024, read on the line image). The correction is applied to
-all five alike, because December 5 is Nicholas's own Saturday in each. No year of section
-Ս falls in 2001–2027 (the next is 2071). An Օրացոյց for 1981, 1987 or 1992 would show
-whether the Church followed that row's order.
+Gregory and Nicholas" (p621.024, read on the line image), the wording of November 25
+(p568.018). No printing contradicts it, so section Ս is served as printed (maintainer,
+2026-12-10): the joined canon `gregory_and_nicholas_wonderworkers`, named and read as on
+November 25, from the laydown row Ս 12-05 through the Second Volume row tier
+(`Source: second-volume-cycle`). That is every Easter-April-19 year, 23 in 1924–2532
+(1981, 1987, 1992, 2071, …); none falls in 2001–2027. An Օրացոյց for 1981, 1987 or 1992
+would show whether the Church followed that row's order.
 
 ### IR-6. Two cells of the Great Paschal table corrected by its pattern
 

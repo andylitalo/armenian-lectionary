@@ -204,9 +204,12 @@ def apply_citation_corrections(readings):
 # readings become Nicholas's.
 #
 # One printed row disagrees: section Ս (Easter April 19) has "5. Sat. Gregory and
-# Nicholas ..." (p621.024, read on the line image). The table key for this Saturday is
-# shared by every year whose Advent begins on November 15, so the correction is applied
-# to all five sections alike; no year of section Ս falls in 2001-2027.
+# Nicholas ..." (p621.024, read on the line image), the wording of November 25. The table
+# key for this Saturday is shared by every year whose Advent begins on November 15, so the
+# table carries the correction; section Ս's row is served as printed by the engine's
+# Second Volume row tier (docs/sources/second_volume_laydown.tsv), which outranks the
+# table in year types with no year in the reference cache. Decided by the maintainer,
+# 2026-12-10: no printing contradicts p621.024. No year of section Ս falls in 2001-2027.
 # --------------------------------------------------------------------------- #
 _JOINED_WONDERWORKERS = ("gregory_and_nicholas_wonderworkers",
                          "Sts. Gregory and Nicholas the Wonderworkers, and the Other "

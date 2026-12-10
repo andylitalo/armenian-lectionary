@@ -295,6 +295,12 @@ feast left: the eleven days of the table above and section Ս's joint Monday (p6
 Atomians named before Sargis, decided under IR-2). They cover the 94 pre-Lent cohort days
 `verification-verify-prelent.md` left as a best guess.
 
+Added 2026-12-10: section Ս's December 5 (p621.024–027), Gregory and Nicholas named in
+November 25's order, where the other four sections with this Saturday name Nicholas first.
+Served as printed in the 23 Easter-April-19 years of 1924–2532; the table keeps the
+Nicholas-first correction for the other four (`docs/sources/inferred-rules.md`, "IR-2
+applied to December 5").
+
 | Row | Days in 2001–2532 | Readings | Changed |
 |---|--:|---|---|
 | Ա Feb 21: Cyril, — and the patriarchs John | 4 | Cyril's (p468.030–043) | name and readings |

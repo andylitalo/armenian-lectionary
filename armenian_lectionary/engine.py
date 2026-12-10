@@ -1097,6 +1097,7 @@ _SECOND_VOLUME_FEAST_CANONS = {
     "cyril_of_jerusalem_cyril_and_anna": ("table", "E", -36),       # p468.030-043
     "gregory_the_illuminator_descent": ("table", "E", -15),         # p470.020-042
     "annunciation_to_the_virgin": ("annunciation",),                # p486.055-p487.041
+    "gregory_and_nicholas_wonderworkers": ("table", "AdvSatL", "48:0:Sat"),  # p544.001-013
 }
 
 

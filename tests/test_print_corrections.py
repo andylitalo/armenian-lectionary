@@ -217,6 +217,24 @@ class TestDecember5NicholasIsNamedFirstAndRead(unittest.TestCase):
         nov = {"date": "2023-11-25", "feast": joined, "readings": list(site)}
         self.assertEqual(fix(dict(nov)), nov)
 
+    def test_section_s_names_gregory_first_and_reads_his_canon(self):
+        """Section Ս (Easter April 19) prints "5. Sat. Gregory and Nicholas the wonderworker
+        patriarchs, and the other Nicholas ..." (p621.024-027), the wording of November 25
+        (p568.018). Followed as printed (maintainer, 2026-12-10): the joined canon, with
+        Gregory's readings, in all 23 such years of 1924-2532."""
+        years = [y for y in range(1924, 2533)
+                 if engine.anchors(y)["E"] == datetime.date(y, 4, 19)]
+        self.assertEqual(23, len(years))
+        self.assertEqual([1981, 1987, 1992, 2071], years[:4])
+        for y in years:
+            res = engine.compute_armenian_lectionary(datetime.date(y, 12, 5))
+            self.assertEqual(res["ObservanceIds"], ["gregory_and_nicholas_wonderworkers"], y)
+            self.assertEqual(sorted(res["ReadingsList"]), sorted(self.GREGORY), y)
+            self.assertEqual(res["Source"], "second-volume-cycle", y)
+            # Nicholas keeps his own Saturday nowhere else that year: Gregory's is the
+            # Presentation (November 21), so the joined day is the only one.
+            self.assertEqual(engine.anchors(y)["HE"], datetime.date(y, 11, 15))
+
     @requires_reference_cache
     def test_the_source_has_the_other_canon_on_all_four_days(self):
         import json

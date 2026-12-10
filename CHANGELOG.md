@@ -68,7 +68,9 @@ inferred rules, are in the README and `docs/sources/`.
 - **December 5, when St. Nicholas and St. Gregory the Wonderworker share a Saturday**
   (2009, 2015, 2020, 2026): Nicholas is named first and his readings are read (Ezekiel
   3.16–19, 2 Timothy 3.10–15, John 10.11–16), as the print and the Etchmiadzin Օրացոյց have
-  it.
+  it. In years with Easter on April 19 (1981, 1987, 1992, 2071, …; 23 in 1924–2532)
+  the print names Gregory first (p621.024), so those years keep Gregory's name and
+  readings, as on November 25.
 - **Easter April 25 (1943, 2038):** the Sunday of February 28 was served as
   "(commemoration)"; it is the Seventh Sunday after Nativity.
 - **January 13 is the Eighth day of the Nativity in every year type but one.** On a Friday
