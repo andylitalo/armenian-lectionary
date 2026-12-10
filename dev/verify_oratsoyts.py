@@ -35,9 +35,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from armenian_lectionary import compute_armenian_lectionary  # noqa: E402
 
 WEEKDAYS = ["Բշ", "Գշ", "Դշ", "Եշ", "Ուր", "Շբ", "Կիր"]  # Monday=0, as date.weekday()
-# Holy Week spelled out (Antelias: "ԱՒԱԳ ԵՐԿՈՒՇԱԲԹԻ. ԲՁ.") -> the abbreviation.
-_SPELLED = {"ԵՐԿՈՒՇԱԲԹԻ": "Բշ", "ԵՐԵՔՇԱԲԹԻ": "Գշ", "ՉՈՐԵՔՇԱԲԹԻ": "Դշ",
-            "ՀԻՆԳՇԱԲԹԻ": "Եշ", "ՈՒՐԲԱԹ": "Ուր", "ՇԱԲԱԹ": "Շբ"}
+# Holy Week spelled out (Antelias: "ԱՒԱԳ ԵՐԿՈՒՇԱԲԹԻ. ԲՁ.", "ԱՒԱԳ ԵՐԿՈՒՇԱԲԱԹ։ ԲՁ.")
+# -> the abbreviation. Keys are the stems; the ending varies by edition.
+_SPELLED = {"ԵՐԿՈՒՇԱԲ": "Բշ", "ԵՐԵՔՇԱԲ": "Գշ", "ՉՈՐԵՔՇԱԲ": "Դշ",
+            "ՀԻՆԳՇԱԲ": "Եշ", "ՈՒՐԲԱԹ": "Ուր", "ՇԱԲԱԹ": "Շբ"}
 MONTHS = ["ՅՈՒՆՈՒԱՐ", "ՓԵՏՐՈՒԱՐ", "ՄԱՐՏ", "ԱՊՐԻԼ", "ՄԱՅԻՍ", "ՅՈՒՆԻՍ",
           "ՅՈՒԼԻՍ", "ՕԳՈՍՏՈՍ", "ՍԵՊՏԵՄԲԵՐ", "ՀՈԿՏԵՄԲԵՐ", "ՆՈՅԵՄԲԵՐ", "ԴԵԿՏԵՄԲԵՐ"]
 
@@ -91,7 +92,9 @@ def book_of(printed: str) -> str | None:
 _HEAD_TOKEN = r"(?:[ՕԼ0]\.?|%s|\d+)" % "|".join(MONTHS)   # Antelias sets Օ as a zero
 _JUNK = re.compile(r"^(?:%s(?:\s+%s)*|\d+ - Պաշտօնական Օրացոյց \d{4})\s*$"
                    % (_HEAD_TOKEN, _HEAD_TOKEN), re.M)
-_DAY = re.compile(r"(\d{1,2})?\s*(†)?\s*(%s|ԱՒԱԳ (?:%s))\.\s*([ԱԲԳԴ])\s?([ՁԿ])\."
+# The great-feast dagger is "†" in Etchmiadzin's text layer; Antelias sets it in a
+# symbol font that extracts as "@" or the private-use U+F040.
+_DAY = re.compile(r"(\d{1,2})?\s*([†@\uf040])?\s*(%s|ԱՒԱԳ (?:%s)[Ա-Ֆ]*)[.։]\s*([ԱԲԳԴ])\s?([ՁԿ])\s?\."
                   % ("|".join(WEEKDAYS), "|".join(_SPELLED)))
 _READ = re.compile(r"Ճշ\.\s*ընթ\.\s*\((.*?)\)", re.S)
 _CIT = re.compile(r"^(?:(\D+?)\s*)?(\d+)\.(\d+)(?:-(?:(\d+)\.)?(\d+))?$")
@@ -103,9 +106,24 @@ _RUBRIC = re.compile(r"\b(?:Պահք|Օրհ|Հետ|Զկնի|Ի գիշերին|Հ
 def clean(text: str) -> str:
     text = re.sub("\u00ad ?", "", text)                 # soft hyphens (+ the space the copy adds)
     text = re.sub(r"(?<=[^\W\d_])-\n(?=[^\W\d_])", "", text)  # words hyphenated at line end
-    start = re.search(r"\nՅՈՒՆՈՒԱՐ\n\(?3\s?1(?: ՕՐ)?\)?\n", text)
-    text = text[start.start():]
     return _JUNK.sub("", text)
+
+
+def _weekday(m: re.Match) -> str:
+    name = m.group(3).removeprefix("ԱՒԱԳ ")
+    return next((wd for stem, wd in _SPELLED.items() if name.startswith(stem)), name)
+
+
+def _year_start(heads: list[re.Match], year: int) -> int:
+    """Index of Jan 1: the first day header that begins a run of seven in the
+    right weekday order. Robust to front matter (Easter tables, feast lists)
+    and to however a PDF splits the January heading."""
+    first = datetime.date(year, 1, 1).weekday()
+    want = [WEEKDAYS[(first + k) % 7] for k in range(7)]
+    for i in range(len(heads) - 6):
+        if [_weekday(m) for m in heads[i:i + 7]] == want:
+            return i
+    raise ValueError(f"no run of seven day headers starting on {want[0]} (Jan 1 {year})")
 
 
 # Range punctuation the print got wrong, repaired so the reading can be compared.
@@ -152,13 +170,14 @@ def parse_citations(group: str) -> list[dict]:
 def parse(text: str, year: int) -> list[dict]:
     text = clean(text)
     heads = list(_DAY.finditer(text))
+    heads = heads[_year_start(heads, year):]
     days, date = [], datetime.date(year, 1, 1)
     for i, m in enumerate(heads):
         if date.year != year:      # an old-calendar section or appendix follows Dec 31
             break
         body = text[m.end(): heads[i + 1].start() if i + 1 < len(heads) else len(text)]
-        num, _, wd, t1, t2 = m.groups()
-        wd = _SPELLED.get(wd.removeprefix("ԱՒԱԳ "), wd)
+        num, _, _, t1, t2 = m.groups()
+        wd = _weekday(m)
         problems = []
         if WEEKDAYS[date.weekday()] != wd:
             problems.append(f"weekday {wd} != {WEEKDAYS[date.weekday()]}")
@@ -169,7 +188,7 @@ def parse(text: str, year: int) -> list[dict]:
         head = re.sub(r"\s+", " ", body)
         cut = _RUBRIC.search(head)
         days.append({"date": date, "tone": t1 + t2, "great": bool(m.group(2)),
-                     "name": head[: cut.start() if cut else 200].strip(" :"),
+                     "name": head[: cut.start() if cut else 200].strip(" :"), "text": head.strip(),
                      "readings": readings, "problems": problems})
         date += datetime.timedelta(days=1)
     return days
