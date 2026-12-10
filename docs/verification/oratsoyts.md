@@ -1,10 +1,11 @@
 # Verification: every day of seven printed Օրացոյցներ
 
-Branch `verify/oratsoyts-2025`. Every day the engine serves in seven official calendars was
-compared with the calendar's own entry. Each disagreement was then taken back to the
-Տօնացոյց (Jerusalem, 1915): verse numbers to the print's incipit and explicit, and
-everything else to the book's rubrics and the Second Volume's rows. No engine code or data
-is changed on this branch. What should change is listed as decisions in section 6.
+Every day the engine serves in seven official calendars was compared with the calendar's
+own entry. Each disagreement was then taken back to the Տօնացոյց (Jerusalem, 1915): verse
+numbers to the print's incipit and explicit, and everything else to the book's rubrics and
+the Second Volume's rows. The maintainer's decisions of 2026-12-10 are in section 6; three
+changed the engine. Each edition's misprints are listed in
+[`oratsoyts-errata.md`](oratsoyts-errata.md).
 
 `calendar-checks.md` holds the targeted Օրացոյց checks behind 2.2.0's decisions and IR-2,
 IR-3 and IR-7. This file covers every day of every edition.
@@ -36,18 +37,20 @@ repair. Every day of all seven editions parses: no day is skipped.
 
 ## 2. Results
 
+With the engine as corrected on 2026-12-10 (section 6):
+
 | Edition | Tone | Printed days | Exact | Within engine | Other order | Disagree |
 |---|---|---:|---:|---:|---:|---:|
-| Antelias 2020 | 366/366 | 360 | 229 | 43 | 1 | 87 |
-| Antelias 2021 | 365/365 | 356 | 227 | 40 | 1 | 88 |
-| Antelias 2022 | 365/365 | 359 | 225 | 43 | 1 | 90 |
-| Antelias 2023 | 364/365 | 357 | 232 | 42 | 1 | 82 |
-| Antelias 2025 | 364/365 | 359 | 233 | 42 | 1 | 83 |
-| Etchmiadzin 2020 | 366/366 | 121 | 72 | 28 | 2 | 19 |
-| Etchmiadzin 2025 | 365/365 | 129 | 79 | 33 | 2 | 15 |
+| Antelias 2020 | 366/366 | 360 | 230 | 43 | 1 | 86 |
+| Antelias 2021 | 365/365 | 356 | 228 | 40 | 1 | 87 |
+| Antelias 2022 | 365/365 | 359 | 227 | 42 | 1 | 89 |
+| Antelias 2023 | 364/365 | 357 | 233 | 42 | 1 | 81 |
+| Antelias 2025 | 364/365 | 359 | 234 | 42 | 1 | 82 |
+| Etchmiadzin 2020 | 366/366 | 121 | 73 | 27 | 2 | 19 |
+| Etchmiadzin 2025 | 365/365 | 129 | 80 | 33 | 2 | 14 |
 
 "Other order" days are Great Friday and Easter Sunday: the same readings, listed by office.
-The 464 disagreeing days come down to **157 distinct differences** once the same printed
+Before the corrections 464 days disagreed (457 now). They come down to **157 distinct differences** once the same printed
 citation against the same engine citation is counted once across years and editions:
 
 | What the difference is | Distinct | Section |
@@ -56,9 +59,9 @@ citation against the same engine citation is counted once across years and editi
 | The calendar departs from the Տօնացոյց; the engine follows it | 24 | 4.1 |
 | A question of the book's logic (which canon, which Sunday, which readings on a feast) | 27 | 5 |
 | A misprint in the calendar: wrong book, copied day, broken citation | 26 | 4.2 |
-| Not a reading: a rubric the parser reads as one («Կարգ Ոտնլուայի», «Կարգ թաղման», «Խրատ») | 12 | — |
+| Not a citation: six rubrics («Կարգ Ոտնլուայի», «Կարգ թաղման», «Խրատ» and others), and four citations a punctuation slip split in two («Մտ 19։13-26», «Բ.Կր 9.10-10-6»; listed in the errata) | 12 | — |
 
-The two tone differences are Antelias misprints (4.3).
+The two tone differences are Antelias misprints (4.2).
 
 ## 3. The calendar prints the Տօնացոյց's verses; the engine does not (68)
 
@@ -77,8 +80,8 @@ Two rows were settled on the line image here:
 
 - **David and James, Ezekiel 34.23–27.** The print reads «Լգ. 23 … վ. 27. ՚ի
   ծառայեցուցչաց իւրեանց» (p548.040–042). The explicit is 34:27, so «Լգ» is a misprint for
-  ԼԴ. That is why the print pass did not pair this row. Both calendars print 34.23–27. The
-  engine's 34.20–27 adds three verses (27 days in 2001–2027). Decision 1.
+  ԼԴ. Both calendars print 34.23–27. The engine's 34.20–27 added three verses (27 days in
+  2001–2027). **Corrected 2026-12-10** (decision 1).
 - **The Barekendan of the Holy Cross, Isaiah 13.1–11.** The image reads «Եսայ. ԺԳ. 1»
   (p527.055); the transcription's ԺԴ is an OCR slip. This is a numbering difference only.
 
@@ -155,8 +158,8 @@ Two rows were settled on the line image here:
 
 These rows are what the 3.0.0 print pass changes anyway: it serves the print's citations,
 numbered by the words. The calendars confirm that the Church's published lists cite the
-print's spans. They do not add a new decision, except Ezekiel 34 (decision 1), which the
-print pass missed because of the misprinted chapter.
+print's spans. They add no new decision, except Ezekiel 34 (decision 1), which the
+print pass lists among its misprinted chapters.
 
 ## 4. The calendar departs from the Տօնացոյց
 
@@ -169,6 +172,16 @@ prints the same day it has the print's span. Three are Etchmiadzin's own (Romans
 and two single-year slips). Examples: Great Thursday's 1 Kings 7.40–51
 (Etchmiadzin 2020 has the print's 7.38–40), Easter's Mark 16.1–8 (the print's incipit «Եւ
 ընդ առաւօտն» is 16:2), Mark 1.12–34 for 1.21–34. No change.
+
+Nine of the 24 are slips the publisher's own other years, or the Bible, expose: 1 Cor
+15.20–23 (Antelias prints 15.20–33 in 2020), Hebrews 11.32–42 (the chapter has 40 verses),
+Isaiah 51.15–52, and six that one edition prints and the others do not. The rest are
+the publishers' own spans, printed every year. Two of those rest on the print's numbers
+rather than on a slip of the calendar: Isaiah 48.17–22 follows the 1895 division of the
+print's words (48:22), where Nor Ejmiatsin, which decides, has 21 verses; and 1 Kings
+7.40–51 follows the print's opening words «Եւ արար քիրամ» (7:40), not its number 7.38,
+which the print pass leaves open. The list, edition by edition, is in
+[`oratsoyts-errata.md`](oratsoyts-errata.md).
 
 | Calendar | Engine | Print | Editions |
 |---|---|---|---|
@@ -197,36 +210,29 @@ and two single-year slips). Examples: Great Thursday's 1 Kings 7.40–51
 | John 6.22-32 | John 6.22-38 | John 6.22-38 | E20 |
 | Luke 13.25-14.32 | Luke 14.25-15.32 | Luke 14.25-15.32 | E25 |
 
-### 4.2 Misprints (26)
+### 4.2 Misprints (26) and tone (2)
 
-Each was checked against the day before and after and against the print. None is a
-reading the Church changed.
+Each was checked against the days before and after, the publisher's other years and the
+print. None is a reading the Church changed. They are listed by edition, with the date and
+what was printed, in [`oratsoyts-errata.md`](oratsoyts-errata.md):
 
-- **Wrong book.** Antelias swaps «Ա.Տմ» and «Բ.Տմ» after Nativity (five citations,
-  2020–2025: the print reads 1 Timothy up to the second Sunday's 4.12–5.10 and 2 Timothy
-  from the second Friday on, p459.086–p460.035); «Ա.Տմ 1.1–11» for Titus 1.1–11 (2025-02-23); «Մտ 1.35–45»
-  for Mark (2020-08-07, 2021-07-30); «Մր 19.3–12» for Matthew (2021-07-25); «Բ.Թս 5.1–11»
-  for 1 Thessalonians (2025-12-03); «Եր 3.22–56» for Lamentations, which the print itself
-  calls «Երեմ. Ողբոց» (2020-12-01).
-- **Broken citation.** «Մր 4.26–24» (2021-08-27), «Ա. Յհ Կր 2.7–11» (2021-10-28,
-  2022-10-27), a stray parenthesis before «Բ.Կր 9.1–9» (2021-09-08), «Յհ 10.21–24» for
-  Luke 10.21–24 and «Ղկ 12.12–19» for Luke 21.12–19 (2023, 2025; see 5.1).
-- **A day copied from its neighbour.** 2021-07-15 repeats the Wednesday's readings on St.
-  Isaiah's day (the print gives Isaiah his own canon, p516.079–093, as the engine does).
-  2022-12-23 repeats the Wednesday's. 2023-01-20 has the second Friday's readings instead of
-  the first's; the Wednesday before has the first Wednesday's, as the print and the engine.
-  2025-04-23 repeats 2025-04-24's (the Genocide martyrs). 2021-01-13 adds the hermits'
-  three readings, which Antelias prints again on their day, January 18.
+- **Wrong book or chapter.** Antelias swaps «Ա.Տմ» and «Բ.Տմ» in the weeks after the
+  Nativity: five citations, 2020–2025 (the print's Sunday series is still in 1 Timothy at
+  the second Sunday, p460.016, while its Friday and Wednesday series are in 2 Timothy,
+  p460.027, p460.041, p462.045, p464.030). Also «Ա.Տմ» for Titus, «Մտ» for Mark, «Մր»
+  for Matthew, «Բ.Թս» for 1 Thessalonians, «Եր» for Lamentations, «Յհ» for Luke and
+  «Ղկ 12» for Luke 21.
+- **Punctuation.** «Գրծ 8.3.13», «Նհ 1-7-9» and the like, carried from year to year;
+  `dev/verify_oratsoyts.py` repairs and reports them.
+- **Another day's readings.** Five days print a neighbour's readings, among them St.
+  Isaiah's day in 2021 and the Fourth day of Easter in 2025.
 - **The Conception, 2020-12-09.** Antelias ends with Luke 14.12–24, the Gospel of the Third
   Sunday of Advent printed just above the canon (p545.080). The canon's Gospel is Luke
   1.39–56 (p546.011); Etchmiadzin 2020 and every other Antelias year have it.
-
-### 4.3 Tone
-
-Antelias prints ԳՁ on Saturday 2023-12-02 and Saturday 2025-12-13, where the engine has
-ԳԿ. In both weeks Antelias repeats the Friday's tone and takes up the engine's sequence
-again on the Sunday (ԴՁ). Etchmiadzin 2025 has ԳԿ on December 13. Misprints. Every other
-day of the seven editions agrees: 2,555 of 2,557.
+- **Tone.** Antelias prints ԳՁ on Saturday 2023-12-02 and Saturday 2025-12-13, where the
+  engine has ԳԿ. In both weeks it repeats the Friday's tone and takes up the engine's
+  sequence again on the Sunday (ԴՁ). Etchmiadzin 2025 has ԳԿ on December 13. Every other
+  day of the seven editions agrees: 2,555 of 2,557.
 
 ## 5. Questions of the book's logic (27)
 
@@ -292,22 +298,36 @@ on December 5, where the print names him first.)
 | Presentation on a Friday (2025-02-14) | the feast's four | the feast's four | the feast's four |
 | Birth of the Virgin in the Holy Cross fast (2020-09-08, 2021, 2022, 2025) | the fast day's two, then the feast's four | the feast's four (2020, 2025) | both |
 | Presentation of the Virgin in Advent (2022, 2023, 2025-11-21) | the fast day's two, then the feast's seven | the feast's readings in the morning, the fast day's at Midday (2025) | both |
-| **Conception of the Virgin on a fast weekday (2020-12-09 Wednesday, 2022-12-09 Friday)** | the feast's four | the feast's four (2020) | **both** |
+| **Conception of the Virgin on a plain Wednesday or Friday (2020-12-09, 2022-12-09)** | the feast's four | the feast's four (2020) | both; **the feast's four since 2026-12-10 (IR-8)** |
+| **Birth of the Virgin on a plain Friday (2023-09-08)** | the feast's four | — | **both** |
 
 The Annunciation canon puts the feast's readings at Midday («Սաղմոս եւ Գիրք եւ Աւետարան՝
 առաւօտեանն է», p487.005–006); the Presentation's has no sentence for a weekday. The engine
 agrees with Etchmiadzin on the first two and with both calendars' readings, in one office
 or two, on the Birth and the Presentation of the Virgin.
 
-The Conception is the exception. On a fast weekday the engine adds the fast day's two
-readings (2 Thessalonians 2.1–17 and Luke 14.25–27 on a Wednesday of the Nisibis fast; 1
-Thessalonians 5.12–28 and Luke 14.1–11 on an Advent Friday). Both calendars, in every year
-they print, have the feast's four only, and the engine itself serves the four alone on
-2025-12-09, a Tuesday of the same fast. The added pairs come from the reference site's
-composite (`validated-composite`). Eight weekdays in 2001–2027: 2005, 2009, 2011, 2015,
-2016, 2020, 2022, 2026. On the four Sundays (2001, 2007, 2012, 2018) the engine keeps the
-Third Sunday of Advent's three. No calendar has spoken to those, and IR-7 reads both sets
-when a feast meets a Sunday. Decision 3.
+The line runs between a fast day with readings of its own and the weekly fast. In a named
+fast's week (the Holy Cross fast, Advent's first week) every day has its own pair, and both
+calendars read it with the feast, as the engine does. On a plain Wednesday or Friday the
+pair is the weekly fast's running reading: in Advent the Wednesday and Friday continue a
+sequence (2 Thessalonians 3.1–18 and Luke 15.1–7 on Friday 2020-12-11), and the engine
+keys them `AdvFer` and `AsFer`. There both calendars read the feast's four alone, on every
+day they print: the Conception on 2020-12-09 (Wednesday) and 2022-12-09 (Friday), and the
+Birth of the Virgin on 2023-09-08 (Friday). The engine took the pair from the reference
+site's composite (`validated-composite`).
+
+Decided 2026-12-10 for the Conception (decision 3; inferred rule IR-8). Eight weekdays in
+2001–2027 now serve the four: 2005, 2009, 2011, 2015, 2016, 2020, 2022, 2026. The engine
+already served the four on the other weekdays, which are saints' days the feast
+displaces (2025-12-09, a Tuesday). On the four Sundays (2001, 2007, 2012, 2018) the engine
+keeps the Third Sunday of Advent's three after the feast's. These are the Sundays the
+decision leaves alone: a feast on a Sunday is another case, with its own readings to keep,
+and IR-7 reads both sets there; no calendar for those years is to hand.
+
+The Birth of the Virgin on a plain Friday (2006, 2017, 2023 in range) has the same shape,
+with one entry, Antelias 2023. It was not caught at first: that day also differs on
+Isaiah 61.9–10, so it was counted with the span differences. It is not decided
+(decision 6).
 
 ### 5.5 The Apostles James and Simon on September 2
 
@@ -321,8 +341,10 @@ on that Tuesday (Wisdom 1.1–7; Jeremiah 16.16–21; Acts 1.12–14; Mark 6.6�
 
 The engine instead reads the canon the two share with Thomas (Wisdom 9.13–10.3; Micah
 7.18–20; 1 Corinthians 12.28–13.3; John 20.24–31; p525.053–065), as the reference site
-does. **The engine is wrong here, against an explicit rubric.** Three days in 2001–2027
-(2006, 2017, 2023). Decision 2.
+does. **The engine was wrong here, against an explicit rubric.** Three days in 2001–2027
+(2006, 2017, 2023). **Corrected 2026-12-10** (decision 2):
+`dev/source_corrections.apply_james_and_simon_readings`. The same holds on every later
+September 2 the table serves for the two apostles.
 
 ### 5.6 The Assumption's compiled Song of Songs
 
@@ -337,42 +359,66 @@ engine does on all of these days.
 The engine's reading is short of the print's. It cannot be written as "Song of Solomon
 8.14" without pointing an English reader to the wrong verse. The same appendix explains
 Antelias's «Երգ 8.14–24» on the virgins' days (the print's «Ը. 14 … վ. 24. անտխեղծ»,
-p544.027–028), against the engine's 8.14. Decision 4.
+p544.027–028), against the engine's 8.14.
 
-## 6. Decisions
+The witnesses:
 
-1. **Ezekiel 34.20–27 → 34.23–27 for David and James.** The print (p548.040–042, chapter
-   misprinted ԼԳ, explicit 34:27) and both calendars in every edition agree. 27 days in
-   2001–2027. *Recommendation:* correct it, as a `CITATION_CORRECTIONS` entry now or as part
-   of the 3.0.0 print citations. Add it to the print pass's list either way, since the
-   misprinted chapter kept it out.
-2. **The Apostles James and Simon on September 2 read the Tuesday of St. James's fast.**
-   Printed rubric in all five sections that have the day; Antelias 2023 follows it; the
-   engine and the reference site read Thomas's canon. 2006, 2017, 2023 in 2001–2027.
-   *Recommendation:* correct it to Wisdom 1.1–7; Jeremiah 16.16–21; Acts 1.12–14; Mark
-   6.6–13 (the engine's own citations of that Tuesday), with the rubric's line ids.
-3. **The Conception on a fast weekday: the feast's four only.** Both calendars, every year;
-   the engine already does so on a Tuesday. Eight weekdays in 2001–2027.
-   *Recommendation:* drop the fast day's pair on weekdays. Leave the four Sundays as they
-   are until a calendar for one of them (2001, 2007, 2012, 2018) is to hand.
-4. **The Assumption's appendix verse (and the virgins' 8.14–24).** *Recommendation:*
-   record it now; change nothing until 3.0.0. Then serve the print's citation with a note
-   that the verse is in the Armenian appendix and has no KJV counterpart, as 3.0.0 must
-   for the other passages without one (Azariah, Greek Esther). Adding "Song of Solomon 8.14" today would name the wrong English verse.
-5. **IR-2 (first-named canon's readings).** *Recommendation:* keep the rule. Add Antelias
-   2020–2022's practice (the second canon's Gospel on five packed days) to its write-up as
-   a counter-precedent the publisher has since dropped.
-6. **No change** for sections 4 and 5.2–5.3 and the rest of 5.4: the calendars' departures
-   and misprints, the Barekendan Sundays, the joined Saturday before Advent, the
-   Annunciation and the Presentation on weekdays. *Recommendation:* keep this file as their
-   record, so that the next reader of an Antelias calendar does not re-open them.
+- **The 1895 Grabar text (arak29)** prints six verses after 8:14, numbered a second 8:1–6.
+  «Տէր արար զքեզ … անտխեղծ» is the sixth.
+- **Nor Ejmiatsin** ends the chapter at 8:14 «Փախի՛ր» and has no addition. **The KJV** has
+  none either.
+- **The print** cites the addition as part of chapter 8. On the Assumption, «Ը. 14» opens on
+  the sixth verse of the addition. On the virgins' days, «Ը. 14 … վ. 24» runs from 8:14
+  through the end of the addition. Its "24" implies a numbering that continues the chapter
+  past 14, which none of our Bibles shows (8:14 and six verses would end at 20).
+
+Decided 2026-12-10: recorded, and handled in 3.0.0 (decision 4). How 3.0.0 cites it is
+decision 7.
+
+## 6. Decisions (2026-12-10)
+
+1. **Ezekiel 34.20–27 → 34.23–27 for David and James.** The print gives «ԼԳ. 23» with the
+   explicit of 34:27; «Այսպէս ասէ տէր» is the print's opening formula for a prophet, not
+   the words of 34:20 or 34:23 (at the printed number the verse lacks it 28 times in 38),
+   so the numeral 23 decides. 34:23 is "my servant David", on David's feast. **Corrected**:
+   `CITATION_CORRECTIONS`; 27 days in 2001–2027 and every later year.
+2. **James and Simon on September 2 read the Tuesday of St. James's fast**, as the Second
+   Volume says. **Corrected**: `apply_james_and_simon_readings`; 2006, 2017, 2023 and every
+   later year the table serves.
+3. **The Conception on a plain Wednesday or Friday: the feast's four alone.**
+   **Adopted** as inferred rule IR-8 (`docs/sources/inferred-rules.md`); 8 days in
+   2001–2027, 153 in 2001–2532, served `generative-composite`, `inferred-rule`; registered
+   in `INFERRED_RULE_OMISSIONS`. The Sundays are unchanged (5.4).
+4. **The Song of Songs addition.** Recorded (5.6); handled in 3.0.0 (decision 7).
+5. **IR-2.** Kept. Antelias 2020–2022's practice is recorded in its write-up as a
+   counter-precedent the publisher has since dropped.
+6. **Open: the Birth of the Virgin on a plain Friday** (2006, 2017, 2023 in range). The
+   same shape as decision 3, one calendar entry (Antelias 2023, the feast's four alone).
+   *Recommendation:* extend IR-8 to September 8. The rule's reasoning (the weekly
+   running reading gives way; a named fast's own day does not) covers it, and both
+   calendars hold to that line on every day either prints.
+7. **Open: how 3.0.0 cites the addition.** *Recommendation:* follow the Azariah precedent,
+   the engine's one other passage that has no KJV counterpart and is served under its own
+   name and numbers ("Daniel 3.1-23, Azariah. 1-68"). Serve "Song of Solomon, Armenian
+   addition 6" on the Assumption (and "Song of Solomon 8.14" with "Song of Solomon,
+   Armenian addition 1-6" on the virgins' days). Number the verses as the 1895 text does,
+   the only witness that has them. Give the reference no KJV alignment, and give it a
+   note: "after 8:14 in the Grabar Bible; printed as Ը. 14; not in the KJV or Nor
+   Ejmiatsin". An English reader then gets no wrong verse, and an Armenian reader gets the
+   Grabar text.
+
+The rest needs no change: the calendars' departures and misprints (section 4 and
+`oratsoyts-errata.md`), the Barekendan Sundays, the joined Saturday before Advent, and the
+Annunciation and the Presentation on weekdays.
 
 ## 7. What this check cannot see
 
 - **Readings the engine adds.** The calendars list the Liturgy only and the engine serves
   every office, so an extra engine reading is not a disagreement by itself. Decision 3 was
-  found by reading the feast-in-a-fast days one by one. A full check of extras needs the
-  engine to say which office each reading belongs to.
+  found by reading the feast-in-a-fast days one by one, and decision 6 only because the same
+  day also differed on a span. Every day whose engine `Source` is a composite has since been
+  read against both calendars. A full check of extras needs the engine to say which office
+  each reading belongs to.
 - **Years and year types.** Seven calendars, five years, 2020–2025. The year types they do
   not cover are still checked against the print only.
 - **Etchmiadzin's weekdays.** It prints no readings on days without a Liturgy, so Antelias

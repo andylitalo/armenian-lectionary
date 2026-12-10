@@ -1320,6 +1320,26 @@ _EMBEDDED_FEAST = {
 # Dedicated saint-weekday slots a floating feast displaces (proper only).
 _REPLACE_KS = {"AdvSat", "AdvSatB", "PnSat", "PnJohn", "PnEve"}
 
+# Inferred rule IR-8 (docs/sources/inferred-rules.md; adopted 2026-12-10). On a plain
+# Wednesday or Friday the slot is the weekly fast's running reading (the Advent and
+# after-Assumption Wed/Fri continua), not a day with readings of its own as in a named
+# fast's week. The Conception's readings displace it: the Antelias Օրացոյց (2020-12-09,
+# 2022-12-09) and the Etchmiadzin Օրացոյց (2020-12-09) print the feast's four alone.
+# The print has no sentence for the case. Listed per feast: the Birth of the Virgin on
+# a plain Friday (Sep 8) has one calendar entry of the same shape (Antelias 2023) and
+# is not decided.
+_WEEKLY_FAST_KS = ("AdvFer", "AsFer")
+_FEASTS_DISPLACING_THE_WEEKLY_FAST = frozenset({(12, 9)})
+
+
+def _feast_displaces_weekly_fast(d):
+    """True where an embedded feast falls on a plain Wednesday/Friday fast and, by IR-8,
+    its proper replaces the weekly fast's running reading."""
+    if (d.month, d.day) not in _FEASTS_DISPLACING_THE_WEEKLY_FAST:
+        return False
+    cs = _movable_coords(d)
+    return any(ks in cs for ks in _WEEKLY_FAST_KS)
+
 
 def _embedded_composite(d, tables):
     """Readings for an embedded fixed-feast via the displace/co-celebrate rule,
@@ -4194,6 +4214,13 @@ _NOTE_PRESENTATION_ON_BAREKENDAN = (
     "cross-year validated. Filter on Source/Confidence if you need only validated "
     "readings.")
 
+_NOTE_FEAST_ON_WEEKLY_FAST = (
+    "Readings by inferred rule IR-8 (docs/sources/inferred-rules.md). The feast falls on "
+    "a Wednesday or Friday fast outside a named fast's week; its own readings are read "
+    "and the weekly fast's running reading gives way, as the official Օրացոյց prints. "
+    "Not cross-year validated. Filter on Source/Confidence if you need only validated "
+    "readings.")
+
 _NOTE_PRESENTATION_EVE = (
     "Readings for February 13 by the canon of the Presentation of the Lord (Tonats'oyts "
     "First Volume pp.462-463): the day's own readings, read at the Midday hour, followed "
@@ -4331,10 +4358,15 @@ def _tier_embedded_composite(d):
     # slot the feast lands on). Deterministic and validated; ships as a feast.
     if (d.month, d.day) not in EMBEDDED_PROPER:
         return None
+    feast = _EMBEDDED_FEAST.get((d.month, d.day), "Feast")
+    if _feast_displaces_weekly_fast(d):
+        return _TierResult(label=feast, season="Feast",
+                           readings=list(EMBEDDED_PROPER[(d.month, d.day)]),
+                           source="generative-composite", confidence="inferred-rule",
+                           note=_NOTE_FEAST_ON_WEEKLY_FAST)
     refs = _embedded_composite(d, _TABLES)
     if refs is None:
         return None
-    feast = _EMBEDDED_FEAST.get((d.month, d.day), "Feast")
     return _TierResult(label=feast, season="Feast", readings=refs,
                        source="validated-composite")
 

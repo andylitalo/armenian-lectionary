@@ -151,8 +151,8 @@ def apply_presentation_eve_completion(date_iso, readings):
 # the Tōnats'oyts (Jerusalem, 1915), where the difference is in the READING ITSELF (other
 # verses), not in the verse numbering. An entry is admitted where an official Օրացոյց
 # agrees with the print (decided by the maintainer on 2026-12-09; the calendar entries are
-# in church/docs/lectionary-verification/oratsuyts-checks.md), or where the print's own
-# words settle a clear misprint (decided 2026-12-11).
+# in church/docs/lectionary-verification/oratsuyts-checks.md and docs/verification/), or
+# where the print's own words settle a clear misprint (decided 2026-12-11).
 #
 # A correction is applied only inside its own canon: the wrong citation must stand beside
 # the canon's other readings ("with"), so the same string on another day is untouched.
@@ -165,6 +165,15 @@ def apply_presentation_eve_completion(date_iso, readings):
 #   * The Saturday of Easter week. The Midday reading runs from «Զինչ օգուտ իցէ» to «վ. 26
 #     մեռեալ են», "are dead" (First Volume p486.036-037); the site stops at verse 20 on all 25
 #     cached days. Both calendars list James 2.14-26 in every year supplied.
+#   * Sts. David the Prophet-King and James the Apostle (December, the Saturday before
+#     the Nativity fast's last week). The canon prints «Մարգարէ Եզեկ. ԼԳ. 23. Այսպէս ասէ
+#     տէր. վ. 27. ՚ի ծառայեցուցչաց իւրեանց» (First Volume p548.040-042, read on the line
+#     image). The chapter is misprinted ԼԳ for ԼԴ (34): the explicit is the close of
+#     Ezekiel 34.27, and 34.23 is the verse of "my servant David". «Այսպէս ասէ տէր» is the
+#     print's opening formula for a prophet, not the words of a verse, so it settles
+#     nothing. The site has 34.20 on all 26 cached days; the Antelias Օրացոյց (2020-2025)
+#     and the Etchmiadzin Օրացոյց (2020, 2025) list Ezekiel 34.23-27. Decided by the
+#     maintainer, 2026-12-10 (docs/verification/oratsoyts.md, decision 1).
 #
 # Two more, decided by the maintainer on 2026-12-11, rest on the print's own words alone:
 # the chapter numeral is misprinted Գ (3) for Դ (4), and the site copies it. Both are
@@ -190,6 +199,8 @@ CITATION_CORRECTIONS = (
      ("Proverbs 8.33-36", "Hosea 10.12", "Amos 5.10-14", "John 10.11-16")),
     ("St. James General Epistle 2.14-20", "St. James General Epistle 2.14-26",
      ("Acts of the Apostles 5.12-33", "John 21.15-25")),
+    ("Ezekiel 34.20-27", "Ezekiel 34.23-27",
+     ("2 Samuel 5.1-10", "1 Kings 2.1-11", "Matthew 22.41-46")),
     ("St. Paul's Epistle to the Galatians 3.1-7", "St. Paul's Epistle to the Galatians 4.1-7",
      ("1 Samuel 16.12-14", "Zechariah 12.8-10", "Matthew 1.18-21")),
     ("Luke 3.14-22", "Luke 4.14-22",
@@ -292,6 +303,51 @@ def apply_nicholas_joined_saturday(day):
 
 
 # --------------------------------------------------------------------------- #
+# September 2: the Apostles James and Simon read the Tuesday of St. James's fast
+#
+# The First Volume keeps Thomas, James and Simon in one canon (p525.053-065: Wisdom
+# 9.13-10.3, Micah 7.18-20, 1 Corinthians 12.28-13.3, John 20.24-31). Where the Second
+# Volume keeps James and Simon apart from Thomas, on September 2, it says whose readings
+# are read: «Առաքելոցն Յակոբայ եւ Շմաւոնի։ Զգիրք և զաւետարանն սուրբ Յակոբայ պահոց
+# երեքշաբաթի աւուրն կարդա», "read the Book and the Gospel of the Tuesday of St. James's
+# fast" (p567.068-071; the same at p583.018-021, p598.023-026, p613.042-045,
+# p631.043-046). The Tuesday of the Nisibis fast is Sts. Cornelius the Centurion and Simeon
+# the kinsman of the Lord (p546.037), whose readings the engine serves on that Tuesday.
+#
+# sacredtradition.am gives the two apostles Thomas's canon on all three cached days
+# (2006, 2017, 2023). The Antelias Օրացոյց for 2023-09-02 prints the rubric and the
+# Tuesday's readings. Decided by the maintainer, 2026-12-10
+# (docs/verification/oratsoyts.md, decision 2).
+#
+# Citations are the engine's own for the Tuesday (Mark 6.6-13; Antelias prints 6.7-13 on
+# September 2 and 6.6-13 on the Tuesday). Their numbering is the print pass's to settle.
+# --------------------------------------------------------------------------- #
+_APOSTLES_JAMES_AND_SIMON = ("apostles_james_and_simon", "Holy Apostles James and Simon")
+THOMAS_JAMES_AND_SIMON_READINGS = (
+    "Wisdom 9.13-10.3", "Micah 7.18-20",
+    "St. Paul's First Epistle to the Corinthians 12.28-13.3", "John 20.24-31")
+NISIBIS_FAST_TUESDAY_READINGS = (
+    "Wisdom 1.1-7", "Jeremiah 16.16-21", "Acts of the Apostles 1.12-14", "Mark 6.6-13")
+
+
+def apply_james_and_simon_readings(day):
+    """Correct the source's September 2, in place: the Apostles James and Simon kept
+    apart from Thomas read the Tuesday of St. James's fast. Applied only where the source
+    has the two apostles' name with Thomas's canon, so a corrected upstream record passes
+    through untouched. Expects the feast text already folded to approved names
+    (``apply_ground_truth``)."""
+    if not day.get("date", "").endswith("-09-02"):
+        return day
+    parts = (day.get("feast") or "").split(_OBSERVANCE_SEP)
+    if _catalog_text(*_APOSTLES_JAMES_AND_SIMON) not in parts:
+        return day
+    if sorted(day.get("readings", [])) != sorted(THOMAS_JAMES_AND_SIMON_READINGS):
+        return day
+    day["readings"] = list(NISIBIS_FAST_TUESDAY_READINGS)
+    return day
+
+
+# --------------------------------------------------------------------------- #
 # Readings an adopted inferred rule adds to the source's day
 #
 # Where a feast of the Lord or of the Mother of God meets a Sunday that has Midday
@@ -329,6 +385,41 @@ def apply_inferred_rule_additions(date_iso, readings):
     adds on that day (INFERRED_RULE_ADDITIONS); ``readings`` unchanged on any other day."""
     _rule, added = INFERRED_RULE_ADDITIONS.get(date_iso, (None, ()))
     return list(readings) + [r for r in added if r not in readings]
+
+
+# --------------------------------------------------------------------------- #
+# Readings an adopted inferred rule takes from the source's day
+#
+#   IR-8  the Conception (Dec 9) on a plain Wednesday or Friday fast: the feast's four
+#         alone; the weekly fast's running reading, which the source adds after them,
+#         is not read. Antelias Օրացոյց 2020-12-09 and 2022-12-09, Etchmiadzin Օրացոյց
+#         2020-12-09. Decided by the maintainer, 2026-12-10.
+#
+# Like INFERRED_RULE_ADDITIONS, not applied when the cache is read; the oracle tests
+# apply them to the source's list (``apply_inferred_rules``).
+# --------------------------------------------------------------------------- #
+_ADVENT_FRIDAY_PAIR = ("St. Paul's First Epistle to the Thessalonians 5.12-28",
+                       "Luke 14.1-11")
+_ADVENT_WEDNESDAY_PAIR = ("St. Paul's Second Epistle to the Thessalonians 2.1-17",
+                          "Luke 14.25-27")
+INFERRED_RULE_OMISSIONS = {
+    "2005-12-09": ("IR-8", _ADVENT_FRIDAY_PAIR),
+    "2009-12-09": ("IR-8", _ADVENT_WEDNESDAY_PAIR),
+    "2011-12-09": ("IR-8", _ADVENT_FRIDAY_PAIR),
+    "2015-12-09": ("IR-8", _ADVENT_WEDNESDAY_PAIR),
+    "2016-12-09": ("IR-8", _ADVENT_FRIDAY_PAIR),
+    "2020-12-09": ("IR-8", _ADVENT_WEDNESDAY_PAIR),
+    "2022-12-09": ("IR-8", _ADVENT_FRIDAY_PAIR),
+    "2026-12-09": ("IR-8", _ADVENT_WEDNESDAY_PAIR),
+}
+
+
+def apply_inferred_rules(date_iso, readings):
+    """The source's readings for ``date_iso`` as an adopted inferred rule changes them:
+    INFERRED_RULE_ADDITIONS appended, INFERRED_RULE_OMISSIONS removed."""
+    out = apply_inferred_rule_additions(date_iso, readings)
+    _rule, omitted = INFERRED_RULE_OMISSIONS.get(date_iso, (None, ()))
+    return [r for r in out if r not in omitted]
 
 
 # --------------------------------------------------------------------------- #
@@ -970,7 +1061,8 @@ def apply_source_corrections(day):
     Single home for the corrections every reference_data reader must apply identically:
     the Easter-Sunday reading-order fix, the Malachi book-name typo fold, the completion of
     the eve of the Presentation where the source cut it short, the citations corrected to
-    the print (CITATION_CORRECTIONS), the December 5 joined day, the reviewed
+    the print (CITATION_CORRECTIONS), the December 5 joined day, September 2's Apostles
+    James and Simon, the reviewed
     ground-truth names, and the Cyrillic-homoglyph fold on the English feast text. Returns
     ``day`` for convenience. (Caches are git-ignored/local and may predate these fixes, so
     they are applied on read, not assumed baked into the cache.)"""
@@ -983,6 +1075,7 @@ def apply_source_corrections(day):
         normalize_confusables(apply_ground_truth(day.get("feast", ""))),
         day.get("date", ""))
     apply_nicholas_joined_saturday(day)
+    apply_james_and_simon_readings(day)
     return day
 
 

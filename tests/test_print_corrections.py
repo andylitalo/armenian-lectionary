@@ -22,7 +22,8 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 
 from armenian_lectionary import engine  # noqa: E402
 from dev import source_corrections  # noqa: E402
-from tests._reference_cache import REF_DIR, reference_day, requires_reference_cache  # noqa: E402
+from tests._reference_cache import (  # noqa: E402
+    REF_DIR, reference_day, requires_reference_cache)
 
 
 def _days(first=None, last=None):
@@ -31,6 +32,13 @@ def _days(first=None, last=None):
     while d <= end:
         yield d
         d += datetime.timedelta(days=1)
+
+
+def _raw_source(iso):
+    """The cached day as sacredtradition.am published it, before any correction."""
+    import json
+    with open(os.path.join(REF_DIR, f"{iso}.json"), encoding="utf-8") as f:
+        return json.load(f)
 
 
 def _served(iso):
@@ -434,15 +442,15 @@ class TestInferredRuleDaysSayWhichRule(unittest.TestCase):
     Note names the rule and the register. Counts are over 2001-2532."""
 
     # IR-1 has sixteen days in all; five fall in the months this scan visits (the summer).
-    EXPECTED = {"IR-1": 5, "IR-3": 156, "IR-4": 7, "IR-5": 20, "IR-7": 26}
+    EXPECTED = {"IR-1": 5, "IR-3": 156, "IR-4": 7, "IR-5": 20, "IR-7": 26, "IR-8": 153}
 
     def test_counts_and_notes(self):
         import re
         counts = {}
         d, end = datetime.date(2001, 1, 1), datetime.date(2532, 12, 31)
-        # Only the days these rules can reach: Jan 13, Feb 14, Apr 7, and the summer.
+        # Only the days these rules can reach: Jan 13, Feb 14, Apr 7, Dec 9, the summer.
         while d <= end:
-            if (d.month, d.day) in ((1, 13), (2, 14), (4, 7)) or d.month in (7, 8):
+            if (d.month, d.day) in ((1, 13), (2, 14), (4, 7), (12, 9)) or d.month in (7, 8):
                 res = engine._compute_lectionary(d)
                 if res.get("Confidence") == "inferred-rule":
                     self.assertIn("docs/sources/inferred-rules.md", res["Note"], d)
@@ -454,9 +462,11 @@ class TestInferredRuleDaysSayWhichRule(unittest.TestCase):
     def test_no_other_day_in_the_served_range_is_so_labelled(self):
         got = [d.isoformat() for d in _days()
                if engine._compute_lectionary(d).get("Confidence") == "inferred-rule"]
-        self.assertEqual(got, ["2008-01-13", "2010-02-14", "2010-08-06", "2015-08-05",
-                               "2015-08-07", "2019-04-07", "2021-02-14", "2021-08-06",
-                               "2026-08-05", "2026-08-07"])
+        self.assertEqual(got, ["2005-12-09", "2008-01-13", "2009-12-09", "2010-02-14",
+                               "2010-08-06", "2011-12-09", "2015-08-05", "2015-08-07",
+                               "2015-12-09", "2016-12-09", "2019-04-07", "2020-12-09",
+                               "2021-02-14", "2021-08-06", "2022-12-09", "2026-08-05",
+                               "2026-08-07", "2026-12-09"])
 
 
 class TestPackedDaysAreNamedByTheYearsSecondVolumeRow(unittest.TestCase):
@@ -547,3 +557,97 @@ class TestPackedDaysAreNamedByTheYearsSecondVolumeRow(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestDavidAndJamesReadEzekiel34From23(unittest.TestCase):
+    """First Volume p548.040-042: «Եզեկ. ԼԳ. 23. Այսպէս ասէ տէր. վ. 27. ՚ի
+    ծառայեցուցչաց իւրեանց». The chapter is misprinted ԼԳ for ԼԴ; the explicit closes
+    Ezekiel 34.27. Both Օրացոյցներ list 34.23-27. Decided 2026-12-10."""
+
+    def test_no_day_serves_34_20(self):
+        for d in _days():
+            if d.month == 12:
+                self.assertNotIn("Ezekiel 34.20-27",
+                                 engine._compute_lectionary(d)["ReadingsList"], d)
+
+    def test_the_canon(self):
+        self.assertEqual(_served("2001-12-24")["ReadingsList"],
+                         ["2 Samuel 5.1-10", "1 Kings 2.1-11", "Ezekiel 34.23-27",
+                          "St. James General Epistle 1.1-12", "Matthew 22.41-46"])
+
+    @requires_reference_cache
+    def test_the_source_has_34_20(self):
+        self.assertIn("Ezekiel 34.20-27", _raw_source("2001-12-24")["readings"])
+
+
+class TestJamesAndSimonReadTheTuesdayOfStJamessFast(unittest.TestCase):
+    """Second Volume p567.068-071 (and p583.018, p598.023, p613.042, p631.043): «Զգիրք և
+    զաւետարանն սուրբ Յակոբայ պահոց երեքշաբաթի աւուրն կարդա». The Tuesday of the
+    Nisibis fast is Cornelius and Simeon (p546.037). Antelias Օրացոյց 2023-09-02.
+    Decided 2026-12-10."""
+
+    TUESDAY = ["Wisdom 1.1-7", "Jeremiah 16.16-21", "Acts of the Apostles 1.12-14",
+               "Mark 6.6-13"]
+
+    def test_the_three_days(self):
+        for iso in ("2006-09-02", "2017-09-02", "2023-09-02"):
+            res = _served(iso)
+            self.assertEqual(res["Liturgical Day"], "Holy Apostles James and Simon", iso)
+            self.assertEqual(res["ReadingsList"], self.TUESDAY, iso)
+            self.assertEqual(res["Source"], "validated-table", iso)
+
+    def test_the_tuesday_itself(self):
+        self.assertEqual(_served("2020-12-08")["ReadingsList"], self.TUESDAY)
+
+    def test_thomass_canon_is_not_read_without_thomas(self):
+        for d in _days():
+            if (d.month, d.day) == (9, 2):
+                res = engine._compute_lectionary(d)
+                if "Thomas" not in res["Liturgical Day"]:
+                    self.assertNotIn("John 20.24-31", res["ReadingsList"], d)
+
+    @requires_reference_cache
+    def test_the_source_has_thomass_canon(self):
+        self.assertEqual(_raw_source("2023-09-02")["readings"][-1], "John 20.24-31")
+
+
+class TestConceptionOnAWeeklyFastDay(unittest.TestCase):
+    """Inferred rule IR-8 (docs/sources/inferred-rules.md). On a plain Wednesday or Friday
+    the Conception's four are read alone. Antelias Օրացոյց 2020-12-09 and 2022-12-09,
+    Etchmiadzin Օրացոյց 2020-12-09. Decided 2026-12-10."""
+
+    FEAST = ["Song of Solomon 6.3-8", "Malachi 3.1-2",
+             "St. Paul's Epistle to the Galatians 3.24-29", "Luke 1.39-56"]
+    DAYS = ("2005-12-09", "2009-12-09", "2011-12-09", "2015-12-09", "2016-12-09",
+            "2020-12-09", "2022-12-09", "2026-12-09")
+
+    def test_the_eight_days(self):
+        got = [d.isoformat() for d in _days() if (d.month, d.day) == (12, 9)
+               and engine._compute_lectionary(d).get("Confidence") == "inferred-rule"]
+        self.assertEqual(tuple(got), self.DAYS)
+        for iso in self.DAYS:
+            res = _served(iso)
+            self.assertEqual(res["ReadingsList"], self.FEAST, iso)
+            self.assertEqual((res["Source"], res["Confidence"]),
+                             ("generative-composite", "inferred-rule"), iso)
+            self.assertIn("IR-8", res["Note"])
+
+    def test_the_sundays_keep_the_third_sunday_of_advent(self):
+        for iso in ("2001-12-09", "2007-12-09", "2012-12-09", "2018-12-09"):
+            res = _served(iso)
+            self.assertEqual(res["ReadingsList"][:4], self.FEAST, iso)
+            self.assertEqual(len(res["ReadingsList"]), 7, iso)
+
+    def test_the_birth_of_the_virgin_is_not_decided(self):
+        # Sep 8 on a plain Friday keeps the weekly fast's pair (2023: one Antelias entry).
+        self.assertEqual(len(_served("2023-09-08")["ReadingsList"]), 6)
+
+    def test_the_omissions_are_registered_against_the_source(self):
+        self.assertEqual(sorted(source_corrections.INFERRED_RULE_OMISSIONS), list(self.DAYS))
+
+    @requires_reference_cache
+    def test_the_source_with_the_rule_is_what_is_served(self):
+        for iso in self.DAYS:
+            self.assertEqual(
+                source_corrections.apply_inferred_rules(iso, _raw_source(iso)["readings"]),
+                _served(iso)["ReadingsList"], iso)

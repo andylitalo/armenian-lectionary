@@ -37,7 +37,7 @@ from armenian_lectionary.engine import compute_armenian_lectionary      # noqa: 
 from dev.analyze import load_all                                        # noqa: E402
 from tests._reference_cache import requires_reference_cache             # noqa: E402
 from tests.test_full_dataset import apply_cohort_corrections            # noqa: E402
-from dev.source_corrections import apply_inferred_rule_additions       # noqa: E402
+from dev.source_corrections import apply_inferred_rules       # noqa: E402
 
 # Days whose served name is not the source's byte for byte. Informational, but pinned as a
 # floor so a refactor cannot quietly empty the population this test measures and leave it
@@ -68,9 +68,10 @@ class TestObservanceMatchesReadings(unittest.TestCase):
             expected = (apply_cohort_corrections(src_reads)
                         if got["Source"] == "first-volume-cohort" else src_reads)
             if got.get("Confidence") == "inferred-rule":
-                # An adopted inferred rule adds the Sunday's readings to the source's
-                # day; registered in dev/source_corrections.INFERRED_RULE_ADDITIONS.
-                expected = apply_inferred_rule_additions(iso, expected)
+                # An adopted inferred rule adds readings to the source's day or takes
+                # some away; registered in dev/source_corrections
+                # (INFERRED_RULE_ADDITIONS, INFERRED_RULE_OMISSIONS).
+                expected = apply_inferred_rules(iso, expected)
             if got["ReadingsList"] != expected:
                 offenders.append((iso, got["Source"], got["Liturgical Day"][:60],
                                   src_name[:60]))

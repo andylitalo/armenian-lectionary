@@ -56,7 +56,10 @@ DIRECTORY = {"second-volume-cycle"}
 # (dev/source_corrections.WITHHELD_TABLE_KEYS): 9393 -> 9387 / 9496 = 98.85%. And two
 # February 14ths on the Bun Barekendan Sunday are served by inferred rule IR-7
 # (dev/source_corrections.INFERRED_RULE_ADDITIONS): 9385 / 9496 = 98.83%.
-COVERAGE_PCT_FLOOR = float(os.environ.get("COVERAGE_PCT_FLOOR", "98.83"))
+# And eight cached Decembers 9th on a plain Wednesday or Friday are served by inferred
+# rule IR-8, the Conception's four without the weekly fast's pair
+# (dev/source_corrections.INFERRED_RULE_OMISSIONS): 9377 / 9496 = 98.75%.
+COVERAGE_PCT_FLOOR = float(os.environ.get("COVERAGE_PCT_FLOOR", "98.74"))
 # Lower bound on processed reference days; guards against silent data loss.
 EXPECTED_TOTAL_DAYS = int(os.environ.get("EXPECTED_TOTAL_DAYS", "9495"))
 # Floor on the fraction of all days that ship ANY readings (validated + best-guess).

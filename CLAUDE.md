@@ -365,21 +365,26 @@ in a docstring, a `Source` value or a report.
 
 A day the engine serves by an adopted inferred rule says so in the response:
 `Confidence: "inferred-rule"`, with a `Note` that names the rule id and
-`docs/sources/inferred-rules.md` (IR-3, IR-4, IR-5, IR-7; counted by
+`docs/sources/inferred-rules.md` (IR-3, IR-4, IR-5, IR-7, IR-8; counted by
 `tests/test_print_corrections.py`). Where such a rule adds readings to a day the source
-publishes, the addition is listed in `dev/source_corrections.INFERRED_RULE_ADDITIONS`.
+publishes, the addition is listed in `dev/source_corrections.INFERRED_RULE_ADDITIONS`;
+where it takes readings away, in `INFERRED_RULE_OMISSIONS`.
 
 ### Departing from the source's readings
 
-Three registries in `dev/source_corrections.py`, each read by the table build or by the
+Four registries in `dev/source_corrections.py`, each read by the table build or by the
 oracle tests, so a reading that differs from sacredtradition.am is always stated:
 
-- `CITATION_CORRECTIONS` and `apply_nicholas_joined_saturday`: the source's day is
-  corrected when the cache is read, so the table is built from the print's reading and
-  the day stays `validated-table`.
+- `CITATION_CORRECTIONS`, `apply_nicholas_joined_saturday` and
+  `apply_james_and_simon_readings`: the source's day is corrected when the cache is read,
+  so the table is built from the print's reading and the day stays `validated-table`.
 - `WITHHELD_TABLE_KEYS`: a key the source states consistently is kept out of the table,
   so a rule of the engine serves the day under its own `Source`.
-- `INFERRED_RULE_ADDITIONS`: readings an inferred rule adds; not applied on read.
+- `INFERRED_RULE_ADDITIONS` and `INFERRED_RULE_OMISSIONS`: readings an inferred rule adds
+  or takes away; not applied on read (`apply_inferred_rules`).
+
+Every discrepancy found between our sources (the print, sacredtradition.am, the official
+Օրացոյցներ) is written up under `docs/verification/`.
 
 After a change that alters a day's readings, run `build_table.py`, then
 `build_observance_catalog.py`, then `build_table.py` again: the readings index is keyed

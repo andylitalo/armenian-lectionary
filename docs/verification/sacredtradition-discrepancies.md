@@ -1,0 +1,73 @@
+# Where sacredtradition.am differs from the print
+
+sacredtradition.am is the day-by-day reference the validated table was built from and is
+tested against (`dev/reference_data/`, 2001–2026). It is not always right. This file lists
+every kind of difference found between it and the Տօնացոյց or the official Օրացոյցներ, and
+where each one is registered. The governing rule (CLAUDE.md): a difference from the source
+is either counted by a ratchet or registered in `dev/source_corrections.py`. Nothing passes
+silently.
+
+## 1. Readings the engine corrects
+
+| Day | The site has | The engine serves | Evidence | Registered |
+|---|---|---|---|---|
+| St. Gregory the Theologian | Acts 2.25-32 | Acts 20.25-32 | the print's «Ի. 25» is 20, and the words are 20:25-32 (p462.023-025); both Օրացոյցներ | `CITATION_CORRECTIONS`, 2026-12-09 |
+| Saturday of Easter week | James 2.14-20 | James 2.14-26 | the explicit «վ. 26 մեռեալ են» (p486.036-037); both Օրացոյցներ | `CITATION_CORRECTIONS`, 2026-12-09 |
+| Sts. David and James | Ezekiel 34.20-27 | Ezekiel 34.23-27 | p548.040-042, chapter misprinted ԼԳ; both Օրացոյցներ | `CITATION_CORRECTIONS`, 2026-12-10 |
+| December 5, Nicholas joined with Gregory | Gregory's canon | Nicholas's canon, Nicholas named first | the Second Volume names Nicholas first (p559.070 and others); IR-2; Etchmiadzin 2026 | `apply_nicholas_joined_saturday`, 2026-12-09 |
+| September 2, the Apostles James and Simon | Thomas's canon | the Tuesday of St. James's fast | the Second Volume's rubric (p567.068-071 and four more); Antelias 2023 | `apply_james_and_simon_readings`, 2026-12-10 |
+| February 13 on the Ghevondians' day (2007, 2012, 2023) | the eve's first reading only | all six of the eve's readings | the canon of the Presentation (p462.056-082) | `apply_presentation_eve_completion` |
+| The pre-Lent cohort (Atom, Sukias, Ghevond) | four spans one verse off | the print's spans | First Volume pp. 464-465 | `COHORT_CORRECTIONS` |
+| "Malach" | a misspelt book name | Malachi | | `BOOK_NAME_FIXES` |
+
+## 2. The same readings in another order
+
+Easter 2011 (the Resurrection Gospel moved from first to eleventh), the Annunciation on
+Great Monday to Wednesday (2004, 2009, 2020, listed in the order of the offices as the
+canon lays the day out, p487.017-028), and Gregory's canon on November 25 (the Gospel last,
+as the canon prints it, p544.006-013). Registered in `READING_ORDER_FIXES`.
+
+## 3. Days a rule of the engine serves instead of the site
+
+| Days | What differs | Registered |
+|---|---|---|
+| The Annunciation in Eastertide (Easter+2, +3, +11) | the site lacks the day's Acts and Catholic epistle; the canon reads them (p487.037-038) | `WITHHELD_TABLE_KEYS` |
+| The Presentation on a Barekendan Sunday (2010, 2021) | the engine adds the Sunday's three, by IR-7 | `INFERRED_RULE_ADDITIONS` |
+| The Annunciation on the Sixth Sunday of Lent (2019) | the engine adds the Sunday's readings, by IR-5 | `INFERRED_RULE_ADDITIONS` |
+| The Conception on a plain Wednesday or Friday (8 days) | the engine leaves out the weekly fast's pair, by IR-8 | `INFERRED_RULE_OMISSIONS` |
+
+The inferred rules are written up in `docs/sources/inferred-rules.md`.
+
+## 4. Names
+
+The site's English feast names contradict its own Armenian in places, misspell saints and
+leave fasts unnamed. 214 of the 412 rows of `dev/observance_name_review.tsv` serve an
+approved English name other than the site's, and 92 an approved Armenian one. Each
+correction and its evidence: `docs/observance-name-corrections.md`.
+
+## 5. Verse numbers
+
+The site numbers some citations by the Armenian Bible and some by the KJV. Where the
+numbers differ from the print's own words, the official Օրացոյց prints the print's span
+(`oratsoyts.md` §3, 68 differences). The print pass for 3.0.0 compares all 152 served
+citations that differ from the print and serves the print's citation, numbered where its
+words sit. Two of them are the print's own misprints, which the site copies: Galatians 3.1-7 for 4.1-7
+(p505.022) and Luke 3.14-22 for 4.14-22 (p506.024). The print pass is outside the
+repository until 3.0.0 (`church/docs/versification-tools/print_pass/`).
+
+## 6. Readings recorded, not changed
+
+Each verification write-up has a section of differences between the site and the print
+that were recorded and not changed, case by case with their line ids:
+`docs/sources/verification-verify-*.md` §7 (versification and selection) and their
+`review-cases-verify-*.json`. The largest are compiled readings. For the Holy Forefathers
+the print reads one Genesis span, 4.1–50.26, then Numbers 20.23–30, Joshua 24.29–33 and
+1 Samuel 15.34–16.13 (p518.008–017); the site serves ten Genesis pieces, Numbers 20.23–29,
+Deuteronomy 34.5–12, Joshua 24.29–33, 1 Samuel 15.34–35 and 1 Samuel 25.1. The print reads
+Daniel 3.1–90 as one reading, with the Song of Azariah and of the Three
+(p550.066–068); the site splits it in two. The Twelve Prophets' canon has five start verses
+one off (p518.083–p519.012).
+
+They are also collected in a working ledger outside the repository,
+`church/docs/versification-discrepancies.md` §7 and §9, which is not under version control.
+Its §9 and the print pass come into the repository with 3.0.0.
