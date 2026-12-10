@@ -138,13 +138,17 @@ def build(days):
                 continue
             buckets[ks][key].append((iso[:4], day))
 
+    # Keys the source states consistently but not as the print has them, and which a rule
+    # of the engine derives from the print instead (source_corrections.WITHHELD_TABLE_KEYS).
+    from dev.source_corrections import WITHHELD_TABLE_KEYS
+
     tables = {"C": {f"{m:02d}-{dd:02d}": v for (m, dd), v in civil_table.items()}}
     stats = {"C": (len(civil_table), len(civ) - len(civil_table))}
     for ks in anchored:
         kept = dropped = 0
         tables[ks] = {}
         for key, items in buckets[ks].items():
-            if _consistent(items, 2):
+            if _consistent(items, 2) and (ks, str(key)) not in WITHHELD_TABLE_KEYS:
                 day0 = items[0][1]
                 tables[ks][key] = {
                     "feast": unanimous_feast(items),

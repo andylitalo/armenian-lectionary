@@ -16,7 +16,7 @@ No network is used at runtime. The readings are produced by a calendar
 
 ```bash
 curl "https://lectionary.andylitalo.com/readings"                 # today
-curl "https://lectionary.andylitalo.com/readings?date=2026-04-05" # any date, 2001–2027
+curl "https://lectionary.andylitalo.com/readings?date=2026-04-05" # any date from 1924 on
 ```
 
 ## How it works
@@ -29,7 +29,7 @@ year). The engine therefore works in two steps:
 1. **Calendar framework** (`armenian_lectionary/engine.py`) computes each date's
    *liturgical coordinates* from the feast chain:
    - **Easter** (Meeus/Jones/Butcher, Gregorian as the Armenian Church uses
-     since 1923) anchors Pre-Lent → Lent → Holy Week → Eastertide → Pentecost →
+     since 1 January 1924) anchors Pre-Lent → Lent → Holy Week → Eastertide → Pentecost →
      post-Pentecost → Transfiguration (Easter + 98).
    - **Solar feasts** — Assumption (Sun closest to Aug 15), Exaltation of the
      Cross (Sun closest to Sep 14), Heesnak/Advent (Sun closest to Nov 18).
@@ -42,29 +42,62 @@ year). The engine therefore works in two steps:
 
 ### Accuracy
 
-Validated against every day of **2001–2026** (9,495 days) from the authoritative
-Tōnatsooyts. 2027 is also served and was validated separately as a held-out
-forward year.
+Checked day by day against the published calendar for **2001–2026** (9,496 days;
+sacredtradition.am, the reference used in development). 2027 was held out.
 
 | Metric | Result |
 |--------|--------|
-| Coverage (any readings shipped) | **100.00%** (9,495 / 9,495) |
-| Exact reading match | **99.21%** (9,420 / 9,495) |
+| Coverage (any readings shipped) | **100.00%** (9,496 / 9,496) |
+| Exact reading match | **99.15%** (9,415 / 9,496) |
 | Wrong (validated tier hit but mismatched) | **0** |
-| Validated-tier days (`validated-*`) | **9,273** (all exact) |
 | Blank (no readings available) | **0 days** |
 
 The hard invariant holds: a **validated** entry (`Source` `validated-table` /
-`validated-composite`) is never wrong — 0 mismatches across all 9,495 days.
-**Coverage is now complete**: every day 2001–2026 ships readings, and there are no
-blank (`algorithmic-estimate`) days — the former summer gaps and winter "hinge"
-(Advent → Theophany → pre-Lent) gap are resolved. The remaining ~0.8% that aren't
-byte-exact all fall on the **labeled best-guess / source-derived tiers** (e.g.
-`first-volume-cohort`, `generative-composite`), where the engine's reading differs
-from the sacredtradition.am **test-oracle** — typically a versification /
-verse-boundary convention on the same pericope, not a missing reading. Gate on
-`Source` to include or exclude these. Regenerate these figures with
+`validated-composite`) is never wrong against the reference. The 81 days that are not
+byte-exact are deliberate: a verse-numbering convention on the same pericope, or a reading
+where the printed Տօնացոյց and an official Օրացոյց correct the reference (each registered
+in [`dev/source_corrections.py`](dev/source_corrections.py)). Regenerate these figures with
 `python dev/compare_app.py`.
+
+### Coverage: 1924 onward
+
+The engine serves any date from **1924**, when the Armenian Church adopted the Gregorian
+calendar (encyclical of Catholicos Gevorg V, November 1923, in force 1 January 1924; the
+Patriarchate of Jerusalem kept the Julian calendar and is not modeled). There is no upper
+limit. A day's readings depend on the **year type** — the date of Easter and whether the
+year is leap — and each year type was verified against the printed Տօնացոյց, not only the
+years the reference calendar covers. Of the 194,309 days of 2001–2532, none is served
+without a stated basis: 225 rest on an inferred rule (below) and say so in `Confidence`.
+One year type lies outside what was verified: a **leap year with Easter on April 25**,
+which does not occur between 1924 and 2532.
+
+### How the readings are derived
+
+Every served day traces to one of these, in order of authority. The per-question records,
+with page and line references into the print, are in [`docs/sources/`](docs/sources/).
+
+| Source | What it settles |
+|---|---|
+| **Տօնացոյց**, 4th ed., St. James Press, Jerusalem, 1915 | The rubric. Volume I gives each feast's canon and readings; Volume II lays out the movable saints for each of the 36 year types. Read from a line-by-line transcription checked against the page images ([grabar-ocr](https://github.com/andylitalo/grabar-ocr)) |
+| **Official Օրացոյց** (Etchmiadzin 2020, 2025, 2026; Antelias 2020–2023, 2025) | The Church's published practice where the print is silent or the reference differs: [`calendar-checks.md`](docs/sources/calendar-checks.md) |
+| **sacredtradition.am**, 2001–2026 | The day-by-day reference the table was built and tested against. Never contacted at runtime |
+| **Vemkar Daily Lectionary** (Eastern Diocese) and the **Armenian Liturgical Companion** | Second witnesses, consulted on open questions only |
+
+Where the print does not state a case, the engine follows an **inferred rule**: an answer
+drawn from the book's own logic and from published precedent, adopted by the maintainer and
+written up in [`docs/sources/inferred-rules.md`](docs/sources/inferred-rules.md) with its
+basis and what would confirm or overturn it. A day served by one carries
+`Confidence: "inferred-rule"` and a `Note` naming the rule.
+
+| Rule | In brief | Outside support |
+|---|---|---|
+| IR-0, IR-6 | The Paschal table continues by its 532-year pattern; two misprinted cells corrected | The table's own pattern |
+| IR-1 | In a leap year no movable saint is kept twice or left out | sacredtradition.am 2016; Vemkar 2016 |
+| IR-2 | On a day printed "A, — and B" the first-named saint's readings are read | Antelias 2022, 2023; Etchmiadzin 2026 |
+| IR-3 | A borrowed summer week reads the next unread Wednesday or Friday | Antelias 2021; Vemkar 2021 |
+| IR-4 | The Nativity octave on the Barekendan Sunday of the Catechumens: both sets, the octave's first | sacredtradition.am 2008 (no Օրացոյց yet) |
+| IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's readings | sacredtradition.am and Vemkar 2019 |
+| IR-7 | The Presentation on a Barekendan Sunday: the feast's readings, then the Sunday's | Antelias 2021 |
 
 ### Feast-name accuracy
 
@@ -118,16 +151,6 @@ close of **Proverbs 8:34** (the singular «պահիցէ» distinguishes it from 
 [`grabar-ocr` `corpus/TYPOS.md`](https://github.com/andylitalo/grabar-ocr/blob/main/corpus/TYPOS.md)
 for the full analysis.
 
-### Roadmap
-
-A complete engine covering the **entire 532-year Great Paschal Cycle** — the full
-period after which the Armenian movable calendar repeats — is forthcoming. It
-awaits validation against the Տօնացոյց (Tōnatsooyts), currently being transcribed
-and translated in the [grabar-ocr](https://github.com/andylitalo/grabar-ocr)
-repository (a pipeline for digitizing Grabar / Classical Armenian texts). Until
-that validation lands, the served range stays within the tested **2001–2027**
-window.
-
 ## Setup & run
 
 ```bash
@@ -142,9 +165,9 @@ python app.py                     # serves http://127.0.0.1:5001
 
 ### `GET /readings?date=YYYY-MM-DD&language=en`
 
-`date` is optional (defaults to today). Supported range is **2001–2027**
-(env-overridable via `LECTIONARY_MIN_YEAR` / `LECTIONARY_MAX_YEAR`); a date
-outside it returns HTTP 400 with a message explaining the current range.
+`date` is optional (defaults to today). Supported range is **1924 onward**
+(env-overridable via `LECTIONARY_MIN_YEAR` / `LECTIONARY_MAX_YEAR`); an earlier date
+returns HTTP 400 with a message explaining the range.
 `language` is optional — `en` (default) or `hy` for Classical Armenian (alias
 `lang`); an unsupported value returns HTTP 400. In `hy` the feast name and the
 scripture book names come back in Armenian (`?date=2026-04-05&language=hy` →
@@ -336,25 +359,32 @@ python -m armenian_lectionary.cli 2026-04-05   # equivalent
 ### Gating on `Source` / `Confidence`
 
 `compute_armenian_lectionary(date)` returns a `dict` and never makes a network call. It
-raises `ValueError` for an unsupported `language`, or for a date outside **2001–2027**
-(`MIN_YEAR`–`MAX_YEAR`, both exported and overridable via `LECTIONARY_MIN_YEAR` /
-`LECTIONARY_MAX_YEAR`) — outside that window there is no validated data, and the engine
-would otherwise hand back an internal absence-marker as if it were a feast name.
+raises `ValueError` for an unsupported `language`, or for a date before **1924**
+(`MIN_YEAR`; both ends are exported and overridable via `LECTIONARY_MIN_YEAR` /
+`LECTIONARY_MAX_YEAR`, and `REFERENCE_MIN_YEAR`–`REFERENCE_MAX_YEAR`, 2001–2027, name the
+years checked day by day).
 `calculate_liturgical_mode(date)` is unrestricted: it is pure arithmetic on the paschal
 cycle and correct for any date.
 
 Because the output blends tiers of differing certainty, **gate on the `Source` field** (and
 `Confidence` where present) rather than assuming every result is authoritative:
 
-- `validated-*` — cross-year-validated against the authoritative Tōnatsooyts;
-  never wrong across all 9,495 tested days.
-- `second-volume-cycle` / `generative-continua` / other generative tiers —
-  best-guess readings derived from the source laydown, flagged as such.
-- `algorithmic-estimate` — no readings confidently derivable; `"ReadingsList"`
-  (and `"ReadingsRefs"`) is empty. Gate on an empty list rather than expecting an
-  error.
+- `validated-table` / `validated-composite` — the table distilled from the reference
+  calendar, kept only where every year agreed; never wrong across the 9,496 checked days.
+- `second-volume-cycle` — the row the Տօնացոյց Second Volume prints for the date in this
+  year type (movable saints, transfers and joined days).
+- `first-volume-cohort`, `first-volume-canon`, `first-volume-composite`,
+  `first-volume-continua` — a First Volume canon or rubric applied to the day: the pre-Lent
+  saints, the Annunciation, the eve of the Presentation, the weeks borrowed from the
+  pattern after the Theophany octave.
+- `generative-composite` — two observances on one day, combined by an inferred rule.
+- `algorithmic-estimate` — no readings; not served on any day from 1924 to 2532.
 
-See the `Source` values under [Accuracy](#accuracy) for the full picture.
+`Confidence`, where present, is `"source-derived"` (the print states it for this year
+type), `"inferred-rule"` (see [How the readings are derived](#how-the-readings-are-derived);
+the `Note` names the rule) or `"validated"`. `"best-guess"` is no longer served on any day
+from 1924 to 2532.
+
 
 ### License & data provenance
 
@@ -385,7 +415,7 @@ Scales to zero (~$0/month at < 1000 req/day). A custom domain is attached via
 | `armenian_lectionary/engine.py` | Offline engine: calendar coordinates + table lookup. Public entry: `compute_armenian_lectionary`. |
 | `armenian_lectionary/cli.py` | `armenian-lectionary` console entry point. |
 | `armenian_lectionary/data/lectionary_data.json` | Embedded, validated readings table (shipped in the wheel). |
-| `armenian_lectionary/data/{second_volume_cycles,saint_readings,saint_schedule,continua_sequence}.json` | Shipped source-derived saint & continua data (Tōnats'oyts Second Volume laydown + Fast-of-Assumption continua) feeding the `second-volume-cycle` and `generative-continua` tiers. |
+| `armenian_lectionary/data/{second_volume_cycles,saint_readings,saint_schedule}.json` | Shipped source-derived saint data (Tōnats'oyts Second Volume laydown) feeding the `second-volume-cycle` and `generative-saint` tiers. |
 | `app.py` | Flask app (one endpoint); imports the package. |
 | `Dockerfile` | Container image for Cloud Run (`pip install .` + gunicorn). |
 | `dev/` | **Dev-only** tooling: ground-truth fetcher, analysis, table builder, comparison harness. Not used at runtime; not shipped in the package. |
@@ -406,24 +436,13 @@ the shipped app never contacts it.
 The readings in `lectionary_data.json` are **distilled and cross-year validated**
 against the authoritative Տօնացոյց (Tōnatsooyts) and Ճաշոց of the Armenian Church.
 
-**Sources:**
+The sources, and how each is used, are set out under
+[How the readings are derived](#how-the-readings-are-derived).
 
-- **Primary — the Տօնացոյց itself:** the *4th edition*, printed at the **St. James
-  Press (Tparan Srbots Hakobeants), Jerusalem, 1915**. This is the canonical rubric
-  the readings must be derivable from.
-- **Development test-oracle — [sacredtradition.am](https://www.sacredtradition.am/):**
-  used **only during development** to build and validate the table. It is never
-  contacted at runtime, and its raw cache (`dev/reference_data/`) is not distributed
-  with this repository.
-
-**Discrepancy policy.** A few slight discrepancies have been found between
-sacredtradition.am and the printed Տօնացոյց (mostly versification / verse-boundary
-conventions on the same pericope). Where a discrepancy is confirmed, the engine
-**defaults to the Տօնացոյց** as the authoritative source and treats the scrape as a
-test oracle only. These corrections are recorded, with per-reading rationale, in
-[`dev/source_corrections.py`](dev/source_corrections.py) (see also the working
-record in [`reports/lectionary_disagreements.md`](reports/lectionary_disagreements.md)).
-**Further investigation of these discrepancies is in progress.**
+**Discrepancy policy.** Where sacredtradition.am and the printed Տօնացոյց differ, the
+engine follows the print, and an official Օրացոյց where one was checked. Each such reading
+is registered in [`dev/source_corrections.py`](dev/source_corrections.py). Verse-numbering
+differences on the same pericope are recorded and left as they are.
 
 The distilled table is provided for reference and study — for liturgical use, verify
 against authoritative published sources.

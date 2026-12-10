@@ -36,7 +36,15 @@ def _expected(res, readings):
 # Current baseline; regressions below this fail. Overridable via env so a
 # pre-backfill checkout (smaller cache) can lower it without editing source.
 # Counts VALIDATED-tier exact matches only (the provably-safe core).
-COVERAGE_RATCHET = int(os.environ.get("COVERAGE_RATCHET", "9392"))
+#
+# Lowered once, deliberately, 9392 -> 9387 (2026-12): six cached days of the Annunciation
+# in Eastertide left the validated table for the canon tier, because the source's list
+# for them lacks the day's Midday Books (dev/source_corrections.WITHHELD_TABLE_KEYS).
+# They are still served, with more readings, under first-volume-canon.
+# And 9387 -> 9385: the Presentation on the Bun Barekendan Sunday (2010-02-14, 2021-02-14)
+# is served by inferred rule IR-7, with the Sunday's three Midday readings after the
+# validated entry's (dev/source_corrections.INFERRED_RULE_ADDITIONS).
+COVERAGE_RATCHET = int(os.environ.get("COVERAGE_RATCHET", "9385"))
 
 
 @requires_reference_cache
@@ -113,28 +121,32 @@ class TestCocelebrationResolvers(unittest.TestCase):
 
 @requires_reference_cache
 class TestPresentationEveComposite(unittest.TestCase):
-    """Locks Fix A: the Presentation-eve (Feb 13) composite best-guess for single-sample
-    Easter offsets the PrLE keyspace cannot validate. Base proper (movable slot or
-    pre-Lent cohort) ++ the fixed Presentation-eve block; labeled generative-composite,
-    never validated. See reports/blank_sourcing.md."""
+    """Locks the eve of the Presentation (Feb 13) at the Easter offsets the PrLE keyspace
+    cannot validate: the day's own readings (movable slot, pre-Lent cohort, or the saint
+    the Second Volume sets on the day) ++ the six eve readings, as the canon of the
+    Presentation lays the day out (First Volume p462.056-p463.009). Source-derived, never
+    validated. See docs/sources/verification-verify-presentation-eve.md."""
 
     _EVE = [
         "Leviticus 12.6-8", "Proverbs 8.22-34", "Ezekiel 44.1-2", "Malachi 3.1-4",
         "St. Paul's Epistle to the Galatians 3.24-29", "Luke 2.22-40",
     ]
-    # Days whose base resolves and whose GT carries the full eve block -> exact match.
-    _EXACT = ("2005-02-13", "2008-02-13", "2016-02-13", "2019-02-13",
+    # Days whose GT carries the full eve block -> exact match. 2007 is exact against the
+    # source as corrected on read: sacredtradition.am cuts the eve to its first reading
+    # on the Ghevondians' day (dev/source_corrections.PRESENTATION_EVE_TRUNCATED).
+    _EXACT = ("2005-02-13", "2007-02-13", "2008-02-13", "2016-02-13", "2019-02-13",
               "2020-02-13", "2022-02-13")
 
     def _gt(self, iso):
         return reference_day(iso)["readings"]
 
-    def test_exact_matches_ship_best_guess(self):
+    def test_exact_matches_ship_source_derived(self):
         for iso in self._EXACT:
             res = compute_armenian_lectionary(datetime.date.fromisoformat(iso))
             # Never validated -> can never count against the 0-wrong contract.
             self.assertNotIn(res["Source"], VALIDATED, iso)
-            self.assertEqual(res["Source"], "generative-composite", iso)
+            self.assertEqual(res["Source"], "first-volume-composite", iso)
+            self.assertEqual(res["Confidence"], "source-derived", iso)
             self.assertEqual(res["ReadingsList"], self._gt(iso),
                              f"{iso} should exact-match ground truth")
 
@@ -204,10 +216,13 @@ class TestFirstVolumeContinua(unittest.TestCase):
     def _gt(self, iso):
         return reference_day(iso)["readings"]
 
-    def test_winter_continua_days_exact_and_best_guess(self):
+    def test_winter_continua_days_exact_and_source_derived(self):
+        # Promoted from best-guess once each reading and the position rule were checked
+        # on the print (p460.052-054, pp.517-519): docs/sources/verification-verify-prelent.md.
         for iso in self._DAYS:
             res = compute_armenian_lectionary(datetime.date.fromisoformat(iso))
             self.assertEqual(res["Source"], "first-volume-continua", iso)
+            self.assertEqual(res["Confidence"], "source-derived", iso)
             self.assertNotIn(res["Source"], VALIDATED, iso)   # never validated -> never WRONG
             self.assertEqual(res["ReadingsList"], self._gt(iso),
                              f"{iso} should match source-confirmed GT")
@@ -363,16 +378,18 @@ class TestWinterSourceMarch(unittest.TestCase):
 
 @requires_reference_cache
 class TestAssumptionFastContinua(unittest.TestCase):
-    """Locks the Easter-md banding of the Fast-of-the-Assumption Wed/Fri continua: at span-28
-    index 7 the same (span, idx, wd) bucket conflated 2Tim 2.20-26 (Easter 04-05, taregir Թ)
-    with 1Tim 5.17-6.5 (Easter 04-04); the modal shipped the wrong one to 2015/2026. Banding
-    by Gregorian Easter date separates them."""
+    """The Wednesday of the fourth week after Vardavar reads the Third Wednesday of the
+    after-octave pattern (2 Tim 2.20-26) when Easter is April 5, and the Second (1 Tim
+    5.17-6.5) when it is April 4: January reached the Second Wednesday in the first case
+    and not in the second. The tier that serves it is the First-Volume rule
+    (``_first_volume_summer_continua``); it replaced a per-Easter-date modal table that
+    held the same two answers without the reason."""
 
     def test_2015_2026_08_05_continua(self):
         expected = ["St. Paul's Second Epistle to Timothy 2.20-26", "John 6.48-54"]
         for y in (2015, 2026):
             res = compute_armenian_lectionary(datetime.date(y, 8, 5))
-            self.assertEqual(res["Source"], "generative-continua",
+            self.assertEqual(res["Source"], "first-volume-continua",
                              f"{y}-08-05 should ship from the continua tier")
             self.assertEqual(res["ReadingsList"], expected)
             self.assertEqual(res["ReadingsList"], list(_ref_readings(y, 8, 5)),
@@ -381,13 +398,11 @@ class TestAssumptionFastContinua(unittest.TestCase):
 
 @requires_reference_cache
 class TestAnnunciationCompositeCompleteness(unittest.TestCase):
-    """Locks the Apr-7 Annunciation collision composite. The flat E/EB slots carry no
-    service structure, so the published calendar's co-celebration REDUCTIONS cannot be
-    reproduced; the composite instead guarantees COMPLETENESS -- it never drops a reading
-    the calendar keeps (GT is a subset of the output), erring toward a superset. Two
-    faithful rule fixes close the only two cases that previously dropped a key reading:
-    a deep-Lent SUNDAY co-celebrates its Liturgy (2019, Luke 21.5-38), and Eastertide
-    appends the eve's resurrection Gospel (2018, John 21.1-14)."""
+    """Locks the Apr-7 Annunciation collision composite against the cache. The composite
+    follows the Canon of the Annunciation (Tonatsooyts First Volume p486.055-p487.041;
+    docs/sources/verification-verify-annunciation.md), which says which of the movable
+    day's readings are kept. It never drops a reading the published calendar keeps (GT is
+    a subset of the output), and where the calendar agrees with the canon it is exact."""
 
     @classmethod
     def setUpClass(cls):
@@ -404,27 +419,47 @@ class TestAnnunciationCompositeCompleteness(unittest.TestCase):
             missing = [r for r in day["readings"] if r not in out]
             self.assertEqual(missing, [], f"{iso} dropped calendar reading(s): {missing}")
 
-    def test_2019_lenten_sunday_keeps_its_gospel(self):
-        # Deep-Lent SUNDAY: the day has a Liturgy, so it co-celebrates (was: proper alone).
-        out = compute_armenian_lectionary(datetime.date(2019, 4, 7))["ReadingsList"]
-        self.assertIn("Luke 21.5-38", out)
+    def test_2019_lenten_sunday_is_morning_gospel_proper_then_the_sundays_midday(self):
+        # Sixth Sunday of Lent, inferred rule IR-5 (adopted 2026-12-09): the Sunday's
+        # morning Gospel, the proper, then the Sunday's three Midday readings. The source
+        # has the first eight; the three are registered in
+        # dev/source_corrections.INFERRED_RULE_ADDITIONS.
+        from dev.source_corrections import apply_inferred_rule_additions
+        res = compute_armenian_lectionary(datetime.date(2019, 4, 7))
+        self.assertEqual(res["Confidence"], "inferred-rule")
+        self.assertEqual(
+            res["ReadingsList"],
+            apply_inferred_rule_additions("2019-04-07", list(_ref_readings(2019, 4, 7))))
+        self.assertEqual(len(res["ReadingsList"]), len(_ref_readings(2019, 4, 7)) + 3)
 
-    def test_2018_eastertide_keeps_eve_resurrection_gospel(self):
-        # Bright-week eve (Apr 6 = 6th day of Easter) resurrection Gospel co-read.
+    def test_2001_lazarus_saturday_drops_its_midday_readings(self):
+        # Lazarus Saturday: "read the day's Book and Gospel ... then begin the feast of
+        # the Annunciation" (p487.017-028) -- the day's morning readings, then the proper,
+        # which takes the Midday office. Was a superset carrying Proverbs 14.27-35 and
+        # John 11.55-12.11; the cache agrees with the canon, so this is now exact.
+        res = compute_armenian_lectionary(datetime.date(2001, 4, 7))
+        self.assertEqual(res["Source"], "first-volume-canon")
+        self.assertEqual(res["Confidence"], "source-derived")
+        self.assertEqual(res["ReadingsList"], list(_ref_readings(2001, 4, 7)))
+
+    def test_2018_easter_saturday_keeps_its_own_evening_gospel(self):
+        # Saturday of Easter week: John 21.1-14 is that day's own evening Gospel in the
+        # print (p486.041-046), not a reading borrowed from Apr 6; Friday's evening
+        # Gospel (Matthew 5.1-12) is not read.
         out = compute_armenian_lectionary(datetime.date(2018, 4, 7))["ReadingsList"]
         self.assertIn("John 21.1-14", out)
+        self.assertNotIn("Matthew 5.1-12", out)
 
     def test_deep_lent_weekday_ferias_stay_proper_only(self):
-        # The Sunday exception must NOT fire for aliturgical weekday ferias, which stay
-        # exact proper-only matches (2011 offset -17, 2022 offset -10).
+        # Lenten weekdays have only Midday readings, which the proper replaces
+        # (2011 offset -17, 2022 offset -10): exact proper-only matches.
         for y in (2011, 2022):
             res = compute_armenian_lectionary(datetime.date(y, 4, 7))
             self.assertEqual(res["ReadingsList"], list(_ref_readings(y, 4, 7)),
                              f"{y}-04-07 should stay an exact proper-only match")
 
     def test_previously_exact_composites_unregressed(self):
-        # Great Wednesday (2004) and Great Friday (2023) already exact-matched; the new
-        # branches must not disturb them.
+        # Great Wednesday (2004) and Great Friday (2023) already exact-matched.
         for y in (2004, 2023):
             res = compute_armenian_lectionary(datetime.date(y, 4, 7))
             self.assertEqual(res["ReadingsList"], list(_ref_readings(y, 4, 7)),

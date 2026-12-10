@@ -222,8 +222,8 @@ class TestObservancesOverTheCorpus(unittest.TestCase):
         if not engine._OBSERVANCE_CATALOG:
             raise unittest.SkipTest("observance catalog not present")
         cls.results = []
-        d = datetime.date(engine.MIN_YEAR, 1, 1)
-        end = datetime.date(engine.MAX_YEAR, 12, 31)
+        d = datetime.date(engine.REFERENCE_MIN_YEAR, 1, 1)
+        end = datetime.date(engine.REFERENCE_MAX_YEAR, 12, 31)
         one = datetime.timedelta(days=1)
         while d <= end:
             cls.results.append(compute_armenian_lectionary(d))
@@ -276,8 +276,8 @@ class TestObservancesOverTheCorpus(unittest.TestCase):
         expected = engine._OBSERVANCE_CATALOG.fast_ids - self._SHADOWED_IN_RANGE
         never_seen = expected - self._marked("is_fast")
         self.assertEqual(never_seen, set(),
-                         f"fast id(s) marked but never served {engine.MIN_YEAR}-"
-                         f"{engine.MAX_YEAR}: {sorted(never_seen)}")
+                         f"fast id(s) marked but never served {engine.REFERENCE_MIN_YEAR}-"
+                         f"{engine.REFERENCE_MAX_YEAR}: {sorted(never_seen)}")
 
     def test_fast_day_itself_is_shadowed_by_a_more_specific_label_in_range(self):
         """Documents the one exception above. When the Dec-9 hole is closed by serving
@@ -292,10 +292,10 @@ class TestObservancesOverTheCorpus(unittest.TestCase):
         never_seen = engine._OBSERVANCE_CATALOG.commemoration_ids - self._marked("is_comm")
         self.assertEqual(never_seen, set(),
                          f"commemoration id(s) marked but never served "
-                         f"{engine.MIN_YEAR}-{engine.MAX_YEAR}: {sorted(never_seen)}")
+                         f"{engine.REFERENCE_MIN_YEAR}-{engine.REFERENCE_MAX_YEAR}: {sorted(never_seen)}")
 
     def test_days_with_no_commemoration_within_ratchet(self):
-        if (engine.MIN_YEAR, engine.MAX_YEAR) != self._DEFAULT_RANGE:
+        if (engine.REFERENCE_MIN_YEAR, engine.REFERENCE_MAX_YEAR) != self._DEFAULT_RANGE:
             self.skipTest("the ratchet counts days, so it is stated for the default range")
         blank = [r for r in self.results
                  if not any(o["is_comm"] for o in r["Observances"])]

@@ -71,8 +71,29 @@ SUPPORTED_LANGUAGES = ("en", "hy")
 # Env-overridable under the names app.py already used, so the range can widen without a code
 # change; app.py now imports these rather than defining its own copy. Read once at import,
 # like every other configuration here.
-MIN_YEAR = int(os.environ.get("LECTIONARY_MIN_YEAR", "2001"))
-MAX_YEAR = int(os.environ.get("LECTIONARY_MAX_YEAR", "2027"))
+# The served range. The Armenian Church has kept the Gregorian calendar since 1 January
+# 1924 (encyclical of Catholicos Gevorg V, November 1923; the Patriarchate of Jerusalem
+# stayed on the Julian calendar and is not modeled). There is no upper limit: the day's
+# readings depend on the year type (the date of Easter and whether the year is leap), and
+# every year type is served. Both ends stay env-overridable for a deployment that wants a
+# narrower window.
+MIN_YEAR = int(os.environ.get("LECTIONARY_MIN_YEAR", "1924"))
+# "No upper limit" is the last year the date type can serve: a day's coordinates look one
+# year ahead, so the final representable year (9999) cannot be computed.
+LAST_SERVABLE_YEAR = datetime.MAXYEAR - 1
+MAX_YEAR = int(os.environ.get("LECTIONARY_MAX_YEAR", str(LAST_SERVABLE_YEAR)))
+# The reference range: the years compared day by day with the published calendar
+# (sacredtradition.am; 2027 held out). Not overridable -- it is a fact about the evidence,
+# and the tests and build tools that sweep "every checked day" walk it.
+REFERENCE_MIN_YEAR = 2001
+REFERENCE_MAX_YEAR = 2027
+
+
+def _supported_range_text():
+    """The served range in words: "1924 onward", or "A-B" when an upper limit is set."""
+    if MAX_YEAR >= LAST_SERVABLE_YEAR:
+        return f"{MIN_YEAR} onward"
+    return f"{MIN_YEAR}-{MAX_YEAR}"
 
 # Canonical order of the Armenian Church's eight-mode (ութ ձայն) cycle.  Immutable
 # strings preserve the public API; public results are fresh dictionaries.
@@ -487,37 +508,6 @@ _TR_SAINT_ID_OVERRIDES = {
     ("03-28", "07-26"): "theodosius_and_the",
 }
 
-# --------------------------------------------------------------------------- #
-# Second-volume-cycle companion append -- a narrow fix for the one-id-per-date
-# limit of second_volume_cycles.json (docs section 7c: "Vahan's own stored
-# label has no way to gain Gordius without a schema change to the
-# second-volume-cycle tier"). Rather than widen that schema for every march,
-# this appends a companion's catalog text to the cycle tier's served label for
-# the single, cited (Easter-md, civil-date) pair the source packs onto one
-# line -- same idiom as _TR_SAINT_ID_OVERRIDES above. The companion never
-# heads a day (packed_pool / _PACKED_POOLS), so its readings are never its
-# own: the day's readings stay the head canon's, unchanged, exactly as every
-# other packed day already works (docs section 7, "What the readings evidence
-# settled").
-# --------------------------------------------------------------------------- #
-
-_TR_SAINT_COMPANION_OVERRIDES = {
-    # p.571: "29. Thursday. Vahan of Goghtn, and Gordius, Polyeuctus, and
-    # Gregory." -- the second-volume-cycle tier serves only the head
-    # (vahan_of_goghtn) today; gordius_polyeuctus_and_grigoris is served on no
-    # other day of 2027 (verified: 0 hits across the whole supported year).
-    ("03-28", "07-29"): ["gordius_polyeuctus_and_grigoris"],
-}
-
-
-def _tr_saint_companions(d: datetime.date):
-    """Companion catalog ids to append to this date's second-volume-cycle label,
-    per _TR_SAINT_COMPANION_OVERRIDES, or an empty list."""
-    e = calculate_gregorian_easter(d.year)
-    key = (f"{e.month:02d}-{e.day:02d}", f"{d.month:02d}-{d.day:02d}")
-    return _TR_SAINT_COMPANION_OVERRIDES.get(key, [])
-
-
 def _tr_saint_identity(d: datetime.date):
     """The TrSaint* identity for a summer saint-weekday: _TR_SAINT_ID_OVERRIDES if this
     (Easter-md, civil-date) pair is a known table-collision (see above), else the generic
@@ -745,8 +735,11 @@ SECOND_VOLUME_CYCLES_PATH = os.path.join(
 
 def _load_cycle_saints():
     """Per-year-type saint placements distilled from the Tonatsoyts Second Volume,
-    keyed by Julian Easter date -> {"MM-DD": [zone, saint_id]} (see
-    dev/build_second_volume_cycles.py). A Gregorian year is matched to the cycle whose
+    keyed by Julian Easter date -> {"MM-DD": [zone, saint_id, [canon ids]]} (see
+    dev/build_cycles_from_laydown.py and docs/sources/second_volume_laydown.tsv). A record
+    whose zone is _SECOND_VOLUME_FEAST_ZONE names a canon outside the saint pools, and a
+    fourth element names the inferred rule a row rests on; only _second_volume_row reads
+    either. A Gregorian year is matched to the cycle whose
     Julian Easter equals its Gregorian Easter date -- valid because Easter (a Sunday)
     fixes the year's weekday grid for post-Feb-29 dates. Absent in a thin checkout ->
     {} -> the cycle tier is inert and the engine behaves exactly as before."""
@@ -758,23 +751,6 @@ def _load_cycle_saints():
 
 
 _CYCLE_SAINTS = _load_cycle_saints()
-
-CONTINUA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                             "data", "continua_sequence.json")
-
-
-def _load_continua():
-    """Modal reading per (span, index, weekday) for the Fast-of-Assumption Wed/Fri
-    continua. Consumed ONLY by the labeled generative best-guess tier; absent in a
-    thin checkout -> {} -> those days stay estimate, exactly as before."""
-    try:
-        with open(CONTINUA_PATH, encoding="utf-8") as f:
-            return json.load(f)
-    except FileNotFoundError:
-        return {}
-
-
-_CONTINUA = _load_continua()
 
 # id -> human label per zone, for the generative tier's feast name.
 _SAINT_LABEL = {
@@ -791,6 +767,38 @@ _SAINT_ZONES = {
     "Tr": {"coord": "TrSaint", "window": _summer_saint_window, "skip_john": False},
     "As": {"coord": "AsSaint", "window": _autumn_saint_window, "skip_john": False},
     "Ex": {"coord": "ExSaint", "window": _postex_saint_window, "skip_john": False},
+}
+
+
+# --------------------------------------------------------------------------- #
+# Pinned-Saturday windows taken from the source instead of the mined schedule
+#
+# A pin's window in saint_schedule.json is the earliest and latest civil date the
+# reference years happened to put that Saturday on. They never reach the earliest Easter
+# (March 22), so the mined floor is one day late for both summer Saturdays the First
+# Volume prints after Vardavar: the replay could not place Thaddeus on July 4, moved him a
+# week on, and slid every saint behind him one slot down.
+#
+# The First Volume sets both Saturdays by the week, not the date: Thaddeus and Sandukht on
+# the Saturday of Vardavar week (p517.016-017) and the Sons and Grandsons of the
+# Illuminator on the Saturday after the Second Sunday (p518.029-032). Its note at
+# p517.010-015 says these Saturdays do sometimes move, «որպէս տեսանես ՚ի Չ տարեգրոյն
+# մինչեւ ՚ի Ք» ("as you see from the letter Չ to Ք"; the letter is hard to tell from Զ in
+# the print, but Չ, Easter April 15, is where the Second Volume first moves one), which is
+# why they are pins with a window and not fixed offsets. The window is therefore the span
+# of dates those Saturdays can fall on:
+#   * earliest, Easter March 22 (letter Ա): Vardavar June 28, so July 4 and July 11 --
+#     and p558.030 prints «11. Շբ. ... Որդւոց եւ Թոռանց սրբոյն Գրիգորի Լուսաւորչին»;
+#   * latest: Thaddeus keeps his Saturday while the interval is two weeks or more (Easter
+#     April 21, August 3); the Sons and Grandsons keep theirs while it is three weeks or
+#     more (Easter April 14, August 3) -- under a two-week interval the Second Volume
+#     sends the reader to itself on that Saturday for the Council of Ephesus (e.g.
+#     p611.002-008).
+# --------------------------------------------------------------------------- #
+
+_PIN_WINDOWS_FROM_SOURCE = {
+    ("Tr", "thaddeus_apostle_of"): ("07-04", "08-03"),
+    ("Tr", "gregory_the_illuminator"): ("07-11", "08-03"),
 }
 
 
@@ -839,8 +847,10 @@ def _zone_saint_replay(zone, year, full=False):
     pins = [e for e in seq if e["anchor"] == "pin:Sat"]
     placed_pins = set()
     for e in pins:
-        lo = tuple(int(x) for x in e["date_lo"].split("-"))
-        hi = tuple(int(x) for x in e["date_hi"].split("-"))
+        date_lo, date_hi = _PIN_WINDOWS_FROM_SOURCE.get(
+            (zone, e["id"]), (e["date_lo"], e["date_hi"]))
+        lo = tuple(int(x) for x in date_lo.split("-"))
+        hi = tuple(int(x) for x in date_hi.split("-"))
         for dd in slots:
             if (dd.weekday() == 5 and dd not in used
                     and lo <= (dd.month, dd.day) <= hi):
@@ -885,6 +895,55 @@ def _zone_saint_replay(zone, year, full=False):
     return assigned
 
 
+# --------------------------------------------------------------------------- #
+# Second Volume sections that are printed as a cross-reference to another section
+#
+# Preface, Second (p555.041-056): to keep the book short, where a movable interval comes
+# out the same under several year-letters it is printed in full under one of them and the
+# others say "see that letter". For the Vardavar -> Assumption interval the book does this
+# for its first three sections, which all have a six-week interval:
+#
+#   Բ (Easter 03-23), p561.003-006: «Զամենայն որպէսն միջոցիս՝ մինչեւ ՚ի սուրբ Խաչն, տես ՚ի
+#     Ա տարեգիրն, միայն զամսաթիւն միով թուով աւելի կալ» -- "for everything about this
+#     interval, up to the Holy Cross, see the letter Ա, only take the day of the month one
+#     higher";
+#   Գ (Easter 03-24), p562.050-053: «... տես ՚ի Ա տարեգիրն մինչեւ ՚ի յԱստուածածնի
+#     բարեկենդանն, միայն զամսաթիւսն երկու թուով աւելի կալ» -- the same, two higher.
+#
+# So the three sections are one calendar on three sets of dates. The engine's cycle data
+# holds it under 03-23, the only one of the three the reference years reach (2008), where
+# every saint-weekday is checked against that year. Reading 03-22 and 03-24 from it, one
+# day later and one day earlier, is the book's own instruction. It is used here only for a
+# saint-weekday that neither the validated table nor the cycle tier covers: the generic
+# laydown below it does not know this march and put the Hermits where p558.071 has
+# Eugenius, Macarius and their companions.
+# --------------------------------------------------------------------------- #
+
+_SUMMER_SECTION_CROSS_REFERENCES = {
+    # this year's Easter md -> (Easter md the calendar is held under, days to add to d)
+    "03-22": ("03-23", 1),
+    "03-24": ("03-23", -1),
+}
+
+
+def _cross_referenced_summer_saint(d: datetime.date):
+    """The saint id the Second Volume gives a summer saint-weekday of a year whose section
+    is the same calendar as another section's on shifted dates
+    (_SUMMER_SECTION_CROSS_REFERENCES), or None."""
+    e = calculate_gregorian_easter(d.year)
+    ref = _SUMMER_SECTION_CROSS_REFERENCES.get(f"{e.month:02d}-{e.day:02d}")
+    if ref is None:
+        return None
+    emd, shift = ref
+    other = d + datetime.timedelta(days=shift)
+    rec = _CYCLE_SAINTS.get(emd, {}).get(f"{other.month:02d}-{other.day:02d}")
+    if isinstance(rec, dict):
+        # The three sections carry no leap-year note for this interval, so either parity
+        # of the held calendar is the same march.
+        rec = rec.get("common") or rec.get("leap")
+    return rec[1] if rec else None
+
+
 def _generative_saint(d: datetime.date):
     """Labeled best-guess for a saint-weekday the validated table can't cover:
     run the FULL laydown for d's zone and ship the placed saint's intrinsic
@@ -896,7 +955,8 @@ def _generative_saint(d: datetime.date):
         start, end = _SAINT_ZONES[zone]["window"](d.year)
         if not (start <= d <= end):
             continue
-        sid = _zone_saint_replay(zone, d.year, full=True).get(d)
+        sid = (_cross_referenced_summer_saint(d) if zone == "Tr" else None) \
+            or _zone_saint_replay(zone, d.year, full=True).get(d)
         if not sid:
             return None
         refs = _SAINT_READINGS.get(zone, {}).get(sid)
@@ -907,7 +967,38 @@ def _generative_saint(d: datetime.date):
     return None
 
 
-def _cycle_saint(d: datetime.date):
+def _cycle_label(canons):
+    """The day's name as the Second Volume line states it: each named canon's catalog
+    text, in printed order. None on a thin checkout (no catalog) or an older artifact
+    without the canon list, where the caller falls back to the mined schedule label."""
+    if not canons:
+        return None
+    texts = [_OBSERVANCE_CATALOG.get(cid, {}).get("en") for cid in canons]
+    if not all(texts):
+        return None
+    name = ObservanceName.parse(texts[0])
+    for text in texts[1:]:
+        name = name.with_tail(text)
+    return name.render()
+
+
+def _cycle_record(d: datetime.date):
+    """The laydown record for ``d`` in the Second Volume section of its year type --
+    ``[zone, saint_id, [canon ids]]``, with the inferred rule's id as a fourth element
+    where the row rests on one -- or None where that section has no row for the date."""
+    e = calculate_gregorian_easter(d.year)
+    cyc = _CYCLE_SAINTS.get(f"{e.month:02d}-{e.day:02d}")
+    if not cyc:
+        return None
+    rec = cyc.get(f"{d.month:02d}-{d.day:02d}")
+    if isinstance(rec, dict):
+        # Leap-conditional placement: a leap year advances the summer Saturday chain, so
+        # the same Easter date ships a distinct leap-parity saint (build-time keyed).
+        rec = rec.get("leap" if calendar.isleap(d.year) else "common")
+    return rec or None
+
+
+def _cycle_saint(d: datetime.date, on_presentation_eve: bool = False):
     """Authoritative saint for a saint-weekday from the Tonatsoyts Second Volume cycle
     matched to this year's Easter. Returns (zone, sid, label, readings) or None.
 
@@ -920,22 +1011,23 @@ def _cycle_saint(d: datetime.date):
     Deliberately Gregorian, not the year's true (Julian-computed) Taregir letter --
     dev/paschal_index.taregir_for answers a different question and disagrees with the
     section actually served in every supported year. See
-    dev/build_second_volume_cycles.py's module docstring for why, and
+    dev/build_cycles_from_laydown.py's module docstring for why, and
     docs/observance-name-corrections.md section 7d for the ground-truth proof."""
     if d.weekday() not in _SAINT_WD or not _CYCLE_SAINTS or not _SAINT_READINGS:
         return None
-    e = calculate_gregorian_easter(d.year)
-    cyc = _CYCLE_SAINTS.get(f"{e.month:02d}-{e.day:02d}")
-    if not cyc:
+    if (d.month, d.day) == (2, 13) and not on_presentation_eve:
+        # February 13 also carries the eve of the Presentation (First Volume p462.052-056),
+        # so the saint's canon alone is not the day. The printed identity (Easter April 25:
+        # Thaddeus and Sandoukht, p636.015) is the BASE _presentation_eve_composite adds
+        # the eve's block to; only that caller asks for it.
         return None
-    rec = cyc.get(f"{d.month:02d}-{d.day:02d}")
-    if isinstance(rec, dict):
-        # Leap-conditional placement: a leap year advances the summer Saturday chain, so
-        # the same Easter date ships a distinct leap-parity saint (build-time keyed).
-        rec = rec.get("leap" if calendar.isleap(d.year) else "common")
+    rec = _cycle_record(d)
     if not rec:
         return None
-    stored_zone, sid = rec
+    stored_zone, sid = rec[0], rec[1]
+    # The canons the printed line names, in order (observance ids). The head supplies the
+    # readings; the rest are the companions the Second Volume joins to it on that day.
+    canons = rec[2] if len(rec) > 2 else None
     # Fire only inside an actual saint zone (PN/Tr/As/Ex), where d's saint readings live.
     runtime_zone = next((z for z, zd in _SAINT_ZONES.items()
                          if zd["window"](d.year)[0] <= d <= zd["window"](d.year)[1]),
@@ -945,29 +1037,116 @@ def _cycle_saint(d: datetime.date):
     for z in (runtime_zone, stored_zone):
         refs = _SAINT_READINGS.get(z, {}).get(sid)
         if refs:
-            label = _SAINT_LABEL.get(z, {}).get(sid) or _SAINT_LABEL.get(
-                stored_zone, {}).get(sid, sid)
+            label = _cycle_label(canons) or _SAINT_LABEL.get(z, {}).get(sid) or \
+                _SAINT_LABEL.get(stored_zone, {}).get(sid, sid)
             return z, sid, label, list(refs)
     return None
 
 
-def _generative_continua(d: datetime.date):
-    """Labeled best-guess for a Fast-of-the-Assumption Wed/Fri day the validated
-    table can't cover: the post-Transfiguration lectio-continua's deep tail. Ship
-    the modal reading for this (summer-span, forward-Wed/Fri-index, weekday)
-    bucket. Returns a readings list or None. ~85% correct on the cache."""
-    if d.weekday() not in (2, 4) or not _CONTINUA:
+# --------------------------------------------------------------------------- #
+# The Second Volume's printed row, in a year type the reference calendar never saw
+#
+# The validated table is keyed by liturgical coordinate and learned from the reference
+# years 2001-2026. A year type -- an Easter month-day and a leap parity -- with no year in
+# that range was never compared with it: there the table only replays a coordinate, and on
+# the movable saint days it replays a saint the year type's own Second Volume section does
+# not put on that date (docs/sources/verification-verify-second-volume.md, sections 6.2 and
+# 6.3). In those year types the printed row is served instead (_tier_second_volume_row).
+# The book says as much of itself (preface, First, p555.026-033): what the Second Volume
+# names is what changes in that year; what it does not name follows the First Volume.
+#
+# The rows are the laydown's (docs/sources/second_volume_laydown.tsv, built into
+# second_volume_cycles.json): the pool saints of every section, and the printed rows that
+# move or join a feast outside the pools. A row that moves a feast onto a date is the
+# print's; so is the row on the date the feast left (section Ր: the Descent into the Pit
+# on March 24, and the Annunciation alone on April 7), so the feast is not kept twice.
+# --------------------------------------------------------------------------- #
+
+# The years of the sacredtradition.am reference cache (dev/reference_data). Fixed: it is a
+# fact about what the validated table was compared with, not the supported range, which is
+# env-overridable.
+_REFERENCE_CACHE_YEARS = range(2001, 2027)
+
+
+def _year_type(year: int):
+    """(Easter "MM-DD", is leap): what fixes which Second Volume rows a civil year reads.
+    A leap year reads January and February from the next section (its first letter) and
+    the rest from its own, so the two parities of one Easter date are different years."""
+    e = calculate_gregorian_easter(year)
+    return f"{e.month:02d}-{e.day:02d}", calendar.isleap(year)
+
+
+_REFERENCE_CACHE_YEAR_TYPES = frozenset(_year_type(y) for y in _REFERENCE_CACHE_YEARS)
+
+# Zone marker of a laydown record whose first-named canon is not a pool saint: its
+# readings are a First Volume canon held elsewhere in the engine, named below.
+_SECOND_VOLUME_FEAST_ZONE = "FV"
+
+# Canon id -> where the engine holds that canon's readings. Every canon that heads a
+# non-pool laydown row is here (dev/build_cycles_from_laydown.py refuses a row otherwise):
+#   ("table", keyspace, key)  the validated table's entry at the canon's usual coordinate
+#   ("cohort",)               the pre-Lent cohort's First Volume proper (_PRELENT_COHORT)
+#   ("annunciation",)         the Canon of the Annunciation for the day April 7 falls on
+# The First Volume lines of each canon, against which the held readings were compared:
+_SECOND_VOLUME_FEAST_CANONS = {
+    "feast_of_the_birth_of_st_john_the_forerunner": ("table", "PnJohn", "John"),  # p460.056-074
+    "sarkis": ("cohort",),                                          # p464.011-025
+    "atom": ("cohort",),                                            # p464.046-059
+    "sukiasian": ("cohort",),                                       # p464.060-073
+    "vartan_the_general": ("table", "E", -52),                      # p465.065-080
+    "cyril_of_jerusalem_cyril_and_anna": ("table", "E", -36),       # p468.030-043
+    "gregory_the_illuminator_descent": ("table", "E", -15),         # p470.020-042
+    "annunciation_to_the_virgin": ("annunciation",),                # p486.055-p487.041
+    "gregory_and_nicholas_wonderworkers": ("table", "AdvSatL", "48:0:Sat"),  # p544.001-013
+}
+
+
+def _second_volume_feast_readings(canon: str, d: datetime.date):
+    """The readings of a canon outside the saint pools that a Second Volume row puts on
+    ``d``, or None if the engine cannot produce them (then the row is not served)."""
+    held = _SECOND_VOLUME_FEAST_CANONS.get(canon)
+    if held is None:
         return None
-    a = _hinge_anchors(d.year)
-    if not (a["TR"] < d < a["AS"]):             # Transfiguration -> Assumption
+    if held[0] == "table":
+        entry = _TABLES.get(held[1], {}).get(held[2])
+        # The entry must be that canon's: a rebuilt table that moved it must not lend
+        # another observance's readings to this name.
+        if not entry or canon not in entry.get("observance_ids", ()):
+            return None
+        return list(entry["readings"])
+    if held[0] == "cohort":
+        return next((list(reads) for sid, _off, _shift, _label, reads in _PRELENT_COHORT
+                     if sid == canon), None)
+    return _annunciation_composite(d)
+
+
+def _second_volume_row(d: datetime.date):
+    """What the Second Volume section of ``d``'s year type prints for the date, if no year
+    of that type is in the reference cache: ``(label, readings, season, rule)`` or None.
+
+    ``season`` is None for a canon outside the saint pools (the caller keeps the day's
+    own). ``rule`` is the id of the inferred rule the row rests on ("IR-1"), None for a
+    printed row. February 13 is left to the Presentation-eve composite, which takes the
+    printed saint as its base."""
+    if not _CYCLE_SAINTS or (d.month, d.day) == (2, 13):
         return None
-    span = (a["SUMMER_EVE"] - a["TR"]).days
-    idx = _count_wf(a["TR"], d)
-    e = calculate_gregorian_easter(d.year)
-    emd = f"{e.month:02d}-{e.day:02d}"
-    refs = _CONTINUA.get("TrFast", {}).get("buckets", {}).get(
-        f"{emd}:{span}:{idx}:{d.weekday()}")
-    return list(refs) if refs else None
+    if _year_type(d.year) in _REFERENCE_CACHE_YEAR_TYPES:
+        return None
+    rec = _cycle_record(d)
+    if not rec:
+        return None
+    rule = rec[3] if len(rec) > 3 else None
+    if rec[0] == _SECOND_VOLUME_FEAST_ZONE:
+        label = _cycle_label(rec[2])
+        refs = _second_volume_feast_readings(rec[1], d)
+        if not label or not refs:
+            return None
+        return label, refs, None, rule
+    cy = _cycle_saint(d)
+    if cy is None:
+        return None
+    zone, sid, label, refs = cy
+    return label, refs, season_for(zone + "Saint", sid), rule
 
 
 def coords_for(d: datetime.date) -> dict:
@@ -1026,8 +1205,26 @@ def coords_for(d: datetime.date) -> dict:
     # Fast of Catechumens (Easter-70) the movable eve displaces the octave. Emit a
     # dedicated constant key for every year EXCEPT that collision, so the octave
     # ships and the eve year falls through to its Easter-anchored slot / estimate.
+    #
+    # On every other Jan 13 the octave day is the day's office, whatever movable day
+    # it meets, so the Easter-anchored keys are withheld (they outrank the winter
+    # grid in PRECEDENCE and would otherwise claim it):
+    #   * Easter-72 / -71 (the Friday / Saturday before the Barekendan of the
+    #     Catechumens): the Second Volume prints "13. Ուր. Ութերորդ օր Ծննդեան, եւ
+    #     Թլփատութիւն Քրիստոսի" (taregir Ե, p566.058) and "13. Շբ. ... Ը. օր Ծննդեան"
+    #     (Դ, p564.017), not a ferial Friday;
+    #   * Easter-69 / -68 (the first two days of the Fast of the Catechumens, year
+    #     letters Բ and Ա): "the octave of the Nativity of Christ takes two days from
+    #     this fast [Ա] ... one day [Բ] ... on which, although they keep the feast of
+    #     the Nativity with office and Liturgies, the fast is not to be broken"
+    #     (First Volume p464.003-008; Second Volume p557.013 "13. Գշ. ԲՁ. պահոց։
+    #     Ութերորդ օր Ծննդեան Քրիստոսի", p560.029-031). The four fast days have no
+    #     readings of their own (p463.083), so the day's readings are the octave's.
+    # See docs/sources/verification-verify-presentation-eve.md.
     if md == (1, 13) and e_off != -70:
         cs["PnOct"] = "01-13"
+        cs.pop("E", None)
+        cs.pop("EB", None)
     # Annunciation eve (Apr 6): an extra Easter-offset coordinate so its Holy-Week
     # reorder buckets ship validated, while leaving its normal E coordinate intact
     # (single-sample extreme years fall through to E exactly as before).
@@ -1035,6 +1232,15 @@ def coords_for(d: datetime.date) -> dict:
         cs["AnnE"] = f"{d.month:02d}-{d.day:02d}:{e_off}"
     cs.update(winter_coords(d))                 # winter grid slots (string keys)
     cs.update(hinge_coords(d))                  # summer/autumn grid slots
+    if _john_forerunner_displaced_by_fast(d):
+        # The Nativity of John the Forerunner, moved out of the Fast of the Catechumens
+        # to the Saturday after it (year letters Ա, Բ, Գ: Second Volume p557.021-022
+        # "17. Շբ. ԴՁ. Տօն ծննդեան սրբոյն Յովհաննու Կարապետին", p560.034-035, p562.011-012).
+        # The post-Nativity window is empty in these years, so the winter grid emits no
+        # PnJohn slot and the generic Advent-tail count (HEpB/HEp/TH) would otherwise
+        # claim the Saturday for whichever saint sits at that count in a normal year.
+        # Withhold every anchored key; _tier_john_forerunner serves the day.
+        return {"C": cs["C"]}
     return cs
 
 
@@ -1089,9 +1295,9 @@ def _movable_coords(d: datetime.date) -> dict:
 # readings ++ that slot's readings). Saturday (a saint/vigil day) is always
 # displaced. The proper blocks below are the cross-year-invariant prefix mined
 # from ground truth (see dev/composite_probe.py). Only feasts whose composite
-# is deterministic under this rule are listed; irregular ones (Annunciation
-# Apr 7, the Presentation eve Feb 13) are intentionally absent and stay flagged
-# estimates so the 0-wrong contract holds.
+# is deterministic under this rule are listed; the Annunciation (Apr 7) and the eve
+# of the Presentation (Feb 13) follow their own canons and have their own resolvers
+# (_annunciation_composite, _presentation_eve_composite).
 # --------------------------------------------------------------------------- #
 
 EMBEDDED_PROPER = {
@@ -1137,21 +1343,34 @@ def _embedded_composite(d, tables):
 #
 # The Annunciation is a fixed-date feast (Apr 7) whose readings the Tonatsooyts
 # prescribes by COMBINING a fixed proper with the movable Lent / Holy Week /
-# Eastertide day it lands on, ordered by the rank of that day. Source rubric:
-# Tonatsooyts pp. 486-488 (see docs/sources/tonatsooyts-annunciation-canon.md).
+# Eastertide day it lands on. Source: the "Canon of the Annunciation", Tonatsooyts
+# First Volume p.486 line 55 - p.487 line 41 (line ids p486.055-p487.041), checked
+# line by line against the print; full record, with the rubric quoted clause by
+# clause, in docs/sources/verification-verify-annunciation.md.
 #
-# The strict pipeline already learns the cross-year-consistent buckets via the
-# AnnE keyspace (keyed on the civil date + Easter offset) and ships them VALIDATED
-# for every offset observed in >=2 agreeing years. This composite is the BEST-GUESS
-# fallback for the offsets AnnE cannot validate -- single-sample collisions and
-# Easter offsets never seen in 2001-2026 (e.g. 2027, where Apr 7 = Easter+10). It
-# is labeled generative/best-guess, never validated: the reading ORDER follows the
-# rubric deterministically, but the published calendar liturgically REDUCES the day
-# portion (e.g. Eastertide keeps only a Gospel; a Lenten day drops its vespers set) in
-# a way the flat E/EB slots cannot express -- which sub-run is Matins vs Liturgy vs
-# vespers is not recorded anywhere reachable. So the composite does not attempt that
-# reduction: it errs toward a SUPERSET (extra day readings are acceptable) and only
-# guarantees it never DROPS a reading the calendar keeps. See _annunciation_composite.
+# The strict pipeline learns the cross-year-consistent buckets via the AnnE keyspace
+# (civil date + Easter offset) and ships them VALIDATED for every offset observed in
+# >=2 agreeing years. This composite serves every other offset, from the canon itself:
+#
+#   * The feast's own office (p486.065-p487.008): the seven proper readings are read
+#     at the night office, and "at the Midday office the Psalm, Book and Gospel are the
+#     morning's" (p487.005-006). So wherever the canon names no exception, the movable
+#     day's MIDDAY readings give way to the proper.
+#   * Palm Sunday, Great Thursday, Great Friday, Great Saturday, Easter (p487.009-017):
+#     the proper is read first, "and then begin the day's own order" -- proper, then
+#     the whole day.
+#   * Lazarus Saturday, Great Monday/Tuesday/Wednesday (p487.017-028): "read the day's
+#     Book and Gospel ... and then begin to keep the feast of the Annunciation ... and
+#     the rest" -- the day's MORNING readings, then the proper; the day's Midday
+#     readings are replaced (only Lazarus Saturday has any), its evening readings stand,
+#     and are listed after the proper because the evening office follows the Midday.
+#   * The Fifty Days (p487.028-041): "do likewise", but "read the day's Gospel after the
+#     Annunciation's Book and Gospel", and "at Midday and in the evening the psalms,
+#     Books and Gospels are of the Resurrection" -- the proper, then the whole day.
+#
+# Which readings of a movable day are its morning, Midday and evening ones is printed in
+# the First Volume under the day itself; the flat E/EB slots do not record it, so the few
+# boundaries the rule needs are stated below, each with its lines.
 # --------------------------------------------------------------------------- #
 
 _ANNUNCIATION_PROPER = (
@@ -1160,15 +1379,55 @@ _ANNUNCIATION_PROPER = (
     "St. Paul's Second Epistle to the Corinthians 6.16-7.1", "Luke 1.26-38",
 )
 
-# Easter offset of Apr 7 -> combination order (Tonatsooyts pp. 486-488):
-#   day -> proper : Lazarus Saturday (-8), Great Mon/Tue/Wed (-6/-5/-4), and deep-Lent
-#                   SUNDAYS (offset <= -9 and offset % 7 == 0), which have a Liturgy.
-#   proper -> day : Palm Sunday (-7), Great Thu/Fri (-3/-2), Holy Sat (-1), Easter (0),
-#                   and all of Eastertide / Yinants (offset >= +1).
-#   proper alone  : aliturgical deep-Lent WEEKDAY ferias (offset <= -9, non-Sunday),
-#                   which have no Liturgy readings, so the feast proper stands alone.
+# Easter offset of Apr 7 -> combination order (canon lines as cited above):
+#   day -> proper : Lazarus Saturday (-8): the morning readings, then the proper.
+#   morning -> proper -> evening : Great Mon/Tue/Wed (-6/-5/-4).
+#   proper -> day : Palm Sunday (-7), Great Thu/Fri (-3/-2), Great Sat (-1), Easter (0),
+#                   and all of the Fifty Days (offset >= +1).
+#   proper alone  : Lenten weekdays before Lazarus Saturday (offset <= -9), whose only
+#                   readings are Midday ones.
+#   Sunday, proper, Sunday : the Sixth Sunday of Great Lent (-14), by inferred rule IR-5
+#                   (docs/sources/inferred-rules.md): the Sunday's morning Gospel, the
+#                   proper, then the Sunday's three Midday readings.
 _ANN_DAY_FIRST = frozenset({-8, -6, -5, -4})
 _ANN_PROPER_FIRST = frozenset({-7, -3, -2, -1, 0})
+
+# How many readings at the head of the movable day's slot are read BEFORE its Midday
+# office (the rest of the slot being its Midday readings, which the proper replaces):
+#   -14  Sixth Sunday of Great Lent: the Sunday morning Gospel (p470.046-048); its
+#        Midday Prophet, Apostle and Gospel follow (p470.048-056).
+#    -8  Lazarus Saturday: morning Book, Apostle and Gospel (p471.007-015); its Midday
+#        Book and Gospel follow (p471.021-028; the Apostle there repeats the morning's).
+#    -6, -5, -4  Great Monday, Tuesday, Wednesday: the morning Gospel alone (p473.086-088,
+#        p474.024-026, p474.054-055); "on these three days there is no ... Liturgy"
+#        (p473.093-094), and the Books and second Gospel are printed under "But in the
+#        evening" (p474.004-018, p474.029-046, p474.059-073).
+_ANN_DAY_MORNING_LEN = {-14: 1, -8: 3, -6: 1, -5: 1, -4: 1}
+
+# Offsets whose readings after the morning ones are EVENING readings, which stand and are
+# listed after the proper -- readings are listed in the order of the offices (morning,
+# Midday, evening). Lazarus Saturday's are Midday readings, which the proper replaces.
+_ANN_DAY_EVENING_KEPT = frozenset({-6, -5, -4})
+
+# How many readings at the head of the movable day's slot are morning BOOKS, read before
+# the proper under "do likewise" (p487.028), the day's Gospel alone moving after it
+# (p487.029-031). Only the Saturday of Easter week has any: the Beheading of the
+# Forerunner's three Books and Acts (p486.018-026).
+_ANN_DAY_MORNING_BOOKS = {6: 4}
+
+# The day's own evening Gospel where the print has one the validated slot lacks: the
+# Saturday of Easter week, "in the evening ... Gospel John 21.1-14" (p486.041-046).
+_ANN_DAY_EVENING_GOSPEL = {6: ("John 21.1-14",)}
+
+# Offsets where the movable day's Midday readings are read AFTER the proper instead of
+# giving way to it. Not printed: the canon has no sentence for a Lenten Sunday's readings
+# (it gives the Sunday a hymn, p486.088-089). Inferred rule IR-5, adopted 2026-12-09.
+_ANN_DAY_MIDDAY_KEPT = frozenset({-14})
+
+# Offsets the canon does not fully settle (see _annunciation_is_canon_settled): -15 stays
+# best-guess; -14 is served by inferred rule IR-5.
+_ANN_UNSETTLED = frozenset({-15, -14})
+_ANN_INFERRED_RULE = frozenset({-14})
 
 
 def _movable_slot_entry(d, tables=None, with_band=True):
@@ -1185,7 +1444,8 @@ def _movable_slot_entry(d, tables=None, with_band=True):
         if e_off is not None and WINDOWS["E"][0] <= e_off <= WINDOWS["E"][1]:
             cs["EB"] = f"{_easter_band(d.year)}:{e_off}"
     for ks in PRECEDENCE:
-        if ks in ("C", "CF", "AnnE") or ks in _REPLACE_KS or ks not in cs:
+        if (ks in ("C", "CF", "AnnE") or ks in _REPLACE_KS or ks not in cs
+                or not _easter_keys_apply(ks, d)):
             continue
         key = cs[ks]
         win = WINDOWS[ks]
@@ -1214,7 +1474,13 @@ def _collision_base_observance(d, tables=None):
         if off == e_off:
             return _catalog_text(sid, label)
     entry = _movable_slot_entry(d, tables)
-    return entry["feast"] if entry is not None else None
+    if entry is not None:
+        return entry["feast"]
+    if (d.month, d.day) == (2, 13):
+        cycle = _cycle_saint(d, on_presentation_eve=True)
+        if cycle is not None:
+            return cycle[2]
+    return None
 
 
 # Separator between the components the source packs into one feast name (calendar-position
@@ -1616,7 +1882,10 @@ _POSITION_FAMILIES = (
     # number; only the weekdays are counted as days of the fast.
     ("THn", (-7, -2), _MON_TO_SAT, "days", 8, "{ord} day of the Fast of Nativity"),
     ("TH", (1, 7), None, "days", 1, "{ord} day of Nativity"),
-    ("TH", (8, 52), _SUN, "sundays", -1, "{ord} Sunday after Nativity"),
+    # Upper bound 54: the Sunday at Easter-56 is February 28 when Easter is April 25
+    # (TH 53; 1943, 2038) and February 29 in a leap year of that type (TH 54). The
+    # Second Volume counts it with the rest (section Փ, p636.024, the "middle" Sunday).
+    ("TH", (8, 54), _SUN, "sundays", -1, "{ord} Sunday after Nativity"),
     # On the Presentation of the Theotokos (Nov 21) the source drops "the Fast of" and
     # writes plainly "Nth day of Advent" -- the same count, a different wording, on that
     # civil date only (19 occurrences, no counter-example).
@@ -1957,64 +2226,98 @@ def _eve_observance_id(d: datetime.date):
     return _eve_id_label_and_coordinate(d)[0]
 
 
-def _annunciation_composite(d, tables=None):
-    """Best-guess Annunciation (Apr 7) readings via the Tonatsooyts collision rule,
-    for offsets the validated AnnE keyspace does not cover. Returns a list of refs
-    or None (None only if the date is not Apr 7).
+def _annunciation_is_canon_settled(d):
+    """Whether the Canon of the Annunciation (First Volume p486.055-p487.041) by itself
+    fixes Apr 7's readings at this year's Easter offset. Two offsets are left out:
 
-    The flat E/EB slots carry no service structure, so the co-celebration reductions
-    the printed calendar applies (dropping a day's Matins/vespers set, keeping only a
-    Gospel) cannot be reproduced from the data. Rather than risk DROPPING a reading the
-    calendar keeps, this best-guess errs toward a superset: it may carry a few extra day
-    readings the published calendar omits, but it never omits one the calendar keeps
-    (verified: GT is a subset of the output for every cached Apr-7 collision, 2001-2026)."""
+      -15  the Saturday of St. Gregory's Descent into the Pit. The canon is silent; the
+           Second Volume (p628.017-025, Easter Apr 22) keeps the Annunciation alone on
+           Apr 7 and moves St. Gregory to the third Saturday, a transfer the engine does
+           not yet make -- so the day's NAME still carries St. Gregory.
+      -14  the Sixth Sunday of Great Lent. The canon gives a Lenten Sunday its own hymn
+           (p486.088-089) and no reading. That the Sunday's morning Gospel and its three
+           Midday readings are read beside the proper is inferred rule IR-5
+           (docs/sources/inferred-rules.md), not a rubric."""
+    e_off = (d - calculate_gregorian_easter(d.year)).days
+    return e_off not in _ANN_UNSETTLED
+
+
+def _annunciation_composite(d, tables=None):
+    """Annunciation (Apr 7) readings by the Canon of the Annunciation (Tonatsooyts First
+    Volume p486.055-p487.041), for the Easter offsets the validated AnnE keyspace does
+    not cover. Returns a list of refs, or None if the date is not Apr 7.
+
+    The clauses, the lines they stand on and the service boundaries are set out above
+    _ANNUNCIATION_PROPER; docs/sources/verification-verify-annunciation.md has the
+    rubric quoted and each offset's verdict."""
     if (d.month, d.day) != (4, 7):
         return None
     proper = list(_ANNUNCIATION_PROPER)
     e_off = (d - calculate_gregorian_easter(d.year)).days
     day = _movable_slot_readings(d, tables) or []
     if e_off <= -9:
-        # Deep Lent: an aliturgical WEEKDAY feria has no Liturgy readings, so the feast
-        # proper stands alone. A Lenten SUNDAY (offset % 7 == 0) has a Divine Liturgy
-        # whose readings co-celebrate -- do not suppress them.
-        return (day + proper) if e_off % 7 == 0 else proper
+        # Before Lazarus Saturday the canon names no exception but the Lenten Sunday's
+        # hymn, so the feast's own order stands: the proper at the night office and again
+        # at Midday (p487.005-006), in place of the day's Midday readings -- which are all
+        # a Lenten weekday has. A Sunday keeps the morning Gospel of its own office, and
+        # by inferred rule IR-5 its Midday readings too, after the proper.
+        morning = _ANN_DAY_MORNING_LEN.get(e_off, 0)
+        midday = day[morning:] if e_off in _ANN_DAY_MIDDAY_KEPT else []
+        return day[:morning] + proper + midday
     if e_off in _ANN_DAY_FIRST:
-        return day + proper                             # day -> proper
+        # "Read the day's Book and Gospel ... and then begin to keep the feast of the
+        # Annunciation ... and the rest" (p487.017-028): the day's morning readings, then
+        # the proper, which also takes the Midday office. Great Monday-Wednesday have no
+        # Midday readings (p473.093-p474.003), and their evening ones stand, after the
+        # proper: the morning Gospel, the proper, then the evening Books and Gospel.
+        keep = _ANN_DAY_MORNING_LEN.get(e_off, len(day))
+        evening = day[keep:] if e_off in _ANN_DAY_EVENING_KEPT else []
+        return day[:keep] + proper + evening      # day's morning -> proper -> evening
     if e_off >= 1:
-        # Eastertide. The digitized Tonatsooyts collision rubric (pp.486-488; auto-OCR
-        # in grabar-ocr runs/auto__proj__trocr500__gemini-min page_0487) prescribes:
-        # read the Annunciation Book+Gospel, then "the Gospel of the day"; and "in the
-        # Midday and in the Evening the Psalm, Book, and Gospels are of the Resurrection"
-        # -- i.e. the day keeps its own Eastertide readings. So the day's readings are
-        # proper ++ the day's movable slot, and NOTHING is taken from the eve: Apr 6 (the
-        # Nakhatonak pre-festive) is celebrated on Apr 6 alone. The one exception is the
-        # Easter OCTAVE (e_off <= 8), where the octave repeats the feast-day resurrection
-        # Gospel, so the eve's Gospel is co-read; outside the octave (e.g. 2027, where
-        # Apr 7 = Easter+10) folding the eve Gospels in over-reads, so we drop them.
-        if e_off <= 8:
-            eve = _movable_slot_readings(d - datetime.timedelta(days=1), tables) or []
-            extra = [r for r in eve if _classify_reading(r) == "Gospel"
-                     and r not in day and r not in proper]
-            return proper + day + extra
-        return proper + day
-    return proper + day                                 # proper -> day (Holy Week supreme days)
+        # The Fifty Days (p487.028-041): "do likewise. But read the day's Gospel after
+        # the Annunciation's Book and Gospel", and "at Midday and in the evening the
+        # psalms, Books and Gospels are of the Resurrection" -- the day keeps all of its
+        # own readings, after the proper. On the Sunday of the World Church the Book and
+        # Gospel of the andastan come "after the Annunciation's Gospel", then the day's
+        # Gospel (p487.031-036), which is the order the slot already has. Nothing is taken
+        # from Apr 6: the eve is hymns, a proclamation and a prayer (p486.059-064).
+        books = _ANN_DAY_MORNING_BOOKS.get(e_off, 0)
+        evening = [r for r in _ANN_DAY_EVENING_GOSPEL.get(e_off, ())
+                   if r not in day and r not in proper]
+        return day[:books] + proper + day[books:] + evening
+    # Palm Sunday, Great Thursday/Friday/Saturday, Easter (p487.009-017): the proper
+    # "before the Blessing", "and then begin the day's own order".
+    return proper + day                                 # proper -> day
 
 
 # --------------------------------------------------------------------------- #
-# Presentation-eve (Feb 13) collision composite
+# Eve of the Presentation of the Lord (Feb 13)
 #
-# Feb 14 is the Presentation of the Lord (Tearnndaraj); its eve (Feb 13) co-celebrates
-# the day's own base proper with a FIXED Presentation-eve block -- the Feb-14 feast
-# readings, laid out in the Tōnats'oyts First Volume p.462, whose rubric there directs
-# that when Feb 14 falls in the Fast of Catechumens / Great Lent the day's own Scriptures
-# are read on Feb 13 at Midday and the eve service follows. The strict pipeline learns the
-# cross-year-consistent buckets via the
-# PrLE keyspace (civil date + Easter offset) and ships them VALIDATED. This composite
-# is the BEST-GUESS fallback for the offsets PrLE cannot validate -- single-sample
-# near-Easter years where Feb 13 lands on a coordinate seen in no other cache year.
-# Like _annunciation_composite it composes deterministically and errs toward a
-# SUPERSET (it never drops a reading GT keeps), so it is labeled best-guess, never
-# validated.
+# Feb 14 is the Presentation of the Lord (Tearnendaraj), "always kept on February 14"
+# (Tōnats'oyts First Volume p462.052-056), and its canon opens on "the 13th day of
+# February, in the evening" with six readings (p462.071-082): Leviticus 12.6-8,
+# Proverbs 8.22-34 (the print's "վ. 24" is a typo -- the explicit it quotes, "որ
+# զճանապարհս իմ պահիցէ", is not at verse 24; grabar-ocr corpus/TYPOS.md), Ezekiel 44.1-2,
+# Malachi 3.1-4, Galatians 3.24-29, Luke 2.22-40. That eve office is unconditional. The
+# day's own readings are untouched by it: they belong to the Midday hour, the eve to the
+# evening -- and where the day is a fast day the canon says so in as many words
+# (p463.001-009): "if it falls in the Fast of the Catechumens, or in the Great Fast, on
+# February 13 at the Midday hour let them say the three 'Have mercy' in the order of the
+# day and read the day's Books ... then in the evening ... the rest as instructed
+# above". So Feb 13 = the day's own readings, in their own order, THEN the six eve
+# readings; nothing of either is dropped, and nothing else is added.
+#
+# What "the day's own" is, is the First Volume's order for the movable day, EXCEPT where
+# the Second Volume's calendar for the year type names something else on Feb 13 (its
+# preface, First, p555.021-033: a feast the Second Volume names is one that moves in that
+# year; what it does not name follows the First Volume). It does so four times in the 36
+# calendars (_PRESENTATION_EVE_SECOND_VOLUME below). The Sukiasians it adds beside the
+# Atomian Generals at Easter-62 (Պ, p613.004) bring no readings of their own.
+#
+# The strict pipeline learns the cross-year-consistent buckets via the PrLE keyspace
+# (civil date + Easter offset) and ships them as validated-table; this rule serves the
+# offsets the 2001-2026 cache never saw twice. tests/test_presentation_eve.py holds the
+# two to each other. See docs/sources/verification-verify-presentation-eve.md.
 # --------------------------------------------------------------------------- #
 
 _PRESENTATION_EVE_BLOCK = (
@@ -2022,123 +2325,358 @@ _PRESENTATION_EVE_BLOCK = (
     "St. Paul's Epistle to the Galatians 3.24-29", "Luke 2.22-40",
 )
 
+# Easter offset of Feb 13 -> what the Second Volume names on Feb 13 in that year type,
+# in place of the First Volume's movable day. ("next-day", None): the observance of the
+# movable day Feb 14 falls on, moved back a day because the Presentation takes its own.
+# ("saint", id): a saint of the post-Nativity laydown (saint_readings.json, zone PN).
+_PRESENTATION_EVE_SECOND_VOLUME = {
+    # Ճ (Easter Apr 9) p597.049-050: "13. Բշ. Ղեւոնդեանց։ / 14. Գշ. Տեառնընդառաջ։" --
+    # the Ghevondian priests, whose Tuesday (Easter-54) is the Presentation.
+    -55: ("next-day", None),
+    # Վ (Apr 20) p622.060-062: "13. Եշ. ԴԿ. Յիշատակ Յովնանու մարգարէին։ / 14. Ուր. ԱՁ.
+    # Պահոց. Տեառնընդառաջ։" -- the Friday memorial of Jonah (p463.086), kept on Thursday.
+    -66: ("next-day", None),
+    # Փ (Apr 25) p636.015-019: "13. Շբ. ԲՁ. Թադէոսի առաքելոյն եւ Սանդխտոյ կուսին։ / 14.
+    # Կիր. ԲԿ. Հինգերորդ։ Տեառնընդառաջ։ Բարեկենդան Առաջաւորաց պահոցն։" Proper: First Volume
+    # p517.016-034 (Wisdom 1.1-7, Jeremiah 16.16-21, 1 Corinthians 12.28-13.10, Luke 9.1-6).
+    -71: ("saint", "thaddeus_apostle_of"),
+}
 
-def _presentation_eve_composite(d, tables=None):
-    """Best-guess Presentation-eve (Feb 13) readings via the co-celebration rule, for
-    offsets the validated PrLE keyspace does not cover. Returns a list of refs, or None
-    (None if the date is not Feb 13, or its movable base cannot be resolved).
 
-    Base = the day's own movable/saint proper (the readings it would carry without the
-    eve); the fixed Presentation-eve block is appended. The base resolves via the movable
-    slot for a Sunday/ferial/saint the strict table already carries; when that is a
-    single-sample coordinate it falls back to the pre-Lent cohort martyr co-celebrating
-    the eve (Easter-offset-keyed). If neither resolves (an extreme-Easter movable Sunday
-    the table cannot reach, e.g. the Easter-70 Fast-of-Catechumens eve) it returns None
-    and the day stays an honest blank rather than shipping a subset."""
-    if (d.month, d.day) != (2, 13):
-        return None
+def _presentation_eve_base(d, tables=None):
+    """The day's OWN observance on a Feb 13 -- ``(label, readings)`` -- before the eve of
+    the Presentation is added, or None if it cannot be resolved. ``label`` may be None
+    (a day named only by its position label, which the overlays add)."""
     if tables is None:
         tables = _TABLES
+    e_off = (d - calculate_gregorian_easter(d.year)).days
+    kind, sid = _PRESENTATION_EVE_SECOND_VOLUME.get(e_off, (None, None))
+    if kind == "saint":
+        refs = _SAINT_READINGS.get("PN", {}).get(sid)
+        if not refs:
+            return None
+        return _SAINT_LABEL.get("PN", {}).get(sid), list(refs)
+    if kind == "next-day":
+        nxt = d + datetime.timedelta(days=1)
+        refs = _movable_slot_readings(nxt, tables)
+        if refs is None:
+            return None
+        return _collision_base_observance(nxt, tables), refs
     base = _movable_slot_readings(d, tables)
     if base is None:
-        # A pre-Lent cohort martyr (Sargis/Atom/Sukias/Voskian/Ghevond) co-celebrating
-        # the eve: its proper is Easter-offset-keyed (its movable slot is single-sample
-        # here). Uses the source versification, which may differ from the cache by a
-        # verse convention -- so this ships best-guess, not validated.
-        e_off = (d - calculate_gregorian_easter(d.year)).days
+        # A pre-Lent cohort martyr (Sargis/Atom/Sukias/Voskian/Ghevond) whose movable
+        # slot the table does not carry at this offset: its First Volume proper
+        # (pp.464-465), in the source versification.
         for _sid, off, _ms, _label, reads in _PRELENT_COHORT:
             if off == e_off:
                 base = list(reads)
                 break
     if base is None:
+        # A movable saint the Second Volume lays on February 13 (Easter April 25, p636.015:
+        # Thaddeus and Sandoukht), which the table never saw: its First Volume canon.
+        cycle = _cycle_saint(d, on_presentation_eve=True)
+        if cycle is not None:
+            base = list(cycle[3])
+    if base is None:
         # The Aṙajawor Barekendan (Feb 13 = Easter-70): its Sunday proper is the
-        # First-Volume movable continua base (p.462), onto which the eve block appends.
+        # First-Volume movable continua base (p462.038-049).
         base = _first_volume_continua(d)
     if base is None:
         return None
-    # Superset-safe append: keep GT order (base, then the eve block) without duplicating
-    # a reading the base already carries.
-    return list(base) + [r for r in _PRESENTATION_EVE_BLOCK if r not in base]
+    return _collision_base_observance(d, tables), base
+
+
+def _presentation_eve_composite(d, tables=None):
+    """Feb 13 readings by the canon of the Presentation (First Volume p462.056-p463.009):
+    the day's own readings, then the six readings of the eve. Returns a list of refs, or
+    None (the date is not Feb 13, or the day's own observance cannot be resolved)."""
+    if (d.month, d.day) != (2, 13):
+        return None
+    base = _presentation_eve_base(d, tables)
+    if base is None:
+        return None
+    own = base[1]
+    # The day's own, then the eve -- without repeating a reading the day already has.
+    return list(own) + [r for r in _PRESENTATION_EVE_BLOCK if r not in own]
 
 
 # --------------------------------------------------------------------------- #
 # First-Volume movable ordinary-time continua (winter arc)
 #
-# The after-Theophany winter continua (Tōnats'oyts First Volume pp.457-460, reading
-# 1-2 Timothy + John) and its line-75 bridge into the after-Vardavar continua (pp.517-519,
-# reading 1 Corinthians + Matthew/Mark), plus the Aṙajawor Barekendan proper (p.462). These
-# positions are reached only in the latest-Easter winters (2011, 2022), so they are
-# single-sample in the 2001-2026 cache and the strict learner leaves them blank. The
-# readings here are taken from the First Volume directly (source-confirmed byte-for-byte;
-# see reports/blank_sourcing.md) and ship best-guess. Keyed by Easter offset -- the
-# coordinate that fixes the position within the fixed-length (70-day) pre-Lent interval;
-# offsets -79..-70 always fall in this Jan/Feb window. This is the interim "A" wiring: the
-# general continua model (a dual-anchor walk of the source laydown that also covers the
-# summer after-Transfiguration arc, e.g. 2008) is left to a later source-modeling pass.
+# After the octave of the Nativity the First Volume prints three Sundays, three
+# Wednesdays and three Fridays of its own (1-2 Timothy + John, p459.077-p460.051) and
+# then stops: "If here, as the year letter shows, a Fourth Sunday is needed, see the
+# Second Sunday after Vardavar; but see the Harts' in the year letter" (p460.052-054).
+# The Second Volume's calendars for the latest year types (Ր, Ց, Ւ, Փ: Easter-70 on
+# Feb 11-14) count a Third, a Fourth and a Fifth Sunday before the Fast of the
+# Catechumens and hand the weeks between them to the same place: "See what is set below
+# in the First Volume after Vardavar; but see the Harts' and the tones here" (p627.036-038,
+# p630.035-038, p633.009-012, p635.056-059), followed by Cyprian, Athenogenes, the
+# Forefathers and the Sons and Grandsons in the week after the Third Sunday (the First
+# Volume's week after the Second Sunday after Vardavar, p517.052-p518.049) and by the
+# Maccabees, the Twelve Prophets and Sophia in the week before the Barekendan (its week
+# after the Third Sunday after Vardavar, p518.061-p519.040). The year types with four
+# Sundays (Չ ... Տ) borrow that second week only (e.g. Ջ, p615.013-024).
+#
+# So, once the three Wednesdays and three Fridays of pp.459-460 are spent:
+#   Easter-79  Friday of the Cyprian week        p518.023-028  (five-Sunday winters)
+#   Easter-77  the Fourth Sunday                 p517.037-047  (five-Sunday winters)
+#   Easter-74  Wednesday of the Maccabees week   p519.017-023  (four or five Sundays)
+#   Easter-72  Friday of the Maccabees week      p519.035-040  (four or five Sundays)
+#   Easter-70  Barekendan of the Catechumens     p462.038-049  (its own proper, always)
+# The table is keyed by Easter offset because the Barekendan is Easter-70, and each row
+# carries the two conditions that make the offset the position named: how many Sundays
+# the winter has, and that the weekday is at least the fourth of its kind since the
+# octave. (Whether a borrowed week's Wednesday or Friday yields to a still-unread "Third
+# Wednesday/Friday" of p.460 the book does not say outright; sacredtradition.am reads the
+# unread one first. The second condition keeps this tier to the days where both readings
+# of the rubric give the same answer, which is every day it has ever served.)
+# These days are reached only in the latest-Easter winters, so the cache saw each at
+# most twice; the readings are the print's, checked on the line images. See
+# docs/sources/verification-verify-prelent.md.
 # --------------------------------------------------------------------------- #
 
 _FV_WINTER_CONTINUA = {
-    # Easter offset -> First-Volume movable readings (verbatim, GT-format)
-    -79: ["St. Paul's First Epistle to the Corinthians 5.9-6.10",     # p.518 (Friday)
-          "Matthew 18.23-35"],
-    -77: ["Isaiah 3.16-4.1",                                          # p.517 (2nd Sun. a. Vardavar)
-          "St. Paul's First Epistle to the Corinthians 1.25-30",
-          "Matthew 18.10-14"],
-    -74: ["St. Paul's First Epistle to the Corinthians 7.25-35",      # p.519 (Wednesday)
-          "Matthew 19.13-26"],
-    -72: ["St. Paul's First Epistle to the Corinthians 11.1-16",      # p.519 (Friday; 2011+2022)
-          "Mark 1.35-45"],
-    -70: ["Isaiah 61.10-62.9",                                        # p.462 Aṙajawor Barekendan
-          "St. Paul's Second Epistle to Timothy 2.15-26",
-          "John 6.15-21"],
+    # Easter offset -> (fewest Sundays the winter must count up to and including the
+    #                   Barekendan of the Catechumens, First-Volume readings in GT format)
+    -79: (5, ["St. Paul's First Epistle to the Corinthians 5.9-6.10",    # p518.023-028
+              "Matthew 18.23-35"]),
+    -77: (5, ["Isaiah 3.16-4.1",                                         # p517.037-047
+              "St. Paul's First Epistle to the Corinthians 1.25-30",
+              "Matthew 18.10-14"]),
+    -74: (4, ["St. Paul's First Epistle to the Corinthians 7.25-35",     # p519.017-023
+              "Matthew 19.13-26"]),
+    -72: (4, ["St. Paul's First Epistle to the Corinthians 11.1-16",     # p519.035-040
+              "Mark 1.35-45"]),
+    -70: (1, ["Isaiah 61.10-62.9",                                       # p462.038-049
+              "St. Paul's Second Epistle to Timothy 2.15-26",
+              "John 6.15-21"]),
 }
+
+
+def _winter_sundays(year):
+    """How many Sundays the winter counts from the first one after the octave of the
+    Nativity (Jan 14 or later) up to and including the Barekendan of the Catechumens
+    (Easter-70) -- the ordinal the Second Volume prints against that Sunday ("Չորրորդ։
+    Բարեկենդան Առաջաւորաց", "Հինգերորդ։ ... Բարեկենդան Առաջաւորաց")."""
+    first = datetime.date(year, 1, 14)
+    first += datetime.timedelta(days=(6 - first.weekday()) % 7)
+    eve = _fast_of_catechumens_eve(year)
+    return (eve - first).days // 7 + 1 if eve >= first else 0
 
 
 def _first_volume_continua(d):
     """Source-derived readings for a First-Volume movable ordinary-time day in the
-    after-Theophany winter interval that the strict table leaves single-sample. Keyed by
-    Easter offset (the fixed-length pre-Lent interval fixes the continua position). Returns
-    a list of refs or None. Best-guess, never validated -- so it can never break the
-    0-wrong contract."""
+    after-Theophany winter interval that the strict table leaves single-sample: the
+    Fourth Sunday, the Wednesday/Friday of a week borrowed from after Vardavar, or the
+    Barekendan of the Catechumens (see the block comment above for the rubrics). Returns
+    a list of refs or None. Never validated against the cache -- so it can never break
+    the 0-wrong contract."""
     # Only after the Nativity octave: in the earliest-Easter years the same offsets fall on
     # early-January feasts (e.g. offset -70 = Jan 13, the octave, when Easter is Mar 23),
     # which have their own resolvers -- the winter continua proper begins after the octave.
-    if d <= datetime.date(d.year, 1, 13):
+    octave = datetime.date(d.year, 1, 13)
+    if d <= octave:
         return None
     e_off = (d - calculate_gregorian_easter(d.year)).days
-    refs = _FV_WINTER_CONTINUA.get(e_off)
-    return list(refs) if refs else None
+    entry = _FV_WINTER_CONTINUA.get(e_off)
+    if entry is None:
+        return None
+    min_sundays, refs = entry
+    if _winter_sundays(d.year) < min_sundays:
+        return None
+    # A Wednesday/Friday is a borrowed one only after the three of pp.459-460.
+    if d.weekday() != 6 and (d - octave - datetime.timedelta(days=1)).days // 7 + 1 < 4:
+        return None
+    return list(refs)
 
 
-# The summer counterpart: the after-Transfiguration Sundays reached as a blank only in the
-# earliest-Easter years (Easter Mar 23 -> 2008), where the winter continua overflows its
-# grid and the source bridges it forward onto the "Nth Sunday after Transfiguration" via the
-# p.460/line-75 rubric (see reports/blank_sourcing.md lines 171-173). Normal-Easter years
-# cover these offsets in the validated summer grid, so this tier is reached only when the
-# strict table has no entry. Single-sample -> source-derived best-guess, byte-matching GT.
-# Keyed by Easter offset -> (liturgical-day label, First-Volume movable readings, verbatim).
-_FV_SUMMER_CONTINUA = {
-    119: ("fourth_sunday_of_the_transfiguration", "Fourth Sunday of the Transfiguration",
-          ["Luke 4.14-30", "Isaiah 54.1-13",
-           "St. Paul's First Epistle to Timothy 1.1-11", "John 2.1-11"]),
-    126: ("fifth_sunday_of_the_transfiguration", "Fifth Sunday of the Transfiguration",
-          ["Isaiah 58.13-59.7",
-           "St. Paul's First Epistle to Timothy 4.12-5.10", "John 3.13-21"]),
-    133: ("sixth_sunday_of_the_transfiguration", "Sixth Sunday of the Transfiguration",
-          ["Isaiah 62.1-11",
-           "St. Paul's Second Epistle to Timothy 2.15-19", "John 6.39-47"]),
+# --------------------------------------------------------------------------- #
+# The after-Vardavar weeks that are read from the after-octave pattern
+#
+# The First Volume prints three weeks of ordinary readings after Vardavar (pp.516-519: the
+# Second and Third Sundays and their Wednesdays and Fridays, reading 1 Corinthians with
+# Matthew), then the eve of the Fast of the Assumption. An early Easter leaves more weeks
+# than that before the fast. The rubric that closes the printed weeks says what is read in
+# them (p519.041-049):
+#
+#   «Եթէ աստ ըստ ցուցանելոյ տարեգրոյն չորրորդ կիւրակէ հարկաւորեսցի՝ տես զկնի ութօրէից
+#   երկրորդ կիւրակէն. եթէ հինգերորդ եւս հարկաւորեսցի՝ տես զկնի ութօրէից երրորդ կիւրակէն։
+#   Իսկ եթէ վեցերորդ եւս հարկաւորեսցի՝ յայնժամ զկնի ութօրէից զառաջին կիւրակէն դիր աստ ՚ի
+#   տեղի չորրորդին. զերկրորդ կիւրակէն դիր աստ ՚ի տեղի հինգերորդին, եւ զերրորդ կիւրակէն
+#   դիր աստ ՚ի տեղի վեցերորդին. բայց զհարցսն ՚ի տարեգիրն տես։»
+#
+#   "If, as the year-letter shows, a fourth Sunday is needed here, see the second Sunday
+#   after the Octave; if a fifth is needed too, see the third Sunday after the Octave. But
+#   if a sixth is needed too, then put the first Sunday after the Octave here in the place
+#   of the fourth, the second in the place of the fifth and the third in the place of the
+#   sixth; but see the Harts' in the year-letter."
+#
+# "After the Octave" is the pattern printed after the Theophany octave (p459.077-p460.051):
+# three Sundays, each followed by its Wednesday and its Friday, reading 1-2 Timothy with
+# John. The Second Volume confirms the six-week case in its own words: under Ա the Fourth,
+# Fifth and Sixth Sundays are marked «Ապայից առաջին / երկրորդ / երրորդ կիրակէ» (p558.045,
+# p558.055, p558.069-070), "first / second / third Sunday of the Apa's" -- its name for the
+# after-octave pattern, whose feasts are each introduced by «Ապա» (preface, Seventh,
+# p556.034: «Զկնի Ծննդեան ապայիւ գրեալ տօնքն»). How many Sundays a year needs is the
+# interval the Second Volume states on its Vardavar line («Միջոց ուտիքն ... շաբաթ է»): it
+# is the number of weeks from Vardavar to the Assumption, less one for the fast.
+#
+# The weekdays. The pattern prints its Wednesdays and Fridays in the same run and numbers
+# them like the Sundays («Առաջին չորեքշաբաթ», «Երկրորդ ուրբաթ», ...), and p459.074-076 says
+# they go where the year-letter puts the Sundays: «Նոյնպէս զկիւրակէսն, զչորեքշաբաթս և
+# զուրբաթսն դոցա ... գիր տարւոյն ցուցանէ քեզ. զպատճէնն աստ տեսցես» ("likewise their
+# Sundays, Wednesdays and Fridays ... the letter of the year shows you; the pattern you will
+# see here"). So the Wednesday and Friday after a borrowed Sunday are the pattern's
+# Wednesday and Friday of the same number. Every reference year agrees wherever those two
+# have not been read already that year.
+#
+# One thing the book does not say. In January the same pattern is read by number from the
+# end of the octave, and when Easter falls on April 1-7 the January interval is long enough
+# to reach the Second Wednesday or the Second Friday before the Fast of the Catechumens
+# begins. The one week borrowed after Vardavar in those years is the second, so by the
+# letter of the rubric that reading would come round twice in the year. The reference
+# calendar never repeats it: it reads the next one not yet read (2010 and 2021 read the
+# Third Friday; 2015 and 2026 the Third Wednesday and the Third Friday; 2018, whose January
+# reached neither, reads the Second of each). The book states the same principle for the
+# saints of this pattern, in each of its leap-year notes (e.g. p574.006-009: «զԱնտոնն մի՛
+# տօնիցես, զի տօնեցաւ յառաջին գիրն Թ յետ ծննդեանն», "do not keep Anton, for he was kept
+# under the first letter after the Nativity"), but not for the readings. The engine follows
+# the reference calendar and marks these days best-guess; a day read exactly as the rubric
+# has it is source-derived. See docs/sources/verification-verify-summer.md.
+#
+# The validated table already holds most of these days (every year-type the reference
+# years reach, except the weekdays above and the whole of the six-week case); it outranks
+# this tier, and tests/test_summer_continua.py checks that the rule reproduces every
+# reference year.
+# --------------------------------------------------------------------------- #
+
+# The after-octave pattern, by number (verbatim, GT-format citations).
+_APA_SUNDAYS = {
+    1: ["Luke 4.14-30", "Isaiah 54.1-13",                       # p459.077-090
+        "St. Paul's First Epistle to Timothy 1.1-11", "John 2.1-11"],
+    2: ["Isaiah 58.13-59.7",                                     # p460.012-019
+        "St. Paul's First Epistle to Timothy 4.12-5.10", "John 3.13-21"],
+    3: ["Isaiah 62.1-11",                                        # p460.031-039
+        "St. Paul's Second Epistle to Timothy 2.15-19", "John 6.39-47"],
+}
+_APA_WEDNESDAYS = {
+    1: ["St. Paul's First Epistle to Timothy 2.8-3.13", "John 2.12-22"],     # p459.091-p460.004
+    2: ["St. Paul's First Epistle to Timothy 5.17-6.5", "John 3.22-36"],     # p460.020-025
+    3: ["St. Paul's Second Epistle to Timothy 2.20-26", "John 6.48-54"],     # p460.040-045
+}
+_APA_FRIDAYS = {
+    1: ["St. Paul's First Epistle to Timothy 4.1-12", "John 2.23-3.12"],     # p460.005-011
+    2: ["St. Paul's Second Epistle to Timothy 2.3-14", "John 5.31-47"],      # p460.026-030
+    3: ["St. Paul's Second Epistle to Timothy 3.1-7", "John 6.64-71"],       # p460.046-051
+}
+
+# p519.041-049, as a table: the number of the last Sunday the year needs before the eve of
+# the fast -> {Sunday after Vardavar -> Sunday of the after-octave pattern}.
+_APA_SUNDAY_FOR = {
+    4: {4: 2},
+    5: {4: 2, 5: 3},
+    6: {4: 1, 5: 2, 6: 3},
+}
+
+_TRANSFIGURATION_SUNDAYS = {
+    4: ("fourth_sunday_of_the_transfiguration", "Fourth Sunday of the Transfiguration"),
+    5: ("fifth_sunday_of_the_transfiguration", "Fifth Sunday of the Transfiguration"),
+    6: ("sixth_sunday_of_the_transfiguration", "Sixth Sunday of the Transfiguration"),
 }
 
 
+def _apa_weekdays_read_after_theophany(year: int) -> dict:
+    """How many Wednesdays and Fridays of the after-octave pattern January reads: the
+    Wednesdays and Fridays after the Theophany octave (January 13) and before the eve of
+    the Fast of the Catechumens. Returns {weekday: count} for weekdays 2 and 4."""
+    read = {2: 0, 4: 0}
+    d = datetime.date(year, 1, 14)
+    eve = _fast_of_catechumens_eve(year)
+    while d < eve:
+        if d.weekday() in read:
+            read[d.weekday()] += 1
+        d += datetime.timedelta(days=1)
+    return read
+
+
 def _first_volume_summer_continua(d):
-    """Source-derived readings for an after-Transfiguration summer Sunday the strict table
-    leaves single-sample (only the earliest-Easter years reach these positions as a blank).
-    Keyed by Easter offset. Returns (label, refs) or None. Best-guess, never validated."""
-    entry = _FV_SUMMER_CONTINUA.get((d - calculate_gregorian_easter(d.year)).days)
-    if entry is None:
+    """Readings for a Sunday, Wednesday or Friday of the after-Vardavar weeks that the
+    First Volume reads from the after-octave pattern (p519.041-049; see the note above).
+
+    Returns ``(label, refs, as_printed)`` or None. ``as_printed`` is False for a Wednesday
+    or Friday that takes a later reading of the pattern than the rubric names, because
+    January already read that one."""
+    wd = d.weekday()
+    if wd not in (2, 4, 6):
         return None
-    sid, name, refs = entry
-    return (_catalog_text(sid, name), list(refs))
+    a = _hinge_anchors(d.year)
+    if not (a["TR"] < d < a["SUMMER_EVE"]):
+        return None
+    last_sunday = (a["AS"] - a["TR"]).days // 7 - 1
+    days = (d - a["TR"]).days
+    sunday = days // 7 + 1                       # the Sunday whose week d falls in
+    apa = _APA_SUNDAY_FOR.get(last_sunday, {}).get(sunday)
+    if apa is None:
+        return None
+    if wd == 6:
+        sid, name = _TRANSFIGURATION_SUNDAYS[sunday]
+        return (_catalog_text(sid, name), list(_APA_SUNDAYS[apa]), True)
+    number = max(apa, _apa_weekdays_read_after_theophany(d.year)[wd] + 1)
+    refs = (_APA_WEDNESDAYS if wd == 2 else _APA_FRIDAYS).get(number)
+    if refs is None:
+        return None
+    return (_position_label(d) or "Fast day", list(refs), number == apa)
+
+
+# --------------------------------------------------------------------------- #
+# The Presentation of the Lord (Feb 14) on a Barekendan Sunday -- inferred rule IR-7
+#
+# February 14 can fall on two Barekendan Sundays:
+#
+#   Easter-49  the Bun Barekendan, eve of Great Lent (Easter April 4, or April 3 in a
+#              leap year). Second Volume: "14. Sunday. Bun Barekendan. - Presentation. See
+#              in order in the First Volume" (p586.064-066).
+#   Easter-70  the Barekendan of the Fast of the Catechumens (Easter April 25). Second
+#              Volume, section Փ: the Fifth Sunday, the Presentation and the Barekendan
+#              are all named on the day (p636.017-019).
+#
+# The Presentation's canon has one sentence for a Sunday, and it concerns the morning:
+# "if it falls on a Sunday, read the Gospel of the Myrrhbearers" (p463.045-047). Neither
+# canon says what becomes of the Sunday's Midday readings. NOT PRINTED: by inferred rule
+# IR-7 (docs/sources/inferred-rules.md; adopted 2026-12-09 on the Antelias Օրացոյց for
+# 2021-02-14, and extended to the Barekendan of the Catechumens by analogy with it and
+# with IR-4) the feast's readings are read as on any February 14 and then the Sunday's
+# three Midday readings. The Sunday's own morning Gospel is not read: the feast's morning
+# takes its place.
+# --------------------------------------------------------------------------- #
+
+# How many readings at the head of the Bun Barekendan Sunday's slot are its morning
+# Gospel (Matthew 6.22-7.27); its Midday Prophet, Apostle and Gospel follow.
+_BUN_BAREKENDAN_MORNING_LEN = 1
+
+
+def _presentation_on_barekendan(d, tables=None):
+    """``(label, readings)`` for a Feb 14 that is a Barekendan Sunday, by inferred rule
+    IR-7: the Presentation's readings, then the Sunday's three Midday readings. None on
+    any other day, or where either set cannot be resolved."""
+    if (d.month, d.day) != (2, 14):
+        return None
+    if tables is None:
+        tables = _TABLES
+    e_off = (d - calculate_gregorian_easter(d.year)).days
+    if e_off == -49:
+        slot = _movable_slot_readings(d, tables)
+        sunday = slot[_BUN_BAREKENDAN_MORNING_LEN:] if slot else []
+    elif e_off == -70:
+        sunday = _eve_of_fast_readings(tables)
+    else:
+        return None
+    feast = tables.get("C", {}).get("02-14")
+    if not feast or len(sunday) != 3:
+        return None
+    own = list(feast["readings"])
+    return feast["feast"], own + [r for r in sunday if r not in own]
 
 
 def _fast_of_catechumens_eve(year: int) -> datetime.date:
@@ -2161,6 +2699,18 @@ def _john_forerunner_date(year: int) -> datetime.date:
     return _next_saint_weekday(start)
 
 
+def _john_forerunner_displaced_by_fast(d: datetime.date) -> bool:
+    """True on the one day a year the Nativity of John the Forerunner is kept after
+    being moved out of the Fast of the Catechumens (Jan 14 inside the fast week), i.e.
+    only in the three earliest year types (Easter-70 on Jan 11, 12 or 13)."""
+    if d.month != 1 or not 15 <= d.day <= 31:
+        return False
+    jan14 = datetime.date(d.year, 1, 14)
+    eve = _fast_of_catechumens_eve(d.year)
+    fast_end = eve + datetime.timedelta(days=5)
+    return eve < jan14 <= fast_end and d == _john_forerunner_date(d.year)
+
+
 def _john_forerunner_composite(d, tables=None):
     """Nativity of John the Forerunner readings when its feast is transferred INTO an
     extreme-early-Easter January by the Fast of Catechumens encroachment (the winter
@@ -2169,13 +2719,10 @@ def _john_forerunner_composite(d, tables=None):
     date. Returns the reading list or None."""
     if tables is None:
         tables = _TABLES
-    jan14 = datetime.date(d.year, 1, 14)
-    eve = _fast_of_catechumens_eve(d.year)
-    fast_end = eve + datetime.timedelta(days=5)
     # Only fires in the encroachment year, where Jan 14 lands inside the aliturgical
     # fast week so the feast is displaced out of it; a normal year's Jan 14 is handled
     # by the winter grid and must be left untouched.
-    if eve < jan14 <= fast_end and d == _john_forerunner_date(d.year):
+    if _john_forerunner_displaced_by_fast(d):
         entry = tables.get("PnJohn", {}).get("John")
         if entry:
             return list(entry["readings"])
@@ -2200,15 +2747,12 @@ def _eve_of_fast_readings(tables) -> list:
 
 
 def _nativity_octave_composite(d, tables=None):
-    """Best-guess Jan-13 readings for the extreme-early-Easter year where the octave of
-    the Nativity (Naming, Jan 13) coincides with the eve of the Fast of Catechumens
-    (Easter-70). Both feasts are celebrated with Liturgy (Tonats'oyts p. 464: the octave
-    is kept 'with services and Liturgy' even as it encroaches on the fast), so the day
-    is a co-celebration. The flat slots carry no Matins/Liturgy structure, so which part
-    of each proper the printed calendar reduces is not derivable; like the Annunciation
-    composite this errs toward a SUPERSET (octave proper ++ eve Liturgy) that never drops
-    a reading the calendar keeps -- verified GT is a subset for the one cached collision
-    (2008). Returns the reading list or None (None unless Jan 13 at Easter-70)."""
+    """Jan-13 readings for the extreme-early-Easter year where the octave day of the
+    Nativity (Naming, Jan 13) falls on the Barekendan Sunday of the Fast of Catechumens
+    (Easter-70). The print names both on the day (section Գ, p562.006-008) and gives no
+    order of readings. NOT PRINTED: by inferred rule IR-4 (docs/sources/inferred-rules.md)
+    both sets are read whole, the octave day's first and then the Barekendan's three.
+    Returns the reading list or None (None unless Jan 13 at Easter-70)."""
     if tables is None:
         tables = _TABLES
     if (d.month, d.day) != (1, 13):
@@ -2357,6 +2901,41 @@ def _prelent_cohort(d):
     return _prelent_cohort_layout(d.year).get(d)
 
 
+def _prelent_cohort_confidence(d):
+    """``Confidence`` of a pre-Lent cohort day.
+
+    ``source-derived``: the canon's readings are the First Volume's (pp.464-465, every
+    chapter numeral and verse number checked on the line images) and its day is the one
+    the First Volume's order gives, which the Second Volume's calendar for the year type
+    either leaves alone or moves the way the layout does.
+
+    ``best-guess`` on the few days where that calendar sets the day out differently from
+    the layout. The layout does not model them; the Second Volume's own rows do, and
+    _tier_second_volume_row serves those above this tier, so this answer is reached only
+    where second_volume_cycles.json is absent (see
+    docs/sources/verification-verify-prelent.md):
+
+      * Դ (Easter-70 = Jan 14): the Nativity of John the Forerunner takes Sarkis's
+        Saturday and Sarkis joins the Atomians on Monday (p564.023-030); the layout
+        still keeps Sarkis on the Saturday.
+      * Ս (Feb 14 = Easter-64): the joint Monday is printed "of the Atomian Generals,
+        and of Sarkis" (p619.064-065), Atomians first; the layout reads Sarkis's proper.
+      * Ը (Feb 14 = Easter-43): St. Theodore joins the Atomians (p573.049-050).
+      * Ձ (Feb 14 = Easter-52): Mark/Pionius join the Atomians (p593.010-012).
+      * Ո (Feb 14 = Easter-59): the Voskians join the Sukiasians (p608.018-019).
+
+    On the last three the readings served are those of the first-named canon, which is
+    what sacredtradition.am reads on every joint day it publishes; what is unsettled is
+    the second canon's name and whether anything of its proper is read."""
+    e = calculate_gregorian_easter(d.year)
+    off = (d - e).days
+    feb14 = (datetime.date(d.year, 2, 14) - e).days
+    unmodelled = {-64: (-62,), -43: (-62,), -52: (-62,), -59: (-61,)}.get(feb14, ())
+    if _fast_of_catechumens_eve(d.year) == datetime.date(d.year, 1, 14):
+        unmodelled = (-64, -62)
+    return "best-guess" if off in unmodelled else "source-derived"
+
+
 # Date windows (days relative to anchor) where each keyspace may apply, to keep
 # far-away dates from matching an anchor by coincidence. Winter keyspaces use
 # string grid keys and are self-guarded (only emitted inside their window), so
@@ -2502,6 +3081,32 @@ def _load_table():
 _TABLES = _load_table()
 
 
+# Easter-offset keys (E, EB) and the weeks after the Transfiguration
+#
+# Those weeks are counted to the Assumption as much as from Easter -- the First Volume
+# prints three of them and its rubric adds or drops weeks "as the year-letter shows"
+# (p519.041-049) -- so the same Easter offset is a different day in years whose interval
+# differs. The E window runs to +116 and the table carries EB keys that far. A pn_len
+# band of the EB sub-key usually holds a single interval, but not always: Easter April 14
+# (and leap April 13) shares band 5 with April 15-17, whose fast begins a week sooner, so
+# those years were being served the Council of Ephesus, the eve and four days of the Fast
+# of the Assumption a week early. Their section, Ո, has a three-week interval read from
+# the First Volume, the Third Sunday on August 4, the eve of the fast on August 11 and the
+# fast from August 12 (p608.043-059).
+#
+# So an Easter-offset key is not consulted for an ordinary day of these weeks -- one after
+# the Transfiguration and before the Saturday that precedes the eve of the fast. The hinge
+# keyspaces (Tr*), which carry the interval, hold those days, and over 2001-2532 they give
+# the same name and readings on every one of them except the days above. From that
+# Saturday on, the keys are left as they were: there they agree with the hinge keys in
+# every year and carry the reference calendar's fuller name for the eve.
+def _easter_keys_apply(keyspace, d) -> bool:
+    if keyspace not in ("E", "EB"):
+        return True
+    a = _hinge_anchors(d.year)
+    return not (a["TR"] < d < a["SUMMER_EVE"] - datetime.timedelta(days=1))
+
+
 def _lookup(d: datetime.date, tables=None):
     if tables is None:
         tables = _TABLES
@@ -2514,6 +3119,8 @@ def _lookup(d: datetime.date, tables=None):
             key = f"{m:02d}-{dd:02d}"
         else:
             if ks not in cs:           # winter keyspace not applicable to this date
+                continue
+            if not _easter_keys_apply(ks, d):
                 continue
             key = cs[ks]
             win = WINDOWS[ks]
@@ -3126,6 +3733,48 @@ def _drop_owned_companions(label: str, d: datetime.date) -> str:
     return ObservanceName.parse(label).without(drop).render()
 
 
+# --------------------------------------------------------------------------- #
+# A packed day is named as the year's own Second Volume row names it
+#
+# Which pool canons share a day varies by year-type (see _PACKED_POOLS), and a table key
+# is a coordinate shared by several year-types, so the entry stores the name most of its
+# years print. Where the Second Volume row for THIS year's type is laid down
+# (second_volume_laydown.tsv -> _CYCLE_SAINTS) and keeps the same head canon with the same
+# readings, the row is the better witness for the companions: it is the printed line for
+# the year, e.g. "Cyricus and Julitta, Vahan of Goghtn, Gordius ..." on January 22 of
+# section Կ (p588.039-042), where the stored name lacks Vahan. On every cached day that
+# has such a row (282 days, 2001-2026) the row's canons are the ones sacredtradition.am
+# names. The readings are untouched: they are the head canon's either way.
+#
+# The row only ever ADDS a companion here. Where it names fewer canons than the stored
+# name, the companion it leaves out has a day of its own in the row's year-type, and
+# withdrawing it is _drop_owned_companions' decision: that overlay checks that the engine
+# really does lay the canon down elsewhere in the year, which for a year-type the cache
+# never saw it may not yet do.
+# --------------------------------------------------------------------------- #
+
+
+def _named_by_second_volume_row(label: str, d: datetime.date, readings) -> str:
+    """``label`` named as this year's Second Volume row names the day, when that row has
+    the same head canon and the same readings and names every canon ``label`` has plus at
+    least one more. Returns ``label`` unchanged in every other case (no row, another
+    head, a row with fewer canons, a label that carries anything besides pool canons, or
+    a row the catalog cannot resolve)."""
+    stored = _pool_components(label)
+    if not stored or len(stored) != len(ObservanceName.parse(label)):
+        return label
+    row = _cycle_saint(d)
+    if row is None or row[3] != list(readings) or not row[2]:
+        return label
+    printed = _pool_components(row[2])
+    if (len(printed) != len(ObservanceName.parse(row[2]))
+            or printed[0][1] != stored[0][1]):
+        return label
+    if not {sid for _text, sid in stored} < {sid for _text, sid in printed}:
+        return label
+    return row[2]
+
+
 def _stored_generated_component(name, sid, has_shape):
     """The component of ``name`` that IS the observance ``sid``, else the first whose text
     has the right shape.
@@ -3399,11 +4048,10 @@ def compute_armenian_lectionary(target_date: datetime.date,
     means "this day did not resolve" and nothing else -- check it before reading the
     attributes, as on a thin checkout (no ``observance_catalog.json``) every day is ``[]``.
 
-    Raises ``ValueError`` for a date outside ``MIN_YEAR``-``MAX_YEAR``. Outside that window
-    the engine has no validated data and would otherwise return an internal absence-marker
-    dressed as a name -- the very strings ``tests/test_observance_contract.py`` forbids inside
-    it. :func:`calculate_liturgical_mode` is NOT restricted this way; it is pure arithmetic
-    on the paschal cycle and correct for any date.
+    Raises ``ValueError`` for a date outside ``MIN_YEAR``-``MAX_YEAR``: by default, before
+    1924, the year the Armenian Church adopted the Gregorian calendar. There is no upper
+    limit by default. :func:`calculate_liturgical_mode` is NOT restricted this way; it is
+    pure arithmetic on the paschal cycle and correct for any date.
     """
     if language not in SUPPORTED_LANGUAGES:
         raise ValueError(
@@ -3412,7 +4060,8 @@ def compute_armenian_lectionary(target_date: datetime.date,
     if not MIN_YEAR <= target_date.year <= MAX_YEAR:
         raise ValueError(
             f"date {target_date.isoformat()} is outside the supported range "
-            f"{MIN_YEAR}-{MAX_YEAR}; readings are validated only for those years "
+            f"({_supported_range_text()}); the Armenian Church adopted the Gregorian "
+            f"calendar on 1 January 1924 "
             f"(override with LECTIONARY_MIN_YEAR / LECTIONARY_MAX_YEAR)")
     result = _compute_lectionary(target_date)
     readings = result.get("ReadingsList", [])
@@ -3469,8 +4118,28 @@ class _TierResult:
 #
 # A tier's Note is the prose it hands the consumer to explain the provenance and
 # the confidence of what it served. They are hoisted here so the ladder itself
-# reads as thirteen short decisions rather than thirteen paragraphs of text.
+# reads as twelve short decisions rather than twelve paragraphs of text.
 # --------------------------------------------------------------------------- #
+
+_NOTE_SECOND_VOLUME_ROW = (
+    "Day set by the Tonatsoyts Second Volume calendar for this year type (matched by this "
+    "year's Easter date; a leap year reads January and February from the next section, as "
+    "the book directs): the observance the printed line names, with its own proper "
+    "readings -- on a line that joins two, those of the first named. No year of this type "
+    "is in the reference calendar, so the printed line is served in place of the validated "
+    "table's entry for the day. Source-derived, not cross-year cache-validated.")
+
+_NOTE_SECOND_VOLUME_IR_1 = (
+    "Day set by inferred rule IR-1 (docs/sources/inferred-rules.md), not by a printed "
+    "line. A leap year reads the Tonatsoyts Second Volume from two sections; where the two "
+    "as printed would keep a saint of the post-Nativity pool twice, or not at all, the "
+    "saint is kept once, as the book's own leap-year notes do for the pairs they name. The "
+    "readings are the proper of the first saint named. Not printed and not cross-year "
+    "cache-validated; filter on Source/Confidence if you need only printed or validated "
+    "days.")
+
+# Inferred rule id (the fourth element of a laydown record) -> the Note that names it.
+_NOTE_SECOND_VOLUME_INFERRED_RULES = {"IR-1": _NOTE_SECOND_VOLUME_IR_1}
 
 _NOTE_PRELENT_COHORT = (
     "Readings from the Tōnats'oyts First Volume (pp.464-465); the Second Volume "
@@ -3494,11 +4163,6 @@ _NOTE_GENERATIVE_SAINT = (
     "(this saint-weekday is under-sampled in the reference data). Filter on "
     "Source/Confidence if you need only provably-validated readings.")
 
-_NOTE_GENERATIVE_CONTINUA = (
-    "Best-guess readings from the Fast-of-the-Assumption lectio-continua (modal "
-    "reading for this fast-day position); not cross-year validated. Filter on "
-    "Source/Confidence if you need only provably-validated readings.")
-
 _NOTE_ANNUNCIATION = (
     "Best-guess readings from the Annunciation collision rule (Tonatsooyts "
     "pp. 486-488): the fixed Annunciation proper combined with the movable "
@@ -3507,13 +4171,36 @@ _NOTE_ANNUNCIATION = (
     "reduced, so this is not cross-year validated. Filter on Source/Confidence if "
     "you need only validated readings.")
 
+_NOTE_ANNUNCIATION_CANON = (
+    "Readings by the Canon of the Annunciation (Tonatsooyts First Volume "
+    "pp.486-487): the feast's seven proper readings, combined with the readings of "
+    "the Lent, Holy Week or Eastertide day April 7 falls on as the canon directs "
+    "for that day. Derived from the printed rubric, not cross-year validated "
+    "against sacredtradition.am.")
+
+_NOTE_ANNUNCIATION_SIXTH_SUNDAY = (
+    "Readings by inferred rule IR-5 (docs/sources/inferred-rules.md). The Annunciation "
+    "(Apr 7) falls on the Sixth Sunday of Great Lent. The Canon of the Annunciation "
+    "(Tonatsooyts First Volume pp.486-487) has no sentence for the Sunday's readings; "
+    "the Sunday's morning Gospel is read, then the feast's seven proper readings, then "
+    "the Sunday's three Midday readings. Not cross-year validated. Filter on "
+    "Source/Confidence if you need only validated readings.")
+
+_NOTE_PRESENTATION_ON_BAREKENDAN = (
+    "Readings by inferred rule IR-7 (docs/sources/inferred-rules.md). The Presentation "
+    "of the Lord (Feb 14) falls on a Barekendan Sunday. The Tōnats'oyts names both on "
+    "the day and does not say what becomes of the Sunday's Midday readings; the feast's "
+    "readings are read and then the Barekendan Sunday's three Midday readings. Not "
+    "cross-year validated. Filter on Source/Confidence if you need only validated "
+    "readings.")
+
 _NOTE_PRESENTATION_EVE = (
-    "Best-guess readings for the eve of the Presentation of the Lord (Feb 14): the "
-    "day's own base proper combined with the fixed Presentation-eve block "
-    "(Tonats'oyts First Vol p.462). This year's Easter offset is single-sample, so "
-    "the strict PrLE keyspace could not validate it; the composite errs toward a "
-    "superset and is not cross-year validated. Filter on Source/Confidence if you "
-    "need only validated readings.")
+    "Readings for February 13 by the canon of the Presentation of the Lord (Tonats'oyts "
+    "First Volume pp.462-463): the day's own readings, read at the Midday hour, followed "
+    "by the six readings of the eve of the Presentation, read in the evening. The day's "
+    "own observance follows the First Volume, or the Second Volume's calendar for the "
+    "year type where it names one for February 13. Source-derived: this year's Easter "
+    "offset is not cross-year validated against sacredtradition.am.")
 
 _NOTE_FIRST_VOLUME_WINTER_CONTINUA = (
     "Source-derived readings from the Tōnats'oyts First-Volume movable ordinary-time "
@@ -3524,13 +4211,21 @@ _NOTE_FIRST_VOLUME_WINTER_CONTINUA = (
     "Source/Confidence if you need only validated readings.")
 
 _NOTE_FIRST_VOLUME_SUMMER_CONTINUA = (
-    "Source-derived readings from the Tōnats'oyts First-Volume movable ordinary-time "
-    "continua (after-Transfiguration summer arc: the winter 1-2 Timothy + John "
-    "continua bridged forward per the p.460/line-75 rubric, pp.458-460). This position "
-    "is reached only in the earliest-Easter years (e.g. 2008), so it is single-sample "
-    "in the cache and not cross-year validated; the readings are taken from the source "
-    "directly and byte-match the ground truth. Filter on Source/Confidence if you need "
-    "only validated readings.")
+    "Readings from the Tōnats'oyts First Volume. This year has more weeks between the "
+    "Transfiguration and the Fast of the Assumption than the First Volume prints, and "
+    "its rubric (p.519) fills them from the pattern printed after the Theophany octave "
+    "(pp.459-460, 1-2 Timothy with John): this day is read as that rubric names it. "
+    "Source-derived, not cross-year validated against the reference calendar.")
+
+_NOTE_FIRST_VOLUME_SUMMER_CONTINUA_NEXT_UNREAD = (
+    "Readings by inferred rule IR-3 (docs/sources/inferred-rules.md). This year has more "
+    "weeks between the Transfiguration and the Fast of the Assumption than the "
+    "Tōnats'oyts First Volume prints, and its rubric (p.519) fills them from the pattern "
+    "printed after the Theophany octave (pp.459-460, 1-2 Timothy with John). The reading "
+    "the rubric names for this day was already read in January this year, so the next "
+    "unread reading of the pattern is given instead. The Tōnats'oyts does not state "
+    "this; it follows the published calendars in every year checked. Filter on "
+    "Source/Confidence if you need only validated readings.")
 
 _NOTE_JOHN_FORERUNNER = (
     "Nativity of John the Forerunner (nominal Jan 14) transferred to this "
@@ -3539,18 +4234,60 @@ _NOTE_JOHN_FORERUNNER = (
     "(Tonats'oyts p. 464).")
 
 _NOTE_NATIVITY_OCTAVE = (
-    "Best-guess readings: in this extreme-early-Easter year the eighth-day Nativity "
-    "octave (Jan 13) coincides with the eve of the Fast of Catechumens (Easter-70) and "
-    "both are celebrated with Liturgy (Tonats'oyts p. 464). The octave proper is "
-    "combined with the eve's validated Liturgy; the flat slots carry no Matins/Liturgy "
-    "structure so this errs toward a superset and is not cross-year validated. Filter "
-    "on Source/Confidence if you need only validated readings.")
+    "Readings by inferred rule IR-4 (docs/sources/inferred-rules.md). In this "
+    "extreme-early-Easter year the octave day of the Nativity (Jan 13) falls on the "
+    "Barekendan Sunday of the Fast of the Catechumens (Easter-70). The Tōnats'oyts names "
+    "both on the day and gives no order of readings; both sets are read whole, the "
+    "octave day's first and then the Barekendan's. Not cross-year validated. Filter on "
+    "Source/Confidence if you need only validated readings.")
 
 _NOTE_FALLBACK = (
     "This day falls in the winter ferial zone whose ordered saint/fast tracks are not "
     "yet modeled; readings unavailable.")
 
 
+def _tier_presentation_on_barekendan(d):
+    # The Presentation of the Lord (Feb 14) on a Barekendan Sunday: the feast's readings,
+    # then the Sunday's three Midday readings. Inferred rule IR-7; the print names both
+    # and is silent on the Sunday's Midday. Above the validated table because the table's
+    # entry for Feb 14 is the feast alone, the same in every year.
+    pb = _presentation_on_barekendan(d)
+    if pb is None:
+        return None
+    label, refs = pb
+    return _TierResult(
+        label=label, season=season_for("C", "02-14"), readings=refs,
+        source="generative-composite", confidence="inferred-rule",
+        note=_NOTE_PRESENTATION_ON_BAREKENDAN)
+
+
+def _tier_second_volume_row(d):
+    # The Second Volume's own row for the date, in a year type (Easter month-day and leap
+    # parity) with no year in the reference cache -- where the validated table below can
+    # only replay a coordinate it was never compared on. First on the ladder for that
+    # reason, and above the pre-Lent cohort because the rows that join or move a cohort
+    # feast are the Second Volume's too. See _second_volume_row.
+    row = _second_volume_row(d)
+    if row is None:
+        return None
+    label, refs, season, rule = row
+    below = next(r for r in (tier(d) for tier in _TIERS[_TIERS.index(
+        _tier_second_volume_row) + 1:]) if r is not None)
+    if rule is not None:
+        # A row the print does not have: never passed off as the table's or the print's.
+        return _TierResult(
+            label=label, season=season or below.season, readings=refs,
+            source="second-volume-cycle", confidence="inferred-rule",
+            note=_NOTE_SECOND_VOLUME_INFERRED_RULES[rule])
+    if (below.label == label and below.readings == refs
+            and below.confidence != "best-guess"):
+        # The ladder below already serves the printed row, name and readings: the day
+        # keeps the provenance it has (two witnesses agree; nothing is being corrected).
+        return None
+    return _TierResult(
+        label=label, season=season or below.season, readings=refs,
+        source="second-volume-cycle", confidence="source-derived",
+        note=_NOTE_SECOND_VOLUME_ROW)
 def _tier_prelent_cohort(d):
     # Pre-Lent martyr cohort (Sargis/Atom/Sukias/Voskian/Ghevond): readings taken
     # directly from the Tōnats'oyts First Volume pp.464-465 (source-derived, verse ranges
@@ -3563,7 +4300,8 @@ def _tier_prelent_cohort(d):
     _sid, label, refs = pc
     return _TierResult(
         label=label, season="Pre-Lent", readings=refs,
-        source="first-volume-cohort", note=_NOTE_PRELENT_COHORT)
+        source="first-volume-cohort", confidence=_prelent_cohort_confidence(d),
+        note=_NOTE_PRELENT_COHORT)
 
 
 def _tier_validated_table(d):
@@ -3582,6 +4320,8 @@ def _tier_validated_table(d):
         return _TierResult(
             label=label, season=season, readings=refs, source="validated-table",
             confidence="validated", note=_NOTE_ALITURGICAL)
+    # A packed saint-day carries the companions this year's Second Volume row names.
+    label = _named_by_second_volume_row(label, d, refs)
     return _TierResult(label=label, season=season, readings=refs,
                        source="validated-table")
 
@@ -3610,15 +4350,6 @@ def _tier_cycle_saint(d):
     if cy is None:
         return None
     zone, sid, label, refs = cy
-    companions = _tr_saint_companions(d)
-    if companions and label:
-        companion_text = [_OBSERVANCE_CATALOG.get(csid, {}).get("en")
-                           for csid in companions]
-        if all(companion_text):
-            name = ObservanceName.parse(label)
-            for text in companion_text:
-                name = name.with_tail(text)
-            label = name.render()
     return _TierResult(
         label=label or "(commemoration)", season=season_for(zone + "Saint", sid),
         readings=refs, source="second-volume-cycle", confidence="source-derived",
@@ -3641,34 +4372,14 @@ def _tier_generative_saint(d):
         note=_NOTE_GENERATIVE_SAINT)
 
 
-def _tier_generative_continua(d):
-    # Generative continua best-guess: the Fast-of-the-Assumption Wed/Fri continua
-    # tail (a window no grid slot covers, whose deep positions carry long-summer
-    # variants the strict filter cannot ship). Labeled, never validated.
-    gc = _generative_continua(d)
-    if gc is None:
-        return None
-    return _TierResult(
-        # The position label, not a frozen "Fast day": this is a calendar-derived
-        # component, and a readings tier stating one in its own words is the defect
-        # build_table.unanimous_feast exists to prevent -- it just was not reachable
-        # from the table, so nothing caught it. The literal was correct until the
-        # weekly fast learned its weekday, at which point these 16 Wed/Fri days
-        # disagreed with the rule that names every other one of them, and the marker
-        # (matching _POSITION_COMPONENT_RE) suppressed the split rather than losing
-        # to it. Asking _position_label makes drift impossible by construction.
-        # The fallback keeps the contract that a served name is never empty.
-        label=_position_label(d) or "Fast day", season="Fast of the Assumption",
-        readings=gc, source="generative-continua", confidence="best-guess",
-        note=_NOTE_GENERATIVE_CONTINUA)
-
-
 def _tier_annunciation(d):
-    # Annunciation (Apr 7) collision composite best-guess: the validated AnnE
-    # keyspace had no entry for this year's Easter offset (a single-sample or unseen
-    # collision). The Tonatsooyts canon (pp. 486-488) prescribes the readings
-    # deterministically by combining the fixed proper with the movable day it lands
-    # on; we ship that, labeled best-guess. See _annunciation_composite.
+    # Annunciation (Apr 7) collision composite: the validated AnnE keyspace had no
+    # entry for this year's Easter offset (a single-sample or unseen collision). The
+    # Canon of the Annunciation (First Volume p486.055-p487.041) prescribes the readings
+    # by combining the fixed proper with the movable day it lands on; we ship that as
+    # source-derived, except at the two offsets the canon does not settle by itself: the
+    # Sixth Sunday of Lent follows inferred rule IR-5, and the Saturday of St. Gregory's
+    # Descent stays best-guess. See _annunciation_composite.
     ac = _annunciation_composite(d)
     if ac is None:
         return None
@@ -3687,6 +4398,16 @@ def _tier_annunciation(d):
             _annun, lambda _: True).render()
     else:                                         # Lent/Holy Week: the movable day leads
         _name = ObservanceName.parse(_base).with_tail(_annun).render()
+    if _annunciation_is_canon_settled(d):
+        return _TierResult(
+            label=_name, season="Annunciation", readings=ac,
+            source="first-volume-canon", confidence="source-derived",
+            note=_NOTE_ANNUNCIATION_CANON)
+    if _e_off in _ANN_INFERRED_RULE:
+        return _TierResult(
+            label=_name, season="Annunciation", readings=ac,
+            source="generative-composite", confidence="inferred-rule",
+            note=_NOTE_ANNUNCIATION_SIXTH_SUNDAY)
     return _TierResult(
         label=_name, season="Annunciation", readings=ac,
         source="generative-composite", confidence="best-guess",
@@ -3694,54 +4415,61 @@ def _tier_annunciation(d):
 
 
 def _tier_presentation_eve(d):
-    # Presentation-eve (Feb 13) collision composite best-guess: the validated PrLE
-    # keyspace had no entry for this year's Easter offset (a single-sample near-Easter
-    # year). Compose the day's base proper with the fixed Presentation-eve block
-    # (Tonats'oyts First Vol p.464/467); labeled best-guess. See _presentation_eve_composite.
-    pe = _presentation_eve_composite(d)
-    if pe is None:
+    # Eve of the Presentation of the Lord (Feb 13) at an Easter offset the validated PrLE
+    # keyspace has no entry for: the day's own readings, then the six eve readings, as
+    # the canon lays the day out (Tonats'oyts First Volume p462.056-p463.009). The rule
+    # is the book's, so the day is source-derived rather than a guess. See
+    # _presentation_eve_composite.
+    if (d.month, d.day) != (2, 13):
         return None
-    # Name the day by its movable/base commemoration (the pre-Lent cohort martyr, or
-    # the Lenten day it falls on) the way the source does -- the Presentation eve is
-    # a co-celebrated reading block, not the day's headline. When no base commemoration
-    # resolves (an extreme-Easter ferial) the day is left to its regenerated position
-    # label alone: the source names 2011-02-13 "Fifth Sunday after Nativity — Eve of
-    # Fast of Catechumens" and never "Eve of the Presentation of the Lord", so
-    # inventing that eve here shipped a name the source contradicts.
-    _name = _collision_base_observance(d) or ""
+    base = _presentation_eve_base(d)
+    if base is None:
+        return None
+    # Name the day by its own observance (the pre-Lent cohort martyr, the saint the
+    # Second Volume sets on it, or the Lenten day it falls on) the way the source does --
+    # the eve of the Presentation is an evening office, not the day's headline. When the
+    # day has no commemoration of its own (an extreme-Easter ferial) it is left to its
+    # regenerated position label alone: the source names 2011-02-13 "Fifth Sunday after
+    # Nativity — Eve of Fast of Catechumens" and never "Eve of the Presentation of the
+    # Lord", so inventing that eve here shipped a name the source contradicts.
     return _TierResult(
-        label=_name, season="Presentation", readings=pe,
-        source="generative-composite", confidence="best-guess",
+        label=base[0] or "", season="Presentation",
+        readings=_presentation_eve_composite(d),
+        source="first-volume-composite", confidence="source-derived",
         note=_NOTE_PRESENTATION_EVE)
 
 
 def _tier_first_volume_winter_continua(d):
     # First-Volume movable ordinary-time continua (winter arc): a single-sample
     # after-Theophany day (latest-Easter winters 2011/2022) the strict table can't cover.
-    # Source-derived from the First Volume (pp.458-460/462/517-519); best-guess, never
-    # validated. See _first_volume_continua.
+    # Source-derived from the First Volume (p460.052-054 with pp.517-519, and p462.038-049)
+    # at the position the Second Volume's calendar for the year type gives it; never
+    # cache-validated. See _first_volume_continua.
     fv = _first_volume_continua(d)
     if fv is None:
         return None
     return _TierResult(
         label="(movable ordinary-time reading)", season="After Theophany",
-        readings=fv, source="first-volume-continua", confidence="best-guess",
+        readings=fv, source="first-volume-continua", confidence="source-derived",
         note=_NOTE_FIRST_VOLUME_WINTER_CONTINUA)
 
 
 def _tier_first_volume_summer_continua(d):
-    # First-Volume movable ordinary-time continua (summer arc): the after-Transfiguration
-    # Sundays reached as a blank only in the earliest-Easter years (2008). Source-derived
-    # from the First Volume (winter 1-2 Timothy + John continua bridged forward per the
-    # p.460/line-75 rubric); best-guess, never validated. See _first_volume_summer_continua.
+    # The after-Vardavar weeks the First Volume reads from the after-octave pattern
+    # (p519.041-049): the Fourth to Sixth Sundays and their Wednesdays and Fridays in the
+    # year-types the validated table does not hold. Source-derived where the day is read
+    # as the rubric names it; by inferred rule IR-3 where it takes the next reading of the
+    # pattern because January read that one. See _first_volume_summer_continua.
     sv = _first_volume_summer_continua(d)
     if sv is None:
         return None
-    label, refs = sv
+    label, refs, as_printed = sv
     return _TierResult(
         label=label, season="After Transfiguration", readings=refs,
-        source="first-volume-continua", confidence="best-guess",
-        note=_NOTE_FIRST_VOLUME_SUMMER_CONTINUA)
+        source="first-volume-continua",
+        confidence="source-derived" if as_printed else "inferred-rule",
+        note=(_NOTE_FIRST_VOLUME_SUMMER_CONTINUA if as_printed
+              else _NOTE_FIRST_VOLUME_SUMMER_CONTINUA_NEXT_UNREAD))
 
 
 def _tier_john_forerunner(d):
@@ -3760,9 +4488,9 @@ def _tier_john_forerunner(d):
 
 
 def _tier_nativity_octave(d):
-    # Nativity octave (Jan 13) co-celebrating with the eve of the Fast of Catechumens
-    # in an extreme-early-Easter year (Easter-70 falls on Jan 13). Best-guess superset
-    # (never drops a GT reading); labeled generative, never validated.
+    # Nativity octave day (Jan 13) on the Barekendan Sunday of the Fast of Catechumens
+    # in an extreme-early-Easter year (Easter-70 falls on Jan 13). Inferred rule IR-4:
+    # both sets whole, the octave day's first. Never validated.
     no = _nativity_octave_composite(d)
     if no is None:
         return None
@@ -3770,7 +4498,7 @@ def _tier_nativity_octave(d):
         label=_catalog_text("feast_of_naming_of_our_lord",
                             "Feast of the Naming of Our Lord Jesus Christ"),
         season="Nativity Octave", readings=no, source="generative-composite",
-        confidence="best-guess", note=_NOTE_NATIVITY_OCTAVE)
+        confidence="inferred-rule", note=_NOTE_NATIVITY_OCTAVE)
 
 
 def _tier_fallback(d):
@@ -3796,8 +4524,10 @@ def _tier_fallback(d):
 
 
 _TIERS = (
+    _tier_presentation_on_barekendan,
+    _tier_second_volume_row,
     _tier_prelent_cohort, _tier_validated_table, _tier_embedded_composite,
-    _tier_cycle_saint, _tier_generative_saint, _tier_generative_continua,
+    _tier_cycle_saint, _tier_generative_saint,
     _tier_annunciation, _tier_presentation_eve,
     _tier_first_volume_winter_continua, _tier_first_volume_summer_continua,
     _tier_john_forerunner, _tier_nativity_octave, _tier_fallback,

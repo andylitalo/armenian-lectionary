@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from dev.audit_duplicate_commemorations import findings                # noqa: E402
 from armenian_lectionary.engine import (                               # noqa: E402
-    MAX_YEAR, MIN_YEAR, _OBSERVANCE_SEP, _canons_with_own_day, compute_armenian_lectionary,
+    REFERENCE_MAX_YEAR as MAX_YEAR, REFERENCE_MIN_YEAR as MIN_YEAR, _OBSERVANCE_SEP, _canons_with_own_day, compute_armenian_lectionary,
 )
 from tests._catalog_expectations import text                           # noqa: E402
 
@@ -155,10 +155,17 @@ class TestUnpackingMatchesTheSource(unittest.TestCase):
 
         These read correctly before the override; pinned so a year-type key that was too
         loose fails here rather than passing silently.
+
+        2008-07-24 used to be listed here and is not such a year-type: 2008 (Easter March
+        23) reads section Բ, which refers to Ա a day later (p561.002-006), and Ա prints
+        Cyricus alone (p558.049-050) and Gordius with Vahan (p558.056-058).
+        sacredtradition.am prints the same on both days of 2008.
         """
-        for iso in ("2005-07-28", "2008-07-24", "2016-07-28"):
+        for iso in ("2005-07-28", "2016-07-28"):
             with self.subTest(iso):
                 self.assertIn("Gordius", self._day(iso)["Liturgical Day"])
+        self.assertEqual(text("cyricus_and_his_mother"),
+                         self._day("2008-07-24")["Liturgical Day"])
 
     def test_taregir_e_march_matches_p571(self):
         """2027 (Gregorian Easter 03-28) is taregir Ē -- source-independent, so 2027 is
@@ -195,8 +202,10 @@ class TestUnpackingMatchesTheSource(unittest.TestCase):
         ("29. Thursday. Vahan of Goghtn, and Gordius, Polyeuctus, and Gregory."), but the
         second-volume-cycle tier's own schema (one saint id per date) has no way to say so
         -- unlike the validated-table tier's packing, which stores the whole line as text.
-        engine._TR_SAINT_COMPANION_OVERRIDES appends the companion's catalog text without
-        touching readings, which stay Vahan's (docs section 7, "the day's readings are the
+        That was true of the old artifact and was patched by a one-pair override in the
+        engine; second_volume_cycles.json now stores every canon the line names (p571.055-
+        057 here), so the name comes from the data and the override is gone. The readings
+        stay Vahan's (docs section 7, "the day's readings are the
         head canon's"). Gordius/Polyeuctus/Grigoris are served on no other day of 2027.
         """
         served = self._day("2027-07-29")
@@ -234,14 +243,18 @@ class TestUnpackingMatchesTheSource(unittest.TestCase):
         Checked against the First Volume itself (p.461), which gives each canon its own
         four readings. That the served propers are still the HEAD's -- Anton's on the day
         Tryphon left, Vahan's on the day Eugenia left -- is what makes this a name change
-        rather than a day changing hands.
+        rather than a day changing hands. 2008-07-28 names Gordius after Vahan because
+        the print does (section Ա p558.056-058, read a day later by Բ, p561.002-006) and
+        sacredtradition.am does too; the readings are still Vahan's.
         """
         anton = ["Proverbs 21.15-24", "Isaiah 19.19-21",
                  "St. Paul's Epistle to the Hebrews 11.32-40", "Matthew 10.37-42"]
         vahan = ["Proverbs 7.1-7", "Ezekiel 12.17-19",
                  "St. Paul's Epistle to the Romans 8.12-27", "Luke 9.23-27"]
+        vahan_day = (text("vahan_of_goghtn") + _OBSERVANCE_SEP
+                     + text("gordius_polyeuctus_and_grigoris"))
         for iso, name, propers in (("2002-01-17", text("hermit_st_anton"), anton),
-                                   ("2008-07-28", text("vahan_of_goghtn"), vahan)):
+                                   ("2008-07-28", vahan_day, vahan)):
             with self.subTest(iso):
                 served = self._day(iso)
                 self.assertEqual(name, served["Liturgical Day"])

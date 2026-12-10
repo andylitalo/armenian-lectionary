@@ -6,6 +6,13 @@
 > translation. Codes resolved against `great_paschal_cycle_index.csv` (year→taregir)
 > and `second_volume_index.csv` (taregir→page).
 >
+> **Superseded 2026-12.** All nine printed leap notes are now rows of
+> `docs/sources/second_volume_laydown.tsv` (parity `leap`), and a leap year reads January
+> and February from its first letter's section. Two statements below are wrong and are kept
+> only as history: 2016 is not pair ՍՌ (by its Gregorian Easter, March 27, it reads section
+> Զ, pair ԷԶ, which has no printed note), and the Չ note reads ՉՈ on the page (p610.038).
+> See `docs/sources/verification-verify-second-volume.md`.
+>
 > **Status: partially wired (2026-07-03).** The one in-window leap taregir that produces a
 > genuine leap/non-leap *divergence* on a shared Gregorian Easter date — **ՍՌ** (Easter
 > 03-27, served by leap 2016 and non-leap 2005) — is now encoded as a leap-parity summer
@@ -122,5 +129,9 @@ in August/September (e.g. taregir Ր), so it ships only where the cache agrees.
 Separately, the two continua misses (2015/2026-08-05) were a **bucket collision**, not a
 saint march: the Fast-of-the-Assumption Wed/Fri continua at span-28 index 7 carries a
 genuine per-type variant (`2Tim 2.20-26` for Easter 04-05 vs `1Tim 5.17-6.5` for 04-04)
-that the old `(span, idx, wd)` modal shipped wrong. `dev/build_continua.py` now bands the
-bucket by Gregorian Easter md as well, separating them (0 ambiguous buckets).
+that the old `(span, idx, wd)` modal shipped wrong. `dev/build_continua.py` then banded the
+bucket by Gregorian Easter md as well. That modal table and its build script are retired:
+the two readings differ because January reaches the Second Wednesday of the after-octave
+pattern when Easter is April 5 and not when it is April 4, and
+`engine._first_volume_summer_continua` now computes that from the First Volume's rubric
+(see `verification-verify-summer.md`).

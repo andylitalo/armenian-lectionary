@@ -69,7 +69,7 @@ from armenian_lectionary.engine import (                              # noqa: E4
     _OBSERVANCE_SEP, _ORDINAL_WORDS, _compute_lectionary, _eve_label,
     _eve_coordinate, _observance_id_from_coordinate, _observance_id_from_readings,
     _position_coordinate, generated_observance_id,
-    _position_label, compute_armenian_lectionary, MAX_YEAR, MIN_YEAR, fixed_date_label,
+    _position_label, compute_armenian_lectionary, REFERENCE_MAX_YEAR as MAX_YEAR, REFERENCE_MIN_YEAR as MIN_YEAR, fixed_date_label,
 )
 
 DEV_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -461,7 +461,7 @@ def build_readings_index(ground_truth):
       ``validated-table``. A disagreeing occurrence is excluded there only when it is
       independently provable to belong elsewhere: its pre-overlay commemoration
       (``_compute_lectionary(d)["Liturgical Day"]``) must have exactly one reading set
-      across ALL its own occurrences globally, on at least one date that does not also
+      across ALL its own occurrences in that ``Source`` tier, on at least one date that does not also
       carry this label -- the second condition rules out a SELF-referential
       "commemoration" (a civil-year-unanimous table entry that already bakes this
       label's own text into its stored ``"feast"`` field, which would otherwise look
@@ -552,8 +552,11 @@ def build_readings_index(ground_truth):
         base = _compute_lectionary(d)
         readings = tuple(base["ReadingsList"])         # unaffected by any overlay
         commem = base["Liturgical Day"]
-        commemoration_readings.setdefault(commem, set()).add(readings)
-        commemoration_dates.setdefault(commem, set()).add(d)
+        # Per Source tier, like the label's own occurrences below: the Presentation of
+        # the Lord has one reading set wherever the validated table serves it, and a
+        # longer one on the Barekendan Sundays an inferred rule serves (engine IR-7).
+        commemoration_readings.setdefault((commem, base["Source"]), set()).add(readings)
+        commemoration_dates.setdefault((commem, base["Source"]), set()).add(d)
         for kind, label, coordinate in (
                 ("position", _position_label(d), _position_coordinate(d)),
                 ("eve", _eve_label(d), _eve_coordinate(d))):
@@ -589,8 +592,9 @@ def build_readings_index(ground_truth):
             these_dates = {d for _r, _commem, d in occurrences}
             unexplained = {
                 r for r, commem, _d in occurrences
-                if commemoration_readings.get(commem) != {r}
-                or not (commemoration_dates.get(commem, set()) - these_dates)
+                if commemoration_readings.get((commem, dominant_tier)) != {r}
+                or not (commemoration_dates.get((commem, dominant_tier), set())
+                        - these_dates)
             }
             if unexplained:
                 readings_set = unexplained

@@ -6,6 +6,98 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 
 ## [Unreleased]
 
+## [2.2.0] — 2026-12-10
+
+The engine was verified against the printed Տօնացոյց (Jerusalem, 1915) for every year type,
+and against official Օրացոյց where the print is silent. How each day is derived, and the
+inferred rules, are in the README and `docs/sources/`.
+
+### Added
+- **Any date from 1924 is served.** `MIN_YEAR` is 1924, the year the Armenian Church
+  adopted the Gregorian calendar; there is no upper limit (`MAX_YEAR` is the last year the
+  date type can compute). `REFERENCE_MIN_YEAR` / `REFERENCE_MAX_YEAR` (2001–2027) name the
+  years checked day by day. The API's `supported_range.max_year` is `null`.
+- **`Confidence: "inferred-rule"`**, with a `Note` naming the rule, on days the print does
+  not state and an adopted rule of `docs/sources/inferred-rules.md` decides (225 days in
+  2001–2532). `"best-guess"` is no longer served on any day from 1924 to 2532.
+- **New `Source` values** `first-volume-composite`, `first-volume-canon`; consumers that
+  switch on `Source` should add them. `generative-continua` is retired.
+
+### Changed
+- **In year types with no year in the 2001–2026 reference calendar, the engine serves the
+  row the Տօնացոյց Second Volume prints for the date**, not the validated table's replayed
+  coordinate (new first tier; `Source: second-volume-cycle`). 618 days in 2032–2532 change,
+  none in 2001–2027: 347 movable-saint days take the printed saint and readings, and 152
+  take printed transfers and joined days (e.g. Easter April 22: the Descent into the Pit on
+  March 24, the Annunciation alone on April 7). No saint is kept twice in one liturgical
+  year (was 199 such days).
+- **Annunciation on the Sixth Sunday of Lent** (e.g. 2019): the Sunday's Gospel, the
+  feast's seven, then the Sunday's three Midday readings (IR-5).
+- **Annunciation on Great Monday to Wednesday** (2004, 2009, 2020) lists its readings in the
+  order of the offices: the day's morning Gospel, the feast's seven, then the day's evening
+  Books and Gospel. Same readings, new order.
+- **November 25, when Gregory the Wonderworker and Nicholas share a Saturday** (2006,
+  2017, 2023), lists Gregory's canon with the Gospel last, as the print has it (Wisdom,
+  Malachi, 1 Peter, John). Same readings, new order.
+- Packed saint-days name the companion the year's Second Volume row names (e.g.
+  2026-01-22 adds Vahan of Goghtn). Names only.
+- **February 13 (eve of the Presentation) is source-derived, and never withheld.** The
+  canon of the Presentation (Tōnatsooyts First Volume p. 462–463) states the day's shape —
+  the day's own readings at the Midday hour, then the six readings of the eve — so the 369
+  days of 2001–2532 formerly served as `generative-composite` / `best-guess` are now
+  `Source: "first-volume-composite"`, `Confidence: "source-derived"`, with the same
+  readings. The 5 years with Easter on April 25 (2038, 2190, 2258, 2326, 2410), formerly
+  `algorithmic-estimate` with no readings, are served: Sts. Thaddeus and Sandukht (Second
+  Volume, year type Փ) followed by the eve. **A new `Source` value** — consumers that
+  switch on `Source` should add it.
+- **The weeks between the Transfiguration and the Fast of the Assumption follow the First
+  Volume's rubric (p.519) instead of a modal table.** The Fourth to Sixth Sundays and their
+  Wednesdays and Fridays are read from the pattern printed after the Theophany octave
+  (pp.459-460). 164 Wednesdays and Fridays of 2001-2532 that were served without readings
+  now have them. The `generative-continua` source is retired: those days are
+  `first-volume-continua`, `source-derived` where read as the rubric names them and
+  `inferred-rule` (IR-3) where the reading moves on because January already read it. No served
+  reading in 2001-2027 changes. `continua_sequence.json` and `dev/build_continua.py` are
+  removed. See `docs/sources/verification-verify-summer.md`.
+
+- The package's author name is corrected to Andy Ylitalo. `docs/sources/`, which quotes
+  the Տօնացոյց corpus, is licensed CC BY-NC 4.0; the code stays Apache-2.0, and the wheel
+  ships no part of `docs/`.
+
+### Fixed
+- **St. Gregory the Theologian reads Acts 20.25–32** (was 2.25–32), as the print and seven
+  official calendars have it.
+- **Saturday of Easter week reads James 2.14–26** (was 2.14–20).
+- **The Annunciation in Easter week and the week after** (Easter+2, +3, +11) reads the
+  day's own Acts, James and Gospel with the feast's seven; `Source` is `first-volume-canon`.
+- **The Presentation (February 14) on a Barekendan Sunday** adds that Sunday's three Midday
+  readings (IR-7; e.g. 2010, 2021, and 2038 for the Barekendan of the Catechumens).
+- **December 5, when St. Nicholas and St. Gregory the Wonderworker share a Saturday**
+  (2009, 2015, 2020, 2026): Nicholas is named first and his readings are read (Ezekiel
+  3.16–19, 2 Timothy 3.10–15, John 10.11–16), as the print and the Etchmiadzin Օրացոյց have
+  it. In years with Easter on April 19 (1981, 1987, 1992, 2071, …; 23 in 1924–2532)
+  the print names Gregory first (p621.024), so those years keep Gregory's name and
+  readings, as on November 25.
+- **Easter April 25 (1943, 2038):** the Sunday of February 28 was served as
+  "(commemoration)"; it is the Seventh Sunday after Nativity.
+- **January 13 is the Eighth day of the Nativity in every year type but one.** On a Friday
+  before the Barekendan of the Catechumens (Easter−72, 15 years in 2001–2532, first 2062)
+  the engine served a ferial "Friday Fast"; on the second day of the Fast of the
+  Catechumens (Easter−68, 4 years, first 2285) it served a day with no readings. The
+  Tōnatsooyts keeps the octave day on both. Only the Barekendan Sunday itself (Easter−70,
+  e.g. 2008) reads both sets, the octave's first (inferred rule IR-4).
+- **The Nativity of John the Forerunner, moved to the Saturday after the Fast of the
+  Catechumens,** is served in the two earliest year types as it already was in the third
+  (2285-01-17 and three more years served "Sts. Peter the Patriarch, Blaise and Absalom").
+- **The eve of the Presentation on the Ghevondians' Monday (Easter−55, 19 years incl. 2012
+  and 2023)** carried only the first of its six readings — a truncated record in the test
+  oracle, learned into the validated table. Completed from the canon, on read
+  (`dev/source_corrections.py`).
+- Years outside the reference range only: Easter April 14 (and leap April 13) no longer
+  begins the Fast of the Assumption a week early; Easter March 22 keeps Thaddeus and the
+  Sons and Grandsons on their Saturdays; Easter March 22 and 24 serve Eugenius, not the
+  Hermits, on the Monday of the sixth week.
+
 ## [2.1.0] — 2026-09-05
 
 ### Added

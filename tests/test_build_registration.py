@@ -61,7 +61,7 @@ INDEXED = ("Fifth Sunday after the Holy Cross", "Fifth Sunday of the Holy Cross"
 def _generated_labels():
     """``{(kind, literal label text): the date it was first seen}`` over the whole range."""
     out = {}
-    d, end = datetime.date(engine.MIN_YEAR, 1, 1), datetime.date(engine.MAX_YEAR, 12, 31)
+    d, end = datetime.date(engine.REFERENCE_MIN_YEAR, 1, 1), datetime.date(engine.REFERENCE_MAX_YEAR, 12, 31)
     while d <= end:
         for kind, label in (("position", engine._position_label(d)),
                             ("eve", engine._eve_label(d))):

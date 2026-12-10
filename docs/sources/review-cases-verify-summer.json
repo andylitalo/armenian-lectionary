@@ -1,0 +1,2888 @@
+[
+ {
+  "id": "six-week-sundays",
+  "title": "Fourth, Fifth and Sixth Sundays after the Transfiguration in a six-week interval",
+  "kind": "promoted",
+  "coordinate": "Transfiguration +21, +28, +35 (Sundays), when the Assumption is 49 days after the Transfiguration",
+  "days_2001_2532": 33,
+  "example_dates": [
+   "2008-07-20",
+   "2008-07-27",
+   "2008-08-03",
+   "2285-07-19"
+  ],
+  "years_in_served_range": [
+   "2008"
+  ],
+  "year_types": "Easter March 22 (common), March 23 (leap), March 24 (common): the only parities that occur in 2001-2532",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2008-07-20",
+    "2008-07-27",
+    "2008-08-03"
+   ],
+   "readings": [
+    [
+     "Luke 4.14-30",
+     "Isaiah 54.1-13",
+     "St. Paul's First Epistle to Timothy 1.1-11",
+     "John 2.1-11"
+    ],
+    [
+     "Isaiah 58.13-59.7",
+     "St. Paul's First Epistle to Timothy 4.12-5.10",
+     "John 3.13-21"
+    ],
+    [
+     "Isaiah 62.1-11",
+     "St. Paul's Second Epistle to Timothy 2.15-19",
+     "John 6.39-47"
+    ]
+   ],
+   "note": "2008 is the only cached year of this type. Its three Sundays read exactly the first, second and third Sundays of the after-octave pattern. Readings are given as three lists, one per Sunday."
+  },
+  "engine_before": {
+   "source": "first-volume-continua",
+   "confidence": "best-guess",
+   "name": "Fourth Sunday of the Transfiguration",
+   "readings": [
+    "Luke 4.14-30",
+    "Isaiah 54.1-13",
+    "St. Paul's First Epistle to Timothy 1.1-11",
+    "John 2.1-11"
+   ]
+  },
+  "engine_after": {
+   "source": "first-volume-continua",
+   "confidence": "source-derived",
+   "name": "Fourth Sunday of the Transfiguration",
+   "readings": [
+    "Luke 4.14-30",
+    "Isaiah 54.1-13",
+    "St. Paul's First Epistle to Timothy 1.1-11",
+    "John 2.1-11"
+   ]
+  },
+  "difference": "No reading changes. sacredtradition, the old engine and the new one all read the after-octave Sundays 1, 2, 3 on the Fourth, Fifth and Sixth Sundays. Only the label changes: Confidence best-guess becomes source-derived, and the table keyed on Easter offsets 119/126/133 is replaced by the rubric as a rule. engine_before/after show the first of the three Sundays.",
+  "evidence": [
+   {
+    "role": "the rubric that decides which Sundays are borrowed",
+    "page": 519,
+    "line_ids": [
+     "p519.041",
+     "p519.042",
+     "p519.043",
+     "p519.044",
+     "p519.045",
+     "p519.046",
+     "p519.047",
+     "p519.048",
+     "p519.049"
+    ],
+    "grabar": [
+     "Եթէ աստ ըստ ցուցանելոյ տարեգրոյն չորրորդ կիւ.",
+     "րակէ հարկաւորեսցի՝ տես զկնի ութօրէից երկրորդ",
+     "կիւրակէն. եթէ հիներորդ եւս հարկաւորեսցի՝ տես",
+     "զկնի ութօրէից երրորդ կիւրակէն։ Իսկ եթէ վե-",
+     "ցերորդ եւս հարկաւորեսցի՝ յայնժամ զկնի ութօ-",
+     "րէից զառաջին կիւրակէն դիր աստ ՚ի տեղի չորրոր-",
+     "դին. զերկրորդ կիւրակէն դիր աստ ՚ի տեղի հինգե-",
+     "րորդին, եւ զերրորդ կիւրակէն դիր աստ ՚ի տեղի",
+     "վեցերորդին. բայց զհարցսն ՚ի տարեգիրն տես։"
+    ],
+    "english": "If here, as the year-letter [տարեգիր] shows, a fourth Sunday is needed, see the second Sunday after the Octave; if a fifth is needed as well, see the third Sunday after the Octave. But if a sixth is needed as well, then put the first Sunday after the Octave here in the place of the fourth; put the second Sunday here in the place of the fifth, and the third Sunday here in the place of the sixth; but see the Harts' [Հարց] in the year-letter.",
+    "image_checked": true,
+    "reading_note": "p519.043 prints «հիներորդ» (for հինգերորդ, \"fifth\"); the image shows no գ. OCR (Gemini, Opus) read it as printed; GPT silently corrected it."
+   },
+   {
+    "role": "Second Volume, letter Ա (Easter March 22): the Fourth Sunday",
+    "page": 558,
+    "line_ids": [
+     "p558.044",
+     "p558.045"
+    ],
+    "grabar": [
+     "19. Կիր. ԴԿ. Չորրորդ։ Հարց բկ. Որ",
+     "յերկնային։ Ապայից առաջին կիրակէ։"
+    ],
+    "english": "19. Sunday. Tone 4 plagal [ԴԿ]. Fourth. Harts' tone 2 plagal, \"Who [art of the] heavenly\". First Sunday of the Apa's [Ապայից առաջին կիրակէ].",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume, letter Ա: the Fifth Sunday",
+    "page": 558,
+    "line_ids": [
+     "p558.053",
+     "p558.054",
+     "p558.055"
+    ],
+    "grabar": [
+     "26. Կիր. ԴՁ. Հինգերորդ։ Հարց բկ.",
+     "Անսկիզբն։ Հմբ. դձ. Կանանցն",
+     "կանխելով։ Ապայից երկրորդ կիրակէ։"
+    ],
+    "english": "26. Sunday. Tone 4 [ԴՁ]. Fifth. Harts' tone 2 plagal, \"Without beginning\". Hambardzi tone 4, \"The women coming early\". Second Sunday of the Apa's.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume, letter Ա: the Sixth Sunday",
+    "page": 558,
+    "line_ids": [
+     "p558.067",
+     "p558.068",
+     "p558.069",
+     "p558.070"
+    ],
+    "grabar": [
+     "2. Կիր. ԳԿ. Վեցերորդ։ Հարց գձ. Փա-",
+     "ռաւորեմք։ Հմբ. գկ. Զաստուա-",
+     "ծային զգերեզմանաւն։ Ապայից եր-",
+     "րորդ կիրակէ։"
+    ],
+    "english": "2. Sunday. Tone 3 plagal [ԳԿ]. Sixth. Harts' tone 3, \"We glorify\". Hambardzi tone 3 plagal, \"[Around] the divine tomb\". Third Sunday of the Apa's.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume, letter Բ (Easter March 23): cross-reference to Ա",
+    "page": 561,
+    "line_ids": [
+     "p561.002",
+     "p561.003",
+     "p561.004",
+     "p561.005",
+     "p561.006"
+    ],
+    "grabar": [
+     "29. Կիր. ԲՁ. Վարդավառ։ Միջոց ուտիքն",
+     "վեց շաբաթ է։ Զամենայն որպէսն",
+     "միջոցիս՝ մինչեւ ՚ի սուրբ Խաչն,",
+     "տես ՚ի Ա տարեգիրն, միայն զամսա-",
+     "թիւն միով թուով աւելի կալ։"
+    ],
+    "english": "29. Sunday. Tone 2 [ԲՁ]. Vardavar. The interval [of] meat-eating is six weeks. Everything about how this interval goes, up to the Holy Cross, see in the year-letter Ա, only take the day of the month one number higher.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume, letter Գ (Easter March 24): cross-reference to Ա",
+    "page": 562,
+    "line_ids": [
+     "p562.049",
+     "p562.050",
+     "p562.051",
+     "p562.052",
+     "p562.053"
+    ],
+    "grabar": [
+     "30. Կիր. ԲՁ. Վարդավառ։ Միջոց ու-",
+     "տիքն վեց շաբաթ է։ Զամենայն որ-",
+     "պէսն տես ՚ի Ա տարեգիրն մինչեւ ՚ի",
+     "յԱստուածածնի բարեկենդանն, միայն",
+     "զամսաթիւսն երկու թուով աւելի կալ։"
+    ],
+    "english": "30. Sunday. Tone 2. Vardavar. The interval [of] meat-eating is six weeks. See everything about how [it goes] in the year-letter Ա, up to the eve of [the Fast of] the Mother of God, only take the days of the month two numbers higher.",
+    "image_checked": true
+   },
+   {
+    "role": "after-octave pattern: First Sunday",
+    "page": 459,
+    "line_ids": [
+     "p459.077",
+     "p459.078",
+     "p459.079",
+     "p459.080",
+     "p459.081",
+     "p459.082",
+     "p459.083",
+     "p459.084",
+     "p459.085",
+     "p459.086",
+     "p459.087",
+     "p459.088",
+     "p459.089",
+     "p459.090"
+    ],
+    "grabar": [
+     "Զկնի ութօրէից Առաջին կիւրակէին՝",
+     "Հարց դձ. Ծագումն միածնի։ Ա-",
+     "ռաւօտու սաղմոս. ՃԺԲ. կց. Եղիցի ա-",
+     "նուն տեառն. փոխ. Օրհնեցէք մանկունք։",
+     "Աւետարան Ղուկ. Դ. 14. Եւ դարձաւ յի-",
+     "սուս. վ. 30. ընդ մէջ նոցա գնայր։ Քարոզ,",
+     "Խնդրեսցուք։ Աղօթք, Քում ամենազօր։",
+     "Ճաշու սաղմոս ԿԴ. Քեզ վայելէ. Մար-",
+     "գարէ Եսայ. ԾԴ. 1. Ուրախ լեր ամուլ. վ.13.",
+     "մանկունք քո։ Առաքեալն ա. Տիմ. Պօղոս",
+     "առաքեալ յիսուսի քրիստոսի. վ. 11. որոյ",
+     "եղէ ես հաւատարիմ։ Ալէ. Յարութեան։",
+     "Աւետարան Յովհ. Բ. 1. Եւ յաւուրն եր-",
+     "րորդի։ վ. 11. աշակերտքն նորա։"
+    ],
+    "english": "After the Octave, on the First Sunday: Harts' tone 4 [դձ], \"Tsagumn miatsni\". Morning psalm 112, refrain \"Blessed be the name of the Lord\", verse \"Praise, O children\". Gospel Luke 4.14 \"And Jesus returned\", to v.30 \"passing through the midst of them he went his way\". Proclamation \"Let us beseech\"; prayer \"By thy almighty\". Midday [Ճաշու] psalm 64 \"Praise is due to thee\". Prophet Isaiah 54.1 \"Rejoice, O barren\", to v.13 \"thy children\". Apostle 1 Timothy, \"Paul, an apostle of Jesus Christ\", to v.11 \"with which I have been entrusted\". Alleluia of the Resurrection. Gospel John 2.1 \"And on the third day\", to v.11 \"his disciples\".",
+    "image_checked": true
+   },
+   {
+    "role": "after-octave pattern: Second Sunday, Wednesday and Friday",
+    "page": 460,
+    "line_ids": [
+     "p460.012",
+     "p460.013",
+     "p460.014",
+     "p460.015",
+     "p460.016",
+     "p460.017",
+     "p460.018",
+     "p460.019",
+     "p460.020",
+     "p460.021",
+     "p460.022",
+     "p460.023",
+     "p460.024",
+     "p460.025",
+     "p460.026",
+     "p460.027",
+     "p460.028",
+     "p460.029",
+     "p460.030"
+    ],
+    "grabar": [
+     "Երկրորդ Կիւրակէ։ Ճաշու Սաղ. ԿԴ.",
+     "Քեզ վայելէ։ Մարգարէ Եսայի ԾԸ.",
+     "13. Այսպէս ասէ տէր ցիսրայէլ, եթէ դար.",
+     "վ. ԾԹ. 7. ՚ի ճանապարհս նոցա։ Առա-",
+     "քեալն ա. Տիմ. Դ. 12. Այլ օրինակ լինի-",
+     "ջիր. վ. Ե. 10. զհետ երթեալ իցէ։ Աւե-",
+     "տարան Յովհ. Գ. 13. Եւ ոչ ոք ել յեր-",
+     "կինս. վ. 21. թէ աստուծով գործեցան։",
+     "Երկրորդ չորեքշաբաթ։ Ճաշու Սաղմոս",
+     "ՁԵ. Կեցո զծառայս։ Առաքեալն ա. Տիմ.",
+     "Ե. 17. Որ բարւոք վերակացու լինին.",
+     "վ. Զ. 5. մերժեսջիր յայնպիսեաց։ Աւե-",
+     "տարան Յովհ. Գ. 22. Յետ այսորիկ եկն",
+     "յիսուս. վ. 36. մնայ ՚ի վերայ նորա։",
+     "Երկրորդ ուրբաթ. Ճաշու Սաղ. ՂԷ.",
+     "Տեսին ամենայն։ Առաքեալն, բ. Տիմ. Բ.",
+     "3. Վշտակից լեր. վ. 14. ՚ի կործանումն",
+     "լսողաց։ Աւետարան Յովհ. Ե. 31. Եթէ",
+     "ես վկայեմ. վ. 47. բանից հաւատայցէք։"
+    ],
+    "english": "Second Sunday. Midday psalm 64 \"Praise is due to thee\". Prophet Isaiah 58.13 \"Thus saith the Lord to Israel, If thou turn\", to 59.7 \"in their paths\". Apostle 1 Timothy 4.12 \"But be thou an example\", to 5.10 \"have followed\". Gospel John 3.13 \"And no man hath ascended up to heaven\", to v.21 \"that they are wrought in God\". Second Wednesday. Midday psalm 85 \"Save thy servant\". Apostle 1 Timothy 5.17 \"Those who rule well\", to 6.5 \"from such withdraw thyself\". Gospel John 3.22 \"After this came Jesus\", to v.36 \"abideth on him\". Second Friday. Midday psalm 97 \"All have seen\". Apostle 2 Timothy 2.3 \"Endure hardship\", to v.14 \"to the subverting of the hearers\". Gospel John 5.31 \"If I bear witness\", to v.47 \"[how shall ye] believe my words\".",
+    "image_checked": true
+   },
+   {
+    "role": "after-octave pattern: Third Sunday, Wednesday and Friday",
+    "page": 460,
+    "line_ids": [
+     "p460.031",
+     "p460.032",
+     "p460.033",
+     "p460.034",
+     "p460.035",
+     "p460.036",
+     "p460.037",
+     "p460.038",
+     "p460.039",
+     "p460.040",
+     "p460.041",
+     "p460.042",
+     "p460.043",
+     "p460.044",
+     "p460.045",
+     "p460.046",
+     "p460.047",
+     "p460.048",
+     "p460.049",
+     "p460.050",
+     "p460.051"
+    ],
+    "grabar": [
+     "Երրորդ Կիւրակէ. Ճաշու Սաղ. Քեզ",
+     "վայելէ։ Մարգարէ Եսայ. ԿԲ. 1.",
+     "Վասն սիոնի ոչ լռեցից, վ. 11. մինչեւ",
+     "'ի ծագս երկրի։ Առաքեալն, բ. Տիմ. Բ.",
+     "15. Փութասջիր զանձն քո. վ. 19. զա-",
+     "նուն տեառն. Ալէ. Յարութեան 'ի ձայ-",
+     "նեն։ Աւետարան Յովհ. Զ. 39. Այս են",
+     "կամք հօր իմոյ. վ. 47. ընդունի զկեանս",
+     "յաւիտենականս։",
+     "Երրորդ չորեքշաբաթ. Ճաշու Սաղ. ՁԵ.",
+     "Կեցո զծառայս։ Առաքեալն, բ. Տիմ. Բ.",
+     "20. Այլ ՚ի տան մեծի. վ. 26. ՚ի նորա",
+     "կամս։ Ալէ. Պահոց 'ի ձայնէն։ Աւետա-",
+     "րան Յովհ. Զ. 48. Ես եմ հացն կենաց.",
+     "վ. 55. յաւուրն յետնում։",
+     "Երրորդ ուրբաթ. Ճաշու Սաղ. ՂԷ.",
+     "Տեսին ամենայն ծագք։ Առաքեալն, բ.",
+     "Տիմ. Գ. 1. Զայս գիտասջիր. վ. 7. ոչ",
+     "հասանին։ Աւետարան Յովհ. Զ. 64. Հո-",
+     "գին է կենդանարար. վ. 72. եւ մի էր",
+     "յերկոտասանիցն։"
+    ],
+    "english": "Third Sunday. Midday psalm \"Praise is due to thee\". Prophet Isaiah 62.1 \"For Zion's sake I will not hold my peace\", to v.11 \"unto the end of the world\". Apostle 2 Timothy 2.15 \"Study to shew thyself\", to v.19 \"the name of the Lord\". Alleluia of the Resurrection, in the tone. Gospel John 6.39 \"This is the will of my Father\", to v.47 \"hath everlasting life\". Third Wednesday. Midday psalm 85 \"Save thy servant\". Apostle 2 Timothy 2.20 \"But in a great house\", to v.26 \"at his will\". Alleluia of the fast, in the tone. Gospel John 6.48 \"I am the bread of life\", to v.55 \"at the last day\". Third Friday. Midday psalm 97 \"All the ends have seen\". Apostle 2 Timothy 3.1 \"This know\", to v.7 \"never able to come\". Gospel John 6.64 \"It is the spirit that quickeneth\", to v.72 \"and he was one of the twelve\".",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "p519.044-049 says that when a sixth Sunday is needed, the first, second and third Sundays after the Octave stand in the place of the fourth, fifth and sixth. The Second Volume under Ա labels its Fourth, Fifth and Sixth Sundays \"first / second / third Sunday of the Apa's\", and sends Բ and Գ to Ա with shifted dates. The readings are those printed at p459.077-p460.039. The 2008 cache agrees on all three.",
+  "status": "built on this branch (d338568)",
+  "decision_needed": null,
+  "confidence": "high"
+ },
+ {
+  "id": "six-week-wed-fri-easter-mar23",
+  "title": "Wednesdays and Fridays of the three borrowed weeks, Easter March 23",
+  "kind": "promoted",
+  "coordinate": "Transfiguration +24, +26, +31, +33, +38, +40",
+  "days_2001_2532": 30,
+  "example_dates": [
+   "2008-07-23",
+   "2008-07-25",
+   "2008-07-30",
+   "2008-08-01",
+   "2008-08-06",
+   "2008-08-08"
+  ],
+  "years_in_served_range": [
+   "2008"
+  ],
+  "year_types": "Easter March 23, leap (2008, 2160, 2228, 2380, 2532)",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2008-07-23",
+    "2008-07-25",
+    "2008-07-30",
+    "2008-08-01",
+    "2008-08-06",
+    "2008-08-08"
+   ],
+   "readings": [
+    [
+     "St. Paul's First Epistle to Timothy 2.8-3.13",
+     "John 2.12-22"
+    ],
+    [
+     "St. Paul's First Epistle to Timothy 4.1-12",
+     "John 2.23-3.12"
+    ],
+    [
+     "St. Paul's First Epistle to Timothy 5.17-6.5",
+     "John 3.22-36"
+    ],
+    [
+     "St. Paul's Second Epistle to Timothy 2.3-14",
+     "John 5.31-47"
+    ],
+    [
+     "St. Paul's Second Epistle to Timothy 2.20-26",
+     "John 6.48-54"
+    ],
+    [
+     "St. Paul's Second Epistle to Timothy 3.1-7",
+     "John 6.64-71"
+    ]
+   ],
+   "note": "One list per date. They are the First Wednesday, First Friday, Second Wednesday, Second Friday, Third Wednesday, Third Friday of the after-octave pattern, in order."
+  },
+  "engine_before": {
+   "source": "generative-continua",
+   "confidence": "best-guess",
+   "name": "Wednesday Fast",
+   "readings": [
+    "St. Paul's First Epistle to Timothy 2.8-3.13",
+    "John 2.12-22"
+   ]
+  },
+  "engine_after": {
+   "source": "first-volume-continua",
+   "confidence": "source-derived",
+   "name": "Wednesday Fast",
+   "readings": [
+    "St. Paul's First Epistle to Timothy 2.8-3.13",
+    "John 2.12-22"
+   ]
+  },
+  "difference": "No reading changes. Source generative-continua (best-guess, a modal table built from the cache) becomes first-volume-continua (source-derived, the rubric as a rule).",
+  "evidence": [
+   {
+    "role": "the rubric that decides which Sundays are borrowed",
+    "page": 519,
+    "line_ids": [
+     "p519.041",
+     "p519.042",
+     "p519.043",
+     "p519.044",
+     "p519.045",
+     "p519.046",
+     "p519.047",
+     "p519.048",
+     "p519.049"
+    ],
+    "grabar": [
+     "Եթէ աստ ըստ ցուցանելոյ տարեգրոյն չորրորդ կիւ.",
+     "րակէ հարկաւորեսցի՝ տես զկնի ութօրէից երկրորդ",
+     "կիւրակէն. եթէ հիներորդ եւս հարկաւորեսցի՝ տես",
+     "զկնի ութօրէից երրորդ կիւրակէն։ Իսկ եթէ վե-",
+     "ցերորդ եւս հարկաւորեսցի՝ յայնժամ զկնի ութօ-",
+     "րէից զառաջին կիւրակէն դիր աստ ՚ի տեղի չորրոր-",
+     "դին. զերկրորդ կիւրակէն դիր աստ ՚ի տեղի հինգե-",
+     "րորդին, եւ զերրորդ կիւրակէն դիր աստ ՚ի տեղի",
+     "վեցերորդին. բայց զհարցսն ՚ի տարեգիրն տես։"
+    ],
+    "english": "If here, as the year-letter [տարեգիր] shows, a fourth Sunday is needed, see the second Sunday after the Octave; if a fifth is needed as well, see the third Sunday after the Octave. But if a sixth is needed as well, then put the first Sunday after the Octave here in the place of the fourth; put the second Sunday here in the place of the fifth, and the third Sunday here in the place of the sixth; but see the Harts' [Հարց] in the year-letter.",
+    "image_checked": true,
+    "reading_note": "p519.043 prints «հիներորդ» (for հինգերորդ, \"fifth\"); the image shows no գ. OCR (Gemini, Opus) read it as printed; GPT silently corrected it."
+   },
+   {
+    "role": "the rubric that says the pattern's Sundays, Wednesdays and Fridays go where the year-letter shows",
+    "page": 459,
+    "line_ids": [
+     "p459.071",
+     "p459.072",
+     "p459.073",
+     "p459.074",
+     "p459.075",
+     "p459.076"
+    ],
+    "grabar": [
+     "Աստի մինչեւ ՚ի յԱռաջաւորի բարեկենդանն՝ միշտ",
+     "՚ի տարեգիրն տեսցես զմիջոցիդ որքանութիւնն, եւ",
+     "զառաջիկայ եդեալ տօնսդ՝ թէ որպէս, եւ ուր պար-",
+     "տին տօնիլ։ Նոյնպէս զկիւրակէսն, զչորեքշաբաթս և",
+     "զուրբաթսն դոցա հանդերձ Հարցիւքն իւրեանց՝ գիր",
+     "տարւոյն ցուցանէ քեզ. զպատճէնն աստ տեսցես։"
+    ],
+    "english": "From here until the eve [բարեկենդան] of the Fast of the Catechumens [Առաջաւոր], always see in the year-letter the size of this interval, and the feasts set out below, how and where they are to be kept. Likewise their Sundays, Wednesdays and Fridays, with their Harts' [Հարց], the letter of the year shows you; the pattern [պատճէն] you will see here.",
+    "image_checked": true
+   },
+   {
+    "role": "after-octave pattern: First Wednesday",
+    "page": 459,
+    "line_ids": [
+     "p459.091",
+     "p459.092",
+     "p459.093"
+    ],
+    "grabar": [
+     "Առաջին չորեքշաբաթ։ Ճաշու Սաղմոս",
+     "ՁԵ. կց. Կեցո զծառայս քո. փոխ. Ողոր-",
+     "մեա ինձ։ Առաքեալն ա. Տիմ. Բ. 8. Կա-"
+    ],
+    "english": "First Wednesday. Midday psalm 85, refrain \"Save thy servant\", verse \"Have mercy on me\". Apostle 1 Timothy 2.8 \"I will [therefore that men pray]\" (continues on p.460).",
+    "image_checked": true
+   },
+   {
+    "role": "after-octave pattern: First Wednesday (end) and First Friday",
+    "page": 460,
+    "line_ids": [
+     "p460.001",
+     "p460.002",
+     "p460.003",
+     "p460.004",
+     "p460.005",
+     "p460.006",
+     "p460.007",
+     "p460.008",
+     "p460.009",
+     "p460.010",
+     "p460.011"
+    ],
+    "grabar": [
+     "միմ զի արք կայցեն. վ. Գ. 13. որ ՚ի",
+     "քրիստոս յիսուս։ Ալէ. Պահոց 'ի ձայնէն։",
+     "Աւետարան Յովհ. Բ. 12. Յետ այսորիկ",
+     "էջ յիսուս. վ. 22. զոր ասաց յիսուս։",
+     "Առաջին ուրբաթ։ Ճաշու Սաղ. ՂԷ. կց.",
+     "Տեսին ամենայն։ փոխ. Օրհնեցէք։ Առա-",
+     "քեալն ա. Տիմ. Դ. 1. Այլ հոգին սուրբ.",
+     "վ. 12. զի մի՛ ոք զքո մանկութիւնդ ար-",
+     "համարհիցէ։ Ալէ. Պահոց ՚ի ձայնէն։ Աւե-",
+     "տարան Յովհ. Բ. 23. Եւ իբրեւ էր յե-",
+     "րուսաղէմ. վ. Գ. 12. հաւատայցէք։"
+    ],
+    "english": "... \"I will that men pray\", to 3.13 \"which is in Christ Jesus\". Alleluia of the fast, in the tone. Gospel John 2.12 \"After this Jesus went down\", to v.22 \"which Jesus had said\". First Friday. Midday psalm 97, refrain \"All [the ends] have seen\", verse \"Bless\". Apostle 1 Timothy 4.1 \"Now the Holy Spirit\", to v.12 \"let no man despise thy youth\". Alleluia of the fast, in the tone. Gospel John 2.23 \"And when he was in Jerusalem\", to 3.12 \"[how shall] ye believe\".",
+    "image_checked": true
+   },
+   {
+    "role": "after-octave pattern: Second Sunday, Wednesday and Friday",
+    "page": 460,
+    "line_ids": [
+     "p460.012",
+     "p460.013",
+     "p460.014",
+     "p460.015",
+     "p460.016",
+     "p460.017",
+     "p460.018",
+     "p460.019",
+     "p460.020",
+     "p460.021",
+     "p460.022",
+     "p460.023",
+     "p460.024",
+     "p460.025",
+     "p460.026",
+     "p460.027",
+     "p460.028",
+     "p460.029",
+     "p460.030"
+    ],
+    "grabar": [
+     "Երկրորդ Կիւրակէ։ Ճաշու Սաղ. ԿԴ.",
+     "Քեզ վայելէ։ Մարգարէ Եսայի ԾԸ.",
+     "13. Այսպէս ասէ տէր ցիսրայէլ, եթէ դար.",
+     "վ. ԾԹ. 7. ՚ի ճանապարհս նոցա։ Առա-",
+     "քեալն ա. Տիմ. Դ. 12. Այլ օրինակ լինի-",
+     "ջիր. վ. Ե. 10. զհետ երթեալ իցէ։ Աւե-",
+     "տարան Յովհ. Գ. 13. Եւ ոչ ոք ել յեր-",
+     "կինս. վ. 21. թէ աստուծով գործեցան։",
+     "Երկրորդ չորեքշաբաթ։ Ճաշու Սաղմոս",
+     "ՁԵ. Կեցո զծառայս։ Առաքեալն ա. Տիմ.",
+     "Ե. 17. Որ բարւոք վերակացու լինին.",
+     "վ. Զ. 5. մերժեսջիր յայնպիսեաց։ Աւե-",
+     "տարան Յովհ. Գ. 22. Յետ այսորիկ եկն",
+     "յիսուս. վ. 36. մնայ ՚ի վերայ նորա։",
+     "Երկրորդ ուրբաթ. Ճաշու Սաղ. ՂԷ.",
+     "Տեսին ամենայն։ Առաքեալն, բ. Տիմ. Բ.",
+     "3. Վշտակից լեր. վ. 14. ՚ի կործանումն",
+     "լսողաց։ Աւետարան Յովհ. Ե. 31. Եթէ",
+     "ես վկայեմ. վ. 47. բանից հաւատայցէք։"
+    ],
+    "english": "Second Sunday. Midday psalm 64 \"Praise is due to thee\". Prophet Isaiah 58.13 \"Thus saith the Lord to Israel, If thou turn\", to 59.7 \"in their paths\". Apostle 1 Timothy 4.12 \"But be thou an example\", to 5.10 \"have followed\". Gospel John 3.13 \"And no man hath ascended up to heaven\", to v.21 \"that they are wrought in God\". Second Wednesday. Midday psalm 85 \"Save thy servant\". Apostle 1 Timothy 5.17 \"Those who rule well\", to 6.5 \"from such withdraw thyself\". Gospel John 3.22 \"After this came Jesus\", to v.36 \"abideth on him\". Second Friday. Midday psalm 97 \"All have seen\". Apostle 2 Timothy 2.3 \"Endure hardship\", to v.14 \"to the subverting of the hearers\". Gospel John 5.31 \"If I bear witness\", to v.47 \"[how shall ye] believe my words\".",
+    "image_checked": true
+   },
+   {
+    "role": "after-octave pattern: Third Sunday, Wednesday and Friday",
+    "page": 460,
+    "line_ids": [
+     "p460.031",
+     "p460.032",
+     "p460.033",
+     "p460.034",
+     "p460.035",
+     "p460.036",
+     "p460.037",
+     "p460.038",
+     "p460.039",
+     "p460.040",
+     "p460.041",
+     "p460.042",
+     "p460.043",
+     "p460.044",
+     "p460.045",
+     "p460.046",
+     "p460.047",
+     "p460.048",
+     "p460.049",
+     "p460.050",
+     "p460.051"
+    ],
+    "grabar": [
+     "Երրորդ Կիւրակէ. Ճաշու Սաղ. Քեզ",
+     "վայելէ։ Մարգարէ Եսայ. ԿԲ. 1.",
+     "Վասն սիոնի ոչ լռեցից, վ. 11. մինչեւ",
+     "'ի ծագս երկրի։ Առաքեալն, բ. Տիմ. Բ.",
+     "15. Փութասջիր զանձն քո. վ. 19. զա-",
+     "նուն տեառն. Ալէ. Յարութեան 'ի ձայ-",
+     "նեն։ Աւետարան Յովհ. Զ. 39. Այս են",
+     "կամք հօր իմոյ. վ. 47. ընդունի զկեանս",
+     "յաւիտենականս։",
+     "Երրորդ չորեքշաբաթ. Ճաշու Սաղ. ՁԵ.",
+     "Կեցո զծառայս։ Առաքեալն, բ. Տիմ. Բ.",
+     "20. Այլ ՚ի տան մեծի. վ. 26. ՚ի նորա",
+     "կամս։ Ալէ. Պահոց 'ի ձայնէն։ Աւետա-",
+     "րան Յովհ. Զ. 48. Ես եմ հացն կենաց.",
+     "վ. 55. յաւուրն յետնում։",
+     "Երրորդ ուրբաթ. Ճաշու Սաղ. ՂԷ.",
+     "Տեսին ամենայն ծագք։ Առաքեալն, բ.",
+     "Տիմ. Գ. 1. Զայս գիտասջիր. վ. 7. ոչ",
+     "հասանին։ Աւետարան Յովհ. Զ. 64. Հո-",
+     "գին է կենդանարար. վ. 72. եւ մի էր",
+     "յերկոտասանիցն։"
+    ],
+    "english": "Third Sunday. Midday psalm \"Praise is due to thee\". Prophet Isaiah 62.1 \"For Zion's sake I will not hold my peace\", to v.11 \"unto the end of the world\". Apostle 2 Timothy 2.15 \"Study to shew thyself\", to v.19 \"the name of the Lord\". Alleluia of the Resurrection, in the tone. Gospel John 6.39 \"This is the will of my Father\", to v.47 \"hath everlasting life\". Third Wednesday. Midday psalm 85 \"Save thy servant\". Apostle 2 Timothy 2.20 \"But in a great house\", to v.26 \"at his will\". Alleluia of the fast, in the tone. Gospel John 6.48 \"I am the bread of life\", to v.55 \"at the last day\". Third Friday. Midday psalm 97 \"All the ends have seen\". Apostle 2 Timothy 3.1 \"This know\", to v.7 \"never able to come\". Gospel John 6.64 \"It is the spirit that quickeneth\", to v.72 \"and he was one of the twelve\".",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume, letter Բ (Easter March 23): cross-reference to Ա",
+    "page": 561,
+    "line_ids": [
+     "p561.002",
+     "p561.003",
+     "p561.004",
+     "p561.005",
+     "p561.006"
+    ],
+    "grabar": [
+     "29. Կիր. ԲՁ. Վարդավառ։ Միջոց ուտիքն",
+     "վեց շաբաթ է։ Զամենայն որպէսն",
+     "միջոցիս՝ մինչեւ ՚ի սուրբ Խաչն,",
+     "տես ՚ի Ա տարեգիրն, միայն զամսա-",
+     "թիւն միով թուով աւելի կալ։"
+    ],
+    "english": "29. Sunday. Tone 2 [ԲՁ]. Vardavar. The interval [of] meat-eating is six weeks. Everything about how this interval goes, up to the Holy Cross, see in the year-letter Ա, only take the day of the month one number higher.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "In these years the borrowed Sundays are the pattern's first, second and third (case six-week-sundays). p459.074-076 says the pattern's Wednesdays and Fridays are placed as the year-letter shows, like its Sundays; the pattern prints each Wednesday and Friday after its Sunday and numbers them. So each borrowed week takes the Wednesday and Friday of its own number. January in these years has no pattern weekday at all (the Fast of the Catechumens begins at the octave), so nothing is repeated. The 2008 cache matches all six days.",
+  "status": "built on this branch (d338568)",
+  "decision_needed": null,
+  "confidence": "high for the readings (book and cache agree); the step from \"Sundays\" in p519 to \"and their weekdays\" rests on p459.074-076 and on the cache"
+ },
+ {
+  "id": "six-week-wed-fri-withheld",
+  "title": "Wednesdays and Fridays of the three borrowed weeks, Easter March 22 and 24 (were withheld)",
+  "kind": "served-from-withheld",
+  "coordinate": "Transfiguration +24, +26, +31, +33, +38, +40",
+  "days_2001_2532": 36,
+  "example_dates": [
+   "2285-07-22",
+   "2285-07-24",
+   "2285-07-29",
+   "2285-07-31",
+   "2285-08-05",
+   "2285-08-07",
+   "2391-07-24"
+  ],
+  "years_in_served_range": [],
+  "year_types": "Easter March 22 common (2285, 2353, 2437, 2505) and March 24 common (2391, 2475)",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "No cached year has Easter on March 22 or 24. The nearest is 2008 (March 23), whose six days match the same rule: see six-week-wed-fri-easter-mar23."
+  },
+  "engine_before": {
+   "source": "algorithmic-estimate",
+   "confidence": null,
+   "name": "After Transfiguration (day not yet in validated table)",
+   "readings": []
+  },
+  "engine_after": {
+   "source": "first-volume-continua",
+   "confidence": "source-derived",
+   "name": "Wednesday Fast",
+   "readings": [
+    "St. Paul's First Epistle to Timothy 2.8-3.13",
+    "John 2.12-22"
+   ]
+  },
+  "difference": "The old engine served no readings on these 36 days. The new engine serves the pattern's Wednesday and Friday 1, 2, 3 in the three borrowed weeks, as 2008 does. engine_after shows the first Wednesday.",
+  "evidence": [
+   {
+    "role": "the rubric that decides which Sundays are borrowed",
+    "page": 519,
+    "line_ids": [
+     "p519.041",
+     "p519.042",
+     "p519.043",
+     "p519.044",
+     "p519.045",
+     "p519.046",
+     "p519.047",
+     "p519.048",
+     "p519.049"
+    ],
+    "grabar": [
+     "Եթէ աստ ըստ ցուցանելոյ տարեգրոյն չորրորդ կիւ.",
+     "րակէ հարկաւորեսցի՝ տես զկնի ութօրէից երկրորդ",
+     "կիւրակէն. եթէ հիներորդ եւս հարկաւորեսցի՝ տես",
+     "զկնի ութօրէից երրորդ կիւրակէն։ Իսկ եթէ վե-",
+     "ցերորդ եւս հարկաւորեսցի՝ յայնժամ զկնի ութօ-",
+     "րէից զառաջին կիւրակէն դիր աստ ՚ի տեղի չորրոր-",
+     "դին. զերկրորդ կիւրակէն դիր աստ ՚ի տեղի հինգե-",
+     "րորդին, եւ զերրորդ կիւրակէն դիր աստ ՚ի տեղի",
+     "վեցերորդին. բայց զհարցսն ՚ի տարեգիրն տես։"
+    ],
+    "english": "If here, as the year-letter [տարեգիր] shows, a fourth Sunday is needed, see the second Sunday after the Octave; if a fifth is needed as well, see the third Sunday after the Octave. But if a sixth is needed as well, then put the first Sunday after the Octave here in the place of the fourth; put the second Sunday here in the place of the fifth, and the third Sunday here in the place of the sixth; but see the Harts' [Հարց] in the year-letter.",
+    "image_checked": true,
+    "reading_note": "p519.043 prints «հիներորդ» (for հինգերորդ, \"fifth\"); the image shows no գ. OCR (Gemini, Opus) read it as printed; GPT silently corrected it."
+   },
+   {
+    "role": "the rubric that says the pattern's Sundays, Wednesdays and Fridays go where the year-letter shows",
+    "page": 459,
+    "line_ids": [
+     "p459.071",
+     "p459.072",
+     "p459.073",
+     "p459.074",
+     "p459.075",
+     "p459.076"
+    ],
+    "grabar": [
+     "Աստի մինչեւ ՚ի յԱռաջաւորի բարեկենդանն՝ միշտ",
+     "՚ի տարեգիրն տեսցես զմիջոցիդ որքանութիւնն, եւ",
+     "զառաջիկայ եդեալ տօնսդ՝ թէ որպէս, եւ ուր պար-",
+     "տին տօնիլ։ Նոյնպէս զկիւրակէսն, զչորեքշաբաթս և",
+     "զուրբաթսն դոցա հանդերձ Հարցիւքն իւրեանց՝ գիր",
+     "տարւոյն ցուցանէ քեզ. զպատճէնն աստ տեսցես։"
+    ],
+    "english": "From here until the eve [բարեկենդան] of the Fast of the Catechumens [Առաջաւոր], always see in the year-letter the size of this interval, and the feasts set out below, how and where they are to be kept. Likewise their Sundays, Wednesdays and Fridays, with their Harts' [Հարց], the letter of the year shows you; the pattern [պատճէն] you will see here.",
+    "image_checked": true
+   },
+   {
+    "role": "after-octave pattern: First Wednesday",
+    "page": 459,
+    "line_ids": [
+     "p459.091",
+     "p459.092",
+     "p459.093"
+    ],
+    "grabar": [
+     "Առաջին չորեքշաբաթ։ Ճաշու Սաղմոս",
+     "ՁԵ. կց. Կեցո զծառայս քո. փոխ. Ողոր-",
+     "մեա ինձ։ Առաքեալն ա. Տիմ. Բ. 8. Կա-"
+    ],
+    "english": "First Wednesday. Midday psalm 85, refrain \"Save thy servant\", verse \"Have mercy on me\". Apostle 1 Timothy 2.8 \"I will [therefore that men pray]\" (continues on p.460).",
+    "image_checked": true
+   },
+   {
+    "role": "after-octave pattern: First Wednesday (end) and First Friday",
+    "page": 460,
+    "line_ids": [
+     "p460.001",
+     "p460.002",
+     "p460.003",
+     "p460.004",
+     "p460.005",
+     "p460.006",
+     "p460.007",
+     "p460.008",
+     "p460.009",
+     "p460.010",
+     "p460.011"
+    ],
+    "grabar": [
+     "միմ զի արք կայցեն. վ. Գ. 13. որ ՚ի",
+     "քրիստոս յիսուս։ Ալէ. Պահոց 'ի ձայնէն։",
+     "Աւետարան Յովհ. Բ. 12. Յետ այսորիկ",
+     "էջ յիսուս. վ. 22. զոր ասաց յիսուս։",
+     "Առաջին ուրբաթ։ Ճաշու Սաղ. ՂԷ. կց.",
+     "Տեսին ամենայն։ փոխ. Օրհնեցէք։ Առա-",
+     "քեալն ա. Տիմ. Դ. 1. Այլ հոգին սուրբ.",
+     "վ. 12. զի մի՛ ոք զքո մանկութիւնդ ար-",
+     "համարհիցէ։ Ալէ. Պահոց ՚ի ձայնէն։ Աւե-",
+     "տարան Յովհ. Բ. 23. Եւ իբրեւ էր յե-",
+     "րուսաղէմ. վ. Գ. 12. հաւատայցէք։"
+    ],
+    "english": "... \"I will that men pray\", to 3.13 \"which is in Christ Jesus\". Alleluia of the fast, in the tone. Gospel John 2.12 \"After this Jesus went down\", to v.22 \"which Jesus had said\". First Friday. Midday psalm 97, refrain \"All [the ends] have seen\", verse \"Bless\". Apostle 1 Timothy 4.1 \"Now the Holy Spirit\", to v.12 \"let no man despise thy youth\". Alleluia of the fast, in the tone. Gospel John 2.23 \"And when he was in Jerusalem\", to 3.12 \"[how shall] ye believe\".",
+    "image_checked": true
+   },
+   {
+    "role": "after-octave pattern: Second Sunday, Wednesday and Friday",
+    "page": 460,
+    "line_ids": [
+     "p460.012",
+     "p460.013",
+     "p460.014",
+     "p460.015",
+     "p460.016",
+     "p460.017",
+     "p460.018",
+     "p460.019",
+     "p460.020",
+     "p460.021",
+     "p460.022",
+     "p460.023",
+     "p460.024",
+     "p460.025",
+     "p460.026",
+     "p460.027",
+     "p460.028",
+     "p460.029",
+     "p460.030"
+    ],
+    "grabar": [
+     "Երկրորդ Կիւրակէ։ Ճաշու Սաղ. ԿԴ.",
+     "Քեզ վայելէ։ Մարգարէ Եսայի ԾԸ.",
+     "13. Այսպէս ասէ տէր ցիսրայէլ, եթէ դար.",
+     "վ. ԾԹ. 7. ՚ի ճանապարհս նոցա։ Առա-",
+     "քեալն ա. Տիմ. Դ. 12. Այլ օրինակ լինի-",
+     "ջիր. վ. Ե. 10. զհետ երթեալ իցէ։ Աւե-",
+     "տարան Յովհ. Գ. 13. Եւ ոչ ոք ել յեր-",
+     "կինս. վ. 21. թէ աստուծով գործեցան։",
+     "Երկրորդ չորեքշաբաթ։ Ճաշու Սաղմոս",
+     "ՁԵ. Կեցո զծառայս։ Առաքեալն ա. Տիմ.",
+     "Ե. 17. Որ բարւոք վերակացու լինին.",
+     "վ. Զ. 5. մերժեսջիր յայնպիսեաց։ Աւե-",
+     "տարան Յովհ. Գ. 22. Յետ այսորիկ եկն",
+     "յիսուս. վ. 36. մնայ ՚ի վերայ նորա։",
+     "Երկրորդ ուրբաթ. Ճաշու Սաղ. ՂԷ.",
+     "Տեսին ամենայն։ Առաքեալն, բ. Տիմ. Բ.",
+     "3. Վշտակից լեր. վ. 14. ՚ի կործանումն",
+     "լսողաց։ Աւետարան Յովհ. Ե. 31. Եթէ",
+     "ես վկայեմ. վ. 47. բանից հաւատայցէք։"
+    ],
+    "english": "Second Sunday. Midday psalm 64 \"Praise is due to thee\". Prophet Isaiah 58.13 \"Thus saith the Lord to Israel, If thou turn\", to 59.7 \"in their paths\". Apostle 1 Timothy 4.12 \"But be thou an example\", to 5.10 \"have followed\". Gospel John 3.13 \"And no man hath ascended up to heaven\", to v.21 \"that they are wrought in God\". Second Wednesday. Midday psalm 85 \"Save thy servant\". Apostle 1 Timothy 5.17 \"Those who rule well\", to 6.5 \"from such withdraw thyself\". Gospel John 3.22 \"After this came Jesus\", to v.36 \"abideth on him\". Second Friday. Midday psalm 97 \"All have seen\". Apostle 2 Timothy 2.3 \"Endure hardship\", to v.14 \"to the subverting of the hearers\". Gospel John 5.31 \"If I bear witness\", to v.47 \"[how shall ye] believe my words\".",
+    "image_checked": true
+   },
+   {
+    "role": "after-octave pattern: Third Sunday, Wednesday and Friday",
+    "page": 460,
+    "line_ids": [
+     "p460.031",
+     "p460.032",
+     "p460.033",
+     "p460.034",
+     "p460.035",
+     "p460.036",
+     "p460.037",
+     "p460.038",
+     "p460.039",
+     "p460.040",
+     "p460.041",
+     "p460.042",
+     "p460.043",
+     "p460.044",
+     "p460.045",
+     "p460.046",
+     "p460.047",
+     "p460.048",
+     "p460.049",
+     "p460.050",
+     "p460.051"
+    ],
+    "grabar": [
+     "Երրորդ Կիւրակէ. Ճաշու Սաղ. Քեզ",
+     "վայելէ։ Մարգարէ Եսայ. ԿԲ. 1.",
+     "Վասն սիոնի ոչ լռեցից, վ. 11. մինչեւ",
+     "'ի ծագս երկրի։ Առաքեալն, բ. Տիմ. Բ.",
+     "15. Փութասջիր զանձն քո. վ. 19. զա-",
+     "նուն տեառն. Ալէ. Յարութեան 'ի ձայ-",
+     "նեն։ Աւետարան Յովհ. Զ. 39. Այս են",
+     "կամք հօր իմոյ. վ. 47. ընդունի զկեանս",
+     "յաւիտենականս։",
+     "Երրորդ չորեքշաբաթ. Ճաշու Սաղ. ՁԵ.",
+     "Կեցո զծառայս։ Առաքեալն, բ. Տիմ. Բ.",
+     "20. Այլ ՚ի տան մեծի. վ. 26. ՚ի նորա",
+     "կամս։ Ալէ. Պահոց 'ի ձայնէն։ Աւետա-",
+     "րան Յովհ. Զ. 48. Ես եմ հացն կենաց.",
+     "վ. 55. յաւուրն յետնում։",
+     "Երրորդ ուրբաթ. Ճաշու Սաղ. ՂԷ.",
+     "Տեսին ամենայն ծագք։ Առաքեալն, բ.",
+     "Տիմ. Գ. 1. Զայս գիտասջիր. վ. 7. ոչ",
+     "հասանին։ Աւետարան Յովհ. Զ. 64. Հո-",
+     "գին է կենդանարար. վ. 72. եւ մի էր",
+     "յերկոտասանիցն։"
+    ],
+    "english": "Third Sunday. Midday psalm \"Praise is due to thee\". Prophet Isaiah 62.1 \"For Zion's sake I will not hold my peace\", to v.11 \"unto the end of the world\". Apostle 2 Timothy 2.15 \"Study to shew thyself\", to v.19 \"the name of the Lord\". Alleluia of the Resurrection, in the tone. Gospel John 6.39 \"This is the will of my Father\", to v.47 \"hath everlasting life\". Third Wednesday. Midday psalm 85 \"Save thy servant\". Apostle 2 Timothy 2.20 \"But in a great house\", to v.26 \"at his will\". Alleluia of the fast, in the tone. Gospel John 6.48 \"I am the bread of life\", to v.55 \"at the last day\". Third Friday. Midday psalm 97 \"All the ends have seen\". Apostle 2 Timothy 3.1 \"This know\", to v.7 \"never able to come\". Gospel John 6.64 \"It is the spirit that quickeneth\", to v.72 \"and he was one of the twelve\".",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume, letter Ա (Easter March 22): the Fourth Sunday",
+    "page": 558,
+    "line_ids": [
+     "p558.044",
+     "p558.045"
+    ],
+    "grabar": [
+     "19. Կիր. ԴԿ. Չորրորդ։ Հարց բկ. Որ",
+     "յերկնային։ Ապայից առաջին կիրակէ։"
+    ],
+    "english": "19. Sunday. Tone 4 plagal [ԴԿ]. Fourth. Harts' tone 2 plagal, \"Who [art of the] heavenly\". First Sunday of the Apa's [Ապայից առաջին կիրակէ].",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume, letter Ա: the Fifth Sunday",
+    "page": 558,
+    "line_ids": [
+     "p558.053",
+     "p558.054",
+     "p558.055"
+    ],
+    "grabar": [
+     "26. Կիր. ԴՁ. Հինգերորդ։ Հարց բկ.",
+     "Անսկիզբն։ Հմբ. դձ. Կանանցն",
+     "կանխելով։ Ապայից երկրորդ կիրակէ։"
+    ],
+    "english": "26. Sunday. Tone 4 [ԴՁ]. Fifth. Harts' tone 2 plagal, \"Without beginning\". Hambardzi tone 4, \"The women coming early\". Second Sunday of the Apa's.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume, letter Ա: the Sixth Sunday",
+    "page": 558,
+    "line_ids": [
+     "p558.067",
+     "p558.068",
+     "p558.069",
+     "p558.070"
+    ],
+    "grabar": [
+     "2. Կիր. ԳԿ. Վեցերորդ։ Հարց գձ. Փա-",
+     "ռաւորեմք։ Հմբ. գկ. Զաստուա-",
+     "ծային զգերեզմանաւն։ Ապայից եր-",
+     "րորդ կիրակէ։"
+    ],
+    "english": "2. Sunday. Tone 3 plagal [ԳԿ]. Sixth. Harts' tone 3, \"We glorify\". Hambardzi tone 3 plagal, \"[Around] the divine tomb\". Third Sunday of the Apa's.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume, letter Ա: a Wednesday of the borrowed weeks carries only a Harts'",
+    "page": 558,
+    "line_ids": [
+     "p558.077",
+     "p558.078"
+    ],
+    "grabar": [
+     "5. Դշ. ԱՁ. Հարց աղց. բձ. Որ ահաւոր",
+     "քոյով։"
+    ],
+    "english": "5. Wednesday. Tone 1 [ԱՁ]. Harts' of penitence [աղց.], tone 2, \"Who [art] awesome\".",
+    "image_checked": true,
+    "reading_note": "The Second Volume gives no readings and no Apa number for the Wednesday."
+   },
+   {
+    "role": "Second Volume, letter Գ (Easter March 24): cross-reference to Ա",
+    "page": 562,
+    "line_ids": [
+     "p562.049",
+     "p562.050",
+     "p562.051",
+     "p562.052",
+     "p562.053"
+    ],
+    "grabar": [
+     "30. Կիր. ԲՁ. Վարդավառ։ Միջոց ու-",
+     "տիքն վեց շաբաթ է։ Զամենայն որ-",
+     "պէսն տես ՚ի Ա տարեգիրն մինչեւ ՚ի",
+     "յԱստուածածնի բարեկենդանն, միայն",
+     "զամսաթիւսն երկու թուով աւելի կալ։"
+    ],
+    "english": "30. Sunday. Tone 2. Vardavar. The interval [of] meat-eating is six weeks. See everything about how [it goes] in the year-letter Ա, up to the eve of [the Fast of] the Mother of God, only take the days of the month two numbers higher.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "Same rule as Easter March 23. The Second Volume states that Բ and Գ are Ա's calendar on shifted dates, so all three year-types read alike; 2008 (Բ) is the checked instance. January has no pattern weekdays in these years.",
+  "status": "built on this branch (d338568)",
+  "decision_needed": null,
+  "confidence": "high; a cached year with Easter March 22 or 24 does not exist to check against"
+ },
+ {
+  "id": "four-week-wed-fri-as-printed",
+  "title": "Wednesday and Friday of the one borrowed week, read as the rubric names them (Second Wednesday, Second Friday)",
+  "kind": "promoted",
+  "coordinate": "Transfiguration +24 (Wednesday), +26 (Friday), when the Assumption is 35 days after the Transfiguration",
+  "days_2001_2532": 51,
+  "example_dates": [
+   "2018-08-01",
+   "2018-08-03",
+   "2010-08-04",
+   "2021-08-04"
+  ],
+  "years_in_served_range": [
+   "2010",
+   "2018",
+   "2021"
+  ],
+  "year_types": "Easter April 1 (common and leap): Wednesday and Friday. Easter April 4 common: Wednesday only",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2018-08-01",
+    "2018-08-03",
+    "2010-08-04",
+    "2021-08-04"
+   ],
+   "readings": [
+    [
+     "St. Paul's First Epistle to Timothy 5.17-6.5",
+     "John 3.22-36"
+    ],
+    [
+     "St. Paul's Second Epistle to Timothy 2.3-14",
+     "John 5.31-47"
+    ],
+    [
+     "St. Paul's First Epistle to Timothy 5.17-6.5",
+     "John 3.22-36"
+    ],
+    [
+     "St. Paul's First Epistle to Timothy 5.17-6.5",
+     "John 3.22-36"
+    ]
+   ],
+   "note": "One list per date; Second Wednesday / Second Friday of the pattern. Consistent across 2010, 2018, 2021."
+  },
+  "engine_before": {
+   "source": "generative-continua",
+   "confidence": "best-guess",
+   "name": "Wednesday Fast",
+   "readings": [
+    "St. Paul's First Epistle to Timothy 5.17-6.5",
+    "John 3.22-36"
+   ]
+  },
+  "engine_after": {
+   "source": "first-volume-continua",
+   "confidence": "source-derived",
+   "name": "Wednesday Fast",
+   "readings": [
+    "St. Paul's First Epistle to Timothy 5.17-6.5",
+    "John 3.22-36"
+   ]
+  },
+  "difference": "No reading changes. generative-continua best-guess becomes first-volume-continua source-derived.",
+  "evidence": [
+   {
+    "role": "the rubric that decides which Sundays are borrowed",
+    "page": 519,
+    "line_ids": [
+     "p519.041",
+     "p519.042",
+     "p519.043",
+     "p519.044",
+     "p519.045",
+     "p519.046",
+     "p519.047",
+     "p519.048",
+     "p519.049"
+    ],
+    "grabar": [
+     "Եթէ աստ ըստ ցուցանելոյ տարեգրոյն չորրորդ կիւ.",
+     "րակէ հարկաւորեսցի՝ տես զկնի ութօրէից երկրորդ",
+     "կիւրակէն. եթէ հիներորդ եւս հարկաւորեսցի՝ տես",
+     "զկնի ութօրէից երրորդ կիւրակէն։ Իսկ եթէ վե-",
+     "ցերորդ եւս հարկաւորեսցի՝ յայնժամ զկնի ութօ-",
+     "րէից զառաջին կիւրակէն դիր աստ ՚ի տեղի չորրոր-",
+     "դին. զերկրորդ կիւրակէն դիր աստ ՚ի տեղի հինգե-",
+     "րորդին, եւ զերրորդ կիւրակէն դիր աստ ՚ի տեղի",
+     "վեցերորդին. բայց զհարցսն ՚ի տարեգիրն տես։"
+    ],
+    "english": "If here, as the year-letter [տարեգիր] shows, a fourth Sunday is needed, see the second Sunday after the Octave; if a fifth is needed as well, see the third Sunday after the Octave. But if a sixth is needed as well, then put the first Sunday after the Octave here in the place of the fourth; put the second Sunday here in the place of the fifth, and the third Sunday here in the place of the sixth; but see the Harts' [Հարց] in the year-letter.",
+    "image_checked": true,
+    "reading_note": "p519.043 prints «հիներորդ» (for հինգերորդ, \"fifth\"); the image shows no գ. OCR (Gemini, Opus) read it as printed; GPT silently corrected it."
+   },
+   {
+    "role": "the rubric that says the pattern's Sundays, Wednesdays and Fridays go where the year-letter shows",
+    "page": 459,
+    "line_ids": [
+     "p459.071",
+     "p459.072",
+     "p459.073",
+     "p459.074",
+     "p459.075",
+     "p459.076"
+    ],
+    "grabar": [
+     "Աստի մինչեւ ՚ի յԱռաջաւորի բարեկենդանն՝ միշտ",
+     "՚ի տարեգիրն տեսցես զմիջոցիդ որքանութիւնն, եւ",
+     "զառաջիկայ եդեալ տօնսդ՝ թէ որպէս, եւ ուր պար-",
+     "տին տօնիլ։ Նոյնպէս զկիւրակէսն, զչորեքշաբաթս և",
+     "զուրբաթսն դոցա հանդերձ Հարցիւքն իւրեանց՝ գիր",
+     "տարւոյն ցուցանէ քեզ. զպատճէնն աստ տեսցես։"
+    ],
+    "english": "From here until the eve [բարեկենդան] of the Fast of the Catechumens [Առաջաւոր], always see in the year-letter the size of this interval, and the feasts set out below, how and where they are to be kept. Likewise their Sundays, Wednesdays and Fridays, with their Harts' [Հարց], the letter of the year shows you; the pattern [պատճէն] you will see here.",
+    "image_checked": true
+   },
+   {
+    "role": "after-octave pattern: Second Sunday, Wednesday and Friday",
+    "page": 460,
+    "line_ids": [
+     "p460.012",
+     "p460.013",
+     "p460.014",
+     "p460.015",
+     "p460.016",
+     "p460.017",
+     "p460.018",
+     "p460.019",
+     "p460.020",
+     "p460.021",
+     "p460.022",
+     "p460.023",
+     "p460.024",
+     "p460.025",
+     "p460.026",
+     "p460.027",
+     "p460.028",
+     "p460.029",
+     "p460.030"
+    ],
+    "grabar": [
+     "Երկրորդ Կիւրակէ։ Ճաշու Սաղ. ԿԴ.",
+     "Քեզ վայելէ։ Մարգարէ Եսայի ԾԸ.",
+     "13. Այսպէս ասէ տէր ցիսրայէլ, եթէ դար.",
+     "վ. ԾԹ. 7. ՚ի ճանապարհս նոցա։ Առա-",
+     "քեալն ա. Տիմ. Դ. 12. Այլ օրինակ լինի-",
+     "ջիր. վ. Ե. 10. զհետ երթեալ իցէ։ Աւե-",
+     "տարան Յովհ. Գ. 13. Եւ ոչ ոք ել յեր-",
+     "կինս. վ. 21. թէ աստուծով գործեցան։",
+     "Երկրորդ չորեքշաբաթ։ Ճաշու Սաղմոս",
+     "ՁԵ. Կեցո զծառայս։ Առաքեալն ա. Տիմ.",
+     "Ե. 17. Որ բարւոք վերակացու լինին.",
+     "վ. Զ. 5. մերժեսջիր յայնպիսեաց։ Աւե-",
+     "տարան Յովհ. Գ. 22. Յետ այսորիկ եկն",
+     "յիսուս. վ. 36. մնայ ՚ի վերայ նորա։",
+     "Երկրորդ ուրբաթ. Ճաշու Սաղ. ՂԷ.",
+     "Տեսին ամենայն։ Առաքեալն, բ. Տիմ. Բ.",
+     "3. Վշտակից լեր. վ. 14. ՚ի կործանումն",
+     "լսողաց։ Աւետարան Յովհ. Ե. 31. Եթէ",
+     "ես վկայեմ. վ. 47. բանից հաւատայցէք։"
+    ],
+    "english": "Second Sunday. Midday psalm 64 \"Praise is due to thee\". Prophet Isaiah 58.13 \"Thus saith the Lord to Israel, If thou turn\", to 59.7 \"in their paths\". Apostle 1 Timothy 4.12 \"But be thou an example\", to 5.10 \"have followed\". Gospel John 3.13 \"And no man hath ascended up to heaven\", to v.21 \"that they are wrought in God\". Second Wednesday. Midday psalm 85 \"Save thy servant\". Apostle 1 Timothy 5.17 \"Those who rule well\", to 6.5 \"from such withdraw thyself\". Gospel John 3.22 \"After this came Jesus\", to v.36 \"abideth on him\". Second Friday. Midday psalm 97 \"All have seen\". Apostle 2 Timothy 2.3 \"Endure hardship\", to v.14 \"to the subverting of the hearers\". Gospel John 5.31 \"If I bear witness\", to v.47 \"[how shall ye] believe my words\".",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "With a four-week interval one Sunday is borrowed, and p519.041-043 names it: the second Sunday after the Octave. Its Wednesday and Friday are the pattern's Second ones (p459.074-076, p460.020-030). In these year-types January did not reach that Wednesday or Friday, so there is no repeat and the cache agrees.",
+  "status": "built on this branch (d338568)",
+  "decision_needed": null,
+  "confidence": "high"
+ },
+ {
+  "id": "four-week-wed-fri-as-printed-withheld",
+  "title": "Wednesday and Friday of the one borrowed week, read as the rubric names them (were withheld)",
+  "kind": "served-from-withheld",
+  "coordinate": "Transfiguration +24 (Wednesday), +26 (Friday)",
+  "days_2001_2532": 37,
+  "example_dates": [
+   "2051-08-02",
+   "2051-08-04",
+   "2056-08-02",
+   "2067-08-03",
+   "2140-08-03"
+  ],
+  "years_in_served_range": [],
+  "year_types": "Easter April 2 common: Wednesday and Friday. April 2 leap, April 3 common and leap: Wednesday only",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "No cached year has Easter on April 2 or 3. Nearest: 2018 (April 1) and 2010/2021 (April 4), which read the Second Wednesday as here."
+  },
+  "engine_before": {
+   "source": "algorithmic-estimate",
+   "confidence": null,
+   "name": "After Transfiguration (day not yet in validated table)",
+   "readings": []
+  },
+  "engine_after": {
+   "source": "first-volume-continua",
+   "confidence": "source-derived",
+   "name": "Wednesday Fast",
+   "readings": [
+    "St. Paul's First Epistle to Timothy 5.17-6.5",
+    "John 3.22-36"
+   ]
+  },
+  "difference": "The old engine served no readings. The new engine serves the pattern's Second Wednesday (1 Tim 5.17-6.5; John 3.22-36) and, for April 2 common, Second Friday (2 Tim 2.3-14; John 5.31-47).",
+  "evidence": [
+   {
+    "role": "the rubric that decides which Sundays are borrowed",
+    "page": 519,
+    "line_ids": [
+     "p519.041",
+     "p519.042",
+     "p519.043",
+     "p519.044",
+     "p519.045",
+     "p519.046",
+     "p519.047",
+     "p519.048",
+     "p519.049"
+    ],
+    "grabar": [
+     "Եթէ աստ ըստ ցուցանելոյ տարեգրոյն չորրորդ կիւ.",
+     "րակէ հարկաւորեսցի՝ տես զկնի ութօրէից երկրորդ",
+     "կիւրակէն. եթէ հիներորդ եւս հարկաւորեսցի՝ տես",
+     "զկնի ութօրէից երրորդ կիւրակէն։ Իսկ եթէ վե-",
+     "ցերորդ եւս հարկաւորեսցի՝ յայնժամ զկնի ութօ-",
+     "րէից զառաջին կիւրակէն դիր աստ ՚ի տեղի չորրոր-",
+     "դին. զերկրորդ կիւրակէն դիր աստ ՚ի տեղի հինգե-",
+     "րորդին, եւ զերրորդ կիւրակէն դիր աստ ՚ի տեղի",
+     "վեցերորդին. բայց զհարցսն ՚ի տարեգիրն տես։"
+    ],
+    "english": "If here, as the year-letter [տարեգիր] shows, a fourth Sunday is needed, see the second Sunday after the Octave; if a fifth is needed as well, see the third Sunday after the Octave. But if a sixth is needed as well, then put the first Sunday after the Octave here in the place of the fourth; put the second Sunday here in the place of the fifth, and the third Sunday here in the place of the sixth; but see the Harts' [Հարց] in the year-letter.",
+    "image_checked": true,
+    "reading_note": "p519.043 prints «հիներորդ» (for հինգերորդ, \"fifth\"); the image shows no գ. OCR (Gemini, Opus) read it as printed; GPT silently corrected it."
+   },
+   {
+    "role": "the rubric that says the pattern's Sundays, Wednesdays and Fridays go where the year-letter shows",
+    "page": 459,
+    "line_ids": [
+     "p459.071",
+     "p459.072",
+     "p459.073",
+     "p459.074",
+     "p459.075",
+     "p459.076"
+    ],
+    "grabar": [
+     "Աստի մինչեւ ՚ի յԱռաջաւորի բարեկենդանն՝ միշտ",
+     "՚ի տարեգիրն տեսցես զմիջոցիդ որքանութիւնն, եւ",
+     "զառաջիկայ եդեալ տօնսդ՝ թէ որպէս, եւ ուր պար-",
+     "տին տօնիլ։ Նոյնպէս զկիւրակէսն, զչորեքշաբաթս և",
+     "զուրբաթսն դոցա հանդերձ Հարցիւքն իւրեանց՝ գիր",
+     "տարւոյն ցուցանէ քեզ. զպատճէնն աստ տեսցես։"
+    ],
+    "english": "From here until the eve [բարեկենդան] of the Fast of the Catechumens [Առաջաւոր], always see in the year-letter the size of this interval, and the feasts set out below, how and where they are to be kept. Likewise their Sundays, Wednesdays and Fridays, with their Harts' [Հարց], the letter of the year shows you; the pattern [պատճէն] you will see here.",
+    "image_checked": true
+   },
+   {
+    "role": "after-octave pattern: Second Sunday, Wednesday and Friday",
+    "page": 460,
+    "line_ids": [
+     "p460.012",
+     "p460.013",
+     "p460.014",
+     "p460.015",
+     "p460.016",
+     "p460.017",
+     "p460.018",
+     "p460.019",
+     "p460.020",
+     "p460.021",
+     "p460.022",
+     "p460.023",
+     "p460.024",
+     "p460.025",
+     "p460.026",
+     "p460.027",
+     "p460.028",
+     "p460.029",
+     "p460.030"
+    ],
+    "grabar": [
+     "Երկրորդ Կիւրակէ։ Ճաշու Սաղ. ԿԴ.",
+     "Քեզ վայելէ։ Մարգարէ Եսայի ԾԸ.",
+     "13. Այսպէս ասէ տէր ցիսրայէլ, եթէ դար.",
+     "վ. ԾԹ. 7. ՚ի ճանապարհս նոցա։ Առա-",
+     "քեալն ա. Տիմ. Դ. 12. Այլ օրինակ լինի-",
+     "ջիր. վ. Ե. 10. զհետ երթեալ իցէ։ Աւե-",
+     "տարան Յովհ. Գ. 13. Եւ ոչ ոք ել յեր-",
+     "կինս. վ. 21. թէ աստուծով գործեցան։",
+     "Երկրորդ չորեքշաբաթ։ Ճաշու Սաղմոս",
+     "ՁԵ. Կեցո զծառայս։ Առաքեալն ա. Տիմ.",
+     "Ե. 17. Որ բարւոք վերակացու լինին.",
+     "վ. Զ. 5. մերժեսջիր յայնպիսեաց։ Աւե-",
+     "տարան Յովհ. Գ. 22. Յետ այսորիկ եկն",
+     "յիսուս. վ. 36. մնայ ՚ի վերայ նորա։",
+     "Երկրորդ ուրբաթ. Ճաշու Սաղ. ՂԷ.",
+     "Տեսին ամենայն։ Առաքեալն, բ. Տիմ. Բ.",
+     "3. Վշտակից լեր. վ. 14. ՚ի կործանումն",
+     "լսողաց։ Աւետարան Յովհ. Ե. 31. Եթէ",
+     "ես վկայեմ. վ. 47. բանից հաւատայցէք։"
+    ],
+    "english": "Second Sunday. Midday psalm 64 \"Praise is due to thee\". Prophet Isaiah 58.13 \"Thus saith the Lord to Israel, If thou turn\", to 59.7 \"in their paths\". Apostle 1 Timothy 4.12 \"But be thou an example\", to 5.10 \"have followed\". Gospel John 3.13 \"And no man hath ascended up to heaven\", to v.21 \"that they are wrought in God\". Second Wednesday. Midday psalm 85 \"Save thy servant\". Apostle 1 Timothy 5.17 \"Those who rule well\", to 6.5 \"from such withdraw thyself\". Gospel John 3.22 \"After this came Jesus\", to v.36 \"abideth on him\". Second Friday. Midday psalm 97 \"All have seen\". Apostle 2 Timothy 2.3 \"Endure hardship\", to v.14 \"to the subverting of the hearers\". Gospel John 5.31 \"If I bear witness\", to v.47 \"[how shall ye] believe my words\".",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "Same rule as four-week-wed-fri-as-printed. In these year-types January reads one Wednesday of the pattern (two only from April 5 common / April 4 leap), so the Second Wednesday is unread; for April 2 common January also reads only one Friday.",
+  "status": "built on this branch (d338568)",
+  "decision_needed": null,
+  "confidence": "high for the rule; no cached year of these types"
+ },
+ {
+  "id": "four-week-wed-fri-next-unread",
+  "title": "Wednesday or Friday of the borrowed week when January already read the Second one: the Third is read",
+  "kind": "needs-decision",
+  "coordinate": "Transfiguration +24 (Wednesday), +26 (Friday), four-week interval",
+  "days_2001_2532": 156,
+  "example_dates": [
+   "2010-08-06",
+   "2015-08-05",
+   "2015-08-07",
+   "2021-08-06",
+   "2026-08-05",
+   "2026-08-07",
+   "2488-08-04",
+   "2042-08-06"
+  ],
+  "years_in_served_range": [
+   "2010",
+   "2015",
+   "2021",
+   "2026"
+  ],
+  "year_types": "Friday: Easter April 2 leap, April 3, April 4, April 5, April 6, April 7. Wednesday: Easter April 4 leap, April 5, April 6, April 7",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2010-08-06",
+    "2021-08-06",
+    "2015-08-05",
+    "2015-08-07",
+    "2026-08-05",
+    "2026-08-07",
+    "2010-01-22",
+    "2015-01-21",
+    "2015-01-23"
+   ],
+   "readings": [
+    [
+     "St. Paul's Second Epistle to Timothy 3.1-7",
+     "John 6.64-71"
+    ],
+    [
+     "St. Paul's Second Epistle to Timothy 3.1-7",
+     "John 6.64-71"
+    ],
+    [
+     "St. Paul's Second Epistle to Timothy 2.20-26",
+     "John 6.48-54"
+    ],
+    [
+     "St. Paul's Second Epistle to Timothy 3.1-7",
+     "John 6.64-71"
+    ],
+    [
+     "St. Paul's Second Epistle to Timothy 2.20-26",
+     "John 6.48-54"
+    ],
+    [
+     "St. Paul's Second Epistle to Timothy 3.1-7",
+     "John 6.64-71"
+    ],
+    [
+     "St. Paul's Second Epistle to Timothy 2.3-14",
+     "John 5.31-47"
+    ],
+    [
+     "St. Paul's First Epistle to Timothy 5.17-6.5",
+     "John 3.22-36"
+    ],
+    [
+     "St. Paul's Second Epistle to Timothy 2.3-14",
+     "John 5.31-47"
+    ]
+   ],
+   "note": "One list per date. In 2010/2021 (Easter April 4) the summer Friday is the Third Friday; January 22 2010 had read the Second Friday. In 2015/2026 (April 5) both summer days are the Third; January 21 and 23 2015 had read the Second Wednesday and Second Friday. The site never repeats a pattern weekday within a year in any cached year."
+  },
+  "engine_before": {
+   "source": "generative-continua",
+   "confidence": "best-guess",
+   "name": "Friday Fast",
+   "readings": [
+    "St. Paul's Second Epistle to Timothy 3.1-7",
+    "John 6.64-71"
+   ]
+  },
+  "engine_after": {
+   "source": "first-volume-continua",
+   "confidence": "best-guess",
+   "name": "Friday Fast",
+   "readings": [
+    "St. Paul's Second Epistle to Timothy 3.1-7",
+    "John 6.64-71"
+   ]
+  },
+  "difference": "By the letter of p519.041-043 the borrowed week is the second, so its Wednesday and Friday would be the Second ones (1 Tim 5.17-6.5 / John 3.22-36; 2 Tim 2.3-14 / John 5.31-47). sacredtradition reads the Third instead (2 Tim 2.20-26 / John 6.48-54; 2 Tim 3.1-7 / John 6.64-71) in exactly the years whose January had already read the Second. Old engine: followed the site through a modal table for April 4 and 5 (65 days), and withheld April 2 leap, 3, 6, 7 (91 days). New engine: computes it (the number read is max(2, pattern weekdays read in January + 1)), serves all 156 days, marks them best-guess. One served reading changes: 2488-08-04 (the only leap April 4 year), Wednesday, from the Second (modal copy of the common year) to the Third.",
+  "evidence": [
+   {
+    "role": "the rubric that decides which Sundays are borrowed",
+    "page": 519,
+    "line_ids": [
+     "p519.041",
+     "p519.042",
+     "p519.043",
+     "p519.044",
+     "p519.045",
+     "p519.046",
+     "p519.047",
+     "p519.048",
+     "p519.049"
+    ],
+    "grabar": [
+     "Եթէ աստ ըստ ցուցանելոյ տարեգրոյն չորրորդ կիւ.",
+     "րակէ հարկաւորեսցի՝ տես զկնի ութօրէից երկրորդ",
+     "կիւրակէն. եթէ հիներորդ եւս հարկաւորեսցի՝ տես",
+     "զկնի ութօրէից երրորդ կիւրակէն։ Իսկ եթէ վե-",
+     "ցերորդ եւս հարկաւորեսցի՝ յայնժամ զկնի ութօ-",
+     "րէից զառաջին կիւրակէն դիր աստ ՚ի տեղի չորրոր-",
+     "դին. զերկրորդ կիւրակէն դիր աստ ՚ի տեղի հինգե-",
+     "րորդին, եւ զերրորդ կիւրակէն դիր աստ ՚ի տեղի",
+     "վեցերորդին. բայց զհարցսն ՚ի տարեգիրն տես։"
+    ],
+    "english": "If here, as the year-letter [տարեգիր] shows, a fourth Sunday is needed, see the second Sunday after the Octave; if a fifth is needed as well, see the third Sunday after the Octave. But if a sixth is needed as well, then put the first Sunday after the Octave here in the place of the fourth; put the second Sunday here in the place of the fifth, and the third Sunday here in the place of the sixth; but see the Harts' [Հարց] in the year-letter.",
+    "image_checked": true,
+    "reading_note": "p519.043 prints «հիներորդ» (for հինգերորդ, \"fifth\"); the image shows no գ. OCR (Gemini, Opus) read it as printed; GPT silently corrected it."
+   },
+   {
+    "role": "the rubric that says the pattern's Sundays, Wednesdays and Fridays go where the year-letter shows",
+    "page": 459,
+    "line_ids": [
+     "p459.071",
+     "p459.072",
+     "p459.073",
+     "p459.074",
+     "p459.075",
+     "p459.076"
+    ],
+    "grabar": [
+     "Աստի մինչեւ ՚ի յԱռաջաւորի բարեկենդանն՝ միշտ",
+     "՚ի տարեգիրն տեսցես զմիջոցիդ որքանութիւնն, եւ",
+     "զառաջիկայ եդեալ տօնսդ՝ թէ որպէս, եւ ուր պար-",
+     "տին տօնիլ։ Նոյնպէս զկիւրակէսն, զչորեքշաբաթս և",
+     "զուրբաթսն դոցա հանդերձ Հարցիւքն իւրեանց՝ գիր",
+     "տարւոյն ցուցանէ քեզ. զպատճէնն աստ տեսցես։"
+    ],
+    "english": "From here until the eve [բարեկենդան] of the Fast of the Catechumens [Առաջաւոր], always see in the year-letter the size of this interval, and the feasts set out below, how and where they are to be kept. Likewise their Sundays, Wednesdays and Fridays, with their Harts' [Հարց], the letter of the year shows you; the pattern [պատճէն] you will see here.",
+    "image_checked": true
+   },
+   {
+    "role": "after-octave pattern: Second Sunday, Wednesday and Friday",
+    "page": 460,
+    "line_ids": [
+     "p460.012",
+     "p460.013",
+     "p460.014",
+     "p460.015",
+     "p460.016",
+     "p460.017",
+     "p460.018",
+     "p460.019",
+     "p460.020",
+     "p460.021",
+     "p460.022",
+     "p460.023",
+     "p460.024",
+     "p460.025",
+     "p460.026",
+     "p460.027",
+     "p460.028",
+     "p460.029",
+     "p460.030"
+    ],
+    "grabar": [
+     "Երկրորդ Կիւրակէ։ Ճաշու Սաղ. ԿԴ.",
+     "Քեզ վայելէ։ Մարգարէ Եսայի ԾԸ.",
+     "13. Այսպէս ասէ տէր ցիսրայէլ, եթէ դար.",
+     "վ. ԾԹ. 7. ՚ի ճանապարհս նոցա։ Առա-",
+     "քեալն ա. Տիմ. Դ. 12. Այլ օրինակ լինի-",
+     "ջիր. վ. Ե. 10. զհետ երթեալ իցէ։ Աւե-",
+     "տարան Յովհ. Գ. 13. Եւ ոչ ոք ել յեր-",
+     "կինս. վ. 21. թէ աստուծով գործեցան։",
+     "Երկրորդ չորեքշաբաթ։ Ճաշու Սաղմոս",
+     "ՁԵ. Կեցո զծառայս։ Առաքեալն ա. Տիմ.",
+     "Ե. 17. Որ բարւոք վերակացու լինին.",
+     "վ. Զ. 5. մերժեսջիր յայնպիսեաց։ Աւե-",
+     "տարան Յովհ. Գ. 22. Յետ այսորիկ եկն",
+     "յիսուս. վ. 36. մնայ ՚ի վերայ նորա։",
+     "Երկրորդ ուրբաթ. Ճաշու Սաղ. ՂԷ.",
+     "Տեսին ամենայն։ Առաքեալն, բ. Տիմ. Բ.",
+     "3. Վշտակից լեր. վ. 14. ՚ի կործանումն",
+     "լսողաց։ Աւետարան Յովհ. Ե. 31. Եթէ",
+     "ես վկայեմ. վ. 47. բանից հաւատայցէք։"
+    ],
+    "english": "Second Sunday. Midday psalm 64 \"Praise is due to thee\". Prophet Isaiah 58.13 \"Thus saith the Lord to Israel, If thou turn\", to 59.7 \"in their paths\". Apostle 1 Timothy 4.12 \"But be thou an example\", to 5.10 \"have followed\". Gospel John 3.13 \"And no man hath ascended up to heaven\", to v.21 \"that they are wrought in God\". Second Wednesday. Midday psalm 85 \"Save thy servant\". Apostle 1 Timothy 5.17 \"Those who rule well\", to 6.5 \"from such withdraw thyself\". Gospel John 3.22 \"After this came Jesus\", to v.36 \"abideth on him\". Second Friday. Midday psalm 97 \"All have seen\". Apostle 2 Timothy 2.3 \"Endure hardship\", to v.14 \"to the subverting of the hearers\". Gospel John 5.31 \"If I bear witness\", to v.47 \"[how shall ye] believe my words\".",
+    "image_checked": true
+   },
+   {
+    "role": "after-octave pattern: Third Sunday, Wednesday and Friday",
+    "page": 460,
+    "line_ids": [
+     "p460.031",
+     "p460.032",
+     "p460.033",
+     "p460.034",
+     "p460.035",
+     "p460.036",
+     "p460.037",
+     "p460.038",
+     "p460.039",
+     "p460.040",
+     "p460.041",
+     "p460.042",
+     "p460.043",
+     "p460.044",
+     "p460.045",
+     "p460.046",
+     "p460.047",
+     "p460.048",
+     "p460.049",
+     "p460.050",
+     "p460.051"
+    ],
+    "grabar": [
+     "Երրորդ Կիւրակէ. Ճաշու Սաղ. Քեզ",
+     "վայելէ։ Մարգարէ Եսայ. ԿԲ. 1.",
+     "Վասն սիոնի ոչ լռեցից, վ. 11. մինչեւ",
+     "'ի ծագս երկրի։ Առաքեալն, բ. Տիմ. Բ.",
+     "15. Փութասջիր զանձն քո. վ. 19. զա-",
+     "նուն տեառն. Ալէ. Յարութեան 'ի ձայ-",
+     "նեն։ Աւետարան Յովհ. Զ. 39. Այս են",
+     "կամք հօր իմոյ. վ. 47. ընդունի զկեանս",
+     "յաւիտենականս։",
+     "Երրորդ չորեքշաբաթ. Ճաշու Սաղ. ՁԵ.",
+     "Կեցո զծառայս։ Առաքեալն, բ. Տիմ. Բ.",
+     "20. Այլ ՚ի տան մեծի. վ. 26. ՚ի նորա",
+     "կամս։ Ալէ. Պահոց 'ի ձայնէն։ Աւետա-",
+     "րան Յովհ. Զ. 48. Ես եմ հացն կենաց.",
+     "վ. 55. յաւուրն յետնում։",
+     "Երրորդ ուրբաթ. Ճաշու Սաղ. ՂԷ.",
+     "Տեսին ամենայն ծագք։ Առաքեալն, բ.",
+     "Տիմ. Գ. 1. Զայս գիտասջիր. վ. 7. ոչ",
+     "հասանին։ Աւետարան Յովհ. Զ. 64. Հո-",
+     "գին է կենդանարար. վ. 72. եւ մի էր",
+     "յերկոտասանիցն։"
+    ],
+    "english": "Third Sunday. Midday psalm \"Praise is due to thee\". Prophet Isaiah 62.1 \"For Zion's sake I will not hold my peace\", to v.11 \"unto the end of the world\". Apostle 2 Timothy 2.15 \"Study to shew thyself\", to v.19 \"the name of the Lord\". Alleluia of the Resurrection, in the tone. Gospel John 6.39 \"This is the will of my Father\", to v.47 \"hath everlasting life\". Third Wednesday. Midday psalm 85 \"Save thy servant\". Apostle 2 Timothy 2.20 \"But in a great house\", to v.26 \"at his will\". Alleluia of the fast, in the tone. Gospel John 6.48 \"I am the bread of life\", to v.55 \"at the last day\". Third Friday. Midday psalm 97 \"All the ends have seen\". Apostle 2 Timothy 3.1 \"This know\", to v.7 \"never able to come\". Gospel John 6.64 \"It is the spirit that quickeneth\", to v.72 \"and he was one of the twelve\".",
+    "image_checked": true
+   },
+   {
+    "role": "the book's stated no-repeat principle, for saints only (leap note under Easter March 29)",
+    "page": 574,
+    "line_ids": [
+     "p574.004",
+     "p574.005",
+     "p574.006",
+     "p574.007",
+     "p574.008",
+     "p574.009",
+     "p574.010",
+     "p574.011",
+     "p574.012",
+     "p574.013",
+     "p574.014",
+     "p574.015"
+    ],
+    "grabar": [
+     "25. Շբ. ԴՁ. Անտոնի, - և Տրիփոնի,",
+     "Պարսամայ եւ Ոնոփրիոսի ճգնա-",
+     "ւորացն։ Եթէ նահանջ ամի ԹԸ իցեն",
+     "տարեգիրքն, դու յայս շաբաթի օրս",
+     "զԱնտոնն մի՛ տօնիցես, զի տօնեցա-",
+     "յառաջին գիրն Թ յետ ծննդեանն.",
+     "այլ ՚ի շաբաթի օրն զԹէոդոսն. յեր-",
+     "կուշաբաթին՝ զԿիրակոսն. յերեքշաբա-",
+     "թին՝ զՎահանն, և ՚ի հինգշաբաթին՝",
+     "զՏրիփոնն տօնեսցես իւրեանց ընկերօքն։",
+     "Իսկ ՚ի հասարակ ամս, որպէս եդեալքս",
+     "են, այսպէս տօնեա։"
+    ],
+    "english": "25. Saturday. Tone 4. Of Anton, and of Tryphon, Barsauma and Onuphrius the hermits. If the year-letters are of a leap year, ԹԸ, on this Saturday do not keep Anton, for he was kept under the first letter, Թ, after the Nativity; but keep Theodosius on the Saturday, Cyriacus on the Monday, Vahan on the Tuesday and Tryphon on the Thursday, with their companions. But in common years keep them as they are set here.",
+    "image_checked": true,
+    "reading_note": "p574.008-009: the word is split «տօնեցա-/յառաջին» with no ւ visible before the line break on the image."
+   }
+  ],
+  "reasoning": "The book says which Sunday is borrowed and that the pattern's weekdays follow the year-letter, but it does not say what to do when the weekday that belongs to the borrowed Sunday was already read in January. The site's answer is consistent over six cached days in four years and fits one rule with no exception: do not repeat, read the next. The book states that principle for the saints of the same pattern (p574.006-009) but not for readings. Because the rule is the site's practice and not printed, the days are best-guess.",
+  "status": "built on this branch (d338568), labeled best-guess; needs maintainer decision",
+  "decision_needed": "When January has already read the Second Wednesday/Friday of the after-octave pattern, should the borrowed summer week (a) read the Third, as sacredtradition does (built), or (b) repeat the Second, as the letter of p519.041-043 with p459.074-076 implies? Recommendation: (a), kept best-guess until a parish Tōnats'oyts or a second calendar confirms it.",
+  "confidence": "medium: six cached days fit and none contradicts; a printed statement of the no-repeat rule for readings would raise it"
+ },
+ {
+  "id": "leap-april-7-fourth-sunday-repeat",
+  "title": "Fourth Sunday after the Transfiguration in leap years with Easter April 7: the pattern's Second Sunday is read twice",
+  "kind": "needs-decision",
+  "coordinate": "Transfiguration +21 (Sunday)",
+  "days_2001_2532": 6,
+  "example_dates": [
+   "2080-08-04"
+  ],
+  "years_in_served_range": [],
+  "year_types": "Easter April 7, leap (6 years in 2001-2532)",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "No cached leap year has Easter April 7. In every cached four-week year the Fourth Sunday reads the pattern's Second Sunday."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Fourth Sunday of the Transfiguration",
+   "readings": [
+    "Isaiah 58.13-59.7",
+    "St. Paul's First Epistle to Timothy 4.12-5.10",
+    "John 3.13-21"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Fourth Sunday of the Transfiguration",
+   "readings": [
+    "Isaiah 58.13-59.7",
+    "St. Paul's First Epistle to Timothy 4.12-5.10",
+    "John 3.13-21"
+   ]
+  },
+  "difference": "Nothing changed on this branch. Flagged because in these six years January holds two Sundays after the octave before the Fast of the Catechumens, so the pattern's Second Sunday has already been read when p519.041-043 calls for it again in August.",
+  "evidence": [
+   {
+    "role": "the rubric that decides which Sundays are borrowed",
+    "page": 519,
+    "line_ids": [
+     "p519.041",
+     "p519.042",
+     "p519.043",
+     "p519.044",
+     "p519.045",
+     "p519.046",
+     "p519.047",
+     "p519.048",
+     "p519.049"
+    ],
+    "grabar": [
+     "Եթէ աստ ըստ ցուցանելոյ տարեգրոյն չորրորդ կիւ.",
+     "րակէ հարկաւորեսցի՝ տես զկնի ութօրէից երկրորդ",
+     "կիւրակէն. եթէ հիներորդ եւս հարկաւորեսցի՝ տես",
+     "զկնի ութօրէից երրորդ կիւրակէն։ Իսկ եթէ վե-",
+     "ցերորդ եւս հարկաւորեսցի՝ յայնժամ զկնի ութօ-",
+     "րէից զառաջին կիւրակէն դիր աստ ՚ի տեղի չորրոր-",
+     "դին. զերկրորդ կիւրակէն դիր աստ ՚ի տեղի հինգե-",
+     "րորդին, եւ զերրորդ կիւրակէն դիր աստ ՚ի տեղի",
+     "վեցերորդին. բայց զհարցսն ՚ի տարեգիրն տես։"
+    ],
+    "english": "If here, as the year-letter [տարեգիր] shows, a fourth Sunday is needed, see the second Sunday after the Octave; if a fifth is needed as well, see the third Sunday after the Octave. But if a sixth is needed as well, then put the first Sunday after the Octave here in the place of the fourth; put the second Sunday here in the place of the fifth, and the third Sunday here in the place of the sixth; but see the Harts' [Հարց] in the year-letter.",
+    "image_checked": true,
+    "reading_note": "p519.043 prints «հիներորդ» (for հինգերորդ, \"fifth\"); the image shows no գ. OCR (Gemini, Opus) read it as printed; GPT silently corrected it."
+   }
+  ],
+  "reasoning": "The rubric is unconditional (\"see the second Sunday after the Octave\"), and the engine follows it. The site's no-repeat habit for weekdays (case four-week-wed-fri-next-unread) might extend to Sundays, in which case the Third Sunday would be read; nothing printed and no cached year settles it.",
+  "status": "needs maintainer decision",
+  "decision_needed": "Keep the Second Sunday as the rubric says (current), or read the Third because the Second was read in January? Recommendation: keep the rubric; it is explicit for Sundays.",
+  "confidence": "medium for the current reading (it is what the rubric says); no year of this type can be checked"
+ },
+ {
+  "id": "eugenius-monday-sixth-week",
+  "title": "Monday of the sixth week: Eugenius and Macarius, not the Hermits",
+  "kind": "corrected",
+  "coordinate": "Transfiguration +36 (Monday), six-week interval",
+  "days_2001_2532": 6,
+  "example_dates": [
+   "2285-08-03",
+   "2391-08-05"
+  ],
+  "years_in_served_range": [],
+  "year_types": "Easter March 22 common (4 years), March 24 common (2 years)",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2008-08-04"
+   ],
+   "readings": [
+    "Zephaniah 3.19-20",
+    "St. Paul's Second Epistle to the Corinthians 10.3-6",
+    "Matthew 10.23-33"
+   ],
+   "feast": "Saints Eugenios, Makarios, Valerian, Candidus and Aquila",
+   "note": "2008 (Easter March 23) is the same calendar one day later / earlier; its Monday of the sixth week is checked here. No cached year has Easter March 22 or 24."
+  },
+  "engine_before": {
+   "source": "generative-saint",
+   "confidence": "best-guess",
+   "name": "The Hermit Sts. Tryphon, Barsauma and Onuphrius",
+   "readings": [
+    "Isaiah 41.15-20",
+    "St. Peter's Second Epistle General 2.9-15",
+    "John 9.39-10.10"
+   ]
+  },
+  "engine_after": {
+   "source": "generative-saint",
+   "confidence": "best-guess",
+   "name": "Sts. Eugenius, Macarius, Valerius, Candidus and Aquila",
+   "readings": [
+    "Zephaniah 3.19-20",
+    "St. Paul's Second Epistle to the Corinthians 10.3-6",
+    "Matthew 10.23-33"
+   ]
+  },
+  "difference": "Old engine: the Hermits Tryphon, Barsauma and Onuphrius, from the generic summer laydown. Print and new engine: Eugenius, Macarius and companions. The Hermits are on Tuesday July 28 in the print (p558.059-060).",
+  "evidence": [
+   {
+    "role": "Second Volume, letter Ա: Monday of the sixth week",
+    "page": 558,
+    "line_ids": [
+     "p558.071",
+     "p558.072",
+     "p558.073",
+     "p558.074"
+    ],
+    "grabar": [
+     "3. Բշ. ԴՁ. Եւգինէոսի, Մակարիոսի,",
+     "եւայլն։ Հարց աձ. Զքեզ արդար։",
+     "Տե՛ս զկնի Աստուածածնին ՚ի չորրորդ",
+     "շաբաթն։"
+    ],
+    "english": "3. Monday. Tone 4 [ԴՁ]. Of Eugenius, Macarius, and the rest. Harts' tone 1, \"Thee, O righteous\". See after [the feast of] the Mother of God, in the fourth week.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume, letter Ա: the Hermits have their own day a week earlier",
+    "page": 558,
+    "line_ids": [
+     "p558.059",
+     "p558.060"
+    ],
+    "grabar": [
+     "28. Գշ. ԱՁ. Տրիփոնի, Պարսամայ եւ",
+     "Ոնոփրիոսի ճգնաւորացն։"
+    ],
+    "english": "28. Tuesday. Tone 1 [ԱՁ]. Of Tryphon, Barsauma and Onuphrius the hermits.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume, letter Բ (Easter March 23): cross-reference to Ա",
+    "page": 561,
+    "line_ids": [
+     "p561.002",
+     "p561.003",
+     "p561.004",
+     "p561.005",
+     "p561.006"
+    ],
+    "grabar": [
+     "29. Կիր. ԲՁ. Վարդավառ։ Միջոց ուտիքն",
+     "վեց շաբաթ է։ Զամենայն որպէսն",
+     "միջոցիս՝ մինչեւ ՚ի սուրբ Խաչն,",
+     "տես ՚ի Ա տարեգիրն, միայն զամսա-",
+     "թիւն միով թուով աւելի կալ։"
+    ],
+    "english": "29. Sunday. Tone 2 [ԲՁ]. Vardavar. The interval [of] meat-eating is six weeks. Everything about how this interval goes, up to the Holy Cross, see in the year-letter Ա, only take the day of the month one number higher.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume, letter Գ (Easter March 24): cross-reference to Ա",
+    "page": 562,
+    "line_ids": [
+     "p562.049",
+     "p562.050",
+     "p562.051",
+     "p562.052",
+     "p562.053"
+    ],
+    "grabar": [
+     "30. Կիր. ԲՁ. Վարդավառ։ Միջոց ու-",
+     "տիքն վեց շաբաթ է։ Զամենայն որ-",
+     "պէսն տես ՚ի Ա տարեգիրն մինչեւ ՚ի",
+     "յԱստուածածնի բարեկենդանն, միայն",
+     "զամսաթիւսն երկու թուով աւելի կալ։"
+    ],
+    "english": "30. Sunday. Tone 2. Vardavar. The interval [of] meat-eating is six weeks. See everything about how [it goes] in the year-letter Ա, up to the eve of [the Fast of] the Mother of God, only take the days of the month two numbers higher.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "p558.071 gives the day's saint under Easter March 22. p562.050-053 says Easter March 24 is the same with dates two higher. The engine already holds this march under Easter March 23 (cycle data, checked against 2008); the generative-saint tier now reads March 22 and 24 from it one day later / earlier, as the cross-references instruct, before falling back to the generic laydown.",
+  "status": "built on this branch (d338568)",
+  "decision_needed": null,
+  "confidence": "high"
+ },
+ {
+  "id": "generative-saints-easter-mar22-confirmed",
+  "title": "Gregory the Theologian, Andrew the General, Adrian and Natalia in the sixth week, Easter March 22",
+  "kind": "confirmed",
+  "coordinate": "Transfiguration +34 (Saturday), +37 (Tuesday), +39 (Thursday)",
+  "days_2001_2532": 12,
+  "example_dates": [
+   "2285-08-01",
+   "2285-08-04",
+   "2285-08-06"
+  ],
+  "years_in_served_range": [],
+  "year_types": "Easter March 22 common (4 years)",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2008-08-02",
+    "2008-08-05",
+    "2008-08-07"
+   ],
+   "readings": [
+    [
+     "Proverbs 8.33-36",
+     "Hosea 10.12",
+     "Amos 5.10-14",
+     "Acts of the Apostles 2.25-32",
+     "John 10.11-16"
+    ],
+    [
+     "Proverbs 4.10-27",
+     "Isaiah 48.17-21",
+     "St. Paul's Second Epistle to the Corinthians 10.3-6",
+     "Matthew 10.37-42"
+    ],
+    [
+     "Lamentations 3.22-56",
+     "St. Paul's Epistle to the Romans 8.18-27",
+     "John 16.1-4"
+    ]
+   ],
+   "note": "The same days one day later in 2008 (Easter March 23). One list per date."
+  },
+  "engine_before": {
+   "source": "generative-saint",
+   "confidence": "best-guess",
+   "name": "Sts. Andrew the General and His Army, and Callinicus and Diomedes the Martyrs",
+   "readings": [
+    "Proverbs 4.10-27",
+    "Isaiah 48.17-21",
+    "St. Paul's Second Epistle to the Corinthians 10.3-6",
+    "Matthew 10.37-42"
+   ]
+  },
+  "engine_after": {
+   "source": "generative-saint",
+   "confidence": "best-guess",
+   "name": "Sts. Andrew the General and His Army, and Callinicus and Diomedes the Martyrs",
+   "readings": [
+    "Proverbs 4.10-27",
+    "Isaiah 48.17-21",
+    "St. Paul's Second Epistle to the Corinthians 10.3-6",
+    "Matthew 10.37-42"
+   ]
+  },
+  "difference": "None. Before and after are the same (generative-saint, best-guess). The identities match the print; shown for Andrew, Tuesday.",
+  "evidence": [
+   {
+    "role": "Second Volume, letter Ա: Saturday August 1",
+    "page": 558,
+    "line_ids": [
+     "p558.065",
+     "p558.066"
+    ],
+    "grabar": [
+     "1. Շբ. ԳՁ. Գրիգորի աստուածաբան",
+     "հայրապետի։"
+    ],
+    "english": "1. Saturday. Tone 3 [ԳՁ]. Of Gregory the Theologian, patriarch.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume, letter Ա: Tuesday August 4",
+    "page": 558,
+    "line_ids": [
+     "p558.075",
+     "p558.076"
+    ],
+    "grabar": [
+     "4. Գշ. ԴԿ. Անդրէի զօրավարին, եւ",
+     "բանակի նորին, եւայլն։"
+    ],
+    "english": "4. Tuesday. Tone 4 plagal [ԴԿ]. Of Andrew the General and his army, and the rest.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume, letter Ա: Thursday August 6",
+    "page": 558,
+    "line_ids": [
+     "p558.079",
+     "p558.080"
+    ],
+    "grabar": [
+     "6. Եշ. ԱԿ. Ադրիանոսի եւ կնոջն, եւ-",
+     "այլն։ Հարց ակ. Սուրբ աստուած։"
+    ],
+    "english": "6. Thursday. Tone 1 plagal [ԱԿ]. Of Adrian and his wife, and the rest. Harts' tone 1 plagal, \"Holy God\".",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "The three identities the generic laydown serves are the ones printed for these dates. The readings are the saints' own from saint_readings.json, the same the validated table serves for these saints elsewhere.",
+  "status": "confirmed, no change",
+  "decision_needed": null,
+  "confidence": "high for identity; readings for these saints were not re-derived from Volume I in this pass"
+ },
+ {
+  "id": "cyriacus-monday-easter-apr1-leap",
+  "title": "Monday July 30 in leap years with Easter April 1: Cyriacus and Julitta, Gordius and companions",
+  "kind": "confirmed",
+  "coordinate": "Transfiguration +22 (Monday), four-week interval",
+  "days_2001_2532": 7,
+  "example_dates": [
+   "2040-07-30"
+  ],
+  "years_in_served_range": [],
+  "year_types": "Easter April 1, leap (7 years)",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "No cached leap year has Easter April 1 (2018 is common)."
+  },
+  "engine_before": {
+   "source": "generative-saint",
+   "confidence": "best-guess",
+   "name": "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Sts. Gordius, Polyeuctus and Grigoris",
+   "readings": [
+    "Proverbs 14.1-6",
+    "Zechariah 8.4-5",
+    "Isaiah 60.8-9",
+    "St. Paul's Epistle to the Hebrews 2.14-18",
+    "Luke 9.44-48"
+   ]
+  },
+  "engine_after": {
+   "source": "generative-saint",
+   "confidence": "best-guess",
+   "name": "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Sts. Gordius, Polyeuctus and Grigoris",
+   "readings": [
+    "Proverbs 14.1-6",
+    "Zechariah 8.4-5",
+    "Isaiah 60.8-9",
+    "St. Paul's Epistle to the Hebrews 2.14-18",
+    "Luke 9.44-48"
+   ]
+  },
+  "difference": "None in the readings. The served name also carries \"St. Vahan of Goghtn\", whom the print puts on the next day, Tuesday July 31, not on the Monday.",
+  "evidence": [
+   {
+    "role": "Second Volume, letter Ի (Easter April 1): Monday July 30 and the start of Tuesday",
+    "page": 580,
+    "line_ids": [
+     "p580.056",
+     "p580.057",
+     "p580.058",
+     "p580.059",
+     "p580.060"
+    ],
+    "grabar": [
+     "30. Բշ. ԱՁ. Կիրակոսի եւ Յուղիտայի,",
+     "- և Գորդիոսի, Պողիքտոսի, եւ",
+     "Գրիգորիսի։ Հարց դձ. Սուրբ ես",
+     "տէր։",
+     "31. Գշ. ԱԿ. Վահանայ Գողթնացւոյն."
+    ],
+    "english": "30. Monday. Tone 1 [ԱՁ]. Of Cyriacus and Julitta, and of Gordius, Polyeuctus and Grigoris. Harts' tone 4, \"Holy art thou, Lord\". 31. Tuesday. Tone 1 plagal. Of Vahan of Goghtn.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "The head saint and the readings (Cyriacus) match the printed row. The extra name component comes from the merged label in saint_schedule.json.",
+  "status": "confirmed for identity and readings; name component not changed",
+  "decision_needed": "Drop \"St. Vahan of Goghtn\" from this day's name in these years? Recommendation: yes, in the saint-label data, together with the cycle-tier companion fixes.",
+  "confidence": "high for the head saint; the section's leap note (p580.044-050) was read in the OCR only"
+ },
+ {
+  "id": "thaddeus-saturday-easter-mar22",
+  "title": "Easter March 22: Thaddeus on July 4, the Sons and Grandsons on July 11, and the saints between them",
+  "kind": "corrected",
+  "coordinate": "Transfiguration +6 to +20",
+  "days_2001_2532": 32,
+  "example_dates": [
+   "2285-07-04",
+   "2285-07-06",
+   "2285-07-07",
+   "2285-07-09",
+   "2285-07-11",
+   "2285-07-13",
+   "2285-07-14",
+   "2285-07-18"
+  ],
+  "years_in_served_range": [],
+  "year_types": "Easter March 22 common (2285, 2353, 2437, 2505)",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2008-07-05"
+   ],
+   "readings": [
+    "Wisdom 1.1-7",
+    "Jeremiah 16.16-21",
+    "St. Paul's First Epistle to the Corinthians 12.28-13.10",
+    "Luke 9.1-6"
+   ],
+   "feast": "Saints Thaddeus Apostle of Armenia and Sandoukht the Virgin",
+   "note": "No cached year has Easter March 22. 2008 (March 23) keeps Thaddeus on the Saturday of Vardavar week, July 5."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Sts. Cyprian the Bishop, the Forty-Five Martyrs and the Virgins Justina, Euphemia and Christina",
+   "readings": [
+    "Isaiah 46.12-13",
+    "St. Paul's Epistle to the Galatians 3.13-22",
+    "Luke 15.1-10"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Sts. Thaddeus Apostle of Armenia and Sandoukht the Virgin",
+   "readings": [
+    "Wisdom 1.1-7",
+    "Jeremiah 16.16-21",
+    "St. Paul's First Epistle to the Corinthians 12.28-13.10",
+    "Luke 9.1-6"
+   ]
+  },
+  "difference": "Old engine (validated-table through the saint replay): July 4 Cyprian, 6 Athenogenes, 7 Forefathers, 9 Maccabees, 11 Thaddeus, 13 Twelve Prophets, 14 Sophia, 18 Sons and Grandsons: every saint one slot early and Thaddeus a week late. Print and new engine: July 4 Thaddeus, 6 Cyprian, 7 Athenogenes, 9 Forefathers, 11 Sons and Grandsons, 13 Maccabees, 14 Twelve Prophets; July 18 Peter, Blaise and Absalom (now served by the second-volume-cycle tier).",
+  "evidence": [
+   {
+    "role": "First Volume: the two Saturdays are set as fixed but sometimes move",
+    "page": 517,
+    "line_ids": [
+     "p517.007",
+     "p517.008",
+     "p517.009",
+     "p517.010",
+     "p517.011",
+     "p517.012",
+     "p517.013",
+     "p517.014",
+     "p517.015",
+     "p517.016",
+     "p517.017"
+    ],
+    "grabar": [
+     "Աստի մինչեւ ՚ի վերջն շարժական են ըստ մեծի",
+     "մասին, վասն այսորիկ ոչ դնին այսուհետեւ հարցք,",
+     "ձայնք եւ այլք, զորս ՚ի տարեգիրն պարտիս տեսա-",
+     "նել։ Իսկ տօն Թադէոսի առաքելոյն և առաջիկայ եր-",
+     "կու շաբաթքդ՝ թէպէտ դնին աստ իբրու անշարժք.",
+     "սակայն շարժին երբեմն որպէս տեսանես ՚ի Չ տարե-",
+     "գրոյն մինչեւ ՚ի Ք. վասն որոյ պարտիս զտարե-",
+     "գիրն միշտ առ ձեռն ունել եւ նովաւ վարիլ մինչեւ",
+     "՚ի վերջն։",
+     "Շաբաթ. աձ. Սրբոցն՝ Թադէոսի առա-",
+     "քելոյն մերոյ, եւ Սանդխտոյ կուսին։"
+    ],
+    "english": "From here to the end [the feasts] are for the most part movable; for this reason Harts', tones and the rest are no longer set down, and you must see them in the year-letter. But the feast of the Apostle Thaddeus and the two Saturdays that follow, although they are set here as if immovable, yet sometimes move, as you see from the year-letter Չ to Ք; wherefore you must always keep the year-letter at hand and be guided by it to the end. Saturday. Tone 1 [աձ]. Of the saints Thaddeus our Apostle and Sandukht the virgin.",
+    "image_checked": true,
+    "reading_note": "p517.012: Gemini read the letter as Զ, Opus and GPT as Չ. On the image I read Չ, with low certainty for the glyph; Չ (Easter April 15) is also where the Second Volume first moves one of these Saturdays."
+   },
+   {
+    "role": "First Volume: Saturday after the Second Sunday",
+    "page": 518,
+    "line_ids": [
+     "p518.029",
+     "p518.030",
+     "p518.031",
+     "p518.032"
+    ],
+    "grabar": [
+     "Շաբաթ. դկ. Սրբոց Որդւոց եւ Թո-",
+     "ռանց սրբոյն Գրիգորի Լուսաւորչին մե-",
+     "րոյ Արիստակիսի, Վրթանիսի, Յուս-",
+     "կանն, Գրիգորիսի եւ Դանիելի։ ահ. դկ."
+    ],
+    "english": "Saturday. Tone 4 plagal [դկ]. Of the holy Sons and Grandsons of our Saint Gregory the Illuminator: Aristakes, Vrtanes, Yusik, Grigoris and Daniel.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume, letter Ա: Vardavar to July 14",
+    "page": 558,
+    "line_ids": [
+     "p558.010",
+     "p558.011",
+     "p558.012",
+     "p558.013",
+     "p558.014",
+     "p558.015",
+     "p558.016",
+     "p558.017",
+     "p558.018",
+     "p558.019",
+     "p558.020",
+     "p558.021",
+     "p558.022",
+     "p558.023",
+     "p558.024",
+     "p558.025",
+     "p558.026",
+     "p558.027",
+     "p558.028",
+     "p558.029",
+     "p558.030",
+     "p558.031",
+     "p558.032",
+     "p558.033",
+     "p558.034",
+     "p558.035",
+     "p558.036",
+     "p558.037"
+    ],
+    "grabar": [
+     "28. Կիր. ԲՁ. Վարդավառ։ Միջոց ու-",
+     "տիքն վեց շաբաթ է։ Տես ըստ կարգին",
+     "յԱռաջին հատորն։",
+     "Յուլիս",
+     "5. Կիր. ԱԿ. Երկրորդ. Հարց. բձ. Որ",
+     "՚ի յերկնից։",
+     "6. Բշ. ԲՁ. Կիպրիանոսի եպիսկոպո-",
+     "սին, եւ Քառասուն եւ հինգ վը-",
+     "կայիցն. եւ կուսանացն՝ Յուստիա-",
+     "նեայ, Եւփիմեայ եւ Քրիստի-",
+     "նեայ։ Հարց բկ. Օրհնեմք ըզ-",
+     "քեզ տէր։",
+     "7. Գշ. ԲԿ. Աթանագինեայ եպիսկոպո-",
+     "սին, եւ տասն Աշակերտացն, եւ",
+     "հինգ Վկայիցն։ Հարց բկ. Որք",
+     "'ի մարտի։",
+     "8. Դշ. ԳՁ. Հարց ակ. Փառաւորեալ",
+     "յաւիտեան աստուած։",
+     "9. Եշ. ԳԿ. Նախահարցն Ադամայ, Ա-",
+     "բելի, եւայլն։",
+     "11. Շբ. ԴԿ. Որդւոց եւ Թոռանց սրբոյն",
+     "Գրիգորի Լուսաւորչին, եւայլն։",
+     "12. Կիր. ԱՁ. Երրորդ. Հարց բձ. Անա-",
+     "պական։",
+     "13. Բշ. ԱԿ. Մակաբայեցւոցն, եւայլն։",
+     "Հարց գձ. Որք զտանջանս։",
+     "14. Գշ. ԲՁ. Երկոտասան մարգարէից՝",
+     "Ովսեայ, եւայլն։"
+    ],
+    "english": "28. Sunday. Tone 2. Vardavar. The interval of meat-eating is six weeks. See according to the order in the First Volume. July. 5. Sunday. Tone 1 plagal. Second. Harts' tone 2, \"Who from heaven\". 6. Monday. Tone 2. Of Cyprian the bishop, and the Forty-five martyrs, and the virgins Justina, Euphemia and Christina. Harts' tone 2 plagal, \"We bless thee, Lord\". 7. Tuesday. Tone 2 plagal. Of Athenogenes the bishop, and the ten disciples, and the five martyrs. Harts' tone 2 plagal, \"Who in the contest\". 8. Wednesday. Tone 3. Harts' tone 1 plagal, \"Glorified forever, O God\". 9. Thursday. Tone 3 plagal. Of the Forefathers Adam, Abel, and the rest. 11. Saturday. Tone 4 plagal. Of the Sons and Grandsons of Saint Gregory the Illuminator, and the rest. 12. Sunday. Tone 1. Third. Harts' tone 2, \"Ineffable\". 13. Monday. Tone 1 plagal. Of the Maccabees, and the rest. Harts' tone 3 plagal, \"Who [received] the unseen\". 14. Tuesday. Tone 2. Of the Twelve Prophets: Hosea, and the rest.",
+    "image_checked": true,
+    "reading_note": "The section prints no row for Saturday July 4: it sends the reader to the First Volume, which has Thaddeus on that Saturday."
+   },
+   {
+    "role": "Second Volume, letter Ա: Saturday July 18",
+    "page": 558,
+    "line_ids": [
+     "p558.040",
+     "p558.041",
+     "p558.042",
+     "p558.043"
+    ],
+    "grabar": [
+     "18. Շբ. ԴՁ. Պետրոսի հայրապետին,",
+     "Վլասայ եպիսկոպոսին, եւ Աբի-",
+     "սողոմայ սարկաւագին։ Ի միջոցէ",
+     "ապայից։"
+    ],
+    "english": "18. Saturday. Tone 4. Of Peter the patriarch, Blaise the bishop and Absalom the deacon. From the interval of the Apa's.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "The pin windows in saint_schedule.json are the earliest and latest dates the cached years put these Saturdays on; no cached year has Easter March 22, so both floors were one day late (07-05, 07-12). Thaddeus could not land on July 4, landed on July 11, and the weekday saints slid. The windows are now stated from the source in the engine (07-04..08-03, 07-11..08-03) and the JSON is untouched.",
+  "status": "built on this branch (d338568)",
+  "decision_needed": null,
+  "confidence": "high for July 6-14 and 18 (printed rows); July 4 rests on the First Volume's Saturday order since the section prints no row"
+ },
+ {
+  "id": "early-fast-easter-apr14",
+  "title": "Easter April 14 (and leap April 13): the Fast of the Assumption was served a week early",
+  "kind": "corrected",
+  "coordinate": "Easter +111 to +116 (Saturday before the Third Sunday to the Thursday after it)",
+  "days_2001_2532": 126,
+  "example_dates": [
+   "2036-08-02",
+   "2047-08-03",
+   "2047-08-04",
+   "2047-08-05",
+   "2047-08-06",
+   "2047-08-07",
+   "2047-08-08"
+  ],
+  "years_in_served_range": [],
+  "year_types": "Easter April 13 leap (7 years), April 14 common (12), April 14 leap (2)",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "No cached year has these types. Cached April 12 years (2009, 2020) and April 15-17 years bracket them."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "First day of the Fast of the Assumption of the Holy Mother of God",
+   "readings": [
+    "St. Paul's First Epistle to the Corinthians 14.18-25",
+    "Mark 2.13-20"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Holy Maccabees: Eleazar the Priest, Shamuna and Her Seven Sons",
+   "readings": [
+    "Proverbs 29.2-7",
+    "2 Maccabees 6.18-7.42",
+    "St. Paul's Epistle to the Hebrews 11.32-40",
+    "Matthew 5.17-20"
+   ]
+  },
+  "difference": "Old engine (validated-table, key EB band 5): August 3 2047 Council of Ephesus, August 4 \"Third Sunday — Eve of the Fast\", August 5-8 first to fourth day of the Fast of the Assumption; then the real eve and fast again a week later. Print: three-week interval, Third Sunday on August 4, eve on August 11, fast from August 12. New engine: Sons and Grandsons (Saturday), Third Sunday, Maccabees, Twelve Prophets, Wednesday continua, Sophia. engine_before/after show the Monday.",
+  "evidence": [
+   {
+    "role": "Second Volume, letter Ո (Easter April 14): Vardavar to the fast",
+    "page": 608,
+    "line_ids": [
+     "p608.043",
+     "p608.044",
+     "p608.045",
+     "p608.046",
+     "p608.047",
+     "p608.048",
+     "p608.049",
+     "p608.050",
+     "p608.051",
+     "p608.052",
+     "p608.053",
+     "p608.054",
+     "p608.055",
+     "p608.056",
+     "p608.057",
+     "p608.058",
+     "p608.059"
+    ],
+    "grabar": [
+     "21. Կիր. ԲՁ. Վարդավառ։ Միջոց ուտիքն",
+     "երեք շաբաթ է։ Տես մինչեւ յԱս-",
+     "տուածածնի բարեկենդանն յԱռաջին",
+     "հատորն, միայն զկիւրակէից հարցսն",
+     "աստ տեսցես։",
+     "28. Կիր. ԱԿ. Երկրորդ։ Հարց բկ. Որ",
+     "յերկնային զինուորութեանց։ Հմբ.",
+     "ակ. Առաքեցար։",
+     "Օգոստոս",
+     "4. Կիր. ԱՁ. Երրորդ։ Հարց գձ. Փա-",
+     "ռաւորեմք։",
+     "11. Կիր. ԴԿ. Չորրորդ։ Հարց գկ. Ան-",
+     "ճառելի։ Բարեկենդան սուրբ Աս-",
+     "տուածածնի պահոցն։",
+     "12. Բշ. ԱՁ. Պահք սուրբ Աստուածա-",
+     "ծնի։ Հարց բձ. Օրհնեալ տէր աս-",
+     "տուած հարցն մերոց։"
+    ],
+    "english": "21. Sunday. Tone 2. Vardavar. The interval of meat-eating is three weeks. See, up to the eve of [the Fast of] the Mother of God, in the First Volume; only the Harts' of the Sundays you will see here. 28. Sunday. Tone 1 plagal. Second. Harts' tone 2 plagal, \"Who [art of the] heavenly hosts\". Hambardzi tone 1 plagal, \"Thou wast sent\". August. 4. Sunday. Tone 1. Third. Harts' tone 3, \"We glorify\". 11. Sunday. Tone 4 plagal. Fourth. Harts' tone 3 plagal, \"Ineffable\". Eve [Բարեկենդան] of the Fast of the Holy Mother of God. 12. Monday. Tone 1. Fast of the Holy Mother of God. Harts' tone 2, \"Blessed [art thou], Lord God of our fathers\".",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "The EB keyspace bands years by the length of the January interval. Band 5 holds Easter April 13 leap to April 17; the cached years in it are April 15-17, whose fast begins a week earlier relative to Easter. Their keys at Easter +111..+116 were applied to April 14. Fix: Easter-offset keys (E, EB) are not consulted for an ordinary day between the Transfiguration and the Saturday before the eve of the fast; the hinge keyspaces, which carry the interval, serve those days. Over 2001-2532 this changes these 126 days and no other name or reading.",
+  "status": "built on this branch (d338568)",
+  "decision_needed": "The EB keys for offsets 99-116 remain in lectionary_data.json, some now unused. Rebuild the table without them? Recommendation: yes, when the table is next rebuilt.",
+  "confidence": "high for the fast boundary (printed); the weekday saints of the third week follow the First Volume order and were not each image-checked"
+ },
+ {
+  "id": "cycle-eugenia-thursday-easter-mar22",
+  "title": "Second-volume-cycle tier: Thursday of the fifth week serves Eugenius, the print has Eugenia",
+  "kind": "planned",
+  "coordinate": "Transfiguration +32 (Thursday), six-week interval",
+  "days_2001_2532": 6,
+  "example_dates": [
+   "2285-07-30",
+   "2391-08-01"
+  ],
+  "years_in_served_range": [],
+  "year_types": "Easter March 22 (4 years) and March 24 (2 years)",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2008-07-31"
+   ],
+   "readings": [
+    "Proverbs 1.20-25",
+    "Isaiah 55.10-13",
+    "St. Paul's Epistle to the Romans 15.30-33",
+    "Luke 12.32-40"
+   ],
+   "feast": "Saints Eugenia the Virgin, Her Father Phillip and her mother Claudia, Her Brothers Sergius and Apitonius, and the Two Eunuchs",
+   "note": "The same day in 2008 (Easter March 23)."
+  },
+  "engine_before": {
+   "source": "second-volume-cycle",
+   "confidence": "source-derived",
+   "name": "Sts. Eugenius, Macarius, Valerius, Candidus and Aquila",
+   "readings": [
+    "Zephaniah 3.19-20",
+    "St. Paul's Second Epistle to the Corinthians 10.3-6",
+    "Matthew 10.23-33"
+   ]
+  },
+  "engine_after": {
+   "source": "second-volume-cycle",
+   "confidence": "source-derived",
+   "name": "Sts. Eugenius, Macarius, Valerius, Candidus and Aquila",
+   "readings": [
+    "Zephaniah 3.19-20",
+    "St. Paul's Second Epistle to the Corinthians 10.3-6",
+    "Matthew 10.23-33"
+   ]
+  },
+  "difference": "The engine (second-volume-cycle, unchanged on this branch) names Eugenius, Macarius and companions; the print names the virgin Eugenia and her father Philip. Eugenius belongs to the following Monday (p558.071).",
+  "evidence": [
+   {
+    "role": "Second Volume, letter Ա: Thursday July 30",
+    "page": 558,
+    "line_ids": [
+     "p558.061",
+     "p558.062",
+     "p558.063"
+    ],
+    "grabar": [
+     "30. Եշ. ԲՁ. Եւգինեայ կուսին, եւ հօրն",
+     "նորա Փիլիպպոսի, եւայլն։ Հարց",
+     "դկ. Որ զհրաշափառ։"
+    ],
+    "english": "30. Thursday. Tone 2 [ԲՁ]. Of the virgin Eugenia, and her father Philip, and the rest. Harts' tone 4 plagal, \"Who [art] wondrously glorious\".",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume, letter Ա: Monday of the sixth week",
+    "page": 558,
+    "line_ids": [
+     "p558.071",
+     "p558.072",
+     "p558.073",
+     "p558.074"
+    ],
+    "grabar": [
+     "3. Բշ. ԴՁ. Եւգինէոսի, Մակարիոսի,",
+     "եւայլն։ Հարց աձ. Զքեզ արդար։",
+     "Տե՛ս զկնի Աստուածածնին ՚ի չորրորդ",
+     "շաբաթն։"
+    ],
+    "english": "3. Monday. Tone 4 [ԴՁ]. Of Eugenius, Macarius, and the rest. Harts' tone 1, \"Thee, O righteous\". See after [the feast of] the Mother of God, in the fourth week.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "A name confusion (Եւգինեայ / Եւգինէոսի) in the cycle data for 03-22 and 03-24. That tier and second_volume_cycles.json belong to another agent, so nothing was changed.",
+  "status": "planned, not built",
+  "decision_needed": null,
+  "confidence": "high"
+ },
+ {
+  "id": "peter-saturday-easter-mar25-26",
+  "title": "Easter March 25 and 26: Saturday of the third week serves Anton, the print has Peter, Blaise and Absalom",
+  "kind": "planned",
+  "coordinate": "Transfiguration +20 (Saturday), five-week interval",
+  "days_2001_2532": 31,
+  "example_dates": [
+   "2035-07-21",
+   "2062-07-22",
+   "2084-07-22"
+  ],
+  "years_in_served_range": [],
+  "year_types": "Easter March 25 common (12 years), March 26 common (15) and leap (4)",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "No cached year has Easter March 25 or 26. 2016 (March 27) and 2005 (March 27) are the nearest."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "The Hermit St. Anton",
+   "readings": [
+    "Proverbs 21.15-24",
+    "Isaiah 19.19-21",
+    "St. Paul's Epistle to the Hebrews 11.32-40",
+    "Matthew 10.37-42"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "The Hermit St. Anton",
+   "readings": [
+    "Proverbs 21.15-24",
+    "Isaiah 19.19-21",
+    "St. Paul's Epistle to the Hebrews 11.32-40",
+    "Matthew 10.37-42"
+   ]
+  },
+  "difference": "Engine (validated-table through the saint replay, unchanged): the Hermit Anton. Print: Peter the patriarch, Blaise the bishop and Absalom the deacon.",
+  "evidence": [
+   {
+    "role": "Second Volume, letter Դ (Easter March 25): Saturday July 21",
+    "page": 564,
+    "line_ids": [
+     "p564.059",
+     "p564.060",
+     "p564.061",
+     "p564.062",
+     "p564.063"
+    ],
+    "grabar": [
+     "ներքոյ եդեալ տօնսդ, որք են զկնի",
+     "Ծննդեան ութօրէիցն։",
+     "21. Շբ. ԴՁ. Պետրոսի հայրապետին,",
+     "Վլասայ եպիսկոպոսին, եւ Արի-",
+     "սողոմայ սարկաւագին։"
+    ],
+    "english": "[... the] feasts set below, which are after the Octave of the Nativity. 21. Saturday. Tone 4. Of Peter the patriarch, Blaise the bishop and Absalom the deacon.",
+    "image_checked": true,
+    "reading_note": "p564.062-063 prints «Արի-սողոմայ»; p567.024 and p558.041 print «Աբի-սողոմայ»."
+   },
+   {
+    "role": "Second Volume, letter Ե (Easter March 26): Saturday July 22",
+    "page": 567,
+    "line_ids": [
+     "p567.021",
+     "p567.022",
+     "p567.023",
+     "p567.024",
+     "p567.025"
+    ],
+    "grabar": [
+     "եդեալ տօնսդ, որք են զկնի Ծնըն-",
+     "դեան ութօրէիցն։",
+     "22. Շբ. ԴՁ. Պետրոսի հայրապետին,",
+     "Վլասայ եպիսկոպոսին, եւ Աբի-",
+     "սողոմայ սարկաւագին։"
+    ],
+    "english": "[... the] feasts set [below], which are after the Octave of the Nativity. 22. Saturday. Tone 4. Of Peter the patriarch, Blaise the bishop and Absalom the deacon.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "The replay places saints by a sequence mined from cached years; these year-types are not among them. My harness (OCR-based, not image-checked beyond these two rows) shows the same kind of mismatch for Easter March 28 leap, March 29 and March 30 in the validated table, and for many second-volume-cycle days of Easter March 27 leap, March 29, March 30, April 2, April 3, April 6 and April 7. Plan: derive the summer saint-weekdays of every section from its own Second Volume rows (one table per Easter date and parity, with the leap notes applied), and let the replay serve only where that table is silent. This overlaps the other agent's cycle tier, so it was not built here.",
+  "status": "planned, not built",
+  "decision_needed": "Who owns the per-section summer saint table: the cycle tier (extend second_volume_cycles.json to every section) or a new source-derived tier? Recommendation: extend the cycle data; it already has the shape.",
+  "confidence": "high for the two rows quoted; medium for the wider list, which is from OCR rows only"
+ },
+ {
+  "id": "vers-apa-third-wednesday-john",
+  "title": "After-octave Third Wednesday: John 6.48-54 vs printed 6.48-55",
+  "kind": "versification",
+  "coordinate": "Third Wednesday of the after-octave pattern (January and the borrowed summer weeks)",
+  "days_2001_2532": null,
+  "example_dates": [
+   "2008-08-06",
+   "2015-08-05",
+   "2005-08-03"
+  ],
+  "years_in_served_range": [
+   "2005",
+   "2008",
+   "2015"
+  ],
+  "year_types": "every year in which the day occurs",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2008-08-06"
+   ],
+   "readings": [
+    "St. Paul's Second Epistle to Timothy 2.20-26",
+    "John 6.48-54"
+   ],
+   "note": "The engine's citation is the site's."
+  },
+  "engine_before": {
+   "source": "generative-continua",
+   "confidence": "best-guess",
+   "name": "Wednesday Fast",
+   "readings": [
+    "St. Paul's Second Epistle to Timothy 2.20-26",
+    "John 6.48-54"
+   ]
+  },
+  "engine_after": {
+   "source": "first-volume-continua",
+   "confidence": "source-derived",
+   "name": "Wednesday Fast",
+   "readings": [
+    "St. Paul's Second Epistle to Timothy 2.20-26",
+    "John 6.48-54"
+   ]
+  },
+  "difference": "Engine and sacredtradition: John 6.48-54. Print: John 6.48 «Ես եմ հացն կենաց» to v.55 «յաւուրն յետնում».",
+  "evidence": [
+   {
+    "role": "printed reading",
+    "page": 460,
+    "line_ids": [
+     "p460.040",
+     "p460.041",
+     "p460.042",
+     "p460.043",
+     "p460.044",
+     "p460.045"
+    ],
+    "grabar": [
+     "Երրորդ չորեքշաբաթ. Ճաշու Սաղ. ՁԵ.",
+     "Կեցո զծառայս։ Առաքեալն, բ. Տիմ. Բ.",
+     "20. Այլ ՚ի տան մեծի. վ. 26. ՚ի նորա",
+     "կամս։ Ալէ. Պահոց 'ի ձայնէն։ Աւետա-",
+     "րան Յովհ. Զ. 48. Ես եմ հացն կենաց.",
+     "վ. 55. յաւուրն յետնում։"
+    ],
+    "english": "Third Wednesday. Midday psalm 85 \"Save thy servant\". Apostle 2 Timothy 2.20 \"But in a great house\", to v.26 \"at his will\". Alleluia of the fast, in the tone. Gospel John 6.48 \"I am the bread of life\", to v.55 \"at the last day\".",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "The explicit \"at the last day\" closes John 6.54 in KJV numbering and 6.55 in the Armenian numbering. Same passage, different verse number.",
+  "status": "recorded, not changed (out of scope)",
+  "decision_needed": null,
+  "confidence": "high"
+ },
+ {
+  "id": "vers-apa-third-friday-john",
+  "title": "After-octave Third Friday: John 6.64-71 vs printed 6.64-72",
+  "kind": "versification",
+  "coordinate": "Third Friday of the after-octave pattern",
+  "days_2001_2532": null,
+  "example_dates": [
+   "2008-08-08",
+   "2010-08-06",
+   "2015-08-07"
+  ],
+  "years_in_served_range": [
+   "2008",
+   "2010",
+   "2015"
+  ],
+  "year_types": "every year in which the day occurs",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2008-08-08"
+   ],
+   "readings": [
+    "St. Paul's Second Epistle to Timothy 3.1-7",
+    "John 6.64-71"
+   ],
+   "note": "The engine's citation is the site's."
+  },
+  "engine_before": {
+   "source": "generative-continua",
+   "confidence": "best-guess",
+   "name": "Friday Fast",
+   "readings": [
+    "St. Paul's Second Epistle to Timothy 3.1-7",
+    "John 6.64-71"
+   ]
+  },
+  "engine_after": {
+   "source": "first-volume-continua",
+   "confidence": "source-derived",
+   "name": "Friday Fast",
+   "readings": [
+    "St. Paul's Second Epistle to Timothy 3.1-7",
+    "John 6.64-71"
+   ]
+  },
+  "difference": "Engine and sacredtradition: John 6.64-71. Print: John 6.64 «Հոգին է կենդանարար» to v.72 «եւ մի էր յերկոտասանիցն».",
+  "evidence": [
+   {
+    "role": "printed reading",
+    "page": 460,
+    "line_ids": [
+     "p460.046",
+     "p460.047",
+     "p460.048",
+     "p460.049",
+     "p460.050",
+     "p460.051"
+    ],
+    "grabar": [
+     "Երրորդ ուրբաթ. Ճաշու Սաղ. ՂԷ.",
+     "Տեսին ամենայն ծագք։ Առաքեալն, բ.",
+     "Տիմ. Գ. 1. Զայս գիտասջիր. վ. 7. ոչ",
+     "հասանին։ Աւետարան Յովհ. Զ. 64. Հո-",
+     "գին է կենդանարար. վ. 72. եւ մի էր",
+     "յերկոտասանիցն։"
+    ],
+    "english": "Third Friday. Midday psalm 97 \"All the ends have seen\". Apostle 2 Timothy 3.1 \"This know\", to v.7 \"never able to come\". Gospel John 6.64 \"It is the spirit that quickeneth\", to v.72 \"and he was one of the twelve\".",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "The incipit \"It is the spirit that quickeneth\" is 6.63 in KJV and 6.64 in the Armenian numbering; the explicit \"one of the twelve\" is 6.71 KJV and 6.72 Armenian. The engine's citation starts in the book's numbering and ends in KJV numbering.",
+  "status": "recorded, not changed (out of scope)",
+  "decision_needed": null,
+  "confidence": "high"
+ },
+ {
+  "id": "vers-assumption-fast-wednesday-1cor",
+  "title": "Wednesday of the Fast of the Assumption: 1 Corinthians 15.20-33 vs printed 15.20-32",
+  "kind": "versification",
+  "coordinate": "Assumption −4 (Wednesday of the fast)",
+  "days_2001_2532": null,
+  "example_dates": [
+   "2010-08-11",
+   "2015-08-12"
+  ],
+  "years_in_served_range": [
+   "2010",
+   "2015"
+  ],
+  "year_types": "every year in which the day occurs",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2010-08-11"
+   ],
+   "readings": [
+    "St. Paul's First Epistle to the Corinthians 15.20-33",
+    "Mark 3.6-12"
+   ],
+   "note": "The engine's citation is the site's."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Third day of the Fast of the Assumption of the Holy Mother of God",
+   "readings": [
+    "St. Paul's First Epistle to the Corinthians 15.20-33",
+    "Mark 3.6-12"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Third day of the Fast of the Assumption of the Holy Mother of God",
+   "readings": [
+    "St. Paul's First Epistle to the Corinthians 15.20-33",
+    "Mark 3.6-12"
+   ]
+  },
+  "difference": "Engine and sacredtradition: 1 Corinthians 15.20-33. Print: 1 Corinthians 15.20 «Այլ արդ քրիստոս» to v.32 «բանք չարք».",
+  "evidence": [
+   {
+    "role": "printed reading",
+    "page": 520,
+    "line_ids": [
+     "p520.001",
+     "p520.002",
+     "p520.003",
+     "p520.004"
+    ],
+    "grabar": [
+     "Չորեքշաբաթ. Հարց ապաշխարութեան։",
+     "Ճաշու սաղ. ՁԵ. Կեցո զծառայս։ Առա-",
+     "քեալն ա. Կորն. ԺԵ. 20. Այլ արդ քրիս-",
+     "տոս. վ. 32. բանք չարք։ Ալէ. ՚ի ձայնէն։"
+    ],
+    "english": "Wednesday. Harts' of penitence. Midday psalm 85 \"Save thy servant\". Apostle 1 Corinthians 15.20 \"But now Christ\", to v.32 \"evil words\". Alleluia in the tone.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "The explicit \"evil words [corrupt good manners]\" is 15.33 in KJV. The print numbers it 32.",
+  "status": "recorded, not changed (out of scope)",
+  "decision_needed": null,
+  "confidence": "high for the print; the Armenian verse division at this point was not checked against a Bible"
+ },
+ {
+  "id": "vers-wednesday-after-transfiguration-1cor",
+  "title": "Wednesday after the Transfiguration: 1 Corinthians 1.1-9 vs printed 1.1-6",
+  "kind": "versification",
+  "coordinate": "Transfiguration +3 (Wednesday)",
+  "days_2001_2532": null,
+  "example_dates": [
+   "2010-07-14",
+   "2015-07-15"
+  ],
+  "years_in_served_range": [
+   "2010",
+   "2015"
+  ],
+  "year_types": "every year in which the day occurs",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2010-07-14"
+   ],
+   "readings": [
+    "St. Paul's First Epistle to the Corinthians 1.1-9",
+    "Matthew 17.21-18.4"
+   ],
+   "note": "The engine's citation is the site's."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Wednesday Fast",
+   "readings": [
+    "St. Paul's First Epistle to the Corinthians 1.1-9",
+    "Matthew 17.21-18.4"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Wednesday Fast",
+   "readings": [
+    "St. Paul's First Epistle to the Corinthians 1.1-9",
+    "Matthew 17.21-18.4"
+   ]
+  },
+  "difference": "Engine and sacredtradition: 1 Corinthians 1.1-9. Print: 1 Corinthians 1.1 «Պօղոս կոչեցեալ» to v.6 «յիսուսի քրիստոսի».",
+  "evidence": [
+   {
+    "role": "printed reading",
+    "page": 516,
+    "line_ids": [
+     "p516.072",
+     "p516.073",
+     "p516.074",
+     "p516.075",
+     "p516.076",
+     "p516.077",
+     "p516.078"
+    ],
+    "grabar": [
+     "Չորեքշաբաթ. գկ. Հարց ակ. Օրհնեալ",
+     "եւ փառաւորեալ։ Ճաշու սաղ. ՁԵ. Կեցո",
+     "զծառայս։ Առաքեալն ա. Կորն. Ա. 1.",
+     "Պօղոս կոչեցեալ. վ. 6. յիսուսի քրիս-",
+     "տոսի։ Ալէ. Ողորմեա ինձ տէր։ Աւետա-",
+     "րան Մատթ. ԺԷ. 21. Եւ մինչդեռ շըր-",
+     "ջէին. վ. ԺԸ. 4. յարքայութեան երկնից։"
+    ],
+    "english": "Wednesday. Tone 3 plagal. Harts' tone 1 plagal, \"Blessed and glorified\". Midday psalm 85 \"Save [thy] servant\". Apostle 1 Corinthians 1.1 \"Paul, called\", to v.6 \"of Jesus Christ\". Alleluia \"Have mercy on me, Lord\". Gospel Matthew 17.21 \"And while they abode\", to 18.4 \"in the kingdom of heaven\".",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "The image shows a clear 6. The explicit \"of Jesus Christ\" does not end verse 6 in KJV numbering (it could end 7, 8 or 9), so this is either a different verse division or a print error in the numeral; the passage end the engine gives (v.9) is consistent with the explicit. Not resolved.",
+  "status": "recorded, not changed (out of scope)",
+  "decision_needed": null,
+  "confidence": "low: an Armenian Bible in the book's numbering would settle which verse ends with these words"
+ },
+ {
+  "id": "vers-assumption-fast-monday-1cor-chapter",
+  "title": "Monday of the Fast of the Assumption: print has chapter ԺԳ (13) where 14 is meant",
+  "kind": "print-typo",
+  "coordinate": "Assumption −6 (Monday of the fast)",
+  "days_2001_2532": null,
+  "example_dates": [
+   "2010-08-09",
+   "2015-08-10"
+  ],
+  "years_in_served_range": [
+   "2010",
+   "2015"
+  ],
+  "year_types": "every year in which the day occurs",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2010-08-09"
+   ],
+   "readings": [
+    "St. Paul's First Epistle to the Corinthians 14.18-25",
+    "Mark 2.13-20"
+   ],
+   "note": "The engine's citation is the site's."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "First day of the Fast of the Assumption of the Holy Mother of God",
+   "readings": [
+    "St. Paul's First Epistle to the Corinthians 14.18-25",
+    "Mark 2.13-20"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "First day of the Fast of the Assumption of the Holy Mother of God",
+   "readings": [
+    "St. Paul's First Epistle to the Corinthians 14.18-25",
+    "Mark 2.13-20"
+   ]
+  },
+  "difference": "Engine and sacredtradition: 1 Corinthians 14.18-25. Print: «ա. Կորն. ԺԳ. 18. Գոհանամ զաստուծոյ. վ. 25. աստուած է ՚ի ձեզ».",
+  "evidence": [
+   {
+    "role": "printed reading",
+    "page": 519,
+    "line_ids": [
+     "p519.079",
+     "p519.080",
+     "p519.081",
+     "p519.082",
+     "p519.083",
+     "p519.084"
+    ],
+    "grabar": [
+     "մուտ՝ Որ ՚ի հօրէ առաքեցար։ Շարա-",
+     "կան գձ. Քրիստոս աստուած յիշեա։ Սաղ.",
+     "ՃԽԴ. Արքայութիւն քո։ Առաքեալն ա.",
+     "Կորն. ԺԳ. 18. Գոհանամ զաստուծոյ. վ.",
+     "25. աստուած է ՚ի ձեզ։ Ալէ. Եկայք",
+     "ցնծաս։ Աւետարան Մարկ. Բ. 13. Եւ ել"
+    ],
+    "english": "[... introit] \"Who wast sent from the Father\". Sharakan tone 3, \"Christ God, remember\". Psalm 144 \"Thy kingdom\". Apostle 1 Corinthians 13.18 [sic] \"I thank God\", to v.25 \"God is in you\". Alleluia \"Come, let us rejoice\". Gospel Mark 2.13 \"And he went forth\".",
+    "image_checked": true,
+    "reading_note": "The chapter numeral is ԺԳ on the image (the OCR is right); chapter 13 has 13 verses, and both incipit and explicit are 1 Corinthians 14.18 and 14.25."
+   }
+  ],
+  "reasoning": "A typo in the print, not a versification difference and not an OCR error: the Sunday before reads 1 Cor 13.11-14.5 and the Tuesday 14.26-40, so 14.18-25 is the continuous reading. The engine is right.",
+  "status": "recorded, not changed (out of scope)",
+  "decision_needed": null,
+  "confidence": "high"
+ },
+ {
+  "id": "print-typo-p519-043-fifth",
+  "title": "p519.043 prints «հիներորդ» for հինգերորդ (\"fifth\")",
+  "kind": "print-typo",
+  "coordinate": "rubric p519.041-049",
+  "days_2001_2532": null,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "n/a",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "Not a calendar day."
+  },
+  "engine_before": null,
+  "engine_after": null,
+  "difference": "The print drops the գ of հինգերորդ. The sense is not in doubt: line 047-048 spells «հինգե-րորդին» in full.",
+  "evidence": [
+   {
+    "role": "the rubric that decides which Sundays are borrowed",
+    "page": 519,
+    "line_ids": [
+     "p519.041",
+     "p519.042",
+     "p519.043",
+     "p519.044",
+     "p519.045",
+     "p519.046",
+     "p519.047",
+     "p519.048",
+     "p519.049"
+    ],
+    "grabar": [
+     "Եթէ աստ ըստ ցուցանելոյ տարեգրոյն չորրորդ կիւ.",
+     "րակէ հարկաւորեսցի՝ տես զկնի ութօրէից երկրորդ",
+     "կիւրակէն. եթէ հիներորդ եւս հարկաւորեսցի՝ տես",
+     "զկնի ութօրէից երրորդ կիւրակէն։ Իսկ եթէ վե-",
+     "ցերորդ եւս հարկաւորեսցի՝ յայնժամ զկնի ութօ-",
+     "րէից զառաջին կիւրակէն դիր աստ ՚ի տեղի չորրոր-",
+     "դին. զերկրորդ կիւրակէն դիր աստ ՚ի տեղի հինգե-",
+     "րորդին, եւ զերրորդ կիւրակէն դիր աստ ՚ի տեղի",
+     "վեցերորդին. բայց զհարցսն ՚ի տարեգիրն տես։"
+    ],
+    "english": "If here, as the year-letter [տարեգիր] shows, a fourth Sunday is needed, see the second Sunday after the Octave; if a fifth is needed as well, see the third Sunday after the Octave. But if a sixth is needed as well, then put the first Sunday after the Octave here in the place of the fourth; put the second Sunday here in the place of the fifth, and the third Sunday here in the place of the sixth; but see the Harts' [Հարց] in the year-letter.",
+    "image_checked": true,
+    "reading_note": "p519.043 prints «հիներորդ» (for հինգերորդ, \"fifth\"); the image shows no գ. OCR (Gemini, Opus) read it as printed; GPT silently corrected it."
+   }
+  ],
+  "reasoning": "Read on the image. Does not affect the rule.",
+  "status": "recorded",
+  "decision_needed": null,
+  "confidence": "medium: the glyphs are small; a higher-resolution scan would confirm the missing letter"
+ },
+ {
+  "id": "transcription-p517-012-letter",
+  "title": "p517.012: year-letter read as Զ by one OCR reader and Չ by two",
+  "kind": "transcription-error",
+  "coordinate": "rubric p517.010-015",
+  "days_2001_2532": null,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "n/a",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "Not a calendar day."
+  },
+  "engine_before": null,
+  "engine_after": null,
+  "difference": "The book-wide transcription shows Զ first (Gemini), with Opus and GPT reading Չ. \"From Զ to Ք\" would mean Easter March 27 onward; \"from Չ to Ք\" means Easter April 15 onward.",
+  "evidence": [
+   {
+    "role": "the rubric",
+    "page": 517,
+    "line_ids": [
+     "p517.010",
+     "p517.011",
+     "p517.012",
+     "p517.013",
+     "p517.014",
+     "p517.015"
+    ],
+    "grabar": [
+     "նել։ Իսկ տօն Թադէոսի առաքելոյն և առաջիկայ եր-",
+     "կու շաբաթքդ՝ թէպէտ դնին աստ իբրու անշարժք.",
+     "սակայն շարժին երբեմն որպէս տեսանես ՚ի Չ տարե-",
+     "գրոյն մինչեւ ՚ի Ք. վասն որոյ պարտիս զտարե-",
+     "գիրն միշտ առ ձեռն ունել եւ նովաւ վարիլ մինչեւ",
+     "՚ի վերջն։"
+    ],
+    "english": "But the feast of the Apostle Thaddeus and the two Saturdays that follow, although they are set here as if immovable, yet sometimes move, as you see from the year-letter Չ to Ք; wherefore you must always keep the year-letter at hand and be guided by it to the end.",
+    "image_checked": true,
+    "reading_note": "Letter read as Չ on a 3x enlargement of the line image; the italic Զ and Չ are close in this face."
+   }
+  ],
+  "reasoning": "Չ fits the Second Volume: with a two-week interval (Easter April 15 on) the Saturday after the Second Sunday becomes the Council of Ephesus. Under Զ (Easter March 27) both Saturdays stay where the First Volume has them. The engine comment that cites this line says Չ and notes the doubt.",
+  "status": "recorded",
+  "decision_needed": null,
+  "confidence": "medium: a human look at the page scan would settle the glyph"
+ }
+]

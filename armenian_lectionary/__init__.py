@@ -7,8 +7,8 @@ Self-contained and OFFLINE. Public API:
     >>> armenian_lectionary.calculate_liturgical_mode(datetime.date(2026, 4, 5))
     {'Tone': 'ԱՁ', 'Number': 1}
 
-``compute_armenian_lectionary`` serves ``MIN_YEAR``-``MAX_YEAR`` (2001-2027) and raises
-``ValueError`` outside it; ``calculate_liturgical_mode`` is pure arithmetic and takes any
+``compute_armenian_lectionary`` serves any date from ``MIN_YEAR`` (1924, when the Armenian
+Church adopted the Gregorian calendar) and raises ``ValueError`` before it; ``calculate_liturgical_mode`` is pure arithmetic and takes any
 date.
 
 Internal helpers and constants remain importable from
@@ -22,10 +22,12 @@ from .engine import (
     LITURGICAL_MODES,
     MAX_YEAR,
     MIN_YEAR,
+    REFERENCE_MAX_YEAR,
+    REFERENCE_MIN_YEAR,
     SUPPORTED_LANGUAGES,
 )
 
-__version__ = "2.1.0"
+__version__ = "2.2.0"
 __all__ = [
     "compute_armenian_lectionary",
     "calculate_gregorian_easter",
@@ -33,6 +35,8 @@ __all__ = [
     "LITURGICAL_MODES",
     "MIN_YEAR",
     "MAX_YEAR",
+    "REFERENCE_MIN_YEAR",
+    "REFERENCE_MAX_YEAR",
     "SUPPORTED_LANGUAGES",
     "__version__",
 ]

@@ -122,6 +122,18 @@ Working rules:
 - **The ladder ends in a `for`/`else` that raises.** Unreachable while `_tier_fallback` is
   last and unconditional, and stated so that a bad reorder fails naming the date and the
   ladder rather than as an `AttributeError` on `None` three lines later.
+- **`_tier_second_volume_row` is first, and fires only outside the reference cache.** It
+  serves the Second Volume's printed row (`second_volume_laydown.tsv`) in a year type --
+  Easter month-day and leap parity -- with no year in 2001-2026
+  (`_REFERENCE_CACHE_YEAR_TYPES`, fixed, not `MIN_YEAR`/`MAX_YEAR`), where the table only
+  replays a coordinate. It returns `None` in every cached year type, and wherever the
+  ladder below already serves the row, so its pins lie past `MAX_YEAR`. A row resting on
+  an inferred rule is served as `Confidence: "inferred-rule"` with a Note naming the rule.
+  A row headed by a canon outside the saint pools needs an entry in
+  `_SECOND_VOLUME_FEAST_CANONS`, or the build refuses it. Stated per year type and per
+  row in `tests/test_second_volume_row.py`; `dev/audit_shadowed_tiers.py` holds each of
+  its win days to the laydown (verdicts `printed` / `inferred-rule`), not to the table; plan and counts in
+  `docs/sources/verification-verify-second-volume.md` section 6.4.
 - **A new tier needs a pin.** `test_the_pins_cover_every_contended_adjacency` fails if a
   new adapter makes a fifth adjacency contended and nothing pins it. Find the date by
   scanning the range for days where more than one tier returns non-`None`.
@@ -337,11 +349,49 @@ The catalog comes **before** the table, not after: `dev/build_table.py` stamps a
 `observance_ids` list onto every entry and fails loudly on a component the catalog does not
 cover. And `observance_name_review.py` comes first, because a correction that introduces new
 served text needs a row (and an id) before anything downstream can resolve it.
-`dev/build_second_volume_cycles.py` used to be excluded from that list for not reproducing
-its checked-in artifact; it does now, and `tests/test_second_volume_cycles.py` keeps it that
-way by re-running the build and comparing. It stays out of the *routine* order only because
-it reads the grabar-ocr translation rather than anything in this repo, so nothing above can
-invalidate it. It refuses to run without `dev/reference_data/`: the cache-consistency filter
+### An inferred rule is registered, not buried
+
+Some days cannot be settled from the print: the Տօնացոյց is silent, or its nearest sentence
+does not reach the case. Where the logic of the book and precedent (sacredtradition.am, and
+an official Օրացոյց when one is to hand) point to an answer, that answer is an **inferred
+rule**, and it is written up in [`docs/sources/inferred-rules.md`](docs/sources/inferred-rules.md)
+before anything is built on it: the rule, why it is not printed, the printed precedents
+with line ids, the outside precedent, every place it is applied, and what would confirm or
+overturn it. A rule is `adopted` only on the maintainer's decision; a `proposed` one ships
+nothing. Data that rests on one says so where it lives: a laydown row without line ids has
+a `basis` that starts `not printed: inferred rule IR-n`, and `test_second_volume_cycles`
+fails if the register has no such entry. Never present an inferred rule as a printed rubric,
+in a docstring, a `Source` value or a report.
+
+A day the engine serves by an adopted inferred rule says so in the response:
+`Confidence: "inferred-rule"`, with a `Note` that names the rule id and
+`docs/sources/inferred-rules.md` (IR-3, IR-4, IR-5, IR-7; counted by
+`tests/test_print_corrections.py`). Where such a rule adds readings to a day the source
+publishes, the addition is listed in `dev/source_corrections.INFERRED_RULE_ADDITIONS`.
+
+### Departing from the source's readings
+
+Three registries in `dev/source_corrections.py`, each read by the table build or by the
+oracle tests, so a reading that differs from sacredtradition.am is always stated:
+
+- `CITATION_CORRECTIONS` and `apply_nicholas_joined_saturday`: the source's day is
+  corrected when the cache is read, so the table is built from the print's reading and
+  the day stays `validated-table`.
+- `WITHHELD_TABLE_KEYS`: a key the source states consistently is kept out of the table,
+  so a rule of the engine serves the day under its own `Source`.
+- `INFERRED_RULE_ADDITIONS`: readings an inferred rule adds; not applied on read.
+
+After a change that alters a day's readings, run `build_table.py`, then
+`build_observance_catalog.py`, then `build_table.py` again: the readings index is keyed
+on the served readings, and the table stamps ids through it. Stop when neither changes.
+
+`second_volume_cycles.json` is built by `dev/build_cycles_from_laydown.py` from
+`docs/sources/second_volume_laydown.tsv` (one row per printed Second Volume day, with line
+ids); `tests/test_second_volume_cycles.py` keeps the two in step. To change what the cycle
+tier serves, edit the laydown row and rebuild. `dev/build_second_volume_cycles.py` is the
+superseded generator (it parsed the old OCR's English translation) and must not be run: it
+would overwrite the artifact. It read the grabar-ocr translation rather than anything in
+this repo. It refuses to run without `dev/reference_data/`: the cache-consistency filter
 is the only thing keeping the tier honest, and it used to skip silently and ship ~269
 entries ground truth contradicts.
 
@@ -981,7 +1031,7 @@ it groups the residue by family, which the test does not.
 
 | Var | Default | Effect |
 |-----|---------|--------|
-| `LECTIONARY_MIN_YEAR` / `LECTIONARY_MAX_YEAR` | `2001` / `2027` | Supported date range, read by the engine (`ValueError` outside it) and imported by `app.py`, which turns it into HTTP 400. `calculate_liturgical_mode` is exempt — pure arithmetic. |
+| `LECTIONARY_MIN_YEAR` / `LECTIONARY_MAX_YEAR` | `1924` / none (`9998`) | Served date range, read by the engine (`ValueError` outside it) and imported by `app.py`, which turns it into HTTP 400. Not the reference range: tests and build tools sweep `engine.REFERENCE_MIN_YEAR`–`REFERENCE_MAX_YEAR` (2001–2027, fixed). `calculate_liturgical_mode` is exempt — pure arithmetic. |
 | `LECTIONARY_RATE_LIMITS` | `60 per minute;600 per hour` | Per-client-IP limits (semicolon-separated). |
 | `LECTIONARY_RATELIMIT_STORAGE_URI` | `memory://` | Rate-limit counter store. Set to a shared backend (e.g. `redis://…`) for exact global limits across instances. |
 | `PORT` | `8080` (container) | Bind port; set by Cloud Run. |
@@ -1016,7 +1066,7 @@ gcloud run services update lectionary --region us-central1 \
 Verify after deploy:
 ```bash
 curl -s -o /dev/null -w "%{http_code}\n" https://lectionary.andylitalo.com/readings   # 200
-curl -s "https://lectionary.andylitalo.com/readings?date=2030-01-01"                  # 400 + range note
+curl -s "https://lectionary.andylitalo.com/readings?date=1923-12-31"                  # 400 + range note
 ```
 
 ### One-time setup (already done; for reference / disaster recovery)

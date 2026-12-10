@@ -1,9 +1,13 @@
 # The Great Paschal Cycle Index (Տօնացոյց year-letter table)
 
-> **Source / provenance:** Տօնացոյց (*Tōnats'oyts'*), appendix, **p. 637** (the
-> 532-year perpetual cycle table). Transcribed to
-> [`great_paschal_cycle_index.csv`](great_paschal_cycle_index.csv) by the project
-> owner. Decoder / validator: [`../../dev/paschal_index.py`](../../dev/paschal_index.py).
+> **Source / provenance:** Տօնացոյց (*Tōnats'oyts'*), appendix: the 532-year perpetual
+> cycle table. It is **p. 637 by the book's own printed page number** and **p. 641 of the
+> scanned PDF** (the page id used in `grabar-ocr`, `p641`). The table prints 28 rows of
+> 19 years, **1909–2440**.
+> [`great_paschal_cycle_index.csv`](great_paschal_cycle_index.csv) holds all 532 years,
+> with an `Origin` column: `transcribed` for 1909–2079 (typed from the page by the
+> project owner) and `generated` for 2080–2440 (computed, see "Generated rows" below).
+> Decoder / validator: [`../../dev/paschal_index.py`](../../dev/paschal_index.py).
 
 This note records **what the table is, what its two codes mean, the closed-form that
 reproduces it, and — crucially — that it is a *Julian* artifact and what that implies
@@ -60,6 +64,26 @@ disagreed on three:
   (grabar-ocr's p. 641) shows ՒՑ at 4× zoom: the glyph has Ւ's tail. **Corrected to ՒՑ**.
 
 The table now validates 171/171, both letters of every leap pair.
+
+### Generated rows (2080–2440)
+
+The 361 years after the transcribed block were **generated, not typed** (2026-12-07), on
+the view that the printed table is this same computation written out by hand:
+
+- **Taregir:** `taregir_for(year)`, the letter of the Julian Easter date.
+- **Leap years** (every fourth year, Julian) take two letters: the letter **after** the
+  Easter letter in alphabet order, then the Easter letter (Easter Դ → `ԵԴ`). After Փ, the
+  last Easter letter, comes **Ք**, the leap-only 36th year-type: `ՔՓ`, which the cycle
+  reaches once, in **2268**.
+- **Veradir:** the 19 column values of the transcribed rows, repeated by
+  `(year − 1909) mod 19`.
+
+Checks made against the page image: the first 8 columns of all 19 generated rows (152
+cells, read at reduced size) agree with the computation, and the 2268 cell reads `ՔՓ`.
+The other 209 generated cells have **not** been compared with the print.
+
+The leap rule reproduces every transcribed leap year, 1956 and 2040 included once
+corrected to `ՒՑ` (see Validation above); those two rows carry `Origin` = `corrected`.
 
 > Practical upshot: because the Taregir is a closed form, the table can be regenerated
 > or extended to any year, and any future OCR can be checked against it automatically
@@ -125,5 +149,5 @@ to obtain next — and this index is the key that unlocks it.
 
 ## Files
 
-- [`great_paschal_cycle_index.csv`](great_paschal_cycle_index.csv) — `year, taregir, veradir` (1909–2079), validated; 2034, 1956 and 2040 corrected.
+- [`great_paschal_cycle_index.csv`](great_paschal_cycle_index.csv) — `Year, Taregir, Veradir, Origin` (1909–2440: 1909–2079 transcribed with 2034 corrected and the 1956 and 2040 leap pairs corrected to `ՒՑ`, 2080–2440 generated), validated 532/532 on the Easter letter.
 - [`../../dev/paschal_index.py`](../../dev/paschal_index.py) — `taregir_for`, `taregir_pair_for`, `julian_easter[_gregorian]`, `validate_csv`; run directly to re-validate.

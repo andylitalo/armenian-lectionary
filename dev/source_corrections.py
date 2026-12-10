@@ -55,8 +55,40 @@ def apply_cohort_corrections(readings):
 # Easter-Sunday coverage (its "RESURRECTION..." name and readings fall through to the
 # estimate tier). Restore the consensus order so a freshly re-fetched cache rebuilds the
 # shipped artifacts identically. Applied by dev/analyze.load_all on the SAME reading set only.
+#
+# The Annunciation on Great Monday, Tuesday or Wednesday (2004, 2009, 2020) is listed in
+# the order of the offices, as the Canon of the Annunciation lays the day out (First
+# Volume p487.017-028): the day's morning Gospel, then the feast's seven, then the day's
+# evening Books and Gospel (printed under "But in the evening", p474.004-073). The source
+# lists all of the day's readings first. Same set, reordered; the Etchmiadzin Օրացոյց for
+# 2020-04-07 lays the day out the same way. docs/sources/verification-verify-decisions.md
+# Q4c; docs/sources/inferred-rules.md ("Reading order").
+#
+# November 25 when Gregory the Wonderworker and Nicholas are joined (2006, 2017, 2023):
+# the source lists Gregory's canon as Wisdom, John, Malachi, 1 Peter. The canon prints the
+# Gospel last (First Volume p544.006-013), and the source itself lists the same four in
+# that order on Gregory's other Saturdays.
 # --------------------------------------------------------------------------- #
+_ANNUNCIATION_PROPER_READINGS = [
+    "Song of Solomon 1.2-11", "Proverbs 11.30-12.4", "Isaiah 52.7-10",
+    "Zechariah 2.10-13", "Malachi 3.1-2",
+    "St. Paul's Second Epistle to the Corinthians 6.16-7.1", "Luke 1.26-38",
+]
+_GREAT_TUESDAY_ANNUNCIATION = (
+    ["Mark 12.13-44"] + _ANNUNCIATION_PROPER_READINGS
+    + ["Genesis 6.9-9.17", "Proverbs 9.1-10.6", "Isaiah 40.9-17", "Matthew 24.1-26.2"])
+_GREGORY_THE_WONDERWORKER_CANON = [
+    "Wisdom 10.9-12", "Malachi 2.5-7", "St. Peter's First Epistle General 5.1-7",
+    "John 10.11-16"]
 READING_ORDER_FIXES = {
+    "2004-04-07": (["Mark 14.1-11"] + _ANNUNCIATION_PROPER_READINGS
+                   + ["Genesis 18.1-19.30", "Proverbs 1.10-19", "Zechariah 11.11-14",
+                      "Matthew 26.3-16"]),
+    "2009-04-07": _GREAT_TUESDAY_ANNUNCIATION,
+    "2020-04-07": _GREAT_TUESDAY_ANNUNCIATION,
+    "2006-11-25": _GREGORY_THE_WONDERWORKER_CANON,
+    "2017-11-25": _GREGORY_THE_WONDERWORKER_CANON,
+    "2023-11-25": _GREGORY_THE_WONDERWORKER_CANON,
     "2011-04-24": [
         "John 20.1-18", "Acts of the Apostles 1.1-8", "Mark 16.2-8", "John 19.38-42",
         "Luke 23.50-56", "Mark 15.42-16.1", "Matthew 27.57-66", "John 19.16-22",
@@ -73,6 +105,239 @@ def apply_reading_order(date_iso, readings):
     if fixed is not None and sorted(fixed) == sorted(readings):
         return list(fixed)
     return readings
+
+
+# --------------------------------------------------------------------------- #
+# The eve of the Presentation, cut short on the Ghevondians' day
+#
+# On Feb 13 sacredtradition.am appends the six readings of the eve of the Presentation
+# (Leviticus 12.6-8, Proverbs 8.22-34, Ezekiel 44.1-2, Malachi 3.1-4, Galatians 3.24-29,
+# Luke 2.22-40) to the day's own readings: on 23 of the 26 cached years all six. On the
+# three years the day's own observance is the Ghevondian priests (2007, Easter-54; 2012 and
+# 2023, Easter-55) it prints the first of the six and stops -- one record, cut short, reused.
+#
+# The Tōnats'oyts leaves no room for a one-reading eve. The canon of the Presentation
+# (First Volume p462.056-082) sets the eve office on "the 13th day of February, in the
+# evening" with all six readings, for a feast "always kept on February 14"; its only
+# provision for the day it meets is that in a fast the day's Books move to the Midday hour
+# (p463.001-009). The Second Volume names the Ghevondians on Feb 13 in year type Ճ
+# (p597.049) and changes nothing else. A lone Leviticus 12.6-8 -- no Gospel -- is not an
+# office the book describes. So the source's record is completed, on read, to the canon's
+# eve. Applied only where the readings END with the block's first reading and carry none of
+# the other five, so a corrected upstream record passes through untouched.
+# --------------------------------------------------------------------------- #
+PRESENTATION_EVE_BLOCK = (
+    "Leviticus 12.6-8", "Proverbs 8.22-34", "Ezekiel 44.1-2", "Malachi 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29", "Luke 2.22-40",
+)
+PRESENTATION_EVE_TRUNCATED = {"2007-02-13", "2012-02-13", "2023-02-13"}
+
+
+def apply_presentation_eve_completion(date_iso, readings):
+    """Complete the eve of the Presentation where the source cut it to its first reading.
+    Returns ``readings`` unchanged for any other date or shape."""
+    if date_iso not in PRESENTATION_EVE_TRUNCATED or not readings:
+        return readings
+    first, rest = PRESENTATION_EVE_BLOCK[0], PRESENTATION_EVE_BLOCK[1:]
+    if readings[-1] != first or any(r in readings for r in rest):
+        return readings
+    return list(readings) + list(rest)
+
+
+# --------------------------------------------------------------------------- #
+# A citation the source prints wrongly, corrected to the print and the Օրացոյց
+#
+# Each entry is one reading of one canon that sacredtradition.am cites differently from
+# the Tōnats'oyts (Jerusalem, 1915), where the difference is in the READING ITSELF (other
+# verses), not in the verse numbering, and where an official Օրացոյց agrees with the
+# print. Decided by the maintainer on 2026-12-09; the calendar entries are in
+# church/docs/lectionary-verification/oratsuyts-checks.md.
+#
+# A correction is applied only inside its own canon: the wrong citation must stand beside
+# the canon's other readings ("with"), so the same string on another day is untouched.
+#
+#   * St. Gregory the Theologian. The canon prints «Գործք. Ի. 25. Եւ արդ ահաւասիկ. վ. 32.
+#     ընդ սուրբսն ամենայն» (First Volume p462.023-025): chapter Ի is 20, and the incipit and
+#     explicit are those of Acts 20.25 and 20.32. The site has chapter 2 on all 18 cached
+#     days. The Antelias Օրացոյց (2020, 2021, 2022, 2023, 2025) and the Etchmiadzin
+#     Օրացոյց (2020, 2025) list Acts 20.25-32.
+#   * The Saturday of Easter week. The Midday reading runs from «Զինչ օգուտ իցէ» to «վ. 26
+#     մեռեալ են», "are dead" (First Volume p486.036-037); the site stops at verse 20 on all 25
+#     cached days. Both calendars list James 2.14-26 in every year supplied.
+# --------------------------------------------------------------------------- #
+CITATION_CORRECTIONS = (
+    # (the source's citation, the corrected citation, readings that mark the canon)
+    ("Acts of the Apostles 2.25-32", "Acts of the Apostles 20.25-32",
+     ("Proverbs 8.33-36", "Hosea 10.12", "Amos 5.10-14", "John 10.11-16")),
+    ("St. James General Epistle 2.14-20", "St. James General Epistle 2.14-26",
+     ("Acts of the Apostles 5.12-33", "John 21.15-25")),
+)
+
+
+def apply_citation_corrections(readings):
+    """Replace a citation the source prints wrongly (CITATION_CORRECTIONS) with the
+    print's, where it stands in its own canon. Idempotent; any other list is returned
+    unchanged."""
+    out = list(readings)
+    for wrong, right, canon in CITATION_CORRECTIONS:
+        if wrong in out and all(r in out for r in canon):
+            out = [right if r == wrong else r for r in out]
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# December 5: St. Nicholas joined with Gregory the Wonderworker
+#
+# The First Volume has two canons in Advent: Sts. Gregory the Wonderworker, Nicholas the
+# Patriarch and Myron the Bishop on the Saturday before the First Sunday (p544.001-013:
+# Wisdom 10.9-12, Malachi 2.5-7, 1 Peter 5.1-7, John 10.11-16), and St. Nicholas of Myra on
+# the Saturday before the Third Sunday (p545.060-071: Ezekiel 3.16-19, 2 Timothy 3.10-15,
+# John 10.11-16). The Second Volume joins them twice:
+#
+#   * when Advent begins on November 19, Nicholas's Saturday is December 9, the Conception
+#     of the Virgin, and he is joined to Gregory's Saturday, November 25: "Gregory and
+#     Nicholas the wonderworker patriarchs, and the other Nicholas the patriarch and Myron
+#     the bishop" (p568.018, p583.058, p598.065, p613.084, p631.085). Gregory is named
+#     first and the source gives his readings. Nothing is changed there.
+#   * when Advent begins on November 15, Gregory's Saturday is November 21, the
+#     Presentation of the Mother of God, and he is joined to Nicholas's Saturday,
+#     December 5: "Nicholas, - and Gregory the wonderworker patriarchs, and the other
+#     Nicholas ..." (p559.070, p575.024, p590.016, p605.021). Nicholas is named first.
+#
+# sacredtradition.am gives December 5 the same English name and the same readings as
+# November 25 (2009, 2015, 2020, 2026). By inferred rule IR-2 the first-named canon's
+# readings are read, and the Etchmiadzin Օրացոյց for 2026-12-05 names Nicholas first and
+# lists Ezekiel 3.16-19, 2 Timothy 3.10-15, John 10.11-16. Decided by the maintainer,
+# 2026-12-09 (docs/sources/inferred-rules.md, "IR-2 applied to December 5").
+#
+# So on a December 5 that is a Saturday the source's day is corrected on read: the name
+# becomes the two canons in the print's order, each under its own observance id, and the
+# readings become Nicholas's.
+#
+# One printed row disagrees: section Ս (Easter April 19) has "5. Sat. Gregory and
+# Nicholas ..." (p621.024, read on the line image), the wording of November 25. The table
+# key for this Saturday is shared by every year whose Advent begins on November 15, so the
+# table carries the correction; section Ս's row is served as printed by the engine's
+# Second Volume row tier (docs/sources/second_volume_laydown.tsv), which outranks the
+# table in year types with no year in the reference cache. Decided by the maintainer,
+# 2026-12-10: no printing contradicts p621.024. No year of section Ս falls in 2001-2027.
+# --------------------------------------------------------------------------- #
+_JOINED_WONDERWORKERS = ("gregory_and_nicholas_wonderworkers",
+                         "Sts. Gregory and Nicholas the Wonderworkers, and the Other "
+                         "Nicholas the Bishop and Myron the Bishop")
+_NICHOLAS_OF_MYRA = ("nicholas_wonderworker_the_bishop",
+                     "St. Nicholas the Wonderworker, Bishop of Myra")
+_GREGORY_THE_WONDERWORKER = ("gregory_the_wonderworker",
+                             "Sts. Gregory the Wonderworker, Nicholas the Bishop and "
+                             "Myron the Bishop")
+GREGORY_THE_WONDERWORKER_READINGS = (
+    "Wisdom 10.9-12", "Malachi 2.5-7", "St. Peter's First Epistle General 5.1-7",
+    "John 10.11-16")
+NICHOLAS_OF_MYRA_READINGS = (
+    "Ezekiel 3.16-19", "St. Paul's Second Epistle to Timothy 3.10-15", "John 10.11-16")
+
+
+def is_nicholas_joined_saturday(date_iso):
+    """True on a December 5 that is a Saturday: Nicholas's own Saturday in a year whose
+    Advent begins on November 15, when Gregory the Wonderworker is joined to him."""
+    try:
+        d = datetime.date.fromisoformat(date_iso)
+    except ValueError:
+        return False
+    return (d.month, d.day) == (12, 5) and d.weekday() == 5
+
+
+def apply_nicholas_joined_saturday(day):
+    """Correct the source's December 5 joined day, in place: Nicholas named first and
+    his readings. Applied only where the source has the joined name with Gregory's
+    readings, so a corrected upstream record passes through untouched. Expects the feast
+    text already folded to approved names (``apply_ground_truth``)."""
+    if not is_nicholas_joined_saturday(day.get("date", "")):
+        return day
+    joined = _catalog_text(*_JOINED_WONDERWORKERS)
+    parts = (day.get("feast") or "").split(_OBSERVANCE_SEP)
+    if joined not in parts:
+        return day
+    if sorted(day.get("readings", [])) != sorted(GREGORY_THE_WONDERWORKER_READINGS):
+        return day
+    i = parts.index(joined)
+    parts[i:i + 1] = [_catalog_text(*_NICHOLAS_OF_MYRA),
+                      _catalog_text(*_GREGORY_THE_WONDERWORKER)]
+    day["feast"] = _OBSERVANCE_SEP.join(parts)
+    day["readings"] = list(NICHOLAS_OF_MYRA_READINGS)
+    return day
+
+
+# --------------------------------------------------------------------------- #
+# Readings an adopted inferred rule adds to the source's day
+#
+# Where a feast of the Lord or of the Mother of God meets a Sunday that has Midday
+# readings of its own, the print names both and is silent on the Sunday's readings.
+# The maintainer adopted two inferred rules for this on 2026-12-09
+# (docs/sources/inferred-rules.md), each resting on an official Օրացոյց or on the nearest
+# one by analogy. On the cached days they reach, the engine serves the source's list and
+# then the readings below, under Confidence "inferred-rule":
+#
+#   IR-7  the Presentation (Feb 14) on the Bun Barekendan Sunday: the Sunday's three
+#         Midday readings after the feast's. Antelias Օրացոյց 2021-02-14.
+#   IR-5  the Annunciation (Apr 7) on the Sixth Sunday of Great Lent: the Sunday's three
+#         Midday readings after the Annunciation's seven.
+#
+# These are NOT applied when the cache is read (the table is built from what the source
+# has). The oracle tests that compare a non-validated day with the source apply them to
+# the source's list first (``apply_inferred_rule_additions``), so the difference is
+# stated here and nowhere passes silently.
+# --------------------------------------------------------------------------- #
+INFERRED_RULE_ADDITIONS = {
+    "2010-02-14": ("IR-7", ("Isaiah 58.1-14",
+                            "St. Paul's Epistle to the Romans 13.11-14.26",
+                            "Matthew 6.1-21")),
+    "2021-02-14": ("IR-7", ("Isaiah 58.1-14",
+                            "St. Paul's Epistle to the Romans 13.11-14.26",
+                            "Matthew 6.1-21")),
+    "2019-04-07": ("IR-5", ("Isaiah 66.1-24",
+                            "St. Paul's Epistle to the Colossians 2.8-3.17",
+                            "Matthew 22.34-23.39")),
+}
+
+
+def apply_inferred_rule_additions(date_iso, readings):
+    """The source's readings for ``date_iso`` followed by what an adopted inferred rule
+    adds on that day (INFERRED_RULE_ADDITIONS); ``readings`` unchanged on any other day."""
+    _rule, added = INFERRED_RULE_ADDITIONS.get(date_iso, (None, ()))
+    return list(readings) + [r for r in added if r not in readings]
+
+
+# --------------------------------------------------------------------------- #
+# Table keys withheld from the validated build
+#
+# A coordinate listed here is cross-year consistent in the source and would be learned by
+# dev/build_table as a validated entry, but the source's readings for it are not the
+# print's, and the engine has a rule that derives the print's. Withholding the key lets
+# the day fall to that rule's tier, under that tier's own Source and Confidence, instead
+# of serving the source's list as "validated". dev/build_table.build reads this registry
+# and counts each key as dropped.
+#
+# The Annunciation in Eastertide (decided 2026-12-09). The Canon of the Annunciation says
+# that in the Fifty Days "at the Midday and in the evening the psalms and Books and
+# Gospels are of the Resurrection" (First Volume p487.037-038), so the day's own Acts and
+# Catholic epistle are read with the Annunciation's seven readings. On three positions
+# sacredtradition.am gives the seven and the day's Gospels only:
+#
+#   Easter+2  (2015, 2026)  lacks Acts 2.42-3.21
+#   Easter+3  (2010, 2021)  lacks Acts 3.22-4.12 and James 1.1-12
+#   Easter+11 (2005, 2016)  lacks Acts 8.14-25 and James 5.12-20
+#
+# while it keeps the day's Books on Easter+7. The Antelias Օրացոյց for 2021-04-07 lists
+# Acts 3.22-4.12 and James 1.1-12 with the Annunciation's readings. With the keys withheld
+# these days are served by engine._annunciation_composite (Source first-volume-canon).
+# tests/test_print_corrections.py pins what the engine adds to the source on each.
+# --------------------------------------------------------------------------- #
+WITHHELD_TABLE_KEYS = {
+    ("AnnE", "04-07:2"): "Annunciation on the Tuesday of Easter week: canon p487.037-038",
+    ("AnnE", "04-07:3"): "Annunciation on the Wednesday of Easter week: canon p487.037-038",
+    ("AnnE", "04-07:11"): "Annunciation on the second Thursday: canon p487.037-038",
+}
 
 
 # --------------------------------------------------------------------------- #
@@ -680,15 +945,21 @@ def apply_source_corrections(day):
     """Apply the on-read source corrections to a cached reference-day dict, in place.
 
     Single home for the corrections every reference_data reader must apply identically:
-    the Easter-Sunday reading-order fix, the Malachi book-name typo fold, the reviewed
+    the Easter-Sunday reading-order fix, the Malachi book-name typo fold, the completion of
+    the eve of the Presentation where the source cut it short, the citations corrected to
+    the print (CITATION_CORRECTIONS), the December 5 joined day, the reviewed
     ground-truth names, and the Cyrillic-homoglyph fold on the English feast text. Returns
     ``day`` for convenience. (Caches are git-ignored/local and may predate these fixes, so
     they are applied on read, not assumed baked into the cache.)"""
     day["readings"] = apply_reading_order(day.get("date", ""), day.get("readings", []))
     day["readings"] = apply_book_name_fixes(day.get("readings", []))
+    day["readings"] = apply_presentation_eve_completion(
+        day.get("date", ""), day.get("readings", []))
+    day["readings"] = apply_citation_corrections(day.get("readings", []))
     day["feast"] = normalize_position_label(
         normalize_confusables(apply_ground_truth(day.get("feast", ""))),
         day.get("date", ""))
+    apply_nicholas_joined_saturday(day)
     return day
 
 

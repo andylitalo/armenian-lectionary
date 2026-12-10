@@ -68,8 +68,8 @@ class TestObservanceIdsOverTheCorpus(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.results = []
-        d = datetime.date(engine.MIN_YEAR, 1, 1)
-        end = datetime.date(engine.MAX_YEAR, 12, 31)
+        d = datetime.date(engine.REFERENCE_MIN_YEAR, 1, 1)
+        end = datetime.date(engine.REFERENCE_MAX_YEAR, 12, 31)
         one = datetime.timedelta(days=1)
         while d <= end:
             cls.results.append(compute_armenian_lectionary(d))

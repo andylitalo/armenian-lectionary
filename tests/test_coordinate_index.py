@@ -39,7 +39,7 @@ from armenian_lectionary.observance_catalog import ObservanceCatalog  # noqa: E4
 
 def _labelled_days():
     """``(date, base result, kind, rule label, coordinate, stored component)`` per day."""
-    d, end = datetime.date(engine.MIN_YEAR, 1, 1), datetime.date(engine.MAX_YEAR, 12, 31)
+    d, end = datetime.date(engine.REFERENCE_MIN_YEAR, 1, 1), datetime.date(engine.REFERENCE_MAX_YEAR, 12, 31)
     while d <= end:
         base = engine._compute_lectionary(d)
         parts = [p for p in base["Liturgical Day"].split(engine._OBSERVANCE_SEP)
