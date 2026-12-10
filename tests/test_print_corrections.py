@@ -187,7 +187,8 @@ class TestDecember5NicholasIsNamedFirstAndRead(unittest.TestCase):
         for iso in ("2006-11-25", "2017-11-25", "2023-11-25"):
             res = _served(iso)
             self.assertEqual(res["ObservanceIds"], ["gregory_and_nicholas_wonderworkers"])
-            self.assertEqual(sorted(res["ReadingsList"]), sorted(self.GREGORY), iso)
+            # in the canon's order, the Gospel last (p544.006-013)
+            self.assertEqual(res["ReadingsList"], self.GREGORY, iso)
 
     def test_each_canon_is_kept_once_in_those_years(self):
         for y in self.JOINED_YEARS:
@@ -229,7 +230,7 @@ class TestDecember5NicholasIsNamedFirstAndRead(unittest.TestCase):
         for y in years:
             res = engine.compute_armenian_lectionary(datetime.date(y, 12, 5))
             self.assertEqual(res["ObservanceIds"], ["gregory_and_nicholas_wonderworkers"], y)
-            self.assertEqual(sorted(res["ReadingsList"]), sorted(self.GREGORY), y)
+            self.assertEqual(res["ReadingsList"], self.GREGORY, y)
             self.assertEqual(res["Source"], "second-volume-cycle", y)
             # Nicholas keeps his own Saturday nowhere else that year: Gregory's is the
             # Presentation (November 21), so the joined day is the only one.

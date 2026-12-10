@@ -63,6 +63,11 @@ def apply_cohort_corrections(readings):
 # lists all of the day's readings first. Same set, reordered; the Etchmiadzin Օրացոյց for
 # 2020-04-07 lays the day out the same way. docs/sources/verification-verify-decisions.md
 # Q4c; docs/sources/inferred-rules.md ("Reading order").
+#
+# November 25 when Gregory the Wonderworker and Nicholas are joined (2006, 2017, 2023):
+# the source lists Gregory's canon as Wisdom, John, Malachi, 1 Peter. The canon prints the
+# Gospel last (First Volume p544.006-013), and the source itself lists the same four in
+# that order on Gregory's other Saturdays.
 # --------------------------------------------------------------------------- #
 _ANNUNCIATION_PROPER_READINGS = [
     "Song of Solomon 1.2-11", "Proverbs 11.30-12.4", "Isaiah 52.7-10",
@@ -72,12 +77,18 @@ _ANNUNCIATION_PROPER_READINGS = [
 _GREAT_TUESDAY_ANNUNCIATION = (
     ["Mark 12.13-44"] + _ANNUNCIATION_PROPER_READINGS
     + ["Genesis 6.9-9.17", "Proverbs 9.1-10.6", "Isaiah 40.9-17", "Matthew 24.1-26.2"])
+_GREGORY_THE_WONDERWORKER_CANON = [
+    "Wisdom 10.9-12", "Malachi 2.5-7", "St. Peter's First Epistle General 5.1-7",
+    "John 10.11-16"]
 READING_ORDER_FIXES = {
     "2004-04-07": (["Mark 14.1-11"] + _ANNUNCIATION_PROPER_READINGS
                    + ["Genesis 18.1-19.30", "Proverbs 1.10-19", "Zechariah 11.11-14",
                       "Matthew 26.3-16"]),
     "2009-04-07": _GREAT_TUESDAY_ANNUNCIATION,
     "2020-04-07": _GREAT_TUESDAY_ANNUNCIATION,
+    "2006-11-25": _GREGORY_THE_WONDERWORKER_CANON,
+    "2017-11-25": _GREGORY_THE_WONDERWORKER_CANON,
+    "2023-11-25": _GREGORY_THE_WONDERWORKER_CANON,
     "2011-04-24": [
         "John 20.1-18", "Acts of the Apostles 1.1-8", "Mark 16.2-8", "John 19.38-42",
         "Luke 23.50-56", "Mark 15.42-16.1", "Matthew 27.57-66", "John 19.16-22",

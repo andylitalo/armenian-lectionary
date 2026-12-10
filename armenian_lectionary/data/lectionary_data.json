@@ -28,8 +28,8 @@
    "PnFer": 2,
    "AdvSatL": 165,
    "AdvSatBL": 165,
-   "AdvSat": 14,
-   "AdvSatB": 6,
+   "AdvSat": 15,
+   "AdvSatB": 7,
    "PnSaintMD": 36,
    "PnSaintB": 44,
    "PnSaint": 9,
@@ -77,7 +77,7 @@
    "AS": 28,
    "EX": 67,
    "HEB": 294,
-   "HE": 30,
+   "HE": 31,
    "HEpB": 90,
    "HEp": 8,
    "TH": 0,
@@ -23322,9 +23322,9 @@
     ],
     "readings": [
      "Wisdom 10.9-12",
-     "John 10.11-16",
      "Malachi 2.5-7",
-     "St. Peter's First Epistle General 5.1-7"
+     "St. Peter's First Epistle General 5.1-7",
+     "John 10.11-16"
     ]
    },
    "48:3:Sat": {
@@ -25299,9 +25299,9 @@
     ],
     "readings": [
      "Wisdom 10.9-12",
-     "John 10.11-16",
      "Malachi 2.5-7",
-     "St. Peter's First Epistle General 5.1-7"
+     "St. Peter's First Epistle General 5.1-7",
+     "John 10.11-16"
     ]
    },
    "48:3:Sat": {
@@ -25728,6 +25728,18 @@
      "Luke 6.13-20"
     ]
    },
+   "0:Sat": {
+    "feast": "Sts. Gregory the Wonderworker, Nicholas the Bishop and Myron the Bishop",
+    "observance_ids": [
+     "gregory_the_wonderworker"
+    ],
+    "readings": [
+     "Wisdom 10.9-12",
+     "Malachi 2.5-7",
+     "St. Peter's First Epistle General 5.1-7",
+     "John 10.11-16"
+    ]
+   },
    "4:Mon": {
     "feast": "Sts. Patriarchs Ignatius the Bishop of Antioch, Addai the Bishop of Edessa and Maruthas the Bishop of Marv",
     "observance_ids": [
@@ -25823,6 +25835,18 @@
      "Nahum 2.1-6",
      "St. Paul's Epistle to the Romans 5.1-5",
      "Matthew 5.1-12"
+    ]
+   },
+   "6:Sat": {
+    "feast": "Sts. Gregory the Wonderworker, Nicholas the Bishop and Myron the Bishop",
+    "observance_ids": [
+     "gregory_the_wonderworker"
+    ],
+    "readings": [
+     "Wisdom 10.9-12",
+     "Malachi 2.5-7",
+     "St. Peter's First Epistle General 5.1-7",
+     "John 10.11-16"
     ]
    },
    "0:Sat": {
@@ -53878,9 +53902,9 @@
     ],
     "readings": [
      "Wisdom 10.9-12",
-     "John 10.11-16",
      "Malachi 2.5-7",
-     "St. Peter's First Epistle General 5.1-7"
+     "St. Peter's First Epistle General 5.1-7",
+     "John 10.11-16"
     ]
    },
    "48:27": {
@@ -54656,6 +54680,18 @@
     "readings": [
      "St. Paul's Second Epistle to the Thessalonians 2.1-17",
      "Luke 14.25-27"
+    ]
+   },
+   "6": {
+    "feast": "Sts. Gregory the Wonderworker, Nicholas the Bishop and Myron the Bishop",
+    "observance_ids": [
+     "gregory_the_wonderworker"
+    ],
+    "readings": [
+     "Wisdom 10.9-12",
+     "Malachi 2.5-7",
+     "St. Peter's First Epistle General 5.1-7",
+     "John 10.11-16"
     ]
    },
    "21": {
