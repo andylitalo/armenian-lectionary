@@ -1,11 +1,14 @@
 """Corrections decided from the printed Տօնացոյց: on 2026-12-09 where the official Օրացոյց
-agrees with it, and on 2026-12-11 where the print's own words settle a clear misprint.
+agrees with it; on 2026-12-10 from the day-by-day check of seven Օրացոյցներ (Ezekiel for
+David and James, James and Simon on September 2, inferred rule IR-8); and on 2026-12-11
+where the print's own words settle a clear misprint (Pentecost week), with IR-8's Holy
+Cross line confirmed the same day.
 
 One class per correction. Each states what the print has, on which lines, and checks the
 engine over the whole supported range. The few tests that compare with the source
-skip without the reference cache. The decisions and
-the calendar entries behind them are in ``docs/sources/inferred-rules.md`` and, outside
-this repository, ``church/docs/lectionary-verification/`` (``decisions.json``,
+skip without the reference cache. The decisions and the calendar entries behind them are
+in ``docs/sources/inferred-rules.md``, ``docs/verification/`` and, outside this
+repository, ``church/docs/lectionary-verification/`` (``decisions.json``,
 ``oratsuyts-checks.md``).
 
 Where a correction departs from sacredtradition.am it is registered in
@@ -160,8 +163,7 @@ class TestPentecostWeekReadsChapterFour(unittest.TestCase):
                      "St. Paul's Epistle to the Galatians 4.1-7"),
                     (55, "Luke 3.14-22", "Luke 4.14-22")):
                 iso = (easter + datetime.timedelta(days=offset)).isoformat()
-                with open(os.path.join(REF_DIR, f"{iso}.json"), encoding="utf-8") as fh:
-                    self.assertIn(wrong, json.load(fh)["readings"], iso)
+                self.assertIn(wrong, _raw_source(iso)["readings"], iso)
                 self.assertIn(right, reference_day(iso)["readings"], iso)
 
 
@@ -308,11 +310,8 @@ class TestDecember5NicholasIsNamedFirstAndRead(unittest.TestCase):
 
     @requires_reference_cache
     def test_the_source_has_the_other_canon_on_all_four_days(self):
-        import json
-        from tests._reference_cache import REF_DIR
         for y in self.JOINED_YEARS:
-            with open(os.path.join(REF_DIR, f"{y}-12-05.json"), encoding="utf-8") as fh:
-                raw = json.load(fh)
+            raw = _raw_source(f"{y}-12-05")
             self.assertEqual(sorted(raw["readings"]), sorted(self.GREGORY), y)
             self.assertEqual(reference_day(f"{y}-12-05")["readings"], self.NICHOLAS, y)
 

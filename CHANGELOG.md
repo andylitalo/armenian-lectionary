@@ -17,13 +17,13 @@ was compared with the engine, and each disagreement taken back to the Տօնաց
 - **Wednesday of Pentecost week reads Galatians 4.1–7, Saturday Luke 4.14–22** (were
   chapter 3): the print misprints Գ for Դ (p505.022-024, p506.023-025) and
   sacredtradition.am copies it; the printed words are chapter 4's.
-
-### Changed
 - **Sts. David and James read Ezekiel 34.23-27**, not 34.20-27: the print's span
   (p548.040-042, chapter misprinted ԼԳ), as both Օրացոյցներ print it.
 - **The Apostles James and Simon on September 2 read the Tuesday of St. James's fast**
   (Wisdom 1.1-7; Jeremiah 16.16-21; Acts 1.12-14; Mark 6.6-13), as the Second Volume's
   rubric says, not Thomas's canon.
+
+### Changed
 - **The Conception of the Virgin (December 9) and the Birth of the Virgin (September 8) on
   a Wednesday or Friday of the running Advent or after-Assumption sequence read the
   feast's four readings alone**, without the sequence's pair; St. James of Nisibis's fast
