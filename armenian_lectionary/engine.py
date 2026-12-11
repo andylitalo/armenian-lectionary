@@ -1320,32 +1320,6 @@ _EMBEDDED_FEAST = {
 # Dedicated saint-weekday slots a floating feast displaces (proper only).
 _REPLACE_KS = {"AdvSat", "AdvSatB", "PnSat", "PnJohn", "PnEve"}
 
-# Inferred rule IR-8 (docs/sources/inferred-rules.md; adopted 2026-12-10). Where a
-# Wednesday's or Friday's fast readings are the running Advent or after-Assumption
-# sequence (AdvFer / AsFer; St. James of Nisibis's fast included, as on a Wednesday
-# December 9), the feast's readings displace them. A fast week whose days have a pair of
-# their own (the Holy Cross fast, Advent's first week) keeps it with the feast. For the
-# Conception the Antelias Օրացոյց (2020-12-09, 2022-12-09) and the Etchmiadzin Օրացոյց
-# (2020-12-09) print the feast's four alone, and for the Birth of the Virgin on a Friday
-# after the Assumption the Antelias Օրացոյց (2023-09-08) does. The print points the other
-# way: both canons close the Midday hour with "and then read the day's Book" (p527.084-086,
-# p546.015-017), which read literally keeps the sequence's pair too; the rule rests on the
-# Օրացոյց. That rubric is what keeps the Holy Cross fast's pair. Extended to Sep 8 on
-# 2026-12-10. The Presentation of the Virgin (Nov 21) never meets the running sequence:
-# it falls in Advent's first week.
-_WEEKLY_FAST_KS = ("AdvFer", "AsFer")
-_FEASTS_DISPLACING_THE_WEEKLY_FAST = frozenset({(9, 8), (12, 9)})
-
-
-def _feast_displaces_weekly_fast(d):
-    """True where an embedded feast falls on a Wednesday/Friday whose fast readings are
-    the running Advent or after-Assumption sequence, and, by IR-8, its proper replaces
-    them."""
-    if (d.month, d.day) not in _FEASTS_DISPLACING_THE_WEEKLY_FAST:
-        return False
-    cs = _movable_coords(d)
-    return any(ks in cs for ks in _WEEKLY_FAST_KS)
-
 
 def _embedded_composite(d, tables):
     """Readings for an embedded fixed-feast via the displace/co-celebrate rule,
@@ -4220,14 +4194,6 @@ _NOTE_PRESENTATION_ON_BAREKENDAN = (
     "cross-year validated. Filter on Source/Confidence if you need only validated "
     "readings.")
 
-_NOTE_FEAST_ON_WEEKLY_FAST = (
-    "Readings by inferred rule IR-8 (docs/sources/inferred-rules.md). The feast falls on "
-    "a Wednesday or Friday whose fast readings are the running Advent or after-Assumption "
-    "sequence; its own readings are read and the sequence's pair gives way, as the "
-    "official Օրացոյց prints. "
-    "Not cross-year validated. Filter on Source/Confidence if you need only validated "
-    "readings.")
-
 _NOTE_PRESENTATION_EVE = (
     "Readings for February 13 by the canon of the Presentation of the Lord (Tonats'oyts "
     "First Volume pp.462-463): the day's own readings, read at the Midday hour, followed "
@@ -4365,15 +4331,10 @@ def _tier_embedded_composite(d):
     # slot the feast lands on). Deterministic and validated; ships as a feast.
     if (d.month, d.day) not in EMBEDDED_PROPER:
         return None
-    feast = _EMBEDDED_FEAST.get((d.month, d.day), "Feast")
-    if _feast_displaces_weekly_fast(d):
-        return _TierResult(label=feast, season="Feast",
-                           readings=list(EMBEDDED_PROPER[(d.month, d.day)]),
-                           source="generative-composite", confidence="inferred-rule",
-                           note=_NOTE_FEAST_ON_WEEKLY_FAST)
     refs = _embedded_composite(d, _TABLES)
     if refs is None:
         return None
+    feast = _EMBEDDED_FEAST.get((d.month, d.day), "Feast")
     return _TierResult(label=feast, season="Feast", readings=refs,
                        source="validated-composite")
 

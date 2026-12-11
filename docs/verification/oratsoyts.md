@@ -3,8 +3,8 @@
 Every day the engine serves in seven official calendars was compared with the calendar's
 own entry. Each disagreement was then taken back to the Տօնացոյց (Jerusalem, 1915): verse
 numbers to the print's incipit and explicit, and everything else to the book's rubrics and
-the Second Volume's rows. The maintainer's decisions of 2026-12-10 are in section 6; three
-changed the engine. Each edition's misprints are listed in
+the Second Volume's rows. The maintainer's decisions of 2026-12-10 and 2026-12-11 are in
+section 6; two changed the engine (decision 3, a third, was withdrawn by decision 11). Each edition's misprints are listed in
 [`oratsoyts-errata.md`](oratsoyts-errata.md).
 
 `calendar-checks.md` holds the targeted Օրացոյց checks behind 2.2.0's decisions and IR-2,
@@ -40,16 +40,16 @@ no day is skipped.
 
 ## 2. Results
 
-With the engine as corrected on 2026-12-10 (section 6):
+With the engine as corrected on 2026-12-10 and 2026-12-11 (section 6):
 
 | Edition | Tone | Printed days | Exact | Within engine | Other order | Disagree |
 |---|---|---:|---:|---:|---:|---:|
 | Antelias 2020 | 366/366 | 360 | 230 | 43 | 1 | 86 |
 | Antelias 2021 | 365/365 | 356 | 228 | 40 | 1 | 87 |
-| Antelias 2022 | 365/365 | 359 | 227 | 42 | 1 | 89 |
+| Antelias 2022 | 365/365 | 359 | 226 | 43 | 1 | 89 |
 | Antelias 2023 | 364/365 | 357 | 233 | 42 | 1 | 81 |
 | Antelias 2025 | 364/365 | 359 | 234 | 42 | 1 | 82 |
-| Etchmiadzin 2020 | 366/366 | 121 | 73 | 27 | 2 | 19 |
+| Etchmiadzin 2020 | 366/366 | 121 | 72 | 28 | 2 | 19 |
 | Etchmiadzin 2025 | 365/365 | 129 | 80 | 33 | 2 | 14 |
 
 "Other order" days are Great Friday and Easter Sunday: the same readings, listed by office.
@@ -301,8 +301,8 @@ on December 5, where the print names him first.)
 | Presentation on a Friday (2025-02-14) | the feast's four | the feast's four | the feast's four |
 | Birth of the Virgin in the Holy Cross fast (2020-09-08, 2021, 2022, 2025) | the fast day's two, then the feast's four | the feast's four (2020, 2025); 2020 adds the canon's rubric to read the day's Book (and Gospel) | the feast's four, then the fast day's two |
 | Presentation of the Virgin in Advent (2022, 2023, 2025-11-21) | the fast day's two, then the feast's seven | the feast's readings in the morning, the fast day's at Midday (2025) | the feast's seven, then the fast day's two |
-| **Conception of the Virgin on an Advent Wednesday or Friday (2020-12-09, 2022-12-09)** | the feast's four | the feast's four (2020) | both; **the feast's four since 2026-12-10 (IR-8)** |
-| **Birth of the Virgin on a Friday after the Assumption (2023-09-08)** | the feast's four | — | both; **the feast's four since 2026-12-10 (IR-8)** |
+| **Conception of the Virgin on an Advent Wednesday or Friday (2020-12-09, 2022-12-09)** | the feast's four | the feast's four (2020) | the feast's four, then the day's pair (the print's rubric) |
+| **Birth of the Virgin on a Friday after the Assumption (2023-09-08)** | the feast's four | — | the feast's four, then the day's pair (the print's rubric) |
 
 The Annunciation canon puts the feast's readings at Midday («Սաղմոս եւ Գիրք եւ Աւետարան՝
 առաւօտեանն է», p487.005–006); the Presentation's has no sentence for a weekday. The engine
@@ -318,39 +318,32 @@ Midday hour with «Եւ ապա զաւուր գիրքն կարդա», "and then r
 (p527.084–086; p546.015–017), «աւուր» being the print's word for the day's own readings as
 against a feast's (p487.022–023, p487.029–030, p463.004–005).
 
-In the Holy Cross fast, which follows the Birth canon with its own pair for each weekday
-(p528.006–037), that rubric is the print's basis for keeping the pair, and the engine keeps
-it. Etchmiadzin 2020 quotes the rubric on 2020-09-08 (adding the Gospel); Antelias prints
-the pair with the feast (2020–2022, 2025); on the Presentation of the Virgin, in Advent's
-first week, both calendars read the pair too. Etchmiadzin 2025 lists the feast's four alone
-on 2025-09-08, with no rubric: a shortened listing, and the counter-precedent. Decided
-2026-12-11: the Holy Cross fast keeps its pair with the feast's four (decision 10).
+The rubric reaches every weekday the feast can fall on. In the Holy Cross fast, which
+follows the Birth canon with its own pair for each weekday (p528.006–037), Etchmiadzin 2020
+quotes it on 2020-09-08 (adding the Gospel) and Antelias prints the pair with the feast
+(2020–2022, 2025); on the Presentation of the Virgin, in Advent's first week, both
+calendars read the pair too. The running Wednesday and Friday of Advent and after the
+Assumption (keyed `AdvFer` and `AsFer`) are set out in the print the same way, inside
+numbered weeks, each with its own Midday set in the same form as the Holy Cross fast's
+weekdays (the Friday after the Assumption, p527.042–047, beside the Holy Cross fast's
+Friday, p528.032–037). St. James of Nisibis's fast, introduced as a named fast «… բայց
+տօնք լինին» (p546.022–023), falls in that sequence: every Wednesday December 9 is its third
+day, and its pair is p546.051–056; the Advent Friday's is p545.054–059. Nothing in the
+print carries a displaced Wednesday or Friday set forward.
 
-Outside those weeks, in Advent and after the Assumption, the Wednesday and Friday continue
-a running sequence (2 Thessalonians 3.1–18 and Luke 15.1–7 on Friday 2020-12-11), which
-the engine keys `AdvFer` and `AsFer`. St. James of Nisibis's fast falls in it: every
-Wednesday December 9 in 2001–2027 (2009, 2015, 2020, 2026) is the fast's third day, and
-its readings are the sequence's. There both calendars read the feast's four alone, on
-every day they print, with no rubric for the day's Book: the Conception on 2020-12-09
-(Wednesday) and 2022-12-09 (Friday), and the Birth of the Virgin on 2023-09-08 (Friday).
-Etchmiadzin 2020 prints the rubric in the Holy Cross fast and not on 2020-12-09. Read
-literally, the canons' rubric would keep the sequence's pair here too; IR-8 follows the
-calendars instead. The engine took the pair from the reference site's composite
-(`validated-composite`).
-
-Decided 2026-12-10 for the Conception (decision 3; inferred rule IR-8). Eight weekdays in
-2001–2027 now serve the four: 2005, 2009, 2011, 2015, 2016, 2020, 2022, 2026. The engine
-already served the four on the other weekdays, which are saints' days the feast
-displaces (2025-12-09, a Tuesday). On the four Sundays (2001, 2007, 2012, 2018) the engine
-keeps the Third Sunday of Advent's three after the feast's. These are the Sundays the
-decision leaves alone: a feast on a Sunday is another case, with its own readings to keep,
-and IR-7 reads both sets there; no calendar for those years is to hand. Kept so, decided
-2026-12-10 (decision 8).
-
-The Birth of the Virgin on a Friday after the Assumption (2006, 2017, 2023 in range) has
-the same shape, with one entry, Antelias 2023. It was not caught at first: that day also differs on
-Isaiah 61.9–10, so it was counted with the span differences. IR-8 was extended to it on
-2026-12-10 (decision 6): the three days now serve the feast's four.
+**The calendars depart from the print** on the running Wednesday and Friday. They read the
+feast's four alone, with no rubric for the day's readings, on every such day they print:
+the Conception on 2020-12-09 (Wednesday; Antelias and Etchmiadzin) and 2022-12-09
+(Friday; Antelias), and the Birth of the Virgin on 2023-09-08 (Friday; Antelias).
+Etchmiadzin 2020 prints the rubric in the Holy Cross fast and not on 2020-12-09.
+Etchmiadzin 2025 also lists the feast's four alone on 2025-09-08, in the Holy Cross fast.
+These are recorded as calendar practice (`oratsoyts-errata.md`), and the engine serves the
+print: the feast's four, then the day's pair, on every weekday (`validated-composite`, as
+in 2.2.0). On a Sunday the Sunday's three follow the feast's four: December 9 on the Third
+Sunday of Advent (2001, 2007, 2012, 2018) and September 8 on the Barekendan of the Holy
+Cross fast (2002, 2013, 2019, 2024). Inferred rule IR-8, which followed the calendars on
+the running Wednesday and Friday (11 days in 2001–2027, 227 in 2001–2532), was adopted on
+2026-12-10 and withdrawn on 2026-12-11 (decision 11).
 
 ### 5.5 The Apostles James and Simon on September 2
 
@@ -398,7 +391,7 @@ The witnesses:
 Decided 2026-12-10: recorded now, and served in 3.0.0 under its own name, with the 1895
 numbering and no KJV alignment (decisions 4 and 7).
 
-## 6. Decisions (2026-12-10; decision 10, 2026-12-11)
+## 6. Decisions (2026-12-10; decisions 10 and 11, 2026-12-11)
 
 1. **Ezekiel 34.20–27 → 34.23–27 for David and James.** The print gives «ԼԳ. 23» with the
    explicit of 34:27; «Այսպէս ասէ տէր» is the print's opening formula for a prophet, not
@@ -408,17 +401,13 @@ numbering and no KJV alignment (decisions 4 and 7).
 2. **James and Simon on September 2 read the Tuesday of St. James's fast**, as the Second
    Volume says. **Corrected**: `apply_james_and_simon_readings`; 2006, 2017, 2023 and every
    later year the table serves.
-3. **The Conception on an Advent Wednesday or Friday: the feast's four alone.**
-   **Adopted** as inferred rule IR-8 (`docs/sources/inferred-rules.md`); 8 days in
-   2001–2027, 153 in 2001–2532, served `generative-composite`, `inferred-rule`; registered
-   in `INFERRED_RULE_OMISSIONS`. The Sundays are unchanged (5.4).
+3. ~~The Conception on an Advent Wednesday or Friday: the feast's four alone~~, adopted as
+   inferred rule IR-8. **Superseded by decision 11.**
 4. **The Song of Songs addition.** Recorded (5.6); handled in 3.0.0 (decision 7).
 5. **IR-2.** Kept. Antelias 2020–2022's practice is recorded in its write-up as a
    counter-precedent the publisher has since dropped.
-6. **The Birth of the Virgin on a Friday after the Assumption: the feast's four alone.**
-   The same shape as decision 3, one calendar entry (Antelias 2023). **IR-8 extended** to
-   September 8: 2006, 2017, 2023 in 2001–2027, 74 days in 2001–2532 (always a Friday).
-   Registered in `INFERRED_RULE_OMISSIONS`.
+6. ~~The Birth of the Virgin on a Friday after the Assumption: the feast's four alone~~,
+   IR-8 extended to September 8. **Superseded by decision 11.**
 7. **How 3.0.0 cites the addition.** Decided: as the engine already serves the Song of
    Azariah ("Daniel 3.1-23, Azariah. 1-68"), the one other passage with no KJV
    counterpart. "Song of Solomon, Armenian addition 6" on the Assumption and its fourth
@@ -436,8 +425,16 @@ numbering and no KJV alignment (decisions 4 and 7).
 10. **The Birth of the Virgin in the Holy Cross fast** keeps the fast day's pair after the
     feast's four, as the engine serves it (decided 2026-12-11), on the canon's Midday
     rubric (p527.084–086). Etchmiadzin 2020 quotes the rubric and Antelias prints the pair;
-    Etchmiadzin 2025, the feast's four alone, is recorded as the counter-precedent (5.4,
-    IR-8).
+    Etchmiadzin 2025's feast-alone listing is calendar practice (5.4).
+11. **IR-8 withdrawn** (2026-12-11), under the principle that the package interprets and
+    serves the 1915 Տօնացոյց and other sources clarify it only where it is unclear or
+    mistyped, never contradict it. The canons' Midday rubric (p527.084–086, p546.015–017)
+    is clear and reaches the running Wednesday and Friday, so the Conception and the Birth
+    of the Virgin on every weekday read the feast's four and then the day's pair, as 2.2.0
+    did. The four calendar entries that print the feast alone are recorded as practice
+    that departs from the print (`oratsoyts-errata.md`). A Ճաշոց with a feast-alone clause
+    under September 8 or December 9, or a carry-forward note on those days, could reopen
+    it (`docs/sources/inferred-rules.md`, IR-8).
 
 The rest needs no change: the calendars' departures and misprints (section 4 and
 `oratsoyts-errata.md`), the Barekendan Sundays, the joined Saturday before Advent, and the
@@ -446,9 +443,9 @@ Annunciation and the Presentation on weekdays.
 ## 7. What this check cannot see
 
 - **Readings the engine adds.** The calendars list the Liturgy only and the engine serves
-  every office, so an extra engine reading is not a disagreement by itself. Decision 3 was
-  found by reading the feast-in-a-fast days one by one, and decision 6 only because the same
-  day also differed on a span. Every day whose engine `Source` is a composite has since been
+  every office, so an extra engine reading is not a disagreement by itself. The question
+  behind decisions 3 and 11 was found by reading the feast-in-a-fast days one by one, and
+  decision 6 only because the same day also differed on a span. Every day whose engine `Source` is a composite has since been
   read against both calendars. A full check of extras needs the engine to say which office
   each reading belongs to.
 - **Years and year types.** Seven calendars, five years, 2020–2025. The year types they do

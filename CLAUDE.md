@@ -351,6 +351,11 @@ cover. And `observance_name_review.py` comes first, because a correction that in
 served text needs a row (and an id) before anything downstream can resolve it.
 ### An inferred rule is registered, not buried
 
+The package interprets and serves the 1915 Տօնացոյց. Other sources (an official Օրացոյց,
+sacredtradition.am, the Companion) improve the interpretation only where the print is
+unclear or mistyped, and never contradict it: where the print is clear, it is served even
+when a calendar prints otherwise (IR-8 was withdrawn for this, 2026-12-11).
+
 Some days cannot be settled from the print: the Տօնացոյց is silent, or its nearest sentence
 does not reach the case. Where the logic of the book and precedent (sacredtradition.am, and
 an official Օրացոյց when one is to hand) point to an answer, that answer is an **inferred
@@ -365,14 +370,13 @@ in a docstring, a `Source` value or a report.
 
 A day the engine serves by an adopted inferred rule says so in the response:
 `Confidence: "inferred-rule"`, with a `Note` that names the rule id and
-`docs/sources/inferred-rules.md` (IR-3, IR-4, IR-5, IR-7, IR-8; counted by
+`docs/sources/inferred-rules.md` (IR-3, IR-4, IR-5, IR-7; counted by
 `tests/test_print_corrections.py`). Where such a rule adds readings to a day the source
-publishes, the addition is listed in `dev/source_corrections.INFERRED_RULE_ADDITIONS`;
-where it takes readings away, in `INFERRED_RULE_OMISSIONS`.
+publishes, the addition is listed in `dev/source_corrections.INFERRED_RULE_ADDITIONS`.
 
 ### Departing from the source's readings
 
-Four registries in `dev/source_corrections.py`, each read by the table build or by the
+Three registries in `dev/source_corrections.py`, each read by the table build or by the
 oracle tests, so a reading that differs from sacredtradition.am is always stated:
 
 - `CITATION_CORRECTIONS`, `apply_nicholas_joined_saturday` and
@@ -380,8 +384,7 @@ oracle tests, so a reading that differs from sacredtradition.am is always stated
   so the table is built from the print's reading and the day stays `validated-table`.
 - `WITHHELD_TABLE_KEYS`: a key the source states consistently is kept out of the table,
   so a rule of the engine serves the day under its own `Source`.
-- `INFERRED_RULE_ADDITIONS` and `INFERRED_RULE_OMISSIONS`: readings an inferred rule adds
-  or takes away; not applied on read (`apply_inferred_rules`).
+- `INFERRED_RULE_ADDITIONS`: readings an inferred rule adds; not applied on read.
 
 Every discrepancy found between our sources (the print, sacredtradition.am, the official
 Օրացոյցներ) is written up under `docs/verification/`.

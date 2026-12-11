@@ -389,48 +389,6 @@ def apply_inferred_rule_additions(date_iso, readings):
 
 
 # --------------------------------------------------------------------------- #
-# Readings an adopted inferred rule takes from the source's day
-#
-#   IR-8  the Conception (Dec 9) and the Birth of the Virgin (Sep 8) on a Wednesday or
-#         Friday whose fast readings are the running Advent or after-Assumption sequence
-#         (St. James of Nisibis's fast included): the feast's four alone; the sequence's
-#         pair, which the source adds after them, is not read. Antelias Օրացոյց 2020-12-09,
-#         2022-12-09 and 2023-09-08, Etchmiadzin Օրացոյց 2020-12-09. Decided by the
-#         maintainer, 2026-12-10.
-#
-# Like INFERRED_RULE_ADDITIONS, not applied when the cache is read; the oracle tests
-# apply them to the source's list (``apply_inferred_rules``).
-# --------------------------------------------------------------------------- #
-_ADVENT_FRIDAY_PAIR = ("St. Paul's First Epistle to the Thessalonians 5.12-28",
-                       "Luke 14.1-11")
-_ADVENT_WEDNESDAY_PAIR = ("St. Paul's Second Epistle to the Thessalonians 2.1-17",
-                          "Luke 14.25-27")
-_AFTER_ASSUMPTION_FRIDAY_PAIR = (
-    "St. Paul's Second Epistle to the Corinthians 1.23-2.11", "Mark 6.1-6")
-INFERRED_RULE_OMISSIONS = {
-    "2006-09-08": ("IR-8", _AFTER_ASSUMPTION_FRIDAY_PAIR),
-    "2017-09-08": ("IR-8", _AFTER_ASSUMPTION_FRIDAY_PAIR),
-    "2023-09-08": ("IR-8", _AFTER_ASSUMPTION_FRIDAY_PAIR),
-    "2005-12-09": ("IR-8", _ADVENT_FRIDAY_PAIR),
-    "2009-12-09": ("IR-8", _ADVENT_WEDNESDAY_PAIR),
-    "2011-12-09": ("IR-8", _ADVENT_FRIDAY_PAIR),
-    "2015-12-09": ("IR-8", _ADVENT_WEDNESDAY_PAIR),
-    "2016-12-09": ("IR-8", _ADVENT_FRIDAY_PAIR),
-    "2020-12-09": ("IR-8", _ADVENT_WEDNESDAY_PAIR),
-    "2022-12-09": ("IR-8", _ADVENT_FRIDAY_PAIR),
-    "2026-12-09": ("IR-8", _ADVENT_WEDNESDAY_PAIR),
-}
-
-
-def apply_inferred_rules(date_iso, readings):
-    """The source's readings for ``date_iso`` as an adopted inferred rule changes them:
-    INFERRED_RULE_ADDITIONS appended, INFERRED_RULE_OMISSIONS removed."""
-    out = apply_inferred_rule_additions(date_iso, readings)
-    _rule, omitted = INFERRED_RULE_OMISSIONS.get(date_iso, (None, ()))
-    return [r for r in out if r not in omitted]
-
-
-# --------------------------------------------------------------------------- #
 # Table keys withheld from the validated build
 #
 # A coordinate listed here is cross-year consistent in the source and would be learned by

@@ -14,20 +14,20 @@ The same lists are kept beside each edition's PDF on the maintainer's machine, a
 
 | Edition | Misprints | Spans that differ every year | Practice |
 |---|---:|---:|---:|
-| Antelias 2020 | 16 | 14 | 2 |
+| Antelias 2020 | 16 | 14 | 3 |
 | Antelias 2021 | 21 | 12 | 3 |
-| Antelias 2022 | 15 | 13 | 4 |
-| Antelias 2023 | 15 | 14 | 1 |
+| Antelias 2022 | 15 | 13 | 5 |
+| Antelias 2023 | 15 | 14 | 2 |
 | Antelias 2025 | 15 | 12 | 2 |
-| Etchmiadzin 2020 | 1 | 1 | 0 |
-| Etchmiadzin 2025 | 2 | 1 | 0 |
+| Etchmiadzin 2020 | 1 | 1 | 1 |
+| Etchmiadzin 2025 | 2 | 1 | 1 |
 
 Antelias 2023's and 2025's misprints include one tone each (a Saturday printed ԳՁ for ԳԿ);
 `oratsoyts.md` counts the two tones apart from the misprints (§4.2).
 
 ## Antelias 2020
 
-16 misprints; 14 spans that differ from the Տօնացոյց every year; 2 practices that differ from its logic.
+16 misprints; 14 spans that differ from the Տօնացոյց every year; 3 practices that differ from its logic.
 
 ### Punctuation in a citation
 
@@ -90,6 +90,7 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 |---|---|---|
 | 2020-01-18, 2020-01-21, 2020-01-23, 2020-10-27 | On a packed saints' day, the second canon's Gospel | oratsoyts.md §5.1 (IR-2) |
 | 2020-02-14 | The Presentation on a Friday: the Friday's two readings, then the feast's | oratsoyts.md §5.4 |
+| 2020-12-09 | The Conception on a Wednesday of St. James's fast: the feast's four alone, without the day's pair that the canon's Midday rubric keeps (p546.015-017) | oratsoyts.md §5.4 |
 
 ## Antelias 2021
 
@@ -163,7 +164,7 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 
 ## Antelias 2022
 
-15 misprints; 13 spans that differ from the Տօնացոյց every year; 4 practices that differ from its logic.
+15 misprints; 13 spans that differ from the Տօնացոյց every year; 5 practices that differ from its logic.
 
 ### Punctuation in a citation
 
@@ -225,11 +226,12 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 | 2022-01-18, 2022-01-24, 2022-01-25, 2022-10-25, 2022-12-05 | On a packed saints' day, the second canon's Gospel | oratsoyts.md §5.1 (IR-2) |
 | 2022-04-07 | The Annunciation on a Lenten weekday: the Lenten day's two readings, then the feast's | oratsoyts.md §5.4 |
 | 2022-08-07, 2022-09-04, 2022-12-25 | On a Barekendan Sunday, or the last Sunday before a fast, the numbered Sunday's readings | oratsoyts.md §5.2 |
+| 2022-12-09 | The Conception on a Friday of Advent: the feast's four alone, without the day's pair that the canon's Midday rubric keeps (p546.015-017) | oratsoyts.md §5.4 |
 | 2022-11-26 | On the joined Saturday before Advent, St. Nicholas's canon | oratsoyts.md §5.3 |
 
 ## Antelias 2023
 
-15 misprints, one of them a tone; 14 spans that differ from the Տօնացոյց every year; 1 practice that differs from its logic.
+15 misprints, one of them a tone; 14 spans that differ from the Տօնացոյց every year; 2 practices that differ from its logic.
 
 ### Punctuation in a citation
 
@@ -294,6 +296,7 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 
 | Days | What the edition reads | See |
 |---|---|---|
+| 2023-09-08 | The Birth of the Virgin on a Friday after the Assumption: the feast's four alone, without the day's pair that the canon's Midday rubric keeps (p527.084-086) | oratsoyts.md §5.4 |
 | 2023-11-25 | On the joined Saturday before Advent, St. Nicholas's canon | oratsoyts.md §5.3 |
 
 ## Antelias 2025
@@ -366,7 +369,7 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 
 ## Etchmiadzin 2020
 
-1 misprint; 1 span that differs from the Տօնացոյց every year; 0 practices that differ from its logic.
+1 misprint; 1 span that differs from the Տօնացոյց every year; 1 practice that differs from its logic.
 
 ### A span the publisher's own other years, or the Bible, show to be a slip
 
@@ -380,9 +383,15 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 |---|---|---|---|
 | 2020-07-05 | «Հռ 8.31-10.4» | Romans 9.30-10.4 (p511.086) | Antelias prints 9.30-10.4 |
 
+### Practice that differs from the Տօնացոյց's logic (not a misprint)
+
+| Days | What the edition reads | See |
+|---|---|---|
+| 2020-12-09 | The Conception on a Wednesday of St. James's fast: the feast's four alone, without the day's pair that the canon's Midday rubric keeps (p546.015-017) | oratsoyts.md §5.4 |
+
 ## Etchmiadzin 2025
 
-2 misprints; 1 span that differs from the Տօնացոյց every year; 0 practices that differ from its logic.
+2 misprints; 1 span that differs from the Տօնացոյց every year; 1 practice that differs from its logic.
 
 ### Punctuation in a citation
 
@@ -401,3 +410,9 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 | Day | Printed | Should be | Note |
 |---|---|---|---|
 | 2025-07-13 | «Հռ 8.31-10.4» | Romans 9.30-10.4 (p511.086) | Antelias prints 9.30-10.4 |
+
+### Practice that differs from the Տօնացոյց's logic (not a misprint)
+
+| Days | What the edition reads | See |
+|---|---|---|
+| 2025-09-08 | The Birth of the Virgin on a Monday of the Holy Cross fast: the feast's four alone, without the day's pair that the canon's Midday rubric keeps (p527.084-086) | oratsoyts.md §5.4 |
