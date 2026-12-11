@@ -15,6 +15,15 @@ class TestReadingsAPI(unittest.TestCase):
         app.config.update(TESTING=True, RATELIMIT_ENABLED=False)
         self.client = app.test_client()
 
+    def test_json_responses_declare_utf8(self):
+        """Armenian text is sent unescaped, so the header must name the encoding."""
+        for path in ("/", "/readings?date=2026-12-13", "/readings?date=1900-01-01"):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(
+                    response.headers["Content-Type"], "application/json; charset=utf-8"
+                )
+
     def test_mode_object_survives_json_boundary_in_both_languages(self):
         expected = {"Tone": "ԱՁ", "Number": 1}
         for language in ("en", "hy"):

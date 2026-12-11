@@ -6,6 +6,11 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 
 ## [Unreleased]
 
+### Fixed
+- **API responses declare `charset=utf-8`.** The `Content-Type` was a bare
+  `application/json`, so clients that fall back to Latin-1 garbled the Armenian text,
+  including `Mode.Tone` in English responses.
+
 ## [2.2.0] — 2026-12-10
 
 The engine was verified against the printed Տօնացոյց (Jerusalem, 1915) for every year type,
