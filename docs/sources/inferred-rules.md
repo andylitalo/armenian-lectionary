@@ -32,7 +32,7 @@ book's own.
 | IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel and its Midday readings | adopted 2026-12-09; the 2019 Օրացոյց is still wanted |
 | IR-6 | The Great Paschal table's two cells for 1956 and 2040 are corrected by its pattern | adopted 2026-12-09 |
 | IR-7 | The Presentation on a Barekendan Sunday reads the feast's Midday and then the Sunday's | adopted 2026-12-09, on the Antelias Օրացոյց; extended the same day to the Barekendan of the Catechumens |
-| IR-9 | In the Nativity fast, "the psalm proper to the day" is the weekday's Midday psalm of the week-long fasts | adopted 2026-12-11; not yet built (the psalm of the day, 3.0.0) |
+| IR-9 | In the Nativity fast, "the psalm proper to the day" is the weekday's Midday psalm of the week-long fasts | adopted 2026-12-11; not yet built (the psalm of the day, a release after 3.0.0) |
 
 
 ## Reading order: the order of the offices
@@ -419,7 +419,7 @@ incipits settle them. The only fast week with other psalms is the Prophet Elijah
 - companion.achrct.org (read 2026-12-10) serves this psalm on all 11 Nativity-fast weekdays
   checked in 2025–2027, covering every weekday Monday to Friday.
 
-**Applied.** Not yet built. It will serve the psalm of the day (3.0.0) on 118 days in
+**Applied.** Not yet built. It will serve the psalm of the day (a release after 3.0.0) on 118 days in
 2001–2027. Write-up and checks: `docs/sources/tonatsooyts-psalm-of-the-day.md`.
 
 **Would confirm.** A Jashots or a Midday-psalm calendar for the Nativity fast.
