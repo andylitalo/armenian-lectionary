@@ -180,9 +180,9 @@ def apply_presentation_eve_completion(date_iso, readings):
 #     «ժառանգ աստուծոյ» (3.29 closes «ըստ աւետեացն ժառանգք»), so it is the explicit with
 #     «վ. 7» that rules chapter 3 out.
 #   * Saturday of Pentecost week. «Ղուկ. Գ. 14. Եւ դարձաւ յիսուս. վ. 22. ՚ի բերանոյ նորա»
-#     (p506.023-025): "And Jesus returned in the power of the Spirit" opens Luke 4.14 and
-#     "out of his mouth" closes 4.22. Luke 3.14 opens in the middle of the soldiers'
-#     questions to John the Baptist.
+#     (p506.023-025): "And Jesus returned in the power of the Spirit" opens Luke 4.14, and
+#     the reading ends at "out of his mouth" in 4.22. Luke 3.14 opens with the soldiers'
+#     question to John the Baptist.
 # --------------------------------------------------------------------------- #
 CITATION_CORRECTIONS = (
     # (the source's citation, the corrected citation, readings that mark the canon)
