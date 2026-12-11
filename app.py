@@ -44,6 +44,9 @@ RATE_LIMIT_STORAGE_URI = os.environ.get("LECTIONARY_RATELIMIT_STORAGE_URI", "mem
 app = Flask(__name__)
 # Emit Armenian script natively instead of \uXXXX escapes.
 app.json.ensure_ascii = False
+# ...and declare the encoding: clients that ignore JSON's UTF-8 default (browsers showing
+# raw JSON, spreadsheet importers) otherwise decode it as Latin-1 and garble the Armenian.
+app.json.mimetype = "application/json; charset=utf-8"
 
 
 def _client_ip():
