@@ -171,7 +171,7 @@ class TestEarliestEasterSaints(unittest.TestCase):
         y = _first_year(3, 22, False)
         expected = {
             (7, 4): "Thaddeus", (7, 6): "Cyprian", (7, 7): "Athenogenes",
-            (7, 9): "Forefathers", (7, 11): "grandsons of St. Gregory", (7, 13): "Maccabees",
+            (7, 9): "Forefathers", (7, 11): "Sons and Grandsons", (7, 13): "Maccabees",
             (7, 14): "Twelve Prophets",
         }
         for (m, dd), name in expected.items():

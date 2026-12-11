@@ -444,7 +444,7 @@ class TestPackedDaysAreNamedByTheYearsSecondVolumeRow(unittest.TestCase):
         # the canon really has a day of its own that year.
         d = datetime.date(2024, 1, 18)
         row = engine._cycle_saint(d)
-        self.assertEqual(row[2], "St. Anthony the Great")
+        self.assertEqual(row[2], "St. Anthony the Great, the Hermit")
         both = engine._TABLES["PnSaintMD"]["hermits_saints_anton:01-18"]["feast"]
         self.assertEqual(len(engine._pool_components(both)), 2)
         self.assertEqual(engine._named_by_second_volume_row(both, d, row[3]), both)

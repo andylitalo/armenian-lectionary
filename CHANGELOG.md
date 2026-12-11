@@ -6,33 +6,42 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 
 ## [Unreleased]
 
+For 3.0.0 (this entry is held for the 3.0.0 release, not for a 2.x patch):
+
 ### Changed (breaking for consumers that match on display text; ids are unchanged)
 - **Clearer saint and feast names, from the ACHRCT Armenian Liturgical Companion**
   (companion.achrct.org). Every commemoration served in 2026, and the eleven that do not
   fall in 2026 on a year where they do, was compared with the Companion in both languages.
-  Its wording is served where it is clearer or more correct than ours: where it identifies
-  a saint (a see, a role, a missing name) or follows the Armenian more closely. **74
-  observances change their English name**: 72 take the Companion's wording, in 25 of
-  them with a misspelling in its text corrected (`Cilcia` → `Cilicia`, `Bythnia` →
-  `Bithynia`, …), and two days that merge several commemorations (2024-11-25 and
-  2027-12-20) are recomposed from their parts' new wording. Differences of
-  style alone keep ours, as does every great feast's capitalized name. One Armenian name
-  changes: `apostles_ananias_matthias_barnabas` now reads `Մատաթիայ … Սիղուանոսի`,
-  matching its English (Matthias, Silvanus). Ids do not change, so a consumer keyed on
-  `Observances[].id` / `ObservanceIds` is unaffected; one that stored `"Liturgical Day"`
-  or `name` text is not. Examples:
+  Its wording is served where it is clearer or more correct than ours, where it identifies
+  a saint (a see, a role, a missing name) or follows the Armenian more closely, and only
+  as far as the Armenian supports it. **65 observances change their English name**: 43
+  take the Companion's wording, 15 of them after a slip in its text is corrected
+  (`Cilcia` → `Cilicia`, `Bythnia` → `Bithynia`, `Lucien` → `Lucian`, …), 3 keep ours and
+  add only the part of the Companion's wording the Armenian supports, and 4 ids that name
+  a whole merged day are recomposed from their parts. Adopted wording is written in our
+  house style (capitals, `Sts.` before a list, no serial comma). Differences of style
+  alone keep ours, as do our spellings of names (`Atom`, not `Adom`), every great feast's
+  capitalized name, the calendar labels and the day each observance falls on. One
+  Armenian name changes: `apostles_ananias_matthias_barnabas` now reads `Մատաթիայ …
+  Սիղուանոսի`, as the print has it (p538.001–004) and matching its English (Matthias,
+  Silvanus). Ids do not change, so a consumer keyed on `Observances[].id` /
+  `ObservanceIds` is unaffected; one that stored `"Liturgical Day"` or `name` text is not.
+  Examples:
   - `St. Vartan the General and His Holy Companions - the 1036 Martyrs Who Died in the Great Battle`
-    → `Sts. Vartan the General and his companions, the 1036 Martyrs who died in the Battle of Avarayr`
-  - `Sts. Atom and His Soldiers` → `Sts. Adom the General and his soldiers`
-  - `The Hermit Sts. Tryphon, Barsauma and Onuphrius` → `St. Tryphon, Martyr of Phrygia, St. Barsauma of Edessa, and St. Onuphrius, Hermit of Thebes`
+    → `Sts. Vartan the General and His Companions, the 1036 Martyrs Who Died in the Great Battle of Avarayr`
+  - `Sts. Atom and His Soldiers` → `Sts. Atom the General and His Soldiers`
+  - `The Hermit Sts. Tryphon, Barsauma and Onuphrius` → `The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes`
   - `Sts. James the Apostle and His Brother John the Evangelist` → `Sts. James the Apostle and John the Evangelist, the Sons of Thunder`
 
   The full mapping is the `approved_en` column of `dev/observance_name_review.tsv`, each
-  changed row noted `3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion`.
+  changed row's note starting `3.0.0:`; the rules and the exceptions are in
+  `docs/observance-name-corrections.md` §0.
 - The fixed-feast names served from engine literals (Birth, Presentation and Conception of
   the Mother of God, and the Genocide Remembrance on Apr 24) and the Annunciation composite
   now resolve through the observance catalog by id, like the pre-Lent cohort already did,
   so a rename in the review TSV reaches them without an `engine.py` edit.
+- `dev/refresh_artifact_names.py --renamed-from REF` moves `saint_schedule.json` alias keys
+  that hold an earlier approved name, through the id `REF`'s review TSV gave that text.
 
 ## [2.2.0] — 2026-12-10
 

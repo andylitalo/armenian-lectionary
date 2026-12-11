@@ -51,7 +51,7 @@ class TestSupportedRange(unittest.TestCase):
         """A 1990-2060 sweep once found these two serving an internal marker, and the
         range was closed at 2027 because of them. Both are served by name now."""
         self.assertEqual(
-            "St. Thaddeus, Apostle to the Armenians, and St. Santookht the Virgin",
+            "Sts. Thaddeus Apostle of Armenia and Sandoukht the Virgin",
             compute_armenian_lectionary(datetime.date(2038, 2, 13))["Liturgical Day"]
             .split(" — ")[0])
         for language, name in (("en", "Seventh Sunday after Nativity"),

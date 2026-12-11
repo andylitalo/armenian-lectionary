@@ -257,10 +257,11 @@ NO_ID_REASONS = {
         "are their own rows with their own ids (fast_day, remembrance_of_the_ten), so the "
         "day resolves component-wise to the pair.",
     "Saint Theodore the General":
-        "no id (retired theodore_the_general): published on exactly one day out of 9,861 "
-        "(2016-02-13), where every other year at that coordinate says Theodore the TYRON "
-        "-- which is what the table serves (id theodore_the_tyron). A source one-off, not "
-        "a second observance.",
+        "no id (retired theodore_the_general): this English was published on exactly one "
+        "day out of 9,861 (2016-02-13). Its Armenian (Սրբոյն Թէոդորոսի զօրավարին) and "
+        "coordinate are those of theodore_the_tyron, which the table serves every year and "
+        "whose approved_en is also St. Theodore the General (print p467.041). One "
+        "observance, not two.",
 }
 NO_ID_REASONS.update({src: _PACKED_DAY for src in (
     "Saint Sargis the Warrior and his son Martiros and his Fourteen Soldiers, and Saints "

@@ -33,13 +33,25 @@ Idempotent -- id-anchored resolution always is; the text-anchored fallback is to
 once (see above), so running this twice is a no-op except immediately after a second
 correction to the same still-id-less entry, which cannot happen once it has an id.
 
+Alias keys have no ids, so they move by text alone, and a key that is an EARLIER approved
+name (a key corrected in a previous round) is neither a ``source_en`` nor today's
+``approved_en``: the lookup passes it through. ``--renamed-from REF`` resolves such a
+component through the id ``REF``'s ``dev/observance_name_review.tsv`` gave that text -- the
+review file as it stood before the rename -- and then through :func:`text_for_id`. Pass the
+commit the renames were made on top of (for a release's renames, the previous release).
+Nothing is kept of the old text afterwards; the ref is read once, at refresh time.
+
 Usage:
     python dev/refresh_artifact_names.py            # report what would change
     python dev/refresh_artifact_names.py --write    # apply
+    python dev/refresh_artifact_names.py --write --renamed-from v2.2.0
 """
 
+import csv
+import io
 import json
 import os
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -69,8 +81,36 @@ SCHEDULE_PATH = os.path.join(
     "armenian_lectionary", "data", "saint_schedule.json")
 
 
-def refresh(schedule):
-    """Rewrite every feast label in ``schedule`` in place. Returns the list of changes."""
+def ids_by_text_at(ref):
+    """``{approved_en -> id}`` from ``ref``'s review TSV (rows with an id, one canon each)."""
+    text = subprocess.run(
+        ["git", "show", f"{ref}:dev/observance_name_review.tsv"], check=True,
+        capture_output=True, cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    ).stdout.decode("utf-8")
+    rows = csv.DictReader(io.StringIO(text, newline=""), delimiter="\t")
+    return {r["approved_en"]: r["id"] for r in rows if r["id"] and not r["component_ids"]}
+
+
+def _alias_key(key, previous):
+    """``key`` with each component corrected; a component the current ground truth does
+    not know is resolved through the id ``previous`` gave it, if any."""
+    out = []
+    for comp in key.split(_OBSERVANCE_SEP):
+        fixed = corrected(comp)
+        if fixed == comp and comp in previous:
+            try:
+                fixed = text_for_id(previous[comp])
+            except KeyError:
+                pass
+        out.append(fixed)
+    return _OBSERVANCE_SEP.join(out)
+
+
+def refresh(schedule, previous=None):
+    """Rewrite every feast label in ``schedule`` in place. Returns the list of changes.
+
+    ``previous`` is :func:`ids_by_text_at`'s map for ``--renamed-from``; alias keys only."""
+    previous = previous or {}
     changes = []
     for zone in schedule.values():
         for entry in zone.get("sequence", []):
@@ -95,7 +135,7 @@ def refresh(schedule):
         # two spellings were always the same feast.
         rebuilt = {}
         for key, sid in aliases.items():
-            fixed = corrected(key)
+            fixed = _alias_key(key, previous)
             if fixed != key:
                 changes.append((key, fixed))
             rebuilt[fixed] = sid
@@ -106,7 +146,10 @@ def refresh(schedule):
 def main():
     with open(SCHEDULE_PATH, encoding="utf-8") as fh:
         schedule = json.load(fh)
-    changes = refresh(schedule)
+    previous = {}
+    if "--renamed-from" in sys.argv:
+        previous = ids_by_text_at(sys.argv[sys.argv.index("--renamed-from") + 1])
+    changes = refresh(schedule, previous)
 
     if not changes:
         print("saint_schedule.json already carries the corrected names; nothing to do.")
