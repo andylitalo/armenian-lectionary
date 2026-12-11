@@ -32,6 +32,7 @@ book's own.
 | IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel and its Midday readings | adopted 2026-12-09; the 2019 Օրացոյց is still wanted |
 | IR-6 | The Great Paschal table's two cells for 1956 and 2040 are corrected by its pattern | adopted 2026-12-09 |
 | IR-7 | The Presentation on a Barekendan Sunday reads the feast's Midday and then the Sunday's | adopted 2026-12-09, on the Antelias Օրացոյց; extended the same day to the Barekendan of the Catechumens |
+| IR-9 | In the Nativity fast, "the psalm proper to the day" is the weekday's Midday psalm of the week-long fasts | adopted 2026-12-11; not yet built (the psalm of the day, 3.0.0) |
 
 
 ## Reading order: the order of the offices
@@ -369,3 +370,58 @@ engine's own for those Sundays (Romans 13.11–14.26 in its numbering).
 
 **Status.** Adopted by the maintainer, 2026-12-09, on the Antelias entry. It is also the
 nearest precedent for IR-4.
+
+### IR-9. In the Nativity fast, "the psalm proper to the day" is the fast-week weekday psalm
+
+IR-8 is in PR #72, which has not landed; this rule takes the next number after it.
+
+**Rule.** On a weekday of the Nativity fast whose entry prints no Midday (Ճաշու) psalm of
+its own, the Midday psalm is the one the book prints for that weekday in every other
+week-long fast:
+
+| Weekday | Cue | Verse (Arm. = KJV) |
+|---|---|---|
+| Monday | `ՃԽԴ. Արքայութիւն քո` | 144:13 = 145:13 |
+| Tuesday | `Ե. Երկիրպագից ՚ի տաճար` | 5:8 = 5:7 |
+| Wednesday | `ՁԵ. Կեցո զծառայս` | 85:2 = 86:2 |
+| Thursday | `ՂԸ. Բարձր արարէք` | 98:5 = 99:5 |
+| Friday | `ՂԷ. Տեսին ամենայն` | 97:3 = 98:3 |
+
+A Saturday or Sunday in the fast prints its own cue (a saint's day or the Sunday's), so the
+rule does not reach it.
+
+**Not printed.** The fast's first day reads `Ճաշու ժամամուտ, շարական եւ սաղմոս ըստ աւուր
+պատշաճին` (p549.035–037): the Midday hymn and psalm "proper to the day". Nothing says which
+psalm that is. The days after it print only their readings (p549.042 onward).
+
+**Basis in the book.** All four other week-long fasts print the same Monday–Friday set:
+
+| Fast | Lines, Monday to Friday |
+|---|---|
+| Transfiguration | p512.087, p513.002, p513.010, p513.016, p513.023 |
+| Assumption | p519.081, p519.087, p520.002, p520.010, p520.016 |
+| Holy Cross | p528.008, p528.015, p528.021, p528.027, p528.033 |
+| Advent | p543.055, p543.062, p543.070, p543.076, p543.082 |
+
+The Monday and Friday numbers on p512.087 and p512.048 are misprinted (ՃԽԳ, ՂԸ); the
+incipits settle them. The only fast week with other psalms is the Prophet Elijah's
+(pp.504–505), which falls inside Pentecost's octave.
+
+**Precedent.**
+
+- The Etchmiadzin Օրացոյց prints the *hymn* half of the same rubric, and it follows the
+  fast-week weekdays. For 2020: Wednesday 01-01 «Փառաբանութիւն», Thursday 01-02 «Քրիստոս
+  Աստուած», Friday 01-03 «Որ յանէից». 2025 is the same by weekday, and gives Tuesday 12-30
+  «Քրիստոս Աստուած». Wednesday and Friday are p.543's own (p543.069, p543.082). For Tuesday
+  and Thursday, which p.543 leaves without a hymn, it takes the Monday hymn (p543.054).
+  No Օրացոյց prints the Midday psalm.
+- The Antelias Օրացոյց prints the readings only.
+- companion.achrct.org (read 2026-12-10) serves this psalm on all 11 Nativity-fast weekdays
+  checked in 2025–2027, covering every weekday Monday to Friday.
+
+**Applied.** Not yet built. It will serve the psalm of the day (3.0.0) on 118 days in
+2001–2027. Write-up and checks: `docs/sources/tonatsooyts-psalm-of-the-day.md`.
+
+**Would confirm.** A Jashots or a Midday-psalm calendar for the Nativity fast.
+
+**Status.** Adopted by the maintainer, 2026-12-11.
