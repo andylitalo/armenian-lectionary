@@ -651,9 +651,10 @@ class TestConceptionOnAWeeklyFastDay(unittest.TestCase):
 class TestBirthOfTheVirginOnAWeeklyFastDay(unittest.TestCase):
     """IR-8 extended to Sep 8 (decided 2026-12-10). On a Friday of the running
     after-Assumption sequence the Birth of the Virgin's four are read alone: Antelias
-    Օրացոյց 2023-09-08. In the Holy Cross fast the fast day's own pair is still read with
-    them: Antelias prints it so; Etchmiadzin 2020 prints a rubric to read the day's Book
-    and Gospel; Etchmiadzin 2025 prints the feast's four alone. Kept, decided 2026-12-11."""
+    Օրացոյց 2023-09-08. In the Holy Cross fast the fast day's own pair is still read after
+    them, by the canon's Midday rubric «Եւ ապա զաւուր գիրքն կարդա» (p527.084-086):
+    Etchmiadzin 2020 quotes it, Antelias prints the pair; Etchmiadzin 2025 lists the
+    feast's four alone. Kept, decided 2026-12-11."""
 
     FEAST = ["Proverbs 31.29-31", "Isaiah 61.9",
              "St. Paul's Epistle to the Galatians 3.24-29", "Matthew 1.1-17"]
@@ -671,8 +672,7 @@ class TestBirthOfTheVirginOnAWeeklyFastDay(unittest.TestCase):
             self.assertIn("IR-8", res["Note"])
 
     def test_the_holy_cross_fast_keeps_its_pair(self):
-        # 2020-09-08, a Tuesday in the Holy Cross fast: Antelias prints the pair, and
-        # Etchmiadzin a rubric to read the day's Book and Gospel.
+        # 2020-09-08, a Tuesday in the Holy Cross fast: the feast's four, then the pair.
         res = _served("2020-09-08")
         self.assertEqual(res["ReadingsList"][:4], self.FEAST)
         self.assertEqual(len(res["ReadingsList"]), 6)

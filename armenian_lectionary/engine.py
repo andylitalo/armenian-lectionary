@@ -1327,9 +1327,12 @@ _REPLACE_KS = {"AdvSat", "AdvSatB", "PnSat", "PnJohn", "PnEve"}
 # their own (the Holy Cross fast, Advent's first week) keeps it with the feast. For the
 # Conception the Antelias Օրացոյց (2020-12-09, 2022-12-09) and the Etchmiadzin Օրացոյց
 # (2020-12-09) print the feast's four alone, and for the Birth of the Virgin on a Friday
-# after the Assumption the Antelias Օրացոյց (2023-09-08) does. The print has no sentence
-# for the case. Extended to Sep 8 on 2026-12-10. The Presentation of the Virgin (Nov 21)
-# never meets the running sequence: it falls in Advent's first week.
+# after the Assumption the Antelias Օրացոյց (2023-09-08) does. The print points the other
+# way: both canons close the Midday hour with "and then read the day's Book" (p527.084-086,
+# p546.015-017), which read literally keeps the sequence's pair too; the rule rests on the
+# Օրացոյց. That rubric is what keeps the Holy Cross fast's pair. Extended to Sep 8 on
+# 2026-12-10. The Presentation of the Virgin (Nov 21) never meets the running sequence:
+# it falls in Advent's first week.
 _WEEKLY_FAST_KS = ("AdvFer", "AsFer")
 _FEASTS_DISPLACING_THE_WEEKLY_FAST = frozenset({(9, 8), (12, 9)})
 

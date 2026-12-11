@@ -32,7 +32,7 @@ book's own.
 | IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel and its Midday readings | adopted 2026-12-09; the 2019 Օրացոյց is still wanted |
 | IR-6 | The Great Paschal table's two cells for 1956 and 2040 are corrected by its pattern | adopted 2026-12-09 |
 | IR-7 | The Presentation on a Barekendan Sunday reads the feast's Midday and then the Sunday's | adopted 2026-12-09, on the Antelias Օրացոյց; extended the same day to the Barekendan of the Catechumens |
-| IR-8 | The Conception and the Birth of the Virgin on a Wednesday or Friday of the running Advent or after-Assumption sequence are read without the sequence's pair | adopted 2026-12-10, on the Antelias and Etchmiadzin Օրացոյցներ |
+| IR-8 | The Conception and the Birth of the Virgin on a Wednesday or Friday of the running Advent or after-Assumption sequence are read without the sequence's pair | adopted 2026-12-10, on the Antelias and Etchmiadzin Օրացոյցներ, against a literal reading of the canons' Midday rubric |
 
 
 ## Reading order: the order of the offices
@@ -389,36 +389,45 @@ and its readings are the sequence's. The pair not read: for the Conception
 1 Thessalonians 5.12–28 and Luke 14.1–11 (Friday) or 2 Thessalonians 2.1–17 and
 Luke 14.25–27 (Wednesday), for the Birth of the Virgin the Friday after the Assumption
 (2 Corinthians 1.23–2.11 and Mark 6.1–6). A fast week whose days have a pair of their own
-(the Holy Cross fast, Advent's first week) keeps it with the feast. The feasts' four: Song of Songs 6.3–8,
-Malachi 3.1–2, Galatians 3.24–29, Luke 1.39–56 (the Conception); Proverbs 31.29–31,
-Isaiah 61.9, Galatians 3.24–29, Matthew 1.1–17 (the Birth of the Virgin).
+(the Holy Cross fast, Advent's first week) keeps it: the feast's four, then the day's pair.
+The feasts' four: Song of Songs 6.3–8, Malachi 3.1–2, Galatians 3.24–29, Luke 1.39–56 (the
+Conception); Proverbs 31.29–31, Isaiah 61.9, Galatians 3.24–29, Matthew 1.1–17 (the Birth of
+the Virgin).
 
-**Not printed.** Neither canon (the Conception, First Volume p545.082–p546.012; the Birth of
-the Virgin, p527.062–080) has a sentence for a weekday, and the Second Volume names only the feast on
-the day.
+**What the print says, and why this is still a rule.** The print points the other way. Both
+canons (the Birth of the Virgin, First Volume p527.062–p528.005; the Conception,
+p545.082–p546.021) set the feast's four in the morning office (p527.071–080;
+p546.004–012) and close the Midday hour with «Եւ ապա զաւուր գիրքն կարդա», "and then read
+the day's Book" (p527.084–086; p546.015–017). The print uses «աւուր» for the day's own
+readings as against a feast's (p487.022–023, p487.029–030, p463.004–005). Read literally,
+the rubric keeps the day's pair on every weekday, the running sequence's Wednesday and
+Friday included, which IR-8 drops. The canons do not distinguish the two kinds of weekday.
+IR-8 rests on the official Օրացոյց, the maintainer's ultimate authority, which does: on every
+Wednesday and Friday of the running sequence it prints, it prints the feast's four alone and
+no rubric (Precedent).
 
-**Basis in the book.** A feast of the Mother of God displaces a saint's weekday (the engine's
-`_REPLACE_KS`) and keeps the readings of a day that has its own, as in the Holy Cross fast
-and Advent's first week. A Wednesday or Friday of the running Advent or after-Assumption
-sequence has no reading of its own in that sense: it continues the sequence, which the next
-Wednesday or Friday takes up. The engine draws the line by coordinate (`AdvFer`, `AsFer`),
-not by fast name, so St. James of Nisibis's fast falls on the sequence's side.
+**Where the rubric is followed.** In the Holy Cross fast, which follows the Birth canon
+(«Եւ ապա պահք սրբոյ Խաչին, յորս տօնք ոչ գոն», p528.006) with its own pair for each weekday
+(p528.007–037), the engine keeps the pair, as the rubric says. The Second Volume marks
+September 8 there as a fast day as well as the feast (p561.016, p572.019, p576.075), with
+no reading rubric. Antelias prints the pair with the feast (2020–2022 and 2025, the pair
+listed first); Etchmiadzin 2020 prints the feast's four and the canon's rubric, with the
+Gospel added (2020-09-08). Advent's first week is the same: on the Presentation of the
+Virgin both calendars read the fast day's pair with the feast.
 
 **Precedent.** The Antelias Օրացոյց for 2020-12-09 (Wednesday), 2022-12-09 (Friday) and
 2023-09-08 (Friday), and the Etchmiadzin Օրացոյց for 2020-12-09, print the feast's four
-alone (Antelias 2020 misprints the Conception's Gospel; `docs/verification/oratsoyts-errata.md`).
-2020-12-09, the key precedent, is a Wednesday of St. James of Nisibis's fast. On the
-Presentation of the Virgin in Advent's first week both calendars read the fast day's pair
-with the feast, as the engine does. On the Birth of the Virgin in the Holy Cross fast,
-Antelias prints the pair with the feast (2020–2022 and 2025), and Etchmiadzin 2020 prints
-the feast's four with a rubric to read the day's Book and Gospel, which supports keeping
-it. sacredtradition.am adds the sequence's pair on all eleven cached days.
+alone, with no rubric for the day's Book (Antelias 2020 misprints the Conception's Gospel;
+`docs/verification/oratsoyts-errata.md`). 2020-12-09, the key precedent, is a Wednesday of
+St. James of Nisibis's fast. Etchmiadzin 2020 draws the line itself: it prints the rubric
+on 2020-09-08, in the Holy Cross fast, and omits it on 2020-12-09. sacredtradition.am adds
+the sequence's pair on all eleven cached days.
 
-**Counter-precedent.** Etchmiadzin 2025 prints the Birth of the Virgin on 2025-09-08, the
-first day of the Holy Cross fast, with the feast's four alone and no rubric. If that is the
-practice, the Holy Cross fast's pair gives way as well and the rule's line moves. Weighed
-and not followed: the maintainer decided on 2026-12-11 that the Holy Cross fast keeps its
-pair with the feast's four.
+**Counter-precedent.** Etchmiadzin 2025 lists the Birth of the Virgin on 2025-09-08, the
+first day of the Holy Cross fast, with the feast's four alone and no rubric, a shortened
+listing against its own 2020 entry. If that is the practice, the Holy Cross fast's pair
+gives way as well. Weighed and not followed: the maintainer decided on 2026-12-11 that the
+Holy Cross fast keeps its pair with the feast's four, as the print's rubric says.
 
 **Applied.** `engine._feast_displaces_weekly_fast`, in `_tier_embedded_composite`, where the
 day carries an `AdvFer` or `AsFer` coordinate; served as `generative-composite`,
@@ -438,8 +447,11 @@ years is to hand. Decided 2026-12-10 for December 9.
 2022) or for September 8 on a Friday (2006, 2017, 2023). Every Wednesday December 9 in range
 is shaped exactly like 2020, so another such year would add nothing new.
 
-**Would overturn in part.** More Etchmiadzin years like 2025 reading the Birth of the Virgin
-alone in the Holy Cross fast (see Counter-precedent).
+**Would overturn.** The canons' own Midday rubric, «Եւ ապա զաւուր գիրքն կարդա»
+(p527.084–086, p546.015–017), read literally keeps the sequence's pair; an Օրացոյց that
+prints that rubric, or the pair, on a December 9 or September 8 of the running sequence
+would overturn the rule. In part: more Etchmiadzin years like 2025 reading the Birth of the
+Virgin alone in the Holy Cross fast (see Counter-precedent).
 
 **Status.** Adopted by the maintainer, 2026-12-10: for December 9, and extended the same day
 to September 8. The Holy Cross fast's line confirmed 2026-12-11.
