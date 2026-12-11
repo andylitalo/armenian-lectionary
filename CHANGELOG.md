@@ -25,9 +25,11 @@ was compared with the engine, and each disagreement taken back to the Տօնաց
   (Wisdom 1.1-7; Jeremiah 16.16-21; Acts 1.12-14; Mark 6.6-13), as the Second Volume's
   rubric says, not Thomas's canon.
 - **The Conception of the Virgin (December 9) and the Birth of the Virgin (September 8) on
-  a plain Wednesday or Friday read the feast's four readings alone**, without the weekly
-  fast's pair (inferred rule IR-8; `Confidence: "inferred-rule"`,
-  `Source: generative-composite`; 11 days in 2001–2027, 227 in 2001–2532).
+  a Wednesday or Friday of the running Advent or after-Assumption sequence read the
+  feast's four readings alone**, without the sequence's pair; St. James of Nisibis's fast
+  is included, and the Holy Cross fast keeps its own pair (inferred rule IR-8;
+  `Confidence: "inferred-rule"`, `Source: generative-composite`; 11 days in 2001–2027, 227
+  in 2001–2532).
 
 ## [2.2.0] — 2026-12-10
 

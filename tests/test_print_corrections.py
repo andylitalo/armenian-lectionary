@@ -36,7 +36,6 @@ def _days(first=None, last=None):
 
 def _raw_source(iso):
     """The cached day as sacredtradition.am published it, before any correction."""
-    import json
     with open(os.path.join(REF_DIR, f"{iso}.json"), encoding="utf-8") as f:
         return json.load(f)
 
@@ -557,10 +556,6 @@ class TestPackedDaysAreNamedByTheYearsSecondVolumeRow(unittest.TestCase):
         self.assertEqual(checked, 282)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestDavidAndJamesReadEzekiel34From23(unittest.TestCase):
     """First Volume p548.040-042: «Եզեկ. ԼԳ. 23. Այսպէս ասէ տէր. վ. 27. ՚ի
     ծառայեցուցչաց իւրեանց». The chapter is misprinted ԼԳ for ԼԴ; the explicit closes
@@ -614,9 +609,10 @@ class TestJamesAndSimonReadTheTuesdayOfStJamessFast(unittest.TestCase):
 
 
 class TestConceptionOnAWeeklyFastDay(unittest.TestCase):
-    """Inferred rule IR-8 (docs/sources/inferred-rules.md). On a plain Wednesday or Friday
-    the Conception's four are read alone. Antelias Օրացոյց 2020-12-09 and 2022-12-09,
-    Etchmiadzin Օրացոյց 2020-12-09. Decided 2026-12-10."""
+    """Inferred rule IR-8 (docs/sources/inferred-rules.md). On a Wednesday or Friday of
+    the running Advent sequence, St. James of Nisibis's fast included (every Wednesday
+    December 9 is its third day), the Conception's four are read alone. Antelias Օրացոյց
+    2020-12-09 and 2022-12-09, Etchmiadzin Օրացոյց 2020-12-09. Decided 2026-12-10."""
 
     FEAST = ["Song of Solomon 6.3-8", "Malachi 3.1-2",
              "St. Paul's Epistle to the Galatians 3.24-29", "Luke 1.39-56"]
@@ -653,9 +649,11 @@ class TestConceptionOnAWeeklyFastDay(unittest.TestCase):
 
 
 class TestBirthOfTheVirginOnAWeeklyFastDay(unittest.TestCase):
-    """IR-8 extended to Sep 8 (decided 2026-12-10). On a plain Friday after the
-    Assumption the Birth of the Virgin's four are read alone: Antelias Օրացոյց 2023-09-08.
-    In the Holy Cross fast's week the fast day's own pair is still read with them."""
+    """IR-8 extended to Sep 8 (decided 2026-12-10). On a Friday of the running
+    after-Assumption sequence the Birth of the Virgin's four are read alone: Antelias
+    Օրացոյց 2023-09-08. In the Holy Cross fast the fast day's own pair is still read with
+    them: Antelias prints it so; Etchmiadzin 2020 prints a rubric to read the day's Book
+    and Gospel; Etchmiadzin 2025 prints the feast's four alone. Kept, decided 2026-12-11."""
 
     FEAST = ["Proverbs 31.29-31", "Isaiah 61.9",
              "St. Paul's Epistle to the Galatians 3.24-29", "Matthew 1.1-17"]
@@ -673,11 +671,21 @@ class TestBirthOfTheVirginOnAWeeklyFastDay(unittest.TestCase):
             self.assertIn("IR-8", res["Note"])
 
     def test_the_holy_cross_fast_keeps_its_pair(self):
-        # 2020-09-08, a Tuesday in the Holy Cross fast: both calendars read the pair too.
+        # 2020-09-08, a Tuesday in the Holy Cross fast: Antelias prints the pair, and
+        # Etchmiadzin a rubric to read the day's Book and Gospel.
         res = _served("2020-09-08")
         self.assertEqual(res["ReadingsList"][:4], self.FEAST)
         self.assertEqual(len(res["ReadingsList"]), 6)
         self.assertEqual(res["Source"], "validated-composite")
+
+    def test_the_sundays_keep_the_barekendan(self):
+        # Not applied on a Sunday, the Barekendan of the Holy Cross fast: the feast's four,
+        # then the Sunday's three.
+        for iso in ("2002-09-08", "2013-09-08", "2019-09-08", "2024-09-08"):
+            res = _served(iso)
+            self.assertEqual(res["ReadingsList"], self.FEAST + [
+                "Isaiah 13.2-11", "St. Paul's Second Epistle to the Corinthians 7.4-16",
+                "Mark 7.31-37"], iso)
 
     def test_the_omissions_are_registered_against_the_source(self):
         self.assertEqual(sorted(k for k in source_corrections.INFERRED_RULE_OMISSIONS
@@ -689,3 +697,7 @@ class TestBirthOfTheVirginOnAWeeklyFastDay(unittest.TestCase):
             self.assertEqual(
                 source_corrections.apply_inferred_rules(iso, _raw_source(iso)["readings"]),
                 _served(iso)["ReadingsList"], iso)
+
+
+if __name__ == "__main__":
+    unittest.main()

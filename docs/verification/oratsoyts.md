@@ -31,9 +31,12 @@ python dev/verify_oratsoyts.py <dir>/2025.txt    # --json for the full report
 ```
 
 `dev/verify_oratsoyts.py` parses each day's header (date, weekday, tone), collects the
-`Ճշ. ընթ.` groups and maps the abbreviations to the engine's book names. It repairs six
-kinds of obvious print slip before comparing (`8.3.13` read as `8.3-13`), and reports each
-repair. Every day of all seven editions parses: no day is skipped.
+`Ճշ. ընթ.` groups and maps the abbreviations to the engine's book names. Before comparing
+it repairs three kinds of slip in a citation's range punctuation (`8.3.13` read as
+`8.3-13`) and reports each repair; it also, without reporting, joins a range the print
+splits with a space (`4.2- 6`), restores a colon the print drops between two citations,
+and strips an office label set before a citation. Every day of all seven editions parses:
+no day is skipped.
 
 ## 2. Results
 
@@ -50,7 +53,7 @@ With the engine as corrected on 2026-12-10 (section 6):
 | Etchmiadzin 2025 | 365/365 | 129 | 80 | 33 | 2 | 14 |
 
 "Other order" days are Great Friday and Easter Sunday: the same readings, listed by office.
-Before the corrections 464 days disagreed (457 now). They come down to **157 distinct differences** once the same printed
+Before the corrections 464 days disagreed (458 now). They come down to **157 distinct differences** once the same printed
 citation against the same engine citation is counted once across years and editions:
 
 | What the difference is | Distinct | Section |
@@ -296,25 +299,33 @@ on December 5, where the print names him first.)
 | Annunciation on a Lenten weekday (2022-04-07, 2025-04-07) | the Lenten day's two readings, then the feast's seven | the feast's seven (2025) | the feast's seven |
 | Presentation on a Friday (2020-02-14) | the Friday's two, then the feast's four | the feast's four | the feast's four (with the eve and morning) |
 | Presentation on a Friday (2025-02-14) | the feast's four | the feast's four | the feast's four |
-| Birth of the Virgin in the Holy Cross fast (2020-09-08, 2021, 2022, 2025) | the fast day's two, then the feast's four | the feast's four (2020, 2025) | both |
+| Birth of the Virgin in the Holy Cross fast (2020-09-08, 2021, 2022, 2025) | the fast day's two, then the feast's four | the feast's four (2020, 2025); 2020 adds a rubric to read the day's Book and Gospel | both |
 | Presentation of the Virgin in Advent (2022, 2023, 2025-11-21) | the fast day's two, then the feast's seven | the feast's readings in the morning, the fast day's at Midday (2025) | both |
-| **Conception of the Virgin on a plain Wednesday or Friday (2020-12-09, 2022-12-09)** | the feast's four | the feast's four (2020) | both; **the feast's four since 2026-12-10 (IR-8)** |
-| **Birth of the Virgin on a plain Friday (2023-09-08)** | the feast's four | — | both; **the feast's four since 2026-12-10 (IR-8)** |
+| **Conception of the Virgin on an Advent Wednesday or Friday (2020-12-09, 2022-12-09)** | the feast's four | the feast's four (2020) | both; **the feast's four since 2026-12-10 (IR-8)** |
+| **Birth of the Virgin on a Friday after the Assumption (2023-09-08)** | the feast's four | — | both; **the feast's four since 2026-12-10 (IR-8)** |
 
 The Annunciation canon puts the feast's readings at Midday («Սաղմոս եւ Գիրք եւ Աւետարան՝
 առաւօտեանն է», p487.005–006); the Presentation's has no sentence for a weekday. The engine
 agrees with Etchmiadzin on the first two and with both calendars' readings, in one office
 or two, on the Birth and the Presentation of the Virgin.
 
-The line runs between a fast day with readings of its own and the weekly fast. In a named
-fast's week (the Holy Cross fast, Advent's first week) every day has its own pair, and both
-calendars read it with the feast, as the engine does. On a plain Wednesday or Friday the
-pair is the weekly fast's running reading: in Advent the Wednesday and Friday continue a
-sequence (2 Thessalonians 3.1–18 and Luke 15.1–7 on Friday 2020-12-11), and the engine
-keys them `AdvFer` and `AsFer`. There both calendars read the feast's four alone, on every
-day they print: the Conception on 2020-12-09 (Wednesday) and 2022-12-09 (Friday), and the
-Birth of the Virgin on 2023-09-08 (Friday). The engine took the pair from the reference
-site's composite (`validated-composite`).
+The line runs between a fast week whose days have a pair of their own and the running
+sequence. In the Holy Cross fast and Advent's first week every day has its own pair, and
+the engine reads it with the feast. On the Presentation of the Virgin both calendars read
+the pair too. On the Birth of the Virgin in the Holy Cross fast, Antelias prints the pair
+with the feast (2020–2022, 2025), and Etchmiadzin 2020 prints the feast's four with a
+rubric to read the day's Book and Gospel, which supports it; Etchmiadzin 2025 prints the
+feast's four alone on 2025-09-08, with no rubric, the counter-precedent. Decided
+2026-12-11: the Holy Cross fast keeps its pair with the feast's four (decision 10).
+
+Outside those weeks, in Advent and after the Assumption, the Wednesday and Friday continue
+a running sequence (2 Thessalonians 3.1–18 and Luke 15.1–7 on Friday 2020-12-11), which
+the engine keys `AdvFer` and `AsFer`. St. James of Nisibis's fast falls in it: every
+Wednesday December 9 in 2001–2027 (2009, 2015, 2020, 2026) is the fast's third day, and
+its readings are the sequence's. There both calendars read the feast's four alone, on
+every day they print: the Conception on 2020-12-09 (Wednesday) and 2022-12-09 (Friday),
+and the Birth of the Virgin on 2023-09-08 (Friday). The engine took the pair from the
+reference site's composite (`validated-composite`).
 
 Decided 2026-12-10 for the Conception (decision 3; inferred rule IR-8). Eight weekdays in
 2001–2027 now serve the four: 2005, 2009, 2011, 2015, 2016, 2020, 2022, 2026. The engine
@@ -325,20 +336,20 @@ decision leaves alone: a feast on a Sunday is another case, with its own reading
 and IR-7 reads both sets there; no calendar for those years is to hand. Kept so, decided
 2026-12-10 (decision 8).
 
-The Birth of the Virgin on a plain Friday (2006, 2017, 2023 in range) has the same shape,
-with one entry, Antelias 2023. It was not caught at first: that day also differs on
+The Birth of the Virgin on a Friday after the Assumption (2006, 2017, 2023 in range) has
+the same shape, with one entry, Antelias 2023. It was not caught at first: that day also differs on
 Isaiah 61.9–10, so it was counted with the span differences. IR-8 was extended to it on
 2026-12-10 (decision 6): the three days now serve the feast's four.
 
 ### 5.5 The Apostles James and Simon on September 2
 
 2023-09-02: Antelias reads Wisdom 1.1–7; Jeremiah 16.16–21; Acts 1.12–14; Mark 6.7–13,
-under the rubric «Զգիրք եւ զաւետարանն սուրբ Յակոբայ պահոց Երեքշաբթի աւուրն կարդա»: "read
-the book and Gospel of the Tuesday of St. James's fast". The Second Volume says exactly
-this on every September 2 that keeps the two apostles apart from Thomas (p567.068–071,
-p583.018–021, p598.023–026, p613.042–045, p631.043–046). The Tuesday of the Nisibis fast
-is Cornelius and Simon the kinsman of the Lord (p546.037), whose readings the engine serves
-on that Tuesday (Wisdom 1.1–7; Jeremiah 16.16–21; Acts 1.12–14; Mark 6.6–13).
+under a rubric naming the Tuesday of St. James's fast. The Second Volume says so on every
+September 2 that keeps the two apostles apart from Thomas: «Զգիրք և զաւետարանն սուրբ
+Յակոբայ պահոց երեքշաբաթի աւուրն կարդա», "read the Book and the Gospel of the Tuesday of
+St. James's fast" (p567.069–071; the same at p583.018–021, p598.023–026, p613.042–045,
+p631.043–046). The Tuesday of the Nisibis fast is Cornelius the Centurion and Simeon the
+Relative of Christ (p546.037), whose readings the engine serves on that Tuesday (Wisdom 1.1–7; Jeremiah 16.16–21; Acts 1.12–14; Mark 6.6–13).
 
 The engine instead reads the canon the two share with Thomas (Wisdom 9.13–10.3; Micah
 7.18–20; 1 Corinthians 12.28–13.3; John 20.24–31; p525.053–065), as the reference site
@@ -376,7 +387,7 @@ The witnesses:
 Decided 2026-12-10: recorded now, and served in 3.0.0 under its own name, with the 1895
 numbering and no KJV alignment (decisions 4 and 7).
 
-## 6. Decisions (2026-12-10)
+## 6. Decisions (2026-12-10; decision 10, 2026-12-11)
 
 1. **Ezekiel 34.20–27 → 34.23–27 for David and James.** The print gives «ԼԳ. 23» with the
    explicit of 34:27; «Այսպէս ասէ տէր» is the print's opening formula for a prophet, not
@@ -386,15 +397,15 @@ numbering and no KJV alignment (decisions 4 and 7).
 2. **James and Simon on September 2 read the Tuesday of St. James's fast**, as the Second
    Volume says. **Corrected**: `apply_james_and_simon_readings`; 2006, 2017, 2023 and every
    later year the table serves.
-3. **The Conception on a plain Wednesday or Friday: the feast's four alone.**
+3. **The Conception on an Advent Wednesday or Friday: the feast's four alone.**
    **Adopted** as inferred rule IR-8 (`docs/sources/inferred-rules.md`); 8 days in
    2001–2027, 153 in 2001–2532, served `generative-composite`, `inferred-rule`; registered
    in `INFERRED_RULE_OMISSIONS`. The Sundays are unchanged (5.4).
 4. **The Song of Songs addition.** Recorded (5.6); handled in 3.0.0 (decision 7).
 5. **IR-2.** Kept. Antelias 2020–2022's practice is recorded in its write-up as a
    counter-precedent the publisher has since dropped.
-6. **The Birth of the Virgin on a plain Friday: the feast's four alone.** The same shape
-   as decision 3, one calendar entry (Antelias 2023). **IR-8 extended** to September 8:
+6. **The Birth of the Virgin on a Friday after the Assumption: the feast's four alone.**
+   The same shape as decision 3, one calendar entry (Antelias 2023). **IR-8 extended** to September 8:
    2006, 2017, 2023 in 2001–2027, 74 days in 2001–2532 (always a Friday). Registered in
    `INFERRED_RULE_OMISSIONS`.
 7. **How 3.0.0 cites the addition.** Decided: as the engine already serves the Song of
@@ -411,6 +422,10 @@ numbering and no KJV alignment (decisions 4 and 7).
 9. **James and Simon, Mark 6.6 or 6.7.** Antelias 2023 begins the Gospel at 6.7, the
    engine at 6.6, the Tuesday's own citation. Left to the 3.0.0 print pass, which serves
    the print's span numbered where its words sit.
+10. **The Birth of the Virgin in the Holy Cross fast** keeps the fast day's pair with the
+    feast's four, as the engine serves it (decided 2026-12-11). Antelias prints it so, and
+    Etchmiadzin 2020's rubric supports it; Etchmiadzin 2025, the feast's four alone, is
+    recorded as the counter-precedent (5.4, IR-8).
 
 The rest needs no change: the calendars' departures and misprints (section 4 and
 `oratsoyts-errata.md`), the Barekendan Sundays, the joined Saturday before Advent, and the

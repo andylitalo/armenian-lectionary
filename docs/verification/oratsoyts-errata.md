@@ -22,6 +22,9 @@ The same lists are kept beside each edition's PDF on the maintainer's machine, a
 | Etchmiadzin 2020 | 1 | 1 | 0 |
 | Etchmiadzin 2025 | 2 | 1 | 0 |
 
+Antelias 2023's and 2025's misprints include one tone each (a Saturday printed ԳՁ for ԳԿ);
+`oratsoyts.md` counts the two tones apart from the misprints (§4.2).
+
 ## Antelias 2020
 
 16 misprints; 14 spans that differ from the Տօնացոյց every year; 2 practices that differ from its logic.
@@ -226,7 +229,7 @@ The same lists are kept beside each edition's PDF on the maintainer's machine, a
 
 ## Antelias 2023
 
-15 misprints; 14 spans that differ from the Տօնացոյց every year; 1 practices that differ from its logic.
+15 misprints, one of them a tone; 14 spans that differ from the Տօնացոյց every year; 1 practice that differs from its logic.
 
 ### Punctuation in a citation
 
@@ -295,7 +298,7 @@ The same lists are kept beside each edition's PDF on the maintainer's machine, a
 
 ## Antelias 2025
 
-15 misprints; 12 spans that differ from the Տօնացոյց every year; 2 practices that differ from its logic.
+15 misprints, one of them a tone; 12 spans that differ from the Տօնացոյց every year; 2 practices that differ from its logic.
 
 ### Punctuation in a citation
 
@@ -363,7 +366,7 @@ The same lists are kept beside each edition's PDF on the maintainer's machine, a
 
 ## Etchmiadzin 2020
 
-1 misprints; 1 spans that differ from the Տօնացոյց every year; 0 practices that differ from its logic.
+1 misprint; 1 span that differs from the Տօնացոյց every year; 0 practices that differ from its logic.
 
 ### A span the publisher's own other years, or the Bible, show to be a slip
 
@@ -379,7 +382,7 @@ The same lists are kept beside each edition's PDF on the maintainer's machine, a
 
 ## Etchmiadzin 2025
 
-2 misprints; 1 spans that differ from the Տօնացոյց every year; 0 practices that differ from its logic.
+2 misprints; 1 span that differs from the Տօնացոյց every year; 0 practices that differ from its logic.
 
 ### Punctuation in a citation
 

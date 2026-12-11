@@ -32,12 +32,10 @@ for _i, _upper in enumerate(_LETTERS):           # 0xB2 Ա, 0xB3 ա, ... 0xFC Ֆ
     TABLE[0xB2 + 2 * _i] = _upper
     TABLE[0xB3 + 2 * _i] = _upper.lower()
 
-_TRANSLATE = {code: uni for code, uni in TABLE.items()}
-
 
 def to_unicode(text: str) -> str:
     """Map Latin-1 look-alikes of ArmSCII-8 bytes to Unicode Armenian."""
-    return text.translate(_TRANSLATE)
+    return text.translate(TABLE)
 
 
 def read_any(path: Path) -> str:

@@ -4,7 +4,7 @@ liturgical calendar), given as the plain text copied out of the publication.
 Dev-only. The publication's text is NOT committed (it is the publisher's
 copyright); pass the path of your local copy:
 
-    python dev/verify_oratsoyts.py ~/church/resources/oratsoyts/etchmiadzin_2025.txt
+    python dev/verify_oratsoyts.py ~/church/resources/oratsoyts/<publisher>/<year>.txt
 
 What a printed Օրացոյց lets us check, per new-calendar day:
 
@@ -20,7 +20,7 @@ What a printed Օրացոյց lets us check, per new-calendar day:
 
 Only the new-calendar (Gregorian) year is read: parsing stops after Dec 31, so
 the old-calendar section some editions append (``Ըստ հին տոմարի``) is skipped.
-Text copied from an ArmSCII-8 PDF must go through ``dev/armscii8.py`` first.
+Extract the text with ``dev/oratsoyts_pdf.py``, which converts ArmSCII-8 pages.
 """
 from __future__ import annotations
 
@@ -86,7 +86,6 @@ def book_of(printed: str) -> str | None:
     return BOOKS.get(re.sub(r"[.\s]", "", printed))
 
 
-# Page furniture interleaved with the day entries.
 # Page furniture interleaved with the day entries: a line made only of the
 # running head's tokens -- "Օ Լ", "Օ 22 ՅՈՒՆՈՒԱՐ", "Օ. ՅՈՒՆՈՒԱՐ 19 Լ.", a page number.
 _HEAD_TOKEN = r"(?:[ՕԼ0]\.?|%s|\d+)" % "|".join(MONTHS)   # Antelias sets Օ as a zero

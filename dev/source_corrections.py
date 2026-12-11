@@ -171,8 +171,9 @@ def apply_presentation_eve_completion(date_iso, readings):
 #     image). The chapter is misprinted ԼԳ for ԼԴ (34): the explicit is the close of
 #     Ezekiel 34.27, and 34.23 is the verse of "my servant David". «Այսպէս ասէ տէր» is the
 #     print's opening formula for a prophet, not the words of a verse, so it settles
-#     nothing. The site has 34.20 on all 26 cached days; the Antelias Օրացոյց (2020-2025)
-#     and the Etchmiadzin Օրացոյց (2020, 2025) list Ezekiel 34.23-27. Decided by the
+#     nothing. The site has 34.20 on all 26 cached days; the Antelias Օրացոյց (2020-2023
+#     and 2025) and the Etchmiadzin Օրացոյց (2025) list Ezekiel 34.23-27 (Etchmiadzin 2020
+#     prints no readings for the day). Decided by the
 #     maintainer, 2026-12-10 (docs/verification/oratsoyts.md, decision 1).
 #
 # Two more, decided by the maintainer on 2026-12-11, rest on the print's own words alone:
@@ -312,7 +313,7 @@ def apply_nicholas_joined_saturday(day):
 # երեքշաբաթի աւուրն կարդա», "read the Book and the Gospel of the Tuesday of St. James's
 # fast" (p567.068-071; the same at p583.018-021, p598.023-026, p613.042-045,
 # p631.043-046). The Tuesday of the Nisibis fast is Sts. Cornelius the Centurion and Simeon
-# the kinsman of the Lord (p546.037), whose readings the engine serves on that Tuesday.
+# the Relative of Christ (p546.037), whose readings the engine serves on that Tuesday.
 #
 # sacredtradition.am gives the two apostles Thomas's canon on all three cached days
 # (2006, 2017, 2023). The Antelias Օրացոյց for 2023-09-02 prints the rubric and the
@@ -390,9 +391,10 @@ def apply_inferred_rule_additions(date_iso, readings):
 # --------------------------------------------------------------------------- #
 # Readings an adopted inferred rule takes from the source's day
 #
-#   IR-8  the Conception (Dec 9) and the Birth of the Virgin (Sep 8) on a plain Wednesday
-#         or Friday fast: the feast's four alone; the weekly fast's running reading, which
-#         the source adds after them, is not read. Antelias Օրացոյց 2020-12-09,
+#   IR-8  the Conception (Dec 9) and the Birth of the Virgin (Sep 8) on a Wednesday or
+#         Friday whose fast readings are the running Advent or after-Assumption sequence
+#         (St. James of Nisibis's fast included): the feast's four alone; the sequence's
+#         pair, which the source adds after them, is not read. Antelias Օրացոյց 2020-12-09,
 #         2022-12-09 and 2023-09-08, Etchmiadzin Օրացոյց 2020-12-09. Decided by the
 #         maintainer, 2026-12-10.
 #

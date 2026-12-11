@@ -44,11 +44,11 @@ def _expected(res, readings):
 # And 9387 -> 9385: the Presentation on the Bun Barekendan Sunday (2010-02-14, 2021-02-14)
 # is served by inferred rule IR-7, with the Sunday's three Midday readings after the
 # validated entry's (dev/source_corrections.INFERRED_RULE_ADDITIONS).
-# And 9385 -> 9377: the Conception (Dec 9) on a plain Wednesday or Friday, eight cached
-# days, is served by inferred rule IR-8 without the weekly fast's pair the source adds
+# And 9385 -> 9377: the Conception (Dec 9) on an Advent Wednesday or Friday, eight cached
+# days, is served by inferred rule IR-8 without the running sequence's pair the source adds
 # (dev/source_corrections.INFERRED_RULE_OMISSIONS).
-# And 9377 -> 9374: the Birth of the Virgin (Sep 8) on a plain Friday (2006, 2017, 2023),
-# by the same rule.
+# And 9377 -> 9374: the Birth of the Virgin (Sep 8) on a Friday after the Assumption
+# (2006, 2017, 2023), by the same rule.
 COVERAGE_RATCHET = int(os.environ.get("COVERAGE_RATCHET", "9374"))
 
 

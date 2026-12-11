@@ -1320,22 +1320,24 @@ _EMBEDDED_FEAST = {
 # Dedicated saint-weekday slots a floating feast displaces (proper only).
 _REPLACE_KS = {"AdvSat", "AdvSatB", "PnSat", "PnJohn", "PnEve"}
 
-# Inferred rule IR-8 (docs/sources/inferred-rules.md; adopted 2026-12-10). On a plain
-# Wednesday or Friday the slot is the weekly fast's running reading (the Advent and
-# after-Assumption Wed/Fri continua), not a day with readings of its own as in a named
-# fast's week. The feast's readings displace it: for the Conception the Antelias
-# Օրացոյց (2020-12-09, 2022-12-09) and the Etchmiadzin Օրացոյց (2020-12-09) print the
-# feast's four alone, and for the Birth of the Virgin on a plain Friday the Antelias
-# Օրացոյց (2023-09-08) does. The print has no sentence for the case. Extended to Sep 8
-# on 2026-12-10. The Presentation of the Virgin (Nov 21) never meets the weekly fast: it
-# falls in Advent's first week, whose days have readings of their own.
+# Inferred rule IR-8 (docs/sources/inferred-rules.md; adopted 2026-12-10). Where a
+# Wednesday's or Friday's fast readings are the running Advent or after-Assumption
+# sequence (AdvFer / AsFer; St. James of Nisibis's fast included, as on a Wednesday
+# December 9), the feast's readings displace them. A fast week whose days have a pair of
+# their own (the Holy Cross fast, Advent's first week) keeps it with the feast. For the
+# Conception the Antelias Օրացոյց (2020-12-09, 2022-12-09) and the Etchmiadzin Օրացոյց
+# (2020-12-09) print the feast's four alone, and for the Birth of the Virgin on a Friday
+# after the Assumption the Antelias Օրացոյց (2023-09-08) does. The print has no sentence
+# for the case. Extended to Sep 8 on 2026-12-10. The Presentation of the Virgin (Nov 21)
+# never meets the running sequence: it falls in Advent's first week.
 _WEEKLY_FAST_KS = ("AdvFer", "AsFer")
 _FEASTS_DISPLACING_THE_WEEKLY_FAST = frozenset({(9, 8), (12, 9)})
 
 
 def _feast_displaces_weekly_fast(d):
-    """True where an embedded feast falls on a plain Wednesday/Friday fast and, by IR-8,
-    its proper replaces the weekly fast's running reading."""
+    """True where an embedded feast falls on a Wednesday/Friday whose fast readings are
+    the running Advent or after-Assumption sequence, and, by IR-8, its proper replaces
+    them."""
     if (d.month, d.day) not in _FEASTS_DISPLACING_THE_WEEKLY_FAST:
         return False
     cs = _movable_coords(d)
@@ -4217,8 +4219,9 @@ _NOTE_PRESENTATION_ON_BAREKENDAN = (
 
 _NOTE_FEAST_ON_WEEKLY_FAST = (
     "Readings by inferred rule IR-8 (docs/sources/inferred-rules.md). The feast falls on "
-    "a Wednesday or Friday fast outside a named fast's week; its own readings are read "
-    "and the weekly fast's running reading gives way, as the official Օրացոյց prints. "
+    "a Wednesday or Friday whose fast readings are the running Advent or after-Assumption "
+    "sequence; its own readings are read and the sequence's pair gives way, as the "
+    "official Օրացոյց prints. "
     "Not cross-year validated. Filter on Source/Confidence if you need only validated "
     "readings.")
 
