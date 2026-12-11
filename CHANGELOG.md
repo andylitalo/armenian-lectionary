@@ -10,6 +10,9 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 - **API responses declare `charset=utf-8`.** The `Content-Type` was a bare
   `application/json`, so clients that fall back to Latin-1 garbled the Armenian text,
   including `Mode.Tone` in English responses.
+- **Wednesday of Pentecost week reads Galatians 4.1–7, Saturday Luke 4.14–22** (were
+  chapter 3): the print misprints Գ for Դ (p505.022-024, p506.023-025) and
+  sacredtradition.am copies it; the printed words are chapter 4's.
 
 ## [2.2.0] — 2026-12-10
 

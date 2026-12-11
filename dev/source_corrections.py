@@ -145,13 +145,14 @@ def apply_presentation_eve_completion(date_iso, readings):
 
 
 # --------------------------------------------------------------------------- #
-# A citation the source prints wrongly, corrected to the print and the Օրացոյց
+# A citation the source prints wrongly, corrected to the print
 #
 # Each entry is one reading of one canon that sacredtradition.am cites differently from
 # the Tōnats'oyts (Jerusalem, 1915), where the difference is in the READING ITSELF (other
-# verses), not in the verse numbering, and where an official Օրացոյց agrees with the
-# print. Decided by the maintainer on 2026-12-09; the calendar entries are in
-# church/docs/lectionary-verification/oratsuyts-checks.md.
+# verses), not in the verse numbering. An entry is admitted where an official Օրացոյց
+# agrees with the print (decided by the maintainer on 2026-12-09; the calendar entries are
+# in church/docs/lectionary-verification/oratsuyts-checks.md), or where the print's own
+# words settle a clear misprint (decided 2026-12-11).
 #
 # A correction is applied only inside its own canon: the wrong citation must stand beside
 # the canon's other readings ("with"), so the same string on another day is untouched.
@@ -164,6 +165,24 @@ def apply_presentation_eve_completion(date_iso, readings):
 #   * The Saturday of Easter week. The Midday reading runs from «Զինչ օգուտ իցէ» to «վ. 26
 #     մեռեալ են», "are dead" (First Volume p486.036-037); the site stops at verse 20 on all 25
 #     cached days. Both calendars list James 2.14-26 in every year supplied.
+#
+# Two more, decided by the maintainer on 2026-12-11, rest on the print's own words alone:
+# the chapter numeral is misprinted Գ (3) for Դ (4), and the site copies it. Both are
+# morning-office readings, which no Օրացոյց prints, and the ACHRCT Companion copies the
+# numeral too. The glyph was read on the line image (closed loop, so Գ), and the words
+# place the reading in chapter 4; the content fits Pentecost week where chapter 3 does not.
+#
+#   * Wednesday of Pentecost week. «Գաղ. Գ. 1. Զայս ասեմ. վ. 7. ժառանգ աստուծոյ» (First
+#     Volume p505.022-024): "Now I say" opens Galatians 4.1 and "heir of God" closes 4.7,
+#     which reads "God hath sent forth the Spirit of his Son into your hearts" (4.6).
+#     Galatians 3.1 opens "O foolish Galatians" and 3.7 closes "children of Abraham".
+#     Galatians 3.17 also opens «Բայց զայս ասեմ», but no verse of chapter 3 closes
+#     «ժառանգ աստուծոյ» (3.29 closes «ըստ աւետեացն ժառանգք»), so it is the explicit with
+#     «վ. 7» that rules chapter 3 out.
+#   * Saturday of Pentecost week. «Ղուկ. Գ. 14. Եւ դարձաւ յիսուս. վ. 22. ՚ի բերանոյ նորա»
+#     (p506.023-025): "And Jesus returned in the power of the Spirit" opens Luke 4.14 and
+#     "out of his mouth" closes 4.22. Luke 3.14 opens in the middle of the soldiers'
+#     questions to John the Baptist.
 # --------------------------------------------------------------------------- #
 CITATION_CORRECTIONS = (
     # (the source's citation, the corrected citation, readings that mark the canon)
@@ -171,6 +190,10 @@ CITATION_CORRECTIONS = (
      ("Proverbs 8.33-36", "Hosea 10.12", "Amos 5.10-14", "John 10.11-16")),
     ("St. James General Epistle 2.14-20", "St. James General Epistle 2.14-26",
      ("Acts of the Apostles 5.12-33", "John 21.15-25")),
+    ("St. Paul's Epistle to the Galatians 3.1-7", "St. Paul's Epistle to the Galatians 4.1-7",
+     ("1 Samuel 16.12-14", "Zechariah 12.8-10", "Matthew 1.18-21")),
+    ("Luke 3.14-22", "Luke 4.14-22",
+     ("Wisdom 7.21-24", "Isaiah 11.1-4", "St. John's First Epistle General 4.1-6")),
 )
 
 
