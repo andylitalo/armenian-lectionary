@@ -1,4 +1,5 @@
-"""Corrections decided on 2026-12-09 from the printed Տօնացոյց and the official Օրացոյց.
+"""Corrections decided from the printed Տօնացոյց: on 2026-12-09 where the official Օրացոյց
+agrees with it, and on 2026-12-11 where the print's own words settle a clear misprint.
 
 One class per correction. Each states what the print has, on which lines, and checks the
 engine over the whole supported range. The few tests that compare with the source
@@ -12,6 +13,7 @@ Where a correction departs from sacredtradition.am it is registered in
 and nothing passes silently.
 """
 import datetime
+import json
 import os
 import sys
 import unittest
@@ -20,7 +22,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 
 from armenian_lectionary import engine  # noqa: E402
 from dev import source_corrections  # noqa: E402
-from tests._reference_cache import reference_day, requires_reference_cache  # noqa: E402
+from tests._reference_cache import REF_DIR, reference_day, requires_reference_cache  # noqa: E402
 
 
 def _days(first=None, last=None):
@@ -93,6 +95,67 @@ class TestSaturdayOfEasterWeekReadsJamesToVerse26(unittest.TestCase):
         self.assertEqual(fix(site)[1], "St. James General Epistle 2.14-26")
         alone = ["St. James General Epistle 2.14-20"]
         self.assertEqual(fix(alone), alone)
+
+
+class TestPentecostWeekReadsChapterFour(unittest.TestCase):
+    """First Volume p505.022-024 «Գաղ. Գ. 1. Զայս ասեմ … ժառանգ աստուծոյ» and p506.023-025
+    «Ղուկ. Գ. 14. Եւ դարձաւ յիսուս … ՚ի բերանոյ նորա»: the chapter is misprinted Գ (3) for
+    Դ (4); the words are Galatians 4.1-7 and Luke 4.14-22."""
+
+    WEDNESDAY = ["1 Samuel 16.12-14", "Zechariah 12.8-10",
+                 "St. Paul's Epistle to the Galatians 4.1-7", "Matthew 1.18-21"]
+    SATURDAY = ["Wisdom 7.21-24", "Isaiah 11.1-4", "St. John's First Epistle General 4.1-6",
+                "Luke 4.14-22"]
+
+    def _week(self, years):
+        for year in years:
+            easter = engine.calculate_gregorian_easter(year)
+            yield (year,
+                   engine._compute_lectionary(easter + datetime.timedelta(days=52)),
+                   engine._compute_lectionary(easter + datetime.timedelta(days=55)))
+
+    def test_every_wednesday_and_saturday_of_pentecost_week(self):
+        years = list(range(engine.REFERENCE_MIN_YEAR, engine.REFERENCE_MAX_YEAR + 1))
+        years += [1924, 1981, 2100, 2285, 2532]
+        for year, wed, sat in self._week(years):
+            self.assertEqual(wed["ReadingsList"][:4], self.WEDNESDAY, msg=str(year))
+            self.assertEqual(sat["ReadingsList"][:4], self.SATURDAY, msg=str(year))
+
+    def test_chapter_three_is_served_on_no_day(self):
+        wednesdays = saturdays = 0
+        for d in _days():
+            got = engine._compute_lectionary(d)["ReadingsList"]
+            self.assertNotIn("St. Paul's Epistle to the Galatians 3.1-7", got, d.isoformat())
+            self.assertNotIn("Luke 3.14-22", got, d.isoformat())
+            wednesdays += got[:4] == self.WEDNESDAY
+            saturdays += got[:4] == self.SATURDAY
+        self.assertEqual((wednesdays, saturdays), (27, 27))
+
+    def test_the_source_is_corrected_only_inside_the_canon(self):
+        fix = source_corrections.apply_citation_corrections
+        for canon, right, wrong in (
+                (self.WEDNESDAY, "St. Paul's Epistle to the Galatians 4.1-7",
+                 "St. Paul's Epistle to the Galatians 3.1-7"),
+                (self.SATURDAY, "Luke 4.14-22", "Luke 3.14-22")):
+            site = [wrong if r == right else r for r in canon]
+            self.assertEqual(fix(site), canon)
+            self.assertEqual(fix(canon), canon)
+            self.assertEqual(fix([wrong]), [wrong])
+
+    @requires_reference_cache
+    def test_the_source_has_chapter_three_and_is_corrected_on_read(self):
+        # Stops before REFERENCE_MAX_YEAR: sacredtradition.am publishes nothing for 2027,
+        # so its cached days have no readings to check.
+        for year in range(engine.REFERENCE_MIN_YEAR, engine.REFERENCE_MAX_YEAR):
+            easter = engine.calculate_gregorian_easter(year)
+            for offset, wrong, right in (
+                    (52, "St. Paul's Epistle to the Galatians 3.1-7",
+                     "St. Paul's Epistle to the Galatians 4.1-7"),
+                    (55, "Luke 3.14-22", "Luke 4.14-22")):
+                iso = (easter + datetime.timedelta(days=offset)).isoformat()
+                with open(os.path.join(REF_DIR, f"{iso}.json"), encoding="utf-8") as fh:
+                    self.assertIn(wrong, json.load(fh)["readings"], iso)
+                self.assertIn(right, reference_day(iso)["readings"], iso)
 
 
 class TestAnnunciationInEastertideKeepsTheDaysBooks(unittest.TestCase):
