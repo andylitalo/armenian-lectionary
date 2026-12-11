@@ -1056,7 +1056,7 @@
   "is_fast": false
  },
  "hermit_st_anton": {
-  "en": "St. Anthony the Great, the Hermit",
+  "en": "St. Anthony the Hermit",
   "hy": "Սրբոյն Անտոնի ճգնաւորին",
   "is_comm": true,
   "is_fast": false
@@ -1494,8 +1494,8 @@
   "is_fast": false
  },
  "remembrance_of_the_armenian_genocide": {
-  "en": "Remembrance of the Martyrs of the Armenian Genocide (1915)",
-  "hy": "Յիշատակ Հայոց ցեղասպանութեան (1915) բիւրաւոր նահատակացն",
+  "en": "Remembrance of the Holy Martyrs of the Armenian Genocide",
+  "hy": "Յիշատակ սրբոց նահատակացն, որք կատարեցան յընթացս Հայոց Ցեղասպանութեան վասն հաւատոյ եւ վասն հայրենեաց",
   "is_comm": true,
   "is_fast": false
  },

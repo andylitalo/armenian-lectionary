@@ -2100,7 +2100,7 @@
     ]
    },
    "0:28": {
-    "feast": "Fifth Sunday of Eastertide — Appearance of the Holy Cross — Remembrance of the Martyrs of the Armenian Genocide (1915)",
+    "feast": "Fifth Sunday of Eastertide — Appearance of the Holy Cross — Remembrance of the Holy Martyrs of the Armenian Genocide",
     "observance_ids": [
      "fifth_sunday_of_eastertide",
      "appearance_of_the_holy_cross",
@@ -2155,7 +2155,7 @@
     ]
    },
    "2:20": {
-    "feast": "Twenty First day of Eastertide — Remembrance of the Martyrs of the Armenian Genocide (1915)",
+    "feast": "Twenty First day of Eastertide — Remembrance of the Holy Martyrs of the Armenian Genocide",
     "observance_ids": [
      "twenty_first_day_of_eastertide",
      "remembrance_of_the_armenian_genocide"
@@ -5166,7 +5166,7 @@
     ]
    },
    "3:16": {
-    "feast": "Seventeenth day of Eastertide — Remembrance of the Martyrs of the Armenian Genocide (1915)",
+    "feast": "Seventeenth day of Eastertide — Remembrance of the Holy Martyrs of the Armenian Genocide",
     "observance_ids": [
      "seventeenth_day_of_eastertide",
      "remembrance_of_the_armenian_genocide"
@@ -8103,7 +8103,7 @@
     ]
    },
    "1:24": {
-    "feast": "Twenty Fifth day of Eastertide — Remembrance of the Martyrs of the Armenian Genocide (1915)",
+    "feast": "Twenty Fifth day of Eastertide — Remembrance of the Holy Martyrs of the Armenian Genocide",
     "observance_ids": [
      "twenty_fifth_day_of_eastertide",
      "remembrance_of_the_armenian_genocide"
@@ -11884,7 +11884,7 @@
     ]
    },
    "6:4": {
-    "feast": "Fifth day of Easter — Remembrance of the Martyrs of the Armenian Genocide (1915)",
+    "feast": "Fifth day of Easter — Remembrance of the Holy Martyrs of the Armenian Genocide",
     "observance_ids": [
      "fifth_day_of_easter",
      "remembrance_of_the_armenian_genocide"
@@ -15974,7 +15974,7 @@
     ]
    },
    "4:12": {
-    "feast": "Thirteenth day of Eastertide — Remembrance of the Martyrs of the Armenian Genocide (1915)",
+    "feast": "Thirteenth day of Eastertide — Remembrance of the Holy Martyrs of the Armenian Genocide",
     "observance_ids": [
      "thirteenth_day_of_eastertide",
      "remembrance_of_the_armenian_genocide"
@@ -16260,7 +16260,7 @@
     ]
    },
    "5:8": {
-    "feast": "Ninth day of Eastertide — Remembrance of the Martyrs of the Armenian Genocide (1915)",
+    "feast": "Ninth day of Eastertide — Remembrance of the Holy Martyrs of the Armenian Genocide",
     "observance_ids": [
      "ninth_day_of_eastertide",
      "remembrance_of_the_armenian_genocide"
@@ -25939,7 +25939,7 @@
     ]
    },
    "hermits_saints_anton:01-18": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -25989,7 +25989,7 @@
     ]
    },
    "hermits_saints_anton:01-17": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -26286,7 +26286,7 @@
     ]
    },
    "hermits_saints_anton:01-19": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -26409,7 +26409,7 @@
     ]
    },
    "4:hermits_saints_anton": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -26472,7 +26472,7 @@
     ]
    },
    "3:hermits_saints_anton": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -26547,7 +26547,7 @@
     ]
    },
    "6:hermits_saints_anton": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -26744,7 +26744,7 @@
     ]
    },
    "5:hermits_saints_anton": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -26832,7 +26832,7 @@
     ]
    },
    "1:hermits_saints_anton": {
-    "feast": "St. Anthony the Great, the Hermit",
+    "feast": "St. Anthony the Hermit",
     "observance_ids": [
      "hermit_st_anton"
     ],
@@ -26857,7 +26857,7 @@
     ]
    },
    "2:hermits_saints_anton": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -26993,7 +26993,7 @@
     ]
    },
    "hermits_saints_anton": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -27130,7 +27130,7 @@
     ]
    },
    "15:1:Tue": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -27250,7 +27250,7 @@
     ]
    },
    "26:0:Sat": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -27513,7 +27513,7 @@
     ]
    },
    "7:1:Thu": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -27538,7 +27538,7 @@
     ]
    },
    "18:1:Mon": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -27551,7 +27551,7 @@
     ]
    },
    "6:0:Thu": {
-    "feast": "St. Anthony the Great, the Hermit",
+    "feast": "St. Anthony the Hermit",
     "observance_ids": [
      "hermit_st_anton"
     ],
@@ -27576,7 +27576,7 @@
     ]
    },
    "11:1:Mon": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -27612,7 +27612,7 @@
     ]
    },
    "10:1:Mon": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -27766,7 +27766,7 @@
     ]
    },
    "22:1:Tue": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -27857,7 +27857,7 @@
     ]
    },
    "15:1:Tue": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -27977,7 +27977,7 @@
     ]
    },
    "26:3:Sat": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -28240,7 +28240,7 @@
     ]
    },
    "7:0:Thu": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -28265,7 +28265,7 @@
     ]
    },
    "18:1:Mon": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -28278,7 +28278,7 @@
     ]
    },
    "6:0:Thu": {
-    "feast": "St. Anthony the Great, the Hermit",
+    "feast": "St. Anthony the Hermit",
     "observance_ids": [
      "hermit_st_anton"
     ],
@@ -28303,7 +28303,7 @@
     ]
    },
    "11:0:Mon": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -28339,7 +28339,7 @@
     ]
    },
    "10:0:Mon": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -28493,7 +28493,7 @@
     ]
    },
    "22:2:Tue": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -30910,7 +30910,7 @@
     ]
    },
    "cyricus_and_his:07-25": {
-    "feast": "St. Anthony the Great, the Hermit",
+    "feast": "St. Anthony the Hermit",
     "observance_ids": [
      "hermit_st_anton"
     ],
@@ -32265,7 +32265,7 @@
     ]
    },
    "0:cyricus_and_his": {
-    "feast": "St. Anthony the Great, the Hermit",
+    "feast": "St. Anthony the Hermit",
     "observance_ids": [
      "hermit_st_anton"
     ],
@@ -54874,7 +54874,7 @@
     ]
    },
    "50:62": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -55052,7 +55052,7 @@
     ]
    },
    "47:58": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -55683,7 +55683,7 @@
     ]
    },
    "48:60": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"
@@ -55766,7 +55766,7 @@
     ]
    },
    "51:64": {
-    "feast": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "feast": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "observance_ids": [
      "hermit_st_anton",
      "hermit_sts_tryphon_barsauma"

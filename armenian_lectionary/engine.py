@@ -3570,7 +3570,7 @@ def _localize(result: dict, language: str) -> dict:
 # Public API
 # --------------------------------------------------------------------------- #
 
-# The Remembrance of the Martyrs of the Armenian Genocide (1915) is a fixed CIVIL-date
+# The Remembrance of the Holy Martyrs of the Armenian Genocide is a fixed CIVIL-date
 # commemoration kept on April 24. The cross-year-validated table keys days by their
 # *liturgical* (Easter-offset) coordinate, so a genocide note baked into one key's
 # label floats onto whatever civil date that coordinate hits in another year. Re-anchor
@@ -3578,7 +3578,7 @@ def _localize(result: dict, language: str) -> dict:
 # Resolved through the catalog by id (``_genocide_remembrance``), like _EMBEDDED_FEAST: the
 # literal is the thin-install fallback, kept equal to the current approved_en.
 _GENOCIDE_REMEMBRANCE_ID = "remembrance_of_the_armenian_genocide"
-_GENOCIDE_REMEMBRANCE = "Remembrance of the Martyrs of the Armenian Genocide (1915)"
+_GENOCIDE_REMEMBRANCE = "Remembrance of the Holy Martyrs of the Armenian Genocide"
 
 
 def _genocide_remembrance():

@@ -108,7 +108,7 @@ with no exceptions and no allowlist (`tests/test_observance.py`). The engine alw
 concrete, source-matched name — never a placeholder. As of **1.1.1** the name's
 components (calendar-position label, commemoration, eve/status note) are joined with a
 ` — ` separator that mirrors the source's own `<br>` structure — e.g. `Twentieth day of
-Eastertide — Remembrance of the Armenian Genocide (1915)` — instead of running together.
+Eastertide — Remembrance of the Holy Martyrs of the Armenian Genocide` — instead of running together.
 
 The match is checked on the **commemoration component** — the saint/feast identity. The
 source string also prepends a *year-varying* calendar-position label ("Nth day of

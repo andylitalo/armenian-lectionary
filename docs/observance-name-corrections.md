@@ -76,7 +76,7 @@ so a correction can only ever land on the component a reviewer actually looked a
 ## 0. 3.0.0 — clearer wording from the ACHRCT Companion
 
 From 3.0.0, 65 commemorations change their English name on the wording of the ACHRCT
-Armenian Liturgical Companion (companion.achrct.org), and one its Armenian. Every
+Armenian Liturgical Companion (companion.achrct.org), and two their Armenian. Every
 commemoration served in 2026 was compared with the Companion's day page, and the eleven that
 do not fall in 2026 were compared on a year where they do. This is a different warrant from
 every section below. Here the source does not contradict itself; the Companion's text is
@@ -96,7 +96,8 @@ it is checked against. The rule:
   a grandson), `patriarchs_barlaam_anthimus_irenaeus` (drops `Patriarchs`, հայրապետացն) and
   `menas_hermogenes_eugraphus_and_poor_men` (`Patriarch of Alexandria`, which the Armenian
   does not say). Four take ours plus only the part the Armenian supports: Etchmiadzin's
-  feast keeps `Dedication` (Նաւակատիք), the Genocide Remembrance keeps `(1915)`,
+  feast keeps `Dedication` (Նաւակատիք), `St. Anthony the Hermit` takes the English name but
+  keeps the print's `ճգնաւորին` (p461.003) over the Companion's `the Great`,
   `patriarchs_ignatius_the_bishop` keeps `Patriarchs` while taking Niphigerd for Marv, and
   `ghevond` names the Ghevondian priests (p465.042 «Ղեւոնդեանց քահանայից») rather than the
   Companion's bishops, priests and deacons. Where the print names a saint differently from
@@ -106,6 +107,15 @@ it is checked against. The rule:
   (`adrian_and_his_wife`) and Dec 22's (`theodoron_the_martyr`, Աստուածատուր) have no
   epithet or city in the Armenian or the print (p527.019–021, p548.010), so they have none
   here either: not the Companion's `of Amasea`, and no longer our `Stratelates` for Aug 6.
+- **Where the print is silent, the official calendars govern.** The 1915 print has no April
+  24. Our Armenian for it, `Յիշատակ Հայոց ցեղասպանութեան (1915) բիւրաւոր նահատակացն`, was
+  sacredtradition.am's alone. Every Օրացոյց to hand (Antelias 2020–2023 and 2025,
+  Etchmiadzin 2020 and 2025) names the day `Յիշատակ սրբոց նահատակաց(ն) [մերոց], որք
+  կատարեցան յընթացս Հայոց Ցեղասպանութեան վասն հաւատոյ եւ վասն հայրենեաց`, so
+  `remembrance_of_the_armenian_genocide` now serves the Antelias form in Armenian and the
+  Companion's `Remembrance of the Holy Martyrs of the Armenian Genocide`, which agrees with
+  it, in English; neither calendar has `(1915)`. The row's note gives each edition's lines.
+  The maintainer decided this on 2026-12-11.
 - **Its spellings are corrected where they are slips**, and the row's note says so (14 ids):
   `Bythnia`, `Lyconia`, `Trebizonde`, `Onophrius`, `Euphraxis`, `Theopistus`,
   `Aquiphesimeus`, `Cesarea` and others, and the French `Lucien`, `Damien`, `Eugene`, become
@@ -137,18 +147,19 @@ it is checked against. The rule:
   `Nakhadonag` eves), nothing changed.
 
 In the review TSV each changed row's note starts `3.0.0:` and says why, then `previously:`
-with any earlier note: `wording adopted from …, in our house style` (43 ids), the same
+with any earlier note: `wording adopted from …, in our house style` (42 ids), the same
 with `a slip in its text corrected` (14), `ours, with the part of …'s wording the Armenian
-supports` (4), and `kept ours` (5, unchanged names). Four ids name a whole merged day
+supports` (4), `name from the official calendars` (1), and `kept ours` (5, unchanged
+names). Four ids name a whole merged day
 rather than one commemoration (`abraham_and_khoren_moneyless_and_theodoron`,
 `gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles`,
 `patriarchs_ignatius_the_bishop_and_companions`, and
 `virgins_juliana_and_basilla_with_abraham_and_khoren`, 2024-11-25); they are recomposed by
-hand from their parts' current wording, so 43 + 14 + 4 + 4 = 65 English names change in
+hand from their parts' current wording, so 42 + 14 + 4 + 1 + 4 = 65 English names change in
 all. Their `component_ids` are empty, so a later rename of a part does not reach them: it
-must be repeated in the merged day's row. The one
-Armenian change, `apostles_ananias_matthias_barnabas` (`Մատաթիայ … Սիղուանոսի` for the
-source's `Մատթէի … Սիւղիանոսի`), follows the print (p538.001–004), not the Companion alone.
+must be repeated in the merged day's row. Two Armenian names change: April 24's, above,
+and `apostles_ananias_matthias_barnabas` (`Մատաթիայ … Սիղուանոսի` for the source's
+`Մատթէի … Սիւղիանոսի`), which follows the print (p538.001–004), not the Companion alone.
 
 ## 1. Factual — the English contradicts the Armenian
 

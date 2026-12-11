@@ -1580,12 +1580,12 @@
   "status": "fixed"
  },
  "Remembrance of the Armenian Genocide (1915)": {
-  "approved_en": "Remembrance of the Martyrs of the Armenian Genocide (1915)",
-  "approved_hy": "Յիշատակ Հայոց ցեղասպանութեան (1915) բիւրաւոր նահատակացն",
+  "approved_en": "Remembrance of the Holy Martyrs of the Armenian Genocide",
+  "approved_hy": "Յիշատակ սրբոց նահատակացն, որք կատարեցան յընթացս Հայոց Ցեղասպանութեան վասն հաւատոյ եւ վասն հայրենեաց",
   "id": "remembrance_of_the_armenian_genocide",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: ours, with the part of the ACHRCT Armenian Liturgical Companion (companion.achrct.org)'s wording the Armenian supports, in our house style: names the martyrs (նահատակացն); keeps \"(1915)\", which the Armenian has and the Companion drops; not \"Holy\", which the Armenian does not say",
+  "note": "3.0.0: name from the official calendars (Օրացոյց): the print (1915) is silent, and the official calendars name the day «Յիշատակ սրբոց նահատակաց(ն) [մերոց], որք կատարեցան յընթացս Հայոց Ցեղասպանութեան վասն հաւատոյ եւ վասն հայրենեաց» on April 24: Antelias 2020 (resources/oratsoyts/Անթիլիաս/2020.txt l.2813-2816), 2021 (l.2793-2796), 2022 (l.2674-2677), 2023 (l.2684-2690), 2025 (l.2495-2499); Etchmiadzin 2020 (l.247-251) and 2025 (l.2470-2474), which add «մերոց». approved_hy is the Antelias form; the English is the Companion's wording, which agrees, with no (1915), which neither calendar has. The source's «Յիշատակ Հայոց ցեղասպանութեան (1915) բիւրաւոր նահատակացն» is sacredtradition.am's alone. Decided by the maintainer 2026-12-11 (D9: where the print is silent the Օրացոյց governs)",
   "source_hy": "Յիշատակ Հայոց ցեղասպանութեան (1915) բիւրաւոր նահատակացն",
   "status": "fixed"
  },
@@ -3360,17 +3360,17 @@
   "status": "fixed"
  },
  "The Hermit Saints Anton": {
-  "approved_en": "St. Anthony the Great, the Hermit",
+  "approved_en": "St. Anthony the Hermit",
   "approved_hy": "Սրբոյն Անտոնի ճգնաւորին",
   "id": "hermit_st_anton",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: the English name and the usual epithet; \"the Hermit\" kept (ճգնաւորին), which the Companion drops; previously: one First Volume canon (pp.461-465). The longer lines the source prints are that canon packed with others onto one day, not a fuller name for this one.",
+  "note": "3.0.0: ours, with the part of the ACHRCT Armenian Liturgical Companion (companion.achrct.org)'s wording the Armenian supports, in our house style: the English name, with the epithet the Armenian and the print give him (p461.003 «Ապա սրբոյն Անտոնի ճգնաւորին»); not the Companion's \"the Great\", which neither says; previously: one First Volume canon (pp.461-465). The longer lines the source prints are that canon packed with others onto one day, not a fuller name for this one.",
   "source_hy": "Սրբոյն Անտոնի ճգնաւորին",
   "status": "fixed"
  },
  "The Hermits Saints Anton, Triphon, Barsauma and Onouphrius": {
-  "approved_en": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+  "approved_en": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
   "approved_hy": "Սրբոյն Անտոնի ճգնաւորին — Սրբոցն Տրիփոնի, Պարսամայ եւ Ոնոփրիոսի ճգնաւորացն",
   "id": "",
   "is_comm": "",

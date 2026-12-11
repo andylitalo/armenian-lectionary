@@ -44,7 +44,7 @@
    "St. Vahan of Goghtn — St. Eugenia the Virgin, Her Father Philip and Her Mother Claudia, Her Brothers Sergius and Avitus, and the Two Eunuchs": "vahan_of_goghtn",
    "St. Vahan of Goghtn": "vahan_of_goghtn",
    "Sts. Eugenius and Macarius the Priests, Martyrs of Antioch, and Valerius, Candidus and Aquila, Martyrs of Trebizond — Sts. Andrew the General and His Army, and Callinicus and Diomedes the Martyrs": "eugenios_makarios_valerian",
-   "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes": "hermits_saints_anton",
+   "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes": "hermits_saints_anton",
    "Sts. Theodosius and the Children of Ephesus": "theodosius_and_the",
    "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris": "cyricus_and_his",
    "Holy Maccabees: Eleazar the Priest, Shamuna and Her Seven Sons": "maccabees_eleazar_the",
@@ -71,7 +71,7 @@
    },
    {
     "id": "hermits_saints_anton",
-    "label": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "label": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "order": 1,
     "support_years": 23,
     "anchor": "head",
@@ -332,7 +332,7 @@
   },
   "aliases": {
    "Sts. Peter the Patriarch, Blaise the Bishop of Sebastia and Absalom the Deacon": "peter_the_patriarch",
-   "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes": "hermit_saints_anton",
+   "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes": "hermit_saints_anton",
    "Sts. Theodosius and the Children of Ephesus": "theodosius_and_the",
    "St. Gregory the Illuminator's Sons and Grandsons: Sts. Aristakes, Vrtanes, Housik, Grigoris and Daniel": "gregory_the_illuminator",
    "Holy Maccabees: Eleazar the Priest, Shamuna and Her Seven Sons": "maccabees_eleazar_the",
@@ -523,7 +523,7 @@
    },
    {
     "id": "hermit_saints_anton",
-    "label": "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+    "label": "St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
     "order": 12,
     "support_years": 3,
     "anchor": "skip",

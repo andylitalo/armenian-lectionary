@@ -378,8 +378,8 @@ _FEAST_CANON_RULES = (
                               "Holy Fathers Sts. Athanasius and Cyril of Alexandria"))),
     ("vahan_of_goghtn", "St. Vahan of Goghtn",
      lambda c: "Vahan of Goghtn" in c),
-    ("hermit_st_anton", "St. Anthony the Great, the Hermit",
-     lambda c: ("Anton" in c and "Hermit" in c) or c.startswith("St. Anthony the Great")),
+    ("hermit_st_anton", "St. Anthony the Hermit",
+     lambda c: ("Anton" in c and "Hermit" in c) or c.startswith("St. Anthony the Hermit")),
     ("eugenius_macarius_valerius_candidus",
      "Sts. Eugenius and Macarius the Priests, Martyrs of Antioch, and Valerius, Candidus "
      "and Aquila, Martyrs of Trebizond",

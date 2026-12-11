@@ -112,7 +112,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2027-04-21	Wed	Eastertide (Hinank)	validated-table	1	twenty_fifth_day_of_eastertide	Twenty Fifth day of Eastertide	ԻԵ օր Յինանց
 2027-04-22	Thu	Eastertide (Hinank)	validated-table	1	twenty_sixth_day_of_eastertide	Twenty Sixth day of Eastertide	ԻԶ օր Յինանց
 2027-04-23	Fri	Eastertide (Hinank)	validated-table	1	twenty_seventh_day_of_eastertide	Twenty Seventh day of Eastertide	ԻԷ օր Յինանց
-2027-04-24	Sat	Eastertide (Hinank)	validated-table	2	twenty_eighth_day_of_eastertide — remembrance_of_the_armenian_genocide	Twenty Eighth day of Eastertide — Remembrance of the Martyrs of the Armenian Genocide (1915)	ԻԸ օր Յինանց — Յիշատակ Հայոց ցեղասպանութեան (1915) բիւրաւոր նահատակացն
+2027-04-24	Sat	Eastertide (Hinank)	validated-table	2	twenty_eighth_day_of_eastertide — remembrance_of_the_armenian_genocide	Twenty Eighth day of Eastertide — Remembrance of the Holy Martyrs of the Armenian Genocide	ԻԸ օր Յինանց — Յիշատակ սրբոց նահատակացն, որք կատարեցան յընթացս Հայոց Ցեղասպանութեան վասն հաւատոյ եւ վասն հայրենեաց
 2027-04-25	Sun	Eastertide (Hinank)	validated-table	2	fifth_sunday_of_eastertide — appearance_of_the_holy_cross	Fifth Sunday of Eastertide — Appearance of the Holy Cross	Ե կիւրակէ զատկական — Տօն Երեւման ս. խաչի
 2027-04-26	Mon	Eastertide (Hinank)	validated-table	1	thirtieth_day_of_eastertide	Thirtieth day of Eastertide	Լ օր Յինանց
 2027-04-27	Tue	Eastertide (Hinank)	validated-table	1	thirty_first_day_of_eastertide	Thirty First day of Eastertide	ԼԱ օր Յինանց
@@ -203,7 +203,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2027-07-21	Wed	After Transfiguration	validated-table	1	wednesday_fast	Wednesday Fast	Պահք Չորեքշաբաթւոյ
 2027-07-22	Thu	After Transfiguration	validated-table	1	sophia_and_her_three_daughters	Sts. Sophia and Her Three Daughters Pistis, Elpis, and Agape	Սրբոցն Սոփիայ եւ երից դստերացն Պիստոսի, Էլպիսի եւ Ագապեայ
 2027-07-23	Fri	After Transfiguration	validated-table	1	friday_fast	Friday Fast	Պահք Ուրբաթու
-2027-07-24	Sat	After Transfiguration	second-volume-cycle	1	hermit_st_anton	St. Anthony the Great, the Hermit	Սրբոյն Անտոնի ճգնաւորին
+2027-07-24	Sat	After Transfiguration	second-volume-cycle	1	hermit_st_anton	St. Anthony the Hermit	Սրբոյն Անտոնի ճգնաւորին
 2027-07-25	Sun	After Transfiguration	validated-table	1	fourth_sunday_of_the_transfiguration	Fourth Sunday of the Transfiguration	Դ կիւրակէ զկնի Պայծառակերպութեան
 2027-07-26	Mon	After Transfiguration	second-volume-cycle	1	theodosius_and_the_children	Sts. Theodosius and the Children of Ephesus	Սրբոցն Թէոդոսի թագաւորին եւ մանկանցն Եփեսոսի
 2027-07-27	Tue	After Transfiguration	second-volume-cycle	1	cyricus_and_his_mother	Sts. Cyricus and His Mother Julitta	Սրբոցն Կիրակոսի եւ մօրն Յուղիտայի

@@ -17,7 +17,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2026-01-16	Fri	Season after Nativity	validated-table	1	friday_fast	Friday Fast	Պահք Ուրբաթու
 2026-01-17	Sat	Season after Nativity	validated-table	1	peter_the_patriarch_blaise	Sts. Peter the Patriarch, Blaise the Bishop of Sebastia and Absalom the Deacon	Սրբոցն Պետրոսի հայրապետին, Վլասայ եպիսկոպոսին եւ Աբիսողոմայ սարկաւագին
 2026-01-18	Sun	Season after Nativity	validated-table	1	first_sunday_after_nativity	First Sunday after Nativity	Ա կիւրակէ զկնի Ս. Ծննդեան
-2026-01-19	Mon	Season after Nativity	validated-table	2	hermit_st_anton — hermit_sts_tryphon_barsauma	St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes	Սրբոյն Անտոնի ճգնաւորին — Սրբոցն Տրիփոնի, Պարսամայ եւ Ոնոփրիոսի ճգնաւորացն
+2026-01-19	Mon	Season after Nativity	validated-table	2	hermit_st_anton — hermit_sts_tryphon_barsauma	St. Anthony the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes	Սրբոյն Անտոնի ճգնաւորին — Սրբոցն Տրիփոնի, Պարսամայ եւ Ոնոփրիոսի ճգնաւորացն
 2026-01-20	Tue	Season after Nativity	validated-table	1	theodosius_and_the_children	Sts. Theodosius and the Children of Ephesus	Սրբոցն Թէոդոսի թագաւորին եւ մանկանցն Եփեսոսի
 2026-01-21	Wed	Season after Nativity	validated-table	1	wednesday_fast	Wednesday Fast	Պահք Չորեքշաբաթւոյ
 2026-01-22	Thu	Season after Nativity	validated-table	3	cyricus_and_his_mother — vahan_of_goghtn — gordius_polyeuctus_and_grigoris	Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris	Սրբոցն Կիրակոսի եւ մօրն Յուղիտայի — Սրբոյն Վահանայ Գողթնացւոյն — Սրբոց վկայիցն Գորդիոսի, Պօղիքտոսի եւ Գրիգորիսի
@@ -112,7 +112,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2026-04-21	Tue	Eastertide (Hinank)	validated-table	1	seventeenth_day_of_eastertide	Seventeenth day of Eastertide	ԺԷ օր Յինանց
 2026-04-22	Wed	Eastertide (Hinank)	validated-table	1	eighteenth_day_of_eastertide	Eighteenth day of Eastertide	ԺԸ օր Յինանց
 2026-04-23	Thu	Eastertide (Hinank)	validated-table	1	nineteenth_day_of_eastertide	Nineteenth day of Eastertide	ԺԹ օր Յինանց
-2026-04-24	Fri	Eastertide (Hinank)	validated-table	2	twentieth_day_of_eastertide — remembrance_of_the_armenian_genocide	Twentieth day of Eastertide — Remembrance of the Martyrs of the Armenian Genocide (1915)	Ի օր Յինանց — Յիշատակ Հայոց ցեղասպանութեան (1915) բիւրաւոր նահատակացն
+2026-04-24	Fri	Eastertide (Hinank)	validated-table	2	twentieth_day_of_eastertide — remembrance_of_the_armenian_genocide	Twentieth day of Eastertide — Remembrance of the Holy Martyrs of the Armenian Genocide	Ի օր Յինանց — Յիշատակ սրբոց նահատակացն, որք կատարեցան յընթացս Հայոց Ցեղասպանութեան վասն հաւատոյ եւ վասն հայրենեաց
 2026-04-25	Sat	Eastertide (Hinank)	validated-table	1	twenty_first_day_of_eastertide	Twenty First day of Eastertide	ԻԱ օր Յինանց
 2026-04-26	Sun	Eastertide (Hinank)	validated-table	1	fourth_sunday_red_sunday	Fourth Sunday of Eastertide (Red Sunday)	Դ կիւրակէ (Կարմիր կիւրակէ)
 2026-04-27	Mon	Eastertide (Hinank)	validated-table	1	twenty_third_day_of_eastertide	Twenty Third day of Eastertide	ԻԳ օր Յինանց
