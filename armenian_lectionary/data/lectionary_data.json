@@ -239,7 +239,7 @@
     ]
    },
    "04-07:-5": {
-    "feast": "Great Tuesday — Fast day — Remembrance of the Ten Virgins — Feast of the Annunciation to the Mother of God",
+    "feast": "Great Tuesday — Fast day — Remembrance of the Ten Virgins — Feast of the Annunciation to the Holy Mother of God",
     "observance_ids": [
      "great_tuesday",
      "fast_day",
@@ -343,7 +343,7 @@
     ]
    },
    "04-07:-9": {
-    "feast": "Fortieth day of Great Lent — Feast of the Annunciation to the Mother of God",
+    "feast": "Fortieth day of Great Lent — Feast of the Annunciation to the Holy Mother of God",
     "observance_ids": [
      "fortieth_day_of_great_lent",
      "annunciation_to_the_virgin"
@@ -359,7 +359,7 @@
     ]
    },
    "04-07:-13": {
-    "feast": "Thirty Sixth day of Great Lent — Feast of the Annunciation to the Mother of God",
+    "feast": "Thirty Sixth day of Great Lent — Feast of the Annunciation to the Holy Mother of God",
     "observance_ids": [
      "thirty_sixth_day_of_great_lent",
      "annunciation_to_the_virgin"
@@ -385,7 +385,7 @@
     ]
    },
    "04-07:-1": {
-    "feast": "Great Saturday — Fast day — Eve of the Resurrection of Our Lord Jesus Christ — Feast of the Annunciation to the Mother of God",
+    "feast": "Great Saturday — Fast day — Eve of the Resurrection of Our Lord Jesus Christ — Feast of the Annunciation to the Holy Mother of God",
     "observance_ids": [
      "great_saturday",
      "fast_day",
@@ -432,7 +432,7 @@
     ]
    },
    "04-07:7": {
-    "feast": "Octave of Easter (New Sunday) — Feast of the Annunciation to the Mother of God",
+    "feast": "Octave of Easter (New Sunday) — Feast of the Annunciation to the Holy Mother of God",
     "observance_ids": [
      "octave_of_easter_new",
      "annunciation_to_the_virgin"
@@ -490,7 +490,7 @@
     ]
    },
    "02-13:-55": {
-    "feast": "Sts. Ghevond the Priest and His Companion Bishops, Priests and Deacons",
+    "feast": "Sts. Ghevond and the Ghevondian Priests",
     "observance_ids": [
      "ghevond"
     ],
@@ -685,7 +685,7 @@
     ]
    },
    "2:-54": {
-    "feast": "Sts. Ghevond the Priest and His Companion Bishops, Priests and Deacons",
+    "feast": "Sts. Ghevond and the Ghevondian Priests",
     "observance_ids": [
      "ghevond"
     ],
@@ -962,7 +962,7 @@
     ]
    },
    "3:85": {
-    "feast": "Sts. Callistratus of Africa and His 49 Companion Martyrs, and Lucian the Priest of Antioch",
+    "feast": "Sts. Callistratus of Africa and His Forty-Nine Companion Martyrs, and Lucian the Priest of Antioch",
     "observance_ids": [
      "callistratus_and_his_companions"
     ],
@@ -2039,7 +2039,7 @@
     ]
    },
    "6:-54": {
-    "feast": "Sts. Ghevond the Priest and His Companion Bishops, Priests and Deacons",
+    "feast": "Sts. Ghevond and the Ghevondian Priests",
     "observance_ids": [
      "ghevond"
     ],
@@ -2119,7 +2119,7 @@
     ]
    },
    "0:84": {
-    "feast": "Fifth Sunday after Pentecost — Feast of the Discovery of the Box of St. Mary the Mother of God",
+    "feast": "Fifth Sunday after Pentecost — Feast of the Discovery of the Box of the Holy Mother of God",
     "observance_ids": [
      "fifth_sunday_after_pentecost",
      "feast_of_the_discovery_of_st_mary_box"
@@ -3552,7 +3552,7 @@
     ]
    },
    "2:84": {
-    "feast": "Fifth Sunday after Pentecost — Feast of the Discovery of the Box of St. Mary the Mother of God",
+    "feast": "Fifth Sunday after Pentecost — Feast of the Discovery of the Box of the Holy Mother of God",
     "observance_ids": [
      "fifth_sunday_after_pentecost",
      "feast_of_the_discovery_of_st_mary_box"
@@ -4492,7 +4492,7 @@
     ]
    },
    "5:-54": {
-    "feast": "Sts. Ghevond the Priest and His Companion Bishops, Priests and Deacons",
+    "feast": "Sts. Ghevond and the Ghevondian Priests",
     "observance_ids": [
      "ghevond"
     ],
@@ -6169,7 +6169,7 @@
     ]
    },
    "5:85": {
-    "feast": "Sts. Callistratus of Africa and His 49 Companion Martyrs, and Lucian the Priest of Antioch",
+    "feast": "Sts. Callistratus of Africa and His Forty-Nine Companion Martyrs, and Lucian the Priest of Antioch",
     "observance_ids": [
      "callistratus_and_his_companions"
     ],
@@ -7154,7 +7154,7 @@
     ]
    },
    "4:85": {
-    "feast": "Sts. Callistratus of Africa and His 49 Companion Martyrs, and Lucian the Priest of Antioch",
+    "feast": "Sts. Callistratus of Africa and His Forty-Nine Companion Martyrs, and Lucian the Priest of Antioch",
     "observance_ids": [
      "callistratus_and_his_companions"
     ],
@@ -7406,7 +7406,7 @@
     ]
    },
    "1:84": {
-    "feast": "Fifth Sunday after Pentecost — Feast of the Discovery of the Box of St. Mary the Mother of God",
+    "feast": "Fifth Sunday after Pentecost — Feast of the Discovery of the Box of the Holy Mother of God",
     "observance_ids": [
      "fifth_sunday_after_pentecost",
      "feast_of_the_discovery_of_st_mary_box"
@@ -8645,7 +8645,7 @@
     ]
    },
    "2:85": {
-    "feast": "Sts. Callistratus of Africa and His 49 Companion Martyrs, and Lucian the Priest of Antioch",
+    "feast": "Sts. Callistratus of Africa and His Forty-Nine Companion Martyrs, and Lucian the Priest of Antioch",
     "observance_ids": [
      "callistratus_and_his_companions"
     ],
@@ -9277,7 +9277,7 @@
     ]
    },
    "0:-36": {
-    "feast": "Thirteenth day of Great Lent — Sts. Cyril the Patriarch of Jerusalem, and Cyril the Bishop and His Mother Anna",
+    "feast": "Thirteenth day of Great Lent — Sts. Cyril the Patriarch of Jerusalem, and the Other Cyril the Bishop and His Mother Anna",
     "observance_ids": [
      "thirteenth_day_of_great_lent",
      "cyril_of_jerusalem_cyril_and_anna"
@@ -9905,7 +9905,7 @@
     ]
    },
    "6:84": {
-    "feast": "Fifth Sunday after Pentecost — Feast of the Discovery of the Box of St. Mary the Mother of God",
+    "feast": "Fifth Sunday after Pentecost — Feast of the Discovery of the Box of the Holy Mother of God",
     "observance_ids": [
      "fifth_sunday_after_pentecost",
      "feast_of_the_discovery_of_st_mary_box"
@@ -10366,7 +10366,7 @@
     ]
    },
    "6:-36": {
-    "feast": "Thirteenth day of Great Lent — Sts. Cyril the Patriarch of Jerusalem, and Cyril the Bishop and His Mother Anna",
+    "feast": "Thirteenth day of Great Lent — Sts. Cyril the Patriarch of Jerusalem, and the Other Cyril the Bishop and His Mother Anna",
     "observance_ids": [
      "thirteenth_day_of_great_lent",
      "cyril_of_jerusalem_cyril_and_anna"
@@ -10640,7 +10640,7 @@
     ]
    },
    "0:-54": {
-    "feast": "Sts. Ghevond the Priest and His Companion Bishops, Priests and Deacons",
+    "feast": "Sts. Ghevond and the Ghevondian Priests",
     "observance_ids": [
      "ghevond"
     ],
@@ -11229,7 +11229,7 @@
     ]
    },
    "1:85": {
-    "feast": "Sts. Callistratus of Africa and His 49 Companion Martyrs, and Lucian the Priest of Antioch",
+    "feast": "Sts. Callistratus of Africa and His Forty-Nine Companion Martyrs, and Lucian the Priest of Antioch",
     "observance_ids": [
      "callistratus_and_his_companions"
     ],
@@ -11659,7 +11659,7 @@
     ]
    },
    "1:-54": {
-    "feast": "Sts. Ghevond the Priest and His Companion Bishops, Priests and Deacons",
+    "feast": "Sts. Ghevond and the Ghevondian Priests",
     "observance_ids": [
      "ghevond"
     ],
@@ -12148,7 +12148,7 @@
     ]
    },
    "6:85": {
-    "feast": "Sts. Callistratus of Africa and His 49 Companion Martyrs, and Lucian the Priest of Antioch",
+    "feast": "Sts. Callistratus of Africa and His Forty-Nine Companion Martyrs, and Lucian the Priest of Antioch",
     "observance_ids": [
      "callistratus_and_his_companions"
     ],
@@ -12222,7 +12222,7 @@
     ]
    },
    "1:-36": {
-    "feast": "Thirteenth day of Great Lent — Sts. Cyril the Patriarch of Jerusalem, and Cyril the Bishop and His Mother Anna",
+    "feast": "Thirteenth day of Great Lent — Sts. Cyril the Patriarch of Jerusalem, and the Other Cyril the Bishop and His Mother Anna",
     "observance_ids": [
      "thirteenth_day_of_great_lent",
      "cyril_of_jerusalem_cyril_and_anna"
@@ -12412,7 +12412,7 @@
     ]
    },
    "2:-36": {
-    "feast": "Thirteenth day of Great Lent — Sts. Cyril the Patriarch of Jerusalem, and Cyril the Bishop and His Mother Anna",
+    "feast": "Thirteenth day of Great Lent — Sts. Cyril the Patriarch of Jerusalem, and the Other Cyril the Bishop and His Mother Anna",
     "observance_ids": [
      "thirteenth_day_of_great_lent",
      "cyril_of_jerusalem_cyril_and_anna"
@@ -12442,7 +12442,7 @@
     ]
    },
    "3:84": {
-    "feast": "Fifth Sunday after Pentecost — Feast of the Discovery of the Box of St. Mary the Mother of God",
+    "feast": "Fifth Sunday after Pentecost — Feast of the Discovery of the Box of the Holy Mother of God",
     "observance_ids": [
      "fifth_sunday_after_pentecost",
      "feast_of_the_discovery_of_st_mary_box"
@@ -12502,7 +12502,7 @@
     ]
    },
    "4:-54": {
-    "feast": "Sts. Ghevond the Priest and His Companion Bishops, Priests and Deacons",
+    "feast": "Sts. Ghevond and the Ghevondian Priests",
     "observance_ids": [
      "ghevond"
     ],
@@ -13545,7 +13545,7 @@
     ]
    },
    "5:84": {
-    "feast": "Fifth Sunday after Pentecost — Feast of the Discovery of the Box of St. Mary the Mother of God",
+    "feast": "Fifth Sunday after Pentecost — Feast of the Discovery of the Box of the Holy Mother of God",
     "observance_ids": [
      "fifth_sunday_after_pentecost",
      "feast_of_the_discovery_of_st_mary_box"
@@ -13766,7 +13766,7 @@
     ]
    },
    "5:-36": {
-    "feast": "Thirteenth day of Great Lent — Sts. Cyril the Patriarch of Jerusalem, and Cyril the Bishop and His Mother Anna",
+    "feast": "Thirteenth day of Great Lent — Sts. Cyril the Patriarch of Jerusalem, and the Other Cyril the Bishop and His Mother Anna",
     "observance_ids": [
      "thirteenth_day_of_great_lent",
      "cyril_of_jerusalem_cyril_and_anna"
@@ -14377,7 +14377,7 @@
     ]
    },
    "3:-36": {
-    "feast": "Thirteenth day of Great Lent — Sts. Cyril the Patriarch of Jerusalem, and Cyril the Bishop and His Mother Anna",
+    "feast": "Thirteenth day of Great Lent — Sts. Cyril the Patriarch of Jerusalem, and the Other Cyril the Bishop and His Mother Anna",
     "observance_ids": [
      "thirteenth_day_of_great_lent",
      "cyril_of_jerusalem_cyril_and_anna"
@@ -15752,7 +15752,7 @@
     ]
    },
    "4:-36": {
-    "feast": "Thirteenth day of Great Lent — Sts. Cyril the Patriarch of Jerusalem, and Cyril the Bishop and His Mother Anna",
+    "feast": "Thirteenth day of Great Lent — Sts. Cyril the Patriarch of Jerusalem, and the Other Cyril the Bishop and His Mother Anna",
     "observance_ids": [
      "thirteenth_day_of_great_lent",
      "cyril_of_jerusalem_cyril_and_anna"
@@ -15898,7 +15898,7 @@
     ]
    },
    "4:84": {
-    "feast": "Fifth Sunday after Pentecost — Feast of the Discovery of the Box of St. Mary the Mother of God",
+    "feast": "Fifth Sunday after Pentecost — Feast of the Discovery of the Box of the Holy Mother of God",
     "observance_ids": [
      "fifth_sunday_after_pentecost",
      "feast_of_the_discovery_of_st_mary_box"
@@ -16481,7 +16481,7 @@
     ]
    },
    "0:85": {
-    "feast": "Sts. Callistratus of Africa and His 49 Companion Martyrs, and Lucian the Priest of Antioch",
+    "feast": "Sts. Callistratus of Africa and His Forty-Nine Companion Martyrs, and Lucian the Priest of Antioch",
     "observance_ids": [
      "callistratus_and_his_companions"
     ],
@@ -17278,7 +17278,7 @@
     ]
    },
    "-54": {
-    "feast": "Sts. Ghevond the Priest and His Companion Bishops, Priests and Deacons",
+    "feast": "Sts. Ghevond and the Ghevondian Priests",
     "observance_ids": [
      "ghevond"
     ],
@@ -17530,7 +17530,7 @@
     ]
    },
    "85": {
-    "feast": "Sts. Callistratus of Africa and His 49 Companion Martyrs, and Lucian the Priest of Antioch",
+    "feast": "Sts. Callistratus of Africa and His Forty-Nine Companion Martyrs, and Lucian the Priest of Antioch",
     "observance_ids": [
      "callistratus_and_his_companions"
     ],
@@ -18316,7 +18316,7 @@
     ]
    },
    "84": {
-    "feast": "Fifth Sunday after Pentecost — Feast of the Discovery of the Box of St. Mary the Mother of God",
+    "feast": "Fifth Sunday after Pentecost — Feast of the Discovery of the Box of the Holy Mother of God",
     "observance_ids": [
      "fifth_sunday_after_pentecost",
      "feast_of_the_discovery_of_st_mary_box"
@@ -19353,7 +19353,7 @@
     ]
    },
    "-36": {
-    "feast": "Thirteenth day of Great Lent — Sts. Cyril the Patriarch of Jerusalem, and Cyril the Bishop and His Mother Anna",
+    "feast": "Thirteenth day of Great Lent — Sts. Cyril the Patriarch of Jerusalem, and the Other Cyril the Bishop and His Mother Anna",
     "observance_ids": [
      "thirteenth_day_of_great_lent",
      "cyril_of_jerusalem_cyril_and_anna"
@@ -22100,7 +22100,7 @@
     ]
    },
    "48:2:Mon": {
-    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
     ],
@@ -22220,7 +22220,7 @@
     ]
    },
    "52:5:Tue": {
-    "feast": "St. Theodore (Asdvadzadoor) the Martyr",
+    "feast": "St. Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
      "theodoron_the_martyr"
     ],
@@ -22372,7 +22372,7 @@
     ]
    },
    "49:2:Mon": {
-    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
     ],
@@ -23160,7 +23160,7 @@
     ]
    },
    "51:2:Mon": {
-    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
     ],
@@ -23352,7 +23352,7 @@
     ]
    },
    "47:2:Mon": {
-    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
     ],
@@ -23363,7 +23363,7 @@
     ]
    },
    "51:5:Mon": {
-    "feast": "Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+    "feast": "Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
      "abraham_and_khoren_moneyless_and_theodoron"
     ],
@@ -23387,7 +23387,7 @@
     ]
    },
    "52:2:Tue": {
-    "feast": "Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "jacoc_and_themistocles"
     ],
@@ -23487,7 +23487,7 @@
     ]
    },
    "46:2:Mon": {
-    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
     ],
@@ -23584,7 +23584,7 @@
     ]
    },
    "50:1:Mon": {
-    "feast": "The Holy Virgins Juliana and Basilla, and Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+    "feast": "The Holy Virgins Juliana and Basilla, and Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
      "virgins_juliana_and_basilla_with_abraham_and_khoren"
     ],
@@ -23642,7 +23642,7 @@
     ]
    },
    "50:2:Mon": {
-    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
     ],
@@ -24077,7 +24077,7 @@
     ]
    },
    "48:4:Mon": {
-    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
     ],
@@ -24197,7 +24197,7 @@
     ]
    },
    "52:2:Tue": {
-    "feast": "St. Theodore (Asdvadzadoor) the Martyr",
+    "feast": "St. Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
      "theodoron_the_martyr"
     ],
@@ -24349,7 +24349,7 @@
     ]
    },
    "49:4:Mon": {
-    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
     ],
@@ -25137,7 +25137,7 @@
     ]
    },
    "51:5:Mon": {
-    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
     ],
@@ -25329,7 +25329,7 @@
     ]
    },
    "47:4:Mon": {
-    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
     ],
@@ -25340,7 +25340,7 @@
     ]
    },
    "51:2:Mon": {
-    "feast": "Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+    "feast": "Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
      "abraham_and_khoren_moneyless_and_theodoron"
     ],
@@ -25364,7 +25364,7 @@
     ]
    },
    "52:5:Tue": {
-    "feast": "Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "jacoc_and_themistocles"
     ],
@@ -25464,7 +25464,7 @@
     ]
    },
    "46:4:Mon": {
-    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
     ],
@@ -25561,7 +25561,7 @@
     ]
    },
    "50:6:Mon": {
-    "feast": "The Holy Virgins Juliana and Basilla, and Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+    "feast": "The Holy Virgins Juliana and Basilla, and Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
      "virgins_juliana_and_basilla_with_abraham_and_khoren"
     ],
@@ -25619,7 +25619,7 @@
     ]
    },
    "50:5:Mon": {
-    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
     ],
@@ -25778,7 +25778,7 @@
     ]
    },
    "2:Mon": {
-    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
     ],
@@ -25912,7 +25912,7 @@
   },
   "PnSaintMD": {
    "cyricus_and_his:01-21": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -25952,7 +25952,7 @@
     ]
    },
    "cyricus_and_his:01-23": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -26027,7 +26027,7 @@
     ]
    },
    "cyricus_and_his:01-24": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -26185,7 +26185,7 @@
     ]
    },
    "cyricus_and_his:01-22": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -26382,7 +26382,7 @@
   },
   "PnSaintB": {
    "6:cyricus_and_his": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -26422,7 +26422,7 @@
     ]
    },
    "3:cyricus_and_his": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -26509,7 +26509,7 @@
     ]
    },
    "5:cyricus_and_his": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -26729,7 +26729,7 @@
     ]
    },
    "2:cyricus_and_his": {
-    "feast": "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "vahan_of_goghtn",
@@ -26769,7 +26769,7 @@
     ]
    },
    "4:cyricus_and_his": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -26954,7 +26954,7 @@
   },
   "PnSaint": {
    "cyricus_and_his": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -27091,7 +27091,7 @@
     ]
    },
    "15:2:Mon": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -27166,7 +27166,7 @@
     ]
    },
    "26:1:Tue": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -27263,7 +27263,7 @@
     ]
    },
    "22:2:Mon": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -27361,7 +27361,7 @@
     ]
    },
    "11:1:Thu": {
-    "feast": "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "vahan_of_goghtn",
@@ -27437,7 +27437,7 @@
     ]
    },
    "18:1:Thu": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -27638,7 +27638,7 @@
     ]
    },
    "26:2:Thu": {
-    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
     "observance_ids": [
      "adrian_and_his_wife"
     ],
@@ -27818,7 +27818,7 @@
     ]
    },
    "15:0:Mon": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -27893,7 +27893,7 @@
     ]
    },
    "26:2:Tue": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -27990,7 +27990,7 @@
     ]
    },
    "22:1:Mon": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -28088,7 +28088,7 @@
     ]
    },
    "11:0:Thu": {
-    "feast": "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "vahan_of_goghtn",
@@ -28164,7 +28164,7 @@
     ]
    },
    "18:1:Thu": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -28365,7 +28365,7 @@
     ]
    },
    "26:1:Thu": {
-    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
     "observance_ids": [
      "adrian_and_his_wife"
     ],
@@ -31125,7 +31125,7 @@
     ]
    },
    "cyricus_and_his:07-29": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -31354,7 +31354,7 @@
     ]
    },
    "cyricus_and_his:08-02": {
-    "feast": "St. Vahan of Goghtn — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "St. Vahan of Goghtn — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "vahan_of_goghtn",
      "gordius_polyeuctus_and_grigoris"
@@ -31579,7 +31579,7 @@
     ]
    },
    "adrian_and_his:08-08": {
-    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
     "observance_ids": [
      "adrian_and_his_wife"
     ],
@@ -32467,7 +32467,7 @@
     ]
    },
    "1:cyricus_and_his": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -32765,7 +32765,7 @@
     ]
    },
    "1:adrian_and_his": {
-    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
     "observance_ids": [
      "adrian_and_his_wife"
     ],
@@ -34227,7 +34227,7 @@
     ]
    },
    "adrian_and_his:09-04": {
-    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
     "observance_ids": [
      "adrian_and_his_wife"
     ],
@@ -34249,7 +34249,7 @@
     ]
    },
    "john_the_forerunner:08-27": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -34430,7 +34430,7 @@
     ]
    },
    "abraham_and_khoren:09-06": {
-    "feast": "Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+    "feast": "Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
      "abraham_and_khoren_moneyless_and_theodoron"
     ],
@@ -34590,7 +34590,7 @@
     ]
    },
    "john_the_forerunner:08-30": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -34613,7 +34613,7 @@
     ]
    },
    "john_the_forerunner:09-01": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -34650,7 +34650,7 @@
     ]
    },
    "john_the_forerunner:08-29": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -34777,7 +34777,7 @@
     ]
    },
    "john_the_forerunner:08-28": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -34789,7 +34789,7 @@
     ]
    },
    "adrian_and_his:09-05": {
-    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
     "observance_ids": [
      "adrian_and_his_wife"
     ],
@@ -34977,7 +34977,7 @@
     ]
    },
    "john_the_forerunner:08-31": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -35128,7 +35128,7 @@
     ]
    },
    "abraham_and_khoren:09-07": {
-    "feast": "Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+    "feast": "Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
      "abraham_and_khoren_moneyless_and_theodoron"
     ],
@@ -35176,7 +35176,7 @@
     ]
    },
    "john_the_forerunner:09-02": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -35305,7 +35305,7 @@
     ]
    },
    "5:adrian_and_his": {
-    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
     "observance_ids": [
      "adrian_and_his_wife"
     ],
@@ -35327,7 +35327,7 @@
     ]
    },
    "3:john_the_forerunner": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -35481,7 +35481,7 @@
     ]
    },
    "3:abraham_and_khoren": {
-    "feast": "Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+    "feast": "Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
      "abraham_and_khoren_moneyless_and_theodoron"
     ],
@@ -35629,7 +35629,7 @@
     ]
    },
    "2:john_the_forerunner": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -35677,7 +35677,7 @@
     ]
    },
    "5:john_the_forerunner": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -35728,7 +35728,7 @@
     ]
    },
    "6:john_the_forerunner": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -35984,7 +35984,7 @@
     ]
    },
    "3:adrian_and_his": {
-    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
     "observance_ids": [
      "adrian_and_his_wife"
     ],
@@ -36145,7 +36145,7 @@
     ]
    },
    "0:john_the_forerunner": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -36185,7 +36185,7 @@
     ]
    },
    "1:john_the_forerunner": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -36221,7 +36221,7 @@
     ]
    },
    "4:john_the_forerunner": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -36323,7 +36323,7 @@
     ]
    },
    "adrian_and_his": {
-    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
     "observance_ids": [
      "adrian_and_his_wife"
     ],
@@ -36334,7 +36334,7 @@
     ]
    },
    "john_the_forerunner": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -36473,7 +36473,7 @@
     ]
    },
    "Tue:09-04": {
-    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
     "observance_ids": [
      "adrian_and_his_wife"
     ],
@@ -36495,7 +36495,7 @@
     ]
    },
    "Mon:08-27": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -36676,7 +36676,7 @@
     ]
    },
    "Thu:09-06": {
-    "feast": "Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+    "feast": "Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
      "abraham_and_khoren_moneyless_and_theodoron"
     ],
@@ -36836,7 +36836,7 @@
     ]
    },
    "Mon:08-30": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -36859,7 +36859,7 @@
     ]
    },
    "Mon:09-01": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -36896,7 +36896,7 @@
     ]
    },
    "Mon:08-29": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -37049,7 +37049,7 @@
     ]
    },
    "Mon:08-28": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -37061,7 +37061,7 @@
     ]
    },
    "Tue:09-05": {
-    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
     "observance_ids": [
      "adrian_and_his_wife"
     ],
@@ -37286,7 +37286,7 @@
     ]
    },
    "Mon:08-31": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -37437,7 +37437,7 @@
     ]
    },
    "Thu:09-07": {
-    "feast": "Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+    "feast": "Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
      "abraham_and_khoren_moneyless_and_theodoron"
     ],
@@ -37485,7 +37485,7 @@
     ]
    },
    "Mon:09-02": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -37614,7 +37614,7 @@
     ]
    },
    "28:3:Tue": {
-    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
     "observance_ids": [
      "adrian_and_his_wife"
     ],
@@ -37636,7 +37636,7 @@
     ]
    },
    "28:2:Mon": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -37738,7 +37738,7 @@
     ]
    },
    "28:3:Thu": {
-    "feast": "Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+    "feast": "Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
      "abraham_and_khoren_moneyless_and_theodoron"
     ],
@@ -37803,7 +37803,7 @@
     ]
    },
    "21:2:Mon": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -37953,7 +37953,7 @@
     ]
    },
    "28:0:Tue": {
-    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
     "observance_ids": [
      "adrian_and_his_wife"
     ],
@@ -37975,7 +37975,7 @@
     ]
    },
    "28:2:Mon": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -38077,7 +38077,7 @@
     ]
    },
    "28:0:Thu": {
-    "feast": "Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+    "feast": "Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
      "abraham_and_khoren_moneyless_and_theodoron"
     ],
@@ -38142,7 +38142,7 @@
     ]
    },
    "21:1:Mon": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -38386,7 +38386,7 @@
     ]
    },
    "st_aret_and:10-20": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -38621,7 +38621,7 @@
     ]
    },
    "st_aret_and:10-25": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -38799,7 +38799,7 @@
     ]
    },
    "meletius_bishop_of:11-14": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -39043,7 +39043,7 @@
     ]
    },
    "demetrios_the_martyr:11-09": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -39209,7 +39209,7 @@
     ]
    },
    "meletius_bishop_of:11-13": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -39317,7 +39317,7 @@
     ]
    },
    "demetrios_the_martyr:11-08": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -39752,7 +39752,7 @@
     ]
    },
    "st_aret_and:10-23": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -39972,7 +39972,7 @@
     ]
    },
    "st_aret_and:10-22": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -40223,7 +40223,7 @@
     ]
    },
    "st_aret_and:10-26": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -40356,7 +40356,7 @@
     ]
    },
    "meletius_bishop_of:11-11": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -40404,7 +40404,7 @@
     ]
    },
    "meletius_bishop_of:11-10": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -40839,7 +40839,7 @@
     ]
    },
    "st_aret_and:10-21": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -41132,7 +41132,7 @@
     ]
    },
    "st_aret_and:10-24": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -41218,7 +41218,7 @@
     ]
    },
    "meletius_bishop_of:11-12": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -41388,7 +41388,7 @@
     ]
    },
    "0:st_aret_and": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -41555,7 +41555,7 @@
     ]
    },
    "1:st_aret_and": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -42133,7 +42133,7 @@
     ]
    },
    "1:meletius_bishop_of": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -42533,7 +42533,7 @@
     ]
    },
    "6:st_aret_and": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -42651,7 +42651,7 @@
     ]
    },
    "5:st_aret_and": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -42714,7 +42714,7 @@
     ]
    },
    "4:st_aret_and": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -42952,7 +42952,7 @@
     ]
    },
    "3:st_aret_and": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -42964,7 +42964,7 @@
     ]
    },
    "3:meletius_bishop_of": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -43261,7 +43261,7 @@
     ]
    },
    "6:meletius_bishop_of": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -43422,7 +43422,7 @@
     ]
    },
    "2:st_aret_and": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -43834,7 +43834,7 @@
     ]
    },
    "0:demetrios_the_martyr": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -44129,7 +44129,7 @@
     ]
    },
    "st_aret_and": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -44552,7 +44552,7 @@
     ]
    },
    "Thu:10-20": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -44787,7 +44787,7 @@
     ]
    },
    "Thu:10-25": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -44965,7 +44965,7 @@
     ]
    },
    "Tue:11-14": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -45116,7 +45116,7 @@
     ]
    },
    "Thu:11-17": {
-    "feast": "Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+    "feast": "Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
      "abraham_and_khoren_moneyless_and_theodoron"
     ],
@@ -45221,7 +45221,7 @@
     ]
    },
    "Tue:11-09": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -45387,7 +45387,7 @@
     ]
    },
    "Tue:11-13": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -45495,7 +45495,7 @@
     ]
    },
    "Tue:11-08": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -45930,7 +45930,7 @@
     ]
    },
    "Thu:10-23": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -46150,7 +46150,7 @@
     ]
    },
    "Thu:10-22": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -46401,7 +46401,7 @@
     ]
    },
    "Thu:10-26": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -46534,7 +46534,7 @@
     ]
    },
    "Tue:11-11": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -46582,7 +46582,7 @@
     ]
    },
    "Tue:11-10": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -46932,7 +46932,7 @@
     ]
    },
    "Tue:11-15": {
-    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
     "observance_ids": [
      "adrian_and_his_wife"
     ],
@@ -47040,7 +47040,7 @@
     ]
    },
    "Thu:10-21": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -47345,7 +47345,7 @@
     ]
    },
    "Thu:10-24": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -47431,7 +47431,7 @@
     ]
    },
    "Tue:11-12": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -47637,7 +47637,7 @@
     ]
    },
    "69:5:Thu": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -47801,7 +47801,7 @@
     ]
    },
    "62:5:Thu": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -47884,7 +47884,7 @@
     ]
    },
    "62:8:Tue": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -48014,7 +48014,7 @@
     ]
    },
    "69:8:Tue": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -48515,7 +48515,7 @@
     ]
    },
    "69:4:Thu": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -48679,7 +48679,7 @@
     ]
    },
    "62:3:Thu": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -48762,7 +48762,7 @@
     ]
    },
    "62:0:Tue": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -48892,7 +48892,7 @@
     ]
    },
    "69:1:Tue": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -49420,7 +49420,7 @@
     ]
    },
    "3:Tue": {
-    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
     "observance_ids": [
      "adrian_and_his_wife"
     ],
@@ -49431,7 +49431,7 @@
     ]
    },
    "2:Mon": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -49508,7 +49508,7 @@
     ]
    },
    "3:Thu": {
-    "feast": "Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+    "feast": "Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
      "abraham_and_khoren_moneyless_and_theodoron"
     ],
@@ -49677,7 +49677,7 @@
     ]
    },
    "5:Thu": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -49842,7 +49842,7 @@
     ]
    },
    "8:Tue": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -50218,7 +50218,7 @@
     ]
    },
    "15": {
-    "feast": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "feast": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "observance_ids": [
      "stephen_of_oulnia_and_martyrs"
     ],
@@ -50645,7 +50645,7 @@
     ]
    },
    "39": {
-    "feast": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "feast": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -51003,7 +51003,7 @@
     ]
    },
    "58": {
-    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "feast": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "observance_ids": [
      "demetrios_the_martyr_and_basil"
     ],
@@ -51882,7 +51882,7 @@
     ]
    },
    "48:15": {
-    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
     ],
@@ -52061,7 +52061,7 @@
     ]
    },
    "52:37": {
-    "feast": "St. Theodore (Asdvadzadoor) the Martyr",
+    "feast": "St. Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
      "theodoron_the_martyr"
     ],
@@ -52330,7 +52330,7 @@
     ]
    },
    "49:15": {
-    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
     ],
@@ -53659,7 +53659,7 @@
     ]
    },
    "51:15": {
-    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
     ],
@@ -53953,7 +53953,7 @@
     ]
    },
    "47:15": {
-    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
     ],
@@ -53964,7 +53964,7 @@
     ]
    },
    "51:36": {
-    "feast": "Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+    "feast": "Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
      "abraham_and_khoren_moneyless_and_theodoron"
     ],
@@ -53988,7 +53988,7 @@
     ]
    },
    "52:16": {
-    "feast": "Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "jacoc_and_themistocles"
     ],
@@ -54159,7 +54159,7 @@
     ]
    },
    "46:15": {
-    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
     ],
@@ -54370,7 +54370,7 @@
     ]
    },
    "50:8": {
-    "feast": "The Holy Virgins Juliana and Basilla, and Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+    "feast": "The Holy Virgins Juliana and Basilla, and Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
      "virgins_juliana_and_basilla_with_abraham_and_khoren"
     ],
@@ -54492,7 +54492,7 @@
     ]
    },
    "50:15": {
-    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
     ],
@@ -54754,7 +54754,7 @@
     ]
    },
    "15": {
-    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+    "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
     "observance_ids": [
      "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
     ],
@@ -54897,7 +54897,7 @@
     ]
    },
    "47:64": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -55124,7 +55124,7 @@
     ]
    },
    "50:65": {
-    "feast": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "gordius_polyeuctus_and_grigoris"
@@ -55376,7 +55376,7 @@
     ]
    },
    "51:67": {
-    "feast": "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "feast": "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "observance_ids": [
      "cyricus_and_his_mother",
      "vahan_of_goghtn",
@@ -55839,7 +55839,7 @@
     ]
    },
    "50:74": {
-    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+    "feast": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
     "observance_ids": [
      "adrian_and_his_wife"
     ],

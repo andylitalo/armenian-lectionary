@@ -14,13 +14,14 @@ For 3.0.0 (this entry is held for the 3.0.0 release, not for a 2.x patch):
   fall in 2026 on a year where they do, was compared with the Companion in both languages.
   Its wording is served where it is clearer or more correct than ours, where it identifies
   a saint (a see, a role, a missing name) or follows the Armenian more closely, and only
-  as far as the Armenian supports it. **65 observances change their English name**: 43
-  take the Companion's wording, 15 of them after a slip in its text is corrected
-  (`Cilcia` → `Cilicia`, `Bythnia` → `Bithynia`, `Lucien` → `Lucian`, …), 3 keep ours and
-  add only the part of the Companion's wording the Armenian supports, and 4 ids that name
-  a whole merged day are recomposed from their parts. Adopted wording is written in our
-  house style (capitals, `Sts.` before a list, no serial comma). Differences of style
-  alone keep ours, as do our spellings of names (`Atom`, not `Adom`), every great feast's
+  as far as the Armenian and the 1915 print support it. **65 observances change their
+  English name**: 43 take the Companion's wording, 14 more after a slip in its text is
+  corrected (`Bythnia` → `Bithynia`, `Lyconia` → `Lycaonia`, `Lucien` → `Lucian`, …), 4
+  keep ours and add only the part of the Companion's wording the Armenian supports, and 4
+  ids that name a whole merged day are recomposed from their parts. Adopted wording is
+  written in our house style (capitals, `Sts.` before a list, no serial comma) and our
+  transliteration (`Hakovik`, not `Hakoveek`). Differences of style alone keep ours, as do
+  our spellings of names (`Atom`, not `Adom`), every great feast's
   capitalized name, the calendar labels and the day each observance falls on. One
   Armenian name changes: `apostles_ananias_matthias_barnabas` now reads `Մատաթիայ …
   Սիղուանոսի`, as the print has it (p538.001–004) and matching its English (Matthias,
@@ -40,8 +41,8 @@ For 3.0.0 (this entry is held for the 3.0.0 release, not for a 2.x patch):
   the Mother of God, and the Genocide Remembrance on Apr 24) and the Annunciation composite
   now resolve through the observance catalog by id, like the pre-Lent cohort already did,
   so a rename in the review TSV reaches them without an `engine.py` edit.
-- `dev/refresh_artifact_names.py --renamed-from REF` moves `saint_schedule.json` alias keys
-  that hold an earlier approved name, through the id `REF`'s review TSV gave that text.
+- `dev/refresh_artifact_names.py` now also moves a `saint_schedule.json` alias key that
+  holds an earlier approved name, through the id a stored label gives the same text.
 
 ## [2.2.0] — 2026-12-10
 

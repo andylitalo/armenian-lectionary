@@ -95,18 +95,25 @@ it is checked against. The rule:
   Antiochene Cyprian and Justina), `gregory_the_illuminator_sons_and_grandsons` (calls Daniel
   a grandson), `patriarchs_barlaam_anthimus_irenaeus` (drops `Patriarchs`, հայրապետացն) and
   `menas_hermogenes_eugraphus_and_poor_men` (`Patriarch of Alexandria`, which the Armenian
-  does not say). Three take ours plus only the part the Armenian supports: Etchmiadzin's
-  feast keeps `Dedication` (Նաւակատիք), the Genocide Remembrance keeps `(1915)`, and
-  `patriarchs_ignatius_the_bishop` keeps `Patriarchs` while taking Niphigerd for Marv. No
-  Theodore is given another Theodore's epithet or city: the Lenten Saturday's is `the General`
-  because its Armenian and the print say so; Aug 6's (`adrian_and_his_wife`) and Dec 22's
-  (`theodoron_the_martyr`, Աստուածատուր) have no epithet or city in the Armenian or the print
-  (p527.019–021, p548.010), so the Companion's `of Amasea` is not taken for either, and Aug
-  6 keeps our `Theodore Stratelates`.
-- **Its spellings are corrected where they are slips**, and the row's note says so (15 ids):
-  `Cilcia`, `Bythnia`, `Lyconia`, `Trebizonde`, `Onophrius`, `Euphraxis`, `Theopistus`,
+  does not say). Four take ours plus only the part the Armenian supports: Etchmiadzin's
+  feast keeps `Dedication` (Նաւակատիք), the Genocide Remembrance keeps `(1915)`,
+  `patriarchs_ignatius_the_bishop` keeps `Patriarchs` while taking Niphigerd for Marv, and
+  `ghevond` names the Ghevondian priests (p465.042 «Ղեւոնդեանց քահանայից») rather than the
+  Companion's bishops, priests and deacons. Where the print names a saint differently from
+  our English, the print's name is served (`the Other Cyril`, p468.031; `Basiliscus`,
+  p542.005). No Theodore carries another Theodore's epithet or city: the Lenten Saturday's
+  is `the General` because its Armenian and the print say so (p467.041); Aug 6's
+  (`adrian_and_his_wife`) and Dec 22's (`theodoron_the_martyr`, Աստուածատուր) have no
+  epithet or city in the Armenian or the print (p527.019–021, p548.010), so they have none
+  here either: not the Companion's `of Amasea`, and no longer our `Stratelates` for Aug 6.
+- **Its spellings are corrected where they are slips**, and the row's note says so (14 ids):
+  `Bythnia`, `Lyconia`, `Trebizonde`, `Onophrius`, `Euphraxis`, `Theopistus`,
   `Aquiphesimeus`, `Cesarea` and others, and the French `Lucien`, `Damien`, `Eugene`, become
   the English forms already used in the corpus.
+- **Armenian names are transliterated as the catalog already does it**: Western consonants
+  (`Sarkis`, `Mardiros`, `Vartan`) and `ou` for ու (`Housik`, `Tatoul`, `Sandoukht`,
+  `Oulnia`), never the Companion's `oo`/`ee`. So `Hakovik` (Յակովիկ), `Zeitoun` and
+  `Asdvadzadour` (Աստուածատուր), not `Hakoveek`, `Zeytoon` and `Asdvadzadoor`.
 - **Ours is kept** where the difference is only style; where the Companion's English drops
   someone its own Armenian names (Febronia on Sep 22, Myron, `the Other Nicholas`, `the
   Relative of Christ`, Saint Mary's mother Anna); and where its spelling of a name we already
@@ -131,13 +138,15 @@ it is checked against. The rule:
 
 In the review TSV each changed row's note starts `3.0.0:` and says why, then `previously:`
 with any earlier note: `wording adopted from …, in our house style` (43 ids), the same
-with `a slip in its text corrected` (15), `ours, with the part of …'s wording the Armenian
-supports` (3), and `kept ours` (5, unchanged names). Four ids name a whole merged day
+with `a slip in its text corrected` (14), `ours, with the part of …'s wording the Armenian
+supports` (4), and `kept ours` (5, unchanged names). Four ids name a whole merged day
 rather than one commemoration (`abraham_and_khoren_moneyless_and_theodoron`,
 `gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles`,
 `patriarchs_ignatius_the_bishop_and_companions`, and
-`virgins_juliana_and_basilla_with_abraham_and_khoren`, 2024-11-25); they are recomposed from
-their parts' current wording, so 43 + 15 + 3 + 4 = 65 English names change in all. The one
+`virgins_juliana_and_basilla_with_abraham_and_khoren`, 2024-11-25); they are recomposed by
+hand from their parts' current wording, so 43 + 14 + 4 + 4 = 65 English names change in
+all. Their `component_ids` are empty, so a later rename of a part does not reach them: it
+must be repeated in the merged day's row. The one
 Armenian change, `apostles_ananias_matthias_barnabas` (`Մատաթիայ … Սիղուանոսի` for the
 source's `Մատթէի … Սիւղիանոսի`), follows the print (p538.001–004), not the Companion alone.
 

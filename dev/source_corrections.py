@@ -400,8 +400,9 @@ _FEAST_CANON_RULES = (
     # commemoration, which they are.
     ("presentation_of_the_holy_mother", "Presentation of the Holy Mother of God to the Temple",
      lambda c: c.lower().startswith("presentation of the holy mother of god to the temple")),
-    # St. Theodore the Recruit: the scrape says "the General", the Tonats'oyts table
-    # "the Tyron" (Greek Tiron/Recruit) -- the same soldier-martyr.
+    # St. Theodore the General, as the print names him (p467.041 «Տօն է սրբոյն Թէոդորոսի
+    # զօրավարին») and as the source's Armenian does every year. The source's English says
+    # "the Tyron" every year but 2016-02-13, where it says "the General": one observance.
     ("theodore_the_tyron", "St. Theodore the General",
      lambda c: "Theodore the Tyron" in c or "Theodore the General" in c),
 )

@@ -134,6 +134,63 @@ class TestASecondCorrectionResolvesById(_SyntheticCatalog):
             schedule["PN"]["sequence"][0]["observance_ids"], ["new_id"])
 
 
+class TestAnAliasFollowsItsLabelsIds(_SyntheticCatalog):
+    """Alias keys carry no ids. A key corrected in an earlier round is neither a
+    ``source_en`` nor today's ``approved_en``, so the text lookup passes it through; it
+    moves through the id a stored label gives the same text instead."""
+
+    def test_a_stale_alias_moves_with_the_label_it_was_corrected_with(self):
+        self._use_catalog({"a_saint": "St. A, Renamed", "b_saint": "St. B"})
+        schedule = {"PN": {
+            "sequence": [{"id": "ab", "label": f"St. A{_OBSERVANCE_SEP}St. B",
+                          "observance_ids": ["a_saint", "b_saint"]}],
+            "aliases": {"St. A": "ab", f"Fast day{_OBSERVANCE_SEP}St. A": "ab"},
+        }}
+
+        refresh_mod.refresh(schedule)
+
+        self.assertEqual(set(schedule["PN"]["aliases"]),
+                         {"St. A, Renamed", f"Fast day{_OBSERVANCE_SEP}St. A, Renamed"})
+
+    def test_an_alias_no_label_names_is_left_alone(self):
+        self._use_catalog({"a_saint": "St. A"})
+        schedule = {"PN": {
+            "sequence": [{"id": "a", "label": "St. A", "observance_ids": ["a_saint"]}],
+            "aliases": {"Some Observed Label": "a"},
+        }}
+
+        self.assertEqual(refresh_mod.refresh(schedule), [])
+        self.assertEqual(schedule["PN"]["aliases"], {"Some Observed Label": "a"})
+
+
+class TestTheShippedAliasesAreCurrent(unittest.TestCase):
+    """Every component of every ``saint_schedule.json`` label and alias key is a name the
+    review TSV states now: an ``approved_en`` or a ``source_en``. A stale or draft name
+    there is text nothing serves. Needs no cache."""
+
+    # On main before 3.0.0, and not a name of the entry it points to (third_day_of).
+    DECLARED = {"Ninth day of the Assumption"}
+
+    def test_every_component_is_a_current_name(self):
+        import csv
+        import json
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, "dev", "observance_name_review.tsv"),
+                  encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh, delimiter="\t"))
+        known = {r["approved_en"] for r in rows} | {r["source_en"] for r in rows}
+        with open(os.path.join(root, "armenian_lectionary", "data", "saint_schedule.json"),
+                  encoding="utf-8") as fh:
+            schedule = json.load(fh)
+        stale = set()
+        for zone in schedule.values():
+            texts = list(zone.get("aliases") or {})
+            texts += [e.get("label", "") for e in zone.get("sequence", [])]
+            for text in texts:
+                stale |= {c for c in text.split(_OBSERVANCE_SEP) if c not in known}
+        self.assertEqual(stale, self.DECLARED)
+
+
 class TestTextForId(_SyntheticCatalog):
     def test_returns_the_catalog_text(self):
         self._use_catalog({"an_id": "The Text"})

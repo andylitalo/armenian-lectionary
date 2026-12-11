@@ -20,12 +20,12 @@
   "status": "ok"
  },
  "Annunciation to the Virgin Mary": {
-  "approved_en": "Feast of the Annunciation to the Mother of God",
+  "approved_en": "Feast of the Annunciation to the Holy Mother of God",
   "approved_hy": "Աւետումն սրբուհւոյ Աստուածածնի",
   "id": "annunciation_to_the_virgin",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: Mother of God, as the Armenian Աստուածածնի",
+  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: Holy Mother of God, as the Armenian սրբուհւոյ Աստուածածնի and the print (p486.057 «Սուրբ աստուածածնի Աւետեաց»)",
   "source_hy": "Աւետումն սրբուհւոյ Աստուածածնի",
   "status": "fixed"
  },
@@ -97,7 +97,7 @@
   "is_fast": "",
   "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: Nicaea, the usual English spelling; previously: 'Nicea' -- the usual English is Nicaea (or Nicea). Accepted as a variant, not folded. Confirm the preferred form.",
   "source_hy": "Նիկիոյ սուրբ ժողովոյն երեք հարիւր տասն եւ ութ հայրապետացն (325 թ.)",
-  "status": "review"
+  "status": "fixed"
  },
  "Discovery of Relics of St. Gregoris the Catholicos of Aghvank, and the Holy Fathers Tatоul, Varus and Thomas, Anton and Cronides, and the Seven Herbivorous Hermits": {
   "approved_en": "Discovery of the Relics of St. Grigoris the Catholicos of Aghvank, and the Holy Fathers Tatoul, Varus and Thomas, Anton and Cronides, and the Seven Herbivorous Hermits, who reposed at the Monastery of Innaknya",
@@ -460,12 +460,12 @@
   "status": "ok"
  },
  "Feast of the Discovery of St. Mary’s Box": {
-  "approved_en": "Feast of the Discovery of the Box of St. Mary the Mother of God",
+  "approved_en": "Feast of the Discovery of the Box of the Holy Mother of God",
   "approved_hy": "Գիւտ տփոյ սրբուհւոյ Աստուածածնի",
   "id": "feast_of_the_discovery_of_st_mary_box",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: Mother of God, as the Armenian Աստուածածնի; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: Holy Mother of God, as the Armenian սրբուհւոյ Աստուածածնի, like the Belt and the Conception; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Գիւտ տփոյ սրբուհւոյ Աստուածածնի",
   "status": "fixed"
  },
@@ -1389,6 +1389,16 @@
   "source_hy": "Սրբոց հայրապետացն Աթանասի եւ Կիւրղի եւ Գրիգորի Աստուածաբանին",
   "status": "fixed"
  },
+ "Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris": {
+  "approved_en": "Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
+  "approved_hy": "Սրբոց վկայիցն Գորդիոսի, Պօղիքտոսի եւ Գրիգորիսի",
+  "id": "gordius_polyeuctus_and_grigoris",
+  "is_comm": "x",
+  "is_fast": "",
+  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style, a slip in its text corrected: identifies each saint; Cesarea -> Caesarea, Poleuctus -> Polyeuctus, Krikoris -> Grigoris; \"Holy Martyrs\" as the Armenian սրբոց վկայիցն, like martyrs_antoninus_theophilus_anicetus; previously: one half of a packed day (First Volume p.461, \"the Holy Martyrs: Gordius, Polyeuctus and Grigoris\", its own canon). The source never publishes it alone -- always behind Cyricus or Vahan -- so source_hy is empty and the Armenian is stated from the run it appears in, capitalised as a component.",
+  "source_hy": "",
+  "status": "split"
+ },
  "Holy Prophets Ezekiel, Ezra and Zachariah the Father of John the Baptist": {
   "approved_en": "Holy Prophets Ezekiel, Ezra and Zachariah the Father of John the Baptist",
   "approved_hy": "Սրբոց մարգարէիցն Եզեկիէլի, Եզրի եւ Զաքարիայի` հօրն Յովհաննու Մկրտչի",
@@ -1775,7 +1785,7 @@
   "id": "patriarchs_ignatius_the_bishop_and_companions",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: composed from its parts' current wording (patriarchs_ignatius_the_bishop); the day assignment is the engine's; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "3.0.0: hand-composed from its parts' current wording (patriarchs_ignatius_the_bishop); a later rename of a part does not reach it; the day assignment is the engine's; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Սրբոց հայրապետացն Իգնատիոսի, Ադդէի եւ Մարութայի եպիսկոպոսին, նաեւ սրբոցն Թէոպոմպայ եպիսկոպոսին, Թէովնայ վկային եւ չորից զինուորացն Բասոսի, Եւսեբի, Եւտիքի եւ Բասիլիդեայ",
   "status": "fixed"
  },
@@ -1840,14 +1850,14 @@
   "status": "fixed"
  },
  "Saint Theodoron the Martyr": {
-  "approved_en": "St. Theodore (Asdvadzadoor) the Martyr",
+  "approved_en": "St. Theodore (Asdvadzadour) the Martyr",
   "approved_hy": "Սրբոյն Աստուածատրոյ վկային",
   "id": "theodoron_the_martyr",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style, a slip in its text corrected: names him as the Armenian Աստուածատրոյ does (Asdvdadzadoor -> Asdvadzadoor, the Companion's own spelling on 2025-12-22); not \"of Amasea\": neither the Armenian nor the print (p548.010 «Սրբոյն Աստուածատրոյ վկային») gives a city; previously: hy 'Աստուածատրոյ' is Astvatsatur, 'God-given' -- the Armenian name usually rendered Theodore. 'Theodoron' looks like a half-declined Greek form. Should this be 'Theodore the Martyr', or is Theodoron the intended distinct form?",
+  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: names him as the Armenian Աստուածատրոյ does, in the catalog's transliteration (the Companion's Asdvadzadoor); not \"of Amasea\": neither the Armenian nor the print (p548.010 «Սրբոյն Աստուածատրոյ վկային») gives a city; previously: hy 'Աստուածատրոյ' is Astvatsatur, 'God-given' -- the Armenian name usually rendered Theodore. 'Theodoron' looks like a half-declined Greek form. Should this be 'Theodore the Martyr', or is Theodoron the intended distinct form?",
   "source_hy": "Սրբոյն Աստուածատրոյ վկային",
-  "status": "review"
+  "status": "fixed"
  },
  "Saint Vahan of Goghtn": {
   "approved_en": "St. Vahan of Goghtn",
@@ -1890,22 +1900,22 @@
   "status": "fixed"
  },
  "Saints Abraham and Khoren, Moneyless Physicians Cosmas and Damian, and Theodoron the Martyr": {
-  "approved_en": "Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+  "approved_en": "Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
   "approved_hy": "Սրբոցն Աբրահամու եւ Խորենայ եւ անարծաթ բժշկացն Կոզմայի եւ Դամիանոսի եւ Աստուածատրոյ վկային",
   "id": "abraham_and_khoren_moneyless_and_theodoron",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: composed from its parts' current wording (abraham_and_khoren_moneyless, theodoron_the_martyr); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "3.0.0: hand-composed from its parts' current wording (abraham_and_khoren_moneyless, theodoron_the_martyr); a later rename of a part does not reach it; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Սրբոցն Աբրահամու եւ Խորենայ եւ անարծաթ բժշկացն Կոզմայի եւ Դամիանոսի եւ Աստուածատրոյ վկային",
   "status": "fixed"
  },
  "Saints Adrian and his wife Natalia, and Theordore Stratelates and Eleutherius the Martyrs": {
-  "approved_en": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+  "approved_en": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
   "approved_hy": "Սրբոցն Անդրիանոսի եւ կնոջ նորա Անատոլայ եւ Թէոդորոսի եւ Ելեւթիւրոսի վկայիցն",
   "id": "adrian_and_his_wife",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style, a slip in its text corrected: names Adrian's and Eleutherius's sees (Bythnia -> Bithynia); our \"Theodore Stratelates\" kept, not the Companion's \"of Amasea\" (Tyron's city): the Armenian and the print (p527.019-021 «վկայիցն՝ Թէոդորոսի եւ Ելեւթիւրոսի») name Theodore with no epithet or city; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style, a slip in its text corrected: names Adrian's and Eleutherius's sees (Bythnia -> Bithynia); Theodore with no epithet or city, as the Armenian and the print (p527.019-021 «վկայիցն՝ Թէոդորոսի եւ Ելեւթիւրոսի») have him: not the Companion's \"of Amasea\" (Tyron's city), and no longer our \"Stratelates\" (the General), which is the Lenten Saturday Theodore's epithet in the print (p467.041); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Սրբոցն Անդրիանոսի եւ կնոջ նորա Անատոլայ եւ Թէոդորոսի եւ Ելեւթիւրոսի վկայիցն",
   "status": "fixed"
  },
@@ -1990,12 +2000,12 @@
   "status": "fixed"
  },
  "Saints Callistratus and his companions, and Lukianos the Priest": {
-  "approved_en": "Sts. Callistratus of Africa and His 49 Companion Martyrs, and Lucian the Priest of Antioch",
+  "approved_en": "Sts. Callistratus of Africa and His Forty-Nine Companion Martyrs, and Lucian the Priest of Antioch",
   "approved_hy": "Սրբոցն Կալիստրատոսի եւ քառասուն եւ ինն վկայիցն եւ Ղունկիանոսի քահանային",
   "id": "callistratus_and_his_companions",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style, a slip in its text corrected: states the 49 (քառասուն եւ ինն); Lucien -> Lucian; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style, a slip in its text corrected: states the forty-nine (քառասուն եւ ինն); Lucien -> Lucian; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Սրբոցն Կալիստրատոսի եւ քառասուն եւ ինն վկայիցն եւ Ղունկիանոսի քահանային",
   "status": "fixed"
  },
@@ -2060,7 +2070,7 @@
   "status": "fixed"
  },
  "Saints Cyricus and His Mother Julitta, and Saints Gordius, Polyeuctus and Grigoris": {
-  "approved_en": "Sts. Cyricus and His Mother Julitta — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+  "approved_en": "Sts. Cyricus and His Mother Julitta — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
   "approved_hy": "Սրբոցն Կիրակոսի եւ մօրն Յուղիտայի — Սրբոց վկայիցն Գորդիոսի, Պօղիքտոսի եւ Գրիգորիսի",
   "id": "",
   "is_comm": "",
@@ -2070,7 +2080,7 @@
   "status": "fixed"
  },
  "Saints Cyricus and His Mother Julitta, and Saints Vahan of Goghtn, Gordius, Polyeuctus and Grigoris": {
-  "approved_en": "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+  "approved_en": "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
   "approved_hy": "Սրբոցն Կիրակոսի եւ մօրն Յուղիտայի — Սրբոյն Վահանայ Գողթնացւոյն — Սրբոց վկայիցն Գորդիոսի, Պօղիքտոսի եւ Գրիգորիսի",
   "id": "",
   "is_comm": "",
@@ -2080,12 +2090,12 @@
   "status": "fixed"
  },
  "Saints Cyril of Jerusalem, Cyril the Bishop and Anna": {
-  "approved_en": "Sts. Cyril the Patriarch of Jerusalem, and Cyril the Bishop and His Mother Anna",
+  "approved_en": "Sts. Cyril the Patriarch of Jerusalem, and the Other Cyril the Bishop and His Mother Anna",
   "approved_hy": "Սրբոցն Կիւրղի Երուսաղեմայ հայրապետին եւ միւս Կիւրղի եպիսկոպոսին եւ մօրն նորա Աննայի",
   "id": "cyril_of_jerusalem_cyril_and_anna",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: states Cyril's see and title (Երուսաղեմայ հայրապետին) and that Anna is the bishop's mother (մօրն նորա); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: states Cyril's see and title (Երուսաղեմայ հայրապետին) and that Anna is the bishop's mother (մօրն նորա); \"the Other\" as the Armenian and the print (p468.031 «միւս Կիւրղի») have it, as on meletius_bishop_of_antioch; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Սրբոցն Կիւրղի Երուսաղեմայ հայրապետին եւ միւս Կիւրղի եպիսկոպոսին եւ մօրն նորա Աննայի",
   "status": "fixed"
  },
@@ -2110,12 +2120,12 @@
   "status": "fixed"
  },
  "Saints Demetrios the Martyr and Basil the Priest": {
-  "approved_en": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+  "approved_en": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
   "approved_hy": "Սրբոցն Դեմետրեայ վկային եւ Բասիլիսկոսի քահանային",
   "id": "demetrios_the_martyr_and_basil",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: identifies Demetrius; not \"of Ancyra\" for the priest, whom the Armenian calls Բասիլիսկոս; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: identifies Demetrius; the priest is Basiliscus, as the Armenian and the print (p542.005 «Բասիլիսկոսի քահանային») have him, not Basil (so not the Companion's \"of Ancyra\" either); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Սրբոցն Դեմետրեայ վկային եւ Բասիլիսկոսի քահանային",
   "status": "fixed"
  },
@@ -2240,12 +2250,12 @@
   "status": "fixed"
  },
  "Saints Gennaro the Bishop and Mercurius the Warrior, and Saints Saints Jacoc and Themistocles": {
-  "approved_en": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+  "approved_en": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
   "approved_hy": "Սրբոցն Գենարիոսի եպիսկոպոսին եւ Մերկերիոսի զինաւորին եւ սրբոցն Յակովկայ եւ Իրաւափառայ",
   "id": "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: composed from its parts' current wording (gennaro_the_bishop_and_mercurius, jacoc_and_themistocles); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "3.0.0: hand-composed from its parts' current wording (gennaro_the_bishop_and_mercurius, jacoc_and_themistocles); a later rename of a part does not reach it; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Սրբոցն Գենարիոսի եպիսկոպոսին եւ Մերկերիոսի զինաւորին եւ սրբոցն Յակովկայ եւ Իրաւափառայ",
   "status": "fixed"
  },
@@ -2255,17 +2265,17 @@
   "id": "george_the_warrior_adauctus",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: identifies each saint; \"General\" as the Armenian զօրավարին; our Adauctus and Romanus kept, not the Companion's Adoctus and Romanos; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: identifies each saint; \"the General\" as the print (p535.055 «Գէորգայ զօրավարին»), which does not carry the source's քաջամարտիկ; our Adauctus and Romanus kept, not the Companion's Adoctus and Romanos; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Սրբոցն Գէորգայ քաջամարտիկ զօրավարին, Ադոկտոսի եւ Ռոմանոսի երգեցողին",
   "status": "fixed"
  },
  "Saints Ghevond the Priest and His Companions": {
-  "approved_en": "Sts. Ghevond the Priest and His Companion Bishops, Priests and Deacons",
+  "approved_en": "Sts. Ghevond and the Ghevondian Priests",
   "approved_hy": "Սրբոց Ղեւոնդեանց քահանայիցն",
   "id": "ghevond",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: says who the companions were; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "3.0.0: ours, with the part of the ACHRCT Armenian Liturgical Companion (companion.achrct.org)'s wording the Armenian supports, in our house style: names Ghevond and says who the Ghevondians are, rendered as voskian is; the Companion's \"companion bishops, priests, and deacons\" not taken: the Armenian and the print (p465.042 «սրբոց Ղեւոնդեանց քահանայից») say priests; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Սրբոց Ղեւոնդեանց քահանայիցն",
   "status": "fixed"
  },
@@ -2330,14 +2340,14 @@
   "status": "fixed"
  },
  "Saints Jacoc and Themistocles": {
-  "approved_en": "Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+  "approved_en": "Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
   "approved_hy": "Սրբոցն Յակովկայ եւ Իրաւափառայ",
   "id": "jacoc_and_themistocles",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: identifies both; Hakoveek renders Յակովիկ, where \"Jacoc\" was not a name; previously: 'Jacoc' is not an English name. hy 'Յակովկայ' is the genitive of Յակովիկ (a diminutive of Jacob/James), so this is plausibly 'Jacob' -- but 'Jacovk' or 'Hakovik' would transliterate the Armenian more closely. Which?",
+  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: identifies both; Hakovik renders Յակովիկ in the catalog's transliteration (the Companion's Hakoveek), where \"Jacoc\" was not a name; previously: 'Jacoc' is not an English name. hy 'Յակովկայ' is the genitive of Յակովիկ (a diminutive of Jacob/James), so this is plausibly 'Jacob' -- but 'Jacovk' or 'Hakovik' would transliterate the Armenian more closely. Which?",
   "source_hy": "Սրբոցն Յակովկայ եւ Իրաւափառայ",
-  "status": "review"
+  "status": "fixed"
  },
  "Saints James of Nisibis, Marouke the Hermit and Mellitus the Bishop": {
   "approved_en": "Sts. James of Nisibis, Marouke the Hermit and Meletius the Bishop",
@@ -2570,22 +2580,22 @@
   "status": "fixed"
  },
  "Saints St. Aret and His Companions, the martyrs Artemius and Christopher and the Women Callinice and Aquilina": {
-  "approved_en": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+  "approved_en": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
   "approved_hy": "Սրբոց Խարիթեանցն եւ սրբոց վկայիցն Արտեմեայ եւ Քրիստափորի եւ երկուց կանանցն Կալինիկեայ եւ Ակիւլինեայ",
   "id": "aret_and_his_companions",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: identifies each saint; our Callinice and \"the Women\" (երկուց կանանցն) kept; previously: The doubled title was dropped. 'Aret' renders hy 'Խարիթեանցն'; the saint is usually Arethas of Najran in English. 'Saints Arethas and His Companions'?",
+  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: identifies Artemius and Christopher; not \"Martyrs of Ethiopia\" for Aret's companions, a place the Armenian (Խարիթեանցն) and the print (p539.014) do not name; our Callinice and \"the Two Women\" (երկուց կանանցն) kept; previously: The doubled title was dropped. 'Aret' renders hy 'Խարիթեանցն'; the saint is usually Arethas of Najran in English. 'Saints Arethas and His Companions'?",
   "source_hy": "Սրբոց Խարիթեանցն եւ սրբոց վկայիցն Արտեմեայ եւ Քրիստափորի եւ երկուց կանանցն Կալինիկեայ եւ Ակիւլինեայ",
   "status": "review"
  },
  "Saints Stephen of Oulnia and the Martyrs Goharinus, Zamidus, Tuchicus and Raticus": {
-  "approved_en": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+  "approved_en": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
   "approved_hy": "Սրբոյն Ստեփաննոսի Ուլնեցւոյն եւ սրբոց վկայիցն Գոհարինեայ, Ծամիդեսի, Տուքիկոսի եւ Ռատիկոսի",
   "id": "stephen_of_oulnia_and_martyrs",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: identifies Oulnia and the brothers; our Oulnia and Raticus kept, not the Companion's Ulnia and Ratigus; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: identifies Oulnia and the brothers; Zeitoun in the catalog's transliteration (the Companion's Zeytoon); our Oulnia and Raticus kept, not the Companion's Ulnia and Ratigus; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Սրբոյն Ստեփաննոսի Ուլնեցւոյն եւ սրբոց վկայիցն Գոհարինեայ, Ծամիդեսի, Տուքիկոսի եւ Ռատիկոսի",
   "status": "fixed"
  },
@@ -2690,7 +2700,7 @@
   "status": "fixed"
  },
  "Saints Vahan of Goghtn, Gordius, Polyeuctus and Grigoris": {
-  "approved_en": "St. Vahan of Goghtn — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+  "approved_en": "St. Vahan of Goghtn — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
   "approved_hy": "Սրբոյն Վահանայ Գողթնացւոյն — Սրբոց վկայիցն Գորդիոսի, Պօղիքտոսի եւ Գրիգորիսի",
   "id": "",
   "is_comm": "",
@@ -2707,7 +2717,7 @@
   "is_fast": "",
   "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: names the Battle of Avarayr; \"Great\" kept (ի մեծի պատերազմին); previously: Uses a hyphen where the source's own component separator is an em-dash. Left as published because it sits INSIDE a component, but it may be meant as a break.",
   "source_hy": "Սրբոց Վարդանանց զօրավարացն մերոց` հազար երեսուն եւ վեց վկայիցն, որք կատարեցան ի մեծի պատերազմին",
-  "status": "review"
+  "status": "fixed"
  },
  "Saints Virgins Febronia, Marina and Shoushan the Daughter of Great Vardan": {
   "approved_en": "Sts. Virgins Febronia, Mariana and Shoushan the Daughter of Great Vardan",
@@ -3299,16 +3309,6 @@
   "source_hy": "Սրբոյն Գրիգորի Լուսաւորչին մերոյ ելն ի վիրապէն",
   "status": "review"
  },
- "Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs": {
-  "approved_en": "Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
-  "approved_hy": "Սրբոց վկայիցն Գորդիոսի, Պօղիքտոսի եւ Գրիգորիսի",
-  "id": "gordius_polyeuctus_and_grigoris",
-  "is_comm": "x",
-  "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style, a slip in its text corrected: identifies each saint; Cesarea -> Caesarea, Poleuctus -> Polyeuctus, Krikoris -> Grigoris; \"the Martyrs\" as the Armenian վկայիցն; previously: one half of a packed day (First Volume p.461, \"the Holy Martyrs: Gordius, Polyeuctus and Grigoris\", its own canon). The source never publishes it alone -- always behind Cyricus or Vahan -- so source_hy is empty and the Armenian is stated from the run it appears in, capitalised as a component.",
-  "source_hy": "",
-  "status": "split"
- },
  "TRANSFIGURATION OF OUR LORD (Vardavar)": {
   "approved_en": "TRANSFIGURATION OF OUR LORD (Vartavar)",
   "approved_hy": "ՊԱՅԾԱՌԱԿԵՐՊՈՒԹԻՒՆ ՏԵԱՌՆ ՄԵՐՈՅ ՅԻՍՈՒՍԻ ՔՐԻՍՏՈՍԻ (Վարդավառ)",
@@ -3420,12 +3420,12 @@
   "status": "fixed"
  },
  "The Holy Virgins Juliana and Basilla, and Saints Abraham and Khoren, Moneyless Physicians Cosmas and Damian, and Theodoron the Martyr": {
-  "approved_en": "The Holy Virgins Juliana and Basilla, and Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+  "approved_en": "The Holy Virgins Juliana and Basilla, and Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
   "approved_hy": "Սրբոց կուսանացն Յուլիանեայ եւ Վասիլուհւոյ, նաեւ սրբոցն Աբրահամու եւ Խորենայ եւ անարծաթ բժշկացն Կոզմայի եւ Դամիանոսի եւ Աստուածատրոյ վկային",
   "id": "virgins_juliana_and_basilla_with_abraham_and_khoren",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: composed from its parts' current wording (abraham_and_khoren_moneyless_and_theodoron); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "3.0.0: hand-composed from its parts' current wording (abraham_and_khoren_moneyless_and_theodoron); a later rename of a part does not reach it; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Սրբոց կուսանացն Յուլիանեայ եւ Վասիլուհւոյ, նաեւ սրբոցն Աբրահամու եւ Խորենայ եւ անարծաթ բժշկացն Կոզմայի եւ Դամիանոսի եւ Աստուածատրոյ վկային",
   "status": "fixed"
  },

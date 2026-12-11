@@ -2814,7 +2814,7 @@ _PRELENT_COHORT = (
      ["Proverbs 24.1-12", "Jeremiah 30.18-22",
       "St. Paul's Second Epistle to Timothy 3.10-12", "Matthew 5.1-12"]),
     ("ghevond", -54, False,
-     "Sts. Ghevond the Priest and His Companion Bishops, Priests and Deacons",
+     "Sts. Ghevond and the Ghevondian Priests",
      ["Wisdom 5.16-23", "Isaiah 35.1-2", "Isaiah 61.6-7",
       "St. Peter's First Epistle General 1.3-9", "Luke 12.4-10"]),
 )
@@ -4402,7 +4402,7 @@ def _tier_annunciation(d):
     # it collides with, plus the Annunciation. In Lent/Holy Week the movable day
     # outranks and leads; in Eastertide the Annunciation leads.
     _annun = _catalog_text("annunciation_to_the_virgin",
-                           "Feast of the Annunciation to the Mother of God")
+                           "Feast of the Annunciation to the Holy Mother of God")
     _base = _collision_base_observance(d) or ""
     _e_off = (d - calculate_gregorian_easter(d.year)).days
     if not _base:

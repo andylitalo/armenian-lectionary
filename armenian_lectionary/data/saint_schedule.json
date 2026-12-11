@@ -46,7 +46,7 @@
    "Sts. Eugenius and Macarius the Priests, Martyrs of Antioch, and Valerius, Candidus and Aquila, Martyrs of Trebizond — Sts. Andrew the General and His Army, and Callinicus and Diomedes the Martyrs": "eugenios_makarios_valerian",
    "St. Anthony the Great, the Hermit — The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes": "hermits_saints_anton",
    "Sts. Theodosius and the Children of Ephesus": "theodosius_and_the",
-   "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs": "cyricus_and_his",
+   "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris": "cyricus_and_his",
    "Holy Maccabees: Eleazar the Priest, Shamuna and Her Seven Sons": "maccabees_eleazar_the",
    "Holy Twelve Prophets: Hosea, Amos, Micah, Joel, Obadiah, Nahum, Habakkuk, Jonah, Zephaniah, Haggai, Zechariah and Malachi": "twelve_prophets_hosea",
    "Sts. Sophia and Her Three Daughters Pistis, Elpis, and Agape": "sophia_and_her",
@@ -55,7 +55,7 @@
    "St. Gregory the Theologian (of Nazianzus)": "gregory_of_theologian",
    "The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes": "hermits_saints_triphon",
    "Sts. Andrew the General and His Army, and Callinicus and Diomedes the Martyrs": "andrew_the_general",
-   "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia": "adrian_and_his",
+   "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia": "adrian_and_his",
    "Commemoration of the 150 Fathers of the Holy Council of Constantinople (AD 381)": "150_fathers_participating"
   },
   "sequence": [
@@ -92,7 +92,7 @@
    },
    {
     "id": "cyricus_and_his",
-    "label": "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "label": "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "order": 3,
     "support_years": 19,
     "anchor": "head",
@@ -191,7 +191,7 @@
    },
    {
     "id": "adrian_and_his",
-    "label": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+    "label": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
     "order": 8,
     "support_years": 6,
     "anchor": "skip",
@@ -338,9 +338,9 @@
    "Holy Maccabees: Eleazar the Priest, Shamuna and Her Seven Sons": "maccabees_eleazar_the",
    "Holy Twelve Prophets: Hosea, Amos, Micah, Joel, Obadiah, Nahum, Habakkuk, Jonah, Zephaniah, Haggai, Zechariah and Malachi": "twelve_prophets_hosea",
    "Sts. Sophia and Her Three Daughters Pistis, Elpis, and Agape": "sophia_and_her",
-   "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs": "cyricus_and_his",
+   "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris": "cyricus_and_his",
    "St. Vahan of Goghtn — St. Eugenia the Virgin, Her Father Philip and Her Mother Claudia, Her Brothers Sergius and Avitus, and the Two Eunuchs": "vahan_of_goghtn",
-   "St. Vahan of Goghtn — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs": "vahan_of_goghtn",
+   "St. Vahan of Goghtn — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris": "vahan_of_goghtn",
    "The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes": "hermits_saints_triphon",
    "St. Gregory the Theologian (of Nazianzus)": "gregory_of_theologian",
    "Sts. Eugenius and Macarius the Priests, Martyrs of Antioch, and Valerius, Candidus and Aquila, Martyrs of Trebizond": "eugenios_makarios_valerian",
@@ -356,7 +356,7 @@
    "St. Eugenia the Virgin, Her Father Philip and Her Mother Claudia, Her Brothers Sergius and Avitus, and the Two Eunuchs": "eugenia_the_virgin",
    "St. Eugenia the Virgin, Her Father Philip and Her Mother Claudia, Her Brothers Sergius and Avitus, and the Two Eunuchs — Sts. Eugenius and Macarius the Priests, Martyrs of Antioch, and Valerius, Candidus and Aquila, Martyrs of Trebizond": "eugenia_the_virgin",
    "Sts. Andrew the General and His Army, and Callinicus and Diomedes the Martyrs": "andrew_the_general",
-   "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia": "adrian_and_his"
+   "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia": "adrian_and_his"
   },
   "sequence": [
    {
@@ -511,7 +511,7 @@
    },
    {
     "id": "cyricus_and_his",
-    "label": "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+    "label": "Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
     "order": 12,
     "support_years": 7,
     "anchor": "head",
@@ -608,7 +608,7 @@
    },
    {
     "id": "adrian_and_his",
-    "label": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+    "label": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
     "order": 18,
     "support_years": 6,
     "anchor": "tail",
@@ -655,8 +655,8 @@
   },
   "aliases": {
    "Sts. Andrew the General and His Army, and Callinicus and Diomedes the Martyrs": "andrew_the_general",
-   "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia": "adrian_and_his",
-   "Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr": "abraham_and_khoren",
+   "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia": "adrian_and_his",
+   "Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr": "abraham_and_khoren",
    "Second day of the Assumption of the Holy Mother of God — Remembrance of the Dead": "second_day_of",
    "Fifth day of the Assumption of the Holy Mother of God": "second_day_of",
    "Third day of the Assumption of the Holy Mother of God": "third_day_of",
@@ -667,7 +667,7 @@
    "Holy Apostles Thomas, James and Simon": "apostles_thomas_james",
    "Holy Apostle Thomas": "apostles_thomas_james",
    "Holy Apostles James and Simon": "apostles_thomas_james",
-   "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus": "stephen_of_oulnia",
+   "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus": "stephen_of_oulnia",
    "Holy Prophets Ezekiel, Ezra and Zachariah the Father of John the Baptist": "prophets_ezekiel_ezra",
    "Sts. John the Forerunner (Baptist) and Job the Righteous": "john_the_forerunner",
    "Commemoration of the 318 Fathers of the Holy Council of Nicaea (AD 325)": "318_fathers_of"
@@ -740,7 +740,7 @@
    },
    {
     "id": "stephen_of_oulnia",
-    "label": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+    "label": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
     "order": 8,
     "support_years": 26,
     "anchor": "head",
@@ -792,7 +792,7 @@
    },
    {
     "id": "adrian_and_his",
-    "label": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+    "label": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
     "order": 13,
     "support_years": 7,
     "anchor": "tail",
@@ -803,7 +803,7 @@
    },
    {
     "id": "abraham_and_khoren",
-    "label": "Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+    "label": "Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "order": 14,
     "support_years": 7,
     "anchor": "tail",
@@ -851,8 +851,8 @@
   "aliases": {
    "Sts. Severianus of Sebastia and Babylas and His 84 Disciples": "severianus_of_sebastia",
    "Sts. Andrew the General and His Army, and Callinicus and Diomedes the Martyrs": "andrew_the_general",
-   "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia": "adrian_and_his",
-   "Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr": "abraham_and_khoren",
+   "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia": "adrian_and_his",
+   "Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr": "abraham_and_khoren",
    "Feast of the Holy Cross — Remembrance of the Dead": "feast_of_the",
    "Feast of the Holy Church": "feast_of_the_2",
    "Feast of the Holy Cross": "feast_of_the_4",
@@ -874,7 +874,7 @@
    "Holy Evangelists Matthew, Mark, Luke and John": "evangelists_matthew_mark",
    "Sts. Longinus the Centurion, Joseph the Father of God, Joseph of Arimathea and Lazarus the Friend of Christ and His Sisters Martha and Mary": "longinus_the_centurion",
    "Sts. Theodoret the Priest of Antioch, Zeno the Soldier, Macarius and Eudoxius, Martyrs of Melitene, and Romulus the Roman Commander": "theodoret_the_priest",
-   "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina": "st_aret_and",
+   "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina": "st_aret_and",
    "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria": "twelve_holy_doctors",
    "Sts. Anastasius the Persian Priest, Varus of Egypt, and Theodota the Widow of Lycaonia, Her Three Sons and Those Who Were Martyred with Her": "anastasius_the_priest",
    "Sts. Hipparchus and His Companions Who Were Martyred in Samosata, and Sts. Severianus of Sebastia and Babylas and His 84 Disciples": "hipparchus_and_his",
@@ -886,7 +886,7 @@
    "Sts. Metrophanes, Alexander and Paul the Confessor, Patriarchs of Constantinople, and Notaries Marcian and Martyrius the Martyrs": "metrophanes_alexander_and",
    "Holy Archangels Gabriel and Michael and All the Heavenly Angels": "archangels_gabriel_and",
    "Sts. Meletius Bishop of Antioch, Menas of Egypt, and the Other Meletius, Bishop of Persia, Buras the Priest and Sennen the Deacon, Martyrs of Persia": "meletius_bishop_of",
-   "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest": "demetrios_the_martyr",
+   "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest": "demetrios_the_martyr",
    "Sts. Gurias, Samonas and Habibus (Abibas) the Deacon, Martyrs of Edessa, and Romanus the Monk of Palestine, Barula the Confessing Child of Palestine and Hesychius the Soldier of Antioch": "gurias_samonas_and",
    "The Holy Apostles Andrew and Philip": "apostles_andrew_and"
   },
@@ -1127,7 +1127,7 @@
    },
    {
     "id": "st_aret_and",
-    "label": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+    "label": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
     "order": 22,
     "support_years": 26,
     "anchor": "head",
@@ -1253,7 +1253,7 @@
    },
    {
     "id": "demetrios_the_martyr",
-    "label": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+    "label": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
     "order": 33,
     "support_years": 26,
     "anchor": "head",
@@ -1295,7 +1295,7 @@
    },
    {
     "id": "adrian_and_his",
-    "label": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+    "label": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
     "order": 37,
     "support_years": 7,
     "anchor": "skip",
@@ -1305,7 +1305,7 @@
    },
    {
     "id": "abraham_and_khoren",
-    "label": "Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+    "label": "Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "order": 38,
     "support_years": 7,
     "anchor": "skip",

@@ -30,13 +30,13 @@
   "is_fast": false
  },
  "abraham_and_khoren_moneyless_and_theodoron": {
-  "en": "Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+  "en": "Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
   "hy": "Սրբոցն Աբրահամու եւ Խորենայ եւ անարծաթ բժշկացն Կոզմայի եւ Դամիանոսի եւ Աստուածատրոյ վկային",
   "is_comm": true,
   "is_fast": false
  },
  "adrian_and_his_wife": {
-  "en": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore Stratelates and Eleutherius of Bithynia",
+  "en": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
   "hy": "Սրբոցն Անդրիանոսի եւ կնոջ նորա Անատոլայ եւ Թէոդորոսի եւ Ելեւթիւրոսի վկայիցն",
   "is_comm": true,
   "is_fast": false
@@ -90,7 +90,7 @@
   "is_fast": false
  },
  "annunciation_to_the_virgin": {
-  "en": "Feast of the Annunciation to the Mother of God",
+  "en": "Feast of the Annunciation to the Holy Mother of God",
   "hy": "Աւետումն սրբուհւոյ Աստուածածնի",
   "is_comm": true,
   "is_fast": false
@@ -144,7 +144,7 @@
   "is_fast": false
  },
  "aret_and_his_companions": {
-  "en": "Sts. Aret and His Companions, Martyrs of Ethiopia, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Women Callinice and Aquilina",
+  "en": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
   "hy": "Սրբոց Խարիթեանցն եւ սրբոց վկայիցն Արտեմեայ եւ Քրիստափորի եւ երկուց կանանցն Կալինիկեայ եւ Ակիւլինեայ",
   "is_comm": true,
   "is_fast": false
@@ -228,7 +228,7 @@
   "is_fast": false
  },
  "callistratus_and_his_companions": {
-  "en": "Sts. Callistratus of Africa and His 49 Companion Martyrs, and Lucian the Priest of Antioch",
+  "en": "Sts. Callistratus of Africa and His Forty-Nine Companion Martyrs, and Lucian the Priest of Antioch",
   "hy": "Սրբոցն Կալիստրատոսի եւ քառասուն եւ ինն վկայիցն եւ Ղունկիանոսի քահանային",
   "is_comm": true,
   "is_fast": false
@@ -330,7 +330,7 @@
   "is_fast": false
  },
  "cyril_of_jerusalem_cyril_and_anna": {
-  "en": "Sts. Cyril the Patriarch of Jerusalem, and Cyril the Bishop and His Mother Anna",
+  "en": "Sts. Cyril the Patriarch of Jerusalem, and the Other Cyril the Bishop and His Mother Anna",
   "hy": "Սրբոցն Կիւրղի Երուսաղեմայ հայրապետին եւ միւս Կիւրղի եպիսկոպոսին եւ մօրն նորա Աննայի",
   "is_comm": true,
   "is_fast": false
@@ -348,7 +348,7 @@
   "is_fast": false
  },
  "demetrios_the_martyr_and_basil": {
-  "en": "Sts. Demetrius the Martyr of Thessaloniki and Basil the Priest",
+  "en": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
   "hy": "Սրբոցն Դեմետրեայ վկային եւ Բասիլիսկոսի քահանային",
   "is_comm": true,
   "is_fast": false
@@ -624,7 +624,7 @@
   "is_fast": false
  },
  "feast_of_the_discovery_of_st_mary_box": {
-  "en": "Feast of the Discovery of the Box of St. Mary the Mother of God",
+  "en": "Feast of the Discovery of the Box of the Holy Mother of God",
   "hy": "Գիւտ տփոյ սրբուհւոյ Աստուածածնի",
   "is_comm": true,
   "is_fast": false
@@ -954,7 +954,7 @@
   "is_fast": false
  },
  "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles": {
-  "en": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+  "en": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
   "hy": "Սրբոցն Գենարիոսի եպիսկոպոսին եւ Մերկերիոսի զինաւորին եւ սրբոցն Յակովկայ եւ Իրաւափառայ",
   "is_comm": true,
   "is_fast": false
@@ -966,13 +966,13 @@
   "is_fast": false
  },
  "ghevond": {
-  "en": "Sts. Ghevond the Priest and His Companion Bishops, Priests and Deacons",
+  "en": "Sts. Ghevond and the Ghevondian Priests",
   "hy": "Սրբոց Ղեւոնդեանց քահանայիցն",
   "is_comm": true,
   "is_fast": false
  },
  "gordius_polyeuctus_and_grigoris": {
-  "en": "Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris the Martyrs",
+  "en": "Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
   "hy": "Սրբոց վկայիցն Գորդիոսի, Պօղիքտոսի եւ Գրիգորիսի",
   "is_comm": true,
   "is_fast": false
@@ -1152,7 +1152,7 @@
   "is_fast": false
  },
  "jacoc_and_themistocles": {
-  "en": "Sts. Hakoveek the Martyr of Persia and Themistocles the Martyr of Lycia",
+  "en": "Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
   "hy": "Սրբոցն Յակովկայ եւ Իրաւափառայ",
   "is_comm": true,
   "is_fast": false
@@ -1800,7 +1800,7 @@
   "is_fast": false
  },
  "stephen_of_oulnia_and_martyrs": {
-  "en": "Sts. Stephen of Oulnia (Zeytoon) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+  "en": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
   "hy": "Սրբոյն Ստեփաննոսի Ուլնեցւոյն եւ սրբոց վկայիցն Գոհարինեայ, Ծամիդեսի, Տուքիկոսի եւ Ռատիկոսի",
   "is_comm": true,
   "is_fast": false
@@ -1860,7 +1860,7 @@
   "is_fast": false
  },
  "theodoron_the_martyr": {
-  "en": "St. Theodore (Asdvadzadoor) the Martyr",
+  "en": "St. Theodore (Asdvadzadour) the Martyr",
   "hy": "Սրբոյն Աստուածատրոյ վկային",
   "is_comm": true,
   "is_fast": false
@@ -2304,7 +2304,7 @@
   "is_fast": false
  },
  "virgins_juliana_and_basilla_with_abraham_and_khoren": {
-  "en": "The Holy Virgins Juliana and Basilla, and Sts. Abraham and Khoren, Priests of Armenia, the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadoor) the Martyr",
+  "en": "The Holy Virgins Juliana and Basilla, and Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
   "hy": "Սրբոց կուսանացն Յուլիանեայ եւ Վասիլուհւոյ, նաեւ սրբոցն Աբրահամու եւ Խորենայ եւ անարծաթ բժշկացն Կոզմայի եւ Դամիանոսի եւ Աստուածատրոյ վկային",
   "is_comm": true,
   "is_fast": false
