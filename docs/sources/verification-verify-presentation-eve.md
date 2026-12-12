@@ -152,8 +152,9 @@ the day's readings give way, on every weekday February 14 can take:
   Birth and the Conception of the Virgin, by contrast, close their Midday with «Եւ ապա
   զաւուր գիրքն կարդա» (p527.084–086, p546.015–017).
 - The day of the Presentation is one of those "kept as a Sunday": «Խրատ վասն կիւրակէ
-  պահելոյ աւուրց … Տեառնընդառաջի եւ Աւագ հինգշաբաթի աւուրքն» (p551.007–013). A Wednesday
-  or Friday fast does not stand on it.
+  պահելոյ աւուրց … Տեառնընդառաջի եւ Աւագ հինգշաբաթի աւուրքն» (p551.007–013). Where it
+  falls in a fast, the canon allows only that "if they wish to make merry, let them be
+  satisfied with fruit" after the dismissal (p463.073–075).
 - The Second Volume moves what Feb 14 displaces (table above): Jonah's Friday to Thursday
   the 13th (−65), the Saturday saints to other days. For a plain Wednesday or Friday it
   prints the feast alone («14. Ուր. ԳՁ. Տեառնընդառաջ», p575.076; «14. Ուր. Տեառնընդառաջ»,
@@ -162,13 +163,14 @@ the day's readings give way, on every weekday February 14 can take:
 So a Wednesday's or Friday's pair after the Theophany octave (e.g. Friday 2020-02-14: 2
 Timothy 4.9–22, John 7.14–23, p465.001–006) and a Lenten weekday's Midday readings are not
 read on February 14. The engine serves the feast alone at every offset but the two
-Barekendan Sundays (IR-7). The Etchmiadzin Օրացոյց prints the feast's four alone on
-2020-02-14 (a Friday) and 2025-02-14 (the Friday of the Fast of the Catechumens), as does
-Antelias for 2025, 2022 and 2023. **The Antelias Օրացոյց for 2020-02-14 departs from the
-print**: it lists the Friday's 2 Timothy 4.9–22 and John 7.14–23 before the feast's four.
-That is calendar practice, not a correction, and the engine does not follow it. (The
-calendar write-ups under `docs/verification/` arrive with PR #72; this paragraph records the
-departure until then.)
+Barekendan Sundays (IR-7). The print carries this conclusion; the calendars to hand do
+not settle it. Only 2020-02-14 (a Friday with a pair of its own) bears on the question, and
+there the two split: Etchmiadzin prints the feast's four alone, and **Antelias departs from
+the print**, listing the Friday's 2 Timothy 4.9–22 and John 7.14–23 before the feast's four.
+That is calendar practice, not a correction, and the engine does not follow it. The other
+years to hand do not bear on it: 2022 and 2023 fall on a Monday and a Tuesday, which have
+no readings of their own, and on 2025-02-14, the Friday of the Fast of the Catechumens,
+Jonah's reading had already moved to the 13th. See `docs/verification/oratsoyts.md` §5.4.
 
 What the Second Volume does with the observance Feb 14 displaces (engine checked per type):
 

@@ -438,12 +438,13 @@ class TestAnnunciationOnTheSixthSundayOfLent(unittest.TestCase):
 
 
 class TestPresentationOnAWednesdayOrFriday(unittest.TestCase):
-    """The Presentation's Midday is the feast's four (p463.056-067) with no sentence that
+    """The Presentation's Midday is the feast's four (p463.056-068) with no sentence that
     keeps the day's readings: the canon has one for February 13 in a fast («զաւուր Գիրքն
     ընթեռնուցուն», p463.001-009) and none for the 14th, and lists the day among those kept
     as a Sunday (p551.007-013). So a Wednesday or Friday pair is not read (2020-02-14:
-    2 Timothy 4.9-22 and John 7.14-23, p465.001-006). The Etchmiadzin Օրացոյց for 2020 and
-    2025 prints the same; the Antelias Օրացոյց for 2020 adds the Friday's pair."""
+    2 Timothy 4.9-22 and John 7.14-23, p465.001-006). The print carries this; on 2020-02-14
+    the Etchmiadzin Օրացոյց prints the feast's four alone and the Antelias one adds the
+    Friday's pair."""
 
     def test_2020_friday(self):
         res = _served("2020-02-14")

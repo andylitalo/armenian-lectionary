@@ -199,8 +199,8 @@ sacredtradition.am pending the Օրացոյց.
 
 ## Proposed and lately decided
 
-IR-2 to IR-7 are adopted and built (IR-5 amended 2026-12-11). A day the engine serves by IR-3, IR-4, IR-5 or IR-7
-carries `Confidence: "inferred-rule"` and a `Note` that names the rule and this file
+IR-2 to IR-7 are adopted and built (IR-5 amended 2026-12-11). A day the engine serves by
+IR-3, IR-4, IR-5 or IR-7 carries `Confidence: "inferred-rule"` and a `Note` that names the rule and this file
 (`tests/test_print_corrections.py` counts them: 156, 7, 20 and 26 days in 2001–2532).
 Each is an open question from the verification of
 2026-12; the write-ups and line images are in the review report
@@ -322,9 +322,10 @@ is a calendar of the Church. No Օրացոյց for an Easter-April-21 year is to
 The morning Gospel is different: the canon neither keeps nor drops it. Its Lenten-Sunday
 clause gives the hymn that ends a Lenten Sunday's morning after its Gospel (p466.054–058),
 which can be read as the feast's Gospel standing in the Sunday's place, or as the Sunday's
-morning running on with its own Gospel. On the Sunday of the World Church, the other Sunday
-the canon handles, it names the day's Gospel explicitly (p487.031–036), and that contrast
-leans to (ii); it is an argument from silence, not a sentence, so the cached day and the
+morning running on with its own Gospel. On the other Sundays the canon handles it says
+what becomes of the day's readings: on Palm Sunday and Easter "then begin the day's order"
+(p487.009–017), and on the Sunday of the World Church it names the day's Gospel
+(p487.031–036). That contrast leans to (ii); it is an argument from silence, not a sentence, so the cached day and the
 other publications (all keep the Gospel) decide it until an Օրացոյց or the Ճաշոց does.
 The engine's order (the Sunday's Gospel, then the feast) is the order of the offices;
 Vemkar puts the feast first.

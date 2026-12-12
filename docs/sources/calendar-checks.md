@@ -171,8 +171,8 @@ What this shows:
   sets in both cases, the feast's first. That is the shape of Antelias 2021-02-14. It is
   support for candidate (iii) of IR-4 and for keeping the Sunday's three readings in IR-5,
   from a reader of the print, not from a calendar. For IR-5 the print itself settles the
-  Midday (p487.005–006), so the three were withdrawn on 2026-12-11 (inferred-rules.md). On order the Companion is not evidence:
-  it always puts the feast first, and Antelias puts the day's readings first on 2021-04-07.
+  Midday (p487.005–006), so the three were withdrawn on 2026-12-11 (inferred-rules.md).
+  On order the Companion is not evidence: it always puts the feast first, and Antelias puts the day's readings first on 2021-04-07.
 - **John 21.1–14.** The Companion has it as the evening Gospel of the Saturday of Easter
   week in all five years, as the print does (p486.041–046).
 - **Presentation eve.** The print's six readings on every weekday tried.

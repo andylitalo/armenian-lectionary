@@ -294,9 +294,10 @@ def apply_nicholas_joined_saturday(day):
 # --------------------------------------------------------------------------- #
 # Readings an adopted inferred rule adds to the source's day
 #
-# Where a feast of the Lord or of the Mother of God meets a Sunday that has Midday
-# readings of its own, the print names both and is silent on the Sunday's readings.
-# The maintainer adopted an inferred rule for this on 2026-12-09
+# Where the Presentation of the Lord meets a Barekendan Sunday, the Second Volume names
+# both and sends the reader to the First (p586.064-066); the Presentation's canon has one
+# sentence for a Sunday, on its morning Gospel (p463.045-047), and none on the Sunday's
+# Midday. The maintainer adopted an inferred rule for this on 2026-12-09
 # (docs/sources/inferred-rules.md), resting on an official Օրացոյց. On the cached days it
 # reaches, the engine serves the source's list and then the readings below, under
 # Confidence "inferred-rule":
@@ -304,9 +305,9 @@ def apply_nicholas_joined_saturday(day):
 #   IR-7  the Presentation (Feb 14) on the Bun Barekendan Sunday: the Sunday's three
 #         Midday readings after the feast's. Antelias Օրացոյց 2021-02-14.
 #
-# IR-5 (the Annunciation on the Sixth Sunday of Great Lent) added the Sunday's three Midday
-# readings on 2019-04-07 until 2026-12-11; that part was withdrawn because the canon gives
-# the Midday to the feast (p487.005-006), and the day now serves the source's list.
+# The Annunciation on the Sixth Sunday of Great Lent adds nothing: its canon gives the
+# Midday to the feast (p487.005-006), and the day serves the source's list (IR-5 keeps
+# only the Sunday's morning Gospel, which the source has).
 #
 # These are NOT applied when the cache is read (the table is built from what the source
 # has). The oracle tests that compare a non-validated day with the source apply them to
