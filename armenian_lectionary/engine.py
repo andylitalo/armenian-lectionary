@@ -1386,9 +1386,11 @@ _ANNUNCIATION_PROPER = (
 #                   and all of the Fifty Days (offset >= +1).
 #   proper alone  : Lenten weekdays before Lazarus Saturday (offset <= -9), whose only
 #                   readings are Midday ones.
-#   Sunday, proper, Sunday : the Sixth Sunday of Great Lent (-14), by inferred rule IR-5
-#                   (docs/sources/inferred-rules.md): the Sunday's morning Gospel, the
-#                   proper, then the Sunday's three Midday readings.
+#   Sunday, proper : the Sixth Sunday of Great Lent (-14). The canon names this Sunday
+#                   ("a Sunday of the fast", p486.088-089: one hymn) and gives the Midday
+#                   to the proper (p487.005-006), so the Sunday's three Midday readings
+#                   are not read. That its morning Gospel is read before the proper is
+#                   inferred rule IR-5 (docs/sources/inferred-rules.md).
 _ANN_DAY_FIRST = frozenset({-8, -6, -5, -4})
 _ANN_PROPER_FIRST = frozenset({-7, -3, -2, -1, 0})
 
@@ -1418,11 +1420,6 @@ _ANN_DAY_MORNING_BOOKS = {6: 4}
 # The day's own evening Gospel where the print has one the validated slot lacks: the
 # Saturday of Easter week, "in the evening ... Gospel John 21.1-14" (p486.041-046).
 _ANN_DAY_EVENING_GOSPEL = {6: ("John 21.1-14",)}
-
-# Offsets where the movable day's Midday readings are read AFTER the proper instead of
-# giving way to it. Not printed: the canon has no sentence for a Lenten Sunday's readings
-# (it gives the Sunday a hymn, p486.088-089). Inferred rule IR-5, adopted 2026-12-09.
-_ANN_DAY_MIDDAY_KEPT = frozenset({-14})
 
 # Offsets the canon does not fully settle (see _annunciation_is_canon_settled): -15 stays
 # best-guess; -14 is served by inferred rule IR-5.
@@ -2235,8 +2232,9 @@ def _annunciation_is_canon_settled(d):
            Apr 7 and moves St. Gregory to the third Saturday, a transfer the engine does
            not yet make -- so the day's NAME still carries St. Gregory.
       -14  the Sixth Sunday of Great Lent. The canon gives a Lenten Sunday its own hymn
-           (p486.088-089) and no reading. That the Sunday's morning Gospel and its three
-           Midday readings are read beside the proper is inferred rule IR-5
+           (p486.088-089) and the Midday to the proper (p487.005-006), so the Sunday's
+           Midday readings give way; it has no sentence on the Sunday's morning Gospel.
+           That the Gospel is read before the proper is inferred rule IR-5
            (docs/sources/inferred-rules.md), not a rubric."""
     e_off = (d - calculate_gregorian_easter(d.year)).days
     return e_off not in _ANN_UNSETTLED
@@ -2259,11 +2257,10 @@ def _annunciation_composite(d, tables=None):
         # Before Lazarus Saturday the canon names no exception but the Lenten Sunday's
         # hymn, so the feast's own order stands: the proper at the night office and again
         # at Midday (p487.005-006), in place of the day's Midday readings -- which are all
-        # a Lenten weekday has. A Sunday keeps the morning Gospel of its own office, and
-        # by inferred rule IR-5 its Midday readings too, after the proper.
+        # a Lenten weekday has, and which the Sixth Sunday gives up too. That Sunday keeps
+        # the morning Gospel of its own office by inferred rule IR-5.
         morning = _ANN_DAY_MORNING_LEN.get(e_off, 0)
-        midday = day[morning:] if e_off in _ANN_DAY_MIDDAY_KEPT else []
-        return day[:morning] + proper + midday
+        return day[:morning] + proper
     if e_off in _ANN_DAY_FIRST:
         # "Read the day's Book and Gospel ... and then begin to keep the feast of the
         # Annunciation ... and the rest" (p487.017-028): the day's morning readings, then
@@ -2627,56 +2624,6 @@ def _first_volume_summer_continua(d):
     if refs is None:
         return None
     return (_position_label(d) or "Fast day", list(refs), number == apa)
-
-
-# --------------------------------------------------------------------------- #
-# The Presentation of the Lord (Feb 14) on a Barekendan Sunday -- inferred rule IR-7
-#
-# February 14 can fall on two Barekendan Sundays:
-#
-#   Easter-49  the Bun Barekendan, eve of Great Lent (Easter April 4, or April 3 in a
-#              leap year). Second Volume: "14. Sunday. Bun Barekendan. - Presentation. See
-#              in order in the First Volume" (p586.064-066).
-#   Easter-70  the Barekendan of the Fast of the Catechumens (Easter April 25). Second
-#              Volume, section Փ: the Fifth Sunday, the Presentation and the Barekendan
-#              are all named on the day (p636.017-019).
-#
-# The Presentation's canon has one sentence for a Sunday, and it concerns the morning:
-# "if it falls on a Sunday, read the Gospel of the Myrrhbearers" (p463.045-047). Neither
-# canon says what becomes of the Sunday's Midday readings. NOT PRINTED: by inferred rule
-# IR-7 (docs/sources/inferred-rules.md; adopted 2026-12-09 on the Antelias Օրացոյց for
-# 2021-02-14, and extended to the Barekendan of the Catechumens by analogy with it and
-# with IR-4) the feast's readings are read as on any February 14 and then the Sunday's
-# three Midday readings. The Sunday's own morning Gospel is not read: the feast's morning
-# takes its place.
-# --------------------------------------------------------------------------- #
-
-# How many readings at the head of the Bun Barekendan Sunday's slot are its morning
-# Gospel (Matthew 6.22-7.27); its Midday Prophet, Apostle and Gospel follow.
-_BUN_BAREKENDAN_MORNING_LEN = 1
-
-
-def _presentation_on_barekendan(d, tables=None):
-    """``(label, readings)`` for a Feb 14 that is a Barekendan Sunday, by inferred rule
-    IR-7: the Presentation's readings, then the Sunday's three Midday readings. None on
-    any other day, or where either set cannot be resolved."""
-    if (d.month, d.day) != (2, 14):
-        return None
-    if tables is None:
-        tables = _TABLES
-    e_off = (d - calculate_gregorian_easter(d.year)).days
-    if e_off == -49:
-        slot = _movable_slot_readings(d, tables)
-        sunday = slot[_BUN_BAREKENDAN_MORNING_LEN:] if slot else []
-    elif e_off == -70:
-        sunday = _eve_of_fast_readings(tables)
-    else:
-        return None
-    feast = tables.get("C", {}).get("02-14")
-    if not feast or len(sunday) != 3:
-        return None
-    own = list(feast["readings"])
-    return feast["feast"], own + [r for r in sunday if r not in own]
 
 
 def _fast_of_catechumens_eve(year: int) -> datetime.date:
@@ -4181,18 +4128,10 @@ _NOTE_ANNUNCIATION_CANON = (
 _NOTE_ANNUNCIATION_SIXTH_SUNDAY = (
     "Readings by inferred rule IR-5 (docs/sources/inferred-rules.md). The Annunciation "
     "(Apr 7) falls on the Sixth Sunday of Great Lent. The Canon of the Annunciation "
-    "(Tonatsooyts First Volume pp.486-487) has no sentence for the Sunday's readings; "
-    "the Sunday's morning Gospel is read, then the feast's seven proper readings, then "
-    "the Sunday's three Midday readings. Not cross-year validated. Filter on "
-    "Source/Confidence if you need only validated readings.")
-
-_NOTE_PRESENTATION_ON_BAREKENDAN = (
-    "Readings by inferred rule IR-7 (docs/sources/inferred-rules.md). The Presentation "
-    "of the Lord (Feb 14) falls on a Barekendan Sunday. The Tōnats'oyts names both on "
-    "the day and does not say what becomes of the Sunday's Midday readings; the feast's "
-    "readings are read and then the Barekendan Sunday's three Midday readings. Not "
-    "cross-year validated. Filter on Source/Confidence if you need only validated "
-    "readings.")
+    "(Tonatsooyts First Volume pp.486-487) gives the Midday to the feast's seven proper "
+    "readings, so the Sunday's Midday readings are not read; it has no sentence on the "
+    "Sunday's morning Gospel, which is read before the proper. Not cross-year "
+    "validated. Filter on Source/Confidence if you need only validated readings.")
 
 _NOTE_PRESENTATION_EVE = (
     "Readings for February 13 by the canon of the Presentation of the Lord (Tonats'oyts "
@@ -4244,21 +4183,6 @@ _NOTE_NATIVITY_OCTAVE = (
 _NOTE_FALLBACK = (
     "This day falls in the winter ferial zone whose ordered saint/fast tracks are not "
     "yet modeled; readings unavailable.")
-
-
-def _tier_presentation_on_barekendan(d):
-    # The Presentation of the Lord (Feb 14) on a Barekendan Sunday: the feast's readings,
-    # then the Sunday's three Midday readings. Inferred rule IR-7; the print names both
-    # and is silent on the Sunday's Midday. Above the validated table because the table's
-    # entry for Feb 14 is the feast alone, the same in every year.
-    pb = _presentation_on_barekendan(d)
-    if pb is None:
-        return None
-    label, refs = pb
-    return _TierResult(
-        label=label, season=season_for("C", "02-14"), readings=refs,
-        source="generative-composite", confidence="inferred-rule",
-        note=_NOTE_PRESENTATION_ON_BAREKENDAN)
 
 
 def _tier_second_volume_row(d):
@@ -4524,7 +4448,6 @@ def _tier_fallback(d):
 
 
 _TIERS = (
-    _tier_presentation_on_barekendan,
     _tier_second_volume_row,
     _tier_prelent_cohort, _tier_validated_table, _tier_embedded_composite,
     _tier_cycle_saint, _tier_generative_saint,

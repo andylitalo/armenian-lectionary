@@ -552,9 +552,8 @@ def build_readings_index(ground_truth):
         base = _compute_lectionary(d)
         readings = tuple(base["ReadingsList"])         # unaffected by any overlay
         commem = base["Liturgical Day"]
-        # Per Source tier, like the label's own occurrences below: the Presentation of
-        # the Lord has one reading set wherever the validated table serves it, and a
-        # longer one on the Barekendan Sundays an inferred rule serves (engine IR-7).
+        # Per Source tier, like the label's own occurrences below: a commemoration a
+        # composite tier serves may carry more readings than its validated entry.
         commemoration_readings.setdefault((commem, base["Source"]), set()).add(readings)
         commemoration_dates.setdefault((commem, base["Source"]), set()).add(d)
         for kind, label, coordinate in (
