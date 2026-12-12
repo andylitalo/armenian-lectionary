@@ -5,6 +5,10 @@ inferred from the logic of the book and from precedent, and is recorded here so 
 mistakes it for a printed rubric and so that it can be checked against an official
 Օրացոյց when one is to hand.
 
+The package interprets and serves the print. Other sources improve its interpretation only
+where it is unclear or mistyped, never contradict it; a rule that the print, read clearly,
+contradicts is withdrawn (IR-8).
+
 A rule belongs here when all three hold:
 
 1. the print has no sentence that states it, or the nearest sentence does not reach the case;
@@ -32,6 +36,7 @@ book's own.
 | IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel and its Midday readings | adopted 2026-12-09; the 2019 Օրացոյց is still wanted |
 | IR-6 | The Great Paschal table's two cells for 1956 and 2040 are corrected by its pattern | adopted 2026-12-09 |
 | IR-7 | The Presentation on a Barekendan Sunday reads the feast's Midday and then the Sunday's | adopted 2026-12-09, on the Antelias Օրացոյց; extended the same day to the Barekendan of the Catechumens |
+| IR-8 | The Conception and the Birth of the Virgin on a Wednesday or Friday of the running Advent or after-Assumption sequence are read without the sequence's pair | **withdrawn** 2026-12-11: the canons' Midday rubric keeps the pair; never reuse the number |
 
 
 ## Reading order: the order of the offices
@@ -199,9 +204,10 @@ sacredtradition.am pending the Օրացոյց.
 
 ## Proposed and lately decided
 
-IR-2 to IR-7 are adopted and built. A day the engine serves by IR-3, IR-4, IR-5 or IR-7
-carries `Confidence: "inferred-rule"` and a `Note` that names the rule and this file
-(`tests/test_print_corrections.py` counts them: 156, 7, 20 and 26 days in 2001–2532).
+IR-2 to IR-7 are adopted and built; IR-8 was withdrawn. A day the engine serves by IR-3,
+IR-4, IR-5 or IR-7 carries `Confidence: "inferred-rule"` and a `Note` that names the rule
+and this file (`tests/test_print_corrections.py` counts them: 156, 7, 20 and 26 days in
+2001–2532).
 Each is an open question from the verification of
 2026-12; the write-ups and line images are in the review report
 (`church/docs/lectionary-verification/report/`).
@@ -222,8 +228,16 @@ Atomians' readings. 165 days rest on it.
 **Checked 2026-12-09.** The Antelias Օրացոյց lists only the first-named canon's readings on
 both days (Wisdom 6.12–21; Isaiah 18.7–19.7; 2 Corinthians 4.10–5.5; John 16.1–5). The rule
 is confirmed on the days checked.
-**Status.** Adopted by the maintainer, 2026-12-09. An Etchmiadzin Օրացոյց for either day
-would back it from the Mother See as well.
+**Counter-precedent (2026-12-10).** On five packed days Antelias 2020–2022 read the first
+canon's books and the *second* canon's Gospel: Anton with Tryphon, Barsauma and
+Onophrius; Cyricus and Julitta with Gordius, Polyeuctus and Grigoris; Vahan of Goghtn with
+Eugenia; Hipparchus with Severianus; Gennaro and Mercurius with Jacoc and Themistocles
+(`docs/verification/oratsoyts.md` §5.1). Antelias 2023 and 2025 read the first canon's
+Gospel on the same days, and so does Etchmiadzin 2025 (Anton). The publisher has dropped the earlier practice, so it does not weigh against the
+rule; it is recorded so that nobody rediscovers it as new evidence.
+**Status.** Adopted by the maintainer, 2026-12-09; kept 2026-12-10 after the
+counter-precedent above. An Etchmiadzin Օրացոյց for either day would back it from the
+Mother See as well.
 IR-1 (b) leans on this rule: dropping a companion's name changes no reading only if the
 first-named canon's are the ones read.
 
@@ -369,3 +383,49 @@ engine's own for those Sundays (Romans 13.11–14.26 in its numbering).
 
 **Status.** Adopted by the maintainer, 2026-12-09, on the Antelias entry. It is also the
 nearest precedent for IR-4.
+
+### IR-8. A feast of the Mother of God on a Wednesday or Friday of a running sequence (withdrawn)
+
+**Status.** **Withdrawn** by the maintainer, 2026-12-11, under the governing principle that
+the package interprets and serves the 1915 Տօնացոյց, and that other sources (the official
+Օրացոյց, sacredtradition.am, the Companion) improve its interpretation only where the
+print is unclear or mistyped, never contradict it. Adopted 2026-12-10 for December 9 and
+extended the same day to September 8; nothing is built on it now. The number is not reused.
+
+**The rule as proposed.** When the Conception (December 9) or the Birth of the Virgin
+(September 8) falls on a Wednesday or Friday whose fast readings are the running Advent or
+after-Assumption sequence (the engine's `AdvFer` / `AsFer`, St. James of Nisibis's fast
+included), the feast's four readings are read alone and the day's pair gives way. It would
+have served 227 days in 2001–2532 (153 Decembers 9th, 74 Septembers 8th), 11 in 2001–2027:
+December 9 in 2005, 2009, 2011, 2015, 2016, 2020, 2022 and 2026; September 8 in 2006, 2017
+and 2023.
+
+**Why it was proposed.** The Antelias Օրացոյց for 2020-12-09 (Wednesday), 2022-12-09
+(Friday) and 2023-09-08 (Friday), and the Etchmiadzin Օրացոյց for 2020-12-09, print the
+feast's four alone, with no rubric for the day's readings. Etchmiadzin 2020 prints the
+rubric on 2020-09-08, in the Holy Cross fast, and not on 2020-12-09.
+
+**Why it was withdrawn: the print is clear.** Both canons set the feast's four in the
+morning office (the Birth of the Virgin, First Volume p527.071–080; the Conception,
+p546.004–012) and close the Midday hour with «Եւ ապա զաւուր գիրքն կարդա», "and then read
+the day's Book" (p527.084–086; p546.015–017). «աւուր» is the print's word for the day's own
+readings as against a feast's (p487.022–023, p487.029–030, p463.004–005), and «գիրքն» is
+read as the day's whole Midday set, as in the Holy Cross fast. The rubric reaches the running
+Wednesday and Friday: the print sets them out inside numbered weeks, each with its own Midday
+set in the same form as the Holy Cross fast's weekdays (the Friday after the Assumption,
+p527.042–047, beside the Holy Cross fast's Friday, p528.032–037). St. James of Nisibis's
+fast is introduced as a named fast, «Եւ ապա պահք սրբոյն Յակոբայ Մծբնայ հայրապետին, բայց
+տօնք լինին» (p546.022–023), parallel to the Holy Cross fast's «… յորս տօնք ոչ գոն»
+(p528.006); its Wednesday pair is p546.051–056, and the Advent Friday's p545.054–059. The
+Second Volume marks December 9 on a Wednesday as a fast day as well as the feast in four
+rows of five (p559.078, p590.026, p605.030, p621.034; the feast alone at p575.034); its rows
+mark named fast weeks, not readings, so December 9 and September 8 on a Friday show the
+feast alone. Nothing in the print carries a displaced Wednesday or Friday set forward. With
+the print clear, the Օրացոյց entries are recorded as calendar practice that departs from it
+(`docs/verification/oratsoyts.md` §5.4), and the engine serves the print: the feast's four,
+then the day's pair (`validated-composite`, as in 2.2.0).
+
+**What could reopen it.** A Ճաշոց (lectionary) that, under September 8 or December 9, says
+the feast is read alone on a weekday, or that notes a carry-forward of the displaced
+Wednesday or Friday set.
+

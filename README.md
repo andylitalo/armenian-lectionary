@@ -79,7 +79,7 @@ with page and line references into the print, are in [`docs/sources/`](docs/sour
 | Source | What it settles |
 |---|---|
 | **Տօնացոյց**, 4th ed., St. James Press, Jerusalem, 1915 | The rubric. Volume I gives each feast's canon and readings; Volume II lays out the movable saints for each of the 36 year types. Read from a line-by-line transcription checked against the page images ([grabar-ocr](https://github.com/andylitalo/grabar-ocr)) |
-| **Official Օրացոյց** (Etchmiadzin 2020, 2025, 2026; Antelias 2020–2023, 2025) | The Church's published practice where the print is silent or the reference differs: [`calendar-checks.md`](docs/sources/calendar-checks.md) |
+| **Official Օրացոյց** (Etchmiadzin 2020, 2025, 2026; Antelias 2020–2023, 2025) | The Church's published practice, which clarifies the print where it is unclear or mistyped and never overrides it where it is clear: [`calendar-checks.md`](docs/sources/calendar-checks.md). Every day of the Antelias 2020–2023 and 2025 and Etchmiadzin 2020 and 2025 editions compared with the engine: [`docs/verification/oratsoyts.md`](docs/verification/oratsoyts.md); misprints and discrepancies: [`docs/verification/`](docs/verification/) |
 | **sacredtradition.am**, 2001–2026 | The day-by-day reference the table was built and tested against. Never contacted at runtime |
 | **Vemkar Daily Lectionary** (Eastern Diocese) and the **Armenian Liturgical Companion** | Second witnesses, consulted on open questions only |
 

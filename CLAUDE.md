@@ -351,6 +351,11 @@ cover. And `observance_name_review.py` comes first, because a correction that in
 served text needs a row (and an id) before anything downstream can resolve it.
 ### An inferred rule is registered, not buried
 
+The package interprets and serves the 1915 Տօնացոյց. Other sources (an official Օրացոյց,
+sacredtradition.am, the Companion) improve the interpretation only where the print is
+unclear or mistyped, and never contradict it: where the print is clear, it is served even
+when a calendar prints otherwise (IR-8 was withdrawn for this, 2026-12-11).
+
 Some days cannot be settled from the print: the Տօնացոյց is silent, or its nearest sentence
 does not reach the case. Where the logic of the book and precedent (sacredtradition.am, and
 an official Օրացոյց when one is to hand) point to an answer, that answer is an **inferred
@@ -374,12 +379,15 @@ publishes, the addition is listed in `dev/source_corrections.INFERRED_RULE_ADDIT
 Three registries in `dev/source_corrections.py`, each read by the table build or by the
 oracle tests, so a reading that differs from sacredtradition.am is always stated:
 
-- `CITATION_CORRECTIONS` and `apply_nicholas_joined_saturday`: the source's day is
-  corrected when the cache is read, so the table is built from the print's reading and
-  the day stays `validated-table`.
+- `CITATION_CORRECTIONS`, `apply_nicholas_joined_saturday` and
+  `apply_james_and_simon_readings`: the source's day is corrected when the cache is read,
+  so the table is built from the print's reading and the day stays `validated-table`.
 - `WITHHELD_TABLE_KEYS`: a key the source states consistently is kept out of the table,
   so a rule of the engine serves the day under its own `Source`.
 - `INFERRED_RULE_ADDITIONS`: readings an inferred rule adds; not applied on read.
+
+Every discrepancy found between our sources (the print, sacredtradition.am, the official
+Օրացոյցներ) is written up under `docs/verification/`.
 
 After a change that alters a day's readings, run `build_table.py`, then
 `build_observance_catalog.py`, then `build_table.py` again: the readings index is keyed
