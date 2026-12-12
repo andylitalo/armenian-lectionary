@@ -75,16 +75,16 @@ class TestTheCanonPerPosition(unittest.TestCase):
         for off, y, res in self._composite_years(weekdays):
             self.assertEqual(res["ReadingsList"], PROPER, f"{y} ({off:+d})")
 
-    def test_sixth_sunday_reads_its_gospel_the_proper_then_its_midday(self):
-        # Inferred rule IR-5 (not printed; adopted 2026-12-09): the Sunday's morning
-        # Gospel (p470.046-048), the proper, then the Sunday's Midday Prophet, Apostle
-        # and Gospel (p470.048-056).
+    def test_sixth_sunday_reads_its_morning_gospel_then_the_proper(self):
+        # The canon names this Sunday ("a Sunday of the fast", p486.088-089) and gives the
+        # Midday to the proper (p487.005-006): the Sunday's Midday Prophet, Apostle and
+        # Gospel (p470.048-056) are not read. The Sunday's morning Gospel (p470.046-048)
+        # before the proper is inferred rule IR-5 (amended 2026-12-11).
         for off, y, res in self._composite_years([-14]):
-            self.assertEqual(
-                res["ReadingsList"],
-                ["Luke 21.5-38"] + PROPER
-                + ["Isaiah 66.1-24", "St. Paul's Epistle to the Colossians 2.8-3.17",
-                   "Matthew 22.34-23.39"], str(y))
+            self.assertEqual(res["ReadingsList"], ["Luke 21.5-38"] + PROPER, str(y))
+            for r in ("Isaiah 66.1-24", "St. Paul's Epistle to the Colossians 2.8-3.17",
+                      "Matthew 22.34-23.39"):
+                self.assertNotIn(r, res["ReadingsList"], str(y))
 
     def test_lazarus_saturday_is_its_morning_readings_then_the_proper(self):
         # p487.017-028; morning p471.007-015, Midday p471.021-028 (replaced).

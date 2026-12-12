@@ -13,6 +13,11 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 - **Wednesday of Pentecost week reads Galatians 4.1–7, Saturday Luke 4.14–22** (were
   chapter 3): the print misprints Գ for Դ (p505.022-024, p506.023-025) and
   sacredtradition.am copies it; the printed words are chapter 4's.
+- **The Annunciation on the Sixth Sunday of Lent** (2019, 2030, 2041; 23 days in
+  1924–2532) no longer adds the Sunday's three Midday readings (Isaiah 66.1–24,
+  Colossians 2.8–3.17, Matthew 22.34–23.39): the canon gives the Midday to the feast
+  (p487.005–006). The day reads the Sunday's morning Gospel, then the feast's seven, as
+  sacredtradition.am has it (IR-5, amended). The `Note` changes with it.
 
 ## [2.2.0] — 2026-12-10
 

@@ -29,7 +29,7 @@ book's own.
 | IR-2 | On a day printed "A, — and B" the first-named canon's readings are read | adopted 2026-12-09, confirmed by the Antelias Օրացոյց |
 | IR-3 | In the borrowed summer week, a Wednesday or Friday already read in January gives way to the next unread one | adopted 2026-12-09 |
 | IR-4 | The Nativity octave day on the Barekendan Sunday of the Catechumens | adopted 2026-12-09; the 2008 Օրացոյց is still wanted |
-| IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel and its Midday readings | adopted 2026-12-09; the 2019 Օրացոյց is still wanted |
+| IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel | adopted 2026-12-09; amended 2026-12-11 (the Sunday's Midday readings withdrawn: the print gives the Midday to the feast); the 2019 Օրացոյց is still wanted |
 | IR-6 | The Great Paschal table's two cells for 1956 and 2040 are corrected by its pattern | adopted 2026-12-09 |
 | IR-7 | The Presentation on a Barekendan Sunday reads the feast's Midday and then the Sunday's | adopted 2026-12-09, on the Antelias Օրացոյց; extended the same day to the Barekendan of the Catechumens |
 
@@ -53,7 +53,7 @@ evening), as the print lays the day out. It never changes which readings are rea
   Etchmiadzin Օրացոյց for 2020-04-07 lays the day out the same way. sacredtradition.am
   lists all of the day's readings first; the difference is registered in
   `dev/source_corrections.READING_ORDER_FIXES` (verification-verify-decisions.md Q4c).
-- The same convention gives IR-5's order (morning Gospel, the feast, the Sunday's Midday).
+- The same convention gives IR-5's order (the Sunday's morning Gospel, then the feast).
   It also gives the Presentation eve's order (the day's Midday, then the eve's six) and the
   Saturday of Easter week's (morning Books, the proper, the day's Gospels).
 - The Antelias Օրացոյց groups a joined day by observance, the primary heading first. That
@@ -199,7 +199,7 @@ sacredtradition.am pending the Օրացոյց.
 
 ## Proposed and lately decided
 
-IR-2 to IR-7 are adopted and built. A day the engine serves by IR-3, IR-4, IR-5 or IR-7
+IR-2 to IR-7 are adopted and built (IR-5 amended 2026-12-11). A day the engine serves by IR-3, IR-4, IR-5 or IR-7
 carries `Confidence: "inferred-rule"` and a `Note` that names the rule and this file
 (`tests/test_print_corrections.py` counts them: 156, 7, 20 and 26 days in 2001–2532).
 Each is an open question from the verification of
@@ -268,8 +268,8 @@ Seven days in 2001–2532 (January 13 at Easter−70), labelled `inferred-rule`.
 
 ### IR-5. The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel
 
-**Not printed.** The canon drops the Sunday's Midday for the proper (p487.005–006) and has
-no sentence on the morning Gospel, Luke 21.5–38.
+**Not printed.** The canon has no sentence on the Sunday's morning Gospel, Luke 21.5–38
+(p470.046–048).
 **Two candidates.** (i) The Gospel is read before the proper, as sacredtradition.am does on
 2019-04-07 and as `verify/annunciation` built. (ii) The proper alone, by analogy with the
 canon's weekday cases.
@@ -282,17 +282,52 @@ readings followed by the Sunday's three (Isaiah 66.1–24, Colossians 2.8–3.17
 Antelias Օրացոյց does for the Presentation on 2021-02-14. Its author's inference, not a
 calendar.
 **A second publication (2026-12-09).** Vemkar's post of 2019-04-07 lists the
-Annunciation's seven, then Luke 21.5–38, Isaiah 66.1–24, Colossians 2.8–3.17. The Sunday's
-readings are kept in every source; they differ only in order.
+Annunciation's seven, then Luke 21.5–38, Isaiah 66.1–24, Colossians 2.8–3.17.
 **Would confirm.** The Օրացոյց for 2019-04-07.
 **Status.** Adopted by the maintainer, 2026-12-09: the Sunday's morning Gospel and its
-three Midday readings are kept beside the Annunciation's seven.
-**Applied.** `engine._annunciation_composite` (`_ANN_DAY_MIDDAY_KEPT`): Luke 21.5–38, the
-Annunciation's seven, then Isaiah 66.1–24, Colossians 2.8–3.17, Matthew 22.34–23.39. Twenty
-days in 2001–2532, labelled `inferred-rule`. The order (morning Gospel, feast, the Sunday's
-Midday) is the order of the offices; the sources differ on it and the 2019 Օրացոյց would
-settle it. sacredtradition.am has the first eight readings on 2019-04-07; the three added
-are registered in `dev/source_corrections.INFERRED_RULE_ADDITIONS`.
+three Midday readings were kept beside the Annunciation's seven. **Amended 2026-12-11: the
+Sunday's Midday readings are withdrawn**, because the print settles them (below). The
+morning Gospel stays an inferred rule.
+**Applied.** `engine._annunciation_composite` (`_ANN_DAY_MORNING_LEN`): Luke 21.5–38, then
+the Annunciation's seven. Twenty days in 2001–2532 (23 in 1924–2532: 1935, 1946, 1957,
+2019, 2030, …), labelled `inferred-rule`. sacredtradition.am serves exactly these eight
+readings on 2019-04-07; nothing is registered in `INFERRED_RULE_ADDITIONS`.
+
+**Why the Sunday's Midday was withdrawn (2026-12-11).** The package serves the print where
+the print is clear, and here it is:
+
+- The canon names this Sunday. «Եւ եթէ ՚ի պահոց կիւրակէն հանդիպիցի, զՆորաստեղծեալի երկու
+  տունն ասա» (p486.088–089), "and if it falls on the Sunday of the fast, say the two
+  stanzas of 'Newly created'". April 7 can meet only one Sunday of Lent, the Sixth (Easter
+  April 21; the Fifth would need Easter April 28). The one change the canon makes for it
+  is a hymn.
+- The Midday is the feast's: «Սաղմոս եւ Գիրք եւ Աւետարան՝ առաւօտեանն է» (p487.005–006),
+  "the Psalm, Book and Gospel are the morning's", i.e. the seven proper readings again.
+- Where the canon keeps the day's own readings it says so, day by day: the day's order
+  after the proper on Palm Sunday, Great Thursday to Saturday and Easter («Եւ ապա սկսեա՛
+  զաւուր պատշաճն», p487.016–017); the day's Book and Gospel first on Lazarus Saturday and
+  Great Monday to Wednesday («զաւուր գիրք եւ զաւետարանն կարդա … Եւ ապա սկսեա՛ զտօն
+  Աւետեացն», p487.017–028); the day's Gospel after the feast's in the Fifty Days («զաւուր
+  աւետարանն յետ Աւետեաց գրքոյն եւ աւետարանին կարդա», p487.028–031); and the Midday of the
+  Resurrection only in the Fifty Days («Իսկ ՚ի ճաշուն եւ յերեկոյին՝ սաղմոսք եւ գիրք եւ
+  աւետարանք յարութեան են», p487.037–038). No clause keeps a Lenten Sunday's Midday.
+- The Second Volume names both on the day and adds nothing: «7. Կիր. ԲՁ. Վեցերորդ։ Տօն
+  Աւետեաց սրբոյ Կուսին։» (p625.016–017).
+
+So the Sixth Sunday's Midday (Isaiah 66.1–24; Colossians 2.8–3.17; Matthew 22.34–23.39,
+p470.048–056) is not read when the Annunciation falls on it. This departs from the
+Companion and Vemkar (2019-04-07), which keep the three after the feast's seven; neither
+is a calendar of the Church. No Օրացոյց for an Easter-April-21 year is to hand.
+
+The morning Gospel is different: the canon neither keeps nor drops it. Its Lenten-Sunday
+clause gives the hymn that ends a Lenten Sunday's morning after its Gospel (p466.054–058),
+which can be read as the feast's Gospel standing in the Sunday's place, or as the Sunday's
+morning running on with its own Gospel. On the Sunday of the World Church, the other Sunday
+the canon handles, it names the day's Gospel explicitly (p487.031–036), and that contrast
+leans to (ii); it is an argument from silence, not a sentence, so the cached day and the
+other publications (all keep the Gospel) decide it until an Օրացոյց or the Ճաշոց does.
+The engine's order (the Sunday's Gospel, then the feast) is the order of the offices;
+Vemkar puts the feast first.
 
 **IR-2 applied to December 5 (2026-12-09).** When St. Nicholas and Gregory the
 Wonderworker are joined on a Saturday, the print names Nicholas first (p575.024, p559.070),

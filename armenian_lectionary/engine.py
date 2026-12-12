@@ -1386,9 +1386,11 @@ _ANNUNCIATION_PROPER = (
 #                   and all of the Fifty Days (offset >= +1).
 #   proper alone  : Lenten weekdays before Lazarus Saturday (offset <= -9), whose only
 #                   readings are Midday ones.
-#   Sunday, proper, Sunday : the Sixth Sunday of Great Lent (-14), by inferred rule IR-5
-#                   (docs/sources/inferred-rules.md): the Sunday's morning Gospel, the
-#                   proper, then the Sunday's three Midday readings.
+#   Sunday, proper : the Sixth Sunday of Great Lent (-14). The canon names this Sunday
+#                   ("a Sunday of the fast", p486.088-089: one hymn) and gives the Midday
+#                   to the proper (p487.005-006), so the Sunday's three Midday readings
+#                   are not read. That its morning Gospel is read before the proper is
+#                   inferred rule IR-5 (docs/sources/inferred-rules.md).
 _ANN_DAY_FIRST = frozenset({-8, -6, -5, -4})
 _ANN_PROPER_FIRST = frozenset({-7, -3, -2, -1, 0})
 
@@ -1418,11 +1420,6 @@ _ANN_DAY_MORNING_BOOKS = {6: 4}
 # The day's own evening Gospel where the print has one the validated slot lacks: the
 # Saturday of Easter week, "in the evening ... Gospel John 21.1-14" (p486.041-046).
 _ANN_DAY_EVENING_GOSPEL = {6: ("John 21.1-14",)}
-
-# Offsets where the movable day's Midday readings are read AFTER the proper instead of
-# giving way to it. Not printed: the canon has no sentence for a Lenten Sunday's readings
-# (it gives the Sunday a hymn, p486.088-089). Inferred rule IR-5, adopted 2026-12-09.
-_ANN_DAY_MIDDAY_KEPT = frozenset({-14})
 
 # Offsets the canon does not fully settle (see _annunciation_is_canon_settled): -15 stays
 # best-guess; -14 is served by inferred rule IR-5.
@@ -2235,8 +2232,9 @@ def _annunciation_is_canon_settled(d):
            Apr 7 and moves St. Gregory to the third Saturday, a transfer the engine does
            not yet make -- so the day's NAME still carries St. Gregory.
       -14  the Sixth Sunday of Great Lent. The canon gives a Lenten Sunday its own hymn
-           (p486.088-089) and no reading. That the Sunday's morning Gospel and its three
-           Midday readings are read beside the proper is inferred rule IR-5
+           (p486.088-089) and the Midday to the proper (p487.005-006), so the Sunday's
+           Midday readings give way; it has no sentence on the Sunday's morning Gospel.
+           That the Gospel is read before the proper is inferred rule IR-5
            (docs/sources/inferred-rules.md), not a rubric."""
     e_off = (d - calculate_gregorian_easter(d.year)).days
     return e_off not in _ANN_UNSETTLED
@@ -2259,11 +2257,10 @@ def _annunciation_composite(d, tables=None):
         # Before Lazarus Saturday the canon names no exception but the Lenten Sunday's
         # hymn, so the feast's own order stands: the proper at the night office and again
         # at Midday (p487.005-006), in place of the day's Midday readings -- which are all
-        # a Lenten weekday has. A Sunday keeps the morning Gospel of its own office, and
-        # by inferred rule IR-5 its Midday readings too, after the proper.
+        # a Lenten weekday has, and which the Sixth Sunday gives up too. That Sunday keeps
+        # the morning Gospel of its own office by inferred rule IR-5.
         morning = _ANN_DAY_MORNING_LEN.get(e_off, 0)
-        midday = day[morning:] if e_off in _ANN_DAY_MIDDAY_KEPT else []
-        return day[:morning] + proper + midday
+        return day[:morning] + proper
     if e_off in _ANN_DAY_FIRST:
         # "Read the day's Book and Gospel ... and then begin to keep the feast of the
         # Annunciation ... and the rest" (p487.017-028): the day's morning readings, then
@@ -4181,10 +4178,10 @@ _NOTE_ANNUNCIATION_CANON = (
 _NOTE_ANNUNCIATION_SIXTH_SUNDAY = (
     "Readings by inferred rule IR-5 (docs/sources/inferred-rules.md). The Annunciation "
     "(Apr 7) falls on the Sixth Sunday of Great Lent. The Canon of the Annunciation "
-    "(Tonatsooyts First Volume pp.486-487) has no sentence for the Sunday's readings; "
-    "the Sunday's morning Gospel is read, then the feast's seven proper readings, then "
-    "the Sunday's three Midday readings. Not cross-year validated. Filter on "
-    "Source/Confidence if you need only validated readings.")
+    "(Tonatsooyts First Volume pp.486-487) gives the Midday to the feast's seven proper "
+    "readings, so the Sunday's Midday readings are not read; it has no sentence on the "
+    "Sunday's morning Gospel, which is read before the proper. Not cross-year "
+    "validated. Filter on Source/Confidence if you need only validated readings.")
 
 _NOTE_PRESENTATION_ON_BAREKENDAN = (
     "Readings by inferred rule IR-7 (docs/sources/inferred-rules.md). The Presentation "

@@ -419,18 +419,13 @@ class TestAnnunciationCompositeCompleteness(unittest.TestCase):
             missing = [r for r in day["readings"] if r not in out]
             self.assertEqual(missing, [], f"{iso} dropped calendar reading(s): {missing}")
 
-    def test_2019_lenten_sunday_is_morning_gospel_proper_then_the_sundays_midday(self):
-        # Sixth Sunday of Lent, inferred rule IR-5 (adopted 2026-12-09): the Sunday's
-        # morning Gospel, the proper, then the Sunday's three Midday readings. The source
-        # has the first eight; the three are registered in
-        # dev/source_corrections.INFERRED_RULE_ADDITIONS.
-        from dev.source_corrections import apply_inferred_rule_additions
+    def test_2019_lenten_sunday_is_morning_gospel_then_the_proper(self):
+        # Sixth Sunday of Lent: the canon gives the Midday to the proper (p487.005-006),
+        # so the Sunday's three Midday readings are not read; the morning Gospel before
+        # the proper is inferred rule IR-5. Exactly the source's eight.
         res = compute_armenian_lectionary(datetime.date(2019, 4, 7))
         self.assertEqual(res["Confidence"], "inferred-rule")
-        self.assertEqual(
-            res["ReadingsList"],
-            apply_inferred_rule_additions("2019-04-07", list(_ref_readings(2019, 4, 7))))
-        self.assertEqual(len(res["ReadingsList"]), len(_ref_readings(2019, 4, 7)) + 3)
+        self.assertEqual(res["ReadingsList"], list(_ref_readings(2019, 4, 7)))
 
     def test_2001_lazarus_saturday_drops_its_midday_readings(self):
         # Lazarus Saturday: "read the day's Book and Gospel ... then begin the feast of

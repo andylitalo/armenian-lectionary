@@ -142,7 +142,7 @@ John 16.1–5, Rom 13.11–14.25), as the Antelias lists do.
 | Date | Companion | Bears on | Reading |
 |---|---|---|---|
 | 2008-01-13 | Midday: Col 2.8–15; Luke 2.21; then Isa 61.10–62.9; 2 Tim 2.15–26; John 6.15–21. Morning: Luke 2.8–20. "Also appointed": Luke 3.1–13 | IR-4 | Both sets, the octave's first. This is candidate (iii), and the engine's present content |
-| 2019-04-07 | Midday: the Annunciation's seven, then Isa 66.1–24; Col 2.8–3.17; Matt 22.34–23.39. Morning: Luke 21.5–38 | IR-5 | Both sets, the feast's first. The engine has the same readings with the Sunday's first |
+| 2019-04-07 | Midday: the Annunciation's seven, then Isa 66.1–24; Col 2.8–3.17; Matt 22.34–23.39. Morning: Luke 21.5–38 | IR-5 | Both sets, the feast's first. The engine keeps the morning Gospel only: the canon gives the Midday to the feast (p487.005–006; IR-5 amended 2026-12-11) |
 | 2016-01-16 | St. Peter the Patriarch, Blaise, Absalom | IR-1, pair ԷԶ | As the print |
 | 2016-07-23 | **St. Peter the Patriarch, Blaise, Absalom again** | IR-1 | Section Զ as printed. The site has Athanasius and Cyril |
 | 2016-07-25, 26, 28 | Anton; Theodosius and the Children; Cyricus with Gordius | IR-1 | Section Զ as printed |
@@ -170,7 +170,8 @@ What this shows:
 - **IR-4 and IR-5 (a feast on a Barekendan or Lenten Sunday).** The Companion reads both
   sets in both cases, the feast's first. That is the shape of Antelias 2021-02-14. It is
   support for candidate (iii) of IR-4 and for keeping the Sunday's three readings in IR-5,
-  from a reader of the print, not from a calendar. On order the Companion is not evidence:
+  from a reader of the print, not from a calendar. For IR-5 the print itself settles the
+  Midday (p487.005–006), so the three were withdrawn on 2026-12-11 (inferred-rules.md). On order the Companion is not evidence:
   it always puts the feast first, and Antelias puts the day's readings first on 2021-04-07.
 - **John 21.1–14.** The Companion has it as the evening Gospel of the Saturday of Easter
   week in all five years, as the print does (p486.041–046).
@@ -234,7 +235,7 @@ Church's practice, not two derivations.
 | IR-1 (a), 2016 | **Resolved in practice**: no repeat of Peter; all eight days from July 23 to August 4 as the rule lays them | sacredtradition.am 2016 and Vemkar 2016. The print as printed (and the Companion) repeats |
 | IR-1 (b), 2024-01-18 name | **Not resolved**: sacredtradition.am names Anton alone; Vemkar names Tryphon too. Readings are the same either way | needs the 2024 Օրացոյց |
 | IR-1, 1996 / 2080 type, 2048, 2488 | Rest on the rule | 1996 Օրացոյց would show the first |
-| IR-5, 2019-04-07 content | **Resolved**: morning Gospel and the Sunday's three readings are kept beside the Annunciation's seven | sacredtradition.am 2019, Vemkar 2019, Companion; Antelias 2021-02-14 by analogy |
+| IR-5, 2019-04-07 content | **Resolved**: the morning Gospel is kept beside the Annunciation's seven; the Sunday's three Midday readings are not read (amended 2026-12-11: the canon gives the Midday to the feast, p487.005–006, so the Companion and Vemkar depart from the print there) | the print; sacredtradition.am 2019 for the morning Gospel |
 | IR-5 order | Open, low weight: Vemkar and the Companion put the feast first; the site puts the Sunday first | the 2019 Օրացոյց |
 | IR-4, 2008-01-13 | Both sets in every witness (site, Companion); none is a dated calendar | needs the 2008 Օրացոյց |
 | John 21.1–14 | Print, Companion, Etchmiadzin rubric shape agree | — |

@@ -296,15 +296,17 @@ def apply_nicholas_joined_saturday(day):
 #
 # Where a feast of the Lord or of the Mother of God meets a Sunday that has Midday
 # readings of its own, the print names both and is silent on the Sunday's readings.
-# The maintainer adopted two inferred rules for this on 2026-12-09
-# (docs/sources/inferred-rules.md), each resting on an official Օրացոյց or on the nearest
-# one by analogy. On the cached days they reach, the engine serves the source's list and
-# then the readings below, under Confidence "inferred-rule":
+# The maintainer adopted an inferred rule for this on 2026-12-09
+# (docs/sources/inferred-rules.md), resting on an official Օրացոյց. On the cached days it
+# reaches, the engine serves the source's list and then the readings below, under
+# Confidence "inferred-rule":
 #
 #   IR-7  the Presentation (Feb 14) on the Bun Barekendan Sunday: the Sunday's three
 #         Midday readings after the feast's. Antelias Օրացոյց 2021-02-14.
-#   IR-5  the Annunciation (Apr 7) on the Sixth Sunday of Great Lent: the Sunday's three
-#         Midday readings after the Annunciation's seven.
+#
+# IR-5 (the Annunciation on the Sixth Sunday of Great Lent) added the Sunday's three Midday
+# readings on 2019-04-07 until 2026-12-11; that part was withdrawn because the canon gives
+# the Midday to the feast (p487.005-006), and the day now serves the source's list.
 #
 # These are NOT applied when the cache is read (the table is built from what the source
 # has). The oracle tests that compare a non-validated day with the source apply them to
@@ -318,9 +320,6 @@ INFERRED_RULE_ADDITIONS = {
     "2021-02-14": ("IR-7", ("Isaiah 58.1-14",
                             "St. Paul's Epistle to the Romans 13.11-14.26",
                             "Matthew 6.1-21")),
-    "2019-04-07": ("IR-5", ("Isaiah 66.1-24",
-                            "St. Paul's Epistle to the Colossians 2.8-3.17",
-                            "Matthew 22.34-23.39")),
 }
 
 
