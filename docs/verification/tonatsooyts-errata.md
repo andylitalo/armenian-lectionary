@@ -43,7 +43,7 @@ A misprint is not:
 | p519.081 | 1 Corinthians «ԺԳ. 18» | ԺԴ (14) | «Գոհանամ զաստուծոյ … աստուած է ՚ի ձեզ» is 14:18-25 | 1 Corinthians 14.18-25 |
 | p537.002 | Isaiah «ԽԴ. 16» | ԽԳ (43) | the explicit «զքաջութիւնս իմ» is 43:21 | Isaiah 43.16-21 |
 | p540.083 | Ephesians «Դ. 1» | Գ (3) | «Վասն այսորիկ ես պօղոս» is 3:1 | Ephesians 3.1-10 |
-| p548.041 | Ezekiel «ԼԳ. 23» | ԼԴ (34) | the explicit «՚ի ծառայեցուցչաց իւրեանց» is 34:27, and 34:23 is "my servant David" on David's feast; both Օրացոյցներ print 34.23-27 | **Ezekiel 34.23-27 since 2026-12-10**; the site has 34.20-27 (`dev/source_corrections.CITATION_CORRECTIONS`) |
+| p548.041 | Ezekiel «ԼԳ. 23» | ԼԴ (34) | the explicit «՚ի ծառայեցուցչաց իւրեանց» is 34:27, and 34:23 is "my servant David" on David's feast; both Օրացոյցներ print 34.23-27 | **Ezekiel 34.23-27 since 2.2.1**; the site has 34.20-27 (`dev/source_corrections.CITATION_CORRECTIONS`) |
 
 «Այսպէս ասէ տէր» at the head of a prophet's reading is the print's opening formula, not
 the words of the first verse: at the printed number the verse lacks the phrase 28 times in 38.
@@ -75,14 +75,14 @@ date with the line id.
 
 ## 4. A printed number its own words disagree with
 
-Where the opening and closing words of a reading sit in other verses than the printed
-numbers, the reading is served where the words sit, and the printed number is kept in a
-note (decided 2026-12-10, "Option B"). Where the 1895 Grabar text and Nor Ejmiatsin
-disagree on the verse division, Nor Ejmiatsin wins. This is the print pass for 3.0.0:
-152 served citations compared with the print. Its classification and review are outside
-the repository, in `church/docs/versification-tools/print_pass/` (`classified.json`,
-`REVIEW-numbering.md`), and come into the repository with 3.0.0. The cases the Օրացոյց
-check met are these:
+The print pass for 3.0.0 compares the 152 served citations that differ from the print. It
+serves the print's own number, the heading verse included (Job 9.1, Isaiah 2.1) and where
+the Bibles divide the verses otherwise, and renumbers only a clear misprint (a Գ/Դ slip, as
+in Pentecost week; Job 21 «վ. 24»): decided 2026-12-11, revising 2026-12-10's "Option B".
+The Holy Forefathers' Genesis 4.1–50.26 and 1 Samuel 15.34–16.13 stay as served. Its
+classification and review are outside the repository, in
+`church/docs/versification-tools/print_pass/` (`classified.json`, `REVIEW-numbering.md`),
+and come into the repository with 3.0.0. The cases the Օրացոյց check met are these:
 
 | Print | Lines | The words | Status |
 |---|---|---|---|
@@ -90,7 +90,7 @@ check met are these:
 | 1 Kings 7.38 «Եւ արար քիրամ … վ. 40. ՚ի տանն տեառն» | p476.060-061 | the opening is 7:40; the close fits 7:40 or 7:51 | open: the printed number stands. Antelias prints 7.40-51 |
 | 1 Corinthians 1.1 «… վ. 6» | p516.074-076 | to 1:7 | ledger §7 |
 | 1 Corinthians 15.20 «… վ. 32. բանք չարք» | p520.002-004 | to 15:33 | ledger §7 |
-| Isaiah 13.1 «Այսպէս ասէ տէր … վ. 11» | p527.055-056 | the formula only; 13:1 is the heading «Տեսիլ» | 13.2-11, as served |
+| Isaiah 13.1 «Այսպէս ասէ տէր … վ. 11» | p527.055-056 | the formula only; 13:1 is the heading «Տեսիլ» | 13.2-11 now; 3.0.0 serves the print's 13.1-11 |
 | Song of Songs «Ը. 14. Տէր արար զքեզ … անտխեղծ» | p523.019-022 | the Armenian addition after 8:14 (the 1895 text numbers it a second 8:6); not in the KJV or in Nor Ejmiatsin | 3.0.0 serves it as "Song of Solomon, Armenian addition 6" (`oratsoyts.md` §5.6, decision 7) |
 | Song of Songs «Ը. 14. Փախիր եղբօրորդի. վ. 24. անտխեղծ» | p544.027-028 | 8:14 and the whole addition after it | the engine serves 8.14 alone; 3.0.0 serves 8.14 and the addition, 1-6 (`oratsoyts.md` decision 7) |
 

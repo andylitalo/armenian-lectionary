@@ -62,7 +62,7 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 
 | Day | Printed | Should be | Note |
 |---|---|---|---|
-| 2020-08-07 | «1 Cor 11.1-11» | 1 Cor 11.1-16 (p519.037) | every other Antelias year prints 11.1-16 |
+| 2020-08-07 | «Ա.Կր 11.1-11» | 1 Cor 11.1-16 (p519.037) | every other Antelias year prints 11.1-16 |
 | 2020-11-30 | «Ղկ 11.12-21.19» | Luke 21.12-19 | June and September of the same year print 21.12-19 |
 
 ### A span that differs from the Տօնացոյց every year (the publisher's own reading, not a slip)

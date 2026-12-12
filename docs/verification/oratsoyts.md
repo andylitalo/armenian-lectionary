@@ -4,8 +4,8 @@ Every day the engine serves in seven official calendars was compared with the ca
 own entry. Each disagreement was then taken back to the Տօնացոյց (Jerusalem, 1915): verse
 numbers to the print's incipit and explicit, and everything else to the book's rubrics and
 the Second Volume's rows. The maintainer's decisions of 2026-12-10 and 2026-12-11 are in
-section 6; two changed the engine (decision 3, a third, was withdrawn by decision 11). Each edition's misprints are listed in
-[`oratsoyts-errata.md`](oratsoyts-errata.md).
+section 6. Two changed the engine; a third (decision 3) was withdrawn by decision 11. Each
+edition's misprints are listed in [`oratsoyts-errata.md`](oratsoyts-errata.md).
 
 `calendar-checks.md` holds the targeted Օրացոյց checks behind 2.2.0's decisions and IR-2,
 IR-3 and IR-7. This file covers every day of every edition.
@@ -53,8 +53,9 @@ With the engine as corrected on 2026-12-10 and 2026-12-11 (section 6):
 | Etchmiadzin 2025 | 365/365 | 129 | 80 | 33 | 2 | 14 |
 
 "Other order" days are Great Friday and Easter Sunday: the same readings, listed by office.
-Before the corrections 464 days disagreed (458 now). They come down to **157 distinct differences** once the same printed
-citation against the same engine citation is counted once across years and editions:
+Before the corrections 464 days disagreed (458 now). Counted before the corrections, they
+come down to **157 distinct differences** once the same printed citation against the same
+engine citation is counted once across years and editions:
 
 | What the difference is | Distinct | Section |
 |---|---:|---|
@@ -66,7 +67,7 @@ citation against the same engine citation is counted once across years and editi
 
 The two tone differences are Antelias misprints (4.2).
 
-## 3. The calendar prints the Տօնացոյց's verses; the engine does not (68)
+## 3. The calendar prints the Տօնացոյց's verses; the engine does not (68, counted before the corrections)
 
 Each row was joined to the print pass (`church/docs/versification-tools/print_pass/`,
 ledger §9): the print's line, and where its incipit and explicit fall in the 1895 Bible and
@@ -104,7 +105,7 @@ Two rows were settled on the line image here:
 | Acts 28.17-32 | Acts 28.17-31 | p500.021 | numbering (KJV) | A20,A21,A22,A23,A25,E20,E25 |
 | Proverbs 15.27-32 | Proverbs 15.28-32 | p538.078 | 1–2 verses | A20,A21,A22,A23,A25 |
 | 1 Cor 12.5-11 | 1 Cor 12.4-11 | p537.057 | numbering | A20,A21,A22,A23,A25,E20 |
-| Ezekiel 34.23-27 | Ezekiel 34.20-27 | p548.040 | 3 verses | A20,A21,A22,A23,A25,E25 |
+| Ezekiel 34.23-27 | Ezekiel 34.20-27 (**corrected**, 34.23-27 from 2.2.1) | p548.040 | 3 verses | A20,A21,A22,A23,A25,E25 |
 | Malachi 4.5-7 | Malachi 4.4-6 | p460.066 | numbering | A20,A21,A22,A23,A25 |
 | Rom 13.11-14.25 | Rom 13.11-14.26 | p466.064 | numbering (1895) | A20,A22,A23,A25,E20 |
 | Proverbs 1.1-33 | Proverbs 1.2-33 | p467.078 | numbering (1895) | A20,A21,A22,A23,A25 |
@@ -123,9 +124,9 @@ Two rows were settled on the line image here:
 | Proverbs 1.20-23 | Proverbs 1.20-22 | p507.026 | numbering (1895) | A20,A21,A22,A23,A25 |
 | Isaiah 22.20-25 | Isaiah 22.20-24 | p507.076 | 1–2 verses | A20,A21,A22,A23,A25 |
 | Song 8.14-24 | Song 8.14 | p509.024 | the Armenian appendix after 8:14 (5.6) | A20,A21,A22,A23,A25 |
-| Genesis 4.1-50.26 | Genesis 4.1-8, Genesis 5.3-11, Genesis 5.23-24 … | p518.008 | more | A20,A21,A22,A23,A25 |
+| Genesis 4.1-50.26 | Genesis 4.1-8, Genesis 5.3-11, Genesis 5.23-24 … | p518.008 | more (stays as served) | A20,A21,A22,A23,A25 |
 | Numbers 20.23-30 | Numbers 20.23-29 | p518.011 | numbering (1895) | A20,A21,A22,A23,A25 |
-| 1 Samuel 15.34-16.13 | 1 Samuel 15.34-35 | p518.016 | more | A20,A21,A22,A23,A25 |
+| 1 Samuel 15.34-16.13 | 1 Samuel 15.34-35 | p518.016 | more (stays as served) | A20,A21,A22,A23,A25 |
 | Hosea 10.11-12 | Hosea 10.12 | p518.084 | numbering | A20,A21,A22,A23,A25 |
 | Obadiah 1.20-21 | Obadiah 1.21 | p518.091 | numbering (1895) | A20,A21,A22,A23,A25 |
 | Habakkuk 1.1-3 | Habakkuk 1.2-3 | p519.004 | numbering (1895) | A20,A21,A22,A23,A25 |
@@ -159,10 +160,13 @@ Two rows were settled on the line image here:
 | Wisdom 5.16-23 | Wisdom 5.15-22 | p465.048 | numbering (KJV) | A23 |
 | Luke 4.43-5.11 | Luke 4.42-5.11 | p467.064 | numbering | E20 |
 
-These rows are what the 3.0.0 print pass changes anyway: it serves the print's citations,
-numbered by the words. The calendars confirm that the Church's published lists cite the
-print's spans. They add no new decision, except Ezekiel 34 (decision 1), which the
-print pass lists among its misprinted chapters.
+The 3.0.0 print pass settles these rows. It serves the print's own number, the heading
+verse included (Job 9.1, Isaiah 2.1) and where the Bibles divide the verses otherwise, and
+renumbers only a clear misprint (a Գ/Դ slip, as in Pentecost week; Job 21 «վ. 24»):
+decided 2026-12-11, revising 2026-12-10's "Option B". The Holy Forefathers' Genesis
+4.1–50.26 and 1 Samuel 15.34–16.13 stay as served. The calendars confirm that the Church's
+published lists cite the print's numbers. They add no new decision, except Ezekiel 34
+(decision 1), a misprinted chapter, corrected from 2.2.1.
 
 ## 4. The calendar departs from the Տօնացոյց
 
@@ -351,7 +355,7 @@ the running Wednesday and Friday (11 days in 2001–2027, 227 in 2001–2532), w
 under a rubric naming the Tuesday of St. James's fast. The Second Volume says so on every
 September 2 that keeps the two apostles apart from Thomas: «Զգիրք և զաւետարանն սուրբ
 Յակոբայ պահոց երեքշաբաթի աւուրն կարդա», "read the Book and the Gospel of the Tuesday of
-St. James's fast" (p567.069–071; the same at p583.018–021, p598.023–026, p613.042–045,
+St. James's fast" (p567.068–071; the same at p583.018–021, p598.023–026, p613.042–045,
 p631.043–046). The Tuesday of the Nisibis fast is Cornelius the Centurion and Simeon the
 Relative of Christ (p546.037), whose readings the engine serves on that Tuesday (Wisdom 1.1–7; Jeremiah 16.16–21; Acts 1.12–14; Mark 6.6–13).
 
@@ -420,8 +424,8 @@ numbering and no KJV alignment (decisions 4 and 7).
    Advent's three readings after the feast's, until a calendar for one of those years
    says otherwise.
 9. **James and Simon, Mark 6.6 or 6.7.** Antelias 2023 begins the Gospel at 6.7, the
-   engine at 6.6, the Tuesday's own citation. Left to the 3.0.0 print pass, which serves
-   the print's span numbered where its words sit.
+   engine at 6.6, the Tuesday's own citation and the print's number («Մարկ. Զ. 6»,
+   p546.049). The 3.0.0 print pass serves the print's number, so 6.6 stands.
 10. **The Birth of the Virgin in the Holy Cross fast** keeps the fast day's pair after the
     feast's four, as the engine serves it (decided 2026-12-11), on the canon's Midday
     rubric (p527.084–086). Etchmiadzin 2020 quotes the rubric and Antelias prints the pair;

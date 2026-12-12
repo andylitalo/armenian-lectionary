@@ -13,11 +13,11 @@ silently.
 |---|---|---|---|---|
 | St. Gregory the Theologian | Acts 2.25-32 | Acts 20.25-32 | the print's «Ի. 25» is 20, and the words are 20:25-32 (p462.023-025); both Օրացոյցներ | `CITATION_CORRECTIONS`, 2026-12-09 |
 | Saturday of Easter week | James 2.14-20 | James 2.14-26 | the explicit «վ. 26 մեռեալ են» (p486.036-037); both Օրացոյցներ | `CITATION_CORRECTIONS`, 2026-12-09 |
-| Sts. David and James | Ezekiel 34.20-27 | Ezekiel 34.23-27 | p548.040-042, chapter misprinted ԼԳ; both Օրացոյցներ | `CITATION_CORRECTIONS`, 2026-12-10 |
+| Sts. David and James | Ezekiel 34.20-27 | Ezekiel 34.23-27 (from 2.2.1) | p548.040-042, chapter misprinted ԼԳ; both Օրացոյցներ | `CITATION_CORRECTIONS`, 2026-12-10 |
 | Wednesday of Pentecost week | Galatians 3.1-7 | Galatians 4.1-7 (from 2.2.1) | the print misprints the chapter Գ for Դ; its words are 4:1-7 (p505.022-024) | `CITATION_CORRECTIONS`, 2026-12-11 |
 | Saturday of Pentecost week | Luke 3.14-22 | Luke 4.14-22 (from 2.2.1) | the print misprints the chapter Գ for Դ; its words are 4:14-22 (p506.023-025) | `CITATION_CORRECTIONS`, 2026-12-11 |
 | December 5, Nicholas joined with Gregory | Gregory's canon | Nicholas's canon, Nicholas named first | the Second Volume names Nicholas first (p559.070 and others); IR-2; Etchmiadzin 2026 | `apply_nicholas_joined_saturday`, 2026-12-09 |
-| September 2, the Apostles James and Simon | Thomas's canon | the Tuesday of St. James's fast | the Second Volume's rubric (p567.068-071 and four more); Antelias 2023 | `apply_james_and_simon_readings`, 2026-12-10 |
+| September 2, the Apostles James and Simon | Thomas's canon | the Tuesday of St. James's fast (from 2.2.1) | the Second Volume's rubric (p567.068-071 and four more); Antelias 2023 | `apply_james_and_simon_readings`, 2026-12-10 |
 | February 13 on the Ghevondians' day (2007, 2012, 2023) | the eve's first reading only | all six of the eve's readings | the canon of the Presentation (p462.056-082) | `apply_presentation_eve_completion` |
 | The pre-Lent cohort (Atom, Sukias, Ghevond) | four spans one verse off | the print's spans | First Volume pp. 464-465 | `COHORT_CORRECTIONS` |
 | "Malach" | a misspelt book name | Malachi | | `BOOK_NAME_FIXES` |
@@ -50,12 +50,14 @@ correction and its evidence: `docs/observance-name-corrections.md`.
 
 The site numbers some citations by the Armenian Bible and some by the KJV. Where the
 numbers differ from the print's own words, the official Օրացոյց prints the print's span
-(`oratsoyts.md` §3, 68 differences). The print pass for 3.0.0 compares all 152 served
-citations that differ from the print and serves the print's citation, numbered where its
-words sit. Two of them are the print's own chapter misprints, which the site copies
-(Galatians 4.1-7 and Luke 4.14-22 in Pentecost week); those are corrected from 2.2.1 (§1).
-The print pass is outside the
-repository until 3.0.0 (`church/docs/versification-tools/print_pass/`).
+(`oratsoyts.md` §3, 68 differences). The print pass for 3.0.0 compares the 152 served
+citations that differ from the print. It serves the print's own number, the heading verse
+included (Job 9.1, Isaiah 2.1) and where the Bibles divide the verses otherwise, and
+renumbers only a clear misprint (a Գ/Դ slip; Job 21 «վ. 24»): decided 2026-12-11, revising
+2026-12-10's "Option B". The Holy Forefathers' Genesis 4.1–50.26 and 1 Samuel 15.34–16.13
+stay as served. Three misprints the site copies are corrected from 2.2.1 (§1): Galatians
+4.1-7 and Luke 4.14-22 in Pentecost week, and Ezekiel 34.23-27. The print pass is outside
+the repository until 3.0.0 (`church/docs/versification-tools/print_pass/`).
 
 ## 6. Readings recorded, not changed
 

@@ -1,8 +1,9 @@
 """Corrections decided from the printed Տօնացոյց: on 2026-12-09 where the official Օրացոյց
 agrees with it; on 2026-12-10 from the day-by-day check of seven Օրացոյցներ (Ezekiel for
 David and James, James and Simon on September 2); and on 2026-12-11 where the print's own
-words settle a clear misprint (Pentecost week), and where the Marian feasts' Midday rubric
-keeps the day's pair against the Օրացոյց (the withdrawal of IR-8).
+words settle a clear misprint (Pentecost week). One class pins behaviour the engine already
+had: the Marian feasts' Midday rubric keeps the day's pair on a fast weekday, which the
+withdrawal of inferred rule IR-8 (2026-12-11) left unchanged from 2.2.0.
 
 One class per correction. Each states what the print has, on which lines, and checks the
 engine over the whole supported range. The few tests that compare with the source
