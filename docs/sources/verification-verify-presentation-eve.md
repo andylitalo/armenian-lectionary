@@ -162,8 +162,8 @@ the day's readings give way, on every weekday February 14 can take:
 
 So a Wednesday's or Friday's pair after the Theophany octave (e.g. Friday 2020-02-14: 2
 Timothy 4.9–22, John 7.14–23, p465.001–006) and a Lenten weekday's Midday readings are not
-read on February 14. The engine serves the feast alone at every offset but the two
-Barekendan Sundays (IR-7). The print carries this conclusion; the calendars to hand do
+read on February 14. The engine serves the feast alone at every offset, the Barekendan
+Sundays included (IR-7 withdrawn 2026-12-11, `inferred-rules.md`). The print carries this conclusion; the calendars to hand do
 not settle it. Only 2020-02-14 (a Friday with a pair of its own) bears on the question, and
 there the two split: Etchmiadzin prints the feast's four alone, and **Antelias departs from
 the print**, listing the Friday's 2 Timothy 4.9–22 and John 7.14–23 before the feast's four.

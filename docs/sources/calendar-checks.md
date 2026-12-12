@@ -77,7 +77,8 @@ lists are identical. On 2020-04-07 they differ in layout only (note 3).
   the morning readings; they are not Midday readings.
 - **The Presentation on the Bun Barekendan Sunday.** The print has no sentence on the
   Sunday's Midday (p586.064–066, p463.045–047). Adopted as inferred rule IR-7 on the
-  Antelias entry.
+  Antelias entry; withdrawn 2026-12-11, because the canon names the Sunday case and gives
+  the Midday to the feast (p463.045–068). The Antelias entry departs from the print.
 
 ### Calendars still wanted
 
@@ -88,7 +89,6 @@ lists are identical. On 2020-04-07 they differ in layout only (note 3).
 | 2016, or 1932 | Jan 16; Jul 23 to Aug 4 | IR-1, pair ԷԶ, and its fill order |
 | 2024 | Jan 18; Aug 1 | IR-1, pair ԻԺ |
 | 1996 | Jan 27; Aug 3 | IR-1, pair ՂՁ (no other year before 2080) |
-| 2021 (Etchmiadzin), or 2010, 1999 | Feb 14 | IR-7 |
 | 2021, 2022, 2023 (Etchmiadzin) | the dates above | the Antelias results, from the Mother See |
 
 ### A second reading of the print

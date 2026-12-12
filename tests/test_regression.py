@@ -41,10 +41,9 @@ def _expected(res, readings):
 # in Eastertide left the validated table for the canon tier, because the source's list
 # for them lacks the day's Midday Books (dev/source_corrections.WITHHELD_TABLE_KEYS).
 # They are still served, with more readings, under first-volume-canon.
-# And 9387 -> 9385: the Presentation on the Bun Barekendan Sunday (2010-02-14, 2021-02-14)
-# is served by inferred rule IR-7, with the Sunday's three Midday readings after the
-# validated entry's (dev/source_corrections.INFERRED_RULE_ADDITIONS).
-COVERAGE_RATCHET = int(os.environ.get("COVERAGE_RATCHET", "9385"))
+# The Presentation on the Bun Barekendan Sunday (2010-02-14, 2021-02-14) is the validated
+# entry, the feast alone, as the print has it (inferred rule IR-7 withdrawn).
+COVERAGE_RATCHET = int(os.environ.get("COVERAGE_RATCHET", "9387"))
 
 
 @requires_reference_cache

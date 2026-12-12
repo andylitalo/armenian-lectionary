@@ -31,7 +31,7 @@ book's own.
 | IR-4 | The Nativity octave day on the Barekendan Sunday of the Catechumens | adopted 2026-12-09; the 2008 Օրացոյց is still wanted |
 | IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel | adopted 2026-12-09; amended 2026-12-11 (the Sunday's Midday readings withdrawn: the print gives the Midday to the feast); the 2019 Օրացոյց is still wanted |
 | IR-6 | The Great Paschal table's two cells for 1956 and 2040 are corrected by its pattern | adopted 2026-12-09 |
-| IR-7 | The Presentation on a Barekendan Sunday reads the feast's Midday and then the Sunday's | adopted 2026-12-09, on the Antelias Օրացոյց; extended the same day to the Barekendan of the Catechumens |
+| IR-7 | The Presentation on a Barekendan Sunday reads the feast's Midday and then the Sunday's | adopted 2026-12-09, on the Antelias Օրացոյց; **withdrawn 2026-12-11**: the canon gives the Midday to the feast (p463.045–068) |
 
 
 ## Reading order: the order of the offices
@@ -199,9 +199,10 @@ sacredtradition.am pending the Օրացոյց.
 
 ## Proposed and lately decided
 
-IR-2 to IR-7 are adopted and built (IR-5 amended 2026-12-11). A day the engine serves by
-IR-3, IR-4, IR-5 or IR-7 carries `Confidence: "inferred-rule"` and a `Note` that names the rule and this file
-(`tests/test_print_corrections.py` counts them: 156, 7, 20 and 26 days in 2001–2532).
+IR-2 to IR-6 are adopted and built (IR-5 amended 2026-12-11); IR-7 was withdrawn on
+2026-12-11. A day the engine serves by IR-3, IR-4 or IR-5 carries
+`Confidence: "inferred-rule"` and a `Note` that names the rule and this file
+(`tests/test_print_corrections.py` counts them: 156, 7 and 20 days in 2001–2532).
 Each is an open question from the verification of
 2026-12; the write-ups and line images are in the review report
 (`church/docs/lectionary-verification/report/`).
@@ -255,7 +256,10 @@ precedent disagree here, so this one needs the Օրացոյց more than the othe
 **Neighbouring precedent (2026-12-09).** On 2021-02-14 the Presentation fell on the Bun
 Barekendan Sunday; the Antelias Օրացոյց reads the feast's four readings and then the
 Sunday's three. That is a third candidate, and the best attested: (iii) both sets whole,
-the feast's first, which is what the engine serves now as a best guess.
+the feast's first, which is what the engine serves now as a best guess. (IR-7 was
+withdrawn on 2026-12-11 because the Presentation's canon gives its Midday to the feast. The
+octave day's canon has no Sunday clause and the Catechumens' Barekendan none for a feast
+(p459.044–070, p462.038–049), so the print stays silent here and IR-4 stands.)
 **A second reading of the print (2026-12-09).** The Armenian Liturgical Companion reads
 (iii) on 2008-01-13: Colossians 2.8–15, Luke 2.21, then Isaiah 61.10–62.9, 2 Timothy
 2.15–26, John 6.15–21. Its author's inference, not a calendar.
@@ -366,42 +370,45 @@ engine chooses the section by the Gregorian Easter date).
 **Status.** Adopted by the maintainer, 2026-12-09; both cells corrected to ՒՑ on branch
 `data/paschal-table-full` (`Origin` = `corrected`). The 2040 cell was not re-read on the image.
 
-### IR-7. The Presentation on the Bun Barekendan Sunday reads both Middays
+### IR-7. The Presentation on a Barekendan Sunday reads both Middays (withdrawn)
 
-**Rule.** When February 14 is the Bun Barekendan Sunday (Easter April 4 in a common year),
-the Midday has the Presentation's four readings and then the Sunday's three (Isaiah
-58.1–14; Romans 13.11–14.25; Matthew 6.1–21).
+**Rule, as adopted 2026-12-09.** When February 14 is the Bun Barekendan Sunday (Easter
+April 4 in a common year, April 3 in a leap year), the Midday has the Presentation's four
+readings and then the Sunday's three (Isaiah 58.1–14; Romans 13.11–14.25; Matthew
+6.1–21). Extended the same day, by analogy, to the Barekendan of the Fast of the
+Catechumens (Easter April 25: Isaiah 61.10–62.9, 2 Timothy 2.15–26, John 6.15–21).
 
-**Not printed.** The Second Volume names both on the day and sends the reader to the
-First ("14. Sunday. Bun Barekendan. — Presentation. See in order in the First Volume",
-p586.064–066). The Presentation canon's only sentence for a Sunday concerns the morning:
-"and if it falls on a Sunday, read the Gospel of the Myrrhbearers" (p463.045–047). Neither
-canon says what becomes of the Sunday's Midday (p466.059–069).
+**Status.** **Withdrawn by the maintainer, 2026-12-11**, because the print settles the
+case. On February 14 the engine serves the feast's readings alone on every Sunday,
+Barekendan or not, as it does on every other day.
 
-**Precedent.** The Antelias Օրացոյց for 2021-02-14 lists the feast's four and then, under
-«Գիրք եւ Աւետարան Բարեկենդանի», the Sunday's three. sacredtradition.am has no Barekendan
-reading on that day, and neither has the engine (validated entry).
+**What the print says.**
 
-**Would change.** Three readings added on 1999-, 2010- and 2021-02-14 and every later
-year of the type.
+- The Presentation canon names the Sunday case: «Եւ եթէ ՚ի կիւրակէի հանդիպի, Իւղաբերից
+  աւետարան կարդա» (p463.045–047), "and if it falls on a Sunday, read the Myrrhbearers'
+  Gospel". The one change it makes for a Sunday is to the morning office.
+- The Midday is the feast's: Isaiah 24.21–25.8, Acts 7.47–50, Galatians 4.1–7, Luke
+  2.41–52 (p463.056–068), with no sentence keeping the day's readings.
+- The canon's only clause that keeps the day's Book is for **February 13** in the Fast of
+  the Catechumens or in Lent: «զաւուր Գիրքն ընթեռնուցուն» (p463.001–009). Nothing like it
+  is said of the 14th.
+- The Bun Barekendan's own order (p466.016–074) has no clause for a feast. The Second
+  Volume names both on the day and sends the reader to the First Volume: «14. Կիր. ԴԿ. Բուն
+  բարեկենդան։ - Տեառընընդառաջ։ Տես ըստ կարգին յԱռաջին հատորն» (p586.064–066). Section
+  Փ names the Fifth Sunday, the Presentation and the Barekendan of the Catechumens
+  (p636.017–019). Neither adds an order of readings.
+- The engine already serves the feast alone when February 14 is any other Sunday
+  (Easter−42, −56, −63), and the canon draws no line between a Barekendan Sunday and those.
 
-**Extended to the Barekendan of the Catechumens (2026-12-09).** When Easter is April 25,
-February 14 is the Fifth Sunday and the Barekendan of the Fast of the Catechumens (1943,
-2038, 2190, 2258, 2326, 2410). Section Փ names all of them on the day (p636.017–019) and
-gives no order of readings. By analogy with the Antelias entry for 2021-02-14 and with
-IR-4, the feast's readings are read as on any February 14 and then that Sunday's three:
-Isaiah 61.10–62.9, 2 Timothy 2.15–26, John 6.15–21. No calendar stands behind this case;
-the Օրացոյց for 1943 would confirm it.
+So the canon reaches the case and gives the Midday to the feast. The rule rested on one
+calendar, the Antelias Օրացոյց for 2021-02-14, which lists the feast's four and then,
+under «Գիրք եւ Աւետարան Բարեկենդանի», the Sunday's three. A calendar does not override a
+clear print (CLAUDE.md, "An inferred rule is registered, not buried"). **That entry departs
+from the print**, as calendar practice, and the engine does not follow it.
+sacredtradition.am has the feast alone on 2010-02-14 and 2021-02-14, which the engine now
+matches.
 
-**Applied.** `engine._presentation_on_barekendan`, served by its own tier above the
-validated table (`_tier_presentation_on_barekendan`), by Easter offset: −49 (21 days in
-2001–2532, including leap years with Easter April 3) and −70 (5 days). The Sunday's own
-morning Gospel is not read; the feast's morning takes its place (p463.045–047). The two
-cached days leave the validated tier, and what the engine adds to the source on them is
-registered in `dev/source_corrections.INFERRED_RULE_ADDITIONS`. Citations are the
-engine's own for those Sundays (Romans 13.11–14.26 in its numbering).
-
-**Would confirm.** The Etchmiadzin Օրացոյց for 2021, 2010 or 1999, February 14.
-
-**Status.** Adopted by the maintainer, 2026-12-09, on the Antelias entry. It is also the
-nearest precedent for IR-4.
+**Changed by the withdrawal.** 26 days in 2001–2532 (21 at Easter−49, 5 at Easter−70),
+30 in 1924–2532; in 2001–2027, 2010-02-14 and 2021-02-14. The days return to
+`validated-table`, and `dev/source_corrections.INFERRED_RULE_ADDITIONS` no longer lists
+them.

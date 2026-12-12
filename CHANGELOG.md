@@ -18,6 +18,11 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
   Colossians 2.8–3.17, Matthew 22.34–23.39): the canon gives the Midday to the feast
   (p487.005-006). The day reads the Sunday's morning Gospel, then the feast's seven, as
   sacredtradition.am has it (IR-5, amended). The `Note` changes with it.
+- **The Presentation on a Barekendan Sunday** (2010, 2021, 2083 for the Bun Barekendan;
+  2038 for the Barekendan of the Catechumens; 30 days in 1924–2532) no longer adds the
+  Sunday's three Midday readings: the canon names the Sunday case and gives the Midday to
+  the feast (p463.045-047, p463.056-068). The feast's readings alone, `validated-table`,
+  as sacredtradition.am has them. Inferred rule IR-7 is withdrawn.
 
 ## [2.2.0] — 2026-12-10
 
