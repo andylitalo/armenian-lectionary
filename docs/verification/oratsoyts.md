@@ -401,10 +401,10 @@ numbering and no KJV alignment (decisions 4 and 7).
    explicit of 34:27; «Այսպէս ասէ տէր» is the print's opening formula for a prophet, not
    the words of 34:20 or 34:23 (at the printed number the verse lacks it 28 times in 38),
    so the numeral 23 decides. 34:23 is "my servant David", on David's feast. **Corrected**:
-   `CITATION_CORRECTIONS`; 27 days in 2001–2027 and every later year.
+   `CITATION_CORRECTIONS`; 27 days in 2001–2027, in every year from 1924 onward.
 2. **James and Simon on September 2 read the Tuesday of St. James's fast**, as the Second
-   Volume says. **Corrected**: `apply_james_and_simon_readings`; 2006, 2017, 2023 and every
-   later year the table serves.
+   Volume says. **Corrected**: `apply_james_and_simon_readings`; 2006, 2017, 2023 in
+   2001–2027, in every year from 1924 onward that the table serves.
 3. ~~The Conception on an Advent Wednesday or Friday: the feast's four alone~~, adopted as
    inferred rule IR-8. **Superseded by decision 11.**
 4. **The Song of Songs addition.** Recorded (5.6); handled in 3.0.0 (decision 7).
@@ -436,9 +436,11 @@ numbering and no KJV alignment (decisions 4 and 7).
     is clear and reaches the running Wednesday and Friday, so the Conception and the Birth
     of the Virgin on every weekday read the feast's four and then the day's pair, as 2.2.0
     did. The four calendar entries that print the feast alone are recorded as practice
-    that departs from the print (`oratsoyts-errata.md`). A Ճաշոց with a feast-alone clause
-    under September 8 or December 9, or a carry-forward note on those days, could reopen
-    it (`docs/sources/inferred-rules.md`, IR-8).
+    that departs from the print (`oratsoyts-errata.md`). The classical Ճաշոց's Conception
+    rubric (printed p. 344) excepts Wednesday; the maintainer ruled on 2026-12-13 that it
+    does not override the Տօնացոյց, so the pair is kept on a Wednesday December 9, and the
+    disagreement is recorded as an open question (`docs/sources/unresolved-conflicts.md`;
+    `docs/sources/inferred-rules.md`, IR-8).
 
 The rest needs no change: the calendars' departures and misprints (section 4 and
 `oratsoyts-errata.md`), the Barekendan Sundays, the joined Saturday before Advent, and the

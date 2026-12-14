@@ -425,7 +425,14 @@ the print clear, the Օրացոյց entries are recorded as calendar practice th
 (`docs/verification/oratsoyts.md` §5.4), and the engine serves the print: the feast's four,
 then the day's pair (`validated-composite`, as in 2.2.0).
 
-**What could reopen it.** A Ճաշոց (lectionary) that, under September 8 or December 9, says
-the feast is read alone on a weekday, or that notes a carry-forward of the displaced
-Wednesday or Friday set.
+**The Ճաշոց.** The classical Ճաշոց was read on 2026-12-13. The Birth canon's Midday rubric
+adds that on a Saturday the morning's Book and Gospel are read (printed p. 229), which
+matches the engine on every weekday. The Conception canon's adds the same for Thursday,
+Saturday, Monday and Wednesday (printed p. 344). The Wednesday exception disagrees with the
+Տօնացոյց, whose rubric (p546.015–017) has none and whose Wednesday is a fast day with its
+own Midday set (p546.051–056). The maintainer ruled the same day that the Ճաշոց is not a
+source of truth where it differs from the Տօնացոյց: the pair is kept on a Wednesday
+December 9. The disagreement, with both 2020 calendars and companion.achrct.org, which
+serve the feast alone that day, is recorded as an open question
+(`docs/sources/unresolved-conflicts.md`).
 
