@@ -44,7 +44,10 @@ def _expected(res, readings):
 # And 9387 -> 9385: the Presentation on the Bun Barekendan Sunday (2010-02-14, 2021-02-14)
 # is served by inferred rule IR-7, with the Sunday's three Midday readings after the
 # validated entry's (dev/source_corrections.INFERRED_RULE_ADDITIONS).
-COVERAGE_RATCHET = int(os.environ.get("COVERAGE_RATCHET", "9385"))
+# And 9385 -> 9384: the Presentation on the Second Sunday of Lent (2016-02-14) is served
+# by the provisional inferred rule IR-10, with the Sunday's readings beside the validated
+# entry's (dev/source_corrections.INFERRED_RULE_ADDITIONS).
+COVERAGE_RATCHET = int(os.environ.get("COVERAGE_RATCHET", "9384"))
 
 
 @requires_reference_cache
@@ -432,15 +435,21 @@ class TestAnnunciationCompositeCompleteness(unittest.TestCase):
             apply_inferred_rule_additions("2019-04-07", list(_ref_readings(2019, 4, 7))))
         self.assertEqual(len(res["ReadingsList"]), len(_ref_readings(2019, 4, 7)) + 3)
 
-    def test_2001_lazarus_saturday_drops_its_midday_readings(self):
+    def test_2001_lazarus_saturday_keeps_its_midday_readings(self):
         # Lazarus Saturday: "read the day's Book and Gospel ... then begin the feast of
-        # the Annunciation" (p487.017-028) -- the day's morning readings, then the proper,
-        # which takes the Midday office. Was a superset carrying Proverbs 14.27-35 and
-        # John 11.55-12.11; the cache agrees with the canon, so this is now exact.
+        # the Annunciation" (p487.017-028) -- the day's morning readings, then the proper.
+        # The Saturday's Midday Proverbs 14.27-35 and John 11.55-12.11 follow by inferred
+        # rule IR-11 (provisional, 2026-12-13); the source has the first ten, the two are
+        # registered in dev/source_corrections.INFERRED_RULE_ADDITIONS.
+        from dev.source_corrections import apply_inferred_rule_additions
         res = compute_armenian_lectionary(datetime.date(2001, 4, 7))
-        self.assertEqual(res["Source"], "first-volume-canon")
-        self.assertEqual(res["Confidence"], "source-derived")
-        self.assertEqual(res["ReadingsList"], list(_ref_readings(2001, 4, 7)))
+        self.assertEqual(res["Source"], "generative-composite")
+        self.assertEqual(res["Confidence"], "inferred-rule")
+        self.assertEqual(
+            res["ReadingsList"],
+            apply_inferred_rule_additions("2001-04-07", list(_ref_readings(2001, 4, 7))))
+        self.assertEqual(res["ReadingsList"][-2:],
+                         ["Proverbs 14.27-35", "John 11.55-12.11"])
 
     def test_2018_easter_saturday_keeps_its_own_evening_gospel(self):
         # Saturday of Easter week: John 21.1-14 is that day's own evening Gospel in the

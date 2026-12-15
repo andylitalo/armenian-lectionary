@@ -80,11 +80,14 @@ PRECEDENCE_PINS = (
     ("2032-01-17", "second_volume_row", "generative_saint", "second-volume-cycle"),
     ("2057-04-07", "second_volume_row", "annunciation", "second-volume-cycle"),
     ("2032-01-17", "second_volume_row", "fallback", "second-volume-cycle"),
-    # The Presentation on the Bun Barekendan Sunday (inferred rule IR-7) adds the Sunday's
-    # Midday readings to the table's entry for February 14; n=2 in range (2010, 2021).
-    ("2021-02-14", "presentation_on_barekendan", "validated_table",
+    # The Presentation on a Barekendan Sunday (inferred rule IR-7) or on another Sunday
+    # with readings of its own (IR-10) adds the Sunday's readings to the table's entry for
+    # February 14; n=2 (IR-7: 2010, 2021) and n=2 (IR-10: 2016, 2027) in range.
+    ("2021-02-14", "presentation_with_day", "validated_table",
      "generative-composite"),
-    ("2021-02-14", "presentation_on_barekendan", "fallback", "generative-composite"),
+    ("2021-02-14", "presentation_with_day", "fallback", "generative-composite"),
+    ("2016-02-14", "presentation_with_day", "validated_table",
+     "generative-composite"),
     ("2001-02-10", "prelent_cohort", "validated_table",              # adjacent, n=117
      "first-volume-cohort"),
     ("2001-02-10", "prelent_cohort", "fallback", "first-volume-cohort"),
@@ -99,10 +102,10 @@ PRECEDENCE_PINS = (
     ("2002-07-30", "cycle_saint", "generative_saint",                # adjacent, n=69
      "second-volume-cycle"),
     ("2002-07-30", "cycle_saint", "fallback", "second-volume-cycle"),
-    # Source was "generative-composite" until the Annunciation tier was re-derived from
-    # the Canon of the Annunciation (First Volume p486.055-p487.041): Lazarus Saturday
-    # (2001, Easter-8) is one of the offsets the canon settles, so it is source-derived.
-    ("2001-04-07", "annunciation", "fallback", "first-volume-canon"),
+    # Lazarus Saturday (2001, Easter-8): the canon reads the Saturday's morning readings
+    # first (p487.017-028) but does not settle its Midday, which inferred rule IR-11 keeps
+    # after the proper, so the day is generative-composite / inferred-rule.
+    ("2001-04-07", "annunciation", "fallback", "generative-composite"),
     ("2011-02-13", "presentation_eve", "first_volume_winter_continua",  # adjacent, n=1
      "first-volume-composite"),
     ("2001-02-13", "presentation_eve", "fallback", "first-volume-composite"),

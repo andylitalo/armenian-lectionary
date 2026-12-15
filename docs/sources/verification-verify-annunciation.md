@@ -141,6 +141,12 @@ lists. The boundaries the rule needs are printed under each day in the First Vol
 `canon` = `first-volume-canon` / `source-derived`; `guess` = `generative-composite` /
 `best-guess`; `table` = `validated-table`.
 
+This table records the verification as built. Since then (2026-12-13) Lazarus Saturday
+(−8) serves the Saturday's Midday readings after the proper, by the provisional inferred
+rule IR-11 (`inferred-rules.md`), because the canon does not say they are dropped. The
+Lenten weekdays stay the proper alone (maintainer, 2026-12-15); the Antelias Օրացոյց keeps
+their readings, an open question in `unresolved-conflicts.md` §6.
+
 | Easter offset | The day | Years | The canon gives | Engine serves | Tier | Verdict |
 |--:|---|--:|---|---|---|---|
 | −18, −17, −16 | Wed, Thu, Fri of the 5th week of Lent | 5, 7, 3 | proper alone (Midday is the feast's, p487.005–006) | proper alone | canon | **Confirmed.** 2011 (−17) matches the cache exactly. |

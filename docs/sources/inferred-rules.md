@@ -33,10 +33,15 @@ book's own.
 | IR-2 | On a day printed "A, — and B" the first-named canon's readings are read | adopted 2026-12-09, confirmed by the Antelias Օրացոյց |
 | IR-3 | In the borrowed summer week, a Wednesday or Friday already read in January gives way to the next unread one | adopted 2026-12-09 |
 | IR-4 | The Nativity octave day on the Barekendan Sunday of the Catechumens | adopted 2026-12-09; the 2008 Օրացոյց is still wanted |
-| IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel and its Midday readings | adopted 2026-12-09; the 2019 Օրացոյց is still wanted |
+| IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel and its Midday readings | adopted 2026-12-09; re-examined against the print and kept 2026-12-13; the 2019 Օրացոյց is still wanted |
 | IR-6 | The Great Paschal table's two cells for 1956 and 2040 are corrected by its pattern | adopted 2026-12-09 |
-| IR-7 | The Presentation on a Barekendan Sunday reads the feast's Midday and then the Sunday's | adopted 2026-12-09, on the Antelias Օրացոյց; extended the same day to the Barekendan of the Catechumens |
+| IR-7 | The Presentation on a Barekendan Sunday reads the feast's Midday and then the Sunday's | adopted 2026-12-09, on the Antelias Օրացոյց; extended the same day to the Barekendan of the Catechumens; re-examined against the print and kept 2026-12-13; the Bun Barekendan's morning Gospel kept 2026-12-15 |
 | IR-8 | The Conception and the Birth of the Virgin on a Wednesday or Friday of the running Advent or after-Assumption sequence are read without the sequence's pair | **withdrawn** 2026-12-11: the canons' Midday rubric keeps the pair; never reuse the number |
+| IR-10 | The Presentation on a Sunday after the Nativity or the Second Sunday of Lent keeps the Sunday's readings | adopted 2026-12-13, **provisional**; limited to the Sundays 2026-12-15; open in `unresolved-conflicts.md` |
+| IR-11 | The Annunciation on Lazarus Saturday keeps the Saturday's Midday readings after the feast's | adopted 2026-12-13, **provisional**; limited to Lazarus Saturday 2026-12-15; open in `unresolved-conflicts.md` |
+
+IR-9 is held by the psalm-of-the-day work. Questions the print does not settle and the
+sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
 
 
 ## Reading order: the order of the offices
@@ -204,9 +209,10 @@ sacredtradition.am pending the Օրացոյց.
 
 ## Proposed and lately decided
 
-IR-2 to IR-7 are adopted and built; IR-8 was withdrawn. A day the engine serves by IR-3,
-IR-4, IR-5 or IR-7 carries `Confidence: "inferred-rule"` and a `Note` that names the rule
-and this file (`tests/test_print_corrections.py` counts them: 156, 7, 20 and 26 days in
+IR-2 to IR-7, IR-10 and IR-11 are adopted and built (IR-10 and IR-11 provisionally);
+IR-8 was withdrawn. A day the engine serves by IR-3, IR-4, IR-5, IR-7, IR-10 or IR-11
+carries `Confidence: "inferred-rule"` and a `Note` that names the rule and this file
+(`tests/test_print_corrections.py` counts them: 156, 7, 20, 26, 50 and 22 days in
 2001–2532).
 Each is an open question from the verification of
 2026-12; the write-ups and line images are in the review report
@@ -282,8 +288,9 @@ Seven days in 2001–2532 (January 13 at Easter−70), labelled `inferred-rule`.
 
 ### IR-5. The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel
 
-**Not printed.** The canon drops the Sunday's Midday for the proper (p487.005–006) and has
-no sentence on the morning Gospel, Luke 21.5–38.
+**Not printed.** The canon names the Sunday only for a hymn (p486.088–089) and states the
+feast's Midday (p487.005–006) without a word on the Sunday's readings: neither the morning
+Gospel, Luke 21.5–38, nor the Midday three.
 **Two candidates.** (i) The Gospel is read before the proper, as sacredtradition.am does on
 2019-04-07 and as `verify/annunciation` built. (ii) The proper alone, by analogy with the
 canon's weekday cases.
@@ -307,6 +314,30 @@ days in 2001–2532, labelled `inferred-rule`. The order (morning Gospel, feast,
 Midday) is the order of the offices; the sources differ on it and the 2019 Օրացոյց would
 settle it. sacredtradition.am has the first eight readings on 2019-04-07; the three added
 are registered in `dev/source_corrections.INFERRED_RULE_ADDITIONS`.
+
+**Re-examined against the print and kept (2026-12-13).** The question was whether the
+canon is clear enough to drop the Sunday's readings. The evidence, both ways:
+
+- *For dropping the Sunday's Midday.* The canon names this Sunday: «Եւ եթէ ՚ի պահոց
+  կիւրակէն հանդիպիցի, զՆորաստեղծեալի երկու տունն ասա» (p486.088–089), "if it falls on the
+  Sunday of the fast, say the two stanzas of 'Newly created'"; April 7 can meet only the
+  Sixth Sunday. It gives the Midday to the feast: «Սաղմոս եւ Գիրք եւ Աւետարան՝
+  առաւօտեանն է» (p487.005–006), "the Psalm, Book and Gospel are the morning's". Where it
+  keeps a day's own readings it says so, day by day (p487.009–041: Palm Sunday, Great
+  Thursday to Saturday and Easter; Lazarus Saturday and Great Monday to Wednesday; the
+  Fifty Days; the Sunday of the World Church), and it says nothing of the kind for the
+  Lenten Sunday.
+- *For keeping them.* The canon never mentions the Sunday's readings at all; it drops them
+  only by silence. The clause that names the Sunday is about a hymn, and p487.005–006
+  states the feast's Midday without saying the Sunday's gives way. The Lenten Sundays carry
+  a sequence of Gospels of their own, and the Sunday's Midday Gospel, Matthew 22.34–23.39
+  (p470.054–056), is the one that gives the Sixth Sunday its name. sacredtradition.am
+  (2019, the morning Gospel), Vemkar (2019) and the Companion all keep the Sunday's
+  readings.
+
+**Decision.** A day's own readings, above all a Sunday's Gospel, are not dropped on the
+print's silence alone; decided by the maintainer, 2026-12-13. IR-5 stands as adopted, and
+the engine serves what 2.2.0 served.
 
 **IR-2 applied to December 5 (2026-12-09).** When St. Nicholas and Gregory the
 Wonderworker are joined on a Saturday, the print names Nicholas first (p575.024, p559.070),
@@ -348,13 +379,14 @@ engine chooses the section by the Gregorian Easter date).
 
 **Rule.** When February 14 is the Bun Barekendan Sunday (Easter April 4 in a common year),
 the Midday has the Presentation's four readings and then the Sunday's three (Isaiah
-58.1–14; Romans 13.11–14.25; Matthew 6.1–21).
+58.1–14; Romans 13.11–14.25; Matthew 6.1–21). Since 2026-12-15 the Sunday's
+morning-office Gospel, Matthew 6.22–7.27, is read too, before the feast's Midday.
 
 **Not printed.** The Second Volume names both on the day and sends the reader to the
 First ("14. Sunday. Bun Barekendan. — Presentation. See in order in the First Volume",
-p586.064–066). The Presentation canon's only sentence for a Sunday concerns the morning:
-"and if it falls on a Sunday, read the Gospel of the Myrrhbearers" (p463.045–047). Neither
-canon says what becomes of the Sunday's Midday (p466.059–069).
+p586.064–066). The Presentation canon's only sentence for a Sunday adds a Gospel at the
+night office: "and if it falls on a Sunday, read the Gospel of the Myrrhbearers"
+(p463.045–047). Neither canon says what becomes of the Sunday's Midday (p466.059–069).
 
 **Precedent.** The Antelias Օրացոյց for 2021-02-14 lists the feast's four and then, under
 «Գիրք եւ Աւետարան Բարեկենդանի», the Sunday's three. sacredtradition.am has no Barekendan
@@ -372,9 +404,14 @@ Isaiah 61.10–62.9, 2 Timothy 2.15–26, John 6.15–21. No calendar stands beh
 the Օրացոյց for 1943 would confirm it.
 
 **Applied.** `engine._presentation_on_barekendan`, served by its own tier above the
-validated table (`_tier_presentation_on_barekendan`), by Easter offset: −49 (21 days in
-2001–2532, including leap years with Easter April 3) and −70 (5 days). The Sunday's own
-morning Gospel is not read; the feast's morning takes its place (p463.045–047). The two
+validated table (`_tier_presentation_with_day`, which also serves IR-10), by Easter
+offset: −49 (21 days in 2001–2532, including leap years with Easter April 3) and −70 (5
+days). The Bun Barekendan's own morning-office Gospel (Matthew 6.22–7.27) is read too,
+after the feast's night and eve readings and before its Midday, as IR-10 places the Second
+Sunday of Lent's (maintainer, 2026-12-15). The Armenian
+Liturgical Companion keeps it on 2021-02-14, at the morning service; the Antelias
+Օրացոյց for 2021-02-14 prints the Midday only. The Barekendan of the Catechumens prints a
+Midday set only (p462.038–049), so nothing is added at −70. The two
 cached days leave the validated tier, and what the engine adds to the source on them is
 registered in `dev/source_corrections.INFERRED_RULE_ADDITIONS`. Citations are the
 engine's own for those Sundays (Romans 13.11–14.26 in its numbering).
@@ -383,6 +420,28 @@ engine's own for those Sundays (Romans 13.11–14.26 in its numbering).
 
 **Status.** Adopted by the maintainer, 2026-12-09, on the Antelias entry. It is also the
 nearest precedent for IR-4.
+
+**Re-examined against the print and kept (2026-12-13).** The question was whether the
+canon is clear enough to drop the Sunday's readings. The evidence, both ways:
+
+- *For dropping them.* The canon names the Sunday case: «Եւ եթէ ՚ի կիւրակէի հանդիպի,
+  Իւղաբերից աւետարան կարդա» (p463.045–047), "and if it falls on a Sunday, read the
+  Myrrhbearers' Gospel". It gives the Midday to the feast: Isaiah 24.21–25.8, Acts
+  7.47–50, Galatians 4.1–7, Luke 2.41–52 (p463.056–068). Its only clause that keeps the
+  day's Book is for February 13 (p463.001–009). Until 2026-12-13 the engine served the
+  feast alone when February 14 is any other Sunday (Easter−42, −56, −63); IR-10 now keeps
+  those Sundays' readings too.
+- *For keeping them.* The canon is silent on the Sunday's own Midday readings: the
+  Sunday clause adds the Myrrhbearers' Gospel at the night office, and the Midday it
+  prints never says the
+  Sunday's give way. The Bun Barekendan's order (p466.016–074) and the Second Volume
+  (p586.064–066, p636.017–019) name both and say nothing either way. The only calendar to
+  hand that prints such a day, the Antelias Օրացոյց for 2021-02-14, keeps them.
+
+**Decision.** A day's own readings, above all a Sunday's Gospel, are not dropped on the
+print's silence alone. IR-7 is kept on the basis of the Antelias entry for 2021-02-14
+(maintainer, 2026-12-13), and the engine served what 2.2.0 served; on 2026-12-15 the
+Bun Barekendan's morning Gospel was added (see **Applied**).
 
 ### IR-8. A feast of the Mother of God on a Wednesday or Friday of a running sequence (withdrawn)
 
@@ -436,3 +495,99 @@ December 9. The disagreement, with both 2020 calendars and companion.achrct.org,
 serve the feast alone that day, is recorded as an open question
 (`docs/sources/unresolved-conflicts.md`).
 
+### IR-10. The Presentation on a Sunday after the Nativity or the Second Sunday of Lent keeps the Sunday's readings
+
+**Rule.** When February 14 falls on a Sunday other than a Barekendan Sunday (IR-7), the
+feast's readings are read with the Sunday's. The Sunday's morning-office Gospel is placed
+by the order of the offices: after the feast's night and eve readings, immediately before
+the feast's Midday. (IR-5 is no precedent for that placement: the Annunciation's proper
+has no night readings.) The Sunday's Midday readings follow the feast's. The cases, by
+Easter offset (days in 1924–2532 / 2001–2027):
+
+| Case | Offset | The Sunday's readings | Days | Years in 2001–2027 |
+|---|---|---|--:|---|
+| Second Sunday of Lent | −42 | Luke 4.42–5.11 before the feast's Midday; Isaiah 33.2–22, Romans 12.1–13.10, Matthew 5.17–48 after | 17 / 2 | 2016, 2027 |
+| A Sunday after the Nativity | −63, −56 | the Sunday's three, after (p464.026–034, p465.021–029; Midday only) | 41 / 0 | — |
+
+**Not covered: the weekdays (decided 2026-12-15).** On a weekday with readings of its own
+(the Wednesday and Friday before Lent, the weekdays of Lent) the feast is read alone, as
+on every other weekday. The sources agree on that except Antelias: the Armenian
+Liturgical Companion serves the feast alone on every such date in 2001–2027 and marks the
+day "fast lifted"; sacredtradition.am serves the feast alone on every cached one; the
+Etchmiadzin Օրացոյց for 2020-02-14 prints the feast's four alone. The Antelias Օրացոյց
+for 2020-02-14 prints the Friday's pair (2 Timothy 4.9–22, John 7.14–23,
+p464.093–p465.006) before the feast's four; that practice is an open question
+(`unresolved-conflicts.md` §3–4). The saints' days (the Saturdays and the
+pre-Lent Mondays, Tuesdays and Thursdays) are the feast alone because the Second Volume
+moves their saints to other days.
+
+**Not printed.** The canon gives the Midday to the feast (p463.056–068). Its only clause
+that keeps the day's Book is for February 13 (p463.001–009). On a Sunday it adds the
+Myrrhbearers' Gospel at the night office (p463.045–047; on a Lenten Sunday that is the
+burial Gospel, Matthew 27.57–61, p466.045–048), which the engine does not serve on any
+Sunday (`unresolved-conflicts.md` §11); it says nothing of the Sunday's own
+morning-office or Midday readings. For the Second Sunday of Lent the Second Volume names
+both on the day (p571.022–024).
+
+**Precedent.** The Armenian Liturgical Companion for 2027-02-14 serves the feast's four
+and then the Sunday's three at the Liturgy, and Luke 4.42–5.11 at the morning service.
+sacredtradition.am serves the feast alone on 2016-02-14. No calendar to hand covers a
+Sunday after the Nativity.
+
+**Stance.** The maintainer, 2026-12-13: "I'd rather err on the side of keeping readings
+than omitting them if it's not clear, and note these as future work needing more
+research."
+
+**Applied.** `engine._presentation_with_day`, served by the tier that also serves IR-7
+(`_tier_presentation_with_day`, above the validated table), under
+`Source: "generative-composite"`, `Confidence: "inferred-rule"`. 58 days in 1924–2532, 50
+in 2001–2532, 2 in 2001–2027. The one cached day, 2016-02-14, leaves the validated tier;
+what the engine adds to the source on it is registered in
+`dev/source_corrections.INFERRED_RULE_ADDITIONS`. The place of the Second Sunday's
+morning-office Gospel (Luke 4.42–5.11, p467.062–066) is open: the engine puts it before
+the feast's Midday, by the order of the offices; the Companion lists the Liturgy first and
+the morning service after, a display order rather than an order of the offices.
+
+**Would confirm or overturn.** The Ճաշոց's Presentation canon (PDF pp.59–63, the Feb 13
+eve and vigil rubric on p.61), as evidence of practice; any Օրացոյց for 2016 or 2027, or
+for a year with February 14 on a Sunday after the Nativity (1954, 1960, 1965, 1971, 1982,
+1993); Vemkar's posts for those dates.
+
+**Status.** Adopted by the maintainer, 2026-12-13, **provisional**; limited to the
+Sundays 2026-12-15.
+
+### IR-11. The Annunciation on Lazarus Saturday keeps the Saturday's Midday
+
+**Rule.** When April 7 falls on Lazarus Saturday (Easter−8), the Saturday's morning
+readings come first, as the canon orders, then the Annunciation's seven, then the
+Saturday's Midday Proverbs 14.27–35 and John 11.55–12.11. 24 days in 1924–2532, 22 in
+2001–2532, 1 in 2001–2027 (2001).
+
+**Not covered: the Lenten weekdays (decided 2026-12-15).** On a weekday of Lent
+(Easter−18 … −16, −13 … −9) the Annunciation's seven are read alone, as in 2.2.0. The Armenian Liturgical Companion serves the feast alone on every such date in
+2001–2027 and marks the day "fast lifted"; the Etchmiadzin Օրացոյց for 2025-04-07 and
+sacredtradition.am (every cached year) read the feast alone. The Antelias Օրացոյց for
+2022-04-07 and 2025-04-07 prints the day's two readings before the feast's seven; that
+practice is an open question (`unresolved-conflicts.md` §6).
+
+**Not printed.** The canon gives the Midday to the feast: «Սաղմոս եւ Գիրք եւ Աւետարան՝
+առաւօտեանն է» (p487.005–006), "the Psalm, Book and Gospel are the morning's". On Lazarus
+Saturday it has the day's Book and Gospel read before the feast's office (p487.017–028).
+It never says the Saturday's own Midday readings are dropped.
+
+**Precedent.** The Armenian Liturgical Companion for 2001-04-07 serves the Saturday's
+morning readings, the seven and then the Saturday's Midday, the order served here.
+sacredtradition.am has the morning readings and the seven only.
+
+**Stance.** As IR-10.
+
+**Applied.** `engine._annunciation_composite` (`_ANN_DAY_MIDDAY_AFTER_PROPER`), labelled
+`inferred-rule` by `_tier_annunciation`. The addition on the one cached day, 2001-04-07,
+is registered in `dev/source_corrections.INFERRED_RULE_ADDITIONS`.
+
+**Would confirm or overturn.** The Ճաշոց's Annunciation canon (PDF pp.300–301, its rubric
+in small print on printed p.296), as evidence of practice; the Օրացոյց for 2001-04-07;
+Vemkar.
+
+**Status.** Adopted by the maintainer, 2026-12-13, **provisional**; limited to Lazarus
+Saturday 2026-12-15.

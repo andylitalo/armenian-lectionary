@@ -335,10 +335,15 @@ def _feb14_by_offset(first=2001, last=2532):
 
 
 class TestPresentationOnABarekendanSunday(unittest.TestCase):
-    """Inferred rule IR-7 (docs/sources/inferred-rules.md). Not printed: the Second Volume
-    names both on the day (p586.064-066; section Փ p636.017-019) and neither canon says
-    what becomes of the Sunday's Midday. The Antelias Օրացոյց for 2021-02-14 lists the
-    feast's four and then Isaiah 58.1-14, Romans 13.11-14.25, Matthew 6.1-21."""
+    """Inferred rule IR-7 (docs/sources/inferred-rules.md), re-examined against the print
+    and kept 2026-12-13. The canon's Sunday clause adds the Myrrhbearers' Gospel at the
+    night office (p463.045-047) and gives the Midday to the feast (p463.056-068) without a
+    word on the Sunday's own readings; the Second Volume names both on the day
+    (p586.064-066; section Փ p636.017-019). The Antelias Օրացոյց for 2021-02-14 lists the
+    feast's four and then Isaiah 58.1-14, Romans 13.11-14.25, Matthew 6.1-21. The Bun
+    Barekendan's morning Gospel, Matthew 6.22-7.27, is kept too (maintainer, 2026-12-15,
+    as the Companion keeps it on 2021-02-14), before the feast's Midday; the Barekendan
+    of the Catechumens prints a Midday set only (p462.038-049)."""
 
     BUN = ["Isaiah 58.1-14", "St. Paul's Epistle to the Romans 13.11-14.26",
            "Matthew 6.1-21"]
@@ -346,9 +351,11 @@ class TestPresentationOnABarekendanSunday(unittest.TestCase):
                    "John 6.15-21"]
     YEARS = _feb14_by_offset()
 
-    def _check(self, year, sunday):
+    def _check(self, year, sunday, morning=()):
         res = engine._compute_lectionary(datetime.date(year, 2, 14))
-        self.assertEqual(res["ReadingsList"], FEAST_OF_THE_PRESENTATION + sunday, year)
+        self.assertEqual(res["ReadingsList"],
+                         FEAST_OF_THE_PRESENTATION[:10] + list(morning)
+                         + FEAST_OF_THE_PRESENTATION[10:] + sunday, year)
         self.assertEqual((res["Source"], res["Confidence"]),
                          ("generative-composite", "inferred-rule"), year)
         self.assertIn("IR-7", res["Note"])
@@ -358,7 +365,11 @@ class TestPresentationOnABarekendanSunday(unittest.TestCase):
         self.assertEqual(self.YEARS[-49][:2], [2010, 2021])
         self.assertEqual(len(self.YEARS[-49]), 21)
         for y in self.YEARS[-49]:
-            self._check(y, self.BUN)
+            self._check(y, self.BUN, ["Matthew 6.22-7.27"])
+
+    def test_2021_keeps_the_morning_gospel_before_the_feasts_midday(self):
+        self.assertEqual(_served("2021-02-14")["ReadingsList"][9:12],
+                         ["Luke 2.22-40", "Matthew 6.22-7.27", "Isaiah 24.21-25.8"])
 
     def test_the_barekendan_of_the_catechumens(self):
         # Easter April 25. Extended to this Sunday by analogy (2026-12-09).
@@ -379,11 +390,14 @@ class TestPresentationOnABarekendanSunday(unittest.TestCase):
         self.assertEqual(_served("2021-02-14")["Liturgical Day"],
                          "PRESENTATION OF OUR LORD TO THE TEMPLE — Eve of Great Lent")
 
-    def test_every_other_february_14_is_the_feast_alone(self):
-        for off, years in self.YEARS.items():
-            if off in (-49, -70):
-                continue
-            for y in years:
+    def test_every_february_14_on_a_weekday_is_the_feast_alone(self):
+        # Every weekday offset (TestPresentationOnAWeekday). Every Sunday is IR-7 or IR-10
+        # (TestPresentationWithTheSundaysReadings).
+        sundays = [-70, -63, -56, -49, -42]
+        alone = sorted(set(self.YEARS) - set(sundays))
+        self.assertEqual(len(alone), 29)          # Easter-69 .. -36 but -37
+        for off in alone:
+            for y in self.YEARS[off]:
                 res = engine._compute_lectionary(datetime.date(y, 2, 14))
                 self.assertEqual(res["ReadingsList"], FEAST_OF_THE_PRESENTATION, y)
                 self.assertEqual(res["Source"], "validated-table", y)
@@ -391,7 +405,9 @@ class TestPresentationOnABarekendanSunday(unittest.TestCase):
     def test_the_additions_are_registered_against_the_source(self):
         added = source_corrections.INFERRED_RULE_ADDITIONS
         for iso in ("2010-02-14", "2021-02-14"):
-            self.assertEqual(added[iso], ("IR-7", tuple(self.BUN)))
+            self.assertEqual(added[iso], ("IR-7", (("Matthew 6.22-7.27",
+                                                     "Isaiah 24.21-25.8"),),
+                                          tuple(self.BUN)))
             self.assertEqual(
                 source_corrections.apply_inferred_rule_additions(
                     iso, FEAST_OF_THE_PRESENTATION),
@@ -404,8 +420,10 @@ class TestPresentationOnABarekendanSunday(unittest.TestCase):
 
 
 class TestAnnunciationOnTheSixthSundayOfLent(unittest.TestCase):
-    """Inferred rule IR-5: the Sunday's morning Gospel, the Annunciation's seven, then
-    the Sunday's three Midday readings."""
+    """Inferred rule IR-5, re-examined against the print and kept 2026-12-13: the
+    Sunday's morning Gospel, the Annunciation's seven, then the Sunday's three Midday
+    readings. The canon names the Sunday only for a hymn (p486.088-089) and states the
+    feast's Midday (p487.005-006) without mentioning the Sunday's readings."""
 
     def test_2019(self):
         res = _served("2019-04-07")
@@ -436,12 +454,133 @@ class TestAnnunciationOnTheSixthSundayOfLent(unittest.TestCase):
             self.assertEqual(len(res["ReadingsList"]), 11, y)
 
 
+class TestPresentationWithTheSundaysReadings(unittest.TestCase):
+    """Inferred rule IR-10 (docs/sources/inferred-rules.md), provisional, adopted
+    2026-12-13 under the maintainer's stance: "I'd rather err on the side of keeping
+    readings than omitting them if it's not clear". The canon gives the Midday to the
+    feast (p463.056-068), and its Sunday clause adds the Myrrhbearers' Gospel at the
+    night office (p463.045-047); it never says the Sunday's own readings are dropped. So
+    they are kept: the Sunday's morning-office Gospel before the feast's Midday (by the
+    order of the offices), its Midday after. Narrowed to the Sundays on 2026-12-15. Open
+    questions in docs/sources/unresolved-conflicts.md."""
+
+    YEARS = _feb14_by_offset(1924, 2532)
+    SECOND_SUNDAY_OF_LENT = (["Luke 4.42-5.11"], ["Isaiah 33.2-22",
+                             "St. Paul's Epistle to the Romans 12.1-13.10",
+                             "Matthew 5.17-48"])
+
+    def _check(self, iso, morning, after):
+        # The feast's night and eve readings, a Sunday's morning-office Gospel, the
+        # feast's Midday four (p463.056-068), then the Sunday's own.
+        res = _served(iso)
+        self.assertEqual(res["ReadingsList"],
+                         FEAST_OF_THE_PRESENTATION[:10] + morning
+                         + FEAST_OF_THE_PRESENTATION[10:] + after, iso)
+        self.assertEqual((res["Source"], res["Confidence"]),
+                         ("generative-composite", "inferred-rule"), iso)
+        self.assertIn("IR-10", res["Note"])
+        self.assertIn("docs/sources/unresolved-conflicts.md", res["Note"])
+
+    def test_2027_second_sunday_of_lent(self):
+        # The feast's vigil Gospels and eve readings; the Sunday's morning-office Gospel
+        # (p467.062-066); the feast's Midday; then the Sunday's three Midday readings.
+        self.assertEqual(_served("2027-02-14")["ReadingsList"][9:12],
+                         ["Luke 2.22-40", "Luke 4.42-5.11", "Isaiah 24.21-25.8"])
+        self._check("2027-02-14", *self.SECOND_SUNDAY_OF_LENT)
+
+    def test_the_second_sunday_of_lent_in_every_year(self):
+        self.assertEqual(len(self.YEARS[-42]), 17)
+        for y in self.YEARS[-42]:
+            self._check(f"{y}-02-14", *self.SECOND_SUNDAY_OF_LENT)
+
+    def test_the_sundays_after_the_nativity(self):
+        # Easter-63 and -56: no year in 2001-2027; the Sunday's three after the feast's.
+        self.assertEqual(len(self.YEARS[-63] + self.YEARS[-56]), 41)
+        self._check("2044-02-14", [], ["Isaiah 63.7-18",
+                                       "St. Paul's Second Epistle to Timothy 3.1-12",
+                                       "John 6.22-38"])
+        for y in self.YEARS[-63] + self.YEARS[-56]:
+            d = datetime.date(y, 2, 14)
+            self._check(d.isoformat(), [], engine._movable_slot_readings(d))
+
+    def test_the_addition_is_registered_against_the_source(self):
+        added = source_corrections.INFERRED_RULE_ADDITIONS
+        self.assertEqual(sorted(i for i, v in added.items() if v[0] == "IR-10"),
+                         ["2016-02-14"])
+        self.assertEqual(
+            source_corrections.apply_inferred_rule_additions(
+                "2016-02-14", FEAST_OF_THE_PRESENTATION),
+            _served("2016-02-14")["ReadingsList"])
+
+
+class TestPresentationOnAWeekday(unittest.TestCase):
+    """The Presentation on a weekday with readings of its own is the feast alone
+    (maintainer, 2026-12-15). The print does not say the day's readings are dropped, but
+    the sources agree on the feast alone except Antelias: the Armenian Liturgical
+    Companion serves the feast alone on every such date in 2001-2027 and marks the day
+    "fast lifted"; sacredtradition.am serves the feast alone on every cached one; the
+    Etchmiadzin Օրացոյց for 2020-02-14 prints the feast's four alone. The Antelias one
+    prints the Friday's pair before the feast (2 Timothy 4.9-22, John 7.14-23,
+    p464.093-p465.006), recorded as an open question in
+    docs/sources/unresolved-conflicts.md."""
+
+    def test_2020_friday(self):
+        res = _served("2020-02-14")
+        self.assertEqual(res["ReadingsList"], FEAST_OF_THE_PRESENTATION)
+        self.assertEqual(res["Source"], "validated-table")
+        self.assertNotIn("John 7.14-23", res["ReadingsList"])
+
+    def test_every_weekday(self):
+        for y in range(1924, 2533):
+            d = datetime.date(y, 2, 14)
+            if d.weekday() != 6:
+                self.assertEqual(engine._compute_lectionary(d)["ReadingsList"],
+                                 FEAST_OF_THE_PRESENTATION, y)
+
+
+class TestAnnunciationOnLazarusSaturday(unittest.TestCase):
+    """Inferred rule IR-11 (docs/sources/inferred-rules.md), provisional, adopted
+    2026-12-13 under the same stance as IR-10. On Lazarus Saturday the canon reads the
+    day's Book and Gospel first (p487.017-028) and gives the Midday to the feast
+    (p487.005-006); it never says the Saturday's Midday readings are dropped. So they are
+    read after the Annunciation's seven, as the Armenian Liturgical Companion has
+    2001-04-07. On a Lenten weekday the Annunciation is read alone (maintainer,
+    2026-12-15). Open questions in docs/sources/unresolved-conflicts.md."""
+
+    PROPER = list(engine._ANNUNCIATION_PROPER)
+
+    def test_2001_lazarus_saturday(self):
+        res = _served("2001-04-07")
+        self.assertEqual(res["ReadingsList"],
+                         ["Wisdom 10.9-20",
+                          "St. Paul's First Epistle to the Thessalonians 4.13-18",
+                          "John 11.1-54"] + self.PROPER
+                         + ["Proverbs 14.27-35", "John 11.55-12.11"])
+        self.assertEqual((res["Source"], res["Confidence"]),
+                         ("generative-composite", "inferred-rule"))
+        self.assertIn("IR-11", res["Note"])
+
+    def test_lenten_weekdays_are_the_feast_alone(self):
+        # Etchmiadzin 2025-04-07 and the Companion (every such date in 2001-2027, "fast
+        # lifted") read the feast alone; Antelias 2022 and 2025 print the day's two first.
+        for iso in ("2022-04-07", "2025-04-07"):
+            self.assertEqual(_served(iso)["ReadingsList"], self.PROPER, iso)
+
+    def test_the_addition_is_registered_against_the_source(self):
+        added = source_corrections.INFERRED_RULE_ADDITIONS
+        self.assertEqual(sorted(i for i, v in added.items() if v[0] == "IR-11"),
+                         ["2001-04-07"])
+        self.assertEqual(_served("2001-04-07")["ReadingsList"][-2:],
+                         list(added["2001-04-07"][2]))
+
+
 class TestInferredRuleDaysSayWhichRule(unittest.TestCase):
     """A day that rests on an adopted inferred rule is labelled ``inferred-rule`` and its
     Note names the rule and the register. Counts are over 2001-2532."""
 
     # IR-1 has sixteen days in all; five fall in the months this scan visits (the summer).
-    EXPECTED = {"IR-1": 5, "IR-3": 156, "IR-4": 7, "IR-5": 20, "IR-7": 26}
+    EXPECTED = {"IR-1": 5, "IR-3": 156, "IR-4": 7, "IR-5": 20, "IR-7": 26, "IR-10": 50,
+                "IR-11": 22}
 
     def test_counts_and_notes(self):
         import re
@@ -461,9 +600,10 @@ class TestInferredRuleDaysSayWhichRule(unittest.TestCase):
     def test_no_other_day_in_the_served_range_is_so_labelled(self):
         got = [d.isoformat() for d in _days()
                if engine._compute_lectionary(d).get("Confidence") == "inferred-rule"]
-        self.assertEqual(got, ["2008-01-13", "2010-02-14", "2010-08-06", "2015-08-05",
-                               "2015-08-07", "2019-04-07", "2021-02-14", "2021-08-06",
-                               "2026-08-05", "2026-08-07"])
+        self.assertEqual(got, ["2001-04-07", "2008-01-13", "2010-02-14", "2010-08-06",
+                               "2015-08-05", "2015-08-07", "2016-02-14", "2019-04-07",
+                               "2021-02-14", "2021-08-06", "2026-08-05", "2026-08-07",
+                               "2027-02-14"])
 
 
 class TestPackedDaysAreNamedByTheYearsSecondVolumeRow(unittest.TestCase):
