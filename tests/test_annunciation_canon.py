@@ -86,13 +86,14 @@ class TestTheCanonPerPosition(unittest.TestCase):
                 + ["Isaiah 66.1-24", "St. Paul's Epistle to the Colossians 2.8-3.17",
                    "Matthew 22.34-23.39"], str(y))
 
-    def test_lazarus_saturday_is_its_morning_readings_then_the_proper(self):
-        # p487.017-028; morning p471.007-015, Midday p471.021-028 (replaced).
+    def test_lazarus_saturday_is_its_morning_readings_the_proper_then_its_midday(self):
+        # p487.017-028; morning p471.007-015, Midday p471.021-028, kept after the proper
+        # by inferred rule IR-11 (provisional, 2026-12-13).
         for off, y, res in self._composite_years([-8]):
             day = _day(y)
-            self.assertEqual(res["ReadingsList"], day[:3] + PROPER, str(y))
             self.assertEqual(day[2], "John 11.1-54")
-            self.assertNotIn("John 11.55-12.11", res["ReadingsList"])
+            self.assertEqual(day[3:], ["Proverbs 14.27-35", "John 11.55-12.11"])
+            self.assertEqual(res["ReadingsList"], day[:3] + PROPER + day[3:], str(y))
 
     def test_great_monday_to_wednesday_are_morning_proper_evening(self):
         # p487.017-028; these days have no Midday readings (p473.093-p474.003). Listed in
@@ -142,7 +143,7 @@ class TestTheCanonPerPosition(unittest.TestCase):
 
 
 class TestSourceAndConfidence(unittest.TestCase):
-    def test_the_two_positions_the_canon_does_not_settle(self):
+    def test_the_positions_the_canon_does_not_settle(self):
         for off, years in YEARS.items():
             for y in years:
                 res = _served(y)
@@ -157,8 +158,11 @@ class TestSourceAndConfidence(unittest.TestCase):
                     want = ("generative-composite", "inferred-rule")
                     self.assertIn("IR-5", res["Note"])
                     self.assertIn("docs/sources/inferred-rules.md", res["Note"])
-                elif False:
-                    want = ("generative-composite", "best-guess")
+                elif off == -8:
+                    # Inferred rule IR-11 (provisional): Lazarus Saturday.
+                    want = ("generative-composite", "inferred-rule")
+                    self.assertIn("IR-11", res["Note"])
+                    self.assertIn("docs/sources/unresolved-conflicts.md", res["Note"])
                 else:
                     want = ("first-volume-canon", "source-derived")
                 self.assertEqual((res["Source"], res.get("Confidence")), want,

@@ -78,7 +78,8 @@ lists are identical. On 2020-04-07 they differ in layout only (note 3).
   the morning readings; they are not Midday readings.
 - **The Presentation on the Bun Barekendan Sunday.** The print has no sentence on the
   Sunday's Midday (p586.064–066, p463.045–047). Adopted as inferred rule IR-7 on the
-  Antelias entry.
+  Antelias entry; re-examined against the print and kept, 2026-12-13
+  (inferred-rules.md).
 
 ### Calendars still wanted
 
@@ -90,6 +91,9 @@ lists are identical. On 2020-04-07 they differ in layout only (note 3).
 | 2024 | Jan 18; Aug 1 | IR-1, pair ԻԺ |
 | 1996 | Jan 27; Aug 3 | IR-1, pair ՂՁ (no other year before 2080) |
 | 2021 (Etchmiadzin), or 2010, 1999 | Feb 14 | IR-7 |
+| 2016 or 2027 | Feb 14 | IR-10, provisional (`unresolved-conflicts.md` §1) |
+| 2001 | Apr 7 | IR-11, provisional (`unresolved-conflicts.md` §5) |
+| 2001, 2007, 2024 (Antelias and Etchmiadzin) | Feb 14 | Antelias's practice on a weekday (`unresolved-conflicts.md` §3–4) |
 | 2021, 2022, 2023 (Etchmiadzin) | the dates above | the Antelias results, from the Mother See |
 
 ### A second reading of the print
@@ -153,7 +157,10 @@ John 16.1–5, Rom 13.11–14.25), as the Antelias lists do.
 | 2024-08-01 | Tryphon, Barsauma, Onophrius | IR-1 | As the print |
 | 1996-01-27 | Athanasius and Cyril **with Gregory the Theologian** | IR-1, pair ՂՁ | As the print; the Theologian kept twice |
 | 1996-08-03 | Gregory the Theologian | IR-1 | As the print |
-| 2022-04-07, 2025-04-07 | The Annunciation's seven only | Annunciation on a Lenten weekday | — |
+| 2022-04-07, 2025-04-07 | The Annunciation's seven only ("fast lifted") | Annunciation on a Lenten weekday | As the engine (the feast alone) |
+| 2001-04-07 | Morning: the Saturday's three; then the Annunciation's seven; then Prov 14.27–35; John 11.55–12.11 | Annunciation on Lazarus Saturday | IR-11: the engine serves the same, in the same order |
+| 2027-02-14 | Morning: Luke 4.42–5.11. Liturgy: the feast's four, then Isa 33.2–22; Rom 12.1–13.10; Matt 5.17–48 | Presentation on the Second Sunday of Lent | IR-10: the engine serves the same readings, the Gospel placed before the feast's Midday |
+| 2021-02-14 | Morning service: Matt 6.22–7.27; also the burial Gospel Matt 27.57–61 | Presentation on the Bun Barekendan | IR-7: the engine serves Matt 6.22–7.27 before the feast's Midday; it does not serve Matt 27.57–61 |
 | 2023-04-07 | The Annunciation's seven at Midday, with Great Friday's offices | Annunciation on Great Friday | — |
 | 2020-02-13, 2022-02-13, 2025-02-13 | Evening: the same six readings as 2023-02-13 | Presentation eve | As the print, on a Thursday, a Sunday and a Thursday |
 
@@ -235,7 +242,7 @@ Church's practice, not two derivations.
 | IR-1 (a), 2016 | **Resolved in practice**: no repeat of Peter; all eight days from July 23 to August 4 as the rule lays them | sacredtradition.am 2016 and Vemkar 2016. The print as printed (and the Companion) repeats |
 | IR-1 (b), 2024-01-18 name | **Not resolved**: sacredtradition.am names Anton alone; Vemkar names Tryphon too. Readings are the same either way | needs the 2024 Օրացոյց |
 | IR-1, 1996 / 2080 type, 2048, 2488 | Rest on the rule | 1996 Օրացոյց would show the first |
-| IR-5, 2019-04-07 content | **Resolved**: morning Gospel and the Sunday's three readings are kept beside the Annunciation's seven | sacredtradition.am 2019, Vemkar 2019, Companion; Antelias 2021-02-14 by analogy |
+| IR-5, 2019-04-07 content | **Resolved**: morning Gospel and the Sunday's three readings are kept beside the Annunciation's seven (re-examined against the print and kept, 2026-12-13) | sacredtradition.am 2019, Vemkar 2019, Companion; Antelias 2021-02-14 by analogy |
 | IR-5 order | Open, low weight: Vemkar and the Companion put the feast first; the site puts the Sunday first | the 2019 Օրացոյց |
 | IR-4, 2008-01-13 | Both sets in every witness (site, Companion); none is a dated calendar | needs the 2008 Օրացոյց |
 | John 21.1–14 | Print, Companion, Etchmiadzin rubric shape agree | — |

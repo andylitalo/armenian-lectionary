@@ -55,8 +55,10 @@ DIRECTORY = {"second-volume-cycle"}
 # in Eastertide are withheld from the validated table and served by the canon tier
 # (dev/source_corrections.WITHHELD_TABLE_KEYS): 9393 -> 9387 / 9496 = 98.85%. And two
 # February 14ths on the Bun Barekendan Sunday are served by inferred rule IR-7
-# (dev/source_corrections.INFERRED_RULE_ADDITIONS): 9385 / 9496 = 98.83%.
-COVERAGE_PCT_FLOOR = float(os.environ.get("COVERAGE_PCT_FLOOR", "98.83"))
+# (dev/source_corrections.INFERRED_RULE_ADDITIONS): 9385 / 9496 = 98.83%. And the
+# Presentation on the Second Sunday of Lent (2016-02-14) is served by the provisional
+# inferred rule IR-10: 9384 / 9496 = 98.82%.
+COVERAGE_PCT_FLOOR = float(os.environ.get("COVERAGE_PCT_FLOOR", "98.82"))
 # Lower bound on processed reference days; guards against silent data loss.
 EXPECTED_TOTAL_DAYS = int(os.environ.get("EXPECTED_TOTAL_DAYS", "9495"))
 # Floor on the fraction of all days that ship ANY readings (validated + best-guess).

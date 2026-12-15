@@ -10,6 +10,24 @@ Every day of seven official Օրացոյցներ (Antelias 2020–2023, 2025; Et
 was compared with the engine, and each disagreement taken back to the Տօնացոյց:
 `docs/verification/`.
 
+### Changed
+- **The Presentation (Feb 14) on a Sunday keeps the Sunday's own readings.** On the Second
+  Sunday of Lent: the feast's vigil and eve readings, the Sunday's morning Gospel Luke
+  4.42–5.11, the feast's Midday, then Isaiah 33.2–22, Romans 12.1–13.10, Matthew 5.17–48
+  (2016, 2027). On a Sunday after the Nativity, the Sunday's three after the feast's.
+  Inferred rule IR-10, provisional (`Source: generative-composite`,
+  `Confidence: inferred-rule`); 58 days in 1924–2532. Were the feast's readings alone.
+- **The Presentation on the Bun Barekendan Sunday adds the Sunday's morning Gospel,
+  Matthew 6.22–7.27**, before the feast's Midday (inferred rule IR-7; 2010, 2021; 24 days
+  in 1924–2532). On the Barekendan of the Catechumens, which prints no morning Gospel,
+  only the `Note` text changes (six days in 1924–2532, none in 2001–2027).
+- **The Annunciation (Apr 7) on Lazarus Saturday adds the Saturday's Midday readings**,
+  Proverbs 14.27–35 and John 11.55–12.11, after the feast's seven (inferred rule IR-11,
+  provisional; `Source: generative-composite`, `Confidence: inferred-rule`; 2001; 24 days
+  in 1924–2532). Were the Saturday's morning readings and the feast's seven.
+- The open questions, with each source's practice and what would settle them, are in
+  `docs/sources/unresolved-conflicts.md`.
+
 ### Fixed
 - **API responses declare `charset=utf-8`.** The `Content-Type` was a bare
   `application/json`, so clients that fall back to Latin-1 garbled the Armenian text,

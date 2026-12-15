@@ -351,17 +351,27 @@ def apply_james_and_simon_readings(day):
 # --------------------------------------------------------------------------- #
 # Readings an adopted inferred rule adds to the source's day
 #
-# Where a feast of the Lord or of the Mother of God meets a Sunday that has Midday
-# readings of its own, the print names both and is silent on the Sunday's readings.
+# Where a feast of the Lord or of the Mother of God meets a day that has readings of its
+# own, the print names both and is silent on the day's readings.
 # The maintainer adopted two inferred rules for this on 2026-12-09
 # (docs/sources/inferred-rules.md), each resting on an official Օրացոյց or on the nearest
 # one by analogy. On the cached days they reach, the engine serves the source's list and
-# then the readings below, under Confidence "inferred-rule":
+# the readings below with it, under Confidence "inferred-rule":
 #
 #   IR-7  the Presentation (Feb 14) on the Bun Barekendan Sunday: the Sunday's three
-#         Midday readings after the feast's. Antelias Օրացոյց 2021-02-14.
+#         Midday readings after the feast's, and (2026-12-15) its morning Gospel just
+#         before the feast's Midday. Antelias Օրացոյց 2021-02-14.
 #   IR-5  the Annunciation (Apr 7) on the Sixth Sunday of Great Lent: the Sunday's three
 #         Midday readings after the Annunciation's seven.
+#
+# Two more, provisional, on 2026-12-13, under the maintainer's stance that a day's own
+# readings are kept where the print does not explicitly drop them:
+#
+#   IR-10 the Presentation on a Sunday after the Nativity or the Second Sunday of Lent:
+#         the Sunday's readings after the feast's, its morning Gospel just before the
+#         feast's Midday.
+#   IR-11 the Annunciation on Lazarus Saturday: the Saturday's Midday readings after the
+#         Annunciation's seven.
 #
 # These are NOT applied when the cache is read (the table is built from what the source
 # has). The oracle tests that compare a non-validated day with the source apply them to
@@ -369,23 +379,46 @@ def apply_james_and_simon_readings(day):
 # stated here and nowhere passes silently.
 # --------------------------------------------------------------------------- #
 INFERRED_RULE_ADDITIONS = {
-    "2010-02-14": ("IR-7", ("Isaiah 58.1-14",
-                            "St. Paul's Epistle to the Romans 13.11-14.26",
-                            "Matthew 6.1-21")),
-    "2021-02-14": ("IR-7", ("Isaiah 58.1-14",
-                            "St. Paul's Epistle to the Romans 13.11-14.26",
-                            "Matthew 6.1-21")),
-    "2019-04-07": ("IR-5", ("Isaiah 66.1-24",
-                            "St. Paul's Epistle to the Colossians 2.8-3.17",
-                            "Matthew 22.34-23.39")),
+    # date: (rule, ((reading, read just before this reading of the source's), ...),
+    #        read after the source's list)
+    "2019-04-07": ("IR-5",
+                   (),
+                   ("Isaiah 66.1-24",
+                    "St. Paul's Epistle to the Colossians 2.8-3.17",
+                    "Matthew 22.34-23.39")),
+    "2010-02-14": ("IR-7",
+                   (("Matthew 6.22-7.27", "Isaiah 24.21-25.8"),),
+                   ("Isaiah 58.1-14",
+                    "St. Paul's Epistle to the Romans 13.11-14.26",
+                    "Matthew 6.1-21")),
+    "2021-02-14": ("IR-7",
+                   (("Matthew 6.22-7.27", "Isaiah 24.21-25.8"),),
+                   ("Isaiah 58.1-14",
+                    "St. Paul's Epistle to the Romans 13.11-14.26",
+                    "Matthew 6.1-21")),
+    "2016-02-14": ("IR-10",
+                   (("Luke 4.42-5.11", "Isaiah 24.21-25.8"),),
+                   ("Isaiah 33.2-22",
+                    "St. Paul's Epistle to the Romans 12.1-13.10",
+                    "Matthew 5.17-48")),
+    "2001-04-07": ("IR-11",
+                   (),
+                   ("Proverbs 14.27-35",
+                    "John 11.55-12.11")),
 }
 
 
 def apply_inferred_rule_additions(date_iso, readings):
-    """The source's readings for ``date_iso`` followed by what an adopted inferred rule
-    adds on that day (INFERRED_RULE_ADDITIONS); ``readings`` unchanged on any other day."""
-    _rule, added = INFERRED_RULE_ADDITIONS.get(date_iso, (None, ()))
-    return list(readings) + [r for r in added if r not in readings]
+    """The source's readings for ``date_iso`` with what an adopted inferred rule adds on
+    that day (INFERRED_RULE_ADDITIONS): each inserted reading just before the source
+    reading it names, then the added ones at the end; ``readings`` unchanged on any other
+    day."""
+    _rule, inserted, after = INFERRED_RULE_ADDITIONS.get(date_iso, (None, (), ()))
+    out = list(readings)
+    for reading, before in inserted:
+        if reading not in out:
+            out.insert(out.index(before), reading)
+    return out + [r for r in after if r not in out]
 
 
 # --------------------------------------------------------------------------- #

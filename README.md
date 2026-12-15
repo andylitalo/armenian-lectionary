@@ -97,7 +97,13 @@ basis and what would confirm or overturn it. A day served by one carries
 | IR-3 | A borrowed summer week reads the next unread Wednesday or Friday | Antelias 2021; Vemkar 2021 |
 | IR-4 | The Nativity octave on the Barekendan Sunday of the Catechumens: both sets, the octave's first | sacredtradition.am 2008 (no Օրացոյց yet) |
 | IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's readings | sacredtradition.am and Vemkar 2019 |
-| IR-7 | The Presentation on a Barekendan Sunday: the feast's readings, then the Sunday's | Antelias 2021 |
+| IR-7 | The Presentation on a Barekendan Sunday: the feast's readings with the Sunday's | Antelias 2021; the Companion 2021 |
+| IR-10 | The Presentation on a Sunday after the Nativity or the Second Sunday of Lent: the feast's readings with the Sunday's (provisional) | the Companion 2027 |
+| IR-11 | The Annunciation on Lazarus Saturday: the Saturday's morning readings, the feast's, then its Midday (provisional) | the Companion 2001 |
+
+Questions the print leaves open and the sources answer differently are listed, with what
+would settle each, in
+[`docs/sources/unresolved-conflicts.md`](docs/sources/unresolved-conflicts.md).
 
 ### Feast-name accuracy
 
