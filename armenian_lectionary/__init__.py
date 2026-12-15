@@ -1,4 +1,4 @@
-"""Armenian Church lectionary engine (Տօնացոյց / Ճաշոց).
+"""Armenian Church lectionary engine, serving the Տօնացոյց (Jerusalem, 1915).
 
 Self-contained and OFFLINE. Public API:
 

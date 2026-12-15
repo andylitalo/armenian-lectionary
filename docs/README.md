@@ -3,9 +3,10 @@
 Primary-source rubrics and liturgical rules behind the Armenian lectionary engine.
 
 The engine (`lectionary.py`) reproduces the Armenian Church's readings by *algorithm*,
-but the algorithm encodes rules that originate in the authoritative liturgical books —
-chiefly the **Տօնացոյց** (*Tōnats'oyts'*, the Calendar/Typikon) and the **Ճաշոց**
-(*Chashots*, the Lectionary). This directory preserves the relevant primary-source
+but the algorithm encodes rules that originate in the **Տօնացոյց** (*Tōnats'oyts'*, the
+Calendar/Typikon; Jerusalem, 1915), the authoritative source. The **Ճաշոց** (*Chashots*,
+the Lectionary; Jerusalem, 1967) is consulted as a second opinion on how to read it, never
+over it. This directory preserves the relevant primary-source
 passages, with provenance, so each modeling decision can be traced back to the rubric
 that governs it.
 
@@ -22,7 +23,7 @@ that governs it.
 | [`sources/tonatsooyts-packed-saint-pools.md`](sources/tonatsooyts-packed-saint-pools.md) | Տօնացոյց, pp. 461–462, 526, 556, 574 | When one printed line carries several canons **and when it must not**: preface Sixth's abbreviation warrant and the clause that conditions it, the variable gap that causes packing (p. 526, stated of the autumn interval), and the book unpacking a pair by hand (p. 574). The rule behind `engine._drop_owned_companions`. |
 | [`sources/great_paschal_cycle_index.md`](sources/great_paschal_cycle_index.md) | Տօնացոյց, p. 637 (printed page number; p. 641 of the scanned PDF) | The 532-year year-letter table: Taregir decoded as a **Julian** Easter-date code (closed form in `dev/paschal_index.py`, validated 171/171). Why it is not a Gregorian year-key, and how a Julian source transfers to the Gregorian engine via Easter-offset. |
 | [`observance-name-corrections.md`](observance-name-corrections.md) | sacredtradition.am (English vs. its own Armenian) | Every place the engine deliberately departs from the source's feast text, with the evidence for each — plus the questions still open. Companion to [`dev/observance_name_review.tsv`](../dev/observance_name_review.tsv), the approved-name ground truth. |
-| [`verification/`](verification/README.md) | Տօնացոյց, sacredtradition.am, the official Օրացոյցներ | Every discrepancy found between the sources, and what was decided: the Տօնացոյց's misprints, each Օրացոյց's misprints, the site's departures from the print, and the day-by-day check of seven Օրացոյցներ. |
+| [`verification/`](verification/README.md) | Տօնացոյց, the official Օրացոյցներ, the Ճաշոց, sacredtradition.am | Every discrepancy found between the sources, and what was decided: the Տօնացոյց's misprints, each Օրացոյց's misprints, the site's departures from the print, and the day-by-day check of seven Օրացոյցներ. |
 | [`sources/second_volume_index.md`](sources/second_volume_index.md) | Տօնացոյց Second Volume, pp. ~555–643 | Per-year-type "Roman cycle" calendars: saint groups (preface §6), the floating-feast list (§7), leap-year rules. Coverage: **42/50** non-validated days (and **22/22** floating saints) are named in the Second Volume. Plus the section→calendar-letter index (`second_volume_index.csv`) and how to verify/label it. |
 
 ### Per-year observance tables

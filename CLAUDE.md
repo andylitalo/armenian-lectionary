@@ -1,8 +1,8 @@
 # CLAUDE.md
 
 Guidance for working in this repo. The core is a self-contained, **offline**
-engine that returns Armenian Church (Տօնացոյց / Ճաշոց) scripture readings for a
-date. It is packaged for PyPI as **`armenian-lectionary`** (import name
+engine that returns the Armenian Church's scripture readings for a date, as the
+Տօնացոյց (Jerusalem, 1915) appoints them. It is packaged for PyPI as **`armenian-lectionary`** (import name
 `armenian_lectionary`) and also served by a thin Flask API on Cloud Run. No
 network is used at runtime — readings come from a calendar algorithm
 (`armenian_lectionary/engine.py`) plus an embedded validated table
@@ -352,7 +352,7 @@ served text needs a row (and an id) before anything downstream can resolve it.
 ### An inferred rule is registered, not buried
 
 The package interprets and serves the 1915 Տօնացոյց. Other sources (an official Օրացոյց,
-sacredtradition.am, the Companion) improve the interpretation only where the print is
+the Ճաշոց of 1967, sacredtradition.am, the Companion) improve the interpretation only where the print is
 unclear or mistyped, and never contradict it: where the print is clear, it is served even
 when a calendar prints otherwise (IR-8 was withdrawn for this, 2026-12-11).
 
@@ -388,8 +388,10 @@ oracle tests, so a reading that differs from sacredtradition.am is always stated
   so a rule of the engine serves the day under its own `Source`.
 - `INFERRED_RULE_ADDITIONS`: readings an inferred rule adds; not applied on read.
 
-Every discrepancy found between our sources (the print, sacredtradition.am, the official
-Օրացոյցներ) is written up under `docs/verification/`.
+Every discrepancy found between our sources (the print, the official Օրացոյցներ, the
+Ճաշոց, sacredtradition.am) is written up under `docs/verification/`, and the README's
+"Where the engine differs from each source" table summarizes each register: keep its counts
+in step when a register changes.
 
 After a change that alters a day's readings, run `build_table.py`, then
 `build_observance_catalog.py`, then `build_table.py` again: the readings index is keyed
