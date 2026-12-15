@@ -1,0 +1,39 @@
+# Verification
+
+What the engine has been checked against, and every discrepancy found between our sources:
+the Տօնացոյց (Jerusalem, 1915), sacredtradition.am, and the official Օրացոյցներ. A
+discrepancy is recorded where it was found, decided by the maintainer, and either corrected
+in the engine (with its registry entry in `dev/source_corrections.py`) or recorded as not
+changed, with the reason.
+
+## Registers
+
+| File | What it lists |
+|---|---|
+| [`tonatsooyts-errata.md`](tonatsooyts-errata.md) | Every misprint found in the printed Տօնացոյց, with the line, the evidence and what the engine does; the printed numbers its own words disagree with; and transcription readings the line image corrects |
+| [`oratsoyts-errata.md`](oratsoyts-errata.md) | The misprints in each official Օրացոյց, edition by edition, and the spans and practices in which an edition departs from the Տօնացոյց |
+| [`sacredtradition-discrepancies.md`](sacredtradition-discrepancies.md) | Each kind of difference between sacredtradition.am and the print, and where it is registered |
+
+## Verifications
+
+| File | Checked against | Scope |
+|---|---|---|
+| [`oratsoyts.md`](oratsoyts.md) | Antelias 2020–2023, 2025; Etchmiadzin 2020, 2025 | Every day of seven editions, each disagreement taken back to the Տօնացոյց |
+| [`../sources/calendar-checks.md`](../sources/calendar-checks.md) | Antelias and Etchmiadzin, chosen days | The Օրացոյց entries behind 2.2.0's decisions and IR-2, IR-3, IR-7 |
+| [`../sources/verification-verify-annunciation.md`](../sources/verification-verify-annunciation.md) | The Տօնացոյց | The Annunciation (April 7) and its eve |
+| [`../sources/verification-verify-prelent.md`](../sources/verification-verify-prelent.md) | The Տօնացոյց | The pre-Lent weeks served from the First Volume |
+| [`../sources/verification-verify-presentation-eve.md`](../sources/verification-verify-presentation-eve.md) | The Տօնացոյց | The winter fixed-feast collisions: January 13, February 13 and 14 |
+| [`../sources/verification-verify-summer.md`](../sources/verification-verify-summer.md) | The Տօնացոյց | The weeks between the Transfiguration and the Assumption |
+| [`../sources/verification-verify-second-volume.md`](../sources/verification-verify-second-volume.md) | The Տօնացոյց, Second Volume | Saint days served from the Second Volume |
+| [`../sources/verification-verify-decisions.md`](../sources/verification-verify-decisions.md) | The Տօնացոյց | The open questions, taken back to the Տօնացոյց |
+| [`../observance-name-corrections.md`](../observance-name-corrections.md) | sacredtradition.am's own Armenian | Every feast name the engine serves differently from the site |
+
+Rules not printed in the Տօնացոյց, which the engine follows on the maintainer's decision,
+are in [`../sources/inferred-rules.md`](../sources/inferred-rules.md).
+
+The publishers' calendars are not committed. The registers quote their citations only. The
+maintainer keeps the PDFs, the extracted text and a copy of each edition's errata in
+`church/resources/oratsoyts/<publisher>/<year>.*`; `dev/oratsoyts_pdf.py` and
+`dev/verify_oratsoyts.py` reproduce the comparison from them.
+
+Licensed CC BY-NC 4.0, like `docs/sources/`; see [`LICENSE`](LICENSE).

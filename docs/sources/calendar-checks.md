@@ -2,7 +2,8 @@
 
 Two records, kept together: the official Օրացոյց entries the maintainer supplied, and a
 second digitization of the printed books with the dated sources it led to. Both are cited
-from `inferred-rules.md`.
+from `inferred-rules.md`. The full-year comparison of seven editions, every day against the
+engine, is in [`../verification/oratsoyts.md`](../verification/oratsoyts.md).
 
 ## Checks against the printed Օրացոյց
 
