@@ -27,6 +27,13 @@ was compared with the engine, and each disagreement taken back to the Տօնաց
   in 1924–2532). Were the Saturday's morning readings and the feast's seven.
 - The open questions, with each source's practice and what would settle them, are in
   `docs/sources/unresolved-conflicts.md`.
+- **Each source's role is stated.** The README, NOTICE, docs and package description name
+  the Տօնացոյց (Jerusalem, 1915) as the one source of truth. The official Օրացոյցներ
+  (Antelias 2020–2023, 2025; Etchmiadzin 2020, 2025) verify the engine, the Ճաշոց
+  (Jerusalem, 1967) is a second opinion on how to read the print, and sacredtradition.am is
+  where the table started, not a source of truth. A new README table, "Where the engine
+  differs from each source", gives the differences with each source and the reason for
+  each, from the print. The Ճաշոց has its own register, `docs/verification/chashots.md`.
 
 ### Fixed
 - **API responses declare `charset=utf-8`.** The `Content-Type` was a bare
@@ -40,15 +47,6 @@ was compared with the engine, and each disagreement taken back to the Տօնաց
 - **The Apostles James and Simon on September 2 read the Tuesday of St. James's fast**
   (Wisdom 1.1–7; Jeremiah 16.16–21; Acts 1.12–14; Mark 6.6–13), as the Second Volume's
   rubric says (p567.068-071), not Thomas's canon.
-
-### Changed
-- **Each source's role is stated.** The README, NOTICE, docs and package description name
-  the Տօնացոյց (Jerusalem, 1915) as the one source of truth. The official Օրացոյցներ
-  (Antelias 2020–2023, 2025; Etchmiadzin 2020, 2025) verify the engine, the Ճաշոց
-  (Jerusalem, 1967) is a second opinion on how to read the print, and sacredtradition.am is
-  where the table started, not a source of truth. A new README table, "Where the engine
-  differs from each source", gives the differences with each source and the reason for
-  each, from the print. The Ճաշոց has its own register, `docs/verification/chashots.md`.
 
 ## [2.2.0] — 2026-12-10
 
