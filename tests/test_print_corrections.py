@@ -582,8 +582,10 @@ class TestJamesAndSimonReadTheTuesdayOfStJamessFast(unittest.TestCase):
     TUESDAY = ["Wisdom 1.1-7", "Jeremiah 16.16-21", "Acts of the Apostles 1.12-14",
                "Mark 6.6-13"]
 
-    def test_the_three_days(self):
-        for iso in ("2006-09-02", "2017-09-02", "2023-09-02"):
+    def test_the_split_days(self):
+        # 2028 is past the reference cache: the table serves it by replaying the
+        # coordinate the three cached years corrected.
+        for iso in ("2006-09-02", "2017-09-02", "2023-09-02", "2028-09-02"):
             res = _served(iso)
             self.assertEqual(res["Liturgical Day"], "Holy Apostles James and Simon", iso)
             self.assertEqual(res["ReadingsList"], self.TUESDAY, iso)
