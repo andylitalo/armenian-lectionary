@@ -32,7 +32,7 @@ _REPORT = None
 
 
 def _scan():
-    """One scan for the module: it walks 2001-PROBE_TO and costs a few seconds."""
+    """One scan for the module: it walks 2001-PROBE_TO and costs about 20 seconds."""
     global _REPORT
     if _REPORT is None:
         _REPORT = collect()

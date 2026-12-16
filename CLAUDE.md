@@ -160,12 +160,14 @@ Working rules:
 - **Before widening `LECTIONARY_MAX_YEAR`, audit the new years:**
 
   ```bash
-  python dev/audit_shadowed_tiers.py --to 2035   # exit 0 iff every win day is attested
+  python dev/audit_shadowed_tiers.py --to 2600   # exit 0 iff every win day is attested
   ```
 
-  Not open-ended today: `2152-02-01`, `-02-03` and `-02-12` are genuine unattested win
-  days (the PN zone runs out of saint coordinates and the laydown marches on anyway), so
-  `PROBE_TO` stops before them. Model those before reaching that far.
+  `PROBE_TO` (2532) is what CI covers: 0 unverified win days, and neither
+  `_tier_generative_saint` nor `_tier_fallback` wins on any day in 2028–2532. The three
+  2152 days that used to stop it (`2152-02-01`, `-02-03`, `-02-12`, where the PN zone runs
+  out of saint coordinates) are served by the Second Volume's printed rows since 2.2.0.
+  Past 2532, run the audit before widening the range.
 
 ### The source is not automatically right
 
