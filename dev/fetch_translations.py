@@ -1,5 +1,5 @@
-"""DEV-ONLY: scrape sacredtradition.am for the Armenian (``hy``) names of every
-feast and Bible book the engine can emit, and build the two translation tables.
+"""DEV-ONLY: build the two translation tables -- the Armenian (``hy``) names of every
+feast and Bible book the engine can emit -- from the cached sacredtradition.am pages.
 
 NOT imported by the app at runtime. The runtime stays offline. Of the two maps this
 writes, only ``book_names_hy.json`` is loaded by the engine at import, to answer
@@ -15,25 +15,25 @@ and Armenian reading *i* are the same citation with only the book name translate
 (the ``chapter.verse`` tail is identical across languages). We exploit that to:
 
   1. pick one representative date per distinct English feast string, and per book head;
-  2. fetch each representative date once at ``iL=0``;
+  2. read each representative date's ``iL=0`` page from ``dev/reference_data_hy/``;
   3. pair English<->Armenian by matching the numeric tail, voting the book-head and
      feast-name translations; and
   4. write ``dev/observance_names_hy.json`` and ``armenian_lectionary/data/book_names_hy.json``.
 
+Offline: this script makes no network request. If a representative date's page is
+missing from ``dev/reference_data_hy/``, it lists the missing pages (with the source URL
+they came from) and stops before writing anything; obtain those pages another way.
+
 Usage:
-    python dev/fetch_translations.py            # build both maps (uses hy cache)
-    python dev/fetch_translations.py --force    # re-fetch every hy page
+    python dev/fetch_translations.py            # build both maps from the hy cache
 """
 
 import collections
-import datetime
 import glob
 import json
 import os
 import re
 import sys
-import time
-import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # The engine serves some validated-composite feasts under a canonicalized English name
@@ -59,8 +59,9 @@ DATA_DIR = os.path.join(os.path.dirname(HERE), "armenian_lectionary", "data")
 OBSERVANCE_MAP_PATH = os.path.join(HERE, "observance_names_hy.json")
 BOOK_MAP_PATH = os.path.join(DATA_DIR, "book_names_hy.json")
 
-# iL=0 -> Classical Armenian (iL=2 is English, iL=1 Russian). Everything else in the
-# query string mirrors dev/fetch_reference.py so we hit the identical calendar page.
+# Where each cached hy page came from. Never requested here: printed only, to name a page
+# the cache lacks. iL=0 -> Classical Armenian (iL=2 is English, iL=1 Russian). Everything
+# else in the query string mirrors dev/fetch_reference.py (the identical calendar page).
 URL = ("https://www.sacredtradition.am/Calendar/nter.php"
        "?NM=0&iM=1103&iA=0&iL=0&ymd={ymd}")
 
@@ -158,36 +159,39 @@ def _split_ref(ref: str):
     return m.group(1).strip(), m.group(2).strip()
 
 
-def fetch_hy(d: datetime.date, force: bool = False) -> dict:
-    """Return {date, feast, readings:[refs]} for a day at iL=0, using a local cache."""
-    os.makedirs(HY_CACHE_DIR, exist_ok=True)
-    path = os.path.join(HY_CACHE_DIR, d.isoformat() + ".json")
-    if os.path.exists(path) and not force:
-        with open(path, encoding="utf-8") as f:
-            return json.load(f)
+def hy_cache_path(date: str) -> str:
+    return os.path.join(HY_CACHE_DIR, date + ".json")
 
-    req = urllib.request.Request(URL.format(ymd=d.strftime("%Y%m%d")),
-                                 headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        raw = resp.read().decode("utf-8", errors="replace")
 
+def parse_hy_page(date: str, raw: str) -> dict:
+    """The cache record ({date, feast, readings:[refs]}) for one day's iL=0 page HTML.
+    Pure: use it to turn a page obtained some other way into ``<date>.json`` in the
+    cache (``json.dump(..., ensure_ascii=False, indent=2)``)."""
     dname = re.search(r"<div class=dname>(.*?)</div>", raw, re.S)
     refs = [_strip(m) for m in re.findall(r"<b>(.*?)</b>", raw, re.S)]
     refs = [r for r in refs if re.search(r"\d+\.\d", r)]
-    data = {
-        "date": d.isoformat(),
+    return {
+        "date": date,
         "feast": _strip(dname.group(1)) if dname else "",
         "readings": refs,
     }
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-    return data
+
+
+def load_hy(date: str) -> dict:
+    """Return the cached {date, feast, readings:[refs]} for a day at iL=0."""
+    with open(hy_cache_path(date), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def missing_hy(dates) -> list:
+    """The dates whose iL=0 page is not in ``dev/reference_data_hy/``."""
+    return [d for d in dates if not os.path.exists(hy_cache_path(d))]
 
 
 def _representative_dates():
     """Pick the minimal date set that surfaces every distinct English feast and book
     head. Returns (dates, feast_date, en_by_date) where en_by_date[date] is the cached
-    English record so we can pair it with the Armenian fetch without re-reading."""
+    English record so we can pair it with the Armenian page without re-reading."""
     feast_date = {}       # english feast string -> earliest date it appears
     book_date = {}        # english book head    -> a date it appears on
     en_by_date = {}
@@ -214,20 +218,27 @@ def _representative_dates():
     return dates, feast_date, en_by_date
 
 
-def build(force: bool = False):
+def build():
     dates, feast_date, en_by_date = _representative_dates()
     print(f"{len(feast_date)} distinct feasts, "
-          f"{len(dates)} representative dates to fetch")
+          f"{len(dates)} representative dates to read")
+
+    missing = missing_hy(dates)
+    if missing:
+        lines = [f"{len(missing)} representative date(s) have no page in {HY_CACHE_DIR}/; "
+                 "nothing written. This script does not fetch. Each page needs the day's "
+                 "feast title (<div class=dname>) and its reading citations (<b>...</b>); "
+                 "parse_hy_page turns a page's HTML into the cache record:"]
+        for date in missing:
+            lines.append(f"    {date}  {URL.format(ymd=date.replace('-', ''))}")
+            lines.append(f"        English: {en_by_date[date].get('feast', '')!r}")
+        sys.exit("\n".join(lines))
 
     feast_votes = collections.defaultdict(collections.Counter)   # en feast -> hy votes
     book_votes = collections.defaultdict(collections.Counter)    # en head  -> hy votes
     misaligned = []
-    fetched = 0
-    for i, date in enumerate(dates, 1):
-        d = datetime.date.fromisoformat(date)
-        path = os.path.join(HY_CACHE_DIR, date + ".json")
-        was_cached = os.path.exists(path) and not force
-        hy = fetch_hy(d, force=force)
+    for date in dates:
+        hy = load_hy(date)
         en = en_by_date[date]
 
         # en records arrive already source-corrected (Cyrillic homoglyphs folded) via
@@ -269,12 +280,6 @@ def build(force: bool = False):
                 misaligned.append((date, raw))
                 continue
             book_votes[head_en][head_hy] += 1
-
-        if not was_cached:
-            fetched += 1
-            time.sleep(0.5)  # be polite to the server
-        if i % 25 == 0 or i == len(dates):
-            print(f"  {i}/{len(dates)} ({fetched} fetched)")
 
     feast_map = {en: to_mashtots_names(votes.most_common(1)[0][0])
                  for en, votes in feast_votes.items()}
@@ -329,4 +334,4 @@ def build(force: bool = False):
 
 
 if __name__ == "__main__":
-    build(force="--force" in sys.argv[1:])
+    build()

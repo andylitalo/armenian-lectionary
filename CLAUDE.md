@@ -338,7 +338,8 @@ suite — the table and the `hy` map are keyed on the corrected English, so a pa
 rebuild leaves days with no Armenian name:
 ```bash
 python dev/fetch_translations.py               # feast/book *_names_hy.json (offline
-                                               #   from dev/reference_data_hy/)
+                                               #   from dev/reference_data_hy/; never fetches,
+                                               #   stops on a page the cache lacks)
 python dev/observance_name_review.py                # refresh the TSV (never discards edits)
 python dev/build_ground_truth.py               # freeze observance_name_review.tsv edits
 python dev/build_observance_catalog.py         # observance_catalog.json + observance_readings_index.json
