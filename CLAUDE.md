@@ -371,7 +371,8 @@ in a docstring, a `Source` value or a report.
 A day the engine serves by an adopted inferred rule says so in the response:
 `Confidence: "inferred-rule"`, with a `Note` that names the rule id and
 `docs/sources/inferred-rules.md` (IR-3, IR-4, IR-5, IR-7, IR-10, IR-11; counted by
-`tests/test_print_corrections.py`). Where such a rule adds readings to a day the source
+`tests/test_print_corrections.py`). IR-12 is the stated exception: it changes no reading,
+and its days keep their `Source` and `Confidence` until issue #81 redefines those fields. Where such a rule adds readings to a day the source
 publishes, the addition is listed in `dev/source_corrections.INFERRED_RULE_ADDITIONS` (what
 is read before the source's list and what after). A question the print leaves open and the
 sources answer differently is recorded in `docs/sources/unresolved-conflicts.md`.

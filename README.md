@@ -96,7 +96,8 @@ Where the print does not state a case, the engine follows an **inferred rule**: 
 drawn from the book's own logic and from published precedent, adopted by the maintainer and
 written up in [`docs/sources/inferred-rules.md`](docs/sources/inferred-rules.md) with its
 basis and what would confirm or overturn it. A day served by one carries
-`Confidence: "inferred-rule"` and a `Note` naming the rule.
+`Confidence: "inferred-rule"` and a `Note` naming the rule, except IR-12's days, which keep
+their `Source` and `Confidence` until issue #81 redefines those fields.
 
 | Rule | In brief | Outside support |
 |---|---|---|
@@ -104,11 +105,12 @@ basis and what would confirm or overturn it. A day served by one carries
 | IR-1 | In a leap year no movable saint is kept twice or left out | sacredtradition.am 2016; Vemkar 2016 |
 | IR-2 | On a day printed "A, — and B" the first-named saint's readings are read | Antelias 2022, 2023; Etchmiadzin 2026 |
 | IR-3 | A borrowed summer week reads the next unread Wednesday or Friday | Antelias 2021; Vemkar 2021 |
-| IR-4 | The Nativity octave on the Barekendan Sunday of the Catechumens: both sets, the octave's first | sacredtradition.am 2008 (no Օրացոյց yet) |
-| IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's readings | sacredtradition.am and Vemkar 2019 |
+| IR-4 | The Nativity octave on the Barekendan Sunday of the Catechumens: both sets, the octave's first | the Companion 2008; sacredtradition.am 2008 has both sets but lacks Colossians 2.8–15 and Luke 2.21 (no Օրացոյց yet) |
+| IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's readings | the Companion and Vemkar 2019; sacredtradition.am 2019 keeps the Sunday's morning Gospel but not its Midday three |
 | IR-7 | The Presentation on a Barekendan Sunday: the feast's readings with the Sunday's | Antelias 2021; the Companion 2021 |
-| IR-10 | The Presentation on a Sunday after the Nativity or the Second Sunday of Lent: the feast's readings with the Sunday's (provisional) | the Companion 2027 |
-| IR-11 | The Annunciation on Lazarus Saturday: the Saturday's morning readings, the feast's, then its Midday (provisional) | the Companion 2001 |
+| IR-10 | The Presentation on a Sunday after the Nativity or the Second Sunday of Lent: the feast's readings with the Sunday's (provisional) | the Companion 2016, 2027 |
+| IR-11 | The Annunciation on Lazarus Saturday: the Saturday's morning readings, the feast's, then its Midday (provisional; to be reviewed again by the maintainer) | the Companion 2001 |
+| IR-12 | A great feast on a fast weekday, Monday to Friday, is read alone unless its canon says to read the day's readings too. Changes no reading; its days are not yet labelled (issue #81) | sacredtradition.am, the Companion, Etchmiadzin 2020 and 2025 (Antelias keeps the day's) |
 
 Questions the print leaves open and the sources answer differently are listed, with what
 would settle each, in
