@@ -2666,36 +2666,30 @@ def _first_volume_summer_continua(d):
 # 2021-02-14, and extended to the Barekendan of the Catechumens by analogy with it and
 # with IR-4) the feast's readings are read as on any February 14 and then the Sunday's
 # three Midday readings. The Bun Barekendan's morning-office Gospel (Matthew 6.22-7.27) is
-# kept too (maintainer, 2026-12-15), placed by the order of the offices: after the feast's
-# night and eve readings, before its Midday, as IR-10 places the Second Sunday of Lent's.
-# The Barekendan of the Catechumens prints a Midday set only (p462.038-049).
+# NOT read: the canon gives the morning slot to the feast -- "and they read the evening's
+# Book and Gospel" (p463.051-053) -- and the Antelias Օրացոյց for 2021-02-14 follows it
+# (maintainer, 2026-12-16, reversing 2026-12-15). The Barekendan of the Catechumens prints
+# a Midday set only (p462.038-049).
 # --------------------------------------------------------------------------- #
 
 # How many readings at the head of the Bun Barekendan Sunday's slot are its morning
-# Gospel (Matthew 6.22-7.27); its Midday Prophet, Apostle and Gospel follow.
+# Gospel (Matthew 6.22-7.27), which the feast displaces; its Midday Prophet, Apostle and
+# Gospel follow.
 _BUN_BAREKENDAN_MORNING_LEN = 1
 
-# The feast's Midday readings close its table entry (p463.056-068): Isaiah 24.21-25.8,
-# Acts 7.47-50, Galatians 4.1-7, Luke 2.41-52. A Sunday's morning-office Gospel is read
-# before them, after the feast's night and eve readings.
-_PRESENTATION_MIDDAY_LEN = 4
-
-
-def _presentation_composite(feast_readings, morning, day):
-    """The feast's night and eve readings, the day's ``morning`` readings, the feast's
-    Midday, then the day's other readings ``day``. A day's reading that repeats one of
-    the feast's is read once, as the feast's (no covered day has one today)."""
+def _presentation_composite(feast_readings, day):
+    """The feast's readings, then the day's Midday readings ``day``. The day's morning
+    Gospel is not read: the canon gives the morning slot to the feast's evening Book and
+    Gospel (p463.051-053). A day's reading that repeats one of the feast's is read once,
+    as the feast's (no covered day has one today)."""
     own = list(feast_readings)
-    night, midday = own[:-_PRESENTATION_MIDDAY_LEN], own[-_PRESENTATION_MIDDAY_LEN:]
-    head = [r for r in morning if r not in own]
-    tail = [r for r in day if r not in own and r not in head]
-    return night + head + midday + tail
+    return own + [r for r in day if r not in own]
 
 
 def _presentation_on_barekendan(d, tables=None):
     """``(label, readings)`` for a Feb 14 that is a Barekendan Sunday, by inferred rule
-    IR-7: the Presentation's readings (the Bun Barekendan's morning Gospel before their
-    Midday), then the Sunday's three Midday readings. None on
+    IR-7: the Presentation's readings, then the Sunday's three Midday readings (its
+    morning Gospel gives way to the feast's). None on
     any other day, or where either set cannot be resolved."""
     if (d.month, d.day) != (2, 14):
         return None
@@ -2704,16 +2698,15 @@ def _presentation_on_barekendan(d, tables=None):
     e_off = (d - calculate_gregorian_easter(d.year)).days
     if e_off == -49:
         slot = _movable_slot_readings(d, tables) or []
-        morning = slot[:_BUN_BAREKENDAN_MORNING_LEN]
         sunday = slot[_BUN_BAREKENDAN_MORNING_LEN:]
     elif e_off == -70:
-        morning, sunday = [], _eve_of_fast_readings(tables)
+        sunday = _eve_of_fast_readings(tables)
     else:
         return None
     feast = tables.get("C", {}).get("02-14")
     if not feast or len(sunday) != 3:
         return None
-    return feast["feast"], _presentation_composite(feast["readings"], morning, sunday)
+    return feast["feast"], _presentation_composite(feast["readings"], sunday)
 
 
 # The Presentation of the Lord (Feb 14) on another Sunday with readings of its own --
@@ -2725,10 +2718,11 @@ def _presentation_on_barekendan(d, tables=None):
 # (p463.045-047; on a Lenten Sunday the burial Gospel, p466.045-048), which the engine
 # does not serve on any Sunday. It never says the day's own readings are dropped, and the
 # maintainer keeps them where the print does not explicitly drop them: the feast's
-# readings, then the day's. A Sunday's morning-office Gospel (the Second Sunday of Lent's,
-# Luke 4.42-5.11, p467.062-066) is placed by the order of the offices: after the feast's
-# night and eve readings, immediately before the Midday. Covered: the Sundays after the
-# Nativity (Easter-63, -56) and the Second Sunday of Lent (-42).
+# readings, then the day's Midday. A Sunday's morning-office Gospel (the Second Sunday of
+# Lent's, Luke 4.42-5.11, p467.062-066) is NOT read: the canon gives the morning slot to
+# the feast's evening Book and Gospel (p463.051-053; maintainer, 2026-12-16, as for IR-7).
+# Covered: the Sundays after the Nativity (Easter-63, -56) and the Second Sunday of Lent
+# (-42).
 # Not covered: the Barekendan Sundays (IR-7 above); the weekdays, where the feast is read
 # alone (maintainer, 2026-12-15: the Companion marks those days "fast lifted",
 # sacredtradition.am and Etchmiadzin 2020 read the feast alone; Antelias 2020 keeps the
@@ -2736,14 +2730,14 @@ def _presentation_on_barekendan(d, tables=None):
 # moves to other days.
 # --------------------------------------------------------------------------- #
 
-# Morning-office readings at the head of a Sunday's slot, read before the feast's Midday.
+# Morning-office readings at the head of a Sunday's slot, displaced by the feast's.
 _PRESENTATION_DAY_MORNING_LEN = {-42: 1}
 
 
 def _presentation_with_day(d, tables=None):
     """``(label, readings)`` for a Feb 14 that IR-10 covers (a Sunday after the Nativity
-    or the Second Sunday of Lent): the Presentation's readings with the Sunday's own kept
-    beside them. None on any other day, or where either
+    or the Second Sunday of Lent): the Presentation's readings, then the Sunday's Midday
+    readings (its morning Gospel gives way to the feast's). None on any other day, or where either
     set cannot be resolved."""
     if (d.month, d.day) != (2, 14):
         return None
@@ -2757,8 +2751,7 @@ def _presentation_with_day(d, tables=None):
     if not feast or not day:
         return None
     morning = _PRESENTATION_DAY_MORNING_LEN.get(e_off, 0)
-    return feast["feast"], _presentation_composite(
-        feast["readings"], day[:morning], day[morning:])
+    return feast["feast"], _presentation_composite(feast["readings"], day[morning:])
 
 
 def _fast_of_catechumens_eve(year: int) -> datetime.date:
@@ -4281,9 +4274,9 @@ _NOTE_PRESENTATION_WITH_DAY = (
     "Readings by inferred rule IR-10 (docs/sources/inferred-rules.md), provisional. The "
     "Presentation of the Lord (Feb 14) falls on a Sunday with readings of its own. The "
     "canon of the Presentation (Tonats'oyts First Volume pp.462-463) gives the Midday to "
-    "the feast but does not say the Sunday's own readings are dropped; they are kept, "
-    "after the feast's (the Sunday's morning Gospel before the feast's Midday). Open "
-    "question: "
+    "the feast but does not say the Sunday's own Midday readings are dropped; they are "
+    "kept, after the feast's. The Sunday's morning Gospel gives way to the feast's "
+    "evening Book and Gospel, as the canon directs. Open question: "
     "docs/sources/unresolved-conflicts.md. Not cross-year validated. Filter on "
     "Source/Confidence if you need only validated readings.")
 
@@ -4291,8 +4284,9 @@ _NOTE_PRESENTATION_ON_BAREKENDAN = (
     "Readings by inferred rule IR-7 (docs/sources/inferred-rules.md). The Presentation "
     "of the Lord (Feb 14) falls on a Barekendan Sunday. The Tōnats'oyts names both on "
     "the day and does not say what becomes of the Sunday's Midday readings; the feast's "
-    "readings are read, with the Sunday's morning Gospel (where it has one) before the "
-    "feast's Midday, and then the Barekendan Sunday's three Midday readings. Not "
+    "readings are read, then the Barekendan Sunday's three Midday readings. The Sunday's "
+    "morning Gospel gives way to the feast's evening Book and Gospel, as the canon "
+    "directs. Not "
     "cross-year validated. Filter on Source/Confidence if you need only validated "
     "readings.")
 
@@ -4354,8 +4348,7 @@ def _tier_presentation_with_day(d):
     # and is silent on the Sunday's Midday. Above the validated table because the table's
     # entry for Feb 14 is the feast alone, the same in every year.
     # On another Sunday with readings of its own (inferred rule IR-10): the feast's
-    # readings and the Sunday's, its morning Gospel before the feast's Midday (see
-    # _presentation_with_day).
+    # readings, then the Sunday's Midday (see _presentation_with_day).
     pb = _presentation_on_barekendan(d)
     note = _NOTE_PRESENTATION_ON_BAREKENDAN
     if pb is None:

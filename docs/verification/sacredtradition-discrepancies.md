@@ -34,8 +34,8 @@ as the canon prints it, p544.006-013). Registered in `READING_ORDER_FIXES`.
 | Days | What differs | Registered |
 |---|---|---|
 | The Annunciation in Eastertide (Easter+2, +3, +11) | the site lacks the day's Acts and Catholic epistle; the canon reads them (p487.037-038) | `WITHHELD_TABLE_KEYS` |
-| The Presentation on the Bun Barekendan Sunday (2010, 2021) | the engine adds the Sunday's morning Gospel, Matthew 6.22-7.27, before the feast's Midday, and the Sunday's three after it, by IR-7 | `INFERRED_RULE_ADDITIONS` |
-| The Presentation on the Second Sunday of Lent (2016) | the engine adds the Sunday's morning Gospel, Luke 4.42-5.11, before the feast's Midday, and the Sunday's three after it, by IR-10 (provisional) | `INFERRED_RULE_ADDITIONS` |
+| The Presentation on the Bun Barekendan Sunday (2010, 2021) | the engine adds the Sunday's three Midday readings after the feast's, by IR-7 | `INFERRED_RULE_ADDITIONS` |
+| The Presentation on the Second Sunday of Lent (2016) | the engine adds the Sunday's three Midday readings after the feast's, by IR-10 (provisional) | `INFERRED_RULE_ADDITIONS` |
 | The Annunciation on the Sixth Sunday of Lent (2019) | the engine adds the Sunday's readings, by IR-5 | `INFERRED_RULE_ADDITIONS` |
 | The Annunciation on Lazarus Saturday (2001) | the engine adds the Saturday's Midday, Proverbs 14.27-35 and John 11.55-12.11, after the feast's seven, by IR-11 (provisional) | `INFERRED_RULE_ADDITIONS` |
 

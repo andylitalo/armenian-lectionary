@@ -22,7 +22,7 @@ Antelias's practice, which keeps the day's, is recorded here. A Saturday is not 
 weekday in the print's structure (§13).
 
 **Order.** Where both sets are read, the engine lists the feast's readings first and the
-day's after (a Sunday's morning-office Gospel before the feast's Midday), as it does on
+day's after, as it does on
 September 8, November 21, December 9, IR-5 and IR-7, and as the Armenian Liturgical
 Companion does. sacredtradition.am lists the feast first on September 8, November 21 and
 December 9 (45 of 45 cached weekdays in fasts) and the movable day first in Holy Week and
@@ -50,9 +50,9 @@ or the inferred rule that holds the evidence.
 |--:|---|---|---|---|---|---|---|
 | | **A. The engine adds the day's own readings beside a feast (inferred rules)** | | | | | | |
 | 1 | Annunciation on the Sixth Sunday of Lent, IR-5 (23; 2019) | the Sunday's morning Gospel Luke 21.5–38, the feast's seven, the Sunday's Midday three | ✗ drops the Sunday's Midday three | — | — | ✓ | IR-5 |
-| 2 | Presentation on the Bun Barekendan, IR-7 (24; 2010, 2021) | the feast's night and eve, the Sunday's morning Gospel Matt 6.22–7.27, the feast's Midday four, the Sunday's three | ✗ the feast alone | ✗ (2021) keeps the Sunday's three, but its morning office has the feast's eve readings, not Matt 6.22–7.27 | — | ✓ (2021) | §12, IR-7 |
+| 2 | Presentation on the Bun Barekendan, IR-7 (24; 2010, 2021) | the feast, the Sunday's Midday three | ✗ the feast alone | ✓ (2021) | — | ✗ (2021) adds Matt 6.22–7.27 at the morning service | §12, IR-7 |
 | 3 | Presentation on the Barekendan of the Catechumens, IR-7 (6; none) | the feast, the Sunday's Midday three | — | — | — | — | IR-7 |
-| 4 | Presentation on the Second Sunday of Lent, IR-10 (17; 2016, 2027) | the feast's night and eve, Luke 4.42–5.11, the feast's Midday four, the Sunday's three | ✗ the feast alone (2016) | — | — | ✓ (2016, 2027) | §1, IR-10 |
+| 4 | Presentation on the Second Sunday of Lent, IR-10 (17; 2016, 2027) | the feast, the Sunday's Midday three | ✗ the feast alone (2016) | — | — | ✗ (2016, 2027) adds Luke 4.42–5.11 at the morning service | §1, IR-10 |
 | 5 | Presentation on a Sunday after the Nativity, IR-10 (41; none) | the feast, the Sunday's three | — | — | — | — | §2, IR-10 |
 | 6 | Annunciation on Lazarus Saturday, IR-11 (24; 2001) | the morning set, the feast, Prov 14.27–35 and John 11.55–12.11 | ✗ drops Prov 14.27–35 and John 11.55–12.11 | — | — | ✓ | §5, IR-11 |
 | 7 | Nativity octave on the Barekendan of the Catechumens, IR-4 (7; 2008) | the octave's three Gospels, Col 2.8–15, Luke 2.21, the Sunday's three | ✗ lacks Col 2.8–15 and Luke 2.21 | — | — | ✓ | IR-4 |
@@ -88,10 +88,10 @@ February 14 at Easter−42; 17 days in 1924–2532, 2 in 2001–2027 (2016, 2027
   also keeps the Sunday's readings (cross-source check of 2026-12-14). It lists the
   Liturgy first and the morning service after, a display order, not an order of the
   offices. sacredtradition.am, 2016-02-14: the feast alone. No Օրացոյց to hand.
-- **Engine.** The feast's vigil Gospels and eve readings; Luke 4.42–5.11; the feast's
-  Midday four; Isaiah 33.2–22, Romans 12.1–13.10, Matthew 5.17–48 (IR-10). Luke 4.42–5.11
-  is placed by the order of the offices, after the night and before the Midday. Its place
-  is open, as is the order of the two Middays.
+- **Engine.** The feast's readings; Isaiah 33.2–22, Romans 12.1–13.10, Matthew 5.17–48
+  (IR-10). Luke 4.42–5.11 is not read: the feast's morning office reads «զերեկոյեան գիրքն
+  եւ զաւետարանն» (p463.051–053) where the Sunday's morning Gospel would stand
+  (maintainer, 2026-12-16; §12). The order of the two Middays is open.
 - **Would settle it.** An Օրացոյց for 2016 or 2027; the Ճաշոց's Presentation canon;
   Vemkar 2016 or 2027.
 
@@ -290,18 +290,21 @@ is a later PR; until then the engine does not serve it, on any Sunday.
 
 ## 12. A Barekendan Sunday's morning Gospel beside the Presentation
 
-**Resolved 2026-12-15.** Whether the Bun Barekendan's morning-office Gospel, Matthew
-6.22–7.27, is read beside the Presentation, as IR-10 reads the Second Sunday of Lent's.
-The print says nothing of either
-Sunday's own morning-office Gospel: its Sunday clause adds the Myrrhbearers' Gospel at the
-night office (p463.045–047). The Armenian Liturgical Companion keeps Matthew 6.22–7.27 at
-the morning service on 2021-02-14 (with the burial Gospel, Matthew 27.57–61, which the
-engine does not serve, §11); the Antelias Օրացոյց for 2021-02-14 prints the Midday only.
-The maintainer kept it: the engine serves it after the feast's night and eve readings and
-before the feast's Midday, as on the Second Sunday of Lent. The Barekendan of the
-Catechumens (Easter−70) prints a Midday set only (p462.038–049), so nothing is added
-there. Still open: the place of the morning Gospel, as §1, and Etchmiadzin's practice
-(an Etchmiadzin Օրացոյց for 2021, 2010 or 1999 would show it).
+**Resolved 2026-12-16** (reversing 2026-12-15). Whether a Sunday's morning-office
+Gospel is read beside the Presentation: the Bun Barekendan's, Matthew 6.22–7.27 (IR-7),
+and the Second Sunday of Lent's, Luke 4.42–5.11 (IR-10). The canon's Sunday clause adds
+the Myrrhbearers' Gospel at the night office (p463.045–047) and names no Sunday Gospel,
+and its morning office has a Book and Gospel of its own: «Եւ ընթեռնուցուն զերեկոյեան
+գիրքն եւ զաւետարանն», "and they read the evening's Book and Gospel" (p463.051–053). The
+Antelias Օրացոյց for 2021-02-14 follows that: at the morning office it reads the
+evening's Book and Gospel, with no Matthew 6.22–7.27, and at Midday the feast's four and
+the Sunday's three. The Armenian Liturgical Companion keeps Matthew 6.22–7.27 at the
+morning service on 2021-02-14 (with the burial Gospel, Matthew 27.57–61, which the engine
+does not serve, §11), and Luke 4.42–5.11 on 2016-02-14 and 2027-02-14. The maintainer
+dropped both: the engine serves the feast's readings, then the Sunday's Midday three. The
+Barekendan of the Catechumens (Easter−70) prints a Midday set only (p462.038–049). Still
+open: Etchmiadzin's practice (an Etchmiadzin Օրացոյց for 2021, 2010 or 1999 would show
+it).
 
 ## 13. A great feast on a fast weekday: every source, by day type
 
