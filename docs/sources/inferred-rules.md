@@ -679,8 +679,9 @@ the rule governs: 356 days in 1924–2532 (the Presentation on a Wednesday or Fr
 Lent, 78, or on a weekday of Lent, 151; the Annunciation on a weekday of Lent, 127), 16 in
 2001–2027. On a fast weekday it keeps the day's readings beside a feast only where a canon
 says so: September 8 (435 days), November 21 (435), December 9 (176) and the Annunciation
-in Holy Week (103). Saying so in the response for the 356 days (`Confidence:
-"inferred-rule"`, a `Note` naming IR-12) is a later engine PR. Antelias's entries for these
+in Holy Week (103). The response does not yet name IR-12 on the 356 days: they keep their
+`Source` and `Confidence`. How a day's response should cite the print and name the rule it
+rests on is issue #81, which redefines those fields. Antelias's entries for these
 days are recorded as calendar practice (`unresolved-conflicts.md` §3, §6).
 
 **Would confirm or overturn.** Antelias and Etchmiadzin calendars for more years of the
@@ -688,4 +689,4 @@ type (2024-02-14, a Wednesday of Lent; 2017-04-07, a Friday of Lent; 2018, 2013)
 Ճաշոց's Presentation canon (PDF pp.59–63) and Annunciation canon (PDF pp.300–301, its
 rubric on printed p.296).
 
-**Applied.** The engine's existing service of the 356 days; not yet labelled.
+**Applied.** The engine's existing service of the 356 days; the response does not name the rule yet (issue #81).
