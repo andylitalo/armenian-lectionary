@@ -153,8 +153,9 @@ the maintainer).**
 
 - **Print.** The canon keeps the Saturday's morning hymn, Book and Gospel (Wisdom 10.9–20,
   John 11.1–54; p471.008–015), and then "begin to keep the feast … in order, and the
-  rest" (p487.017–028, paraphrased). The Saturday's Midday is Proverbs 14.27–35 and John
-  11.55–12.11 (p471.021–027). The canon gives the Midday to the feast (p487.005–006) and
+  rest" (p487.017–028, paraphrased). The Saturday's Midday is Proverbs 14.27–35, 1 Thessalonians
+  4.12–17 and John 11.55–12.11 (p471.021–027); the epistle repeats the morning's (4.13–18 as the engine numbers it), so the
+  engine serves it once, in the morning. The canon gives the Midday to the feast (p487.005–006) and
   says nothing of the Saturday's.
 - **The literal reading, against IR-11.** Read literally, the canon names only the day's
   morning readings and hands the rest of the day to the feast, whose Midday readings "are
@@ -308,10 +309,10 @@ The evidence behind inferred rule IR-12, adopted 2026-12-16 ([`inferred-rules.md
 A fast weekday is a Monday to Friday whose own Midday is a fast day's set: a Wednesday or
 Friday outside the fast-free seasons, or a weekday of Lent, of the Holy Cross fast or of
 Advent's first week. A Saturday never has one in the print: its own readings are a saint's or a feast's, with a
-Liturgy, even inside a fast (p467.041–059, p470.024–026; the week-long fasts are "five
-days", p504.040–043). A feast on a Saturday meets a saint, not a fast day, and the Second
+Liturgy, even inside a fast (p467.041–059, p470.024–026; the week after Pentecost is "five
+days" of fast, p504.040–043). A feast on a Saturday meets a saint, not a fast day, and the Second
 Volume moves the saint (p557.038–044; p628.021–025). Lazarus Saturday and Great Saturday
-are settled by the Annunciation's canon (p487.009–028). This rests on the structure of the
+are governed by the Annunciation's canon (p487.009–028), with IR-11 for Lazarus Saturday's Midday. This rests on the structure of the
 services, not on the fasting: the print speaks of "the Saturdays of this fast"
 (p467.042–046), and all seven Օրացոյց editions number the Saturdays of Lent as days of
 Lent.
