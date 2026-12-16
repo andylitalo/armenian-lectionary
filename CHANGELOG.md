@@ -27,6 +27,20 @@ was compared with the engine, and each disagreement taken back to the Տօնաց
   in 1924–2532). Were the Saturday's morning readings and the feast's seven.
 - The open questions, with each source's practice and what would settle them, are in
   `docs/sources/unresolved-conflicts.md`.
+- **Each source's role is stated.** The README, NOTICE, docs and package description name
+  the Տօնացոյց (Jerusalem, 1915) as the one source of truth. The official Օրացոյցներ
+  (Antelias 2020–2023, 2025; Etchmiadzin 2020, 2025) verify the engine, the Ճաշոց
+  (Jerusalem, 1967) is a second opinion on how to read the print, and sacredtradition.am is
+  where the table started, not a source of truth. A new README table, "Where the engine
+  differs from each source", gives the differences with each source and the reason for
+  each, from the print. The Ճաշոց has its own register, `docs/verification/chashots.md`.
+- **The engine's departures from each source are tabulated case by case**, in
+  `docs/sources/unresolved-conflicts.md` ("Where the engine departs from each source").
+  The Myrrhbearers' Gospel on a Sunday feast is to be served where the print adds it
+  (decided; a later engine change). Inferred rule IR-12, "a great feast on a fast weekday
+  is read alone, unless the print says to read the day's Book too", is adopted for Monday to
+  Friday. It changes no reading: the engine already serves the feast alone wherever the
+  print is silent, and keeps the day's readings where a canon says to.
 
 ### Fixed
 - **API responses declare `charset=utf-8`.** The `Content-Type` was a bare

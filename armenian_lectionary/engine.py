@@ -1,4 +1,4 @@
-"""Armenian Church lectionary engine (Տօնացոյց / Ճաշոց).
+"""Armenian Church lectionary engine, serving the Տօնացոյց (Jerusalem, 1915).
 
 Self-contained and OFFLINE. Computes the liturgical day and its scripture
 readings for any date by:
@@ -7,7 +7,8 @@ readings for any date by:
      offsets, civil date) from the movable/fixed feast framework, and
   2. looking those coordinates up, by precedence, in an embedded data table
      (lectionary_data.json) that was distilled and cross-year-validated from
-     13 years of the authoritative Tonatsooyts (see dev/ tooling).
+     13 years of sacredtradition.am and checked against the printed Տօնացոյց
+     (see dev/ tooling and docs/verification/).
 
 No network access is used at runtime. For the small set of days not yet in the
 validated table (chiefly the winter "hinge": Advent -> Theophany -> pre-Lent,

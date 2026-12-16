@@ -1,7 +1,11 @@
 # Verification
 
 What the engine has been checked against, and every discrepancy found between our sources:
-the Տօնացոյց (Jerusalem, 1915), sacredtradition.am, and the official Օրացոյցներ. A
+the Տօնացոյց (Jerusalem, 1915), the official Օրացոյցներ, the Ճաշոց (Jerusalem, 1967) and
+sacredtradition.am. The Տօնացոյց is the primary source. The Օրացոյցներ verify the engine
+against the Church's published practice, the Ճաշոց is a second opinion on how to read the
+print, and sacredtradition.am is where the engine's table started; none of them overrides a
+clear rubric of the Տօնացոյց. A
 discrepancy is recorded where it was found, decided by the maintainer, and either corrected
 in the engine (with its registry entry in `dev/source_corrections.py`) or recorded as not
 changed, with the reason.
@@ -12,7 +16,9 @@ changed, with the reason.
 |---|---|
 | [`tonatsooyts-errata.md`](tonatsooyts-errata.md) | Every misprint found in the printed Տօնացոյց, with the line, the evidence and what the engine does; the printed numbers its own words disagree with; and transcription readings the line image corrects |
 | [`oratsoyts-errata.md`](oratsoyts-errata.md) | The misprints in each official Օրացոյց, edition by edition, and the spans and practices in which an edition departs from the Տօնացոյց |
+| [`chashots.md`](chashots.md) | Where the Ճաշոց differs from the Տօնացոյց, and the pages not yet read that bear on open questions |
 | [`sacredtradition-discrepancies.md`](sacredtradition-discrepancies.md) | Each kind of difference between sacredtradition.am and the print, and where it is registered |
+| [`../sources/unresolved-conflicts.md`](../sources/unresolved-conflicts.md) | Where the engine departs from each source, case by case; the questions the print does not settle by itself and on which the other sources disagree |
 
 ## Verifications
 
