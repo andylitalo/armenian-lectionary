@@ -18,7 +18,7 @@ changed, with the reason.
 | [`oratsoyts-errata.md`](oratsoyts-errata.md) | The misprints in each official Օրացոյց, edition by edition, and the spans and practices in which an edition departs from the Տօնացոյց |
 | [`chashots.md`](chashots.md) | Where the Ճաշոց differs from the Տօնացոյց, and the pages not yet read that bear on open questions |
 | [`sacredtradition-discrepancies.md`](sacredtradition-discrepancies.md) | Each kind of difference between sacredtradition.am and the print, and where it is registered |
-| [`../sources/unresolved-conflicts.md`](../sources/unresolved-conflicts.md) | Questions the print does not settle by itself and on which the other sources disagree |
+| [`../sources/unresolved-conflicts.md`](../sources/unresolved-conflicts.md) | Where the engine departs from each source, case by case; the questions the print does not settle by itself and on which the other sources disagree |
 
 ## Verifications
 

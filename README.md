@@ -119,6 +119,9 @@ would settle each, in
 The engine follows the Տօնացոյց. Where another source gives a different reading, the
 difference is taken back to the print and either corrected or recorded, with line ids.
 Each source has a full register in [`docs/verification/`](docs/verification/README.md).
+Case by case, with each source's practice on the days the print leaves open or the sources
+read differently, the engine's departures are tabulated in
+[Where the engine departs from each source](docs/sources/unresolved-conflicts.md#where-the-engine-departs-from-each-source).
 
 | Source | Where the engine differs | Why, from the Տօնացոյց | Register |
 |---|---|---|---|

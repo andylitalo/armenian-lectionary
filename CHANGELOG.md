@@ -34,6 +34,12 @@ was compared with the engine, and each disagreement taken back to the Տօնաց
   where the table started, not a source of truth. A new README table, "Where the engine
   differs from each source", gives the differences with each source and the reason for
   each, from the print. The Ճաշոց has its own register, `docs/verification/chashots.md`.
+- **The engine's departures from each source are tabulated case by case**, in
+  `docs/sources/unresolved-conflicts.md` ("Where the engine departs from each source").
+  The Myrrhbearers' Gospel on a Sunday feast is to be served where the print adds it
+  (decided; a later engine change). Inferred rule IR-12, "a great feast on a fast weekday
+  is read alone, unless the print says to read the day's Book too", is proposed and serves
+  nothing: the engine already serves the feast alone wherever the print is silent.
 
 ### Fixed
 - **API responses declare `charset=utf-8`.** The `Content-Type` was a bare
