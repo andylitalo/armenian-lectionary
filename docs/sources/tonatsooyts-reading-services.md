@@ -4,8 +4,9 @@
 > Grabar is quoted from the grabar-ocr **Phase 11** book-wide text
 > (`book.bookwide.txt`), taking the majority reading of the three correctors.
 > A citation such as **p475.088** means page 475, line 88 of that text. The
-> page is the scan page (`page_0475`), which matches the printed page in this
-> volume. The English renderings are ours, close to word for word.
+> page is the scan page of the 1915 Jerusalem printing (`page_0475`), not always the
+> number printed on the page, and other printings paginate differently (#89). The
+> English renderings are ours, close to word for word.
 >
 > **Status:** agreed 2026-12-16 (issue #80, milestone 3.0.0). Nothing is built
 > yet.
