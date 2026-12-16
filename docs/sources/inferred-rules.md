@@ -39,7 +39,7 @@ book's own.
 | IR-8 | The Conception and the Birth of the Virgin on a Wednesday or Friday of the running Advent or after-Assumption sequence are read without the sequence's pair | **withdrawn** 2026-12-11: the canons' Midday rubric keeps the pair; never reuse the number |
 | IR-10 | The Presentation on a Sunday after the Nativity or the Second Sunday of Lent keeps the Sunday's readings | adopted 2026-12-13, **provisional**; limited to the Sundays 2026-12-15; open in `unresolved-conflicts.md`; acceptable for now, to be reviewed again (2026-12-16) |
 | IR-11 | The Annunciation on Lazarus Saturday keeps the Saturday's Midday readings after the feast's | adopted 2026-12-13, **provisional**; limited to Lazarus Saturday 2026-12-15; open in `unresolved-conflicts.md`; acceptable for now, to be reviewed again (2026-12-16) |
-| IR-12 | A great feast on a fast weekday is read alone, unless the print says to read the day's Book too | **proposed** 2026-12-16; serves nothing; evidence in `unresolved-conflicts.md` §13 |
+| IR-12 | A great feast on a fast weekday is read alone, unless the print says to read the day's Book too | adopted 2026-12-16, Monday to Friday; changes no reading; evidence in `unresolved-conflicts.md` §13 |
 
 IR-9 is held by the psalm-of-the-day work. Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
@@ -212,7 +212,8 @@ sacredtradition.am pending the Օրացոյց.
 ## Proposed and lately decided
 
 IR-2 to IR-7, IR-10 and IR-11 are adopted and built (IR-10 and IR-11 provisionally);
-IR-8 was withdrawn; IR-12 is proposed. The rules that read a day's own readings beside a
+IR-8 was withdrawn; IR-12 is adopted and changes no reading (its days are not yet labelled
+`inferred-rule`). The rules that read a day's own readings beside a
 feast (IR-4, IR-5, IR-7, IR-10, IR-11) are acceptable for now, and will be reviewed again
 later (maintainer, 2026-12-16). A day the engine serves by IR-3, IR-4, IR-5, IR-7, IR-10 or IR-11
 carries `Confidence: "inferred-rule"` and a `Note` that names the rule and this file
@@ -534,7 +535,9 @@ morning-office or Midday readings. For the Second Sunday of Lent the Second Volu
 both on the day (p571.022–024).
 
 **Precedent.** The Armenian Liturgical Companion for 2027-02-14 serves the feast's four
-and then the Sunday's three at the Liturgy, and Luke 4.42–5.11 at the morning service.
+and then the Sunday's three at the Liturgy, and Luke 4.42–5.11 at the morning service;
+for 2016-02-14 it also keeps the Second Sunday of Lent's readings (cross-source check of
+2026-12-14).
 sacredtradition.am serves the feast alone on 2016-02-14. No calendar to hand covers a
 Sunday after the Nativity.
 
@@ -596,10 +599,10 @@ Vemkar.
 **Status.** Adopted by the maintainer, 2026-12-13, **provisional**; limited to Lazarus
 Saturday 2026-12-15.
 
-### IR-12. A great feast on a fast weekday is read alone, unless the print says to read the day's Book too (proposed)
+### IR-12. A great feast on a fast weekday is read alone, unless the print says to read the day's Book too
 
-**Status.** **Proposed** 2026-12-16, in the maintainer's wording; serves nothing. To be
-adopted, or not, by the maintainer.
+**Status.** Adopted by the maintainer, 2026-12-16, in his wording, for Monday to Friday.
+Saturday: under review.
 
 **Rule.** When a feast with full readings of its own falls on a fast weekday, the feast's
 readings are read and the day's are not, unless the feast's canon says to read the day's
@@ -610,8 +613,8 @@ Wednesday or Friday outside the fast-free seasons, or a weekday of Lent (Holy We
 included), of the Holy Cross fast or of Advent's first week. The rule does not reach the
 weekdays of the Fast of the Catechumens (they have no readings of their own), the Monday,
 Tuesday and Thursday of St. James of Nisibis's fast (saints' days, p546.022–023), or
-Saturdays and Sundays (IR-5, IR-7, IR-10, IR-11 and the canons govern those). Five feasts
-with full readings can fall on a fast weekday:
+Sundays (IR-5, IR-7, IR-10 and the canons govern those). Saturday: under review. Five
+feasts with full readings can fall on a fast weekday:
 
 | Feast on a fast weekday | The canon | Under IR-12 |
 |---|---|---|
@@ -622,8 +625,10 @@ with full readings can fall on a fast weekday:
 | The Presentation of the Virgin, a weekday of Advent's first week | the day's Psalm, Book and Gospel at Midday (p543.038–041) | the exception: the feast, then the day's pair |
 | The Conception, a Wednesday or Friday | «Եւ ապա զաւուր գիրքն կարդա» at Midday (p546.015–017) | the exception: the feast, then the day's pair |
 
-The maintainer named the exceptions at September 8 and December 9; the canons of November 21
-and of the Annunciation in Holy Week carry them too.
+The exception covers every canon that keeps the day's readings: the Birth of the Virgin
+(September 8, p527.084–086), the Presentation of the Virgin (November 21, p543.038–041),
+the Conception (December 9, p546.015–017) and the Annunciation in Holy Week
+(p487.009–028).
 
 **Not printed.** No sentence of the print states the rule. The two canons it governs give
 the Midday, the hour at which a fast weekday's readings are read (Lent: p466.081–p467.027),
@@ -665,29 +670,22 @@ two Օրացոյց publishers split (Antelias the pair 3 times, Etchmiadzin the 
 twice), so the Օրացոյց does not settle the question.
 
 **Conclusion.** The feast-alone pattern holds only where the print is silent, and there
-three of the four sources beside the print agree on it against Antelias. That is enough to
-propose the rule with its exception. It is no evidence for the feast alone where a canon
+three of the four sources beside the print agree on it against Antelias. That is enough
+for the rule with its exception. It is no evidence for the feast alone where a canon
 keeps the day's readings.
 
-**What it would change.** No reading. The engine already serves the feast alone on every day
+**What it changes.** No reading. The engine already serves the feast alone on every day
 the rule governs: 356 days in 1924–2532 (the Presentation on a Wednesday or Friday before
 Lent, 78, or on a weekday of Lent, 151; the Annunciation on a weekday of Lent, 127), 16 in
 2001–2027. On a fast weekday it keeps the day's readings beside a feast only where a canon
 says so: September 8 (435 days), November 21 (435), December 9 (176) and the Annunciation
-in Holy Week (103). If the rule is adopted, the 356 days would say so in the response
-(`Confidence: "inferred-rule"`, a `Note` naming IR-12) in a later engine PR, and
-`unresolved-conflicts.md` §3, §4 and §6 would close, with Antelias's entries recorded as
-calendar practice.
-
-**Outside the scope, for the maintainer.** Lazarus Saturday is a Saturday, so the rule does
-not reach it. There IR-11 keeps the Saturday's Midday pair, though the canon names only the
-day's morning Book and Gospel (p487.017–028). Were the rule extended to the Saturdays of
-Lent, its exception would keep the morning readings and the rule would drop the Midday
-pair, against IR-11.
+in Holy Week (103). Saying so in the response for the 356 days (`Confidence:
+"inferred-rule"`, a `Note` naming IR-12) is a later engine PR. Antelias's entries for these
+days are recorded as calendar practice (`unresolved-conflicts.md` §3, §6).
 
 **Would confirm or overturn.** Antelias and Etchmiadzin calendars for more years of the
 type (2024-02-14, a Wednesday of Lent; 2017-04-07, a Friday of Lent; 2018, 2013); the
 Ճաշոց's Presentation canon (PDF pp.59–63) and Annunciation canon (PDF pp.300–301, its
 rubric on printed p.296).
 
-**Applied.** Nowhere: proposed.
+**Applied.** The engine's existing service of the 356 days; not yet labelled.

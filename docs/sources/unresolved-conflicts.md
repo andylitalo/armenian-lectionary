@@ -18,7 +18,7 @@ and the question is recorded here. These rules (IR-4, IR-5, IR-7, IR-10, IR-11) 
 acceptable for now and will be reviewed again later (maintainer, 2026-12-16). On the
 weekdays where the sources other than Antelias agree on the feast alone, the engine serves
 the feast alone (maintainer, 2026-12-15) and records Antelias's practice here; inferred
-rule IR-12, proposed, would state that practice as a rule.
+rule IR-12 (adopted 2026-12-16) states that practice as a rule.
 
 **Order.** Where both sets are read, the engine lists the feast's readings first and the
 day's after (a Sunday's morning-office Gospel before the feast's Midday), as it does on
@@ -82,7 +82,8 @@ February 14 at Easter−42; 17 days in 1924–2532, 2 in 2001–2027 (2016, 2027
   day (p571.022–024). The Second Sunday's order: the morning-office Gospel Luke 4.42–5.11,
   then the Midday three (p467.061–074).
 - **Sources.** The Armenian Liturgical Companion, 2027-02-14: the feast's four, then the
-  Sunday's three at the Liturgy; Luke 4.42–5.11 at the morning service. It lists the
+  Sunday's three at the Liturgy; Luke 4.42–5.11 at the morning service. For 2016-02-14 it
+  also keeps the Sunday's readings (cross-source check of 2026-12-14). It lists the
   Liturgy first and the morning service after, a display order, not an order of the
   offices. sacredtradition.am, 2016-02-14: the feast alone. No Օրացոյց to hand.
 - **Engine.** The feast's vigil Gospels and eve readings; Luke 4.42–5.11; the feast's
@@ -122,8 +123,8 @@ February 14 at Easter−60, −58, −53, −51; 78 days in 1924–2532, 3 in 20
   (PR #72).
 - **Engine.** The feast's fourteen alone, as 2.2.0 (maintainer, 2026-12-15).
 - **Open.** Whether Antelias's practice (the day's pair, first) reflects a reading of the
-  print the others do not share. Proposed inferred rule IR-12 would state the feast alone
-  as a rule; the survey behind it is §13.
+  print the others do not share. Inferred rule IR-12 (adopted 2026-12-16) states the feast
+  alone as a rule; the survey behind it is §13.
 - **Would settle it.** More Antelias and Etchmiadzin years with February 14 on a Wednesday
   or Friday; the Ճաշոց's Presentation canon; Vemkar 2020.
 
@@ -138,7 +139,7 @@ February 14 at Easter−48 … −38, Monday to Friday; 151 days in 1924–2532,
   Օրացոյց to hand.
 - **Engine.** The feast's fourteen alone, as 2.2.0 (maintainer, 2026-12-15).
 - **Open.** Whether Antelias, which keeps a weekday's readings in §3 and §6, would keep a
-  Lenten weekday's here. Proposed IR-12, §13.
+  Lenten weekday's here. IR-12 (adopted 2026-12-16), §13.
 - **Would settle it.** An Օրացոյց for 2024, 2018 or 2013 (Antelias and Etchmiadzin); the
   Ճաշոց's Presentation canon.
 
@@ -174,7 +175,7 @@ April 7 at Easter−18 … −16, −13 … −9; 127 days in 1924–2532, 7 in 
   sacredtradition.am: the feast alone on every cached year. **Antelias 2022-04-07 and
   2025-04-07: the day's two readings, then the feast's seven.**
 - **Engine.** The seven alone, as 2.2.0 (maintainer, 2026-12-15).
-- **Open.** Antelias's practice, as §3. Proposed IR-12, §13.
+- **Open.** Antelias's practice, as §3. IR-12 (adopted 2026-12-16), §13.
 - **Would settle it.** More Etchmiadzin and Antelias years (2003, 2006, 2011, 2014, 2017);
   the Ճաշոց's Annunciation canon and its rubric; Vemkar.
 
@@ -284,7 +285,7 @@ there. Still open: the place of the morning Gospel, as §1, and Etchmiadzin's pr
 
 ## 13. A great feast on a fast weekday: every source, by day type
 
-The evidence behind proposed inferred rule IR-12 ([`inferred-rules.md`](inferred-rules.md)).
+The evidence behind inferred rule IR-12, adopted 2026-12-16 ([`inferred-rules.md`](inferred-rules.md)).
 A fast weekday is a Monday to Friday whose own readings are a fast day's: a Wednesday or
 Friday outside the fast-free seasons, or a weekday of Lent, of the Holy Cross fast or of
 Advent's first week. Not counted: the weekdays of the Fast of the Catechumens, which have
@@ -367,6 +368,4 @@ weekday of Lent (151), the Annunciation on a weekday of Lent (127). The feast an
 readings wherever a canon says so: September 8 (435), November 21 on a weekday of Advent's
 first week (435), December 9 on a Wednesday or Friday (176), and the Annunciation in Holy
 Week (103). On no fast weekday does the engine keep a fast day's readings beside a feast
-without a printed rubric. The one Lenten day where it keeps more of the day's readings than
-the canon names is Lazarus Saturday (IR-11): the canon names the day's morning Book and
-Gospel (p487.017–028), and IR-11 keeps the Saturday's Midday too.
+without a printed rubric.

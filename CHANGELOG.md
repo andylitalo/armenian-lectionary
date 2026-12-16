@@ -38,8 +38,9 @@ was compared with the engine, and each disagreement taken back to the Տօնաց
   `docs/sources/unresolved-conflicts.md` ("Where the engine departs from each source").
   The Myrrhbearers' Gospel on a Sunday feast is to be served where the print adds it
   (decided; a later engine change). Inferred rule IR-12, "a great feast on a fast weekday
-  is read alone, unless the print says to read the day's Book too", is proposed and serves
-  nothing: the engine already serves the feast alone wherever the print is silent.
+  is read alone, unless the print says to read the day's Book too", is adopted for Monday to
+  Friday. It changes no reading: the engine already serves the feast alone wherever the
+  print is silent, and keeps the day's readings where a canon says to.
 
 ### Fixed
 - **API responses declare `charset=utf-8`.** The `Content-Type` was a bare

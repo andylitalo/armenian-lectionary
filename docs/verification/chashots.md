@@ -33,6 +33,6 @@ These pages could settle open questions. None of them would override a clear rub
 
 | Pages | The question | Where it is open |
 |---|---|---|
-| The Presentation canon, PDF pp.59–63 (the Feb 13 eve and vigil rubric on p.61) | The Presentation on a Sunday (IR-7, IR-10) and on a weekday (the feast alone, decided 2026-12-15; proposed IR-12) | `../sources/inferred-rules.md`; `../sources/unresolved-conflicts.md` §1–4, §12 |
-| The Annunciation canon, PDF pp.300–301 (its rubric in small print on printed p.296) | The Annunciation on the Sixth Sunday of Lent (IR-5), on Lazarus Saturday (IR-11) and on a Lenten weekday (the feast alone, decided 2026-12-15; proposed IR-12) | `../sources/inferred-rules.md`; `../sources/unresolved-conflicts.md` §5–6 |
+| The Presentation canon, PDF pp.59–63 (the Feb 13 eve and vigil rubric on p.61) | The Presentation on a Sunday (IR-7, IR-10) and on a weekday (the feast alone, decided 2026-12-15; IR-12) | `../sources/inferred-rules.md`; `../sources/unresolved-conflicts.md` §1–4, §12 |
+| The Annunciation canon, PDF pp.300–301 (its rubric in small print on printed p.296) | The Annunciation on the Sixth Sunday of Lent (IR-5), on Lazarus Saturday (IR-11) and on a Lenten weekday (the feast alone, decided 2026-12-15; IR-12) | `../sources/inferred-rules.md`; `../sources/unresolved-conflicts.md` §5–6 |
 | A day the rubric «զաւուր գիրքն» covers | Whether "the day's Book" means the Book alone or the Book and Gospel | `../sources/unresolved-conflicts.md` §9 |
