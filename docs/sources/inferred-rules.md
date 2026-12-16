@@ -276,7 +276,7 @@ day's five readings alone. (ii) What sacredtradition.am serves on 2008-01-13: th
 three Gospels and the Barekendan's three readings.
 **Precedent.** One cached day, 2008-01-13, for (ii). The logic of the book and the
 precedent disagree here, so this one needs the Օրացոյց more than the others.
-**Would change.** 11 days; 2008-01-13 under (i).
+**Would change.** Seven days in 2001–2532; 2008-01-13 under (i).
 **Neighbouring precedent (2026-12-09).** On 2021-02-14 the Presentation fell on the Bun
 Barekendan Sunday; the Antelias Օրացոյց reads the feast's four readings and then the
 Sunday's three. That is a third candidate, and the best attested: (iii) both sets whole,
@@ -308,8 +308,10 @@ readings followed by the Sunday's three (Isaiah 66.1–24, Colossians 2.8–3.17
 Antelias Օրացոյց does for the Presentation on 2021-02-14. Its author's inference, not a
 calendar.
 **A second publication (2026-12-09).** Vemkar's post of 2019-04-07 lists the
-Annunciation's seven, then Luke 21.5–38, Isaiah 66.1–24, Colossians 2.8–3.17. The Sunday's
-readings are kept in every source; they differ only in order.
+Annunciation's seven, then Luke 21.5–38, Isaiah 66.1–24, Colossians 2.8–3.17, without
+Matthew 22.34–23.39. So the sources differ in what they keep, not only in order:
+sacredtradition.am keeps the morning Gospel and drops the Midday three, Vemkar drops the
+Midday Gospel, and the Companion keeps all four.
 **Would confirm.** The Օրացոյց for 2019-04-07.
 **Status.** Adopted by the maintainer, 2026-12-09: the Sunday's morning Gospel and its
 three Midday readings are kept beside the Annunciation's seven.
@@ -642,7 +644,8 @@ services, not on the fasting: the print speaks of "the Saturdays of this fast"
 Lent. On a
 Saturday the engine already serves the feast alone (February 14 on a Saturday of Lent, 25
 days in 1924–2532; April 7 at Easter−15, 16; November 21, 88). The rule does not reach the
-weekdays of the Fast of the Catechumens (they have no readings of their own), the Monday,
+weekdays of the Fast of the Catechumens (only its Friday has a reading, Jonah, p463.086–p464.002,
+and when February 14 is that Friday the Second Volume moves Jonah to the 13th, p622.060), the Monday,
 Tuesday and Thursday of St. James of Nisibis's fast (saints' days, p546.022–023), or
 Sundays (IR-5, IR-7, IR-10 and the canons govern those). Five feasts with full readings can fall on a fast weekday:
 

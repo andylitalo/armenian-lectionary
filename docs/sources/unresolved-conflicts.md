@@ -99,8 +99,10 @@ February 14 at Easter−42; 17 days in 1924–2532, 2 in 2001–2027 (2016, 2027
 
 February 14 at Easter−63 or −56; 41 days in 1924–2532, none in 2001–2027.
 
-- **Print.** As §1. The Second Volume names the Sunday and the feast on the day. These
-  Sundays print a Midday set only (Easter−63: p464.026–034; Easter−56: p465.021–029).
+- **Print.** As §1. The Second Volume's rows print only «14. Կիր. Տեառնընդառաջ», with
+  no Sunday number (p617.051, Easter−63; p602.001, Easter−56), unlike the Second Sunday of
+  Lent (p571.022) and the Barekendan of the Catechumens (p636.017). These Sundays print a
+  Midday set only (Easter−63: p464.026–034; Easter−56: p465.021–029).
 - **Sources.** None to hand for any year of the type.
 - **Engine.** The feast's fourteen, then the Sunday's three (IR-10).
 - **Would settle it.** Any Օրացոյց for a year of the type (1954, 1960, 1965, 1971, 1982,
@@ -319,9 +321,12 @@ are governed by the Annunciation's canon (p487.009–028), with IR-11 for Lazaru
 services, not on the fasting: the print speaks of "the Saturdays of this fast"
 (p467.042–046), and all seven Օրացոյց editions number the Saturdays of Lent as days of
 Lent.
-Also outside the survey: the weekdays of the Fast of the Catechumens, which have
-no readings (2025-02-14: both calendars print the feast alone, and there is nothing to
-drop); the Monday, Tuesday and Thursday of St. James of Nisibis's fast, which are saints'
+Also outside the survey: the weekdays of the Fast of the Catechumens, of which only the
+Friday has a reading, Jonah 1.1–4.11 (p463.086–p464.002). When February 14 is that Friday
+the Second Volume moves Jonah to the 13th: «13. Եշ. … Յիշատակ Յովնանու մարգարէին», then
+«14. Ուր. … Պահոց. Տեառնընդառաջ» (p622.060–062). The print moves the fast reading off the
+day rather than reading it with the feast (2025-02-14: both calendars print the feast
+alone, and Jonah on the 13th); the Monday, Tuesday and Thursday of St. James of Nisibis's fast, which are saints'
 days («… բայց տօնք լինին», p546.022–023; Monday p546.024–036, Tuesday p546.037–050,
 Thursday p546.057–067; 2025-12-09, a Tuesday: both calendars print the
 feast alone); and Sundays. The feasts with full readings that can fall on

@@ -15,7 +15,7 @@ the grabar-ocr book-wide run.
 
 | Canon | Ճաշոց | The Տօնացոյց | Agrees? | The engine |
 |---|---|---|---|---|
-| The Birth of the Virgin (Sep 8) | The canon's Midday rubric adds that on a Saturday the morning's Book and Gospel are read (PDF p.655, printed 229) | The Midday closes with «Եւ ապա զաւուր գիրքն կարդա», "and then read the day's Book" (p527.084–086) | Yes, on every weekday | The feast's four, then the day's pair |
+| The Birth of the Virgin (Sep 8) | The canon's Midday rubric adds that on a Saturday the morning's Book and Gospel are read (PDF p.655, printed 229) | The Midday closes with «Եւ ապա զաւուր գիրքն կարդա», "and then read the day's Book" (p527.084–086) | Yes, on a Wednesday or Friday of the fast (on a Saturday the engine serves the feast alone; issue #91) | The feast's four, then the day's pair |
 | The Conception of the Virgin (Dec 9) | The canon's Midday rubric (PDF p.769, the rubric on the following page) names Thursday, Saturday, Monday and Wednesday (printed p.344), in the maintainer's reading. On a Wednesday the feast would be read alone | The same rubric, with no weekday excepted (p546.015–017); a Wednesday in St. James of Nisibis's fast has its own Midday pair (p546.051–056) | **No**, on a Wednesday | The Տօնացոյց: the feast's four, then the Wednesday's pair. Recorded as open: `../sources/unresolved-conflicts.md` §7 |
 
 The Wednesday difference is the only one found so far. Both 2020 calendars also read the
