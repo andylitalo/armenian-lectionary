@@ -126,5 +126,34 @@ class TestReadingsAPI(unittest.TestCase):
                 self.assertIs(type(first["start_chapter"]), int)
 
 
+
+class TestPsalmsAPI(unittest.TestCase):
+    def setUp(self):
+        app.config.update(TESTING=True, RATELIMIT_ENABLED=False)
+        self.client = app.test_client()
+
+    def test_psalm_survives_json_boundary(self):
+        response = self.client.get("/psalms?date=2026-12-26")
+        self.assertEqual(response.status_code, 200)
+        payload = response.get_json()
+        self.assertEqual(payload["Date"], "2026-12-26")
+        (item,) = payload["Psalms"]
+        self.assertEqual(item["refs"][0]["citation"], "Psalms 5.12")
+        self.assertEqual(item["hy_refs"][0]["citation"], "Psalms 5.13")
+        self.assertIs(type(item["refs"][0]["start_verse"]), int)
+        self.assertIn("Սաղ", item["cue"])   # Armenian stays native (ensure_ascii off)
+        self.assertIn("Սաղ", response.get_data(as_text=True))
+
+    def test_a_day_without_a_psalm_is_an_empty_list(self):
+        response = self.client.get("/psalms?date=2026-04-03")   # Great Friday
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_json()["Psalms"], [])
+
+    def test_bad_and_out_of_range_dates_are_400(self):
+        for q in ("date=26-12-2026", "date=1923-12-31"):
+            with self.subTest(q=q):
+                self.assertEqual(self.client.get("/psalms?" + q).status_code, 400)
+
+
 if __name__ == "__main__":
     unittest.main()

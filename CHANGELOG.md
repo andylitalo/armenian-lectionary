@@ -6,6 +6,19 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 
 ## [Unreleased]
 
+### Added
+- **The psalm of the day**, a new layer separate from the readings: `GET /psalms?date=`
+  and `armenian_lectionary.psalms_of_the_day(date)`. Each returns a list of items
+  (`hour`, `kind`, `refs` in KJV numbering, `hy_refs` in Armenian numbering, the printed
+  `cue`, its `line` id, and `basis`). Today the list holds at most the Midday (Ճաշու)
+  psalm the Տօնացոյց prints for the day: 7,486 of the 9,861 days in 2001–2027.
+  - It is empty for the Lenten Մեսեդի, Holy Week and the great feasts, and Eastertide's
+    three-psalm cues.
+  - Nativity-fast weekdays take the weekday psalm of the other week-long fasts, by the
+    adopted inferred rule IR-9.
+  - Built by `dev/build_psalms.py`; method and discrepancies in
+    `docs/sources/tonatsooyts-psalm-of-the-day.md`.
+
 ## [2.2.0] — 2026-12-10
 
 The engine was verified against the printed Տօնացոյց (Jerusalem, 1915) for every year type,

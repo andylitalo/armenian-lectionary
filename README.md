@@ -5,7 +5,7 @@ A self-contained, **offline** engine that returns the Armenian Church
 
 - **`pip install armenian-lectionary`** — import the engine into any Python app
   and generate readings offline (see [Use the engine offline](#use-the-engine-offline-python-package)).
-- **Hosted API** — one HTTP endpoint on Google Cloud Run for network-tolerant or
+- **Hosted API** — HTTP endpoints on Google Cloud Run for network-tolerant or
   non-Python callers.
 
 No network is used at runtime. The readings are produced by a calendar
@@ -298,6 +298,47 @@ One known gap: the deprecated `fast_day` id is never served, so on Dec 9 in 2005
 nothing more specific — no component is marked `is_fast` on a day the engine's own tables
 call a fast. See CLAUDE.md, "A day's observances, and the marks on them".
 
+### `GET /psalms?date=YYYY-MM-DD`
+
+The psalm sung at the Midday service (Ճաշու ժամ) on that day, as the Տօնացոյց prints it.
+It is a separate layer from the readings: the psalm follows the day (its observances and
+weekday) and the hour, not the readings. `date` and its range work as in `/readings`.
+
+```bash
+curl "https://lectionary.andylitalo.com/psalms?date=2026-12-26"
+```
+
+```json
+{
+  "Date": "2026-12-26",
+  "Psalms": [
+    {"hour": "jashoo", "kind": "psalm",
+     "refs": [{"book": "Psalms", "start_chapter": 5, "start_verse": 12,
+               "end_chapter": 5, "end_verse": 12, "citation": "Psalms 5.12"}],
+     "hy_refs": [{"book": "Psalms", "start_chapter": 5, "start_verse": 13,
+                  "end_chapter": 5, "end_verse": 13, "citation": "Psalms 5.13"}],
+     "cue": "Սաղ. Ե. կց. Տէր որպէս զինու. փոխ. Բանից իմոց",
+     "line": "p458.072", "basis": "printed"}
+  ]
+}
+```
+
+- `Psalms` is a list with one item per sung psalm; today that is at most one, the Midday
+  psalm. **It is empty** wherever nothing is served yet:
+  - the Lenten Մեսեդի;
+  - Holy Week and the great feasts;
+  - Eastertide's cues that name three psalms;
+  - a combination of observances never seen in 2001–2027.
+- `refs` uses KJV numbering, and `hy_refs` the Armenian (Septuagint) numbering of the
+  1895 Bible. The verse is the one the cue's `կց.` names, or the one its incipit begins.
+- `cue` is the printed cue, and `line` the grabar-ocr line id it is printed on.
+- `basis` is `"printed"`, or `"inferred rule IR-9"` on Nativity-fast weekdays, which the
+  print leaves to "the psalm proper to the day" (`line` is then `null`;
+  `docs/sources/inferred-rules.md`).
+
+How the psalm is found, and where we differ from companion.achrct.org:
+`docs/sources/tonatsooyts-psalm-of-the-day.md`.
+
 An unparseable date returns HTTP 400. `GET /` returns usage JSON, and
 `GET /health` returns `{"status": "ok"}` for liveness checks.
 
@@ -333,12 +374,16 @@ print(reading["ObservanceIds"])    # ['resurrection_of_our_lord'] -- stable acro
 hy = armenian_lectionary.compute_armenian_lectionary(datetime.date(2026, 4, 5), language="hy")
 print(hy["Liturgical Day"])        # ՅԱՐՈՒԹԻՒՆ ՏԵԱՌՆ ՄԵՐՈՅ ՅԻՍՈՒՍԻ ՔՐԻՍՏՈՍԻ (Զատիկ)
 print(hy["ReadingsList"][0])       # Աւետարան ըստ Յովհաննէսի 20.1-18
+
+# The Midday psalm: a list, empty when none is served (see GET /psalms).
+psalm = armenian_lectionary.psalms_of_the_day(datetime.date(2026, 12, 2))
+print(psalm[0]["refs"][0]["citation"])  # Psalms 86.2
 ```
 
 The distribution name is **`armenian-lectionary`**; the import name is
 **`armenian_lectionary`**. The public API is intentionally small —
 `compute_armenian_lectionary(date, language="en")` and
-`calculate_gregorian_easter(year)`, plus the date-only
+`calculate_gregorian_easter(year)`, `psalms_of_the_day(date)`, plus the date-only
 `calculate_liturgical_mode(date)` helper, which returns a `Mode`-shaped record with the
 canonical Armenian `Tone` and integer `Number`, and the `MIN_YEAR` / `MAX_YEAR` bounds of
 the supported range.
@@ -416,7 +461,8 @@ Scales to zero (~$0/month at < 1000 req/day). A custom domain is attached via
 | `armenian_lectionary/cli.py` | `armenian-lectionary` console entry point. |
 | `armenian_lectionary/data/lectionary_data.json` | Embedded, validated readings table (shipped in the wheel). |
 | `armenian_lectionary/data/{second_volume_cycles,saint_readings,saint_schedule}.json` | Shipped source-derived saint data (Tōnats'oyts Second Volume laydown) feeding the `second-volume-cycle` and `generative-saint` tiers. |
-| `app.py` | Flask app (one endpoint); imports the package. |
+| `armenian_lectionary/psalms.py`, `armenian_lectionary/data/psalms.json` | The psalm of the day: `psalms_of_the_day`, and the table it reads (observances → printed cue → verse). |
+| `app.py` | Flask app (`/readings`, `/psalms`); imports the package. |
 | `Dockerfile` | Container image for Cloud Run (`pip install .` + gunicorn). |
 | `dev/` | **Dev-only** tooling: ground-truth fetcher, analysis, table builder, comparison harness. Not used at runtime; not shipped in the package. |
 
@@ -426,6 +472,7 @@ Scales to zero (~$0/month at < 1000 req/day). A custom domain is attached via
 python dev/bulk_fetch.py 2014-01-01 2027-12-31   # cache ground truth (network)
 python dev/build_table.py                        # rebuild & validate -> armenian_lectionary/data/lectionary_data.json
 python dev/compare_app.py                        # runtime accuracy report
+python dev/build_psalms.py                       # psalms.json + dev/psalm_cue_review.tsv
 ```
 
 `sacredtradition.am` is used **only** as the development ground-truth source;

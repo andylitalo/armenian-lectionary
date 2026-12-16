@@ -27,30 +27,68 @@ witnesses:
 | 7 | **Rule A is adopted** as inferred rule IR-9 (`docs/sources/inferred-rules.md`). | 2026-12-11 |
 | 8 | **The Lenten Wednesday/Friday psalm after the readings goes with the Մեսեդի**, in the later PR. | 2026-12-11 |
 | 9 | **Report the companion's errors** C2 and C3 (`church/docs/achrct-companion-corrections.md` §5). C4 turned out to be a multi-psalm cue and stays open. | 2026-12-11 |
+| 10 | **Not part of 3.0.0, and not derived from the readings.** The psalms are their own layer, keyed by the day (its observances and weekday) and the hour. The readings only help the build find each day's entry. | 2026-12-11 |
+| 11 | **Served as a list** of items (hour, kind, refs, cue, basis), empty when there is none, from a separate `/psalms` endpoint. | 2026-12-11 |
+| 12 | Multi-psalm cues serve nothing until their schema is designed. | 2026-12-11 |
 
 ## How the psalm is found
 
-1. **Date → the day's Volume I entry.** Take the engine's served readings. The print pass
-   (`church/docs/versification-tools/print_pass/table.json`) places each of the 1,125 served
-   citations at the print lines where it appears. The day's entry is the one where all of
-   them follow in order.
-2. **Entry → cue.** The Jashoo psalm cue stands just before the entry's first Jashoo
-   reading, in one of three printed forms:
-   - `Ճաշու սաղ. N. incipit`;
-   - `Սաղ. N. incipit`, after the Jashoo hymn (`Ճաշու ժամամուտ … Շարական …`) on saints' days;
-   - `Ճաշու ժամամուտ, շարական եւ սաղմոս ըստ աւուր պատշաճին` ("hymn and psalm proper to
-     the day"; see rule A).
+The build (`dev/build_psalms.py`) does this for every day of 2001–2027. The runtime only
+looks its answer up.
 
-   A cue can carry `կց.` (the verse sung) and `փոխ.` (the refrain). One verse means the
-   `կց.` verse. `Ալէ. սաղ. N.` before a Gospel is an **Alleluia** verse, not the psalm.
-3. **Cue → verse.** Take the **first** verse of the named psalm whose arak29 text starts
-   with the incipit; failing that, the first that contains it. The first occurrence is
-   what makes the doubled openings of Ps 28, 31, 61 and 102, and the refrain of Ps 106,
-   resolve to 28:1, 31:1, 61:2, 102:1 and 106:1. The companion agrees on each.
-4. **Armenian → KJV.** arak29 annotates KJV numbers only where the chapter changes. So the
+1. **Date → the day's Volume I entry.** The engine's served readings are the bridge, and
+   only at build time. The print pass
+   (`church/docs/versification-tools/print_pass/table.json`) places each served citation
+   at the print lines where it appears. The entry is anchored on a line of the first,
+   second or third reading, whichever has the most of the day's later readings following
+   it in order within 45 lines; ties go to the earlier reading. The first readings are
+   often the morning or vigil Gospels, printed in another entry. The entry opens at the
+   last day heading before the anchor (a weekday, `Յ…ում աւուր`).
+2. **Entry → the Midday item.** Walk the entry, keeping track of the hour:
+   - `Առաւօտու` / `յառաւօտուն` open the morning. `Յերեկոյին`, `Արձակման` and `Հսկման`
+     open another hour, and the cue before them is dropped.
+   - `Ճաշու`, or the Trisagion `Սուրբ աստուած`, opens the Midday.
+   - A Gospel before the Midday opens is the morning's or the vigil's, marked or not, and
+     so is the psalm before it. The Midday readings never open with the Gospel, because
+     the Apostle comes first.
+   - The item is the **last** cue before the first Midday reading. A reading counts only
+     with a citation after it (`Առակ. ԺԵ. 27.`), so hymn titles such as «Թագաւոր
+     յաւիտեան» don't count.
+   - A cue right after `Ալէ.` is an Alleluia verse, not the psalm.
+
+   The cue's printed forms are `Ճաշու սաղ. N. incipit`; `Սաղ. N. incipit` after the
+   Midday hymn on saints' days; a cue with no number (`Ճաշու Սաղ. Քեզ վայելէ`, p460.031);
+   `սաղմոս ըստ աւուր պատշաճին` (rule A); a `Մեսեդի` (Lent, next PR); and the rubric
+   «Սաղմոս, գիրք եւ աւետարան առաւօտեանն է» (the morning's psalm, book and Gospel), which
+   serves nothing for now. `կց.` marks the verse sung and `փոխ.` the refrain; one verse
+   means the `կց.` verse. A cue whose further incipits open other psalms (Eastertide's
+   three-psalm cues) is **multi-psalm** and serves nothing (decision 12).
+3. **Cue → verse, once per cue.** Each distinct cue is one row of the reviewed cue table,
+   `dev/psalm_cue_review.tsv`, keyed by number and incipit.
+   - Spellings fold (`վայել է` = `վայելէ`, a leading `ըզ` = `զ`), and the performance
+     words `ողբաձայն` and `ստողոգի` are dropped.
+   - A short form (`Կեցո`) is the same cue as the longer ones of the same psalm it begins
+     (`Կեցո զծառայս`), as long as they form one chain. A cue with no number takes its
+     chain's number.
+   - The verse is the **first** verse of the named psalm whose arak29 text starts with the
+     incipit. Failing that, the first that contains it, then a close fuzzy match. The
+     first occurrence is what resolves the doubled openings of Ps 28, 31, 61 and 102 to
+     28:1, 31:1, 61:2 and 102:1, and the refrain of Ps 106 to 106:1; the companion agrees
+     on each.
+   - A number that finds nothing is tried in its confusable spellings (Գ/Դ, Ե/Զ/Է/Ը, Ի/Խ).
+     The words win (P1–P10).
+   - A reviewer's row (`status` = `override` or `approved`) beats all of this: B1, B2,
+     Ps 87:7 «Եդին զիս» and Ps 142:10 «Հոգի քո սուրբ եւ բարի» are overrides.
+4. **Armenian → KJV.** arak29 annotates KJV numbers only where a chapter changes. So the
    KJV verse comes from aligning arak29's English column to the KJV text, as
    `print_pass/align.py` does, with the window widened to chapters c-1..c+2 for the
    psalter.
+5. **Day → psalm.** Days are grouped by their `ObservanceIds`. A group is served when all
+   its days resolve to the same verse. Failing that, it is served per weekday when each
+   weekday's days agree; otherwise nothing is served. Great feasts and Holy Week are left
+   out (decision 6). The runtime serves a date by its `ObservanceIds` and weekday, so it
+   covers any year. A combination unseen in 2001–2027 serves nothing: that is 249 of the
+   54,788 days outside that range, all feast collisions.
 
 **Text used:** the 2026-12-04 book-wide OCR, `church/docs/lectionary-verification/book.bookwide.txt`.
 It is assembled from grabar-ocr's `runs/bookwide` predictions over the line ids in
@@ -58,8 +96,16 @@ It is assembled from grabar-ocr's `runs/bookwide` predictions over the line ids 
 numeral a decision below rests on was checked on its line image
 (`grabar-ocr/runs/ocr_eval/ceiling_crops/<line id>.png`).
 
-**Build:** not yet written. The numbers in this file come from a throwaway prototype; the
-build script replaces it.
+**Build:** `python dev/build_psalms.py` writes `armenian_lectionary/data/psalms.json` and
+the cue table, and keeps the reviewer's columns. `--check` fails if either file would
+change. Inputs, under `CHURCH_WORKSPACE` (default `~/church`):
+
+- the book-wide text above;
+- `print_pass/table.json`;
+- `docs/versification-tools/arak29_raw`;
+- the KJV USFM zip from `hye_pray`'s scripture cache.
+
+`tests/test_psalms.py` runs `--check` when they are present.
 
 ## Verification against the companion
 
@@ -88,15 +134,18 @@ The 27 that agree include all of the following:
 | St Stephen | 12-26 | 5:13 |
 | Nativity fast (rule A) | 12-30, 12-31 | 85:2, 98:5 |
 
-### August 2026: 22 of 31 agree
+### August 2026: 26 of 31 agree
 
 | Date | Companion | Ours | Why |
 |---|---|---|---|
 | 08-06, 08-31 | 116:16 (A115:16) | 115:15 = 116:15 | C2 |
 | 08-10 | 145:13a (A144:13a) | 144:13 = 145:13 | Same verse; the companion marks a half verse (counted as agreeing) |
-| 08-15 | none shown | the prototype finds `ԽԷ. Աստուած զհիմունս` (47:9) | Assumption: a great feast, so empty under decision 6 |
-| 08-18, 19, 21, 22, 24 | 47:12, 131:8 (a three-day cycle) | morning psalm or no cue | The Assumption octave: the prototype takes the **morning** psalm (`Երրորդ աւուր առաւօտու … Սաղ. Բ.`, p524.060). Season D below. |
-| 08-30 | 111:3 (A110:3) | 109:3 = 110:3 | C3 |
+| 08-15 | none shown | 47:9 = 48:8 | The engine serves the Dedication of Holy Etchmiadzin here, and its entry prints `Սաղ. ԽԷ. Աստուած զհիմունս էարկ` (p520.037) |
+| 08-16 | 131:8 (A131:8) | nothing | The Assumption: a great feast (decision 6) |
+| 08-30 | 111:3 (A110:3) | 64:2 = 65:1 | C3: the companion serves the morning psalm |
+
+The Assumption octave's three-day cycle (71:6, 47:12, 131:8) agrees on all seven of its
+days.
 
 ## Rule A: "the psalm proper to the day" (adopted as IR-9)
 
@@ -210,7 +259,7 @@ the verse, and the note records what was printed.
 | P7 | p534.068 | ՂԸ (98) | Պատմեսցեն | 96:6 = 97:6 | Ը for Զ. Ps 98 has no such verse. | convention (probable) |
 | P8 | p535.006 | ՃԽԳ (143) | Օգնութիւն է մեզ | 123:8 = 124:8 | Խ for Ի | convention |
 | P9 | p545.045 | ՃԻԴ (124) | Եթէ ոչ տէր էր առ մեզ | 123:1 = 124:1 | Դ for Գ | convention |
-| P10 | p487.092 | ԻԷ (27) | Դատ արա ինձ Տէր | 25:1 = 26:1 | Է for Ե. It is not Ps 42:1 «… Աստուած». | proposed (Eastertide, season C) |
+| P10 | p487.092 | ԻԷ (27) | Դատ արա ինձ Տէր | 25:1 = 26:1 | Է for Ե. It is not Ps 42:1 «… Աստուած». | open: inside an Eastertide multi-psalm cue, which serves nothing yet |
 
 The OCR's own misreads of correctly printed numbers (`ԶԵ` for `ՁԵ`, `ԿՑ` for `ԿԴ`,
 `ՃժԺԵ`) were in the older `corpus/` text and are gone from the book-wide text.
@@ -226,7 +275,7 @@ sometimes differ from the 1895 Bible.
 | B2 | ՁԵ «Կեցո զծառայս» (p545.031 and ~30) | 85:2 «… փրկեա զծառայս քո» | 85:2 = 86:2 | «զծառայս քո» is in the verse; KJV "save thy servant" | convention |
 | B3 | Mid-verse incipits: Ե «Երկիրպագից» (5:8), ՂԷ «Տեսին ամենայն» (97:3), ԽԴ «Տարցին» (44:15), ԺԴ «Զերկիւղածս» (14:4), ԿԵ «Անցաք» (65:12), Ե «Տէր որպէս զինու» (5:13), ՃԽԲ «Հոգի քո» (142:10), Ե «Պարծեսցին» (5:12) | the incipit starts inside the arak29 verse | the arak29 verse that holds it | decision 3 (one verse) | decided |
 | B4 | ՃԺԵ «Պատուական է» | the liturgical verse joins Bible 115:15 and 115:16 (the companion's Armenian shows the join) | 115:15 = 116:15, the verse holding the incipit | decision 3 | decided |
-| B5 | ՃԽԷ «Գովեա Երուսաղէմ» (p490.011) | arak29 numbers LXX Ps 147 from verse **12**, following the Hebrew | 147:12 = 147:12 | arak29 row 147:12 | note only (Eastertide, out of the first cut) |
+| B5 | ՃԽԷ «Գովեա Երուսաղէմ» (p534.010; also p490.011, inside an Eastertide multi-psalm cue) | arak29 numbers LXX Ps 147 from verse **12**, following the Hebrew | 147:12 = 147:12 | arak29 row 147:12 | served as 147:12 (p534.010) |
 
 ### J: the print against the Jashots
 
@@ -240,7 +289,7 @@ sometimes differ from the 1895 Bible.
 |---|---|---|---|---|---|
 | C1 | 2026-12-10 | 149:5-6 | 5:12 = 5:11 | J1: the companion follows the Jashots | decided (1) |
 | C2 | every «Պատուական է» day (12-07, 12-21, 12-22, 08-06, 08-31 …) | `Psalm 116:16 (Armenian 115:16)`, English "O Lord, I am your servant…" | 115:15 = 116:15 | The sung verse joins 115:15 and 115:16 (B4). The companion labels it 115:16 and drops 116:15's English ("Precious in the sight of the LORD…"). | ours stands; reported (decision 9) |
-| C3 | 2026-08-30 (Third Sunday of the Assumption) | 111:3 (A110:3) | 109:3 = 110:3 | The cue `Սաղ. ՃԹ. Ի վայելչութիւն … Ասաց տէր ցտէր` names Ps 109, and its refrain «Ասաց տէր ցտէր» is 109:1. The companion took «վայելչութիւն» from the next psalm. | ours stands; reported (decision 9) |
+| C3 | 2026-08-30 (Third Sunday of the Assumption) | 111:3 (A110:3) | 64:2 = 65:1 | The Midday rubric is «Ճաշու ամենայն ինչ Յարութեան է։ Սաղ. ԿԴ. Քեզ վայել է» (p525.084–085), the Sunday psalm. The companion took the morning cue `Սաղ. ՃԹ. Ի վայելչութիւն … Ասաց տէր ցտէր` (p525.078–079), and misnumbered that too: «ի վայելչութիւն» is 109:3 (its refrain is 109:1), not 110:3. | ours stands; reported (decision 9) |
 | C4 | the day of p489.044 (Eastertide) | 44:7 = 45:6 | open | The print reads `ԽԴ. Աստուած ականջօք. Բղխեաց սիրտ իմ. Աստուած մեր ապաւէն` (ԽԴ confirmed on the line image; the book-wide consensus's `ԽԳ` is an OCR slip). The three incipits open Ps 43, 44 and 45, and ԽԴ is the middle one, so this is a multi-psalm cue, not a misprint. Neither 43:2 nor the companion's 44:7 is settled. | open: decide when Eastertide is built; not reported |
 | C5 | Lenten Tue/Thu (2026-02-17, 03-10, 03-19) | nothing | a Մեսեդի is printed | the companion omits it | next PR |
 
@@ -254,20 +303,44 @@ No Օրացոյց prints the daily Jashoo psalm, so there is no direct disagreem
 
 Their support for rule A is set out above.
 
-## Coverage over 2001–2027, and what is left
+## The psalm follows the day
 
-Over the 9,861 days in range:
+The psalm belongs to the day (its observances and weekday) and the hour, not to the
+readings. Over 2001–2027, grouping the days by `ObservanceIds` leaves one psalm per group
+everywhere except **second_day_of_great_lent / third_day_of_great_lent**: there, 2 of 25
+days in each are the eve of the Presentation (Feb 13), whose entry prints a psalm while
+the other Lenten days print a Մեսեդի. Neither serves anything.
+
+Two checks keep the hour honest, because a wrong hour repeated every year is still
+consistent:
+
+- **The companion.** December and August 2026 are pinned day by day in
+  `tests/test_psalms.py`, with the differences registered.
+- **Sundays.** An ordinary Sunday's Midday psalm is the Resurrection psalm, ԿԴ «Քեզ
+  վայելէ» (64:2). Every Sunday of 2001–2027 that serves another psalm is a feast with its
+  own:
+  - the Eastertide Sundays and Pentecost (142:10);
+  - Etchmiadzin (117:24);
+  - the Assumption octave (71:6);
+  - the Cross feasts (4:7);
+  - the Marian feasts (67:12);
+  - the Nativity octave and the Naming (2:7, 109:3, 97:2 and others).
+
+## Coverage over 2001–2027
+
+The build prints this breakdown. Over the 9,861 days in range:
 
 | Days | State |
 |---:|---|
-| 7,211 | a cue found by the prototype (December 2026: 31 of 31) |
-| 118 | Nativity fast: rule A |
-| 352 | Lenten weekdays: Մեսեդի, next PR |
-| ≈300 | **C. Eastertide.** The engine's first reading is the morning Gospel, and the psalm just before it is the **dismissal** psalm (p487.083–085: "until the Ascension this is the dismissal psalm"). Needs the Jashoo cue found by its place in the entry. |
-| ≈220 | **D. Octaves of Nativity and the Assumption.** The psalm before the first reading is the **morning** psalm (p524.060). The Jashoo psalm sits later in the entry, rotating over three days (August 2026). |
-| ≈160 | **E. Holy Week and the great feasts:** empty (decision 6). |
-| 135 | the first reading is not placed by the print pass: check those citations |
-| 102 | the Catechumens' ferial days: no readings, no psalm |
+| 7,368 | a printed Midday psalm |
+| 118 | the Nativity fast: rule A (IR-9) |
+| 1,097 | a multi-psalm cue (Eastertide): nothing until its schema is designed (decision 12) |
+| 739 | a Lenten Մեսեդի: next PR |
+| 351 | great feasts and Holy Week: nothing (decision 6) |
+| 76 | the Catechumens' ferial days with no readings: no entry, and the print gives them no psalm |
+| 54 | a cue that names no psalm verse: `Դու մանուկ մարգարէ` (Luke 1.76, p460.063) and the Lenten `Ծ. Դարձո զիս տէր` (p466.084; no arak29 verse of Ps 50 reads so) |
+| 54 | the entry is not found. **Sts Juliana and Basilla** (27 days): their first reading, Song 8.14, is not placed by the print pass, so the bridge lands on Phebronia's entry (p535.016) and finds nothing. **The 23rd day of Great Lent** (27): its only reading, Job 38.2–40.5, is placed in a November saint's entry (p541); a Lenten weekday's Midday item is a Մեսեդի anyway. |
+| 4 | the Feb 13 Lenten days above |
 
 ## Would an OCR of the psalter help?
 
@@ -289,5 +362,6 @@ the full sung verse.
 
 ## Open questions
 
-None for the Jashoo psalm. Next: build it (Eastertide and the octaves need the Jashoo cue
-found by its place in the entry, not just before the first reading).
+None for the Midday psalm. Later work: the Մեսեդի PR (with the Lenten Wednesday and Friday
+psalm after the readings), a schema for multi-psalm cues, the other hours, and Sts
+Juliana and Basilla's entry.

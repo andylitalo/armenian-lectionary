@@ -12,7 +12,7 @@ from flask import Flask, jsonify, request
 from flask_limiter import Limiter
 
 from armenian_lectionary import (
-    compute_armenian_lectionary, MAX_YEAR, MIN_YEAR, SUPPORTED_LANGUAGES,
+    compute_armenian_lectionary, psalms_of_the_day, MAX_YEAR, MIN_YEAR, SUPPORTED_LANGUAGES,
 )
 
 # Supported date range: 1924 (the Armenian Church's adoption of the Gregorian calendar)
@@ -76,13 +76,20 @@ def index():
     """Self-documenting root describing how to use the API."""
     return jsonify({
         "service": "Armenian Lectionary API",
-        "endpoint": "/readings",
-        "query_params": {
-            "date": "YYYY-MM-DD (optional; defaults to today)",
-            "language": "en (default) or hy for Armenian (optional; alias: lang)",
+        "endpoints": {
+            "/readings": {
+                "query_params": {
+                    "date": "YYYY-MM-DD (optional; defaults to today)",
+                    "language": "en (default) or hy for Armenian (optional; alias: lang)",
+                },
+                "example": "/readings?date=2026-04-05&language=hy",
+            },
+            "/psalms": {
+                "query_params": {"date": "YYYY-MM-DD (optional; defaults to today)"},
+                "example": "/psalms?date=2026-12-02",
+            },
         },
         "supported_range": _SUPPORTED_RANGE,
-        "example": "/readings?date=2026-04-05&language=hy"
     })
 
 
@@ -93,28 +100,37 @@ def health():
     return jsonify({"status": "ok"})
 
 
-@app.route("/readings")
-def readings():
-    """Return the lectionary readings for ``?date=YYYY-MM-DD`` (defaults to today)."""
+def _requested_date():
+    """``(date, None)`` for ``?date=YYYY-MM-DD`` (default today), or ``(None, error
+    response)`` when it does not parse or is outside the supported range."""
     date_str = request.args.get("date")
     if date_str:
         try:
             target_date = datetime.date.fromisoformat(date_str)
         except ValueError:
-            return jsonify({
+            return None, (jsonify({
                 "error": f"Could not parse date {date_str!r}.",
                 "expected_format": "YYYY-MM-DD"
-            }), 400
+            }), 400)
     else:
         target_date = datetime.date.today()
 
     if not (MIN_YEAR <= target_date.year <= MAX_YEAR):
-        return jsonify({
+        return None, (jsonify({
             "error": f"Date {target_date.isoformat()} is outside the supported range.",
             "supported_range": _SUPPORTED_RANGE,
             "note": ("The Armenian Church adopted the Gregorian calendar on "
                      "1 January 1924; earlier dates are not served.")
-        }), 400
+        }), 400)
+    return target_date, None
+
+
+@app.route("/readings")
+def readings():
+    """Return the lectionary readings for ``?date=YYYY-MM-DD`` (defaults to today)."""
+    target_date, error = _requested_date()
+    if error:
+        return error
 
     language = request.args.get("language", request.args.get("lang", "en"))
     if language not in SUPPORTED_LANGUAGES:
@@ -131,6 +147,18 @@ def readings():
     # date-based, tier-independent season before this could be served again.
     result.pop("Season", None)
     return jsonify(result)
+
+
+@app.route("/psalms")
+def psalms():
+    """Return the psalms of the day for ``?date=YYYY-MM-DD`` (defaults to today): a list,
+    one item per sung psalm, empty when the day's psalm is not served (see
+    ``armenian_lectionary.psalms``)."""
+    target_date, error = _requested_date()
+    if error:
+        return error
+    return jsonify({"Date": target_date.isoformat(),
+                    "Psalms": psalms_of_the_day(target_date)})
 
 
 if __name__ == "__main__":

@@ -27,7 +27,11 @@ with no install step.
 | `armenian_lectionary/data/observance_catalog.json` | Shipped `id -> {en, hy, is_fast, is_comm}` catalog for every liturgical-observance display-text component (commemoration/position/eve). The runtime resolution point for `language="hy"` feast/fast text (`engine._resolve_observance_names`), and the public `"Observances"` field (`engine._observances`) — each entry's `id`, `name` and marks, with `"ObservanceIds"` its id projection. A **projection** of the `id`, `is_fast` and `is_comm` columns of `dev/observance_name_review.tsv` — see "Observance ids are stated, not derived" and "A day's observances, and the marks on them" below. Loaded at import; degrades to `{}` if absent (→ English fallback). |
 | `armenian_lectionary/data/observance_readings_index.json` | Shipped `readings-hash -> id` index, for the subset of the catalog whose observance is fully determined by its offset from a movable anchor (a dedicated fast weekday, an eve — never a day sharing its table key with a rotating saint). Lets English position/eve text resolve through the catalog too, the same way Armenian already does — see "A rename is a TSV edit, not an `engine.py` edit" below. Built by `dev/build_observance_catalog.py`; loaded at import, degrades to `{}` if absent (→ literal template text). |
 | `armenian_lectionary/data/book_names_hy.json` | Shipped English→Armenian map for Bible book heads, for `language="hy"` readings. Scraped once from sacredtradition.am by `dev/fetch_translations.py`; loaded at import, degrades to `{}` if absent (→ English fallback). |
-| `app.py` | Flask web app: `/readings`, `/health`, `/` doc. Imports the package. Range guard + rate limiting live here. |
+| `armenian_lectionary/psalms.py` | The psalm of the day: `psalms_of_the_day(date)` / `psalms_for_observances(ids, weekday)`, a list of items. Keyed by `ObservanceIds` + weekday, never by the readings. See "The psalm of the day is its own layer" below. |
+| `armenian_lectionary/data/psalms.json` | Shipped table: printed cue → verse (Armenian and KJV), observances (+ weekday) → cue, and IR-9's weekday cues. Built by `dev/build_psalms.py`; degrades to `{}` if absent (→ every day `[]`). |
+| `dev/build_psalms.py` | Builds `psalms.json` and the cue table from outside inputs under `CHURCH_WORKSPACE` (book-wide OCR text, print-pass table, arak29, KJV); `--check` for reproducibility. |
+| `dev/psalm_cue_review.tsv` | The reviewed cue table, one row per distinct printed cue. `status` `override`/`approved` rows and `note` are human; the build keeps them. |
+| `app.py` | Flask web app: `/readings`, `/psalms`, `/health`, `/` doc. Imports the package. Range guard (`_requested_date`) + rate limiting live here. |
 | `Dockerfile` / `.dockerignore` | Container image for Cloud Run (`pip install .` + gunicorn on `0.0.0.0:$PORT`). |
 | `dev/` | **Dev-only** tooling (ground-truth fetch, table build, analysis). Not used at runtime; excluded from the image and package. Writes the shipped JSON via the engine's PATH constants. |
 | `dev/observance_names_hy.json` | Dev-only Armenian feast/fast map, scraped by `dev/fetch_translations.py` (`OBSERVANCE_MAP_PATH`). Never read at runtime and not bundled into the wheel — unlike its book-name counterpart below, superseded here by `observance_catalog.json`. Feeds the `source_hy` column in `dev/observance_name_review.tsv`, `dev/audit_source_anomalies.py`'s cross-language contradiction detectors, and `tests/test_language.py`'s orthography guards. |
@@ -54,7 +58,7 @@ PORT=8090 gunicorn --bind "0.0.0.0:$PORT" --workers 2 --threads 4 --timeout 60 a
 # self-contained, no cache needed:
 python -m unittest tests.test_calendar tests.test_parser tests.test_language \
                    tests.test_observance_contract tests.test_build_registration \
-                   tests.test_tier_ladder
+                   tests.test_tier_ladder tests.test_psalms
 python -m unittest discover -s tests -t .                  # everything
 ```
 `test_build_registration` is the only test that drives the shipped-artifact **build**
@@ -1026,6 +1030,30 @@ downstream (a fasting calendar is built from exactly these components). All thre
 asserted by `tests/test_label_rules.py`, so a regression fails the suite rather than
 waiting for someone to read the report — but run the script anyway when you add a family:
 it groups the residue by family, which the test does not.
+
+## The psalm of the day is its own layer
+
+`/psalms` and `psalms_of_the_day` serve the Midday (Ճաշու) psalm the Տօնացոյց prints for
+the day. It is **not** derived from the readings and ships separately from them: the
+psalm follows the day (observances, weekday) and the hour. The readings are only the
+build's bridge from a date to its printed entry. Method, decisions and the discrepancy
+register: `docs/sources/tonatsooyts-psalm-of-the-day.md`.
+
+Working rules:
+
+- **To change a verse, edit the cue's row in `dev/psalm_cue_review.tsv`** (set
+  `hy_psalm`/`hy_verse`, `status` = `override`, and a `note` with the evidence), then
+  rebuild. Never edit `psalms.json`.
+- **The build never guesses**: when the days of one observance key resolve to
+  different verses, nothing is served for it, and the build prints a note.
+- **An item list is the shape**: a new hour or a Մեսեդի is a new item (`hour`, `kind`),
+  never a new top-level field. Multi-psalm cues serve nothing until their item shape is
+  designed.
+- **IR-9 is an inferred rule**: its items say `basis: "inferred rule IR-9"`, never
+  `printed`.
+- `tests/test_psalms.py` pins December and August 2026 against companion.achrct.org, with
+  each difference registered and explained. It also holds a coverage ratchet: raise it
+  when coverage grows, never lower it.
 
 ## Configuration (env vars)
 
