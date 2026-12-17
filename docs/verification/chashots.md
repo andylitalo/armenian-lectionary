@@ -11,17 +11,28 @@ Pages are cited as `unresolved-conflicts.md` cites them: the page of the scanned
 the book's printed page where it was noted. Line ids (`p546.015`) are the Տօնացոյց's, from
 the grabar-ocr book-wide run.
 
-## 1. Read so far (2026-12-13)
+## 1. Read so far (2026-12-11 to 2026-12-13)
 
 | Canon | Ճաշոց | The Տօնացոյց | Agrees? | The engine |
 |---|---|---|---|---|
 | The Birth of the Virgin (Sep 8) | The canon's Midday rubric adds that on a Saturday the morning's Book and Gospel are read (PDF p.655, printed 229) | The Midday closes with «Եւ ապա զաւուր գիրքն կարդա», "and then read the day's Book" (p527.084–086) | Yes, on every weekday | The feast's four, then the day's pair |
 | The Conception of the Virgin (Dec 9) | The canon's Midday rubric (PDF p.769, the rubric on the following page) names Thursday, Saturday, Monday and Wednesday (printed p.344), in the maintainer's reading. On a Wednesday the feast would be read alone | The same rubric, with no weekday excepted (p546.015–017); a Wednesday in St. James of Nisibis's fast has its own Midday pair (p546.051–056) | **No**, on a Wednesday | The Տօնացոյց: the feast's four, then the Wednesday's pair. Recorded as open: `../sources/unresolved-conflicts.md` §7 |
+| The Holy Forefathers | One Genesis heading «Ընթերցուածս ՚ի Ծննդոց։ Գլ. Դ. 1։» over ten excerpts: 4.1-8, 5.3-11, 5.23-24, 5.32, 9.28-29, 14.14-20, 25.7-11, 35.27-29, 49.32-50.13 (the 1895 numbering) and 50.24-26. Then Numbers 20.23 to «…տունն Իսրայէլի», Deuteronomy 34.5-12 and Joshua 24.29-33. Then 1 Samuel «Գլ. ԺԵ. 34»: 15.34, 15.35 to «…ի վերայ Սաւուղայ», and 25.1 to «…յԱրիմաթեմ». Printed pp.168–171 | Genesis «Դ. 1 – Ծ. 26», marked «Քաղուածոյ է ընթերցուածս», "this reading is excerpted" (p518.008–010). 1 Samuel «ԺԵ. 34. Եւ գնաց սամուէլ. վ. ԺԶ. 13. յարիմաթեմ» (p518.016–017): one run to the anointing of David, whose last verse, 16:13, ends «…գնաց յԱրիմաթեմ» | Genesis: yes. The print gives the excerpts' outer verses and says the reading is excerpted. 1 Samuel: **no**. The opening and the last word are the same, but the print ends at 16:13 and the Ճաշոց at 25:1. The line image reads ԺԶ clearly, so this is not a misprint | The Ճաշոց's excerpts, as sacredtradition.am serves them (maintainer, 2026-12-11). 1 Samuel is open; see below |
 
-The Wednesday difference is the only one found so far. Both 2020 calendars also read the
+The Wednesday difference was the first one found. Both 2020 calendars also read the
 feast alone on 2020-12-09 (`oratsoyts.md` §5.4, decision 11), and so does the Armenian
 Liturgical Companion (`../sources/inferred-rules.md`, IR-8; `../sources/unresolved-conflicts.md`
 §7). The engine still follows the Տօնացոյց's rubric, because the rubric is clear.
+
+The Holy Forefathers' 1 Samuel is the second difference, and it is **open**. The engine serves
+the Ճաշոց's 15.34-35 and 25.1, as sacredtradition.am does. That decision (2026-12-11) came two
+days before the ruling above. Under the ruling, the engine would serve the print's 15.34–16.13.
+The Antelias Օրացոյց prints 15.34–16.13 in all five years, and the Companion lists it. The
+Genesis excerpts are no difference: the print marks its single span as excerpted, and the Ճաշոց
+prints the excerpts. Of the other readings, Numbers runs to the chapter's last verse. That is
+20:29 in the 1895 text and 20:30 in Nor Ejmiatsin, which is how the print numbers it
+(`tonatsooyts-errata.md` §4). Joshua runs to 24:33, which confirms the misprint «վ. 23» (§1
+there).
 
 Neither rubric names Friday, so on a Friday September 8 or December 9 the Ճաշոց does not
 depart from the Տօնացոյց (`../sources/unresolved-conflicts.md` §8).

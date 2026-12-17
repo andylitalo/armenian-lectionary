@@ -79,15 +79,18 @@ The print pass for 3.0.0 compares the 152 served citations that differ from the 
 serves the print's own number, the heading verse included (Job 9.1, Isaiah 2.1) and where
 the Bibles divide the verses otherwise, and renumbers only a clear misprint (a Գ/Դ slip, as
 in Pentecost week; Job 21 «վ. 24»): decided 2026-12-11, revising 2026-12-10's "Option B".
-The Holy Forefathers' Genesis 4.1–50.26 and 1 Samuel 15.34–16.13 stay as served. Its
+The Holy Forefathers' Genesis 4.1–50.26 and 1 Samuel 15.34–16.13 stay as served: the
+Ճաշոց prints the excerpts sacredtradition.am serves, and its 1 Samuel differs from the
+print's (`chashots.md` §1, open). Its
 classification and review are outside the repository, in
 `church/docs/versification-tools/print_pass/` (`classified.json`, `REVIEW-numbering.md`),
-and come into the repository with 3.0.0. The cases the Օրացոյց check met are these:
+and come into the repository with 3.0.0. The cases the Օրացոյց check and the Ճաշոց met are these:
 
 | Print | Lines | The words | Status |
 |---|---|---|---|
 | Isaiah 48.17 «… վ. 21. ամբարշտաց ասէ տէր» | p527.013 | 48:22 in the 1895 text, 48:21 in Nor Ejmiatsin (21 verses) | 48.17-21, as served. Antelias prints 48.17-22 |
-| 1 Kings 7.38 «Եւ արար քիրամ … վ. 40. ՚ի տանն տեառն» | p476.060-061 | the opening is 7:40; the close fits 7:40 or 7:51 | open: the printed number stands. Antelias prints 7.40-51 |
+| 1 Kings 7.38 «Եւ արար քիրամ … վ. 40. ՚ի տանն տեառն» | p476.060-061 | The opening names Hiram. Verse 7:38 begins «Եւ արար տասն պուտնարդս» and does not name him; 7:40, two verses on, does. The close fits 7:40 or 7:51 | 7.38-40, the printed number (maintainer, 2026-12-11). The print supplies the subject at the head of a reading. On the same page it opens 2 Chronicles 4.2 «Եւ արար սողոմոն» (p476.062), where the verse names no one; it does the same at John 2.12 «էջ յիսուս». The foot-washing readings are about the bronze lavers, which 7:38 describes. Antelias prints 7.40-51, Etchmiadzin 7.38-40 |
+| Numbers 20.23 «… վ. 30. տունն իսրայելի» | p518.011 | 20:29 in the 1895 text, 20:30 in Nor Ejmiatsin (30 verses); the Ճաշոց reads to the same words (printed p.170) | 20.23-29 now; 3.0.0 serves the print's 20.23-30 |
 | 1 Corinthians 1.1 «… վ. 6» | p516.074-076 | to 1:7 | ledger §7 |
 | 1 Corinthians 15.20 «… վ. 32. բանք չարք» | p520.002-004 | to 15:33 | ledger §7 |
 | Isaiah 13.1 «Այսպէս ասէ տէր … վ. 11» | p527.055-056 | the formula only; 13:1 is the heading «Տեսիլ» | 13.2-11 now; 3.0.0 serves the print's 13.1-11 |
