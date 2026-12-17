@@ -126,7 +126,9 @@ class TestWhatTheGenerativeSaintTierServesIsAttested(TierScan):
     Its territory is the complement of two deliberate conservatism rules --
     ``build_table``'s ``_consistent(items, 2)`` drops a coordinate seen in only one year,
     and ``_CYCLE_SAINTS`` carries only the days each year-type's Second Volume page prints
-    -- so what is left is a handful of days per century that nothing else can look at.
+    -- and since 2.2.0 the Second Volume's printed rows cover all of it, so with the
+    shipped data it wins on no day to 3200. The test still holds it to the table should
+    one appear.
     """
 
     def test_every_win_day_is_twinned_or_attested(self):

@@ -51,9 +51,10 @@ from armenian_lectionary.engine import (                                     # n
 )
 
 # How far past MAX_YEAR the assertions reach: to 2532, the last year the tests and the
-# CHANGELOG count over. The three 2152 days this used to stop short of (2152-02-01, -02-03, -02-12, where
-# the PN zone runs out of saint coordinates) are served since 2.2.0 by the Second Volume's
-# printed rows (`second-volume-cycle`), so neither shadowed tier wins on any day to 2532.
+# CHANGELOG count over. The three 2152 days this used to stop short of (2152-02-01,
+# -02-03, -02-12, where the PN zone runs out of saint coordinates) are served since 2.2.0
+# by the Second Volume's printed rows (`second-volume-cycle`), so neither shadowed tier
+# wins on any day to 2532.
 PROBE_TO = 2532
 
 VALIDATED = "validated-table"
