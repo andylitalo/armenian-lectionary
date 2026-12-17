@@ -14,8 +14,8 @@ was compared with the engine, and each disagreement taken back to the Տօնաց
 - **The Presentation (Feb 14) on a Sunday keeps the Sunday's Midday readings.** On the
   Second Sunday of Lent: the feast's readings, then Isaiah 33.2–22, Romans 12.1–13.10,
   Matthew 5.17–48 (2016, 2027). On a Sunday after the Nativity, the Sunday's three after
-  the feast's. The Sunday's morning Gospel is not read: the feast's morning office reads
-  the evening's Book and Gospel in its place (p463.051–053). Inferred rule IR-10,
+  the feast's. The feast's morning office reads its evening Book and Gospel
+  (p463.051–053), and by this rule the Sunday's morning Gospel is not read. Inferred rule IR-10,
   provisional (`Source: generative-composite`, `Confidence: inferred-rule`); 58 days in
   1924–2532. Were the feast's readings alone.
 - The Presentation on a Barekendan Sunday (IR-7) serves the same readings as in 2.2.0;

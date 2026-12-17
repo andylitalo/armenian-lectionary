@@ -398,8 +398,10 @@ night office: "and if it falls on a Sunday, read the Gospel of the Myrrhbearers"
 (p463.045–047). Neither canon says what becomes of the Sunday's Midday (p466.059–069).
 
 **Precedent.** The Antelias Օրացոյց for 2021-02-14 lists the feast's four and then, under
-«Գիրք եւ Աւետարան Բարեկենդանի», the Sunday's three. sacredtradition.am has no Barekendan
-reading on that day, and neither has the engine (validated entry).
+«Գիրք եւ Աւետարան Բարեկենդանի», the Sunday's three. At the morning office it reads
+«Գիրքն եւ զԱւետարանն երեկոյինն են», the evening's Book and Gospel, and no Matthew
+6.22–7.27 (`calendar-checks.md` note 4). sacredtradition.am has the feast alone on that
+day.
 
 **Would change.** Three readings added on 1999-, 2010- and 2021-02-14 and every later
 year of the type.
@@ -511,7 +513,8 @@ serve the feast alone that day, is recorded as an open question
 **Rule.** When February 14 falls on a Sunday other than a Barekendan Sunday (IR-7), the
 feast's readings are read, then the Sunday's Midday readings. The Sunday's morning-office
 Gospel is not read: the canon's morning office, after the Psalm 97 of the feast, reads «զերեկոյեան գիրքն եւ զաւետարանն», "the evening's Book and Gospel" (p463.051–053) (maintainer, 2026-12-16, as for IR-7). IR-5, which keeps the Sixth Sunday of Lent's
-morning Gospel beside the Annunciation, rests on that canon and is reviewed apart. The cases, by Easter offset
+morning Gospel beside the Annunciation, rests on the Annunciation's own canon, which
+treats the day's Book and Gospel itself (p487.014–034), and is reviewed apart. The cases, by Easter offset
 (days in 1924–2532 / 2001–2027):
 
 | Case | Offset | The Sunday's readings | Days | Years in 2001–2027 |
