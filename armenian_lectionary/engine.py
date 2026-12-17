@@ -2666,8 +2666,8 @@ def _first_volume_summer_continua(d):
 # 2021-02-14, and extended to the Barekendan of the Catechumens by analogy with it and
 # with IR-4) the feast's readings are read as on any February 14 and then the Sunday's
 # three Midday readings. The Bun Barekendan's morning-office Gospel (Matthew 6.22-7.27) is
-# NOT read: the canon gives the morning slot to the feast -- "and they read the evening's
-# Book and Gospel" (p463.051-053) -- and the Antelias Օրացոյց for 2021-02-14 follows it
+# NOT read: the canon's morning office reads the feast's own -- "and they read the evening's
+# Book and Gospel" (p463.051-053) -- and the Antelias Օրացոյց for 2021-02-14 reads those
 # (maintainer, 2026-12-16, reversing 2026-12-15). The Barekendan of the Catechumens prints
 # a Midday set only (p462.038-049).
 # --------------------------------------------------------------------------- #
@@ -2677,11 +2677,12 @@ def _first_volume_summer_continua(d):
 # Gospel follow.
 _BUN_BAREKENDAN_MORNING_LEN = 1
 
+
 def _presentation_composite(feast_readings, day):
-    """The feast's readings, then the day's Midday readings ``day``. The day's morning
-    Gospel is not read: the canon gives the morning slot to the feast's evening Book and
-    Gospel (p463.051-053). A day's reading that repeats one of the feast's is read once,
-    as the feast's (no covered day has one today)."""
+    """The feast's readings, then ``day``, the day's Midday readings (the callers leave
+    out a morning Gospel: the feast's morning office reads its own evening Book and Gospel,
+    p463.051-053). A day's reading that repeats one of the feast's is read once, as the
+    feast's (no covered day has one today)."""
     own = list(feast_readings)
     return own + [r for r in day if r not in own]
 
@@ -2737,8 +2738,8 @@ _PRESENTATION_DAY_MORNING_LEN = {-42: 1}
 def _presentation_with_day(d, tables=None):
     """``(label, readings)`` for a Feb 14 that IR-10 covers (a Sunday after the Nativity
     or the Second Sunday of Lent): the Presentation's readings, then the Sunday's Midday
-    readings (its morning Gospel gives way to the feast's). None on any other day, or where either
-    set cannot be resolved."""
+    readings (its morning Gospel gives way to the feast's). None on any other day, or
+    where either set cannot be resolved."""
     if (d.month, d.day) != (2, 14):
         return None
     if tables is None:
@@ -4275,8 +4276,9 @@ _NOTE_PRESENTATION_WITH_DAY = (
     "Presentation of the Lord (Feb 14) falls on a Sunday with readings of its own. The "
     "canon of the Presentation (Tonats'oyts First Volume pp.462-463) gives the Midday to "
     "the feast but does not say the Sunday's own Midday readings are dropped; they are "
-    "kept, after the feast's. The Sunday's morning Gospel gives way to the feast's "
-    "evening Book and Gospel, as the canon directs. Open question: "
+    "kept, after the feast's. The canon's morning office reads the feast's evening Book "
+    "and Gospel (p463.051-053); by this rule a Sunday's morning Gospel, where it has one, "
+    "is not read. Open question: "
     "docs/sources/unresolved-conflicts.md. Not cross-year validated. Filter on "
     "Source/Confidence if you need only validated readings.")
 
@@ -4284,9 +4286,9 @@ _NOTE_PRESENTATION_ON_BAREKENDAN = (
     "Readings by inferred rule IR-7 (docs/sources/inferred-rules.md). The Presentation "
     "of the Lord (Feb 14) falls on a Barekendan Sunday. The Tōnats'oyts names both on "
     "the day and does not say what becomes of the Sunday's Midday readings; the feast's "
-    "readings are read, then the Barekendan Sunday's three Midday readings. The Sunday's "
-    "morning Gospel gives way to the feast's evening Book and Gospel, as the canon "
-    "directs. Not "
+    "readings are read, then the Barekendan Sunday's three Midday readings. The canon's "
+    "morning office reads the feast's evening Book and Gospel (p463.051-053); by this "
+    "rule the Sunday's morning Gospel, where it has one, is not read. Not "
     "cross-year validated. Filter on Source/Confidence if you need only validated "
     "readings.")
 

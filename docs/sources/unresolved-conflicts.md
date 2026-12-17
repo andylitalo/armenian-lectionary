@@ -52,7 +52,7 @@ or the inferred rule that holds the evidence.
 | 1 | Annunciation on the Sixth Sunday of Lent, IR-5 (23; 2019) | the Sunday's morning Gospel Luke 21.5–38, the feast's seven, the Sunday's Midday three | ✗ drops the Sunday's Midday three | — | — | ✓ | IR-5 |
 | 2 | Presentation on the Bun Barekendan, IR-7 (24; 2010, 2021) | the feast, the Sunday's Midday three | ✗ the feast alone | ✓ (2021) | — | ✗ (2021) adds Matt 6.22–7.27 at the morning service | §12, IR-7 |
 | 3 | Presentation on the Barekendan of the Catechumens, IR-7 (6; none) | the feast, the Sunday's Midday three | — | — | — | — | IR-7 |
-| 4 | Presentation on the Second Sunday of Lent, IR-10 (17; 2016, 2027) | the feast, the Sunday's Midday three | ✗ the feast alone (2016) | — | — | ✗ (2016, 2027) adds Luke 4.42–5.11 at the morning service | §1, IR-10 |
+| 4 | Presentation on the Second Sunday of Lent, IR-10 (17; 2016, 2027) | the feast, the Sunday's Midday three | ✗ the feast alone (2016) | — | — | ✗ (2016, 2027) adds Luke 4.42–5.11 at the morning service | §1, §12, IR-10 |
 | 5 | Presentation on a Sunday after the Nativity, IR-10 (41; none) | the feast, the Sunday's three | — | — | — | — | §2, IR-10 |
 | 6 | Annunciation on Lazarus Saturday, IR-11 (24; 2001) | the morning set, the feast, Prov 14.27–35 and John 11.55–12.11 | ✗ drops Prov 14.27–35 and John 11.55–12.11 | — | — | ✓ | §5, IR-11 |
 | 7 | Nativity octave on the Barekendan of the Catechumens, IR-4 (7; 2008) | the octave's three Gospels, Col 2.8–15, Luke 2.21, the Sunday's three | ✗ lacks Col 2.8–15 and Luke 2.21 | — | — | ✓ | IR-4 |
@@ -288,7 +288,7 @@ is a later PR; until then the engine does not serve it, on any Sunday.
   Տօնացոյց's general rubrics outside pp.453–631, not transcribed); the Companion's
   citation for a Sunday January 5 (2020, 2025) or January 6 (2019).
 
-## 12. A Barekendan Sunday's morning Gospel beside the Presentation
+## 12. A Sunday's morning Gospel beside the Presentation
 
 **Resolved 2026-12-16** (reversing 2026-12-15). Whether a Sunday's morning-office
 Gospel is read beside the Presentation: the Bun Barekendan's, Matthew 6.22–7.27 (IR-7),

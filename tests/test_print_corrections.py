@@ -340,10 +340,10 @@ class TestPresentationOnABarekendanSunday(unittest.TestCase):
     night office (p463.045-047) and gives the Midday to the feast (p463.056-068) without a
     word on the Sunday's own readings; the Second Volume names both on the day
     (p586.064-066; section Փ p636.017-019). The Antelias Օրացոյց for 2021-02-14 lists the
-    feast's four and then Isaiah 58.1-14, Romans 13.11-14.25, Matthew 6.1-21. The Bun
-    Barekendan's morning Gospel, Matthew 6.22-7.27, is not read: the canon gives the
-    morning slot to the feast's evening Book and Gospel (p463.051-053), and Antelias has
-    no morning Gospel (maintainer, 2026-12-16, reversing 2026-12-15). The Barekendan of
+    feast's four and then Isaiah 58.1-14, Romans 13.11-14.25, Matthew 6.1-21, and at the
+    morning office the evening's Book and Gospel. The Bun Barekendan's morning Gospel,
+    Matthew 6.22-7.27, is not read: the canon's morning office reads the feast's evening
+    Book and Gospel (p463.051-053), and Antelias has no Matthew 6.22-7.27 (maintainer, 2026-12-16, reversing 2026-12-15). The Barekendan of
     the Catechumens prints a Midday set only (p462.038-049)."""
 
     BUN = ["Isaiah 58.1-14", "St. Paul's Epistle to the Romans 13.11-14.26",
