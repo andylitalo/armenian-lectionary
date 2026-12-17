@@ -2661,15 +2661,16 @@ def _first_volume_summer_continua(d):
 #
 # The Presentation's canon has one sentence for a Sunday, and it adds a Gospel at the
 # night office: "if it falls on a Sunday, read the Gospel of the Myrrhbearers"
-# (p463.045-047). Neither canon says what becomes of the Sunday's own readings. NOT PRINTED: by inferred rule
-# IR-7 (docs/sources/inferred-rules.md; adopted 2026-12-09 on the Antelias Օրացոյց for
-# 2021-02-14, and extended to the Barekendan of the Catechumens by analogy with it and
-# with IR-4) the feast's readings are read as on any February 14 and then the Sunday's
-# three Midday readings. The Bun Barekendan's morning-office Gospel (Matthew 6.22-7.27) is
-# NOT read: the canon's morning office reads the feast's own -- "and they read the evening's
-# Book and Gospel" (p463.051-053) -- and by this rule the Sunday's gives way; the Antelias
-# Օրացոյց for 2021-02-14 reads the same (maintainer, 2026-12-16, reversing 2026-12-15). The Barekendan of the Catechumens prints
-# a Midday set only (p462.038-049).
+# (p463.045-047). Neither canon says what becomes of the Sunday's own readings. NOT
+# PRINTED: by inferred rule IR-7 (docs/sources/inferred-rules.md; adopted 2026-12-09 on
+# the Antelias Օրացոյց for 2021-02-14, and extended to the Barekendan of the Catechumens
+# by analogy with it and with IR-4) the feast's readings are read as on any February 14
+# and then the Sunday's three Midday readings. The Bun Barekendan's morning-office Gospel
+# (Matthew 6.22-7.27) is NOT read: the canon's morning office reads the feast's own --
+# "and they read the evening's Book and Gospel" (p463.051-053) -- and by this rule the
+# Sunday's gives way; the Antelias Օրացոյց for 2021-02-14 reads the same (maintainer,
+# 2026-12-16, reversing 2026-12-15). The Barekendan of the Catechumens prints a Midday set
+# only (p462.038-049).
 # --------------------------------------------------------------------------- #
 
 # How many readings at the head of the Bun Barekendan Sunday's slot are its morning
