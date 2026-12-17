@@ -321,15 +321,16 @@ are governed by the Annunciation's canon (p487.009–028), with IR-11 for Lazaru
 services, not on the fasting: the print speaks of "the Saturdays of this fast"
 (p467.042–046), and all seven Օրացոյց editions number the Saturdays of Lent as days of
 Lent.
-Also outside the survey: the weekdays of the Fast of the Catechumens, of which only the
-Friday has a reading, Jonah 1.1–4.11 (p463.086–p464.002). When February 14 is that Friday
-the Second Volume moves Jonah to the 13th: «13. Եշ. … Յիշատակ Յովնանու մարգարէին», then
-«14. Ուր. … Պահոց. Տեառնընդառաջ» (p622.060–062). The print moves the fast reading off the
-day rather than reading it with the feast (2025-02-14: both calendars print the feast
-alone, and Jonah on the 13th); the Monday, Tuesday and Thursday of St. James of Nisibis's fast, which are saints'
-days («… բայց տօնք լինին», p546.022–023; Monday p546.024–036, Tuesday p546.037–050,
-Thursday p546.057–067; 2025-12-09, a Tuesday: both calendars print the
-feast alone); and Sundays. The feasts with full readings that can fall on
+Also outside the survey are three kinds of day. First, the weekdays of the Fast of the
+Catechumens. Only the Friday has a reading, Jonah 1.1–4.11 (p463.086–p464.002), and when
+February 14 is that Friday the Second Volume moves Jonah to the 13th: «13. Եշ. …
+Յիշատակ Յովնանու մարգարէին», then «14. Ուր. … Պահոց. Տեառնընդառաջ» (p622.060–062). The
+print moves the fast reading off the day rather than reading it with the feast
+(2025-02-14: both calendars print the feast alone, and Jonah on the 13th). Second, the
+Monday, Tuesday and Thursday of St. James of Nisibis's fast, which are saints' days («…
+բայց տօնք լինին», p546.022–023; Monday p546.024–036, Tuesday p546.037–050, Thursday
+p546.057–067; 2025-12-09, a Tuesday: both calendars print the feast alone). Third,
+Sundays. The feasts with full readings that can fall on
 such a day are the Presentation of the Lord (February 14), the Annunciation (April 7), the
 Birth of the Virgin (September 8), the Presentation of the Virgin (November 21) and her
 Conception (December 9). All five are among the days the print keeps as a Sunday
