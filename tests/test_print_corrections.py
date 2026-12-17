@@ -343,8 +343,9 @@ class TestPresentationOnABarekendanSunday(unittest.TestCase):
     feast's four and then Isaiah 58.1-14, Romans 13.11-14.25, Matthew 6.1-21, and at the
     morning office the evening's Book and Gospel. The Bun Barekendan's morning Gospel,
     Matthew 6.22-7.27, is not read: the canon's morning office reads the feast's evening
-    Book and Gospel (p463.051-053), and Antelias has no Matthew 6.22-7.27 (maintainer, 2026-12-16, reversing 2026-12-15). The Barekendan of
-    the Catechumens prints a Midday set only (p462.038-049)."""
+    Book and Gospel (p463.051-053), by this rule the Sunday's gives way, and Antelias has
+    no Matthew 6.22-7.27 (maintainer, 2026-12-16, reversing 2026-12-15). The Barekendan
+    of the Catechumens prints a Midday set only (p462.038-049)."""
 
     BUN = ["Isaiah 58.1-14", "St. Paul's Epistle to the Romans 13.11-14.26",
            "Matthew 6.1-21"]
@@ -457,8 +458,9 @@ class TestPresentationWithTheSundaysReadings(unittest.TestCase):
     feast (p463.056-068), and its Sunday clause adds the Myrrhbearers' Gospel at the
     night office (p463.045-047); it never says the Sunday's own readings are dropped. So
     they are kept: the Sunday's Midday after the feast's readings. The Sunday's
-    morning-office Gospel is not read, since the canon gives the morning slot to the
-    feast's evening Book and Gospel (p463.051-053; maintainer, 2026-12-16). Narrowed to
+    morning-office Gospel is not read: the canon's morning office reads the feast's
+    evening Book and Gospel (p463.051-053), and by this rule the Sunday's gives way
+    (maintainer, 2026-12-16). Narrowed to
     the Sundays on 2026-12-15. Open questions in docs/sources/unresolved-conflicts.md."""
 
     YEARS = _feb14_by_offset(1924, 2532)
