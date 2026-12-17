@@ -3,6 +3,7 @@ a page the cache lacks stops the build before anything is written. Needs no cach
 
 import json
 import os
+import socket
 import sys
 import tempfile
 import unittest
@@ -19,8 +20,10 @@ class FetchTranslationsOfflineTest(unittest.TestCase):
     def test_source_has_no_network_call(self):
         with open(ft.__file__, encoding="utf-8") as fh:
             src = fh.read()
-        for needle in ("urlopen", "import urllib", "import requests", "http.client"):
-            self.assertNotIn(needle, src)
+        # "import requests", not "requests": the docstring says "requests" in prose.
+        for needle in ("urllib", "urlopen", "socket", "http.client", "import requests",
+                       "from requests"):
+            self.assertFalse(needle in src, f"{needle!r} in dev/fetch_translations.py")
 
     def test_missing_page_stops_before_writing(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -35,9 +38,15 @@ class FetchTranslationsOfflineTest(unittest.TestCase):
             def no_network(*a, **k):
                 raise AssertionError("network request attempted")
 
+            # Block every route out, not only urlopen: an opener or a raw socket connects
+            # through these too.
             with mock.patch.multiple(ft, REF_DIR=ref, HY_CACHE_DIR=hy,
                                      OBSERVANCE_MAP_PATH=obs, BOOK_MAP_PATH=book), \
                     mock.patch.object(urllib.request, "urlopen", no_network), \
+                    mock.patch.object(socket.socket, "connect", no_network), \
+                    mock.patch.object(socket.socket, "connect_ex", no_network), \
+                    mock.patch.object(socket, "create_connection", no_network), \
+                    mock.patch.object(socket, "getaddrinfo", no_network), \
                     mock.patch("builtins.print"):
                 with self.assertRaises(SystemExit) as cm:
                     ft.build()

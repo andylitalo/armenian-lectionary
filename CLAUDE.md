@@ -26,11 +26,11 @@ with no install step.
 | `armenian_lectionary/data/{second_volume_cycles,saint_readings,saint_schedule,continua_sequence}.json` | Shipped source-derived saint & continua data feeding the `second-volume-cycle` and `generative-continua` tiers (Tōnats'oyts Second Volume laydown + Fast-of-Assumption continua). Loaded at import; each degrades to `{}` if absent. |
 | `armenian_lectionary/data/observance_catalog.json` | Shipped `id -> {en, hy, is_fast, is_comm}` catalog for every liturgical-observance display-text component (commemoration/position/eve). The runtime resolution point for `language="hy"` feast/fast text (`engine._resolve_observance_names`), and the public `"Observances"` field (`engine._observances`) — each entry's `id`, `name` and marks, with `"ObservanceIds"` its id projection. A **projection** of the `id`, `is_fast` and `is_comm` columns of `dev/observance_name_review.tsv` — see "Observance ids are stated, not derived" and "A day's observances, and the marks on them" below. Loaded at import; degrades to `{}` if absent (→ English fallback). |
 | `armenian_lectionary/data/observance_readings_index.json` | Shipped `readings-hash -> id` index, for the subset of the catalog whose observance is fully determined by its offset from a movable anchor (a dedicated fast weekday, an eve — never a day sharing its table key with a rotating saint). Lets English position/eve text resolve through the catalog too, the same way Armenian already does — see "A rename is a TSV edit, not an `engine.py` edit" below. Built by `dev/build_observance_catalog.py`; loaded at import, degrades to `{}` if absent (→ literal template text). |
-| `armenian_lectionary/data/book_names_hy.json` | Shipped English→Armenian map for Bible book heads, for `language="hy"` readings. Scraped once from sacredtradition.am by `dev/fetch_translations.py`; loaded at import, degrades to `{}` if absent (→ English fallback). |
+| `armenian_lectionary/data/book_names_hy.json` | Shipped English→Armenian map for Bible book heads, for `language="hy"` readings. Scraped once from sacredtradition.am; now rebuilt offline from the git-ignored `dev/reference_data_hy/` cache by `dev/fetch_translations.py`; loaded at import, degrades to `{}` if absent (→ English fallback). |
 | `app.py` | Flask web app: `/readings`, `/health`, `/` doc. Imports the package. Range guard + rate limiting live here. |
 | `Dockerfile` / `.dockerignore` | Container image for Cloud Run (`pip install .` + gunicorn on `0.0.0.0:$PORT`). |
 | `dev/` | **Dev-only** tooling (ground-truth fetch, table build, analysis). Not used at runtime; excluded from the image and package. Writes the shipped JSON via the engine's PATH constants. |
-| `dev/observance_names_hy.json` | Dev-only Armenian feast/fast map, scraped by `dev/fetch_translations.py` (`OBSERVANCE_MAP_PATH`). Never read at runtime and not bundled into the wheel — unlike its book-name counterpart below, superseded here by `observance_catalog.json`. Feeds the `source_hy` column in `dev/observance_name_review.tsv`, `dev/audit_source_anomalies.py`'s cross-language contradiction detectors, and `tests/test_language.py`'s orthography guards. |
+| `dev/observance_names_hy.json` | Dev-only Armenian feast/fast map, scraped once from sacredtradition.am and now rebuilt offline from `dev/reference_data_hy/` by `dev/fetch_translations.py` (`OBSERVANCE_MAP_PATH`). Never read at runtime and not bundled into the wheel — unlike its book-name counterpart below, superseded here by `observance_catalog.json`. Feeds the `source_hy` column in `dev/observance_name_review.tsv`, `dev/audit_source_anomalies.py`'s cross-language contradiction detectors, and `tests/test_language.py`'s orthography guards. |
 | `tests/` | `unittest` suite. |
 | `.github/workflows/release.yml` | Builds and publishes to PyPI (Trusted Publishing) on a `v*` tag. |
 
@@ -338,14 +338,18 @@ suite — the table and the `hy` map are keyed on the corrected English, so a pa
 rebuild leaves days with no Armenian name:
 ```bash
 python dev/fetch_translations.py               # feast/book *_names_hy.json (offline
-                                               #   from dev/reference_data_hy/; never fetches,
-                                               #   stops on a page the cache lacks)
+                                               #   from dev/reference_data_hy/; never fetches)
 python dev/observance_name_review.py                # refresh the TSV (never discards edits)
 python dev/build_ground_truth.py               # freeze observance_name_review.tsv edits
 python dev/build_observance_catalog.py         # observance_catalog.json + observance_readings_index.json
 python dev/build_table.py                      # lectionary_data.json
 python dev/refresh_artifact_names.py --write   # saint_schedule labels
 ```
+Step 1 never fetches: if a representative date's page is missing from
+`dev/reference_data_hy/`, it lists the page's URL and stops before writing anything. Today it
+stops on **2009-12-05**, whose English name exists only because of the December 5 correction
+in `dev/source_corrections` (IR-2). How that name gets its Armenian is pending the
+maintainer's decision (PR #93). Until then, steps 2–6 run against the committed maps.
 The catalog comes **before** the table, not after: `dev/build_table.py` stamps an
 `observance_ids` list onto every entry and fails loudly on a component the catalog does not
 cover. And `observance_name_review.py` comes first, because a correction that introduces new
