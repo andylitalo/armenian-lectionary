@@ -513,8 +513,9 @@ serve the feast alone that day, is recorded as an open question
 **Rule.** When February 14 falls on a Sunday other than a Barekendan Sunday (IR-7), the
 feast's readings are read, then the Sunday's Midday readings. The Sunday's morning-office
 Gospel is not read: the canon's morning office, after the Psalm 97 of the feast, reads «զերեկոյեան գիրքն եւ զաւետարանն», "the evening's Book and Gospel" (p463.051–053) (maintainer, 2026-12-16, as for IR-7). IR-5, which keeps the Sixth Sunday of Lent's
-morning Gospel beside the Annunciation, rests on the Annunciation's own canon, which
-treats the day's Book and Gospel itself (p487.014–034), and is reviewed apart. The cases, by Easter offset
+morning Gospel beside the Annunciation, is a different case: the Annunciation's canon
+names the day's Book and Gospel on several days (p487.009–035), though not on that
+Sunday, and IR-5 is reviewed apart. The cases, by Easter offset
 (days in 1924–2532 / 2001–2027):
 
 | Case | Offset | The Sunday's readings | Days | Years in 2001–2027 |

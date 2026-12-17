@@ -40,8 +40,8 @@ was compared with the engine, and each disagreement taken back to the Տօնաց
   is read alone, unless the print says to read the day's Book too", is adopted for Monday to
   Friday. It changes no reading: the engine already serves the feast alone wherever the
   print is silent, and keeps the day's readings where a canon says to. Its 356 days in
-  1924–2532 are not yet labelled `inferred-rule`, and 80 of them (80 of the 127 days of
-  the Annunciation on a Lenten weekday) still say `Confidence: source-derived` with a `Note` that the readings
+  1924–2532 are not yet labelled `inferred-rule`, and 80 of them, out of the 127 days of
+  the Annunciation on a Lenten weekday, still say `Confidence: source-derived` with a `Note` that the readings
   are "derived from the printed rubric"; issue #81 redefines those fields.
 - **Five statements in the docs are corrected** after an independent review of the
   inferred rules. The Antelias Օրացոյց for 2021-02-14 reads the feast's evening Book and
