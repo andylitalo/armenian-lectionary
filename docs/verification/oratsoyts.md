@@ -344,7 +344,8 @@ Etchmiadzin 2025 also lists the feast's four alone on 2025-09-08, in the Holy Cr
 These are recorded as calendar practice (`oratsoyts-errata.md`), and the engine serves the
 print: the feast's four, then the day's pair, on every Monday to Friday, except December 9
 on a Monday or Tuesday (saints' days of St. James of Nisibis's fast, p546.022–023) or on a
-Thursday (outside the fast, a Thursday of Advent's second week)
+Thursday (outside the fast, the Thursday after the Second Sunday of Advent, the Fathers of
+Egypt's day, p545.036)
 (`validated-composite`, as in 2.2.0). On those days and on a Saturday (December 9
 on a Monday, Tuesday, Thursday or Saturday; September 8 and November 21 on a Saturday; 521
 days in 1924–2532) the engine serves the feast alone. The rubrics are unconditional
@@ -444,7 +445,8 @@ numbering and no KJV alignment (decisions 4 and 7).
     is clear and reaches the running Wednesday and Friday, so the Conception and the Birth
     of the Virgin read the feast's four and then the day's pair on every Monday to Friday,
     except December 9 on a Monday or Tuesday (saints' days of St. James of Nisibis's fast,
-    p546.022–023) or on a Thursday (outside the fast, a Thursday of Advent's second week),
+    p546.022–023) or on a Thursday (outside the fast, the Thursday after the Second Sunday
+    of Advent, the Fathers of Egypt's day, p545.036),
     as 2.2.0 did. (On those days and on a Saturday the engine serves the feast
     alone; this is not registered as an inferred rule: issue #91.) The four calendar entries that print the feast alone are recorded as practice
     that departs from the print (`oratsoyts-errata.md`). The classical Ճաշոց's Conception
