@@ -52,8 +52,8 @@ recorded. "Site" is sacredtradition.am; "print" is the Տօնացոյց (Jerusal
    three. The site has no Barekendan reading on this day (it has the four morning
    Gospels, the six eve readings and the feast's four); the engine has served the
    Sunday's three since 2.2.0 (IR-7). This was a difference on a served day that the
-   verification had not listed. It is also the nearest precedent for a dominical feast meeting a Barekendan
-   Sunday: both sets are read, the feast's first.
+   verification had not listed. It is also the nearest precedent for a dominical feast
+   meeting a Barekendan Sunday: both sets are read, the feast's first.
 
 ### Versification, confirmed in passing
 
