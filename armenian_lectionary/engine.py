@@ -2667,8 +2667,8 @@ def _first_volume_summer_continua(d):
 # with IR-4) the feast's readings are read as on any February 14 and then the Sunday's
 # three Midday readings. The Bun Barekendan's morning-office Gospel (Matthew 6.22-7.27) is
 # NOT read: the canon's morning office reads the feast's own -- "and they read the evening's
-# Book and Gospel" (p463.051-053) -- and the Antelias Օրացոյց for 2021-02-14 reads those
-# (maintainer, 2026-12-16, reversing 2026-12-15). The Barekendan of the Catechumens prints
+# Book and Gospel" (p463.051-053) -- and by this rule the Sunday's gives way; the Antelias
+# Օրացոյց for 2021-02-14 reads the same (maintainer, 2026-12-16, reversing 2026-12-15). The Barekendan of the Catechumens prints
 # a Midday set only (p462.038-049).
 # --------------------------------------------------------------------------- #
 
@@ -2720,8 +2720,9 @@ def _presentation_on_barekendan(d, tables=None):
 # does not serve on any Sunday. It never says the day's own readings are dropped, and the
 # maintainer keeps them where the print does not explicitly drop them: the feast's
 # readings, then the day's Midday. A Sunday's morning-office Gospel (the Second Sunday of
-# Lent's, Luke 4.42-5.11, p467.062-066) is NOT read: the canon gives the morning slot to
-# the feast's evening Book and Gospel (p463.051-053; maintainer, 2026-12-16, as for IR-7).
+# Lent's, Luke 4.42-5.11, p467.062-066) is NOT read: the canon's morning office reads the
+# feast's evening Book and Gospel (p463.051-053), and by this rule the Sunday's gives way
+# (maintainer, 2026-12-16, as for IR-7).
 # Covered: the Sundays after the Nativity (Easter-63, -56) and the Second Sunday of Lent
 # (-42).
 # Not covered: the Barekendan Sundays (IR-7 above); the weekdays, where the feast is read

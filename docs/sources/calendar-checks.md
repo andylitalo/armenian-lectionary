@@ -49,10 +49,10 @@ recorded. "Site" is sacredtradition.am; "print" is the Տօնացոյց (Jerusal
    Antelias reads the Myrrhbearers' Gospel of the burial only, then «Գիրքն եւ զԱւետարանն
    երեկոյինն են», the evening's Book and Gospel, as the canon has it (p463.051–053); it
    has no Matthew 6.22–7.27. At Midday it reads the feast's four and then the Sunday's
-   three. The site and the engine have no Barekendan
-   reading on this day (they have the four morning Gospels, the six eve readings and the
-   feast's four). This is a difference on a served day that the verification had not
-   listed. It is also the nearest precedent for a dominical feast meeting a Barekendan
+   three. The site has no Barekendan reading on this day (it has the four morning
+   Gospels, the six eve readings and the feast's four); the engine has served the
+   Sunday's three since 2.2.0 (IR-7). This was a difference on a served day that the
+   verification had not listed. It is also the nearest precedent for a dominical feast meeting a Barekendan
    Sunday: both sets are read, the feast's first.
 
 ### Versification, confirmed in passing
