@@ -43,10 +43,11 @@ _SPELLED = {"ԵՐԿՈՒՇԱԲ": "Բշ", "ԵՐԵՔՇԱԲ": "Գշ", "ՉՈՐԵՔՇ�
 MONTHS = ["ՅՈՒՆՈՒԱՐ", "ՓԵՏՐՈՒԱՐ", "ՄԱՐՏ", "ԱՊՐԻԼ", "ՄԱՅԻՍ", "ՅՈՒՆԻՍ",
           "ՅՈՒԼԻՍ", "ՕԳՈՍՏՈՍ", "ՍԵՊՏԵՄԲԵՐ", "ՀՈԿՏԵՄԲԵՐ", "ՆՈՅԵՄԲԵՐ", "ԴԵԿՏԵՄԲԵՐ"]
 
-# The source's English book head -> every printed abbreviation seen for it, written
-# as printed. BOOKS maps each abbreviation to the head the engine SERVES in
-# ReadingsRefs (book_names.served_head: "Romans", not the source's long head). Lookups ignore periods and spaces, so "Բ Կորնթ.",
-# "Բ.Կր" and "Բ Կր." need only be listed once each by their letters.
+# The source's English book head -> every printed abbreviation seen for it,
+# written as printed. BOOKS maps each abbreviation to the head the engine
+# SERVES in ReadingsRefs (book_names.served_head: "Romans", not the source's
+# long head). Lookups ignore periods and spaces, so "Բ Կորնթ.", "Բ.Կր" and
+# "Բ Կր." need only be listed once each by their letters.
 _BOOK_ABBREVIATIONS = {
     "Genesis": "Ծննդ Ծն", "Exodus": "Ելք", "Leviticus": "Ղեւտ Ղւ", "Numbers": "Թուոց Թւ",
     "Deuteronomy": "ԲՕրին ԲՕր", "Joshua": "Յեսու Յես Յս",

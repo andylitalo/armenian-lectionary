@@ -258,9 +258,9 @@ English book heads are the NKJV's (since 3.0.0): `Acts`, `Romans`, `1 Corinthian
 `1 Thessalonians`, `2 Thessalonians`, `1 Timothy`, `2 Timothy`, `Titus`, `Hebrews`,
 `James`, `1 Peter`, `2 Peter`, `1 John`, `2 John`, `3 John` and `Jude` replace the
 source's longer heads (`Acts of the Apostles`, `St. Paul's Epistle to the Romans`,
-`St. John's First Epistle General`, …). Every other head already matched the NKJV;
-`Wisdom`, `Baruch`, `Judith`, `2 Maccabees` and `Azariah`, which it does not contain,
-keep their names. The rename covers `ReadingsList`, `Readings`, and `ReadingsRefs`'
+`St. John's First Epistle General`, …). Every other head except `Wisdom`, `Baruch`,
+`Judith`, `2 Maccabees` and `Azariah`, which the NKJV lacks and which keep their names,
+already matched it. The rename covers `ReadingsList`, `Readings`, and `ReadingsRefs`'
 `book` and `citation`; the table is `armenian_lectionary/book_names.py`.
 
 ### Observances: the day as a list, with its marks
