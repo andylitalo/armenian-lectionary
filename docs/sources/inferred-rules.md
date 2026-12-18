@@ -308,10 +308,10 @@ readings followed by the Sunday's three (Isaiah 66.1–24, Colossians 2.8–3.17
 Antelias Օրացոյց does for the Presentation on 2021-02-14. Its author's inference, not a
 calendar.
 **A second publication (2026-12-09).** Vemkar's post of 2019-04-07 lists the
-Annunciation's seven, then Luke 21.5–38, Isaiah 66.1–24, Colossians 2.8–3.17, without
-Matthew 22.34–23.39. So the sources differ in what they keep, not only in order:
-sacredtradition.am keeps the morning Gospel and drops the Midday three, Vemkar drops the
-Midday Gospel, and the Companion keeps all four.
+Annunciation's seven, then Luke 21.5–38, Isaiah 66.1–24, Colossians 2.8–3.17 and Matthew
+22.34–23.39, without service headings (read in full 2026-12-17). Vemkar and the Companion
+keep all four of the Sunday's readings; sacredtradition.am keeps the morning Gospel and
+drops the Midday three.
 **Would confirm.** The Օրացոյց for 2019-04-07.
 **Status.** Adopted by the maintainer, 2026-12-09: the Sunday's morning Gospel and its
 three Midday readings are kept beside the Annunciation's seven.

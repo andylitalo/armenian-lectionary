@@ -209,7 +209,8 @@ The maintainer pointed to the Companion's own evidence views (Jashots scan, Orat
   evidence. Where the Companion and the engine agree, that is not always two witnesses.
 - **Vemkar.** Its data files cite the Eastern Diocese's Vemkar Daily Lectionary
   (armenianscripture.wordpress.com), dated posts made on the day. Fourteen day pages were
-  read there, 10 s apart. It has no 2008.
+  read there, 10 s apart. It has no 2008. The posts for 2016-02-14 and 2021-02-14 were
+  supplied by the maintainer, and the 2019-04-07 post read in full (2026-12-17).
 
 ### Read from the Etchmiadzin Օրացոյց 2026 (scan pages 41–42, 180)
 
@@ -230,8 +231,10 @@ The maintainer pointed to the Companion's own evidence views (Jashots scan, Orat
 | 2024-01-18 | Named Anton, **Tryphon, Barsauma, Onophrius**; Anton's four readings | IR-1 (b) |
 | 2024-08-01 | Tryphon, Barsauma, Onophrius; their three readings | IR-1 (b) |
 | 2021-08-06 | 2 Timothy 3.1–7; John 6.64–71 | IR-3 |
-| 2019-04-07 | The Annunciation's seven; Luke 21.5–38; Isaiah 66.1–24; Colossians 2.8–3.17; (post continues) | IR-5 |
+| 2019-04-07 | No service headings: the Annunciation's seven; Luke 21.5–38; Isaiah 66.1–24; Colossians 2.8–3.17; Matthew 22.34–23.39 | IR-5 |
 | 2008-01-13 | no post | IR-4 |
+| 2016-02-14 | The feast alone, under night office, morning office and Liturgy; none of the Second Sunday of Lent's readings | IR-10, §12 |
+| 2021-02-14 | No service headings: the feast's fourteen; Matthew 6.22–7.27; Isaiah 58.1–14; Romans 13.11–14.25; Matthew 6.1–21 | IR-7, §12 |
 
 Vemkar's citations use the same verse numbering as sacredtradition.am (Song of Solomon
 1.2–11), so the two probably go back to one calendar. They are two publications of the
@@ -245,7 +248,7 @@ Church's practice, not two derivations.
 | IR-1 (a), 2016 | **Resolved in practice**: no repeat of Peter; all eight days from July 23 to August 4 as the rule lays them | sacredtradition.am 2016 and Vemkar 2016. The print as printed (and the Companion) repeats |
 | IR-1 (b), 2024-01-18 name | **Not resolved**: sacredtradition.am names Anton alone; Vemkar names Tryphon too. Readings are the same either way | needs the 2024 Օրացոյց |
 | IR-1, 1996 / 2080 type, 2048, 2488 | Rest on the rule | 1996 Օրացոյց would show the first |
-| IR-5, 2019-04-07 content | **Resolved**: morning Gospel and the Sunday's three readings are kept beside the Annunciation's seven (re-examined against the print and kept, 2026-12-13) | sacredtradition.am 2019, Vemkar 2019, Companion; Antelias 2021-02-14 by analogy |
+| IR-5, 2019-04-07 content | **Resolved**: morning Gospel and the Sunday's three readings are kept beside the Annunciation's seven (re-examined against the print and kept, 2026-12-13) | Vemkar 2019 and the Companion keep all four; sacredtradition.am 2019 keeps the morning Gospel and drops the Midday three; Antelias 2021-02-14 by analogy |
 | IR-5 order | Open, low weight: Vemkar and the Companion put the feast first; the site puts the Sunday first | the 2019 Օրացոյց |
 | IR-4, 2008-01-13 | Both sets in every witness (site, Companion); none is a dated calendar | needs the 2008 Օրացոյց |
 | John 21.1–14 | Print, Companion, Etchmiadzin rubric shape agree | — |

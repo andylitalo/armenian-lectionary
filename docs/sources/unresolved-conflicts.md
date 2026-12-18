@@ -94,7 +94,7 @@ February 14 at Easter−42; 17 days in 1924–2532, 2 in 2001–2027 (2016, 2027
   եւ զաւետարանն» (p463.051–053) where the Sunday's morning Gospel would stand
   (maintainer, 2026-12-16; §12). The order of the two Middays is open.
 - **Would settle it.** An Օրացոյց for 2016 or 2027; the Ճաշոց's Presentation canon;
-  Vemkar 2016 or 2027.
+  Vemkar 2027.
 
 ## 2. The Presentation on a Sunday after the Nativity
 
@@ -307,8 +307,8 @@ does not serve, §11), and Luke 4.42–5.11 on 2016-02-14 and 2027-02-14. Vemkar
 2021-02-14 lists, without service headings, the feast's fourteen readings, then Matthew
 6.22–7.27, then the Sunday's three; its post for 2016-02-14 has the feast alone, under
 night office, morning office and Liturgy, with none of the Second Sunday's readings. So
-on the morning Gospel the sources split: Antelias and sacredtradition.am leave it out, the
-Companion and Vemkar 2021 keep it. The maintainer
+on the morning Gospel the sources split: Antelias, sacredtradition.am and Vemkar 2016 leave
+it out, the Companion and Vemkar 2021 keep it. The maintainer
 dropped both: the engine serves the feast's readings, then the Sunday's Midday three. The
 Barekendan of the Catechumens (Easter−70) prints a Midday set only (p462.038–049). Still
 open: Etchmiadzin's practice (an Etchmiadzin Օրացոյց for 2021, 2010 or 1999 would show
