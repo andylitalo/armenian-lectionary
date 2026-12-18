@@ -817,7 +817,9 @@ class TestEveryReadingsIndexedIdResolvesThroughTheCatalog(unittest.TestCase):
         d = datetime.date(engine.REFERENCE_MIN_YEAR, 1, 1)
         end = datetime.date(engine.REFERENCE_MAX_YEAR, 12, 31)
         while d <= end and len(cls.date_for_hash) < len(target_hashes):
-            readings = compute_armenian_lectionary(d).get("ReadingsList")
+            # The index is keyed on the SOURCE's book heads, as the build reads them
+            # (_compute_lectionary); the served list carries the NKJV heads instead.
+            readings = engine._compute_lectionary(d).get("ReadingsList")
             # A hash is namespaced by "position" or "eve" (engine.
             # _observance_id_from_readings): a day's readings can match either kind's
             # hash, independently, so both must be tried.

@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from dev.analyze import load_all  # noqa: E402
 from dev.source_corrections import apply_cohort_corrections  # noqa: E402
+from armenian_lectionary.book_names import served_citation  # noqa: E402
 from armenian_lectionary.engine import compute_armenian_lectionary  # noqa: E402
 from tests._reference_cache import requires_reference_cache  # noqa: E402
 
@@ -112,6 +113,8 @@ class TestFullDataset(unittest.TestCase):
                 # Engine serves the source verse-ranges; reconcile the cache oracle with
                 # the reviewed source-vs-cache corrections (scoped to this tier).
                 expected = apply_cohort_corrections(expected)
+            # The cache keeps the source's book heads; the engine serves the NKJV's.
+            expected = [served_citation(r) for r in expected]
             match = res["ReadingsList"] == expected
             if src in VALIDATED:
                 if match:

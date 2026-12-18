@@ -225,12 +225,11 @@ curl "https://lectionary.andylitalo.com/readings?date=2026-06-01"
   },
   "Readings": {
     "Old Testament": ["Proverbs 31.29-31", "Isaiah 61.10-62.3"],
-    "Epistle": ["St. Paul's Epistle to the Romans 15.30-16.2"],
+    "Epistle": ["Romans 15.30-16.2"],
     "Gospel": ["Matthew 10.26-33"]
   },
   "ReadingsList": ["Proverbs 31.29-31", "Isaiah 61.10-62.3",
-                   "St. Paul's Epistle to the Romans 15.30-16.2",
-                   "Matthew 10.26-33"],
+                   "Romans 15.30-16.2", "Matthew 10.26-33"],
   "ReadingsRefs": [
     {"book": "Proverbs", "start_chapter": 31, "start_verse": 29,
      "end_chapter": 31, "end_verse": 31, "citation": "Proverbs 31.29-31"},
@@ -249,10 +248,20 @@ curl "https://lectionary.andylitalo.com/readings?date=2026-06-01"
 `ReadingsRefs` gives the same readings as structured
 `{book, start_chapter, start_verse, end_chapter, end_verse, citation}` dicts, one per
 sub-reference, so a consumer does not have to parse citation strings like
-`"Mark 15.42-16.1"` back apart itself. `book` is always the canonical English head,
-independent of `language`. A composite citation — currently only the Daniel/Azariah
+`"Mark 15.42-16.1"` back apart itself. `book` is always the English head, independent
+of `language`. A composite citation — currently only the Daniel/Azariah
 reading, `"Daniel 3.1-23, Azariah. 1-68"` — expands to two dicts sharing that
 `citation` string, the back-pointer to their shared `ReadingsList` entry.
+
+English book heads are the NKJV's (since 3.0.0): `Acts`, `Romans`, `1 Corinthians`,
+`2 Corinthians`, `Galatians`, `Ephesians`, `Philippians`, `Colossians`,
+`1 Thessalonians`, `2 Thessalonians`, `1 Timothy`, `2 Timothy`, `Titus`, `Hebrews`,
+`James`, `1 Peter`, `2 Peter`, `1 John`, `2 John`, `3 John` and `Jude` replace the
+source's longer heads (`Acts of the Apostles`, `St. Paul's Epistle to the Romans`,
+`St. John's First Epistle General`, …). Every other head already matched the NKJV;
+`Wisdom`, `Baruch`, `Judith`, `2 Maccabees` and `Azariah`, which it does not contain,
+keep their names. The rename covers `ReadingsList`, `Readings`, and `ReadingsRefs`'
+`book` and `citation`; the table is `armenian_lectionary/book_names.py`.
 
 ### Observances: the day as a list, with its marks
 
@@ -361,7 +370,7 @@ import armenian_lectionary
 reading = armenian_lectionary.compute_armenian_lectionary(datetime.date(2026, 4, 5))
 print(reading["Liturgical Day"])   # RESURRECTION OF OUR LORD JESUS CHRIST (Easter Sunday)
 print(reading["Mode"])             # {'Tone': 'ԱՁ', 'Number': 1}
-print(reading["ReadingsList"])     # ['John 20.1-18', 'Acts of the Apostles 1.1-8', ...]
+print(reading["ReadingsList"])     # ['John 20.1-18', 'Acts 1.1-8', ...]
 print(reading["ReadingsRefs"][0])  # {'book': 'John', 'start_chapter': 20, 'start_verse': 1,
                                     #  'end_chapter': 20, 'end_verse': 18, 'citation': 'John 20.1-18'}
 print(reading["ObservanceIds"])    # ['resurrection_of_our_lord'] -- stable across renames

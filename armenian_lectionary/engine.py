@@ -29,6 +29,7 @@ import re
 from dataclasses import dataclass
 from typing import Optional
 
+from .book_names import served_citation, served_head
 from .observance_catalog import ObservanceCatalog
 from .observance_name import OBSERVANCE_SEP, ObservanceName
 
@@ -3450,13 +3451,15 @@ def _translate_reading(ref: str, book_map: dict) -> str:
     return f"{hy} {tail}" if hy else ref
 
 
-# Book vocabulary for structured citation parsing (ReadingsRefs). Every book head that
-# appears in a served reading is a key of _BOOK_NAMES_HY, except Azariah -- the sole
-# apocryphal fragment with no book-level Armenian rendering of its own (it is composed
-# from Daniel 3:24-90 in the Armenian corpus). Longest names first, so a prefix match
-# picks the more specific book (matters where names share a leading word, e.g. the
-# "St. ... Epistle" family).
-_CITATION_BOOKS = sorted(set(_BOOK_NAMES_HY) | {"Azariah"}, key=len, reverse=True)
+# Book vocabulary for structured citation parsing (ReadingsRefs), in SERVED heads (the
+# NKJV names of book_names.py): ReadingsRefs is parsed from the served citations, so a
+# source head that escaped the rename fails to parse rather than being served. Every
+# source head that appears in a served reading is a key of _BOOK_NAMES_HY, except
+# Azariah -- the sole apocryphal fragment with no book-level Armenian rendering of its
+# own (it is composed from Daniel 3:24-90 in the Armenian corpus). Longest names first,
+# so a prefix match picks the more specific book.
+_CITATION_BOOKS = sorted({served_head(h) for h in _BOOK_NAMES_HY} | {"Azariah"},
+                         key=len, reverse=True)
 
 # The numeric tail of a citation, e.g. "9.1-10.2", "3.1-23", "1.1", or (Azariah's
 # single-chapter book) "1-68". A missing chapter defaults to 1; a missing end defaults
@@ -3505,7 +3508,8 @@ def _parse_citation_ref(citation: str) -> list:
 
 def _build_readings_refs(readings_list: list) -> list:
     """Flat-map :func:`_parse_citation_ref` over ``readings_list`` (English citation
-    strings from ``ReadingsList``); ``[]`` in, ``[]`` out."""
+    strings as served in ``ReadingsList``, i.e. with NKJV heads); ``[]`` in, ``[]``
+    out."""
     refs = []
     for citation in readings_list:
         refs.extend(_parse_citation_ref(citation))
@@ -3609,10 +3613,13 @@ def _localize(result: dict, language: str) -> dict:
     book names inside ``Readings``/``ReadingsList``. Provenance/metadata fields
     (``Season``, ``Source``, ``Confidence``, ``Note``) stay in English; they are engine
     annotations, not source data, and have no scraped Armenian form. ``ReadingsRefs``
-    is structured, language-independent data -- its ``book`` stays the canonical
-    English head regardless of ``language``; only the human-readable strings carry a
+    is structured, language-independent data -- its ``book`` stays the served English
+    head regardless of ``language``; only the human-readable strings carry a
     translation. The result always carries a ``Language`` key naming the language its
     names are in.
+
+    Runs on the SOURCE's book heads, which ``book_names_hy.json`` is keyed on; the NKJV
+    rename (:func:`_serve_book_names`) comes after it.
     """
     result["Language"] = language
     if language == "en":
@@ -3635,6 +3642,24 @@ def _localize(result: dict, language: str) -> dict:
         section: [_translate_reading(r, _BOOK_NAMES_HY) for r in refs]
         for section, refs in result.get("Readings", {}).items()
     }
+    return result
+
+
+def _serve_book_names(result: dict) -> dict:
+    """Rename the source's book heads to the served NKJV heads (``book_names.py``) in
+    the citation strings of ``ReadingsList`` and ``Readings``, in place.
+
+    The last step of :func:`compute_armenian_lectionary`, because everything before it
+    reads the source's heads: the readings-hash lookups, ``_classify_reading`` (which
+    built the ``Readings`` groups -- the section keys stay as classified), and the
+    Armenian translation. A translated (Armenian) head is not a source head, so under
+    ``language="hy"`` this changes only a head that had no Armenian form.
+    """
+    if "ReadingsList" in result:
+        result["ReadingsList"] = [served_citation(r) for r in result["ReadingsList"]]
+    if "Readings" in result:
+        result["Readings"] = {section: [served_citation(r) for r in refs]
+                              for section, refs in result["Readings"].items()}
     return result
 
 
@@ -4092,8 +4117,12 @@ def compute_armenian_lectionary(target_date: datetime.date,
     "Mark 15.42-16.1" back apart itself. It is one dict per sub-reference: a composite
     citation (currently only the Daniel/Azariah reading) expands to multiple dicts that
     share the same ``citation`` value, the back-pointer to their shared
-    ``ReadingsList`` entry. ``book`` is always the canonical English head, independent
+    ``ReadingsList`` entry. ``book`` is always the served English head, independent
     of ``language``.
+
+    English book heads are the NKJV's ("Romans", "1 John", "Acts"), not the source's
+    ("St. Paul's Epistle to the Romans"); see ``book_names.py``. The rename is applied
+    to the served strings only -- the shipped tables keep the source's wording.
 
     ``Observances`` is ``Liturgical Day`` as the ordered list it already is internally --
     one dict per component, in served order::
@@ -4153,13 +4182,14 @@ def compute_armenian_lectionary(target_date: datetime.date,
             target_date),
         target_date, readings)
     result["Mode"] = calculate_liturgical_mode(target_date)
-    result["ReadingsRefs"] = _build_readings_refs(result.get("ReadingsList", []))
+    result["ReadingsRefs"] = _build_readings_refs(
+        [served_citation(r) for r in result.get("ReadingsList", [])])
     # Resolved from the ENGLISH label, before _localize rewrites it for language="hy" --
     # the catalog's reverse index is keyed on English, and the ids must not vary by
     # language (see tests.test_observance_ids.TestObservanceIdsAreLanguageIndependent).
     result["Observances"] = _observances(result["Liturgical Day"])
     result["ObservanceIds"] = _ids_of(result["Observances"])
-    return _localize(result, language)
+    return _serve_book_names(_localize(result, language))
 
 
 @dataclass(frozen=True)

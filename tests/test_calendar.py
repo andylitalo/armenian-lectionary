@@ -105,13 +105,13 @@ class TestSummerSundayContinua(unittest.TestCase):
         expected = {
             datetime.date(2008, 7, 20): [
                 "Luke 4.14-30", "Isaiah 54.1-13",
-                "St. Paul's First Epistle to Timothy 1.1-11", "John 2.1-11"],
+                "1 Timothy 1.1-11", "John 2.1-11"],
             datetime.date(2008, 7, 27): [
                 "Isaiah 58.13-59.7",
-                "St. Paul's First Epistle to Timothy 4.12-5.10", "John 3.13-21"],
+                "1 Timothy 4.12-5.10", "John 3.13-21"],
             datetime.date(2008, 8, 3): [
                 "Isaiah 62.1-11",
-                "St. Paul's Second Epistle to Timothy 2.15-19", "John 6.39-47"],
+                "2 Timothy 2.15-19", "John 6.39-47"],
         }
         for d, refs in expected.items():
             r = L.compute_armenian_lectionary(d)

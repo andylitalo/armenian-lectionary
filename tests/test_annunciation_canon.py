@@ -20,6 +20,7 @@ import unittest
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from armenian_lectionary import engine  # noqa: E402
+from armenian_lectionary.book_names import served_citation  # noqa: E402
 
 PROPER = list(engine._ANNUNCIATION_PROPER)
 EASTER_FIRST, EASTER_LAST = (3, 22), (4, 25)
@@ -106,14 +107,15 @@ class TestTheCanonPerPosition(unittest.TestCase):
 
     def test_great_tuesday_validated_entry_is_in_the_order_of_the_offices(self):
         # Easter-5 is served by the validated table (2009, 2020), corrected on read to the
-        # same order (dev/source_corrections.READING_ORDER_FIXES).
+        # same order (dev/source_corrections.READING_ORDER_FIXES). Served, so PROPER's
+        # book heads are the NKJV's (book_names.py).
         for y in (2009, 2020):
             res = engine.compute_armenian_lectionary(datetime.date(y, 4, 7))
             self.assertEqual(
                 res["ReadingsList"],
-                ["Mark 12.13-44"] + PROPER
-                + ["Genesis 6.9-9.17", "Proverbs 9.1-10.6", "Isaiah 40.9-17",
-                   "Matthew 24.1-26.2"], str(y))
+                [served_citation(r) for r in ["Mark 12.13-44"] + PROPER
+                 + ["Genesis 6.9-9.17", "Proverbs 9.1-10.6", "Isaiah 40.9-17",
+                    "Matthew 24.1-26.2"]], str(y))
 
     def test_the_great_days_are_the_proper_then_the_whole_day(self):
         # p487.009-017: Palm Sunday, Great Thursday, Friday, Saturday, Easter.

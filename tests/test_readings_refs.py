@@ -35,11 +35,21 @@ class TestParseCitationRef(unittest.TestCase):
               "end_chapter": 10, "end_verse": 2, "citation": "Job 9.1-10.2"}])
 
     def test_multiword_book_head(self):
-        ref = engine._parse_citation_ref(
-            "St. Paul's Epistle to the Hebrews 12.18-27")[0]
-        self.assertEqual(ref["book"], "St. Paul's Epistle to the Hebrews")
-        self.assertEqual((ref["start_chapter"], ref["start_verse"]), (12, 18))
-        self.assertEqual((ref["end_chapter"], ref["end_verse"]), (12, 27))
+        ref = engine._parse_citation_ref("Song of Solomon 6.3-8")[0]
+        self.assertEqual(ref["book"], "Song of Solomon")
+        self.assertEqual((ref["start_chapter"], ref["start_verse"]), (6, 3))
+        self.assertEqual((ref["end_chapter"], ref["end_verse"]), (6, 8))
+
+    def test_numbered_nkjv_head(self):
+        ref = engine._parse_citation_ref("1 John 4.1-6")[0]
+        self.assertEqual(ref["book"], "1 John")
+        self.assertEqual((ref["start_chapter"], ref["start_verse"]), (4, 1))
+
+    def test_source_head_is_not_a_served_head(self):
+        # ReadingsRefs is parsed from the served (NKJV-headed) citations, so a source
+        # head reaching the parser means the rename was skipped: fail, do not serve it.
+        with self.assertRaises(ValueError):
+            engine._parse_citation_ref("St. Paul's Epistle to the Hebrews 12.18-27")
 
     def test_azariah_composite_splits_and_shares_citation(self):
         citation = "Daniel 3.1-23, Azariah. 1-68"
