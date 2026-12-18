@@ -527,8 +527,8 @@ in c.items() if v['is_fast']))"` — but the shape of it, and the warrant, is th
 | `fast_day` | 1 | same, but **never served** — see "The `fast_day` hole" below |
 | Great Lent, per day and per Sunday | 40 | **a reading of the season.** Neither the name nor the source carries a fast word. |
 | Holy Week (`great_monday` … `great_saturday`) | 6 | same |
-| Lazarus Saturday (`lazarus`) | 1 | **the maintainer's decision** (2026-12-18): the day belongs to Holy Week's fast. Also `is_comm`. |
 | the `Nth day of Advent` position labels | 5 | same |
+| Lazarus Saturday (`lazarus`) | 1 | **the maintainer's decision** (2026-12-18): the day belongs to Holy Week's fast. Also `is_comm`. |
 
 That split is the thing to keep in view, and it is checkable rather than editorial: **55 of
 the 107 ids have the word "Fast" in their own `approved_en`; the other 52 do not.** The

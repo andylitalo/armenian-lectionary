@@ -4159,7 +4159,7 @@ def compute_armenian_lectionary(target_date: datetime.date,
     Neither is the other's negation: they are both true on a named Lenten Sunday and both
     false on an ordinal-day label. Nor are they claims about the DATE -- ``is_fast`` says nothing
     about whether today is a fast day, which needs the feast/fast precedence rules this
-    engine does not implement, and which 727 days in range answer differently from any
+    engine does not implement, and which 701 days in range answer differently from any
     single component. **A new observance attribute is a new key here, never a new field.**
 
     ``ObservanceIds`` is the id projection of ``Observances`` -- the same ids, in the same
