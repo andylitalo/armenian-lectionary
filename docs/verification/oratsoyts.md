@@ -187,7 +187,8 @@ the publishers' own spans, printed every year. Two of those rest on the print's 
 rather than on a slip of the calendar: Isaiah 48.17–22 follows the 1895 division of the
 print's words (48:22), where Nor Ejmiatsin, which decides, has 21 verses; and 1 Kings
 7.40–51 follows the print's opening words «Եւ արար քիրամ» (7:40), not its number 7.38,
-which the print pass leaves open. The list, edition by edition, is in
+which stands: the print names the subject at the head of a reading (maintainer, 2026-12-11;
+`tonatsooyts-errata.md` §4). The list, edition by edition, is in
 [`oratsoyts-errata.md`](oratsoyts-errata.md).
 
 | Calendar | Engine | Print | Editions |
