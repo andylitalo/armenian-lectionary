@@ -1603,8 +1603,25 @@ the engine's packed days (§7); of the six A rows, the Genocide remembrance is m
 Tuesday, Thursday and Friday are only day headings in the print, the print's rubrics mention
 the dead without naming a commemoration, and it names no Barekendan for the Illuminator's
 fast; and the print names neither the prophet Elijah's
-commemoration nor Mijink. Longinus is one open case: the print writes the centurion
-«Ղուկիանոսի» (p538.067), the colophon's spelling for Lucian, and we keep «Ղունկիանոսի».
+commemoration nor Mijink.
+
+**Longinus the centurion keeps «Ղունկիանոսի»** (`longinus_the_centurion_joseph`). The print
+writes him «Ղուկիանոսի հարիւրապետին» (p538.067–068), the spelling its colophon puts for
+«Ղունկիանոսի», but nothing else consulted confirms that form for the centurion:
+
+| Witness | The centurion | Lucian the priest |
+|---|---|---|
+| Տօնացոյց 1915 | «Ղուկիանոսի հարիւրապետին» (p538.067) | «Ղուկիանոսի քահանային» (p544.035); the Callistratus canon still «Ղունկիանոսի քահանային» (p512.003) |
+| its colophon | — | «Ղուկիանոսի փոխանակ Ղունկիանոսի» (p642.025), naming no saint |
+| Antelias Օրացոյց 2020–2023, 2025 | «Ղունկիանոսի հարիւրապետին», every year (2025 text, line 5350) | «Ղունկիանոսի» (line 5872) |
+| Etchmiadzin Օրացոյց 2025 | «Ղունկիանոսի հարիւրապետին» (text lines 5003, 6662) | «Ղունկիանոսի» (lines 5476, 6768) |
+| sacredtradition.am | «Ղունկիանոսի» | «Ղունկիանոսի» |
+| grabar-ocr corpus | its translation of p538.067 reads "Longinus the Centurion"; GLOSSARY has no entry | "Lucian the Priest" |
+
+The Etchmiadzin Օրացոյց of 2020 has no text layer for these days. So the print stands alone
+for the centurion, and its editors' correction, which names no saint, reads as applied once
+too often. Lucian's fix (§11a) stands on the print's own two lines and the colophon; the
+calendars keep the older spelling for him too, which is the slip the 1915 editors corrected.
 
 ## Open questions — NOT corrected
 
