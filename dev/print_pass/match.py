@@ -10,11 +10,18 @@ A served citation is
 A printed citation no served one is matched to is then matched from its own side, to the
 closest served citation by the same rules (``near``), or listed with match ``none``.
 Nothing but the two citations is compared: no Bible text is read.
+
+A printed citation is read into the source's English book heads (``citations``), and the
+engine serves the NKJV's (``armenian_lectionary.book_names``): each comparison takes the
+printed side to the served head first, so the ``citation`` column keeps the source's head
+and the ``served`` column is verbatim.
 """
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+
+from armenian_lectionary.book_names import served_citation, served_head
 
 from .citations import PrintedCitation, Range, parse
 from .text import MISPRINTS
@@ -45,7 +52,7 @@ def _pos(ch: int, v: int) -> int:
 def near_kind(served: Range, printed: Range) -> tuple[int, str] | None:
     """(score, kind) when the printed range is near the served one, else None. A lower
     score is closer."""
-    if served.book != printed.book:
+    if served.book != served_head(printed.book):
         return None
     s0, s1 = _pos(served.ch, served.v1), _pos(served.ch2, served.v2)
     p0 = _pos(printed.ch, printed.v1)
@@ -86,7 +93,7 @@ def _misprint_meanings(printed: list[PrintedCitation],
     meant: dict[str, int] = {}
     for i, pc in enumerate(printed):
         if pc.line in misprints:
-            m = misprints[pc.line][1]
+            m = served_citation(misprints[pc.line][1])
             if m in meant:
                 raise ValueError(f"misprinted line {pc.line} holds two citations")
             meant[m] = i
@@ -99,7 +106,7 @@ def match(printed: list[PrintedCitation], served: dict[str, str],
     served citation left unmatched. Printed rows in book order, then served-only rows."""
     by_citation: dict[str, list[int]] = {}
     for i, pc in enumerate(printed):
-        by_citation.setdefault(str(pc.range), []).append(i)
+        by_citation.setdefault(served_citation(str(pc.range)), []).append(i)
     meant = _misprint_meanings(printed, misprints)
 
     links: dict[int, list[Row]] = {i: [] for i in range(len(printed))}

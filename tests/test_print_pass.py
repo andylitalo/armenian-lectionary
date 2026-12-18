@@ -133,7 +133,7 @@ class TestMatch(unittest.TestCase):
         served = {
             "Luke 2.8-20": "2026-12-25",                     # exact
             "Mark 8.27-9.12": "2026-03-01",                  # near: shift
-            "St. Paul's First Epistle to the Corinthians 15.20-33": "2026-08-01",
+            "1 Corinthians 15.20-33": "2026-08-01",          # near, under its NKJV head
             "Luke  2.22-40": "2026-02-14",                   # exact, spacing aside
             "Matthew 13.43-52": "2026-07-01",                # near: a registered misprint
             "1 Kings 19.11-16": "2026-07-02",                # near: a registered misprint
@@ -154,6 +154,15 @@ class TestMatch(unittest.TestCase):
         self.assertEqual(rows[("p900.008", "")], ("none", ""))
         self.assertEqual(match.served_counts(match.match(printed, served)),
                          {"exact": 3, "near": 4, "none": 1})
+
+    def test_a_printed_source_head_matches_its_served_nkjv_head(self):
+        # The print is read into the source's heads; the engine serves the NKJV's.
+        printed = [pc for pc in _printed() if pc.line == "p900.008"]
+        self.assertEqual(str(printed[0].range), "St. Peter's First Epistle General 2.1-10")
+        for served, how in (("1 Peter 2.1-10", ("exact", "")),
+                            ("1 Peter 2.1-11", ("near", "shift"))):
+            (row,) = match.match(printed, {served: "2026-06-29"})
+            self.assertEqual((row.served, row.match, row.how), (served,) + how)
 
     def test_two_misprints_meaning_one_citation_are_refused(self):
         misprints = {"p900.001": ("Luke 2.8-20", "Luke 2.8-21", ""),
@@ -218,7 +227,7 @@ class TestCommittedTable(unittest.TestCase):
                 ("p458.010", "Exodus 15.22-26", "Exodus 15.22-27"),
                 ("p499.063", "Mark 12.17-34", "Mark 12.18-34"),
                 ("p520.003", "St. Paul's First Epistle to the Corinthians 15.20-32",
-                 "St. Paul's First Epistle to the Corinthians 15.20-33")]:
+                 "1 Corinthians 15.20-33")]:
             (row,) = self.find(line)
             self.assertEqual((row["citation"], row["served"], row["match"]),
                              (printed, served, match.NEAR), line)
