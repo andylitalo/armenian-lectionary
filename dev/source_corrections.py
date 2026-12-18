@@ -176,11 +176,14 @@ def apply_presentation_eve_completion(date_iso, readings):
 #     prints no readings for the day). Decided by the
 #     maintainer, 2026-12-10 (docs/verification/oratsoyts.md, decision 1).
 #
-# Two more, decided by the maintainer on 2026-12-11, rest on the print's own words alone:
-# the chapter numeral is misprinted Գ (3) for Դ (4), and the site copies it. Both are
-# morning-office readings, which no Օրացոյց prints, and the ACHRCT Companion copies the
+# Two more, decided by the maintainer on 2026-12-11, rest on the print's own words: the
+# chapter numeral is misprinted Գ (3) for Դ (4), and the site copies it. Both are
+# morning-office readings, which no Օրացոյց prints, and the ACHRCT Companion lists the
 # numeral too. The glyph was read on the line image (closed loop, so Գ), and the words
 # place the reading in chapter 4; the content fits Pentecost week where chapter 3 does not.
+# The Ճաշոց (Jerusalem, 1967) prints both as chapter 4: Galatians «Գլ. Դ. 1» (PDF p.501,
+# printed 75) and Luke «Գլ. Դ. 14» (PDF pp.508-509, printed 82-83), read 2026-12-18
+# (docs/verification/chashots.md).
 #
 #   * Wednesday of Pentecost week. «Գաղ. Գ. 1. Զայս ասեմ. վ. 7. ժառանգ աստուծոյ» (First
 #     Volume p505.022-024): "Now I say" opens Galatians 4.1 and "heir of God" closes 4.7,
