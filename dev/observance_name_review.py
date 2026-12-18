@@ -109,14 +109,6 @@ FIELDS = ("status", "days", "last", "source_en", "id", "is_fast", "is_comm",
 # itself a transliteration, or the awkwardness is the source's English style rather than
 # an error. They are deliberately NOT corrected; this is the list to review.
 OPEN_QUESTIONS = {
-    "Saints Jacoc and Themistocles":
-        "'Jacoc' is not an English name. hy 'Յակովկայ' is the genitive of Յակովիկ "
-        "(a diminutive of Jacob/James), so this is plausibly 'Jacob' -- but 'Jacovk' or "
-        "'Hakovik' would transliterate the Armenian more closely. Which?",
-    "Saint Theodoron the Martyr":
-        "hy 'Աստուածատրոյ' is Astvatsatur, 'God-given' -- the Armenian name usually "
-        "rendered Theodore. 'Theodoron' looks like a half-declined Greek form. Should "
-        "this be 'Theodore the Martyr', or is Theodoron the intended distinct form?",
     "Staint Gregory the Illuminator's coming out of Pit":
         "Missing article, and lowercase 'coming' where the companion feast reads "
         "'Commitment to the Pit'. 'Coming out of the Pit'? Left alone as the source's "
@@ -143,13 +135,6 @@ OPEN_QUESTIONS = {
     "Saints Joachim and Anna, parents of the Holy Mother of God, and of Myrophores":
         "'and of Myrophores' is hard to parse; the Myrophores are the myrrh-bearing "
         "women. 'and of the Myrophores'?",
-    "Saints Vardan the General and His Companions - the 1036 Martyrs who died in the "
-    "Great Battle":
-        "Uses a hyphen where the source's own component separator is an em-dash. Left as "
-        "published because it sits INSIDE a component, but it may be meant as a break.",
-    "Commemoration of 318 Fathers of the Holy Council of Nicea (AD 325)":
-        "'Nicea' -- the usual English is Nicaea (or Nicea). Accepted as a variant, not "
-        "folded. Confirm the preferred form.",
     "Discovery of Relics of St. Gregoris the Catholicos of Aghvank, and the Holy Fathers "
     "Tatоul, Varus and Thomas, Anton and Cronides, and the Seven Herbivorous Hermits":
         "'Herbivorous Hermits' renders hy 'խոտաճարակացն' literally (grass-eating). The "
@@ -257,10 +242,11 @@ NO_ID_REASONS = {
         "are their own rows with their own ids (fast_day, remembrance_of_the_ten), so the "
         "day resolves component-wise to the pair.",
     "Saint Theodore the General":
-        "no id (retired theodore_the_general): published on exactly one day out of 9,861 "
-        "(2016-02-13), where every other year at that coordinate says Theodore the TYRON "
-        "-- which is what the table serves (id theodore_the_tyron). A source one-off, not "
-        "a second observance.",
+        "no id (retired theodore_the_general): this English was published on exactly one "
+        "day out of 9,861 (2016-02-13). Its Armenian (Սրբոյն Թէոդորոսի զօրավարին) and "
+        "coordinate are those of theodore_the_tyron, which the table serves every year and "
+        "whose approved_en is also St. Theodore the General (print p467.041). One "
+        "observance, not two.",
 }
 NO_ID_REASONS.update({src: _PACKED_DAY for src in (
     "Saint Sargis the Warrior and his son Martiros and his Fourteen Soldiers, and Saints "
