@@ -33,6 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from armenian_lectionary import compute_armenian_lectionary  # noqa: E402
+from armenian_lectionary.book_names import served_head  # noqa: E402
 
 WEEKDAYS = ["Բշ", "Գշ", "Դշ", "Եշ", "Ուր", "Շբ", "Կիր"]  # Monday=0, as date.weekday()
 # Holy Week spelled out (Antelias: "ԱՒԱԳ ԵՐԿՈՒՇԱԲԹԻ. ԲՁ.", "ԱՒԱԳ ԵՐԿՈՒՇԱԲԱԹ։ ԲՁ.")
@@ -42,8 +43,9 @@ _SPELLED = {"ԵՐԿՈՒՇԱԲ": "Բշ", "ԵՐԵՔՇԱԲ": "Գշ", "ՉՈՐԵՔՇ�
 MONTHS = ["ՅՈՒՆՈՒԱՐ", "ՓԵՏՐՈՒԱՐ", "ՄԱՐՏ", "ԱՊՐԻԼ", "ՄԱՅԻՍ", "ՅՈՒՆԻՍ",
           "ՅՈՒԼԻՍ", "ՕԳՈՍՏՈՍ", "ՍԵՊՏԵՄԲԵՐ", "ՀՈԿՏԵՄԲԵՐ", "ՆՈՅԵՄԲԵՐ", "ԴԵԿՏԵՄԲԵՐ"]
 
-# The engine's canonical English book head -> every printed abbreviation seen
-# for it, written as printed. Lookups ignore periods and spaces, so "Բ Կորնթ.",
+# The source's English book head -> every printed abbreviation seen for it, written
+# as printed. BOOKS maps each abbreviation to the head the engine SERVES in
+# ReadingsRefs (book_names.served_head: "Romans", not the source's long head). Lookups ignore periods and spaces, so "Բ Կորնթ.",
 # "Բ.Կր" and "Բ Կր." need only be listed once each by their letters.
 _BOOK_ABBREVIATIONS = {
     "Genesis": "Ծննդ Ծն", "Exodus": "Ելք", "Leviticus": "Ղեւտ Ղւ", "Numbers": "Թուոց Թւ",
@@ -79,7 +81,8 @@ _BOOK_ABBREVIATIONS = {
     "St. Paul's Epistle to Titus": "Տիտ",
     "St. Paul's Epistle to the Hebrews": "Եբր",
 }
-BOOKS = {abbr: book for book, abbrs in _BOOK_ABBREVIATIONS.items() for abbr in abbrs.split()}
+BOOKS = {abbr: served_head(book)
+         for book, abbrs in _BOOK_ABBREVIATIONS.items() for abbr in abbrs.split()}
 
 
 def book_of(printed: str) -> str | None:
