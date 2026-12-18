@@ -22,6 +22,7 @@ days the engine ships from the pre-Lent cohort tier (Source == "first-volume-coh
 never globally.
 """
 
+import copy
 import datetime
 import functools
 import json
@@ -1057,7 +1058,7 @@ def apply_ground_truth(text):
     return _OBSERVANCE_SEP.join(lookup.get(c, c) for c in text.split(_OBSERVANCE_SEP))
 
 
-def apply_source_corrections(day):
+def apply_source_corrections(day, rewrites=None):
     """Apply the on-read source corrections to a cached reference-day dict, in place.
 
     Single home for the corrections every reference_data reader must apply identically:
@@ -1067,7 +1068,10 @@ def apply_source_corrections(day):
     James and Simon, the reviewed
     ground-truth names, and the Cyrillic-homoglyph fold on the English feast text. Returns
     ``day`` for convenience. (Caches are git-ignored/local and may predate these fixes, so
-    they are applied on read, not assumed baked into the cache.)"""
+    they are applied on read, not assumed baked into the cache.)
+
+    Pass a dict as ``rewrites`` to learn which ``DAY_REWRITES`` fired: it is updated with
+    ``apply_day_rewrites``'s result."""
     day["readings"] = apply_reading_order(day.get("date", ""), day.get("readings", []))
     day["readings"] = apply_book_name_fixes(day.get("readings", []))
     day["readings"] = apply_presentation_eve_completion(
@@ -1076,9 +1080,30 @@ def apply_source_corrections(day):
     day["feast"] = normalize_position_label(
         normalize_confusables(apply_ground_truth(day.get("feast", ""))),
         day.get("date", ""))
-    apply_nicholas_joined_saturday(day)
-    apply_james_and_simon_readings(day)
+    fired = apply_day_rewrites(day)
+    if rewrites is not None:
+        rewrites.update(fired)
     return day
+
+
+# The corrections that replace what the source states for a whole day (its feast, its
+# readings, or both) rather than repair its text. Applied last, in this order. A reader
+# pairing a day with the source's own page in another language (dev/fetch_translations)
+# asks which of these fired, because the source's page still carries what was replaced.
+DAY_REWRITES = (apply_nicholas_joined_saturday, apply_james_and_simon_readings)
+
+
+def apply_day_rewrites(day):
+    """Apply ``DAY_REWRITES`` to ``day`` in place. Returns ``{correction name: [fields
+    it changed]}`` ("feast", "readings"), empty when none fired."""
+    fired = {}
+    for fix in DAY_REWRITES:
+        before = {k: copy.deepcopy(day.get(k)) for k in ("feast", "readings")}
+        fix(day)
+        changed = [k for k in ("feast", "readings") if day.get(k) != before[k]]
+        if changed:
+            fired[fix.__name__] = changed
+    return fired
 
 
 def canonical_commem(commem):

@@ -1,0 +1,3 @@
+# Generated TSVs are written with LF by their dev/ writers; keep a spreadsheet save from
+# committing CRLF back into them.
+*.tsv text eol=lf
