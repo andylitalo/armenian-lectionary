@@ -87,7 +87,8 @@ February 14 at Easter−42; 17 days in 1924–2532, 2 in 2001–2027 (2016, 2027
   Sunday's three at the Liturgy; Luke 4.42–5.11 at the morning service. For 2016-02-14 it
   also keeps the Sunday's readings (cross-source check of 2026-12-14). It lists the
   Liturgy first and the morning service after, a display order, not an order of the
-  offices. sacredtradition.am, 2016-02-14: the feast alone. No Օրացոյց to hand.
+  offices. sacredtradition.am, 2016-02-14: the feast alone. Vemkar, 2016-02-14: the
+  feast alone (night office, morning office, Liturgy). No Օրացոյց to hand.
 - **Engine.** The feast's readings; Isaiah 33.2–22, Romans 12.1–13.10, Matthew 5.17–48
   (IR-10). Luke 4.42–5.11 is not read: the feast's morning office reads «զերեկոյեան գիրքն
   եւ զաւետարանն» (p463.051–053) where the Sunday's morning Gospel would stand
@@ -302,7 +303,12 @@ Antelias Օրացոյց for 2021-02-14 follows that: at the morning office it re
 evening's Book and Gospel, with no Matthew 6.22–7.27, and at Midday the feast's four and
 the Sunday's three. The Armenian Liturgical Companion keeps Matthew 6.22–7.27 at the
 morning service on 2021-02-14 (with the burial Gospel, Matthew 27.57–61, which the engine
-does not serve, §11), and Luke 4.42–5.11 on 2016-02-14 and 2027-02-14. The maintainer
+does not serve, §11), and Luke 4.42–5.11 on 2016-02-14 and 2027-02-14. Vemkar's post for
+2021-02-14 lists, without service headings, the feast's fourteen readings, then Matthew
+6.22–7.27, then the Sunday's three; its post for 2016-02-14 has the feast alone, under
+night office, morning office and Liturgy, with none of the Second Sunday's readings. So
+on the morning Gospel the sources split: Antelias and sacredtradition.am leave it out, the
+Companion and Vemkar 2021 keep it. The maintainer
 dropped both: the engine serves the feast's readings, then the Sunday's Midday three. The
 Barekendan of the Catechumens (Easter−70) prints a Midday set only (p462.038–049). Still
 open: Etchmiadzin's practice (an Etchmiadzin Օրացոյց for 2021, 2010 or 1999 would show

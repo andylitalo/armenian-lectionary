@@ -401,7 +401,9 @@ night office: "and if it falls on a Sunday, read the Gospel of the Myrrhbearers"
 «Գիրք եւ Աւետարան Բարեկենդանի», the Sunday's three. At the morning office it reads
 «Գիրքն եւ զԱւետարանն երեկոյինն են», the evening's Book and Gospel, and no Matthew
 6.22–7.27 (`calendar-checks.md` note 4). sacredtradition.am has the feast alone on that
-day.
+day. Vemkar's post lists, without service headings, the feast's fourteen readings, then
+Matthew 6.22–7.27, then the Sunday's three: it keeps the morning Gospel, as the Companion
+does.
 
 **Would change.** Three readings added on 1999-, 2010- and 2021-02-14 and every later
 year of the type.
@@ -547,8 +549,8 @@ both on the day (p571.022–024).
 and then the Sunday's three at the Liturgy, and Luke 4.42–5.11 at the morning service;
 for 2016-02-14 it also keeps the Second Sunday of Lent's readings (cross-source check of
 2026-12-14).
-sacredtradition.am serves the feast alone on 2016-02-14. No calendar to hand covers a
-Sunday after the Nativity.
+sacredtradition.am and Vemkar's post serve the feast alone on 2016-02-14. No calendar to
+hand covers a Sunday after the Nativity.
 
 **Stance.** The maintainer, 2026-12-13: "I'd rather err on the side of keeping readings
 than omitting them if it's not clear, and note these as future work needing more
