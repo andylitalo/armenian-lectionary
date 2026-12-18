@@ -43,7 +43,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2027-02-11	Thu	Great Lent	validated-table	1	fourth_day_of_great_lent	Fourth day of Great Lent	Դ օր Մեծի պահոց
 2027-02-12	Fri	Great Lent	validated-table	1	fifth_day_of_great_lent	Fifth day of Great Lent	Ե օր Մեծի պահոց
 2027-02-13	Sat	Presentation	first-volume-composite	2	sixth_day_of_great_lent — theodore_the_tyron	Sixth day of Great Lent — St. Theodore the General	Զ օր Մեծի պահոց — Սրբոյն Թէոդորոսի զօրավարին
-2027-02-14	Sun	Immovable Feast	validated-table	2	second_sunday_of_great_lent — presentation_of_our_lord	Second Sunday of Great Lent: Sunday of the Expulsion — PRESENTATION OF OUR LORD TO THE TEMPLE	Բ կիւրակէ Մեծի պահոց (Արտաքսման) — ՏԵԱՌՆԸՆԴԱՌԱՋ (տօն քառասնօրեայ գալստեանն Քրիստոսի ի Տաճարն)
+2027-02-14	Sun	Immovable Feast	generative-composite	2	second_sunday_of_great_lent — presentation_of_our_lord	Second Sunday of Great Lent: Sunday of the Expulsion — PRESENTATION OF OUR LORD TO THE TEMPLE	Բ կիւրակէ Մեծի պահոց (Արտաքսման) — ՏԵԱՌՆԸՆԴԱՌԱՋ (տօն քառասնօրեայ գալստեանն Քրիստոսի ի Տաճարն)
 2027-02-15	Mon	Great Lent	validated-table	1	eighth_day_of_great_lent	Eighth day of Great Lent	Ը օր Մեծի պահոց
 2027-02-16	Tue	Great Lent	validated-table	1	ninth_day_of_great_lent	Ninth day of Great Lent	Թ օր Մեծի պահոց
 2027-02-17	Wed	Great Lent	validated-table	1	tenth_day_of_great_lent	Tenth day of Great Lent	Ժ օր Մեծի պահոց
@@ -77,7 +77,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2027-03-17	Wed	Great Lent	validated-table	1	thirty_eighth_day_of_great_lent	Thirty Eighth day of Great Lent	ԼԸ օր Մեծի պահոց
 2027-03-18	Thu	Great Lent	validated-table	1	thirty_ninth_day_of_great_lent	Thirty Ninth day of Great Lent	ԼԹ օր Մեծի պահոց
 2027-03-19	Fri	Great Lent	validated-table	1	fortieth_day_of_great_lent	Fortieth day of Great Lent	Խ օր Մեծի պահոց
-2027-03-20	Sat	Great Lent	validated-table	2	forty_first_day_of_great_lent — lazarus	Forty First day of Great Lent — Remembrance of the Raising of Lazarus	ԽԱ օր Մեծի պահոց — Յիշատակ յարութեան Ղազարու
+2027-03-20	Sat	Great Lent	validated-table	1	lazarus	Remembrance of the Raising of Lazarus	Յիշատակ յարութեան Ղազարու
 2027-03-21	Sun	Holy Week	validated-table	1	palm_sunday	Palm Sunday	Ծաղկազարդ
 2027-03-22	Mon	Holy Week	validated-table	1	great_monday	Great Monday	Աւագ երկուշաբթի
 2027-03-23	Tue	Holy Week	validated-table	2	great_tuesday — ten_virgins	Great Tuesday — Remembrance of the Ten Virgins	Աւագ երեքշաբթի — Յիշատակ տասն կուսանացն
@@ -224,7 +224,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2027-08-11	Wed	Assumption Cycle	validated-table	1	assumption_fast_day_3	Third day of the Fast of the Assumption of the Holy Mother of God	Գ օր Սուրբ Աստուածածնի Վերափոխման պահոց
 2027-08-12	Thu	Assumption Cycle	validated-table	1	assumption_fast_day_4	Fourth day of the Fast of the Assumption of the Holy Mother of God	Դ օր Սուրբ Աստուածածնի Վերափոխման պահոց
 2027-08-13	Fri	Assumption Cycle	validated-table	1	assumption_fast_day_5	Fifth day of the Fast of the Assumption of the Holy Mother of God	Ե օր Սուրբ Աստուածածնի Վերափոխման պահոց
-2027-08-14	Sat	Assumption Cycle	validated-table	1	feast_of_dedication_of_etchmiadzin	Feast of Shoghagat, the Dedication of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator	Տօն Շողակաթի Սուրբ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի Լուսաւորչին; Նաւակատիք
+2027-08-14	Sat	Assumption Cycle	validated-table	1	feast_of_dedication_of_etchmiadzin	Feast of Shoghagat of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator	Տօն Շողակաթի Սուրբ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի Լուսաւորչին; Նաւակատիք
 2027-08-15	Sun	Assumption Cycle	validated-table	1	assumption_of_the_holy	ASSUMPTION OF THE HOLY MOTHER OF GOD	ՎԵՐԱՓՈԽՈՒՄՆ Ս. ԱՍՏՈՒԱԾԱԾՆԻ
 2027-08-16	Mon	After the Assumption	validated-table	2	second_day_of_assumption — remembrance_of_the_dead	Second day of the Assumption of the Holy Mother of God — Remembrance of the Dead	Բ օր Աստուածածնի Վերափոխման — Յիշատակ մեռելոց
 2027-08-17	Tue	After the Assumption	validated-table	1	third_day_of_assumption	Third day of the Assumption of the Holy Mother of God	Գ օր Աստուածածնի Վերափոխման
@@ -252,7 +252,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2027-09-08	Wed	Feast	validated-composite	2	holy_cross_fast_day_3 — feast_of_the_birth_of_st_mary	Third day of the Fast of the Holy Cross — Feast of the Birth of Holy Virgin Mary from Anna	Գ օր Ս. Խաչի պահոց — Տօն Ծննդեան սրբուհւոյ Կուսին Մարիամու յԱննայէ
 2027-09-09	Thu	Exaltation of the Cross Cycle	validated-table	1	holy_cross_fast_day_4	Fourth day of the Fast of the Holy Cross	Դ օր Ս. Խաչի պահոց
 2027-09-10	Fri	Exaltation of the Cross Cycle	validated-table	1	holy_cross_fast_day_5	Fifth day of the Fast of the Holy Cross	Ե օր Ս. Խաչի պահոց
-2027-09-11	Sat	Exaltation of the Cross Cycle	validated-table	1	feast_of_holy_church_for_dedication_of_holy_cross	Feast of the Dedication of the Holy Church and Forefeast of the Holy Cross	Տօն Սրբոյ Եկեղեցւոյ ի նաւակատիս Սրբոյ Խաչին; Նաւակատիք
+2027-09-11	Sat	Exaltation of the Cross Cycle	validated-table	1	feast_of_holy_church_for_dedication_of_holy_cross	Feast of the Holy Church and Forefeast of the Holy Cross	Տօն Սրբոյ Եկեղեցւոյ ի նաւակատիս Սրբոյ Խաչին; Նաւակատիք
 2027-09-12	Sun	Exaltation of the Cross Cycle	validated-table	1	exaltation_of_the_holy_cross	EXALTATION OF THE HOLY CROSS	ԽԱՉՎԵՐԱՑ
 2027-09-13	Mon	After the Exaltation of the Cross	validated-table	2	feast_of_the_holy_cross — remembrance_of_the_dead	Feast of the Holy Cross — Remembrance of the Dead	Տօն է Ս. Խաչի — Յիշատակ մեռելոց
 2027-09-14	Tue	After the Exaltation of the Cross	validated-table	1	feast_of_the_holy_church	Feast of the Holy Church	Տօն է Ս. Եկեղեցւոյ

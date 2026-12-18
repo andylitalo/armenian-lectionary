@@ -576,13 +576,13 @@
   "is_fast": false
  },
  "feast_of_dedication_of_etchmiadzin": {
-  "en": "Feast of Shoghagat, the Dedication of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator",
+  "en": "Feast of Shoghagat of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator",
   "hy": "Տօն Շողակաթի Սուրբ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի Լուսաւորչին; Նաւակատիք",
   "is_comm": true,
   "is_fast": false
  },
  "feast_of_holy_church_for_dedication_of_holy_cross": {
-  "en": "Feast of the Dedication of the Holy Church and Forefeast of the Holy Cross",
+  "en": "Feast of the Holy Church and Forefeast of the Holy Cross",
   "hy": "Տօն Սրբոյ Եկեղեցւոյ ի նաւակատիս Սրբոյ Խաչին; Նաւակատիք",
   "is_comm": true,
   "is_fast": false
@@ -802,12 +802,6 @@
   "hy": "ԽԱ օր Յինանց",
   "is_comm": false,
   "is_fast": false
- },
- "forty_first_day_of_great_lent": {
-  "en": "Forty First day of Great Lent",
-  "hy": "ԽԱ օր Մեծի պահոց",
-  "is_comm": false,
-  "is_fast": true
  },
  "forty_fourth_day_of_eastertide": {
   "en": "Forty Fourth day of Eastertide",
@@ -1245,7 +1239,7 @@
   "en": "Remembrance of the Raising of Lazarus",
   "hy": "Յիշատակ յարութեան Ղազարու",
   "is_comm": true,
-  "is_fast": false
+  "is_fast": true
  },
  "longinus_the_centurion_joseph": {
   "en": "Sts. Longinus the Centurion, Joseph the Father of God, Joseph of Arimathea and Lazarus the Friend of Christ and His Sisters Martha and Mary",

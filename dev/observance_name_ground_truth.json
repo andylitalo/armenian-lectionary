@@ -390,12 +390,12 @@
   "status": "fixed"
  },
  "Feast of Dedication of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator": {
-  "approved_en": "Feast of Shoghagat, the Dedication of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator",
+  "approved_en": "Feast of Shoghagat of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator",
   "approved_hy": "Տօն Շողակաթի Սուրբ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի Լուսաւորչին — Նաւակատիք",
   "id": "feast_of_dedication_of_etchmiadzin",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: ours, with the part of the ACHRCT Armenian Liturgical Companion (companion.achrct.org)'s wording the Armenian supports, in our house style: adds the feast's name Shoghagat (Շողակաթի); keeps \"Dedication\", which the Companion drops but the Armenian has (Նաւակատիք); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style (Illuminator, ours, for its Enlightener); maintainer's decision 2026-12-18, issue #96: the print names the day «Տօն է Շողակաթին սրբոյ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի մերոյ Լուսաւորչին» (p520.023-025; canon heading «Կանոն սրբոյ Շողակաթին, այսինքն սրբոյ Էջմիածնի», p520.021-022), with no «Նաւակատիք». The trailing «— Նաւակատիք» in the Armenian is not part of the name: both Sees' calendars set it off as a separate day note on all five great-feast eves, and this Saturday is the eve of the Assumption. So there is no \"Dedication\", and the feast's own name, Shoghagat (Շողակաթին), is served. Distinct from feast_of_holy_etchmiadzin, the print's separate Etchmiadzin feast on the 2nd Sunday after Pentecost (p508.037-040). The id keeps its old words; ids never change; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Տօն Շողակաթի Սուրբ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի Լուսաւորչին — Նաւակատիք",
   "status": "fixed"
  },
@@ -410,12 +410,12 @@
   "status": "fixed"
  },
  "Feast of Holy Church in Dedication of Holy Cross": {
-  "approved_en": "Feast of the Dedication of the Holy Church and Forefeast of the Holy Cross",
+  "approved_en": "Feast of the Holy Church and Forefeast of the Holy Cross",
   "approved_hy": "Տօն Սրբոյ Եկեղեցւոյ ի նաւակատիս Սրբոյ Խաչին — Նաւակատիք",
   "id": "feast_of_holy_church_for_dedication_of_holy_cross",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: clearer: dedication of the Church, forefeast of the Cross; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "3.0.0: ours, with the part of the ACHRCT Armenian Liturgical Companion (companion.achrct.org)'s wording the Armenian supports, in our house style: maintainer's decision 2026-12-18: the print reads «Շաբաթ. Տօն է սրբոյ Եկեղեցւոյ ՚ի Նաւակատիս սրբոյ Խաչին» (p528.038-039), a feast of the Holy Church on the Navakatik (eve, forefeast) of the Holy Cross. Nothing is dedicated: neither the source's \"in Dedication of Holy Cross\" nor the Companion's \"the Dedication of the Holy Church\" is served; the Companion's \"Forefeast of the Holy Cross\" renders «՚ի Նաւակատիս սրբոյ Խաչին». The id keeps its old words; ids never change; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Տօն Սրբոյ Եկեղեցւոյ ի նաւակատիս Սրբոյ Խաչին — Նաւակատիք",
   "status": "fixed"
  },
@@ -942,10 +942,10 @@
  "Forty First day of Great Lent": {
   "approved_en": "Forty First day of Great Lent",
   "approved_hy": "ԽԱ օր Մեծի պահոց",
-  "id": "forty_first_day_of_great_lent",
+  "id": "",
   "is_comm": "",
-  "is_fast": "x",
-  "note": "",
+  "is_fast": "",
+  "note": "no id (retired forty_first_day_of_great_lent, 3.0.0, issue #82): the engine does not serve this label on any day. The source prints it on Lazarus Saturday (Easter-8); the 1915 Tonats'oyts ends the Forty Days on the Friday before (Easter-9), resumes the Hangstean sharakan on the Saturday (p470.090-p471.002, against p466.042-043) and names the day 'Lazarus's resurrection' in the Second Volume (p610.059). Declined in observance_ids._DECLINED_POSITION_LABELS_EN/_HY; docs section 5.",
   "source_hy": "ԽԱ օր Մեծի պահոց",
   "status": "ok"
  },
@@ -1644,7 +1644,7 @@
   "approved_hy": "Յիշատակ յարութեան Ղազարու",
   "id": "lazarus",
   "is_comm": "x",
-  "is_fast": "",
+  "is_fast": "x",
   "note": "",
   "source_hy": "Յիշատակ յարութեան Ղազարու",
   "status": "ok"

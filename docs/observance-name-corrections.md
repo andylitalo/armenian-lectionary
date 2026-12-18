@@ -95,8 +95,9 @@ it is checked against. The rule:
   Antiochene Cyprian and Justina), `gregory_the_illuminator_sons_and_grandsons` (calls Daniel
   a grandson), `patriarchs_barlaam_anthimus_irenaeus` (drops `Patriarchs`, հայրապետացն) and
   `menas_hermogenes_eugraphus_and_poor_men` (`Patriarch of Alexandria`, which the Armenian
-  does not say). Four take ours plus only the part the Armenian supports: Etchmiadzin's
-  feast keeps `Dedication` (Նաւակատիք), `St. Anthony the Hermit` takes the English name but
+  does not say). Four take ours plus only the part the Armenian supports: the Holy Cross
+  Saturday keeps our `Feast of the Holy Church` and takes only the Companion's `Forefeast of
+  the Holy Cross` (below), `St. Anthony the Hermit` takes the English name but
   keeps the print's `ճգնաւորին` (p461.003) over the Companion's `the Great`,
   `patriarchs_ignatius_the_bishop` keeps `Patriarchs` while taking Niphigerd for Marv, and
   `ghevond` names the Ghevondian priests (p465.042 «Ղեւոնդեանց քահանայից») rather than the
@@ -116,6 +117,29 @@ it is checked against. The rule:
   Companion's `Remembrance of the Holy Martyrs of the Armenian Genocide`, which agrees with
   it, in English; neither calendar has `(1915)`. The row's note gives each edition's lines.
   The maintainer decided this on 2026-12-11.
+- **`Նաւակատիք` is not dedication.** Two names rendered it so, and the maintainer decided
+  both on 2026-12-18 from the print:
+  - `feast_of_dedication_of_etchmiadzin` (the Saturday before the Assumption) serves `Feast
+    of Shoghagat of Holy Etchmiadzin, According to the Vision of St. Gregory the
+    Illuminator`, with no `Dedication` (issue #96). The print names it «Տօն է Շողակաթին
+    սրբոյ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի մերոյ Լուսաւորչին» (p520.023–025, under the
+    canon heading «Կանոն սրբոյ Շողակաթին, այսինքն սրբոյ Էջմիածնի», p520.021–022), with no
+    «Նաւակատիք». The Armenian's trailing `— Նաւակատիք` is a note on the day, not part of
+    its name: the calendars of both Sees set «Նաւակատիք» off as a separate day note on all
+    five great-feast eves, as the source does on Holy Saturday (*Known gap* in §4b). The
+    print also keeps a separate Etchmiadzin feast on the second Sunday after Pentecost
+    (p508.037–040), which is `feast_of_holy_etchmiadzin`, so the two stay distinct. The
+    Companion's wording, in our house style, is what is served (`Illuminator` is ours, for
+    its `Enlightener`).
+  - `feast_of_holy_church_for_dedication_of_holy_cross` (the Saturday before the
+    Exaltation) serves `Feast of the Holy Church and Forefeast of the Holy Cross`. The print
+    reads «Շաբաթ. Տօն է սրբոյ Եկեղեցւոյ ՚ի Նաւակատիս սրբոյ Խաչին» (p528.038–039): a feast of
+    the Holy Church, kept on the Navakatik (the eve, or forefeast) of the Holy Cross. The
+    Church is not dedicated, so neither the source's `in Dedication of Holy Cross` nor the
+    Companion's `the Dedication of the Holy Church` is served; its `Forefeast of the Holy
+    Cross` renders «՚ի Նաւակատիս սրբոյ Խաչին».
+
+  Neither id changes, though both still say `dedication`: ids never change.
 - **Its spellings are corrected where they are slips**, and the row's note says so (14 ids):
   `Bythnia`, `Lyconia`, `Trebizonde`, `Onophrius`, `Euphraxis`, `Theopistus`,
   `Aquiphesimeus`, `Cesarea` and others, and the French `Lucien`, `Damien`, `Eugene`, become
@@ -573,6 +597,52 @@ Reordered from `[Weekday-genitive] պահք` (`Ուրբաթի պահք`, `Չոր
 convention as the Illuminator fast directly above — a plain editorial word-order preference
 on maintainer-supplied text, on explicit request, with no source text of any kind on either
 side of the change to be consistent or inconsistent with.
+
+### Lazarus Saturday is not the Forty First day of Great Lent
+
+| | Source | Served |
+|---|---|---|
+| en | `Forty First day of Great Lent — Remembrance of the Raising of Lazarus` | `Remembrance of the Raising of Lazarus` |
+| hy | `ԽԱ օր Մեծի պահոց — Յիշատակ յարութեան Ղազարու` | `Յիշատակ յարութեան Ղազարու` |
+
+Every Lazarus Saturday (Easter−8): 26 days in the English cache, 27 in 2001–2027, with any
+coinciding feast kept after the name (2001-04-07 serves `Remembrance of the Raising of
+Lazarus — Annunciation to the Virgin Mary`). The source is consistent with itself here,
+in both languages, so the warrant is not self-contradiction. It is the governing print,
+which this document's rules do not otherwise appeal to, and the maintainer's decision of
+2026-12-16 (issue #82):
+
+- the 1915 Տօնացոյց ends Lent's forty days on the Friday before, Easter−9, and treats
+  Lazarus Saturday as outside them: it resumes on that day the Hangstean sharakan the fast
+  omits (p470.090–p471.002, against p466.042–043);
+- the Second Volume names the day `Ղազարու յարութիւն`, Lazarus's resurrection (p610.059),
+  not by a Lenten day number;
+- none of the seven Օրացոյց editions to hand (Antelias 2020–2023 and 2025, Etchmiadzin 2020
+  and 2025) numbers the day, though each numbers the Fortieth day before it.
+
+**What changed.** The Great Lent family in `engine._POSITION_FAMILIES` stops at Easter−9,
+`dev/build_table.unanimous_feast` drops the label from the table
+(`engine._UNSERVED_POSITION_LABELS`), and its id `forty_first_day_of_great_lent` is retired
+in `build_observance_catalog._RETIRED_IDS`. The id had shipped, so a consumer that stored it
+holds an id that is no longer served; the CHANGELOG names it. The readings do not change
+(IR-11 governs them).
+
+**Registration.** The source still prints the label, so the engine serving less is declared,
+as in §6e: `observance_ids._DECLINED_POSITION_LABELS_EN` and `_DECLINED_POSITION_LABELS_HY`.
+`dev/verify_position_labels.py` counts its 26 days under `DECLINED` (238 in all, pinned as
+an equality by `POSITION_DECLINED_DAYS` in `tests/test_label_rules.py`); `hy_discrepancy`
+counts the 2 cached Armenian days as `DECLINED` (`HY_DECLINED_DAYS`, 20 → 22); and the
+review row keeps `source_en` with an empty id and a note saying why.
+
+**The fast mark.** The retired id was marked `is_fast`, and it was the only component of
+the day's name that was. The day keeps a fast mark: `lazarus` is now marked `is_fast` as
+well as `is_comm`, like the Lenten Sundays that are both. The maintainer's decision
+(2026-12-18): Lazarus Saturday is a fast day "in the sense that it's part of Holy Week,
+which is a fast", so it is marked like those days. `lazarus` is served on Easter−8 only, so
+the mark lands on exactly the 27 Lazarus Saturdays of 2001–2027 and nowhere else. The print
+marks no day of Lent as a fast. The Etchmiadzin Օրացոյց editions print «Պահք»
+on every day of Holy Week, Great Saturday included, and not on Lazarus Saturday; that
+evidence is recorded here and not followed.
 
 ---
 

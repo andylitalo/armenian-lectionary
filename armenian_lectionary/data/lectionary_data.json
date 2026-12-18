@@ -772,7 +772,7 @@
      "Wisdom 7.21-24",
      "Isaiah 11.1-4",
      "St. John's First Epistle General 4.1-6",
-     "Luke 3.14-22",
+     "Luke 4.14-22",
      "Jeremiah 1.1-10",
      "Jeremiah 38.1-13",
      "St. Peter's Second Epistle General 2.9-22",
@@ -2258,7 +2258,7 @@
     "readings": [
      "1 Samuel 16.12-14",
      "Zechariah 12.8-10",
-     "St. Paul's Epistle to the Galatians 3.1-7",
+     "St. Paul's Epistle to the Galatians 4.1-7",
      "Matthew 1.18-21",
      "St. Paul's Epistle to the Romans 2.2-11",
      "Matthew 8.18-27",
@@ -3342,7 +3342,7 @@
      "Wisdom 7.21-24",
      "Isaiah 11.1-4",
      "St. John's First Epistle General 4.1-6",
-     "Luke 3.14-22",
+     "Luke 4.14-22",
      "Jeremiah 1.1-10",
      "Jeremiah 38.1-13",
      "St. Peter's Second Epistle General 2.9-22",
@@ -3920,7 +3920,7 @@
      "Wisdom 7.21-24",
      "Isaiah 11.1-4",
      "St. John's First Epistle General 4.1-6",
-     "Luke 3.14-22",
+     "Luke 4.14-22",
      "Jeremiah 1.1-10",
      "Jeremiah 38.1-13",
      "St. Peter's Second Epistle General 2.9-22",
@@ -4456,7 +4456,7 @@
      "Wisdom 7.21-24",
      "Isaiah 11.1-4",
      "St. John's First Epistle General 4.1-6",
-     "Luke 3.14-22",
+     "Luke 4.14-22",
      "Jeremiah 1.1-10",
      "Jeremiah 38.1-13",
      "St. Peter's Second Epistle General 2.9-22",
@@ -6701,7 +6701,7 @@
     "readings": [
      "1 Samuel 16.12-14",
      "Zechariah 12.8-10",
-     "St. Paul's Epistle to the Galatians 3.1-7",
+     "St. Paul's Epistle to the Galatians 4.1-7",
      "Matthew 1.18-21",
      "St. Paul's Epistle to the Romans 2.2-11",
      "Matthew 8.18-27",
@@ -7909,7 +7909,7 @@
     "readings": [
      "1 Samuel 16.12-14",
      "Zechariah 12.8-10",
-     "St. Paul's Epistle to the Galatians 3.1-7",
+     "St. Paul's Epistle to the Galatians 4.1-7",
      "Matthew 1.18-21",
      "St. Paul's Epistle to the Romans 2.2-11",
      "Matthew 8.18-27",
@@ -8568,7 +8568,7 @@
      "Wisdom 7.21-24",
      "Isaiah 11.1-4",
      "St. John's First Epistle General 4.1-6",
-     "Luke 3.14-22",
+     "Luke 4.14-22",
      "Jeremiah 1.1-10",
      "Jeremiah 38.1-13",
      "St. Peter's Second Epistle General 2.9-22",
@@ -9435,7 +9435,7 @@
     "readings": [
      "1 Samuel 16.12-14",
      "Zechariah 12.8-10",
-     "St. Paul's Epistle to the Galatians 3.1-7",
+     "St. Paul's Epistle to the Galatians 4.1-7",
      "Matthew 1.18-21",
      "St. Paul's Epistle to the Romans 2.2-11",
      "Matthew 8.18-27",
@@ -11292,7 +11292,7 @@
      "Wisdom 7.21-24",
      "Isaiah 11.1-4",
      "St. John's First Epistle General 4.1-6",
-     "Luke 3.14-22",
+     "Luke 4.14-22",
      "Jeremiah 1.1-10",
      "Jeremiah 38.1-13",
      "St. Peter's Second Epistle General 2.9-22",
@@ -11946,7 +11946,7 @@
     "readings": [
      "1 Samuel 16.12-14",
      "Zechariah 12.8-10",
-     "St. Paul's Epistle to the Galatians 3.1-7",
+     "St. Paul's Epistle to the Galatians 4.1-7",
      "Matthew 1.18-21",
      "St. Paul's Epistle to the Romans 2.2-11",
      "Matthew 8.18-27",
@@ -12333,9 +12333,8 @@
     ]
    },
    "6:-8": {
-    "feast": "Forty First day of Great Lent — Remembrance of the Raising of Lazarus",
+    "feast": "Remembrance of the Raising of Lazarus",
     "observance_ids": [
-     "forty_first_day_of_great_lent",
      "lazarus"
     ],
     "readings": [
@@ -13086,9 +13085,8 @@
     ]
    },
    "1:-8": {
-    "feast": "Forty First day of Great Lent — Remembrance of the Raising of Lazarus",
+    "feast": "Remembrance of the Raising of Lazarus",
     "observance_ids": [
-     "forty_first_day_of_great_lent",
      "lazarus"
     ],
     "readings": [
@@ -13354,9 +13352,8 @@
     ]
    },
    "2:-8": {
-    "feast": "Forty First day of Great Lent — Remembrance of the Raising of Lazarus",
+    "feast": "Remembrance of the Raising of Lazarus",
     "observance_ids": [
-     "forty_first_day_of_great_lent",
      "lazarus"
     ],
     "readings": [
@@ -13886,7 +13883,7 @@
     "readings": [
      "1 Samuel 16.12-14",
      "Zechariah 12.8-10",
-     "St. Paul's Epistle to the Galatians 3.1-7",
+     "St. Paul's Epistle to the Galatians 4.1-7",
      "Matthew 1.18-21",
      "St. Paul's Epistle to the Romans 2.2-11",
      "Matthew 8.18-27",
@@ -14133,9 +14130,8 @@
     ]
    },
    "3:-8": {
-    "feast": "Forty First day of Great Lent — Remembrance of the Raising of Lazarus",
+    "feast": "Remembrance of the Raising of Lazarus",
     "observance_ids": [
-     "forty_first_day_of_great_lent",
      "lazarus"
     ],
     "readings": [
@@ -14940,9 +14936,8 @@
     ]
    },
    "4:-8": {
-    "feast": "Forty First day of Great Lent — Remembrance of the Raising of Lazarus",
+    "feast": "Remembrance of the Raising of Lazarus",
     "observance_ids": [
-     "forty_first_day_of_great_lent",
      "lazarus"
     ],
     "readings": [
@@ -15796,7 +15791,7 @@
      "Wisdom 7.21-24",
      "Isaiah 11.1-4",
      "St. John's First Epistle General 4.1-6",
-     "Luke 3.14-22",
+     "Luke 4.14-22",
      "Jeremiah 1.1-10",
      "Jeremiah 38.1-13",
      "St. Peter's Second Epistle General 2.9-22",
@@ -16415,9 +16410,8 @@
     ]
    },
    "0:-8": {
-    "feast": "Forty First day of Great Lent — Remembrance of the Raising of Lazarus",
+    "feast": "Remembrance of the Raising of Lazarus",
     "observance_ids": [
-     "forty_first_day_of_great_lent",
      "lazarus"
     ],
     "readings": [
@@ -16631,9 +16625,8 @@
     ]
    },
    "5:-8": {
-    "feast": "Forty First day of Great Lent — Remembrance of the Raising of Lazarus",
+    "feast": "Remembrance of the Raising of Lazarus",
     "observance_ids": [
-     "forty_first_day_of_great_lent",
      "lazarus"
     ],
     "readings": [
@@ -16757,7 +16750,7 @@
     "readings": [
      "1 Samuel 16.12-14",
      "Zechariah 12.8-10",
-     "St. Paul's Epistle to the Galatians 3.1-7",
+     "St. Paul's Epistle to the Galatians 4.1-7",
      "Matthew 1.18-21",
      "St. Paul's Epistle to the Romans 2.2-11",
      "Matthew 8.18-27",
@@ -17365,7 +17358,7 @@
      "Wisdom 7.21-24",
      "Isaiah 11.1-4",
      "St. John's First Epistle General 4.1-6",
-     "Luke 3.14-22",
+     "Luke 4.14-22",
      "Jeremiah 1.1-10",
      "Jeremiah 38.1-13",
      "St. Peter's Second Epistle General 2.9-22",
@@ -18417,7 +18410,7 @@
     "readings": [
      "1 Samuel 16.12-14",
      "Zechariah 12.8-10",
-     "St. Paul's Epistle to the Galatians 3.1-7",
+     "St. Paul's Epistle to the Galatians 4.1-7",
      "Matthew 1.18-21",
      "St. Paul's Epistle to the Romans 2.2-11",
      "Matthew 8.18-27",
@@ -19366,9 +19359,8 @@
     ]
    },
    "-8": {
-    "feast": "Forty First day of Great Lent — Remembrance of the Raising of Lazarus",
+    "feast": "Remembrance of the Raising of Lazarus",
     "observance_ids": [
-     "forty_first_day_of_great_lent",
      "lazarus"
     ],
     "readings": [
@@ -22069,7 +22061,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]
@@ -22400,7 +22392,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]
@@ -22799,7 +22791,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]
@@ -22936,7 +22928,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]
@@ -23036,7 +23028,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]
@@ -23273,7 +23265,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]
@@ -23578,7 +23570,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]
@@ -24046,7 +24038,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]
@@ -24377,7 +24369,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]
@@ -24776,7 +24768,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]
@@ -24913,7 +24905,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]
@@ -25013,7 +25005,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]
@@ -25250,7 +25242,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]
@@ -25555,7 +25547,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]
@@ -34719,10 +34711,10 @@
      "apostles_james_and_simon"
     ],
     "readings": [
-     "Wisdom 9.13-10.3",
-     "Micah 7.18-20",
-     "St. Paul's First Epistle to the Corinthians 12.28-13.3",
-     "John 20.24-31"
+     "Wisdom 1.1-7",
+     "Jeremiah 16.16-21",
+     "Acts of the Apostles 1.12-14",
+     "Mark 6.6-13"
     ]
    },
    "stephen_of_oulnia:08-27": {
@@ -36965,10 +36957,10 @@
      "apostles_james_and_simon"
     ],
     "readings": [
-     "Wisdom 9.13-10.3",
-     "Micah 7.18-20",
-     "St. Paul's First Epistle to the Corinthians 12.28-13.3",
-     "John 20.24-31"
+     "Wisdom 1.1-7",
+     "Jeremiah 16.16-21",
+     "Acts of the Apostles 1.12-14",
+     "Mark 6.6-13"
     ]
    },
    "Tue:08-27": {
@@ -50372,7 +50364,7 @@
     ]
    },
    "-1": {
-    "feast": "Feast of Shoghagat, the Dedication of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator",
+    "feast": "Feast of Shoghagat of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator",
     "observance_ids": [
      "feast_of_dedication_of_etchmiadzin"
     ],
@@ -50970,7 +50962,7 @@
     ]
    },
    "-1": {
-    "feast": "Feast of the Dedication of the Holy Church and Forefeast of the Holy Cross",
+    "feast": "Feast of the Holy Church and Forefeast of the Holy Cross",
     "observance_ids": [
      "feast_of_holy_church_for_dedication_of_holy_cross"
     ],
@@ -51830,7 +51822,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]
@@ -52379,7 +52371,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]
@@ -53156,7 +53148,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]
@@ -53376,7 +53368,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]
@@ -53483,7 +53475,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]
@@ -53853,7 +53845,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]
@@ -54364,7 +54356,7 @@
     "readings": [
      "2 Samuel 5.1-10",
      "1 Kings 2.1-11",
-     "Ezekiel 34.20-27",
+     "Ezekiel 34.23-27",
      "St. James General Epistle 1.1-12",
      "Matthew 22.41-46"
     ]

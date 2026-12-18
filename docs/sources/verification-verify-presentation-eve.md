@@ -134,11 +134,58 @@ read the Atomians'.
   Myrrhbearers' Gospel (at the night office).
 - p463.073–075: in the fast, those who wish to feast may, with fruit only.
 
-The engine serves the same 14 readings (4 + 6 + 4) from the validated table at every offset
-−36 … −70, all 532 years; the cache agrees on all 26. The canon gives the feast its full
-office whatever day it meets and prints no reading of the displaced day, so **the validated
-table agrees with the canon: confirmed, no disagreement.** The Sunday Myrrhbearers' Gospel
-is a Matins Gospel of a kind the engine does not model on any Sunday.
+The validated table holds the same 14 readings (4 + 6 + 4) for every offset −36 … −70,
+all 532 years; the cache agrees on all 26. The canon gives the feast its full office
+whatever day it meets and prints no reading of the displaced day. The engine serves the
+14 alone on every weekday; on a Sunday it keeps the Sunday's readings with the feast's
+(inferred rules IR-7 and IR-10, below). The Sunday
+Myrrhbearers' Gospel is a Matins Gospel of a kind the engine does not model on any Sunday
+(`unresolved-conflicts.md`).
+
+**On a day with readings of its own (checked 2026-12-11; decided 2026-12-13 and
+2026-12-15).** The print gives the feast the Midday and never says in so many words that
+the day's own readings are dropped. What it does say points towards the feast alone:
+
+- The canon has a sentence that keeps the day's Book, and it is for February 13 only: «Իսկ
+  եթէ ՚ի յառաջաւորի պահոցն հանդիպի, եւ կամ թէ ՚ի մեծի պահոցն, ՚ի փետրուարի 13 ին, ՚ի
+  Ճաշու ժամուն … զաւուր Գիրքն ընթեռնուցուն» (p463.001–009), "if it falls in the Fast of
+  the Catechumens or in Great Lent, on February 13 at the Midday hour … let them read the
+  day's Book". For the 14th the canon foresees the same fasts (p463.073–075, fruit after the
+  dismissal) and gives the Midday the feast's four with no such clause (p463.056–068). The
+  Birth and the Conception of the Virgin, by contrast, close their Midday with «Եւ ապա
+  զաւուր գիրքն կարդա» (p527.084–086, p546.015–017).
+- The day of the Presentation is one of those "kept as a Sunday": «Խրատ վասն կիւրակէ
+  պահելոյ աւուրց … Տեառնընդառաջի եւ Աւագ հինգշաբաթի աւուրքն» (p551.007–013). Where it
+  falls in a fast, the canon allows only that "if they wish to make merry, let them be
+  satisfied with fruit" after the dismissal (p463.073–075).
+- The Second Volume moves what Feb 14 displaces (table above): Jonah's Friday to Thursday
+  the 13th (−65), the saints of the Saturdays and of the pre-Lent Mondays, Tuesdays and
+  Thursdays to other days. For a plain Friday it prints the feast alone («14. Ուր. ԳՁ.
+  Տեառնընդառաջ», p575.076; «14. Ուր. Տեառնընդառաջ», p591.009, p606.023).
+
+None of them says in so many words that a Wednesday's or Friday's pair after the
+Theophany octave (e.g. Friday 2020-02-14: 2 Timothy 4.9–22, John 7.14–23,
+p464.093–p465.006), a Lenten weekday's Midday readings or a Sunday's readings are dropped.
+
+**Weekdays: the feast alone** (maintainer, 2026-12-15), on the agreement of the sources
+other than Antelias. The Armenian Liturgical Companion serves the feast alone on every
+weekday February 14 with readings of its own in 2001–2027 (2001, 2002, 2005, 2007, 2008,
+2013, 2018, 2020, 2024) and marks the day "fast lifted"; sacredtradition.am serves the
+feast alone on all of them; on 2020-02-14, the only such day a calendar to hand prints,
+Etchmiadzin prints the feast's four alone. Antelias lists the Friday's 2 Timothy 4.9–22
+and John 7.14–23 before the feast's four; its practice is recorded as an open question
+(`unresolved-conflicts.md` §3–4). The other calendar years do not bear on it: 2022 and
+2023 fall on a Monday and a Tuesday whose saints the Second Volume moves (the Atomians,
+−62; the Ghevondians, −54), and on 2025-02-14, the Friday of the Fast of the Catechumens,
+Jonah's reading had already moved to the 13th. See `docs/verification/oratsoyts.md` §5.4.
+
+**Sundays: the Sunday's readings kept.** Under the maintainer's stance (2026-12-13): "I'd
+rather err on the side of keeping readings than omitting them if it's not clear, and note
+these as future work needing more research." IR-7 keeps the Barekendan Sundays' readings
+and IR-10 the Sundays after the Nativity and the Second Sunday of Lent: each Sunday's
+Midday after the feast's readings. A Sunday's morning-office Gospel is not read, since the
+feast's morning office reads the evening's Book and Gospel (p463.051–053; maintainer,
+2026-12-16).
 
 What the Second Volume does with the observance Feb 14 displaces (engine checked per type):
 

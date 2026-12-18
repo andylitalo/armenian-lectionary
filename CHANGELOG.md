@@ -6,48 +6,68 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 
 ## [Unreleased]
 
-For 3.0.0 (this entry is held for the 3.0.0 release, not for a 2.x patch):
+## [2.2.1] — 2026-12-18
 
-### Changed (breaking for consumers that match on display text; ids are unchanged)
-- **Clearer saint and feast names, from the ACHRCT Armenian Liturgical Companion**
-  (companion.achrct.org). Every commemoration served in 2026, and the eleven that do not
-  fall in 2026 on a year where they do, was compared with the Companion in both languages.
-  Its wording is served where it is clearer or more correct than ours, where it identifies
-  a saint (a see, a role, a missing name) or follows the Armenian more closely, and only
-  as far as the Armenian and the 1915 print support it. **65 observances change their
-  English name**: 42 take the Companion's wording, 14 more after a slip in its text is
-  corrected (`Bythnia` → `Bithynia`, `Lyconia` → `Lycaonia`, `Lucien` → `Lucian`, …), 4
-  keep ours and add only the part of the Companion's wording the Armenian supports, 1
-  (April 24) follows the official calendars, and 4 ids that name a whole merged day are
-  recomposed from their parts. Adopted wording is
-  written in our house style (capitals, `Sts.` before a list, no serial comma) and our
-  transliteration (`Hakovik`, not `Hakoveek`). Differences of style alone keep ours, as do
-  our spellings of names (`Atom`, not `Adom`), every great feast's
-  capitalized name, the calendar labels and the day each observance falls on. Two
-  Armenian names change: `apostles_ananias_matthias_barnabas` now reads `Մատաթիայ …
-  Սիղուանոսի`, as the print has it (p538.001–004) and matching its English (Matthias,
-  Silvanus); and April 24, which the print does not have, is named as every official
-  Օրացոյց to hand names it (Antelias 2020–2023 and 2025, Etchmiadzin 2020 and 2025):
-  `Յիշատակ սրբոց նահատակացն, որք կատարեցան յընթացս Հայոց Ցեղասպանութեան վասն հաւատոյ
-  եւ վասն հայրենեաց`, in English `Remembrance of the Holy Martyrs of the Armenian
-  Genocide` (was `Remembrance of the Armenian Genocide (1915)`). Ids do not change, so a consumer keyed on `Observances[].id` /
-  `ObservanceIds` is unaffected; one that stored `"Liturgical Day"` or `name` text is not.
-  Examples:
-  - `St. Vartan the General and His Holy Companions - the 1036 Martyrs Who Died in the Great Battle`
-    → `Sts. Vartan the General and His Companions, the 1036 Martyrs Who Died in the Great Battle of Avarayr`
-  - `Sts. Atom and His Soldiers` → `Sts. Atom the General and His Soldiers`
-  - `The Hermit Sts. Tryphon, Barsauma and Onuphrius` → `The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes`
-  - `Sts. James the Apostle and His Brother John the Evangelist` → `Sts. James the Apostle and John the Evangelist, the Sons of Thunder`
+Every day of seven official Օրացոյցներ (Antelias 2020–2023, 2025; Etchmiadzin 2020, 2025)
+was compared with the engine, and each disagreement taken back to the Տօնացոյց:
+`docs/verification/`.
 
-  The full mapping is the `approved_en` column of `dev/observance_name_review.tsv`, each
-  changed row's note starting `3.0.0:`; the rules and the exceptions are in
-  `docs/observance-name-corrections.md` §0.
-- The fixed-feast names served from engine literals (Birth, Presentation and Conception of
-  the Mother of God, and the Genocide Remembrance on Apr 24) and the Annunciation composite
-  now resolve through the observance catalog by id, like the pre-Lent cohort already did,
-  so a rename in the review TSV reaches them without an `engine.py` edit.
-- `dev/refresh_artifact_names.py` now also moves a `saint_schedule.json` alias key that
-  holds an earlier approved name, through the id a stored label gives the same text.
+### Changed
+- **The Presentation (Feb 14) on a Sunday keeps the Sunday's Midday readings.** On the
+  Second Sunday of Lent: the feast's readings, then Isaiah 33.2–22, Romans 12.1–13.10,
+  Matthew 5.17–48 (2016, 2027). On a Sunday after the Nativity, the Sunday's three after
+  the feast's. The feast's morning office reads its evening Book and Gospel
+  (p463.051–053), and by this rule the Sunday's morning Gospel is not read. Inferred
+  rule IR-10, provisional (`Source: generative-composite`,
+  `Confidence: inferred-rule`); 58 days in 1924–2532. Were the feast's readings alone.
+- The Presentation on a Barekendan Sunday (IR-7) serves the same readings as in 2.2.0;
+  its `Note` now says the Sunday's morning Gospel gives way to the feast's. Whether that
+  Gospel is read is recorded as open, flagged for review: the sources split
+  (`docs/sources/unresolved-conflicts.md` §12).
+- **The Annunciation (Apr 7) on Lazarus Saturday adds the Saturday's Midday readings**,
+  Proverbs 14.27–35 and John 11.55–12.11, after the feast's seven (inferred rule IR-11,
+  provisional; `Source: generative-composite`, `Confidence: inferred-rule`; 2001; 24 days
+  in 1924–2532). Were the Saturday's morning readings and the feast's seven.
+- The open questions, with each source's practice and what would settle them, are in
+  `docs/sources/unresolved-conflicts.md`.
+- **Each source's role is stated.** The README, NOTICE, docs and package description name
+  the Տօնացոյց (Jerusalem, 1915) as the one source of truth. The official Օրացոյցներ
+  (Antelias 2020–2023, 2025; Etchmiadzin 2020, 2025) verify the engine, the Ճաշոց
+  (Jerusalem, 1967) is a second opinion on how to read the print, and sacredtradition.am is
+  where the table started, not a source of truth. A new README table, "Where the engine
+  differs from each source", gives the differences with each source and the reason for
+  each, from the print. The Ճաշոց has its own register, `docs/verification/chashots.md`.
+- **The engine's departures from each source are tabulated case by case**, in
+  `docs/sources/unresolved-conflicts.md` ("Where the engine departs from each source").
+  The Myrrhbearers' Gospel on a Sunday feast is to be served where the print adds it
+  (decided; a later engine change). Inferred rule IR-12, "a great feast on a fast weekday
+  is read alone, unless the print says to read the day's Book too", is adopted for Monday to
+  Friday. It changes no reading: the engine already serves the feast alone wherever the
+  print is silent, and keeps the day's readings where a canon says to. Its 356 days in
+  1924–2532 are not yet labelled `inferred-rule`, and 80 of them, out of the 127 days of
+  the Annunciation on a Lenten weekday, still say `Confidence: source-derived` with a `Note` that the readings
+  are "derived from the printed rubric"; issue #81 redefines those fields.
+- **Five statements in the docs are corrected** after an independent review of the
+  inferred rules. The Antelias Օրացոյց for 2021-02-14 reads the feast's evening Book and
+  Gospel at the morning office, not "the Midday only". The Mother of God's feasts read the
+  day's pair on every Monday to Friday except December 9's saints' days, and alone on a
+  Saturday, not "on every weekday" without exception. The Fast of the
+  Catechumens' Friday has a reading, Jonah. IR-5's sources differ in what they keep, not
+  only in order. And the Second Volume names only the feast on a Sunday after the
+  Nativity. Later review items are in issue #91.
+
+### Fixed
+- **API responses declare `charset=utf-8`.** The `Content-Type` was a bare
+  `application/json`, so clients that fall back to Latin-1 garbled the Armenian text,
+  including `Mode.Tone` in English responses.
+- **Wednesday of Pentecost week reads Galatians 4.1–7, Saturday Luke 4.14–22** (were
+  chapter 3): the print misprints Գ for Դ (p505.022-024, p506.023-025) and
+  sacredtradition.am copies it; the printed words are chapter 4's.
+- **Sts. David and James read Ezekiel 34.23–27**, not 34.20–27: the print's span
+  (p548.040-042, chapter misprinted ԼԳ), as both Օրացոյցներ print it.
+- **The Apostles James and Simon on September 2 read the Tuesday of St. James's fast**
+  (Wisdom 1.1–7; Jeremiah 16.16–21; Acts 1.12–14; Mark 6.6–13), as the Second Volume's
+  rubric says (p567.068-071), not Thomas's canon.
 
 ## [2.2.0] — 2026-12-10
 

@@ -20,6 +20,7 @@ import unittest
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from armenian_lectionary import engine  # noqa: E402
+from armenian_lectionary.book_names import served_citation  # noqa: E402
 
 PROPER = list(engine._ANNUNCIATION_PROPER)
 EASTER_FIRST, EASTER_LAST = (3, 22), (4, 25)
@@ -86,13 +87,14 @@ class TestTheCanonPerPosition(unittest.TestCase):
                 + ["Isaiah 66.1-24", "St. Paul's Epistle to the Colossians 2.8-3.17",
                    "Matthew 22.34-23.39"], str(y))
 
-    def test_lazarus_saturday_is_its_morning_readings_then_the_proper(self):
-        # p487.017-028; morning p471.007-015, Midday p471.021-028 (replaced).
+    def test_lazarus_saturday_is_its_morning_readings_the_proper_then_its_midday(self):
+        # p487.017-028; morning p471.007-015, Midday p471.021-028, kept after the proper
+        # by inferred rule IR-11 (provisional, 2026-12-13).
         for off, y, res in self._composite_years([-8]):
             day = _day(y)
-            self.assertEqual(res["ReadingsList"], day[:3] + PROPER, str(y))
             self.assertEqual(day[2], "John 11.1-54")
-            self.assertNotIn("John 11.55-12.11", res["ReadingsList"])
+            self.assertEqual(day[3:], ["Proverbs 14.27-35", "John 11.55-12.11"])
+            self.assertEqual(res["ReadingsList"], day[:3] + PROPER + day[3:], str(y))
 
     def test_great_monday_to_wednesday_are_morning_proper_evening(self):
         # p487.017-028; these days have no Midday readings (p473.093-p474.003). Listed in
@@ -105,14 +107,15 @@ class TestTheCanonPerPosition(unittest.TestCase):
 
     def test_great_tuesday_validated_entry_is_in_the_order_of_the_offices(self):
         # Easter-5 is served by the validated table (2009, 2020), corrected on read to the
-        # same order (dev/source_corrections.READING_ORDER_FIXES).
+        # same order (dev/source_corrections.READING_ORDER_FIXES). Served, so PROPER's
+        # book heads are the NKJV's (book_names.py).
         for y in (2009, 2020):
             res = engine.compute_armenian_lectionary(datetime.date(y, 4, 7))
             self.assertEqual(
                 res["ReadingsList"],
-                ["Mark 12.13-44"] + PROPER
-                + ["Genesis 6.9-9.17", "Proverbs 9.1-10.6", "Isaiah 40.9-17",
-                   "Matthew 24.1-26.2"], str(y))
+                [served_citation(r) for r in ["Mark 12.13-44"] + PROPER
+                 + ["Genesis 6.9-9.17", "Proverbs 9.1-10.6", "Isaiah 40.9-17",
+                    "Matthew 24.1-26.2"]], str(y))
 
     def test_the_great_days_are_the_proper_then_the_whole_day(self):
         # p487.009-017: Palm Sunday, Great Thursday, Friday, Saturday, Easter.
@@ -142,7 +145,7 @@ class TestTheCanonPerPosition(unittest.TestCase):
 
 
 class TestSourceAndConfidence(unittest.TestCase):
-    def test_the_two_positions_the_canon_does_not_settle(self):
+    def test_the_positions_the_canon_does_not_settle(self):
         for off, years in YEARS.items():
             for y in years:
                 res = _served(y)
@@ -157,8 +160,11 @@ class TestSourceAndConfidence(unittest.TestCase):
                     want = ("generative-composite", "inferred-rule")
                     self.assertIn("IR-5", res["Note"])
                     self.assertIn("docs/sources/inferred-rules.md", res["Note"])
-                elif False:
-                    want = ("generative-composite", "best-guess")
+                elif off == -8:
+                    # Inferred rule IR-11 (provisional): Lazarus Saturday.
+                    want = ("generative-composite", "inferred-rule")
+                    self.assertIn("IR-11", res["Note"])
+                    self.assertIn("docs/sources/unresolved-conflicts.md", res["Note"])
                 else:
                     want = ("first-volume-canon", "source-derived")
                 self.assertEqual((res["Source"], res.get("Confidence")), want,

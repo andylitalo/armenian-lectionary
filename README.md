@@ -1,7 +1,7 @@
 # Armenian Lectionary
 
-A self-contained, **offline** engine that returns the Armenian Church
-(Տօնացոյց / Ճաշոց) scripture readings for any day. Use it two ways:
+A self-contained, **offline** engine that returns the Armenian Church's scripture
+readings for any day, as the Տօնացոյց (Jerusalem, 1915) appoints them. Use it two ways:
 
 - **`pip install armenian-lectionary`** — import the engine into any Python app
   and generate readings offline (see [Use the engine offline](#use-the-engine-offline-python-package)).
@@ -37,13 +37,19 @@ year). The engine therefore works in two steps:
      Annunciation (Apr 7), etc.
 2. **Embedded table** (`lectionary_data.json`) maps each coordinate to the
    actual readings. It was distilled and **cross-year validated** from 13 years
-   (2014–2026) of the authoritative Tonatsooyts: an entry is kept only if every
-   year that hit that coordinate agreed on the readings.
+   (2014–2026) of sacredtradition.am's day-by-day calendar: an entry is kept only if
+   every year that hit that coordinate agreed on the readings. Each year type was then
+   checked against the printed Տօնացոյց. Where the site's reading differs from the print,
+   the engine serves the print's (each registered in `dev/source_corrections.py`). Some
+   spans still follow the site's verses until the 3.0.0 print pass
+   ([Where the engine differs from each source](#where-the-engine-differs-from-each-source)).
 
 ### Accuracy
 
-Checked day by day against the published calendar for **2001–2026** (9,496 days;
-sacredtradition.am, the reference used in development). 2027 was held out.
+Checked day by day against sacredtradition.am for **2001–2026** (9,496 days), the
+reference the table was built from. 2027 was held out. The site is a test oracle, not a
+source of truth: the differences from it are summarized under
+[Where the engine differs from each source](#where-the-engine-differs-from-each-source).
 
 | Metric | Result |
 |--------|--------|
@@ -73,21 +79,25 @@ which does not occur between 1924 and 2532.
 
 ### How the readings are derived
 
-Every served day traces to one of these, in order of authority. The per-question records,
-with page and line references into the print, are in [`docs/sources/`](docs/sources/).
+The sources, in order of authority. Only the Տօնացոյց is a source of truth; the others
+check it or clarify it where it is unclear or mistyped, and never override it where it is
+clear. The per-question records, with page and line references into the print, are in
+[`docs/sources/`](docs/sources/).
 
 | Source | What it settles |
 |---|---|
 | **Տօնացոյց**, 4th ed., St. James Press, Jerusalem, 1915 | The rubric. Volume I gives each feast's canon and readings; Volume II lays out the movable saints for each of the 36 year types. Read from a line-by-line transcription checked against the page images ([grabar-ocr](https://github.com/andylitalo/grabar-ocr)) |
-| **Official Օրացոյց** (Etchmiadzin 2020, 2025, 2026; Antelias 2020–2023, 2025) | The Church's published practice where the print is silent or the reference differs: [`calendar-checks.md`](docs/sources/calendar-checks.md) |
-| **sacredtradition.am**, 2001–2026 | The day-by-day reference the table was built and tested against. Never contacted at runtime |
-| **Vemkar Daily Lectionary** (Eastern Diocese) and the **Armenian Liturgical Companion** | Second witnesses for the readings, consulted on open questions only. The Companion's English wording of commemorations is served where it is clearer or more correct than ours and the Armenian supports it ([`observance-name-corrections.md`](docs/observance-name-corrections.md) §0) |
+| **Official Օրացոյց** (Antelias 2020–2023, 2025; Etchmiadzin 2020, 2025) | Verification. The Church's published practice, which clarifies the print where it is unclear or mistyped and never overrides it where it is clear: [`calendar-checks.md`](docs/sources/calendar-checks.md). Every day of these seven editions compared with the engine: [`docs/verification/oratsoyts.md`](docs/verification/oratsoyts.md); misprints and discrepancies: [`docs/verification/`](docs/verification/) |
+| **Ճաշոց**, Jerusalem, 1967 | A second opinion on how to read the Տօնացոյց where its rubric is unclear. Not a source of readings, and not followed where it differs from the Տօնացոյց (maintainer, 2026-12-13): [`docs/verification/chashots.md`](docs/verification/chashots.md) |
+| **sacredtradition.am**, 2001–2026 | Where the engine started: the day-by-day reference the table was distilled from and is tested against. Not a source of truth. Never contacted at runtime |
+| **Vemkar Daily Lectionary** (Eastern Diocese) and the **Armenian Liturgical Companion** (with its scan of the Etchmiadzin Օրացոյց 2026) | Second witnesses, consulted on open questions only. Etchmiadzin 2026 was read on chosen days only, through the Companion. The Companion's English wording of commemorations is served where it is clearer or more correct than ours and the Armenian supports it ([`observance-name-corrections.md`](docs/observance-name-corrections.md) §0) |
 
 Where the print does not state a case, the engine follows an **inferred rule**: an answer
 drawn from the book's own logic and from published precedent, adopted by the maintainer and
 written up in [`docs/sources/inferred-rules.md`](docs/sources/inferred-rules.md) with its
 basis and what would confirm or overturn it. A day served by one carries
-`Confidence: "inferred-rule"` and a `Note` naming the rule.
+`Confidence: "inferred-rule"` and a `Note` naming the rule, except IR-12's days, which keep
+their `Source` and `Confidence` until issue #81 redefines those fields.
 
 | Rule | In brief | Outside support |
 |---|---|---|
@@ -95,17 +105,43 @@ basis and what would confirm or overturn it. A day served by one carries
 | IR-1 | In a leap year no movable saint is kept twice or left out | sacredtradition.am 2016; Vemkar 2016 |
 | IR-2 | On a day printed "A, — and B" the first-named saint's readings are read | Antelias 2022, 2023; Etchmiadzin 2026 |
 | IR-3 | A borrowed summer week reads the next unread Wednesday or Friday | Antelias 2021; Vemkar 2021 |
-| IR-4 | The Nativity octave on the Barekendan Sunday of the Catechumens: both sets, the octave's first | sacredtradition.am 2008 (no Օրացոյց yet) |
-| IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's readings | sacredtradition.am and Vemkar 2019 |
-| IR-7 | The Presentation on a Barekendan Sunday: the feast's readings, then the Sunday's | Antelias 2021 |
+| IR-4 | The Nativity octave on the Barekendan Sunday of the Catechumens: both sets, the octave's first | the Companion 2008; sacredtradition.am 2008 has both sets but lacks Colossians 2.8–15 and Luke 2.21 (no Օրացոյց yet) |
+| IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's readings | the Companion and Vemkar 2019; sacredtradition.am 2019 keeps the Sunday's morning Gospel but not its Midday three |
+| IR-7 | The Presentation on a Barekendan Sunday: the feast's readings with the Sunday's | Antelias 2021; the Companion 2021 |
+| IR-10 | The Presentation on a Sunday after the Nativity or the Second Sunday of Lent: the feast's readings, then the Sunday's Midday (provisional) | the Companion 2016, 2027 (which also keeps the Sunday's morning Gospel); Antelias 2021 for the Bun Barekendan, by analogy |
+| IR-11 | The Annunciation on Lazarus Saturday: the Saturday's morning readings, the feast's, then its Midday (provisional; to be reviewed again by the maintainer) | the Companion 2001 |
+| IR-12 | A great feast on a fast weekday, Monday to Friday, is read alone unless its canon says to read the day's readings too. Changes no reading; its days are not yet labelled (issue #81) | sacredtradition.am, the Companion, Etchmiadzin 2020 and 2025 (Antelias keeps the day's) |
+
+Questions the print leaves open and the sources answer differently are listed, with what
+would settle each, in
+[`docs/sources/unresolved-conflicts.md`](docs/sources/unresolved-conflicts.md).
+
+### Where the engine differs from each source
+
+The engine follows the Տօնացոյց. Where another source gives a different reading, the
+difference is taken back to the print and either corrected or recorded, with line ids.
+Each source has a full register in [`docs/verification/`](docs/verification/README.md).
+Case by case, with each source's practice on the days the print leaves open or the sources
+read differently, the engine's departures are tabulated in
+[Where the engine departs from each source](docs/sources/unresolved-conflicts.md#where-the-engine-departs-from-each-source).
+
+| Source | Where the engine differs | Why, from the Տօնացոյց | Register |
+|---|---|---|---|
+| **Տօնացոյց** (its own misprints) | 25 citations are misprinted (one, 1 Samuel at p518.017, inferred), and 12 lines of the Second Volume's calendar and the Paschal table (one of them uncertain). For a citation, the engine serves the reading the print's own words give; the calendar misprints change nothing served | The incipit and explicit settle the number. Proverbs 8.22 «… վ. 24» on the eve of the Presentation ends «որ զճանապարհս իմ պահիցէ», which is 8:34 (p462.073), so the engine reads Proverbs 8.22-34 | [`tonatsooyts-errata.md`](docs/verification/tonatsooyts-errata.md) |
+| **Օրացոյց** (seven editions) | 157 distinct differences, counted before the 2.2.1 corrections: 68 spans where the calendar prints the Տօնացոյց's verses and the engine does not, 24 spans where the calendar departs from the Տօնացոյց, 27 questions of the book's logic, 26 calendar misprints and 12 entries that are not citations | The engine's spans in the 68 come from the site: about half are the same words numbered otherwise, and the rest read a verse or more more or fewer. Except Ezekiel 34 (below), they stay until 3.0.0, whose print pass will serve the print's numbers (all but the Holy Forefathers' Genesis and 1 Samuel). Where a calendar departs from a clear rubric, the engine keeps the rubric. For example, the canons of the Birth of the Virgin (September 8) and the Conception (December 9) close the Midday with «Եւ ապա զաւուր գիրքն կարդա», "and then read the day's Book" (p527.084–086, p546.015–017). So when either feast falls on a weekday the engine reads the feast's four and then the day's pair, except on December 9's saints' days (a Monday, Tuesday or Thursday) and on a Saturday, where it serves the feast alone (not registered as an inferred rule; issue #91), though four calendar entries on a Wednesday or Friday, and Etchmiadzin 2025-09-08 in the Holy Cross fast, print the feast alone. Whether "the day's Book" includes the Gospel is open. Two readings were corrected after the check: Ezekiel 34.23-27 for David and James (p548.040–042) and the Apostles James and Simon on September 2 (p567.068–071) | [`oratsoyts.md`](docs/verification/oratsoyts.md), [`oratsoyts-errata.md`](docs/verification/oratsoyts-errata.md) |
+| **Ճաշոց** (Jerusalem, 1967) | One difference so far. The Conception canon's Midday rubric says that on Thursday, Saturday, Monday and Wednesday the morning's Book and Gospel are read (printed p.344, in the maintainer's reading), so on a Wednesday December 9 the Ճաշոց would read the feast alone | The Տօնացոյց's rubric names no exception (p546.015–017), though the engine already serves the feast alone on a saint's day or a Saturday (issue #91), and a Wednesday in St. James of Nisibis's fast has its own pair (p546.051–056), so the engine reads both | [`chashots.md`](docs/verification/chashots.md) |
+| **sacredtradition.am** | 10 corrections to readings, 3 kinds of day reordered, and the days a rule of the engine serves instead (a canon of the print, or an inferred rule where the print is silent). Also 219 of 412 English feast names, and verse numbers where the site numbers some citations by the KJV | For a reading, the print's words settle it. The site's Acts 2.25-32 for St. Gregory the Theologian is the print's «Ի. 25», chapter 20 (p462.023–025). Three are misprints the site copies from the print, such as Galatians 3.1-7 on Wednesday of Pentecost week, whose words are 4:1-7 (p505.022–024). The order is the order of the offices in the canon. Where the print is silent, the inferred rule says so in the response. For names, the site's English contradicts its own Armenian in places, misspells saints and leaves fasts unnamed | [`sacredtradition-discrepancies.md`](docs/verification/sacredtradition-discrepancies.md), [`observance-name-corrections.md`](docs/observance-name-corrections.md) |
 
 ### Feast-name accuracy
 
 Every result also carries the **feast/fast name of the day** in the `"Liturgical Day"`
-field. As of **1.1.0** this name is locked against the same authoritative ground truth:
-the engine's commemoration matches the source on **all 9,495 days of 2001–2026 (100%)**,
-with no exceptions and no allowlist (`tests/test_observance.py`). The engine always serves a
-concrete, source-matched name — never a placeholder. As of **1.1.1** the name's
+field. As of **1.1.0** the commemoration is checked against sacredtradition.am: the saint
+or feast it names matches the site's on **all 9,495 days of 2001–2026 (100%)**, with no
+exceptions and no allowlist (`tests/test_observance.py`). That is a match of identity, not
+of wording: the English the engine serves departs from the site's in 219 of 412 rows of
+`dev/observance_name_review.tsv`, each with its evidence in
+[`docs/observance-name-corrections.md`](docs/observance-name-corrections.md). The engine
+always serves a concrete name — never a placeholder. As of **1.1.1** the name's
 components (calendar-position label, commemoration, eve/status note) are joined with a
 ` — ` separator that mirrors the source's own `<br>` structure — e.g. `Twentieth day of
 Eastertide — Remembrance of the Holy Martyrs of the Armenian Genocide` — instead of running together.
@@ -136,8 +172,9 @@ every year and the annual reset; `calculate_liturgical_mode(date)` returns the s
 The engine treats the printed Տօնացոյց (Tōnatsooyts) as the **primary source** and
 sacredtradition.am as a **test oracle** (see `dev/source_corrections.py`). Systematic
 versification-convention differences are corrected on the source-derived tiers; confirmed
-**typographical errors** in the printed source are catalogued in the digitization repo,
-next to the source, at
+**typographical errors** in the printed source are catalogued in
+[`docs/verification/tonatsooyts-errata.md`](docs/verification/tonatsooyts-errata.md) and in
+the digitization repo, next to the source, at
 [`grabar-ocr` `corpus/TYPOS.md`](https://github.com/andylitalo/grabar-ocr/blob/main/corpus/TYPOS.md),
 and where a source typo would yield a wrong reading the engine ships the corrected value.
 
@@ -188,12 +225,11 @@ curl "https://lectionary.andylitalo.com/readings?date=2026-06-01"
   },
   "Readings": {
     "Old Testament": ["Proverbs 31.29-31", "Isaiah 61.10-62.3"],
-    "Epistle": ["St. Paul's Epistle to the Romans 15.30-16.2"],
+    "Epistle": ["Romans 15.30-16.2"],
     "Gospel": ["Matthew 10.26-33"]
   },
   "ReadingsList": ["Proverbs 31.29-31", "Isaiah 61.10-62.3",
-                   "St. Paul's Epistle to the Romans 15.30-16.2",
-                   "Matthew 10.26-33"],
+                   "Romans 15.30-16.2", "Matthew 10.26-33"],
   "ReadingsRefs": [
     {"book": "Proverbs", "start_chapter": 31, "start_verse": 29,
      "end_chapter": 31, "end_verse": 31, "citation": "Proverbs 31.29-31"},
@@ -212,10 +248,20 @@ curl "https://lectionary.andylitalo.com/readings?date=2026-06-01"
 `ReadingsRefs` gives the same readings as structured
 `{book, start_chapter, start_verse, end_chapter, end_verse, citation}` dicts, one per
 sub-reference, so a consumer does not have to parse citation strings like
-`"Mark 15.42-16.1"` back apart itself. `book` is always the canonical English head,
-independent of `language`. A composite citation — currently only the Daniel/Azariah
+`"Mark 15.42-16.1"` back apart itself. `book` is always the English head, independent
+of `language`. A composite citation — currently only the Daniel/Azariah
 reading, `"Daniel 3.1-23, Azariah. 1-68"` — expands to two dicts sharing that
 `citation` string, the back-pointer to their shared `ReadingsList` entry.
+
+English book heads are the NKJV's (since 3.0.0): `Acts`, `Romans`, `1 Corinthians`,
+`2 Corinthians`, `Galatians`, `Ephesians`, `Philippians`, `Colossians`,
+`1 Thessalonians`, `2 Thessalonians`, `1 Timothy`, `2 Timothy`, `Titus`, `Hebrews`,
+`James`, `1 Peter`, `2 Peter`, `1 John`, `2 John`, `3 John` and `Jude` replace the
+source's longer heads (`Acts of the Apostles`, `St. Paul's Epistle to the Romans`,
+`St. John's First Epistle General`, …). Every other head except `Wisdom`, `Baruch`,
+`Judith`, `2 Maccabees` and `Azariah`, which the NKJV lacks and which keep their names,
+already matched it. The rename covers `ReadingsList`, `Readings`, and `ReadingsRefs`'
+`book` and `citation`; the table is `armenian_lectionary/book_names.py`.
 
 ### Observances: the day as a list, with its marks
 
@@ -273,7 +319,7 @@ negation** — all four combinations occur:
 
 So a consumer rendering the day's saints and feasts filters on `is_comm`. Filtering on
 `not is_fast` instead would put `Fifth day of Eastertide` on the same footing as the
-Ascension — of the 390 ids served in range, 284 are not fasts but only 183 are
+Ascension — of the 389 ids served in range, 283 are not fasts but only 182 are
 commemorations; the other 101 are bare position labels, carried on 2,534 days.
 
 ```python
@@ -285,7 +331,7 @@ commemorations; the other 101 are bare position labels, carried on 2,534 days.
 ```
 
 Both marks are **per-observance, not per-date**. `is_fast` does not answer "is this date a
-fast day": the two differ on the 727 days in range that name both a fast and a
+fast day": the two differ on the 701 days in range that name both a fast and a
 commemoration, and deciding the date needs feast/fast precedence rules this engine does not
 implement. Likewise **5,070 of the 9,861 days in range carry no `is_comm` component at
 all** — the weekly Wed/Fri fast alone is 1,334 — because those days commemorate nobody, so
@@ -324,7 +370,7 @@ import armenian_lectionary
 reading = armenian_lectionary.compute_armenian_lectionary(datetime.date(2026, 4, 5))
 print(reading["Liturgical Day"])   # RESURRECTION OF OUR LORD JESUS CHRIST (Easter Sunday)
 print(reading["Mode"])             # {'Tone': 'ԱՁ', 'Number': 1}
-print(reading["ReadingsList"])     # ['John 20.1-18', 'Acts of the Apostles 1.1-8', ...]
+print(reading["ReadingsList"])     # ['John 20.1-18', 'Acts 1.1-8', ...]
 print(reading["ReadingsRefs"][0])  # {'book': 'John', 'start_chapter': 20, 'start_verse': 1,
                                     #  'end_chapter': 20, 'end_verse': 18, 'citation': 'John 20.1-18'}
 print(reading["ObservanceIds"])    # ['resurrection_of_our_lord'] -- stable across renames
@@ -369,8 +415,9 @@ cycle and correct for any date.
 Because the output blends tiers of differing certainty, **gate on the `Source` field** (and
 `Confidence` where present) rather than assuming every result is authoritative:
 
-- `validated-table` / `validated-composite` — the table distilled from the reference
-  calendar, kept only where every year agreed; never wrong across the 9,496 checked days.
+- `validated-table` / `validated-composite` — the table distilled from sacredtradition.am,
+  kept only where every year agreed; it matches the site on every one of the 9,496 checked
+  days except the registered corrections to the print.
 - `second-volume-cycle` — the row the Տօնացոյց Second Volume prints for the date in this
   year type (movable saints, transfers and joined days).
 - `first-volume-cohort`, `first-volume-canon`, `first-volume-composite`,
@@ -433,16 +480,21 @@ the shipped app never contacts it.
 
 ## Data provenance & attribution
 
-The readings in `lectionary_data.json` are **distilled and cross-year validated**
-against the authoritative Տօնացոյց (Tōnatsooyts) and Ճաշոց of the Armenian Church.
+The readings in `lectionary_data.json` were **distilled and cross-year validated** from
+sacredtradition.am and checked against the printed Տօնացոյց (Tōnatsooyts; Jerusalem, 1915),
+the authoritative source.
 
 The sources, and how each is used, are set out under
 [How the readings are derived](#how-the-readings-are-derived).
 
-**Discrepancy policy.** Where sacredtradition.am and the printed Տօնացոյց differ, the
-engine follows the print, and an official Օրացոյց where one was checked. Each such reading
-is registered in [`dev/source_corrections.py`](dev/source_corrections.py). Verse-numbering
-differences on the same pericope are recorded and left as they are.
+**Discrepancy policy.** Where any source differs from the printed Տօնացոյց, the engine
+follows the print, except the verse spans still served from sacredtradition.am until the
+3.0.0 print pass (`docs/verification/oratsoyts.md` §3). An official Օրացոյց or the Ճաշոց clarifies the print only where it is
+unclear or mistyped. Each reading that differs from sacredtradition.am is registered in
+[`dev/source_corrections.py`](dev/source_corrections.py); every difference, source by
+source, is summarized under
+[Where the engine differs from each source](#where-the-engine-differs-from-each-source).
+Verse-numbering differences on the same pericope are recorded and left as they are.
 
 The distilled table is provided for reference and study — for liturgical use, verify
 against authoritative published sources.

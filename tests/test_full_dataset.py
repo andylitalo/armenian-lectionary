@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from dev.analyze import load_all  # noqa: E402
 from dev.source_corrections import apply_cohort_corrections  # noqa: E402
+from armenian_lectionary.book_names import served_citation  # noqa: E402
 from armenian_lectionary.engine import compute_armenian_lectionary  # noqa: E402
 from tests._reference_cache import requires_reference_cache  # noqa: E402
 
@@ -55,8 +56,10 @@ DIRECTORY = {"second-volume-cycle"}
 # in Eastertide are withheld from the validated table and served by the canon tier
 # (dev/source_corrections.WITHHELD_TABLE_KEYS): 9393 -> 9387 / 9496 = 98.85%. And two
 # February 14ths on the Bun Barekendan Sunday are served by inferred rule IR-7
-# (dev/source_corrections.INFERRED_RULE_ADDITIONS): 9385 / 9496 = 98.83%.
-COVERAGE_PCT_FLOOR = float(os.environ.get("COVERAGE_PCT_FLOOR", "98.83"))
+# (dev/source_corrections.INFERRED_RULE_ADDITIONS): 9385 / 9496 = 98.83%. And the
+# Presentation on the Second Sunday of Lent (2016-02-14) is served by the provisional
+# inferred rule IR-10: 9384 / 9496 = 98.82%.
+COVERAGE_PCT_FLOOR = float(os.environ.get("COVERAGE_PCT_FLOOR", "98.82"))
 # Lower bound on processed reference days; guards against silent data loss.
 EXPECTED_TOTAL_DAYS = int(os.environ.get("EXPECTED_TOTAL_DAYS", "9495"))
 # Floor on the fraction of all days that ship ANY readings (validated + best-guess).
@@ -110,6 +113,8 @@ class TestFullDataset(unittest.TestCase):
                 # Engine serves the source verse-ranges; reconcile the cache oracle with
                 # the reviewed source-vs-cache corrections (scoped to this tier).
                 expected = apply_cohort_corrections(expected)
+            # The cache keeps the source's book heads; the engine serves the NKJV's.
+            expected = [served_citation(r) for r in expected]
             match = res["ReadingsList"] == expected
             if src in VALIDATED:
                 if match:

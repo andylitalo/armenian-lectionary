@@ -1,0 +1,169 @@
+# Errata in the printed Տօնացոյց
+
+Every misprint found so far in the Տօնացոյց (Jerusalem, 1915), the book the engine follows.
+Each was read on the line image; one, 1 Samuel at p518.017, is inferred from the print's
+own evidence rather than seen (below the table in §1). Line ids (`p548.041`) are those of the grabar-ocr book-wide
+run; page numbers are the book's own.
+
+The grabar-ocr transcription keeps what the page prints, misprints included, so a consumer
+corrects a misprint deliberately or not at all. This file collects every misprint
+in one place, with what the engine does about each one. Before it, they were spread
+across the verification write-ups. grabar-ocr keeps its own register,
+`corpus/TYPOS.md`, and every entry there is repeated here.
+
+A misprint is not:
+
+- **a different verse division.** The print's numbers follow the Armenian Bible of its day,
+  and they often differ from the 1895 Grabar text, from Nor Ejmiatsin and from the KJV. These
+  are recorded by the print pass (section 4).
+- **a poorly printed letter**, where the word makes the letter clear.
+
+## 1. Misprints in a citation
+
+| Line | The print has | It should be | How we know | The engine |
+|---|---|---|---|---|
+| p461.066 | «ա. Պետրոս. Բ. 9» | 2 Peter 2.9 | «Գիտէ տէր զաստուածապաշտս … անիրաւութեան» is 2 Peter 2:9-15; 1 Peter has no such verses | 2 Peter 2.9-15 |
+| p462.073 | Proverbs 8.22 «… վ. 24» | 8.22-34 | the explicit «որ զճանապարհս իմ պահիցէ» is 8:34 (grabar-ocr TYPOS.md, 1) | 8.22-34 |
+| p463.062 | Acts «Ե. 47» | Է (7) | the incipit «Նաեւ սողոմոն» is 7:47 | Acts 7.47-50 |
+| p465.002 | 2 Timothy «Դ. 8. Փութասջիր գալ» | 4.9 | the incipit is 4:9; the Wednesday before ends at «Դ. 8» (p464.076-078) | 2 Timothy 4.9-22 |
+| p466.001 | Ezekiel «Դ. 16» | Գ (3) | the same reading is printed «Եզեկ. Գ. 16» at p519.057-058 | Ezekiel 3.16-19 |
+| p470.084 | Job 21 «վ. 24» (a broken 4) | 34 | the explicit is 21:34 | Job 21.1-34 |
+| p475.057 | Hebrews 10.19 «… վ. 21» | 31 | the explicit «աստուծոյ կենդանւոյ» (p475.058) is 10:31, and 10:21 ends "over the house of God"; the same reading is printed «Եբր. Ժ. 19 … վ. 31. աստուծոյ կենդանւոյ» at p479.006-007. The Ճաշոց prints it to the same words (`chashots.md`) | Hebrews 10.19-31 |
+| p476.019 | «Մարկ. ԻԶ. 17» | Matthew 26.17 | Mark has 16 chapters; the words are Matthew 26:17-30 | Matthew 26.17-30 |
+| p476.095 | John «ԺԴ. 12» | ԺԳ (13) | «Եւ յորժամ լուաց» is 13:12 | John 13.12-15 |
+| p485.069 | Acts «Գ 13» | Դ (4) | the incipit «Հայեցեալ ՚ի համարձակութիւնն» is 4:13; the Wednesday ends at 4:12 (p485.046-047) | Acts 4.13-31 |
+| p489.041 | Luke 6.12 «… վ. 45» | 49 | the same reading ends «վ. 49» at p468.048-049, and «տանն այնորիկ մեծ» is 6:49 | Luke 6.12-49 |
+| p490.011 | 1 Peter «Դ. 1» | Գ (3) | «Նոյնպէս եւ կանայք» is 3:1 | 1 Peter 3.1-9 |
+| p491.074 | Acts 15.1 «… վ. 20» | 29 | the explicit is 15:29 | Acts 15.1-29 |
+| p492.020 | 2 Peter «Դ. 10» | Գ (3) | 2 Peter has three chapters; «Այլ եկեսցէ» is 3:10 | 2 Peter 3.10-18 |
+| p492.060 | Matthew «ԺԴ. 53» | ԺԳ (13) | Matthew 14 has 36 verses; the words are 13:53-58 | Matthew 13.53-58 |
+| p498.077 | Acts 23.12 «… վ. 25» | 35 | the explicit is 23:35 | Acts 23.12-35 |
+| p499.011 | Acts 24.1 «… վ. 20» | 26 | the explicit is 24:26 | Acts 24.1-26 |
+| p505.023 | Galatians «Գ. 1» | Դ (4) | «Զայս ասեմ … ժառանգ աստուծոյ» is 4:1-7; the Ճաշոց prints chapter 4 (`chashots.md`) | **Galatians 4.1-7 since 2.2.1**; the site copies the misprint as 3.1-7 (`dev/source_corrections.CITATION_CORRECTIONS`, 2026-12-11) |
+| p506.024 | Luke «Գ. 14» | Դ (4) | «Եւ դարձաւ յիսուս … ՚ի բերանոյ նորա» is 4:14-22; the Ճաշոց prints chapter 4 (`chashots.md`) | **Luke 4.14-22 since 2.2.1**; the site copies the misprint as 3.14-22 (`dev/source_corrections.CITATION_CORRECTIONS`, 2026-12-11) |
+| p512.051 | Matthew «ԺԴ. 43» | ԺԳ (13) | Matthew 14 has 36 verses; the incipit «Յայնժամ արդարքն» (p512.052) is 13:43. The line image reads ԺԴ; the transcription's first reading has ԺԳ, its other two ԺԴ (maintainer's review, 2026-12-16) | Matthew 13.43-52 |
+| p516.055 | «Գիրք դ. Թագ. ԺԹ. 11» (4 Kingdoms = 2 Kings) | 3 Kingdoms (1 Kings) | the incipit «Եւ ասէ տէր ցեղիա» (p516.056) is 1 Kings (3 Kingdoms) 19:11, and 2 Kings 19 has no Elijah. The line image reads դ; the transcription's first reading has գ, its other two դ (maintainer's review, 2026-12-16) | 1 Kings 19.11-16 |
+| p518.015 | Joshua 24.29 «… վ. 23» | 33 | the explicit «՚ի լերինն եփրեմայ» is 24:33 | Joshua 24.29-33 |
+| p518.017 | 1 Samuel 15.34 «… վ. ԺԶ. 13. յարիմաթեմ» | 25.1 (inferred) | the reading is Samuel's death, 15:34-35 and 25:1 to «…յԱրիմաթեմ», as the Ճաշոց prints it; see below | 1 Samuel 15.34-35 and 25.1, as served (decided 2026-12-18) |
+| p519.081 | 1 Corinthians «ԺԳ. 18» | ԺԴ (14) | «Գոհանամ զաստուծոյ … աստուած է ՚ի ձեզ» is 14:18-25 | 1 Corinthians 14.18-25 |
+| p537.002 | Isaiah «ԽԴ. 16» | ԽԳ (43) | the explicit «զքաջութիւնս իմ» is 43:21 | Isaiah 43.16-21 |
+| p540.083 | Ephesians «Դ. 1» | Գ (3) | «Վասն այսորիկ ես պօղոս» is 3:1 | Ephesians 3.1-10 |
+| p548.041 | Ezekiel «ԼԳ. 23» | ԼԴ (34) | the explicit «՚ի ծառայեցուցչաց իւրեանց» is 34:27, and 34:23 is "my servant David" on David's feast; both Օրացոյցներ print 34.23-27 | **Ezekiel 34.23-27 since 2.2.1**; the site has 34.20-27 (`dev/source_corrections.CITATION_CORRECTIONS`) |
+
+«Այսպէս ասէ տէր» at the head of a prophet's reading is the print's opening formula, not
+the words of the first verse: at the printed number the verse lacks the phrase 28 times in 38.
+It proves no verse number (Ezekiel 34 above; Isaiah 13.1 at p527.055).
+
+**1 Samuel for the Holy Forefathers (p518.016–017) is inferred, not seen.** The line image
+clearly reads «ԺԵ. 34. Եւ գնաց սամուէլ. վ. ԺԶ. 13. յարիմաթեմ», and 16:13 does end «…եւ
+յարեաւ Սամուէլ եւ գնաց յԱրիմաթեմ». But the reading meant is 15:34-35 and 25:1, to «…եւ
+թաղեցին զնա ի տան իւրում յԱրիմաթեմ», cut before "and David arose". 25:1 is Samuel's death.
+
+Why 25:1 fits the print:
+
+- **The feast names Samuel, not David.** It lists him among the forefathers
+  (p517.084–091). Its readings follow the list in order, and each gives the death of those it
+  names: Abel, Adam, Seth, Enos, Noah, Abraham, Isaac, Jacob, Joseph, Aaron, Moses, Joshua
+  and Eleazar. Only Enoch and Melchizedek have another scene, and Scripture records no death
+  for either. Samuel's death is 25:1. 16:1-13 is the anointing of David, whom the feast
+  does not name.
+- **The Epistle and Gospel are about those deaths.** Hebrews 11.1-31 says "These all died in
+  faith" (11:13), and Luke 20.34-40 answers that "all live unto him".
+- **On other Old Testament saints' days the print reads the saint's death.**
+  - David's day reads «Մահ Դաւթի», "the death of David", 1 Kings 2.1-11 (p548.038–039).
+  - Elisha's day reads his last illness and death, 2 Kings 13.14-21 (p512.041–042).
+  - David's anointing as king is read from 2 Samuel 5, on his own day (p548.037). The print
+    reads 1 Samuel 16 nowhere else except 16.12-14 in Pentecost week (p505.019), for the
+    Spirit coming on David.
+- **The words are the Ճաշոց's.** Every other reading that day closes on the Ճաշոց's last
+  words, some of them inside a verse. The Ճաշոց's 1 Samuel (Jerusalem 1967, printed
+  pp.170–171; `chashots.md` §1) opens «Եւ գնաց Սամուէլ» and stops on «յԱրիմաթեմ» inside
+  25:1, as the print's opening and closing words do. sacredtradition.am and Vemkar
+  (armenianscripture.wordpress.com, 2019-08-08) read the same.
+
+**How «ԺԶ. 13» could arise.** The closing word «յԱրիմաթեմ» ends both 16:13 and the cut
+25:1. A compiler who found the end verse from the closing word, reading on from 15:34, would
+reach 16:13 first. Taking the reading for one continuous run, he would not mark it as
+excerpted. On the same page he marks Genesis that way: «Քաղուածոյ է ընթերցուածս», "this
+reading is excerpted" (p518.010). This is not a slip of the type, which would need three
+wrong characters to turn «ԻԵ. 1» into «ԺԶ. 13».
+
+The Antelias Օրացոյց (2020–2025) and the Companion print 15.34–16.13, after the Տօնացոյց. An
+older edition of the Տօնացոյց printing «ԻԵ. 1» would confirm the inference. One printing
+«ԺԶ. 13» would show the number is older than 1915, and would reopen it. Decided by the
+maintainer, 2026-12-18.
+
+## 2. Misprints in the calendar
+
+| Line | The print has | It should be | How we know |
+|---|---|---|---|
+| p564.033 | «14. Եշ.» | Դշ (Wednesday) | February 14 is a Wednesday in section Դ |
+| p566.069 | «14. Դշ.» | Գշ (Tuesday) | section Ե |
+| p573.049 | «28. Բշ.» | 26 | section Ը; January 25 is the Sunday at p573.047 |
+| p600.049 | «28» | 23 (October) | the section's grid |
+| p628.017 | «7» | 17 (March) | the section's grid |
+| p605.067, p610.021, p611.065, p612.008, p619.010 | a weekday abbreviation | the grid's weekday | the abbreviation does not fit its section's grid |
+| p640.050 | taregir «ՈՉ» for 2440 | ՈՇ | the table prints ՈՇ (p641.582), and ՈՉ is no possible taregir (TYPOS.md, i2) |
+| p641.017 | veradir «ԺԴ» | probably ԺԳ | the header steps by 11; the book's rule for veradirs is not settled (TYPOS.md, i3) |
+
+None of these changes what is served. The engine reads the days from its own calendar, and
+the Second Volume laydown (`docs/sources/second_volume_laydown.tsv`) carries the corrected
+date with the line id.
+
+## 3. Spelling
+
+| Line | The print has | It should be |
+|---|---|---|
+| p. 462 (the eve of the Presentation, the Mesedi) | «երեեւեցաւ» | երեւեցաւ (TYPOS.md, i1) |
+| p519.043 | «հիներորդ» | հինգերորդ |
+
+## 4. A printed number its own words disagree with
+
+The print pass for 3.0.0 compares the 152 served citations that differ from the print. It
+serves the print's own number, the heading verse included (Job 9.1, Isaiah 2.1) and where
+the Bibles divide the verses otherwise, and renumbers only a clear misprint (a Գ/Դ slip, as
+in Pentecost week; Job 21 «վ. 24»): decided 2026-12-11, revising 2026-12-10's "Option B".
+For the Holy Forefathers the engine serves sacredtradition.am's readings. The print's Genesis
+4.1–50.26 is the outer bounds of excerpts it marks as excerpted, and the Ճաշոց prints them.
+Its 1 Samuel «ԺԶ. 13» is a misprint for 25.1 (§1). Every printed citation, and how it
+matches the served one, is in [`docs/sources/print-citations.tsv`](../sources/print-citations.tsv),
+written by `dev/print_pass` (`python -m dev.print_pass`). The cases the Օրացոյց check and
+the Ճաշոց met are these:
+
+| Print | Lines | The words | Status |
+|---|---|---|---|
+| Isaiah 48.17 «… վ. 21. ամբարշտաց ասէ տէր» | p527.013 | 48:22 in the 1895 text, 48:21 in Nor Ejmiatsin (21 verses) | 48.17-21, as served. Antelias prints 48.17-22 |
+| 1 Kings 7.38 «Եւ արար քիրամ … վ. 40. ՚ի տանն տեառն» | p476.060-061 | The opening names Hiram. Verse 7:38 begins «Եւ արար տասն պուտնարդս» and does not name him; 7:40, two verses on, does. The close fits 7:40 or 7:51 | 7.38-40, the printed number (maintainer, 2026-12-11). The print supplies the subject at the head of a reading. On the same page it opens 2 Chronicles 4.2 «Եւ արար սողոմոն» (p476.062), where the verse names no one; elsewhere it opens John 2.12 «Յետ այսորիկ էջ յիսուս» (p460.003–004), where the verse has no «յիսուս». Exodus 30.17-21 and 2 Chronicles 4.2-6, read beside it, are about the laver(s), as 7:38 is. Antelias prints 7.40-51, Etchmiadzin 7.38-40 |
+| Numbers 20.23 «… վ. 30. տունն իսրայելի» | p518.011 | 20:29 in the 1895 text, 20:30 in Nor Ejmiatsin (30 verses); the Ճաշոց reads to the same words (printed p.170) | 20.23-29 now; 3.0.0 serves the print's 20.23-30 |
+| 1 Corinthians 1.1 «… վ. 6» | p516.074-076 | to 1:7 | ledger §7 |
+| 1 Corinthians 15.20 «… վ. 32. բանք չարք» | p520.002-004 | to 15:33 | ledger §7 |
+| Isaiah 13.1 «Այսպէս ասէ տէր … վ. 11» | p527.055-056 | the formula only; 13:1 is the heading «Տեսիլ» | 13.2-11 now; 3.0.0 serves the print's 13.1-11 |
+| Song of Songs «Ը. 14. Տէր արար զքեզ … անտխեղծ» | p523.019-022 | the Armenian addition after 8:14 (the 1895 text numbers it a second 8:6); not in the KJV or in Nor Ejmiatsin | 3.0.0 serves it as "Song of Solomon, Armenian addition 6" (`oratsoyts.md` §5.6, decision 7) |
+| Song of Songs «Ը. 14. Փախիր եղբօրորդի. վ. 24. անտխեղծ» | p544.027-028 | 8:14 and the whole addition after it | the engine serves 8.14 alone; 3.0.0 serves 8.14 and the addition, 1-6 (`oratsoyts.md` decision 7) |
+
+## 5. The transcription, not the print
+
+Readings of the grabar-ocr book-wide run that the line image corrects. They are fixed in
+grabar-ocr's own review (its hosted labeler), not here. The print pass reads every citation
+line here except p486.036 as the image has it (`dev/print_pass/text.py`, `IMAGE_READINGS`).
+
+| Line | The transcription has | The image |
+|---|---|---|
+| p458.008 | Joshua «Դ. 14» | Գ (the other two readings have Գ) |
+| p467.071 | Romans 12.1 «… վ. ԺԴ. 10» | ԺԳ |
+| p469.084 | Luke 17.20 «… վ. ԺԸ. 11» | 14 |
+| p470.084 | Job 21 «վ. 21» | 24, a broken 4 (the print's own misprint for 34, §1) |
+| p486.024 | Acts «ԺԴ.» | ԺԳ |
+| p486.036 | James «Բ. 11» | the second digit is damaged; the incipit «Զինչ օգուտ իցէ» is 2:14 |
+| p492.007 | Matthew «ԺԴ. 24» | ԺԳ |
+| p499.064 | Mark 12 «վ. 31» | 34, the 4 smudged |
+| p512.051 | Matthew «ԺԳ.» | ԺԴ, as the other two readings have it: the print's own misprint (§1) |
+| p516.055 | «Գիրք գ. Թագ.» | դ, as the other two readings have it: the print's own misprint (§1) |
+| p527.006 | Mark 6.30 «… վ. 41» | 44, as one other reading has it |
+| p527.055 | Isaiah «ԺԴ» | ԺԳ |
+| p610.038 | «ՁՈ» | ՉՈ |
+| p517.012 | the year letter Զ (one reading) | Չ (two readings, and the image, with some doubt) |
+
+One reading went the other way: p618.042 «՚ի Զ տարեգիրն» was taken for a misreading of Ջ,
+and the image reads Զ. The laydown cites section Զ (`verification-verify-second-volume.md`
+§8).

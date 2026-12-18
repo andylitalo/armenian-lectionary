@@ -1,4 +1,4 @@
-"""Armenian Church lectionary engine (Տօնացոյց / Ճաշոց).
+"""Armenian Church lectionary engine, serving the Տօնացոյց (Jerusalem, 1915).
 
 Self-contained and OFFLINE. Public API:
 
@@ -27,7 +27,7 @@ from .engine import (
     SUPPORTED_LANGUAGES,
 )
 
-__version__ = "2.2.0"
+__version__ = "2.2.1"
 __all__ = [
     "compute_armenian_lectionary",
     "calculate_gregorian_easter",

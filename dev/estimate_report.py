@@ -21,6 +21,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from dev.analyze import load_all  # noqa: E402
 from dev.build_table import build, rsig  # noqa: E402
+from armenian_lectionary.book_names import served_citation  # noqa: E402
 from armenian_lectionary.engine import (  # noqa: E402
     compute_armenian_lectionary, coords_for, WINDOWS, PRECEDENCE,
     calculate_gregorian_easter, EMBEDDED_FIXED,
@@ -133,8 +134,10 @@ def main():
             continue
         d = datetime.date.fromisoformat(iso)
         res = compute_armenian_lectionary(d)
+        # The cache keeps the source's book heads; the engine serves the NKJV's.
+        truth = [served_citation(r) for r in day["readings"]]
         status = ("est" if res["Source"] == "algorithmic-estimate"
-                  else "ok" if res["ReadingsList"] == list(day["readings"])
+                  else "ok" if res["ReadingsList"] == truth
                   else "wrong")
         by_civil[(d.month, d.day)][status].append(iso[:4])
         if status != "est":

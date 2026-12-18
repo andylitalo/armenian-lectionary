@@ -85,7 +85,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2026-03-25	Wed	Great Lent	validated-table	1	thirty_eighth_day_of_great_lent	Thirty Eighth day of Great Lent	ԼԸ օր Մեծի պահոց
 2026-03-26	Thu	Great Lent	validated-table	1	thirty_ninth_day_of_great_lent	Thirty Ninth day of Great Lent	ԼԹ օր Մեծի պահոց
 2026-03-27	Fri	Great Lent	validated-table	1	fortieth_day_of_great_lent	Fortieth day of Great Lent	Խ օր Մեծի պահոց
-2026-03-28	Sat	Great Lent	validated-table	2	forty_first_day_of_great_lent — lazarus	Forty First day of Great Lent — Remembrance of the Raising of Lazarus	ԽԱ օր Մեծի պահոց — Յիշատակ յարութեան Ղազարու
+2026-03-28	Sat	Great Lent	validated-table	1	lazarus	Remembrance of the Raising of Lazarus	Յիշատակ յարութեան Ղազարու
 2026-03-29	Sun	Holy Week	validated-table	1	palm_sunday	Palm Sunday	Ծաղկազարդ
 2026-03-30	Mon	Holy Week	validated-table	1	great_monday	Great Monday	Աւագ երկուշաբթի
 2026-03-31	Tue	Holy Week	validated-table	2	great_tuesday — ten_virgins	Great Tuesday — Remembrance of the Ten Virgins	Աւագ երեքշաբթի — Յիշատակ տասն կուսանացն
@@ -225,7 +225,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2026-08-12	Wed	Assumption Cycle	validated-table	1	assumption_fast_day_3	Third day of the Fast of the Assumption of the Holy Mother of God	Գ օր Սուրբ Աստուածածնի Վերափոխման պահոց
 2026-08-13	Thu	Assumption Cycle	validated-table	1	assumption_fast_day_4	Fourth day of the Fast of the Assumption of the Holy Mother of God	Դ օր Սուրբ Աստուածածնի Վերափոխման պահոց
 2026-08-14	Fri	Assumption Cycle	validated-table	1	assumption_fast_day_5	Fifth day of the Fast of the Assumption of the Holy Mother of God	Ե օր Սուրբ Աստուածածնի Վերափոխման պահոց
-2026-08-15	Sat	Assumption Cycle	validated-table	1	feast_of_dedication_of_etchmiadzin	Feast of Shoghagat, the Dedication of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator	Տօն Շողակաթի Սուրբ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի Լուսաւորչին; Նաւակատիք
+2026-08-15	Sat	Assumption Cycle	validated-table	1	feast_of_dedication_of_etchmiadzin	Feast of Shoghagat of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator	Տօն Շողակաթի Սուրբ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի Լուսաւորչին; Նաւակատիք
 2026-08-16	Sun	Assumption Cycle	validated-table	1	assumption_of_the_holy	ASSUMPTION OF THE HOLY MOTHER OF GOD	ՎԵՐԱՓՈԽՈՒՄՆ Ս. ԱՍՏՈՒԱԾԱԾՆԻ
 2026-08-17	Mon	After the Assumption	validated-table	2	second_day_of_assumption — remembrance_of_the_dead	Second day of the Assumption of the Holy Mother of God — Remembrance of the Dead	Բ օր Աստուածածնի Վերափոխման — Յիշատակ մեռելոց
 2026-08-18	Tue	After the Assumption	validated-table	1	third_day_of_assumption	Third day of the Assumption of the Holy Mother of God	Գ օր Աստուածածնի Վերափոխման
@@ -253,7 +253,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2026-09-09	Wed	Exaltation of the Cross Cycle	validated-table	1	holy_cross_fast_day_3	Third day of the Fast of the Holy Cross	Գ օր Ս. Խաչի պահոց
 2026-09-10	Thu	Exaltation of the Cross Cycle	validated-table	1	holy_cross_fast_day_4	Fourth day of the Fast of the Holy Cross	Դ օր Ս. Խաչի պահոց
 2026-09-11	Fri	Exaltation of the Cross Cycle	validated-table	1	holy_cross_fast_day_5	Fifth day of the Fast of the Holy Cross	Ե օր Ս. Խաչի պահոց
-2026-09-12	Sat	Exaltation of the Cross Cycle	validated-table	1	feast_of_holy_church_for_dedication_of_holy_cross	Feast of the Dedication of the Holy Church and Forefeast of the Holy Cross	Տօն Սրբոյ Եկեղեցւոյ ի նաւակատիս Սրբոյ Խաչին; Նաւակատիք
+2026-09-12	Sat	Exaltation of the Cross Cycle	validated-table	1	feast_of_holy_church_for_dedication_of_holy_cross	Feast of the Holy Church and Forefeast of the Holy Cross	Տօն Սրբոյ Եկեղեցւոյ ի նաւակատիս Սրբոյ Խաչին; Նաւակատիք
 2026-09-13	Sun	Exaltation of the Cross Cycle	validated-table	1	exaltation_of_the_holy_cross	EXALTATION OF THE HOLY CROSS	ԽԱՉՎԵՐԱՑ
 2026-09-14	Mon	After the Exaltation of the Cross	validated-table	2	feast_of_the_holy_cross — remembrance_of_the_dead	Feast of the Holy Cross — Remembrance of the Dead	Տօն է Ս. Խաչի — Յիշատակ մեռելոց
 2026-09-15	Tue	After the Exaltation of the Cross	validated-table	1	feast_of_the_holy_church	Feast of the Holy Church	Տօն է Ս. Եկեղեցւոյ

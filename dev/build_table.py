@@ -68,6 +68,7 @@ def unanimous_feast(items):
     ``source_corrections.canonical_commem``.
     """
     from dev.observance_names import is_calendar_component
+    from armenian_lectionary.engine import _UNSERVED_POSITION_LABELS
 
     per_year = [[c.strip() for c in day["feast"].strip().split(OBSERVANCE_SEP) if c.strip()]
                 for _, day in items]
@@ -76,6 +77,8 @@ def unanimous_feast(items):
 
     kept = []
     for component in [c.strip() for c in modal_feast(items).split(OBSERVANCE_SEP) if c.strip()]:
+        if component in _UNSERVED_POSITION_LABELS:
+            continue        # the print does not support it; see engine._UNSERVED_POSITION_LABELS
         if is_calendar_component(component) and not all(component in comps
                                                         for comps in per_year):
             continue

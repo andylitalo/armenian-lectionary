@@ -282,6 +282,14 @@ _RETIRED_IDS = {
     "virgins_febronia_mariana_and": "renamed to virgins_febronia_mariana_and_shoushan",
     "virgins_thecla_barbara_and": "renamed to virgins_thecla_barbara_and_pelagia",
     "cornelius_the_centurion_simeon_no_title": "merged into cornelius_the_centurion_simeon -- same observance, the source just omitted Simeon's 'Relative of Christ' title on this spelling; approved_hy was already identical",
+    # Retired in 3.0.0, and SHIPPED before that (2.x served it in ObservanceIds on every
+    # Lazarus Saturday), so this is a breaking change for a consumer that stored it -- named
+    # in the CHANGELOG. Not a rename: no observance takes its place. The day is served as
+    # "lazarus" with any coinciding feast after it. Issue #82 (maintainer, 2026-12-16).
+    "forty_first_day_of_great_lent":
+        "no longer served: the 1915 Tonats'oyts ends the Forty Days at Easter-9 and does not "
+        "number Lazarus Saturday (p470.090-p471.002, p610.059); see "
+        "engine._UNSERVED_POSITION_LABELS and docs/observance-name-corrections.md section 5",
 }
 
 

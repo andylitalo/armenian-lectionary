@@ -1,8 +1,8 @@
 # CLAUDE.md
 
 Guidance for working in this repo. The core is a self-contained, **offline**
-engine that returns Armenian Church (Տօնացոյց / Ճաշոց) scripture readings for a
-date. It is packaged for PyPI as **`armenian-lectionary`** (import name
+engine that returns the Armenian Church's scripture readings for a date, as the
+Տօնացոյց (Jerusalem, 1915) appoints them. It is packaged for PyPI as **`armenian-lectionary`** (import name
 `armenian_lectionary`) and also served by a thin Flask API on Cloud Run. No
 network is used at runtime — readings come from a calendar algorithm
 (`armenian_lectionary/engine.py`) plus an embedded validated table
@@ -26,12 +26,14 @@ with no install step.
 | `armenian_lectionary/data/{second_volume_cycles,saint_readings,saint_schedule,continua_sequence}.json` | Shipped source-derived saint & continua data feeding the `second-volume-cycle` and `generative-continua` tiers (Tōnats'oyts Second Volume laydown + Fast-of-Assumption continua). Loaded at import; each degrades to `{}` if absent. |
 | `armenian_lectionary/data/observance_catalog.json` | Shipped `id -> {en, hy, is_fast, is_comm}` catalog for every liturgical-observance display-text component (commemoration/position/eve). The runtime resolution point for `language="hy"` feast/fast text (`engine._resolve_observance_names`), and the public `"Observances"` field (`engine._observances`) — each entry's `id`, `name` and marks, with `"ObservanceIds"` its id projection. A **projection** of the `id`, `is_fast` and `is_comm` columns of `dev/observance_name_review.tsv` — see "Observance ids are stated, not derived" and "A day's observances, and the marks on them" below. Loaded at import; degrades to `{}` if absent (→ English fallback). |
 | `armenian_lectionary/data/observance_readings_index.json` | Shipped `readings-hash -> id` index, for the subset of the catalog whose observance is fully determined by its offset from a movable anchor (a dedicated fast weekday, an eve — never a day sharing its table key with a rotating saint). Lets English position/eve text resolve through the catalog too, the same way Armenian already does — see "A rename is a TSV edit, not an `engine.py` edit" below. Built by `dev/build_observance_catalog.py`; loaded at import, degrades to `{}` if absent (→ literal template text). |
-| `armenian_lectionary/data/book_names_hy.json` | Shipped English→Armenian map for Bible book heads, for `language="hy"` readings. Scraped once from sacredtradition.am by `dev/fetch_translations.py`; loaded at import, degrades to `{}` if absent (→ English fallback). |
+| `armenian_lectionary/data/book_names_hy.json` | Shipped English→Armenian map for Bible book heads, for `language="hy"` readings. Scraped once from sacredtradition.am; now rebuilt offline from the git-ignored `dev/reference_data_hy/` cache by `dev/fetch_translations.py`; loaded at import, degrades to `{}` if absent (→ English fallback). |
+| `armenian_lectionary/book_names.py` | `NKJV_BOOK_NAMES`, the 21 renames from the source's English book heads to the NKJV's (`St. Paul's Epistle to the Romans` → `Romans`, `Acts of the Apostles` → `Acts`), and `served_citation`. Applied once, as the last step of `compute_armenian_lectionary`, to `ReadingsList`, `Readings` and `ReadingsRefs`' `book`/`citation` (in both languages for `ReadingsRefs`). **Rename at output only; shipped data and `book_names_hy.json` keep the source's heads.** Everything before that step (readings-hash lookups, `_classify_reading`, the Armenian translation) reads the source's heads, and a test or dev script comparing served output with the cache passes the cache through `served_citation`. |
 | `app.py` | Flask web app: `/readings`, `/health`, `/` doc. Imports the package. Range guard + rate limiting live here. |
 | `Dockerfile` / `.dockerignore` | Container image for Cloud Run (`pip install .` + gunicorn on `0.0.0.0:$PORT`). |
 | `dev/` | **Dev-only** tooling (ground-truth fetch, table build, analysis). Not used at runtime; excluded from the image and package. Writes the shipped JSON via the engine's PATH constants. |
-| `dev/observance_names_hy.json` | Dev-only Armenian feast/fast map, scraped by `dev/fetch_translations.py` (`OBSERVANCE_MAP_PATH`). Never read at runtime and not bundled into the wheel — unlike its book-name counterpart below, superseded here by `observance_catalog.json`. Feeds the `source_hy` column in `dev/observance_name_review.tsv`, `dev/audit_source_anomalies.py`'s cross-language contradiction detectors, and `tests/test_language.py`'s orthography guards. |
+| `dev/observance_names_hy.json` | Dev-only Armenian feast/fast map, scraped once from sacredtradition.am and now rebuilt offline from `dev/reference_data_hy/` by `dev/fetch_translations.py` (`OBSERVANCE_MAP_PATH`). Never read at runtime and not bundled into the wheel — unlike its book-name counterpart below, superseded here by `observance_catalog.json`. Feeds the `source_hy` column in `dev/observance_name_review.tsv`, `dev/audit_source_anomalies.py`'s cross-language contradiction detectors, and `tests/test_language.py`'s orthography guards. |
 | `tests/` | `unittest` suite. |
+| `docs/sources/print-citations.tsv` | Every citation the printed Տօնացոյց gives, matched to the served ones (exact / near / none). Written by `python -m dev.print_pass` from grabar-ocr's `book.bookwide.txt`, which is kept outside the repository; **regenerate it after any change to the served citations.** `tests/test_print_pass.py` checks its served citations against the engine in CI (no book text needed) and, where the text is present, re-builds it byte for byte. Nothing at runtime reads it. |
 | `.github/workflows/release.yml` | Builds and publishes to PyPI (Trusted Publishing) on a `v*` tag. |
 
 ## Local development
@@ -143,29 +145,36 @@ Working rules:
   first is shadowed by `_tier_validated_table` and `_tier_cycle_saint` (it applies on
   1,904 days), the second because every day in range is claimed earlier. Neither is dead
   code: the range is env-overridable and `_compute_lectionary` has no range guard.
-  `tests/test_shadowed_tiers.py` is what exercises the two bodies — it finds the days each
-  wins on past `MAX_YEAR` and asserts that `_tier_generative_saint`'s readings are attested
-  by the validated table (a twin at the same zone-saint coordinate, or the identity's
-  dominant validated reading set) and that `_tier_fallback` serves none at all. The
+  `tests/test_shadowed_tiers.py` is what exercises the two bodies. Neither wins on any day
+  to `PROBE_TO` any more, so it asserts why: every saint-zone weekday without a table entry
+  has a printed Second Volume row, and `_tier_generative_saint`'s body is reached by
+  withholding `_CYCLE_SAINTS` on one date. Should either tier win again, it asserts that
+  `_tier_generative_saint`'s readings are attested by the validated table (a twin at the
+  same zone-saint coordinate, or the identity's dominant validated reading set) and that
+  `_tier_fallback` serves none at all. The
   **shadowing itself is not pinned**: it is a fact about the current data, and one more
   validated coordinate would change it.
 - **`_tier_generative_saint` is not leftover scaffolding, despite winning nothing.** Its
   original job — filling in-range blanks — went to `_tier_cycle_saint`. What is left is
   the complement of two deliberate conservatism rules: `build_table`'s
   `_consistent(items, 2)` drops any coordinate seen in only one year, and `_CYCLE_SAINTS`
-  carries only the days each year-type's Second Volume page prints. Five days per century
-  fall in both holes, on two coordinates, both verified. Its low agreement with
+  carries only the days each year-type's Second Volume page prints. Since 2.2.0 the
+  Second Volume's printed rows cover every day that used to fall in both holes (0 days to
+  3200). Its low agreement with
   `_tier_cycle_saint` measures the floating-saint days it is never allowed to serve, not
   the days it does.
-- **Before widening `LECTIONARY_MAX_YEAR`, audit the new years:**
+- **Audit the shadowed tiers past `PROBE_TO` after a change to the ladder or its data:**
 
   ```bash
-  python dev/audit_shadowed_tiers.py --to 2035   # exit 0 iff every win day is attested
+  python dev/audit_shadowed_tiers.py --to 3200   # exit 0 iff no win day is unverified
   ```
 
-  Not open-ended today: `2152-02-01`, `-02-03` and `-02-12` are genuine unattested win
-  days (the PN zone runs out of saint coordinates and the laydown marches on anyway), so
-  `PROBE_TO` stops before them. Model those before reaching that far.
+  `PROBE_TO` (2532) bounds what CI checks, not what is served: `LECTIONARY_MAX_YEAR` has
+  no upper limit by default (9998). To 2532 there are 0 unverified win days, and neither
+  `_tier_generative_saint` nor `_tier_fallback` wins on any day; `--to 3200` reports the
+  same. The three 2152 days that used to stop it (`2152-02-01`, `-02-03`, `-02-12`, where
+  the PN zone runs out of saint coordinates) are served by the Second Volume's printed
+  rows since 2.2.0.
 
 ### The source is not automatically right
 
@@ -338,18 +347,35 @@ suite — the table and the `hy` map are keyed on the corrected English, so a pa
 rebuild leaves days with no Armenian name:
 ```bash
 python dev/fetch_translations.py               # feast/book *_names_hy.json (offline
-                                               #   from dev/reference_data_hy/)
+                                               #   from dev/reference_data_hy/; never fetches)
 python dev/observance_name_review.py                # refresh the TSV (never discards edits)
 python dev/build_ground_truth.py               # freeze observance_name_review.tsv edits
 python dev/build_observance_catalog.py         # observance_catalog.json + observance_readings_index.json
 python dev/build_table.py                      # lectionary_data.json
 python dev/refresh_artifact_names.py --write   # saint_schedule labels
 ```
+Step 1 never fetches: if a representative date's page is missing from
+`dev/reference_data_hy/`, it lists the page's URL and stops before writing anything. A day
+that a `source_corrections.DAY_REWRITES` entry changed is not paired with the source's page
+where it was changed, since the page still carries what was replaced. A day is never picked
+to represent a name or book head its rewrite changed; a later day stating it unrewritten is
+picked instead, and one only rewritten days state gets no vote. A day with both rewritten is
+never picked, so it needs no page. It prints each case. Today: 2006-09-02 (September 2,
+readings not paired) and the December 5 joined name, which only the rewritten Dec 5
+Saturdays state, so 2009-12-05's page is not needed. No Armenian is invented for that name:
+the engine serves 2009-12-05 from `approved_hy` of its two observances,
+`nicholas_wonderworker_the_bishop` and `gregory_the_wonderworker`. A new day rewrite goes in
+`DAY_REWRITES`, or this step pairs the corrected English with the source's original page.
 The catalog comes **before** the table, not after: `dev/build_table.py` stamps an
 `observance_ids` list onto every entry and fails loudly on a component the catalog does not
 cover. And `observance_name_review.py` comes first, because a correction that introduces new
 served text needs a row (and an id) before anything downstream can resolve it.
 ### An inferred rule is registered, not buried
+
+The package interprets and serves the 1915 Տօնացոյց. Other sources (an official Օրացոյց,
+the Ճաշոց of 1967, sacredtradition.am, the Companion) improve the interpretation only where the print is
+unclear or mistyped, and never contradict it: where the print is clear, it is served even
+when a calendar prints otherwise (IR-8 was withdrawn for this, 2026-12-11).
 
 Some days cannot be settled from the print: the Տօնացոյց is silent, or its nearest sentence
 does not reach the case. Where the logic of the book and precedent (sacredtradition.am, and
@@ -365,21 +391,32 @@ in a docstring, a `Source` value or a report.
 
 A day the engine serves by an adopted inferred rule says so in the response:
 `Confidence: "inferred-rule"`, with a `Note` that names the rule id and
-`docs/sources/inferred-rules.md` (IR-3, IR-4, IR-5, IR-7; counted by
-`tests/test_print_corrections.py`). Where such a rule adds readings to a day the source
-publishes, the addition is listed in `dev/source_corrections.INFERRED_RULE_ADDITIONS`.
+`docs/sources/inferred-rules.md` (IR-3, IR-4, IR-5, IR-7, IR-10, IR-11; counted by
+`tests/test_print_corrections.py`). IR-12 is the stated exception: it changes no reading,
+and its days keep their `Source` and `Confidence` until issue #81 redefines those fields. Where such a rule adds readings to a day the source
+publishes, the addition is listed in `dev/source_corrections.INFERRED_RULE_ADDITIONS` (what
+is read before the source's list and what after). A question the print leaves open and the
+sources answer differently is recorded in `docs/sources/unresolved-conflicts.md`.
 
 ### Departing from the source's readings
 
 Three registries in `dev/source_corrections.py`, each read by the table build or by the
 oracle tests, so a reading that differs from sacredtradition.am is always stated:
 
-- `CITATION_CORRECTIONS` and `apply_nicholas_joined_saturday`: the source's day is
-  corrected when the cache is read, so the table is built from the print's reading and
-  the day stays `validated-table`.
+- `CITATION_CORRECTIONS`, `apply_nicholas_joined_saturday` and
+  `apply_james_and_simon_readings`: the source's day is corrected when the cache is read,
+  so the table is built from the print's reading and the day stays `validated-table`. The
+  last two (and any later day rewrite) are listed in `DAY_REWRITES`, which
+  `dev/fetch_translations.py` reads to keep a rewritten day from pairing with the source's
+  Armenian page.
 - `WITHHELD_TABLE_KEYS`: a key the source states consistently is kept out of the table,
   so a rule of the engine serves the day under its own `Source`.
 - `INFERRED_RULE_ADDITIONS`: readings an inferred rule adds; not applied on read.
+
+Every discrepancy found between our sources (the print, the official Օրացոյցներ, the
+Ճաշոց, sacredtradition.am) is written up under `docs/verification/`, and the README's
+"Where the engine differs from each source" table summarizes each register: keep its counts
+in step when a register changes.
 
 After a change that alters a day's readings, run `build_table.py`, then
 `build_observance_catalog.py`, then `build_table.py` again: the readings index is keyed
@@ -445,7 +482,7 @@ Working rules:
   `Is Fast Day`, fast context). The test is whether the fact would change if you deleted
   one of the day's observances.
 - **Never collapse independent marks into one `kind` enum.** `is_fast` and `is_comm`
-  overlap on 6 ids; an enum would re-impose the false exclusivity that made "the
+  overlap on 7 ids; an enum would re-impose the false exclusivity that made "the
   complement of `FastIds`" wrong in the first place.
 - **Always emit every attribute the engine knows, as a real bool.** `_observances` coerces
   with `bool(entry.get(...))` so a thin or older catalog entry serves `False`, not `None` —
@@ -488,25 +525,35 @@ in c.items() if v['is_fast']))"` — but the shape of it, and the warrant, is th
 | the Fast of the Prophet Elijah (`second_` … `sixth_day_of_pentecost`) | 5 | same, *after* a registered correction — the source prints a bare "Second day of Pentecost"; `approved_en` adds "(Fast of the Prophet Elijah)" (docs §6b) |
 | `beginning_of_the_fast` | 1 | same — "Beginning of the Weekly Fasts", the 41st day of Eastertide, always a Friday, the day the weekly fasts resume |
 | `fast_day` | 1 | same, but **never served** — see "The `fast_day` hole" below |
-| Great Lent, per day and per Sunday | 41 | **a reading of the season.** Neither the name nor the source carries a fast word. |
+| Great Lent, per day and per Sunday | 40 | **a reading of the season.** Neither the name nor the source carries a fast word. |
 | Holy Week (`great_monday` … `great_saturday`) | 6 | same |
 | the `Nth day of Advent` position labels | 5 | same |
+| Lazarus Saturday (`lazarus`) | 1 | **the maintainer's decision** (2026-12-18): the day belongs to Holy Week's fast. Also `is_comm`. |
 
 That split is the thing to keep in view, and it is checkable rather than editorial: **55 of
 the 107 ids have the word "Fast" in their own `approved_en`; the other 52 do not.** The
 first 55 are mechanical — the observance names itself a fast, and marking it restates the
 name. The other 52 are the reviewer's inference from the season the observance sits in, and
-the source's own English states no fast marker on any of those days. They are the ones to
+the source's own English states no fast marker on any of those days (one, `lazarus`, is the
+maintainer's). They are the ones to
 re-examine if the marking is ever disputed:
 
-- **Great Lent's forty-one day ids and five Sunday ids are all marked.** The reading is that
+- **Great Lent's day ids, to the Fortieth day, and five Sunday ids are all marked.** The reading is that
   the Armenian Lenten fast runs continuously and its Sundays do not interrupt it — they
   carry their own Lenten propers and names (Expulsion, Prodigal Son, Steward, Judge,
   Advent) rather than suspending the count. This is a **liturgical-practice judgment**, not
-  a source reading: the Tōnats'oyts prints no fast marker on any day of Great Lent.
+  a source reading: the Tōnats'oyts prints no fast marker on any day of Great Lent. The day
+  count stops at the Fortieth day (Easter−9): Lazarus Saturday has no position label
+  (issue #82), so its fast mark is on `lazarus` itself (next bullet).
 - **Holy Week is marked; Palm Sunday is not.** `great_monday` … `great_saturday` are the
   Lenten fast's continuation into the Great Week. Palm Sunday is left unmarked as a feast
   of the Lord.
+- **Lazarus Saturday is marked, on `lazarus`, which is also `is_comm`.** The maintainer's
+  decision (2026-12-18): the day is part of Holy Week, which is a fast, so it is marked
+  like those days. Since #82 the day has no position label to carry the mark, and
+  `lazarus` is served on Easter−8 only (the table's `-8` keys), so marking the observance
+  marks exactly that day. The Etchmiadzin Օրացոյց prints «Պահք» on every Holy Week day and
+  not on Lazarus Saturday; that is recorded (docs §5) and not followed.
 - **The `Nth day of Advent` labels are marked, and this is the narrowest call of the
   three.** They are not the Advent *season*'s day count. In the whole supported range they
   fire on Nov 21 and nowhere else — four occurrences for `first_day_of_advent`, three for
@@ -527,7 +574,7 @@ each of the 52 is recorded here rather than beside the row.
 
 It is a *per-observance* tag, not a per-date one. It answers **"is this named observance a
 fast"**, and nothing more. It does not answer "is this date a fast day". Those are different
-questions whenever a day names more than one observance, which it does on 727 of the 9,861
+questions whenever a day names more than one observance, which it does on 701 of the 9,861
 days in range: `Wednesday Fast — Feast of the Holy Church`, `Sixth day of Great Lent — St.
 Theodore the Tyron`, `Great Thursday — Remembrance of the Last Supper`. On those days a fast
 and a commemoration are both true, of different components.
@@ -536,11 +583,11 @@ So `any(o["is_fast"] for o in Observances)` is not "today is a fast". Deciding w
 *date* is a fast needs the precedence rules for a feast and a fast colliding on one day,
 which this engine does not implement — consumers that need it (bahk does) have their own,
 and PR #16's `Calendar` object is where such a date-level fact would belong. Split over the
-supported range: 3,325 days where every observance is a fast, 727 where some are, 5,809
+supported range: 3,351 days where every observance is a fast, 701 where some are, 5,809
 where none is.
 
 **And `not is_fast` is not "a commemoration"** — that was the design error this field's
-shape now prevents. Of the 390 ids served in range, 284 are not fasts, but only 183 are
+shape now prevents. Of the 389 ids served in range, 283 are not fasts, but only 182 are
 commemorations; the other 101 are bare calendar-position labels (`Third day of Nativity`,
 `Fifth day of Eastertide`), carried on 2,534 days. Read `is_comm`.
 
@@ -575,10 +622,10 @@ orthogonal, and all four quadrants are populated:
 
 | | `is_comm` | not `is_comm` |
 |---|---|---|
-| **`is_fast`** | `third_sunday_of_great_lent` (Sunday of the Prodigal Son), `twenty_fourth_day_of_great_lent` (Mijink) — 6 ids | `wednesday_fast`, `great_friday`, `nativity_fast_day_1` — 101 ids |
-| **not `is_fast`** | `appearance_of_the_holy_cross`, `eve_of_the_nativity` — 183 ids | `third_day_of_nativity`, `fifth_day_of_eastertide` — 101 ids |
+| **`is_fast`** | `third_sunday_of_great_lent` (Sunday of the Prodigal Son), `twenty_fourth_day_of_great_lent` (Mijink), `lazarus` — 7 ids | `wednesday_fast`, `great_friday`, `nativity_fast_day_1` — 100 ids |
+| **not `is_fast`** | `appearance_of_the_holy_cross`, `eve_of_the_nativity` — 182 ids | `third_day_of_nativity`, `fifth_day_of_eastertide` — 101 ids |
 
-189 ids are marked, 107 are fasts, 6 are both, 101 are neither. So neither set is the
+189 ids are marked, 107 are fasts, 7 are both, 101 are neither. So neither set is the
 other's complement and neither may be computed from the other —
 `tests/test_observances.py` pins one date per quadrant plus the two set relations,
 and `tests/test_observance_catalog.py` pins that `replacing` one flag leaves the other.
@@ -731,7 +778,7 @@ Rules:
   `dev/verify_eve_labels.py` compares against the source. `_eve_label` still returns it.
 - **A position family declares its ids in `engine._POSITION_IDS`**, not in its tuple: one
   family renders one observance *per ordinal* ("First day of Great Lent", "Second day of
-  …", each its own catalog row), so the id belongs to the `(template, ordinal)` pair. 203
+  …", each its own catalog row), so the id belongs to the `(template, ordinal)` pair. 202
   entries over 39 templates. Keyed on the **template**, which belongs to `engine.py` and
   does not move on a TSV rename — unlike the served text, which is exactly what a rename
   moves. **Editing a template is a change to which observance the family names, so update
