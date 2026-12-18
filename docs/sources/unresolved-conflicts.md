@@ -16,7 +16,8 @@ print does not explicitly drop the day's readings, the engine keeps them beside 
 under an inferred rule ([`inferred-rules.md`](inferred-rules.md): IR-4, IR-5 and IR-7
 adopted, IR-10 and IR-11 provisional), and the question is recorded here. These rules are
 acceptable for now and will be reviewed again later (maintainer, 2026-12-16); IR-11 is
-flagged for that review (§5). On a fast weekday, Monday to Friday, a great feast is read
+flagged for that review (§5), and so is the Sunday's morning Gospel beside the
+Presentation (§12, row 16). On a fast weekday, Monday to Friday, a great feast is read
 alone unless its canon says to read the day's readings too (IR-12, adopted 2026-12-16);
 Antelias's practice, which keeps the day's, is recorded here. A Saturday is not a fast
 weekday in the print's structure (§13).
@@ -66,6 +67,7 @@ or the inferred rule that holds the evidence.
 | | **C. Other departures** | | | | | | |
 | 14 | The Myrrhbearers' Gospel when a feast falls on a Sunday (the print adds it: p457.028–029, p463.045–047, p550.019–021; cited as Matt 27.57–61 on the Bun Barekendan, p466.045–047, and "the burial only" on the Sundays of Lent, p466.047–048) | not yet: decided 2026-12-16 that it should be served where the print adds it; the engine change is a later PR | ✓ omits it | ✗ has it (2021-02-14, "the burial only") | ✗ names it on a Sunday January 5 (2020, 2025), uncited | ✗ lists it (2021-02-14, Matt 27.57–61, under "also appointed") | §11 |
 | 15 | Joined day "A, — and B": the first-named canon's readings, IR-2 (5 crowded days) | the first-named canon | ✓ (about 120 days) | ✗ 2020–2022 read the second canon's Gospel; ✓ 2023, 2025 | ✓ (2025) | — | IR-2 |
+| 16 | A Sunday's morning Gospel beside the Presentation: the Bun Barekendan's Matt 6.22–7.27 (IR-7; 24; 2010, 2021) and the Second Sunday of Lent's Luke 4.42–5.11 (IR-10; 17; 2016, 2027). **Open; flagged for review.** Vemkar splits: it keeps the Gospel in 2021 (one unlabelled list) and has the feast alone in 2016 | not read: the canon's morning office reads the eve's Book and Gospel where it would stand (p463.051–053), an inference, not a printed rubric | ✓ omits it (the feast alone) | ✓ (2021) the morning office reads the eve's «Գիրքն եւ զԱւետարանն» | — | ✗ keeps it at the morning service (2021, 2016, 2027) | §12, IR-7, IR-10 |
 
 The open questions that are not a row: what «զաւուր գիրքն» covers (§9), and the survey of
 every great feast on a fast weekday behind IR-12 (§13).
@@ -293,7 +295,9 @@ is a later PR; until then the engine does not serve it, on any Sunday.
 
 ## 12. A Sunday's morning Gospel beside the Presentation
 
-**Resolved 2026-12-16** (reversing 2026-12-15). Whether a Sunday's morning-office
+**Open; flagged for review** (maintainer, 2026-12-18). The engine keeps the rule decided
+2026-12-16 (reversing 2026-12-15), but the sources split, so the question stays open until
+it is reviewed with the other inferred rules. Whether a Sunday's morning-office
 Gospel is read beside the Presentation: the Bun Barekendan's, Matthew 6.22–7.27 (IR-7),
 and the Second Sunday of Lent's, Luke 4.42–5.11 (IR-10). The canon's Sunday clause adds
 the Myrrhbearers' Gospel at the night office (p463.045–047) and names no Sunday Gospel,
@@ -309,7 +313,9 @@ does not serve, §11), and Luke 4.42–5.11 on 2016-02-14 and 2027-02-14. Vemkar
 night office, morning office and Liturgy, with none of the Second Sunday's readings. So
 on the morning Gospel the sources split: Antelias, sacredtradition.am and Vemkar 2016 leave
 it out, the Companion and Vemkar 2021 keep it. The maintainer
-dropped both: the engine serves the feast's readings, then the Sunday's Midday three. The
+dropped both: the engine serves the feast's readings, then the Sunday's Midday three. Vemkar
+contradicts itself across the two years, and its 2021 list has no service headings, so it
+does not say where Matthew 6.22–7.27 is read. The
 Barekendan of the Catechumens (Easter−70) prints a Midday set only (p462.038–049). Still
 open: Etchmiadzin's practice (an Etchmiadzin Օրացոյց for 2021, 2010 or 1999 would show
 it).
