@@ -214,7 +214,7 @@ class TestUnpackingMatchesTheSource(unittest.TestCase):
             served["Liturgical Day"])
         self.assertEqual(
             ["Proverbs 7.1-7", "Ezekiel 12.17-19",
-             "St. Paul's Epistle to the Romans 8.12-27", "Luke 9.23-27"],
+             "Romans 8.12-27", "Luke 9.23-27"],
             served["ReadingsList"])
         self.assertEqual("second-volume-cycle", served["Source"])
 
@@ -248,9 +248,9 @@ class TestUnpackingMatchesTheSource(unittest.TestCase):
         sacredtradition.am does too; the readings are still Vahan's.
         """
         anton = ["Proverbs 21.15-24", "Isaiah 19.19-21",
-                 "St. Paul's Epistle to the Hebrews 11.32-40", "Matthew 10.37-42"]
+                 "Hebrews 11.32-40", "Matthew 10.37-42"]
         vahan = ["Proverbs 7.1-7", "Ezekiel 12.17-19",
-                 "St. Paul's Epistle to the Romans 8.12-27", "Luke 9.23-27"]
+                 "Romans 8.12-27", "Luke 9.23-27"]
         vahan_day = (text("vahan_of_goghtn") + _OBSERVANCE_SEP
                      + text("gordius_polyeuctus_and_grigoris"))
         for iso, name, propers in (("2002-01-17", text("hermit_st_anton"), anton),

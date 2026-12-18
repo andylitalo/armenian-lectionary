@@ -33,6 +33,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from armenian_lectionary.book_names import served_citation              # noqa: E402
 from armenian_lectionary.engine import compute_armenian_lectionary      # noqa: E402
 from dev.analyze import load_all                                        # noqa: E402
 from tests._reference_cache import requires_reference_cache             # noqa: E402
@@ -71,6 +72,8 @@ class TestObservanceMatchesReadings(unittest.TestCase):
                 # An adopted inferred rule adds the Sunday's readings to the source's
                 # day; registered in dev/source_corrections.INFERRED_RULE_ADDITIONS.
                 expected = apply_inferred_rule_additions(iso, expected)
+            # The cache keeps the source's book heads; the engine serves the NKJV's.
+            expected = [served_citation(r) for r in expected]
             if got["ReadingsList"] != expected:
                 offenders.append((iso, got["Source"], got["Liturgical Day"][:60],
                                   src_name[:60]))

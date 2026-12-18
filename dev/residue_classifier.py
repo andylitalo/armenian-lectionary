@@ -17,6 +17,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from armenian_lectionary.book_names import served_citation  # noqa: E402
 from armenian_lectionary.engine import compute_armenian_lectionary  # noqa: E402
 from dev.source_corrections import apply_cohort_corrections  # noqa: E402
 
@@ -49,6 +50,8 @@ def main() -> None:
             # The engine serves the source verse-ranges; apply the reviewed source-vs-cache
             # corrections to the oracle before comparing (scoped to the cohort tier).
             gt_readings = apply_cohort_corrections(gt_readings)
+        # The cache keeps the source's book heads; the engine serves the NKJV's.
+        gt_readings = [served_citation(r) for r in gt_readings]
         if _norm(refs) == _norm(gt_readings):
             # Exact agreement -- including the case where both are empty (a day
             # GT itself carries no readings), which is a correct match, not a

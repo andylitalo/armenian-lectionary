@@ -25,6 +25,7 @@ import unittest
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from armenian_lectionary import engine  # noqa: E402
+from armenian_lectionary.book_names import served_citation  # noqa: E402
 from dev import source_corrections  # noqa: E402
 from tests._reference_cache import (  # noqa: E402
     REF_DIR, reference_day, requires_reference_cache)
@@ -48,6 +49,12 @@ def _served(iso):
     return engine.compute_armenian_lectionary(datetime.date.fromisoformat(iso))
 
 
+def _as_served(readings):
+    """``readings`` (in the source's book heads, as the tables, the cache and
+    source_corrections hold them) with the NKJV heads the engine serves."""
+    return [served_citation(r) for r in readings]
+
+
 class TestGregoryTheTheologianReadsActs20(unittest.TestCase):
     """First Volume p462.023-025: «Գործք. Ի. 25 ... վ. 32». Chapter Ի is 20."""
 
@@ -56,7 +63,7 @@ class TestGregoryTheTheologianReadsActs20(unittest.TestCase):
 
     def test_his_own_day_in_winter_and_in_summer(self):
         for iso in ("2020-02-01", "2021-07-31", "2025-02-01", "2016-07-30"):
-            self.assertEqual(_served(iso)["ReadingsList"], self.CANON, iso)
+            self.assertEqual(_served(iso)["ReadingsList"], _as_served(self.CANON), iso)
 
     def test_acts_2_is_served_on_no_day(self):
         days = 0
@@ -192,8 +199,8 @@ class TestAnnunciationInEastertideKeepsTheDaysBooks(unittest.TestCase):
         for iso, added in self.ADDED.items():
             res = _served(iso)
             got = res["ReadingsList"]
-            self.assertEqual(got[:7], self.PROPER, iso)
-            for r in added:
+            self.assertEqual(got[:7], _as_served(self.PROPER), iso)
+            for r in _as_served(added):
                 self.assertIn(r, got, iso)
             self.assertEqual((res["Source"], res["Confidence"]),
                              ("first-volume-canon", "source-derived"), iso)
@@ -202,16 +209,15 @@ class TestAnnunciationInEastertideKeepsTheDaysBooks(unittest.TestCase):
     def test_the_engine_differs_from_the_source_by_exactly_those_books(self):
         for iso, added in self.ADDED.items():
             got = _served(iso)["ReadingsList"]
-            site = reference_day(iso)["readings"]
-            self.assertEqual([r for r in got if r not in added], site, iso)
+            site = _as_served(reference_day(iso)["readings"])
+            self.assertEqual([r for r in got if r not in _as_served(added)], site, iso)
             self.assertEqual(len(got), len(site) + len(added), iso)
 
     def test_antelias_2021(self):
         # Antelias Օրացոյց 2021-04-07: Acts 3.22-4.12, James 1.1-12, Luke 24.36-40 and the
         # Annunciation's seven (the calendar lists the day's three first).
         got = _served("2021-04-07")["ReadingsList"]
-        for r in ("Acts of the Apostles 3.22-4.12", "St. James General Epistle 1.1-12",
-                  "Luke 24.36-40"):
+        for r in ("Acts 3.22-4.12", "James 1.1-12", "Luke 24.36-40"):
             self.assertIn(r, got)
 
 
@@ -248,10 +254,10 @@ class TestDecember5NicholasIsNamedFirstAndRead(unittest.TestCase):
             self.assertEqual(res["ObservanceIds"],
                              ["nicholas_wonderworker_the_bishop", "gregory_the_wonderworker"],
                              d.isoformat())
-            self.assertEqual(res["ReadingsList"], self.NICHOLAS, d.isoformat())
+            self.assertEqual(res["ReadingsList"], _as_served(self.NICHOLAS), d.isoformat())
 
     def test_his_readings_are_those_of_his_own_saturday(self):
-        self.assertEqual(_served("2025-12-06")["ReadingsList"], self.NICHOLAS)
+        self.assertEqual(_served("2025-12-06")["ReadingsList"], _as_served(self.NICHOLAS))
         self.assertEqual(_served("2025-12-06")["ObservanceIds"],
                          ["nicholas_wonderworker_the_bishop"])
 
@@ -261,7 +267,7 @@ class TestDecember5NicholasIsNamedFirstAndRead(unittest.TestCase):
             res = _served(iso)
             self.assertEqual(res["ObservanceIds"], ["gregory_and_nicholas_wonderworkers"])
             # in the canon's order, the Gospel last (p544.006-013)
-            self.assertEqual(res["ReadingsList"], self.GREGORY, iso)
+            self.assertEqual(res["ReadingsList"], _as_served(self.GREGORY), iso)
 
     def test_each_canon_is_kept_once_in_those_years(self):
         for y in self.JOINED_YEARS:
@@ -303,7 +309,7 @@ class TestDecember5NicholasIsNamedFirstAndRead(unittest.TestCase):
         for y in years:
             res = engine.compute_armenian_lectionary(datetime.date(y, 12, 5))
             self.assertEqual(res["ObservanceIds"], ["gregory_and_nicholas_wonderworkers"], y)
-            self.assertEqual(res["ReadingsList"], self.GREGORY, y)
+            self.assertEqual(res["ReadingsList"], _as_served(self.GREGORY), y)
             self.assertEqual(res["Source"], "second-volume-cycle", y)
             # Nicholas keeps his own Saturday nowhere else that year: Gregory's is the
             # Presentation (November 21), so the joined day is the only one.
@@ -380,8 +386,8 @@ class TestPresentationOnABarekendanSunday(unittest.TestCase):
         # The Bun Barekendan in a year the feast does not meet it: its morning Gospel,
         # then the three. And the Barekendan of the Catechumens' own three.
         self.assertEqual(_served("2022-02-27")["ReadingsList"],
-                         ["Matthew 6.22-7.27"] + self.BUN)
-        self.assertEqual(_served("2022-02-06")["ReadingsList"], self.CATECHUMENS)
+                         _as_served(["Matthew 6.22-7.27"] + self.BUN))
+        self.assertEqual(_served("2022-02-06")["ReadingsList"], _as_served(self.CATECHUMENS))
 
     def test_the_name_is_the_days_as_before(self):
         self.assertEqual(_served("2021-02-14")["ObservanceIds"],
@@ -406,8 +412,8 @@ class TestPresentationOnABarekendanSunday(unittest.TestCase):
         for iso in ("2010-02-14", "2021-02-14"):
             self.assertEqual(added[iso], ("IR-7", (), tuple(self.BUN)))
             self.assertEqual(
-                source_corrections.apply_inferred_rule_additions(
-                    iso, FEAST_OF_THE_PRESENTATION),
+                _as_served(source_corrections.apply_inferred_rule_additions(
+                    iso, FEAST_OF_THE_PRESENTATION)),
                 _served(iso)["ReadingsList"])
 
     @requires_reference_cache
@@ -428,8 +434,8 @@ class TestAnnunciationOnTheSixthSundayOfLent(unittest.TestCase):
             "Luke 21.5-38",
             "Song of Solomon 1.2-11", "Proverbs 11.30-12.4", "Isaiah 52.7-10",
             "Zechariah 2.10-13", "Malachi 3.1-2",
-            "St. Paul's Second Epistle to the Corinthians 6.16-7.1", "Luke 1.26-38",
-            "Isaiah 66.1-24", "St. Paul's Epistle to the Colossians 2.8-3.17",
+            "2 Corinthians 6.16-7.1", "Luke 1.26-38",
+            "Isaiah 66.1-24", "Colossians 2.8-3.17",
             "Matthew 22.34-23.39"])
         self.assertEqual((res["Source"], res["Confidence"]),
                          ("generative-composite", "inferred-rule"))
@@ -471,7 +477,8 @@ class TestPresentationWithTheSundaysReadings(unittest.TestCase):
     def _check(self, iso, after):
         # The feast's readings, then the Sunday's Midday.
         res = _served(iso)
-        self.assertEqual(res["ReadingsList"], FEAST_OF_THE_PRESENTATION + after, iso)
+        self.assertEqual(res["ReadingsList"],
+                         _as_served(FEAST_OF_THE_PRESENTATION + after), iso)
         self.assertEqual((res["Source"], res["Confidence"]),
                          ("generative-composite", "inferred-rule"), iso)
         self.assertIn("IR-10", res["Note"])
@@ -503,8 +510,8 @@ class TestPresentationWithTheSundaysReadings(unittest.TestCase):
         self.assertEqual(sorted(i for i, v in added.items() if v[0] == "IR-10"),
                          ["2016-02-14"])
         self.assertEqual(
-            source_corrections.apply_inferred_rule_additions(
-                "2016-02-14", FEAST_OF_THE_PRESENTATION),
+            _as_served(source_corrections.apply_inferred_rule_additions(
+                "2016-02-14", FEAST_OF_THE_PRESENTATION)),
             _served("2016-02-14")["ReadingsList"])
 
 
@@ -521,7 +528,7 @@ class TestPresentationOnAWeekday(unittest.TestCase):
 
     def test_2020_friday(self):
         res = _served("2020-02-14")
-        self.assertEqual(res["ReadingsList"], FEAST_OF_THE_PRESENTATION)
+        self.assertEqual(res["ReadingsList"], _as_served(FEAST_OF_THE_PRESENTATION))
         self.assertEqual(res["Source"], "validated-table")
         self.assertNotIn("John 7.14-23", res["ReadingsList"])
 
@@ -547,9 +554,8 @@ class TestAnnunciationOnLazarusSaturday(unittest.TestCase):
     def test_2001_lazarus_saturday(self):
         res = _served("2001-04-07")
         self.assertEqual(res["ReadingsList"],
-                         ["Wisdom 10.9-20",
-                          "St. Paul's First Epistle to the Thessalonians 4.13-18",
-                          "John 11.1-54"] + self.PROPER
+                         ["Wisdom 10.9-20", "1 Thessalonians 4.13-18", "John 11.1-54"]
+                         + _as_served(self.PROPER)
                          + ["Proverbs 14.27-35", "John 11.55-12.11"])
         self.assertEqual((res["Source"], res["Confidence"]),
                          ("generative-composite", "inferred-rule"))
@@ -559,7 +565,7 @@ class TestAnnunciationOnLazarusSaturday(unittest.TestCase):
         # Etchmiadzin 2025-04-07 and the Companion (every such date in 2001-2027, "fast
         # lifted") read the feast alone; Antelias 2022 and 2025 print the day's two first.
         for iso in ("2022-04-07", "2025-04-07"):
-            self.assertEqual(_served(iso)["ReadingsList"], self.PROPER, iso)
+            self.assertEqual(_served(iso)["ReadingsList"], _as_served(self.PROPER), iso)
 
     def test_the_addition_is_registered_against_the_source(self):
         added = source_corrections.INFERRED_RULE_ADDITIONS
@@ -701,7 +707,7 @@ class TestDavidAndJamesReadEzekiel34From23(unittest.TestCase):
     def test_the_canon(self):
         self.assertEqual(_served("2001-12-24")["ReadingsList"],
                          ["2 Samuel 5.1-10", "1 Kings 2.1-11", "Ezekiel 34.23-27",
-                          "St. James General Epistle 1.1-12", "Matthew 22.41-46"])
+                          "James 1.1-12", "Matthew 22.41-46"])
 
     @requires_reference_cache
     def test_the_source_has_34_20(self):
@@ -723,11 +729,11 @@ class TestJamesAndSimonReadTheTuesdayOfStJamessFast(unittest.TestCase):
         for iso in ("2006-09-02", "2017-09-02", "2023-09-02", "2028-09-02"):
             res = _served(iso)
             self.assertEqual(res["Liturgical Day"], "Holy Apostles James and Simon", iso)
-            self.assertEqual(res["ReadingsList"], self.TUESDAY, iso)
+            self.assertEqual(res["ReadingsList"], _as_served(self.TUESDAY), iso)
             self.assertEqual(res["Source"], "validated-table", iso)
 
     def test_the_tuesday_itself(self):
-        self.assertEqual(_served("2020-12-08")["ReadingsList"], self.TUESDAY)
+        self.assertEqual(_served("2020-12-08")["ReadingsList"], _as_served(self.TUESDAY))
 
     def test_thomass_canon_is_not_read_without_thomas(self):
         for d in _days():
@@ -766,7 +772,7 @@ class TestTheMarianFeastsKeepTheDaysPairAtMidday(unittest.TestCase):
 
     def _check(self, iso, feast, pair):
         res = _served(iso)
-        self.assertEqual(res["ReadingsList"], feast + pair, iso)
+        self.assertEqual(res["ReadingsList"], _as_served(feast + pair), iso)
         self.assertEqual(res["Source"], "validated-composite", iso)
         self.assertNotEqual(res.get("Confidence"), "inferred-rule", iso)
 
@@ -790,12 +796,12 @@ class TestTheMarianFeastsKeepTheDaysPairAtMidday(unittest.TestCase):
     def test_on_a_sunday_the_sundays_three_follow(self):
         for iso in ("2001-12-09", "2007-12-09", "2012-12-09", "2018-12-09"):
             res = _served(iso)
-            self.assertEqual(res["ReadingsList"][:4], self.CONCEPTION, iso)
+            self.assertEqual(res["ReadingsList"][:4], _as_served(self.CONCEPTION), iso)
             self.assertEqual(len(res["ReadingsList"]), 7, iso)
         for iso in ("2002-09-08", "2013-09-08", "2019-09-08", "2024-09-08"):
-            self.assertEqual(_served(iso)["ReadingsList"], self.BIRTH + [
+            self.assertEqual(_served(iso)["ReadingsList"], _as_served(self.BIRTH + [
                 "Isaiah 13.2-11", "St. Paul's Second Epistle to the Corinthians 7.4-16",
-                "Mark 7.31-37"], iso)
+                "Mark 7.31-37"]), iso)
 
 
 if __name__ == "__main__":
