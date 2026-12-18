@@ -15,8 +15,12 @@ import bisect
 import os
 import re
 from dataclasses import dataclass, field
+from typing import Iterable
 
 ENV_VAR = "GRABAR_BOOKWIDE"
+# Where the church workspace keeps it: beside this repository's checkout, under docs/.
+DEFAULT_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__))))), "docs", "lectionary-verification", "book.bookwide.txt")
 
 # Lines where the page image disproves the OCR's verse number, checked against the image
 # 2026-12-10 (Գ has a closed loop at the top left, Դ an open hook). Each pair is
@@ -87,26 +91,30 @@ class PrintText:
 
 
 def bookwide_path(path: str | None = None) -> str:
-    path = path or os.environ.get(ENV_VAR)
-    if not path:
-        raise SystemExit(f"Pass --bookwide PATH or set {ENV_VAR} to grabar-ocr's book.bookwide.txt")
-    return path
+    """``path``, else ``$GRABAR_BOOKWIDE``, else ``DEFAULT_PATH``. It may not exist."""
+    return path or os.environ.get(ENV_VAR) or DEFAULT_PATH
+
+
+def from_lines(lines: Iterable[str]) -> PrintText:
+    """Join ``pNNN.LLL<TAB>text[<TAB>readings]`` lines, first column only, with
+    ``IMAGE_READINGS`` applied. Other lines are skipped."""
+    buf, starts, ids, n = [], [], [], 0
+    for raw in lines:
+        m = _LINE.match(raw.rstrip("\n"))
+        if not m:
+            continue
+        lid = m.group(1)
+        t = m.group(2).strip().replace("'", "՚")
+        for wrong, right in IMAGE_READINGS.get(lid, ()):
+            t = t.replace(wrong, right)
+        starts.append(n)
+        ids.append(lid)
+        piece = t[:-1] if t.endswith("-") else t + " "
+        buf.append(piece)
+        n += len(piece)
+    return PrintText(_same_length_period("".join(buf)), starts, ids)
 
 
 def load(path: str | None = None) -> PrintText:
-    buf, starts, ids, n = [], [], [], 0
     with open(bookwide_path(path), encoding="utf-8") as f:
-        for raw in f:
-            m = _LINE.match(raw.rstrip("\n"))
-            if not m:
-                continue
-            lid = m.group(1)
-            t = m.group(2).strip().replace("'", "՚")
-            for wrong, right in IMAGE_READINGS.get(lid, ()):
-                t = t.replace(wrong, right)
-            starts.append(n)
-            ids.append(lid)
-            piece = t[:-1] if t.endswith("-") else t + " "
-            buf.append(piece)
-            n += len(piece)
-    return PrintText(_same_length_period("".join(buf)), starts, ids)
+        return from_lines(f)

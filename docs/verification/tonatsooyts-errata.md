@@ -41,6 +41,8 @@ A misprint is not:
 | p499.011 | Acts 24.1 «… վ. 20» | 26 | the explicit is 24:26 | Acts 24.1-26 |
 | p505.023 | Galatians «Գ. 1» | Դ (4) | «Զայս ասեմ … ժառանգ աստուծոյ» is 4:1-7; the Ճաշոց prints chapter 4 (`chashots.md`) | **Galatians 4.1-7 since 2.2.1**; the site copies the misprint as 3.1-7 (`dev/source_corrections.CITATION_CORRECTIONS`, 2026-12-11) |
 | p506.024 | Luke «Գ. 14» | Դ (4) | «Եւ դարձաւ յիսուս … ՚ի բերանոյ նորա» is 4:14-22; the Ճաշոց prints chapter 4 (`chashots.md`) | **Luke 4.14-22 since 2.2.1**; the site copies the misprint as 3.14-22 (`dev/source_corrections.CITATION_CORRECTIONS`, 2026-12-11) |
+| p512.051 | Matthew «ԺԴ. 43» | ԺԳ (13) | Matthew 14 has 36 verses; the incipit «Յայնժամ արդարքն» (p512.052) is 13:43. The line image reads ԺԴ; the transcription's first reading has ԺԳ, its other two ԺԴ (maintainer's review, 2026-12-16) | Matthew 13.43-52 |
+| p516.055 | «Գիրք դ. Թագ. ԺԹ. 11» (4 Kingdoms = 2 Kings) | 3 Kingdoms (1 Kings) | the incipit «Եւ ասէ տէր ցեղիա» (p516.056) is 1 Kings (3 Kingdoms) 19:11, and 2 Kings 19 has no Elijah. The line image reads դ; the transcription's first reading has գ, its other two դ (maintainer's review, 2026-12-16) | 1 Kings 19.11-16 |
 | p518.015 | Joshua 24.29 «… վ. 23» | 33 | the explicit «՚ի լերինն եփրեմայ» is 24:33 | Joshua 24.29-33 |
 | p518.017 | 1 Samuel 15.34 «… վ. ԺԶ. 13. յարիմաթեմ» | 25.1 (inferred) | the reading is Samuel's death, 15:34-35 and 25:1 to «…յԱրիմաթեմ», as the Ճաշոց prints it; see below | 1 Samuel 15.34-35 and 25.1, as served (decided 2026-12-18) |
 | p519.081 | 1 Corinthians «ԺԳ. 18» | ԺԴ (14) | «Գոհանամ զաստուծոյ … աստուած է ՚ի ձեզ» is 14:18-25 | 1 Corinthians 14.18-25 |
