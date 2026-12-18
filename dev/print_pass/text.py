@@ -24,8 +24,11 @@ DEFAULT_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.p
 
 # Lines where the page image disproves the OCR's verse number, checked against the image
 # 2026-12-10 (Գ has a closed loop at the top left, Դ an open hook). Each pair is
-# (as OCR'd, as printed).
+# (as OCR'd, as printed). Every line is registered in docs/verification/
+# tonatsooyts-errata.md §5. p486.036 (James «Բ. 11», the second digit damaged) is there too
+# but not here: the image gives no definite reading.
 IMAGE_READINGS = {
+    "p486.024": [("Գործք ԺԴ.", "Գործք ԺԳ.")],
     "p492.007": [("ԺԴ. 24.", "ԺԳ. 24.")],
     "p469.084": [("ԺԸ. 11.", "ԺԸ. 14.")],
     "p527.055": [("ԺԴ. 1.", "ԺԳ. 1.")],
@@ -48,6 +51,7 @@ REVIEWED_LINES = frozenset({
     "p523.034", "p526.057", "p526.074", "p526.076", "p527.005", "p532.085", "p533.012",
     "p543.003", "p543.008", "p543.086",
     "p492.007", "p469.084", "p527.055", "p467.071", "p470.084",
+    "p486.024", "p499.064", "p527.006",
 })
 
 # Citations the print states wrongly, as its own incipit shows. Each is

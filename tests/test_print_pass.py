@@ -2,18 +2,22 @@
 ``docs/sources/print-citations.tsv``.
 
 The parser and the matcher are tested on lines typed here. The committed table is tested as
-committed, and, where grabar-ocr's book-wide text is to hand (``dev.print_pass.text.
-bookwide_path``), re-built from it byte for byte. That last test skips without the text.
+committed; its served citations are checked against the engine (in CI too: no book text is
+needed); and, where grabar-ocr's book-wide text is to hand (``dev.print_pass.text.
+bookwide_path``), it is re-built from it byte for byte. That last class skips without the
+text.
 """
 import csv
+import functools
 import os
+import re
 import sys
 import unittest
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from dev.print_pass import __main__ as cli  # noqa: E402
-from dev.print_pass import citations, match, text  # noqa: E402
+from dev.print_pass import citations, match, served, text  # noqa: E402
 from dev.print_pass.citations import Range  # noqa: E402
 
 # Lines in book.bookwide.txt's format: id, first reading, the other readings if they differ.
@@ -74,6 +78,19 @@ class TestParser(unittest.TestCase):
 
     def test_a_number_too_large_for_a_chapter_is_not_a_citation(self):
         self.assertNotIn("p554.004", [p.line for p in _printed()])
+
+    def test_a_numeral_with_no_value_is_not_a_chapter(self):
+        # Ռ is read as a numeral letter but has no value here.
+        lines = ["p901.001\tԱւետարան Ղուկ. Ռ. 8. Եւ հովիւքն. վ. 20. փառս։",
+                 "p901.002\tԱւետարան Մարկ. Ը. 27. Եւ ել. վ. Ռ. 13. որպէս։"]
+        got = [(p.line, str(p.range), p.to_printed)
+               for p in citations.extract(text.from_lines(lines))]
+        self.assertEqual(got, [("p901.002", "Mark 8.27", "")])
+
+    def test_a_closing_verse_before_the_first_is_flagged(self):
+        self.assertTrue(Range("Joshua", 24, 29, 24, 23).ends_before_start)
+        self.assertFalse(Range("Mark", 8, 27, 9, 13).ends_before_start)
+        self.assertFalse(Range("Proverbs", 8, 22, 8, None).ends_before_start)
 
     def test_armenian_numerals_add(self):
         for numeral, value in [("Ա", 1), ("Ժ", 10), ("ԺԳ", 13), ("ԻԱ", 21), ("ԽԴ", 44),
@@ -138,6 +155,12 @@ class TestMatch(unittest.TestCase):
         self.assertEqual(match.served_counts(match.match(printed, served)),
                          {"exact": 3, "near": 4, "none": 1})
 
+    def test_two_misprints_meaning_one_citation_are_refused(self):
+        misprints = {"p900.001": ("Luke 2.8-20", "Luke 2.8-21", ""),
+                     "p900.009": ("Luke 2.22-40", "Luke 2.8-21", "")}
+        with self.assertRaises(ValueError):
+            match.match(_printed(), {}, misprints)
+
     def test_a_printed_citation_is_matched_from_its_side_when_nothing_served_chose_it(self):
         # p499.063 prints Mark 12.17-34; the engine serves 12.18-34, which another day
         # prints exactly, so the served side never reaches p499.063.
@@ -148,6 +171,23 @@ class TestMatch(unittest.TestCase):
                 for r in match.match(printed, {"Mark 12.18-34": "2026-06-02"})]
         self.assertEqual(rows, [("p499.063", "Mark 12.18-34", "near", "shift"),
                                 ("p537.044", "Mark 12.18-34", "exact", "")])
+
+
+@functools.lru_cache(maxsize=None)
+def _served_now():
+    """The engine's served citations, swept once for the whole module (about 8 s)."""
+    return served.served_citations()
+
+
+ERRATA = os.path.join(cli.REPO, "docs", "verification", "tonatsooyts-errata.md")
+
+
+def _span(line):
+    """The first and last line ids of a ``line`` cell: p505.022-023, p476.095-p477.001."""
+    first, _, last = line.partition("-")
+    if not last:
+        return first, first
+    return first, last if last.startswith("p") else first[:5] + last
 
 
 def _table():
@@ -195,15 +235,48 @@ class TestCommittedTable(unittest.TestCase):
         lines = {r["line"].split("-")[0] for r in self.rows}
         self.assertLessEqual(set(text.MISPRINTS), lines)
 
+    def test_every_reviewed_line_falls_inside_a_row(self):
+        spans = [_span(r["line"]) for r in self.rows if r["line"]]
+        for line in sorted(text.REVIEWED_LINES):
+            self.assertTrue(any(a <= line <= b for a, b in spans), line)
+
+    def test_a_closing_verse_before_the_first_is_noted(self):
+        for r in self.rows:
+            rng = citations.parse(r["citation"]) if r["citation"] else None
+            backwards = "end before start" in r["note"]
+            if rng and r["citation"].count("-") == 1:
+                self.assertEqual(backwards, rng.v2 < rng.v1 and rng.ch2 == rng.ch, r)
+        (row,) = self.find("p518.014")
+        self.assertIn("end before start", row["note"])
+
+    def test_every_image_reading_is_registered_in_the_errata(self):
+        with open(ERRATA, encoding="utf-8") as f:
+            errata = f.read()
+        section5 = errata[errata.index("## 5."):]
+        registered = set(re.findall(r"^\| (p\d{3}\.\d{3}) \|", section5, re.M))
+        self.assertLessEqual(set(text.IMAGE_READINGS), registered)
+
+
+class TestServedColumnIsCurrent(unittest.TestCase):
+    """The table's served citations, with their first dates, are what the engine serves
+    now. Needs no book text, so it runs in CI; a change to the served citations fails here
+    until the table is regenerated (python -m dev.print_pass). About 8 s."""
+
+    def test_served_citations_and_first_dates(self):
+        table = {(r["served"], r["first_served"]) for r in _table() if r["served"]}
+        self.assertEqual(table, set(_served_now().items()),
+                         "docs/sources/print-citations.tsv is stale: "
+                         "run python -m dev.print_pass")
+
 
 @unittest.skipUnless(os.path.exists(text.bookwide_path()),
                      "grabar-ocr's book.bookwide.txt is not here (set $GRABAR_BOOKWIDE)")
 class TestTableRoundTrips(unittest.TestCase):
-    """Re-running the extractor on the local text reproduces the committed table. Sweeps
-    the engine over 1924-2532 in parallel (about 10 s)."""
+    """Re-running the extractor on the local text reproduces the committed table. Shares
+    the engine sweep with TestServedColumnIsCurrent."""
 
     def test_byte_for_byte(self):
-        table, _, _ = cli.build(text.bookwide_path())
+        table, _, _ = cli.build(text.bookwide_path(), _served_now())
         with open(cli.TABLE, encoding="utf-8", newline="") as f:
             self.assertEqual(f.read(), table,
                              "docs/sources/print-citations.tsv is stale: "

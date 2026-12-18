@@ -75,13 +75,32 @@ class Row:
     how: str                            # for near: a key of NEAR_KINDS; else ""
 
 
-def match(printed: list[PrintedCitation], served: dict[str, str]) -> list[Row]:
+def _misprint_meanings(printed: list[PrintedCitation],
+                       misprints: dict[str, tuple[str, str, str]]) -> dict[str, int]:
+    """``{citation meant: index of the printed citation}`` for the misprinted lines. Two
+    misprints meaning one citation would leave one of them silently unmatched, so that
+    raises, as does a misprinted line holding two citations."""
+    meanings = [m for _, m, _ in misprints.values()]
+    if len(set(meanings)) != len(meanings):
+        raise ValueError(f"two misprints mean the same citation: {sorted(meanings)}")
+    meant: dict[str, int] = {}
+    for i, pc in enumerate(printed):
+        if pc.line in misprints:
+            m = misprints[pc.line][1]
+            if m in meant:
+                raise ValueError(f"misprinted line {pc.line} holds two citations")
+            meant[m] = i
+    return meant
+
+
+def match(printed: list[PrintedCitation], served: dict[str, str],
+          misprints: dict[str, tuple[str, str, str]] = MISPRINTS) -> list[Row]:
     """One row per (printed citation, served citation) matched, plus one per printed or
     served citation left unmatched. Printed rows in book order, then served-only rows."""
     by_citation: dict[str, list[int]] = {}
     for i, pc in enumerate(printed):
         by_citation.setdefault(str(pc.range), []).append(i)
-    meant = {MISPRINTS[pc.line][1]: i for i, pc in enumerate(printed) if pc.line in MISPRINTS}
+    meant = _misprint_meanings(printed, misprints)
 
     links: dict[int, list[Row]] = {i: [] for i in range(len(printed))}
     unprinted: list[Row] = []

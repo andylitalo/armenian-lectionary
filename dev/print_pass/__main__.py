@@ -23,7 +23,7 @@ COLUMNS = ("line", "book_printed", "from_printed", "to_printed", "citation", "no
 
 
 def _note(pc: citations.PrintedCitation) -> str:
-    notes = [pc.note or ""]
+    notes = [pc.note or "", "end before start" if pc.range.ends_before_start else ""]
     if pc.line in text.MISPRINTS:
         notes.append(f"misprint for {text.MISPRINTS[pc.line][1]} (tonatsooyts-errata.md)")
     return "; ".join(n for n in notes if n)
@@ -40,10 +40,11 @@ def render(rows: list[match.Row]) -> str:
     return "\n".join(out) + "\n"
 
 
-def build(bookwide: str | None = None) -> tuple[str, list[citations.PrintedCitation],
-                                                list[match.Row]]:
+def build(bookwide: str | None = None, served_now: dict[str, str] | None = None
+          ) -> tuple[str, list[citations.PrintedCitation], list[match.Row]]:
+    """The table, from the book text and the served citations (swept if not given)."""
     printed = citations.extract(text.load(bookwide))
-    rows = match.match(printed, served.served_citations())
+    rows = match.match(printed, served_now or served.served_citations())
     return render(rows), printed, rows
 
 

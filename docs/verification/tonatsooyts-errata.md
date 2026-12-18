@@ -125,10 +125,10 @@ the Bibles divide the verses otherwise, and renumbers only a clear misprint (a �
 in Pentecost week; Job 21 «վ. 24»): decided 2026-12-11, revising 2026-12-10's "Option B".
 For the Holy Forefathers the engine serves sacredtradition.am's readings. The print's Genesis
 4.1–50.26 is the outer bounds of excerpts it marks as excerpted, and the Ճաշոց prints them.
-Its 1 Samuel «ԺԶ. 13» is a misprint for 25.1 (§1). The print pass's
-classification and review are outside the repository, in
-`church/docs/versification-tools/print_pass/` (`classified.json`, `REVIEW-numbering.md`),
-and come into the repository with 3.0.0. The cases the Օրացոյց check and the Ճաշոց met are these:
+Its 1 Samuel «ԺԶ. 13» is a misprint for 25.1 (§1). Every printed citation, and how it
+matches the served one, is in [`docs/sources/print-citations.tsv`](../sources/print-citations.tsv),
+written by `dev/print_pass` (`python -m dev.print_pass`). The cases the Օրացոյց check and
+the Ճաշոց met are these:
 
 | Print | Lines | The words | Status |
 |---|---|---|---|
@@ -144,12 +144,22 @@ and come into the repository with 3.0.0. The cases the Օրացոյց check and 
 ## 5. The transcription, not the print
 
 Readings of the grabar-ocr book-wide run that the line image corrects. They are fixed in
-grabar-ocr's own review (its hosted labeler), not here.
+grabar-ocr's own review (its hosted labeler), not here. The print pass reads every citation
+line here except p486.036 as the image has it (`dev/print_pass/text.py`, `IMAGE_READINGS`).
 
 | Line | The transcription has | The image |
 |---|---|---|
+| p458.008 | Joshua «Դ. 14» | Գ (the other two readings have Գ) |
+| p467.071 | Romans 12.1 «… վ. ԺԴ. 10» | ԺԳ |
+| p469.084 | Luke 17.20 «… վ. ԺԸ. 11» | 14 |
+| p470.084 | Job 21 «վ. 21» | 24, a broken 4 (the print's own misprint for 34, §1) |
 | p486.024 | Acts «ԺԴ.» | ԺԳ |
 | p486.036 | James «Բ. 11» | the second digit is damaged; the incipit «Զինչ օգուտ իցէ» is 2:14 |
+| p492.007 | Matthew «ԺԴ. 24» | ԺԳ |
+| p499.064 | Mark 12 «վ. 31» | 34, the 4 smudged |
+| p512.051 | Matthew «ԺԳ.» | ԺԴ, as the other two readings have it: the print's own misprint (§1) |
+| p516.055 | «Գիրք գ. Թագ.» | դ, as the other two readings have it: the print's own misprint (§1) |
+| p527.006 | Mark 6.30 «… վ. 41» | 44, as one other reading has it |
 | p527.055 | Isaiah «ԺԴ» | ԺԳ |
 | p610.038 | «ՁՈ» | ՉՈ |
 | p517.012 | the year letter Զ (one reading) | Չ (two readings, and the image, with some doubt) |

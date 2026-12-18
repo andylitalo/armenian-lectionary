@@ -143,6 +143,11 @@ class Range:
     ch2: int
     v2: int | None
 
+    @property
+    def ends_before_start(self) -> bool:
+        """The closing verse comes before the first: «ԻԴ. 29 … վ. 23» (p518.014)."""
+        return self.v2 is not None and (self.ch2, self.v2) < (self.ch, self.v1)
+
     def __str__(self) -> str:
         """In the engine's ``ReadingsList`` form: ``Luke 2.8-20``, ``Mark 8.27-9.13``,
         ``Luke 2.21`` (printed «Բ. 21 … վ. 21»)."""
@@ -211,7 +216,7 @@ def extract(pt: PrintText) -> list[PrintedCitation]:
     for i, (m, words) in enumerate(anchors):
         book, note = resolve_book([w.group() for w in words])
         ch = armenian_number(m.group(1))
-        if book is None or ch > _MAX_CHAPTER:
+        if book is None or ch is None or ch > _MAX_CHAPTER:     # Ռ has no value here
             continue
         # The fewest closing words that still name the same book: «Ա. Կորն.», not
         # «Առաքեալն Ա. Կորն.».
@@ -225,6 +230,8 @@ def extract(pt: PrintText) -> list[PrintedCitation]:
         stop = seg.find("։")
         if end and stop != -1 and end.start() > stop:
             end = None                                  # past the citation's sentence
+        if end and end.group(1) and armenian_number(end.group(1)) is None:
+            end = None                                  # a closing chapter with no value
         if end:
             ch2 = armenian_number(end.group(1)) if end.group(1) else ch
             rng = Range(book, ch, int(m.group(2)), ch2, int(end.group(2)))
