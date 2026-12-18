@@ -187,7 +187,8 @@ the publishers' own spans, printed every year. Two of those rest on the print's 
 rather than on a slip of the calendar: Isaiah 48.17–22 follows the 1895 division of the
 print's words (48:22), where Nor Ejmiatsin, which decides, has 21 verses; and 1 Kings
 7.40–51 follows the print's opening words «Եւ արար քիրամ» (7:40), not its number 7.38,
-which the print pass leaves open. The list, edition by edition, is in
+which stands: the print names the subject at the head of a reading (maintainer, 2026-12-11;
+`tonatsooyts-errata.md` §4). The list, edition by edition, is in
 [`oratsoyts-errata.md`](oratsoyts-errata.md).
 
 | Calendar | Engine | Print | Editions |
@@ -342,8 +343,17 @@ the Conception on 2020-12-09 (Wednesday; Antelias and Etchmiadzin) and 2022-12-0
 Etchmiadzin 2020 prints the rubric in the Holy Cross fast and not on 2020-12-09.
 Etchmiadzin 2025 also lists the feast's four alone on 2025-09-08, in the Holy Cross fast.
 These are recorded as calendar practice (`oratsoyts-errata.md`), and the engine serves the
-print: the feast's four, then the day's pair, on every weekday (`validated-composite`, as
-in 2.2.0). On a Sunday the Sunday's three follow the feast's four: December 9 on the Third
+print: the feast's four, then the day's pair, on every Monday to Friday, except December 9
+on a Monday or Tuesday (saints' days of St. James of Nisibis's fast, p546.022–023) or on a
+Thursday (outside the fast, the Thursday after the Second Sunday of Advent, the Fathers of
+Egypt's day, p545.036)
+(`validated-composite`, as in 2.2.0). On those days and on a Saturday (December 9
+on a Monday, Tuesday, Thursday or Saturday; September 8 and November 21 on a Saturday; 521
+days in 1924–2532) the engine serves the feast alone. The rubrics are unconditional
+(p527.086, p546.017; the Presentation of the Virgin's «Սաղմոս, գիրք եւ աւետարան, ըստ
+աւուր պատշաճին», p543.038–041); the Second Volume's December 9 rows drop the saints' names
+(p563.076, p561.060), and IR-12's scope excludes these days. It is not registered as an
+inferred rule; it is listed for review in issue #91. On a Sunday the Sunday's three follow the feast's four: December 9 on the Third
 Sunday of Advent (2001, 2007, 2012, 2018) and September 8 on the Barekendan of the Holy
 Cross fast (2002, 2013, 2019, 2024). Inferred rule IR-8, which followed the calendars on
 the running Wednesday and Friday (11 days in 2001–2027, 227 in 2001–2532), was adopted on
@@ -434,8 +444,12 @@ numbering and no KJV alignment (decisions 4 and 7).
     serves the 1915 Տօնացոյց and other sources clarify it only where it is unclear or
     mistyped, never contradict it. The canons' Midday rubric (p527.084–086, p546.015–017)
     is clear and reaches the running Wednesday and Friday, so the Conception and the Birth
-    of the Virgin on every weekday read the feast's four and then the day's pair, as 2.2.0
-    did. The four calendar entries that print the feast alone are recorded as practice
+    of the Virgin read the feast's four and then the day's pair on every Monday to Friday,
+    except December 9 on a Monday or Tuesday (saints' days of St. James of Nisibis's fast,
+    p546.022–023) or on a Thursday (outside the fast, the Thursday after the Second Sunday
+    of Advent, the Fathers of Egypt's day, p545.036),
+    as 2.2.0 did. (On those days and on a Saturday the engine serves the feast
+    alone; this is not registered as an inferred rule: issue #91.) The four calendar entries that print the feast alone are recorded as practice
     that departs from the print (`oratsoyts-errata.md`). The classical Ճաշոց's Conception
     rubric (printed p. 344) excepts Wednesday; the maintainer ruled on 2026-12-13 that it
     does not override the Տօնացոյց, so the pair is kept on a Wednesday December 9, and the
