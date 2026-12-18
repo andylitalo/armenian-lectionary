@@ -359,8 +359,8 @@ def apply_james_and_simon_readings(day):
 # the readings below with it, under Confidence "inferred-rule":
 #
 #   IR-7  the Presentation (Feb 14) on the Bun Barekendan Sunday: the Sunday's three
-#         Midday readings after the feast's, and (2026-12-15) its morning Gospel just
-#         before the feast's Midday. Antelias Օրացոյց 2021-02-14.
+#         Midday readings after the feast's. Antelias Օրացոյց 2021-02-14. Its morning
+#         Gospel is not read (p463.051-053; maintainer, 2026-12-16).
 #   IR-5  the Annunciation (Apr 7) on the Sixth Sunday of Great Lent: the Sunday's three
 #         Midday readings after the Annunciation's seven.
 #
@@ -368,8 +368,8 @@ def apply_james_and_simon_readings(day):
 # readings are kept where the print does not explicitly drop them:
 #
 #   IR-10 the Presentation on a Sunday after the Nativity or the Second Sunday of Lent:
-#         the Sunday's readings after the feast's, its morning Gospel just before the
-#         feast's Midday.
+#         the Sunday's Midday readings after the feast's; its morning Gospel is not read
+#         (p463.051-053; maintainer, 2026-12-16).
 #   IR-11 the Annunciation on Lazarus Saturday: the Saturday's Midday readings after the
 #         Annunciation's seven.
 #
@@ -387,17 +387,17 @@ INFERRED_RULE_ADDITIONS = {
                     "St. Paul's Epistle to the Colossians 2.8-3.17",
                     "Matthew 22.34-23.39")),
     "2010-02-14": ("IR-7",
-                   (("Matthew 6.22-7.27", "Isaiah 24.21-25.8"),),
+                   (),
                    ("Isaiah 58.1-14",
                     "St. Paul's Epistle to the Romans 13.11-14.26",
                     "Matthew 6.1-21")),
     "2021-02-14": ("IR-7",
-                   (("Matthew 6.22-7.27", "Isaiah 24.21-25.8"),),
+                   (),
                    ("Isaiah 58.1-14",
                     "St. Paul's Epistle to the Romans 13.11-14.26",
                     "Matthew 6.1-21")),
     "2016-02-14": ("IR-10",
-                   (("Luke 4.42-5.11", "Isaiah 24.21-25.8"),),
+                   (),
                    ("Isaiah 33.2-22",
                     "St. Paul's Epistle to the Romans 12.1-13.10",
                     "Matthew 5.17-48")),
