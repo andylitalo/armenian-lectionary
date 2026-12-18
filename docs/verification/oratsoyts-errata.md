@@ -74,7 +74,7 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 | 2020-02-09 | «Ես 63.7-19» | Isaiah 63.7-18 (p464.029-030) | 2025 prints 63.7-18 |
 | 2020-02-14 | «Գրծ 7.46-50» | Acts 7.47-50 (p463.062, chapter misprinted Ե) | Etchmiadzin prints 7.47-50 |
 | 2020-03-20 | «Յբ 16.1-17» | Job 16.1-17.16 (p469.053) | a chapter short |
-| 2020-04-09 | «Գ.Թգ 7.40-51» | 1 Kings 7.38 «Եւ արար քիրամ» … «վ. 40» (p476.060-061) | the print's opening words are 7:40 and its close fits 7:40 or 7:51; Etchmiadzin prints 7.38-40; open |
+| 2020-04-09 | «Գ.Թգ 7.40-51» | 1 Kings 7.38 «Եւ արար քիրամ» … «վ. 40» (p476.060-061) | the print's opening words name Hiram, first named at 7:40, and its close fits 7:40 or 7:51; Etchmiadzin prints 7.38-40; the print's 7.38-40 stands (maintainer, 2026-12-11; `tonatsooyts-errata.md` §4) |
 | 2020-04-12 | «Մր 16.1-8» | Mark 16.2-8 «Եւ ընդ առաւօտն» (p483.030) | Etchmiadzin prints 16.2-8 |
 | 2020-04-21 | «Մր 1.12-34» | Mark 1.21-34 (p488.038) |  |
 | 2020-05-10 | «Յհ 7.14-24» | John 7.14-23 (p465.004) | Antelias prints 7.14-23 on the February day |
@@ -144,7 +144,7 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 | 2021-01-17 | «Ես 54.1-14» | Isaiah 54.1-13 (p459.085) | Etchmiadzin prints 54.1-13 |
 | 2021-01-31 | «Ես 63.7-19» | Isaiah 63.7-18 (p464.029-030) | 2025 prints 63.7-18 |
 | 2021-03-12 | «Յբ 16.1-17» | Job 16.1-17.16 (p469.053) | a chapter short |
-| 2021-04-01 | «Գ.Թգ 7.40-51» | 1 Kings 7.38 «Եւ արար քիրամ» … «վ. 40» (p476.060-061) | the print's opening words are 7:40 and its close fits 7:40 or 7:51; Etchmiadzin prints 7.38-40; open |
+| 2021-04-01 | «Գ.Թգ 7.40-51» | 1 Kings 7.38 «Եւ արար քիրամ» … «վ. 40» (p476.060-061) | the print's opening words name Hiram, first named at 7:40, and its close fits 7:40 or 7:51; Etchmiadzin prints 7.38-40; the print's 7.38-40 stands (maintainer, 2026-12-11; `tonatsooyts-errata.md` §4) |
 | 2021-04-04 | «Մր 16.1-8» | Mark 16.2-8 «Եւ ընդ առաւօտն» (p483.030) | Etchmiadzin prints 16.2-8 |
 | 2021-04-13 | «Մր 1.12-34» | Mark 1.21-34 (p488.038) |  |
 | 2021-05-02 | «Յհ 7.14-24» | John 7.14-23 (p465.004) | Antelias prints 7.14-23 on the February day |
@@ -209,7 +209,7 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 | 2022-02-13 | «Ես 63.7-19» | Isaiah 63.7-18 (p464.029-030) | 2025 prints 63.7-18 |
 | 2022-02-14 | «Գրծ 7.46-50» | Acts 7.47-50 (p463.062, chapter misprinted Ե) | Etchmiadzin prints 7.47-50 |
 | 2022-03-25 | «Յբ 16.1-17» | Job 16.1-17.16 (p469.053) | a chapter short |
-| 2022-04-14 | «Գ.Թգ 7.40-51» | 1 Kings 7.38 «Եւ արար քիրամ» … «վ. 40» (p476.060-061) | the print's opening words are 7:40 and its close fits 7:40 or 7:51; Etchmiadzin prints 7.38-40; open |
+| 2022-04-14 | «Գ.Թգ 7.40-51» | 1 Kings 7.38 «Եւ արար քիրամ» … «վ. 40» (p476.060-061) | the print's opening words name Hiram, first named at 7:40, and its close fits 7:40 or 7:51; Etchmiadzin prints 7.38-40; the print's 7.38-40 stands (maintainer, 2026-12-11; `tonatsooyts-errata.md` §4) |
 | 2022-04-17 | «Մր 16.1-8» | Mark 16.2-8 «Եւ ընդ առաւօտն» (p483.030) | Etchmiadzin prints 16.2-8 |
 | 2022-04-26 | «Մր 1.12-34» | Mark 1.21-34 (p488.038) |  |
 | 2022-05-15 | «Յհ 7.14-24» | John 7.14-23 (p465.004) | Antelias prints 7.14-23 on the February day |
@@ -281,7 +281,7 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 | 2023-02-05 | «Ես 63.7-19» | Isaiah 63.7-18 (p464.029-030) | 2025 prints 63.7-18 |
 | 2023-02-14 | «Գրծ 7.46-50» | Acts 7.47-50 (p463.062, chapter misprinted Ե) | Etchmiadzin prints 7.47-50 |
 | 2023-03-17 | «Յբ 16.1-17» | Job 16.1-17.16 (p469.053) | a chapter short |
-| 2023-04-06 | «Գ.Թգ 7.40-51» | 1 Kings 7.38 «Եւ արար քիրամ» … «վ. 40» (p476.060-061) | the print's opening words are 7:40 and its close fits 7:40 or 7:51; Etchmiadzin prints 7.38-40; open |
+| 2023-04-06 | «Գ.Թգ 7.40-51» | 1 Kings 7.38 «Եւ արար քիրամ» … «վ. 40» (p476.060-061) | the print's opening words name Hiram, first named at 7:40, and its close fits 7:40 or 7:51; Etchmiadzin prints 7.38-40; the print's 7.38-40 stands (maintainer, 2026-12-11; `tonatsooyts-errata.md` §4) |
 | 2023-04-09 | «Մր 16.1-8» | Mark 16.2-8 «Եւ ընդ առաւօտն» (p483.030) | Etchmiadzin prints 16.2-8 |
 | 2023-04-18 | «Մր 1.12-34» | Mark 1.21-34 (p488.038) |  |
 | 2023-05-07 | «Յհ 7.14-24» | John 7.14-23 (p465.004) | Antelias prints 7.14-23 on the February day |
@@ -351,7 +351,7 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 | 2025-01-28 | «Ես 48.17-22» | Isaiah 48.17 … «վ. 21» (p527.013) | the explicit is 48:22 in the 1895 text and 48:21 in Nor Ejmiatsin: a verse division, not a slip |
 | 2025-02-14 | «Գրծ 7.46-50» | Acts 7.47-50 (p463.062, chapter misprinted Ե) | Etchmiadzin prints 7.47-50 |
 | 2025-03-28 | «Յբ 16.1-17» | Job 16.1-17.16 (p469.053) | a chapter short |
-| 2025-04-17 | «Գ.Թգ 7.40-51» | 1 Kings 7.38 «Եւ արար քիրամ» … «վ. 40» (p476.060-061) | the print's opening words are 7:40 and its close fits 7:40 or 7:51; Etchmiadzin prints 7.38-40; open |
+| 2025-04-17 | «Գ.Թգ 7.40-51» | 1 Kings 7.38 «Եւ արար քիրամ» … «վ. 40» (p476.060-061) | the print's opening words name Hiram, first named at 7:40, and its close fits 7:40 or 7:51; Etchmiadzin prints 7.38-40; the print's 7.38-40 stands (maintainer, 2026-12-11; `tonatsooyts-errata.md` §4) |
 | 2025-04-20 | «Մր 16.1-8» | Mark 16.2-8 «Եւ ընդ առաւօտն» (p483.030) | Etchmiadzin prints 16.2-8 |
 | 2025-04-29 | «Մր 1.12-34» | Mark 1.21-34 (p488.038) |  |
 | 2025-05-18 | «Յհ 7.14-24» | John 7.14-23 (p465.004) | Antelias prints 7.14-23 on the February day |

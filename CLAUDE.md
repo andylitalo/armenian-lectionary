@@ -143,29 +143,36 @@ Working rules:
   first is shadowed by `_tier_validated_table` and `_tier_cycle_saint` (it applies on
   1,904 days), the second because every day in range is claimed earlier. Neither is dead
   code: the range is env-overridable and `_compute_lectionary` has no range guard.
-  `tests/test_shadowed_tiers.py` is what exercises the two bodies — it finds the days each
-  wins on past `MAX_YEAR` and asserts that `_tier_generative_saint`'s readings are attested
-  by the validated table (a twin at the same zone-saint coordinate, or the identity's
-  dominant validated reading set) and that `_tier_fallback` serves none at all. The
+  `tests/test_shadowed_tiers.py` is what exercises the two bodies. Neither wins on any day
+  to `PROBE_TO` any more, so it asserts why: every saint-zone weekday without a table entry
+  has a printed Second Volume row, and `_tier_generative_saint`'s body is reached by
+  withholding `_CYCLE_SAINTS` on one date. Should either tier win again, it asserts that
+  `_tier_generative_saint`'s readings are attested by the validated table (a twin at the
+  same zone-saint coordinate, or the identity's dominant validated reading set) and that
+  `_tier_fallback` serves none at all. The
   **shadowing itself is not pinned**: it is a fact about the current data, and one more
   validated coordinate would change it.
 - **`_tier_generative_saint` is not leftover scaffolding, despite winning nothing.** Its
   original job — filling in-range blanks — went to `_tier_cycle_saint`. What is left is
   the complement of two deliberate conservatism rules: `build_table`'s
   `_consistent(items, 2)` drops any coordinate seen in only one year, and `_CYCLE_SAINTS`
-  carries only the days each year-type's Second Volume page prints. Five days per century
-  fall in both holes, on two coordinates, both verified. Its low agreement with
+  carries only the days each year-type's Second Volume page prints. Since 2.2.0 the
+  Second Volume's printed rows cover every day that used to fall in both holes (0 days to
+  3200). Its low agreement with
   `_tier_cycle_saint` measures the floating-saint days it is never allowed to serve, not
   the days it does.
-- **Before widening `LECTIONARY_MAX_YEAR`, audit the new years:**
+- **Audit the shadowed tiers past `PROBE_TO` after a change to the ladder or its data:**
 
   ```bash
-  python dev/audit_shadowed_tiers.py --to 2035   # exit 0 iff every win day is attested
+  python dev/audit_shadowed_tiers.py --to 3200   # exit 0 iff no win day is unverified
   ```
 
-  Not open-ended today: `2152-02-01`, `-02-03` and `-02-12` are genuine unattested win
-  days (the PN zone runs out of saint coordinates and the laydown marches on anyway), so
-  `PROBE_TO` stops before them. Model those before reaching that far.
+  `PROBE_TO` (2532) bounds what CI checks, not what is served: `LECTIONARY_MAX_YEAR` has
+  no upper limit by default (9998). To 2532 there are 0 unverified win days, and neither
+  `_tier_generative_saint` nor `_tier_fallback` wins on any day; `--to 3200` reports the
+  same. The three 2152 days that used to stop it (`2152-02-01`, `-02-03`, `-02-12`, where
+  the PN zone runs out of saint coordinates) are served by the Second Volume's printed
+  rows since 2.2.0.
 
 ### The source is not automatically right
 

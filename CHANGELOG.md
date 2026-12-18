@@ -6,21 +6,24 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 
 ## [Unreleased]
 
+## [2.2.1] — 2026-12-18
+
 Every day of seven official Օրացոյցներ (Antelias 2020–2023, 2025; Etchmiadzin 2020, 2025)
 was compared with the engine, and each disagreement taken back to the Տօնացոյց:
 `docs/verification/`.
 
 ### Changed
-- **The Presentation (Feb 14) on a Sunday keeps the Sunday's own readings.** On the Second
-  Sunday of Lent: the feast's vigil and eve readings, the Sunday's morning Gospel Luke
-  4.42–5.11, the feast's Midday, then Isaiah 33.2–22, Romans 12.1–13.10, Matthew 5.17–48
-  (2016, 2027). On a Sunday after the Nativity, the Sunday's three after the feast's.
-  Inferred rule IR-10, provisional (`Source: generative-composite`,
+- **The Presentation (Feb 14) on a Sunday keeps the Sunday's Midday readings.** On the
+  Second Sunday of Lent: the feast's readings, then Isaiah 33.2–22, Romans 12.1–13.10,
+  Matthew 5.17–48 (2016, 2027). On a Sunday after the Nativity, the Sunday's three after
+  the feast's. The feast's morning office reads its evening Book and Gospel
+  (p463.051–053), and by this rule the Sunday's morning Gospel is not read. Inferred
+  rule IR-10, provisional (`Source: generative-composite`,
   `Confidence: inferred-rule`); 58 days in 1924–2532. Were the feast's readings alone.
-- **The Presentation on the Bun Barekendan Sunday adds the Sunday's morning Gospel,
-  Matthew 6.22–7.27**, before the feast's Midday (inferred rule IR-7; 2010, 2021; 24 days
-  in 1924–2532). On the Barekendan of the Catechumens, which prints no morning Gospel,
-  only the `Note` text changes (six days in 1924–2532, none in 2001–2027).
+- The Presentation on a Barekendan Sunday (IR-7) serves the same readings as in 2.2.0;
+  its `Note` now says the Sunday's morning Gospel gives way to the feast's. Whether that
+  Gospel is read is recorded as open, flagged for review: the sources split
+  (`docs/sources/unresolved-conflicts.md` §12).
 - **The Annunciation (Apr 7) on Lazarus Saturday adds the Saturday's Midday readings**,
   Proverbs 14.27–35 and John 11.55–12.11, after the feast's seven (inferred rule IR-11,
   provisional; `Source: generative-composite`, `Confidence: inferred-rule`; 2001; 24 days
@@ -40,7 +43,18 @@ was compared with the engine, and each disagreement taken back to the Տօնաց
   (decided; a later engine change). Inferred rule IR-12, "a great feast on a fast weekday
   is read alone, unless the print says to read the day's Book too", is adopted for Monday to
   Friday. It changes no reading: the engine already serves the feast alone wherever the
-  print is silent, and keeps the day's readings where a canon says to.
+  print is silent, and keeps the day's readings where a canon says to. Its 356 days in
+  1924–2532 are not yet labelled `inferred-rule`, and 80 of them, out of the 127 days of
+  the Annunciation on a Lenten weekday, still say `Confidence: source-derived` with a `Note` that the readings
+  are "derived from the printed rubric"; issue #81 redefines those fields.
+- **Five statements in the docs are corrected** after an independent review of the
+  inferred rules. The Antelias Օրացոյց for 2021-02-14 reads the feast's evening Book and
+  Gospel at the morning office, not "the Midday only". The Mother of God's feasts read the
+  day's pair on every Monday to Friday except December 9's saints' days, and alone on a
+  Saturday, not "on every weekday" without exception. The Fast of the
+  Catechumens' Friday has a reading, Jonah. IR-5's sources differ in what they keep, not
+  only in order. And the Second Volume names only the feast on a Sunday after the
+  Nativity. Later review items are in issue #91.
 
 ### Fixed
 - **API responses declare `charset=utf-8`.** The `Content-Type` was a bare
