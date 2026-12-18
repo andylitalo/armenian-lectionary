@@ -11,15 +11,21 @@ Pages are cited as `unresolved-conflicts.md` cites them: the page of the scanned
 the book's printed page where it was noted. Line ids (`p546.015`) are the Տօնացոյց's, from
 the grabar-ocr book-wide run.
 
-## 1. Read so far (2026-12-11 to 2026-12-13)
+## 1. Read so far (2026-12-11 to 2026-12-18)
 
 | Canon | Ճաշոց | The Տօնացոյց | Agrees? | The engine |
 |---|---|---|---|---|
 | The Birth of the Virgin (Sep 8) | The canon's Midday rubric adds that on a Saturday the morning's Book and Gospel are read (PDF p.655, printed 229) | The Midday closes with «Եւ ապա զաւուր գիրքն կարդա», "and then read the day's Book" (p527.084–086) | Yes, on every weekday | The feast's four, then the day's pair |
 | The Conception of the Virgin (Dec 9) | The canon's Midday rubric (PDF p.769, the rubric on the following page) names Thursday, Saturday, Monday and Wednesday (printed p.344), in the maintainer's reading. On a Wednesday the feast would be read alone | The same rubric, with no weekday excepted (p546.015–017); a Wednesday in St. James of Nisibis's fast has its own Midday pair (p546.051–056) | **No**, on a Wednesday | The Տօնացոյց: the feast's four, then the Wednesday's pair. Recorded as open: `../sources/unresolved-conflicts.md` §7 |
 | The Holy Forefathers | One Genesis heading «Ընթերցուածս ՚ի Ծննդոց։ Գլ. Դ. 1։» over ten excerpts: 4.1-8, 5.3-11, 5.23-24, 5.32, 9.28-29, 14.14-20, 25.7-11, 35.27-29, 49.32-50.13 (the 1895 numbering) and 50.24-26. Then Numbers 20.23 to «…տունն Իսրայէլի», Deuteronomy 34.5-12 and Joshua 24.29-33. Then 1 Samuel «Գլ. ԺԵ. 34»: 15.34, 15.35 to «…ի վերայ Սաւուղայ», and 25.1 to «…յԱրիմաթեմ». PDF p.594 for the Genesis heading, as the Companion cites it; printed pp.168–171, read from the maintainer's copy | Genesis «Դ. 1 – Ծ. 26», marked «Քաղուածոյ է ընթերցուածս», "this reading is excerpted" (p518.008–010). 1 Samuel «ԺԵ. 34. Եւ գնաց սամուէլ. վ. ԺԶ. 13. յարիմաթեմ» (p518.016–017): one run to the anointing of David, whose last verse, 16:13, ends «…գնաց յԱրիմաթեմ» | Genesis: yes. The print gives the excerpts' outer verses and says the reading is excerpted. 1 Samuel: yes, once the print's «ԺԶ. 13» is read as the compiler's misprint for 25.1. The opening and the last word are the same. The line image reads ԺԶ clearly, so this is an inference from the print's own evidence, not a slip seen on the page (`tonatsooyts-errata.md` §1) | The readings sacredtradition.am serves, which are the Ճաշոց's (decided 2026-12-11; 1 Samuel 2026-12-18) |
+| Wednesday of Pentecost week | «Պօղոսի առաքելոյն ՚ի Գաղատացւոց թղթոյն է ընթերցուածս. Գլ. Դ. 1», from «Զայս ասեմ. ցորքան ժամանակս ժառանգն տղայ է» to «…եւ ժառանգ Աստուծոյ»: Galatians 4.1-7. PDF p.501, printed 75 | «Գաղ. Գ. 1. Զայս ասեմ. վ. 7. ժառանգ աստուծոյ» (p505.022–024): chapter Գ (3), with chapter 4's opening and closing words | Yes, once the print's Գ is read as the misprint for Դ (`tonatsooyts-errata.md` §1) | Galatians 4.1-7 (`dev/source_corrections.CITATION_CORRECTIONS`) |
+| Saturday of Pentecost week | «ըստ Ղուկասու. Գլ. Դ. 14», from «Եւ դարձաւ Յիսուս զօրութեամբ Հոգւոյն ՚ի Գալիլեա» to «…՚ի բերանոյ նորա»: Luke 4.14-22. PDF pp.508–509, printed 82–83 | «Ղուկ. Գ. 14. Եւ դարձաւ յիսուս. վ. 22. ՚ի բերանոյ նորա» (p506.023–025): chapter Գ (3), with chapter 4's words | Yes, as for Wednesday | Luke 4.14-22 (`dev/source_corrections.CITATION_CORRECTIONS`) |
+| Great Thursday, the Absolution of Penitents | Headed «Գլ. Ժ. 19», from «Ունիմք այսուհետեւ, եղբարք, համարձակութիւն» to «Ահ մեծ է անկանել ՚ի ձեռս Աստուծոյ կենդանւոյ»: Hebrews 10.19-31, then Luke 7.36. PDF p.198, printed 192 | «Եբր. Ժ. 19. Ունիմք այսուհետեւ. վ. 21. աստուծոյ կենդանւոյ» (p475.056–058): verse 21, with verse 31's closing words | Yes, once the print's «վ. 21» is read as the misprint for 31 (`tonatsooyts-errata.md` §1) | Hebrews 10.19-31, as sacredtradition.am serves it |
 
-The Wednesday difference is the only one found so far. Both 2020 calendars also read the
+The Wednesday difference is the only one found so far. The three readings of Pentecost week
+and Great Thursday were read in the Companion's scan, whose page numbers are the PDF's
+(its Genesis heading for the Holy Forefathers is PDF p.594, as above). There the Ճաշոց
+confirms the print's own words against a misprinted number. Both 2020 calendars also read the
 feast alone on 2020-12-09 (`oratsoyts.md` §5.4, decision 11), and so does the Armenian
 Liturgical Companion (`../sources/inferred-rules.md`, IR-8; `../sources/unresolved-conflicts.md`
 §7). The engine still follows the Տօնացոյց's rubric, because the rubric is clear.

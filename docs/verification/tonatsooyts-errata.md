@@ -28,6 +28,7 @@ A misprint is not:
 | p465.002 | 2 Timothy «Դ. 8. Փութասջիր գալ» | 4.9 | the incipit is 4:9; the Wednesday before ends at «Դ. 8» (p464.076-078) | 2 Timothy 4.9-22 |
 | p466.001 | Ezekiel «Դ. 16» | Գ (3) | the same reading is printed «Եզեկ. Գ. 16» at p519.057-058 | Ezekiel 3.16-19 |
 | p470.084 | Job 21 «վ. 24» (a broken 4) | 34 | the explicit is 21:34 | Job 21.1-34 |
+| p475.057 | Hebrews 10.19 «… վ. 21» | 31 | the explicit «աստուծոյ կենդանւոյ» (p475.058) is 10:31; 10:21 ends "over the house of God". The Ճաշոց prints the reading to the same words (`chashots.md`) | Hebrews 10.19-31 |
 | p476.019 | «Մարկ. ԻԶ. 17» | Matthew 26.17 | Mark has 16 chapters; the words are Matthew 26:17-30 | Matthew 26.17-30 |
 | p476.095 | John «ԺԴ. 12» | ԺԳ (13) | «Եւ յորժամ լուաց» is 13:12 | John 13.12-15 |
 | p485.069 | Acts «Գ 13» | Դ (4) | the incipit «Հայեցեալ ՚ի համարձակութիւնն» is 4:13; the Wednesday ends at 4:12 (p485.046-047) | Acts 4.13-31 |
@@ -38,8 +39,8 @@ A misprint is not:
 | p492.060 | Matthew «ԺԴ. 53» | ԺԳ (13) | Matthew 14 has 36 verses; the words are 13:53-58 | Matthew 13.53-58 |
 | p498.077 | Acts 23.12 «… վ. 25» | 35 | the explicit is 23:35 | Acts 23.12-35 |
 | p499.011 | Acts 24.1 «… վ. 20» | 26 | the explicit is 24:26 | Acts 24.1-26 |
-| p505.022 | Galatians «Գ. 1» | Դ (4) | «Զայս ասեմ … ժառանգ աստուծոյ» is 4:1-7 | **Galatians 4.1-7 since 2.2.1**; the site copies the misprint as 3.1-7 (`dev/source_corrections.CITATION_CORRECTIONS`, 2026-12-11) |
-| p506.024 | Luke «Գ. 14» | Դ (4) | «Եւ դարձաւ յիսուս … ՚ի բերանոյ նորա» is 4:14-22 | **Luke 4.14-22 since 2.2.1**; the site copies the misprint as 3.14-22 (`dev/source_corrections.CITATION_CORRECTIONS`, 2026-12-11) |
+| p505.022 | Galatians «Գ. 1» | Դ (4) | «Զայս ասեմ … ժառանգ աստուծոյ» is 4:1-7; the Ճաշոց prints chapter 4 (`chashots.md`) | **Galatians 4.1-7 since 2.2.1**; the site copies the misprint as 3.1-7 (`dev/source_corrections.CITATION_CORRECTIONS`, 2026-12-11) |
+| p506.024 | Luke «Գ. 14» | Դ (4) | «Եւ դարձաւ յիսուս … ՚ի բերանոյ նորա» is 4:14-22; the Ճաշոց prints chapter 4 (`chashots.md`) | **Luke 4.14-22 since 2.2.1**; the site copies the misprint as 3.14-22 (`dev/source_corrections.CITATION_CORRECTIONS`, 2026-12-11) |
 | p518.015 | Joshua 24.29 «… վ. 23» | 33 | the explicit «՚ի լերինն եփրեմայ» is 24:33 | Joshua 24.29-33 |
 | p518.017 | 1 Samuel 15.34 «… վ. ԺԶ. 13. յարիմաթեմ» | 25.1 (inferred) | the reading is Samuel's death, 15:34-35 and 25:1 to «…յԱրիմաթեմ», as the Ճաշոց prints it; see below | 1 Samuel 15.34-35 and 25.1, as served (decided 2026-12-18) |
 | p519.081 | 1 Corinthians «ԺԳ. 18» | ԺԴ (14) | «Գոհանամ զաստուծոյ … աստուած է ՚ի ձեզ» is 14:18-25 | 1 Corinthians 14.18-25 |
