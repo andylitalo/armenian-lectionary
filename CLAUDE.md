@@ -33,6 +33,7 @@ with no install step.
 | `dev/` | **Dev-only** tooling (ground-truth fetch, table build, analysis). Not used at runtime; excluded from the image and package. Writes the shipped JSON via the engine's PATH constants. |
 | `dev/observance_names_hy.json` | Dev-only Armenian feast/fast map, scraped once from sacredtradition.am and now rebuilt offline from `dev/reference_data_hy/` by `dev/fetch_translations.py` (`OBSERVANCE_MAP_PATH`). Never read at runtime and not bundled into the wheel — unlike its book-name counterpart below, superseded here by `observance_catalog.json`. Feeds the `source_hy` column in `dev/observance_name_review.tsv`, `dev/audit_source_anomalies.py`'s cross-language contradiction detectors, and `tests/test_language.py`'s orthography guards. |
 | `tests/` | `unittest` suite. |
+| `docs/sources/print-citations.tsv` | Every citation the printed Տօնացոյց gives, matched to the served ones (exact / near / none). Written by `python -m dev.print_pass` from grabar-ocr's `book.bookwide.txt`, which is kept outside the repository; **regenerate it after any change to the served citations.** `tests/test_print_pass.py` checks its served citations against the engine in CI (no book text needed) and, where the text is present, re-builds it byte for byte. Nothing at runtime reads it. |
 | `.github/workflows/release.yml` | Builds and publishes to PyPI (Trusted Publishing) on a `v*` tag. |
 
 ## Local development

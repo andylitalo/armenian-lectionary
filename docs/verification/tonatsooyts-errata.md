@@ -41,6 +41,8 @@ A misprint is not:
 | p499.011 | Acts 24.1 «… վ. 20» | 26 | the explicit is 24:26 | Acts 24.1-26 |
 | p505.023 | Galatians «Գ. 1» | Դ (4) | «Զայս ասեմ … ժառանգ աստուծոյ» is 4:1-7; the Ճաշոց prints chapter 4 (`chashots.md`) | **Galatians 4.1-7 since 2.2.1**; the site copies the misprint as 3.1-7 (`dev/source_corrections.CITATION_CORRECTIONS`, 2026-12-11) |
 | p506.024 | Luke «Գ. 14» | Դ (4) | «Եւ դարձաւ յիսուս … ՚ի բերանոյ նորա» is 4:14-22; the Ճաշոց prints chapter 4 (`chashots.md`) | **Luke 4.14-22 since 2.2.1**; the site copies the misprint as 3.14-22 (`dev/source_corrections.CITATION_CORRECTIONS`, 2026-12-11) |
+| p512.051 | Matthew «ԺԴ. 43» | ԺԳ (13) | Matthew 14 has 36 verses; the incipit «Յայնժամ արդարքն» (p512.052) is 13:43. The line image reads ԺԴ; the transcription's first reading has ԺԳ, its other two ԺԴ (maintainer's review, 2026-12-16) | Matthew 13.43-52 |
+| p516.055 | «Գիրք դ. Թագ. ԺԹ. 11» (4 Kingdoms = 2 Kings) | 3 Kingdoms (1 Kings) | the incipit «Եւ ասէ տէր ցեղիա» (p516.056) is 1 Kings (3 Kingdoms) 19:11, and 2 Kings 19 has no Elijah. The line image reads դ; the transcription's first reading has գ, its other two դ (maintainer's review, 2026-12-16) | 1 Kings 19.11-16 |
 | p518.015 | Joshua 24.29 «… վ. 23» | 33 | the explicit «՚ի լերինն եփրեմայ» is 24:33 | Joshua 24.29-33 |
 | p518.017 | 1 Samuel 15.34 «… վ. ԺԶ. 13. յարիմաթեմ» | 25.1 (inferred) | the reading is Samuel's death, 15:34-35 and 25:1 to «…յԱրիմաթեմ», as the Ճաշոց prints it; see below | 1 Samuel 15.34-35 and 25.1, as served (decided 2026-12-18) |
 | p519.081 | 1 Corinthians «ԺԳ. 18» | ԺԴ (14) | «Գոհանամ զաստուծոյ … աստուած է ՚ի ձեզ» is 14:18-25 | 1 Corinthians 14.18-25 |
@@ -123,10 +125,10 @@ the Bibles divide the verses otherwise, and renumbers only a clear misprint (a �
 in Pentecost week; Job 21 «վ. 24»): decided 2026-12-11, revising 2026-12-10's "Option B".
 For the Holy Forefathers the engine serves sacredtradition.am's readings. The print's Genesis
 4.1–50.26 is the outer bounds of excerpts it marks as excerpted, and the Ճաշոց prints them.
-Its 1 Samuel «ԺԶ. 13» is a misprint for 25.1 (§1). The print pass's
-classification and review are outside the repository, in
-`church/docs/versification-tools/print_pass/` (`classified.json`, `REVIEW-numbering.md`),
-and come into the repository with 3.0.0. The cases the Օրացոյց check and the Ճաշոց met are these:
+Its 1 Samuel «ԺԶ. 13» is a misprint for 25.1 (§1). Every printed citation, and how it
+matches the served one, is in [`docs/sources/print-citations.tsv`](../sources/print-citations.tsv),
+written by `dev/print_pass` (`python -m dev.print_pass`). The cases the Օրացոյց check and
+the Ճաշոց met are these:
 
 | Print | Lines | The words | Status |
 |---|---|---|---|
@@ -142,12 +144,22 @@ and come into the repository with 3.0.0. The cases the Օրացոյց check and 
 ## 5. The transcription, not the print
 
 Readings of the grabar-ocr book-wide run that the line image corrects. They are fixed in
-grabar-ocr's own review (its hosted labeler), not here.
+grabar-ocr's own review (its hosted labeler), not here. The print pass reads every citation
+line here except p486.036 as the image has it (`dev/print_pass/text.py`, `IMAGE_READINGS`).
 
 | Line | The transcription has | The image |
 |---|---|---|
+| p458.008 | Joshua «Դ. 14» | Գ (the other two readings have Գ) |
+| p467.071 | Romans 12.1 «… վ. ԺԴ. 10» | ԺԳ |
+| p469.084 | Luke 17.20 «… վ. ԺԸ. 11» | 14 |
+| p470.084 | Job 21 «վ. 21» | 24, a broken 4 (the print's own misprint for 34, §1) |
 | p486.024 | Acts «ԺԴ.» | ԺԳ |
 | p486.036 | James «Բ. 11» | the second digit is damaged; the incipit «Զինչ օգուտ իցէ» is 2:14 |
+| p492.007 | Matthew «ԺԴ. 24» | ԺԳ |
+| p499.064 | Mark 12 «վ. 31» | 34, the 4 smudged |
+| p512.051 | Matthew «ԺԳ.» | ԺԴ, as the other two readings have it: the print's own misprint (§1) |
+| p516.055 | «Գիրք գ. Թագ.» | դ, as the other two readings have it: the print's own misprint (§1) |
+| p527.006 | Mark 6.30 «… վ. 41» | 44, as one other reading has it |
 | p527.055 | Isaiah «ԺԴ» | ԺԳ |
 | p610.038 | «ՁՈ» | ՉՈ |
 | p517.012 | the year letter Զ (one reading) | Չ (two readings, and the image, with some doubt) |
