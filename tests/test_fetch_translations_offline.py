@@ -131,6 +131,49 @@ class FetchTranslationsOfflineTest(unittest.TestCase):
         self.assertTrue(any("2006-09-02" in l and "readings not paired" in l
                             for l in lines), lines)
 
+    def test_a_rewritten_name_is_voted_from_a_later_unrewritten_day(self):
+        # A feast-only rewrite on the earliest day stating "B Feast". The page for that
+        # day still carries the replaced name, so it must cast no name vote (the
+        # feast-only guard), and the later day stating "B Feast" unrewritten must be
+        # picked to supply it, though that day is new for nothing else.
+        def rewrite_jan2_feast(day):
+            if day.get("date") == "2020-01-02":
+                day["feast"] = "B Feast"
+            return day
+
+        en = [{"date": "2020-01-02", "feast": "Raw Feast", "readings": ["Isaiah 1.1-2"]},
+              {"date": "2021-01-02", "feast": "B Feast", "readings": ["Isaiah 3.1-4"]}]
+        hy = [{"date": "2020-01-02", "feast": "Հին", "readings": ["Եսայի 1.1-2"]},
+              {"date": "2021-01-02", "feast": "Նոր", "readings": ["Եսայի 3.1-4"]}]
+        with mock.patch.object(sc, "DAY_REWRITES", (rewrite_jan2_feast,)):
+            exit_, obs, book, lines = self._build(en, hy)
+
+        self.assertIsNone(exit_)
+        self.assertEqual(obs, {"B Feast": "Նոր"})    # not the replaced page's "Հին"
+        self.assertEqual(book, {"Isaiah": "Եսայի"})  # the day's readings still pair
+        self.assertTrue(any("2020-01-02" in l and "feast not paired" in l
+                            and "rewrite_jan2_feast" in l for l in lines), lines)
+
+    def test_a_rewritten_book_head_is_voted_from_a_later_unrewritten_day(self):
+        # A readings-only rewrite on the earliest day citing Isaiah. The later day is new
+        # for nothing but Isaiah, so it is picked only if the rewritten readings are left
+        # out when picking.
+        def rewrite_jan2_readings(day):
+            if day.get("date") == "2020-01-02":
+                day["readings"] = ["Isaiah 1.1-2"]
+            return day
+
+        en = [{"date": "2020-01-02", "feast": "A Feast", "readings": ["Micah 1.1-2"]},
+              {"date": "2021-01-02", "feast": "A Feast", "readings": ["Isaiah 2.1-3"]}]
+        hy = [{"date": "2020-01-02", "feast": "Ա", "readings": ["Միքիա 1.1-2"]},
+              {"date": "2021-01-02", "feast": "Ա", "readings": ["Եսայի 2.1-3"]}]
+        with mock.patch.object(sc, "DAY_REWRITES", (rewrite_jan2_readings,)):
+            exit_, obs, book, lines = self._build(en, hy)
+
+        self.assertIsNone(exit_)
+        self.assertEqual(obs, {"A Feast": "Ա"})
+        self.assertEqual(book, {"Isaiah": "Եսայի"})  # not Isaiah -> Միքիա by tail
+
     def test_parse_hy_page(self):
         raw = ("<div class=dname>Տօն<br>Պահք</div>"
                "<b>Եսայի 1.1-2</b><b>not a citation</b>")

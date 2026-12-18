@@ -26,8 +26,10 @@ they came from) and stops before writing anything; obtain those pages another wa
 
 A day that a registered rewrite (``source_corrections.DAY_REWRITES``) changed is not paired
 with the source's page where the rewrite changed it: that page still carries what was
-replaced. A rewritten feast casts no name vote and rewritten readings cast no book vote;
-a day with both rewritten is skipped and its page is not required. Each skip is printed.
+replaced. So a day is never the representative of a name its rewrite changed, nor of a
+book head in readings its rewrite changed: a later day that states the same thing
+unrewritten is picked instead. A day with both rewritten is never picked, so its page is
+not required. A name or head that only rewritten days state gets no vote. Each is printed.
 Nothing is invented for a skipped name: the engine serves that day's Armenian from
 ``dev/observance_name_review.tsv``'s ``approved_hy`` for each of its observances.
 
@@ -197,14 +199,19 @@ def missing_hy(dates) -> list:
 
 def _representative_dates():
     """Pick the minimal date set that surfaces every distinct English feast and book
-    head. Returns (dates, feast_date, en_by_date, rewritten) where en_by_date[date] is the
-    cached English record so we can pair it with the Armenian page without re-reading, and
-    rewritten[date] is ``{rewrite name: [fields]}`` for a kept date a DAY_REWRITES entry
-    changed."""
-    feast_date = {}       # english feast string -> earliest date it appears
-    book_date = {}        # english book head    -> a date it appears on
+    head, never from a field a DAY_REWRITES entry changed on that day. Returns (dates,
+    feast_date, en_by_date, rewritten, unpaired):
+      * en_by_date[date] is the cached English record, so we can pair it with the
+        Armenian page without re-reading;
+      * rewritten[date] is ``{rewrite name: [fields]}`` for a picked date whose other
+        field a rewrite changed (that field is not paired);
+      * unpaired[(field, key)] is ``[(date, rewrite names)]`` for a feast or book head
+        that only rewritten days state, so nothing can vote for it."""
+    feast_date = {}       # english feast string -> earliest unrewritten date stating it
+    book_date = {}        # english book head    -> earliest unrewritten date citing it
     en_by_date = {}
     rewritten = {}
+    seen_rewritten = collections.defaultdict(list)   # (field, key) -> [(date, names)]
     for f in sorted(glob.glob(os.path.join(REF_DIR, "*.json"))):
         with open(f, encoding="utf-8") as fh:
             rec = json.load(fh)
@@ -213,14 +220,22 @@ def _representative_dates():
         rewrites = {}
         apply_source_corrections(rec, rewrites)
         date = rec["date"]
+        fields = _rewritten_fields(rewrites)
+        names = sorted(rewrites)
         keep = False
         feast = rec.get("feast", "")
-        if feast and feast not in feast_date:
+        if feast and "feast" in fields:
+            seen_rewritten[("feast", feast)].append((date, names))
+        elif feast and feast not in feast_date:
             feast_date[feast] = date
             keep = True
         for r in rec.get("readings", []):
             sp = _split_ref(r)
-            if sp and sp[0] not in book_date:
+            if not sp:
+                continue
+            if "readings" in fields:
+                seen_rewritten[("readings", sp[0])].append((date, names))
+            elif sp[0] not in book_date:
                 book_date[sp[0]] = date
                 keep = True
         if keep:
@@ -228,7 +243,9 @@ def _representative_dates():
             if rewrites:
                 rewritten[date] = rewrites
     dates = sorted(set(feast_date.values()) | set(book_date.values()))
-    return dates, feast_date, en_by_date, rewritten
+    unpaired = {k: v for k, v in seen_rewritten.items()
+                if k[1] not in (feast_date if k[0] == "feast" else book_date)}
+    return dates, feast_date, en_by_date, rewritten, unpaired
 
 
 def _rewritten_fields(rewrites) -> set:
@@ -236,24 +253,20 @@ def _rewritten_fields(rewrites) -> set:
 
 
 def build():
-    dates, feast_date, en_by_date, rewritten = _representative_dates()
+    dates, feast_date, en_by_date, rewritten, unpaired = _representative_dates()
     print(f"{len(feast_date)} distinct feasts, "
           f"{len(dates)} representative dates to read")
 
     # A registered rewrite replaced part of these days; the source's page still carries
     # the replaced part, so that part is not paired (see the module docstring).
-    skipped_feasts = set()
     for date in dates:
-        if date not in rewritten:
-            continue
-        fields = _rewritten_fields(rewritten[date])
-        what = ("skipped, page not required" if fields >= {"feast", "readings"}
-                else f"{' and '.join(sorted(fields))} not paired")
-        print(f"  {date}: {what}; rewritten by {', '.join(sorted(rewritten[date]))}")
-        if "feast" in fields:
-            skipped_feasts.add(en_by_date[date].get("feast", ""))
-    dates = [d for d in dates
-             if _rewritten_fields(rewritten.get(d, {})) < {"feast", "readings"}]
+        if date in rewritten:
+            print(f"  {date}: {' and '.join(sorted(_rewritten_fields(rewritten[date])))} "
+                  f"not paired; rewritten by {', '.join(sorted(rewritten[date]))}")
+    for (field, key), seen in sorted(unpaired.items()):
+        where = "; ".join(f"{d} by {', '.join(n)}" for d, n in seen)
+        print(f"  no {'name' if field == 'feast' else 'book'} vote for {key!r}: "
+              f"stated only where a rewrite changed it ({where})")
 
     missing = missing_hy(dates)
     if missing:
@@ -333,7 +346,7 @@ def build():
             feast_map.setdefault(canon, hy)
 
     # Report any English key that never resolved to an Armenian name.
-    missing_feasts = sorted(set(feast_date) - set(feast_map) - skipped_feasts)
+    missing_feasts = sorted(set(feast_date) - set(feast_map))
     if missing_feasts:
         print(f"\nWARNING: {len(missing_feasts)} feasts had no Armenian name:")
         for f in missing_feasts[:20]:
