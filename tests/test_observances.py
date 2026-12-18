@@ -189,6 +189,48 @@ class TestHolyWeekIsFastOnly(unittest.TestCase):
         self.assertEqual([o["id"] for o in result["Observances"] if o["is_comm"]], [])
 
 
+class TestLazarusSaturdayIsAFast(unittest.TestCase):
+    """Lazarus Saturday (Easter-8) keeps one fast mark, on ``lazarus`` itself.
+
+    Since #82 the day has no position label ("Forty First day of Great Lent" is retired), so
+    the mark the day used to carry through that id would otherwise be lost. The maintainer
+    decided (2026-12-18) that the day is a fast as part of Holy Week, marked like those
+    days, so ``lazarus`` is both ``is_fast`` and ``is_comm``. It is served on Easter-8
+    only, so the mark reaches no other day. Docs section 5.
+    """
+
+    def _lazarus_saturdays(self):
+        for year in range(engine.REFERENCE_MIN_YEAR, engine.REFERENCE_MAX_YEAR + 1):
+            yield engine.calculate_gregorian_easter(year) - datetime.timedelta(days=8)
+
+    def test_the_rule_gives_lazarus_saturday_no_position_label(self):
+        for d in self._lazarus_saturdays():
+            with self.subTest(date=d.isoformat()):
+                self.assertIsNone(engine._position_label(d))
+
+    def test_2026_03_28_serves_lazarus_alone_with_both_marks(self):
+        result = compute_armenian_lectionary(datetime.date(2026, 3, 28))
+        self.assertEqual(result["ObservanceIds"], ["lazarus"])
+        self.assertEqual([(o["id"], o["is_fast"], o["is_comm"])
+                          for o in result["Observances"]],
+                         [("lazarus", True, True)])
+
+    def test_lazarus_is_both_a_fast_and_a_commemoration(self):
+        catalog = engine._OBSERVANCE_CATALOG
+        self.assertIn("lazarus", catalog.fast_ids)
+        self.assertIn("lazarus", catalog.commemoration_ids)
+
+    def test_every_lazarus_saturday_has_exactly_one_fast_component(self):
+        for d in self._lazarus_saturdays():
+            with self.subTest(date=d.isoformat()):
+                observances = compute_armenian_lectionary(d)["Observances"]
+                self.assertEqual(observances[0]["id"], "lazarus")
+                self.assertEqual([o["id"] for o in observances if o["is_fast"]],
+                                 ["lazarus"])
+                self.assertNotIn("forty_first_day_of_great_lent",
+                                 [o["id"] for o in observances])
+
+
 class TestLanguageIndependence(unittest.TestCase):
     def test_only_the_name_varies_by_language(self):
         en = compute_armenian_lectionary(GREAT_FRIDAY, language="en")["Observances"]

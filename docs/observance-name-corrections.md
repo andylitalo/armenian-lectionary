@@ -523,10 +523,14 @@ counts the 2 cached Armenian days as `DECLINED` (`HY_DECLINED_DAYS`, 20 → 22);
 review row keeps `source_en` with an empty id and a note saying why.
 
 **The fast mark.** The retired id was marked `is_fast`, and it was the only component of
-the day's name that was. Lazarus Saturday now has no `is_fast` component. Whether it should
-carry one is a separate question from its name, and is left to the maintainer: the print
-marks no day of Lent as a fast, and the Etchmiadzin editions print `Պահք` on every day of
-Holy Week, Great Saturday included, and not on Lazarus Saturday.
+the day's name that was. The day keeps a fast mark: `lazarus` is now marked `is_fast` as
+well as `is_comm`, like the Lenten Sundays that are both. The maintainer's decision
+(2026-12-18): Lazarus Saturday is a fast day "in the sense that it's part of Holy Week,
+which is a fast", so it is marked like those days. `lazarus` is served on Easter−8 only, so
+the mark lands on exactly the 27 Lazarus Saturdays of 2001–2027 and nowhere else. The print
+marks no day of Lent as a fast. The Etchmiadzin Օրացոյց editions print «Պահք»
+on every day of Holy Week, Great Saturday included, and not on Lazarus Saturday; that
+evidence is recorded here and not followed.
 
 ---
 

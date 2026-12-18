@@ -1634,7 +1634,7 @@
   "approved_hy": "Յիշատակ յարութեան Ղազարու",
   "id": "lazarus",
   "is_comm": "x",
-  "is_fast": "",
+  "is_fast": "x",
   "note": "",
   "source_hy": "Յիշատակ յարութեան Ղազարու",
   "status": "ok"

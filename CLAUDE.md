@@ -482,7 +482,7 @@ Working rules:
   `Is Fast Day`, fast context). The test is whether the fact would change if you deleted
   one of the day's observances.
 - **Never collapse independent marks into one `kind` enum.** `is_fast` and `is_comm`
-  overlap on 6 ids; an enum would re-impose the false exclusivity that made "the
+  overlap on 7 ids; an enum would re-impose the false exclusivity that made "the
   complement of `FastIds`" wrong in the first place.
 - **Always emit every attribute the engine knows, as a real bool.** `_observances` coerces
   with `bool(entry.get(...))` so a thin or older catalog entry serves `False`, not `None` —
@@ -514,7 +514,7 @@ ignored.
 
 #### What is marked, and on whose authority
 
-106 ids. The artifact is the authority — `python3 -c "import json; c =
+107 ids. The artifact is the authority — `python3 -c "import json; c =
 json.load(open('armenian_lectionary/data/observance_catalog.json')); print(sorted(k for k, v
 in c.items() if v['is_fast']))"` — but the shape of it, and the warrant, is this:
 
@@ -527,13 +527,15 @@ in c.items() if v['is_fast']))"` — but the shape of it, and the warrant, is th
 | `fast_day` | 1 | same, but **never served** — see "The `fast_day` hole" below |
 | Great Lent, per day and per Sunday | 40 | **a reading of the season.** Neither the name nor the source carries a fast word. |
 | Holy Week (`great_monday` … `great_saturday`) | 6 | same |
+| Lazarus Saturday (`lazarus`) | 1 | **the maintainer's decision** (2026-12-18): the day belongs to Holy Week's fast. Also `is_comm`. |
 | the `Nth day of Advent` position labels | 5 | same |
 
 That split is the thing to keep in view, and it is checkable rather than editorial: **55 of
-the 106 ids have the word "Fast" in their own `approved_en`; the other 51 do not.** The
+the 107 ids have the word "Fast" in their own `approved_en`; the other 52 do not.** The
 first 55 are mechanical — the observance names itself a fast, and marking it restates the
-name. The other 51 are the reviewer's inference from the season the observance sits in, and
-the source's own English states no fast marker on any of those days. They are the ones to
+name. The other 52 are the reviewer's inference from the season the observance sits in, and
+the source's own English states no fast marker on any of those days (one, `lazarus`, is the
+maintainer's). They are the ones to
 re-examine if the marking is ever disputed:
 
 - **Great Lent's day ids, to the Fortieth day, and five Sunday ids are all marked.** The reading is that
@@ -541,11 +543,17 @@ re-examine if the marking is ever disputed:
   carry their own Lenten propers and names (Expulsion, Prodigal Son, Steward, Judge,
   Advent) rather than suspending the count. This is a **liturgical-practice judgment**, not
   a source reading: the Tōnats'oyts prints no fast marker on any day of Great Lent. The day
-  count stops at the Fortieth day (Easter−9): Lazarus Saturday has no position label, so
-  no component of its name is marked (issue #82).
+  count stops at the Fortieth day (Easter−9): Lazarus Saturday has no position label
+  (issue #82), so its fast mark is on `lazarus` itself (next bullet).
 - **Holy Week is marked; Palm Sunday is not.** `great_monday` … `great_saturday` are the
   Lenten fast's continuation into the Great Week. Palm Sunday is left unmarked as a feast
   of the Lord.
+- **Lazarus Saturday is marked, on `lazarus`, which is also `is_comm`.** The maintainer's
+  decision (2026-12-18): the day is part of Holy Week, which is a fast, so it is marked
+  like those days. Since #82 the day has no position label to carry the mark, and
+  `lazarus` is served on Easter−8 only (the table's `-8` keys), so marking the observance
+  marks exactly that day. The Etchmiadzin Օրացոյց prints «Պահք» on every Holy Week day and
+  not on Lazarus Saturday; that is recorded (docs §5) and not followed.
 - **The `Nth day of Advent` labels are marked, and this is the narrowest call of the
   three.** They are not the Advent *season*'s day count. In the whole supported range they
   fire on Nov 21 and nowhere else — four occurrences for `first_day_of_advent`, three for
@@ -560,13 +568,13 @@ re-examine if the marking is ever disputed:
   *Barekendan* is the feast evening before a fast begins, not itself a fast day.
 
 The TSV's `note` column carries name corrections, not fast decisions, so the warrant for
-each of the 51 is recorded here rather than beside the row.
+each of the 52 is recorded here rather than beside the row.
 
 #### What `is_fast` answers, and what it does not
 
 It is a *per-observance* tag, not a per-date one. It answers **"is this named observance a
 fast"**, and nothing more. It does not answer "is this date a fast day". Those are different
-questions whenever a day names more than one observance, which it does on 700 of the 9,861
+questions whenever a day names more than one observance, which it does on 701 of the 9,861
 days in range: `Wednesday Fast — Feast of the Holy Church`, `Sixth day of Great Lent — St.
 Theodore the Tyron`, `Great Thursday — Remembrance of the Last Supper`. On those days a fast
 and a commemoration are both true, of different components.
@@ -575,11 +583,11 @@ So `any(o["is_fast"] for o in Observances)` is not "today is a fast". Deciding w
 *date* is a fast needs the precedence rules for a feast and a fast colliding on one day,
 which this engine does not implement — consumers that need it (bahk does) have their own,
 and PR #16's `Calendar` object is where such a date-level fact would belong. Split over the
-supported range: 3,325 days where every observance is a fast, 700 where some are, 5,836
+supported range: 3,351 days where every observance is a fast, 701 where some are, 5,809
 where none is.
 
 **And `not is_fast` is not "a commemoration"** — that was the design error this field's
-shape now prevents. Of the 389 ids served in range, 284 are not fasts, but only 183 are
+shape now prevents. Of the 389 ids served in range, 283 are not fasts, but only 182 are
 commemorations; the other 101 are bare calendar-position labels (`Third day of Nativity`,
 `Fifth day of Eastertide`), carried on 2,534 days. Read `is_comm`.
 
@@ -614,10 +622,10 @@ orthogonal, and all four quadrants are populated:
 
 | | `is_comm` | not `is_comm` |
 |---|---|---|
-| **`is_fast`** | `third_sunday_of_great_lent` (Sunday of the Prodigal Son), `twenty_fourth_day_of_great_lent` (Mijink) — 6 ids | `wednesday_fast`, `great_friday`, `nativity_fast_day_1` — 100 ids |
-| **not `is_fast`** | `appearance_of_the_holy_cross`, `eve_of_the_nativity` — 183 ids | `third_day_of_nativity`, `fifth_day_of_eastertide` — 101 ids |
+| **`is_fast`** | `third_sunday_of_great_lent` (Sunday of the Prodigal Son), `twenty_fourth_day_of_great_lent` (Mijink), `lazarus` — 7 ids | `wednesday_fast`, `great_friday`, `nativity_fast_day_1` — 100 ids |
+| **not `is_fast`** | `appearance_of_the_holy_cross`, `eve_of_the_nativity` — 182 ids | `third_day_of_nativity`, `fifth_day_of_eastertide` — 101 ids |
 
-189 ids are marked, 106 are fasts, 6 are both, 101 are neither. So neither set is the
+189 ids are marked, 107 are fasts, 7 are both, 101 are neither. So neither set is the
 other's complement and neither may be computed from the other —
 `tests/test_observances.py` pins one date per quadrant plus the two set relations,
 and `tests/test_observance_catalog.py` pins that `replacing` one flag leaves the other.

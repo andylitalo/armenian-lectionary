@@ -133,7 +133,8 @@ class TestPositionLabelRule(unittest.TestCase):
             f"{len(undeclared)} days: the source states a position label the rule does "
             "not produce and that is not a declared decline. Either implement the family "
             "in engine._POSITION_FAMILIES or register the decline in "
-            "dev/observance_ids._DECLINED_FAST_MARKERS_EN.")
+            "dev/observance_ids._DECLINED_FAST_MARKERS_EN or "
+            "_DECLINED_POSITION_LABELS_EN.")
 
     def test_declines_are_exactly_the_declared_days(self):
         n = self.data["served_declined"]
