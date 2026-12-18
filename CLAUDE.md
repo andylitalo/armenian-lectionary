@@ -164,7 +164,7 @@ Working rules:
 - **Audit the shadowed tiers past `PROBE_TO` after a change to the ladder or its data:**
 
   ```bash
-  python dev/audit_shadowed_tiers.py --to 3200   # exit 0 iff every win day is attested
+  python dev/audit_shadowed_tiers.py --to 3200   # exit 0 iff no win day is unverified
   ```
 
   `PROBE_TO` (2532) bounds what CI checks, not what is served: `LECTIONARY_MAX_YEAR` has
