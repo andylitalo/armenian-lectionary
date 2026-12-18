@@ -26,7 +26,8 @@ and classifies what it serves against the validated table:
               with ``Confidence: inferred-rule``.
   unverified  none of the above: the tier serving a reading nothing attests.
 
-Run this before widening ``LECTIONARY_MAX_YEAR``; ``--to`` the new bound must report
+Run this after a change to the tier ladder or its data, ``--to`` well past ``PROBE_TO``
+(the served range has no upper limit by default); it must report
 ``Unverified win days: 0`` (which is also this script's exit status).
 
     python dev/audit_shadowed_tiers.py [--to YEAR]
@@ -49,12 +50,12 @@ from armenian_lectionary.engine import (                                     # n
     REFERENCE_MAX_YEAR as MAX_YEAR, REFERENCE_MIN_YEAR as MIN_YEAR, coords_for,
 )
 
-# How far past MAX_YEAR the assertions reach. Both of _tier_generative_saint's live
-# coordinates are visible by 2077, so this is slack, not tuning -- but it is NOT
-# open-ended: 2152-02-01, -02-03 and -02-12 are genuine `unverified` days (the PN zone
-# runs out of saint coordinates and the laydown marches on anyway), and raising PROBE_TO
-# past them fails the attestation test for a real reason. Model those before widening.
-PROBE_TO = 2130
+# How far past MAX_YEAR the assertions reach: to 2532, the last year the tests and the
+# CHANGELOG count over. The three 2152 days this used to stop short of (2152-02-01,
+# -02-03, -02-12, where the PN zone runs out of saint coordinates) are served since 2.2.0
+# by the Second Volume's printed rows (`second-volume-cycle`), so neither shadowed tier
+# wins on any day to 2532.
+PROBE_TO = 2532
 
 VALIDATED = "validated-table"
 ATTESTED = {"twin", "attested"}
