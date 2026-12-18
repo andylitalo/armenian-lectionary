@@ -95,9 +95,11 @@ def collect():
         if not src:
             continue
         if is_declined_en(src):
-            # The undifferentiated fast marker, dropped on purpose everywhere the day has
-            # another name (docs section 6e). Counted separately: LOST must stay 0 and
-            # means "a label went missing", which a declared decline is not.
+            # A declared decline (dev/observance_ids): the bare fast marker, dropped
+            # everywhere the day has another name (docs section 6e); "Seventh day of
+            # Pentecost", which the table serves and the rule does not (6b); and "Forty
+            # First day of Great Lent", served on no day (5). Counted separately: LOST
+            # must stay 0 and means "a label went missing", which a declared decline is not.
             served_declined += 1
             continue
         served = compute_armenian_lectionary(
@@ -128,8 +130,8 @@ def main():
     print()
     print(f"END-TO-END: {served_ok}/{served_ok + len(served_lost)} source position labels "
           f"reach the served name; {len(served_lost)} LOST (must be 0)")
-    print(f"DECLINED:   {data['served_declined']} bare fast markers the engine drops on "
-          f"purpose (docs section 6e)")
+    print(f"DECLINED:   {data['served_declined']} declared declines (docs sections 5, 6b, "
+          f"6e)")
 
     if missing:
         print("\nmissing by family:")

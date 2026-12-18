@@ -319,7 +319,7 @@ negation** — all four combinations occur:
 
 So a consumer rendering the day's saints and feasts filters on `is_comm`. Filtering on
 `not is_fast` instead would put `Fifth day of Eastertide` on the same footing as the
-Ascension — of the 390 ids served in range, 284 are not fasts but only 183 are
+Ascension — of the 389 ids served in range, 283 are not fasts but only 182 are
 commemorations; the other 101 are bare position labels, carried on 2,534 days.
 
 ```python
@@ -331,7 +331,7 @@ commemorations; the other 101 are bare position labels, carried on 2,534 days.
 ```
 
 Both marks are **per-observance, not per-date**. `is_fast` does not answer "is this date a
-fast day": the two differ on the 727 days in range that name both a fast and a
+fast day": the two differ on the 701 days in range that name both a fast and a
 commemoration, and deciding the date needs feast/fast precedence rules this engine does not
 implement. Likewise **5,070 of the 9,861 days in range carry no `is_comm` component at
 all** — the weekly Wed/Fri fast alone is 1,334 — because those days commemorate nobody, so

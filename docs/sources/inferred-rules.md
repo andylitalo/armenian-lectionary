@@ -613,8 +613,8 @@ Wednesday does not carry the Midday: their Books stand in the evening office
   p606.028), unlike St. Gregory's Saturday, which it moves (p628.021–025).
 - Lazarus Saturday stands outside the Forty Days: it resumes the Hangstean sharakan
   (p470.090–p471.002), which Lent omits (p466.042–043), and no Օրացոյց numbers it as a day
-  of Lent. The engine still labels it "Forty First day of Great Lent"; issue #82 drops
-  that label.
+  of Lent. The engine serves it without a Lenten day number, as "Remembrance of the
+  Raising of Lazarus" (issue #82).
 
 **The main argument against.** The literal reading above: the canon names the day's
 morning readings and hands the rest of the day to the feast. It is recorded, with what

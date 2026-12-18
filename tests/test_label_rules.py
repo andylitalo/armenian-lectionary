@@ -57,13 +57,25 @@ from tests._reference_cache import requires_reference_cache               # noqa
 # dev.observance_ids._DECLINED_POSITION_LABELS_EN -- rather than a mismatch), so those 26
 # days move out of "matched" instead of staying a silent MISMATCH. A floor rather than an
 # equality so extending the cache reports its true number instead of failing on arithmetic.
-POSITION_MATCHED_FLOOR = int(os.environ.get("POSITION_MATCHED_FLOOR", "6268"))
+# Lowered by 26 again, for the same reason, when the Great Lent day count stopped at the
+# Fortieth day (issue #82): "Forty First day of Great Lent" on Lazarus Saturday is a
+# declared decline, served on no day.
+POSITION_MATCHED_FLOOR = int(os.environ.get("POSITION_MATCHED_FLOOR", "6242"))
 
 # Source position labels that reach the SERVED name, from the rule or from the table.
 # Monotonic UP, same reasoning. Excludes the declared declines counted separately -- which
 # is why the 26 "Seventh day of Pentecost" days move out of this count too, the same
-# reason and the same day POSITION_MATCHED_FLOOR moved for.
-POSITION_SERVED_FLOOR = int(os.environ.get("POSITION_SERVED_FLOOR", "6212"))
+# reason and the same day POSITION_MATCHED_FLOOR moved for. Lowered by 26 again with it for
+# Lazarus Saturday (issue #82).
+POSITION_SERVED_FLOOR = int(os.environ.get("POSITION_SERVED_FLOOR", "6186"))
+
+# Source position labels the engine declines on purpose, so a decline cannot spread or
+# vanish unnoticed: it is excluded from LOST and from the residue by construction, and
+# nothing else here would see it change. An EQUALITY, like HY_DECLINED_DAYS. 2001-2026:
+#   186  the bare "Fast day" marker (docs section 6e)
+#    26  "Seventh day of Pentecost", served by the table, not the rule (section 6b)
+#    26  "Forty First day of Great Lent", served on no day (section 5, issue #82)
+POSITION_DECLINED_DAYS = int(os.environ.get("POSITION_DECLINED_DAYS", "238"))
 
 # Eve components, matched by the rule and served end-to-end. Both currently 338/338 --
 # every eve family is implemented, so these two numbers are the same one.
@@ -110,8 +122,9 @@ class TestPositionLabelRule(unittest.TestCase):
         validated table supplies the rest (which is what the end-to-end test above
         measures). What must not happen is the residue quietly acquiring a new KIND of
         label -- so this asserts what is in it rather than how big it is. Currently the
-        whole residue is the undifferentiated "Fast day" marker, declined on every day
-        that has another name (docs section 6e).
+        residue is the undifferentiated "Fast day" marker, declined on every day that has
+        another name (docs section 6e), "Seventh day of Pentecost", which the table serves
+        (section 6b), and "Forty First day of Great Lent", served on no day (section 5).
         """
         undeclared = [(iso, src) for iso, src in self.data["missing"]
                       if not is_declined_en(src)]
@@ -120,7 +133,16 @@ class TestPositionLabelRule(unittest.TestCase):
             f"{len(undeclared)} days: the source states a position label the rule does "
             "not produce and that is not a declared decline. Either implement the family "
             "in engine._POSITION_FAMILIES or register the decline in "
-            "dev/observance_ids._DECLINED_FAST_MARKERS_EN.")
+            "dev/observance_ids._DECLINED_FAST_MARKERS_EN or "
+            "_DECLINED_POSITION_LABELS_EN.")
+
+    def test_declines_are_exactly_the_declared_days(self):
+        n = self.data["served_declined"]
+        self.assertEqual(
+            n, POSITION_DECLINED_DAYS,
+            f"{n} days carry a declined source position label, expected exactly "
+            f"{POSITION_DECLINED_DAYS}. A change means dev/observance_ids' declined sets "
+            "now cover days they should not, or a declared label stopped appearing.")
 
     def test_the_sweep_did_not_shrink(self):
         """A thinner cache must not quietly weaken every assertion above."""

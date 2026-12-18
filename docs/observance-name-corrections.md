@@ -486,6 +486,52 @@ convention as the Illuminator fast directly above — a plain editorial word-ord
 on maintainer-supplied text, on explicit request, with no source text of any kind on either
 side of the change to be consistent or inconsistent with.
 
+### Lazarus Saturday is not the Forty First day of Great Lent
+
+| | Source | Served |
+|---|---|---|
+| en | `Forty First day of Great Lent — Remembrance of the Raising of Lazarus` | `Remembrance of the Raising of Lazarus` |
+| hy | `ԽԱ օր Մեծի պահոց — Յիշատակ յարութեան Ղազարու` | `Յիշատակ յարութեան Ղազարու` |
+
+Every Lazarus Saturday (Easter−8): 26 days in the English cache, 27 in 2001–2027, with any
+coinciding feast kept after the name (2001-04-07 serves `Remembrance of the Raising of
+Lazarus — Annunciation to the Virgin Mary`). The source is consistent with itself here,
+in both languages, so the warrant is not self-contradiction. It is the governing print,
+which this document's rules do not otherwise appeal to, and the maintainer's decision of
+2026-12-16 (issue #82):
+
+- the 1915 Տօնացոյց ends Lent's forty days on the Friday before, Easter−9, and treats
+  Lazarus Saturday as outside them: it resumes on that day the Hangstean sharakan the fast
+  omits (p470.090–p471.002, against p466.042–043);
+- the Second Volume names the day `Ղազարու յարութիւն`, Lazarus's resurrection (p610.059),
+  not by a Lenten day number;
+- none of the seven Օրացոյց editions to hand (Antelias 2020–2023 and 2025, Etchmiadzin 2020
+  and 2025) numbers the day, though each numbers the Fortieth day before it.
+
+**What changed.** The Great Lent family in `engine._POSITION_FAMILIES` stops at Easter−9,
+`dev/build_table.unanimous_feast` drops the label from the table
+(`engine._UNSERVED_POSITION_LABELS`), and its id `forty_first_day_of_great_lent` is retired
+in `build_observance_catalog._RETIRED_IDS`. The id had shipped, so a consumer that stored it
+holds an id that is no longer served; the CHANGELOG names it. The readings do not change
+(IR-11 governs them).
+
+**Registration.** The source still prints the label, so the engine serving less is declared,
+as in §6e: `observance_ids._DECLINED_POSITION_LABELS_EN` and `_DECLINED_POSITION_LABELS_HY`.
+`dev/verify_position_labels.py` counts its 26 days under `DECLINED` (238 in all, pinned as
+an equality by `POSITION_DECLINED_DAYS` in `tests/test_label_rules.py`); `hy_discrepancy`
+counts the 2 cached Armenian days as `DECLINED` (`HY_DECLINED_DAYS`, 20 → 22); and the
+review row keeps `source_en` with an empty id and a note saying why.
+
+**The fast mark.** The retired id was marked `is_fast`, and it was the only component of
+the day's name that was. The day keeps a fast mark: `lazarus` is now marked `is_fast` as
+well as `is_comm`, like the Lenten Sundays that are both. The maintainer's decision
+(2026-12-18): Lazarus Saturday is a fast day "in the sense that it's part of Holy Week,
+which is a fast", so it is marked like those days. `lazarus` is served on Easter−8 only, so
+the mark lands on exactly the 27 Lazarus Saturdays of 2001–2027 and nowhere else. The print
+marks no day of Lent as a fast. The Etchmiadzin Օրացոյց editions print «Պահք»
+on every day of Holy Week, Great Saturday included, and not on Lazarus Saturday; that
+evidence is recorded here and not followed.
+
 ---
 
 ## 6. Disambiguation — `Beginning of the Fast` names no fast

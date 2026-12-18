@@ -1708,7 +1708,6 @@ _POSITION_IDS = {
         34: 'thirty_fourth_day_of_great_lent', 36: 'thirty_sixth_day_of_great_lent',
         37: 'thirty_seventh_day_of_great_lent', 38: 'thirty_eighth_day_of_great_lent',
         39: 'thirty_ninth_day_of_great_lent', 40: 'fortieth_day_of_great_lent',
-        41: 'forty_first_day_of_great_lent',
     },
     '{ord} day of the Fast of the Catechumens': {
         1: 'catechumens_fast_day_1', 2: 'catechumens_fast_day_2', 3: 'catechumens_fast_day_3',
@@ -1863,7 +1862,13 @@ _POSITION_FAMILIES = (
     ("E", (-25, -25), (2,), "days", 49, "{ord} day of Great Lent (Median day)"),
     ("E", (-21, -21), _SUN, "sundays", 5, "{ord} Sunday of Great Lent: Sunday of the Judge"),
     ("E", (-14, -14), _SUN, "sundays", 6, "{ord} Sunday of Great Lent: Sunday of the Advent"),
-    ("E", (-48, -8), None, "days", 49, "{ord} day of Great Lent"),
+    # The day count stops at the Fortieth day, the Friday at Easter-9. Lazarus Saturday
+    # (-8) is outside the Forty Days in the 1915 Tonats'oyts: it resumes the Hangstean
+    # sharakan the fast omits (p470.090-p471.002, against p466.042-043), and the Second
+    # Volume names it "Lazarus's resurrection" (p610.059), not by a day number. The source
+    # prints "Forty First day of Great Lent" there; the engine does not serve it, from this
+    # rule or from the table (_UNSERVED_POSITION_LABELS). Issue #82, docs section 5.
+    ("E", (-48, -9), None, "days", 49, "{ord} day of Great Lent"),
     ("E", (-69, -65), _MON_TO_FRI, "days", 70, "{ord} day of the Fast of the Catechumens"),
     # -- Easter and Eastertide -------------------------------------------------
     ("E", (1, 6), _MON_TO_SAT, "days", 1, "{ord} day of Easter"),
@@ -3708,6 +3713,16 @@ _PLACEHOLDER_LABELS = ("(commemoration)", "(movable ordinary-time reading)")
 # Declared in dev/source_corrections.DECLINED_SOURCE_EN / _HY; see docs section 6e.
 _BARE_FAST_MARKERS = ("Fast day", "Feast day")
 
+# Source position labels the engine does not serve at all, from the rule or from the
+# table. Unlike the bare markers above, these are not attributes restating another name:
+# the 1915 Tonats'oyts does not support them. "Forty First day of Great Lent" is what the
+# source prints on Lazarus Saturday (Easter-8), but the print ends the Forty Days on the
+# Friday before (see the Great Lent family in _POSITION_FAMILIES, which stops at -9).
+# dev/build_table.unanimous_feast reads this set so the table neither stores the label nor
+# stamps its retired id. Declared for the reports in dev/observance_ids'
+# _DECLINED_POSITION_LABELS_EN / _HY; docs/observance-name-corrections.md section 5.
+_UNSERVED_POSITION_LABELS = frozenset({"Forty First day of Great Lent"})
+
 # What the position overlay drops before it places anything: the placeholders (not
 # observances) and the bare markers (attributes wearing a name's clothes). Hoisted
 # because it is a fact about that overlay, not something to rebuild per request.
@@ -4144,7 +4159,7 @@ def compute_armenian_lectionary(target_date: datetime.date,
     Neither is the other's negation: they are both true on a named Lenten Sunday and both
     false on an ordinal-day label. Nor are they claims about the DATE -- ``is_fast`` says nothing
     about whether today is a fast day, which needs the feast/fast precedence rules this
-    engine does not implement, and which 727 days in range answer differently from any
+    engine does not implement, and which 701 days in range answer differently from any
     single component. **A new observance attribute is a new key here, never a new field.**
 
     ``ObservanceIds`` is the id projection of ``Observances`` -- the same ids, in the same
