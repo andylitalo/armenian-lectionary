@@ -1,7 +1,8 @@
 # Errata in the printed Տօնացոյց
 
 Every misprint found so far in the Տօնացոյց (Jerusalem, 1915), the book the engine follows.
-Each was read on the line image. Line ids (`p548.041`) are those of the grabar-ocr book-wide
+Each was read on the line image; one, 1 Samuel at p518.017, is inferred from the print's
+own evidence rather than seen (below the table in §1). Line ids (`p548.041`) are those of the grabar-ocr book-wide
 run; page numbers are the book's own.
 
 The grabar-ocr transcription keeps what the page prints, misprints included, so a consumer
@@ -40,6 +41,7 @@ A misprint is not:
 | p505.022 | Galatians «Գ. 1» | Դ (4) | «Զայս ասեմ … ժառանգ աստուծոյ» is 4:1-7 | **Galatians 4.1-7 since 2.2.1**; the site copies the misprint as 3.1-7 (`dev/source_corrections.CITATION_CORRECTIONS`, 2026-12-11) |
 | p506.024 | Luke «Գ. 14» | Դ (4) | «Եւ դարձաւ յիսուս … ՚ի բերանոյ նորա» is 4:14-22 | **Luke 4.14-22 since 2.2.1**; the site copies the misprint as 3.14-22 (`dev/source_corrections.CITATION_CORRECTIONS`, 2026-12-11) |
 | p518.015 | Joshua 24.29 «… վ. 23» | 33 | the explicit «՚ի լերինն եփրեմայ» is 24:33 | Joshua 24.29-33 |
+| p518.017 | 1 Samuel 15.34 «… վ. ԺԶ. 13. յարիմաթեմ» | 25.1 (inferred) | the reading is Samuel's death, 15:34-35 and 25:1 to «…յԱրիմաթեմ», as the Ճաշոց prints it; see below | 1 Samuel 15.34-35 and 25.1, as served (decided 2026-12-18) |
 | p519.081 | 1 Corinthians «ԺԳ. 18» | ԺԴ (14) | «Գոհանամ զաստուծոյ … աստուած է ՚ի ձեզ» is 14:18-25 | 1 Corinthians 14.18-25 |
 | p537.002 | Isaiah «ԽԴ. 16» | ԽԳ (43) | the explicit «զքաջութիւնս իմ» is 43:21 | Isaiah 43.16-21 |
 | p540.083 | Ephesians «Դ. 1» | Գ (3) | «Վասն այսորիկ ես պօղոս» is 3:1 | Ephesians 3.1-10 |
@@ -48,6 +50,45 @@ A misprint is not:
 «Այսպէս ասէ տէր» at the head of a prophet's reading is the print's opening formula, not
 the words of the first verse: at the printed number the verse lacks the phrase 28 times in 38.
 It proves no verse number (Ezekiel 34 above; Isaiah 13.1 at p527.055).
+
+**1 Samuel for the Holy Forefathers (p518.016–017) is inferred, not seen.** The line image
+clearly reads «ԺԵ. 34. Եւ գնաց սամուէլ. վ. ԺԶ. 13. յարիմաթեմ», and 16:13 does end «…եւ
+յարեաւ Սամուէլ եւ գնաց յԱրիմաթեմ». But the reading meant is 15:34-35 and 25:1, to «…եւ
+թաղեցին զնա ի տան իւրում յԱրիմաթեմ», cut before "and David arose". 25:1 is Samuel's death.
+
+Why 25:1 fits the print:
+
+- **The feast names Samuel, not David.** It lists him among the forefathers
+  (p517.084–091). Its readings follow the list in order, and each gives the death of those it
+  names: Abel, Adam, Seth, Enos, Noah, Abraham, Isaac, Jacob, Joseph, Aaron, Moses, Joshua
+  and Eleazar. Only Enoch and Melchizedek have another scene, and Scripture records no death
+  for either. Samuel's death is 25:1. 16:1-13 is the anointing of David, whom the feast
+  does not name.
+- **The Epistle and Gospel are about those deaths.** Hebrews 11.1-31 says "These all died in
+  faith" (11:13), and Luke 20.34-40 answers that "all live unto him".
+- **On other Old Testament saints' days the print reads the saint's death.**
+  - David's day reads «Մահ Դաւթի», "the death of David", 1 Kings 2.1-11 (p548.038–039).
+  - Elisha's day reads his last illness and death, 2 Kings 13.14-21 (p512.041–042).
+  - David's anointing as king is read from 2 Samuel 5, on his own day (p548.037). The print
+    reads 1 Samuel 16 nowhere else except 16.12-14 in Pentecost week (p505.019), for the
+    Spirit coming on David.
+- **The words are the Ճաշոց's.** Every other reading that day closes on the Ճաշոց's last
+  words, some of them inside a verse. The Ճաշոց's 1 Samuel (Jerusalem 1967, printed
+  pp.170–171; `chashots.md` §1) opens «Եւ գնաց Սամուէլ» and stops on «յԱրիմաթեմ» inside
+  25:1, as the print's opening and closing words do. sacredtradition.am and Vemkar
+  (armenianscripture.wordpress.com, 2019-08-08) read the same.
+
+**How «ԺԶ. 13» could arise.** The closing word «յԱրիմաթեմ» ends both 16:13 and the cut
+25:1. A compiler who found the end verse from the closing word, reading on from 15:34, would
+reach 16:13 first. Taking the reading for one continuous run, he would not mark it as
+excerpted. On the same page he marks Genesis that way: «Քաղուածոյ է ընթերցուածս», "this
+reading is excerpted" (p518.010). This is not a slip of the type, which would need three
+wrong characters to turn «ԻԵ. 1» into «ԺԶ. 13».
+
+The Antelias Օրացոյց (2020–2025) and the Companion print 15.34–16.13, after the Տօնացոյց. An
+older edition of the Տօնացոյց printing «ԻԵ. 1» would confirm the inference. One printing
+«ԺԶ. 13» would show the number is older than 1915, and would reopen it. Decided by the
+maintainer, 2026-12-18.
 
 ## 2. Misprints in the calendar
 
@@ -79,9 +120,9 @@ The print pass for 3.0.0 compares the 152 served citations that differ from the 
 serves the print's own number, the heading verse included (Job 9.1, Isaiah 2.1) and where
 the Bibles divide the verses otherwise, and renumbers only a clear misprint (a Գ/Դ slip, as
 in Pentecost week; Job 21 «վ. 24»): decided 2026-12-11, revising 2026-12-10's "Option B".
-The Holy Forefathers' Genesis 4.1–50.26 and 1 Samuel 15.34–16.13 stay as served: the
-Ճաշոց prints the excerpts sacredtradition.am serves, and its 1 Samuel differs from the
-print's (`chashots.md` §1, open). Its
+For the Holy Forefathers the engine serves sacredtradition.am's readings. The print's Genesis
+4.1–50.26 is the outer bounds of excerpts it marks as excerpted, and the Ճաշոց prints them.
+Its 1 Samuel «ԺԶ. 13» is a misprint for 25.1 (§1). The print pass's
 classification and review are outside the repository, in
 `church/docs/versification-tools/print_pass/` (`classified.json`, `REVIEW-numbering.md`),
 and come into the repository with 3.0.0. The cases the Օրացոյց check and the Ճաշոց met are these:
@@ -89,7 +130,7 @@ and come into the repository with 3.0.0. The cases the Օրացոյց check and 
 | Print | Lines | The words | Status |
 |---|---|---|---|
 | Isaiah 48.17 «… վ. 21. ամբարշտաց ասէ տէր» | p527.013 | 48:22 in the 1895 text, 48:21 in Nor Ejmiatsin (21 verses) | 48.17-21, as served. Antelias prints 48.17-22 |
-| 1 Kings 7.38 «Եւ արար քիրամ … վ. 40. ՚ի տանն տեառն» | p476.060-061 | The opening names Hiram. Verse 7:38 begins «Եւ արար տասն պուտնարդս» and does not name him; 7:40, two verses on, does. The close fits 7:40 or 7:51 | 7.38-40, the printed number (maintainer, 2026-12-11). The print supplies the subject at the head of a reading. On the same page it opens 2 Chronicles 4.2 «Եւ արար սողոմոն» (p476.062), where the verse names no one; it does the same at John 2.12 «էջ յիսուս». The foot-washing readings are about the bronze lavers, which 7:38 describes. Antelias prints 7.40-51, Etchmiadzin 7.38-40 |
+| 1 Kings 7.38 «Եւ արար քիրամ … վ. 40. ՚ի տանն տեառն» | p476.060-061 | The opening names Hiram. Verse 7:38 begins «Եւ արար տասն պուտնարդս» and does not name him; 7:40, two verses on, does. The close fits 7:40 or 7:51 | 7.38-40, the printed number (maintainer, 2026-12-11). The print supplies the subject at the head of a reading. On the same page it opens 2 Chronicles 4.2 «Եւ արար սողոմոն» (p476.062), where the verse names no one; elsewhere it opens John 2.12 «Յետ այսորիկ էջ յիսուս» (p460.003–004), where the verse has no «յիսուս». Exodus 30.17-21 and 2 Chronicles 4.2-6, read beside it, are about the laver(s), as 7:38 is. Antelias prints 7.40-51, Etchmiadzin 7.38-40 |
 | Numbers 20.23 «… վ. 30. տունն իսրայելի» | p518.011 | 20:29 in the 1895 text, 20:30 in Nor Ejmiatsin (30 verses); the Ճաշոց reads to the same words (printed p.170) | 20.23-29 now; 3.0.0 serves the print's 20.23-30 |
 | 1 Corinthians 1.1 «… վ. 6» | p516.074-076 | to 1:7 | ledger §7 |
 | 1 Corinthians 15.20 «… վ. 32. բանք չարք» | p520.002-004 | to 15:33 | ledger §7 |
