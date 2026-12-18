@@ -182,8 +182,10 @@ Jonah's reading had already moved to the 13th. See `docs/verification/oratsoyts.
 **Sundays: the Sunday's readings kept.** Under the maintainer's stance (2026-12-13): "I'd
 rather err on the side of keeping readings than omitting them if it's not clear, and note
 these as future work needing more research." IR-7 keeps the Barekendan Sundays' readings
-and IR-10 the Sundays after the Nativity and the Second Sunday of Lent, each Sunday's
-morning-office Gospel before the feast's Midday and its Midday after.
+and IR-10 the Sundays after the Nativity and the Second Sunday of Lent: each Sunday's
+Midday after the feast's readings. A Sunday's morning-office Gospel is not read, since the
+feast's morning office reads the evening's Book and Gospel (p463.051–053; maintainer,
+2026-12-16).
 
 What the Second Volume does with the observance Feb 14 displaces (engine checked per type):
 

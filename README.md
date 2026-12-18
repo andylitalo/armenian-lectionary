@@ -108,7 +108,7 @@ their `Source` and `Confidence` until issue #81 redefines those fields.
 | IR-4 | The Nativity octave on the Barekendan Sunday of the Catechumens: both sets, the octave's first | the Companion 2008; sacredtradition.am 2008 has both sets but lacks Colossians 2.8–15 and Luke 2.21 (no Օրացոյց yet) |
 | IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's readings | the Companion and Vemkar 2019; sacredtradition.am 2019 keeps the Sunday's morning Gospel but not its Midday three |
 | IR-7 | The Presentation on a Barekendan Sunday: the feast's readings with the Sunday's | Antelias 2021; the Companion 2021 |
-| IR-10 | The Presentation on a Sunday after the Nativity or the Second Sunday of Lent: the feast's readings with the Sunday's (provisional) | the Companion 2016, 2027 |
+| IR-10 | The Presentation on a Sunday after the Nativity or the Second Sunday of Lent: the feast's readings, then the Sunday's Midday (provisional) | the Companion 2016, 2027 (which also keeps the Sunday's morning Gospel); Antelias 2021 for the Bun Barekendan, by analogy |
 | IR-11 | The Annunciation on Lazarus Saturday: the Saturday's morning readings, the feast's, then its Midday (provisional; to be reviewed again by the maintainer) | the Companion 2001 |
 | IR-12 | A great feast on a fast weekday, Monday to Friday, is read alone unless its canon says to read the day's readings too. Changes no reading; its days are not yet labelled (issue #81) | sacredtradition.am, the Companion, Etchmiadzin 2020 and 2025 (Antelias keeps the day's) |
 
