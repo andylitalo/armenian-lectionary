@@ -24,6 +24,13 @@ Offline: this script makes no network request. If a representative date's page i
 missing from ``dev/reference_data_hy/``, it lists the missing pages (with the source URL
 they came from) and stops before writing anything; obtain those pages another way.
 
+A day that a registered rewrite (``source_corrections.DAY_REWRITES``) changed is not paired
+with the source's page where the rewrite changed it: that page still carries what was
+replaced. A rewritten feast casts no name vote and rewritten readings cast no book vote;
+a day with both rewritten is skipped and its page is not required. Each skip is printed.
+Nothing is invented for a skipped name: the engine serves that day's Armenian from
+``dev/observance_name_review.tsv``'s ``approved_hy`` for each of its observances.
+
 Usage:
     python dev/fetch_translations.py            # build both maps from the hy cache
 """
@@ -46,7 +53,7 @@ except Exception:  # pragma: no cover - dev-only convenience
     def canonical_commem(c):
         return c
 
-    def apply_source_corrections(day):
+    def apply_source_corrections(day, rewrites=None):
         return day
 
 HERE = os.path.dirname(__file__)
@@ -190,17 +197,21 @@ def missing_hy(dates) -> list:
 
 def _representative_dates():
     """Pick the minimal date set that surfaces every distinct English feast and book
-    head. Returns (dates, feast_date, en_by_date) where en_by_date[date] is the cached
-    English record so we can pair it with the Armenian page without re-reading."""
+    head. Returns (dates, feast_date, en_by_date, rewritten) where en_by_date[date] is the
+    cached English record so we can pair it with the Armenian page without re-reading, and
+    rewritten[date] is ``{rewrite name: [fields]}`` for a kept date a DAY_REWRITES entry
+    changed."""
     feast_date = {}       # english feast string -> earliest date it appears
     book_date = {}        # english book head    -> a date it appears on
     en_by_date = {}
+    rewritten = {}
     for f in sorted(glob.glob(os.path.join(REF_DIR, "*.json"))):
         with open(f, encoding="utf-8") as fh:
             rec = json.load(fh)
         # Apply the same on-read source corrections as every other cache reader (folds the
         # Cyrillic homoglyphs in the English feast text) so the keys below are already clean.
-        apply_source_corrections(rec)
+        rewrites = {}
+        apply_source_corrections(rec, rewrites)
         date = rec["date"]
         keep = False
         feast = rec.get("feast", "")
@@ -214,14 +225,35 @@ def _representative_dates():
                 keep = True
         if keep:
             en_by_date[date] = rec
+            if rewrites:
+                rewritten[date] = rewrites
     dates = sorted(set(feast_date.values()) | set(book_date.values()))
-    return dates, feast_date, en_by_date
+    return dates, feast_date, en_by_date, rewritten
+
+
+def _rewritten_fields(rewrites) -> set:
+    return {field for fields in rewrites.values() for field in fields}
 
 
 def build():
-    dates, feast_date, en_by_date = _representative_dates()
+    dates, feast_date, en_by_date, rewritten = _representative_dates()
     print(f"{len(feast_date)} distinct feasts, "
           f"{len(dates)} representative dates to read")
+
+    # A registered rewrite replaced part of these days; the source's page still carries
+    # the replaced part, so that part is not paired (see the module docstring).
+    skipped_feasts = set()
+    for date in dates:
+        if date not in rewritten:
+            continue
+        fields = _rewritten_fields(rewritten[date])
+        what = ("skipped, page not required" if fields >= {"feast", "readings"}
+                else f"{' and '.join(sorted(fields))} not paired")
+        print(f"  {date}: {what}; rewritten by {', '.join(sorted(rewritten[date]))}")
+        if "feast" in fields:
+            skipped_feasts.add(en_by_date[date].get("feast", ""))
+    dates = [d for d in dates
+             if _rewritten_fields(rewritten.get(d, {})) < {"feast", "readings"}]
 
     missing = missing_hy(dates)
     if missing:
@@ -240,10 +272,11 @@ def build():
     for date in dates:
         hy = load_hy(date)
         en = en_by_date[date]
+        fields = _rewritten_fields(rewritten.get(date, {}))
 
         # en records arrive already source-corrected (Cyrillic homoglyphs folded) via
         # _representative_dates, so the English keys match the engine's cleaned output.
-        if en.get("feast") and hy.get("feast"):
+        if en.get("feast") and hy.get("feast") and "feast" not in fields:
             feast_votes[en["feast"]][hy["feast"]] += 1
             # Also vote per component. The engine composes some labels itself
             # (Annunciation collisions, the Genocide-Remembrance note, ...) by joining
@@ -262,6 +295,8 @@ def build():
         # Armenian (e.g. 3 John "1.1-14" vs "1.1-15", Judith "15.7" vs "15.8"), so their
         # tails won't match; fall back to positional pairing when both lists have equal
         # length (a strong same-order signal). Voting absorbs any residual noise.
+        if "readings" in fields:
+            continue
         en_split = [(_split_ref(r), r) for r in en["readings"]]
         hy_split = [_split_ref(r) for r in hy["readings"]]
         hy_by_tail = {}
@@ -298,7 +333,7 @@ def build():
             feast_map.setdefault(canon, hy)
 
     # Report any English key that never resolved to an Armenian name.
-    missing_feasts = sorted(set(feast_date) - set(feast_map))
+    missing_feasts = sorted(set(feast_date) - set(feast_map) - skipped_feasts)
     if missing_feasts:
         print(f"\nWARNING: {len(missing_feasts)} feasts had no Armenian name:")
         for f in missing_feasts[:20]:

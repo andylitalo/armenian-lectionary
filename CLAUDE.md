@@ -346,10 +346,15 @@ python dev/build_table.py                      # lectionary_data.json
 python dev/refresh_artifact_names.py --write   # saint_schedule labels
 ```
 Step 1 never fetches: if a representative date's page is missing from
-`dev/reference_data_hy/`, it lists the page's URL and stops before writing anything. Today it
-stops on **2009-12-05**, whose English name exists only because of the December 5 correction
-in `dev/source_corrections` (IR-2). How that name gets its Armenian is pending the
-maintainer's decision (PR #93). Until then, steps 2–6 run against the committed maps.
+`dev/reference_data_hy/`, it lists the page's URL and stops before writing anything. A day
+that a `source_corrections.DAY_REWRITES` entry changed is not paired with the source's page
+where it was changed, since the page still carries what was replaced: a rewritten name casts
+no name vote, rewritten readings cast no book vote, and a day with both rewritten is skipped
+and needs no page. It prints each one. Today that is 2009-12-05 (the December 5 joined day,
+skipped) and 2006-09-02 (September 2, readings not paired). No Armenian is invented for a
+skipped name: the engine serves 2009-12-05 from `approved_hy` of its two observances,
+`nicholas_wonderworker_the_bishop` and `gregory_the_wonderworker`. A new day rewrite goes in
+`DAY_REWRITES`, or this step pairs the corrected English with the source's original page.
 The catalog comes **before** the table, not after: `dev/build_table.py` stamps an
 `observance_ids` list onto every entry and fails loudly on a component the catalog does not
 cover. And `observance_name_review.py` comes first, because a correction that introduces new
@@ -389,7 +394,10 @@ oracle tests, so a reading that differs from sacredtradition.am is always stated
 
 - `CITATION_CORRECTIONS`, `apply_nicholas_joined_saturday` and
   `apply_james_and_simon_readings`: the source's day is corrected when the cache is read,
-  so the table is built from the print's reading and the day stays `validated-table`.
+  so the table is built from the print's reading and the day stays `validated-table`. The
+  last two (and any later day rewrite) are listed in `DAY_REWRITES`, which
+  `dev/fetch_translations.py` reads to keep a rewritten day from pairing with the source's
+  Armenian page.
 - `WITHHELD_TABLE_KEYS`: a key the source states consistently is kept out of the table,
   so a rule of the engine serves the day under its own `Source`.
 - `INFERRED_RULE_ADDITIONS`: readings an inferred rule adds; not applied on read.
