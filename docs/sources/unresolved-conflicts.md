@@ -175,7 +175,8 @@ the maintainer).**
   p606.028), while St. Gregory's Saturday it moves (p628.021–025). And Lazarus Saturday
   stands outside the Forty Days: it resumes the Hangstean sharakan (p470.090–p471.002),
   which Lent omits (p466.042–043), and no Օրացոյց numbers it as a day of Lent. The engine
-  still labels it "Forty First day of Great Lent"; issue #82 drops that label.
+  serves it without a Lenten day number, as "Remembrance of the Raising of Lazarus" (issue
+  #82).
 - **Sources.** The Armenian Liturgical Companion, 2001-04-07: the Saturday's morning
   readings, the Annunciation's seven, then Proverbs 14.27–35 and John 11.55–12.11.
   sacredtradition.am, 2001-04-07: the morning readings and the seven only. No Օրացոյց to
