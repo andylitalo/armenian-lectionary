@@ -42,8 +42,8 @@ requires_reference_cache = unittest.skipUnless(
 
 requires_reference_cache_hy = unittest.skipUnless(
     HAS_REFERENCE_CACHE_HY,
-    "dev/reference_data_hy/ Armenian ground-truth cache absent; run "
-    "`python dev/fetch_translations.py` to enable the Armenian accuracy lock.")
+    "dev/reference_data_hy/ Armenian ground-truth cache absent; copy it from a checkout "
+    "that has it to enable the Armenian accuracy lock (nothing in dev/ fetches it).")
 
 
 def reference_day(iso):
