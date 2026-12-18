@@ -93,10 +93,13 @@ HY_ORDER_CEILING = int(os.environ.get("HY_ORDER_CEILING", "1"))
 #   * 2 -- the cached Jan 1 days before 2015 on which sacredtradition.am prints "Կաղանդ.
 #     տարեմուտ", a civil New Year note the 1915 Tonatsoyts does not carry (docs section 9);
 #   * 18 -- the bare "Պահք" marker, dropped on every day that has another name
-#     (docs section 6e).
+#     (docs section 6e);
+#   * 2 -- "ԽԱ օր Մեծի պահոց" on the cached Lazarus Saturdays (2001-04-07, 2002-03-23),
+#     a Lenten day number the 1915 Tonatsoyts does not give the day (docs section 5,
+#     issue #82).
 # An EQUALITY: a decline is excluded from the omission count by construction, so nothing
 # else would notice it spreading to days it was never meant to cover.
-HY_DECLINED_DAYS = int(os.environ.get("HY_DECLINED_DAYS", "20"))
+HY_DECLINED_DAYS = int(os.environ.get("HY_DECLINED_DAYS", "22"))
 
 # Days where the source names one canon of a packed pool and the engine serves others from
 # the same pool. Correct as served -- but only conditionally, which is why this keeps

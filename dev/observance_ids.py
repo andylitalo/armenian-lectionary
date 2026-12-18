@@ -176,7 +176,8 @@ _DECLINED_SOURCE_HY = frozenset({"Կաղանդ. տարեմուտ", "Նռնօրհ
 
 def is_declined_hy(text):
     """True if the Armenian component is one the engine deliberately does not serve."""
-    return text in _DECLINED_SOURCE_HY or text in _DECLINED_FAST_MARKERS_HY
+    return (text in _DECLINED_SOURCE_HY or text in _DECLINED_FAST_MARKERS_HY
+            or text in _DECLINED_POSITION_LABELS_HY)
 
 
 # The undifferentiated fast marker, in both languages. Declared here for the same reason as
@@ -205,7 +206,17 @@ _DECLINED_FAST_MARKERS_HY = frozenset({"Պահք"})
 # engine._POSITION_FAMILIES' PE-fast family stops at offset 5 and this day is served by the
 # validated table alone, exactly as the source states it. See
 # docs/observance-name-corrections.md section 6b.
-_DECLINED_POSITION_LABELS_EN = frozenset({"Seventh day of Pentecost"})
+#
+# "Forty First day of Great Lent" is the other kind: a label the engine serves on NO day,
+# from the rule or the table (engine._UNSERVED_POSITION_LABELS). The source prints it on
+# Lazarus Saturday (Easter-8); the 1915 Tonats'oyts ends the Forty Days on the Friday
+# before, resumes the Hangstean sharakan on that Saturday (p470.090-p471.002, against
+# p466.042-043), and its Second Volume names the day "Lazarus's resurrection" (p610.059).
+# Issue #82; docs/observance-name-corrections.md section 5. Its Armenian, below, is
+# declined for the same reason.
+_DECLINED_POSITION_LABELS_EN = frozenset({"Seventh day of Pentecost",
+                                          "Forty First day of Great Lent"})
+_DECLINED_POSITION_LABELS_HY = frozenset({"ԽԱ օր Մեծի պահոց"})
 
 
 def is_declined_en(text):

@@ -942,10 +942,10 @@
  "Forty First day of Great Lent": {
   "approved_en": "Forty First day of Great Lent",
   "approved_hy": "ԽԱ օր Մեծի պահոց",
-  "id": "forty_first_day_of_great_lent",
+  "id": "",
   "is_comm": "",
-  "is_fast": "x",
-  "note": "",
+  "is_fast": "",
+  "note": "no id (retired forty_first_day_of_great_lent, 3.0.0, issue #82): the engine does not serve this label on any day. The source prints it on Lazarus Saturday (Easter-8); the 1915 Tonats'oyts ends the Forty Days on the Friday before (Easter-9), resumes the Hangstean sharakan on the Saturday (p470.090-p471.002, against p466.042-043) and names the day 'Lazarus's resurrection' in the Second Volume (p610.059). Declined in observance_ids._DECLINED_POSITION_LABELS_EN/_HY; docs section 5.",
   "source_hy": "ԽԱ օր Մեծի պահոց",
   "status": "ok"
  },

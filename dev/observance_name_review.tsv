@@ -93,7 +93,7 @@ ok	26	2026-03-27	Fortieth day of Great Lent	fortieth_day_of_great_lent	x			Forti
 ok	26	2026-05-22	Forty Eighth day of Eastertide	forty_eighth_day_of_eastertide				Forty Eighth day of Eastertide	ԽԸ օր Յինանց	ԽԸ օր Յինանց	
 ok	26	2026-05-19	Forty Fifth day of Eastertide	forty_fifth_day_of_eastertide				Forty Fifth day of Eastertide	ԽԵ օր Յինանց	ԽԵ օր Յինանց	
 ok	26	2026-05-15	Forty First day of Eastertide	forty_first_day_of_eastertide				Forty First day of Eastertide	ԽԱ օր Յինանց	ԽԱ օր Յինանց	
-ok	26	2026-03-28	Forty First day of Great Lent	forty_first_day_of_great_lent	x			Forty First day of Great Lent	ԽԱ օր Մեծի պահոց	ԽԱ օր Մեծի պահոց	
+ok	26	2026-03-28	Forty First day of Great Lent					Forty First day of Great Lent	ԽԱ օր Մեծի պահոց	ԽԱ օր Մեծի պահոց	no id (retired forty_first_day_of_great_lent, 3.0.0, issue #82): the engine does not serve this label on any day. The source prints it on Lazarus Saturday (Easter-8); the 1915 Tonats'oyts ends the Forty Days on the Friday before (Easter-9), resumes the Hangstean sharakan on the Saturday (p470.090-p471.002, against p466.042-043) and names the day 'Lazarus's resurrection' in the Second Volume (p610.059). Declined in observance_ids._DECLINED_POSITION_LABELS_EN/_HY; docs section 5.
 ok	26	2026-05-18	Forty Fourth day of Eastertide	forty_fourth_day_of_eastertide				Forty Fourth day of Eastertide	ԽԴ օր Յինանց	ԽԴ օր Յինանց	
 ok	26	2026-05-23	Forty Ninth day of Eastertide	forty_ninth_day_of_eastertide				Forty Ninth day of Eastertide	ԽԹ օր Յինանց	ԽԹ օր Յինանց	
 ok	26	2026-05-16	Forty Second day of Eastertide	forty_second_day_of_eastertide				Forty Second day of Eastertide	ԽԲ օր Յինանց	ԽԲ օր Յինանց	
