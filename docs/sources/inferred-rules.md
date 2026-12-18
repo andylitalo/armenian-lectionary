@@ -35,7 +35,7 @@ book's own.
 | IR-4 | The Nativity octave day on the Barekendan Sunday of the Catechumens | adopted 2026-12-09; the 2008 Օրացոյց is still wanted; acceptable for now, to be reviewed again (2026-12-16) |
 | IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel and its Midday readings | adopted 2026-12-09; re-examined against the print and kept 2026-12-13; the 2019 Օրացոյց is still wanted; acceptable for now, to be reviewed again (2026-12-16) |
 | IR-6 | The Great Paschal table's two cells for 1956 and 2040 are corrected by its pattern | adopted 2026-12-09 |
-| IR-7 | The Presentation on a Barekendan Sunday reads the feast's Midday and then the Sunday's | adopted 2026-12-09, on the Antelias Օրացոյց; extended the same day to the Barekendan of the Catechumens; re-examined against the print and kept 2026-12-13; the Bun Barekendan's morning Gospel kept 2026-12-15 and dropped 2026-12-16; acceptable for now, to be reviewed again (2026-12-16) |
+| IR-7 | The Presentation on a Barekendan Sunday reads the feast's Midday and then the Sunday's | adopted 2026-12-09, on the Antelias Օրացոյց; extended the same day to the Barekendan of the Catechumens; re-examined against the print and kept 2026-12-13; the Bun Barekendan's morning Gospel kept 2026-12-15 and dropped 2026-12-16, open in `unresolved-conflicts.md` §12; acceptable for now, to be reviewed again (2026-12-16) |
 | IR-8 | The Conception and the Birth of the Virgin on a Wednesday or Friday of the running Advent or after-Assumption sequence are read without the sequence's pair | **withdrawn** 2026-12-11: the canons' Midday rubric keeps the pair; never reuse the number |
 | IR-10 | The Presentation on a Sunday after the Nativity or the Second Sunday of Lent keeps the Sunday's readings | adopted 2026-12-13, **provisional**; limited to the Sundays 2026-12-15; the Sunday's morning Gospel dropped 2026-12-16; open in `unresolved-conflicts.md`; acceptable for now, to be reviewed again (2026-12-16) |
 | IR-11 | The Annunciation on Lazarus Saturday keeps the Saturday's Midday readings after the feast's | adopted 2026-12-13, **provisional**; limited to Lazarus Saturday 2026-12-15; kept 2026-12-16; to be reviewed again by the maintainer; open in `unresolved-conflicts.md` §5 |
@@ -568,7 +568,8 @@ keeps it at the morning service.
 **Would confirm or overturn.** The Ճաշոց's Presentation canon (PDF pp.59–63, the Feb 13
 eve and vigil rubric on p.61), as evidence of practice; any Օրացոյց for 2016 or 2027, or
 for a year with February 14 on a Sunday after the Nativity (1954, 1960, 1965, 1971, 1982,
-1993); Vemkar's posts for those dates.
+1993); Vemkar's posts for 2027 and for those Sundays after the Nativity (the 2016 post is
+in hand: the feast alone, `calendar-checks.md`).
 
 **Status.** Adopted by the maintainer, 2026-12-13, **provisional**; limited to the
 Sundays 2026-12-15; the Sunday's morning Gospel dropped 2026-12-16.
