@@ -39,7 +39,18 @@ was compared with the engine, and each disagreement taken back to the Տօնաց
   (decided; a later engine change). Inferred rule IR-12, "a great feast on a fast weekday
   is read alone, unless the print says to read the day's Book too", is adopted for Monday to
   Friday. It changes no reading: the engine already serves the feast alone wherever the
-  print is silent, and keeps the day's readings where a canon says to.
+  print is silent, and keeps the day's readings where a canon says to. Its 356 days in
+  1924–2532 are not yet labelled `inferred-rule`, and 80 of them, out of the 127 days of
+  the Annunciation on a Lenten weekday, still say `Confidence: source-derived` with a `Note` that the readings
+  are "derived from the printed rubric"; issue #81 redefines those fields.
+- **Five statements in the docs are corrected** after an independent review of the
+  inferred rules. The Antelias Օրացոյց for 2021-02-14 reads the feast's evening Book and
+  Gospel at the morning office, not "the Midday only". The Mother of God's feasts read the
+  day's pair on every Monday to Friday except December 9's saints' days, and alone on a
+  Saturday, not "on every weekday" without exception. The Fast of the
+  Catechumens' Friday has a reading, Jonah. IR-5's sources differ in what they keep, not
+  only in order. And the Second Volume names only the feast on a Sunday after the
+  Nativity. Later review items are in issue #91.
 
 ### Fixed
 - **API responses declare `charset=utf-8`.** The `Content-Type` was a bare

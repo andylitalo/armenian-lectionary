@@ -87,20 +87,23 @@ February 14 at Easter−42; 17 days in 1924–2532, 2 in 2001–2027 (2016, 2027
   Sunday's three at the Liturgy; Luke 4.42–5.11 at the morning service. For 2016-02-14 it
   also keeps the Sunday's readings (cross-source check of 2026-12-14). It lists the
   Liturgy first and the morning service after, a display order, not an order of the
-  offices. sacredtradition.am, 2016-02-14: the feast alone. No Օրացոյց to hand.
+  offices. sacredtradition.am, 2016-02-14: the feast alone. Vemkar, 2016-02-14: the
+  feast alone (night office, morning office, Liturgy). No Օրացոյց to hand.
 - **Engine.** The feast's readings; Isaiah 33.2–22, Romans 12.1–13.10, Matthew 5.17–48
   (IR-10). Luke 4.42–5.11 is not read: the feast's morning office reads «զերեկոյեան գիրքն
   եւ զաւետարանն» (p463.051–053) where the Sunday's morning Gospel would stand
   (maintainer, 2026-12-16; §12). The order of the two Middays is open.
 - **Would settle it.** An Օրացոյց for 2016 or 2027; the Ճաշոց's Presentation canon;
-  Vemkar 2016 or 2027.
+  Vemkar 2027.
 
 ## 2. The Presentation on a Sunday after the Nativity
 
 February 14 at Easter−63 or −56; 41 days in 1924–2532, none in 2001–2027.
 
-- **Print.** As §1. The Second Volume names the Sunday and the feast on the day. These
-  Sundays print a Midday set only (Easter−63: p464.026–034; Easter−56: p465.021–029).
+- **Print.** As §1. The Second Volume's rows print only «14. Կիր. Տեառնընդառաջ», with
+  no Sunday number (p617.051, Easter−63; p602.001, Easter−56), unlike the Second Sunday of
+  Lent (p571.022) and the Barekendan of the Catechumens (p636.017). These Sundays print a
+  Midday set only (Easter−63: p464.026–034; Easter−56: p465.021–029).
 - **Sources.** None to hand for any year of the type.
 - **Engine.** The feast's fourteen, then the Sunday's three (IR-10).
 - **Would settle it.** Any Օրացոյց for a year of the type (1954, 1960, 1965, 1971, 1982,
@@ -300,7 +303,12 @@ Antelias Օրացոյց for 2021-02-14 follows that: at the morning office it re
 evening's Book and Gospel, with no Matthew 6.22–7.27, and at Midday the feast's four and
 the Sunday's three. The Armenian Liturgical Companion keeps Matthew 6.22–7.27 at the
 morning service on 2021-02-14 (with the burial Gospel, Matthew 27.57–61, which the engine
-does not serve, §11), and Luke 4.42–5.11 on 2016-02-14 and 2027-02-14. The maintainer
+does not serve, §11), and Luke 4.42–5.11 on 2016-02-14 and 2027-02-14. Vemkar's post for
+2021-02-14 lists, without service headings, the feast's fourteen readings, then Matthew
+6.22–7.27, then the Sunday's three; its post for 2016-02-14 has the feast alone, under
+night office, morning office and Liturgy, with none of the Second Sunday's readings. So
+on the morning Gospel the sources split: Antelias, sacredtradition.am and Vemkar 2016 leave
+it out, the Companion and Vemkar 2021 keep it. The maintainer
 dropped both: the engine serves the feast's readings, then the Sunday's Midday three. The
 Barekendan of the Catechumens (Easter−70) prints a Midday set only (p462.038–049). Still
 open: Etchmiadzin's practice (an Etchmiadzin Օրացոյց for 2021, 2010 or 1999 would show
@@ -319,12 +327,16 @@ are governed by the Annunciation's canon (p487.009–028), with IR-11 for Lazaru
 services, not on the fasting: the print speaks of "the Saturdays of this fast"
 (p467.042–046), and all seven Օրացոյց editions number the Saturdays of Lent as days of
 Lent.
-Also outside the survey: the weekdays of the Fast of the Catechumens, which have
-no readings (2025-02-14: both calendars print the feast alone, and there is nothing to
-drop); the Monday, Tuesday and Thursday of St. James of Nisibis's fast, which are saints'
-days («… բայց տօնք լինին», p546.022–023; Monday p546.024–036, Tuesday p546.037–050,
-Thursday p546.057–067; 2025-12-09, a Tuesday: both calendars print the
-feast alone); and Sundays. The feasts with full readings that can fall on
+Also outside the survey are three kinds of day. First, the weekdays of the Fast of the
+Catechumens. Only the Friday has a reading, Jonah 1.1–4.11 (p463.086–p464.002), and when
+February 14 is that Friday the Second Volume moves Jonah to the 13th: «13. Եշ. …
+Յիշատակ Յովնանու մարգարէին», then «14. Ուր. … Պահոց. Տեառնընդառաջ» (p622.060–062). The
+print moves the fast reading off the day rather than reading it with the feast
+(2025-02-14: both calendars print the feast alone, and Jonah on the 13th). Second, the
+Monday, Tuesday and Thursday of St. James of Nisibis's fast, which are saints' days («…
+բայց տօնք լինին», p546.022–023; Monday p546.024–036, Tuesday p546.037–050, Thursday
+p546.057–067; 2025-12-09, a Tuesday: both calendars print the feast alone). Third,
+Sundays. The feasts with full readings that can fall on
 such a day are the Presentation of the Lord (February 14), the Annunciation (April 7), the
 Birth of the Virgin (September 8), the Presentation of the Virgin (November 21) and her
 Conception (December 9). All five are among the days the print keeps as a Sunday

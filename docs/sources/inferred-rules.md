@@ -276,7 +276,7 @@ day's five readings alone. (ii) What sacredtradition.am serves on 2008-01-13: th
 three Gospels and the Barekendan's three readings.
 **Precedent.** One cached day, 2008-01-13, for (ii). The logic of the book and the
 precedent disagree here, so this one needs the Օրացոյց more than the others.
-**Would change.** 11 days; 2008-01-13 under (i).
+**Would change.** Seven days in 2001–2532; 2008-01-13 under (i).
 **Neighbouring precedent (2026-12-09).** On 2021-02-14 the Presentation fell on the Bun
 Barekendan Sunday; the Antelias Օրացոյց reads the feast's four readings and then the
 Sunday's three. That is a third candidate, and the best attested: (iii) both sets whole,
@@ -308,8 +308,10 @@ readings followed by the Sunday's three (Isaiah 66.1–24, Colossians 2.8–3.17
 Antelias Օրացոյց does for the Presentation on 2021-02-14. Its author's inference, not a
 calendar.
 **A second publication (2026-12-09).** Vemkar's post of 2019-04-07 lists the
-Annunciation's seven, then Luke 21.5–38, Isaiah 66.1–24, Colossians 2.8–3.17. The Sunday's
-readings are kept in every source; they differ only in order.
+Annunciation's seven, then Luke 21.5–38, Isaiah 66.1–24, Colossians 2.8–3.17 and Matthew
+22.34–23.39, without service headings (read in full 2026-12-17). Vemkar and the Companion
+keep all four of the Sunday's readings; sacredtradition.am keeps the morning Gospel and
+drops the Midday three.
 **Would confirm.** The Օրացոյց for 2019-04-07.
 **Status.** Adopted by the maintainer, 2026-12-09: the Sunday's morning Gospel and its
 three Midday readings are kept beside the Annunciation's seven.
@@ -399,7 +401,9 @@ night office: "and if it falls on a Sunday, read the Gospel of the Myrrhbearers"
 «Գիրք եւ Աւետարան Բարեկենդանի», the Sunday's three. At the morning office it reads
 «Գիրքն եւ զԱւետարանն երեկոյինն են», the evening's Book and Gospel, and no Matthew
 6.22–7.27 (`calendar-checks.md` note 4). sacredtradition.am has the feast alone on that
-day.
+day. Vemkar's post lists, without service headings, the feast's fourteen readings, then
+Matthew 6.22–7.27, then the Sunday's three: it keeps the morning Gospel, as the Companion
+does.
 
 **Would change.** Three readings added on 1999-, 2010- and 2021-02-14 and every later
 year of the type.
@@ -511,8 +515,9 @@ serve the feast alone that day, is recorded as an open question
 **Rule.** When February 14 falls on a Sunday other than a Barekendan Sunday (IR-7), the
 feast's readings are read, then the Sunday's Midday readings. The Sunday's morning-office
 Gospel is not read: the canon's morning office, after the Psalm 97 of the feast, reads «զերեկոյեան գիրքն եւ զաւետարանն», "the evening's Book and Gospel" (p463.051–053) (maintainer, 2026-12-16, as for IR-7). IR-5, which keeps the Sixth Sunday of Lent's
-morning Gospel beside the Annunciation, rests on the Annunciation's own canon, which
-treats the day's Book and Gospel itself (p487.014–034), and is reviewed apart. The cases, by Easter offset
+morning Gospel beside the Annunciation, is a different case: the Annunciation's canon
+names the day's Book and Gospel on several days (p487.009–035), though not on that
+Sunday, and IR-5 is reviewed apart. The cases, by Easter offset
 (days in 1924–2532 / 2001–2027):
 
 | Case | Offset | The Sunday's readings | Days | Years in 2001–2027 |
@@ -544,8 +549,8 @@ both on the day (p571.022–024).
 and then the Sunday's three at the Liturgy, and Luke 4.42–5.11 at the morning service;
 for 2016-02-14 it also keeps the Second Sunday of Lent's readings (cross-source check of
 2026-12-14).
-sacredtradition.am serves the feast alone on 2016-02-14. No calendar to hand covers a
-Sunday after the Nativity.
+sacredtradition.am and Vemkar's post serve the feast alone on 2016-02-14. No calendar to
+hand covers a Sunday after the Nativity.
 
 **Stance.** The maintainer, 2026-12-13: "I'd rather err on the side of keeping readings
 than omitting them if it's not clear, and note these as future work needing more
@@ -645,7 +650,8 @@ services, not on the fasting: the print speaks of "the Saturdays of this fast"
 Lent. On a
 Saturday the engine already serves the feast alone (February 14 on a Saturday of Lent, 25
 days in 1924–2532; April 7 at Easter−15, 16; November 21, 88). The rule does not reach the
-weekdays of the Fast of the Catechumens (they have no readings of their own), the Monday,
+weekdays of the Fast of the Catechumens (only its Friday has a reading, Jonah, p463.086–p464.002,
+and when February 14 is that Friday the Second Volume moves Jonah to the 13th, p622.060), the Monday,
 Tuesday and Thursday of St. James of Nisibis's fast (saints' days, p546.022–023), or
 Sundays (IR-5, IR-7, IR-10 and the canons govern those). Five feasts with full readings can fall on a fast weekday:
 
