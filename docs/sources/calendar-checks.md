@@ -108,7 +108,8 @@ calendars still wanted.
 ## Checks against the Armenian Liturgical Companion
 
 Read on 2026-12-09 from https://companion.achrct.org (calendar view, one day at a time, in
-the browser; the site computes each day on the client). It is an independent digitization of
+the browser; the site computes each day on the client). Its author revised the site after our
+notes of 2026-12-18; the days that changed are marked "as read on 2026-12-19". It is an independent digitization of
 the Շարակնոց, Տօնացոյց and Ճաշոց, with a lectionary derived from them.
 
 **What kind of witness it is.** It is a second, independent *reading of the printed books*.
@@ -128,19 +129,22 @@ is its author's inference, as ours is, and does not replace an Օրացոյց.
 | 2020-04-07 | Midday: the Annunciation's seven. Morning: Mark 12.13–44. Evening: Gen 6.9–9.17; Prov 9.1–10.6; Isa 40.9–17; Matt 24.1–26.2 | Same, in the Etchmiadzin layout |
 | 2021-02-14 | Isa 24.21–25.8; Acts 7.47–50; Gal 4.1–7; Luke 2.41–52; then Isa 58.1–14; Rom 13.11–14.25; Matt 6.1–21 | Same, same order |
 | 2021-04-07 | The Annunciation's seven, then Acts 3.22–4.12; James 1.1–12; Luke 24.36–40 | Same readings. **Order differs**: Antelias lists the day's three first |
-| 2021-08-06 | **2 Tim 2.3–14; John 5.31–47** | **Differs.** Antelias (and the engine, and the site's pattern): 2 Tim 3.1–7; John 6.64–72 |
+| 2021-08-06 | 2 Tim 3.1–7; John 6.63–71 in English, «Յովհ. Զ. 64-72» in Armenian (as read on 2026-12-19). On 2026-12-09 it had 2 Tim 2.3–14; John 5.31–47 | Same since the author's correction of 2026-12-18. Before it, **differed** |
 | 2022-02-15 | Wis 6.12–21; Isa 18.7–19.7; 2 Cor 4.10–5.5; John 16.1–5. Named Atomians and Sukiasians | Same, names too |
 | 2023-02-06 | Same four. Named Atomians and Mark the Bishop with companions | Same, names too |
 | 2023-02-13 | Midday: Wis 5.16–23; Isa 35.1–2; Isa 61.6–7; 1 Pet 1.3–9; Luke 12.4–10. Evening: Lev 12.6–8; Prov 8.22–24; Ezek 44.1–2; Mal 3.1–4; Gal 3.24–29; Luke 2.22–40 | Same Midday; the eve's Gospel agrees, and the books Antelias leaves uncited are the print's five |
 
-**Result: 15 of 17 the same in content and order, 1 the same in content with the order
-reversed (2021-04-07), 1 different (2021-08-06).** It is not an exact match.
+**Result (2026-12-09): 15 of 17 the same in content and order, 1 the same in content with
+the order reversed (2021-04-07), 1 different (2021-08-06).** It was not an exact match.
 
-The one difference is the borrowed summer week (IR-3). On the neighbouring days the
+The one difference was the borrowed summer week (IR-3). On the neighbouring days the
 Companion and the engine agree (2021-07-28 1 Cor 7.25–35, Matt 19.13–26; 2021-07-30 1 Cor
-11.1–16, Mark 1.35–45; 2021-08-04 1 Tim 5.17–6.5, John 3.22–36); only the Friday differs,
-and there the Antelias Օրացոյց supports the engine. So the Companion is not a reliable
-witness for the summer Wednesday and Friday continuation.
+11.1–16, Mark 1.35–45; 2021-08-04 1 Tim 5.17–6.5, John 3.22–36); only the Friday differed,
+and there the Antelias Օրացոյց supports the engine. The author corrected the Friday on our
+report (2026-12-18), and as read on 2026-12-19 all four days agree. The Companion's Friday
+is therefore a correction, not an independent witness for the summer Wednesday and Friday
+continuation. Of the other 16 entries only 2021-02-14 was read again on 2026-12-19
+(unchanged).
 
 It uses the print's verse numbering throughout (Song 1.1–11, Wis 5.16–23, Wis 6.12–21,
 John 16.1–5, Rom 13.11–14.25), as the Antelias lists do.
@@ -152,9 +156,9 @@ John 16.1–5, Rom 13.11–14.25), as the Antelias lists do.
 | 2008-01-13 | Midday: Col 2.8–15; Luke 2.21; then Isa 61.10–62.9; 2 Tim 2.15–26; John 6.15–21. Morning: Luke 2.8–20. "Also appointed": Luke 3.1–13 | IR-4 | Both sets, the octave's first. This is candidate (iii), and the engine's present content |
 | 2019-04-07 | Midday: the Annunciation's seven, then Isa 66.1–24; Col 2.8–3.17; Matt 22.34–23.39. Morning: Luke 21.5–38 | IR-5 | Both sets, the feast's first. The engine has the same readings with the Sunday's first |
 | 2016-01-16 | St. Peter the Patriarch, Blaise, Absalom | IR-1, pair ԷԶ | As the print |
-| 2016-07-23 | **St. Peter the Patriarch, Blaise, Absalom again** | IR-1 | Section Զ as printed. The site has Athanasius and Cyril |
+| 2016-07-23 | Athanasius and Cyril; Proverbs 11.2–11 … (as read on 2026-12-19). On 2026-12-09: **St. Peter the Patriarch, Blaise, Absalom again** | IR-1 | Now as IR-1, the site and Vemkar. Before: section Զ as printed |
 | 2016-07-25, 26, 28 | Anton; Theodosius and the Children; Cyricus with Gordius | IR-1 | Section Զ as printed |
-| 2016-07-30 | **Athanasius and Cyril with Gregory the Theologian** | IR-1 | Section Զ as printed. The site has the Theologian alone |
+| 2016-07-30 | Gregory the Theologian alone (as read on 2026-12-19). On 2026-12-09: **Athanasius and Cyril with Gregory the Theologian** | IR-1 | Now as IR-1, the site and Vemkar. Before: section Զ as printed |
 | 2016-08-01, 02, 04 | Vahan with Eugenia; Tryphon; Eugenius | IR-1 | Section Զ as printed |
 | 2024-01-18 | Anton **with Tryphon, Barsauma, Onophrius** | IR-1, pair ԻԺ | As the print; Tryphon kept twice |
 | 2024-08-01 | Tryphon, Barsauma, Onophrius | IR-1 | As the print |
@@ -169,15 +173,16 @@ John 16.1–5, Rom 13.11–14.25), as the Antelias lists do.
 
 What this shows:
 
-- **IR-1 (no saint kept twice in a leap year).** The Companion does not apply it. In all
-  three leap pairs looked up it lays down the second letter's section exactly as printed, so
-  St. Peter (2016), Tryphon (2024) and the Theologian (1996) are each kept twice. This
-  confirms our transcription of sections Զ, Ժ and Ձ. It says nothing about what the Church
-  published: that the print repeats was already known, and the question IR-1 answers is
-  whether the calendar-makers let the repeat stand. sacredtradition.am for 2016 says they
-  did not. **The 2016 (or 1932), 2024 and 1996 Օրացոյց are still the only thing that can
-  settle it**, and they now matter more, since a careful second reader of the print came out
-  on the other side.
+- **IR-1 (no saint kept twice in a leap year).** On 2026-12-09 the Companion did not apply
+  it: in all three leap pairs looked up it laid down the second letter's section exactly as
+  printed, so St. Peter (2016), Tryphon (2024) and the Theologian (1996) were each kept
+  twice. That confirmed our transcription of sections Զ, Ժ and Ձ. As read on 2026-12-19,
+  after its author's revision of 2026-12-18 ("matching the printed calendars"), 2016 follows
+  IR-1: no repeat of St. Peter, the Theologian alone on July 30. 2024 and 1996 are unchanged:
+  Tryphon (named with Anton on 2024-01-18) and the Theologian (named with Athanasius and Cyril
+  on 1996-01-27) are still kept twice. Which printed calendar the 2016 change rests on is not
+  stated. **The 2016 (or 1932), 2024 and 1996 Օրացոյց are still the only thing that can
+  settle it.**
 - **IR-4 and IR-5 (a feast on a Barekendan or Lenten Sunday).** The Companion reads both
   sets in both cases, the feast's first. That is the shape of Antelias 2021-02-14. It is
   support for candidate (iii) of IR-4 and for keeping the Sunday's three readings in IR-5,
@@ -244,8 +249,8 @@ Church's practice, not two derivations.
 
 | Question | Verdict | Ground |
 |---|---|---|
-| 2021-08-06, IR-3 | **Resolved**: 2 Timothy 3.1–7, John 6.64–72. The Companion is wrong here | Antelias 2021, Vemkar 2021, sacredtradition.am pattern |
-| IR-1 (a), 2016 | **Resolved in practice**: no repeat of Peter; all eight days from July 23 to August 4 as the rule lays them | sacredtradition.am 2016 and Vemkar 2016. The print as printed (and the Companion) repeats |
+| 2021-08-06, IR-3 | **Resolved**: 2 Timothy 3.1–7, John 6.64–72. The Companion agrees since its correction of 2026-12-18 | Antelias 2021, Vemkar 2021, sacredtradition.am pattern |
+| IR-1 (a), 2016 | **Resolved in practice**: no repeat of Peter; all eight days from July 23 to August 4 as the rule lays them | sacredtradition.am 2016 and Vemkar 2016; the Companion since 2026-12-18 (as read on 2026-12-19; its calendar source not stated). The print as printed repeats |
 | IR-1 (b), 2024-01-18 name | **Not resolved**: sacredtradition.am names Anton alone; Vemkar names Tryphon too. Readings are the same either way | needs the 2024 Օրացոյց |
 | IR-1, 1996 / 2080 type, 2048, 2488 | Rest on the rule | 1996 Օրացոյց would show the first |
 | IR-5, 2019-04-07 content | **Resolved**: morning Gospel and the Sunday's three readings are kept beside the Annunciation's seven (re-examined against the print and kept, 2026-12-13) | Vemkar 2019 and the Companion keep all four; sacredtradition.am 2019 keeps the morning Gospel and drops the Midday three; Antelias 2021-02-14 by analogy |
@@ -253,7 +258,7 @@ Church's practice, not two derivations.
 | IR-4, 2008-01-13 | Both sets in every witness (site, Companion); none is a dated calendar | needs the 2008 Օրացոյց |
 | John 21.1–14 | Print, Companion, Etchmiadzin rubric shape agree | — |
 | Presentation eve | **Resolved** from both Sees | Antelias 2023, Etchmiadzin 2026 |
-| December 5 on a Saturday | **New**: the Օրացոյց and the print's name order with IR-2 give Nicholas's readings; the engine serves the other canon | Etchmiadzin 2026 scan; 2020 by report |
+| December 5 on a Saturday | **New**: the Օրացոյց and the print's name order with IR-2 give Nicholas's readings; the engine serves the other canon | Etchmiadzin 2026 scan; 2020 by report; the Companion for 2026-12-05 (Nicholas first; Ezekiel 3.16–19, 2 Timothy 3.10–15, John 10.11–16; as read on 2026-12-19) |
 
 The Companion's author holds the printed calendars for 2013–2026. The entries for
 2016-07-23, 2019-04-07 and 2024-01-18 would close three rows above without a search.
