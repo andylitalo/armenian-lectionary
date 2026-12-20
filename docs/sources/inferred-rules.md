@@ -210,7 +210,8 @@ wants the 2024 Օրացոյց.
 wrote on 2026-12-18 that the sequence now continues in order, "matching the printed
 calendars". As read on 2026-12-19, 2016 no longer repeats St. Peter (Athanasius and Cyril on
 July 23, the Theologian alone on July 30), but 2024 still repeats Tryphon and 1996 the
-Theologian. The author has no Օրացոյց for 2016, so the change is no new evidence.
+Theologian. The author has no Օրացոյց for 2016 (maintainer, 2026-12-19), so the change is
+no new evidence.
 
 **Status.** Adopted by the maintainer, 2026-12-09, and kept on 2026-12-19 after the
 Companion's change. Fill convention (a) follows sacredtradition.am pending the Օրացոյց.
