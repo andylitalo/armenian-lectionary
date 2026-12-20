@@ -24,19 +24,19 @@
   "is_fast": false
  },
  "abraham_and_khoren_moneyless": {
-  "en": "Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian",
+  "en": "Sts. Abraham and Khoren, and the Moneyless Physicians Cosmas and Damian",
   "hy": "Սրբոցն Աբրահամու եւ Խորենայ եւ անարծաթ բժշկացն Կոզմայի եւ Դամիանոսի",
   "is_comm": true,
   "is_fast": false
  },
  "abraham_and_khoren_moneyless_and_theodoron": {
-  "en": "Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
+  "en": "Sts. Abraham and Khoren, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
   "hy": "Սրբոցն Աբրահամու եւ Խորենայ եւ անարծաթ բժշկացն Կոզմայի եւ Դամիանոսի եւ Աստուածատրոյ վկային",
   "is_comm": true,
   "is_fast": false
  },
  "adrian_and_his_wife": {
-  "en": "Sts. Adrian of Nicomedia and His Wife Natalia, and the Martyrs Theodore and Eleutherius of Bithynia",
+  "en": "Sts. Adrian and His Wife Natalia, and the Martyrs Theodore and Eleutherius",
   "hy": "Սրբոցն Անդրիանոսի եւ կնոջ նորա Անատոլայ եւ Թէոդորոսի եւ Ելեւթիւրոսի վկայիցն",
   "is_comm": true,
   "is_fast": false
@@ -78,7 +78,7 @@
   "is_fast": false
  },
  "anastasius_the_priest_varus": {
-  "en": "Sts. Anastasius the Persian Priest, Varus of Egypt, and Theodota the Widow of Lycaonia, Her Three Sons and Those Who Were Martyred with Her",
+  "en": "Sts. Anastasius the Persian Priest, Varus of Egypt, and Theodota the Widow, Her Three Sons and Those Who Were Martyred with Her",
   "hy": "Սրբոցն Անաստասայ քահանային, Վարոսի, Թէոդորիտեայ եւ որդւոց նորա եւ որք ընդ նմա կատարեցան",
   "is_comm": true,
   "is_fast": false
@@ -144,7 +144,7 @@
   "is_fast": false
  },
  "aret_and_his_companions": {
-  "en": "Sts. Aret and His Companions, the Martyrs Artemius of Alexandria and Christopher of Scythia, and the Two Women Callinice and Aquilina",
+  "en": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
   "hy": "Սրբոց Խարիթեանցն եւ սրբոց վկայիցն Արտեմեայ եւ Քրիստափորի եւ երկուց կանանցն Կալինիկեայ եւ Ակիւլինեայ",
   "is_comm": true,
   "is_fast": false
@@ -228,7 +228,7 @@
   "is_fast": false
  },
  "callistratus_and_his_companions": {
-  "en": "Sts. Callistratus of Africa and His Forty-Nine Companion Martyrs, and Lucian the Priest of Antioch",
+  "en": "Sts. Callistratus and His Forty-Nine Companion Martyrs, and Lucian the Priest of Antioch",
   "hy": "Սրբոցն Կալիստրատոսի եւ քառասուն եւ ինն վկայիցն եւ Ղունկիանոսի քահանային",
   "is_comm": true,
   "is_fast": false
@@ -264,7 +264,7 @@
   "is_fast": true
  },
  "children_of_bethlehem": {
-  "en": "The Holy Children of Bethlehem and Sts. Acacius the Martyr of Pontus, Mocius the Priest of Macedonia and Codratus the Soldier of Nicomedia",
+  "en": "The Holy Children of Bethlehem and Sts. Acacius the Martyr, Mocius the Priest of Macedonia and Codratus the Soldier",
   "hy": "Սրբոց մանկանցն Բեթղեհէմի եւ Ակակիոսի վկային, Մովկիմայ քահանային եւ Կոտրատիոսի զինաւորին",
   "is_comm": true,
   "is_fast": false
@@ -348,7 +348,7 @@
   "is_fast": false
  },
  "demetrios_the_martyr_and_basil": {
-  "en": "Sts. Demetrius the Martyr of Thessaloniki and Basiliscus the Priest",
+  "en": "Sts. Demetrius the Martyr and Basiliscus the Priest",
   "hy": "Սրբոցն Դեմետրեայ վկային եւ Բասիլիսկոսի քահանային",
   "is_comm": true,
   "is_fast": false
@@ -444,7 +444,7 @@
   "is_fast": false
  },
  "eugenius_macarius_valerius_candidus": {
-  "en": "Sts. Eugenius and Macarius the Priests, Martyrs of Antioch, and Valerius, Candidus and Aquila, Martyrs of Trebizond",
+  "en": "Sts. Eugenius, Macarius, Valerius, Candidus and Aquila",
   "hy": "Սրբոց վկայիցն Եւգինէոսի, Մակարիոսի, Վաղերիոսի, Կանդիտոսի եւ Ակիւղասայ",
   "is_comm": true,
   "is_fast": false
@@ -942,13 +942,13 @@
   "is_fast": false
  },
  "gennaro_the_bishop_and_mercurius": {
-  "en": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier",
+  "en": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier",
   "hy": "Սրբոցն Գենարիոսի եպիսկոպոսին եւ Մերկերիոսի զինաւորին",
   "is_comm": true,
   "is_fast": false
  },
  "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles": {
-  "en": "Sts. Gennaro the Bishop of Benevento and Mercurius the Scythian Soldier, and Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
+  "en": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
   "hy": "Սրբոցն Գենարիոսի եպիսկոպոսին եւ Մերկերիոսի զինաւորին եւ սրբոցն Յակովկայ եւ Իրաւափառայ",
   "is_comm": true,
   "is_fast": false
@@ -966,7 +966,7 @@
   "is_fast": false
  },
  "gordius_polyeuctus_and_grigoris": {
-  "en": "Holy Martyrs Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
+  "en": "Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
   "hy": "Սրբոց վկայիցն Գորդիոսի, Պօղիքտոսի եւ Գրիգորիսի",
   "is_comm": true,
   "is_fast": false
@@ -1044,7 +1044,7 @@
   "is_fast": false
  },
  "gurias_samonas_and_habibus": {
-  "en": "Sts. Gurias, Samonas and Habibus (Abibas) the Deacon, Martyrs of Edessa, and Romanus the Monk of Palestine, Barula the Confessing Child of Palestine and Hesychius the Soldier of Antioch",
+  "en": "Sts. Gurias, Samonas and Habibus (Abibas) the Deacon, Martyrs of Edessa, and Romanus the Monk, Barula the Confessing Child and Hesychius the Soldier",
   "hy": "Սրբոցն Գուրիասայ, Սամունասայ, Աբիբայ սարկաւագին, Ռոմանոսի միայնակեցին, Մանկանն խոստովանողին եւ Հիւսիքոսի զինաւորին",
   "is_comm": true,
   "is_fast": false
@@ -1056,7 +1056,7 @@
   "is_fast": false
  },
  "hermit_sts_tryphon_barsauma": {
-  "en": "The Hermit Sts. Tryphon of Phrygia, Barsauma of Edessa and Onuphrius of Thebes",
+  "en": "The Hermit Sts. Tryphon, Barsauma and Onuphrius",
   "hy": "Սրբոցն Տրիփոնի, Պարսամայ եւ Ոնոփրիոսի ճգնաւորացն",
   "is_comm": true,
   "is_fast": false
@@ -1146,7 +1146,7 @@
   "is_fast": false
  },
  "jacoc_and_themistocles": {
-  "en": "Sts. Hakovik the Martyr of Persia and Themistocles the Martyr of Lycia",
+  "en": "Sts. Hakovik and Themistocles",
   "hy": "Սրբոցն Յակովկայ եւ Իրաւափառայ",
   "is_comm": true,
   "is_fast": false
@@ -1248,7 +1248,7 @@
   "is_fast": false
  },
  "lucian_the_priest_tarachus": {
-  "en": "Sts. Lucian the Priest of Antioch, Tarachus, Probus and Andronicus, Martyrs of Tarsus, and Onesimus and the Other Disciples of St. Paul",
+  "en": "Sts. Lucian the Priest of Antioch, Tarachus, Probus and Andronicus, and Onesimus and the Other Disciples of St. Paul",
   "hy": "Սրբոյն Ղունկիանոսի քահանային եւ սրբոցն Տարագրոսի, Պրոպոսի, Անդրոնիկոսի, Ոնեսիմեայ եւ այլոց աշակերտացն սրբոյն Պօղոսի",
   "is_comm": true,
   "is_fast": false
@@ -1260,7 +1260,7 @@
   "is_fast": false
  },
  "mamas_philomenos_and_simeon": {
-  "en": "Sts. Mamas the Hermit of Gangra, Philectimon of Lycaonia and Simeon the Stylite",
+  "en": "Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
   "hy": "Սրբոցն Մամասայ, Փիլիկտիմոնի եւ Սիմէոնի Սիւնակեցոյն",
   "is_comm": true,
   "is_fast": false
@@ -1398,7 +1398,7 @@
   "is_fast": false
  },
  "pantaleimon_the_physician_hermolaus": {
-  "en": "Sts. Pantaleimon the Physician of Nicomedia, Hermolaus the Priest of Nicomedia and Eupraxia the Virgin-Hermit of Byzantium",
+  "en": "Sts. Pantaleimon the Physician of Nicomedia, Hermolaus the Priest of Nicomedia and Eupraxia the Virgin of Byzantium",
   "hy": "Սրբոցն Պանդալէոնի բժշկին, Երմողեայ քահանային եւ Եւպրակսեայ կուսին",
   "is_comm": true,
   "is_fast": false
@@ -1464,7 +1464,7 @@
   "is_fast": false
  },
  "princes_sahak_and_joseph": {
-  "en": "Sts. Sahak and Joseph, Armenian Princes and Martyrs, and Sergius and Bacchus, Roman Noblemen and Martyrs",
+  "en": "Sts. Sahak and Joseph, Princes and Martyrs, and Sergius and Bacchus, Roman Noblemen and Martyrs",
   "hy": "Սրբոց իշխանացն Սահակայ եւ Յովսեփայ եւ սրբոց վկայիցն Սարգսի եւ Բագոսի",
   "is_comm": true,
   "is_fast": false
@@ -1794,7 +1794,7 @@
   "is_fast": false
  },
  "stephen_of_oulnia_and_martyrs": {
-  "en": "Sts. Stephen of Oulnia (Zeitoun) and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
+  "en": "Sts. Stephen of Oulnia and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
   "hy": "Սրբոյն Ստեփաննոսի Ուլնեցւոյն եւ սրբոց վկայիցն Գոհարինեայ, Ծամիդեսի, Տուքիկոսի եւ Ռատիկոսի",
   "is_comm": true,
   "is_fast": false
@@ -1866,7 +1866,7 @@
   "is_fast": false
  },
  "theodotus_of_galatia": {
-  "en": "Sts. Theodotus of Galatia, and Thalelaus the Physician of Cilicia, and the Seven Martyred Virgins of Ancyra",
+  "en": "Sts. Theodotus of Galatia, and Thalelaus the Physician, and the Seven Martyred Virgins of Ancyra",
   "hy": "Սրբոցն Թէոդիտոնի Գաղատացւոյն եւ Թալիլեայ բժշկին եւ եօթն կուսանացն, որք յԱնկիւրիա կատարեցան",
   "is_comm": true,
   "is_fast": false
@@ -2298,7 +2298,7 @@
   "is_fast": false
  },
  "virgins_juliana_and_basilla_with_abraham_and_khoren": {
-  "en": "The Holy Virgins Juliana and Basilla, and Sts. Abraham and Khoren, Priests of Armenia, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
+  "en": "The Holy Virgins Juliana and Basilla, and Sts. Abraham and Khoren, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
   "hy": "Սրբոց կուսանացն Յուլիանեայ եւ Վասիլուհւոյ, նաեւ սրբոցն Աբրահամու եւ Խորենայ եւ անարծաթ բժշկացն Կոզմայի եւ Դամիանոսի եւ Աստուածատրոյ վկային",
   "is_comm": true,
   "is_fast": false
@@ -2316,7 +2316,7 @@
   "is_fast": false
  },
  "virgins_thecla_barbara_and_pelagia": {
-  "en": "Sts. Virgins Thecla the Disciple of the Apostles, Barbara of Paphlagonia and Pelagia of Tarsus",
+  "en": "Sts. Virgins Thecla, Barbara and Pelagia of Tarsus",
   "hy": "Սրբոց կուսանացն Թեկղի, Վառվառեայ եւ Պեղիգեայ",
   "is_comm": true,
   "is_fast": false

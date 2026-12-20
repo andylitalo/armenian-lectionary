@@ -497,9 +497,7 @@ _FEAST_CANON_RULES = (
      lambda c: "Vahan of Goghtn" in c),
     ("hermit_st_anton", "St. Anthony the Hermit",
      lambda c: ("Anton" in c and "Hermit" in c) or c.startswith("St. Anthony the Hermit")),
-    ("eugenius_macarius_valerius_candidus",
-     "Sts. Eugenius and Macarius the Priests, Martyrs of Antioch, and Valerius, Candidus "
-     "and Aquila, Martyrs of Trebizond",
+    ("eugenius_macarius_valerius_candidus", "Sts. Eugenius, Macarius, Valerius, Candidus and Aquila",
      lambda c: c.startswith(("Saints Eugenios", "Saints Eugenius",
                               "Sts. Eugenios", "Sts. Eugenius"))),
     ("sarkis", "St. Sarkis the Warrior and His Son Mardiros and His Fourteen Soldiers",
