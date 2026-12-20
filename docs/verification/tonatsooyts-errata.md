@@ -71,7 +71,7 @@ A misprint is not:
 | p492.020 | 2 Peter «Դ. 10» | Գ (3) | 2 Peter has three chapters; «Այլ եկեսցէ» is 3:10 | 2 Peter 3.10-18 |
 | p492.024 | John 7.1 «… վ. 14» | 13 | the explicit «երկիւղին հրէից» is 7:13, and the same reading is printed to «վ. 13» at p464.079-080 and p515.061-062 | John 7.1-13 |
 | p492.030 | Mark 6.14 «… վ. 23» | 29 | the explicit «՚ի գերեզմանի» is 6:29; 6:23 is Herod's oath | Mark 6.14-29 |
-| p492.056 | 1 John 1.1 «… վ. 16» | 10 | 1 John 1 has 10 verses, and the next day's reading opens at «Բ. 1» (p492.084). The explicit «՚ի մեզ բնակեալ» ends no verse in the 1895 text or Nor Ejmiatsin; 1:10 ends «ոչ է ի մեզ» | 1 John 1.1-10 |
+| p492.056 | 1 John 1.1 «… վ. 16» | 10 | 1 John 1 has 10 verses, and the next day's reading opens at «Բ. 1» (p492.084). The explicit «՚ի մեզ բնակեալ» ends no verse of 1 John 1; 1:10 ends «ոչ է ի մեզ» in the 1895 text | 1 John 1.1-10 |
 | p492.060 | Matthew «ԺԴ. 53» | ԺԳ (13) | Matthew 14 has 36 verses; the words are 13:53-58 | Matthew 13.53-58 |
 | p493.015 | Matthew «ԺԳ. 12 … վ. 20» | ԺԴ. 13 … 21 (14.13-21) | «Եւ իբրեւ լուաւ … եւ զմանկտի» is 14:13-21; the same reading is printed «ԺԴ. 13 … վ. 21» at p512.081-082 | Matthew 14.13-21 |
 | p493.034 | Matthew «ԺԴ. 1» | 22 | «Եւ ստիպեաց» is 14:22; the same reading is printed «ԺԴ. 22» at p512.091 | Matthew 14.22-36 |
@@ -112,7 +112,7 @@ A misprint is not:
 | p532.016 | John «ԺԲ. 23» | 28 | «Հայր փառաւորեա» is 12:28 | John 12.28-33 |
 | p534.016 | Matthew 16.13 «… վ. 12» | 19 | the explicit «արձակեալ յերկինս» is 16:19; the reading would end before it starts | Matthew 16.13-19 |
 | p534.054 | John «ԺԹ. 10» | 16 | «Յայնժամ ետ զնա» is 19:16 | John 19.16-22 |
-| p535.053 | Mark 10.28 «… վ. 33» | 34 | the print's 35 opens «Եւ երթային» (p536.041), so «յաւուր յարիցէ», the verse before, is its 34, however its «Ժ. 33. Եւ առեալ» (p498.049-050) divides 10:32-33 | Mark 10.28-34 |
+| p535.053 | Mark 10.28 «… վ. 33» | 34 | the print's 35 opens «Եւ երթային» (p536.041), so «յաւուր յարիցէ», which ends the verse before, is its 34. Its 33 opens earlier than in either Bible, at «Եւ առեալ» (p498.049-050) inside 10:32, which does not change 34 | Mark 10.28-34 |
 | p536.050 | Romans «Ը. 10» | 18 | «Ինձ այսպէս թուի» is 8:18, and the explicit «տկարութեան մերում» is in 8:26 | Romans 8.18-26 |
 | p537.002 | Isaiah «ԽԴ. 16» | ԽԳ (43) | the explicit «զքաջութիւնս իմ» is 43:21 | Isaiah 43.16-21 |
 | p537.057 | 1 Corinthians «ԺԲ. 5» | 4 | «Թէպէտ եւ բաժինք» is 12:4, and the same reading is printed «ԺԲ. 4» at p510.012 and p511.043 | 1 Corinthians 12.4-11 |
