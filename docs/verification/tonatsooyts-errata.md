@@ -23,6 +23,8 @@ A misprint is not:
 | Line | The print has | It should be | How we know | The engine |
 |---|---|---|---|---|
 | p458.082 | Matthew 3.1 «… վ. 11», no end chapter | Դ. 11 (4.11) | the explicit «եւ պաշտէին զնա» is 4:11; 3:11 is the baptism with fire | Matthew 3.1-4.11 |
+| p459.015 | Hebrews «ԺԲ. 17» | 18 | «Զի ոչ էք մատուցեալ» is 12:18, and the print gives it as «ԺԲ. 18» three times (p516.012-013, p516.057, p534.033) | Hebrews 12.18-27 |
+| p461.007 | Proverbs «ԻԱ. 16» | 15 | «Ուրախութիւն արդարոյ» is 21:15, and the same canon prints it «ԻԱ. 15» at p545.046 | Proverbs 21.15-24 |
 | p461.066 | «ա. Պետրոս. Բ. 9» | 2 Peter 2.9 | «Գիտէ տէր զաստուածապաշտս … անիրաւութեան» is 2 Peter 2:9-15; 1 Peter has no such verses | 2 Peter 2.9-15 |
 | p462.073 | Proverbs 8.22 «… վ. 24» | 8.22-34 | the explicit «որ զճանապարհս իմ պահիցէ» is 8:34 (grabar-ocr TYPOS.md, 1) | 8.22-34 |
 | p463.062 | Acts «Ե. 47» | Է (7) | the incipit «Նաեւ սողոմոն» is 7:47 | Acts 7.47-50 |
@@ -31,9 +33,11 @@ A misprint is not:
 | p467.018 | Exodus «Ա. 10» | 1 | the incipit «Այս են անուանք որդւոցն իսրայելի» is 1:1 | Exodus 1.1-2.10 |
 | p467.036 | Job «Զ. 13» | 2 | the incipit «Եթէ կշռելով ոք» is 6:2 (6:1 is the heading) | Job 6.2-7.13 |
 | p468.006 | Micah «Գ. 1» | Դ (4) | «Եւ եղիցի յաւուրս … մինչեւ յաւիտեան» is 4:1-7; 3:1 opens «Եւ ասասցէ. Լուարուք» | Micah 4.1-7 |
+| p468.054 | 2 Corinthians 6.1 «… վ. 18» | Է. 1 (7.1) | the explicit «զսրբութիւն ահիւն աստուծոյ» is 7:1, printed «վ. Է. 1» at p486.082-083 and p507.029-030; 6:18 ends «ասէ Տէր Ամենակալ» | 2 Corinthians 6.1-7.1 |
 | p469.055 | Isaiah «ԽԴ. 22 … վ. ԽԴ. 8» | ԽԳ. 22 (43.22) | «Ոչ այժմ ինչ» is 43:22 and «այլ բաց յինէն» 44:8; the end names its chapter, so the start's was another | Isaiah 43.22-44.8 |
 | p470.084 | Job 21 «վ. 24» (a broken 4) | 34 | the explicit is 21:34 | Job 21.1-34 |
 | p472.002 | Matthew 20.29 «… վ. ԻԱ. 47» | ԻԱ. 17 (21.17) | Matthew 21 has 46 verses; the explicit «եւ անդ ագաւ» is 21:17 | Matthew 20.29-21.17 |
+| p472.019 | Matthew 21.1 «… վ. 10» | 9 | the explicit «օրհնութիւն ՚ի բարձունս» is 21:9 in the 1895 text and Nor Ejmiatsin, and the print's «ԻԱ. 12» (p534.036) numbers this chapter as they do | Matthew 21.1-9 |
 | p475.057 | Hebrews 10.19 «… վ. 21» | 31 | the explicit «աստուծոյ կենդանւոյ» (p475.058) is 10:31, and 10:21 ends "over the house of God"; the same reading is printed «Եբր. Ժ. 19 … վ. 31. աստուծոյ կենդանւոյ» at p479.006-007. The Ճաշոց prints it to the same words (`chashots.md`) | Hebrews 10.19-31 |
 | p476.005 | Mark «ԺԳ. 1» | ԺԴ (14) | «Եւ էր զատիկ … ՚ի լեառն ձիթենեաց» is 14:1-26 | Mark 14.1-26 |
 | p476.019 | «Մարկ. ԻԶ. 17» | Matthew 26.17 | Mark has 16 chapters; the words are Matthew 26:17-30 | Matthew 26.17-30 |
@@ -43,7 +47,9 @@ A misprint is not:
 | p479.057 | Matthew 27.57 «… վ. 11» | 61 | the explicit «հանդէպ գերեզմանին» is 27:61; the reading would end before it starts | Matthew 27.57-61 |
 | p480.037 | Exodus «ԺԳ. 24» | ԺԴ (14) | Exodus 13 has 22 verses; «Եւ եղեւ յառաւօտու» is 14:24 | Exodus 14.24-15.21 |
 | p480.050 | «Գիրք գ. Թագ.» (3 Kingdoms = 1 Kings) 2.1 | 4 Kingdoms (2 Kings) | «Եւ եղեւ ՚ի վերացուցանել … զոր խօսեցաւ» (p480.051-052) is 2 Kings 2:1-22, Elijah taken up; 1 Kings 2:1 is David's death | 2 Kings 2.1-22 |
+| p484.057 | Luke 24.13 «… վ. 36» | 35 | the explicit «՚ի բեկանել հացին» is 24:35. The same reading is printed to «վ. 35» four times (p485.023-024 and after), and «ԻԴ. 36» opens the next reading (p485.043) | Luke 24.13-35 |
 | p485.069 | Acts «Գ 13» | Դ (4) | the incipit «Հայեցեալ ՚ի համարձակութիւնն» is 4:13; the Wednesday ends at 4:12 (p485.046-047) | Acts 4.13-31 |
+| p486.025 | Acts 13 «26» | 25 | «Եւ իբրեւ լնոյր» is 13:25, and the same reading is printed «ԺԳ. 25» at p460.069. The chapter on p486.024 is the transcription's slip (§5) | Acts 13.25-33 |
 | p487.061 | Acts «Ե. 31» | 34 | «Յարուցեալ ոմն» (Gamaliel) is 5:34 | Acts 5.34-6.7 |
 | p489.011 | 1 Peter 1.13 «… վ. 23» | 25 | the explicit «աւետարանեցաւ» is 1:25 | 1 Peter 1.13-25 |
 | p489.016 | Matthew 7.1 «… վ. 17», no end chapter | Ը. 17 (8.17) | the explicit «եւ զցաւս մեր եբարձ» is 8:17 | Matthew 7.1-8.17 |
@@ -63,6 +69,7 @@ A misprint is not:
 | p492.005 | John 6.39 «… վ. 12» | 72 | the explicit «յերկոտասանիցն» is Armenian 6:72 (KJV 6:71); the reading would end before it starts | John 6.39-71 |
 | p492.016 | Luke 11.14 «… վ. 52» | 32 | the explicit «է աստ» is 11:32 (and 11:31); 11:52 ends otherwise | Luke 11.14-32 |
 | p492.020 | 2 Peter «Դ. 10» | Գ (3) | 2 Peter has three chapters; «Այլ եկեսցէ» is 3:10 | 2 Peter 3.10-18 |
+| p492.024 | John 7.1 «… վ. 14» | 13 | the explicit «երկիւղին հրէից» is 7:13, and the same reading is printed to «վ. 13» at p464.079-080 and p515.061-062 | John 7.1-13 |
 | p492.030 | Mark 6.14 «… վ. 23» | 29 | the explicit «՚ի գերեզմանի» is 6:29; 6:23 is Herod's oath | Mark 6.14-29 |
 | p492.056 | 1 John 1.1 «… վ. 16» | 10 | 1 John 1 has 10 verses, and the next day's reading opens at «Բ. 1» (p492.084) | 1 John 1.1-10 |
 | p492.060 | Matthew «ԺԴ. 53» | ԺԳ (13) | Matthew 14 has 36 verses; the words are 13:53-58 | Matthew 13.53-58 |
@@ -70,35 +77,47 @@ A misprint is not:
 | p493.034 | Matthew «ԺԴ. 1» | 22 | «Եւ ստիպեաց» is 14:22; the same reading is printed «ԺԴ. 22» at p512.091 | Matthew 14.22-36 |
 | p493.043 | Luke «ԺԴ. 10» | ԺԳ (13) | «Եւ ուսուցանէր … ամենայն» is 13:10-21 | Luke 13.10-21 |
 | p493.063 | Luke «ԺԴ. 22» | ԺԳ (13) | «Եւ շրջէր ընդ քաղաքս … յանուն տեառն» is 13:22-35 | Luke 13.22-35 |
+| p494.036 | Acts 21.1 «… վ. 15» | 14 | the explicit «տեառն կամք լիցին» is 21:14, and the next reading that week opens «ԻԱ. 15» (p494.053-054) | Acts 21.1-14 |
 | p494.054 | Acts 21.15 «… վ. 29» | 26 | the explicit «՚ի նոցանէ պատարագ» is 21:26 | Acts 21.15-26 |
 | p498.077 | Acts 23.12 «… վ. 25» | 35 | the explicit is 23:35 | Acts 23.12-35 |
 | p499.011 | Acts 24.1 «… վ. 20» | 26 | the explicit is 24:26 | Acts 24.1-26 |
+| p499.064 | Mark «ԺԲ. 17» | 18 | «Գան առ նա սադուկեցիքն» is 12:18, and the same reading is printed «ԺԲ. 18» at p537.044. The end's «31» is the transcription's (§5) | Mark 12.18-34 |
+| p499.068 | Luke «Ի. 28» | 27 | «Մատուցեալ ոմանք» is 20:27: the day before ends at 20:26 «նորա լռեցին» (p499.047-048), and 20:28 opens «եւ ասեն. Վարդապետ» | Luke 20.27-21.4 |
+| p499.080 | Matthew «ԻԲ. 16» | 15 | «Յայնժամ գնացեալ» is 22:15; the same evening's earlier gospel ends at 22:14 «ընտրեալք» (p499.059-060) | Matthew 22.15-46 |
 | p500.002 | Jude 1.16 «… վ. 19» | 16 | «Սոքա են տրտնջողք … վասն օգտի» is 1:16 alone; the day before reads to «վ. 15» (p499.074-075) and the day after opens at «Ա. 17» (p500.023) | Jude 1.16 |
 | p505.023 | Galatians «Գ. 1» | Դ (4) | «Զայս ասեմ … ժառանգ աստուծոյ» is 4:1-7; the Ճաշոց prints chapter 4 (`chashots.md`) | **Galatians 4.1-7 since 2.2.1**; the site copies the misprint as 3.1-7 (`dev/source_corrections.CITATION_CORRECTIONS`, 2026-12-11) |
 | p505.062 | Romans 2.12 «… վ. 21» | 24 | the explicit «որպէս եւ գրեալ է» is 2:24 | Romans 2.12-24 |
 | p506.018 | Wisdom «Է. 31 … վ. 21» | 21 … 24 (7.21-24) | Wisdom 7 has 30 verses; «Զի ամենեցուն [ճարտարապետն]» is in 7:21 and «վասն յստակութեան» ends 7:24 | Wisdom 7.21-24 |
 | p506.024 | Luke «Գ. 14» | Դ (4) | «Եւ դարձաւ յիսուս … ՚ի բերանոյ նորա» is 4:14-22; the Ճաշոց prints chapter 4 (`chashots.md`) | **Luke 4.14-22 since 2.2.1**; the site copies the misprint as 3.14-22 (`dev/source_corrections.CITATION_CORRECTIONS`, 2026-12-11) |
 | p506.043 | John «Գ. 32» | 22 | «Յետ այսորիկ … աստուած զհոգին» is 3:22-34 | John 3.22-34 |
+| p511.011 | 2 Timothy 3.10 «… վ. 16» | 15 | the explicit «՚ի քրիստոս յիսուս» is 3:15, and the same reading is printed to «վ. 15» three times (p536.032-033, p545.067-068, p548.005-006) | 2 Timothy 3.10-15 |
 | p511.024 | Daniel 2.1 «… վ. 19» | 49 | the explicit «՚ի դրան արքային» is 2:49 | Daniel 2.1-49 |
 | p512.051 | Matthew «ԺԴ. 43» | ԺԳ (13) | Matthew 14 has 36 verses; the incipit «Յայնժամ արդարքն» (p512.052) is 13:43. The line image reads ԺԴ; the transcription's first reading has ԺԳ, its other two ԺԴ (maintainer's review, 2026-12-16) | Matthew 13.43-52 |
 | p513.018 | Romans 15.30 «… վ. ԺԶ. 10» | ԺԶ. 16 (16.16) | the explicit «քրիստոսի» ends 16:16, "the churches of Christ"; 16:10 ends «ի Տէր» | Romans 15.30-16.16 |
 | p515.024 | Isaiah «ԼԴ. 20» | ԼԳ (33) | Isaiah 34 has 17 verses; «Ահաւասիկ սիոն … փրկեսցէ զմեզ» is 33:20-22 | Isaiah 33.20-22 |
 | p516.055 | «Գիրք դ. Թագ. ԺԹ. 11» (4 Kingdoms = 2 Kings) | 3 Kingdoms (1 Kings) | the incipit «Եւ ասէ տէր ցեղիա» (p516.056) is 1 Kings (3 Kingdoms) 19:11, and 2 Kings 19 has no Elijah. The line image reads դ; the transcription's first reading has գ, its other two դ (maintainer's review, 2026-12-16) | 1 Kings 19.11-16 |
+| p516.093 | Luke 4.14 «… վ. 23» | 22 | the explicit «՚ի բերանոյ նորա» is in 4:22, printed «վ. 22» at p506.024-025; the print's 4.14-23 closes «՚ի քում գաւառի» (p538.065-066) | Luke 4.14-22 |
 | p518.015 | Joshua 24.29 «… վ. 23» | 33 | the explicit «՚ի լերինն եփրեմայ» is 24:33 | Joshua 24.29-33 |
 | p518.017 | 1 Samuel 15.34 «… վ. ԺԶ. 13. յարիմաթեմ» | 25.1 (inferred) | the reading is Samuel's death, 15:34-35 and 25:1 to «…յԱրիմաթեմ», as the Ճաշոց prints it; see below | 1 Samuel 15.34-35 and 25.1, as served (decided 2026-12-18) |
 | p519.081 | 1 Corinthians «ԺԳ. 18» | ԺԴ (14) | «Գոհանամ զաստուծոյ … աստուած է ՚ի ձեզ» is 14:18-25 | 1 Corinthians 14.18-25 |
+| p520.004 | 1 Corinthians 15.20 «… վ. 32» | 33 | the explicit «բանք չարք» is 15:33, and the next day's reading opens «ԺԵ. 34» (p520.011) | 1 Corinthians 15.20-33 |
 | p523.058 | Hebrews «Զ. 16» | 18 | «Եղբարք որք ապաստան», "who have fled for refuge", is 6:18 | Hebrews 6.18-7.7 |
 | p525.019 | Esther «Ժ. 9 … վ. 9» | 4 (the first 9) | «Եւ ասէ մուրթքէ» opens 10:4, and «չարեացն մերոց» is in 10:9 | Esther 10.4-9 |
 | p525.052 | Mark 4.26 «… վ. 24» | 34 | the same slip as p491.012 | Mark 4.26-34 |
+| p525.089 | 2 Corinthians 1.1 «… վ. 12» | 11 | the explicit «գոհութիւնքն վասն մեր» is 1:11, and the next reading opens «Ա. 12» (p527.032) | 2 Corinthians 1.1-11 |
 | p526.033 | Matthew «ԻԴ. 34» | ԻԳ (23) | «Վասն այդորիկ … յանուն տեառն» is 23:34-39; 24:34 opens «Ամէն ասեմ ձեզ» | Matthew 23.34-39 |
 | p526.053 | Acts «ԺԴ. 25» | ԺԳ (13) | «Եւ իբրեւ լնոյր … յարուցեալ զյիսուս» is 13:25-33; Acts 14 has no verse 33 | Acts 13.25-33 |
+| p528.024 | Mark «Ը. 23» | 22 | «Գան ՚ի բեթսայիդա» is 8:22; the reading before, on the same page, ends at 8:21 (p528.018-019) | Mark 8.22-26 |
 | p528.028 | 2 Corinthians «Թ. 19» | 10 | 2 Corinthians 9 has 15 verses; «Այն որ պարգեւէ» is 9:10 | 2 Corinthians 9.10-10.6 |
 | p532.016 | John «ԺԲ. 23» | 28 | «Հայր փառաւորեա» is 12:28 | John 12.28-33 |
 | p534.016 | Matthew 16.13 «… վ. 12» | 19 | the explicit «արձակեալ յերկինս» is 16:19; the reading would end before it starts | Matthew 16.13-19 |
 | p534.054 | John «ԺԹ. 10» | 16 | «Յայնժամ ետ զնա» is 19:16 | John 19.16-22 |
+| p535.053 | Mark 10.28 «… վ. 33» | 34 | the explicit «յաւուր յարիցէ» closes the verse before the print's «Ժ. 35» (p536.041), and the print numbers «Ժ. 33» earlier (p498.049-050) | Mark 10.28-34 |
 | p536.050 | Romans «Ը. 10» | 18 | «Ինձ այսպէս թուի» is 8:18, and the explicit «տկարութեան մերում» is in 8:26 | Romans 8.18-26 |
 | p537.002 | Isaiah «ԽԴ. 16» | ԽԳ (43) | the explicit «զքաջութիւնս իմ» is 43:21 | Isaiah 43.16-21 |
+| p537.057 | 1 Corinthians «ԺԲ. 5» | 4 | «Թէպէտ եւ բաժինք» is 12:4, and the same reading is printed «ԺԲ. 4» at p510.012 and p511.043 | 1 Corinthians 12.4-11 |
 | p537.089 | Hebrews 10.32 «… վ. 30» | 36 | the explicit «աւետեացն» is 10:36; the reading would end before it starts | Hebrews 10.32-36 |
+| p537.091 | Luke 10.21 «… վ. 23» | 24 | the explicit «եւ ոչ լուան» is 10:24, and the same reading is printed to «վ. 24» at p540.026-027 | Luke 10.21-24 |
 | p538.051 | Ephesians «Գ. 7» | Դ (4) | «Այլ իւրաքանչիւր … քրիստոսի» is 4:7-13; 3:7 opens «Որոյ եղէ ես» | Ephesians 4.7-13 |
 | p540.039 | Proverbs 15.27 «… վ. 22» | 32 | the explicit «ստանայ զհանճար» is 15:32; the same reading is printed «ԺԵ. 27 … վ. 32» at p538.078 | Proverbs 15.28-32 (the print opens inside 15:27) |
 | p540.083 | Ephesians «Դ. 1» | Գ (3) | «Վասն այսորիկ ես պօղոս» is 3:1 | Ephesians 3.1-10 |
@@ -198,7 +217,6 @@ the Ճաշոց met are these:
 | 1 Kings 7.38 «Եւ արար քիրամ … վ. 40. ՚ի տանն տեառն» | p476.060-061 | The opening names Hiram. Verse 7:38 begins «Եւ արար տասն պուտնարդս» and does not name him; 7:40, two verses on, does. The close fits 7:40 or 7:51 | 7.38-40, the printed number (maintainer, 2026-12-11). The print supplies the subject at the head of a reading. On the same page it opens 2 Chronicles 4.2 «Եւ արար սողոմոն» (p476.062), where the verse names no one; elsewhere it opens John 2.12 «Յետ այսորիկ էջ յիսուս» (p460.003–004), where the verse has no «յիսուս». Exodus 30.17-21 and 2 Chronicles 4.2-6, read beside it, are about the laver(s), as 7:38 is. Antelias prints 7.40-51, Etchmiadzin 7.38-40 |
 | Numbers 20.23 «… վ. 30. տունն իսրայելի» | p518.011 | 20:29 in the 1895 text, 20:30 in Nor Ejmiatsin (30 verses); the Ճաշոց reads to the same words (printed p.170) | 20.23-29 now; 3.0.0 serves the print's 20.23-30 |
 | 1 Corinthians 1.1 «… վ. 6» | p516.074-076 | to 1:7 | ledger §7 |
-| 1 Corinthians 15.20 «… վ. 32. բանք չարք» | p520.002-004 | to 15:33 | ledger §7 |
 | Isaiah 13.1 «Այսպէս ասէ տէր … վ. 11» | p527.055-056 | the formula only; 13:1 is the heading «Տեսիլ» | 13.2-11 now; 3.0.0 serves the print's 13.1-11 |
 | Song of Songs «Ը. 14. Տէր արար զքեզ … անտխեղծ» | p523.019-022 | the Armenian addition after 8:14 (the 1895 text numbers it a second 8:6); not in the KJV or in Nor Ejmiatsin | 3.0.0 serves it as "Song of Solomon, Armenian addition 6" (`oratsoyts.md` §5.6, decision 7) |
 | Song of Songs «Ը. 14. Փախիր եղբօրորդի. վ. 24. անտխեղծ» | p544.027-028 | 8:14 and the whole addition after it | the engine serves 8.14 alone; 3.0.0 serves 8.14 and the addition, 1-6 (`oratsoyts.md` decision 7) |
