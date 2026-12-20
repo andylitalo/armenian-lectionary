@@ -94,7 +94,7 @@ it is checked against. The rule:
   title, rank, relation or number), the addition stays only if an Armenian Church source
   supports it, and the row's note names that source by URL. The source is the calendar of
   the Armenian Church's diocese in Georgia (armenianchurch.ge), which has a page for each
-  commemoration; 42 rows cite one. Of the 55 place phrases the Companion adds, 31 are kept
+  commemoration; 42 ids cite one. Of the 55 place phrases the Companion adds, 31 are kept
   (`Gordius of Caesarea`, `Mark the Bishop of Arethusa`, `Blaise the Bishop of Sebastia`,
   `of Avarayr`, …) and 24 dropped. Four are dropped because the page contradicts them:
   Callistratus `of Africa` (Chalcedon), Theodore and Eleutherius `of Bithynia` (Eleutherius
@@ -108,7 +108,16 @@ it is checked against. The rule:
   `Pelagia of Tarsus`, `Varus of Egypt`, `Anastasius the Persian Priest`, `Romulus the
   Roman Commander` and `Sergius and Bacchus, Roman Noblemen`. Dropped: Theodota `of
   Lycaonia`, Barbara `of Paphlagonia`, Thecla's `the Disciple of the Apostles`, Mamas's
-  `the Hermit` and Eupraxia's `Hermit`. `eugenius_macarius_valerius_candidus` is the print's
+  `the Hermit` and Eupraxia's `Hermit`. The virgin «Նեքտարինեայ» beside Hermione on
+  Eustathius's day is served as `Nectarina (Catherine of Alexandria)` (maintainer,
+  2026-12-19). The liturgical books name her Nectarina: «Նեկտարինեայ» in the print
+  (p536.028), and `Նեկտարինէ` in the 1967 Ճաշոց (PDF p.685, printed p.259) and the
+  Antelias Օրացոյց. Her identification with Catherine of Alexandria is in none of them; it
+  comes from the Eastern Diocese calendar (through the Companion) and the Georgian diocese's
+  life, which glosses her "Nektarine (Catherine)", daughter of Konstas, governor of
+  Alexandria. So it is served in parentheses, and the open question on the row (which
+  served the source's bare `Catherine`) is closed.
+  `eugenius_macarius_valerius_candidus` is the print's
   single group of five martyrs, not the Companion's two groups of Antioch and Trebizond
   (the page names no place). The Companion's English is also not taken where it drops
   something the Armenian says. Nine ids keep ours outright, each with the reason in its

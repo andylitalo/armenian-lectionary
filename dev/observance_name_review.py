@@ -172,12 +172,6 @@ OPEN_QUESTIONS = {
         "not 'Aristakes'/'Housik' -- but Armenian Church diocese sites are inconsistent "
         "on this convention generally (cf. Ghevond vs Ghevont). Wikipedia form or "
         "church-website form?",
-    "Saints Eustachius, his wife Theopista and their two sons, and the Holy Virgins "
-    "Hermione and Catherine":
-        "'Catherine' is suspect: the Armenian is 'Նեքտարինեայ', which starts with Ն "
-        "(N), not Կ (K) as 'Catherine' would. Eustace's own known family are his sons "
-        "Agapius and Theopistus, not daughters -- this may be an unrelated commemoration "
-        "glued onto his day. Could not identify the intended English name.",
     "Saints Eugenios, Makarios, Valerian, Candidus and Aquila":
         "folded to match the registered spelling of the same group elsewhere (Eugenius, "
         "Macarius, Valerius, Candidus, Aquila) for consistency, but the standard Orthodox "

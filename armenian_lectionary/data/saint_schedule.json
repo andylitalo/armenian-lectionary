@@ -861,7 +861,7 @@
    "Fast day — Sts. Patriarchs Barlaam, Anthimus and Irenaeus": "fast_daysaint_patriarchs",
    "Sts. George the General of Cappadocia, Adauctus of Ephesus and Romanus the Melodist": "george_the_warrior",
    "Sts. David of Dvin and the Martyrs Eulampius and Eulampia of Nicomedia": "david_of_dvin",
-   "Sts. Eustathius the Roman General, His Wife Theopista and Their Two Sons, and the Holy Virgins Hermione and Catherine": "eustachius_his_wife",
+   "Sts. Eustathius the Roman General, His Wife Theopista and Their Two Sons, and the Holy Virgins Hermione and Nectarina (Catherine of Alexandria)": "eustachius_his_wife",
    "Sts. Sahak and Hamazasp, Armenian Princes and Martyrs": "saintly_princes_sahak",
    "Seventy-Two Holy Disciples of Christ": "seventy_two_holy",
    "Sts. Phocas the Patriarch of Sinope and Irenaeus the Bishop of Lyons, Follower of the Apostles": "phocas_the_patriarch",
@@ -991,7 +991,7 @@
    },
    {
     "id": "eustachius_his_wife",
-    "label": "Sts. Eustathius the Roman General, His Wife Theopista and Their Two Sons, and the Holy Virgins Hermione and Catherine",
+    "label": "Sts. Eustathius the Roman General, His Wife Theopista and Their Two Sons, and the Holy Virgins Hermione and Nectarina (Catherine of Alexandria)",
     "order": 9,
     "support_years": 26,
     "anchor": "head",
