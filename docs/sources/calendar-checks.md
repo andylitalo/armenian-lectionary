@@ -108,9 +108,10 @@ calendars still wanted.
 ## Checks against the Armenian Liturgical Companion
 
 Read on 2026-12-09 from https://companion.achrct.org (calendar view, one day at a time, in
-the browser; the site computes each day on the client). Its author revised the site after our
-notes of 2026-12-18; the days that changed are marked "as read on 2026-12-19". It is an independent digitization of
-the Շարակնոց, Տօնացոյց and Ճաշոց, with a lectionary derived from them.
+the browser; the site computes each day on the client). Its author revised the site in
+answer to our notes of 2026-12-18; the days that changed are marked "as read on
+2026-12-19". It is an independent digitization of the Շարակնոց, Տօնացոյց and Ճաշոց, with a
+lectionary derived from them.
 
 **What kind of witness it is.** It is a second, independent *reading of the printed books*.
 It is not an official calendar. Where the print speaks, its agreement shows that two
@@ -147,7 +148,8 @@ continuation. Of the other 16 entries only 2021-02-14 was read again on 2026-12-
 (unchanged).
 
 It uses the print's verse numbering throughout (Song 1.1–11, Wis 5.16–23, Wis 6.12–21,
-John 16.1–5, Rom 13.11–14.25), as the Antelias lists do.
+John 16.1–5, Rom 13.11–14.25), as the Antelias lists do. The one exception since its
+revision is 2021-08-06, whose English reads John 6.63–71 (its Armenian 6.64–72).
 
 ### 2. The days still without an Օրացոյց
 
@@ -180,8 +182,8 @@ What this shows:
   after its author's revision of 2026-12-18 ("matching the printed calendars"), 2016 follows
   IR-1: no repeat of St. Peter, the Theologian alone on July 30. 2024 and 1996 are unchanged:
   Tryphon (named with Anton on 2024-01-18) and the Theologian (named with Athanasius and Cyril
-  on 1996-01-27) are still kept twice. Which printed calendar the 2016 change rests on is not
-  stated. **The 2016 (or 1932), 2024 and 1996 Օրացոյց are still the only thing that can
+  on 1996-01-27) are still kept twice. The author has no Օրացոյց for 2016 (to the maintainer,
+  2026-12-19), and the change answered our notes, so it is no evidence for the rule. **The 2016 (or 1932), 2024 and 1996 Օրացոյց are still the only thing that can
   settle it.**
 - **IR-4 and IR-5 (a feast on a Barekendan or Lenten Sunday).** The Companion reads both
   sets in both cases, the feast's first. That is the shape of Antelias 2021-02-14. It is
@@ -194,8 +196,8 @@ What this shows:
 
 ### 3. Not looked up
 
-December 5 as a saint's day (2025-12-05 is a plain Friday fast, so the Nicholas order could
-not be read). The 2048 and 2488 year types: outside the range the Companion's author
+December 5 as a saint's day before 2026 (2025-12-05 is a plain Friday fast, so the Nicholas
+order could not be read there; 2026-12-05 is read below). The 2048 and 2488 year types: outside the range the Companion's author
 verified.
 
 ### 4. Second pass: the sources behind the Companion (2026-12-09)
@@ -205,8 +207,8 @@ The maintainer pointed to the Companion's own evidence views (Jashots scan, Orat
 
 - **Scans.** The Jashots (Jerusalem 1967), two Gospel books, the Sharagnots, and **one
   Օրացոյց: Etchmiadzin 2026**. Days of other years have no Oratsooyts button. The "About
-  this day" notes say the author also used printed yearly calendars for 2013–2026, but
-  their day entries are not on the site.
+  this day" notes say the author also used printed yearly calendars for 2013–2026 (but has
+  none for 2016, to the maintainer, 2026-12-19); their day entries are not on the site.
 - **"About this day"** for 2008-01-13 and 2019-04-07 explains the fast status only. It gives
   no ground for how the two sets of readings are combined, so the Companion's order there
   stays its own inference.
@@ -250,7 +252,7 @@ Church's practice, not two derivations.
 | Question | Verdict | Ground |
 |---|---|---|
 | 2021-08-06, IR-3 | **Resolved**: 2 Timothy 3.1–7, John 6.64–72. The Companion agrees since its correction of 2026-12-18 | Antelias 2021, Vemkar 2021, sacredtradition.am pattern |
-| IR-1 (a), 2016 | **Resolved in practice**: no repeat of Peter; all eight days from July 23 to August 4 as the rule lays them | sacredtradition.am 2016 and Vemkar 2016; the Companion since 2026-12-18 (as read on 2026-12-19; its calendar source not stated). The print as printed repeats |
+| IR-1 (a), 2016 | **Resolved in practice**: no repeat of Peter; all eight days from July 23 to August 4 as the rule lays them. The Companion agrees since its revision of 2026-12-18 (as read on 2026-12-19), which answered our notes and is not evidence | sacredtradition.am 2016 and Vemkar 2016. The print as printed repeats |
 | IR-1 (b), 2024-01-18 name | **Not resolved**: sacredtradition.am names Anton alone; Vemkar names Tryphon too. Readings are the same either way | needs the 2024 Օրացոյց |
 | IR-1, 1996 / 2080 type, 2048, 2488 | Rest on the rule | 1996 Օրացոյց would show the first |
 | IR-5, 2019-04-07 content | **Resolved**: morning Gospel and the Sunday's three readings are kept beside the Annunciation's seven (re-examined against the print and kept, 2026-12-13) | Vemkar 2019 and the Companion keep all four; sacredtradition.am 2019 keeps the morning Gospel and drops the Midday three; Antelias 2021-02-14 by analogy |
@@ -258,7 +260,8 @@ Church's practice, not two derivations.
 | IR-4, 2008-01-13 | Both sets in every witness (site, Companion); none is a dated calendar | needs the 2008 Օրացոյց |
 | John 21.1–14 | Print, Companion, Etchmiadzin rubric shape agree | — |
 | Presentation eve | **Resolved** from both Sees | Antelias 2023, Etchmiadzin 2026 |
-| December 5 on a Saturday | **New**: the Օրացոյց and the print's name order with IR-2 give Nicholas's readings; the engine serves the other canon | Etchmiadzin 2026 scan; 2020 by report; the Companion for 2026-12-05 (Nicholas first; Ezekiel 3.16–19, 2 Timothy 3.10–15, John 10.11–16; as read on 2026-12-19) |
+| December 5 on a Saturday | **New**: the Օրացոյց and the print's name order with IR-2 give Nicholas's readings; the engine serves the other canon. The Companion agrees since its correction of 2026-12-18 (2026-12-05: Nicholas first; Ezekiel 3.16–19, 2 Timothy 3.10–15, John 10.11–16; as read on 2026-12-19), from the same Etchmiadzin scan | Etchmiadzin 2026 scan; 2020 by report |
 
-The Companion's author holds the printed calendars for 2013–2026. The entries for
-2016-07-23, 2019-04-07 and 2024-01-18 would close three rows above without a search.
+The Companion's notes say its author used the printed calendars for 2013–2026, though the
+author has none for 2016. The entries for 2019-04-07 and 2024-01-18, where held, would close
+two rows above without a search.
