@@ -16,6 +16,10 @@ development test-oracle only; that source is not contacted at runtime and
 its raw cache is not distributed with this repository. Official
 Օրացոյց editions (Antelias, Etchmiadzin) verify the engine, and the
 Ճաշոց (Jerusalem, 1967) is a second opinion on how to read the print.
+The Vemkar Daily Lectionary (Eastern Diocese) and the Armenian Liturgical
+Companion (ACHRCT, https://companion.achrct.org/) were consulted as second
+witnesses on open questions, and the Companion's page scans of the Ճաշոց
+and of the Etchmiadzin Օրացոյց 2026 were read through it.
 Where any source disagrees with the printed Տօնացոյց, the print is
 treated as authoritative (see dev/source_corrections.py and
 docs/verification/).
