@@ -32,7 +32,6 @@ A misprint is not:
 | p467.036 | Job «Զ. 13» | 2 | the incipit «Եթէ կշռելով ոք» is 6:2 (6:1 is the heading) | Job 6.2-7.13 |
 | p468.006 | Micah «Գ. 1» | Դ (4) | «Եւ եղիցի յաւուրս … մինչեւ յաւիտեան» is 4:1-7; 3:1 opens «Եւ ասասցէ. Լուարուք» | Micah 4.1-7 |
 | p469.055 | Isaiah «ԽԴ. 22 … վ. ԽԴ. 8» | ԽԳ. 22 (43.22) | «Ոչ այժմ ինչ» is 43:22 and «այլ բաց յինէն» 44:8; the end names its chapter, so the start's was another | Isaiah 43.22-44.8 |
-| p469.069 | Matthew «ԺԴ. 43» | ԺԳ (13) | Matthew 14 has 36 verses; «Յայնժամ արդարքն … եւ զհին» is 13:43-52. The same slip as p512.051 | Matthew 13.43-52 |
 | p470.084 | Job 21 «վ. 24» (a broken 4) | 34 | the explicit is 21:34 | Job 21.1-34 |
 | p472.002 | Matthew 20.29 «… վ. ԻԱ. 47» | ԻԱ. 17 (21.17) | Matthew 21 has 46 verses; the explicit «եւ անդ ագաւ» is 21:17 | Matthew 20.29-21.17 |
 | p475.057 | Hebrews 10.19 «… վ. 21» | 31 | the explicit «աստուծոյ կենդանւոյ» (p475.058) is 10:31, and 10:21 ends "over the house of God"; the same reading is printed «Եբր. Ժ. 19 … վ. 31. աստուծոյ կենդանւոյ» at p479.006-007. The Ճաշոց prints it to the same words (`chashots.md`) | Hebrews 10.19-31 |
@@ -74,7 +73,7 @@ A misprint is not:
 | p494.054 | Acts 21.15 «… վ. 29» | 26 | the explicit «՚ի նոցանէ պատարագ» is 21:26 | Acts 21.15-26 |
 | p498.077 | Acts 23.12 «… վ. 25» | 35 | the explicit is 23:35 | Acts 23.12-35 |
 | p499.011 | Acts 24.1 «… վ. 20» | 26 | the explicit is 24:26 | Acts 24.1-26 |
-| p500.002 | Jude 1.16 «… վ. 19» | 16 | «Սոքա են տրտնջողք … վասն օգտի» is 1:16 alone, and the print gives a one-verse reading as «Բ. 21 … վ. 21» (p459.066). The 9 may be a 6 upside down | Jude 1.16 |
+| p500.002 | Jude 1.16 «… վ. 19» | 16 | «Սոքա են տրտնջողք … վասն օգտի» is 1:16 alone; the day before reads to «վ. 15» (p499.074-075) and the day after opens at «Ա. 17» (p500.023) | Jude 1.16 |
 | p505.023 | Galatians «Գ. 1» | Դ (4) | «Զայս ասեմ … ժառանգ աստուծոյ» is 4:1-7; the Ճաշոց prints chapter 4 (`chashots.md`) | **Galatians 4.1-7 since 2.2.1**; the site copies the misprint as 3.1-7 (`dev/source_corrections.CITATION_CORRECTIONS`, 2026-12-11) |
 | p505.062 | Romans 2.12 «… վ. 21» | 24 | the explicit «որպէս եւ գրեալ է» is 2:24 | Romans 2.12-24 |
 | p506.018 | Wisdom «Է. 31 … վ. 21» | 21 … 24 (7.21-24) | Wisdom 7 has 30 verses; «Զի ամենեցուն [ճարտարապետն]» is in 7:21 and «վասն յստակութեան» ends 7:24 | Wisdom 7.21-24 |
@@ -105,7 +104,7 @@ A misprint is not:
 | p540.083 | Ephesians «Դ. 1» | Գ (3) | «Վասն այսորիկ ես պօղոս» is 3:1 | Ephesians 3.1-10 |
 | p542.034 | Matthew 19.27 «… վ. 23» | 29 | the explicit «ժառանգեսցէ» is 19:29; the reading would end before it starts | Matthew 19.27-29 |
 | p542.052 | John 1.35 «… վ. 31» | 51 | the explicit «որդւոյ մարդոյ» is 1:51; the reading would end before it starts | John 1.35-51 |
-| p544.029 | Hosea «ԺԳ. 6» | ԺԴ (14) | the explicit «եղիցի եփրեմայ» closes Armenian 14:8, and the same reading is printed «ԺԴ. 6» at p519.029 and p535.023 | Hosea 14.6-7 |
+| p544.029 | Hosea «ԺԳ. 6» | ԺԴ (14) | the explicit «եղիցի եփրեմայ» is 14:8 in the 1895 text (14:9 in Nor Ejmiatsin), and the same reading is printed «ԺԴ. 6» at p519.029 and p535.023 | Hosea 14.6-7 |
 | p544.064 | Philippians «Գ. 1» | Դ (4) | «Այսուհետեւ եղբարք» opens both 3:1 and 4:1, but the explicit «՚ի քրիստոս յիսուս» is 4:7; 3:7 ends «վասն Քրիստոսի» | Philippians 4.1-7 |
 | p545.002 | 1 Thessalonians «Գ. 1» | Դ (4) | «Այսուհետեւ եղբարք … կատարեալք իցէք» is 4:1-11 | 1 Thessalonians 4.1-11 |
 | p547.021 | 1 Corinthians «Գ. 9» | Դ (4) | «Ինձ այսպէս թուի» is 4:9 and «ինձ եղիջիք» 4:16 | 1 Corinthians 4.9-16 |
