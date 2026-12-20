@@ -147,9 +147,9 @@ is therefore a correction, not an independent witness for the summer Wednesday a
 continuation. Of the other 16 entries only 2021-02-14 was read again on 2026-12-19
 (unchanged).
 
-It uses the print's verse numbering throughout (Song 1.1–11, Wis 5.16–23, Wis 6.12–21,
-John 16.1–5, Rom 13.11–14.25), as the Antelias lists do. The one exception since its
-revision is 2021-08-06, whose English reads John 6.63–71 (its Armenian 6.64–72).
+It uses the print's verse numbering throughout (Song 1.1–11, Wis 5.16–23, Wis 6.12–21, John
+16.1–5, Rom 13.11–14.25), as the Antelias lists do. Among these entries, the one exception
+since its revision is 2021-08-06, whose English reads John 6.63–71 (its Armenian 6.64–72).
 
 ### 2. The days still without an Օրացոյց
 
@@ -181,10 +181,10 @@ What this shows:
   twice. That confirmed our transcription of sections Զ, Ժ and Ձ. As read on 2026-12-19,
   after its author's revision of 2026-12-18 ("matching the printed calendars"), 2016 follows
   IR-1: no repeat of St. Peter, the Theologian alone on July 30. 2024 and 1996 are unchanged:
-  Tryphon (named with Anton on 2024-01-18) and the Theologian (named with Athanasius and Cyril
-  on 1996-01-27) are still kept twice. The author has no Օրացոյց for 2016 (to the maintainer,
-  2026-12-19), and the change answered our notes, so it is no evidence for the rule. **The 2016 (or 1932), 2024 and 1996 Օրացոյց are still the only thing that can
-  settle it.**
+  Tryphon (named with Anton on 2024-01-18) and the Theologian (named with Athanasius and
+  Cyril on 1996-01-27) are still kept twice. The author has no Օրացոյց for 2016 (maintainer,
+  2026-12-19), and the change answered our notes, so it is no evidence for the rule. **The
+  2016 (or 1932), 2024 and 1996 Օրացոյց are still the only thing that can settle it.**
 - **IR-4 and IR-5 (a feast on a Barekendan or Lenten Sunday).** The Companion reads both
   sets in both cases, the feast's first. That is the shape of Antelias 2021-02-14. It is
   support for candidate (iii) of IR-4 and for keeping the Sunday's three readings in IR-5,
@@ -197,8 +197,8 @@ What this shows:
 ### 3. Not looked up
 
 December 5 as a saint's day before 2026 (2025-12-05 is a plain Friday fast, so the Nicholas
-order could not be read there; 2026-12-05 is read below). The 2048 and 2488 year types: outside the range the Companion's author
-verified.
+order could not be read there; 2026-12-05 is read below). The 2048 and 2488 year types:
+outside the range the Companion's author verified.
 
 ### 4. Second pass: the sources behind the Companion (2026-12-09)
 
@@ -208,7 +208,7 @@ The maintainer pointed to the Companion's own evidence views (Jashots scan, Orat
 - **Scans.** The Jashots (Jerusalem 1967), two Gospel books, the Sharagnots, and **one
   Օրացոյց: Etchmiadzin 2026**. Days of other years have no Oratsooyts button. The "About
   this day" notes say the author also used printed yearly calendars for 2013–2026 (but has
-  none for 2016, to the maintainer, 2026-12-19); their day entries are not on the site.
+  none for 2016: maintainer, 2026-12-19); their day entries are not on the site.
 - **"About this day"** for 2008-01-13 and 2019-04-07 explains the fast status only. It gives
   no ground for how the two sets of readings are combined, so the Companion's order there
   stays its own inference.
@@ -224,7 +224,7 @@ The maintainer pointed to the Companion's own evidence views (Jashots scan, Orat
 | Date | Entry | Bears on |
 |---|---|---|
 | 2026-02-13 (Fri) | Evening: «Նախատօնակ … իւր սարօքն: Գիրք, Աւտրն., Անդաստան» | Presentation eve: books and a Gospel, as Antelias 2023 and the print. Now confirmed from the Mother See |
-| 2026-12-05 (Sat) | «Սրբոյն Նիկողայոսի եւ Գրիգորի Սքանչելագործ հայրապետացն, եւ միւս Նիկողայոսի հայրապետին եւ Միւռոնայ եպիսկոպոսին». «Ճշ. ընթ. (Եզեկ. 3.16–19; Բ Տիմ. 3.10–15; Յովհ. 10.11–16)» | **New difference.** Nicholas is named first, as in the print (p575.024, p559.070), and the readings are his. The site and the engine name Gregory the Wonderworker first and serve Wisdom 10.9–12, Malachi 2.5–7, 1 Peter 5.1–7, John 10.11–16 (validated table, 2020 and 2026). The Companion's file says the 2020 printed calendar has the same three readings as 2026 |
+| 2026-12-05 (Sat) | «Սրբոյն Նիկողայոսի եւ Գրիգորի Սքանչելագործ հայրապետացն, եւ միւս Նիկողայոսի հայրապետին եւ Միւռոնայ եպիսկոպոսին». «Ճշ. ընթ. (Եզեկ. 3.16–19; Բ Տիմ. 3.10–15; Յովհ. 10.11–16)» | Nicholas is named first, as in the print (p575.024, p559.070), and the readings are his. The site names Gregory the Wonderworker first and serves Wisdom 10.9–12, Malachi 2.5–7, 1 Peter 5.1–7, John 10.11–16 (2020 and 2026); the engine has served Nicholas's readings since 2026-12-09 (IR-2). The Companion's file says the 2020 printed calendar has the same three readings as 2026 |
 
 ### Read from Vemkar
 
@@ -260,7 +260,7 @@ Church's practice, not two derivations.
 | IR-4, 2008-01-13 | Both sets in every witness (site, Companion); none is a dated calendar | needs the 2008 Օրացոյց |
 | John 21.1–14 | Print, Companion, Etchmiadzin rubric shape agree | — |
 | Presentation eve | **Resolved** from both Sees | Antelias 2023, Etchmiadzin 2026 |
-| December 5 on a Saturday | **Resolved** (IR-2, built 2026-12-09): the Օրացոյց and the print's name order give Nicholas's readings, and the engine serves them (`dev/source_corrections.apply_nicholas_joined_saturday`). The Companion agrees since its correction of 2026-12-18 (2026-12-05: Nicholas first; Ezekiel 3.16–19, 2 Timothy 3.10–15, John 10.11–16; as read on 2026-12-19), from the same Etchmiadzin scan | Etchmiadzin 2026 scan; 2020 by report |
+| December 5 on a Saturday | **Resolved** (IR-2, built 2026-12-09): the Օրացոյց and the print's name order give Nicholas's readings, and the engine serves them (`dev/source_corrections.apply_nicholas_joined_saturday`). The Companion agrees since its correction of 2026-12-18 (2026-12-05: Nicholas first; Ezekiel 3.16–19, 2 Timothy 3.10–15, John 10.11–16; as read on 2026-12-19), which holds the same Etchmiadzin scan | Etchmiadzin 2026 scan; 2020 by report |
 
 The Companion's notes say its author used the printed calendars for 2013–2026, though the
 author has none for 2016. The entries for 2019-04-07 and 2024-01-18, where held, would close
