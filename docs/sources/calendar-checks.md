@@ -260,7 +260,7 @@ Church's practice, not two derivations.
 | IR-4, 2008-01-13 | Both sets in every witness (site, Companion); none is a dated calendar | needs the 2008 Օրացոյց |
 | John 21.1–14 | Print, Companion, Etchmiadzin rubric shape agree | — |
 | Presentation eve | **Resolved** from both Sees | Antelias 2023, Etchmiadzin 2026 |
-| December 5 on a Saturday | **New**: the Օրացոյց and the print's name order with IR-2 give Nicholas's readings; the engine serves the other canon. The Companion agrees since its correction of 2026-12-18 (2026-12-05: Nicholas first; Ezekiel 3.16–19, 2 Timothy 3.10–15, John 10.11–16; as read on 2026-12-19), from the same Etchmiadzin scan | Etchmiadzin 2026 scan; 2020 by report |
+| December 5 on a Saturday | **Resolved** (IR-2, built 2026-12-09): the Օրացոյց and the print's name order give Nicholas's readings, and the engine serves them (`dev/source_corrections.apply_nicholas_joined_saturday`). The Companion agrees since its correction of 2026-12-18 (2026-12-05: Nicholas first; Ezekiel 3.16–19, 2 Timothy 3.10–15, John 10.11–16; as read on 2026-12-19), from the same Etchmiadzin scan | Etchmiadzin 2026 scan; 2020 by report |
 
 The Companion's notes say its author used the printed calendars for 2013–2026, though the
 author has none for 2016. The entries for 2019-04-07 and 2024-01-18, where held, would close
