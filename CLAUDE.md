@@ -34,6 +34,7 @@ with no install step.
 | `dev/observance_names_hy.json` | Dev-only Armenian feast/fast map, scraped once from sacredtradition.am and now rebuilt offline from `dev/reference_data_hy/` by `dev/fetch_translations.py` (`OBSERVANCE_MAP_PATH`). Never read at runtime and not bundled into the wheel — unlike its book-name counterpart below, superseded here by `observance_catalog.json`. Feeds the `source_hy` column in `dev/observance_name_review.tsv`, `dev/audit_source_anomalies.py`'s cross-language contradiction detectors, and `tests/test_language.py`'s orthography guards. |
 | `tests/` | `unittest` suite. |
 | `docs/sources/print-citations.tsv` | Every citation the printed Տօնացոյց gives, matched to the served ones (exact / near / none). Written by `python -m dev.print_pass` from grabar-ocr's `book.bookwide.txt`, which is kept outside the repository; **regenerate it after any change to the served citations.** `tests/test_print_pass.py` checks its served citations against the engine in CI (no book text needed) and, where the text is present, re-builds it byte for byte. Nothing at runtime reads it. |
+| `docs/observance-names-<year>.tsv` | What every day of 2026 and 2027 is called, in English and Armenian, and by which catalog ids. Written by `python dev/observance_year_table.py 2026 2027 --write`; **regenerate it in every names rebuild.** `tests/test_observance_year_tables.py` regenerates both in-process and fails on any difference. Nothing at runtime reads it. |
 | `.github/workflows/release.yml` | Builds and publishes to PyPI (Trusted Publishing) on a `v*` tag. |
 
 ## Local development
@@ -339,8 +340,10 @@ is also what lets it cover **2027**; its ratchet is `tests/test_duplicate_commem
 and the by-design recurrences are declared in `observance_ids._RECURRING_OBSERVANCES`. See
 docs §7b. `observance_year_table.py` writes the reviewing artifact that surfaced it —
 a year per page, each day's ids positionally aligned with the words they stand for. Its
-output is **not checked in**: 4 duplicates are still open, so a published table would be a
-table to republish. Generate it when they close (docs/README.md).
+output **is checked in** (`docs/observance-names-2026.tsv`, `-2027.tsv`), and
+`tests/test_observance_year_tables.py` regenerates both in-process (no cache, so in CI too)
+and fails on any difference, printing the command that rewrites them. Rewrite them in every
+names rebuild (last step below).
 
 **After any change to `dev/source_corrections`**, rebuild in this order and re-run the
 suite — the table and the `hy` map are keyed on the corrected English, so a partial
@@ -353,6 +356,7 @@ python dev/build_ground_truth.py               # freeze observance_name_review.t
 python dev/build_observance_catalog.py         # observance_catalog.json + observance_readings_index.json
 python dev/build_table.py                      # lectionary_data.json
 python dev/refresh_artifact_names.py --write   # saint_schedule labels
+python dev/observance_year_table.py 2026 2027 --write   # docs/observance-names-<year>.tsv
 ```
 Step 1 never fetches: if a representative date's page is missing from
 `dev/reference_data_hy/`, it lists the page's URL and stops before writing anything. A day
@@ -421,6 +425,8 @@ in step when a register changes.
 After a change that alters a day's readings, run `build_table.py`, then
 `build_observance_catalog.py`, then `build_table.py` again: the readings index is keyed
 on the served readings, and the table stamps ids through it. Stop when neither changes.
+Then run `python dev/observance_year_table.py 2026 2027 --write`: the year tables carry each
+day's `Source` and season as well as its names.
 
 `second_volume_cycles.json` is built by `dev/build_cycles_from_laydown.py` from
 `docs/sources/second_volume_laydown.tsv` (one row per printed Second Volume day, with line

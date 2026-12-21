@@ -35,6 +35,7 @@ Usage:
 
 import csv
 import datetime
+import io
 import os
 import sys
 
@@ -90,13 +91,28 @@ def rows_for_year(year):
     return rows
 
 
+def table_path(year):
+    """Where ``year``'s table is committed: ``docs/observance-names-<year>.tsv``."""
+    return os.path.join(DOCS_DIR, f"observance-names-{year}.tsv")
+
+
+def render(rows):
+    """The TSV text of ``rows``, exactly as ``--write`` puts it on disk.
+
+    ``tests/test_observance_year_tables.py`` compares the committed files to this, so the
+    two can never format a table differently.
+    """
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=COLUMNS, delimiter="\t", lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return buf.getvalue()
+
+
 def write_year(year, rows):
-    path = os.path.join(DOCS_DIR, f"observance-names-{year}.tsv")
+    path = table_path(year)
     with open(path, "w", encoding="utf-8", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=COLUMNS, delimiter="\t",
-                                lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
+        fh.write(render(rows))
     return path
 
 
