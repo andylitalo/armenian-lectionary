@@ -52,15 +52,17 @@ CHANGING = ("print", "misprint", "decided")
 HOLDS = {
     "p458.010-011": "Exodus 15.22 «… վ. 26. եւ փորձեաց զնա» (words end 15:25): held while "
                     "the maintainer gathers a larger Օրացոյց corpus (2026-12-21)",
-    "p468.077-078": "Isaiah 45.16 «… վ. 26» (words 1895 45:17-25): Ճաշոց checklist item 8",
-    "p469.036-037": "Job 38.1 «… վ. ԼԹ. 36. ոչ յաւելից»: Ճաշոց checklist item 6",
+    "p518.091-092": "Obadiah «Ա. 20. Այսպէս ասէ տէր եւ ելցեն»: after the formula the words "
+                    "open 1:21; a Zohrab-type division is untested (2026-12-21)",
+    "p541.036-037": "Luke 8.40 «… վ. 47. ՚ի խաղաղութիւն»: the words close 8:48 in every "
+                    "witness; waits for the Ճաշոց (lookup 1, 2026-12-21)",
 }
 
 # Decisions other than the print's number: line -> (citation served, why).
 DECIDED = {
-    "p480.046-047": ("Job 38.1-29",
-                     "the print's «վ. 28. ծնաւ յերկինս» is 1895 38:29; the Ճաշոց reads one "
-                     "verse more, to 38:30 (maintainer, 2026-12-21)"),
+    "p492.011-012": ("Mark 6.6-13",
+                     "the print opens «Զ. 7. Եւ շրջէր շուրջ» inside 6:6, a half-verse start "
+                     "(errata, before section 1); read from 6:6 (maintainer, 2026-12-21)"),
     "p516.074-075": ("St. Paul's First Epistle to the Corinthians 1.1-9",
                      "printed «վ. 6. յիսուսի քրիստոսի»; the Ճաշոց reads through 1:9, the "
                      "explicit may abbreviate 1:9's ending, and nothing in the print drops "
@@ -88,6 +90,7 @@ PARTIAL = {
     "p546.063-064": "end: of 2:7 only its opening clause",
     "p541.076-077": "end: of 24:13 only its opening clause",
     "p519.029-030": "end: of 14:9 only its first word, «Եփրեմայ»",
+    "p492.011-012": "start: the print opens inside 6:6, at «Եւ շրջէր շուրջ»",
 }
 
 NOTES = {
@@ -96,7 +99,10 @@ NOTES = {
                     "խօսէր» is 8:49, and the Ճաշոց heads the reading «Ը. 49» "
                     "(maintainer, 2026-12-21)",
     "p469.091-092": "the engine's 7.10-8.4 is dropped (maintainer, 2026-12-19)",
-    "p507.026": "provisional: versification-test.md",
+    "p507.026": "a Zohrab-type division: the reading ends inside its 1:23 (errata section 4)",
+    "p468.077-078": "a Zohrab-type division (errata section 4); the Ճաշոց heads it «ԽԵ. 17»",
+    "p465.002-003": "a Zohrab-type division: «Փութասջիր գալ» closes its 4:8 (errata section 4)",
+    "p480.046-047": "the Ճաշոց reads one verse more, to 38:30",
 }
 
 # Day-first pairings that cross days: (line, served citation). The reading belongs to another
@@ -122,17 +128,20 @@ OWN_DAY = {
     # The sixth Tuesday of Lent serves one reading, so no other reading places the day.
     ("p469.091-092", "Isaiah 7.10-8.10"): ("thirtieth_day_of_great_lent",),
     ("p469.036-037", "Job 38.2-40.5"): ("twenty_third_day_of_great_lent",),
+    # A decided reading on a line the source serves as printed (Mark 6.7-13).
+    ("p492.011-012", "Mark 6.7-13"): ("twenty_seventh_day_of_eastertide",),
+    # The Sixth Sunday of Eastertide; the Transfiguration prints the same reading (p515.029).
+    ("p494.029-030", "Mark 8.27-9.13"): ("sixth_sunday_of_eastertide",),
     # Lazarus Saturday, and its composite with the Annunciation, whose readings pull the
     # pairing towards the Nativity's sixth day (p459.026, the same reading).
     ("p471.012", "1 Thessalonians 4.13-18"): ("lazarus",),
     # The same reading printed exactly on another proper the day shares readings with:
     # p486.023 (the Beheading), p494.029 (Sixth Sunday of Eastertide), p462.020 (Gregory the
-    # Theologian), p538.045 and others (the apostles' Wisdom 9.13-10.2).
+    # Theologian).
     ("p460.066-067", "Malachi 4.4-6"): ("feast_of_the_birth_of_st_john_the_forerunner",),
     ("p515.029", "Mark 8.27-9.13"): ("transfiguration_of_our_lord",),
     ("p515.058-059", "Mark 9.1-13"): ("transfiguration_of_our_lord",),
     ("p518.084", "Hosea 10.12"): ("twelve_prophets_hosea_amos",),
-    ("p542.045-046", "Wisdom 9.13-10.2"): ("apostles_andrew_and_philip",),
     # The Atom generals' day where the table serves the source's own readings (packed with
     # the Sukiasians and the Presentation): its Wisdom is p464.051, not the Princes' p536.047.
     ("p464.051-052", "Wisdom 6.11-20"): ("atom",),

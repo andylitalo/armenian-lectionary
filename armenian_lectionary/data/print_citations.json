@@ -1,7 +1,7 @@
 {
  "meta": {
   "source": "docs/sources/print-serve.tsv (python -m dev.print_pass.serve)",
-  "substitutions": 75
+  "substitutions": 74
  },
  "substitutions": [
   {
@@ -10,7 +10,7 @@
     "sixth_day_of_nativity"
    ],
    "from": "St. Paul's First Epistle to the Thessalonians 4.13-18",
-   "to": "St. Paul's First Epistle to the Thessalonians 4.12-18"
+   "to": "St. Paul's First Epistle to the Thessalonians 4.12-17"
   },
   {
    "line": "p460.044-045",
@@ -61,6 +61,14 @@
    "to": "John 16.1-5"
   },
   {
+   "line": "p465.002-003",
+   "ids": [
+    "friday_fast"
+   ],
+   "from": "St. Paul's Second Epistle to Timothy 4.9-22",
+   "to": "St. Paul's Second Epistle to Timothy 4.8-22"
+  },
+  {
    "line": "p465.048-049",
    "ids": [
     "ghevond"
@@ -93,12 +101,28 @@
    "to": "1 Samuel 3.21-4.18"
   },
   {
+   "line": "p468.077-078",
+   "ids": [
+    "eighteenth_day_of_great_lent"
+   ],
+   "from": "Isaiah 45.17-25",
+   "to": "Isaiah 45.16-26"
+  },
+  {
    "line": "p469.022",
    "ids": [
     "fourth_sunday_of_great_lent"
    ],
    "from": "Isaiah 56.1-57.20",
    "to": "Isaiah 56.1-57.21"
+  },
+  {
+   "line": "p469.036-037",
+   "ids": [
+    "twenty_third_day_of_great_lent"
+   ],
+   "from": "Job 38.2-40.5",
+   "to": "Job 38.1-39.35"
   },
   {
    "line": "p469.091-092",
@@ -141,12 +165,12 @@
    "to": "Job 38.1-29"
   },
   {
-   "line": "p491.037-038",
+   "line": "p492.011-012",
    "ids": [
-    "twenty_fourth_day_of_eastertide"
+    "twenty_seventh_day_of_eastertide"
    ],
-   "from": "Acts of the Apostles 14.7-17",
-   "to": "Acts of the Apostles 14.7-18"
+   "from": "Mark 6.7-13",
+   "to": "Mark 6.6-13"
   },
   {
    "line": "p493.086-087",
@@ -155,6 +179,14 @@
    ],
    "from": "St. John's First Epistle General 2.28-3.6",
    "to": "St. John's First Epistle General 2.28-3.1"
+  },
+  {
+   "line": "p494.029-030",
+   "ids": [
+    "sixth_sunday_of_eastertide"
+   ],
+   "from": "Mark 8.27-9.13",
+   "to": "Mark 8.27-9.12"
   },
   {
    "line": "p494.044",
@@ -237,14 +269,6 @@
    "to": "John 16.1-5"
   },
   {
-   "line": "p507.074-075",
-   "ids": [
-    "john_the_forerunner_baptist"
-   ],
-   "from": "Proverbs 15.21-26",
-   "to": "Proverbs 15.21-25"
-  },
-  {
    "line": "p507.076-077",
    "ids": [
     "john_the_forerunner_baptist"
@@ -315,14 +339,6 @@
    ],
    "from": "Hosea 10.12",
    "to": "Hosea 10.11-12"
-  },
-  {
-   "line": "p518.091-092",
-   "ids": [
-    "twelve_prophets_hosea_amos"
-   ],
-   "from": "Obadiah 1.21",
-   "to": "Obadiah 1.20-21"
   },
   {
    "line": "p519.004",
@@ -469,14 +485,6 @@
    "to": "Wisdom 6.22-26"
   },
   {
-   "line": "p541.036-037",
-   "ids": [
-    "friday_fast"
-   ],
-   "from": "Luke 8.40-48",
-   "to": "Luke 8.40-47"
-  },
-  {
    "line": "p541.076-077",
    "ids": [
     "ninth_sunday_of_the_holy_cross"
@@ -499,14 +507,6 @@
    ],
    "from": "Luke 9.37-43",
    "to": "Luke 9.37-44"
-  },
-  {
-   "line": "p542.045-046",
-   "ids": [
-    "apostles_andrew_and_philip"
-   ],
-   "from": "Wisdom 9.13-10.2",
-   "to": "Wisdom 9.12-10.2"
   },
   {
    "line": "p543.005-006",
@@ -566,15 +566,6 @@
    ],
    "from": "Nahum 2.1-6",
    "to": "Nahum 2.1-7"
-  },
-  {
-   "line": "p547.023-024",
-   "ids": [
-    "patriarchs_ignatius_the_bishop",
-    "patriarchs_ignatius_the_bishop_and_companions"
-   ],
-   "from": "Mark 9.32-36",
-   "to": "Mark 9.32-37"
   },
   {
    "line": "p547.071-072",

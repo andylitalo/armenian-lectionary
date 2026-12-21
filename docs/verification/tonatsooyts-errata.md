@@ -37,7 +37,7 @@ A misprint is not:
 | p467.036 | Job «Զ. 13» | 2 | the incipit «Եթէ կշռելով ոք» is 6:2 (6:1 is the heading) | Job 6.2-7.13 |
 | p468.006 | Micah «Գ. 1» | Դ (4) | «Եւ եղիցի յաւուրս … մինչեւ յաւիտեան» is 4:1-7; 3:1 opens «Եւ ասասցէ. Լուարուք» | Micah 4.1-7 |
 | p468.054 | 2 Corinthians 6.1 «… վ. 18» | Է. 1 (7.1) | the explicit «զսրբութիւն ահիւն աստուծոյ» is 7:1, printed «վ. Է. 1» at p486.082-083 and p507.029-030; 6:18 ends «ասէ Տէր Ամենակալ» | 2 Corinthians 6.1-7.1 |
-| p469.037 | Job 38.1 «… վ. ԼԹ. 36» | 35 | Job 39 has 35 verses in the 1895 text, Nor Ejmiatsin and shavigh.am's Grabar, and the explicit «ոչ յաւելից» is its last words; the Ճաշոց ends there too. The start «ԼԸ. 1» is the heading verse (§4) | Job 38.2-40.5 |
+| p469.037 | Job 38.1 «… վ. ԼԹ. 36» | 35 | Job 39 has 35 verses in the 1895 text, Nor Ejmiatsin and shavigh.am's Grabar, and the explicit «ոչ յաւելից» is its last words; the Ճաշոց ends there too. The start «ԼԸ. 1» is the heading verse (§4) | Job 38.1-39.35, in the print's numbers (KJV 38.2-40.5) |
 | p469.055 | Isaiah «ԽԴ. 22 … վ. ԽԴ. 8» | ԽԳ. 22 (43.22) | «Ոչ այժմ ինչ» is 43:22 and «այլ բաց յինէն» 44:8; the end names its chapter, so the start's was another | Isaiah 43.22-44.8 |
 | p470.084 | Job 21 «վ. 24» (a broken 4) | 34 | the explicit is 21:34 | Job 21.1-34 |
 | p472.002 | Matthew 20.29 «… վ. ԻԱ. 47» | ԻԱ. 17 (21.17) | Matthew 21 has 46 verses; the explicit «եւ անդ ագաւ» is 21:17 | Matthew 20.29-21.17 |
@@ -50,7 +50,7 @@ A misprint is not:
 | p478.079 | Isaiah 52.13 «… վ. ԾԴ. 12» | ԾԳ (53) | the explicit «մատնեցաւ» is 53:12; the same reading is printed to «ԾԳ. 12» at p479.039 | Isaiah 52.13-53.12 |
 | p479.057 | Matthew 27.57 «… վ. 11» | 61 | the explicit «հանդէպ գերեզմանին» is 27:61; the reading would end before it starts | Matthew 27.57-61 |
 | p480.037 | Exodus «ԺԳ. 24» | ԺԴ (14) | Exodus 13 has 22 verses; «Եւ եղեւ յառաւօտու» is 14:24 | Exodus 14.24-15.21 |
-| p480.047 | Job 38.1 «… վ. 28. ծնաւ յերկինս» | 29 | «ծնաւ յերկինս» closes 38:29 in the 1895 text and shavigh.am's Grabar (38:30 in Nor Ejmiatsin); no Bible numbers it 28, and the print's «ԼԸ. 4» (p541.060) keeps the 1895 numbers. Decided by the maintainer, 2026-12-21: the reading is 38.1-29. The Ճաշոց reads on to 38:30 | Job 38.2-29 |
+| p480.047 | Job 38.1 «… վ. 28. ծնաւ յերկինս» | 29 | «ծնաւ յերկինս» closes 38:29 in the 1895 text and shavigh.am's Grabar (38:30 in Nor Ejmiatsin); no Bible numbers it 28, and the print's «ԼԸ. 4» (p541.060) keeps the 1895 numbers. Decided by the maintainer, 2026-12-21: the reading is 38.1-29. The Ճաշոց reads on to 38:30 | Job 38.1-29 |
 | p480.050 | «Գիրք գ. Թագ.» (3 Kingdoms = 1 Kings) 2.1 | 4 Kingdoms (2 Kings) | «Եւ եղեւ ՚ի վերացուցանել … զոր խօսեցաւ» (p480.051-052) is 2 Kings 2:1-22, Elijah taken up; 1 Kings 2:1 is David's death | 2 Kings 2.1-22 |
 | p484.057 | Luke 24.13 «… վ. 36» | 35 | the explicit «՚ի բեկանել հացին» is 24:35. The same reading is printed to «վ. 35» four times (p485.023-024 and after), and «ԻԴ. 36» opens the next reading (p485.043) | Luke 24.13-35 |
 | p485.069 | Acts «Գ 13» | Դ (4) | the incipit «Հայեցեալ ՚ի համարձակութիւնն» is 4:13; the Wednesday ends at 4:12 (p485.046-047) | Acts 4.13-31 |
@@ -96,7 +96,7 @@ A misprint is not:
 | p506.024 | Luke «Գ. 14» | Դ (4) | «Եւ դարձաւ յիսուս … ՚ի բերանոյ նորա» is 4:14-22; the Ճաշոց prints chapter 4 (`chashots.md`) | **Luke 4.14-22 since 2.2.1**; the site copies the misprint as 3.14-22 (`dev/source_corrections.CITATION_CORRECTIONS`, 2026-12-11) |
 | p506.043 | John «Գ. 32» | 22 | «Յետ այսորիկ … աստուած զհոգին» is 3:22-34 | John 3.22-34 |
 | p507.075 | Proverbs 15.21 «… վ. 25» | 26 | the explicit «պարկեշտք են» is 15:26 in the 1895 text, Nor Ejmiatsin and shavigh.am's Grabar. The print's other numbers in the chapter match them («ԺԵ. 27», p538.078; «վ. 32», p538.079; «ԺԵ. 33», p542.007), and the Ճաշոց's reading has six paragraphs from 21 | Proverbs 15.21-26 |
-| p508.080 | Matthew 24.27 «… վ. 36» | 35 | the explicit «բանք իմ մի անցցեն» is 24:35, and the same reading is printed to «վ. 35» three times (p472.032-033, p531.023-024, p532.060-061). The print's other 24.27-36 (p539.071-072) ends «բայց միայն հայր», which is 24:36 | Matthew 24.27-36: a verse long, as the site has it |
+| p508.080 | Matthew 24.27 «… վ. 36» | 35 | the explicit «բանք իմ մի անցցեն» is 24:35, and the same reading is printed to «վ. 35» three times (p472.032-033, p531.023-024, p532.060-061). The print's other 24.27-36 (p539.071-072) ends «բայց միայն հայր», which is 24:36 | none: Matthew 24.27-35 is the Gospel of the feast's evening procession, which the engine does not serve. The Discovery of the Cross's 24.27-36 is printed so (p539.071) |
 | p511.011 | 2 Timothy 3.10 «… վ. 16» | 15 | the explicit «՚ի քրիստոս յիսուս» is 3:15, and the same reading is printed to «վ. 15» three times (p536.032-033, p545.067-068, p548.005-006) | 2 Timothy 3.10-15 |
 | p511.024 | Daniel 2.1 «… վ. 19» | 49 | the explicit «՚ի դրան արքային» is 2:49 | Daniel 2.1-49 |
 | p512.051 | Matthew «ԺԴ. 43» | ԺԳ (13) | Matthew 14 has 36 verses; the incipit «Յայնժամ արդարքն» (p512.052) is 13:43. The line image reads ԺԴ; the transcription's first reading has ԺԳ, its other two ԺԴ (maintainer's review, 2026-12-16) | Matthew 13.43-52 |
@@ -126,12 +126,12 @@ A misprint is not:
 | p537.089 | Hebrews 10.32 «… վ. 30» | 36 | the explicit «աւետեացն» is 10:36; the reading would end before it starts | Hebrews 10.32-36 |
 | p537.091 | Luke 10.21 «… վ. 23» | 24 | the explicit «եւ ոչ լուան» is 10:24, and the same reading is printed to «վ. 24» at p540.026-027 | Luke 10.21-24 |
 | p538.051 | Ephesians «Գ. 7» | Դ (4) | «Այլ իւրաքանչիւր … քրիստոսի» is 4:7-13; 3:7 opens «Որոյ եղէ ես» | Ephesians 4.7-13 |
-| p540.039 | Proverbs 15.27 «… վ. 22» | 32 | the explicit «ստանայ զհանճար» is 15:32; the same reading is printed «ԺԵ. 27 … վ. 32» at p538.078 | Proverbs 15.28-32 (the print opens inside 15:27) |
+| p540.039 | Proverbs 15.27 «… վ. 22» | 32 | the explicit «ստանայ զհանճար» is 15:32; the same reading is printed «ԺԵ. 27 … վ. 32» at p538.078 | Proverbs 15.27-32 (the print opens inside 15:27) |
 | p540.083 | Ephesians «Դ. 1» | Գ (3) | «Վասն այսորիկ ես պօղոս» is 3:1 | Ephesians 3.1-10 |
 | p542.034 | Matthew 19.27 «… վ. 23» | 29 | the explicit «ժառանգեսցէ» is 19:29; the reading would end before it starts | Matthew 19.27-29 |
 | p542.046 | Wisdom «Թ. 12» | 13 | «Զի ո՞վ է մարդ» is 9:13 (9:12 opens «եւ եղիցին ընդունելի»), and the print gives it as «Թ. 13» at five other lines (p505.051, p525.058, p538.045, p544.080, p548.063) | Wisdom 9.13-10.2 |
 | p542.052 | John 1.35 «… վ. 31» | 51 | the explicit «որդւոյ մարդոյ» is 1:51; the reading would end before it starts | John 1.35-51 |
-| p544.029 | Hosea «ԺԳ. 6» | ԺԴ (14) | the explicit «եղիցի եփրեմայ» is 14:8 in the 1895 text (14:9 in Nor Ejmiatsin), and the same reading is printed «ԺԴ. 6» at p519.029 and p535.023 | Hosea 14.6-7 |
+| p544.029 | Hosea «ԺԳ. 6» | ԺԴ (14) | the explicit «եղիցի եփրեմայ» is 14:8 in the 1895 text (14:9 in Nor Ejmiatsin), and the same reading is printed «ԺԴ. 6» at p519.029 and p535.023 | Hosea 14.6-8 |
 | p544.064 | Philippians «Գ. 1» | Դ (4) | «Այսուհետեւ եղբարք» opens both 3:1 and 4:1, but the explicit «՚ի քրիստոս յիսուս» is 4:7; 3:7 ends «վասն Քրիստոսի» | Philippians 4.1-7 |
 | p545.002 | 1 Thessalonians «Գ. 1» | Դ (4) | «Այսուհետեւ եղբարք … կատարեալք իցէք» is 4:1-11 | 1 Thessalonians 4.1-11 |
 | p547.021 | 1 Corinthians «Գ. 9» | Դ (4) | «Ինձ այսպէս թուի» is 4:9 and «ինձ եղիջիք» 4:16 | 1 Corinthians 4.9-16 |
@@ -201,9 +201,9 @@ elsewhere, or ends the same reading one lower in another printing. A likely caus
 
 | Line | The print has | It should be | How we know | The engine |
 |---|---|---|---|---|
-| p459.027 | 1 Thessalonians 4.12 «… վ. 18» | 17 | «բանիւքս այսոքիւք» closes Armenian 4:17, the chapter's last verse (KJV 4:18), and the print gives the same reading to «վ. 17» twice (p471.012, p471.024) | 1 Thessalonians 4.13-18 |
+| p459.027 | 1 Thessalonians 4.12 «… վ. 18» | 17 | «բանիւքս այսոքիւք» closes Armenian 4:17, the chapter's last verse (KJV 4:18), and the print gives the same reading to «վ. 17» twice (p471.012, p471.024) | 1 Thessalonians 4.12-17, in the print's numbers (KJV 4.13-18) |
 | p491.038 | Acts 14.7 «… վ. 18» | 17 | «յիւրաքանչիւր տեղիս» closes Armenian 14:17 (KJV 14:18), and the next day's reading, on the same page, opens «ԺԴ. 18» (p491.056) | Acts 14.7-17 |
-| p494.030 | Mark 8.27 «… վ. Թ. 13» | Թ. 12 | «վասն նորա» closes Armenian 9:12 (KJV 9:13). The next Gospel that day opens «Թ. 13. Եւ եկեալ» (p494.047), and the same reading ends «վ. Թ. 12» at p515.029 | Mark 8.27-9.13, the same verses in the KJV's numbers |
+| p494.030 | Mark 8.27 «… վ. Թ. 13» | Թ. 12 | «վասն նորա» closes Armenian 9:12 (KJV 9:13). The next Gospel that day opens «Թ. 13. Եւ եկեալ» (p494.047), and the same reading ends «վ. Թ. 12» at p515.029 | Mark 8.27-9.12, in the print's numbers (KJV 8.27-9.13) |
 | p547.024 | Mark 9.32 «… վ. 37» | 36 | «առաքեացն զիս» closes Armenian 9:36 (KJV 9:37), and the print opens «Թ. 37. Պատասխանի ետ» at p528.036 | Mark 9.32-36 |
 
 ## 2. Misprints in the calendar

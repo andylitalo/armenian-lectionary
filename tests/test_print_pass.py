@@ -247,24 +247,27 @@ class TestCommittedTable(unittest.TestCase):
         lines = {r["line"].split("-")[0] for r in self.rows}
         self.assertLessEqual(set(text.MISPRINTS), lines)
 
-    def test_every_misprint_in_the_errata_is_registered_with_its_meaning(self):
-        # Errata section 1 names the line its comment is on, which may be the line before
+    def test_the_errata_misprints_are_text_misprints(self):
+        # Errata section 1 (with 1.1, the margin-number slips) and text.MISPRINTS are one
+        # set. The errata names the line its comment is on, which may be the line before
         # the citation starts (p476.019 for p476.020) or after (p489.041 for the citation
-        # p489.040-041). Every row is in text.MISPRINTS, and
-        # its last cell, what the engine serves, is the meaning.
-        # TODO(#105): with #105's section 1 landed, the two are the same set.
+        # p489.040-041). Its last cell, what the engine serves, gives the meaning.
         with open(ERRATA, encoding="utf-8") as f:
             errata = f.read()
-        section1 = errata[errata.index("## 1."):errata.index("## 2.")]
+        section1 = errata[errata.index("\n## 1. "):errata.index("\n## 2. ")]
         rows = re.findall(r"^\| (p\d{3}\.\d{3}) \|.*\| ([^|]+) \|$", section1, re.M)
         self.assertTrue(rows)
+        registered = set()
         for line, engine_cell in rows:
             page, n = line[:5], int(line[5:])
             keys = [k for k in (line, f"{page}{n - 1:03d}", f"{page}{n + 1:03d}")
                     if k in text.MISPRINTS]
             self.assertTrue(keys, line)
+            registered.add(keys[0])
             meant = served_citation(text.MISPRINTS[keys[0]][1])
             self.assertIn(meant.rpartition(" ")[2], engine_cell, (line, meant))
+        self.assertEqual(registered, set(text.MISPRINTS))
+        self.assertEqual(len(rows), len(text.MISPRINTS))
 
     def test_every_reviewed_line_falls_inside_a_row(self):
         spans = [_span(r["line"]) for r in self.rows if r["line"]]
