@@ -290,4 +290,4 @@ the first-named), and type Ձ overrides a validated-table hit.
 - p573.049 «28. Բշ.» for 26 (type Ը, Jan 25 is the Sunday at p573.047).
 - p463.062 Acts «Ե. 47» for Է.
 - p462.073 «վ. 24» for 34 (already in TYPOS.md).
-- p465.002 «բ. Տիմ. Դ. 8. Փութասջիր գալ» — the incipit is 2 Tim 4:9 in the 1895 text; since 2026-12-21 a Zohrab-type division, not a typo (`tonatsooyts-errata.md` §4).
+- p465.002 «բ. Տիմ. Դ. 8. Փութասջիր գալ» — the incipit is 2 Tim 4:9 in the 1895 text; a Zohrab-type division, not a typo (`tonatsooyts-errata.md` §4).

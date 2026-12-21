@@ -78,7 +78,7 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 | 2020-04-12 | «Մր 16.1-8» | Mark 16.2-8 «Եւ ընդ առաւօտն» (p483.030) | Etchmiadzin prints 16.2-8 |
 | 2020-04-21 | «Մր 1.12-34» | Mark 1.21-34 (p488.038) |  |
 | 2020-05-10 | «Յհ 7.14-24» | John 7.14-23 (p465.004) | Antelias prints 7.14-23 on the February day |
-| 2020-07-22 | «Ա.Կր 1.1-8» | 1 Cor 1.1-6, words to 1:7 (p516.074-076) |  |
+| 2020-07-22 | «Ա.Կր 1.1-8» | 1 Cor 1.1-6, words to 1:7 or 1:8 (p516.074-076) |  |
 | 2020-08-02 | «Ա.Կր 6.15-7.11» | 1 Cor 6.18-7.11 (p518.055) | Etchmiadzin 2020 prints 6.18-7.11 |
 | 2020-09-08 | «Ես 61.9-10» | Isaiah 61.9 | Etchmiadzin prints 61.9 |
 | 2020-10-18 | «Ղկ 4.14-24» | Luke 4.14-23 (p516.092) | Etchmiadzin prints 4.14-23 |
@@ -148,7 +148,7 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 | 2021-04-04 | «Մր 16.1-8» | Mark 16.2-8 «Եւ ընդ առաւօտն» (p483.030) | Etchmiadzin prints 16.2-8 |
 | 2021-04-13 | «Մր 1.12-34» | Mark 1.21-34 (p488.038) |  |
 | 2021-05-02 | «Յհ 7.14-24» | John 7.14-23 (p465.004) | Antelias prints 7.14-23 on the February day |
-| 2021-07-14 | «Ա.Կր 1.1-8» | 1 Cor 1.1-6, words to 1:7 (p516.074-076) |  |
+| 2021-07-14 | «Ա.Կր 1.1-8» | 1 Cor 1.1-6, words to 1:7 or 1:8 (p516.074-076) |  |
 | 2021-07-25 | «Ա.Կր 6.15-7.11» | 1 Cor 6.18-7.11 (p518.055) | Etchmiadzin 2020 prints 6.18-7.11 |
 | 2021-09-08 | «Ես 61.9-10» | Isaiah 61.9 | Etchmiadzin prints 61.9 |
 | 2021-10-17 | «Ղկ 4.14-24» | Luke 4.14-23 (p516.092) | Etchmiadzin prints 4.14-23 |
@@ -213,7 +213,7 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 | 2022-04-17 | «Մր 16.1-8» | Mark 16.2-8 «Եւ ընդ առաւօտն» (p483.030) | Etchmiadzin prints 16.2-8 |
 | 2022-04-26 | «Մր 1.12-34» | Mark 1.21-34 (p488.038) |  |
 | 2022-05-15 | «Յհ 7.14-24» | John 7.14-23 (p465.004) | Antelias prints 7.14-23 on the February day |
-| 2022-07-27 | «Ա.Կր 1.1-8» | 1 Cor 1.1-6, words to 1:7 (p516.074-076) |  |
+| 2022-07-27 | «Ա.Կր 1.1-8» | 1 Cor 1.1-6, words to 1:7 or 1:8 (p516.074-076) |  |
 | 2022-09-08 | «Ես 61.9-10» | Isaiah 61.9 | Etchmiadzin prints 61.9 |
 | 2022-10-16 | «Ղկ 4.14-24» | Luke 4.14-23 (p516.092) | Etchmiadzin prints 4.14-23 |
 | 2022-11-14 | «Ես 48.17-22» | Isaiah 48.17 … «վ. 21» (p527.013) | the explicit is 48:22 in the 1895 text and 48:21 in Nor Ejmiatsin: a verse division, not a slip |
@@ -285,7 +285,7 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 | 2023-04-09 | «Մր 16.1-8» | Mark 16.2-8 «Եւ ընդ առաւօտն» (p483.030) | Etchmiadzin prints 16.2-8 |
 | 2023-04-18 | «Մր 1.12-34» | Mark 1.21-34 (p488.038) |  |
 | 2023-05-07 | «Յհ 7.14-24» | John 7.14-23 (p465.004) | Antelias prints 7.14-23 on the February day |
-| 2023-07-19 | «Ա.Կր 1.1-8» | 1 Cor 1.1-6, words to 1:7 (p516.074-076) |  |
+| 2023-07-19 | «Ա.Կր 1.1-8» | 1 Cor 1.1-6, words to 1:7 or 1:8 (p516.074-076) |  |
 | 2023-07-30 | «Ա.Կր 6.15-7.11» | 1 Cor 6.18-7.11 (p518.055) | Etchmiadzin 2020 prints 6.18-7.11 |
 | 2023-09-04 | «Ես 48.17-22» | Isaiah 48.17 … «վ. 21» (p527.013) | the explicit is 48:22 in the 1895 text and 48:21 in Nor Ejmiatsin: a verse division, not a slip |
 | 2023-09-08 | «Ես 61.9-10» | Isaiah 61.9 | Etchmiadzin prints 61.9 |
@@ -355,7 +355,7 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 | 2025-04-20 | «Մր 16.1-8» | Mark 16.2-8 «Եւ ընդ առաւօտն» (p483.030) | Etchmiadzin prints 16.2-8 |
 | 2025-04-29 | «Մր 1.12-34» | Mark 1.21-34 (p488.038) |  |
 | 2025-05-18 | «Յհ 7.14-24» | John 7.14-23 (p465.004) | Antelias prints 7.14-23 on the February day |
-| 2025-07-30 | «Ա.Կր 1.1-8» | 1 Cor 1.1-6, words to 1:7 (p516.074-076) |  |
+| 2025-07-30 | «Ա.Կր 1.1-8» | 1 Cor 1.1-6, words to 1:7 or 1:8 (p516.074-076) |  |
 | 2025-09-08 | «Ես 61.9-10» | Isaiah 61.9 | Etchmiadzin prints 61.9 |
 | 2025-10-19 | «Ղկ 4.14-24» | Luke 4.14-23 (p516.092) | Etchmiadzin prints 4.14-23 |
 | 2025-12-16 | «Եր 15.16-20» | Jeremiah 15.19-20 (p537.033) | the same reading in October is printed 15.19-20 |

@@ -186,15 +186,18 @@ maintainer, 2026-12-18.
 
 These four citations start with an Armenian number and end with a KJV-type number one higher.
 The print's own numbering contradicts each end: it numbers the next verse with the same number
-nearby, or ends the same reading one lower elsewhere. The cause is known:
+elsewhere, or ends the same reading one lower in another printing. A likely cause, seen on two leaves:
 
 - In the Zohrab Bible of 1805, verses run on, and each number stands in the margin of the line
   where its verse begins. So a reading's last words often share a line with the next verse's
   number.
 - In Mark 9 and Acts 14 the explicit sits on exactly that line (New Testament, printed pp.90
   and 278), so a compiler who read the margin beside the explicit got the printed number.
-- The 1 Thessalonians leaf was not seen. Mark 8.27-9.13 follows the same pattern.
-- The Ճաշոց reads each of the first three to the end of the whole Armenian verse.
+- The 1 Thessalonians leaf, and the Mark 9:12–13 line, were not seen; both have the same
+  Armenian-start, KJV-end shape.
+- Numbers inherited from an earlier list counted the KJV way remain possible.
+- The Ճաշոց reads Acts 14.7-17, Mark 9.32-36 and 1 Thessalonians 4.12-17 to the end of the
+  whole Armenian verse.
 
 | Line | The print has | It should be | How we know | The engine |
 |---|---|---|---|---|
@@ -245,7 +248,7 @@ written by `dev/print_pass` (`python -m dev.print_pass`). The cases the Օրաց
 | Isaiah 48.17 «… վ. 21. ամբարշտաց ասէ տէր» | p527.013 | 48:22 in the 1895 text, 48:21 in Nor Ejmiatsin (21 verses) | 48.17-21, as served. Antelias prints 48.17-22 |
 | 1 Kings 7.38 «Եւ արար քիրամ … վ. 40. ՚ի տանն տեառն» | p476.060-061 | The opening names Hiram. Verse 7:38 begins «Եւ արար տասն պուտնարդս» and does not name him; 7:40, two verses on, does. The close fits 7:40 or 7:51 | 7.38-40, the printed number (maintainer, 2026-12-11). The print supplies the subject at the head of a reading. On the same page it opens 2 Chronicles 4.2 «Եւ արար սողոմոն» (p476.062), where the verse names no one; elsewhere it opens John 2.12 «Յետ այսորիկ էջ յիսուս» (p460.003–004), where the verse has no «յիսուս». Exodus 30.17-21 and 2 Chronicles 4.2-6, read beside it, are about the laver(s), as 7:38 is. Antelias prints 7.40-51, Etchmiadzin 7.38-40 |
 | Numbers 20.23 «… վ. 30. տունն իսրայելի» | p518.011 | 20:29 in the 1895 text, 20:30 in Nor Ejmiatsin (30 verses); the Ճաշոց reads to the same words (printed p.170) | 20.23-29 now; 3.0.0 serves the print's 20.23-30 |
-| 2 Timothy «Դ. 8. Փութասջիր գալ … վ. 22» | p465.002-003 | «Փութասջիր գալ» opens 4:9 in the 1895 text and Nor Ejmiatsin, and closes 4:8 in shavigh.am's Grabar, a Zohrab-type division. The day before ends «վ. Դ. 8. զյայտնութիւն նորա» (p464.076-078), inside that 4:8 | 4.9-22 now; 3.0.0 serves the print's 4.8-22. In §1 until 2026-12-21 |
+| 2 Timothy «Դ. 8. Փութասջիր գալ … վ. 22» | p465.002-003 | «Փութասջիր գալ» opens 4:9 in the 1895 text and Nor Ejmiatsin, and closes 4:8 in shavigh.am's Grabar, a Zohrab-type division. The day before ends «վ. Դ. 8. զյայտնութիւն նորա» (p464.076-078), inside that 4:8 | 4.9-22 now; 3.0.0 serves the print's 4.8-22 |
 | Isaiah «ԽԵ. 16. Նորոգեցարուք առ իս … վ. 26. որդւոցն իսրայելի» | p468.077-078 | 45:17-25 in the 1895 text and Nor Ejmiatsin (25 verses). shavigh.am's Grabar ends 45:16 with «Նորոգեցարուք առ իս կղզիք» and splits the 1895 text's 45:23, so both printed numbers are its own. The Ճաշոց heads the reading «ԽԵ. 17» | 45.17-25 now; 3.0.0 serves the print's 45.16-26 |
 | Proverbs «Ա. 20. Իմաստութիւն … վ 23. յանդիմանութեան» | p507.026-027 | the 1895 text and Nor Ejmiatsin close 1:22 with «…յանդիմանութեանց»; shavigh.am's Grabar opens 1:23 with that clause, so the reading ends inside its 23. The Ճաշոց stops at the same words | 1.20-22 now; 3.0.0 serves the print's 1.20-23 |
 | 1 Corinthians 1.1 «… վ. 6» | p516.074-076 | to 1:7 or 1:8 | 1.1-9, as served: the Ճաշոց reads 1:1-9 (maintainer, 2026-12-21) |
