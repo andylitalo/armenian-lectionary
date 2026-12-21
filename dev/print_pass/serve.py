@@ -55,7 +55,8 @@ HOLDS = {
     "p518.091-092": "Obadiah «Ա. 20. Այսպէս ասէ տէր եւ ելցեն»: after the formula the words "
                     "open 1:21; a Zohrab-type division is untested (2026-12-21)",
     "p541.036-037": "Luke 8.40 «… վ. 47. ՚ի խաղաղութիւն»: the words close 8:48 in every "
-                    "witness; waits for the Ճաշոց (lookup 1, 2026-12-21)",
+                    "witness, and the Ճաշոց reads to 8:48 too (2026-12-21); whether «47» is "
+                    "a misprint waits for the numbering decision held for the Ճաշոց OCR",
 }
 
 # Decisions other than the print's number: line -> (citation served, why).
