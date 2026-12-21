@@ -47,7 +47,8 @@ cross-check it against.
 
 **2027 is not actually alone.** 2027-02-13 is Easter+(-43) (Gregorian Easter 2027-03-28);
 **2016-02-13 is the same offset** (Easter 2016-03-27, also -43) and carries the identical
-served name, `"Sixth day of Great Lent — St. Theodore the Tyron"`. 2016 is inside the
+served name, `"Sixth day of Great Lent — St. Theodore the Tyron"` (the 2.x name; 3.0.0 serves
+`St. Theodore the General`, as the print has it). 2016 is inside the
 ground-truth range, and `dev/reference_data/2016-02-13.json` (sacredtradition.am) reads:
 
 ```
@@ -74,7 +75,8 @@ and zero extra.
 
 ## Bottom line for 2027-02-13
 
-- **Name** — `"Sixth day of Great Lent — St. Theodore the Tyron"` — is validated-table
+- **Name** — `"Sixth day of Great Lent — St. Theodore the Tyron"` (the 2.x name; 3.0.0
+  serves `St. Theodore the General`) — is validated-table
   text (recurs identically across 7 other cache years at other offsets); not in question.
 - **Readings** — the `generative-composite` best-guess is now backed by an exact match at
   the one available same-offset analog (2016), on top of the general p.462 citation for

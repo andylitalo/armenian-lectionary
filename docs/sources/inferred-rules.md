@@ -29,7 +29,7 @@ book's own.
 | Id | Rule | Status |
 |---|---|---|
 | IR-0 | The Great Paschal table continues by its 532-year pattern | adopted 2026-12-07 |
-| IR-1 | In a leap year no pooled saint is kept twice and none is omitted | adopted 2026-12-09 |
+| IR-1 | In a leap year no pooled saint is kept twice and none is omitted | adopted 2026-12-09; kept 2026-12-19 |
 | IR-2 | On a day printed "A, — and B" the first-named canon's readings are read | adopted 2026-12-09, confirmed by the Antelias Օրացոյց |
 | IR-3 | In the borrowed summer week, a Wednesday or Friday already read in January gives way to the next unread one | adopted 2026-12-09 |
 | IR-4 | The Nativity octave day on the Barekendan Sunday of the Catechumens | adopted 2026-12-09; the 2008 Օրացոյց is still wanted; acceptable for now, to be reviewed again (2026-12-16) |
@@ -190,12 +190,14 @@ only past year of that pair), and for 1932 (pair ԷԶ). The Mother See's Օրա�
 (b)). No calendar yet printed can show ՂՁ, ՀԿ or ԿԾ; the first is 2048.
 
 **A second reading of the print (2026-12-09).** The Armenian Liturgical Companion
-(companion.achrct.org), an independent digitization of the Տօնացոյց, does not apply this
-rule: on 2016-07-23 it keeps St. Peter again, on 2024-01-18 and 2024-08-01 Tryphon twice,
-on 1996-01-27 and 1996-08-03 the Theologian twice. It lays the second letter's section down
-as printed, which confirms the transcription and is no evidence of what the Church
-published. The rule still rests on sacredtradition.am for 2016 alone; the Օրացոյց for 2016
-(or 1932), 2024 and 1996 would settle it either way.
+(companion.achrct.org), an independent digitization of the Տօնացոյց, did not apply this
+rule when read on 2026-12-09: on 2016-07-23 it kept St. Peter again, on 2024-01-18 and
+2024-08-01 Tryphon twice, on 1996-01-27 and 1996-08-03 the Theologian twice. It laid the
+second letter's section down as printed, which confirms the transcription and is no
+evidence of what the Church published. The rule still rests on sacredtradition.am and
+Vemkar for 2016 (below), which probably go back to one calendar (`calendar-checks.md`,
+"Read from Vemkar"); the Օրացոյց for 2016 (or 1932), 2024 and 1996 would settle it either
+way.
 
 **A second publication (2026-12-09).** The Eastern Diocese's Vemkar Daily Lectionary,
 posted day by day in 2016, has Athanasius and Cyril's readings on July 23, the
@@ -204,8 +206,15 @@ Theologian's on July 30, and the other six days to August 4 as (a) lays them. On
 sacredtradition.am; the readings do not differ. Part (b) changes names only and still
 wants the 2024 Օրացոյց.
 
-**Status.** Adopted by the maintainer, 2026-12-09. Fill convention (a) follows
-sacredtradition.am pending the Օրացոյց.
+**The Companion's revision (2026-12-19).** In answer to our notes, the Companion's author
+wrote on 2026-12-18 that the sequence now continues in order, "matching the printed
+calendars". As read on 2026-12-19, 2016 no longer repeats St. Peter (Athanasius and Cyril on
+July 23, the Theologian alone on July 30), but 2024 still repeats Tryphon and 1996 the
+Theologian. The author has no Օրացոյց for 2016 (maintainer, 2026-12-19), so the change is
+no new evidence.
+
+**Status.** Adopted by the maintainer, 2026-12-09, and kept on 2026-12-19 after the
+Companion's change. Fill convention (a) follows sacredtradition.am pending the Օրացոյց.
 
 ---
 

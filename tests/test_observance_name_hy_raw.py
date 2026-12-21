@@ -30,17 +30,18 @@ from ``canonical_commem``: the glued source spelling folds through ``approved_hy
 canon the engine serves from the same declared pool reports as EXPANSION rather than as a
 contradiction. 6 -> 3.
 
-The 4 that remain are all source-side, and all accepted:
+The 3 that remain are all source-side, and all accepted:
 
-  * 2 word-form variants (``Առաջաւորի``/``Առաջաւորաց``, ``Ծննդեան``/``Ս. Ծննդեան``) where
-    the engine serves the source's dominant spelling, but which the DOMINANT_FORM
-    classifier is deliberately too crude to group -- it compares spacing and case, not
-    morphology. Neither minority spelling is in the TSV to correct: a row holds ONE
-    ``source_hy``, sampled from one day, and these are what the source printed on another.
-    The engine serves the source's own dominant spelling in both cases, so it is the source
-    disagreeing with itself, not a defect -- see docs/observance-name-corrections.md section 8;
+  * 1 word-form variant (2003-02-13, ``Առաջաւորի``/``Առաջաւորաց``) where the engine serves
+    the source's dominant spelling, but which the DOMINANT_FORM classifier is deliberately
+    too crude to group -- it compares spacing and case, not morphology. The minority
+    spelling is not in the TSV to correct: a row holds ONE ``source_hy``, sampled from one
+    day, and this is what the source printed on another. The engine serves the source's
+    own dominant spelling, so it is the source disagreeing with itself, not a defect -- see
+    docs/observance-name-corrections.md section 8;
   * 1 compound occurrence (2011-02-13) where BOTH of those same two variants land on the
-    same day (the Nativity-Sunday count and the Catechumens eve). DOMINANT_FORM requires
+    same day (``Ծննդեան``/``Ս. Ծննդեան`` in the Nativity-Sunday count, and the Catechumens
+    eve). DOMINANT_FORM requires
     every mismatched component's normalized shape to also appear among that day's
     omissions with a matching dominant spelling; a morphological variant (``-աց``/``-ի``)
     is not the same normalized shape as its dominant form under this classifier's
@@ -52,6 +53,11 @@ The 4 that remain are all source-side, and all accepted:
     (``blessing_of_the_pomegranates``, docs section 9), which fixed the other two Jan 1 days
     outright; this one stays because the source glues the New Year to the SAINTS here rather
     than printing it as its own component, and a row holds one source_hy, not two.
+
+A fourth, 2005-12-09, was the Conception printed with a capital «Սրբուհւոյ» beside the bare
+fast marker. Since #100 a reviewed row also folds the case- and spacing-only variants of its
+``source_hy`` (``hy_discrepancy.source_feast``), so that day now reads as the bare ``Պահք``
+decline it is (HY_DECLINED_DAYS below).
 
 (The deliberate ``Ա``-for-``Բ`` Sunday-after-Pentecost ordinal correction used to be a
 twelfth. It is now folded, along with ``Սկիզբն պահոց`` -> ``Սկիզբն շաբաթական պահոց``.)
@@ -80,10 +86,12 @@ from tests._reference_cache import requires_reference_cache_hy          # noqa: 
 
 # Days where the engine emits an Armenian component the source does not have.
 # Monotonic DOWN. The target is 0, as on the English side.
-HY_CONTRADICTION_CEILING = int(os.environ.get("HY_CONTRADICTION_CEILING", "4"))
+HY_CONTRADICTION_CEILING = int(os.environ.get("HY_CONTRADICTION_CEILING", "3"))
 
 # Days where the engine drops an Armenian component the source states. Monotonic DOWN.
-HY_OMISSION_CEILING = int(os.environ.get("HY_OMISSION_CEILING", "4"))
+# 2: the Holy Saturdays' trailing «Նաւակատիք» and «Պահք» (2001-04-14, 2007-04-07; docs section 4b,
+# "Known gap"). 4 -> 2 when it was set to the real count.
+HY_OMISSION_CEILING = int(os.environ.get("HY_OMISSION_CEILING", "2"))
 
 # Days carrying the right components in a different order. Monotonic DOWN.
 HY_ORDER_CEILING = int(os.environ.get("HY_ORDER_CEILING", "1"))
@@ -92,14 +100,15 @@ HY_ORDER_CEILING = int(os.environ.get("HY_ORDER_CEILING", "1"))
 # families, both declared:
 #   * 2 -- the cached Jan 1 days before 2015 on which sacredtradition.am prints "Կաղանդ.
 #     տարեմուտ", a civil New Year note the 1915 Tonatsoyts does not carry (docs section 9);
-#   * 18 -- the bare "Պահք" marker, dropped on every day that has another name
-#     (docs section 6e);
+#   * 19 -- the bare "Պահք" marker, dropped on every day that has another name
+#     (docs section 6e); 2005-12-09 counts since #100, when the Conception's case variant
+#     beside it stopped reading as a contradiction;
 #   * 2 -- "ԽԱ օր Մեծի պահոց" on the cached Lazarus Saturdays (2001-04-07, 2002-03-23),
 #     a Lenten day number the 1915 Tonatsoyts does not give the day (docs section 5,
 #     issue #82).
 # An EQUALITY: a decline is excluded from the omission count by construction, so nothing
 # else would notice it spreading to days it was never meant to cover.
-HY_DECLINED_DAYS = int(os.environ.get("HY_DECLINED_DAYS", "22"))
+HY_DECLINED_DAYS = int(os.environ.get("HY_DECLINED_DAYS", "23"))
 
 # Days where the source names one canon of a packed pool and the engine serves others from
 # the same pool. Correct as served -- but only conditionally, which is why this keeps
@@ -110,8 +119,9 @@ HY_DECLINED_DAYS = int(os.environ.get("HY_DECLINED_DAYS", "22"))
 #
 # 4 -> 2 when the Mark/Pionius canon stopped being packed unconditionally (docs 7b), and
 # 2 -> 1 when engine._drop_owned_companions generalized that condition to the whole
-# post-Theophany pool. Monotonic DOWN: a rise means a new packing nobody has looked at.
-HY_EXPANSION_CEILING = int(os.environ.get("HY_EXPANSION_CEILING", "1"))
+# post-Theophany pool, and 1 -> 0 when it was set to the real count. Monotonic DOWN: a rise
+# means a new packing nobody has looked at.
+HY_EXPANSION_CEILING = int(os.environ.get("HY_EXPANSION_CEILING", "0"))
 
 # Days where the source spells a name several ways and we serve its dominant form. Correct,
 # but monotonic DOWN anyway: a rise means a new unreviewed spelling appeared in the source.
@@ -122,7 +132,11 @@ HY_EXPANSION_CEILING = int(os.environ.get("HY_EXPANSION_CEILING", "1"))
 # Dec 9 and surface the ALREADY-registered Ս./ս. capitalization variant on the Conception
 # feast (docs/observance-name-corrections.md section 4) -- not a new spelling, just three
 # more days the cache had never sampled before.
-HY_DOMINANT_FORM_CEILING = int(os.environ.get("HY_DOMINANT_FORM_CEILING", "7"))
+#
+# 7 -> 2 with #100: a reviewed row now folds the case-only variants of its source_hy, so the
+# Conception's Dec 9 days and the Presentation of the Holy Mother's Nov 21 days compare
+# exact.
+HY_DOMINANT_FORM_CEILING = int(os.environ.get("HY_DOMINANT_FORM_CEILING", "2"))
 
 # Days identical to the source except that a catalog entry's internal break uses the
 # catalog's own delimiter rather than the component separator. Monotonic DOWN, but only
@@ -132,9 +146,13 @@ HY_DOMINANT_FORM_CEILING = int(os.environ.get("HY_DOMINANT_FORM_CEILING", "7"))
 # nothing got worse: 2002-04-07 MOVED here out of CONTRADICTION when octave_of_easter_new's
 # internal break was normalized to _INTERNAL_SEP. It is back down to 5 now that Jan 1's
 # "Կաղանդ. տարեմուտ" is its own observance instead of a note glued inside the position
-# label's Armenian (docs section 9).
+# label's Armenian (docs section 9). 5 -> 3 with #100: Shoghagat and the Holy Church's
+# Saturday no longer carry the trailing «Նաւակատիք» (docs section 11a), and their reviewed
+# rows fold the source's glued «… — Նաւակատիք» whole. 3 -> 1 the same way, when the Old
+# Ark's Saturday (2001-07-21) and the Nativity eve (2001-01-05) lost the note too; the one
+# left is the Octave of Easter (2002-04-07).
 HY_INTERNAL_DELIMITER_CEILING = int(
-    os.environ.get("HY_INTERNAL_DELIMITER_CEILING", "5"))
+    os.environ.get("HY_INTERNAL_DELIMITER_CEILING", "1"))
 
 # Days whose Armenian name matches the source byte for byte (under the registered
 # orthography reversal). Monotonic UP.
@@ -145,9 +163,9 @@ HY_INTERNAL_DELIMITER_CEILING = int(
 #
 # Counted as exact + DECLINED, so a declared decision to serve less does not read as a
 # regression -- see test_exact_match_floor. The floor keeps a margin of 2 under what a full
-# cache reports (397 + 20 = 417 now): the days gained since it was set at 407 are
-# reproducible anywhere except one, which came from the cache growing 433 -> 435 days.
-HY_EXACT_FLOOR = int(os.environ.get("HY_EXACT_FLOOR", "415"))
+# cache reports (413 + 23 = 436 once the Old Ark and the Nativity eve lost their trailing
+# «Նաւակատիք», on a 445-day cache; 411 + 23 = 434 with #100; 415 before it).
+HY_EXACT_FLOOR = int(os.environ.get("HY_EXACT_FLOOR", "434"))
 
 # Days with a source Armenian name to compare against. Guards against a shrinking cache
 # silently weakening every assertion above.

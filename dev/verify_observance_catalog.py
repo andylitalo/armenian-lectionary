@@ -102,7 +102,8 @@ def prelent_components():
 
 
 def embedded_components():
-    return set(_EMBEDDED_FEAST.values())
+    # The fallback literal, which must stay equal to the catalog text the id resolves to.
+    return {text for _sid, text in _EMBEDDED_FEAST.values()}
 
 
 def main():
