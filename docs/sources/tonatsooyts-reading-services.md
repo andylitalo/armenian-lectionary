@@ -9,7 +9,7 @@
 > English renderings are ours, close to word for word.
 >
 > **Status:** agreed 2026-12-16 (issue #80, milestone 3.0.0). The register is
-> built ([below](#the-register)); the engine does not serve it yet.
+> built ([below](#the-register)) and served in `ReadingsRefs`.
 
 The Տօնացոյց prints a day's readings in one run of text. Rubrics in that run say
 which office or rite each reading belongs to, and sometimes at what hour it is

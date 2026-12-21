@@ -26,6 +26,12 @@ from dev.print_pass import serve  # noqa: E402
 from dev.print_pass.citations import parse  # noqa: E402
 
 
+def unnamed(refs: list) -> list:
+    """``ReadingsRefs`` without the service and part names, the one part in ``language``."""
+    return [{**r, "service": r["service"] and r["service"]["id"],
+             "part": r["part"] and r["part"]["id"]} for r in refs]
+
+
 def _register():
     return serve.read()
 
@@ -174,7 +180,7 @@ class TestTheSubstitutions(unittest.TestCase):
         for d, _source, en, hy in _sweep():
             self.assertEqual([numbers.search(r).group() for r in en["ReadingsList"]],
                              [numbers.search(r).group() for r in hy["ReadingsList"]], d)
-            self.assertEqual(en["ReadingsRefs"], hy["ReadingsRefs"], d)
+            self.assertEqual(unnamed(en["ReadingsRefs"]), unnamed(hy["ReadingsRefs"]), d)
 
     def test_no_served_citation_has_a_double_space(self):
         for d, _source, en, hy in _sweep():

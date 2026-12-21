@@ -63,22 +63,21 @@ class TestWinterCoords(unittest.TestCase):
         self.assertEqual(L.winter_coords(datetime.date(2025, 12, 9)), {})
 
 
-class TestReadingClassification(unittest.TestCase):
-    def test_classify(self):
+class TestReadingKind(unittest.TestCase):
+    def test_kind_of_each_served_head(self):
         cases = {
-            "2 Kings 1.1-5": "Old Testament",
-            "Isaiah 1.1": "Old Testament",
-            "Matthew 5.1": "Gospel",
-            "Epistle of Paul to the Romans 1.1; Matthew 1.1": "Epistle",
-            "Acts of the Apostles 2.1": "Epistle",
+            "2 Kings": "old_testament", "Isaiah": "old_testament", "Wisdom": "old_testament",
+            "Azariah": "old_testament", "Matthew": "gospel", "John": "gospel",
+            "1 John": "epistle", "Romans": "epistle", "Hebrews": "epistle",
+            "Acts": "acts",
         }
-        for ref, expected in cases.items():
-            self.assertEqual(L._classify_reading(ref), expected, ref)
+        for book, expected in cases.items():
+            self.assertEqual(L._reading_kind(book), expected, book)
 
-    def test_group_orders_liturgically(self):
-        refs = ["Matthew 5.1", "Isaiah 1.1", "Acts of the Apostles 2.1"]
-        grouped = L._group_readings(refs)
-        self.assertEqual(list(grouped), ["Old Testament", "Epistle", "Gospel"])
+    def test_every_head_the_parser_knows_has_a_kind(self):
+        for book in L._CITATION_BOOKS:
+            self.assertIn(L._reading_kind(book),
+                          {"old_testament", "acts", "epistle", "gospel"}, book)
 
 
 class TestFastOfCatechumensAliturgical(unittest.TestCase):

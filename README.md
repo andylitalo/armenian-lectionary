@@ -226,18 +226,17 @@ curl "https://lectionary.andylitalo.com/readings?date=2026-06-01"
     "Tone": "ԱԿ",
     "Number": 2
   },
-  "Readings": {
-    "Old Testament": ["Proverbs 31.29-31", "Isaiah 61.10-62.3"],
-    "Epistle": ["Romans 15.30-16.2"],
-    "Gospel": ["Matthew 10.26-33"]
-  },
   "ReadingsList": ["Proverbs 31.29-31", "Isaiah 61.10-62.3",
                    "Romans 15.30-16.2", "Matthew 10.26-33"],
   "ReadingsRefs": [
     {"book": "Proverbs", "start_chapter": 31, "start_verse": 29,
-     "end_chapter": 31, "end_verse": 31, "citation": "Proverbs 31.29-31"},
+     "end_chapter": 31, "end_verse": 31, "citation": "Proverbs 31.29-31",
+     "kind": "old_testament",
+     "service": {"id": "midday", "name": "Midday Office"}, "part": null, "hour": null},
     {"book": "Isaiah", "start_chapter": 61, "start_verse": 10,
-     "end_chapter": 62, "end_verse": 3, "citation": "Isaiah 61.10-62.3"}
+     "end_chapter": 62, "end_verse": 3, "citation": "Isaiah 61.10-62.3",
+     "kind": "old_testament",
+     "service": {"id": "midday", "name": "Midday Office"}, "part": null, "hour": null}
   ],
   "Observances": [
     {"id": "hripsime_and_her_companions", "name": "Sts. Hripsime and Her Companions",
@@ -256,6 +255,26 @@ of `language`. A composite citation — currently only the Daniel/Azariah
 reading, `"Daniel 3.1-23, Azariah. 1-68"` — expands to two dicts sharing that
 `citation` string, the back-pointer to their shared `ReadingsList` entry.
 
+Each entry also says, from the printed Տօնացոյց's rubrics (since 3.0.0), which service
+of the day the reading is read in:
+
+| Key | Value |
+|---|---|
+| `kind` | `old_testament`, `acts`, `epistle` or `gospel` |
+| `service` | `{id, name}`: `night`, `morning`, `midday` (the Liturgy's readings), `evening`, `lamplighting` (Ճրագալոյց), `prefeast`, or a rite (`blessing_of_water`, `washing_of_feet`, `crucifixion`, `burial`, …); `null` for one reading in 1924–2532 (Palm Sunday's John 12.44-50, which the print reads on another day) |
+| `part` | `{id, name}` or `null`: `procession`, `blessing_of_the_fields` (Անդաստան), `requiem` or `dismissal`, where the book prints readings inside one |
+| `hour` | the hour the book gathers the service at (counted from sunrise: 9 is about 3 pm), or `null` |
+
+`name` is in `language`; the ids never change ([`docs/sources/service-catalog.tsv`](docs/sources/service-catalog.tsv)).
+A reading the book has a later service read again («Սաղմոս եւ Գիրք եւ Աւետարան՝
+առաւօտեանն է», "psalm, book and gospel are the morning's"), or prints twice in the day,
+is **listed again** in `ReadingsRefs` at that place, with that service; `ReadingsList`
+lists it once. So `ReadingsRefs` can be longer than `ReadingsList`, and a citation can
+appear in it more than once. The register behind it, with the printed line of every
+rubric, is [`docs/sources/reading-services.tsv`](docs/sources/reading-services.tsv); the
+schema and its evidence are in
+[`docs/sources/tonatsooyts-reading-services.md`](docs/sources/tonatsooyts-reading-services.md).
+
 English book heads are the NKJV's (since 3.0.0): `Acts`, `Romans`, `1 Corinthians`,
 `2 Corinthians`, `Galatians`, `Ephesians`, `Philippians`, `Colossians`,
 `1 Thessalonians`, `2 Thessalonians`, `1 Timothy`, `2 Timothy`, `Titus`, `Hebrews`,
@@ -263,7 +282,7 @@ English book heads are the NKJV's (since 3.0.0): `Acts`, `Romans`, `1 Corinthian
 source's longer heads (`Acts of the Apostles`, `St. Paul's Epistle to the Romans`,
 `St. John's First Epistle General`, …). Every other head except `Wisdom`, `Baruch`,
 `Judith`, `2 Maccabees` and `Azariah`, which the NKJV lacks and which keep their names,
-already matched it. The rename covers `ReadingsList`, `Readings`, and `ReadingsRefs`'
+already matched it. The rename covers `ReadingsList` and `ReadingsRefs`'
 `book` and `citation`; the table is `armenian_lectionary/book_names.py`.
 
 Citations are the printed Տօնացոյց's (since 3.0.0), in its own numbering: where it numbers
@@ -385,10 +404,13 @@ print(reading["Liturgical Day"])   # RESURRECTION OF OUR LORD JESUS CHRIST (East
 print(reading["Mode"])             # {'Tone': 'ԱՁ', 'Number': 1}
 print(reading["ReadingsList"])     # ['John 20.1-18', 'Acts 1.1-8', ...]
 print(reading["ReadingsRefs"][0])  # {'book': 'John', 'start_chapter': 20, 'start_verse': 1,
-                                    #  'end_chapter': 20, 'end_verse': 18, 'citation': 'John 20.1-18'}
+                                    #  'end_chapter': 20, 'end_verse': 18, 'citation': 'John 20.1-18',
+                                    #  'kind': 'gospel', 'service': {'id': 'morning',
+                                    #  'name': 'Morning Office'}, 'part': None, 'hour': None}
 print(reading["ObservanceIds"])    # ['resurrection_of_our_lord'] -- stable across renames
 
-# Armenian names: pass language="hy" (default "en"). ReadingsRefs' "book" stays English.
+# Armenian names: pass language="hy" (default "en"). ReadingsRefs' "book" stays English;
+# its service and part names are in Armenian.
 hy = armenian_lectionary.compute_armenian_lectionary(datetime.date(2026, 4, 5), language="hy")
 print(hy["Liturgical Day"])        # ՅԱՐՈՒԹԻՒՆ ՏԵԱՌՆ ՄԵՐՈՅ ՅԻՍՈՒՍԻ ՔՐԻՍՏՈՍԻ (Զատիկ)
 print(hy["ReadingsList"][0])       # Աւետարան ըստ Յովհաննէսի 20.1-18

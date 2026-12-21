@@ -15,6 +15,16 @@ from armenian_lectionary import compute_armenian_lectionary  # noqa: E402
 from armenian_lectionary import engine  # noqa: E402
 
 
+def unnamed(refs: list) -> list:
+    """``ReadingsRefs`` without the service and part names, the one part in ``language``."""
+    return [{**r, "service": r["service"] and r["service"]["id"],
+             "part": r["part"] and r["part"]["id"]} for r in refs]
+
+
+KEYS = ("book", "start_chapter", "start_verse", "end_chapter", "end_verse", "citation",
+        "kind", "service", "part", "hour")
+
+
 class TestParseCitationRef(unittest.TestCase):
     def test_single_verse(self):
         self.assertEqual(
@@ -93,6 +103,7 @@ class TestReadingsRefsCorpus(unittest.TestCase):
         d = datetime.date(2001, 1, 1)
         end = datetime.date(2027, 12, 31)
         one = datetime.timedelta(days=1)
+        no_service = set()
         while d <= end:
             result = compute_armenian_lectionary(d)
             refs = result.get("ReadingsRefs", [])
@@ -102,7 +113,14 @@ class TestReadingsRefsCorpus(unittest.TestCase):
             else:
                 self.assertEqual({r["citation"] for r in refs}, set(readings_list),
                                   f"ReadingsRefs citations diverge from ReadingsList on {d}")
+                for r in refs:
+                    self.assertIn(r["kind"], {"old_testament", "acts", "epistle", "gospel"})
+                    self.assertEqual(set(r), set(KEYS), d)
+                    if r["service"] is None:
+                        no_service.add(r["citation"])
             d += one
+        # Palm Sunday's John 12.44-50 (dev/print_pass/services.DECLINED) and nothing else.
+        self.assertEqual(no_service, {"John 12.44-50"})
 
 
 class TestReadingsRefsLanguageIndependence(unittest.TestCase):
@@ -111,7 +129,8 @@ class TestReadingsRefsLanguageIndependence(unittest.TestCase):
     def test_book_stays_english_under_hy(self):
         en = compute_armenian_lectionary(self.DATE, language="en")
         hy = compute_armenian_lectionary(self.DATE, language="hy")
-        self.assertEqual(en["ReadingsRefs"], hy["ReadingsRefs"])
+        self.assertEqual(unnamed(en["ReadingsRefs"]), unnamed(hy["ReadingsRefs"]))
+        self.assertNotEqual(en["ReadingsRefs"], hy["ReadingsRefs"])
         self.assertTrue(any("Աւետարան" in r for r in hy["ReadingsList"]))
         self.assertTrue(any(ref["book"] == "John" for ref in hy["ReadingsRefs"]))
 

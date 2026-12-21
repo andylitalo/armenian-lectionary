@@ -4,7 +4,7 @@ The shipped tables keep the source's heads ("St. Paul's Epistle to the Romans");
 rename happens once, where the result is assembled (book_names.served_citation, applied
 in engine.compute_armenian_lectionary). These tests hold both halves of that: every
 English citation string the engine serves carries the NKJV head, and nothing that reads
-the source's heads -- the Armenian translation, the Readings grouping -- sees the rename.
+the source's heads -- the Armenian translation -- sees the rename.
 
 Self-contained: sweeps the reference range 2001-2027 with no cache needed.
 """
@@ -18,6 +18,13 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from armenian_lectionary import engine  # noqa: E402
 from armenian_lectionary.book_names import (  # noqa: E402
     NKJV_BOOK_NAMES, served_citation, served_head)
+
+
+def unnamed(refs: list) -> list:
+    """``ReadingsRefs`` without the service and part names, the one part in ``language``."""
+    return [{**r, "service": r["service"] and r["service"]["id"],
+             "part": r["part"] and r["part"]["id"]} for r in refs]
+
 
 SOURCE_HEADS = frozenset(NKJV_BOOK_NAMES)
 SERVED_HEADS = frozenset(NKJV_BOOK_NAMES.values())
@@ -103,7 +110,6 @@ class TestServedOutput(unittest.TestCase):
         served = set()
         for d, _source, en, _hy in self.days:
             strings = list(en["ReadingsList"])
-            strings += [r for refs in en["Readings"].values() for r in refs]
             strings += [ref["citation"] for ref in en["ReadingsRefs"]]
             for citation in strings:
                 for piece in _pieces(citation):
@@ -119,14 +125,12 @@ class TestServedOutput(unittest.TestCase):
         for d, source, en, _hy in self.days:
             self.assertEqual(en["ReadingsList"], [served_citation(r) for r in source], d)
 
-    def test_readings_are_grouped_on_the_source_heads(self):
-        # _classify_reading on a short head would file "1 John" under the Gospels.
-        for d, source, en, hy in self.days:
-            grouped = engine._group_readings(source)
-            self.assertEqual(
-                en["Readings"],
-                {k: [served_citation(r) for r in v] for k, v in grouped.items()}, d)
-            self.assertEqual(list(hy["Readings"]), list(grouped), d)
+    def test_a_short_head_has_its_own_kind(self):
+        # A prefix match on the heads would file "1 John" under the Gospels.
+        for d, _source, en, _hy in self.days:
+            for ref in en["ReadingsRefs"]:
+                if ref["book"] in ("1 John", "2 John", "3 John"):
+                    self.assertEqual(ref["kind"], "epistle", d)
 
     def test_armenian_is_translated_from_the_source_heads(self):
         for d, source, _en, hy in self.days:
@@ -136,7 +140,7 @@ class TestServedOutput(unittest.TestCase):
 
     def test_readings_refs_do_not_vary_by_language(self):
         for d, _source, en, hy in self.days:
-            self.assertEqual(en["ReadingsRefs"], hy["ReadingsRefs"], d)
+            self.assertEqual(unnamed(en["ReadingsRefs"]), unnamed(hy["ReadingsRefs"]), d)
 
 
 if __name__ == "__main__":

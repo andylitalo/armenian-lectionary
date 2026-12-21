@@ -4,13 +4,15 @@
 service, part and hour, and the rubric line that says so. ``docs/sources/service-catalog.tsv``
 names the ids. ``armenian_lectionary/data/reading_services.json`` and
 ``service_catalog.json`` are their projections (``python -m dev.print_pass.services``), and
-``armenian_lectionary.reading_services`` reads them. Nothing in the engine reads them yet.
+``armenian_lectionary.reading_services`` reads them for ``ReadingsRefs``.
 
 ``TestTheRegister`` needs nothing. ``TestTheRegisterIsTheDraft`` needs grabar-ocr's
 ``book.bookwide.txt`` and skips without it. ``TestEveryServedReading`` sweeps the engine over
 1924-2532 once (about 60 s of CPU, spread over the machine's cores).
+``TestTheEngineServesThem`` checks ``ReadingsRefs``.
 """
 import csv
+import datetime
 import functools
 import json
 import os
@@ -20,6 +22,7 @@ from collections import Counter
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from armenian_lectionary import engine  # noqa: E402
 from armenian_lectionary.reading_services import (  # noqa: E402
     READING_SERVICES_PATH, SERVICE_CATALOG_PATH, ReadingServices, load_catalog)
 from dev.print_pass import __main__ as cli  # noqa: E402
@@ -270,6 +273,50 @@ class TestEveryServedReading(unittest.TestCase):
         finally:
             services.DECLINED.clear()
             services.DECLINED.update(saved)
+
+
+class TestTheEngineServesThem(unittest.TestCase):
+    """``ReadingsRefs`` carries each reading's ``kind``, ``service``, ``part`` and
+    ``hour``, and lists again the readings the book reads again."""
+
+    def refs(self, day, language="en"):
+        return engine.compute_armenian_lectionary(day, language=language)["ReadingsRefs"]
+
+    def test_easter(self):
+        refs = self.refs(datetime.date(2026, 4, 5))
+        first = refs[0]
+        self.assertEqual((first["citation"], first["kind"], first["service"], first["part"],
+                          first["hour"]),
+                         ("John 20.1-18", "gospel", {"id": "morning", "name": "Morning Office"},
+                          None, None))
+        last = refs[-1]
+        self.assertEqual((last["citation"], last["service"]["id"], last["part"]["id"],
+                          last["hour"]), ("John 20.19-25", "evening", "dismissal", 10))
+        # Mark 16.2-8, Acts 1.1-8 and John 20.1-18 are printed twice and listed twice.
+        result = engine.compute_armenian_lectionary(datetime.date(2026, 4, 5))
+        self.assertEqual(len(refs), len(result["ReadingsList"]) + 3)
+
+    def test_names_are_in_the_language(self):
+        hy = self.refs(datetime.date(2026, 4, 5), "hy")
+        self.assertEqual(hy[0]["service"], {"id": "morning", "name": "Առաւօտեան ժամ"})
+        self.assertEqual(hy[0]["book"], "John")
+
+    def test_a_reading_with_no_service(self):
+        palm = {r["citation"]: r for r in self.refs(datetime.date(2026, 3, 29))}
+        self.assertEqual((palm["John 12.44-50"]["service"], palm["John 12.44-50"]["part"],
+                          palm["John 12.44-50"]["hour"]), (None, None, None))
+
+    def test_without_the_data_no_reading_has_a_service(self):
+        saved = engine._READING_SERVICES
+        engine._READING_SERVICES = ReadingServices()
+        try:
+            day = datetime.date(2026, 4, 5)
+            refs = self.refs(day)
+            self.assertEqual({r["service"] for r in refs}, {None})
+            self.assertEqual([r["citation"] for r in refs],
+                             engine.compute_armenian_lectionary(day)["ReadingsList"])
+        finally:
+            engine._READING_SERVICES = saved
 
 
 if __name__ == "__main__":
