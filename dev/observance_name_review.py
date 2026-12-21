@@ -119,22 +119,10 @@ OPEN_QUESTIONS = {
     "John Chrysostom, and Cyril of Alexandria":
         "'of Church' is missing an article -- 'of the Church'. Also the longest name "
         "served, at 289 characters.",
-    "Saints martyrs Antoninus, Theophilus, Anicetus and Potinus":
-        "Lowercase 'martyrs' where 'Saints Virgins' and 'Saints Princes' are capitalised. "
-        "Capitalise for consistency, or leave as published?",
-    "Saints virgins Indes and Domna, and Clericus the Priest along with the 20,000 "
-    "Martyrs of Nicomedia":
-        "Lowercase 'virgins' -- same question as the row above.",
-    "Saint Nicolas Wonderworker the Bishop of Myra":
-        "Reads 'Nicholas Wonderworker' after the spelling fold; the other two components "
-        "naming him say 'the Wonderworker'. Add the article?",
     "Saints Gregory and Nicholas the Wonderworkers, and other Nicholas the Bishop and "
     "Myron the Bishop":
         "'and other Nicholas' -- hy 'միւս Նիկողայոսի' is 'the other Nicholas'. Add the "
         "article?",
-    "Saints Joachim and Anna, parents of the Holy Mother of God, and of Myrophores":
-        "'and of Myrophores' is hard to parse; the Myrophores are the myrrh-bearing "
-        "women. 'and of the Myrophores'?",
     "Discovery of Relics of St. Gregoris the Catholicos of Aghvank, and the Holy Fathers "
     "Tatоul, Varus and Thomas, Anton and Cronides, and the Seven Herbivorous Hermits":
         "'Herbivorous Hermits' renders hy 'խոտաճարակացն' literally (grass-eating). The "

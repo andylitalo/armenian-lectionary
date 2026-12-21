@@ -1845,18 +1845,19 @@ Three are still open:
 | `… and the poor men John and Alexis` | `… and the Poor Men John and Alexis` | `կամաւոր աղքատացն` is the **voluntary** poor — perhaps `the Voluntary Poor John and Alexis`. |
 | `The Twelve Holy Doctors of Church: …` | `The Twelve Holy Doctors of Church: …` | `of Church` wants an article — `of the Church`. Also the longest name served, 289 characters. |
 
-The others first listed here are answered by the names now served, most of them through the
-Companion's wording (§0):
+The others first listed here are answered by the names now served: Hakovik, Theodore, the
+Holy Martyrs, Vartan and Nicaea through the Companion's wording (§0), the rest by earlier
+review. Their rows are `fixed`:
 
-| Component | Question | Served now |
+| Component | Served now | Question |
 |---|---|---|
-| `Saints Jacoc and Themistocles` | `Jacoc` is not an English name (`Յակովկայ`, genitive of `Յակովիկ`) | `Sts. Hakovik and Themistocles` (§0's transliteration convention) |
-| `Saint Theodoron the Martyr` | `Աստուածատրոյ` is *Astvatsatur*, usually rendered **Theodore** | `St. Theodore (Asdvadzadour) the Martyr` |
-| `Saint Nicholas Wonderworker the Bishop of Myra` | the other two components naming him say `the Wonderworker` | `St. Nicholas the Wonderworker, Bishop of Myra` |
-| `Saints Joachim and Anna, … and of Myrophores` | the Myrophores are the myrrh-bearing women (`կանանցն իւղաբերից`) | `…, and the Oil-Bearing Women` |
-| `Saints martyrs Antoninus, …` / `Saints virgins Indes and Domna, …` | lowercase where `Saints Virgins` is capitalised elsewhere | `Holy Martyrs Antoninus of Alexandria, …` / `Holy Virgins Indes and Domna, …` |
-| `Saints Vardan the General and His Companions - the 1036 Martyrs …` | a hyphen where the source's separator is an em-dash | `Sts. Vartan the General and His Companions, the 1036 Martyrs …` |
-| `Commemoration of 318 Fathers of the Holy Council of Nicea (AD 325)` | `Nicea` vs `Nicaea` | `Commemoration of the 318 Fathers of the Holy Council of Nicaea (AD 325)` |
+| `Saints Jacoc and Themistocles` | `Sts. Hakovik and Themistocles` (§0's transliteration convention) | `Jacoc` is not an English name (`Յակովկայ`, genitive of `Յակովիկ`) |
+| `Saint Theodoron the Martyr` | `St. Theodore (Asdvadzadour) the Martyr` | `Աստուածատրոյ` is *Astvatsatur*, usually rendered **Theodore** |
+| `Saint Nicholas Wonderworker the Bishop of Myra` | `St. Nicholas the Wonderworker, Bishop of Myra` | the other two components naming him say `the Wonderworker` |
+| `Saints Joachim and Anna, … and of Myrophores` | `…, and the Oil-Bearing Women` | the Myrophores are the myrrh-bearing women (`կանանցն իւղաբերից`) |
+| `Saints martyrs Antoninus, …` / `Saints virgins Indes and Domna, …` | `Holy Martyrs Antoninus of Alexandria, …` / `Holy Virgins Indes and Domna, …` | lowercase where `Saints Virgins` is capitalised elsewhere |
+| `Saints Vardan the General and His Companions - the 1036 Martyrs …` | `Sts. Vartan the General and His Companions, the 1036 Martyrs …` | a hyphen where the source's separator is an em-dash |
+| `Commemoration of 318 Fathers of the Holy Council of Nicea (AD 325)` | `Commemoration of the 318 Fathers of the Holy Council of Nicaea (AD 325)` | `Nicea` vs `Nicaea` |
 
 **`… the Seven Herbivorous Hermits` — closed.** `խոտաճարակացն` renders literally
 (grass-eating) rather than the more usual `Grass-eating Hermits`; decided, on explicit
