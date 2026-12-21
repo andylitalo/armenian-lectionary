@@ -3,7 +3,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2026-01-02	Fri	Advent (Heesnak)	validated-table	1	nativity_fast_day_4	Fourth day of the Fast of Nativity	Դ օր Ս. Ծննդեան պահոց
 2026-01-03	Sat	Advent (Heesnak)	validated-table	2	nativity_fast_day_5 — basil_gregory_sylvester_ephrem	Fifth day of the Fast of Nativity — Sts. Basil the Great and His Brother St. Gregory of Nyssa, Sylvester the Patriarch of Rome, and Ephrem the Syrian	Ե օր Ս. Ծննդեան պահոց — Սրբոցն Բարսղի հայրապետին եւ եղբօր նորին Գրիգորի Նիւսացւոյն, Սեղբեստրոսի Հռովմայ հայրապետին եւ աբբայ Եփրեմի Խուրին Ասորւոյ
 2026-01-04	Sun	Advent (Heesnak)	validated-table	1	seventh_sunday_of_advent	Seventh Sunday of Advent	Է կիւրակէ Յիսնակի
-2026-01-05	Mon	Immovable Feast	validated-table	1	eve_of_the_nativity	Eve of the Nativity and Theophany of Our Lord Jesus Christ	Ճրագալոյց Ս. Ծննդեան եւ Աստուածայայտնութեան Տեառն մերոյ Յիսուսի Քրիստոսի; Նաւակատիք
+2026-01-05	Mon	Immovable Feast	validated-table	1	eve_of_the_nativity	Eve of the Nativity and Theophany of Our Lord Jesus Christ	Ճրագալոյց Ս. Ծննդեան եւ Աստուածայայտնութեան Տեառն մերոյ Յիսուսի Քրիստոսի
 2026-01-06	Tue	Immovable Feast	validated-table	1	nativity_and_theophany	NATIVITY AND THEOPHANY OF OUR LORD JESUS CHRIST	ՏՕՆ ԾՆՆԴԵԱՆ ԵՒ ԱՍՏՈՒԱԾԱՅԱՅՏՆՈՒԹԵԱՆ ՏԵԱՌՆ ՄԵՐՈՅ ՅԻՍՈՒՍԻ ՔՐԻՍՏՈՍԻ
 2026-01-07	Wed	Immovable Feast	validated-table	2	second_day_of_nativity — remembrance_of_the_dead	Second day of Nativity — Remembrance of the Dead	Բ օր Ս. Ծննդեան — Յիշատակ մեռելոց
 2026-01-08	Thu	Immovable Feast	validated-table	1	third_day_of_nativity	Third day of Nativity	Գ օր Ս. Ծննդեան
@@ -43,7 +43,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2026-02-11	Wed	Pre-Lenten Fast	validated-table	1	wednesday_fast	Wednesday Fast	Պահք Չորեքշաբաթւոյ
 2026-02-12	Thu	Pre-Lenten Fast	validated-table	1	vartan_the_general	Sts. Vartan the General and His Companions, the 1036 Martyrs Who Died in the Great Battle of Avarayr	Սրբոց Վարդանանց զօրավարացն մերոց` հազար երեսուն եւ վեց վկայիցն, որք կատարեցան ի մեծի պատերազմին
 2026-02-13	Fri	Eve of the Presentation of the Lord	validated-table	1	friday_fast	Friday Fast	Պահք Ուրբաթու
-2026-02-14	Sat	Immovable Feast	validated-table	1	presentation_of_our_lord	PRESENTATION OF OUR LORD TO THE TEMPLE	ՏԵԱՌՆԸՆԴԱՌԱՋ (տօն քառասնօրեայ գալստեանն Քրիստոսի ի Տաճարն)
+2026-02-14	Sat	Immovable Feast	validated-table	1	presentation_of_our_lord	PRESENTATION OF OUR LORD TO THE TEMPLE	ՏԵԱՌՆԸՆԴԱՌԱՋ (տօն քառասնօրեայ գալստեանն Քրիստոսի Աստուծոյ մերոյ ի Տաճարն)
 2026-02-15	Sun	Great Lent	validated-table	1	eve_of_great_lent	Eve of Great Lent	Բուն բարեկենդան
 2026-02-16	Mon	Great Lent	validated-table	1	first_day_of_great_lent	First day of Great Lent	Ա օր Մեծի պահոց
 2026-02-17	Tue	Great Lent	validated-table	1	second_day_of_great_lent	Second day of Great Lent	Բ օր Մեծի պահոց
@@ -64,7 +64,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2026-03-04	Wed	Great Lent	validated-table	1	seventeenth_day_of_great_lent	Seventeenth day of Great Lent	ԺԷ օր Մեծի պահոց
 2026-03-05	Thu	Great Lent	validated-table	1	eighteenth_day_of_great_lent	Eighteenth day of Great Lent	ԺԸ օր Մեծի պահոց
 2026-03-06	Fri	Great Lent	validated-table	1	nineteenth_day_of_great_lent	Nineteenth day of Great Lent	ԺԹ օր Մեծի պահոց
-2026-03-07	Sat	Great Lent	validated-table	2	twentieth_day_of_great_lent — john_the_patriarch_of_jerusalem	Twentieth day of Great Lent — Sts. John the Patriarch of Jerusalem, John of Otzun the Patriarch of Armenia, John of Vorotan and Gregory of Tatev	Ի օր Մեծի պահոց — Սրբոցն Յովհաննու Երուսաղեմայ հայրապետին եւ հայրապետին մերոյ Յովհաննու Օձնեցւոյն եւ վարդապետացն մերոց Յովհաննու Որոտնեցւոյն եւ Գրիգորի Տաթեւացւոյն
+2026-03-07	Sat	Great Lent	validated-table	2	twentieth_day_of_great_lent — john_the_patriarch_of_jerusalem	Twentieth day of Great Lent — Sts. John the Patriarch of Jerusalem, John of Otzun the Patriarch of Armenia, John of Vorotan and Gregory of Tatev	Ի օր Մեծի պահոց — Սրբոցն Յովհաննու Երուսաղեմայ հայրապետին եւ սրբոց հայրապետացն մերոց Յովհաննու Օձնեցւոյն, Յովհաննու Որոտնեցւոյն եւ Գրիգորի Տաթեւացւոյն
 2026-03-08	Sun	Great Lent	validated-table	1	fourth_sunday_of_great_lent	Fourth Sunday of Great Lent: Sunday of the Steward	Դ կիւրակէ Մեծի պահոց (Տնտեսին)
 2026-03-09	Mon	Great Lent	validated-table	1	twenty_second_day_of_great_lent	Twenty Second day of Great Lent	ԻԲ օր Մեծի պահոց
 2026-03-10	Tue	Great Lent	validated-table	1	twenty_third_day_of_great_lent	Twenty Third day of Great Lent	ԻԳ օր Մեծի պահոց
@@ -99,7 +99,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2026-04-08	Wed	Eastertide (Hinank)	validated-table	1	fourth_day_of_easter	Fourth day of Easter	Դ օր Զատկի
 2026-04-09	Thu	Eastertide (Hinank)	validated-table	1	fifth_day_of_easter	Fifth day of Easter	Ե օր Զատկի
 2026-04-10	Fri	Eastertide (Hinank)	validated-table	1	sixth_day_of_easter	Sixth day of Easter	Զ օր Զատկի
-2026-04-11	Sat	Eastertide (Hinank)	validated-table	2	seventh_day_of_easter — beheading_of_st_john	Seventh day of Easter — Beheading of St. John the Forerunner (Baptist)	Է օր Զատկի — Յիշատակ գլխատման սրբոյն Յովհաննու Կարապետին
+2026-04-11	Sat	Eastertide (Hinank)	validated-table	2	seventh_day_of_easter — beheading_of_st_john	Seventh day of Easter — Beheading of St. John the Forerunner (Baptist)	Է օր Զատկի — Յիշատակ գլխատման սրբոյն Յովհաննու Մկրտչին
 2026-04-12	Sun	Eastertide (Hinank)	validated-table	1	octave_of_easter_new	Octave of Easter (New Sunday)	Ը օր Զատկի; Կրկնազատիկ (Նոր կիւրակէ)
 2026-04-13	Mon	Eastertide (Hinank)	validated-table	1	ninth_day_of_eastertide	Ninth day of Eastertide	Թ օր Յինանց
 2026-04-14	Tue	Eastertide (Hinank)	validated-table	1	tenth_day_of_eastertide	Tenth day of Eastertide	Ժ օր Յինանց
@@ -190,7 +190,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2026-07-08	Wed	After Pentecost	validated-table	1	transfiguration_fast_day_3	Third day of the Fast of the Transfiguration	Գ օր Պայծառակերպութեան պահոց
 2026-07-09	Thu	After Pentecost	validated-table	1	transfiguration_fast_day_4	Fourth day of the Fast of the Transfiguration	Դ օր Պայծառակերպութեան պահոց
 2026-07-10	Fri	After Pentecost	validated-table	1	transfiguration_fast_day_5	Fifth day of the Fast of the Transfiguration	Ե օր Պայծառակերպութեան պահոց
-2026-07-11	Sat	After Pentecost	validated-table	1	remembrance_of_the_old_ark	Remembrance of the Old Ark (Tabernacle) and the Feast of the New Holy Church	Յիշատակ Տապանակին հնոյ եւ տօն նորոյս սրբոյ Եկեղեցւոյ; Նաւակատիք
+2026-07-11	Sat	After Pentecost	validated-table	1	remembrance_of_the_old_ark	Remembrance of the Old Ark (Tabernacle) and the Feast of the New Holy Church	Յիշատակ Տապանակին հնոյ եւ տօն նորոյս սրբոյ Եկեղեցւոյ
 2026-07-12	Sun	After Transfiguration	validated-table	1	transfiguration_of_our_lord	TRANSFIGURATION OF OUR LORD (Vartavar)	ՊԱՅԾԱՌԱԿԵՐՊՈՒԹԻՒՆ ՏԵԱՌՆ ՄԵՐՈՅ ՅԻՍՈՒՍԻ ՔՐԻՍՏՈՍԻ (Վարդավառ)
 2026-07-13	Mon	After Transfiguration	validated-table	2	second_day_of_transfiguration — remembrance_of_the_dead	Second day of the Transfiguration — Remembrance of the Dead	Բ օր Պայծառակերպութեան — Յիշատակ մեռելոց
 2026-07-14	Tue	After Transfiguration	validated-table	1	third_day_of_transfiguration	Third day of the Transfiguration	Գ օր Պայծառակերպութեան
@@ -216,7 +216,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2026-08-03	Mon	After Transfiguration	validated-table	2	eugenia_the_virgin_and_family — eugenius_macarius_valerius_candidus	St. Eugenia the Virgin, Her Father Philip and Her Mother Claudia, Her Brothers Sergius and Avitus, and the Two Eunuchs — Sts. Eugenius, Macarius, Valerius, Candidus and Aquila	Սրբոցն Եւգինեայ կուսին եւ հօրն նորա Փիլիպպոսի եւ մօրն Կղօդեայ եւ երկուց եղբարցն Սերգեայ եւ Ապիտոնի եւ երկուց ներքինեացն — Սրբոց վկայիցն Եւգինէոսի, Մակարիոսի, Վաղերիոսի, Կանդիտոսի եւ Ակիւղասայ
 2026-08-04	Tue	After Transfiguration	second-volume-cycle	1	andrew_the_general_and_martyrs	Sts. Andrew the General and His Army, and Callinicus and Diomedes the Martyrs	Սրբոցն Անդրէի զօրավարին եւ բանակի նորին, Կալինիկոսի եւ Դոմետեայ վկայիցն
 2026-08-05	Wed	After Transfiguration	first-volume-continua	1	wednesday_fast	Wednesday Fast	Պահք Չորեքշաբաթւոյ
-2026-08-06	Thu	After Transfiguration	second-volume-cycle	1	adrian_and_his_wife	Sts. Adrian and His Wife Natalia, and the Martyrs Theodore and Eleutherius	Սրբոցն Անդրիանոսի եւ կնոջ նորա Անատոլայ եւ Թէոդորոսի եւ Ելեւթիւրոսի վկայիցն
+2026-08-06	Thu	After Transfiguration	second-volume-cycle	1	adrian_and_his_wife	Sts. Adrian and His Wife Natalia, and the Martyrs Theodore and Eleutherius	Սրբոցն Ադրիանոսի եւ կնոջ նորա Անատոլայ եւ Թէոդորոսի եւ Ելեւթիւրոսի վկայիցն
 2026-08-07	Fri	After Transfiguration	first-volume-continua	1	friday_fast	Friday Fast	Պահք Ուրբաթու
 2026-08-08	Sat	After Transfiguration	validated-table	1	200_fathers_ephesus	Commemoration of the 200 Fathers of the Holy Council of Ephesus (AD 431)	Եփեսոսի ս. ժողովոյն երկու հարիւր հայրապետացն (431 թ.)
 2026-08-09	Sun	Eve of the Fast of the Assumption	validated-table	2	fifth_sunday_of_the_transfiguration — eve_of_fast_of_assumption	Fifth Sunday of the Transfiguration — Eve of the Fast of the Assumption of the Holy Mother of God	Ե կիւրակէ զկնի Պայծառակերպութեան — Բարեկենդան Սուրբ Աստուածածնի Վերափոխման պահոց
@@ -225,7 +225,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2026-08-12	Wed	Assumption Cycle	validated-table	1	assumption_fast_day_3	Third day of the Fast of the Assumption of the Holy Mother of God	Գ օր Սուրբ Աստուածածնի Վերափոխման պահոց
 2026-08-13	Thu	Assumption Cycle	validated-table	1	assumption_fast_day_4	Fourth day of the Fast of the Assumption of the Holy Mother of God	Դ օր Սուրբ Աստուածածնի Վերափոխման պահոց
 2026-08-14	Fri	Assumption Cycle	validated-table	1	assumption_fast_day_5	Fifth day of the Fast of the Assumption of the Holy Mother of God	Ե օր Սուրբ Աստուածածնի Վերափոխման պահոց
-2026-08-15	Sat	Assumption Cycle	validated-table	1	feast_of_dedication_of_etchmiadzin	Feast of Shoghagat of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator	Տօն Շողակաթի Սուրբ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի Լուսաւորչին; Նաւակատիք
+2026-08-15	Sat	Assumption Cycle	validated-table	1	feast_of_dedication_of_etchmiadzin	Feast of Shoghagat of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator	Տօն Շողակաթին սրբոյ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի մերոյ Լուսաւորչին
 2026-08-16	Sun	Assumption Cycle	validated-table	1	assumption_of_the_holy	ASSUMPTION OF THE HOLY MOTHER OF GOD	ՎԵՐԱՓՈԽՈՒՄՆ Ս. ԱՍՏՈՒԱԾԱԾՆԻ
 2026-08-17	Mon	After the Assumption	validated-table	2	second_day_of_assumption — remembrance_of_the_dead	Second day of the Assumption of the Holy Mother of God — Remembrance of the Dead	Բ օր Աստուածածնի Վերափոխման — Յիշատակ մեռելոց
 2026-08-18	Tue	After the Assumption	validated-table	1	third_day_of_assumption	Third day of the Assumption of the Holy Mother of God	Գ օր Աստուածածնի Վերափոխման
@@ -246,14 +246,14 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2026-09-02	Wed	After the Assumption	validated-table	1	wednesday_fast	Wednesday Fast	Պահք Չորեքշաբաթւոյ
 2026-09-03	Thu	After the Assumption	validated-table	1	john_the_forerunner_baptist_and_job_the_righteous	Sts. John the Forerunner (Baptist) and Job the Righteous	Սրբոցն Յովհաննու Կարապետին եւ Յոբայ արդարոյն
 2026-09-04	Fri	After the Assumption	validated-table	1	friday_fast	Friday Fast	Պահք Ուրբաթու
-2026-09-05	Sat	After the Assumption	validated-table	1	318_fathers_nicea	Commemoration of the 318 Fathers of the Holy Council of Nicaea (AD 325)	Նիկիոյ սուրբ ժողովոյն երեք հարիւր տասն եւ ութ հայրապետացն (325 թ.)
+2026-09-05	Sat	After the Assumption	validated-table	1	318_fathers_nicea	Commemoration of the 318 Fathers of the Holy Council of Nicaea (AD 325)	Նիկիոյ սուրբ ժողովոյն երեք հարիւր ութեւտասն հայրապետացն (325 թ.)
 2026-09-06	Sun	Eve of the Fast of the Holy Cross	validated-table	2	fourth_sunday_of_the_assumption — eve_of_fast_of_exaltation	Fourth Sunday of the Assumption of the Holy Mother of God — Eve of the Fast of the Exaltation of the Holy Cross	Դ կիւրակէ զկնի Աստուածածնի Վերափոխման — Բարեկենդան Ս. Խաչի պահոց
 2026-09-07	Mon	Exaltation of the Cross Cycle	validated-table	1	holy_cross_fast_day_1	First day of the Fast of the Holy Cross	Ա օր Ս. Խաչի պահոց
 2026-09-08	Tue	Feast	validated-composite	2	holy_cross_fast_day_2 — feast_of_the_birth_of_st_mary	Second day of the Fast of the Holy Cross — Feast of the Birth of Holy Virgin Mary from Anna	Բ օր Ս. Խաչի պահոց — Տօն Ծննդեան սրբուհւոյ Կուսին Մարիամու յԱննայէ
 2026-09-09	Wed	Exaltation of the Cross Cycle	validated-table	1	holy_cross_fast_day_3	Third day of the Fast of the Holy Cross	Գ օր Ս. Խաչի պահոց
 2026-09-10	Thu	Exaltation of the Cross Cycle	validated-table	1	holy_cross_fast_day_4	Fourth day of the Fast of the Holy Cross	Դ օր Ս. Խաչի պահոց
 2026-09-11	Fri	Exaltation of the Cross Cycle	validated-table	1	holy_cross_fast_day_5	Fifth day of the Fast of the Holy Cross	Ե օր Ս. Խաչի պահոց
-2026-09-12	Sat	Exaltation of the Cross Cycle	validated-table	1	feast_of_holy_church_for_dedication_of_holy_cross	Feast of the Holy Church and Forefeast of the Holy Cross	Տօն Սրբոյ Եկեղեցւոյ ի նաւակատիս Սրբոյ Խաչին; Նաւակատիք
+2026-09-12	Sat	Exaltation of the Cross Cycle	validated-table	1	feast_of_holy_church_for_dedication_of_holy_cross	Feast of the Holy Church and Forefeast of the Holy Cross	Տօն սրբոյ Եկեղեցւոյ ի Նաւակատիս սրբոյ Խաչին
 2026-09-13	Sun	Exaltation of the Cross Cycle	validated-table	1	exaltation_of_the_holy_cross	EXALTATION OF THE HOLY CROSS	ԽԱՉՎԵՐԱՑ
 2026-09-14	Mon	After the Exaltation of the Cross	validated-table	2	feast_of_the_holy_cross — remembrance_of_the_dead	Feast of the Holy Cross — Remembrance of the Dead	Տօն է Ս. Խաչի — Յիշատակ մեռելոց
 2026-09-15	Tue	After the Exaltation of the Cross	validated-table	1	feast_of_the_holy_church	Feast of the Holy Church	Տօն է Ս. Եկեղեցւոյ
@@ -277,7 +277,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2026-10-03	Sat	After the Exaltation of the Cross	validated-table	1	seventy_two_holy_disciples	Seventy-Two Holy Disciples of Christ	Սրբոց եօթանասնից եւ երկուց աշակերտացն Քրիստոսի
 2026-10-04	Sun	After the Exaltation of the Cross	validated-table	1	fourth_sunday_of_the_holy_cross	Fourth Sunday of the Holy Cross	Դ կիւրակէ զկնի Ս. Խաչի
 2026-10-05	Mon	After the Exaltation of the Cross	validated-table	1	phocas_and_irenaeus	Sts. Phocas the Patriarch of Sinope and Irenaeus the Bishop of Lyons, Follower of the Apostles	Սրբոցն Փոկասու հայրապետին եւ Երանոսի հետեւողին առաքելոցն
-2026-10-06	Tue	After the Exaltation of the Cross	validated-table	1	virgins_thecla_barbara_and_pelagia	Sts. Virgins Thecla, Barbara and Pelagia of Tarsus	Սրբոց կուսանացն Թեկղի, Վառվառեայ եւ Պեղիգեայ
+2026-10-06	Tue	After the Exaltation of the Cross	validated-table	1	virgins_thecla_barbara_and_pelagia	Sts. Virgins Thecla, Barbara and Pelagia of Tarsus	Սրբոց կուսանացն Թեկղի, Վառվառեայ եւ Պեղագեայ
 2026-10-07	Wed	After the Exaltation of the Cross	validated-table	1	wednesday_fast	Wednesday Fast	Պահք Չորեքշաբաթւոյ
 2026-10-08	Thu	After the Exaltation of the Cross	validated-table	1	pantaleimon_the_physician_hermolaus	Sts. Pantaleimon the Physician of Nicomedia, Hermolaus the Priest of Nicomedia and Eupraxia the Virgin of Byzantium	Սրբոցն Պանդալէոնի բժշկին, Երմողեայ քահանային եւ Եւպրակսեայ կուսին
 2026-10-09	Fri	After the Exaltation of the Cross	validated-table	1	friday_fast	Friday Fast	Պահք Ուրբաթու
@@ -295,9 +295,9 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2026-10-21	Wed	After the Exaltation of the Cross	validated-table	1	wednesday_fast	Wednesday Fast	Պահք Չորեքշաբաթւոյ
 2026-10-22	Thu	After the Exaltation of the Cross	validated-table	1	aret_and_his_companions	Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina	Սրբոց Խարիթեանցն եւ սրբոց վկայիցն Արտեմեայ եւ Քրիստափորի եւ երկուց կանանցն Կալինիկեայ եւ Ակիւլինեայ
 2026-10-23	Fri	After the Exaltation of the Cross	validated-table	1	friday_fast	Friday Fast	Պահք Ուրբաթու
-2026-10-24	Sat	After the Exaltation of the Cross	validated-table	1	twelve_holy_doctors_of_church	The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria	Սրբոց երկոտասանից վարդապետացն Ռեթէոսի, Դիոնիսիոսի, Սեղբեստրոսի, Աթանասի, Կիւրղի Երուսաղեմացւոյն, Եփրեմի Խուրին Ասորւոյ, Բարսղի Կեսարացւոյն, Գրիգորի Նիւսացւոյն, Գրիգորի Աստուածաբանին, Եպիփանու Կիպրացւոյն, Յովհաննու Ոսկեբերանին եւ Կիւրղի Աղեքսանդրացւոյն
+2026-10-24	Sat	After the Exaltation of the Cross	validated-table	1	twelve_holy_doctors_of_church	The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria	Սրբոց երկոտասանից վարդապետացն Ռեթէոսի Աթենացւոյն, Դիոնիսիոսի Արիսպագացւոյն, Սեղբեստրոսի Հռովմայեցւոյն, Աթանասի Աղեքսանդրացւոյն, Կիւրղի Երուսաղեմացւոյն, Եփրեմի Խուրին Ասորւոյ, Բարսղի Կեսարացւոյն, Գրիգորի Նիւսացւոյն, Գրիգորի Աստուածաբանին, Եպիփանու Կիպրացւոյն, Յովհաննու Ոսկեբերանին եւ Կիւրղի Աղեքսանդրացւոյն
 2026-10-25	Sun	After the Exaltation of the Cross	validated-table	2	seventh_sunday_of_the_holy_cross — discovery_of_the_holy_cross	Seventh Sunday of the Holy Cross — Discovery of the Holy Cross	Է կիւրակէ զկնի Ս. Խաչի — Գիւտ խաչի
-2026-10-26	Mon	After the Exaltation of the Cross	validated-table	1	anastasius_the_priest_varus	Sts. Anastasius the Persian Priest, Varus of Egypt, and Theodota the Widow, Her Three Sons and Those Who Were Martyred with Her	Սրբոցն Անաստասայ քահանային, Վարոսի, Թէոդորիտեայ եւ որդւոց նորա եւ որք ընդ նմա կատարեցան
+2026-10-26	Mon	After the Exaltation of the Cross	validated-table	1	anastasius_the_priest_varus	Sts. Anastasius the Persian Priest, Varus of Egypt, and Theodota the Widow, Her Three Sons and Those Who Were Martyred with Her	Սրբոցն Անաստասայ քահանային, Վարոսի, Թէոդիտեայ եւ որդւոց նորա եւ որք ընդ նմա կատարեցան
 2026-10-27	Tue	After the Exaltation of the Cross	validated-table	1	hipparchus_and_companions_with_severianus_and_babylas	Sts. Hipparchus and His Companions Who Were Martyred in Samosata, and Sts. Severianus of Sebastia and Babylas and His 84 Disciples	Սրբոց Հիպերիքեանցն, որք ի Սամուսատ կատարեցան, եւ Սեւերիանոսի Սեբաստացւոյն, Բաբելայ ծերոյն եւ ութսուն եւ չորից աշակերտաց նորին
 2026-10-28	Wed	After the Exaltation of the Cross	validated-table	1	wednesday_fast	Wednesday Fast	Պահք Չորեքշաբաթւոյ
 2026-10-29	Thu	After the Exaltation of the Cross	validated-table	1	john_chrysostom	St. John Chrysostom	Սրբոյն Յովհաննու Ոսկեբերան հայրապետին
@@ -326,7 +326,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2026-11-21	Sat	Feast	validated-composite	1	presentation_of_the_holy_mother	Presentation of the Holy Mother of God to the Temple	Ընծայումն Ս. Աստուածածնի երից ամաց ի Տաճարն
 2026-11-22	Sun	Advent (Heesnak)	validated-table	1	first_sunday_of_advent	First Sunday of Advent	Ա կիւրակէ Յիսնակի
 2026-11-23	Mon	Advent (Heesnak)	validated-table	1	virgins_juliana_and_basilla	Sts. Virgins Juliana and Basilla	Սրբոց կուսանացն Յուլիանեայ եւ Վասիլուհւոյ
-2026-11-24	Tue	Advent (Heesnak)	validated-table	1	lucian_the_priest_tarachus	Sts. Lucian the Priest of Antioch, Tarachus, Probus and Andronicus, and Onesimus and the Other Disciples of St. Paul	Սրբոյն Ղունկիանոսի քահանային եւ սրբոցն Տարագրոսի, Պրոպոսի, Անդրոնիկոսի, Ոնեսիմեայ եւ այլոց աշակերտացն սրբոյն Պօղոսի
+2026-11-24	Tue	Advent (Heesnak)	validated-table	1	lucian_the_priest_tarachus	Sts. Lucian the Priest of Antioch, Tarachus, Probus and Andronicus, and Onesimus and the Other Disciples of St. Paul	Սրբոյն Ղուկիանոսի քահանային եւ սրբոցն Տարագոսի, Պրոբոսի, Անդրոնիկոսի, Ոնեսիմեայ եւ այլոց աշակերտացն սրբոյն Պօղոսի
 2026-11-25	Wed	Advent (Heesnak)	validated-table	1	wednesday_fast	Wednesday Fast	Պահք Չորեքշաբաթւոյ
 2026-11-26	Thu	Advent (Heesnak)	validated-table	1	clement_and_pancratius	Sts. Clement the Bishop of Rome and Pancratius the Bishop of Taormina	Սրբոցն Կղեմայ հայրապետին եւ Բագարատայ Տոռոմենոյ եպիսկոպոսին
 2026-11-27	Fri	Advent (Heesnak)	validated-table	1	friday_fast	Friday Fast	Պահք Ուրբաթու
@@ -339,9 +339,9 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2026-12-04	Fri	Advent (Heesnak)	validated-table	1	friday_fast	Friday Fast	Պահք Ուրբաթու
 2026-12-05	Sat	Advent (Heesnak)	validated-table	2	nicholas_wonderworker_the_bishop — gregory_the_wonderworker	St. Nicholas the Wonderworker, Bishop of Myra — Sts. Gregory the Wonderworker, Nicholas the Bishop and Myron the Bishop	Սրբոյն Նիկողայոսի Զմիւռնացւոյ սքանչելագործ հայրապետին — Սրբոցն Գրիգորի Սքանչելագործին, Նիկողայոսի հայրապետին եւ Միւռոնայ եպիսկոպոսին
 2026-12-06	Sun	Advent (Heesnak)	validated-table	2	third_sunday_of_advent — eve_of_fast_of_nisibis	Third Sunday of Advent — Eve of the Fast of St. James the Bishop of Nisibis	Գ կիւրակէ Յիսնակի — Բարեկենդան Ս. Յակովբայ Մծբնայ հայրապետին պահոց
-2026-12-07	Mon	Advent (Heesnak)	validated-table	2	james_nisibis_fast_day_1 — menas_hermogenes_eugraphus_and_poor_men	First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis	Ա օր Ս. Յակովբայ Մծբնայ հայրապետին պահոց — Սրբոցն Մինասայ, Երմոգինեայ, Գրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի
+2026-12-07	Mon	Advent (Heesnak)	validated-table	2	james_nisibis_fast_day_1 — menas_hermogenes_eugraphus_and_poor_men	First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis	Ա օր Ս. Յակովբայ Մծբնայ հայրապետին պահոց — Սրբոցն Մինասայ, Երմոգինեայ, Եւգրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի
 2026-12-08	Tue	Advent (Heesnak)	validated-table	2	james_nisibis_fast_day_2 — cornelius_the_centurion_simeon	Second day of the Fast of St. James the Bishop of Nisibis — Sts. Cornelius the Centurion, Simeon the Relative of Christ, Martyred in Jerusalem, Polycarp the Bishop of Smyrna, and the Martyrs That Perished in the East	Բ օր Ս. Յակովբայ Մծբնայ հայրապետին պահոց — Սրբոցն Կուռնելիոսի հարիւրապետին եւ Շմաւոնի` ազգականին Քրիստոսի, որ խաչեցաւ յԵրուսաղէմ, Պօղիկարպոսի հայրապետին Զմիւռնիոյ եւ սրբոց վկայիցն, որք յարեւելս կատարեցան
-2026-12-09	Wed	Feast	validated-composite	2	james_nisibis_fast_day_3 — feast_of_the_conception_of_st_mary	Third day of the Fast of St. James the Bishop of Nisibis — Feast of the Conception of the Holy Mother of God by Anna	Գ օր Ս. Յակովբայ Մծբնայ հայրապետին պահոց — Յղութիւն սրբուհւոյ Աստուածածնի յԱննայ
+2026-12-09	Wed	Feast	validated-composite	2	james_nisibis_fast_day_3 — feast_of_the_conception_of_st_mary	Third day of the Fast of St. James the Bishop of Nisibis — Feast of the Conception of the Holy Mother of God by Anna	Գ օր Ս. Յակովբայ Մծբնայ հայրապետին պահոց — Յղութիւն սրբուհւոյ Աստուածածնի յԱննայէ
 2026-12-10	Thu	Advent (Heesnak)	validated-table	2	james_nisibis_fast_day_4 — eustratius_auxentius_eugenius_orestes	Fourth day of the Fast of St. James the Bishop of Nisibis — Sts. Eustratius, Auxentius, Eugenius, Orestes and Mardarius, the Martyrs of Sebastia	Դ օր Ս. Յակովբայ Մծբնայ հայրապետին պահոց — Սրբոցն Եւստրատիոսի, Օգսենտիոսի, Եւգինէոսի, Ովրեստեսի եւ Մարդարիոսի
 2026-12-11	Fri	Advent (Heesnak)	validated-table	1	james_nisibis_fast_day_5	Fifth day of the Fast of St. James the Bishop of Nisibis	Ե օր Ս. Յակովբայ Մծբնայ հայրապետին պահոց
 2026-12-12	Sat	Advent (Heesnak)	validated-table	1	james_of_nisibis_marouke	Sts. James of Nisibis, Marouke the Hermit and Meletius the Bishop	Սրբոցն Յակովբայ Մծբնայ հայրապետին, Մարուգէի ճգնաւորին եւ Մելիտոսի եպիսկոպոսին

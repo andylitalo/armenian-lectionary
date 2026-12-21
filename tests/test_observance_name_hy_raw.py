@@ -89,7 +89,9 @@ from tests._reference_cache import requires_reference_cache_hy          # noqa: 
 HY_CONTRADICTION_CEILING = int(os.environ.get("HY_CONTRADICTION_CEILING", "3"))
 
 # Days where the engine drops an Armenian component the source states. Monotonic DOWN.
-HY_OMISSION_CEILING = int(os.environ.get("HY_OMISSION_CEILING", "4"))
+# 2: the Holy Saturdays' trailing «Նաւակատիք» and «Պահք» (2001-04-14, 2007-04-07; docs section 4b,
+# "Known gap"). 4 -> 2 when it was set to the real count.
+HY_OMISSION_CEILING = int(os.environ.get("HY_OMISSION_CEILING", "2"))
 
 # Days carrying the right components in a different order. Monotonic DOWN.
 HY_ORDER_CEILING = int(os.environ.get("HY_ORDER_CEILING", "1"))
@@ -117,8 +119,9 @@ HY_DECLINED_DAYS = int(os.environ.get("HY_DECLINED_DAYS", "23"))
 #
 # 4 -> 2 when the Mark/Pionius canon stopped being packed unconditionally (docs 7b), and
 # 2 -> 1 when engine._drop_owned_companions generalized that condition to the whole
-# post-Theophany pool. Monotonic DOWN: a rise means a new packing nobody has looked at.
-HY_EXPANSION_CEILING = int(os.environ.get("HY_EXPANSION_CEILING", "1"))
+# post-Theophany pool, and 1 -> 0 when it was set to the real count. Monotonic DOWN: a rise
+# means a new packing nobody has looked at.
+HY_EXPANSION_CEILING = int(os.environ.get("HY_EXPANSION_CEILING", "0"))
 
 # Days where the source spells a name several ways and we serve its dominant form. Correct,
 # but monotonic DOWN anyway: a rise means a new unreviewed spelling appeared in the source.
@@ -145,9 +148,11 @@ HY_DOMINANT_FORM_CEILING = int(os.environ.get("HY_DOMINANT_FORM_CEILING", "2"))
 # "Կաղանդ. տարեմուտ" is its own observance instead of a note glued inside the position
 # label's Armenian (docs section 9). 5 -> 3 with #100: Shoghagat and the Holy Church's
 # Saturday no longer carry the trailing «Նաւակատիք» (docs section 11a), and their reviewed
-# rows fold the source's glued «… — Նաւակատիք» whole.
+# rows fold the source's glued «… — Նաւակատիք» whole. 3 -> 1 the same way, when the Old
+# Ark's Saturday (2001-07-21) and the Nativity eve (2001-01-05) lost the note too; the one
+# left is the Octave of Easter (2002-04-07).
 HY_INTERNAL_DELIMITER_CEILING = int(
-    os.environ.get("HY_INTERNAL_DELIMITER_CEILING", "3"))
+    os.environ.get("HY_INTERNAL_DELIMITER_CEILING", "1"))
 
 # Days whose Armenian name matches the source byte for byte (under the registered
 # orthography reversal). Monotonic UP.
@@ -158,8 +163,9 @@ HY_INTERNAL_DELIMITER_CEILING = int(
 #
 # Counted as exact + DECLINED, so a declared decision to serve less does not read as a
 # regression -- see test_exact_match_floor. The floor keeps a margin of 2 under what a full
-# cache reports (411 + 23 = 434 with #100, on a 445-day cache; 415 before it).
-HY_EXACT_FLOOR = int(os.environ.get("HY_EXACT_FLOOR", "432"))
+# cache reports (413 + 23 = 436 once the Old Ark and the Nativity eve lost their trailing
+# «Նաւակատիք», on a 445-day cache; 411 + 23 = 434 with #100; 415 before it).
+HY_EXACT_FLOOR = int(os.environ.get("HY_EXACT_FLOOR", "434"))
 
 # Days with a source Armenian name to compare against. Guards against a shrinking cache
 # silently weakening every assertion above.

@@ -321,11 +321,11 @@
  },
  "Eve of the Nativity and Theophany of our Lord Jesus Christ": {
   "approved_en": "Eve of the Nativity and Theophany of Our Lord Jesus Christ",
-  "approved_hy": "Ճրագալոյց Ս. Ծննդեան եւ Աստուածայայտնութեան Տեառն մերոյ Յիսուսի Քրիստոսի — Նաւակատիք",
+  "approved_hy": "Ճրագալոյց Ս. Ծննդեան եւ Աստուածայայտնութեան Տեառն մերոյ Յիսուսի Քրիստոսի",
   "id": "eve_of_the_nativity",
   "is_comm": "x",
   "is_fast": "",
-  "note": "reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "issue #100: no trailing «— Նաւակատիք», which the print does not have (p550.001-002, «Կանոն Ճրագալուցի Ծննդեան Տեառն մերոյ Յիսուսի Քրիստոսի»): a day note, not part of the name; maintainer's decision 2026-12-21; docs §11a. The name is otherwise kept, as the eve of a great feast and with «եւ Աստուածայայտնութեան», the vigil being of the Nativity and Theophany (p550.003-004); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Ճրագալոյց Ս. Ծննդեան եւ Աստուածայայտնութեան Տեառն մերոյ Յիսուսի Քրիստոսի — Նաւակատիք",
   "status": "fixed"
  },
@@ -1601,11 +1601,11 @@
  },
  "Remembrance of the Old Ark (Tabernacle) and the Feast of the New Holy Church": {
   "approved_en": "Remembrance of the Old Ark (Tabernacle) and the Feast of the New Holy Church",
-  "approved_hy": "Յիշատակ Տապանակին հնոյ եւ տօն նորոյս սրբոյ Եկեղեցւոյ — Նաւակատիք",
+  "approved_hy": "Յիշատակ Տապանակին հնոյ եւ տօն նորոյս սրբոյ Եկեղեցւոյ",
   "id": "remembrance_of_the_old_ark",
   "is_comm": "x",
   "is_fast": "",
-  "note": "",
+  "note": "issue #100: Armenian follows the print (p513.028+030; p513.029 «սադուկեցւոց։» ends the Gospel citation above), with no trailing «— Նաւակատիք»: a day note, not part of the name; the words already match the print but for its «Յիշատակ է» formula and comma; maintainer's decision 2026-12-21; docs §11a",
   "source_hy": "Յիշատակ Տապանակին հնոյ եւ տօն նորոյս սրբոյ Եկեղեցւոյ — Նաւակատիք",
   "status": "ok"
  },

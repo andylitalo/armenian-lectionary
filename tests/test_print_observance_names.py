@@ -54,8 +54,8 @@ class TestClassify(unittest.TestCase):
         self.assertEqual(names.classify("Բ կիւրակէ Մեծի պահոց",
                                         "Երկրորդ կիւրակէ մեծի պահոց"), "S")
 
-    def test_only_the_first_component_is_compared(self):
-        self.assertEqual(names.classify("Տօն է Ս. Խաչի — Նաւակատիք", "Տօն է Խաչի"), "H")
+    def test_a_trailing_note_is_a_difference(self):
+        self.assertIsNone(names.classify("Տօն է Ս. Խաչի — Նաւակատիք", "Տօն է Խաչի"))
 
     def test_the_pieces_of_a_stitched_wording_read_as_one(self):
         self.assertEqual(names.classify("Է կիւրակէ. Երկրորդ ծաղկազարդ",

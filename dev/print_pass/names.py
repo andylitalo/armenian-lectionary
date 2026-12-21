@@ -54,7 +54,6 @@ WITHOUT_PRINT = ("A", "N")
 # day, or the two canons of a composite) joins the pieces with this. Each piece must stand
 # on the row's lines, in order.
 GAP = " … "
-SEP = " — "   # the component separator (armenian_lectionary.observance_name)
 
 _PUNCT = re.compile(r"[.,։՝`՛՚'\"()\[\]:;—–‘’«»*·…]|\s-\s|^-|-$")
 # The honorifics and formulas the print adds or drops by convention: its Second Volume rows
@@ -112,10 +111,10 @@ def _alike(served: list[str], printed: list[str]) -> bool:
 def classify(served: str, printed: str) -> str | None:
     """S, O or H, or None where the difference is more than ``CLASSES`` lets a machine say.
 
-    Only the served name's first component is compared: two ids, remembrance_of_the_old_ark
-    and eve_of_the_nativity, still carry a second one, «— Նաւակատիք», which the print does
-    not have (Old Ark p513.028+030; Nativity eve p550.001-002)."""
-    a, p = tokens(served.split(SEP)[0]), tokens(printed)
+    The whole served name is compared: no commemoration id carries a second component any
+    more (the trailing «— Նաւակատիք» notes, which the print does not have, were dropped
+    with issue #100, docs section 11a), so one that grows a note reads as a difference."""
+    a, p = tokens(served), tokens(printed)
     if a == p:
         return "S"
     if _alike(a, p):
