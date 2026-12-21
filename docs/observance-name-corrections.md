@@ -1734,7 +1734,7 @@ before (`was_hy`).
 | Class | n | |
 |---|--:|---|
 | S | 49 | the same, but for punctuation, case and «եւ» |
-| O | 40 | spelling only (ո/օ, ե/է, the print's ը, an inflection, a transliteration) |
+| O | 40 | close spelling, confirmed by hand (ո/օ, ե/է, the print's ը, an inflection, a transliteration); the computed class passes real slips too, so it cannot catch one left here |
 | H | 48 | the print's conventions only: «Սրբոցն», «Տօն է», «եւ այլն», our «(325 թ.)» |
 | D1 | 17 | our name adds words |
 | D2 | 21 | our name changes words, numbers or order |
@@ -1802,7 +1802,9 @@ Tuesday, Thursday and Friday are only day headings in the print, the print's rub
 the dead without naming a commemoration, and it names no Barekendan for the Illuminator's
 fast; and the print names neither the prophet Elijah's commemoration nor Mijink.
 
-Spelling-only rows (O) keep our spelling unless the colophon lists the print's. So
+Spelling-only rows (O) keep our spelling; a row corrected under the colophon takes the
+print's spelling throughout (Lucian's row also takes «Պրոբոսի», which the colophon does not
+list). So
 `eustachius_his_wife_theopista` keeps «Նեքտարինեայ» against the print's «Նեկտարինեայ»
 (p536.028), two transliterations of one Greek name, like «Յակովբայ»/«Յակոբայ», and keeps
 «Եւստաթէոսի», which its English (Eustathius) follows, against the print's «Եւստաքէոսի».

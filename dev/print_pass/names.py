@@ -35,7 +35,11 @@ COLUMNS = ("id", "class", "approved_hy", "print_hy", "lines", "was_hy", "note")
 # ``classify``; the rest are a reviewer's reading and cannot be computed.
 CLASSES = {
     "S": "same, but for punctuation, case and the conjunction եւ",
-    "O": "spelling only: ո/օ, ե/է, the print's ը, an inflection, a transliteration",
+    # The fuzzy match (``_spelled_alike``) also passes real slips (Թէոդորիտեայ/Թէոդիտեայ,
+    # Անդրիանոսի/Ադրիանոսի, Գրափոսի/Եւգրափոսի): O says the spelling is close, and a
+    # reviewer confirms by hand that it is not a slip. The class cannot catch one.
+    "O": "close spelling, confirmed by hand: ո/օ, ե/է, the print's ը, an inflection, "
+         "a transliteration",
     "H": "differs only by conventions: the print's «Սրբոցն», «Տօն է», «եւ այլն», or our "
          "dating «(325 թ.)»",
     "D1": "our name adds words the print does not have",
@@ -108,8 +112,9 @@ def _alike(served: list[str], printed: list[str]) -> bool:
 def classify(served: str, printed: str) -> str | None:
     """S, O or H, or None where the difference is more than ``CLASSES`` lets a machine say.
 
-    Only the served name's first component is compared: four ids carry a second one,
-    «— Նաւակատիք», the feast's eve, which the print states apart."""
+    Only the served name's first component is compared: two ids, remembrance_of_the_old_ark
+    and eve_of_the_nativity, still carry a second one, «— Նաւակատիք», which the print does
+    not have (Old Ark p513.028+030; Nativity eve p550.001-002)."""
     a, p = tokens(served.split(SEP)[0]), tokens(printed)
     if a == p:
         return "S"
