@@ -240,9 +240,11 @@ How the draft reads the rubrics, beyond the sections above:
 - **How we read the Andastan** (a reading of the book, not a printed rule): it holds the
   readings after the last psalm before «տեառնագրեսցեն զանդաստանն», unless a part starts
   after that psalm. So where a procession is followed at once by a psalm and then the
-  readings, the readings are the Andastan's, not the procession's: the mornings of
-  Etchmiadzin, Transfiguration, Assumption, Ascension and Pentecost, and the evenings of
-  Ascension and Assumption.
+  readings, the readings are the Andastan's, not the procession's. For example: the
+  mornings of Etchmiadzin, Transfiguration, Assumption, Ascension, Pentecost and the
+  Exaltation (p531.014); the evenings of Ascension, Assumption and Etchmiadzin (p508.075);
+  and the Eastertide Sundays' processions (p489.026, p491.001, p492.038, p492.063,
+  p494.019, p498.057, p498.086).
 - **`items` (54 rows).** Where no service word precedes a day's first readings, but
   morning-office items do («ահ.», «Հարց», «Մեծ.», «Մկք.», «Իւղաբերից աւետարան»), those
   readings are `morning` (see "The first reading of a day with no rubric" below). The book

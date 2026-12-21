@@ -447,7 +447,7 @@ def _offset(pt: PrintText, cell: str, row: dict | None) -> int:
     end = pt.starts[i + 1] if i + 1 < len(pt.starts) else len(pt.text)
     # The book's name, then (perhaps across the line break) the reading's chapter, which
     # stands on the reading's own line.
-    pattern = re.compile(rf"{re.escape(book)}\.?[\s-]*{re.escape(chapter)}(?![{_W}])")
+    pattern = re.compile(rf"{re.escape(book)}\.*[\s-]*{re.escape(chapter)}(?![{_W}])")
     found = [m for m in pattern.finditer(pt.text, pt.starts[i - 1] if i else 0, end)
              if m.end() > start]
     return found[-1].start() if found else start
