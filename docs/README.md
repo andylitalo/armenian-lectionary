@@ -39,11 +39,12 @@ downstream; nothing at runtime reads it.
 python dev/observance_year_table.py 2026 2027 --write
 ```
 
-**No year is checked in yet, deliberately.** Reading the generated 2027 table is what
-surfaced the duplicate-commemoration defect
-([`observance-name-corrections.md` §7b](observance-name-corrections.md)), and 4 of those
-are still open — a table published now would be a table to republish. Generate it when they
-are closed.
+Both years are checked in: [`observance-names-2026.tsv`](observance-names-2026.tsv) and
+[`observance-names-2027.tsv`](observance-names-2027.tsv). Reading the generated 2027 table
+is what surfaced the duplicate-commemoration defect
+([`observance-name-corrections.md` §7b](observance-name-corrections.md)).
+`tests/test_observance_year_tables.py` regenerates both and fails on any difference, so
+rerun the command above in every names rebuild.
 
 > **Reading the id columns.** A numeric suffix minted by `--mint` is a **collision counter
 > over a truncated slug, not an ordinal**: two different observances whose first four slug
