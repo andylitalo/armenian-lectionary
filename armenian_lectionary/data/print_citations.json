@@ -1,0 +1,612 @@
+{
+ "meta": {
+  "source": "docs/sources/print-serve.tsv (python -m dev.print_pass.serve)",
+  "substitutions": 75
+ },
+ "substitutions": [
+  {
+   "line": "p459.026-027",
+   "ids": [
+    "sixth_day_of_nativity"
+   ],
+   "from": "St. Paul's First Epistle to the Thessalonians 4.13-18",
+   "to": "St. Paul's First Epistle to the Thessalonians 4.12-17"
+  },
+  {
+   "line": "p460.044-045",
+   "ids": [
+    "wednesday_fast"
+   ],
+   "from": "John 6.48-54",
+   "to": "John 6.48-55"
+  },
+  {
+   "line": "p460.049-050",
+   "ids": [
+    "friday_fast"
+   ],
+   "from": "John 6.64-71",
+   "to": "John 6.64-72"
+  },
+  {
+   "line": "p460.066-067",
+   "ids": [
+    "feast_of_the_birth_of_st_john_the_forerunner"
+   ],
+   "from": "Malachi 4.4-6",
+   "to": "Malachi 4.5-7"
+  },
+  {
+   "line": "p461.023-024",
+   "ids": [
+    "theodosius_and_the_children"
+   ],
+   "from": "Wisdom 6.1-9",
+   "to": "Wisdom 6.2-10"
+  },
+  {
+   "line": "p464.051-052",
+   "ids": [
+    "atom"
+   ],
+   "from": "Wisdom 6.11-20",
+   "to": "Wisdom 6.12-21"
+  },
+  {
+   "line": "p464.058-059",
+   "ids": [
+    "atom"
+   ],
+   "from": "John 16.1-4",
+   "to": "John 16.1-5"
+  },
+  {
+   "line": "p465.002-003",
+   "ids": [
+    "friday_fast"
+   ],
+   "from": "St. Paul's Second Epistle to Timothy 4.9-22",
+   "to": "St. Paul's Second Epistle to Timothy 4.8-22"
+  },
+  {
+   "line": "p465.048-049",
+   "ids": [
+    "ghevond"
+   ],
+   "from": "Wisdom 5.15-22",
+   "to": "Wisdom 5.16-23"
+  },
+  {
+   "line": "p466.064-065",
+   "ids": [
+    "eve_of_great_lent"
+   ],
+   "from": "St. Paul's Epistle to the Romans 13.11-14.26",
+   "to": "St. Paul's Epistle to the Romans 13.11-14.25"
+  },
+  {
+   "line": "p467.078-079",
+   "ids": [
+    "eighth_day_of_great_lent"
+   ],
+   "from": "Proverbs 1.2-33",
+   "to": "Proverbs 1.1-33"
+  },
+  {
+   "line": "p468.012-013",
+   "ids": [
+    "eleventh_day_of_great_lent"
+   ],
+   "from": "1 Samuel 4.1-18",
+   "to": "1 Samuel 3.21-4.18"
+  },
+  {
+   "line": "p468.077-078",
+   "ids": [
+    "eighteenth_day_of_great_lent"
+   ],
+   "from": "Isaiah 45.17-25",
+   "to": "Isaiah 45.16-26"
+  },
+  {
+   "line": "p469.022",
+   "ids": [
+    "fourth_sunday_of_great_lent"
+   ],
+   "from": "Isaiah 56.1-57.20",
+   "to": "Isaiah 56.1-57.21"
+  },
+  {
+   "line": "p469.036-037",
+   "ids": [
+    "twenty_third_day_of_great_lent"
+   ],
+   "from": "Job 38.2-40.5",
+   "to": "Job 38.1-39.35"
+  },
+  {
+   "line": "p469.091-092",
+   "ids": [
+    "thirtieth_day_of_great_lent"
+   ],
+   "from": "Isaiah 7.10-8.10",
+   "to": "Isaiah 8.5-10"
+  },
+  {
+   "line": "p470.004-005",
+   "ids": [
+    "thirty_first_day_of_great_lent"
+   ],
+   "from": "Joel 3.9-22",
+   "to": "Joel 3.9-21"
+  },
+  {
+   "line": "p471.012",
+   "ids": [
+    "lazarus"
+   ],
+   "from": "St. Paul's First Epistle to the Thessalonians 4.13-18",
+   "to": "St. Paul's First Epistle to the Thessalonians 4.12-17"
+  },
+  {
+   "line": "p474.008-009",
+   "ids": [
+    "great_monday"
+   ],
+   "from": "Proverbs 1.2-9",
+   "to": "Proverbs 1.1-9"
+  },
+  {
+   "line": "p480.046-047",
+   "ids": [
+    "eve_of_the_resurrection"
+   ],
+   "from": "Job 38.2-29",
+   "to": "Job 38.1-29"
+  },
+  {
+   "line": "p493.086-087",
+   "ids": [
+    "thirty_fifth_day_of_eastertide"
+   ],
+   "from": "St. John's First Epistle General 2.28-3.6",
+   "to": "St. John's First Epistle General 2.28-3.1"
+  },
+  {
+   "line": "p494.029-030",
+   "ids": [
+    "sixth_sunday_of_eastertide"
+   ],
+   "from": "Mark 8.27-9.13",
+   "to": "Mark 8.27-9.12"
+  },
+  {
+   "line": "p494.044",
+   "ids": [
+    "thirty_seventh_day_of_eastertide"
+   ],
+   "from": "Matthew 17.14-21",
+   "to": "Matthew 17.14-20"
+  },
+  {
+   "line": "p494.047-048",
+   "ids": [
+    "thirty_seventh_day_of_eastertide"
+   ],
+   "from": "Mark 9.15-29",
+   "to": "Mark 9.13-28"
+  },
+  {
+   "line": "p494.061",
+   "ids": [
+    "thirty_eighth_day_of_eastertide"
+   ],
+   "from": "Matthew 17.22-18.9",
+   "to": "Matthew 17.21-18.9"
+  },
+  {
+   "line": "p494.065",
+   "ids": [
+    "thirty_eighth_day_of_eastertide"
+   ],
+   "from": "Mark 9.30-50",
+   "to": "Mark 9.29-49"
+  },
+  {
+   "line": "p498.049-050",
+   "ids": [
+    "forty_second_day_of_eastertide"
+   ],
+   "from": "Mark 10.32-45",
+   "to": "Mark 10.33-45"
+  },
+  {
+   "line": "p499.032-033",
+   "ids": [
+    "forty_fifth_day_of_eastertide"
+   ],
+   "from": "St. John's Third Epistle 1.1-14",
+   "to": "St. John's Third Epistle 1.1-15"
+  },
+  {
+   "line": "p500.021-022",
+   "ids": [
+    "forty_ninth_day_of_eastertide"
+   ],
+   "from": "Acts of the Apostles 28.17-31",
+   "to": "Acts of the Apostles 28.17-32"
+  },
+  {
+   "line": "p505.082-083",
+   "ids": [
+    "sixth_day_of_pentecost"
+   ],
+   "from": "Wisdom 6.10-16",
+   "to": "Wisdom 6.11-17"
+  },
+  {
+   "line": "p507.026",
+   "ids": [
+    "gayane_and_her_companions"
+   ],
+   "from": "Proverbs 1.20-22",
+   "to": "Proverbs 1.20-23"
+  },
+  {
+   "line": "p507.032",
+   "ids": [
+    "gayane_and_her_companions"
+   ],
+   "from": "John 16.1-4",
+   "to": "John 16.1-5"
+  },
+  {
+   "line": "p507.076-077",
+   "ids": [
+    "john_the_forerunner_baptist"
+   ],
+   "from": "Isaiah 22.20-24",
+   "to": "Isaiah 22.20-25"
+  },
+  {
+   "line": "p509.080",
+   "ids": [
+    "third_sunday_after_pentecost"
+   ],
+   "from": "Isaiah 1.2-15",
+   "to": "Isaiah 1.1-15"
+  },
+  {
+   "line": "p510.046-047",
+   "ids": [
+    "theodotus_of_galatia"
+   ],
+   "from": "John 16.1-4",
+   "to": "John 16.1-5"
+  },
+  {
+   "line": "p511.061",
+   "ids": [
+    "tiridates_trdat_the_king"
+   ],
+   "from": "Wisdom 6.1-9",
+   "to": "Wisdom 6.2-10"
+  },
+  {
+   "line": "p512.005-006",
+   "ids": [
+    "callistratus_and_his_companions"
+   ],
+   "from": "Proverbs 1.2-9",
+   "to": "Proverbs 1.1-9"
+  },
+  {
+   "line": "p515.029",
+   "ids": [
+    "transfiguration_of_our_lord"
+   ],
+   "from": "Mark 8.27-9.13",
+   "to": "Mark 8.27-9.12"
+  },
+  {
+   "line": "p515.053-054",
+   "ids": [
+    "transfiguration_of_our_lord"
+   ],
+   "from": "Matthew 17.14-21",
+   "to": "Matthew 17.14-20"
+  },
+  {
+   "line": "p515.058-059",
+   "ids": [
+    "transfiguration_of_our_lord"
+   ],
+   "from": "Mark 9.1-13",
+   "to": "Mark 8.39-9.12"
+  },
+  {
+   "line": "p518.011",
+   "ids": [
+    "forefathers_adam_abel_seth"
+   ],
+   "from": "Numbers 20.23-29",
+   "to": "Numbers 20.23-30"
+  },
+  {
+   "line": "p518.084",
+   "ids": [
+    "twelve_prophets_hosea_amos"
+   ],
+   "from": "Hosea 10.12",
+   "to": "Hosea 10.11-12"
+  },
+  {
+   "line": "p519.004",
+   "ids": [
+    "twelve_prophets_hosea_amos"
+   ],
+   "from": "Habakkuk 1.2-3",
+   "to": "Habakkuk 1.1-3"
+  },
+  {
+   "line": "p519.007-008",
+   "ids": [
+    "twelve_prophets_hosea_amos"
+   ],
+   "from": "Haggai 2.10",
+   "to": "Haggai 2.7-10"
+  },
+  {
+   "line": "p519.011-012",
+   "ids": [
+    "twelve_prophets_hosea_amos"
+   ],
+   "from": "Malachi 1.6",
+   "to": "Malachi 1.4-6"
+  },
+  {
+   "line": "p519.029-030",
+   "ids": [
+    "sophia_and_her_three_daughters"
+   ],
+   "from": "Hosea 14.6-7",
+   "to": "Hosea 14.6-9"
+  },
+  {
+   "line": "p525.021-022",
+   "ids": [
+    "joachim_and_anna_parents"
+   ],
+   "from": "Judith 15.7-16.3",
+   "to": "Judith 15.8-16.4"
+  },
+  {
+   "line": "p526.001",
+   "ids": [
+    "third_sunday_of_the_assumption"
+   ],
+   "from": "Mark 4.35-41",
+   "to": "Mark 4.35-40"
+  },
+  {
+   "line": "p526.049-050",
+   "ids": [
+    "john_the_forerunner_baptist_and_job_the_righteous"
+   ],
+   "from": "Job 42.12-17",
+   "to": "Job 42.12-16"
+  },
+  {
+   "line": "p527.028-029",
+   "ids": [
+    "adrian_and_his_wife"
+   ],
+   "from": "John 16.1-4",
+   "to": "John 16.1-5"
+  },
+  {
+   "line": "p527.055-056",
+   "ids": [
+    "eve_of_fast_of_exaltation"
+   ],
+   "from": "Isaiah 13.2-11",
+   "to": "Isaiah 13.1-11"
+  },
+  {
+   "line": "p528.030-031",
+   "ids": [
+    "holy_cross_fast_day_4"
+   ],
+   "from": "Mark 9.14-27",
+   "to": "Mark 9.13-26"
+  },
+  {
+   "line": "p528.036-037",
+   "ids": [
+    "holy_cross_fast_day_5"
+   ],
+   "from": "Mark 9.38-50",
+   "to": "Mark 9.37-49"
+  },
+  {
+   "line": "p534.011-012",
+   "ids": [
+    "feast_of_the_holy_church"
+   ],
+   "from": "Zephaniah 3.14-17",
+   "to": "Zephaniah 3.14-18"
+  },
+  {
+   "line": "p535.023",
+   "ids": [
+    "cross_varag_fast_day_2"
+   ],
+   "from": "Hosea 14.6-7",
+   "to": "Hosea 14.6-8"
+  },
+  {
+   "line": "p538.078",
+   "ids": [
+    "longinus_the_centurion_joseph"
+   ],
+   "from": "Proverbs 15.28-32",
+   "to": "Proverbs 15.27-32"
+  },
+  {
+   "line": "p539.011-012",
+   "ids": [
+    "wednesday_fast"
+   ],
+   "from": "Luke 4.31-41",
+   "to": "Luke 4.31-40"
+  },
+  {
+   "line": "p540.038-039",
+   "ids": [
+    "severianus_of_sebastia_babylas_disciples"
+   ],
+   "from": "Proverbs 15.28-32",
+   "to": "Proverbs 15.27-32"
+  },
+  {
+   "line": "p540.067-068",
+   "ids": [
+    "eighth_sunday_of_the_holy_cross"
+   ],
+   "from": "Isaiah 22.15-24",
+   "to": "Isaiah 22.15-25"
+  },
+  {
+   "line": "p541.003-004",
+   "ids": [
+    "akepsimas_the_bishop_joseph"
+   ],
+   "from": "Nahum 2.1-6",
+   "to": "Nahum 2.1-7"
+  },
+  {
+   "line": "p541.024-025",
+   "ids": [
+    "metrophanes_alexander_and_paul"
+   ],
+   "from": "Wisdom 6.21-24",
+   "to": "Wisdom 6.22-26"
+  },
+  {
+   "line": "p541.076-077",
+   "ids": [
+    "ninth_sunday_of_the_holy_cross"
+   ],
+   "from": "Isaiah 24.1-12",
+   "to": "Isaiah 24.1-13"
+  },
+  {
+   "line": "p541.080-081",
+   "ids": [
+    "ninth_sunday_of_the_holy_cross"
+   ],
+   "from": "Luke 8.49-56",
+   "to": "Luke 8.48-57"
+  },
+  {
+   "line": "p542.039-040",
+   "ids": [
+    "friday_fast"
+   ],
+   "from": "Luke 9.37-43",
+   "to": "Luke 9.37-44"
+  },
+  {
+   "line": "p543.005-006",
+   "ids": [
+    "eleventh_sunday_of_the_holy_cross"
+   ],
+   "from": "St. Paul's Epistle to the Philippians 4.8-23",
+   "to": "St. Paul's Epistle to the Philippians 4.8-24"
+  },
+  {
+   "line": "p543.077-078",
+   "ids": [
+    "advent_fast_day_4",
+    "fourth_day_of_advent"
+   ],
+   "from": "St. Paul's Epistle to the Colossians 3.16-4.4",
+   "to": "St. Paul's Epistle to the Colossians 3.15-4.4"
+  },
+  {
+   "line": "p544.029-030",
+   "ids": [
+    "virgins_juliana_and_basilla",
+    "virgins_juliana_and_basilla_with_abraham_and_khoren",
+    "virgins_juliana_and_basilla_with_indes_domna_and_clericus"
+   ],
+   "from": "Hosea 14.6-7",
+   "to": "Hosea 14.6-8"
+  },
+  {
+   "line": "p545.046-047",
+   "ids": [
+    "fathers_of_egypt_paul"
+   ],
+   "from": "Proverbs 21.15-24",
+   "to": "Proverbs 21.15-25"
+  },
+  {
+   "line": "p546.053-054",
+   "ids": [
+    "james_nisibis_fast_day_3"
+   ],
+   "from": "St. Paul's Second Epistle to the Thessalonians 2.1-17",
+   "to": "St. Paul's Second Epistle to the Thessalonians 2.1-16"
+  },
+  {
+   "line": "p546.061-062",
+   "ids": [
+    "eustratius_auxentius_eugenius_orestes"
+   ],
+   "from": "Proverbs 1.2-9",
+   "to": "Proverbs 1.1-9"
+  },
+  {
+   "line": "p546.063-064",
+   "ids": [
+    "eustratius_auxentius_eugenius_orestes"
+   ],
+   "from": "Nahum 2.1-6",
+   "to": "Nahum 2.1-7"
+  },
+  {
+   "line": "p547.071-072",
+   "ids": [
+    "abgar_the_witness_and_king"
+   ],
+   "from": "Wisdom 6.1-9",
+   "to": "Wisdom 6.2-10"
+  },
+  {
+   "line": "p548.002",
+   "ids": [
+    "abraham_and_khoren_moneyless",
+    "abraham_and_khoren_moneyless_and_theodoron"
+   ],
+   "from": "Wisdom 5.15-17",
+   "to": "Wisdom 5.16-18"
+  },
+  {
+   "line": "p548.014-015",
+   "ids": [
+    "theodoron_the_martyr"
+   ],
+   "from": "Isaiah 56.3-7",
+   "to": "Isaiah 56.3-8"
+  },
+  {
+   "line": "p550.055-056",
+   "ids": [
+    "eve_of_the_nativity"
+   ],
+   "from": "Proverbs 1.2-9",
+   "to": "Proverbs 1.1-9"
+  }
+ ]
+}

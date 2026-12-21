@@ -14,9 +14,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from dev.analyze import load_all  # noqa: E402
 from dev.source_corrections import apply_cohort_corrections  # noqa: E402
 from armenian_lectionary import engine  # noqa: E402
-from armenian_lectionary.book_names import served_citation  # noqa: E402
 from armenian_lectionary.engine import compute_armenian_lectionary  # noqa: E402
 from tests._catalog_expectations import text  # noqa: E402
+from armenian_lectionary.print_citations import served_readings  # noqa: E402
 from tests._reference_cache import reference_day, requires_reference_cache  # noqa: E402
 
 # The structurally-validated tiers: a mismatch here breaks the strict-shipping
@@ -26,20 +26,22 @@ from tests._reference_cache import reference_day, requires_reference_cache  # no
 VALIDATED = {"validated-table", "validated-composite", "first-volume-cohort"}
 
 
-def _served(readings):
-    """Cache readings as the engine serves them. The cache keeps the source's book heads
-    ("St. Paul's Epistle to the Romans"); the engine serves the NKJV's ("Romans"), renamed
-    at output by book_names.served_citation. The ground truth itself is never edited."""
-    return [served_citation(r) for r in readings]
+def _served(readings, iso):
+    """Cache readings as the engine serves them on ``iso``. The cache keeps the source's
+    citations and book heads ("St. Paul's Epistle to the Romans"); the engine serves the
+    print's citation where it numbers a reading otherwise, keyed on the day's observance
+    ids, and the NKJV's heads ("Romans"). The ground truth itself is never edited."""
+    ids = compute_armenian_lectionary(datetime.date.fromisoformat(iso))["ObservanceIds"]
+    return served_readings(readings, ids)
 
 
 def _expected(res, readings):
     """Cache readings normalized for comparison: on a first-volume-cohort day the engine
     serves the source verse-ranges, so apply the reviewed source-vs-cache corrections to
-    the oracle first (scoped to that tier). Then rename the book heads as served."""
+    the oracle first (scoped to that tier). Then serve them as the engine does."""
     if res["Source"] == "first-volume-cohort":
-        return _served(apply_cohort_corrections(list(readings)))
-    return _served(readings)
+        readings = apply_cohort_corrections(list(readings))
+    return served_readings(readings, res["ObservanceIds"])
 
 # Current baseline; regressions below this fail. Overridable via env so a
 # pre-backfill checkout (smaller cache) can lower it without editing source.
@@ -116,7 +118,7 @@ class TestCocelebrationResolvers(unittest.TestCase):
         # docs/sources/tonatsooyts-presentation-theotokos.md.
         expected_tail = [
             "Isaiah 29.11-20",
-            "Philippians 4.8-23",
+            "Philippians 4.8-24",           # as the print numbers it (p543.005-006)
             "Luke 11.1-13",
         ]
         for year in (2004, 2010, 2021):
@@ -125,7 +127,8 @@ class TestCocelebrationResolvers(unittest.TestCase):
                              f"{year}-11-21 should ship validated-composite")
             self.assertEqual(res["ReadingsList"][-3:], expected_tail,
                              f"{year}-11-21 tail should be the 11th Sunday readings")
-            gt = _served(reference_day(f"{year}-11-21")["readings"])
+            iso = f"{year}-11-21"
+            gt = _served(reference_day(iso)["readings"], iso)
             self.assertEqual(res["ReadingsList"], gt,
                              f"{year}-11-21 should exact-match ground truth")
 
@@ -149,7 +152,7 @@ class TestPresentationEveComposite(unittest.TestCase):
               "2020-02-13", "2022-02-13")
 
     def _gt(self, iso):
-        return _served(reference_day(iso)["readings"])
+        return _served(reference_day(iso)["readings"], iso)
 
     def test_exact_matches_ship_source_derived(self):
         for iso in self._EXACT:
@@ -225,7 +228,7 @@ class TestFirstVolumeContinua(unittest.TestCase):
     _DAYS = ("2011-02-04", "2011-02-06", "2011-02-09", "2011-02-11", "2022-02-04")
 
     def _gt(self, iso):
-        return _served(reference_day(iso)["readings"])
+        return _served(reference_day(iso)["readings"], iso)
 
     def test_winter_continua_days_exact_and_source_derived(self):
         # Promoted from best-guess once each reading and the position rule were checked
@@ -253,7 +256,8 @@ class TestLeapSummerParity(unittest.TestCase):
     days best-effort; now each ships exact from the cycle tier."""
 
     def _readings(self, y, m, d):
-        return _served(reference_day(f"{y:04d}-{m:02d}-{d:02d}")["readings"])
+        iso = f"{y:04d}-{m:02d}-{d:02d}"
+        return _served(reference_day(iso)["readings"], iso)
 
     def test_2005_common_vs_2016_leap_diverge_and_match(self):
         # 2005 (common) and 2016 (leap) share Gregorian Easter 03-27.
@@ -276,7 +280,8 @@ class TestWinterMarch(unittest.TestCase):
     generative laydown mis-placed now ship exact from the cycle tier."""
 
     def _readings(self, y, m, d):
-        return _served(reference_day(f"{y:04d}-{m:02d}-{d:02d}")["readings"])
+        iso = f"{y:04d}-{m:02d}-{d:02d}"
+        return _served(reference_day(iso)["readings"], iso)
 
     def test_2011_winter_tail_saints_exact(self):
         # Cyprian / Athenogenes / Forefathers / Thaddeus, previously generative misses.
@@ -290,7 +295,8 @@ class TestWinterMarch(unittest.TestCase):
 
 def _ref_readings(y, m, d):
     """One cached day's readings, as served (see _served)."""
-    return _served(reference_day(f"{y:04d}-{m:02d}-{d:02d}")["readings"])
+    iso = f"{y:04d}-{m:02d}-{d:02d}"
+    return _served(reference_day(iso)["readings"], iso)
 
 
 @requires_reference_cache
@@ -398,7 +404,8 @@ class TestAssumptionFastContinua(unittest.TestCase):
     held the same two answers without the reason."""
 
     def test_2015_2026_08_05_continua(self):
-        expected = ["2 Timothy 2.20-26", "John 6.48-54"]
+        # John as the print numbers the Third Wednesday's Gospel (p460.044-045).
+        expected = ["2 Timothy 2.20-26", "John 6.48-55"]
         for y in (2015, 2026):
             res = compute_armenian_lectionary(datetime.date(y, 8, 5))
             self.assertEqual(res["Source"], "first-volume-continua",
@@ -428,7 +435,7 @@ class TestAnnunciationCompositeCompleteness(unittest.TestCase):
             if not day or not day["readings"]:
                 continue
             out = set(compute_armenian_lectionary(datetime.date(y, 4, 7))["ReadingsList"])
-            missing = [r for r in _served(day["readings"]) if r not in out]
+            missing = [r for r in _served(day["readings"], iso) if r not in out]
             self.assertEqual(missing, [], f"{iso} dropped calendar reading(s): {missing}")
 
     def test_2019_lenten_sunday_is_morning_gospel_proper_then_the_sundays_midday(self):
@@ -442,7 +449,7 @@ class TestAnnunciationCompositeCompleteness(unittest.TestCase):
         self.assertEqual(
             res["ReadingsList"],
             _served(apply_inferred_rule_additions(
-                "2019-04-07", reference_day("2019-04-07")["readings"])))
+                "2019-04-07", reference_day("2019-04-07")["readings"]), "2019-04-07"))
         self.assertEqual(len(res["ReadingsList"]), len(_ref_readings(2019, 4, 7)) + 3)
 
     def test_2001_lazarus_saturday_keeps_its_midday_readings(self):
@@ -458,7 +465,7 @@ class TestAnnunciationCompositeCompleteness(unittest.TestCase):
         self.assertEqual(
             res["ReadingsList"],
             _served(apply_inferred_rule_additions(
-                "2001-04-07", reference_day("2001-04-07")["readings"])))
+                "2001-04-07", reference_day("2001-04-07")["readings"]), "2001-04-07"))
         self.assertEqual(res["ReadingsList"][-2:],
                          ["Proverbs 14.27-35", "John 11.55-12.11"])
 
