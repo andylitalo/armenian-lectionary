@@ -33,6 +33,15 @@ Idempotent -- id-anchored resolution always is; the text-anchored fallback is to
 once (see above), so running this twice is a no-op except immediately after a second
 correction to the same still-id-less entry, which cannot happen once it has an id.
 
+Alias keys carry no ids of their own, and a key corrected in an earlier round is neither
+a ``source_en`` nor today's ``approved_en``, so the text lookup passes it through. Such a
+component is resolved through the sequence labels instead: every label is stored with its
+``observance_ids``, one id per component, and was last written by this same script, so a
+component an alias shares with a label (as it stood BEFORE this run) belongs to that
+label's id. :func:`_ids_by_stored_text` collects that map before any label moves, and
+:func:`_alias_key` asks it for whatever the lookup does not know. An alias component found
+in no label is left as it is.
+
 Usage:
     python dev/refresh_artifact_names.py            # report what would change
     python dev/refresh_artifact_names.py --write    # apply
@@ -69,8 +78,37 @@ SCHEDULE_PATH = os.path.join(
     "armenian_lectionary", "data", "saint_schedule.json")
 
 
+def _ids_by_stored_text(schedule):
+    """``{component text -> id}`` from every sequence label as currently stored, where the
+    label has one id per component. A text two labels give different ids is left out."""
+    found, clash = {}, set()
+    for zone in schedule.values():
+        for entry in zone.get("sequence", []):
+            ids = entry.get("observance_ids") or []
+            parts = entry.get("label", "").split(_OBSERVANCE_SEP)
+            if len(parts) != len(ids):
+                continue
+            for text, sid in zip(parts, ids):
+                if found.setdefault(text, sid) != sid:
+                    clash.add(text)
+    return {text: sid for text, sid in found.items() if text not in clash}
+
+
+def _alias_key(key, stored):
+    """``key`` with each component corrected; a component the current ground truth does
+    not know is resolved through the id a stored label gives it (``stored``), if any."""
+    out = []
+    for comp in key.split(_OBSERVANCE_SEP):
+        fixed = corrected(comp)
+        if fixed == comp and comp in stored:
+            fixed = text_for_id(stored[comp])
+        out.append(fixed)
+    return _OBSERVANCE_SEP.join(out)
+
+
 def refresh(schedule):
     """Rewrite every feast label in ``schedule`` in place. Returns the list of changes."""
+    stored = _ids_by_stored_text(schedule)
     changes = []
     for zone in schedule.values():
         for entry in zone.get("sequence", []):
@@ -95,7 +133,7 @@ def refresh(schedule):
         # two spellings were always the same feast.
         rebuilt = {}
         for key, sid in aliases.items():
-            fixed = corrected(key)
+            fixed = _alias_key(key, stored)
             if fixed != key:
                 changes.append((key, fixed))
             rebuilt[fixed] = sid

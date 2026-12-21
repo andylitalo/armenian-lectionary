@@ -20,6 +20,8 @@ The Vemkar Daily Lectionary (Eastern Diocese) and the Armenian Liturgical
 Companion (ACHRCT, https://companion.achrct.org/) were consulted as second
 witnesses on open questions, and some pages of the Ճաշոց and the Etchmiadzin
 Օրացոյց 2026 were read in the Companion's scans.
+Some English names of commemorations follow the Companion's wording
+(docs/observance-name-corrections.md, section 0).
 Where any source disagrees with the printed Տօնացոյց, the print is
 treated as authoritative (see dev/source_corrections.py and
 docs/verification/).

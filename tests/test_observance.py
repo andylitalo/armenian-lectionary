@@ -217,6 +217,9 @@ class TestObservanceSpelling(unittest.TestCase):
     """Locks the English feast-name misspelling fixes (source shipped e.g. 'Theordore';
     the engine now serves the canonical 'Theodore'). Self-contained -- no reference cache."""
 
+    # discovery_of_the_belt's approved_en (dev/observance_name_review.tsv).
+    _BELT_APPROVED = "Feast of the Discovery of the Belt of the Holy Mother of God"
+
     _TYPOS = ("Staint", "Theordore", "Transifiguration", "Grogoris", "Marcarius",
               "Hermongenes", "Alerius", "Canditus", "Eugraphius", "Fiest")
 
@@ -245,9 +248,10 @@ class TestObservanceSpelling(unittest.TestCase):
         """The fold cannot fire inside a longer name that merely starts the same way."""
         from dev.source_corrections import apply_ground_truth
         self.assertEqual(apply_ground_truth("Feast day"), "Fast day")
-        # The Belt feast is correctly published and starts with the same two words.
+        # The Belt feast's source name starts with the same two words; it resolves to its
+        # own approved name, never to a "Fast day" fold.
         belt = "Feast day of the Discovery of the Belt of the Holy Mother of God"
-        self.assertEqual(apply_ground_truth(belt), belt)
+        self.assertEqual(apply_ground_truth(belt), self._BELT_APPROVED)
         once = apply_ground_truth("Saint Theodoron the Martyr")
         self.assertEqual(once, apply_ground_truth(once))
 
@@ -353,11 +357,12 @@ class TestDecemberNinthFastMarker(unittest.TestCase):
         "Feast day of the Discovery of the Belt of the Holy Mother of God" is correct as
         published, on 26 days. The fold is component-exact precisely so it cannot reach
         inside this one; an unanchored substring replace turned it into "Fast day of the
-        Discovery ..." when this fix was first written.
+        Discovery ..." when this fix was first written. (Its served name is now the
+        Companion's wording -- a whole-component rename of its own row, not the fold.)
         """
         from dev.source_corrections import apply_ground_truth
         belt = "Feast day of the Discovery of the Belt of the Holy Mother of God"
-        self.assertEqual(apply_ground_truth(belt), belt)
+        self.assertEqual(apply_ground_truth(belt), TestObservanceSpelling._BELT_APPROVED)
         self.assertEqual(
             apply_ground_truth(f"Feast day — {self._CONCEPTION}"),
             f"Fast day — {self._CONCEPTION}")
