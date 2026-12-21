@@ -89,7 +89,7 @@ from tests._reference_cache import requires_reference_cache_hy          # noqa: 
 HY_CONTRADICTION_CEILING = int(os.environ.get("HY_CONTRADICTION_CEILING", "3"))
 
 # Days where the engine drops an Armenian component the source states. Monotonic DOWN.
-# 2: the Holy Saturdays' trailing «Նաւակատիք» (2001-04-14, 2007-04-07; docs section 4b,
+# 2: the Holy Saturdays' trailing «Նաւակատիք» and «Պահք» (2001-04-14, 2007-04-07; docs section 4b,
 # "Known gap"). 4 -> 2 when it was set to the real count.
 HY_OMISSION_CEILING = int(os.environ.get("HY_OMISSION_CEILING", "2"))
 
