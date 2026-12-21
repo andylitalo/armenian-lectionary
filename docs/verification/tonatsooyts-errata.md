@@ -277,7 +277,7 @@ line here except p486.036 as the image has it (`dev/print_pass/text.py`, `IMAGE_
 | p527.006 | Mark 6.30 «… վ. 41» | 44, as one other reading has it |
 | p527.055 | Isaiah «ԺԴ» | ԺԳ |
 | p469.069 | Matthew «ԺԴ.» | ԺԳ. The same reading at p512.051 has the print's own ԺԴ (§1) |
-| p499.077 | Mark «ԺԴ.» | ԺԳ, with an ink speck |
+| p499.077 | John «ԺԴ.» | ԺԳ, with an ink speck |
 | p550.064 | «Յահոռ ծառաւ եմ. մ. 8. ոոօ.եոո։» | «Յակոբ ծառայ իմ. վ. 8. դրօշելոց։»: the top of the crop is cut off, and the lower halves of the letters read so |
 | p610.038 | «ՁՈ» | ՉՈ |
 | p517.012 | the year letter Զ (one reading) | Չ (two readings, and the image, with some doubt) |

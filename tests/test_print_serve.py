@@ -211,6 +211,13 @@ class TestTheSubstitutions(unittest.TestCase):
         self.assertIn("Exodus 15.22-27", _day("2026-01-06")["ReadingsList"])
 
 
+@functools.lru_cache(maxsize=None)
+def _source_days():
+    """Every distinct day of 1924-2532 as the source has it, swept once (about 70 s of CPU,
+    spread over the machine's cores)."""
+    return serve.source_days()
+
+
 class TestTheRegisterIsTheDraft(unittest.TestCase):
     """The register is what ``python -m dev.print_pass.serve --draft`` writes from the
     engine and the decisions in ``dev/print_pass/serve.py``. A change to what the engine
@@ -219,7 +226,23 @@ class TestTheRegisterIsTheDraft(unittest.TestCase):
     printed line is not for, or a new day serve a citation the print numbers otherwise."""
 
     def test_the_draft_reproduces_the_register(self):
-        self.assertEqual(serve.draft(), _register())
+        self.assertEqual(serve.draft(_source_days()), _register())
+
+    def test_every_day_reads_its_own_printed_proper(self):
+        # Day first, and not trusting print-citations.tsv's exact matches, which pair a
+        # citation with a line on any page: a served reading that its own proper prints
+        # otherwise is in the register, or is said to need no row, or belongs to another
+        # proper the day also reads (serve.NOT_OWN_DAY).
+        rows = _register()
+        explained = {(r["line"], served_citation(r["to"])) for r in rows}
+        explained |= set(serve.NOT_OWN_DAY)
+        unexplained = [
+            (first, n, ids, reading, cands)
+            for first, n, ids, reading, cands in serve.day_gaps(_source_days(),
+                                                                engine._PRINT_CITATIONS)
+            if not any((line, reading) in explained or line in serve.UNREGISTERED
+                       for line, _ in cands)]
+        self.assertEqual(unexplained, [])
 
 
 if __name__ == "__main__":

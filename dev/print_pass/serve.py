@@ -60,9 +60,6 @@ HOLDS = {
 
 # Decisions other than the print's number: line -> (citation served, why).
 DECIDED = {
-    "p492.011-012": ("Mark 6.6-13",
-                     "the print opens «Զ. 7. Եւ շրջէր շուրջ» inside 6:6, a half-verse start "
-                     "(errata, before section 1); read from 6:6 (maintainer, 2026-12-21)"),
     "p516.074-075": ("St. Paul's First Epistle to the Corinthians 1.1-9",
                      "printed «վ. 6. յիսուսի քրիստոսի»; the Ճաշոց reads through 1:9, the "
                      "explicit may abbreviate 1:9's ending, and nothing in the print drops "
@@ -90,7 +87,12 @@ PARTIAL = {
     "p546.063-064": "end: of 2:7 only its opening clause",
     "p541.076-077": "end: of 24:13 only its opening clause",
     "p519.029-030": "end: of 14:9 only its first word, «Եփրեմայ»",
-    "p492.011-012": "start: the print opens inside 6:6, at «Եւ շրջէր շուրջ»",
+    # Half-verse starts, served with the print's number (maintainer, 2026-12-21): the
+    # alignment supplies the whole first verse in the fetch range.
+    "p492.011-012": "start: «Եւ շրջէր շուրջ» is the second half of 6:6 in every witness "
+                    "(1895, Nor Ejmiatsin, shavigh.am, KJV); the print numbers it 6:7",
+    "p498.049-050": "start: «Եւ առեալ» is the second half of 10:32 in every witness "
+                    "(1895, Nor Ejmiatsin, shavigh.am, KJV); the print numbers it 10:33",
 }
 
 NOTES = {
@@ -115,6 +117,12 @@ NOT_OWN_DAY = {
     ("p472.022", "Mark 10.46-11.11"),
     # The Nativity's Luke 2.15-20 is not among the pages read; p550.031 is the eve's 2.8-20.
     ("p550.031", "Luke 2.15-20"),
+    # The Presentation on the Second Sunday of Lent reads the Sunday's Matthew 5.17-48
+    # (p467.073); p463.024 is the feast's own 5.17-20.
+    ("p463.024-025", "Matthew 5.17-48"),
+    # The Annunciation on Palm Sunday reads its own Song 1.2-11 (p486.073), not Palm
+    # Sunday's 1.1-2.3.
+    ("p471.086-087", "Song of Solomon 1.2-11"),
 }
 
 _SOURCE_HEAD = {v: k for k, v in NKJV_BOOK_NAMES.items()}
@@ -128,8 +136,13 @@ OWN_DAY = {
     # The sixth Tuesday of Lent serves one reading, so no other reading places the day.
     ("p469.091-092", "Isaiah 7.10-8.10"): ("thirtieth_day_of_great_lent",),
     ("p469.036-037", "Job 38.2-40.5"): ("twenty_third_day_of_great_lent",),
-    # A decided reading on a line the source serves as printed (Mark 6.7-13).
+    # A half-verse start the source serves as printed (Mark 6.7-13), registered for its
+    # partial verse.
     ("p492.011-012", "Mark 6.7-13"): ("twenty_seventh_day_of_eastertide",),
+    # John 16.1-5 for Adrian and Natalia and for Theodotus: the Princes print the source's
+    # 16.1-4 (p536.053), which a day of theirs would otherwise be taken to read.
+    ("p527.028-029", "John 16.1-4"): ("adrian_and_his_wife",),
+    ("p510.046-047", "John 16.1-4"): ("theodotus_of_galatia",),
     # The Sixth Sunday of Eastertide; the Transfiguration prints the same reading (p515.029).
     ("p494.029-030", "Mark 8.27-9.13"): ("sixth_sunday_of_eastertide",),
     # Lazarus Saturday, and its composite with the Annunciation, whose readings pull the
@@ -281,6 +294,59 @@ def _separating_ids(keys: list, other_ids: set, days: dict) -> list[str]:
     return sorted(chosen)
 
 
+def _printed_as_served() -> dict[str, str]:
+    """``{printed line: the citation it serves}``: a misprinted line serves its meaning."""
+    printed: dict[str, str] = {}
+    for r in csv.DictReader(open(cli.TABLE, encoding="utf-8"), delimiter="\t",
+                            quoting=csv.QUOTE_NONE):
+        if r["line"] and r["line"] not in printed:
+            start = _span(r["line"])[0]
+            printed[r["line"]] = served_citation(
+                MISPRINTS[start][1] if start in MISPRINTS else r["citation"])
+    return printed
+
+
+def day_gaps(days: dict, table, near: int = 12) -> list[tuple]:
+    """Readings a day serves otherwise than its own printed proper does, after ``table``'s
+    substitutions: ``[(first date, days, ids, reading, [(line, printed), ...])]``.
+
+    Day first: the day's proper is the window of ``_REGION`` lines that prints the most of
+    its served readings exactly. A served reading not printed in that window, with a
+    printed line close to it (``near_kind``) within ``near`` lines of the window's anchor,
+    is a gap. A copy printed exactly on another day's page does not excuse it: that is
+    what kept Adrian's and Theodotus's John 16.1-5 behind the Princes' 16.1-4."""
+    printed = _printed_as_served()
+    by_citation = defaultdict(list)
+    for line, c in printed.items():
+        by_citation[c].append(line)
+    ranges = {line: parse(c) for line, c in printed.items()}
+    gaps = []
+    for (readings, ids), (n, first) in days.items():
+        # The days hold served (NKJV) heads; the table substitutes in the source's.
+        served = [served_citation(c) for c in
+                  table.apply([source_citation(r) for r in readings], ids)]
+        hits = [(i, _ordinal(line)) for i, r in enumerate(served)
+                for line in by_citation.get(r, [])]
+        best = None
+        for _, o in hits:
+            covered = {i for i, o2 in hits if abs(o2 - o) <= _REGION}
+            if best is None or len(covered) > len(best[0]):
+                best = (covered, o)
+        if best is None:
+            continue
+        covered, anchor = best
+        for i, r in enumerate(served):
+            rng = parse(r)
+            if i in covered or rng is None:
+                continue
+            cands = [(line, c) for line, c in printed.items()
+                     if abs(_ordinal(line) - anchor) <= near and ranges[line]
+                     and near_kind(rng, ranges[line])]
+            if cands:
+                gaps.append((first, n, ids, r, cands))
+    return sorted(gaps)
+
+
 def draft(days: dict | None = None) -> list[dict]:
     """The register as the day-first pairing and the decisions give it."""
     days = days or source_days()
@@ -340,7 +406,7 @@ def draft(days: dict | None = None) -> list[dict]:
         rule, to, note = target(cell, printed)
         frm = source_citation(s)
         to = to or frm
-        if to == frm and rule in ("print", "misprint"):
+        if to == frm and rule in ("print", "misprint") and cell not in PARTIAL:
             continue
         rows.append({"line": cell, "ids": "|".join(ids),
                      "date": min(days[k][1] for k in keys), "from": frm, "to": to,

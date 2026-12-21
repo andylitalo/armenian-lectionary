@@ -1,7 +1,7 @@
 {
  "meta": {
   "source": "docs/sources/print-serve.tsv (python -m dev.print_pass.serve)",
-  "substitutions": 74
+  "substitutions": 75
  },
  "substitutions": [
   {
@@ -165,14 +165,6 @@
    "to": "Job 38.1-29"
   },
   {
-   "line": "p492.011-012",
-   "ids": [
-    "twenty_seventh_day_of_eastertide"
-   ],
-   "from": "Mark 6.7-13",
-   "to": "Mark 6.6-13"
-  },
-  {
    "line": "p493.086-087",
    "ids": [
     "thirty_fifth_day_of_eastertide"
@@ -285,6 +277,14 @@
    "to": "Isaiah 1.1-15"
   },
   {
+   "line": "p510.046-047",
+   "ids": [
+    "theodotus_of_galatia"
+   ],
+   "from": "John 16.1-4",
+   "to": "John 16.1-5"
+  },
+  {
    "line": "p511.061",
    "ids": [
     "tiridates_trdat_the_king"
@@ -395,6 +395,14 @@
    ],
    "from": "Job 42.12-17",
    "to": "Job 42.12-16"
+  },
+  {
+   "line": "p527.028-029",
+   "ids": [
+    "adrian_and_his_wife"
+   ],
+   "from": "John 16.1-4",
+   "to": "John 16.1-5"
   },
   {
    "line": "p527.055-056",

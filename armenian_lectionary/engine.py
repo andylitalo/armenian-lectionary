@@ -4232,6 +4232,8 @@ def compute_armenian_lectionary(target_date: datetime.date,
             target_date),
         target_date, readings)
     result["Mode"] = calculate_liturgical_mode(target_date)
+    # Keyed here to keep the response's key order; built below, from the print's citations.
+    result["ReadingsRefs"] = []
     # Resolved from the ENGLISH label, before _localize rewrites it for language="hy" --
     # the catalog's reverse index is keyed on English, and the ids must not vary by
     # language (see tests.test_observance_ids.TestObservanceIdsAreLanguageIndependent).

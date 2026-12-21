@@ -29,14 +29,14 @@ p474.008-009	great_monday	1924-04-14	Proverbs 1.2-9	Proverbs 1.1-9	print
 p479.093	eve_of_the_resurrection	1924-04-19	Matthew 27.62-66	Matthew 27.62-66	no-end		the print gives the first verse only
 p480.046-047	eve_of_the_resurrection	1924-04-19	Job 38.2-29	Job 38.1-29	misprint		errata section 1
 p486.073-074	annunciation_to_the_virgin	1924-04-07	Song of Solomon 1.2-11	Song of Solomon 1.2-11	out-of-scope		the Song of Songs waits for #79
-p492.011-012	twenty_seventh_day_of_eastertide	1924-05-16	Mark 6.7-13	Mark 6.6-13	decided	start: the print opens inside 6:6, at «Եւ շրջէր շուրջ»	the print opens «Զ. 7. Եւ շրջէր շուրջ» inside 6:6, a half-verse start (errata, before section 1); read from 6:6 (maintainer, 2026-12-21)
+p492.011-012	twenty_seventh_day_of_eastertide	1924-05-16	Mark 6.7-13	Mark 6.7-13	print	start: «Եւ շրջէր շուրջ» is the second half of 6:6 in every witness (1895, Nor Ejmiatsin, shavigh.am, KJV); the print numbers it 6:7	
 p493.086-087	thirty_fifth_day_of_eastertide	1924-05-24	St. John's First Epistle General 2.28-3.6	St. John's First Epistle General 2.28-3.1	print		
 p494.029-030	sixth_sunday_of_eastertide	1924-05-25	Mark 8.27-9.13	Mark 8.27-9.12	misprint		errata section 1
 p494.044	thirty_seventh_day_of_eastertide	1924-05-26	Matthew 17.14-21	Matthew 17.14-20	print		
 p494.047-048	thirty_seventh_day_of_eastertide	1924-05-26	Mark 9.15-29	Mark 9.13-28	print		
 p494.061	thirty_eighth_day_of_eastertide	1924-05-27	Matthew 17.22-18.9	Matthew 17.21-18.9	print		
 p494.065	thirty_eighth_day_of_eastertide	1924-05-27	Mark 9.30-50	Mark 9.29-49	print		
-p498.049-050	forty_second_day_of_eastertide	1924-05-31	Mark 10.32-45	Mark 10.33-45	print		
+p498.049-050	forty_second_day_of_eastertide	1924-05-31	Mark 10.32-45	Mark 10.33-45	print	start: «Եւ առեալ» is the second half of 10:32 in every witness (1895, Nor Ejmiatsin, shavigh.am, KJV); the print numbers it 10:33	
 p498.060-061	palm_sunday	1924-04-13	Song of Solomon 6.9-11	Song of Solomon 6.9-11	out-of-scope		the Song of Songs waits for #79
 p499.032-033	forty_fifth_day_of_eastertide	1924-06-03	St. John's Third Epistle 1.1-14	St. John's Third Epistle 1.1-15	print		
 p500.021-022	forty_ninth_day_of_eastertide	1924-06-07	Acts of the Apostles 28.17-31	Acts of the Apostles 28.17-32	print		
@@ -45,6 +45,7 @@ p507.026	gayane_and_her_companions	1924-06-17	Proverbs 1.20-22	Proverbs 1.20-23	
 p507.032	gayane_and_her_companions	1924-06-17	John 16.1-4	John 16.1-5	print		
 p507.076-077	john_the_forerunner_baptist	1924-06-19	Isaiah 22.20-24	Isaiah 22.20-25	print	end: of 22:25 only its first words, «յաւուր յայնմիկ»	
 p509.080	third_sunday_after_pentecost	1924-06-29	Isaiah 1.2-15	Isaiah 1.1-15	print		
+p510.046-047	theodotus_of_galatia	1924-07-03	John 16.1-4	John 16.1-5	print		
 p511.061	tiridates_trdat_the_king	1924-07-12	Wisdom 6.1-9	Wisdom 6.2-10	print		
 p512.005-006	callistratus_and_his_companions	1924-07-14	Proverbs 1.2-9	Proverbs 1.1-9	print		
 p515.029	transfiguration_of_our_lord	1924-07-27	Mark 8.27-9.13	Mark 8.27-9.12	print		
@@ -71,6 +72,7 @@ p519.029-030	sophia_and_her_three_daughters	1924-02-07	Hosea 14.6-7	Hosea 14.6-9
 p525.021-022	joachim_and_anna_parents	1924-08-26	Judith 15.7-16.3	Judith 15.8-16.4	print		
 p526.001	third_sunday_of_the_assumption	1924-08-31	Mark 4.35-41	Mark 4.35-40	print		
 p526.049-050	john_the_forerunner_baptist_and_job_the_righteous	1924-09-04	Job 42.12-17	Job 42.12-16	print		
+p527.028-029	adrian_and_his_wife	1924-01-31	John 16.1-4	John 16.1-5	print		
 p527.055-056	eve_of_fast_of_exaltation	1924-09-07	Isaiah 13.2-11	Isaiah 13.1-11	print		
 p528.030-031	holy_cross_fast_day_4	1924-09-11	Mark 9.14-27	Mark 9.13-26	print		
 p528.036-037	holy_cross_fast_day_5	1924-09-12	Mark 9.38-50	Mark 9.37-49	print		
