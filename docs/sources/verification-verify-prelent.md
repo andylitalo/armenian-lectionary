@@ -193,7 +193,7 @@ validated table's and are left as they are.
 | Atomians | John 16.1-5 | 16.1-4 | Յովհ. ԺԶ.1 «Զայս խօսեցայ ընդ ձեզ» — 5 «քանզի ընդ ձեզ էի» | p464.058–059 |
 | Sukiasians | Luke 12.4-8 | 12.4-9 | Ղուկ. ԺԲ.4 «Բայց ձեզ ասեմ» — 8 «հրեշտակաց աստուծոյ» (v.8 and v.9 both end so) | p464.071–073 |
 | Ghevondians | Wisdom 5.16-23 | 5.15-22 | Իմաս. Ե.16 «Բայց արդարք» — 23 «ողողեսցեն անխնայ» | p465.048–050 |
-| Fri E−58 | 2 Timothy 4.9-22 | 4.9-22 | «բ. Տիմ. Դ. 8. Փութասջիր գալ. վ. 22» — **print typo**, 8 for 9 (the Wednesday before ends Դ.8, p464.076–078) | p465.002–003 |
+| Fri E−58 | 2 Timothy 4.9-22 | 4.9-22 | «բ. Տիմ. Դ. 8. Փութասջիր գալ. վ. 22» — the print's 8 is a Zohrab-type division, not a typo (`tonatsooyts-errata.md` §4; the Wednesday before ends Դ.8, p464.076–078) | p465.002–003 |
 | Bun Barekendan | Romans 13.11-14.26 | 13.11-14.26 | Հռոմ. ԺԳ.11 «Եւ զայս գիտասջիք» — ԺԴ.25 «փառք յաւիտեանս ամէն» | p466.063–065 |
 | 150 Fathers | Ezekiel 3.16-19 | 3.16-19 | «Եզեկ. Դ. 16 … վ. 19 ապրեցուսցես» — **print typo**, Դ for Գ: the same pericope is printed «Եզեկ. Գ. 16» at p519.057–058 | p466.001–002 |
 | Third Friday (new) | John 6.64-71 | 6.64-71 | Յովհ. Զ.64 «Հոգին է կենդանարար» — 72 «եւ մի էր յերկոտասանիցն» | p460.049–051 |

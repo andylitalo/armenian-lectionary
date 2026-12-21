@@ -134,8 +134,8 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 | Day | Printed | Should be | Note |
 |---|---|---|---|
 | 2021-01-03 | «Ես 51.15-52» | Isaiah 51.15-52.3 | the end verse is missing; 2023-12-31 prints 52.3 |
-| 2021-02-05 | «Բ.Տմ 4.8-22» | the print's own misprint «Դ. 8» (p465.002); the incipit is 4:9 | copies the print's slip |
-| 2021-08-11 | «Ա.Կր 15.20-23» | 1 Cor 15.20-32, words to 15:33 (p520.002-004) | 2020 prints 15.20-33; 23 for 33 since 2021 |
+| 2021-02-05 | «Բ.Տմ 4.8-22» | the print's own «Դ. 8» (p465.002), a Zohrab-type division (`tonatsooyts-errata.md` §4); the incipit is 4:9 in the 1895 text | copies the print |
+| 2021-08-11 | «Ա.Կր 15.20-23» | 1 Cor 15.20-33; the print's «վ. 32» is a misprint (p520.004) | 2020 prints 15.20-33; 23 for 33 since 2021 |
 
 ### A span that differs from the Տօնացոյց every year (the publisher's own reading, not a slip)
 
@@ -199,7 +199,7 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 |---|---|---|---|
 | 2022-01-02 | «Ես 51.15-52» | Isaiah 51.15-52.3 | the end verse is missing; 2023-12-31 prints 52.3 |
 | 2022-01-30 | «Ես 62.1-12» | Isaiah 62.1-11 (p460.032-034) | 2025 prints 62.1-11 |
-| 2022-08-10 | «Ա.Կր 15.20-23» | 1 Cor 15.20-32, words to 15:33 (p520.002-004) | 2020 prints 15.20-33; 23 for 33 since 2021 |
+| 2022-08-10 | «Ա.Կր 15.20-23» | 1 Cor 15.20-33; the print's «վ. 32» is a misprint (p520.004) | 2020 prints 15.20-33; 23 for 33 since 2021 |
 
 ### A span that differs from the Տօնացոյց every year (the publisher's own reading, not a slip)
 
@@ -270,7 +270,7 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 |---|---|---|---|
 | 2023-01-01 | «Ես 51.15-52» | Isaiah 51.15-52.3 | the end verse is missing; 2023-12-31 prints 52.3 |
 | 2023-02-07 | «Եբր 11.32-42» | Hebrews 11.32-40 | Hebrews 11 has 40 verses |
-| 2023-08-09 | «Ա.Կր 15.20-23» | 1 Cor 15.20-32, words to 15:33 (p520.002-004) | 2020 prints 15.20-33; 23 for 33 since 2021 |
+| 2023-08-09 | «Ա.Կր 15.20-23» | 1 Cor 15.20-33; the print's «վ. 32» is a misprint (p520.004) | 2020 prints 15.20-33; 23 for 33 since 2021 |
 | 2023-12-08 | «Ղկ 14.1-14» | Luke 14.1-11 (p545.058) | 2020, 2021 and 2025 print 14.1-11 |
 
 ### A span that differs from the Տօնացոյց every year (the publisher's own reading, not a slip)
@@ -341,7 +341,7 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 | Day | Printed | Should be | Note |
 |---|---|---|---|
 | 2025-02-18 | «Եբր 11.32-42» | Hebrews 11.32-40 | Hebrews 11 has 40 verses |
-| 2025-08-13 | «Ա.Կր 15.20-23» | 1 Cor 15.20-32, words to 15:33 (p520.002-004) | 2020 prints 15.20-33; 23 for 33 since 2021 |
+| 2025-08-13 | «Ա.Կր 15.20-23» | 1 Cor 15.20-33; the print's «վ. 32» is a misprint (p520.004) | 2020 prints 15.20-33; 23 for 33 since 2021 |
 
 ### A span that differs from the Տօնացոյց every year (the publisher's own reading, not a slip)
 

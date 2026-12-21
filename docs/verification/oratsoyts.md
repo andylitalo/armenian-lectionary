@@ -200,13 +200,13 @@ which stands: the print names the subject at the head of a reading (maintainer, 
 | Mark 16.1-8 | Mark 16.2-8, Mark 15.42-16.1 | Mark 16.2-8 | A20,A21,A22,A23,A25 |
 | Mark 1.12-34 | Mark 1.21-34 | Mark 1.21-34 | A20,A21,A22,A23,A25 |
 | John 7.14-24 | John 7.14-23 | John 7.14-23 | A20,A21,A22,A23,A25 |
-| 1 Cor 1.1-8 | 1 Cor 1.1-9 | 1 Cor 1.1-6, words to 1.7 (p516.074; ledger §7) | A20,A21,A22,A23,A25 |
+| 1 Cor 1.1-8 | 1 Cor 1.1-9 | 1 Cor 1.1-6, words to 1.7 or 1.8 (p516.074; served 1.1-9, `tonatsooyts-errata.md` §4) | A20,A21,A22,A23,A25 |
 | Isaiah 61.9-10 | Isaiah 61.9 | Isaiah 61.9 | A20,A21,A22,A23,A25 |
 | Luke 4.14-24 | Luke 4.14-23 | Luke 4.14-23 | A20,A21,A22,A23,A25 |
 | Isaiah 63.7-19 | Isaiah 63.7-18 | Isaiah 63.7-18 | A20,A21,A22,A23 |
 | Acts 7.46-50 | Acts 7.47-50 | Acts 7.47-50 (p463.062; chapter misprinted Ե) | A20,A22,A23,A25 |
 | Jeremiah 15.16-20 | Jeremiah 15.19-20 | Jeremiah 15.19-20 | A20,A22,A23,A25 |
-| 1 Cor 15.20-23 | 1 Cor 15.20-33 | 1 Cor 15.20-32, words to 15.33 (p520.003; ledger §7) | A21,A22,A23,A25 |
+| 1 Cor 15.20-23 | 1 Cor 15.20-33 | 1 Cor 15.20-33; the print's «վ. 32» is a misprint (`tonatsooyts-errata.md` §1, p520.004) | A21,A22,A23,A25 |
 | 1 Cor 6.15-7.11 | 1 Cor 6.18-7.11 | 1 Cor 6.18-7.11 (p518.055) | A20,A21,A23 |
 | Isaiah 51.15-52 | Isaiah 51.15-52.3 | Isaiah 51.15-52.3 | A21,A22,A23 |
 | Heb 11.32-42 | Heb 11.32-40 | Heb 11.32-40 | A23,A25 |
