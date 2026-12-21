@@ -495,17 +495,17 @@ _FEAST_CANON_RULES = (
                               "Holy Fathers Sts. Athanasius and Cyril of Alexandria"))),
     ("vahan_of_goghtn", "St. Vahan of Goghtn",
      lambda c: "Vahan of Goghtn" in c),
-    ("hermit_st_anton", "The Hermit St. Anton",
-     lambda c: "Anton" in c and "Hermit" in c),
+    ("hermit_st_anton", "St. Anthony the Hermit",
+     lambda c: ("Anton" in c and "Hermit" in c) or c.startswith("St. Anthony the Hermit")),
     ("eugenius_macarius_valerius_candidus", "Sts. Eugenius, Macarius, Valerius, Candidus and Aquila",
      lambda c: c.startswith(("Saints Eugenios", "Saints Eugenius",
                               "Sts. Eugenios", "Sts. Eugenius"))),
     ("sarkis", "St. Sarkis the Warrior and His Son Mardiros and His Fourteen Soldiers",
      lambda c: c.startswith(("Saint Sargis the Warrior", "St. Sargis the Warrior",
                               "St. Sarkis the Warrior"))),
-    ("atom", "Sts. Atom and His Soldiers",
+    ("atom", "Sts. Atom the General and His Soldiers",
      lambda c: c.startswith(("Saints Atom and his soldiers", "Sts. Atom and his soldiers",
-                              "Sts. Atom and His Soldiers"))),
+                              "Sts. Atom and His Soldiers", "Sts. Atom the General"))),
     ("presentation_of_our_lord", "PRESENTATION OF OUR LORD TO THE TEMPLE",
      lambda c: "PRESENTATION OF OUR LORD TO THE TEMPLE" in c),
     # The Theotokos' Presentation (Nov 21) is typed with the first word shouted in 19 of
@@ -515,9 +515,10 @@ _FEAST_CANON_RULES = (
     # commemoration, which they are.
     ("presentation_of_the_holy_mother", "Presentation of the Holy Mother of God to the Temple",
      lambda c: c.lower().startswith("presentation of the holy mother of god to the temple")),
-    # St. Theodore the Recruit: the scrape says "the General", the Tonats'oyts table
-    # "the Tyron" (Greek Tiron/Recruit) -- the same soldier-martyr.
-    ("theodore_the_tyron", "St. Theodore the Tyron",
+    # St. Theodore the General, as the print names him (p467.041 «Տօն է սրբոյն Թէոդորոսի
+    # զօրավարին») and as the source's Armenian does every year. The source's English says
+    # "the Tyron" every year but 2016-02-13, where it says "the General": one observance.
+    ("theodore_the_tyron", "St. Theodore the General",
      lambda c: "Theodore the Tyron" in c or "Theodore the General" in c),
 )
 

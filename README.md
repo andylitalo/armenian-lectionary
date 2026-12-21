@@ -90,7 +90,8 @@ clear. The per-question records, with page and line references into the print, a
 | **Official Օրացոյց** (Antelias 2020–2023, 2025; Etchmiadzin 2020, 2025) | Verification. The Church's published practice, which clarifies the print where it is unclear or mistyped and never overrides it where it is clear: [`calendar-checks.md`](docs/sources/calendar-checks.md). Every day of these seven editions compared with the engine: [`docs/verification/oratsoyts.md`](docs/verification/oratsoyts.md); misprints and discrepancies: [`docs/verification/`](docs/verification/) |
 | **Ճաշոց**, Jerusalem, 1967 | A second opinion on how to read the Տօնացոյց where its rubric is unclear. Not a source of readings, and not followed where it differs from the Տօնացոյց (maintainer, 2026-12-13): [`docs/verification/chashots.md`](docs/verification/chashots.md) |
 | **sacredtradition.am**, 2001–2026 | Where the engine started: the day-by-day reference the table was distilled from and is tested against. Not a source of truth. Never contacted at runtime |
-| **Vemkar Daily Lectionary** (Eastern Diocese) and the **Armenian Liturgical Companion** (with its scan of the Etchmiadzin Օրացոյց 2026) | Second witnesses, consulted on open questions only. Etchmiadzin 2026 was read on chosen days only, through the Companion |
+| **Vemkar Daily Lectionary** (Eastern Diocese) | A second witness, consulted on open questions only |
+| **Armenian Liturgical Companion** (ACHRCT, [companion.achrct.org](https://companion.achrct.org)) | A second witness for the readings, consulted on open questions only: it is one of the precedents for several inferred rules (below), and it is compared with the Օրացոյց in [`calendar-checks.md`](docs/sources/calendar-checks.md). Some Ճաշոց pages ([`chashots.md`](docs/verification/chashots.md)) and the Etchmiadzin Օրացոյց 2026 were read in its page scans. It decides between its own sources by their consensus, and many of its English commemoration names come from the diocese's past calendars (its author, 2026-12-18). Its English wording of commemorations is served where it is clearer or more correct than ours, the Armenian supports it, and anything it adds to the Armenian has an Armenian Church source ([`observance-name-corrections.md`](docs/observance-name-corrections.md) §0) |
 
 Where the print does not state a case, the engine follows an **inferred rule**: an answer
 drawn from the book's own logic and from published precedent, adopted by the maintainer and
@@ -130,7 +131,7 @@ read differently, the engine's departures are tabulated in
 | **Տօնացոյց** (its own misprints) | 25 citations are misprinted (one, 1 Samuel at p518.017, inferred), and 12 lines of the Second Volume's calendar and the Paschal table (one of them uncertain). For a citation, the engine serves the reading the print's own words give; the calendar misprints change nothing served | The incipit and explicit settle the number. Proverbs 8.22 «… վ. 24» on the eve of the Presentation ends «որ զճանապարհս իմ պահիցէ», which is 8:34 (p462.073), so the engine reads Proverbs 8.22-34 | [`tonatsooyts-errata.md`](docs/verification/tonatsooyts-errata.md) |
 | **Օրացոյց** (seven editions) | 157 distinct differences, counted before the 2.2.1 corrections: 68 spans where the calendar prints the Տօնացոյց's verses and the engine does not, 24 spans where the calendar departs from the Տօնացոյց, 27 questions of the book's logic, 26 calendar misprints and 12 entries that are not citations | The engine's spans in the 68 come from the site: about half are the same words numbered otherwise, and the rest read a verse or more more or fewer. Except Ezekiel 34 (below), they stay until 3.0.0, whose print pass will serve the print's numbers (all but the Holy Forefathers' Genesis and 1 Samuel). Where a calendar departs from a clear rubric, the engine keeps the rubric. For example, the canons of the Birth of the Virgin (September 8) and the Conception (December 9) close the Midday with «Եւ ապա զաւուր գիրքն կարդա», "and then read the day's Book" (p527.084–086, p546.015–017). So when either feast falls on a weekday the engine reads the feast's four and then the day's pair, except on December 9's saints' days (a Monday, Tuesday or Thursday) and on a Saturday, where it serves the feast alone (not registered as an inferred rule; issue #91), though four calendar entries on a Wednesday or Friday, and Etchmiadzin 2025-09-08 in the Holy Cross fast, print the feast alone. Whether "the day's Book" includes the Gospel is open. Two readings were corrected after the check: Ezekiel 34.23-27 for David and James (p548.040–042) and the Apostles James and Simon on September 2 (p567.068–071) | [`oratsoyts.md`](docs/verification/oratsoyts.md), [`oratsoyts-errata.md`](docs/verification/oratsoyts-errata.md) |
 | **Ճաշոց** (Jerusalem, 1967) | One difference so far. The Conception canon's Midday rubric says that on Thursday, Saturday, Monday and Wednesday the morning's Book and Gospel are read (printed p.344, in the maintainer's reading), so on a Wednesday December 9 the Ճաշոց would read the feast alone | The Տօնացոյց's rubric names no exception (p546.015–017), though the engine already serves the feast alone on a saint's day or a Saturday (issue #91), and a Wednesday in St. James of Nisibis's fast has its own pair (p546.051–056), so the engine reads both | [`chashots.md`](docs/verification/chashots.md) |
-| **sacredtradition.am** | 10 corrections to readings, 3 kinds of day reordered, and the days a rule of the engine serves instead (a canon of the print, or an inferred rule where the print is silent). Also 214 of 412 English feast names, and verse numbers where the site numbers some citations by the KJV | For a reading, the print's words settle it. The site's Acts 2.25-32 for St. Gregory the Theologian is the print's «Ի. 25», chapter 20 (p462.023–025). Three are misprints the site copies from the print, such as Galatians 3.1-7 on Wednesday of Pentecost week, whose words are 4:1-7 (p505.022–024). The order is the order of the offices in the canon. Where the print is silent, the inferred rule says so in the response. For names, the site's English contradicts its own Armenian in places, misspells saints and leaves fasts unnamed | [`sacredtradition-discrepancies.md`](docs/verification/sacredtradition-discrepancies.md), [`observance-name-corrections.md`](docs/observance-name-corrections.md) |
+| **sacredtradition.am** | 10 corrections to readings, 3 kinds of day reordered, and the days a rule of the engine serves instead (a canon of the print, or an inferred rule where the print is silent). Also 219 of 412 English feast names, and verse numbers where the site numbers some citations by the KJV | For a reading, the print's words settle it. The site's Acts 2.25-32 for St. Gregory the Theologian is the print's «Ի. 25», chapter 20 (p462.023–025). Three are misprints the site copies from the print, such as Galatians 3.1-7 on Wednesday of Pentecost week, whose words are 4:1-7 (p505.022–024). The order is the order of the offices in the canon. Where the print is silent, the inferred rule says so in the response. For names, the site's English contradicts its own Armenian in places, misspells saints and leaves fasts unnamed | [`sacredtradition-discrepancies.md`](docs/verification/sacredtradition-discrepancies.md), [`observance-name-corrections.md`](docs/observance-name-corrections.md) |
 
 ### Feast-name accuracy
 
@@ -138,13 +139,13 @@ Every result also carries the **feast/fast name of the day** in the `"Liturgical
 field. As of **1.1.0** the commemoration is checked against sacredtradition.am: the saint
 or feast it names matches the site's on **all 9,495 days of 2001–2026 (100%)**, with no
 exceptions and no allowlist (`tests/test_observance.py`). That is a match of identity, not
-of wording: the English the engine serves departs from the site's in 214 of 412 rows of
+of wording: the English the engine serves departs from the site's in 219 of 412 rows of
 `dev/observance_name_review.tsv`, each with its evidence in
 [`docs/observance-name-corrections.md`](docs/observance-name-corrections.md). The engine
 always serves a concrete name — never a placeholder. As of **1.1.1** the name's
 components (calendar-position label, commemoration, eve/status note) are joined with a
 ` — ` separator that mirrors the source's own `<br>` structure — e.g. `Twentieth day of
-Eastertide — Remembrance of the Armenian Genocide (1915)` — instead of running together.
+Eastertide — Remembrance of the Holy Martyrs of the Armenian Genocide` — instead of running together.
 
 The match is checked on the **commemoration component** — the saint/feast identity. The
 source string also prepends a *year-varying* calendar-position label ("Nth day of
@@ -319,7 +320,7 @@ negation** — all four combinations occur:
 
 So a consumer rendering the day's saints and feasts filters on `is_comm`. Filtering on
 `not is_fast` instead would put `Fifth day of Eastertide` on the same footing as the
-Ascension — of the 390 ids served in range, 284 are not fasts but only 183 are
+Ascension — of the 389 ids served in range, 283 are not fasts but only 182 are
 commemorations; the other 101 are bare position labels, carried on 2,534 days.
 
 ```python
@@ -331,7 +332,7 @@ commemorations; the other 101 are bare position labels, carried on 2,534 days.
 ```
 
 Both marks are **per-observance, not per-date**. `is_fast` does not answer "is this date a
-fast day": the two differ on the 727 days in range that name both a fast and a
+fast day": the two differ on the 701 days in range that name both a fast and a
 commemoration, and deciding the date needs feast/fast precedence rules this engine does not
 implement. Likewise **5,070 of the 9,861 days in range carry no `is_comm` component at
 all** — the weekly Wed/Fri fast alone is 1,334 — because those days commemorate nobody, so

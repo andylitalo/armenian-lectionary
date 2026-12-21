@@ -74,12 +74,15 @@ class TestTheCohortCanonsAreThePrinted(unittest.TestCase):
 class TestTheSecondVolumeMovesTheCohort(unittest.TestCase):
     """Each case is one Second Volume day row, quoted in the verification document."""
 
-    def _cohort(self, d, *names, readings_of, confidence="source-derived"):
+    def _cohort(self, d, *ids, readings_of, confidence="source-derived"):
+        # By observance id, resolved to its current name through the catalog, not by a
+        # quoted name: a rename of a canon must not break the claim that the Second
+        # Volume moved it here.
         res = _day(d)
         self.assertEqual(res["Source"], "first-volume-cohort", d)
         self.assertEqual(res["Confidence"], confidence, d)
-        for name in names:
-            self.assertIn(name, res["Liturgical Day"], d)
+        for sid in ids:
+            self.assertIn(engine._OBSERVANCE_CATALOG[sid]["en"], res["Liturgical Day"], d)
         self.assertEqual(res["ReadingsList"], FIRST_VOLUME_CANONS[readings_of][2], d)
 
     def test_sarkis_joins_the_atomians_when_john_takes_his_saturday(self):
@@ -87,12 +90,12 @@ class TestTheSecondVolumeMovesTheCohort(unittest.TestCase):
         # and the January of a leap year with Easter Mar 23: 2008). Բ p560.034-041 prints
         # the same, but no year of 2001-2532 follows it.
         for d in (D(2285, 1, 19), D(2008, 1, 21), D(2391, 1, 21)):
-            self._cohort(d, "Sarkis", "Atom", readings_of="sarkis")
+            self._cohort(d, "sarkis", "atom", readings_of="sarkis")
 
     def test_the_atomians_move_to_the_sukiasians_when_feb_14_is_their_monday(self):
         # Ջ p615.032-035: "14. Բշ. Տեառնընդառաջ։ 15. Գշ. Ատովմեանց, - և Սուքիասանց։
         # Հարց գկ. Զինուորութիւնք" -- the Harts' is the Atomians' own (p464.047-048).
-        self._cohort(D(2022, 2, 15), "Atom", "Sukiasian", readings_of="atom")
+        self._cohort(D(2022, 2, 15), "atom", "sukiasian", readings_of="atom")
 
     def test_a_junior_canon_under_feb_14_is_not_served_on_its_own_day(self):
         # Ո p608.018-020 (Voskians, Thursday) and Պ p613.004-005 (Sukiasians, Tuesday).

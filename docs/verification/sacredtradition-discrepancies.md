@@ -46,8 +46,8 @@ questions they leave open in `docs/sources/unresolved-conflicts.md`.
 ## 4. Names
 
 The site's English feast names contradict its own Armenian in places, misspell saints and
-leave fasts unnamed. 214 of the 412 rows of `dev/observance_name_review.tsv` serve an
-approved English name other than the site's, and 92 an approved Armenian one. Each
+leave fasts unnamed. 219 of the 412 rows of `dev/observance_name_review.tsv` serve an
+approved English name other than the site's, and 94 an approved Armenian one. Each
 correction and its evidence: `docs/observance-name-corrections.md`.
 
 ## 5. Verse numbers

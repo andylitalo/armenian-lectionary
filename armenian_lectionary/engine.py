@@ -1313,10 +1313,16 @@ EMBEDDED_PROPER = {
               "St. Paul's Epistle to the Galatians 3.24-29", "Luke 1.39-56"),
 }
 
+# (catalog id, fallback text). Served through ``_catalog_text`` so a reviewed rename in
+# dev/observance_name_review.tsv reaches these days with no edit here; the literal is only
+# the thin-install default and is kept equal to the current approved_en.
 _EMBEDDED_FEAST = {
-    (9, 8): "Feast of the Birth of Holy Virgin Mary from Anna",
-    (11, 21): "Presentation of the Holy Mother of God to the Temple",
-    (12, 9): "Feast of the Conception of the Holy Virgin Mary by Anna",
+    (9, 8): ("feast_of_the_birth_of_st_mary",
+             "Feast of the Birth of Holy Virgin Mary from Anna"),
+    (11, 21): ("presentation_of_the_holy_mother",
+               "Presentation of the Holy Mother of God to the Temple"),
+    (12, 9): ("feast_of_the_conception_of_st_mary",
+              "Feast of the Conception of the Holy Mother of God by Anna"),
 }
 
 # Dedicated saint-weekday slots a floating feast displaces (proper only).
@@ -1708,7 +1714,6 @@ _POSITION_IDS = {
         34: 'thirty_fourth_day_of_great_lent', 36: 'thirty_sixth_day_of_great_lent',
         37: 'thirty_seventh_day_of_great_lent', 38: 'thirty_eighth_day_of_great_lent',
         39: 'thirty_ninth_day_of_great_lent', 40: 'fortieth_day_of_great_lent',
-        41: 'forty_first_day_of_great_lent',
     },
     '{ord} day of the Fast of the Catechumens': {
         1: 'catechumens_fast_day_1', 2: 'catechumens_fast_day_2', 3: 'catechumens_fast_day_3',
@@ -1863,7 +1868,13 @@ _POSITION_FAMILIES = (
     ("E", (-25, -25), (2,), "days", 49, "{ord} day of Great Lent (Median day)"),
     ("E", (-21, -21), _SUN, "sundays", 5, "{ord} Sunday of Great Lent: Sunday of the Judge"),
     ("E", (-14, -14), _SUN, "sundays", 6, "{ord} Sunday of Great Lent: Sunday of the Advent"),
-    ("E", (-48, -8), None, "days", 49, "{ord} day of Great Lent"),
+    # The day count stops at the Fortieth day, the Friday at Easter-9. Lazarus Saturday
+    # (-8) is outside the Forty Days in the 1915 Tonats'oyts: it resumes the Hangstean
+    # sharakan the fast omits (p470.090-p471.002, against p466.042-043), and the Second
+    # Volume names it "Lazarus's resurrection" (p610.059), not by a day number. The source
+    # prints "Forty First day of Great Lent" there; the engine does not serve it, from this
+    # rule or from the table (_UNSERVED_POSITION_LABELS). Issue #82, docs section 5.
+    ("E", (-48, -9), None, "days", 49, "{ord} day of Great Lent"),
     ("E", (-69, -65), _MON_TO_FRI, "days", 70, "{ord} day of the Fast of the Catechumens"),
     # -- Easter and Eastertide -------------------------------------------------
     ("E", (1, 6), _MON_TO_SAT, "days", 1, "{ord} day of Easter"),
@@ -2875,19 +2886,19 @@ _PRELENT_COHORT = (
      # One First Volume canon (pp.464-465). The Mark/Pionius canon that the Second Volume
      # sometimes prints beside it ("the Atomian Generals, and Bishop Mark, Pion, and the
      # others") is its own canon with its own day -- see _MARK_CANON below.
-     "Sts. Atom and His Soldiers",
+     "Sts. Atom the General and His Soldiers",
      ["Wisdom 6.12-21", "Isaiah 18.7-19.7",
       "St. Paul's Second Epistle to the Corinthians 4.10-5.5", "John 16.1-5"]),
     ("sukiasian", -61, False,
-     "Holy Sukiasian Martyrs",
+     "Sts. Sukias and His Companion Martyrs",
      ["Proverbs 22.1-12", "Isaiah 56.6-7",
       "St. Paul's Epistle to the Hebrews 11.32-40", "Luke 12.4-8"]),
     ("voskian", -59, False,
-     "Holy Voskian Priests",
+     "Sts. Voski and the Voskian Priests",
      ["Proverbs 24.1-12", "Jeremiah 30.18-22",
       "St. Paul's Second Epistle to Timothy 3.10-12", "Matthew 5.1-12"]),
     ("ghevond", -54, False,
-     "Sts. Ghevond the Priest and His Companions",
+     "Sts. Ghevond and the Ghevondian Priests",
      ["Wisdom 5.16-23", "Isaiah 35.1-2", "Isaiah 61.6-7",
       "St. Peter's First Epistle General 1.3-9", "Luke 12.4-10"]),
 )
@@ -2924,8 +2935,8 @@ _PRELENT_OFFSETS = frozenset(off for _, off, _, _, _ in _PRELENT_COHORT)
 # those are exactly the two years sacredtradition.am prints both names on the Generals' day.
 # See dev/audit_duplicate_commemorations.py, docs section 7b, and
 # docs/sources/tonatsooyts-prelent-cohort.md.
-_MARK_CANON = ("Sts. Mark the Bishop, Pionius the Priest, Cyril and Benjamin the Deacons, "
-               "and Martyrs Abdelmseh, Ormistan and Sayen")
+_MARK_CANON = ("Sts. Mark the Bishop of Arethusa, Pionius the Priest of Smyrna, Cyril and "
+               "Benjamin the Deacons, and Martyrs Abd al-Masih, Ormistan and Sayen")
 
 
 @functools.lru_cache(maxsize=None)
@@ -3667,12 +3678,19 @@ def _serve_book_names(result: dict) -> dict:
 # Public API
 # --------------------------------------------------------------------------- #
 
-# The Remembrance of the Armenian Genocide (1915) is a fixed CIVIL-date
+# The Remembrance of the Holy Martyrs of the Armenian Genocide is a fixed CIVIL-date
 # commemoration kept on April 24. The cross-year-validated table keys days by their
 # *liturgical* (Easter-offset) coordinate, so a genocide note baked into one key's
 # label floats onto whatever civil date that coordinate hits in another year. Re-anchor
 # it to April 24: strip it wherever it was baked, and append it iff the date is Apr 24.
-_GENOCIDE_REMEMBRANCE = "Remembrance of the Armenian Genocide (1915)"
+# Resolved through the catalog by id (``_genocide_remembrance``), like _EMBEDDED_FEAST: the
+# literal is the thin-install fallback, kept equal to the current approved_en.
+_GENOCIDE_REMEMBRANCE_ID = "remembrance_of_the_armenian_genocide"
+_GENOCIDE_REMEMBRANCE = "Remembrance of the Holy Martyrs of the Armenian Genocide"
+
+
+def _genocide_remembrance():
+    return _catalog_text(_GENOCIDE_REMEMBRANCE_ID, _GENOCIDE_REMEMBRANCE)
 
 
 def _anchor_genocide_remembrance(label: str, d: datetime.date) -> str:
@@ -3681,9 +3699,10 @@ def _anchor_genocide_remembrance(label: str, d: datetime.date) -> str:
     The note is a distinct component; drop it wherever the Easter-keyed table baked it (it
     floats off April 24 in other years) and re-append it only on April 24. Placeholders
     are deliberately NOT dropped here -- this runs before the overlays that consume them."""
-    name = ObservanceName.parse(label).without({_GENOCIDE_REMEMBRANCE})
+    remembrance = _genocide_remembrance()
+    name = ObservanceName.parse(label).without({remembrance})
     if (d.month, d.day) == (4, 24):
-        name = name.with_tail(_GENOCIDE_REMEMBRANCE)
+        name = name.with_tail(remembrance)
     return name.render()
 
 
@@ -3707,6 +3726,16 @@ _PLACEHOLDER_LABELS = ("(commemoration)", "(movable ordinary-time reading)")
 #
 # Declared in dev/source_corrections.DECLINED_SOURCE_EN / _HY; see docs section 6e.
 _BARE_FAST_MARKERS = ("Fast day", "Feast day")
+
+# Source position labels the engine does not serve at all, from the rule or from the
+# table. Unlike the bare markers above, these are not attributes restating another name:
+# the 1915 Tonats'oyts does not support them. "Forty First day of Great Lent" is what the
+# source prints on Lazarus Saturday (Easter-8), but the print ends the Forty Days on the
+# Friday before (see the Great Lent family in _POSITION_FAMILIES, which stops at -9).
+# dev/build_table.unanimous_feast reads this set so the table neither stores the label nor
+# stamps its retired id. Declared for the reports in dev/observance_ids'
+# _DECLINED_POSITION_LABELS_EN / _HY; docs/observance-name-corrections.md section 5.
+_UNSERVED_POSITION_LABELS = frozenset({"Forty First day of Great Lent"})
 
 # What the position overlay drops before it places anything: the placeholders (not
 # observances) and the bare markers (attributes wearing a name's clothes). Hoisted
@@ -4144,7 +4173,7 @@ def compute_armenian_lectionary(target_date: datetime.date,
     Neither is the other's negation: they are both true on a named Lenten Sunday and both
     false on an ordinal-day label. Nor are they claims about the DATE -- ``is_fast`` says nothing
     about whether today is a fast day, which needs the feast/fast precedence rules this
-    engine does not implement, and which 727 days in range answer differently from any
+    engine does not implement, and which 701 days in range answer differently from any
     single component. **A new observance attribute is a new key here, never a new field.**
 
     ``ObservanceIds`` is the id projection of ``Observances`` -- the same ids, in the same
@@ -4469,7 +4498,8 @@ def _tier_embedded_composite(d):
     refs = _embedded_composite(d, _TABLES)
     if refs is None:
         return None
-    feast = _EMBEDDED_FEAST.get((d.month, d.day), "Feast")
+    entry = _EMBEDDED_FEAST.get((d.month, d.day))
+    feast = _catalog_text(*entry) if entry else "Feast"
     return _TierResult(label=feast, season="Feast", readings=refs,
                        source="validated-composite")
 
@@ -4522,7 +4552,8 @@ def _tier_annunciation(d):
     # Name the day the way the source does: the movable Lent/Holy-Week/Eastertide day
     # it collides with, plus the Annunciation. In Lent/Holy Week the movable day
     # outranks and leads; in Eastertide the Annunciation leads.
-    _annun = "Annunciation to the Virgin Mary"
+    _annun = _catalog_text("annunciation_to_the_virgin",
+                           "Feast of the Annunciation to the Holy Mother of God")
     _base = _collision_base_observance(d) or ""
     _e_off = (d - calculate_gregorian_easter(d.year)).days
     if not _base:
