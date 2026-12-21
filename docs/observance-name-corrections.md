@@ -1715,6 +1715,118 @@ undocumented rank marker. Folded to sentence case, `Ծաղկազարդ`, matchin
 non-Great-Feast Armenian component in the corpus is cased (e.g. `Երկրորդ ծաղկազարդ`, "Second
 Palm Sunday", already lowercases the same word mid-string).
 
+## 11. The Armenian names against the 1915 Տօնացոյց (issue #100)
+
+Every section above takes sacredtradition.am as the witness and catches it contradicting
+itself. This one reads the 188 commemoration names we serve in Armenian (`approved_hy` of
+every `is_comm` row) against the printed Տօնացոյց (Jerusalem, 1915), line by line, and where
+the site's Armenian slipped and the print plainly names the saint otherwise, **the print
+governs**. Ids never change.
+
+The comparison is committed as
+[`docs/sources/print-observance-names.tsv`](sources/print-observance-names.tsv): one row per
+id, with the print's wording, the line ids it stands on (grabar-ocr's book-wide text, first
+column), a class saying how the two differ, and, where this check changed our name, the name served
+before (`was_hy`).
+`python -m dev.print_pass.names` reports it and `--check` keeps it consistent
+(`tests/test_print_observance_names.py`).
+
+| Class | n | |
+|---|--:|---|
+| S | 49 | the same, but for punctuation, case and «եւ» |
+| O | 40 | close spelling, confirmed by hand (ո/օ, ե/է, the print's ը, an inflection, a transliteration); the computed class passes real slips too, so it cannot catch one left here |
+| H | 48 | the print's conventions only: «Սրբոցն», «Տօն է», «եւ այլն», our «(325 թ.)» |
+| D1 | 17 | our name adds words |
+| D2 | 21 | our name changes words, numbers or order |
+| C | 5 | an engine composite of canons the print gives apart |
+| A | 6 | not in the print |
+| N | 2 | not found in the print |
+
+The strongest warrant is the print's own colophon (p642.024–027): its editors "corrected the
+spelling of the names", and list «Ղուկիանոսի փոխանակ Ղունկիանոսի, Ադրիանոսի փոխանակ
+Անդրիանոսի, Պեղագեայ փոխանակ Պեղիքեայ, Տարագոսի փոխանակ Տարագրոսի, Եւգրափոսի փոխանակ
+Գրաբոսի». In each of those, sacredtradition.am reproduces the form the 1915 editors replaced.
+
+### 11a. Corrected: the print governs
+
+Each is a discrepancy with sacredtradition.am; its Armenian (`source_hy`) stays in the review
+TSV as the record of what it published. Counted on the table, the classes above are those of
+the corrected names: five of them still differ from the print (D2), each for the reason in
+its row.
+
+| Id | sacredtradition.am | Now | Print | Why |
+|---|---|---|---|---|
+| `lucian_the_priest_tarachus` | Սրբոյն **Ղունկիանոսի** քահանային եւ սրբոցն **Տարագրոսի**, **Պրոպոսի**, … | Սրբոյն **Ղուկիանոսի** քահանային եւ սրբոցն **Տարագոսի**, **Պրոբոսի**, … | p544.035–038 | Lucian is Ղուկիանոս; Ղունկիանոս is Longinus. Both spellings are in the colophon's list. |
+| `menas_hermogenes_eugraphus_and_poor_men` | … Երմոգինեայ, **Գրափոսի** … | … Երմոգինեայ, **Եւգրափոսի** … | p546.024–025 (and p563.067) | Eugraphus; in the colophon's list. |
+| `adrian_and_his_wife` | Սրբոցն **Անդրիանոսի** … | Սրբոցն **Ադրիանոսի** … | p527.019 | In the colophon's list. Our word order is kept. |
+| `virgins_thecla_barbara_and_pelagia` | … Վառվառեայ եւ **Պեղիգեայ** | … Վառվառեայ եւ **Պեղագեայ** | p537.009–010 | In the colophon's list. |
+| `apostles_ananias_matthias_barnabas` | … Անանիայի, **Մատթէի**, … Շիղայի եւ **Սիւղիանոսի** | … Անանիայի, **Մատաթիայ**, … Շիղայի եւ **Սիղուանոսի** | p538.001–004 | Matthias, not Matthew; Silvanus. Made by PR #71 (the ACHRCT wording), which agrees with the print. |
+| `anastasius_the_priest_varus` | … Վարոսի, **Թէոդորիտեայ** … | … Վարոսի, **Թէոդիտեայ** … | p539.083–086 | The print's name for her. Our «որք ընդ նմա» is kept: the print's «որոց» reads as a slip. |
+| `john_the_patriarch_of_jerusalem` | … եւ **հայրապետին մերոյ** Յովհաննու Օձնեցւոյն եւ **վարդապետացն մերոց** Յովհաննու Որոտնեցւոյն եւ Գրիգորի Տաթեւացւոյն | … եւ **սրբոց հայրապետացն մերոց** Յովհաննու Օձնեցւոյն, Յովհաննու Որոտնեցւոյն եւ Գրիգորի Տաթեւացւոյն | p468.091–p469.002 (and p557.041–044) | Both volumes call all three «հայրապետացն մերոց». |
+| `twelve_holy_doctors_of_church` | … Ռեթէոսի, Դիոնիսիոսի, Սեղբեստրոսի, Աթանասի, … | … Ռեթէոսի **Աթենացւոյն**, Դիոնիսիոսի **Արիսպագացւոյն**, Սեղբեստրոսի **Հռովմայեցւոյն**, Աթանասի **Աղեքսանդրացւոյն**, … | p539.034–043 | The site drops the four epithets the print gives; restored in our own spellings. «Եփրեմի Խուրին Ասորւոյ» is kept (the print has it so on p549.068). |
+| `318_fathers_nicea` | … երեք հարիւր **տասն եւ ութ** … | … երեք հարիւր **ութեւտասն** … | p567.086–088, p526.065–066 | The print's numeral in both volumes. Our word order and «(325 թ.)» are kept. |
+| `feast_of_the_conception_of_st_mary` | … Աստուածածնի **յԱննայ** | … Աստուածածնի **յԱննայէ** | p545.082–083 | The ablative ("by Anna"), as the print has it and as our `feast_of_the_birth_of_st_mary` already says. The title «սրբուհւոյ Աստուածածնի» is kept. |
+| `beheading_of_st_john` | Յիշատակ գլխատման սրբոյն Յովհաննու **Մկրտչի** | Յիշատակ գլխատման սրբոյն Յովհաննու **Մկրտչին** | p486.014–015 | The maintainer's decision (2026-12-18): the print's «Մկրտչին». This **supersedes** the fold to «Կարապետին» in §10. |
+| `presentation_of_our_lord` | ՏԵԱՌՆԸՆԴԱՌԱՋ (տօն քառասնօրեայ գալստեանն Քրիստոսի ի Տաճարն) | ՏԵԱՌՆԸՆԴԱՌԱՋ (տօն քառասնօրեայ գալստեանն Քրիստոսի **Աստուծոյ մերոյ** ի Տաճարն) | p462.050–054 | The maintainer's decision (2026-12-18): «ՏԵԱՌՆԸՆԴԱՌԱՋ» is kept and the parenthetical follows the canon heading. |
+| `feast_of_dedication_of_etchmiadzin` | Տօն **Շողակաթի Սուրբ** Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի Լուսաւորչին **— Նաւակատիք** | Տօն **Շողակաթին սրբոյ** Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի **մերոյ** Լուսաւորչին | p520.023–025 | The maintainer's decision (2026-12-20): the print's wording, without the trailing «— Նաւակատիք». That note says the Saturday is the eve of the Assumption; it is not part of the feast's name, and the print does not have it (§0, «`Նաւակատիք` is not dedication»). Served «…; Նաւակատիք» until now. |
+| `feast_of_holy_church_for_dedication_of_holy_cross` | Տօն **Սրբոյ** Եկեղեցւոյ ի **նաւակատիս Սրբոյ** Խաչին **— Նաւակատիք** | Տօն **սրբոյ** Եկեղեցւոյ ի **Նաւակատիս սրբոյ** Խաչին | p528.038–039 | The maintainer's decision (2026-12-20): the name already says the day is the Navakatik (forefeast) of the Holy Cross, as its English, «and Forefeast of the Holy Cross», does; the trailing note repeated it. Case as the print has it. |
+
+Not changed, though named in the issue: `200_fathers_ephesus`. The Second Volume's rows
+write «երկերիւր», but the First Volume's canon heading has our «երկու հարիւր» (p519.050–052).
+
+### 11b. The great-feast titles: modern usage, by decision
+
+A deliberate exception to "the print governs". The print heads these canons in its own
+form; we serve the modern title (the maintainer's decision, 2026-12-18), and the table
+records the print's.
+
+| Id | Print | Lines |
+|---|---|---|
+| `nativity_and_theophany` | ԿԱՆՈՆ ԱՍՏՈՒԱԾԱՅԱՅՏՆՈՒԹԵԱՆ ԵՒ ԾՆՆԴԵԱՆ ՔՐԻՍՏՈՍԻ ԱՍՏՈՒԾՈՅ ՄԵՐՈՅ | p457.001–002 |
+| `feast_of_naming_of_our_lord` | Ութերորդ օր Ծննդեան, եւ Թլփատութիւն Քրիստոսի | p566.058–059 (First Volume p459.044–046) |
+| `annunciation_to_the_virgin` | Կանոն Աւետեաց Սրբուհւոյ Կուսին Մարիամու | p486.055–056 |
+| `resurrection_of_our_lord` | ՅԱՐՈՒԹԵԱՆ ՏԵԱՌՆ ՄԵՐՈՅ ՅԻՍՈՒՍԻ ՔՐԻՍՏՈՍԻ ԶԱՏԿԻ ԿԻՒՐԱԿԷ | p483.001–003 |
+| `pentecost` | ԳԱԼՍՏԵԱՆ ՀՈԳՒՈՅՆ ՍՐԲՈՅ …, որ ասի Պենտեկոստէ, այսինքն, յիսներորդ օր ՚ի Զատկէն | p497.001–005 |
+| `transfiguration_of_our_lord` | ՊԱՅԾԱՌԱԿԵՐՊՈՒԹԵԱՆՆ ՔՐԻՍՏՈՍԻ ԱՍՏՈՒԾՈՅ ՄԵՐՈՅ Ի ԹԱԲՈՐ ԼԵՐԻՆՆ ՎԱՐԴԱՎԱՌԻ ԿԻՒՐԱԿԷ | p515.001–004 |
+| `eve_of_fast_of_transfiguration` | Բարեկենդան Վարդավառի պահոցն | p512.072–074 |
+
+### 11c. Kept, though they differ from the print
+
+Every other D1, D2, C, A and N row keeps its name; the table's `note` says why for each. In
+short: our additions name which saint or fast is meant (James «Տեառնեղբայր», Simeon «որ
+խաչեցաւ յԵրուսաղէմ», «Մծբնայ հայրապետին»), give a Sunday's popular name (the Lenten
+Sundays, Green and Red Sunday), or mark a modern commemoration (the national feast of the
+Translators); the D2 rows differ by word order or by a modern title; the composites are
+the engine's packed days (§7); of the six A rows, the Genocide remembrance is modern, Great
+Tuesday, Thursday and Friday are only day headings in the print, the print's rubrics mention
+the dead without naming a commemoration, and it names no Barekendan for the Illuminator's
+fast; and the print names neither the prophet Elijah's commemoration nor Mijink.
+
+Spelling-only rows (O) keep our spelling; a row corrected under the colophon takes the
+print's spelling throughout (Lucian's row also takes «Պրոբոսի», which the colophon does not
+list). So
+`eustachius_his_wife_theopista` keeps «Նեքտարինեայ» against the print's «Նեկտարինեայ»
+(p536.028), two transliterations of one Greek name, like «Յակովբայ»/«Յակոբայ», and keeps
+«Եւստաթէոսի», which its English (Eustathius) follows, against the print's «Եւստաքէոսի».
+
+**Longinus the centurion keeps «Ղունկիանոսի»** (`longinus_the_centurion_joseph`). The print
+writes him «Ղուկիանոսի հարիւրապետին» (p538.067–068), the spelling its colophon puts for
+«Ղունկիանոսի», but nothing else consulted confirms that form for the centurion:
+
+| Witness | The centurion | Lucian the priest |
+|---|---|---|
+| Տօնացոյց 1915 | «Ղուկիանոսի հարիւրապետին» (p538.067) | «Ղուկիանոսի քահանային» (p544.035); the Callistratus canon still «Ղունկիանոսի քահանային» (p512.003) |
+| its colophon | — | «Ղուկիանոսի փոխանակ Ղունկիանոսի» (p642.025), naming no saint |
+| Antelias Օրացոյց 2020–2023, 2025 | «Ղունկիանոսի հարիւրապետին», every year (2025 text, line 5350) | «Ղունկիանոսի» (line 5872) |
+| Etchmiadzin Օրացոյց 2025 | «Ղունկիանոսի հարիւրապետին» (text lines 5003, 6662) | «Ղունկիանոսի» (lines 5476, 6768) |
+| sacredtradition.am | «Ղունկիանոսի» | «Ղունկիանոսի» |
+| grabar-ocr corpus | its translation of p538.067 reads "Longinus the Centurion"; GLOSSARY has no entry | "Lucian the Priest" |
+
+The Etchmiadzin Օրացոյց of 2020 has no text layer for these days. So the print stands alone
+for the centurion, and its editors' correction, which names no saint, reads as applied once
+too often. Lucian's fix (§11a) stands on the print's own two lines and the colophon; the
+calendars keep the older spelling for him too, which is the slip the 1915 editors corrected.
+
 ## Open questions — NOT corrected
 
 These are recorded in `dev/observance_name_review.tsv` with `status = review`. The source stands
