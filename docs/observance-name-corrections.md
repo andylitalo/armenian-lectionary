@@ -1751,8 +1751,8 @@ spelling of the names", and list «Ղուկիանոսի փոխանակ Ղուն�
 
 Each is a discrepancy with sacredtradition.am; its Armenian (`source_hy`) stays in the review
 TSV as the record of what it published. Counted on the table, the classes above are those of
-the corrected names: five of them still differ from the print (D2), each for the reason in
-its row.
+the corrected names: six of them still differ from the print, five by changed words (D2) and
+one by added words (D1), each for the reason in its row.
 
 | Id | sacredtradition.am | Now | Print | Why |
 |---|---|---|---|---|
@@ -1770,6 +1770,8 @@ its row.
 | `presentation_of_our_lord` | ՏԵԱՌՆԸՆԴԱՌԱՋ (տօն քառասնօրեայ գալստեանն Քրիստոսի ի Տաճարն) | ՏԵԱՌՆԸՆԴԱՌԱՋ (տօն քառասնօրեայ գալստեանն Քրիստոսի **Աստուծոյ մերոյ** ի Տաճարն) | p462.050–054 | The maintainer's decision (2026-12-18): «ՏԵԱՌՆԸՆԴԱՌԱՋ» is kept and the parenthetical follows the canon heading. |
 | `feast_of_dedication_of_etchmiadzin` | Տօն **Շողակաթի Սուրբ** Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի Լուսաւորչին **— Նաւակատիք** | Տօն **Շողակաթին սրբոյ** Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի **մերոյ** Լուսաւորչին | p520.023–025 | The maintainer's decision (2026-12-20): the print's wording, without the trailing «— Նաւակատիք». That note says the Saturday is the eve of the Assumption; it is not part of the feast's name, and the print does not have it (§0, «`Նաւակատիք` is not dedication»). Served «…; Նաւակատիք» until now. |
 | `feast_of_holy_church_for_dedication_of_holy_cross` | Տօն **Սրբոյ** Եկեղեցւոյ ի **նաւակատիս Սրբոյ** Խաչին **— Նաւակատիք** | Տօն **սրբոյ** Եկեղեցւոյ ի **Նաւակատիս սրբոյ** Խաչին | p528.038–039 | The maintainer's decision (2026-12-20): the name already says the day is the Navakatik (forefeast) of the Holy Cross, as its English, «and Forefeast of the Holy Cross», does; the trailing note repeated it. Case as the print has it. |
+| `remembrance_of_the_old_ark` | Յիշատակ Տապանակին հնոյ եւ տօն նորոյս սրբոյ Եկեղեցւոյ **— Նաւակատիք** | Յիշատակ Տապանակին հնոյ եւ տօն նորոյս սրբոյ Եկեղեցւոյ | p513.028, p513.030 | The maintainer's decision (2026-12-21): only the trailing note goes; the words are already the print's, but for its formula «Յիշատակ է» and a comma. The print does not have the note: the line images read «Յիշատակ է Տապանակին» (p513.028) straight on to «հնոյ, եւ տօն նորոյս սրբոյ Եկեղեցւոյ» (p513.030); p513.029, «սադուկեցւոց։», is the run-over end of the Gospel citation above it (Matt. 16:12). Served «…; Նաւակատիք» until now. |
+| `eve_of_the_nativity` | Ճրագալոյց Ս. Ծննդեան եւ Աստուածայայտնութեան Տեառն մերոյ Յիսուսի Քրիստոսի **— Նաւակատիք** | Ճրագալոյց Ս. Ծննդեան եւ Աստուածայայտնութեան Տեառն մերոյ Յիսուսի Քրիստոսի | p550.001–002 | The maintainer's decision (2026-12-21): only the trailing note goes. The print heads the canon «Կանոն Ճրագալուցի Ծննդեան Տեառն մերոյ Յիսուսի Քրիստոսի», with no «Նաւակատիք». Our name keeps its «եւ Աստուածայայտնութեան» (D1, §11c): the print's next rubric keeps the vigil «յԱստուածայայտնութեան Ճրագալուցի գիշերին» (p550.003–004), and it is the vigil of a great feast, whose titles keep their modern form (§11b). Served «…; Նաւակատիք» until now. |
 
 Not changed, though named in the issue: `200_fathers_ephesus`. The Second Volume's rows
 write «երկերիւր», but the First Volume's canon heading has our «երկու հարիւր» (p519.050–052).
@@ -1794,7 +1796,9 @@ records the print's.
 
 Every other D1, D2, C, A and N row keeps its name; the table's `note` says why for each. In
 short: our additions name which saint or fast is meant (James «Տեառնեղբայր», Simeon «որ
-խաչեցաւ յԵրուսաղէմ», «Մծբնայ հայրապետին»), give a Sunday's popular name (the Lenten
+խաչեցաւ յԵրուսաղէմ», «Մծբնայ հայրապետին») or what a vigil keeps (the Nativity eve's
+«եւ Աստուածայայտնութեան», from the print's next rubric, p550.003–004; the eve lost only
+its trailing «— Նաւակատիք», §11a), give a Sunday's popular name (the Lenten
 Sundays, Green and Red Sunday), or mark a modern commemoration (the national feast of the
 Translators); the D2 rows differ by word order or by a modern title; the composites are
 the engine's packed days (§7); of the six A rows, the Genocide remembrance is modern, Great

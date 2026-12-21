@@ -47,9 +47,11 @@ Findings are classified, strongest first:
     "unexplained", not "everything that differs".
   * ``INTERNAL_DELIMITER`` -- identical to the source once the catalog's internal delimiter
     is read back as the component separator. Also not a defect, and a deliberate trade: the
-    source's Armenian glues a trailing note ("— Նաւակատիք") onto a name whose English has
-    no such piece, so reproducing its punctuation exactly cost ``hy`` an extra component
-    that ``en`` did not have. The text is identical; only the delimiter differs. See
+    source's Armenian cuts a name in two where its English has one piece (today only the
+    Octave of Easter, «Ը օր Զատկի; Կրկնազատիկ (Նոր կիւրակէ)»; the trailing «— Նաւակատիք»
+    notes it once glued on are no longer served, docs section 11a), so reproducing its
+    punctuation exactly cost ``hy`` an extra component that ``en`` did not have. The text
+    is identical; only the delimiter differs. See
     ``dev/build_observance_catalog._INTERNAL_SEP``.
 
 Unlike the English side, none of these is zero yet, and the residue is not all engine
