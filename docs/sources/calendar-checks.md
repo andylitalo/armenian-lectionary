@@ -108,10 +108,11 @@ calendars still wanted.
 ## Checks against the Armenian Liturgical Companion
 
 Read on 2026-12-09 from https://companion.achrct.org (calendar view, one day at a time, in
-the browser; the site computes each day on the client). Its author revised the site in answer
-to our notes of 2026-12-18; the days that changed are marked "as read on 2026-12-19" or "on
-2026-12-21", when the days of §1 and §2 were read again. It is an independent digitization of
-the Շարակնոց, Տօնացոյց and Ճաշոց, with a lectionary derived from them.
+the browser; the site computes each day on the client). Its author has revised the site since,
+first in answer to our notes of 2026-12-18; the days that changed are marked "as read on
+2026-12-19" or "as read on 2026-12-21" (when every day of §1 and §2 but 2021-08-06 was read
+again). It is an independent digitization of the Շարակնոց, Տօնացոյց and Ճաշոց, with a
+lectionary derived from them.
 
 **What kind of witness it is.** It is a second, independent *reading of the printed books*.
 It is not an official calendar. Where the print speaks, its agreement shows that two
@@ -132,7 +133,7 @@ is its author's inference, as ours is, and does not replace an Օրացոյց.
 | 2021-04-07 | The Annunciation's seven, then Acts 3.22–4.12; James 1.1–12; Luke 24.36–40 | Same readings. **Order differs**: Antelias lists the day's three first |
 | 2021-08-06 | 2 Tim 3.1–7; John 6.63–71 in English, «Յովհ. Զ. 64-72» in Armenian (as read on 2026-12-19). On 2026-12-09 it had 2 Tim 2.3–14; John 5.31–47 | Same since the author's correction of 2026-12-18. Before it, **differed** |
 | 2022-02-15 | Wis 6.12–21; Isa 18.7–19.7; 2 Cor 4.10–5.5; John 16.1–5. Named Atomians and Sukiasians. As read on 2026-12-21 the English Wisdom is "6:11-20", beside «Զ. 12-21» | Same, names too |
-| 2023-02-06 | Same four (Wisdom in English "6:11-20" since 2026-12-21, as 2022-02-15). Named Atomians and Mark the Bishop with companions | Same, names too |
+| 2023-02-06 | Same four (Wisdom in English "6:11-20" as read on 2026-12-21, as 2022-02-15). Named Atomians and Mark the Bishop with companions | Same, names too |
 | 2023-02-13 | Midday: Wis 5.16–23 (in English "5:15-22" as read on 2026-12-21, beside «Ե. 16-23»); Isa 35.1–2; Isa 61.6–7; 1 Pet 1.3–9; Luke 12.4–10. Evening: Lev 12.6–8; Prov 8.22–24; Ezek 44.1–2; Mal 3.1–4; Gal 3.24–29; Luke 2.22–40 | Same Midday; the eve's Gospel agrees, and the books Antelias leaves uncited are the print's five |
 
 **Result (2026-12-09): 15 of 17 the same in content and order, 1 the same in content with
@@ -145,14 +146,15 @@ and there the Antelias Օրացոյց supports the engine. The author corrected 
 report (2026-12-18), and as read on 2026-12-19 all four days agree. The Companion's Friday
 is therefore a correction, not an independent witness for the summer Wednesday and Friday
 continuation. The other 16 entries were read again on 2026-12-21: the readings, their order
-and the names are unchanged, and only the English verse numbers of four readings differ
+and the names are unchanged; only the English verse numbers of Song, Wisdom and Romans differ
 (next paragraph).
 
 Its Armenian citation lines keep the print's verse numbering (Song 1.1–11, Wis 5.16–23, Wis
 6.12–21, John 16.1–5, Rom 13.11–14.25), as the Antelias lists do. Its English did too when
-read on 2026-12-09; as read on 2026-12-21 it follows another numbering in several readings:
-Song 1:2-12, Wisdom 5:15-22, Wisdom 6:11-20, Romans 13:11–14:23; 16:25-27, and John 6:63-71
-on 2021-08-06 (its Armenian 6.64–72). John 16.1–5 keeps the print's.
+read on 2026-12-09. As read on 2026-12-21 the English follows another numbering in several
+readings: "Song of Songs 1:2-12", "Wisdom 5:15-22", "Wisdom 6:11-20" and "Romans 13:11–14:23;
+16:25-27"; John 16.1–5 keeps the print's. On 2021-08-06, as read on 2026-12-19, the English
+has John 6.63–71 (its Armenian 6.64–72).
 
 ### 2. The days still without an Օրացոյց
 
@@ -170,8 +172,8 @@ on 2021-08-06 (its Armenian 6.64–72). John 16.1–5 keeps the print's.
 | 1996-01-27 | Athanasius and Cyril **with Gregory the Theologian** | IR-1, pair ՂՁ | As the print; the Theologian kept twice |
 | 1996-08-03 | Gregory the Theologian | IR-1 | As the print |
 | 2022-04-07, 2025-04-07 | The Annunciation's seven only ("fast lifted") | Annunciation on a Lenten weekday | As the engine (the feast alone) |
-| 2001-04-07 | Morning: the Saturday's three; then the Annunciation's seven; then Prov 14.27–35; John 11.55–12.11. As read on 2026-12-21 the page groups them by service (Liturgy first, then Morning) and adds a night Gospel, John 5.19–30 | Annunciation on Lazarus Saturday | IR-11: the engine serves the same readings, in the same order. The engine does not serve John 5.19–30: the print gives no night Gospel for Lazarus Saturday; the night after it is Palm Sunday's vigil (p471.026–042) |
-| 2027-02-14 | Morning: Luke 4.42–5.11 (in English "Luke 4:41–5:11" as read on 2026-12-21, beside «Դ. 42 - Ե. 11»). Under "Evening" on this page: the eve's six readings, which the print sets on the evening of February 13 (p462.056–057). "Also appointed": Matt 5.17–20, Mark 13.32–37, Luke 12.49–59, John 1.1–17. Liturgy: the feast's four, then Isa 33.2–22; Rom 12.1–13.10; Matt 5.17–48 | Presentation on the Second Sunday of Lent | IR-10: the engine serves the feast's readings and the Sunday's three, but not Luke 4.42–5.11 (the feast's morning office has its own Book and Gospel, p463.051–053) |
+| 2001-04-07 | Morning: the Saturday's three; then the Annunciation's seven; then Prov 14.27–35; John 11.55–12.11. As read on 2026-12-21 the page groups them by service (Liturgy first, then Morning) and adds a night Gospel, John 5.19–30 | Annunciation on Lazarus Saturday | IR-11: the engine serves the same readings, the Saturday's morning three first; the page's Liturgy-first grouping is a display order, and its Liturgy, like the engine, has Prov 14.27–35 and John 11.55–12.11 after the seven. The engine does not serve John 5.19–30: the print gives Lazarus Saturday no night Gospel, and the night after it is Palm Sunday's vigil (p471.026–042) |
+| 2027-02-14 | Morning: Luke 4.42–5.11 (in English "Luke 4:41–5:11" as read on 2026-12-21, beside «Դ. 42 - Ե. 11»). Liturgy: the feast's four, then Isa 33.2–22; Rom 12.1–13.10; Matt 5.17–48 | Presentation on the Second Sunday of Lent | IR-10: the engine serves the feast's readings and the Sunday's three, but not Luke 4.42–5.11 (the feast's morning office has its own Book and Gospel, p463.051–053) |
 | 2021-02-14 | Morning service: Matt 6.22–7.27; also the burial Gospel Matt 27.57–61 | Presentation on the Bun Barekendan | IR-7: the engine serves neither (Matt 6.22–7.27 gives way to the feast's morning Book and Gospel, p463.051–053, as Antelias 2021 reads; Matt 27.57–61 is not served on any Sunday) |
 | 2023-04-07 | The Annunciation's seven at Midday, with Great Friday's offices | Annunciation on Great Friday | — |
 | 2020-02-13, 2022-02-13, 2025-02-13 | Evening: the same six readings as 2023-02-13 | Presentation eve | As the print, on a Thursday, a Sunday and a Thursday |
