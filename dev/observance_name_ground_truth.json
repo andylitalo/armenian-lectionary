@@ -1745,9 +1745,9 @@
   "id": "nicholas_wonderworker_the_bishop",
   "is_comm": "x",
   "is_fast": "",
-  "note": "Reads 'Nicholas Wonderworker' after the spelling fold; the other two components naming him say 'the Wonderworker'. Add the article?",
+  "note": "answered by approved_en, which adds the article: 'the Wonderworker', as the other two components naming him read; previously: Reads 'Nicholas Wonderworker' after the spelling fold; the other two components naming him say 'the Wonderworker'. Add the article?",
   "source_hy": "Սրբոյն Նիկողայոսի Զմիւռնացւոյ սքանչելագործ հայրապետին",
-  "status": "review"
+  "status": "fixed"
  },
  "Saint Patriarchs Barlaam, Anthimus and Irenaeus": {
   "approved_en": "Sts. Patriarchs Barlaam, Anthimus and Irenaeus",
@@ -2355,9 +2355,9 @@
   "id": "joachim_and_anna_parents",
   "is_comm": "x",
   "is_fast": "",
-  "note": "'and of Myrophores' is hard to parse; the Myrophores are the myrrh-bearing women. 'and of the Myrophores'?",
+  "note": "answered by approved_en: the Myrophores are the myrrh-bearing women (կանանցն իւղաբերից), served as 'the Oil-Bearing Women'; previously: 'and of Myrophores' is hard to parse; the Myrophores are the myrrh-bearing women. 'and of the Myrophores'?",
   "source_hy": "Սրբոցն Յովակիմայ եւ Աննայի` ծնողաց սուրբ Աստուածածնի, եւ կանանցն իւղաբերից",
-  "status": "review"
+  "status": "fixed"
  },
  "Saints John the Forerunner (Baptist) and Bishop Atanagine": {
   "approved_en": "Sts. John the Forerunner (Baptist) and Bishop Athenogenes",
@@ -2757,7 +2757,7 @@
   "is_fast": "",
   "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: identifies each martyr; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): Antoninus of Alexandria (\"lived in Alexandria\"), Theophilus of Libya (\"Deacon Theophilus from Libya\") and Anicetus and Potinus of Nicomedia (\"noblemen from Nicomedia\") kept (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/june/commemoration-of-sts-antoninus-theophilus-anicetus-and-potinus); previously: Lowercase 'martyrs' where 'Saints Virgins' and 'Saints Princes' are capitalised. Capitalise for consistency, or leave as published?",
   "source_hy": "Սրբոց վկայիցն Անտոնինոսի, Թէոփիլոսի, Անիքտոսի եւ Փոտինոսի",
-  "status": "review"
+  "status": "fixed"
  },
  "Saints virgins Indes and Domna, and Clericus the Priest along with the 20,000 Martyrs of Nicomedia": {
   "approved_en": "Holy Virgins Indes and Domna, and Clericus the Priest Along with the 20,000 Martyrs of Nicomedia",
@@ -2765,9 +2765,9 @@
   "id": "virgins_indes_and_domna",
   "is_comm": "x",
   "is_fast": "",
-  "note": "Lowercase 'virgins' -- same question as the row above.",
+  "note": "answered by approved_en: 'Holy Virgins', capitalised; previously: Lowercase 'virgins' -- same question as the row above.",
   "source_hy": "Սրբոց կուսանացն Ինդոսի, Դոմնայի եւ Գղերիկոսի քահանային եւ երկուց բիւրոցն, որք այրեցան յեկեղեցին Նիկոմիդացւոց",
-  "status": "review"
+  "status": "fixed"
  },
  "Second Sunday after Nativity": {
   "approved_en": "Second Sunday after Nativity",
