@@ -1,0 +1,77 @@
+{
+ "meta": {
+  "source": "docs/sources/service-catalog.tsv (python -m dev.print_pass.services)"
+ },
+ "services": {
+  "night": {
+   "en": "Night Office",
+   "hy": "Գիշերային ժամ"
+  },
+  "morning": {
+   "en": "Morning Office",
+   "hy": "Առաւօտեան ժամ"
+  },
+  "midday": {
+   "en": "Midday Office",
+   "hy": "Ճաշու ժամ"
+  },
+  "evening": {
+   "en": "Evening Office",
+   "hy": "Երեկոյեան ժամ"
+  },
+  "lamplighting": {
+   "en": "Lamplighting",
+   "hy": "Ճրագալոյց"
+  },
+  "prefeast": {
+   "en": "Pre-feast Office",
+   "hy": "Նախատօնակ"
+  },
+  "absolution_of_penitents": {
+   "en": "Absolution of Penitents",
+   "hy": "Արձակումն ապաշխարողաց"
+  },
+  "washing_of_feet": {
+   "en": "Washing of Feet",
+   "hy": "Ոտնլուայ"
+  },
+  "crucifixion": {
+   "en": "Crucifixion Service",
+   "hy": "Խաչելութեան կարգ"
+  },
+  "burial": {
+   "en": "Burial Service",
+   "hy": "Թաղման կարգ"
+  },
+  "elevation_of_the_cross": {
+   "en": "Elevation of the Cross",
+   "hy": "Խաչվերացի կարգ"
+  },
+  "blessing_of_water": {
+   "en": "Blessing of Water",
+   "hy": "Ջրօրհնէք"
+  },
+  "blessing_of_grapes": {
+   "en": "Blessing of Grapes",
+   "hy": "Խաղողօրհնէք"
+  }
+ },
+ "parts": {
+  "procession": {
+   "en": "Procession",
+   "hy": "Թափօր"
+  },
+  "blessing_of_the_fields": {
+   "en": "Blessing of the Fields",
+   "hy": "Անդաստան"
+  },
+  "requiem": {
+   "en": "Requiem",
+   "hy": "Հոգեհանգիստ"
+  },
+  "dismissal": {
+   "en": "Dismissal",
+   "hy": "Արձակման ժամ"
+  }
+ }
+}

@@ -8,8 +8,8 @@
 > number printed on the page, and other printings paginate differently (#89). The
 > English renderings are ours, close to word for word.
 >
-> **Status:** agreed 2026-12-16 (issue #80, milestone 3.0.0). Nothing is built
-> yet.
+> **Status:** agreed 2026-12-16 (issue #80, milestone 3.0.0). The register is
+> built ([below](#the-register)); the engine does not serve it yet.
 
 The Տօնացոյց prints a day's readings in one run of text. Rubrics in that run say
 which office or rite each reading belongs to, and sometimes at what hour it is
@@ -174,11 +174,13 @@ Midday office.
 
 ## Readings the book says are "the morning's"
 
-In nine places the book does not print a service's readings again. It says the
-Liturgy or the evening office reads the morning's:
+In ten places the book does not print a service's readings again. It says the
+Liturgy or the evening office reads the morning's, or (Feb 14) the morning reads the
+evening's:
 
 | Citation | Day | Book |
 |---|---|---|
+| p463.051 | Presentation (Feb 14), morning | «ընթեռնուցուն զերեկոյեան գիրքն եւ զաւետարանն» "let them read the evening's Book and Gospel" (the Feb 13 eve's six readings, p462.071–082) |
 | p487.006 | Annunciation, Liturgy | «Սաղմոս եւ Գիրք եւ Աւետարան՝ առաւօտեանն է» "Psalm, Book and Gospel are the morning's" |
 | p503.053 | Ascension, evening | «Ընթեռնուցուն զառաւօտեան գիրքն եւ զաւետարանսն» "let them read the morning's Book and Gospels" |
 | p508.071 | Etchmiadzin, Liturgy | «Սաղ. եւ Գիրք եւ Աւետարանն առաւօտեանն է» |
@@ -197,6 +199,47 @@ Etchmiadzin's Liturgies would have no readings.
 So the contiguity test reads: in `ReadingsRefs`, the readings of each service and
 part are in print order and contiguous. The only exceptions are these
 back-referenced repeats.
+
+A reading the book **prints** twice in one day, where the source serves it once, is
+listed again the same way: Easter's Mark 16:2-8 (midday), Acts 1:1-8 and John 20:1-18
+(evening); Pentecost's Acts 2:1-21 (midday, evening) and John 14:15-24 (dismissal);
+Ascension's Acts 1:1-14 (morning Andastan).
+
+## The register
+
+[`reading-services.tsv`](reading-services.tsv) has one row per printed reading of
+[`print-citations.tsv`](print-citations.tsv) (and the few that file does not read), with
+its `service`, `part` and `hour`, the `rubric` line that sets them, and the `day` line
+that opens its printed day. A `reread` row is one of the ten rubrics above, one row per
+reading read again (`repeat_of`). [`service-catalog.tsv`](service-catalog.tsv) names the
+ids in English and Armenian. `python -m dev.print_pass.services --draft` writes the
+register from the book text by the rules in `dev/print_pass/services.py`; a decision is an
+edit there, then a redraft and a review of the diff. `python -m dev.print_pass.services`
+projects both into `armenian_lectionary/data/` (`reading_services.json`,
+`service_catalog.json`), pairing every kind of day the engine serves in 1924–2532 with
+its printed days. `tests/test_reading_services.py` holds the two in step.
+
+How the draft reads the rubrics, beyond the sections above:
+
+- The scans put two leaves out of order (Ascension's, scan pp. 502–503, and Pentecost's,
+  pp. 496–497); the text is read in the book's order.
+- A day starts at a weekday, a canon («Կանոն»), an ordinal day or feast («Երկրորդ
+  աւուր», «Երրորդ տօն»), «Ապա սրբոյն …», or a line listed in `DAY_STARTS`.
+- The Andastan holds the readings after the last psalm before «տեառնագրեսցեն
+  զանդաստանն», unless a procession starts after that psalm. So a procession followed at
+  once by a psalm (Etchmiadzin, Transfiguration, Assumption, the Feb 13 eve) reads its
+  readings in the Andastan.
+- A day that prints a Liturgy's readings (an Apostle, an Alleluia) after morning-office
+  items, with no «Ճաշու» or «Առաւօտու» after them, reads them at `midday` (p525.053, the
+  Advent-week days of p549). These are the only `default` rows.
+- A gathering the book times or names (`STARTS`) covers its line, so «Իսկ յերեկոյին ՚ի
+  տասներորդ ժամուն … Ոտնալուային» is the Washing of Feet, not the evening.
+- Service words inside a reading's opening words («Եւ եղեւ յառաւօտու», Exodus 14:24) or
+  inside a note on the season (p498.009) start nothing (`NOT_RUBRICS`).
+
+Palm Sunday's John 12:44-50 has no service: the book prints it only on the Wednesday
+after Second Palm Sunday (p499.056), and Palm Sunday's door-opening Gospel is John 12:12-23 (p473.072).
+It is the one reading in 1924–2532 left without a service (`DECLINED`).
 
 ## The first reading of a day with no rubric
 

@@ -1,0 +1,18 @@
+id	kind	hy	en	book	note
+night	service	Գիշերային ժամ	Night Office	«՚ի գիշերին» p457.004	the vigil; the book times no hour
+morning	service	Առաւօտեան ժամ	Morning Office	«Առաւօտու» p457.025	also the first readings after morning-office items («ահ.», «Հարց», «Մեծ.», «Մկք.») where no service word precedes
+midday	service	Ճաշու ժամ	Midday Office	«Ճաշու ժամամուտ» p457.056	the Liturgy's readings
+evening	service	Երեկոյեան ժամ	Evening Office	«Յերեկոյին» p459.067	
+lamplighting	service	Ճրագալոյց	Lamplighting	«Ճրագալոյց» p480.012, p550.022	inside it «Ճաշու ժամամուտ» opens its Liturgy (p480.070)
+prefeast	service	Նախատօնակ	Pre-feast Office	«նախատօնակ» p480.084, p550.084	read only after the Ճրագալոյց Liturgy
+absolution_of_penitents	service	Արձակումն ապաշխարողաց	Absolution of Penitents	«վասն արձակելոյ զապաշխարողսն» p474.087	Great Thursday
+washing_of_feet	service	Ոտնլուայ	Washing of Feet	«զկարգ Ոտնալուային» p476.040	Great Thursday
+crucifixion	service	Խաչելութեան կարգ	Crucifixion Service	«զկարգ Խաչելութեանն» p478.037	Great Friday
+burial	service	Թաղման կարգ	Burial Service	«զկարգ թաղմանն» p479.031	Great Friday
+elevation_of_the_cross	service	Խաչվերացի կարգ	Elevation of the Cross	the rite at p531.051-p533.042	the Exaltation, before the evening hour
+blessing_of_water	service	Ջրօրհնէք	Blessing of Water	«երթիցեն ՚ի ջուրն» p458.001	Theophany, after the Liturgy
+blessing_of_grapes	service	Խաղողօրհնէք	Blessing of Grapes	«զկարգ օրհնութեան խաղողոյ» p523.050	the Assumption, after the Liturgy
+procession	part	Թափօր	Procession	«՚ի թափօր» p472.016	
+blessing_of_the_fields	part	Անդաստան	Blessing of the Fields	«տեառնագրեսցեն զանդաստանն» p471.069	the readings after the last psalm before the sign
+requiem	part	Հոգեհանգիստ	Requiem	Ps 129 «ՃԻԹ», then «Հոգւոց» p471.074	only where a Gospel is printed inside it
+dismissal	part	Արձակման ժամ	Dismissal	«Արձակման սաղ. … Աւետարան» p484.078	the Eastertide evening dismissal
