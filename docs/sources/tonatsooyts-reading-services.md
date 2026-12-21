@@ -232,6 +232,8 @@ How the draft reads the rubrics, beyond the sections above:
 - A day that prints a Liturgy's readings (an Apostle, an Alleluia) after morning-office
   items, with no «Ճաշու» or «Առաւօտու» after them, reads them at `midday` (p525.053, the
   Advent-week days of p549). These are the only `default` rows.
+- A reading starts where its book is named, so a rubric earlier on the same line governs
+  it («Արձակման աւետարան Մարկ. Ա. 14», p488.018). «Արձակման աւետ.» is the dismissal too.
 - A gathering the book times or names (`STARTS`) covers its line, so «Իսկ յերեկոյին ՚ի
   տասներորդ ժամուն … Ոտնալուային» is the Washing of Feet, not the evening.
 - Service words inside a reading's opening words («Եւ եղեւ յառաւօտու», Exodus 14:24) or

@@ -35,6 +35,9 @@ The rules, in the order the text is read (the book's order: ``BOOK_PLACE``):
   psalm before «տեառնագրեսցեն զանդաստանն» are the ``blessing_of_the_fields``, unless a
   part starts after that psalm. A part lasts until the next part, service word or heading.
 
+A reading is placed where its printed book name stands (``_offset``), so a rubric earlier
+on its own line governs it.
+
 ``DECIDED`` overrides any of that for a line, saying why. A ``reread`` row (``REREADS``) is
 not a printed citation: it is a rubric that has a service read again what another prints,
 such as «Սաղմոս եւ Գիրք եւ Աւետարան՝ առաւօտեանն է» ("psalm, book and gospel are the
@@ -112,7 +115,7 @@ _MORNING_ITEMS = rf"(?<![{_W}])(?:[Աա]հ[.,]|Հարց|Մեծ\.|Մկք\.|Իւղ
 _PARTS = (
     ("procession", rf"(?<![{_W}])թափօր(?![{_W}])"),
     ("requiem", rf"(?<![{_W}])ՃԻԹ(?![{_W}])"),
-    ("dismissal", rf"(?<![{_W}])[Աա]րձակման\s+(?:[Սս]աղ|[Աա]ւետարան)"),
+    ("dismissal", rf"(?<![{_W}])[Աա]րձակման\s+(?:[Սս]աղ|[Աա]ւետ)"),
 )
 _REQUIEM_END = rf"(?<![{_W}])[Հհ]ոգւոց"
 # The Liturgy's Apostle and Alleluia. A day that prints them after morning-office items
@@ -419,6 +422,21 @@ def _hour(h: int | None) -> str:
     return "" if h is None else str(h)
 
 
+def _offset(pt: PrintText, cell: str, row: dict | None) -> int:
+    """Where a printed reading starts in the text: its printed book name, on its line or
+    the line before («Յերեկոյին առաջին աւետարան Մատթ.» / «Դ. 12.»), so that a rubric
+    earlier on its own line («Արձակման աւետարան Մարկ. Ա. 14») governs it. The line's
+    start where the name is not found (``UNREAD``)."""
+    i = pt.line_ids.index(_start(cell))
+    start = pt.starts[i]
+    book = (row or {}).get("book_printed", "").rstrip(".")
+    if not book:
+        return start
+    end = pt.starts[i + 1] if i + 1 < len(pt.starts) else len(pt.text)
+    at = pt.text.rfind(book, pt.starts[i - 1] if i else 0, end)
+    return at if at >= 0 else start
+
+
 def draft(pt: PrintText | None = None) -> list[dict]:
     """The register as the rules and the decisions give it."""
     pt = pt or load()
@@ -428,7 +446,7 @@ def draft(pt: PrintText | None = None) -> list[dict]:
     rereads = [(rubric, line, svc, part, hour, note)
                for rubric, lines, svc, part, hour, note in REREADS for line in lines]
     evs = events(pt)
-    got = assign(evs, [pt.start_of(_start(c)) for c in cells]
+    got = assign(evs, [_offset(pt, c, printed.get(c)) for c in cells]
                  + [pt.start_of(r[0]) for r in rereads])
     rows = []
     for c, a in zip(cells, got):

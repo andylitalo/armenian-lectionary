@@ -183,7 +183,7 @@ p466.001-002	Ezekiel 3.16-19	p465.088	midday			p465.092	rubric
 p466.003	2 Corinthians 6.1-14	p465.088	midday			p465.092	rubric		
 p466.005-006	Matthew 12.22-32	p465.088	midday			p465.092	rubric		
 p466.045-046	Matthew 27.57-61	p466.016	morning			p466.044	rubric		
-p466.054-055	Matthew 6.22-7.27	p466.016	morning			p466.044	rubric		
+p466.054-055	Matthew 6.22-7.27	p466.016	morning			p466.054	rubric		
 p466.061	Isaiah 58.1-14	p466.016	midday			p466.059	rubric		
 p466.064-065	Romans 13.11-14.25	p466.016	midday			p466.059	rubric		
 p466.067-068	Matthew 6.1-21	p466.016	midday			p466.059	rubric		
@@ -477,7 +477,7 @@ p488.001-002	Acts 6.8-7.29	p487.088	midday			p487.092	rubric
 p488.003-004	James 3.13-4.6	p487.088	midday			p487.092	rubric		
 p488.006-007	John 1.18-28	p487.088	midday			p487.092	rubric		
 p488.015	Matthew 4.12-25	p487.088	evening			p488.014	rubric		
-p488.018-019	Mark 1.14-20	p487.088	evening			p488.014	rubric		
+p488.018-019	Mark 1.14-20	p487.088	evening	dismissal		p488.018	rubric		
 p488.023-024	Luke 4.42-5.11	p488.021	morning			p488.022	rubric		
 p488.026-027	Acts 7.30-8.2	p488.021	midday			p488.025	rubric		
 p488.030	James 4.7-17	p488.021	midday			p488.025	rubric		
@@ -523,7 +523,7 @@ p489.065-066	Acts 9.32-43	p489.060	midday			p489.063	rubric
 p489.067-068	1 Peter 2.11-17	p489.060	midday			p489.063	rubric		
 p489.070	John 3.13-21	p489.060	midday			p489.063	rubric		
 p489.073	Matthew 9.9-17	p489.060	evening			p489.072	rubric		
-p489.076-077	Mark 3.13-19	p489.060	evening			p489.072	rubric		
+p489.076-077	Mark 3.13-19	p489.060	evening	dismissal		p489.076	rubric		
 p489.080-081	Luke 7.11-35	p489.078	morning			p489.079	rubric		
 p489.083-084	Acts 10.1-23	p489.078	midday			p489.081	rubric		
 p489.086-087	1 Peter 2.18-25	p489.078	midday			p489.081	rubric		
@@ -554,7 +554,7 @@ p490.067-068	1 Peter 4.12-19	p490.059	midday			p490.062	rubric
 p490.069-070	John 5.1-18	p490.059	midday			p490.062	rubric		
 p490.072	Matthew 11.1-24	p490.059	evening			p490.071	rubric		
 p490.075-076	Mark 4.21-25	p490.059	evening	dismissal		p490.075	rubric		
-p490.079-080	Luke 9.18-36	p490.077	morning			p490.077	rubric		
+p490.079-080	Luke 9.18-36	p490.077	morning			p490.079	rubric		
 p490.083	Acts 13.16-43	p490.077	midday			p490.081	rubric		
 p490.085-086	1 Peter 5.1-14	p490.077	midday			p490.081	rubric		
 p490.088-089	John 5.19-30	p490.077	midday			p490.081	rubric		
@@ -599,7 +599,7 @@ p492.026	Matthew 13.36-52	p492.013	evening			p492.025	rubric
 p492.029-030	Mark 6.14-29	p492.013	evening	dismissal		p492.029	rubric		
 p492.042-043	Galatians 6.14-18	p492.031	morning	blessing_of_the_fields		p492.046	rubric		
 p492.044-045	Matthew 24.30-36	p492.031	morning	blessing_of_the_fields		p492.046	rubric		
-p492.049-050	Luke 11.33-12.12	p492.031	morning			p492.035	rubric		
+p492.049-050	Luke 11.33-12.12	p492.031	morning			p492.049	rubric		
 p492.053-054	Acts 17.1-15	p492.031	midday			p492.051	rubric		
 p492.055-056	1 John 1.1-10	p492.031	midday			p492.051	rubric		
 p492.058-059	John 7.14-23	p492.031	midday			p492.051	rubric		
@@ -693,7 +693,7 @@ p498.037-038	Acts 22.30-23.11	p498.031	midday			p498.035	rubric
 p498.040-041	1 John 5.1-12	p498.031	midday			p498.035	rubric		
 p498.043	John 11.55-12.11	p498.031	midday			p498.035	rubric		
 p498.046	Matthew 20.17-28	p498.031	evening			p498.045	rubric		
-p498.049-050	Mark 10.33-45	p498.031	evening			p498.045	rubric		
+p498.049-050	Mark 10.33-45	p498.031	evening	dismissal		p498.049	rubric		
 p498.060-061	Song of Solomon 6.9-8.13	p498.051	morning	blessing_of_the_fields		p498.068	rubric		
 p498.062	Isaiah 63.1-6	p498.051	morning	blessing_of_the_fields		p498.068	rubric		
 p498.063-064	Hebrews 9.24-28	p498.051	morning	blessing_of_the_fields		p498.068	rubric		
@@ -721,7 +721,7 @@ p499.051	Acts 25.13-22	p499.045	midday			p499.048	rubric
 p499.053-054	Jude 1.1-7	p499.045	midday			p499.048	rubric		
 p499.056	John 12.44-50	p499.045	midday			p499.048	rubric		
 p499.059	Matthew 22.1-14	p499.045	evening			p499.058	rubric		
-p499.063-064	Mark 12.18-34	p499.045	evening			p499.058	rubric		
+p499.063-064	Mark 12.18-34	p499.045	evening	dismissal		p499.063	rubric		
 p499.068-069	Luke 20.27-21.4	p499.066	morning			p499.067	rubric		
 p499.072-073	Acts 25.23-26.32	p499.066	midday			p499.070	rubric		
 p499.074-075	Jude 1.8-15	p499.066	midday			p499.070	rubric		
@@ -734,7 +734,7 @@ p500.001-002	Jude 1.16	p499.086	midday			p499.089	rubric
 p500.003-004	John 13.16-30	p499.086	midday			p499.089	rubric		
 p500.007	Matthew 23.1-39	p499.086	evening			p500.006	rubric		
 p500.011-012	Mark 13.1-37	p499.086	evening	dismissal		p500.010	rubric		
-p500.016-017	Luke 22.1-30	p500.013	morning			p500.014	rubric		
+p500.016-017	Luke 22.1-30	p500.013	morning			p500.016	rubric		
 p500.021-022	Acts 28.17-32	p500.013	midday			p500.018	rubric		
 p500.023-024	Jude 1.17-25	p500.013	midday			p500.018	rubric		
 p500.026-027	John 13.31-14.13	p500.013	midday			p500.018	rubric		

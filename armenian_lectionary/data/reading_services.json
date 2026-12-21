@@ -6253,7 +6253,7 @@
   "Mark 1.14-20": [
    {
     "hour": null,
-    "part": null,
+    "part": "dismissal",
     "service": "evening"
    }
   ],
@@ -6325,7 +6325,7 @@
   "Mark 10.33-45": [
    {
     "hour": null,
-    "part": null,
+    "part": "dismissal",
     "service": "evening"
    }
   ],
@@ -6411,7 +6411,7 @@
    },
    {
     "hour": null,
-    "part": null,
+    "part": "dismissal",
     "service": "evening"
    }
   ],
@@ -6599,7 +6599,7 @@
   "Mark 3.13-19": [
    {
     "hour": null,
-    "part": null,
+    "part": "dismissal",
     "service": "evening"
    }
   ],
