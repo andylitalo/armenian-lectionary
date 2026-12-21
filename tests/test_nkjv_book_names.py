@@ -90,11 +90,13 @@ class TestServedOutput(unittest.TestCase):
         d = datetime.date(engine.REFERENCE_MIN_YEAR, 1, 1)
         end = datetime.date(engine.REFERENCE_MAX_YEAR, 12, 31)
         while d <= end:
-            cls.days.append((
-                d,
-                engine._compute_lectionary(d)["ReadingsList"],
-                engine.compute_armenian_lectionary(d, language="en"),
-                engine.compute_armenian_lectionary(d, language="hy")))
+            en = engine.compute_armenian_lectionary(d, language="en")
+            # The source's list in its own heads, with the print's citations where it
+            # numbers a reading otherwise (print_citations.py), which come first.
+            source = engine._PRINT_CITATIONS.apply(
+                engine._compute_lectionary(d)["ReadingsList"], en["ObservanceIds"])
+            cls.days.append((d, source, en,
+                             engine.compute_armenian_lectionary(d, language="hy")))
             d += datetime.timedelta(days=1)
 
     def test_every_renamed_head_is_served_and_no_source_head_is(self):

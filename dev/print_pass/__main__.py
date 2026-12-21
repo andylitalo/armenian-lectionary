@@ -14,6 +14,8 @@ import os
 import sys
 from collections import Counter
 
+from armenian_lectionary.book_names import served_citation
+
 from . import citations, match, served, text
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -25,7 +27,8 @@ COLUMNS = ("line", "book_printed", "from_printed", "to_printed", "citation", "no
 def _note(pc: citations.PrintedCitation) -> str:
     notes = [pc.note or "", "end before start" if pc.range.ends_before_start else ""]
     if pc.line in text.MISPRINTS:
-        notes.append(f"misprint for {text.MISPRINTS[pc.line][1]} (tonatsooyts-errata.md)")
+        notes.append(f"misprint for {served_citation(text.MISPRINTS[pc.line][1])} "
+                     "(tonatsooyts-errata.md)")
     return "; ".join(n for n in notes if n)
 
 

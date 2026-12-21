@@ -16,6 +16,8 @@ source head:
 Wisdom, Baruch, Judith, 2 Maccabees and Azariah are not in the NKJV and keep their
 names; every other served head already matches it.
 """
+import re
+
 
 # Source head -> served (NKJV) head. Issue #77.
 NKJV_BOOK_NAMES = {
@@ -59,9 +61,13 @@ def _served_piece(piece: str) -> str:
 
 
 def served_citation(citation: str) -> str:
-    """``citation`` with each piece's source book head replaced by its served head.
+    """``citation`` with each piece's source book head replaced by its served head, and
+    each run of spaces made one.
 
-    Only the head moves; the chapter.verse tail is copied byte for byte. A piece whose
-    head is not a source head -- an already-short head, an Armenian one -- is unchanged.
+    Only the head moves; the chapter.verse tail is copied unchanged. A piece whose head is
+    not a source head -- an already-short head, an Armenian one -- keeps it. The spaces are
+    the source's: it types Great Friday's ``Hebrews  9.11-28`` and ``1 Peter  3.17-20``
+    with two, and the shipped table keeps its text.
     """
-    return _PIECE_SEP.join(_served_piece(p) for p in citation.split(_PIECE_SEP))
+    return _PIECE_SEP.join(_served_piece(re.sub(r"\s+", " ", p.strip()))
+                           for p in citation.split(_PIECE_SEP))

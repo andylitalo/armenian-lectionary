@@ -134,10 +134,11 @@ the Ճաշոց met are these:
 |---|---|---|---|
 | Isaiah 48.17 «… վ. 21. ամբարշտաց ասէ տէր» | p527.013 | 48:22 in the 1895 text, 48:21 in Nor Ejmiatsin (21 verses) | 48.17-21, as served. Antelias prints 48.17-22 |
 | 1 Kings 7.38 «Եւ արար քիրամ … վ. 40. ՚ի տանն տեառն» | p476.060-061 | The opening names Hiram. Verse 7:38 begins «Եւ արար տասն պուտնարդս» and does not name him; 7:40, two verses on, does. The close fits 7:40 or 7:51 | 7.38-40, the printed number (maintainer, 2026-12-11). The print supplies the subject at the head of a reading. On the same page it opens 2 Chronicles 4.2 «Եւ արար սողոմոն» (p476.062), where the verse names no one; elsewhere it opens John 2.12 «Յետ այսորիկ էջ յիսուս» (p460.003–004), where the verse has no «յիսուս». Exodus 30.17-21 and 2 Chronicles 4.2-6, read beside it, are about the laver(s), as 7:38 is. Antelias prints 7.40-51, Etchmiadzin 7.38-40 |
-| Numbers 20.23 «… վ. 30. տունն իսրայելի» | p518.011 | 20:29 in the 1895 text, 20:30 in Nor Ejmiatsin (30 verses); the Ճաշոց reads to the same words (printed p.170) | 20.23-29 now; 3.0.0 serves the print's 20.23-30 |
-| 1 Corinthians 1.1 «… վ. 6» | p516.074-076 | to 1:7 | ledger §7 |
-| 1 Corinthians 15.20 «… վ. 32. բանք չարք» | p520.002-004 | to 15:33 | ledger §7 |
-| Isaiah 13.1 «Այսպէս ասէ տէր … վ. 11» | p527.055-056 | the formula only; 13:1 is the heading «Տեսիլ» | 13.2-11 now; 3.0.0 serves the print's 13.1-11 |
+| Numbers 20.23 «… վ. 30. տունն իսրայելի» | p518.011 | 20:29 in the 1895 text, 20:30 in Nor Ejmiatsin (30 verses); the Ճաշոց reads to the same words (printed p.170) | The print's 20.23-30, served from 3.0.0 ([`print-serve.tsv`](../sources/print-serve.tsv)) |
+| 1 Corinthians 1.1 «… վ. 6» | p516.074-076 | to 1:7 | 1.1-9, as served (maintainer, 2026-12-21): the Ճաշոց reads through 1:9, the explicit may abbreviate 1:9's ending, and nothing in the print drops 1:7-9 |
+| Job 38.1 «… վ. 28. ծնաւ յերկինս» | p480.046-047 | 38:29 in the 1895 text; the Ճաշոց reads one verse more, to 38:30 | 38.1-29 from 3.0.0 (maintainer, 2026-12-21): the print's heading verse and the verse its words end on |
+| 1 Corinthians 15.20 «… վ. 32. բանք չարք» | p520.002-004 | to 15:33 | a misprint for 15:33 (§1); 15.20-33, as served |
+| Isaiah 13.1 «Այսպէս ասէ տէր … վ. 11» | p527.055-056 | the formula only; 13:1 is the heading «Տեսիլ» | The print's 13.1-11, served from 3.0.0 |
 | Song of Songs «Ը. 14. Տէր արար զքեզ … անտխեղծ» | p523.019-022 | the Armenian addition after 8:14 (the 1895 text numbers it a second 8:6); not in the KJV or in Nor Ejmiatsin | 3.0.0 serves it as "Song of Solomon, Armenian addition 6" (`oratsoyts.md` §5.6, decision 7) |
 | Song of Songs «Ը. 14. Փախիր եղբօրորդի. վ. 24. անտխեղծ» | p544.027-028 | 8:14 and the whole addition after it | the engine serves 8.14 alone; 3.0.0 serves 8.14 and the addition, 1-6 (`oratsoyts.md` decision 7) |
 
@@ -161,6 +162,9 @@ line here except p486.036 as the image has it (`dev/print_pass/text.py`, `IMAGE_
 | p516.055 | «Գիրք գ. Թագ.» | դ, as the other two readings have it: the print's own misprint (§1) |
 | p527.006 | Mark 6.30 «… վ. 41» | 44, as one other reading has it |
 | p527.055 | Isaiah «ԺԴ» | ԺԳ |
+| p469.069 | Matthew «ԺԴ.» | ԺԳ. The same reading at p512.051 has the print's own ԺԴ (§1) |
+| p499.077 | Mark «ԺԴ.» | ԺԳ, with an ink speck |
+| p550.064 | «Յահոռ ծառաւ եմ. մ. 8. ոոօ.եոո։» | «Յակոբ ծառայ իմ. վ. 8. դրօշելոց։»: the top of the crop is cut off, and the lower halves of the letters read so |
 | p610.038 | «ՁՈ» | ՉՈ |
 | p517.012 | the year letter Զ (one reading) | Չ (two readings, and the image, with some doubt) |
 

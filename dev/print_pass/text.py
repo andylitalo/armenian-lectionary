@@ -41,6 +41,13 @@ IMAGE_READINGS = {
     "p512.051": [("ԺԳ.", "ԺԴ.")],                # printed so: a misprint, see MISPRINTS
     "p516.055": [("Գիրք գ. Թագ.", "Գիրք դ. Թագ.")],  # printed so: a misprint, see MISPRINTS
     "p527.006": [("վ. 41.", "վ. 44.")],
+    # The maintainer's checks for #78 part 2 (2026-12-21). p469.069 is the same reading as
+    # p512.051, but here the print has ԺԳ and the transcription is wrong. p499.077: the
+    # chapter letter is Գ, with an ink speck. p550.064: the top of the crop is cut off,
+    # which garbled the first column; the lower halves of the letters read as given.
+    "p469.069": [("ԺԴ.", "ԺԳ.")],
+    "p499.077": [("ԺԴ.", "ԺԳ.")],
+    "p550.064": [("Յահոռ ծառաւ եմ. մ. 8. ոոօ.եոո։", "Յակոբ ծառայ իմ. վ. 8. դրօշելոց։")],
 }
 
 # Citation lines checked on the page image, all of them read as this module now gives them.
@@ -52,16 +59,124 @@ REVIEWED_LINES = frozenset({
     "p543.003", "p543.008", "p543.086",
     "p492.007", "p469.084", "p527.055", "p467.071", "p470.084",
     "p486.024", "p499.064", "p527.006",
+    "p469.069", "p499.077", "p550.063",
 })
 
-# Citations the print states wrongly, as its own incipit shows. Each is
-# line -> (as printed, as meant, why).
+# Citations the print states wrongly, as its own words show: every row of
+# docs/verification/tonatsooyts-errata.md section 1. Each is the print-citations.tsv line
+# (the line of the chapter numeral; a comment gives the errata's line where it registers
+# the wrong numeral on another) -> (as printed, as meant), in the source's book heads. The
+# meaning is in the print's own numbering, and #78 serves it (docs/sources/print-serve.tsv).
+# Why each is a misprint is said once, in the errata.
 MISPRINTS = {
-    "p512.051": ("Matthew 14.43-52", "Matthew 13.43-52",
-                 "Matthew 14 has 36 verses; the incipit «Յայնժամ արդարքն» is Matthew 13.43"),
-    "p516.055": ("2 Kings 19.11-16", "1 Kings 19.11-16",
-                 "the incipit «Եւ ասէ տէր ցեղիա» is 1 Kings (3 Kingdoms) 19.11; "
-                 "2 Kings 19 has no Elijah"),
+    "p458.081": ("Matthew 3.1-11", "Matthew 3.1-4.11"),  # errata p458.082
+    "p459.015": ("St. Paul's Epistle to the Hebrews 12.17-27", "St. Paul's Epistle to the Hebrews 12.18-27"),
+    "p461.007": ("Proverbs 21.16-24", "Proverbs 21.15-24"),
+    "p461.066": ("St. Peter's First Epistle General 2.9-15", "St. Peter's Second Epistle General 2.9-15"),
+    "p462.073": ("Proverbs 8.22-24", "Proverbs 8.22-34"),
+    "p463.062": ("Acts of the Apostles 5.47-50", "Acts of the Apostles 7.47-50"),
+    "p465.002": ("St. Paul's Second Epistle to Timothy 4.8-22", "St. Paul's Second Epistle to Timothy 4.9-22"),
+    "p466.001": ("Ezekiel 4.16-19", "Ezekiel 3.16-19"),
+    "p467.018": ("Exodus 1.10-2.10", "Exodus 1.1-2.10"),
+    "p467.036": ("Job 6.13-7.13", "Job 6.2-7.13"),
+    "p468.006": ("Micah 3.1-7", "Micah 4.1-7"),
+    "p468.054": ("St. Paul's Second Epistle to the Corinthians 6.1-18", "St. Paul's Second Epistle to the Corinthians 6.1-7.1"),
+    "p469.055": ("Isaiah 44.22-8", "Isaiah 43.22-44.8"),
+    "p470.084": ("Job 21.1-24", "Job 21.1-34"),
+    "p472.001": ("Matthew 20.29-21.47", "Matthew 20.29-21.17"),  # errata p472.002
+    "p472.018": ("Matthew 21.1-10", "Matthew 21.1-9"),  # errata p472.019
+    "p475.057": ("St. Paul's Epistle to the Hebrews 10.19-21", "St. Paul's Epistle to the Hebrews 10.19-31"),
+    "p476.005": ("Mark 13.1-26", "Mark 14.1-26"),
+    "p476.020": ("Mark 26.17-30", "Matthew 26.17-30"),  # errata p476.019
+    "p476.095": ("John 14.12-15", "John 13.12-15"),
+    "p477.066": ("Matthew 26.47-75", "Matthew 26.57-75"),
+    "p478.078": ("Isaiah 52.13-54.12", "Isaiah 52.13-53.12"),  # errata p478.079
+    "p479.057": ("Matthew 27.57-11", "Matthew 27.57-61"),
+    "p480.037": ("Exodus 13.24-15.21", "Exodus 14.24-15.21"),
+    "p480.051": ("1 Kings 2.1-22", "2 Kings 2.1-22"),  # errata p480.050
+    "p484.056": ("Luke 24.13-36", "Luke 24.13-35"),  # errata p484.057
+    "p485.069": ("Acts of the Apostles 3.13-31", "Acts of the Apostles 4.13-31"),
+    "p486.024": ("Acts of the Apostles 13.26-33", "Acts of the Apostles 13.25-33"),  # errata p486.025
+    "p487.061": ("Acts of the Apostles 5.31-6.7", "Acts of the Apostles 5.34-6.7"),
+    "p489.010": ("St. Peter's First Epistle General 1.13-23", "St. Peter's First Epistle General 1.13-25"),  # errata p489.011
+    "p489.016": ("Matthew 7.1-17", "Matthew 7.1-8.17"),
+    "p489.040": ("Luke 6.12-45", "Luke 6.12-49"),  # errata p489.041
+    "p490.002": ("Mark 4.20-30", "Mark 3.20-30"),
+    "p490.006": ("Luke 7.30-50", "Luke 7.36-50"),
+    "p490.012": ("St. Peter's First Epistle General 4.1-9", "St. Peter's First Epistle General 3.1-9"),
+    "p490.020": ("Mark 3.31-15", "Mark 3.31-35"),  # errata p490.021
+    "p490.032": ("John 4.16-42", "John 4.24-42"),
+    "p490.035": ("Matthew 9.23-10.15", "Matthew 9.35-10.15"),
+    "p490.048": ("St. Peter's First Epistle General 4.3-11", "St. Peter's First Epistle General 4.1-11"),  # errata p490.049
+    "p490.051": ("John 4.53-54", "John 4.43-54"),
+    "p490.075": ("Mark 4.21-23", "Mark 4.21-25"),  # errata p490.076
+    "p491.011": ("Mark 4.26-24", "Mark 4.26-34"),  # errata p491.012
+    "p491.073": ("Acts of the Apostles 15.1-20", "Acts of the Apostles 15.1-29"),  # errata p491.074
+    "p491.081": ("Matthew 14.1-23", "Matthew 13.1-23"),
+    "p492.004": ("John 6.39-12", "John 6.39-71"),  # errata p492.005
+    "p492.015": ("Luke 11.14-52", "Luke 11.14-32"),  # errata p492.016
+    "p492.020": ("St. Peter's Second Epistle General 4.10-18", "St. Peter's Second Epistle General 3.10-18"),
+    "p492.023": ("John 7.1-14", "John 7.1-13"),  # errata p492.024
+    "p492.029": ("Mark 6.14-23", "Mark 6.14-29"),  # errata p492.030
+    "p492.055": ("St. John's First Epistle General 1.1-16", "St. John's First Epistle General 1.1-10"),  # errata p492.056
+    "p492.061": ("Matthew 14.53-58", "Matthew 13.53-58"),  # errata p492.060
+    "p493.015": ("Matthew 13.12-20", "Matthew 14.13-21"),
+    "p493.034": ("Matthew 14.1-36", "Matthew 14.22-36"),
+    "p493.043": ("Luke 14.10-21", "Luke 13.10-21"),
+    "p493.063": ("Luke 14.22-35", "Luke 13.22-35"),
+    "p494.036": ("Acts of the Apostles 21.1-15", "Acts of the Apostles 21.1-14"),
+    "p494.053": ("Acts of the Apostles 21.15-29", "Acts of the Apostles 21.15-26"),  # errata p494.054
+    "p498.076": ("Acts of the Apostles 23.12-25", "Acts of the Apostles 23.12-35"),  # errata p498.077
+    "p499.010": ("Acts of the Apostles 24.1-20", "Acts of the Apostles 24.1-26"),  # errata p499.011
+    "p499.063": ("Mark 12.17-34", "Mark 12.18-34"),  # errata p499.064
+    "p499.068": ("Luke 20.28-21.4", "Luke 20.27-21.4"),
+    "p499.080": ("Matthew 22.16-46", "Matthew 22.15-46"),
+    "p500.001": ("St. Jude's General Epistle 1.16-19", "St. Jude's General Epistle 1.16"),  # errata p500.002
+    "p505.023": ("St. Paul's Epistle to the Galatians 3.1-7", "St. Paul's Epistle to the Galatians 4.1-7"),
+    "p505.061": ("St. Paul's Epistle to the Romans 2.12-21", "St. Paul's Epistle to the Romans 2.12-24"),  # errata p505.062
+    "p506.017": ("Wisdom 7.31-21", "Wisdom 7.21-24"),  # errata p506.018
+    "p506.024": ("Luke 3.14-22", "Luke 4.14-22"),
+    "p506.043": ("John 3.32-34", "John 3.22-34"),
+    "p511.010": ("St. Paul's Second Epistle to Timothy 3.10-16", "St. Paul's Second Epistle to Timothy 3.10-15"),  # errata p511.011
+    "p511.023": ("Daniel 2.1-19", "Daniel 2.1-49"),  # errata p511.024
+    "p512.051": ("Matthew 14.43-52", "Matthew 13.43-52"),
+    "p513.017": ("St. Paul's Epistle to the Romans 15.30-16.10", "St. Paul's Epistle to the Romans 15.30-16.16"),  # errata p513.018
+    "p515.024": ("Isaiah 34.20-22", "Isaiah 33.20-22"),
+    "p516.055": ("2 Kings 19.11-16", "1 Kings 19.11-16"),
+    "p516.092": ("Luke 4.14-23", "Luke 4.14-22"),  # errata p516.093
+    "p518.014": ("Joshua 24.29-23", "Joshua 24.29-33"),  # errata p518.015
+    "p518.016": ("1 Samuel 15.34-16.13", "1 Samuel 15.34-35"),  # errata p518.017; and 25.1
+    "p519.082": ("St. Paul's First Epistle to the Corinthians 13.18-25", "St. Paul's First Epistle to the Corinthians 14.18-25"),  # errata p519.081
+    "p520.003": ("St. Paul's First Epistle to the Corinthians 15.20-32", "St. Paul's First Epistle to the Corinthians 15.20-33"),  # errata p520.004
+    "p523.057": ("St. Paul's Epistle to the Hebrews 6.16-7.7", "St. Paul's Epistle to the Hebrews 6.18-7.7"),  # errata p523.058
+    "p525.019": ("Esther 10.9", "Esther 10.4-9"),
+    "p525.051": ("Mark 4.26-24", "Mark 4.26-34"),  # errata p525.052
+    "p525.088": ("St. Paul's Second Epistle to the Corinthians 1.1-12", "St. Paul's Second Epistle to the Corinthians 1.1-11"),  # errata p525.089
+    "p526.033": ("Matthew 24.34-39", "Matthew 23.34-39"),
+    "p526.053": ("Acts of the Apostles 14.25-33", "Acts of the Apostles 13.25-33"),
+    "p528.024": ("Mark 8.23-26", "Mark 8.22-26"),
+    "p528.028": ("St. Paul's Second Epistle to the Corinthians 9.19-10.6", "St. Paul's Second Epistle to the Corinthians 9.10-10.6"),
+    "p532.015": ("John 12.23-33", "John 12.28-33"),  # errata p532.016
+    "p534.015": ("Matthew 16.13-12", "Matthew 16.13-19"),  # errata p534.016
+    "p534.054": ("John 19.10-22", "John 19.16-22"),
+    "p535.053": ("Mark 10.28-33", "Mark 10.28-34"),
+    "p536.050": ("St. Paul's Epistle to the Romans 8.10-26", "St. Paul's Epistle to the Romans 8.18-26"),
+    "p537.002": ("Isaiah 44.16-21", "Isaiah 43.16-21"),
+    "p537.057": ("St. Paul's First Epistle to the Corinthians 12.5-11", "St. Paul's First Epistle to the Corinthians 12.4-11"),
+    "p537.088": ("St. Paul's Epistle to the Hebrews 10.32-30", "St. Paul's Epistle to the Hebrews 10.32-36"),  # errata p537.089
+    "p537.090": ("Luke 10.21-23", "Luke 10.21-24"),  # errata p537.091
+    "p538.051": ("St. Paul's Epistle to the Ephesians 3.7-13", "St. Paul's Epistle to the Ephesians 4.7-13"),
+    "p540.038": ("Proverbs 15.27-22", "Proverbs 15.27-32"),  # errata p540.039
+    "p540.083": ("St. Paul's Epistle to the Ephesians 4.1-10", "St. Paul's Epistle to the Ephesians 3.1-10"),
+    "p542.033": ("Matthew 19.27-23", "Matthew 19.27-29"),  # errata p542.034
+    "p542.051": ("John 1.35-31", "John 1.35-51"),  # errata p542.052
+    "p544.029": ("Hosea 13.6-8", "Hosea 14.6-8"),
+    "p544.064": ("St. Paul's Epistle to the Philippians 3.1-7", "St. Paul's Epistle to the Philippians 4.1-7"),
+    "p545.002": ("St. Paul's First Epistle to the Thessalonians 3.1-11", "St. Paul's First Epistle to the Thessalonians 4.1-11"),
+    "p547.021": ("St. Paul's First Epistle to the Corinthians 3.9-16", "St. Paul's First Epistle to the Corinthians 4.9-16"),
+    "p547.085": ("St. Paul's Epistle to the Hebrews 3.16-5.10", "St. Paul's Epistle to the Hebrews 4.16-5.10"),
+    "p548.041": ("Ezekiel 33.23-27", "Ezekiel 34.23-27"),
+    "p549.038": ("St. Paul's Epistle to the Hebrews 7.20-8.13", "St. Paul's Epistle to the Hebrews 7.26-8.13"),
 }
 
 NUMERALS = "ԱԲԳԴԵԶԷԸԹԺԻԼԽԾԿՀՁՂՃՄՅՆՇՈՉՊՋՌ"

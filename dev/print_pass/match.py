@@ -83,25 +83,23 @@ class Row:
 
 
 def _misprint_meanings(printed: list[PrintedCitation],
-                       misprints: dict[str, tuple[str, str, str]]) -> dict[str, int]:
-    """``{citation meant: index of the printed citation}`` for the misprinted lines. Two
-    misprints meaning one citation would leave one of them silently unmatched, so that
-    raises, as does a misprinted line holding two citations."""
-    meanings = [m for _, m, _ in misprints.values()]
-    if len(set(meanings)) != len(meanings):
-        raise ValueError(f"two misprints mean the same citation: {sorted(meanings)}")
-    meant: dict[str, int] = {}
+                       misprints: dict[str, tuple[str, str]]) -> dict[str, list[int]]:
+    """``{citation meant: indexes of the printed citations}`` for the misprinted lines.
+    Several lines may mean one citation (Mark 4.26 «… վ. 24» is printed twice); a
+    misprinted line holding two citations raises, since one meaning cannot serve both."""
+    meant: dict[str, list[int]] = {}
+    seen: set[str] = set()
     for i, pc in enumerate(printed):
         if pc.line in misprints:
-            m = served_citation(misprints[pc.line][1])
-            if m in meant:
+            if pc.line in seen:
                 raise ValueError(f"misprinted line {pc.line} holds two citations")
-            meant[m] = i
+            seen.add(pc.line)
+            meant.setdefault(served_citation(misprints[pc.line][1]), []).append(i)
     return meant
 
 
 def match(printed: list[PrintedCitation], served: dict[str, str],
-          misprints: dict[str, tuple[str, str, str]] = MISPRINTS) -> list[Row]:
+          misprints: dict[str, tuple[str, str]] = MISPRINTS) -> list[Row]:
     """One row per (printed citation, served citation) matched, plus one per printed or
     served citation left unmatched. Printed rows in book order, then served-only rows."""
     by_citation: dict[str, list[int]] = {}
@@ -117,8 +115,8 @@ def match(printed: list[PrintedCitation], served: dict[str, str],
         for i in exact:
             links[i].append(Row(printed[i], s, first, EXACT, ""))
         if key in meant:
-            i = meant[key]
-            links[i].append(Row(printed[i], s, first, NEAR, "misprint"))
+            for i in meant[key]:
+                links[i].append(Row(printed[i], s, first, NEAR, "misprint"))
             continue
         if exact:
             continue

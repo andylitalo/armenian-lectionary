@@ -16,6 +16,7 @@ import unittest
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
+from armenian_lectionary.book_names import served_citation  # noqa: E402
 from dev.print_pass import __main__ as cli  # noqa: E402
 from dev.print_pass import citations, match, served, text  # noqa: E402
 from dev.print_pass.citations import Range  # noqa: E402
@@ -164,11 +165,13 @@ class TestMatch(unittest.TestCase):
             (row,) = match.match(printed, {served: "2026-06-29"})
             self.assertEqual((row.served, row.match, row.how), (served,) + how)
 
-    def test_two_misprints_meaning_one_citation_are_refused(self):
-        misprints = {"p900.001": ("Luke 2.8-20", "Luke 2.8-21", ""),
-                     "p900.009": ("Luke 2.22-40", "Luke 2.8-21", "")}
-        with self.assertRaises(ValueError):
-            match.match(_printed(), {}, misprints)
+    def test_two_misprints_meaning_one_citation_are_both_matched(self):
+        # Mark 4.26 «… վ. 24» is printed twice, each meaning 4.26-34.
+        misprints = {"p900.001": ("Luke 2.8-20", "Luke 2.8-21"),
+                     "p900.009": ("Luke 2.22-40", "Luke 2.8-21")}
+        rows = {(r.printed.line, r.how) for r in match.match(
+            _printed(), {"Luke 2.8-21": "2026-12-25"}, misprints) if r.served}
+        self.assertEqual(rows, {("p900.001", "misprint"), ("p900.009", "misprint")})
 
     def test_a_printed_citation_is_matched_from_its_side_when_nothing_served_chose_it(self):
         # p499.063 prints Mark 12.17-34; the engine serves 12.18-34, which another day
@@ -177,7 +180,7 @@ class TestMatch(unittest.TestCase):
                  "p537.044\tԱւետարան Մարկ. ԺԲ. 18. Գան առ նա. վ. 34. հարցանել։"]
         printed = citations.extract(text.from_lines(lines))
         rows = [(r.printed.line, r.served, r.match, r.how)
-                for r in match.match(printed, {"Mark 12.18-34": "2026-06-02"})]
+                for r in match.match(printed, {"Mark 12.18-34": "2026-06-02"}, {})]
         self.assertEqual(rows, [("p499.063", "Mark 12.18-34", "near", "shift"),
                                 ("p537.044", "Mark 12.18-34", "exact", "")])
 
@@ -222,19 +225,19 @@ class TestCommittedTable(unittest.TestCase):
                 self.assertIn(r["how"], match.NEAR_KINDS, r)
             self.assertTrue(r["line"] or r["served"], r)
 
-    def test_the_three_known_differences_are_recorded_as_they_are(self):
-        for line, printed, served in [
-                ("p458.010", "Exodus 15.22-26", "Exodus 15.22-27"),
-                ("p499.063", "Mark 12.17-34", "Mark 12.18-34"),
-                ("p520.003", "St. Paul's First Epistle to the Corinthians 15.20-32",
-                 "1 Corinthians 15.20-33")]:
-            (row,) = self.find(line)
-            self.assertEqual((row["citation"], row["served"], row["match"]),
-                             (printed, served, match.NEAR), line)
+    def test_a_held_difference_is_recorded_as_it_is(self):
+        # Exodus 15.22 «… վ. 26»: held (docs/sources/print-serve.tsv), the source's served.
+        (row,) = self.find("p458.010")
+        self.assertEqual((row["citation"], row["served"], row["how"]),
+                         ("Exodus 15.22-26", "Exodus 15.22-27", "shift"))
 
-    def test_the_two_misprints_keep_the_engines_reading(self):
+    def test_a_misprint_is_matched_to_its_meaning(self):
         for line, printed, served in [("p512.051", "Matthew 14.43-52", "Matthew 13.43-52"),
-                                      ("p516.055", "2 Kings 19.11-16", "1 Kings 19.11-16")]:
+                                      ("p516.055", "2 Kings 19.11-16", "1 Kings 19.11-16"),
+                                      ("p499.063", "Mark 12.17-34", "Mark 12.18-34"),
+                                      ("p520.003",
+                                       "St. Paul's First Epistle to the Corinthians 15.20-32",
+                                       "1 Corinthians 15.20-33")]:
             (row,) = self.find(line)
             self.assertEqual((row["citation"], row["served"], row["how"]),
                              (printed, served, "misprint"), line)
@@ -243,6 +246,25 @@ class TestCommittedTable(unittest.TestCase):
     def test_every_misprint_line_is_in_the_table(self):
         lines = {r["line"].split("-")[0] for r in self.rows}
         self.assertLessEqual(set(text.MISPRINTS), lines)
+
+    def test_every_misprint_in_the_errata_is_registered_with_its_meaning(self):
+        # Errata section 1 names the line its comment is on, which may be the line before
+        # the citation starts (p476.019 for p476.020) or after (p489.041 for the citation
+        # p489.040-041). Every row is in text.MISPRINTS, and
+        # its last cell, what the engine serves, is the meaning.
+        # TODO(#105): with #105's section 1 landed, the two are the same set.
+        with open(ERRATA, encoding="utf-8") as f:
+            errata = f.read()
+        section1 = errata[errata.index("## 1."):errata.index("## 2.")]
+        rows = re.findall(r"^\| (p\d{3}\.\d{3}) \|.*\| ([^|]+) \|$", section1, re.M)
+        self.assertTrue(rows)
+        for line, engine_cell in rows:
+            page, n = line[:5], int(line[5:])
+            keys = [k for k in (line, f"{page}{n - 1:03d}", f"{page}{n + 1:03d}")
+                    if k in text.MISPRINTS]
+            self.assertTrue(keys, line)
+            meant = served_citation(text.MISPRINTS[keys[0]][1])
+            self.assertIn(meant.rpartition(" ")[2], engine_cell, (line, meant))
 
     def test_every_reviewed_line_falls_inside_a_row(self):
         spans = [_span(r["line"]) for r in self.rows if r["line"]]

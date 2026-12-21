@@ -27,6 +27,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 from armenian_lectionary import engine  # noqa: E402
 from armenian_lectionary.book_names import served_citation  # noqa: E402
 from dev import source_corrections  # noqa: E402
+from armenian_lectionary.print_citations import served_readings  # noqa: E402
 from tests._reference_cache import (  # noqa: E402
     REF_DIR, reference_day, requires_reference_cache)
 
@@ -49,10 +50,14 @@ def _served(iso):
     return engine.compute_armenian_lectionary(datetime.date.fromisoformat(iso))
 
 
-def _as_served(readings):
-    """``readings`` (in the source's book heads, as the tables, the cache and
-    source_corrections hold them) with the NKJV heads the engine serves."""
-    return [served_citation(r) for r in readings]
+def _as_served(readings, iso=None):
+    """``readings`` (in the source's citations and book heads, as the tables, the cache and
+    source_corrections hold them) with the NKJV heads the engine serves. Given the day,
+    also with the print's citations where it numbers a reading otherwise (print_citations,
+    keyed on that day's observance ids)."""
+    if iso is None:
+        return [served_citation(r) for r in readings]
+    return served_readings(readings, _served(iso)["ObservanceIds"])
 
 
 class TestGregoryTheTheologianReadsActs20(unittest.TestCase):
@@ -386,7 +391,7 @@ class TestPresentationOnABarekendanSunday(unittest.TestCase):
         # The Bun Barekendan in a year the feast does not meet it: its morning Gospel,
         # then the three. And the Barekendan of the Catechumens' own three.
         self.assertEqual(_served("2022-02-27")["ReadingsList"],
-                         _as_served(["Matthew 6.22-7.27"] + self.BUN))
+                         _as_served(["Matthew 6.22-7.27"] + self.BUN, "2022-02-27"))
         self.assertEqual(_served("2022-02-06")["ReadingsList"], _as_served(self.CATECHUMENS))
 
     def test_the_name_is_the_days_as_before(self):
@@ -413,7 +418,7 @@ class TestPresentationOnABarekendanSunday(unittest.TestCase):
             self.assertEqual(added[iso], ("IR-7", (), tuple(self.BUN)))
             self.assertEqual(
                 _as_served(source_corrections.apply_inferred_rule_additions(
-                    iso, FEAST_OF_THE_PRESENTATION)),
+                    iso, FEAST_OF_THE_PRESENTATION), iso),
                 _served(iso)["ReadingsList"])
 
     @requires_reference_cache
@@ -554,7 +559,8 @@ class TestAnnunciationOnLazarusSaturday(unittest.TestCase):
     def test_2001_lazarus_saturday(self):
         res = _served("2001-04-07")
         self.assertEqual(res["ReadingsList"],
-                         ["Wisdom 10.9-20", "1 Thessalonians 4.13-18", "John 11.1-54"]
+                         # 1 Thessalonians as the print numbers it (p471.012).
+                         ["Wisdom 10.9-20", "1 Thessalonians 4.12-17", "John 11.1-54"]
                          + _as_served(self.PROPER)
                          + ["Proverbs 14.27-35", "John 11.55-12.11"])
         self.assertEqual((res["Source"], res["Confidence"]),
@@ -764,7 +770,8 @@ class TestTheMarianFeastsKeepTheDaysPairAtMidday(unittest.TestCase):
                   "St. Paul's Epistle to the Galatians 3.24-29", "Luke 1.39-56"]
     BIRTH = ["Proverbs 31.29-31", "Isaiah 61.9",
              "St. Paul's Epistle to the Galatians 3.24-29", "Matthew 1.1-17"]
-    ADVENT_WEDNESDAY = ["St. Paul's Second Epistle to the Thessalonians 2.1-17",
+    # 2 Thessalonians as the print numbers it (p546.053; the source's is 2.1-17).
+    ADVENT_WEDNESDAY = ["St. Paul's Second Epistle to the Thessalonians 2.1-16",
                         "Luke 14.25-27"]
     ADVENT_FRIDAY = ["St. Paul's First Epistle to the Thessalonians 5.12-28", "Luke 14.1-11"]
     AFTER_ASSUMPTION_FRIDAY = ["St. Paul's Second Epistle to the Corinthians 1.23-2.11",
@@ -800,7 +807,8 @@ class TestTheMarianFeastsKeepTheDaysPairAtMidday(unittest.TestCase):
             self.assertEqual(len(res["ReadingsList"]), 7, iso)
         for iso in ("2002-09-08", "2013-09-08", "2019-09-08", "2024-09-08"):
             self.assertEqual(_served(iso)["ReadingsList"], _as_served(self.BIRTH + [
-                "Isaiah 13.2-11", "St. Paul's Second Epistle to the Corinthians 7.4-16",
+                # Isaiah as the print numbers it (p527.055; the source's is 13.2-11).
+                "Isaiah 13.1-11", "St. Paul's Second Epistle to the Corinthians 7.4-16",
                 "Mark 7.31-37"]), iso)
 
 

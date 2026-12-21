@@ -32,6 +32,7 @@ from typing import Optional
 from .book_names import served_citation, served_head
 from .observance_catalog import ObservanceCatalog
 from .observance_name import OBSERVANCE_SEP, ObservanceName
+from . import print_citations as _print_citations
 
 DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                          "data", "lectionary_data.json")
@@ -3656,6 +3657,26 @@ def _localize(result: dict, language: str) -> dict:
     return result
 
 
+# The print's own citations where the source numbers a reading otherwise (#78); see
+# print_citations.py. Loaded at import; empty in a thin checkout.
+_PRINT_CITATIONS = _print_citations.load()
+
+
+def _serve_print_citations(result: dict) -> dict:
+    """Replace, in ``ReadingsList`` and ``Readings`` and in place, each citation the
+    printed Տօնացոյց numbers otherwise on this day's proper (``_PRINT_CITATIONS``, keyed
+    on ``ObservanceIds``). Runs on the source's book heads, after every step that reads
+    the source's citations and before ``ReadingsRefs``, ``_localize`` and the NKJV rename.
+    A substitution never changes the book, so the ``Readings`` sections stand."""
+    swap = _PRINT_CITATIONS.mapping(result.get("ReadingsList", []),
+                                    result.get("ObservanceIds", []))
+    if swap:
+        result["ReadingsList"] = [swap.get(r, r) for r in result["ReadingsList"]]
+        result["Readings"] = {section: [swap.get(r, r) for r in refs]
+                              for section, refs in result.get("Readings", {}).items()}
+    return result
+
+
 def _serve_book_names(result: dict) -> dict:
     """Rename the source's book heads to the served NKJV heads (``book_names.py``) in
     the citation strings of ``ReadingsList`` and ``Readings``, in place.
@@ -4211,13 +4232,14 @@ def compute_armenian_lectionary(target_date: datetime.date,
             target_date),
         target_date, readings)
     result["Mode"] = calculate_liturgical_mode(target_date)
-    result["ReadingsRefs"] = _build_readings_refs(
-        [served_citation(r) for r in result.get("ReadingsList", [])])
     # Resolved from the ENGLISH label, before _localize rewrites it for language="hy" --
     # the catalog's reverse index is keyed on English, and the ids must not vary by
     # language (see tests.test_observance_ids.TestObservanceIdsAreLanguageIndependent).
     result["Observances"] = _observances(result["Liturgical Day"])
     result["ObservanceIds"] = _ids_of(result["Observances"])
+    _serve_print_citations(result)
+    result["ReadingsRefs"] = _build_readings_refs(
+        [served_citation(r) for r in result.get("ReadingsList", [])])
     return _serve_book_names(_localize(result, language))
 
 
