@@ -40,6 +40,10 @@ class Assignment:
     service: str            # a service id of service_catalog.json
     part: str | None        # a part id, or None
     hour: int | None        # the hour the book gathers the service at, or None
+    basis: str | None = None  # what sets the service: "rubric" (a service word or a
+    #                           stated gathering), "items" (morning-office items before
+    #                           the reading, no service word), "default" (no rubric: the
+    #                           Liturgy's readings) or "reread" (a rubric reading it again)
 
 
 @dataclass(frozen=True)
@@ -52,7 +56,7 @@ class Entry:
 def _assignment(d: dict) -> Assignment | None:
     if d.get("service") is None:
         return None
-    return Assignment(d["service"], d.get("part"), d.get("hour"))
+    return Assignment(d["service"], d.get("part"), d.get("hour"), d.get("basis"))
 
 
 def _applies(rule: dict, ids: set) -> bool:

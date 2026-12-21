@@ -26,8 +26,9 @@ from dev.print_pass import __main__ as cli  # noqa: E402
 from dev.print_pass import services, text  # noqa: E402
 
 # Readings a day serves with no service: services.DECLINED's and nothing else, on at most
-# this many days of 1924-2532 (Palm Sunday's John 12.44-50: 609).
-NULL_DAYS_CAP = 609
+# this many days of 1924-2532 (Palm Sunday's John 12.44-50 and Etchmiadzin's
+# Matthew 14.27-36: 609 each).
+NULL_DAYS_CAP = 1218
 
 
 def _printed_lines() -> set[str]:
@@ -66,8 +67,14 @@ class TestTheRegister(unittest.TestCase):
             self.assertEqual(kinds.get(r["service"]), "service", r)
             self.assertIn(r["part"], {""} | {k for k, v in kinds.items() if v == "part"}, r)
             self.assertRegex(r["hour"], r"^(|[1-9]|1[0-2])$", r)
-            self.assertIn(r["rule"], {"rubric", "default", "decided", "reread"}, r)
+            self.assertIn(r["rule"], {"rubric", "items", "default", "decided", "reread"}, r)
             self.assertEqual(bool(r["rubric"]), r["rule"] != "default", r)
+            self.assertEqual(bool(r["part_rubric"]), bool(r["part"]), r)
+
+    def test_the_rules_counts(self):
+        # The register's basis for each service, as the schema doc states it.
+        self.assertEqual(Counter(r["rule"] for r in self.rows),
+                         {"rubric": 1472, "items": 54, "reread": 42, "default": 12})
 
     def test_every_printed_reading_has_one_row(self):
         printed = Counter(r["line"] for r in self.rows if r["rule"] != "reread")
@@ -101,14 +108,24 @@ class TestTheRegister(unittest.TestCase):
     def test_the_shipped_services_name_catalog_ids(self):
         catalog = load_catalog()
         data = ReadingServices.load()
+        values = {"service", "part", "hour", "basis"}
+        conditions = {"any", "all", "none", "nth"}
         for c, rules in data.rules.items():
-            self.assertNotIn("service", rules[-1].keys() - {"service", "part", "hour"})
+            # Every rule is a value under conditions, and the last one has none: the default.
+            self.assertFalse(rules[-1].keys() & conditions, c)
             for rule in rules:
-                if rule["service"] is not None:
-                    self.assertIn(rule["service"], catalog["services"], c)
-                    self.assertIn(rule["part"], {None} | set(catalog["parts"]), c)
+                self.assertLessEqual(rule.keys(), values | conditions, c)
+                self.assertEqual(rule.keys() & values, values, c)
+                if rule["service"] is None:
+                    self.assertEqual((rule["part"], rule["hour"], rule["basis"]),
+                                     (None, None, None), c)
+                    continue
+                self.assertIn(rule["service"], catalog["services"], c)
+                self.assertIn(rule["part"], {None} | set(catalog["parts"]), c)
+                self.assertIn(rule["basis"], {"rubric", "items", "default", "reread"}, c)
         for x in data.extras:
             self.assertIn(x["service"], catalog["services"], x)
+            self.assertIn(x["basis"], {"rubric", "items", "default", "reread"}, x)
 
 
 @unittest.skipUnless(os.path.exists(text.bookwide_path()),
@@ -146,9 +163,9 @@ class TestEveryServedReading(unittest.TestCase):
         for (readings, ids), want in _paired().items():
             got = [(e.index, e.citation, e.assignment and
                     {"service": e.assignment.service, "part": e.assignment.part,
-                     "hour": e.assignment.hour})
+                     "hour": e.assignment.hour, "basis": e.assignment.basis})
                    for e in data.entries(readings, ids)]
-            want = [(i, c, v and {k: v[k] for k in ("service", "part", "hour")})
+            want = [(i, c, v and {k: v[k] for k in ("service", "part", "hour", "basis")})
                     for i, c, v in want]
             if got != want:
                 wrong.append(ids)
@@ -202,10 +219,10 @@ class TestEveryServedReading(unittest.TestCase):
         palm = day("palm_sunday")
         self.assertEqual(palm[("Mark 10.46-11.11", False)],
                          {"service": "morning", "part": "blessing_of_the_fields",
-                          "hour": None})
+                          "hour": None, "basis": "rubric"})
         self.assertEqual(palm[("John 11.1-46", False)]["part"], "requiem")
         self.assertEqual(palm[("Luke 19.29-48", False)],
-                         {"service": "evening", "part": None, "hour": 9})
+                         {"service": "evening", "part": None, "hour": 9, "basis": "rubric"})
         self.assertIsNone(palm[("John 12.44-50", False)])
         thursday = day("great_thursday", "last_supper")
         self.assertEqual(thursday[("Luke 7.36-50", False)]["service"],
@@ -215,6 +232,44 @@ class TestEveryServedReading(unittest.TestCase):
         self.assertEqual(jan5[("Daniel 3.1-23, Azariah. 1-68", False)]["service"],
                          "lamplighting")
         self.assertEqual(jan5[("Luke 2.8-14", False)]["service"], "prefeast")
+        # Easter's evening requiem (p484.065).
+        easter = day("resurrection_of_our_lord")
+        self.assertEqual(easter[("John 5.24-30", False)],
+                         {"service": "evening", "part": "requiem", "hour": 10,
+                          "basis": "rubric"})
+
+    def test_a_lone_reading_from_another_observances_day_has_no_service(self):
+        # Etchmiadzin serves Matthew 14.27-36, which only a Monday after Pentecost prints
+        # (p512.086): it gets no service from that Monday.
+        for (readings, ids), entries in _paired().items():
+            if "feast_of_holy_etchmiadzin" in ids:
+                got = {c: v for i, c, v in entries if i is not None}
+                self.assertIsNone(got["Matthew 14.27-36"])
+                self.assertEqual(got["John 10.22-30"]["service"], "morning")
+
+    def test_another_days_liturgy_keeps_its_service(self):
+        # On Nov 21 the Advent weekday's Epistle and Gospel are read too, though
+        # ObservanceIds name the weekday only by its position label: two readings from
+        # that printed day are its Liturgy, not a stray citation.
+        for (readings, ids), entries in _paired().items():
+            if ids == ("fifth_day_of_advent", "presentation_of_the_holy_mother"):
+                got = {c: v for i, c, v in entries if i is not None}
+                self.assertEqual(got["Colossians 4.5-18"]["service"], "midday")
+                self.assertEqual(got["Luke 12.1-12"]["service"], "midday")
+
+    def test_declined_must_state_what_the_pairing_declines(self):
+        saved = dict(services.DECLINED)
+        try:
+            del services.DECLINED[("feast_of_holy_etchmiadzin", "Matthew 14.27-36")]
+            with self.assertRaisesRegex(ValueError, "Matthew 14.27-36"):
+                services.paired_days(_days())
+            services.DECLINED.update(saved)
+            services.DECLINED[("palm_sunday", "Luke 2.1-7")] = "declines nothing"
+            with self.assertRaisesRegex(ValueError, "declining nothing"):
+                services.paired_days(_days())
+        finally:
+            services.DECLINED.clear()
+            services.DECLINED.update(saved)
 
 
 if __name__ == "__main__":

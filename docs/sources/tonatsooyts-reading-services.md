@@ -105,7 +105,8 @@ Each of the following is a `service`:
 | p550.022 | as quoted above (Jan 5 Ճրագալոյց; the readings follow «ասիցեն զճաշուն») | `lamplighting` | 9 |
 | p531.057 | «յիններորդ ժամուն ժողովեսցին յեկեղեցին» "at the ninth hour let them gather in the church" (the Exaltation's Cross rite, «յառաջ քան զերեկոյին ժամն», "before the evening hour", p531.051) | `elevation_of_the_cross` | 9 |
 | p472.004 | «Իսկ յինն ժամուն, ժողովեսցին ՚ի դուռն եկեղեցւոյն» "at the ninth hour let them gather at the church door" (Palm Sunday) | `evening` | 9 |
-| p484.052, p504.007, p508.073, p515.050, p524.007 | «… տասն(երորդ) ժամուն ժողովեսցին / ժողովեալ յեկեղեցին» (Easter, Pentecost, Etchmiadzin, Transfiguration, Assumption) | `evening` | 10 |
+| p484.052, p504.007, p515.049, p524.007 | «… տասն(երորդ) ժամուն ժողովեսցին / ժողովեալ յեկեղեցին» (Easter, Pentecost, Transfiguration, Assumption) | `evening` | 10 |
+| p508.073 | «Յերեկոյին ՚ի տասն ժամուն ելցեն խաչիւ եւ աւետարանաւ … ՚ի թափօր» "in the evening at the tenth hour let them go out with cross and Gospel … in procession" (Etchmiadzin). Not a gathering: the evening starts with its procession, at a stated hour. | `evening` | 10 |
 
 Two of these need a note:
 
@@ -147,8 +148,10 @@ A **requiem with no readings of its own** gets no `part`. On Lenten weekdays the
 requiem follows the day's Book (p466.088 above). Those readings belong to Ճաշու,
 so they are `midday` with `part: null`. The requiem `part` applies only where
 the book prints a Gospel inside the requiem: Ps 129, the Gospel, then «Հոգւոցն».
-Each such requiem sits between the morning Andastan and «Ճաշու ժամամուտ», so its
-service is `morning`.
+Most such requiems sit between the morning Andastan and «Ճաշու ժամամուտ», so their
+service is `morning`. Easter has one in the evening too: p484.064 «Եւ սկսանիցին
+շարական Հանգստեան … Զկնի Սաղ. ՃԻԹ. … Ի խորոց կարդացի։ Աւետարան Յովհ. Ե. 24»
+(John 5:24-30), so that Gospel is `evening`, `requiem`, hour 10.
 
 The procession is a part, not a service. It changes how the people pray, not
 when.
@@ -209,9 +212,18 @@ Ascension's Acts 1:1-14 (morning Andastan).
 
 [`reading-services.tsv`](reading-services.tsv) has one row per printed reading of
 [`print-citations.tsv`](print-citations.tsv) (and the few that file does not read), with
-its `service`, `part` and `hour`, the `rubric` line that sets them, and the `day` line
-that opens its printed day. A `reread` row is one of the ten rubrics above, one row per
-reading read again (`repeat_of`). [`service-catalog.tsv`](service-catalog.tsv) names the
+its `service`, `part` and `hour` and the `day` line that opens its printed day. `rubric`
+is the line that sets the service and hour, and `part_rubric` the line that sets the
+part, so a part row cites both. `rule` says what sets the service:
+
+| `rule` | rows | the service comes from |
+|---|---|---|
+| `rubric` | 1,472 | a service word or a stated gathering in the print |
+| `items` | 54 | morning-office items before the reading, with no service word (below) |
+| `reread` | 42 | one of the ten rubrics above that read a service's readings again; one row per reading (`repeat_of`) |
+| `default` | 12 | nothing printed: the Liturgy's readings (below) |
+
+`reading_services.json` carries the same fact as each reading's `basis`. [`service-catalog.tsv`](service-catalog.tsv) names the
 ids in English and Armenian. `python -m dev.print_pass.services --draft` writes the
 register from the book text by the rules in `dev/print_pass/services.py`; a decision is an
 edit there, then a redraft and a review of the diff. `python -m dev.print_pass.services`
@@ -225,13 +237,21 @@ How the draft reads the rubrics, beyond the sections above:
   pp. 496–497); the text is read in the book's order.
 - A day starts at a weekday, a canon («Կանոն»), an ordinal day or feast («Երկրորդ
   աւուր», «Երրորդ տօն»), «Ապա սրբոյն …», or a line listed in `DAY_STARTS`.
-- The Andastan holds the readings after the last psalm before «տեառնագրեսցեն
-  զանդաստանն», unless a procession starts after that psalm. So a procession followed at
-  once by a psalm (Etchmiadzin, Transfiguration, Assumption, the Feb 13 eve) reads its
-  readings in the Andastan.
-- A day that prints a Liturgy's readings (an Apostle, an Alleluia) after morning-office
-  items, with no «Ճաշու» or «Առաւօտու» after them, reads them at `midday` (p525.053, the
-  Advent-week days of p549). These are the only `default` rows.
+- **How we read the Andastan** (a reading of the book, not a printed rule): it holds the
+  readings after the last psalm before «տեառնագրեսցեն զանդաստանն», unless a part starts
+  after that psalm. So where a procession is followed at once by a psalm and then the
+  readings, the readings are the Andastan's, not the procession's: the mornings of
+  Etchmiadzin, Transfiguration, Assumption, Ascension and Pentecost, and the evenings of
+  Ascension and Assumption.
+- **`items` (54 rows).** Where no service word precedes a day's first readings, but
+  morning-office items do («ահ.», «Հարց», «Մեծ.», «Մկք.», «Իւղաբերից աւետարան»), those
+  readings are `morning` (see "The first reading of a day with no rubric" below). The book
+  does not say "morning" there; the items are the morning office's, so this is our
+  reading of the book. Such rows have `rule` `items`, and `rubric` names the items' line.
+  Which days the rule should cover is with the maintainer.
+- **`default` (12 rows).** A day that prints a Liturgy's readings (an Apostle, an
+  Alleluia) after morning-office items, with no «Ճաշու» or «Առաւօտու» after them, reads
+  them at `midday` (p525.053, the Advent-week days of p549). They have no rubric.
 - A reading starts where its book is named, so a rubric earlier on the same line governs
   it («Արձակման աւետարան Մարկ. Ա. 14», p488.018). «Արձակման աւետ.» is the dismissal too.
 - A gathering the book times or names (`STARTS`) covers its line, so «Իսկ յերեկոյին ՚ի
@@ -239,9 +259,21 @@ How the draft reads the rubrics, beyond the sections above:
 - Service words inside a reading's opening words («Եւ եղեւ յառաւօտու», Exodus 14:24) or
   inside a note on the season (p498.009) start nothing (`NOT_RUBRICS`).
 
-Palm Sunday's John 12:44-50 has no service: the book prints it only on the Wednesday
-after Second Palm Sunday (p499.056), and Palm Sunday's door-opening Gospel is John 12:12-23 (p473.072).
-It is the one reading in 1924–2532 left without a service (`DECLINED`).
+Two readings in 1924–2532 have no service (`DECLINED`). Each is a lone reading the
+pairing finds only on another observance's printed day, so that day's service says
+nothing about it:
+
+- Palm Sunday's John 12:44-50: the book prints it only on the Wednesday after Second Palm
+  Sunday (p499.056), and Palm Sunday's door-opening Gospel is John 12:12-23 (p473.072).
+- Etchmiadzin's Matthew 14:27-36: Etchmiadzin's day (p508.037) does not print it; the
+  book has Matthew 14:22-36 on the Monday after the Sixth Sunday after Pentecost
+  (p512.086) and in Eastertide (p493.034).
+
+The rule is mechanical, and `DECLINED` must state each case it finds, or the build
+fails. A printed day "belongs" to the observances of the days that take most of their
+readings from it. Two or more readings from another printed day are that day's Liturgy,
+read as well (the Advent weekday's on Nov 21, the Nisibis Friday's on Dec 9), and keep
+its service.
 
 ## The first reading of a day with no rubric
 
@@ -283,8 +315,15 @@ Notes on the English:
   մոմ means candle.
 - Անդաստան is "field". Parishes often call the rite "the Blessing of the Four
   Corners".
-- The hy names served by the API are the book's words, normalized. The catalog
-  TSV settles the final spelling.
+- Not every hy name is the book's own word. The book's: Ճրագալոյց, Նախատօնակ, Թափօր
+  («՚ի թափօր»), Անդաստան («զանդաստանն»), and the first word of Ճաշու ժամ («Ճաշու
+  ժամամուտ»). Built from the book's words: Խաչելութեան կարգ and Թաղման կարգ («զկարգ
+  Խաչելութեանն», «զկարգ թաղմանն»), Ոտնլուայ (the book has «Ոտնալուային», p476.042),
+  Արձակման ժամ («արձակման ժամուն», p463.073), and Առաւօտեան ժամ and Երեկոյեան ժամ
+  (the book's «առաւօտեան», «երեկոյեան», with ժամ). Ours, not in Vol. I: Գիշերային ժամ,
+  Արձակումն ապաշխարողաց (the book: «արձակելոյ զապաշխարողսն»), Խաչվերացի կարգ,
+  Ջրօրհնէք, Խաղողօրհնէք and Հոգեհանգիստ. The spellings wait on the maintainer; the
+  catalog TSV settles them.
 
 Offices the book names but never with readings get no id: Արեւագալ,
 Խաղաղական, Հանգստեան, and the «հասարակ ժամ», "common hour".
@@ -294,7 +333,9 @@ Offices the book names but never with readings get no id: Արեւագալ,
 A reading is served on the date the Տօնացոյց gives its service, including night
 vigils, which stay on the feast's date. p462.056 dates the Presentation's eve
 block «Ի փետրուարի 13 աւուր. յերեկոյին» ("on the 13th of February, in the
-evening"), so it is served on Feb 13 only. This is the opposite of Catena's
+evening"), so it is served on Feb 13. Feb 14 reads those six readings again as its
+morning's: p463.051 «ընթեռնուցուն զերեկոյեան գիրքն եւ զաւետարանն» ("let them read
+the evening's Book and Gospel"), so they are listed again on Feb 14, under `morning`. This is the opposite of Catena's
 Coptic data, which lists an eve's Vespers under the feast it leads into. Parishes
 usually hold night vigils the evening before; the date still follows the book.
 

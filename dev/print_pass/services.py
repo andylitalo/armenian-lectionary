@@ -9,7 +9,9 @@
 ``docs/sources/reading-services.tsv`` is the register: one row per printed reading, with the
 ``service`` it is read in, the ``part`` of that service where the book names one with
 readings of its own, the ``hour`` the book says the service starts, and the ``rubric`` line
-that says so. ``day`` is the line that opens the printed day the reading belongs to. It is
+that sets its service and hour (``part_rubric``: its part). ``rule`` says what sets the
+service: ``rubric``, ``items``, ``default`` or ``reread``. ``day`` is the line that opens
+the printed day the reading belongs to. It is
 reviewed by hand; the schema and the evidence for each decision are in
 ``docs/sources/tonatsooyts-reading-services.md``. ``--draft`` writes it from the book text
 (``text.load``) by the rules below and the decisions stated in this module. It never
@@ -27,8 +29,8 @@ The rules, in the order the text is read (the book's order: ``BOOK_PLACE``):
 - a day's heading (a weekday, an ordinal day or a canon's title at the start of a line, and
   ``DAY_STARTS``) clears the service. A reading after a heading and before any service word
   is ``morning`` if a morning-office item comes first («ահ.», «Հարց», «Մեծ.», «Մկք.»,
-  «Իւղաբերից աւետարան»), else ``midday``. Such an item after the night or the evening
-  starts the morning. But where the day then prints a Liturgy's Apostle or Alleluia and no
+  «Իւղաբերից աւետարան»; rule ``items``), else ``midday`` (rule ``default``). Such an item
+  after the night or the evening starts the morning. But where the day then prints a Liturgy's Apostle or Alleluia and no
   «Ճաշու» or «Առաւօտու» follows, those readings are ``midday`` (rule ``default``);
 - parts: «՚ի թափօր» opens the ``procession``; Psalm 129 («ՃԻԹ») opens the ``requiem``,
   which «Հոգւոց» closes; «Արձակման» opens the ``dismissal``. The readings after the last
@@ -75,8 +77,8 @@ REGISTER = os.path.join(cli.REPO, "docs", "sources", "reading-services.tsv")
 CATALOG = os.path.join(cli.REPO, "docs", "sources", "service-catalog.tsv")
 CATALOG_JSON = os.path.join(cli.REPO, "armenian_lectionary", "data", "service_catalog.json")
 SERVICES_JSON = os.path.join(cli.REPO, "armenian_lectionary", "data", "reading_services.json")
-COLUMNS = ("line", "citation", "day", "service", "part", "hour", "rubric", "rule",
-           "repeat_of", "note")
+COLUMNS = ("line", "citation", "day", "service", "part", "hour", "rubric", "part_rubric",
+           "rule", "repeat_of", "note")
 CATALOG_COLUMNS = ("id", "kind", "hy", "en", "book", "note")
 FIRST_YEAR, LAST_YEAR = 1924, 2532
 
@@ -156,7 +158,7 @@ STARTS: dict[str, tuple[str, int | None]] = {
     "p484.052": ("evening", 10),
     "p504.007": ("evening", 10),
     "p508.073": ("evening", 10),
-    "p515.050": ("evening", 10),
+    "p515.049": ("evening", 10),
     "p523.050": ("blessing_of_grapes", None),        # «զկնի պատարագին ... օրհնութեան խաղողոյ»
     "p524.007": ("evening", 10),
     "p531.051": ("elevation_of_the_cross", 9),       # «յառաջ քան զերեկոյին ժամն», p531.057
@@ -254,11 +256,17 @@ REREADS: list[tuple[str, tuple[str, ...], str, str, int | None, str]] = [
 DECIDED: dict[str, dict] = {}
 
 # Readings a day serves that its printed days do not hold, left with no service:
-# (observance id, served citation) -> why.
+# (observance id, served citation) -> why. The pairing finds them (a lone reading paired
+# with another observance's printed day, ``Register.pair_day``); ``paired_days`` raises
+# unless this states exactly those.
 DECLINED: dict[tuple[str, str], str] = {
     ("palm_sunday", "John 12.44-50"): "printed only on the Wednesday after Second Palm "
                                       "Sunday (p499.056); Palm Sunday prints John "
                                       "12.12-23 at the opening of the door (p473.072)",
+    ("feast_of_holy_etchmiadzin", "Matthew 14.27-36"): "Etchmiadzin's day (p508.037) does "
+                                      "not print it; the book has Matthew 14.22-36 on the "
+                                      "Monday after the Sixth Sunday after Pentecost "
+                                      "(p512.086) and in Eastertide (p493.034)",
 }
 
 
@@ -306,8 +314,10 @@ class Assigned:
     service: str
     part: str
     hour: int | None
-    rubric: str
+    rubric: str         # the line that sets the service and hour ("" for a default)
     day: str
+    basis: str          # rubric, items or default: what sets the service
+    part_rubric: str = ""   # the line that sets the part
 
 
 class _State:
@@ -319,7 +329,7 @@ class _State:
         if day_ends and getattr(self, "liturgy", False):
             for a in self.by_items:
                 if not a.part:
-                    a.service, a.rubric = "midday", ""
+                    a.service, a.rubric, a.basis = "midday", "", "default"
         self.service = self.rubric = self.items = ""
         self.hour = None
         self.liturgy, self.by_items = False, []
@@ -332,13 +342,14 @@ class _State:
 
     def reading(self) -> Assigned:
         if self.service:
-            a = Assigned(self.service, self.part, self.hour, self.part_line or self.rubric,
-                         self.day)
+            a = Assigned(self.service, self.part, self.hour, self.rubric, self.day, "rubric",
+                         self.part_line)
         elif self.items:
-            a = Assigned("morning", self.part, None, self.part_line or self.items, self.day)
+            a = Assigned("morning", self.part, None, self.items, self.day, "items",
+                         self.part_line)
             self.by_items.append(a)
         else:
-            a = Assigned("midday", self.part, None, self.part_line, self.day)
+            a = Assigned("midday", self.part, None, "", self.day, "default", self.part_line)
         if self.psalm_at is not None:
             self.since_psalm.append(a)
         return a
@@ -371,7 +382,7 @@ class _State:
             self.clear(day_ends=True)
         elif k == "andastan":
             for a in self.since_psalm:
-                a.part, a.rubric = "blessing_of_the_fields", e.line
+                a.part, a.part_rubric = "blessing_of_the_fields", e.line
             self.clear_part()
 
 
@@ -430,11 +441,16 @@ def _offset(pt: PrintText, cell: str, row: dict | None) -> int:
     i = pt.line_ids.index(_start(cell))
     start = pt.starts[i]
     book = (row or {}).get("book_printed", "").rstrip(".")
-    if not book:
+    chapter = re.match(r"[Ա-Ֆ]*", (row or {}).get("from_printed", "")).group()
+    if not book or not chapter:
         return start
     end = pt.starts[i + 1] if i + 1 < len(pt.starts) else len(pt.text)
-    at = pt.text.rfind(book, pt.starts[i - 1] if i else 0, end)
-    return at if at >= 0 else start
+    # The book's name, then (perhaps across the line break) the reading's chapter, which
+    # stands on the reading's own line.
+    pattern = re.compile(rf"{re.escape(book)}\.?[\s-]*{re.escape(chapter)}(?![{_W}])")
+    found = [m for m in pattern.finditer(pt.text, pt.starts[i - 1] if i else 0, end)
+             if m.end() > start]
+    return found[-1].start() if found else start
 
 
 def draft(pt: PrintText | None = None) -> list[dict]:
@@ -452,8 +468,8 @@ def draft(pt: PrintText | None = None) -> list[dict]:
     for c, a in zip(cells, got):
         rows.append({"line": c, "citation": citation[c], "day": a.day, "service": a.service,
                      "part": a.part, "hour": _hour(a.hour), "rubric": a.rubric,
-                     "rule": "rubric" if a.rubric else "default", "repeat_of": "",
-                     "note": ""})
+                     "part_rubric": a.part_rubric if a.part else "", "rule": a.basis,
+                     "repeat_of": "", "note": ""})
     for r in rows:
         if r["line"] in UNREAD:
             r["note"] = "no row in print-citations.tsv; the citation is UNREAD's"
@@ -474,7 +490,8 @@ def draft(pt: PrintText | None = None) -> list[dict]:
     for (rubric, line, svc, part, hour, note), a in zip(rereads, got[len(cells):]):
         rows.append({"line": rubric, "citation": by_line[line]["citation"], "day": a.day,
                      "service": svc, "part": part, "hour": _hour(hour), "rubric": rubric,
-                     "rule": "reread", "repeat_of": line, "note": note})
+                     "part_rubric": rubric if part else "", "rule": "reread",
+                     "repeat_of": line, "note": note})
     return sorted(rows, key=lambda r: (_ordinal(_start(r["line"])), r["rule"] == "reread",
                                        _ordinal(_start(r["repeat_of"])) if r["repeat_of"]
                                        else 0))
@@ -534,10 +551,7 @@ class Row:
     reread: bool
     ordinal: int
     repeat_of: str
-
-    @property
-    def triple(self) -> tuple:
-        return (self.service, self.part or None, self.hour)
+    rule: str
 
 
 class Register:
@@ -547,7 +561,7 @@ class Register:
         rows = read() if rows is None else rows
         self.rows = [Row(i, r["line"], r["citation"], r["day"], r["service"], r["part"],
                          int(r["hour"]) if r["hour"] else None, r["rule"] == "reread",
-                         _ordinal(_start(r["line"])), r["repeat_of"])
+                         _ordinal(_start(r["line"])), r["repeat_of"], r["rule"])
                      for i, r in enumerate(rows)]
         stands: dict[str, set[str]] = defaultdict(set)
         with open(cli.TABLE, encoding="utf-8", newline="") as f:
@@ -572,7 +586,8 @@ class Register:
         for row in self.rows:
             self.blocks[row.day].append(row)
 
-    def pair_day(self, readings: tuple[str, ...], ids: tuple[str, ...] = ()):
+    def pair_day(self, readings: tuple[str, ...], ids: tuple[str, ...] = (),
+                 owners: dict[str, set[str]] | None = None):
         """``(rows, extras)``: the row each reading is paired with (None if none), and the
         rows of the paired days the day does not serve on its own, each with the served
         citation it stands for and the index of the reading it follows (-1: before them
@@ -580,12 +595,16 @@ class Register:
 
         The printed days are taken in turn, the one holding most of the day's readings
         first; in each, the readings are paired in the book's order with its rows, a
-        printed row before a re-read one."""
+        printed row before a re-read one. Given ``owners`` (:func:`owners`), a reading
+        that is the only one paired with a printed day none of ``ids`` owns is left
+        unpaired: the citation is printed there for another observance, and that service
+        says nothing about this one. (Two or more readings from one printed day are its
+        Liturgy read on this day too: the Advent weekday's on Nov 21, the Nisibis
+        Friday's on Dec 9, which ``ObservanceIds`` do not name.)"""
         paired: list[Row | None] = [None] * len(readings)
         used: set[tuple[int, str]] = set()     # a line may stand for several excerpts
         chosen: list[str] = []
-        left = {i for i, c in enumerate(readings)
-                if not any((sid, c) in DECLINED for sid in ids)}
+        left = set(range(len(readings)))
         while left:
             score: dict[str, list[int]] = defaultdict(lambda: [0, 0])
             for i in left:
@@ -616,6 +635,13 @@ class Register:
                 used.add((row.index, readings[i]))
                 last = row.ordinal
                 left.discard(i)
+        if owners is not None:
+            count = Counter(r.day for r in paired if r)
+            for i, row in enumerate(paired):
+                if (row is not None and count[row.day] == 1
+                        and not owners.get(row.day, set()) & set(ids)):
+                    paired[i] = None
+            chosen = [d for d in chosen if any(r and r.day == d for r in paired)]
         served = set(readings)
         used_rows = {i for i, _ in used}
         extras = []
@@ -638,22 +664,57 @@ class Register:
 
 # --------------------------------------------------------------------------- the projection
 
+def owners(days, register: Register) -> dict[str, set[str]]:
+    """``{printed day: observance ids}``: the ids of every kind of day that takes more of
+    its readings from that printed day than from any other."""
+    out: dict[str, set[str]] = defaultdict(set)
+    for (readings, ids) in days:
+        paired, _ = register.pair_day(readings, ids)
+        count = Counter(r.day for r in paired if r)
+        if count:
+            top = max(count.values())
+            for day, n in count.items():
+                if n == top:
+                    out[day].update(ids)
+    return out
+
+
+def declined(paired: dict, days) -> set[tuple[str, str]]:
+    """The ``(id, citation)`` pairs ``DECLINED`` must state: each reading a day serves
+    with no service, under each of the day's ids."""
+    return {(sid, c) for (readings, ids) in days for i, c, v in paired[(readings, ids)]
+            if v is None for sid in ids}
+
+
 def paired_days(days: dict, register: Register | None = None) -> dict:
     """``{(readings, ids): entries}``: each kind of day as served, paired with the register,
     as the list ``ReadingServices.entries`` must give (index or None, citation, assignment
-    dict or None)."""
+    dict or None).
+
+    A lone reading paired with another observance's printed day has no service, and each
+    such reading must be stated in ``DECLINED``: this raises if one is not, or if an entry
+    there declines nothing."""
     register = register or Register()
+    own = owners(days, register)
     out = {}
     for (readings, ids) in days:
-        paired, extras = register.pair_day(readings, ids)
+        paired, extras = register.pair_day(readings, ids, own)
         out[(readings, ids)] = _entries(readings, paired, extras)
+    found = declined(out, days)
+    unstated = {(ids, c) for (readings, ids) in days for i, c, v in out[(readings, ids)]
+                if v is None and not {(sid, c) for sid in ids} & set(DECLINED)}
+    unused = {k for k in DECLINED if k not in found}
+    if unstated or unused:
+        raise ValueError(f"DECLINED is out of step with the pairing: not stated {sorted(unstated)}"
+                         f"; declining nothing {sorted(unused)}")
     return out
 
 
 def _value(row: Row | None) -> dict | None:
     if row is None:
         return None
-    return {"service": row.service, "part": row.part or None, "hour": row.hour}
+    return {"service": row.service, "part": row.part or None, "hour": row.hour,
+            "basis": row.rule}
 
 
 def _entries(readings, paired, extras) -> list:
@@ -780,7 +841,7 @@ def _holds(cond: dict, ids: frozenset) -> bool:
 
 
 def _loads(key: str) -> dict:
-    return json.loads(key) or {"service": None}
+    return json.loads(key) or {"service": None, "part": None, "hour": None, "basis": None}
 
 
 def _extra_keys(entries) -> set:
