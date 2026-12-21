@@ -15,7 +15,9 @@ deliberate, already-registered decision rather than papering over a defect:
     comparing against the raw scrape would re-report a fix as a defect.
   * ``source_corrections.ground_truth_hy_fixes`` -- the reviewed Armenian corrections, the
     counterpart of what ``canonical_commem`` does for English. Without it a correction a
-    human signed and a regression nobody noticed are the same finding.
+    human signed and a regression nobody noticed are the same finding. A row folds its
+    ``source_hy``'s case- and spacing-only variants too, and a ``source_hy`` that spans
+    components (a name with a glued «— Նաւակատիք») folds as one run.
   * ``source_corrections.normalize_position_label_hy`` -- the Armenian half of the
     named-fast repair, and the only one of the four that is DATE-scoped. The Fast of
     St. James the bishop of Nisibis reads a bare ``Պահք`` on all five of its days, so one
@@ -126,9 +128,33 @@ def source_feast(raw, date_iso=""):
     reads as five contradictions a year rather than as the repair it is registered as.
     """
     fixes = ground_truth_hy_fixes()
-    folded = _OBSERVANCE_SEP.join(fixes.get(c, c)
-                             for c in to_mashtots_names(raw).split(_OBSERVANCE_SEP))
-    return normalize_position_label_hy(folded, date_iso)
+    by_shape = {normalized(k): v for k, v in fixes.items() if _OBSERVANCE_SEP not in k}
+    # A row holds one source_hy, sampled from one day; a case- or spacing-only variant the
+    # source prints on another day is the same name (as DOMINANT_FORM reads it), so the
+    # row's decision folds it too.
+    comps = [fixes.get(c) or by_shape.get(normalized(c), c)
+             for c in to_mashtots_names(raw).split(_OBSERVANCE_SEP)]
+    # Then a reviewed row whose source_hy spans components (a name with the trailing note
+    # the source glues on, «… — Նաւակատիք») folds the run, whole. After the per-component
+    # pass, so a component's own decision is not overridden by a row that merely contains it
+    # (Jan 1's «Կաղանդ. տարեմուտ» keeps its own fold and stays DECLINED).
+    for source_hy, approved_hy in fixes.items():
+        if _OBSERVANCE_SEP in source_hy:
+            comps = _replace_run(comps, source_hy.split(_OBSERVANCE_SEP), approved_hy)
+    return normalize_position_label_hy(_OBSERVANCE_SEP.join(comps), date_iso)
+
+
+def _replace_run(comps, run, replacement):
+    """``comps`` with every occurrence of the consecutive components ``run`` replaced."""
+    out, i = [], 0
+    while i < len(comps):
+        if comps[i:i + len(run)] == run:
+            out.append(replacement)
+            i += len(run)
+        else:
+            out.append(comps[i])
+            i += 1
+    return out
 
 
 def normalized(text):

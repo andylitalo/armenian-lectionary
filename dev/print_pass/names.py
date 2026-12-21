@@ -3,8 +3,9 @@
 ``docs/sources/print-observance-names.tsv`` holds one row per commemoration id of
 ``dev/observance_name_review.tsv``: the Armenian name we serve (``approved_hy``), the print's
 wording of the same observance (``print_hy``) and the lines it stands on, a class saying how
-the two differ, and, where sacredtradition.am slipped and the print governs, the corrected
-name (``proposed_hy``). The table is curated by hand; this module checks it.
+the two differ, and, on a row this check corrected because sacredtradition.am slipped and the
+print governs, the name served before (``was_hy``). The table is curated by hand; this module
+checks it.
 
     python -m dev.print_pass.names [--bookwide PATH] [--check]
 
@@ -28,7 +29,7 @@ from . import text
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TABLE = os.path.join(REPO, "docs", "sources", "print-observance-names.tsv")
 REVIEW = os.path.join(REPO, "dev", "observance_name_review.tsv")
-COLUMNS = ("id", "class", "approved_hy", "print_hy", "lines", "proposed_hy", "note")
+COLUMNS = ("id", "class", "approved_hy", "print_hy", "lines", "was_hy", "note")
 
 # How the served name differs from the print's wording. S, O and H are computed by
 # ``classify``; the rest are a reviewer's reading and cannot be computed.
@@ -256,8 +257,8 @@ def problems(rows: list[dict], served: dict[str, str], book: Book | None = None)
             out.append(f"{i}: stated {cls}, computed {got}")
         if cls not in COMPUTED and got == "S":
             out.append(f"{i}: stated {cls}, but the names are the same")
-        if r["proposed_hy"] and r["proposed_hy"] == r["approved_hy"]:
-            out.append(f"{i}: proposed_hy repeats approved_hy")
+        if r["was_hy"] and r["was_hy"] == r["approved_hy"]:
+            out.append(f"{i}: was_hy repeats approved_hy")
         if book is not None:
             try:
                 if not found_in_print(book, r):
@@ -265,6 +266,11 @@ def problems(rows: list[dict], served: dict[str, str], book: Book | None = None)
             except ValueError as e:
                 out.append(f"{i}: {e}")
     return out
+
+
+def corrected(rows: list[dict]) -> list[dict]:
+    """Rows whose name this check changed to follow the print."""
+    return [r for r in rows if r["was_hy"]]
 
 
 def exceptions(rows: list[dict]) -> list[dict]:
@@ -285,13 +291,13 @@ def main(argv: list[str] | None = None) -> int:
 
     counts = {c: sum(r["class"] == c for r in rows) for c in CLASSES}
     print(f"{len(rows)} ids: " + ", ".join(f"{c} {n}" for c, n in counts.items() if n))
-    proposed = [r for r in rows if r["proposed_hy"]]
-    print(f"\n{len(proposed)} corrections proposed:")
-    for r in proposed:
-        print(f"  {r['id']}: {r['approved_hy']} -> {r['proposed_hy']} ({r['lines']})")
+    fixed = corrected(rows)
+    print(f"\n{len(fixed)} names corrected to the print:")
+    for r in fixed:
+        print(f"  {r['id']}: {r['was_hy']} -> {r['approved_hy']} ({r['lines']})")
     print(f"\n{len(exceptions(rows))} exceptions:")
     for r in exceptions(rows):
-        print(f"  {r['class']:2} {r['id']}{' (corrected)' if r['proposed_hy'] else ''}")
+        print(f"  {r['class']:2} {r['id']}{' (corrected)' if r['was_hy'] else ''}")
     if book is None:
         print(f"\nno book text at {path}; the book checks were skipped", file=sys.stderr)
     else:

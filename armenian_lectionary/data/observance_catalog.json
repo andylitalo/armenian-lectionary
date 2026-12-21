@@ -13,7 +13,7 @@
  },
  "318_fathers_nicea": {
   "en": "Commemoration of the 318 Fathers of the Holy Council of Nicaea (AD 325)",
-  "hy": "Նիկիոյ սուրբ ժողովոյն երեք հարիւր տասն եւ ութ հայրապետացն (325 թ.)",
+  "hy": "Նիկիոյ սուրբ ժողովոյն երեք հարիւր ութեւտասն հայրապետացն (325 թ.)",
   "is_comm": true,
   "is_fast": false
  },
@@ -37,7 +37,7 @@
  },
  "adrian_and_his_wife": {
   "en": "Sts. Adrian and His Wife Natalia, and the Martyrs Theodore and Eleutherius",
-  "hy": "Սրբոցն Անդրիանոսի եւ կնոջ նորա Անատոլայ եւ Թէոդորոսի եւ Ելեւթիւրոսի վկայիցն",
+  "hy": "Սրբոցն Ադրիանոսի եւ կնոջ նորա Անատոլայ եւ Թէոդորոսի եւ Ելեւթիւրոսի վկայիցն",
   "is_comm": true,
   "is_fast": false
  },
@@ -79,7 +79,7 @@
  },
  "anastasius_the_priest_varus": {
   "en": "Sts. Anastasius the Persian Priest, Varus of Egypt, and Theodota the Widow, Her Three Sons and Those Who Were Martyred with Her",
-  "hy": "Սրբոցն Անաստասայ քահանային, Վարոսի, Թէոդորիտեայ եւ որդւոց նորա եւ որք ընդ նմա կատարեցան",
+  "hy": "Սրբոցն Անաստասայ քահանային, Վարոսի, Թէոդիտեայ եւ որդւոց նորա եւ որք ընդ նմա կատարեցան",
   "is_comm": true,
   "is_fast": false
  },
@@ -217,7 +217,7 @@
  },
  "beheading_of_st_john": {
   "en": "Beheading of St. John the Forerunner (Baptist)",
-  "hy": "Յիշատակ գլխատման սրբոյն Յովհաննու Կարապետին",
+  "hy": "Յիշատակ գլխատման սրբոյն Յովհաննու Մկրտչին",
   "is_comm": true,
   "is_fast": false
  },
@@ -577,13 +577,13 @@
  },
  "feast_of_dedication_of_etchmiadzin": {
   "en": "Feast of Shoghagat of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator",
-  "hy": "Տօն Շողակաթի Սուրբ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի Լուսաւորչին; Նաւակատիք",
+  "hy": "Տօն Շողակաթին սրբոյ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի մերոյ Լուսաւորչին",
   "is_comm": true,
   "is_fast": false
  },
  "feast_of_holy_church_for_dedication_of_holy_cross": {
   "en": "Feast of the Holy Church and Forefeast of the Holy Cross",
-  "hy": "Տօն Սրբոյ Եկեղեցւոյ ի նաւակատիս Սրբոյ Խաչին; Նաւակատիք",
+  "hy": "Տօն սրբոյ Եկեղեցւոյ ի Նաւակատիս սրբոյ Խաչին",
   "is_comm": true,
   "is_fast": false
  },
@@ -619,7 +619,7 @@
  },
  "feast_of_the_conception_of_st_mary": {
   "en": "Feast of the Conception of the Holy Mother of God by Anna",
-  "hy": "Յղութիւն սրբուհւոյ Աստուածածնի յԱննայ",
+  "hy": "Յղութիւն սրբուհւոյ Աստուածածնի յԱննայէ",
   "is_comm": true,
   "is_fast": false
  },
@@ -1225,7 +1225,7 @@
  },
  "john_the_patriarch_of_jerusalem": {
   "en": "Sts. John the Patriarch of Jerusalem, John of Otzun the Patriarch of Armenia, John of Vorotan and Gregory of Tatev",
-  "hy": "Սրբոցն Յովհաննու Երուսաղեմայ հայրապետին եւ հայրապետին մերոյ Յովհաննու Օձնեցւոյն եւ վարդապետացն մերոց Յովհաննու Որոտնեցւոյն եւ Գրիգորի Տաթեւացւոյն",
+  "hy": "Սրբոցն Յովհաննու Երուսաղեմայ հայրապետին եւ սրբոց հայրապետացն մերոց Յովհաննու Օձնեցւոյն, Յովհաննու Որոտնեցւոյն եւ Գրիգորի Տաթեւացւոյն",
   "is_comm": true,
   "is_fast": false
  },
@@ -1249,7 +1249,7 @@
  },
  "lucian_the_priest_tarachus": {
   "en": "Sts. Lucian the Priest of Antioch, Tarachus, Probus and Andronicus, and Onesimus and the Other Disciples of St. Paul",
-  "hy": "Սրբոյն Ղունկիանոսի քահանային եւ սրբոցն Տարագրոսի, Պրոպոսի, Անդրոնիկոսի, Ոնեսիմեայ եւ այլոց աշակերտացն սրբոյն Պօղոսի",
+  "hy": "Սրբոյն Ղուկիանոսի քահանային եւ սրբոցն Տարագոսի, Պրոբոսի, Անդրոնիկոսի, Ոնեսիմեայ եւ այլոց աշակերտացն սրբոյն Պօղոսի",
   "is_comm": true,
   "is_fast": false
  },
@@ -1285,7 +1285,7 @@
  },
  "menas_hermogenes_eugraphus_and_poor_men": {
   "en": "Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
-  "hy": "Սրբոցն Մինասայ, Երմոգինեայ, Գրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի",
+  "hy": "Սրբոցն Մինասայ, Երմոգինեայ, Եւգրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի",
   "is_comm": true,
   "is_fast": false
  },
@@ -1453,7 +1453,7 @@
  },
  "presentation_of_our_lord": {
   "en": "PRESENTATION OF OUR LORD TO THE TEMPLE",
-  "hy": "ՏԵԱՌՆԸՆԴԱՌԱՋ (տօն քառասնօրեայ գալստեանն Քրիստոսի ի Տաճարն)",
+  "hy": "ՏԵԱՌՆԸՆԴԱՌԱՋ (տօն քառասնօրեայ գալստեանն Քրիստոսի Աստուծոյ մերոյ ի Տաճարն)",
   "is_comm": true,
   "is_fast": false
  },
@@ -2161,7 +2161,7 @@
  },
  "twelve_holy_doctors_of_church": {
   "en": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
-  "hy": "Սրբոց երկոտասանից վարդապետացն Ռեթէոսի, Դիոնիսիոսի, Սեղբեստրոսի, Աթանասի, Կիւրղի Երուսաղեմացւոյն, Եփրեմի Խուրին Ասորւոյ, Բարսղի Կեսարացւոյն, Գրիգորի Նիւսացւոյն, Գրիգորի Աստուածաբանին, Եպիփանու Կիպրացւոյն, Յովհաննու Ոսկեբերանին եւ Կիւրղի Աղեքսանդրացւոյն",
+  "hy": "Սրբոց երկոտասանից վարդապետացն Ռեթէոսի Աթենացւոյն, Դիոնիսիոսի Արիսպագացւոյն, Սեղբեստրոսի Հռովմայեցւոյն, Աթանասի Աղեքսանդրացւոյն, Կիւրղի Երուսաղեմացւոյն, Եփրեմի Խուրին Ասորւոյ, Բարսղի Կեսարացւոյն, Գրիգորի Նիւսացւոյն, Գրիգորի Աստուածաբանին, Եպիփանու Կիպրացւոյն, Յովհաննու Ոսկեբերանին եւ Կիւրղի Աղեքսանդրացւոյն",
   "is_comm": true,
   "is_fast": false
  },
@@ -2317,7 +2317,7 @@
  },
  "virgins_thecla_barbara_and_pelagia": {
   "en": "Sts. Virgins Thecla, Barbara and Pelagia of Tarsus",
-  "hy": "Սրբոց կուսանացն Թեկղի, Վառվառեայ եւ Պեղիգեայ",
+  "hy": "Սրբոց կուսանացն Թեկղի, Վառվառեայ եւ Պեղագեայ",
   "is_comm": true,
   "is_fast": false
  },

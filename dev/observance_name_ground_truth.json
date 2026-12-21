@@ -51,11 +51,11 @@
  },
  "Beheading of St. John the Forerunner (the Baptist)": {
   "approved_en": "Beheading of St. John the Forerunner (Baptist)",
-  "approved_hy": "Յիշատակ գլխատման սրբոյն Յովհաննու Կարապետին",
+  "approved_hy": "Յիշատակ գլխատման սրբոյն Յովհաննու Մկրտչին",
   "id": "beheading_of_st_john",
   "is_comm": "x",
   "is_fast": "",
-  "note": "normalized to match every other component naming him (\"Feast of the Birth of St. John the Forerunner (Baptist)\" and others) -- this was the one outlier reading \"(the Baptist)\". | consistency correction: use Կարապետին (Forerunner) to match the other rows using the \"St. John the Forerunner (Baptist)\" naming convention, instead of the outlier Մկրտչի (Baptist)",
+  "note": "issue #100: Armenian follows the 1915 Տօնացոյց (p486.014-015); was «Յիշատակ գլխատման սրբոյն Յովհաննու Կարապետին»; docs §11a; normalized to match every other component naming him (\"Feast of the Birth of St. John the Forerunner (Baptist)\" and others) -- this was the one outlier reading \"(the Baptist)\". | consistency correction: use Կարապետին (Forerunner) to match the other rows using the \"St. John the Forerunner (Baptist)\" naming convention, instead of the outlier Մկրտչի (Baptist)",
   "source_hy": "Յիշատակ գլխատման սրբոյն Յովհաննու Մկրտչի",
   "status": "fixed"
  },
@@ -91,11 +91,11 @@
  },
  "Commemoration of 318 Fathers of the Holy Council of Nicea (AD 325)": {
   "approved_en": "Commemoration of the 318 Fathers of the Holy Council of Nicaea (AD 325)",
-  "approved_hy": "Նիկիոյ սուրբ ժողովոյն երեք հարիւր տասն եւ ութ հայրապետացն (325 թ.)",
+  "approved_hy": "Նիկիոյ սուրբ ժողովոյն երեք հարիւր ութեւտասն հայրապետացն (325 թ.)",
   "id": "318_fathers_nicea",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: Nicaea, the usual English spelling; previously: 'Nicea' -- the usual English is Nicaea (or Nicea). Accepted as a variant, not folded. Confirm the preferred form.",
+  "note": "issue #100: Armenian follows the 1915 Տօնացոյց (p567.086-088); was «Նիկիոյ սուրբ ժողովոյն երեք հարիւր տասն եւ ութ հայրապետացն (325 թ.)»; docs §11a; 3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: Nicaea, the usual English spelling; previously: 'Nicea' -- the usual English is Nicaea (or Nicea). Accepted as a variant, not folded. Confirm the preferred form.",
   "source_hy": "Նիկիոյ սուրբ ժողովոյն երեք հարիւր տասն եւ ութ հայրապետացն (325 թ.)",
   "status": "fixed"
  },
@@ -391,11 +391,11 @@
  },
  "Feast of Dedication of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator": {
   "approved_en": "Feast of Shoghagat of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator",
-  "approved_hy": "Տօն Շողակաթի Սուրբ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի Լուսաւորչին — Նաւակատիք",
+  "approved_hy": "Տօն Շողակաթին սրբոյ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի մերոյ Լուսաւորչին",
   "id": "feast_of_dedication_of_etchmiadzin",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style (Illuminator, ours, for its Enlightener); maintainer's decision 2026-12-18, issue #96: the print names the day «Տօն է Շողակաթին սրբոյ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի մերոյ Լուսաւորչին» (p520.023-025; canon heading «Կանոն սրբոյ Շողակաթին, այսինքն սրբոյ Էջմիածնի», p520.021-022), with no «Նաւակատիք». The trailing «— Նաւակատիք» in the Armenian is not part of the name: both Sees' calendars set it off as a separate day note on all five great-feast eves, and this Saturday is the eve of the Assumption. So there is no \"Dedication\", and the feast's own name, Shoghagat (Շողակաթին), is served. Distinct from feast_of_holy_etchmiadzin, the print's separate Etchmiadzin feast on the 2nd Sunday after Pentecost (p508.037-040). The id keeps its old words; ids never change; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "issue #100: Armenian follows the print (p520.021-025), with no trailing «— Նաւակատիք»: a day note, not part of the name; maintainer's decision 2026-12-20; docs §11a; 3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style (Illuminator, ours, for its Enlightener); maintainer's decision 2026-12-18, issue #96: the print names the day «Տօն է Շողակաթին սրբոյ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի մերոյ Լուսաւորչին» (p520.023-025; canon heading «Կանոն սրբոյ Շողակաթին, այսինքն սրբոյ Էջմիածնի», p520.021-022), with no «Նաւակատիք». The trailing «— Նաւակատիք» in the Armenian is not part of the name: both Sees' calendars set it off as a separate day note on all five great-feast eves, and this Saturday is the eve of the Assumption. So there is no \"Dedication\", and the feast's own name, Shoghagat (Շողակաթին), is served. Distinct from feast_of_holy_etchmiadzin, the print's separate Etchmiadzin feast on the 2nd Sunday after Pentecost (p508.037-040). The id keeps its old words; ids never change; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Տօն Շողակաթի Սուրբ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի Լուսաւորչին — Նաւակատիք",
   "status": "fixed"
  },
@@ -411,11 +411,11 @@
  },
  "Feast of Holy Church in Dedication of Holy Cross": {
   "approved_en": "Feast of the Holy Church and Forefeast of the Holy Cross",
-  "approved_hy": "Տօն Սրբոյ Եկեղեցւոյ ի նաւակատիս Սրբոյ Խաչին — Նաւակատիք",
+  "approved_hy": "Տօն սրբոյ Եկեղեցւոյ ի Նաւակատիս սրբոյ Խաչին",
   "id": "feast_of_holy_church_for_dedication_of_holy_cross",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: ours, with the part of the ACHRCT Armenian Liturgical Companion (companion.achrct.org)'s wording the Armenian supports, in our house style: maintainer's decision 2026-12-18: the print reads «Շաբաթ. Տօն է սրբոյ Եկեղեցւոյ ՚ի Նաւակատիս սրբոյ Խաչին» (p528.038-039), a feast of the Holy Church on the Navakatik (eve, forefeast) of the Holy Cross. Nothing is dedicated: neither the source's \"in Dedication of Holy Cross\" nor the Companion's \"the Dedication of the Holy Church\" is served; the Companion's \"Forefeast of the Holy Cross\" renders «՚ի Նաւակատիս սրբոյ Խաչին». The id keeps its old words; ids never change; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "issue #100: Armenian follows the print (p528.038-039), with no trailing «— Նաւակատիք»: a day note, not part of the name; maintainer's decision 2026-12-20; docs §11a; 3.0.0: ours, with the part of the ACHRCT Armenian Liturgical Companion (companion.achrct.org)'s wording the Armenian supports, in our house style: maintainer's decision 2026-12-18: the print reads «Շաբաթ. Տօն է սրբոյ Եկեղեցւոյ ՚ի Նաւակատիս սրբոյ Խաչին» (p528.038-039), a feast of the Holy Church on the Navakatik (eve, forefeast) of the Holy Cross. Nothing is dedicated: neither the source's \"in Dedication of Holy Cross\" nor the Companion's \"the Dedication of the Holy Church\" is served; the Companion's \"Forefeast of the Holy Cross\" renders «՚ի Նաւակատիս սրբոյ Խաչին». The id keeps its old words; ids never change; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Տօն Սրբոյ Եկեղեցւոյ ի նաւակատիս Սրբոյ Խաչին — Նաւակատիք",
   "status": "fixed"
  },
@@ -501,11 +501,11 @@
  },
  "Fiest of the Conception of the Holy Virgin Mary by Anna": {
   "approved_en": "Feast of the Conception of the Holy Mother of God by Anna",
-  "approved_hy": "Յղութիւն սրբուհւոյ Աստուածածնի յԱննայ",
+  "approved_hy": "Յղութիւն սրբուհւոյ Աստուածածնի յԱննայէ",
   "id": "feast_of_the_conception_of_st_mary",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: Mother of God, as the Armenian Աստուածածնի; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "issue #100: Armenian follows the 1915 Տօնացոյց (p545.082-083); was «Յղութիւն սրբուհւոյ Աստուածածնի յԱննայ»; docs §11a; 3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: Mother of God, as the Armenian Աստուածածնի; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Յղութիւն սրբուհւոյ Աստուածածնի յԱննայ",
   "status": "fixed"
  },
@@ -1511,11 +1511,11 @@
  },
  "PRESENTATION OF OUR LORD TO THE TEMPLE": {
   "approved_en": "PRESENTATION OF OUR LORD TO THE TEMPLE",
-  "approved_hy": "ՏԵԱՌՆԸՆԴԱՌԱՋ (տօն քառասնօրեայ գալստեանն Քրիստոսի ի Տաճարն)",
+  "approved_hy": "ՏԵԱՌՆԸՆԴԱՌԱՋ (տօն քառասնօրեայ գալստեանն Քրիստոսի Աստուծոյ մերոյ ի Տաճարն)",
   "id": "presentation_of_our_lord",
   "is_comm": "x",
   "is_fast": "",
-  "note": "",
+  "note": "issue #100: Armenian follows the 1915 Տօնացոյց (p462.050-054); was «ՏԵԱՌՆԸՆԴԱՌԱՋ (տօն քառասնօրեայ գալստեանն Քրիստոսի ի Տաճարն)»; docs §11a",
   "source_hy": "ՏԵԱՌՆԸՆԴԱՌԱՋ (տօն քառասնօրեայ գալստեանն Քրիստոսի ի Տաճարն)",
   "status": "ok"
  },
@@ -1901,11 +1901,11 @@
  },
  "Saints Adrian and his wife Natalia, and Theordore Stratelates and Eleutherius the Martyrs": {
   "approved_en": "Sts. Adrian and His Wife Natalia, and the Martyrs Theodore and Eleutherius",
-  "approved_hy": "Սրբոցն Անդրիանոսի եւ կնոջ նորա Անատոլայ եւ Թէոդորոսի եւ Ելեւթիւրոսի վկայիցն",
+  "approved_hy": "Սրբոցն Ադրիանոսի եւ կնոջ նորա Անատոլայ եւ Թէոդորոսի եւ Ելեւթիւրոսի վկայիցն",
   "id": "adrian_and_his_wife",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: Theodore with no epithet or city, as the Armenian and the print (p527.019-021 «վկայիցն՝ Թէոդորոսի եւ Ելեւթիւրոսի») have him: not the Companion's \"of Amasea\" (Tyron's city), and no longer our \"Stratelates\" (the General), which is the Lenten Saturday Theodore's epithet in the print (p467.041); added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): the Companion's \"of Nicomedia\" for Adrian and \"of Bithynia\" for Theodore and Eleutherius dropped: the page gives Adrian no place and has Eleutherius living in Galatia (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/august/stsadrianosandhiswife); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "issue #100: Armenian follows the 1915 Տօնացոյց (p527.019-021); was «Սրբոցն Անդրիանոսի եւ կնոջ նորա Անատոլայ եւ Թէոդորոսի եւ Ելեւթիւրոսի վկայիցն»; docs §11a; 3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: Theodore with no epithet or city, as the Armenian and the print (p527.019-021 «վկայիցն՝ Թէոդորոսի եւ Ելեւթիւրոսի») have him: not the Companion's \"of Amasea\" (Tyron's city), and no longer our \"Stratelates\" (the General), which is the Lenten Saturday Theodore's epithet in the print (p467.041); added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): the Companion's \"of Nicomedia\" for Adrian and \"of Bithynia\" for Theodore and Eleutherius dropped: the page gives Adrian no place and has Eleutherius living in Galatia (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/august/stsadrianosandhiswife); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Սրբոցն Անդրիանոսի եւ կնոջ նորա Անատոլայ եւ Թէոդորոսի եւ Ելեւթիւրոսի վկայիցն",
   "status": "fixed"
  },
@@ -1921,11 +1921,11 @@
  },
  "Saints Anastasius the Priest, Varus the Soldier, Theodota and her sons, and those who were martyred with her": {
   "approved_en": "Sts. Anastasius the Persian Priest, Varus of Egypt, and Theodota the Widow, Her Three Sons and Those Who Were Martyred with Her",
-  "approved_hy": "Սրբոցն Անաստասայ քահանային, Վարոսի, Թէոդորիտեայ եւ որդւոց նորա եւ որք ընդ նմա կատարեցան",
+  "approved_hy": "Սրբոցն Անաստասայ քահանային, Վարոսի, Թէոդիտեայ եւ որդւոց նորա եւ որք ընդ նմա կատարեցան",
   "id": "anastasius_the_priest_varus",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: identifies each saint; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): the Persian Priest (\"of Persian nationality\"), Varus of Egypt (\"a Roman soldier serving in Egypt\"), and Theodota the Widow with Her Three Sons (\"a pious widow ... together with her three sons\") kept; the Companion's \"of Lycaonia\" for Theodota dropped, the page has her living in Macedonia (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/october/commemoration-of-the-priest-st-anastas-sts-varos-theoditeh-and-her-sons); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "issue #100: Armenian follows the 1915 Տօնացոյց (p539.083-086); was «Սրբոցն Անաստասայ քահանային, Վարոսի, Թէոդորիտեայ եւ որդւոց նորա եւ որք ընդ նմա կատարեցան»; docs §11a; 3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: identifies each saint; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): the Persian Priest (\"of Persian nationality\"), Varus of Egypt (\"a Roman soldier serving in Egypt\"), and Theodota the Widow with Her Three Sons (\"a pious widow ... together with her three sons\") kept; the Companion's \"of Lycaonia\" for Theodota dropped, the page has her living in Macedonia (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/october/commemoration-of-the-priest-st-anastas-sts-varos-theoditeh-and-her-sons); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Սրբոցն Անաստասայ քահանային, Վարոսի, Թէոդորիտեայ եւ որդւոց նորա եւ որք ընդ նմա կատարեցան",
   "status": "fixed"
  },
@@ -2381,11 +2381,11 @@
  },
  "Saints John the Patriarch of Jerusalem, John of Otzun the Patriarch of Armenia, John of Vorotan and Gregory of Tatev": {
   "approved_en": "Sts. John the Patriarch of Jerusalem, John of Otzun the Patriarch of Armenia, John of Vorotan and Gregory of Tatev",
-  "approved_hy": "Սրբոցն Յովհաննու Երուսաղեմայ հայրապետին եւ հայրապետին մերոյ Յովհաննու Օձնեցւոյն եւ վարդապետացն մերոց Յովհաննու Որոտնեցւոյն եւ Գրիգորի Տաթեւացւոյն",
+  "approved_hy": "Սրբոցն Յովհաննու Երուսաղեմայ հայրապետին եւ սրբոց հայրապետացն մերոց Յովհաննու Օձնեցւոյն, Յովհաննու Որոտնեցւոյն եւ Գրիգորի Տաթեւացւոյն",
   "id": "john_the_patriarch_of_jerusalem",
   "is_comm": "x",
   "is_fast": "",
-  "note": "reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "issue #100: Armenian follows the 1915 Տօնացոյց (p468.091-p469.002); was «Սրբոցն Յովհաննու Երուսաղեմայ հայրապետին եւ հայրապետին մերոյ Յովհաննու Օձնեցւոյն եւ վարդապետացն մերոց Յովհաննու Որոտնեցւոյն եւ Գրիգորի Տաթեւացւոյն»; docs §11a; reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Սրբոցն Յովհաննու Երուսաղեմայ հայրապետին եւ հայրապետին մերոյ Յովհաննու Օձնեցւոյն եւ վարդապետացն մերոց Յովհաննու Որոտնեցւոյն եւ Գրիգորի Տաթեւացւոյն",
   "status": "fixed"
  },
@@ -2401,11 +2401,11 @@
  },
  "Saints Lucian the Priest, Tarachus, Probus, Andronicus, Onesimus and other Disciples of Apostle Paul": {
   "approved_en": "Sts. Lucian the Priest of Antioch, Tarachus, Probus and Andronicus, and Onesimus and the Other Disciples of St. Paul",
-  "approved_hy": "Սրբոյն Ղունկիանոսի քահանային եւ սրբոցն Տարագրոսի, Պրոպոսի, Անդրոնիկոսի, Ոնեսիմեայ եւ այլոց աշակերտացն սրբոյն Պօղոսի",
+  "approved_hy": "Սրբոյն Ղուկիանոսի քահանային եւ սրբոցն Տարագոսի, Պրոբոսի, Անդրոնիկոսի, Ոնեսիմեայ եւ այլոց աշակերտացն սրբոյն Պօղոսի",
   "id": "lucian_the_priest_tarachus",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style, a slip in its text corrected: Lucien -> Lucian, Taracus -> Tarachus; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): Lucian the Priest of Antioch kept, he founded a school in Antioch; the Companion's \"Martyrs of Tarsus\" dropped: the page has them tormented at Tarsus and Anazarbus and beheaded at Anazarbus, so the place is not settled (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/november/commemoration-of-priest-st-lukianos-sts-martyrs-taragros-probos-and-andronikos-and-vonesimos-the-disciple-of-the-apostle-st-paul); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "issue #100: Armenian follows the 1915 Տօնացոյց (p544.035-038); was «Սրբոյն Ղունկիանոսի քահանային եւ սրբոցն Տարագրոսի, Պրոպոսի, Անդրոնիկոսի, Ոնեսիմեայ եւ այլոց աշակերտացն սրբոյն Պօղոսի»; docs §11a; 3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style, a slip in its text corrected: Lucien -> Lucian, Taracus -> Tarachus; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): Lucian the Priest of Antioch kept, he founded a school in Antioch; the Companion's \"Martyrs of Tarsus\" dropped: the page has them tormented at Tarsus and Anazarbus and beheaded at Anazarbus, so the place is not settled (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/november/commemoration-of-priest-st-lukianos-sts-martyrs-taragros-probos-and-andronikos-and-vonesimos-the-disciple-of-the-apostle-st-paul); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Սրբոյն Ղունկիանոսի քահանային եւ սրբոցն Տարագրոսի, Պրոպոսի, Անդրոնիկոսի, Ոնեսիմեայ եւ այլոց աշակերտացն սրբոյն Պօղոսի",
   "status": "fixed"
  },
@@ -2451,21 +2451,21 @@
  },
  "Saints Menas, Hermogenes, Eugraphus and the poor mans John and Alexis": {
   "approved_en": "Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
-  "approved_hy": "Սրբոցն Մինասայ, Երմոգինեայ, Գրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի",
+  "approved_hy": "Սրբոցն Մինասայ, Երմոգինեայ, Եւգրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի",
   "id": "menas_hermogenes_eugraphus_and_poor_men",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: kept ours: the Companion's \"St. Minas, Patriarch of Alexandria, St. Hermogenes, martyr, St. Eugraphus, martyr, and Sts. John and Alexis the Poor\" not adopted: the Armenian (Մինասայ) gives Menas no title, and the rest differs from ours in style and spelling only; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): \"Patriarch of Alexandria\" is not supported: the page has Menas an imperial official sent to Alexandria to calm the city, not its patriarch (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/december/commemoration-of-sts-minas-yermogines-grabus-voluntary-poor-hovhannes-and-alexius); previously: Corrected to 'the poor men'. But hy 'կամաւոր աղքատացն' is the VOLUNTARY poor -- 'the voluntary poor John and Alexis' may be the intended sense. Confirm.",
+  "note": "issue #100: Armenian follows the 1915 Տօնացոյց (p546.024-027); was «Սրբոցն Մինասայ, Երմոգինեայ, Գրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի»; docs §11a; 3.0.0: kept ours: the Companion's \"St. Minas, Patriarch of Alexandria, St. Hermogenes, martyr, St. Eugraphus, martyr, and Sts. John and Alexis the Poor\" not adopted: the Armenian (Մինասայ) gives Menas no title, and the rest differs from ours in style and spelling only; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): \"Patriarch of Alexandria\" is not supported: the page has Menas an imperial official sent to Alexandria to calm the city, not its patriarch (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/december/commemoration-of-sts-minas-yermogines-grabus-voluntary-poor-hovhannes-and-alexius); previously: Corrected to 'the poor men'. But hy 'կամաւոր աղքատացն' is the VOLUNTARY poor -- 'the voluntary poor John and Alexis' may be the intended sense. Confirm.",
   "source_hy": "Սրբոցն Մինասայ, Երմոգինեայ, Գրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի",
   "status": "review"
  },
  "Saints Menas, Hermongenes, Eugraphius and the poor mans John and Alexis": {
   "approved_en": "Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
-  "approved_hy": "Սրբոցն Մինասայ, Երմոգինեայ, Գրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի",
+  "approved_hy": "Սրբոցն Մինասայ, Երմոգինեայ, Եւգրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի",
   "id": "menas_hermogenes_eugraphus_and_poor_men",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: kept ours: the Companion's \"St. Minas, Patriarch of Alexandria, St. Hermogenes, martyr, St. Eugraphus, martyr, and Sts. John and Alexis the Poor\" not adopted: the Armenian (Մինասայ) gives Menas no title, and the rest differs from ours in style and spelling only; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): \"Patriarch of Alexandria\" is not supported: the page has Menas an imperial official sent to Alexandria to calm the city, not its patriarch (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/december/commemoration-of-sts-minas-yermogines-grabus-voluntary-poor-hovhannes-and-alexius); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "issue #100: Armenian follows the 1915 Տօնացոյց (p546.024-027); was «Սրբոցն Մինասայ, Երմոգինեայ, Գրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի»; docs §11a; 3.0.0: kept ours: the Companion's \"St. Minas, Patriarch of Alexandria, St. Hermogenes, martyr, St. Eugraphus, martyr, and Sts. John and Alexis the Poor\" not adopted: the Armenian (Մինասայ) gives Menas no title, and the rest differs from ours in style and spelling only; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): \"Patriarch of Alexandria\" is not supported: the page has Menas an imperial official sent to Alexandria to calm the city, not its patriarch (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/december/commemoration-of-sts-minas-yermogines-grabus-voluntary-poor-hovhannes-and-alexius); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Սրբոցն Մինասայ, Երմոգինեայ, Գրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի",
   "status": "fixed"
  },
@@ -2731,11 +2731,11 @@
  },
  "Saints Virgins Thecla, Barbara and Pelagia": {
   "approved_en": "Sts. Virgins Thecla, Barbara and Pelagia of Tarsus",
-  "approved_hy": "Սրբոց կուսանացն Թեկղի, Վառվառեայ եւ Պեղիգեայ",
+  "approved_hy": "Սրբոց կուսանացն Թեկղի, Վառվառեայ եւ Պեղագեայ",
   "id": "virgins_thecla_barbara_and_pelagia",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: identifies Pelagia; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): Pelagia of Tarsus kept (\"St. Peghigea (Pelagia) of Tarson\"); the Companion's \"the Disciple of the Apostles\" for Thecla and \"of Paphlagonia\" for Barbara dropped (maintainer, 2026-12-19) (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/october/commemoration-of-the-virgins-st-tekegh-st-varvara-and-st-peghigea); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "issue #100: Armenian follows the 1915 Տօնացոյց (p537.009-010); was «Սրբոց կուսանացն Թեկղի, Վառվառեայ եւ Պեղիգեայ»; docs §11a; 3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: identifies Pelagia; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): Pelagia of Tarsus kept (\"St. Peghigea (Pelagia) of Tarson\"); the Companion's \"the Disciple of the Apostles\" for Thecla and \"of Paphlagonia\" for Barbara dropped (maintainer, 2026-12-19) (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/october/commemoration-of-the-virgins-st-tekegh-st-varvara-and-st-peghigea); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Սրբոց կուսանացն Թեկղի, Վառվառեայ եւ Պեղիգեայ",
   "status": "fixed"
  },
@@ -3451,11 +3451,11 @@
  },
  "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria": {
   "approved_en": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
-  "approved_hy": "Սրբոց երկոտասանից վարդապետացն Ռեթէոսի, Դիոնիսիոսի, Սեղբեստրոսի, Աթանասի, Կիւրղի Երուսաղեմացւոյն, Եփրեմի Խուրին Ասորւոյ, Բարսղի Կեսարացւոյն, Գրիգորի Նիւսացւոյն, Գրիգորի Աստուածաբանին, Եպիփանու Կիպրացւոյն, Յովհաննու Ոսկեբերանին եւ Կիւրղի Աղեքսանդրացւոյն",
+  "approved_hy": "Սրբոց երկոտասանից վարդապետացն Ռեթէոսի Աթենացւոյն, Դիոնիսիոսի Արիսպագացւոյն, Սեղբեստրոսի Հռովմայեցւոյն, Աթանասի Աղեքսանդրացւոյն, Կիւրղի Երուսաղեմացւոյն, Եփրեմի Խուրին Ասորւոյ, Բարսղի Կեսարացւոյն, Գրիգորի Նիւսացւոյն, Գրիգորի Աստուածաբանին, Եպիփանու Կիպրացւոյն, Յովհաննու Ոսկեբերանին եւ Կիւրղի Աղեքսանդրացւոյն",
   "id": "twelve_holy_doctors_of_church",
   "is_comm": "x",
   "is_fast": "",
-  "note": "'of Church' is missing an article -- 'of the Church'. Also the longest name served, at 289 characters.",
+  "note": "issue #100: Armenian follows the 1915 Տօնացոյց (p539.034-043); was «Սրբոց երկոտասանից վարդապետացն Ռեթէոսի, Դիոնիսիոսի, Սեղբեստրոսի, Աթանասի, Կիւրղի Երուսաղեմացւոյն, Եփրեմի Խուրին Ասորւոյ, Բարսղի Կեսարացւոյն, Գրիգորի Նիւսացւոյն, Գրիգորի Աստուածաբանին, Եպիփանու Կիպրացւոյն, Յովհաննու Ոսկեբերանին եւ Կիւրղի Աղեքսանդրացւոյն»; docs §11a; 'of Church' is missing an article -- 'of the Church'. Also the longest name served, at 289 characters.",
   "source_hy": "Սրբոց երկոտասանից վարդապետացն Ռեթէոսի, Դիոնիսիոսի, Սեղբեստրոսի, Աթանասի, Կիւրղի Երուսաղեմացւոյն, Եփրեմի Խուրին Ասորւոյ, Բարսղի Կեսարացւոյն, Գրիգորի Նիւսացւոյն, Գրիգորի Աստուածաբանին, Եպիփանու Կիպրացւոյն, Յովհաննու Ոսկեբերանին եւ Կիւրղի Աղեքսանդրացւոյն",
   "status": "review"
  },

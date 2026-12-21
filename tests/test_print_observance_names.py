@@ -130,15 +130,15 @@ class TestTable(unittest.TestCase):
 
     def test_a_correction_moves_the_name_towards_the_print(self):
         for r in self.rows:
-            if r["proposed_hy"]:
+            if r["was_hy"]:
                 with self.subTest(r["id"]):
                     self.assertTrue(r["note"])
-                    self.assertNotEqual(r["proposed_hy"], r["approved_hy"])
+                    self.assertNotEqual(r["was_hy"], r["approved_hy"])
 
     def test_every_correction_is_a_documented_discrepancy(self):
         with open(CORRECTIONS_DOC, encoding="utf-8") as f:
             doc = f.read()
-        missing = [r["id"] for r in self.rows if r["proposed_hy"] and f"`{r['id']}`" not in doc]
+        missing = [r["id"] for r in self.rows if r["was_hy"] and f"`{r['id']}`" not in doc]
         self.assertEqual(missing, [])
 
     def test_the_great_feast_titles_are_kept_and_their_print_form_recorded(self):
@@ -147,7 +147,7 @@ class TestTable(unittest.TestCase):
         for i in GREAT_FEASTS:
             with self.subTest(i):
                 r = self.by_id[i]
-                self.assertFalse(r["proposed_hy"])
+                self.assertFalse(r["was_hy"])
                 self.assertTrue(r["print_hy"] and r["lines"])
         self.assertEqual([i for i in GREAT_FEASTS if f"`{i}`" not in doc], [])
 
