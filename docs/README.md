@@ -44,7 +44,7 @@ Both years are checked in: [`observance-names-2026.tsv`](observance-names-2026.t
 is what surfaced the duplicate-commemoration defect
 ([`observance-name-corrections.md` §7b](observance-name-corrections.md)).
 `tests/test_observance_year_tables.py` regenerates both and fails on any difference, so
-rerun the command above in every names rebuild.
+rerun the command above in every names rebuild and after any readings change.
 
 > **Reading the id columns.** A numeric suffix minted by `--mint` is a **collision counter
 > over a truncated slug, not an ordinal**: two different observances whose first four slug

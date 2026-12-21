@@ -7,6 +7,7 @@ fails with the one command that brings the files back in line.
 """
 
 import glob
+import itertools
 import os
 import re
 import sys
@@ -50,7 +51,8 @@ class TestYearTablesAreFresh(unittest.TestCase):
                 if committed == fresh:
                     continue
                 old, new = committed.splitlines(), fresh.splitlines()
-                diffs = [(i, a, b) for i, (a, b) in enumerate(zip(old, new)) if a != b]
+                diffs = [(i, a, b) for i, (a, b) in enumerate(
+                    itertools.zip_longest(old, new, fillvalue="<missing>")) if a != b]
                 lines = [f"docs/observance-names-{year}.tsv is stale: "
                          f"{len(diffs)} differing row(s)"
                          + (f", {len(old)} rows committed vs {len(new)} generated"
