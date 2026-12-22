@@ -302,32 +302,17 @@ SPAN = ("book", "start_chapter", "start_verse", "end_chapter", "end_verse")
 COMPOSITE = "Daniel 3.1-23, Azariah. 1-68"
 
 # Kinds of day in 1924-2532 (by ObservanceIds) where one service's readings come back
-# after another service's: the Annunciation in the Fifty Days, where the feast's Midday
-# reads its morning's readings again (p487.003-008) and the day's Midday follows. Each
-# merges into its service's first group. On the five days of p487.009-017 IR-16 reads the
-# feast once, in the day's first office, so none merges.
-MERGED = {
-    ("octave_of_easter_new", "annunciation_to_the_virgin"),
-    ("twelfth_day_of_eastertide", "annunciation_to_the_virgin"),
-    ("seventh_day_of_easter", "annunciation_to_the_virgin", "beheading_of_st_john"),
-    ("eleventh_day_of_eastertide", "annunciation_to_the_virgin"),
-    ("third_sunday_of_eastertide", "annunciation_to_the_virgin"),
-    ("fourteenth_day_of_eastertide", "annunciation_to_the_virgin"),
-    ("tenth_day_of_eastertide", "annunciation_to_the_virgin"),
-    ("sixth_day_of_easter", "annunciation_to_the_virgin"),
-    ("thirteenth_day_of_eastertide", "annunciation_to_the_virgin"),
-    ("ninth_day_of_eastertide", "annunciation_to_the_virgin"),
-    ("sixteenth_day_of_eastertide", "annunciation_to_the_virgin"),
-    ("seventeenth_day_of_eastertide", "annunciation_to_the_virgin"),
-}
+# after another service's, so the group merges into the service's first: none. The
+# Annunciation's Midday re-read rows (p487.006) made the Fifty Days merge until the print
+# (p487.037-038) and IR-16 dropped them on every day it joins to a movable day after Lent.
+MERGED = set()
 # Merged services whose entries state an hour in one place and none in another (the group
 # takes the stated one). None since IR-16 drops the Annunciation's Midday, which states no
 # hour, from Great Thursday's Midday at the sixth hour (p475.086).
 MIXED_HOURS = set()
 
-# The 8 dates of 2001-2027 that merge.
-MERGED_DATES = {datetime.date(y, 4, 7) for y in (
-    2002, 2005, 2008, 2013, 2016, 2018, 2024, 2027)}
+# The dates of 2001-2027 that merge: none.
+MERGED_DATES = set()
 
 # Kinds of day whose Services meet a reading (its first place in Services) before a reading
 # ReadingsList lists earlier. A reading the source serves once and the book prints in an
@@ -359,9 +344,9 @@ RECURRING_PARTS = {
 }
 
 # Register repeats in 1924-2532: Services readings beyond one per reading, summed over days
-# (2,031 in 2001-2027), less the Annunciation's Midday (7 readings) on the 91 days IR-16
-# drops it.
-REPEATS = 45647
+# (1,947 in 2001-2027). The Annunciation's Midday (7 re-reads) is not among them on the 91
+# days of IR-16 nor on the 267 Fifty Days days (p487.037-038).
+REPEATS = 43778
 # Days in 1924-2532 with a reading whose basis is our reading of the book, not a rubric:
 # ratchets, which may only go down (457 and 117 days in 2001-2027).
 ITEMS_DAYS_CAP = 10336
@@ -534,7 +519,7 @@ class TestInferredRule16(unittest.TestCase):
             if services.IR16_FEAST not in ids:
                 continue
             raw = register.pair_day(readings, ids)
-            paired, extras = services.ir16(ids, *raw)
+            paired, extras = services.fifty_days(ids, *services.ir16(ids, *raw))
             midday = [x for x in raw[1] if x[0].line == services.IR16_MIDDAY_RUBRIC]
             kept = [x for x in extras if x[0].line == services.IR16_MIDDAY_RUBRIC]
             shipped = [e for e in data.entries(readings, ids)
@@ -547,7 +532,9 @@ class TestInferredRule16(unittest.TestCase):
                              sum(r is not None and r.rule == "inferred" for r in paired), ids)
             day = set(ids) & set(services.IR16_FIRST_OFFICE)
             if not day:
-                self.assertEqual((len(midday), len(kept), inferred), (7, 7, []), ids)
+                fifty = bool(set(ids) & services.FIFTY_DAYS)
+                self.assertEqual((len(midday), len(kept), inferred),
+                                 (7, 0 if fifty else 7, []), ids)
                 continue
             (d,) = day
             days[d] += n
@@ -581,6 +568,53 @@ class TestInferredRule16(unittest.TestCase):
                          for x in g["readings"])
         self.assertEqual(found, IR16_DATES)
         self.assertEqual((dropped, moved), (21, 21))
+
+
+# The Annunciation in the Fifty Days (printed, p487.037-038; services.fifty_days): its
+# Midday re-read rows dropped, 7 a day. 267 days in 1924-2532, 12 in 2001-2027.
+FIFTY_DAYS_DAYS, FIFTY_DAYS_DROPPED = 267, 1869
+FIFTY_DAYS_DATES_2001_2027 = 12
+
+
+class TestTheFiftyDaysMiddayIsTheResurrections(unittest.TestCase):
+    """p487.037-038: «Իսկ ՚ի ճաշուն եւ յերեկոյին՝ սաղմոսք եւ գիրք եւ աւետարանք յարութեան
+    են». In the Fifty Days the Annunciation's Midday repeat is not read; the feast's seven
+    stay in the morning."""
+
+    def test_the_counts_in_1924_to_2532(self):
+        register, data = services.Register(), ReadingServices.load()
+        feast = engine._ANNUNCIATION_PROPER_SERVED
+        days = dropped = 0
+        for (readings, ids), (n, first) in _days().items():
+            if services.IR16_FEAST not in ids:
+                continue
+            first = datetime.date.fromisoformat(first)
+            offset = (first - engine.calculate_gregorian_easter(first.year)).days
+            fifty = bool(set(ids) & services.FIFTY_DAYS)
+            self.assertEqual(fifty, 1 <= offset <= 49, ids)
+            if not fifty:
+                continue
+            raw = register.pair_day(readings, ids)
+            midday = [x for x in raw[1] if x[0].line == services.IR16_MIDDAY_RUBRIC]
+            self.assertEqual(len(midday), 7, ids)
+            entries = data.entries(readings, ids)
+            self.assertFalse(any(e.again and e.citation in feast for e in entries), ids)
+            self.assertEqual({e.assignment.service for e in entries
+                              if e.citation in feast and e.assignment}, {"morning"}, ids)
+            days += n
+            dropped += n * len(midday)
+        self.assertEqual((days, dropped), (FIFTY_DAYS_DAYS, FIFTY_DAYS_DROPPED))
+
+    def test_the_days_in_2001_to_2027(self):
+        found = 0
+        for year in range(2001, 2028):
+            r = engine.compute_armenian_lectionary(datetime.date(year, 4, 7))
+            if not set(r["ObservanceIds"]) & services.FIFTY_DAYS:
+                continue
+            found += 1
+            midday = next((g for g in r["Services"] if g["id"] == "midday"), None)
+            self.assertNotIn("reread", {x["basis"] for x in midday["readings"]}, year)
+        self.assertEqual(found, FIFTY_DAYS_DATES_2001_2027)
 
 
 class TestTheAnnunciationFollowsItsCanon(unittest.TestCase):
@@ -786,7 +820,7 @@ class TestTheEngineServesThem(unittest.TestCase):
 
     def test_merge_days(self):
         # A service the day comes back to merges into its first group, and only on these
-        # 8 days in 2001-2027, every one of them April 7.
+        # days in 2001-2027 (MERGED_DATES: none today).
         data = ReadingServices.load()
         for year in range(2001, 2028):
             day = datetime.date(year, 4, 7)

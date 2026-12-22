@@ -53,7 +53,9 @@ printed line, and a line of that day the day does not serve on its own (a readin
 twice, or read again) becomes an extra entry after the reading printed before it. A
 reading in ``DECLINED`` gets no service. Inferred rule IR-16 (``ir16``) then reads the
 Annunciation once on the five days of p487.009-017: its Midday re-read rows dropped, and its
-readings in the day's first office (basis ``inferred`` where that moves them).
+readings in the day's first office (basis ``inferred`` where that moves them); and, by the
+print (``fifty_days``, p487.037-038), drops the Annunciation's Midday re-read rows in the
+Fifty Days.
 ``service_catalog.json`` is the projection of ``docs/sources/service-catalog.tsv``.
 """
 from __future__ import annotations
@@ -286,9 +288,8 @@ IR16_FIRST_OFFICE = {
     "great_saturday": "night",
     "resurrection_of_our_lord": "night",
 }
-# The days whose kind of day drops the feast's Midday re-read rows (p487.006): the five
-# above. The Fifty Days keep it (p487.037-038 gives their Midday and evening to the
-# Resurrection) until the maintainer rules; to drop it there too, add their ids here.
+# The days whose kind of day drops the feast's Midday re-read rows (p487.006) by IR-16: the
+# five above. The Fifty Days drop them by the print (FIFTY_DAYS, below), not by this rule.
 IR16_MIDDAY_DROPPED = frozenset(IR16_FIRST_OFFICE)
 IR16_MIDDAY_RUBRIC = "p487.006"
 
@@ -308,6 +309,36 @@ def ir16(ids, paired: list, extras: list) -> tuple[list, list]:
         paired = [replace(r, service=first, part="", hour=None, rule="inferred")
                   if r is not None and r.day == IR16_FEAST_DAY and r.service != first
                   else r for r in paired]
+    return paired, extras
+
+
+# Printed, not an inferred rule: when the Annunciation falls in the Fifty Days, «Իսկ ՚ի
+# ճաշուն եւ յերեկոյին՝ սաղմոսք եւ գիրք եւ աւետարանք յարութեան են» (p487.037-038), "at
+# Midday and in the evening the psalms, Books and Gospels are the Resurrection's". So the
+# feast's Midday, which on its own day reads the morning's readings again (the p487.006
+# re-read rows), is not read; the day's Midday is. The feast's seven stay in the morning,
+# before the day's Gospel (p487.028-031), and on the Sunday of the World Church before the
+# Andastan's Book and Gospel (p487.031-036). The ids: every day of the Fifty Days the
+# Annunciation (Apr 7) can fall on, Easter+1 to Easter+16 (the World Church Sunday is +14).
+FIFTY_DAYS = frozenset({
+    "second_day_of_easter", "third_day_of_easter", "fourth_day_of_easter",
+    "fifth_day_of_easter", "sixth_day_of_easter", "seventh_day_of_easter",
+    "octave_of_easter_new", "ninth_day_of_eastertide", "tenth_day_of_eastertide",
+    "eleventh_day_of_eastertide", "twelfth_day_of_eastertide",
+    "thirteenth_day_of_eastertide", "fourteenth_day_of_eastertide",
+    "third_sunday_of_eastertide", "sixteenth_day_of_eastertide",
+    "seventeenth_day_of_eastertide",
+})
+FIFTY_DAYS_RUBRIC = "p487.037-038"
+
+
+def fifty_days(ids, paired: list, extras: list) -> tuple[list, list]:
+    """``(paired, extras)`` with the Annunciation's Midday re-read rows dropped where it falls
+    in the Fifty Days (p487.037-038); unchanged on any other day."""
+    ids = set(ids)
+    if IR16_FEAST in ids and ids & FIFTY_DAYS:
+        extras = [x for x in extras
+                  if not (x[0].reread and x[0].line == IR16_MIDDAY_RUBRIC)]
     return paired, extras
 
 # Readings a day serves that its printed days do not hold, left with no service:
@@ -753,7 +784,7 @@ def paired_days(days: dict, register: Register | None = None) -> dict:
     own = owners(days, register)
     out = {}
     for (readings, ids) in days:
-        paired, extras = ir16(ids, *register.pair_day(readings, ids, own))
+        paired, extras = fifty_days(ids, *ir16(ids, *register.pair_day(readings, ids, own)))
         out[(readings, ids)] = _entries(readings, paired, extras)
     found = declined(out, days)
     unstated = {(ids, c) for (readings, ids) in days for i, c, v in out[(readings, ids)]
