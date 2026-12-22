@@ -389,11 +389,11 @@ def _either(names: list[str]) -> str:
     return ", ".join(names[:-1]) + " or " + names[-1]
 
 
-def inferred_rules(row: dict, procession_by_ir15: bool = False) -> list[tuple[str, str]]:
+def inferred_rules(row: dict, part_by_ir15: bool = False) -> list[tuple[str, str]]:
     """The inferred rules (``docs/sources/inferred-rules.md``) a register row's service or
     part rests on, each with what it decides for the row. The row's note names them.
-    ``procession_by_ir15``: the row is a procession reading the draft's ``andastan`` event
-    leaves in the procession (``Assigned.procession_by_ir15``)."""
+    ``part_by_ir15``: the row is a reading of a part (a procession, a requiem) that the
+    draft's ``andastan`` event leaves in that part (``Assigned.part_by_ir15``)."""
     out = []
     reread = row["rule"] == "reread"
     if row["rule"] == "items":
@@ -402,8 +402,9 @@ def inferred_rules(row: dict, procession_by_ir15: bool = False) -> list[tuple[st
         out.append(("IR-14", "the service"))
     if row["part"] == "blessing_of_the_fields" and row["line"] not in ANDASTAN_PRINTED:
         out.append(("IR-15", "the part"))
-    elif procession_by_ir15:
-        out.append(("IR-15", "the part (the procession's, not the Andastan's)"))
+    elif part_by_ir15:
+        out.append(("IR-15", f"the part (the {row['part'].replace('_', ' ')}'s, not the "
+                             "Andastan's)"))
     if row["day"] == IR16_FEAST_DAY and not reread:
         night = [IR16_DAY_NAMES[d] for d, o in IR16_FIRST_OFFICE.items() if o == "night"]
         out.append(("IR-16", f"the service is night when Apr 7 is {_either(night)}"))
@@ -472,9 +473,10 @@ class Assigned:
     day: str
     basis: str          # rubric, items or default: what sets the service
     part_rubric: str = ""   # the line that sets the part
-    # A procession reading printed before the last psalm before the signing of the fields,
-    # or with no psalm after the procession opens: IR-15 keeps it the procession's.
-    procession_by_ir15: bool = False
+    # A reading of an open part (a procession, a requiem) printed before the last psalm
+    # before the signing of the fields, or with no psalm after the part opens: IR-15 keeps
+    # it that part's, not the Andastan's.
+    part_by_ir15: bool = False
 
 
 class _State:
@@ -543,8 +545,8 @@ class _State:
         elif k == "andastan":
             andastan = {id(a) for a in self.since_psalm}
             for a in self.in_part:
-                if a.part == "procession" and id(a) not in andastan:
-                    a.procession_by_ir15 = True
+                if id(a) not in andastan:
+                    a.part_by_ir15 = True
             for a in self.since_psalm:
                 a.part, a.part_rubric = "blessing_of_the_fields", e.line
             self.clear_part()
@@ -629,7 +631,7 @@ def draft(pt: PrintText | None = None) -> list[dict]:
     got = assign(evs, [_offset(pt, c, printed.get(c)) for c in cells]
                  + [pt.start_of(r[0]) for r in rereads])
     rows = []
-    kept = {c for c, a in zip(cells, got) if a.procession_by_ir15}
+    kept = {c for c, a in zip(cells, got) if a.part_by_ir15}
     for c, a in zip(cells, got):
         rows.append({"line": c, "citation": citation[c], "day": a.day, "service": a.service,
                      "part": a.part, "hour": _hour(a.hour), "rubric": a.rubric,

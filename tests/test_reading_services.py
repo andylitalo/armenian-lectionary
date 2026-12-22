@@ -35,11 +35,13 @@ from dev.print_pass import services, text  # noqa: E402
 # Opening of the Doors. The last, null group stays in the schema (forward compatibility).
 NULL_DAYS_CAP = 0
 INFERRED_RULES = os.path.join(cli.REPO, "docs", "sources", "inferred-rules.md")
-# The procession readings IR-15 keeps the procession's: before the last psalm before the
-# signing of the fields (Palm Sunday's evening, Easter morning), or with no psalm after the
-# procession opens (the evenings of Pentecost and the Transfiguration). Easter evening's
-# p484.062-063 is not one: the requiem (p484.065) ends that procession before the psalm.
-IR15_PROCESSIONS = {
+# The readings of an open part IR-15 keeps that part's, not the Andastan's: before the last
+# psalm before the signing of the fields (Palm Sunday's evening and Easter morning
+# processions, Easter evening's requiem, which no «Հոգւոց» closes), or with no psalm after
+# the procession opens (the evenings of Pentecost and the Transfiguration). Easter evening's
+# procession Gospel, p484.062-063, is not one: the requiem (p484.065) ends it by the print.
+IR15_PARTS = {
+    "p484.066-067",
     "p472.018-019", "p472.022", "p472.025-026", "p472.029",
     "p483.028", "p483.030", "p483.036-037", "p483.040-041", "p483.043-044", "p483.047-048",
     "p504.016-017", "p504.019-020", "p504.022",
@@ -96,7 +98,7 @@ class TestTheRegister(unittest.TestCase):
         # A row whose service or part rests on an inferred rule says so in its note,
         # «inferred rule IR-n: …», and names nothing else: IR-13 (rule items), IR-14
         # (default), IR-15 (an Andastan the print does not place, and the procession
-        # readings before it, IR15_PROCESSIONS), IR-16 (the
+        # requiem readings before it, IR15_PARTS), IR-16 (the
         # Annunciation's seven and their Midday re-read) and IR-17 (Palm Sunday's door
         # Gospel, after which John 12.44-50 is read).
         named = Counter()
@@ -105,7 +107,7 @@ class TestTheRegister(unittest.TestCase):
                     + (["IR-14"] if r["rule"] == "default" else [])
                     + (["IR-15"] if r["part"] == "blessing_of_the_fields"
                        and r["line"] not in services.ANDASTAN_PRINTED
-                       or r["part"] == "procession" and r["line"] in IR15_PROCESSIONS
+                       or r["part"] in {"procession", "requiem"} and r["line"] in IR15_PARTS
                        else [])
                     + (["IR-16"] if r["day"] == services.IR16_FEAST_DAY else [])
                     + (["IR-17"] if r["line"] == services.IR17_DOOR_GOSPEL
@@ -113,7 +115,7 @@ class TestTheRegister(unittest.TestCase):
             self.assertEqual(re.findall(r"inferred rule (IR-\d+): ", r["note"]), want, r)
             self.assertEqual(len(re.findall(r"IR-\d+", r["note"])), len(want), r)
             named.update(want)
-        self.assertEqual(named, {"IR-13": 54, "IR-14": 12, "IR-15": 71, "IR-16": 14,
+        self.assertEqual(named, {"IR-13": 54, "IR-14": 12, "IR-15": 72, "IR-16": 14,
                                  "IR-17": 1})
         # The five Andastan rows the print places are rows of the register.
         self.assertLessEqual(services.ANDASTAN_PRINTED,

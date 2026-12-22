@@ -762,7 +762,7 @@ a service's readings again (`reread`, 42). IR-13 and IR-14 are the other two val
 service to a reading that no printed row gives the day. None of the five changes which
 readings a day serves. Every register row whose service or part rests on one of the five
 names it in its `note`, «inferred rule IR-n: …», with what the rule decides for the row
-(`services.inferred_rules`): 54 rows IR-13, 12 IR-14, 71 IR-15, 14 IR-16 and 1 IR-17.
+(`services.inferred_rules`): 54 rows IR-13, 12 IR-14, 72 IR-15, 14 IR-16 and 1 IR-17.
 IR-17's `inferred` entry has no register row of its own; its note is on the door row.
 `tests/test_reading_services.py` checks each row names its rules and no others, and that
 each rule named has an entry here and is adopted. The note is not served.
@@ -950,11 +950,13 @@ rows have the note «inferred rule IR-15: the part». The 15 procession rows the
 the procession's have the note «inferred rule IR-15: the part (the procession's, not the
 Andastan's)»: Palm Sunday's evening (p472.018–029, 4) and Easter morning (p483.028–048, 6),
 before the last psalm, and the evenings of Pentecost (p504.016–022, 3) and the
-Transfiguration (p515.058–061, 2), with no psalm after the procession opens. The draft
-marks them where it meets the signing (`Assigned.procession_by_ir15`). Easter evening's
-procession Gospel (p484.062–063) is not one: the requiem opens at p484.065, before the
-psalm, and ends the procession; nor is that requiem's Gospel (p484.066–067), whose part the
-rule does not claim.
+Transfiguration (p515.058–061, 2), with no psalm after the procession opens. Easter
+evening's requiem Gospel (p484.066–067) has «inferred rule IR-15: the part (the requiem's,
+not the Andastan's)»: no «Հոգւոց» closes that requiem before the signing, so the rule's
+psalm (p484.069) is what ends it. The draft marks these 16 rows where it meets the signing:
+each reading of the open part not after the last psalm (`Assigned.part_by_ir15`). Easter
+evening's procession Gospel (p484.062–063) is not one: the requiem opens at p484.065 and
+ends the procession by the print.
 
 **Would confirm or overturn.** The Ճաշոց's headings for the Andastan, once it is read; a
 service book that prints the Andastan rite in full.

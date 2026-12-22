@@ -389,7 +389,7 @@ part, so a part row cites both. `rule` says what sets the service:
 `note` says why where a row needs it, and names each inferred rule the row's service or
 part rests on, «inferred rule IR-n: …»: IR-13 on the `items` rows, IR-14 on the `default`
 rows, IR-15 on the Andastan rows whose part the print does not place and on the
-procession readings it keeps out of the Andastan, IR-16 on the Annunciation's seven and
+procession and requiem readings it keeps out of the Andastan, IR-16 on the Annunciation's seven and
 their Midday re-read, and IR-17 on Palm Sunday's door Gospel
 ([inferred-rules.md](inferred-rules.md#service-labels-80)). The note is not served. IR-17's
 `inferred` entry, John 12:44-50, has no register row of its own: `ir17` lists it under the
