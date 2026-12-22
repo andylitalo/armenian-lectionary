@@ -41,8 +41,8 @@ book's own.
 | IR-11 | The Annunciation on Lazarus Saturday keeps the Saturday's Midday readings after the feast's | adopted 2026-12-13, **provisional**; limited to Lazarus Saturday 2026-12-15; kept 2026-12-16; to be reviewed again by the maintainer; open in `unresolved-conflicts.md` §5 |
 | IR-12 | A great feast on a fast weekday is read alone, unless the print says to read the day's Book too | adopted 2026-12-16, Monday to Friday (a Saturday is never a fast weekday in the print's structure); changes no reading; the response does not name it yet (issue #81); evidence in `unresolved-conflicts.md` §13 |
 | IR-13 | A reading after the morning office's items, with no service word before it, is read at the morning office | adopted 2026-12-21 (all 54 rows, `basis` `items`); changes no reading; not served until #80's API change |
-| IR-14 | A Liturgy's readings after the morning office's items, with no «Ճաշու» after them, are read at the Midday office | proposed; changes no reading; in the data since #112 (`basis` `default`), not served until #80's API change |
-| IR-15 | The Andastan holds the readings between the last psalm and «տեառնագրեսցեն զանդաստանն» | proposed; changes no reading; in the data since #112, where the part has no `basis` of its own |
+| IR-14 | A Liturgy's readings after the morning office's items, with no «Ճաշու» after them, are read at the Midday office | adopted 2026-12-21; changes no reading; in the data since #112 (`basis` `default`), not served until #80's API change |
+| IR-15 | The Andastan holds the readings between the last psalm and «տեառնագրեսցեն զանդաստանն» | adopted 2026-12-21; changes no reading; in the data since #112, where the part has no `basis` of its own |
 | IR-16 | On Great Friday the Annunciation's Midday readings are kept | adopted 2026-12-21, open for the Ճաշոց; changes no reading (seven re-read entries); the order of the day is printed (p487.009–017) |
 
 IR-9 is held by the psalm-of-the-day work. Questions the print does not settle and the
@@ -757,7 +757,8 @@ The register [`reading-services.tsv`](reading-services.tsv) gives each printed r
 readings of its own (`tonatsooyts-reading-services.md`). Most rows rest on a service word
 or a stated gathering in the print (`rule` `rubric`, 1,472 rows) or on a rubric that reads
 a service's readings again (`reread`, 42). IR-13 and IR-14 are the other two values of
-`rule`. IR-15 and IR-16 are readings of the book that no column marks. None of the four
+`rule`. IR-15 and IR-16 are readings of the book that no column marks (a note naming the
+rule follows #113). None of the four
 changes which readings a day serves.
 
 `basis` in `reading_services.json` is the register's `rule`, and it covers the **service**
@@ -876,7 +877,8 @@ with `rule` `default` and no `rubric`: p525.058–065 (4) and p549.043–063 (8)
 **Would confirm or overturn.** The Ճաշոց for these days, once it is read; an Օրացոյց that
 heads the services of a day of the Fast of the Nativity and Theophany.
 
-**Status.** Proposed. It is in `reading_services.json` since #112, as `basis: "default"`.
+**Status.** Adopted by the maintainer, 2026-12-21. It is in `reading_services.json` since
+#112, as `basis: "default"`.
 
 ### IR-15. The Andastan holds the readings between the last psalm and the signing of the fields
 
@@ -932,8 +934,9 @@ p489.029–037), 9,135 days in 1924–2532 and 405 in 2001–2027.
 **Would confirm or overturn.** The Ճաշոց's headings for the Andastan, once it is read; a
 service book that prints the Andastan rite in full.
 
-**Status.** Proposed. It is in `reading_services.json` since #112, where the part is served
-with the service's `basis`.
+**Status.** Adopted by the maintainer, 2026-12-21. It is in `reading_services.json` since
+#112, where the part is served with the service's `basis` (a note naming the rule follows
+#113).
 
 ### IR-16. On Great Friday the Annunciation's Midday readings are kept
 
