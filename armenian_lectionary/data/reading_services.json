@@ -1056,8 +1056,10 @@
   "2 Corinthians 6.16-7.1": [
    {
     "any": [
+     "great_saturday",
      "palm_sunday",
-     "passion_crucifixion_burial"
+     "passion_crucifixion_burial",
+     "resurrection_of_our_lord"
     ],
     "basis": "inferred",
     "hour": null,
@@ -3909,8 +3911,10 @@
   "Isaiah 52.7-10": [
    {
     "any": [
+     "great_saturday",
      "palm_sunday",
-     "passion_crucifixion_burial"
+     "passion_crucifixion_burial",
+     "resurrection_of_our_lord"
     ],
     "basis": "inferred",
     "hour": null,
@@ -5642,8 +5646,10 @@
   "Luke 1.26-38": [
    {
     "any": [
+     "great_saturday",
      "palm_sunday",
-     "passion_crucifixion_burial"
+     "passion_crucifixion_burial",
+     "resurrection_of_our_lord"
     ],
     "basis": "inferred",
     "hour": null,
@@ -6981,8 +6987,10 @@
   "Malachi 3.1-2": [
    {
     "any": [
+     "great_saturday",
      "palm_sunday",
-     "passion_crucifixion_burial"
+     "passion_crucifixion_burial",
+     "resurrection_of_our_lord"
     ],
     "basis": "inferred",
     "hour": null,
@@ -9223,8 +9231,10 @@
   "Proverbs 11.30-12.4": [
    {
     "any": [
+     "great_saturday",
      "palm_sunday",
-     "passion_crucifixion_burial"
+     "passion_crucifixion_burial",
+     "resurrection_of_our_lord"
     ],
     "basis": "inferred",
     "hour": null,
@@ -9922,8 +9932,10 @@
   "Song of Solomon 1.2-11": [
    {
     "any": [
+     "great_saturday",
      "palm_sunday",
-     "passion_crucifixion_burial"
+     "passion_crucifixion_burial",
+     "resurrection_of_our_lord"
     ],
     "basis": "inferred",
     "hour": null,
@@ -10422,8 +10434,10 @@
   "Zechariah 2.10-13": [
    {
     "any": [
+     "great_saturday",
      "palm_sunday",
-     "passion_crucifixion_burial"
+     "passion_crucifixion_burial",
+     "resurrection_of_our_lord"
     ],
     "basis": "inferred",
     "hour": null,

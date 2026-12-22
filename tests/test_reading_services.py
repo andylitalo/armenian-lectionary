@@ -372,9 +372,10 @@ DEFAULT_DAYS_CAP = 2612
 # day's Easter offset: where the feast's readings go in the day's morning office.
 ANN_FEAST_FIRST = {-7, -3, -2, -1, 0}       # p487.009-017: before the day's Blessing
 # On those five days the feast is read once, at the start of the day's first office, and its
-# Midday repeat is dropped (inferred rule IR-16): the night vigil on Palm Sunday (p471.041)
-# and Great Friday (p477.004), the morning on the others.
-ANN_FIRST_OFFICE = {-7: "night", -3: "morning", -2: "night", -1: "morning", 0: "morning"}
+# Midday repeat is dropped (inferred rule IR-16): the night on Palm Sunday (p471.041), Great
+# Friday (p477.004), Great Saturday (p479.078) and Easter (p483.003), the morning on Great
+# Thursday (p474.076-077).
+ANN_FIRST_OFFICE = {-7: "night", -3: "morning", -2: "night", -1: "night", 0: "night"}
 ANN_DAY_FIRST = {-8, -6, -5, -4}            # p487.017-028: after the day's Book and Gospel
 ANN_WORLD_CHURCH_SUNDAY = 14                # p487.031-036: the Andastan's, then the day's
 #   Gospel; offsets 1-49 otherwise are the Fifty Days (p487.028-031): the day's Gospel
@@ -510,12 +511,13 @@ class TestTheServicesShape(unittest.TestCase):
 # Inferred rule IR-16 (docs/sources/inferred-rules.md#ir-16; services.ir16) in 1924-2532:
 # the days the Annunciation falls on one of the five days of p487.009-017, by day; the
 # feast's Midday re-read entries (p487.006) it drops, 7 a day; and the feast's readings it
-# moves into the night vigil, basis "inferred". In 2001-2027: IR16_DATES, 21 dropped, 7
-# moved (Great Friday 2023).
+# moves into the night, basis "inferred" (67 days, 469 entries). In 2001-2027: IR16_DATES,
+# 21 dropped, 21 moved.
 IR16_DAYS = {"palm_sunday": 17, "great_thursday": 24, "great_friday": 18,
              "great_saturday": 15, "resurrection_of_our_lord": 17}
 IR16_DROPPED = 637
-IR16_MOVED = {"great_friday": 126, "palm_sunday": 119}
+IR16_MOVED = {"palm_sunday": 119, "great_friday": 126, "great_saturday": 105,
+              "resurrection_of_our_lord": 119}
 IR16_DATES = {datetime.date(2007, 4, 7), datetime.date(2012, 4, 7),
               datetime.date(2023, 4, 7)}
 
@@ -527,7 +529,7 @@ class TestInferredRule16(unittest.TestCase):
     def test_the_counts_in_1924_to_2532(self):
         register, data = services.Register(), ReadingServices.load()
         feast = engine._ANNUNCIATION_PROPER_SERVED
-        days, moved, dropped = Counter(), Counter(), 0
+        days, moved, dropped, moved_days = Counter(), Counter(), 0, 0
         for (readings, ids), (n, _) in _days().items():
             if services.IR16_FEAST not in ids:
                 continue
@@ -554,9 +556,11 @@ class TestInferredRule16(unittest.TestCase):
             self.assertTrue(all(e.citation in feast for e in inferred), ids)
             if inferred:
                 moved[d] += n * len(inferred)
+                moved_days += n
         self.assertEqual(dict(days), IR16_DAYS)
         self.assertEqual(dropped, IR16_DROPPED)
         self.assertEqual(dict(moved), IR16_MOVED)
+        self.assertEqual((moved_days, sum(moved.values())), (67, 469))
 
     def test_the_days_in_2001_to_2027(self):
         data = ReadingServices.load()
@@ -576,7 +580,7 @@ class TestInferredRule16(unittest.TestCase):
             moved += sum(x["basis"] == "inferred" for g in r["Services"]
                          for x in g["readings"])
         self.assertEqual(found, IR16_DATES)
-        self.assertEqual((dropped, moved), (21, 7))
+        self.assertEqual((dropped, moved), (21, 21))
 
 
 class TestTheAnnunciationFollowsItsCanon(unittest.TestCase):
@@ -629,7 +633,8 @@ class TestTheAnnunciationFollowsItsCanon(unittest.TestCase):
             self.assertEqual([t for t, *_ in rows[:7]], ["A"] * 7, ids)
             self.assertEqual({b for *_, b in rows[:7]},
                              {"inferred" if first == "night" else "rubric"}, ids)
-            self.assertEqual(self.runs(rows), "A" if offset == -7 else "AD", ids)
+            # The night holds the feast alone where the day's night serves no reading.
+            self.assertEqual(self.runs(rows), "AD" if offset in (-3, -2) else "A", ids)
             # Read once: no other group reads a feast reading.
             for sid, rows_ in groups_.items():
                 if sid != first:
@@ -692,11 +697,12 @@ class TestTheAnnunciationFollowsItsCanon(unittest.TestCase):
         # sixth (p475.086).
         self.assertEqual(orders[-3],
                          ["morning", "absolution_of_penitents", "midday", "washing_of_feet"])
-        self.assertEqual(orders[-1], ["morning", "lamplighting"])
+        self.assertEqual(orders[-1], ["night", "morning", "lamplighting"])
         # Palm Sunday's night vigil (p471.041) holds the feast alone (IR-16).
         self.assertEqual(orders[-7], ["night", "morning", "midday", "evening", None])
-        # Easter's vigil (p483.003) is the register's morning (p483.008).
-        self.assertEqual(orders[0], ["morning", "midday", "evening"])
+        # Easter's vigil (p483.003) holds the feast; its own readings are the register's
+        # morning (p483.008).
+        self.assertEqual(orders[0], ["night", "morning", "midday", "evening"])
         for offset in (-6, -5, -4):
             self.assertEqual(orders[offset], ["morning", "midday", "evening"], offset)
 

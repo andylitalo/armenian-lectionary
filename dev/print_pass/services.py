@@ -263,25 +263,28 @@ DECIDED: dict[str, dict] = {}
 # Blessing ... and then begin the day's own" (p487.012-017) and says nothing of the feast's
 # Midday, which on its own day reads the morning's readings again (the p487.006 re-read
 # rows); both 2023 Օրացոյցs read the seven at the opening of Great Friday's night office and
-# give its Midday to the Crucifixion alone. The first office is the night vigil where the
+# give its Midday to the Crucifixion alone. The first office is the night office where the
 # print opens the day with one, the morning otherwise:
 #   Palm Sunday      night    «Ի գիշերին հսկումն է» (p471.041-042), its Blessing in the
 #                             vigil (p471.045-046); the morning at p471.053
-#   Great Thursday   morning  no vigil: the day opens on its morning (p474.076-077)
+#   Great Thursday   morning  no night office printed: the day opens on its morning
+#                             (p474.076-077)
 #   Great Friday     night    «՚ի գիշերին հսկումն է» (p477.004); the morning at p477.089
-#   Great Saturday   morning  the night only lights the lamp (p479.078-079), no vigil; the
-#                             morning at p479.085
-#   Easter           morning  the vigil (p483.003-004), which this register serves as the
-#                             morning (p483.008)
-# A reading the rule moves out of the service its own row gives it has basis "inferred".
+#   Great Saturday   night    «Ի գիշերին» (p479.078), its Blessing in the night
+#                             («յառաջ քան զՕրհնութիւնն», p479.080-081); the morning at p479.085
+#   Easter           night    «Ի ԳԻՇԵՐԻՆ հսկումն է» (p483.003-004). This register serves
+#                             the vigil's own readings as the morning (p483.008), so the
+#                             night holds the feast alone.
+# In the night the feast's readings come before the night's own (they are listed first). A
+# reading the rule moves out of the service its own row gives it has basis "inferred".
 IR16_FEAST_DAY = "p486.055"
 IR16_FEAST = "annunciation_to_the_virgin"
 IR16_FIRST_OFFICE = {
     "palm_sunday": "night",
     "great_thursday": "morning",
     "great_friday": "night",
-    "great_saturday": "morning",
-    "resurrection_of_our_lord": "morning",
+    "great_saturday": "night",
+    "resurrection_of_our_lord": "night",
 }
 # The days whose kind of day drops the feast's Midday re-read rows (p487.006): the five
 # above. The Fifty Days keep it (p487.037-038 gives their Midday and evening to the

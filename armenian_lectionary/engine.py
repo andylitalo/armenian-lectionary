@@ -3562,8 +3562,9 @@ def _annunciation_service_order(entries) -> list | None:
     before its morning, as Great Friday's night vigil (p477.004, before its morning office
     at p477.089), and Great Thursday's Absolution at the third hour (p474.087) before the
     Midday at the sixth (p475.086). So the services are the day's, in the day's order, and a
-    service only the feast has (Palm Sunday's night vigil under IR-16, p471.041, which
-    serves no reading of its own) comes after the feast's service before it, or first."""
+    service only the feast has (under IR-16, the night of Palm Sunday, Great Saturday and
+    Easter, which serves no reading of the day's own) comes after the feast's service
+    before it, or first."""
     def order_of(es):
         return list(dict.fromkeys(e.assignment.service for e in es if e.assignment))
     feast = [e for e in entries if e.citation in _ANNUNCIATION_PROPER_SERVED]
