@@ -14,7 +14,7 @@ IR-3 and IR-7. This file covers every day of every edition.
 
 | Edition | Days with readings | Text |
 |---|---:|---|
-| Antelias 2020, 2021, 2022, 2023, 2025 | 356–360 a year | Extracted from the publisher's PDFs. The fonts are ArmSCII-8, converted per page |
+| Antelias 2020, 2021, 2022, 2023, 2025 | 356–360 a year | Extracted from the publisher's PDFs. The fonts are ArmSCII-8, converted per span (a run of one font) |
 | Etchmiadzin («Պաշտօնական Օրացոյց») 2020, 2025 | 121, 129 | Extracted from the publisher's PDFs (Unicode) |
 
 Etchmiadzin prints readings on Liturgy days only. Antelias prints them almost every day.
@@ -31,7 +31,9 @@ python dev/verify_oratsoyts.py <dir>/2025.txt    # --json for the full report
 ```
 
 `dev/verify_oratsoyts.py` parses each day's header (date, weekday, tone), collects the
-`Ճշ. ընթ.` groups and maps the abbreviations to the engine's book names. Before comparing
+`Ճշ. ընթ.` groups and maps the abbreviations to the engine's book names. (A day with no
+such group has its parenthesised citation lists read instead; an edition that labels none,
+such as Etchmiadzin 2013–2016, has the citations it prints after the hymns read.) Before comparing
 it repairs three kinds of slip in a citation's range punctuation (`8.3.13` read as
 `8.3-13`) and reports each repair; it also, without reporting, joins a range the print
 splits with a space (`4.2- 6`), restores a colon the print drops between two citations,
