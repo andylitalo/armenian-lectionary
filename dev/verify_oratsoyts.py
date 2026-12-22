@@ -20,7 +20,8 @@ What a printed Օրացոյց lets us check, per new-calendar day:
 
 Only the new-calendar (Gregorian) year is read: parsing stops after Dec 31, so
 the old-calendar section some editions append (``Ըստ հին տոմարի``) is skipped.
-Extract the text with ``dev/oratsoyts_pdf.py``, which converts ArmSCII-8 pages.
+Extract the text with ``dev/oratsoyts_pdf.py``, which converts ArmSCII-8 text
+and reads a sheet of two pages as two pages.
 """
 from __future__ import annotations
 
@@ -46,40 +47,42 @@ MONTHS = ["ՅՈՒՆՈՒԱՐ", "ՓԵՏՐՈՒԱՐ", "ՄԱՐՏ", "ԱՊՐԻԼ", "Մ�
 # The source's English book head -> every printed abbreviation seen for it,
 # written as printed. BOOKS maps each abbreviation to the head the engine
 # SERVES in ReadingsRefs (book_names.served_head: "Romans", not the source's
-# long head). Lookups ignore periods and spaces, so "Բ Կորնթ.", "Բ.Կր" and
+# long head). Lookups ignore periods, spaces and "՝", so "Բ Կորնթ.", "Բ.Կր" and
 # "Բ Կր." need only be listed once each by their letters.
 _BOOK_ABBREVIATIONS = {
-    "Genesis": "Ծննդ Ծն", "Exodus": "Ելք", "Leviticus": "Ղեւտ Ղւ", "Numbers": "Թուոց Թւ",
-    "Deuteronomy": "ԲՕրին ԲՕր", "Joshua": "Յեսու Յես Յս",
+    "Genesis": "Ծննդ Ծնն Ծն", "Exodus": "Ելք Ելց", "Leviticus": "Ղեւտ Ղւ",
+    "Numbers": "Թուոց Թւք Թւ",
+    "Deuteronomy": "ԲՕրին ԲՕրն ԲՕր", "Joshua": "Յեսու Յես Յսւ Յս",
     "1 Samuel": "ԱԹագ ԱԹգ", "2 Samuel": "ԲԹագ ԲԹգ", "1 Kings": "ԳԹագ ԳԹգ", "2 Kings": "ԴԹագ ԴԹգ",
     "2 Chronicles": "ԲՄնաց ԲՄն", "Esther": "Եսթ", "Judith": "Յդթ", "2 Maccabees": "ԲՄկ",
-    "Job": "Յոբ", "Proverbs": "Առակ Առ", "Ecclesiastes": "Ժող", "Song of Solomon": "Երգ",
-    "Wisdom": "Իմաստ Իմստ Իմս", "Isaiah": "Ես", "Jeremiah": "Երեմ Եր", "Baruch": "Բարուք Բրք",
-    "Lamentations": "Ողբ", "Ezekiel": "Եզեկ Եզկ Եզ", "Daniel": "Դան Դն",
+    "Job": "Յոբ", "Proverbs": "Առակ Առկ Առ", "Ecclesiastes": "Ժող", "Song of Solomon": "Երգ",
+    "Wisdom": "Իմաստ Իմաս Իմստ Իմս", "Isaiah": "Ես Եսյ Եսա", "Jeremiah": "Երեմ Երմ Եր",
+    "Baruch": "Բարուք Բրք", "Lamentations": "Ողբ ԵրեմՈղբք", "Ezekiel": "Եզեկ Եզկ Եզ",
+    "Daniel": "Դան Դնլ Դն",
     "Hosea": "Ովսէ Ովս", "Joel": "Յովէլ Յվլ", "Amos": "Ամովս Ամս", "Obadiah": "Աբդ",
-    "Jonah": "Յովն Յվն", "Micah": "Միք Մք", "Nahum": "Նաւում Նւ Նհ", "Habakkuk": "Ամբակ Ամբ",
-    "Zephaniah": "Սոփ Սփ", "Haggai": "Անգ", "Zechariah": "Զաք Զք", "Malachi": "Մաղաք Մղք Մղ",
-    "Matthew": "Մատթ Մտ", "Mark": "Մարկ Մր", "Luke": "Ղուկ Ղկ", "John": "Յովհ Յվհ Յհ",
-    "Acts of the Apostles": "Գործ Գրծ",
-    "St. James General Epistle": "Յակ Յկ",
-    "St. Peter's First Epistle General": "ԱՊետր ԱՊտ",
-    "St. Peter's Second Epistle General": "ԲՊետր ԲՊետ ԲՊտ",
-    "St. John's First Epistle General": "ԱՅովհ ԱՅհ",
-    "St. John's Second Epistle General": "ԲՅովհ ԲՅհ",
-    "St. John's Third Epistle": "ԳՅովհ ԳՅհ",
-    "St. Jude's General Epistle": "Յուդա Յդ",
-    "St. Paul's Epistle to the Romans": "Հռոմ Հռ",
-    "St. Paul's First Epistle to the Corinthians": "ԱԿորնթ ԱԿր",
-    "St. Paul's Second Epistle to the Corinthians": "ԲԿորնթ ԲԿր",
-    "St. Paul's Epistle to the Galatians": "Գաղ Գղ",
+    "Jonah": "Յովն Յվն", "Micah": "Միք Մք", "Nahum": "Նաւում Նամ Նւ Նհ", "Habakkuk": "Ամբակ Ամբ",
+    "Zephaniah": "Սոփ Սփն Սփ", "Haggai": "Անգ", "Zechariah": "Զաք Զքր Զք", "Malachi": "Մաղաք Մղք Մղ",
+    "Matthew": "Մատթ Մտթ Մտ", "Mark": "Մարկ Մրկ Մր", "Luke": "Ղուկ Ղկս Ղկ", "John": "Յովհ Յվհ Յհ",
+    "Acts of the Apostles": "Գործք Գործ Գրծ",
+    "St. James General Epistle": "Յակ Յկբ Յկ",
+    "St. Peter's First Epistle General": "ԱՊետր ԱՊտր ԱՊտ",
+    "St. Peter's Second Epistle General": "ԲՊետր ԲՊետ ԲՊտր ԲՊտ",
+    "St. John's First Epistle General": "ԱՅովհ ԱՅվհ ԱՅհ",
+    "St. John's Second Epistle General": "ԲՅովհ ԲՅվհ ԲՅհ",
+    "St. John's Third Epistle": "ԳՅովհ ԳՅվհ ԳՅհ",
+    "St. Jude's General Epistle": "Յուդա Յդյ Յդ",
+    "St. Paul's Epistle to the Romans": "Հռոմ Հռմ Հռ",
+    "St. Paul's First Epistle to the Corinthians": "ԱԿորնթ ԱԿոր ԱԿրն ԱԿր",
+    "St. Paul's Second Epistle to the Corinthians": "ԲԿորնթ ԲԿոր ԲԿրն ԲԿր",
+    "St. Paul's Epistle to the Galatians": "Գաղ Գղտ Գղ",
     "St. Paul's Epistle to the Ephesians": "Եփես Եփս Եփ",
     "St. Paul's Epistle to the Philippians": "Փիլ Փլպ Փպ",
-    "St. Paul's Epistle to the Colossians": "Կող Կղ",
-    "St. Paul's First Epistle to the Thessalonians": "ԱԹեսաղ ԱԹես ԱԹս",
-    "St. Paul's Second Epistle to the Thessalonians": "ԲԹեսաղ ԲԹս",
-    "St. Paul's First Epistle to Timothy": "ԱՏիմ ԱՏմ",
-    "St. Paul's Second Epistle to Timothy": "ԲՏիմ ԲՏմ",
-    "St. Paul's Epistle to Titus": "Տիտ",
+    "St. Paul's Epistle to the Colossians": "Կող Կղս Կղ",
+    "St. Paul's First Epistle to the Thessalonians": "ԱԹեսաղ ԱԹես ԱԹսղ ԱԹս",
+    "St. Paul's Second Epistle to the Thessalonians": "ԲԹեսաղ ԲԹես ԲԹսղ ԲԹս",
+    "St. Paul's First Epistle to Timothy": "ԱՏիմ ԱՏմթ ԱՏմ",
+    "St. Paul's Second Epistle to Timothy": "ԲՏիմ ԲՏմթ ԲՏմ",
+    "St. Paul's Epistle to Titus": "Տիտ Տտս",
     "St. Paul's Epistle to the Hebrews": "Եբր",
 }
 BOOKS = {abbr: served_head(book)
@@ -87,7 +90,7 @@ BOOKS = {abbr: served_head(book)
 
 
 def book_of(printed: str) -> str | None:
-    return BOOKS.get(re.sub(r"[.\s]", "", printed))
+    return BOOKS.get(re.sub(r"[.\s՝]", "", printed))
 
 
 # Page furniture interleaved with the day entries: a line made only of the
@@ -95,10 +98,17 @@ def book_of(printed: str) -> str | None:
 _HEAD_TOKEN = r"(?:[ՕԼ0]\.?|%s|\d+)" % "|".join(MONTHS)   # Antelias sets Օ as a zero
 _JUNK = re.compile(r"^(?:%s(?:\s+%s)*|\d+ - Պաշտօնական Օրացոյց \d{4})\s*$"
                    % (_HEAD_TOKEN, _HEAD_TOKEN), re.M)
+# Constantinople prints the weekday in capitals: "ՈՒՐ.", "ԿԻՐ.".
+_UPPER = {wd.upper(): wd for wd in WEEKDAYS}
 # The great-feast dagger is "†" in Etchmiadzin's text layer; Antelias sets it in a
-# symbol font that extracts as "@" or the private-use U+F040.
-_DAY = re.compile(r"(\d{1,2})?\s*([†@\uf040])?\s*(%s|ԱՒԱԳ (?:%s)[Ա-Ֆ]*)[.։]\s*([ԱԲԳԴ])\s?([ՁԿ])\s?\."
-                  % ("|".join(WEEKDAYS), "|".join(_SPELLED)))
+# symbol font that extracts as "@" or the private-use U+F040, Constantinople as
+# U+F058 (Wingdings). Holy Week is spelled out, in capitals or not. The day's number is
+# on the header's line or the line before it, never further up (a running head's
+# stray digits are). The tone's period is sometimes left out ("Եշ. ԱՁ …").
+_DAY = re.compile(r"(?:(?<!\d)(\d{1,2})[^\S\n]*\n?)?[^\S\n]*(?:([†@\uf040\uf058])\s*)?"
+                  r"(%s|(?:ԱՒԱԳ|Աւագ) (?:%s)[^\W\d_]*)[.։]\s*([ԱԲԳԴ])\s?([ՁԿ])(?:\s?\.|(?=\s))"
+                  % ("|".join(WEEKDAYS + list(_UPPER)),
+                     "|".join(_SPELLED) + "|" + "|".join(s.capitalize() for s in _SPELLED)))
 _READ = re.compile(r"Ճշ\.\s*ընթ\.\s*\((.*?)\)", re.S)
 _CIT = re.compile(r"^(?:(\D+?)\s*)?(\d+)\.(\d+)(?:-(?:(\d+)\.)?(\d+))?$")
 _BOOK_AHEAD = r"(?:[ԱԲԳԴ][.\s]\s?)?[^\W\d_]+\.?\s*\d"
@@ -108,12 +118,14 @@ _RUBRIC = re.compile(r"\b(?:Պահք|Օրհ|Հետ|Զկնի|Ի գիշերին|Հ
 
 def clean(text: str) -> str:
     text = re.sub("\u00ad ?", "", text)                 # soft hyphens (+ the space the copy adds)
+    text = text.replace("\x00", " ")             # Constantinople 2021 extracts a space as NUL
     text = re.sub(r"(?<=[^\W\d_])-\n(?=[^\W\d_])", "", text)  # words hyphenated at line end
     return _JUNK.sub("", text)
 
 
 def _weekday(m: re.Match) -> str:
-    name = m.group(3).removeprefix("ԱՒԱԳ ")
+    name = m.group(3).upper().removeprefix("ԱՒԱԳ ")
+    name = _UPPER.get(name, name)
     return next((wd for stem, wd in _SPELLED.items() if name.startswith(stem)), name)
 
 
@@ -151,6 +163,7 @@ def parse_citations(group: str) -> list[dict]:
     group = re.sub(r"\s+", " ", group)
     group = re.sub(r"[^:։,()]*\.-\s*", "", group)   # "Նախատօնակի Աւետարան.- Ղկ 2.22-40"
     group = re.sub(r"(?<=\d)\s*([-.])\s*(?=\d)", r"\1", group)   # "4.2- 6" -> "4.2-6"
+    group = re.sub(r"(?<=\d) եւ (?=\d)", ":", group)              # "4.9-15 եւ 8.14"
     group = re.sub(r"(?<=\d) (?=%s)" % _BOOK_AHEAD, ":", group)     # a colon the print dropped
     out, book = [], None
     for part in (p.strip() for p in re.split(r"[:։,]", group)):
