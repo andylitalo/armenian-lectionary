@@ -1056,6 +1056,18 @@
   "2 Corinthians 6.16-7.1": [
    {
     "any": [
+     "great_saturday",
+     "palm_sunday",
+     "passion_crucifixion_burial",
+     "resurrection_of_our_lord"
+    ],
+    "basis": "inferred",
+    "hour": null,
+    "part": null,
+    "service": "night"
+   },
+   {
+    "any": [
      "fifth_day_of_assumption",
      "gayane_and_her_companions",
      "second_day_of_assumption",
@@ -3898,6 +3910,18 @@
   ],
   "Isaiah 52.7-10": [
    {
+    "any": [
+     "great_saturday",
+     "palm_sunday",
+     "passion_crucifixion_burial",
+     "resurrection_of_our_lord"
+    ],
+    "basis": "inferred",
+    "hour": null,
+    "part": null,
+    "service": "night"
+   },
+   {
     "basis": "rubric",
     "hour": null,
     "part": null,
@@ -5622,6 +5646,18 @@
   "Luke 1.26-38": [
    {
     "any": [
+     "great_saturday",
+     "palm_sunday",
+     "passion_crucifixion_burial",
+     "resurrection_of_our_lord"
+    ],
+    "basis": "inferred",
+    "hour": null,
+    "part": null,
+    "service": "night"
+   },
+   {
+    "any": [
      "eve_of_the_nativity"
     ],
     "basis": "items",
@@ -6949,6 +6985,18 @@
    }
   ],
   "Malachi 3.1-2": [
+   {
+    "any": [
+     "great_saturday",
+     "palm_sunday",
+     "passion_crucifixion_burial",
+     "resurrection_of_our_lord"
+    ],
+    "basis": "inferred",
+    "hour": null,
+    "part": null,
+    "service": "night"
+   },
    {
     "any": [
      "ninth_day_of_assumption",
@@ -9183,6 +9231,18 @@
   "Proverbs 11.30-12.4": [
    {
     "any": [
+     "great_saturday",
+     "palm_sunday",
+     "passion_crucifixion_burial",
+     "resurrection_of_our_lord"
+    ],
+    "basis": "inferred",
+    "hour": null,
+    "part": null,
+    "service": "night"
+   },
+   {
+    "any": [
      "fifth_day_of_assumption",
      "second_day_of_assumption",
      "second_sunday_of_the_assumption",
@@ -9871,6 +9931,18 @@
   ],
   "Song of Solomon 1.2-11": [
    {
+    "any": [
+     "great_saturday",
+     "palm_sunday",
+     "passion_crucifixion_burial",
+     "resurrection_of_our_lord"
+    ],
+    "basis": "inferred",
+    "hour": null,
+    "part": null,
+    "service": "night"
+   },
+   {
     "basis": "rubric",
     "hour": null,
     "part": null,
@@ -10362,6 +10434,18 @@
   "Zechariah 2.10-13": [
    {
     "any": [
+     "great_saturday",
+     "palm_sunday",
+     "passion_crucifixion_burial",
+     "resurrection_of_our_lord"
+    ],
+    "basis": "inferred",
+    "hour": null,
+    "part": null,
+    "service": "night"
+   },
+   {
+    "any": [
      "fifth_day_of_assumption",
      "second_day_of_assumption",
      "second_sunday_of_the_assumption"
@@ -10791,7 +10875,20 @@
   },
   {
    "any": [
-    "annunciation_to_the_virgin"
+    "fortieth_day_of_great_lent",
+    "great_monday",
+    "great_wednesday",
+    "lazarus",
+    "sixth_sunday_of_great_lent",
+    "ten_virgins",
+    "thirty_eighth_day_of_great_lent",
+    "thirty_first_day_of_great_lent",
+    "thirty_fourth_day_of_great_lent",
+    "thirty_ninth_day_of_great_lent",
+    "thirty_second_day_of_great_lent",
+    "thirty_seventh_day_of_great_lent",
+    "thirty_sixth_day_of_great_lent",
+    "thirty_third_day_of_great_lent"
    ],
    "after": [
     "Luke 1.26-38",
@@ -10807,7 +10904,20 @@
   },
   {
    "any": [
-    "annunciation_to_the_virgin"
+    "fortieth_day_of_great_lent",
+    "great_monday",
+    "great_wednesday",
+    "lazarus",
+    "sixth_sunday_of_great_lent",
+    "ten_virgins",
+    "thirty_eighth_day_of_great_lent",
+    "thirty_first_day_of_great_lent",
+    "thirty_fourth_day_of_great_lent",
+    "thirty_ninth_day_of_great_lent",
+    "thirty_second_day_of_great_lent",
+    "thirty_seventh_day_of_great_lent",
+    "thirty_sixth_day_of_great_lent",
+    "thirty_third_day_of_great_lent"
    ],
    "after": [
     "Luke 1.26-38",
@@ -10823,7 +10933,20 @@
   },
   {
    "any": [
-    "annunciation_to_the_virgin"
+    "fortieth_day_of_great_lent",
+    "great_monday",
+    "great_wednesday",
+    "lazarus",
+    "sixth_sunday_of_great_lent",
+    "ten_virgins",
+    "thirty_eighth_day_of_great_lent",
+    "thirty_first_day_of_great_lent",
+    "thirty_fourth_day_of_great_lent",
+    "thirty_ninth_day_of_great_lent",
+    "thirty_second_day_of_great_lent",
+    "thirty_seventh_day_of_great_lent",
+    "thirty_sixth_day_of_great_lent",
+    "thirty_third_day_of_great_lent"
    ],
    "after": [
     "Luke 1.26-38",
@@ -10839,7 +10962,20 @@
   },
   {
    "any": [
-    "annunciation_to_the_virgin"
+    "fortieth_day_of_great_lent",
+    "great_monday",
+    "great_wednesday",
+    "lazarus",
+    "sixth_sunday_of_great_lent",
+    "ten_virgins",
+    "thirty_eighth_day_of_great_lent",
+    "thirty_first_day_of_great_lent",
+    "thirty_fourth_day_of_great_lent",
+    "thirty_ninth_day_of_great_lent",
+    "thirty_second_day_of_great_lent",
+    "thirty_seventh_day_of_great_lent",
+    "thirty_sixth_day_of_great_lent",
+    "thirty_third_day_of_great_lent"
    ],
    "after": [
     "Luke 1.26-38",
@@ -10855,7 +10991,20 @@
   },
   {
    "any": [
-    "annunciation_to_the_virgin"
+    "fortieth_day_of_great_lent",
+    "great_monday",
+    "great_wednesday",
+    "lazarus",
+    "sixth_sunday_of_great_lent",
+    "ten_virgins",
+    "thirty_eighth_day_of_great_lent",
+    "thirty_first_day_of_great_lent",
+    "thirty_fourth_day_of_great_lent",
+    "thirty_ninth_day_of_great_lent",
+    "thirty_second_day_of_great_lent",
+    "thirty_seventh_day_of_great_lent",
+    "thirty_sixth_day_of_great_lent",
+    "thirty_third_day_of_great_lent"
    ],
    "after": [
     "Luke 1.26-38",
@@ -10871,7 +11020,20 @@
   },
   {
    "any": [
-    "annunciation_to_the_virgin"
+    "fortieth_day_of_great_lent",
+    "great_monday",
+    "great_wednesday",
+    "lazarus",
+    "sixth_sunday_of_great_lent",
+    "ten_virgins",
+    "thirty_eighth_day_of_great_lent",
+    "thirty_first_day_of_great_lent",
+    "thirty_fourth_day_of_great_lent",
+    "thirty_ninth_day_of_great_lent",
+    "thirty_second_day_of_great_lent",
+    "thirty_seventh_day_of_great_lent",
+    "thirty_sixth_day_of_great_lent",
+    "thirty_third_day_of_great_lent"
    ],
    "after": [
     "Luke 1.26-38",
@@ -10887,7 +11049,20 @@
   },
   {
    "any": [
-    "annunciation_to_the_virgin"
+    "fortieth_day_of_great_lent",
+    "great_monday",
+    "great_wednesday",
+    "lazarus",
+    "sixth_sunday_of_great_lent",
+    "ten_virgins",
+    "thirty_eighth_day_of_great_lent",
+    "thirty_first_day_of_great_lent",
+    "thirty_fourth_day_of_great_lent",
+    "thirty_ninth_day_of_great_lent",
+    "thirty_second_day_of_great_lent",
+    "thirty_seventh_day_of_great_lent",
+    "thirty_sixth_day_of_great_lent",
+    "thirty_third_day_of_great_lent"
    ],
    "after": [
     "Luke 1.26-38",

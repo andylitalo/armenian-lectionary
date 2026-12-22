@@ -33,6 +33,7 @@ from .book_names import served_citation, served_head
 from .observance_catalog import ObservanceCatalog
 from .observance_name import OBSERVANCE_SEP, ObservanceName
 from . import print_citations as _print_citations
+from .reading_services import ReadingServices, groups, load_catalog
 
 DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                          "data", "lectionary_data.json")
@@ -3224,44 +3225,30 @@ def _lookup(d: datetime.date, tables=None):
 
 
 # --------------------------------------------------------------------------- #
-# Reading classification (for presentation)
+# Reading kind (ReadingsRefs' "kind")
 # --------------------------------------------------------------------------- #
 
-_OT_BOOKS = (
-    "Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy", "Joshua",
-    "Judges", "Ruth", "Samuel", "Kings", "Chronicles", "Ezra", "Nehemiah",
-    "Job", "Psalm", "Proverbs", "Ecclesiastes", "Song", "Isaiah", "Jeremiah",
-    "Lamentations", "Ezekiel", "Daniel", "Hosea", "Joel", "Amos", "Obadiah",
-    "Jonah", "Micah", "Nahum", "Habakkuk", "Zephaniah", "Haggai", "Zechariah",
-    "Malachi", "Wisdom", "Baruch", "Sirach", "Maccabees", "Azariah", "Esther",
-    "Tobit", "Judith", "Zachariah",
-)
-_GOSPELS = ("Matthew", "Mark", "Luke", "John")
+# Each SERVED (NKJV) head's kind of book. Stated per head, not matched on a prefix: "1 John"
+# is an epistle, "John" a gospel. Every other head the parser knows is an Old Testament
+# book (the deuterocanonical Wisdom, Baruch, Judith, 2 Maccabees and Azariah among them).
+_GOSPEL_BOOKS = frozenset({"Matthew", "Mark", "Luke", "John"})
+_EPISTLE_BOOKS = frozenset({
+    "Romans", "1 Corinthians", "2 Corinthians", "Galatians", "Ephesians", "Philippians",
+    "Colossians", "1 Thessalonians", "2 Thessalonians", "1 Timothy", "2 Timothy", "Titus",
+    "Philemon", "Hebrews", "James", "1 Peter", "2 Peter", "1 John", "2 John", "3 John",
+    "Jude"})
 
 
-def _classify_reading(ref: str) -> str:
-    head = ref.strip()
-    # Drop a leading book number (e.g. "2 Kings", "1 Samuel") for matching.
-    bare = head
-    if len(bare) > 2 and bare[0].isdigit() and bare[1] == " ":
-        bare = bare[2:]
-    if bare.startswith(_GOSPELS) and "Epistle" not in head:
-        return "Gospel"
-    if "Epistle" in head or "Acts of the Apostles" in head or bare.startswith(
-            ("Acts", "Revelation", "James", "Jude")):
-        return "Epistle"
-    if bare.startswith(_OT_BOOKS):
-        return "Old Testament"
-    return "Other"
-
-
-def _group_readings(refs: list) -> dict:
-    grouped = {}
-    for ref in refs:
-        grouped.setdefault(_classify_reading(ref), []).append(ref)
-    # Stable, liturgical order.
-    order = ["Old Testament", "Epistle", "Gospel", "Other"]
-    return {k: grouped[k] for k in order if k in grouped}
+def _reading_kind(book: str) -> str:
+    """``gospel``, ``acts``, ``epistle`` or ``old_testament``, for a served book head."""
+    if book in _GOSPEL_BOOKS:
+        return "gospel"
+    if book == "Acts":
+        return "acts"
+    if book in _EPISTLE_BOOKS:
+        return "epistle"
+    # Revelation is neither: the Տօնացոյց reads none of it, so no served head is Revelation.
+    return "old_testament"
 
 
 # --------------------------------------------------------------------------- #
@@ -3518,14 +3505,128 @@ def _parse_citation_ref(citation: str) -> list:
     return refs
 
 
+_SPAN_KEYS = ("book", "start_chapter", "start_verse", "end_chapter", "end_verse")
+
+
 def _build_readings_refs(readings_list: list) -> list:
-    """Flat-map :func:`_parse_citation_ref` over ``readings_list`` (English citation
-    strings as served in ``ReadingsList``, i.e. with NKJV heads); ``[]`` in, ``[]``
-    out."""
+    """One structured entry per citation of ``readings_list`` (English citation strings as
+    served in ``ReadingsList``, i.e. with NKJV heads), in its order; ``[]`` in, ``[]`` out.
+
+    Each entry is ``{"book", "start_chapter", "start_verse", "end_chapter", "end_verse",
+    "citation", "ranges"}``. ``ranges`` lists every range the citation names, as
+    :func:`_parse_citation_ref` splits it, each with the five span keys; the top-level span
+    is ``ranges[0]``. Every citation names one range but the Daniel/Azariah composite
+    (``"Daniel 3.1-23, Azariah. 1-68"``), which names two. :func:`_readings_refs` adds
+    ``kind``."""
     refs = []
     for citation in readings_list:
-        refs.extend(_parse_citation_ref(citation))
+        ranges = [{k: r[k] for k in _SPAN_KEYS} for r in _parse_citation_ref(citation)]
+        refs.append({**ranges[0], "citation": citation, "ranges": ranges})
     return refs
+
+
+def _readings_refs(readings_list: list) -> list:
+    """``ReadingsRefs``: :func:`_build_readings_refs` with each entry's ``kind``, the kind of
+    its first range's book. One entry per ``ReadingsList`` entry, in its order."""
+    return [{**{k: ref[k] for k in (*_SPAN_KEYS, "citation")},
+             "kind": _reading_kind(ref["book"]), "ranges": ref["ranges"]}
+            for ref in _build_readings_refs(readings_list)]
+
+
+# Which service each reading is read in, from the printed Տօնացոյց's rubrics (#80); see
+# reading_services.py. Both degrade to empty: every reading then has no service.
+_READING_SERVICES = ReadingServices.load()
+_SERVICE_CATALOG = load_catalog()
+
+# The Annunciation's readings on a day it joins (Apr 7 on a movable day), served heads.
+_ANNUNCIATION_PROPER_SERVED = frozenset(served_citation(r) for r in _ANNUNCIATION_PROPER)
+
+def _annunciation_service_order(entries) -> list | None:
+    """The order of the services on a day the Annunciation joins to a movable day, or
+    ``None`` on any other day (the services then come in the order the day first reaches
+    them).
+
+    The day's own order of offices governs, and the feast's readings join it. The Canon of
+    the Annunciation reads the feast's Book and Gospel inside the day's morning office: on
+    Palm Sunday, Great Thursday, Great Friday, Great Saturday and Easter "before the
+    Blessing ... and then begin the day's own order" (p487.009-017; by inferred rule IR-16
+    once, at the start of the day's first office, as the register pairs those days); on
+    Lazarus Saturday and Great Monday to Wednesday after the day's Blessing, Book and
+    Gospel (p487.017-028); in
+    the Fifty Days with the day's Gospel after the feast's Book and Gospel (p487.028-031),
+    and on the Sunday of the World Church with the Andastan's Book and Gospel between them
+    (p487.031-036). ``ReadingsList`` (:func:`_annunciation_composite`) already lists the
+    readings in that order, so within a service the entries keep theirs. What the order of
+    the entries does not give is the order of the services: the day's offices that come
+    before its morning, as Great Friday's night vigil (p477.004, before its morning office
+    at p477.089), and Great Thursday's Absolution at the third hour (p474.087) before the
+    Midday at the sixth (p475.086). So the services are the day's, in the day's order, and a
+    service only the feast has (under IR-16, the night of Palm Sunday, Great Saturday and
+    Easter, which serves no reading of the day's own) comes after the feast's service
+    before it, or first."""
+    def order_of(es):
+        return list(dict.fromkeys(e.assignment.service for e in es if e.assignment))
+    feast = [e for e in entries if e.citation in _ANNUNCIATION_PROPER_SERVED]
+    day = [e for e in entries if e.citation not in _ANNUNCIATION_PROPER_SERVED]
+    if not feast or not day:
+        return None
+    order = order_of(day)
+    before = None
+    for sid in order_of(feast):
+        if sid not in order:
+            order.insert(order.index(before) + 1 if before is not None else 0, sid)
+        before = sid
+    return order
+
+
+def _named(kind: str, sid, language: str):
+    """``{"id", "name"}`` for a service or part id, named in ``language``; ``None`` for
+    none. A catalog without the id (a thin checkout) names it by its id."""
+    if sid is None:
+        return None
+    entry = _SERVICE_CATALOG.get(kind, {}).get(sid, {})
+    return {"id": sid, "name": entry.get(language) or entry.get("en") or sid}
+
+
+def _services(readings_list: list, observance_ids: list, language: str) -> list:
+    """``Services``: the day's readings by the service the printed Տօնացոյց's rubrics
+    read them in, as ``[{"id", "name", "hour", "readings"}]``.
+
+    ``readings_list`` is the served English list (NKJV heads, the print's numbers) whatever
+    the response's ``language`` -- the citations ``ReadingsRefs`` carries -- and
+    ``observance_ids`` the day's ``ObservanceIds``, which pick the rule where one citation
+    is read in different services on different days.
+
+    One group per service id, ``name`` in ``language``, in the order the day first reaches
+    it (:func:`reading_services.groups`), or on a day the Annunciation joins, the day's own
+    order (:func:`_annunciation_service_order`); then one group with ``id``, ``name`` and
+    ``hour`` ``None`` holding the readings no rule covers. ``hour`` is the hour the book
+    gathers the service at, or ``None``. Each reading is ``{"index", "part", "basis"}``:
+    ``index`` is its place in ``ReadingsList`` and ``ReadingsRefs``, and a reading the book
+    reads again, in another service or in the same one, is its index appearing again.
+    ``part`` (``{"id", "name"}`` or ``None``) is the named section of the service,
+    ``basis`` what sets the service (``rubric``, ``items``, ``default``, ``reread``, or
+    ``inferred`` where inferred rule IR-16 moves the reading; ``None`` in the last
+    group)."""
+    entries = _READING_SERVICES.entries(readings_list, observance_ids)
+    found = groups(entries)
+    if "annunciation_to_the_virgin" in observance_ids:
+        order = _annunciation_service_order(entries)
+        if order is not None:
+            found.sort(key=lambda g: order.index(g.service) if g.service else len(order))
+    out = []
+    for g in found:
+        named = _named("services", g.service, language) or {"id": None, "name": None}
+        out.append({
+            **named,
+            "hour": g.hour,
+            "readings": [{"index": e.index,
+                          "part": _named("parts", e.assignment and e.assignment.part,
+                                         language),
+                          "basis": e.assignment and e.assignment.basis}
+                         for e in g.entries],
+        })
+    return out
 
 
 def _resolve_observance_names(label: str, language: str) -> str:
@@ -3622,13 +3723,13 @@ def _localize(result: dict, language: str) -> dict:
     """Translate the human-readable feast and reading names of ``result`` in place.
 
     Only the *scraped* values are localized -- the feast (``Liturgical Day``) and the
-    book names inside ``Readings``/``ReadingsList``. Provenance/metadata fields
+    book names inside ``ReadingsList``. Provenance/metadata fields
     (``Season``, ``Source``, ``Confidence``, ``Note``) stay in English; they are engine
     annotations, not source data, and have no scraped Armenian form. ``ReadingsRefs``
-    is structured, language-independent data -- its ``book`` stays the served English
-    head regardless of ``language``; only the human-readable strings carry a
-    translation. The result always carries a ``Language`` key naming the language its
-    names are in.
+    is structured, language-independent data -- its ``book``, ``citation`` and ``kind``
+    stay English regardless of ``language``. In ``Services`` only the service and part
+    ``name`` are in ``language``, and :func:`_services` sets those. The result always
+    carries a ``Language`` key naming the language its names are in.
 
     Runs on the SOURCE's book heads, which ``book_names_hy.json`` is keyed on; the NKJV
     rename (:func:`_serve_book_names`) comes after it.
@@ -3647,13 +3748,6 @@ def _localize(result: dict, language: str) -> dict:
         for o in result.get("Observances", ())]
     result["ReadingsList"] = [
         _translate_reading(r, _BOOK_NAMES_HY) for r in result.get("ReadingsList", [])]
-    # Translate within the existing groups: the OT/Epistle/Gospel classification was
-    # already computed on the English heads in _group_readings, so we keep that grouping
-    # and only localize each reading's text (the section keys stay English metadata).
-    result["Readings"] = {
-        section: [_translate_reading(r, _BOOK_NAMES_HY) for r in refs]
-        for section, refs in result.get("Readings", {}).items()
-    }
     return result
 
 
@@ -3663,35 +3757,29 @@ _PRINT_CITATIONS = _print_citations.load()
 
 
 def _serve_print_citations(result: dict) -> dict:
-    """Replace, in ``ReadingsList`` and ``Readings`` and in place, each citation the
-    printed Տօնացոյց numbers otherwise on this day's proper (``_PRINT_CITATIONS``, keyed
-    on ``ObservanceIds``). Runs on the source's book heads, after every step that reads
-    the source's citations and before ``ReadingsRefs``, ``_localize`` and the NKJV rename.
-    A substitution never changes the book, so the ``Readings`` sections stand."""
+    """Replace, in ``ReadingsList`` and in place, each citation the printed Տօնացոյց
+    numbers otherwise on this day's proper (``_PRINT_CITATIONS``, keyed on
+    ``ObservanceIds``). Runs on the source's book heads, after every step that reads the
+    source's citations and before ``ReadingsRefs``, ``_localize`` and the NKJV rename."""
     swap = _PRINT_CITATIONS.mapping(result.get("ReadingsList", []),
                                     result.get("ObservanceIds", []))
     if swap:
         result["ReadingsList"] = [swap.get(r, r) for r in result["ReadingsList"]]
-        result["Readings"] = {section: [swap.get(r, r) for r in refs]
-                              for section, refs in result.get("Readings", {}).items()}
     return result
 
 
 def _serve_book_names(result: dict) -> dict:
     """Rename the source's book heads to the served NKJV heads (``book_names.py``) in
-    the citation strings of ``ReadingsList`` and ``Readings``, in place.
+    the citation strings of ``ReadingsList``, in place.
 
     The last step of :func:`compute_armenian_lectionary`, because everything before it
-    reads the source's heads: the readings-hash lookups, ``_classify_reading`` (which
-    built the ``Readings`` groups -- the section keys stay as classified), and the
-    Armenian translation. A translated (Armenian) head is not a source head, so under
-    ``language="hy"`` this changes only a head that had no Armenian form.
+    reads the source's heads: the readings-hash lookups and the Armenian translation. A
+    translated (Armenian) head is not a source head, so under ``language="hy"`` this
+    changes only a head that had no Armenian form. ``ReadingsRefs`` is built on the
+    served heads already.
     """
     if "ReadingsList" in result:
         result["ReadingsList"] = [served_citation(r) for r in result["ReadingsList"]]
-    if "Readings" in result:
-        result["Readings"] = {section: [served_citation(r) for r in refs]
-                              for section, refs in result["Readings"].items()}
     return result
 
 
@@ -4156,19 +4244,27 @@ def compute_armenian_lectionary(target_date: datetime.date,
 
     ``language`` selects the language of the human-readable names: ``"en"`` (default)
     or ``"hy"`` for Classical Armenian. In ``"hy"`` the feast (``Liturgical Day``) and
-    the book names in ``Readings``/``ReadingsList`` come from sacredtradition.am
+    the book names in ``ReadingsList`` come from sacredtradition.am
     (scraped offline into ``data/{feast,book}_names_hy.json``); any name with no known
     Armenian form is left in English. Provenance fields stay English (see
     :func:`_localize`).
 
     ``ReadingsRefs`` gives every reading in ``ReadingsList`` as a structured
-    ``{"book", "start_chapter", "start_verse", "end_chapter", "end_verse", "citation"}``
-    dict instead of an English citation string, so a consumer does not have to parse
-    "Mark 15.42-16.1" back apart itself. It is one dict per sub-reference: a composite
-    citation (currently only the Daniel/Azariah reading) expands to multiple dicts that
-    share the same ``citation`` value, the back-pointer to their shared
-    ``ReadingsList`` entry. ``book`` is always the served English head, independent
-    of ``language``.
+    ``{"book", "start_chapter", "start_verse", "end_chapter", "end_verse", "citation",
+    "kind", "ranges"}`` dict instead of an English citation string, so a consumer does not
+    have to parse "Mark 15.42-16.1" back apart itself. It is one dict per ``ReadingsList``
+    entry, in the same order. ``ranges`` lists every range the citation names (each with the
+    five span keys), and the top-level span is the first of them; only the Daniel/Azariah
+    composite (``"Daniel 3.1-23, Azariah. 1-68"``) names two. ``book`` is always the served
+    English head, independent of ``language``. ``kind`` is ``old_testament``, ``acts``,
+    ``epistle`` or ``gospel``.
+
+    ``Services`` says which service of the day each reading is read in, from the printed
+    Տօնացոյց's rubrics: one group per service, ``{"id", "name", "hour", "readings":
+    [{"index", "part", "basis"}]}``, with ``index`` a place in ``ReadingsList`` and
+    ``ReadingsRefs``. A reading the book reads again («… առաւօտեանն է», "… is the
+    morning's") is its index appearing again; ``ReadingsList`` and ``ReadingsRefs`` list it
+    once. See :func:`_services` and ``docs/sources/tonatsooyts-reading-services.md``.
 
     English book heads are the NKJV's ("Romans", "1 John", "Acts"), not the source's
     ("St. Paul's Epistle to the Romans"); see ``book_names.py``. The rename is applied
@@ -4234,14 +4330,16 @@ def compute_armenian_lectionary(target_date: datetime.date,
     result["Mode"] = calculate_liturgical_mode(target_date)
     # Keyed here to keep the response's key order; built below, from the print's citations.
     result["ReadingsRefs"] = []
+    result["Services"] = []
     # Resolved from the ENGLISH label, before _localize rewrites it for language="hy" --
     # the catalog's reverse index is keyed on English, and the ids must not vary by
     # language (see tests.test_observance_ids.TestObservanceIdsAreLanguageIndependent).
     result["Observances"] = _observances(result["Liturgical Day"])
     result["ObservanceIds"] = _ids_of(result["Observances"])
     _serve_print_citations(result)
-    result["ReadingsRefs"] = _build_readings_refs(
-        [served_citation(r) for r in result.get("ReadingsList", [])])
+    served = [served_citation(r) for r in result.get("ReadingsList", [])]
+    result["ReadingsRefs"] = _readings_refs(served)
+    result["Services"] = _services(served, result["ObservanceIds"], language)
     return _serve_book_names(_localize(result, language))
 
 
@@ -4749,7 +4847,6 @@ def _compute_lectionary(target_date: datetime.date) -> dict:
         "Date": target_date.isoformat(),
         "Liturgical Day": result.label,
         "Season": result.season,
-        "Readings": _group_readings(result.readings),
         "ReadingsList": result.readings,
         "Source": result.source,
     }

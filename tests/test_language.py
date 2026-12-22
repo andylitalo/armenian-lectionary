@@ -145,9 +145,8 @@ class TestLanguageKwarg(unittest.TestCase):
         flat = result["ReadingsList"]
         self.assertIn("Ավետարան ըստ Հովհաննեսի 20.1-18", flat)
         self.assertIn("Գործք առաքելոց 1.1-8", flat)
-        # Grouping sections stay in English (metadata), values are Armenian.
-        self.assertIn("Gospel", result["Readings"])
-        self.assertTrue(any("Ավետարան" in r for r in result["Readings"]["Gospel"]))
+        # The kind of each reading stays English (metadata).
+        self.assertEqual(result["ReadingsRefs"][0]["kind"], "gospel")
         # Provenance metadata is not translated.
         self.assertEqual(result["Source"], "validated-table")
 

@@ -15,6 +15,11 @@ from armenian_lectionary import compute_armenian_lectionary  # noqa: E402
 from armenian_lectionary import engine  # noqa: E402
 
 
+COMPOSITE = "Daniel 3.1-23, Azariah. 1-68"
+SPAN = ("book", "start_chapter", "start_verse", "end_chapter", "end_verse")
+KEYS = (*SPAN, "citation", "kind", "ranges")
+
+
 class TestParseCitationRef(unittest.TestCase):
     def test_single_verse(self):
         self.assertEqual(
@@ -79,9 +84,19 @@ class TestBuildReadingsRefs(unittest.TestCase):
     def test_empty_list(self):
         self.assertEqual(engine._build_readings_refs([]), [])
 
-    def test_flat_maps_multiple_citations(self):
+    def test_one_entry_per_citation(self):
         refs = engine._build_readings_refs(["John 3.16", "Mark 1.1-8"])
         self.assertEqual([r["book"] for r in refs], ["John", "Mark"])
+        self.assertEqual([len(r["ranges"]) for r in refs], [1, 1])
+
+    def test_the_composite_is_one_entry_with_its_ranges(self):
+        citation = "Daniel 3.1-23, Azariah. 1-68"
+        (ref,) = engine._build_readings_refs([citation])
+        self.assertEqual(ref["citation"], citation)
+        self.assertEqual([r["book"] for r in ref["ranges"]], ["Daniel", "Azariah"])
+        # The top-level span is the first range.
+        self.assertEqual((ref["book"], ref["start_chapter"], ref["start_verse"],
+                          ref["end_chapter"], ref["end_verse"]), ("Daniel", 3, 1, 3, 23))
 
 
 class TestReadingsRefsCorpus(unittest.TestCase):
@@ -93,6 +108,7 @@ class TestReadingsRefsCorpus(unittest.TestCase):
         d = datetime.date(2001, 1, 1)
         end = datetime.date(2027, 12, 31)
         one = datetime.timedelta(days=1)
+        no_service = set()
         while d <= end:
             result = compute_armenian_lectionary(d)
             refs = result.get("ReadingsRefs", [])
@@ -100,9 +116,22 @@ class TestReadingsRefsCorpus(unittest.TestCase):
             if not readings_list:
                 self.assertEqual(refs, [], f"non-empty ReadingsRefs on aliturgical {d}")
             else:
-                self.assertEqual({r["citation"] for r in refs}, set(readings_list),
-                                  f"ReadingsRefs citations diverge from ReadingsList on {d}")
+                # One entry per ReadingsList entry, in its order; the Daniel/Azariah
+                # composite is one entry whose "ranges" hold its two ranges.
+                self.assertEqual([r["citation"] for r in refs], readings_list,
+                                 f"ReadingsRefs diverges from ReadingsList on {d}")
+                for r in refs:
+                    self.assertEqual(tuple(r), KEYS, d)
+                    self.assertIn(r["kind"], {"old_testament", "acts", "epistle", "gospel"})
+                    self.assertEqual({k: r[k] for k in SPAN}, r["ranges"][0], d)
+                    self.assertEqual(len(r["ranges"]), 2 if r["citation"] == COMPOSITE else 1,
+                                     d)
+                for g in result["Services"]:
+                    if g["id"] is None:
+                        no_service |= {readings_list[x["index"]] for x in g["readings"]}
             d += one
+        # dev/print_pass/services.DECLINED's two readings, and nothing else.
+        self.assertEqual(no_service, {"John 12.44-50", "Matthew 14.27-36"})
 
 
 class TestReadingsRefsLanguageIndependence(unittest.TestCase):

@@ -8,8 +8,6 @@ assembled (``engine.compute_armenian_lectionary``), after every step that reads 
 source head:
 
 * the readings-hash lookups behind the position/eve labels and the observance ids,
-* ``engine._classify_reading``, which groups ``Readings`` by its heads -- on a short head
-  it would file "1 John" under the Gospels and "1 Peter" under "Other",
 * ``engine._localize``, which translates a SOURCE head to Armenian. Armenian heads are
   not keys here, so the rename passes over a translated citation untouched.
 

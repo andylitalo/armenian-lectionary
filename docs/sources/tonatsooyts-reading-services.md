@@ -8,36 +8,189 @@
 > number printed on the page, and other printings paginate differently (#89). The
 > English renderings are ours, close to word for word.
 >
-> **Status:** agreed 2026-12-16 (issue #80, milestone 3.0.0). The register is
-> built ([below](#the-register)); the engine does not serve it yet.
+> **Status:** agreed 2026-12-16 (issue #80, milestone 3.0.0); the shape of the field
+> revised 2026-12-21 (`Services`, pointing at the readings by index). The register is
+> built ([below](#the-register)) and served in `Services`.
 
 The Տօնացոյց prints a day's readings in one run of text. Rubrics in that run say
 which office or rite each reading belongs to, and sometimes at what hour it is
-read. This file records the fields that carry those labels in `ReadingsRefs`.
-For each decision it cites the print.
+read. This file records the field that carries those labels, `Services`. For
+each decision it cites the print.
 
 ## The fields
 
-Each `ReadingsRefs` entry gains four keys:
+`ReadingsList` stays one flat list of the day's readings, and `ReadingsRefs` one entry per
+`ReadingsList` entry, in the same order. `ReadingsRefs` carries what is true of a
+**reading** wherever it is read: its span, `citation`, `kind` and `ranges`. A new field,
+`Services`, carries the services, and points at the readings by their index. A client
+reads them together:
 
-```json
-{ "book": "John", "start_chapter": 20, "start_verse": 1, "end_chapter": 20, "end_verse": 18,
-  "citation": "John 20.1-18",
-  "kind": "gospel",
-  "service": {"id": "evening", "name": "Evening Office"},
-  "part":    {"id": "procession", "name": "Procession"},
-  "hour": 10 }
+```python
+for s in result["Services"]:
+    for r in s["readings"]:
+        ref = result["ReadingsRefs"][r["index"]]
 ```
 
-| Key | Type | Meaning |
-|---|---|---|
-| `kind` | `old_testament` \| `acts` \| `epistle` \| `gospel` | Which kind of book the reading comes from. |
-| `service` | `{id, name}` | The office or rite the reading is read in. |
-| `part` | `{id, name}` or `null` | A named section inside that service, when the book marks one **and** prints readings in it. |
-| `hour` | integer or `null` | The hour the book says the service starts. Hours are counted from sunrise, so 9 is about 3 pm. It is `null` when the book prints no hour. |
+```json
+"Services": [
+  {"id": "evening", "name": "Evening Office", "hour": 10,
+   "readings": [
+     {"index": 1, "part": null, "basis": "rubric"},
+     {"index": 0, "part": {"id": "procession", "name": "Procession"}, "basis": "rubric"}]}
+]
+```
 
-`name` is localized by `language`. The ids come from a shipped catalog. They never
-change.
+| Where | Key | Type | Meaning |
+|---|---|---|---|
+| `ReadingsRefs[i]` | `kind` | `old_testament` \| `acts` \| `epistle` \| `gospel` | Which kind of book the reading comes from. |
+| `ReadingsRefs[i]` | `ranges` | list of `{book, start_chapter, start_verse, end_chapter, end_verse}` | Every range the citation names, in order. The entry's own span is the first. |
+| group | `id`, `name` | string, or `null` | The office or rite. `null` only in the last group, which holds the readings no rubric gives a service. |
+| group | `hour` | integer or `null` | The hour the book says the service starts. Hours are counted from sunrise, so 9 is about 3 pm. It is `null` when the book prints no hour. |
+| group | `readings` | list | The places the service reads a reading, in order. |
+| reading | `index` | integer | The reading's place in `ReadingsList` and `ReadingsRefs`. |
+| reading | `part` | `{id, name}` or `null` | A named section inside the service, when the book marks one **and** prints readings in it. |
+| reading | `basis` | `rubric` \| `items` \| `default` \| `reread` \| `inferred`, or `null` | What sets the service ([the register](#the-register)): `rubric` and `reread` are printed rubrics; `items` ([IR-13](inferred-rules.md#ir-13)) and `default` ([IR-14](inferred-rules.md#ir-14)) are our reading of the book; `inferred` is a reading an inferred rule moves out of the service its own row gives it (today only [IR-16](inferred-rules.md#ir-16), below). `null` in the last group. |
+
+**One citation, several ranges.** Every citation names one range but one: the Daniel/Azariah
+composite, «Daniel 3.1-23, Azariah. 1-68» (Jan 5 and Great Saturday). It is one entry whose
+`ranges` hold both, and whose own span is the first (Daniel 3:1-23). A consumer that fetches
+text reads `ranges`; one that reads only the span gets the first range. Once the readings
+are served on the 1895 Bible's numbering, the composite becomes one Daniel 3 range, and the
+split moves into the alignment; `ranges` then holds one range, with no change of shape.
+
+Each fact sits where it is true:
+
+- `hour` is a fact about the service on that day, so it is on the group. No day states two
+  hours for one service. Should a merge join a stated hour to none, the group takes the
+  stated one; none does today (the Annunciation's Midday, which states none, is dropped on
+  Great Thursday, [below](#ir-16-on-the-five-days)).
+- `basis` and `part` are facts about one place a reading is read, so they are on the
+  reading. `basis` can differ inside one service (the Annunciation's Liturgy holds
+  `reread` readings and `rubric` ones), and a part can recur inside one (Palm Sunday's
+  evening: unparted readings, the procession, the Andastan, then unparted readings again).
+- `basis` says what sets the **service** only. Where a part begins and ends (the Andastan
+  above all, [IR-15](inferred-rules.md#ir-15))
+  is our reading of the book either way.
+
+**One group per service.** The groups are in the order the day first reaches each service.
+A service the day comes back to would be merged into its first group, its readings in
+order; no day in 1924–2532 does that today. Where the Annunciation (Apr 7) falls on a
+movable day, the print gives the order:
+
+- The day's own order of offices governs, and the feast's readings join its morning office.
+  On Palm Sunday, Great Thursday, Great Friday, Great Saturday and Easter they come before
+  the day's Blessing, «եւ ապա սկսեա՛ զաւուր պատշաճն», "and then begin the day's own order"
+  (p487.009–017). On Lazarus Saturday and Great Monday to Wednesday the day's Blessing,
+  Book and Gospel come first, then the feast (p487.017–028). In the Fifty Days the day's
+  Gospel is read after the feast's Book and Gospel (p487.028–031). On the Sunday of the
+  World Church, the third Sunday of Eastertide (p489.022), the Andastan's Book and Gospel
+  and the Andastan come after the feast's Gospel, then the day's Gospel (p487.031–036).
+  `ReadingsList` already lists the readings in this order, so inside a service the
+  readings keep it.
+- The day's offices before its morning come first: Great Friday's night vigil, «՚ի գիշերին
+  հսկումն է» (p477.004), before its morning office (p477.089); Great Thursday's Absolution
+  at the third hour (p474.087) before its Midday at the sixth (p475.086).
+- A service only the feast has comes after the feast's service before it, or first: the
+  night of Palm Sunday, Great Saturday and Easter, which serves no reading of the day's
+  own, holds the feast alone (below).
+
+<a id="ir-16-on-the-five-days"></a>**The five days of p487.009–017 ([IR-16](inferred-rules.md#ir-16), an inferred
+rule).** On Palm Sunday, Great Thursday, Great Friday, Great Saturday and Easter the feast's
+readings are read **once**, at the start of the day's first office, and the feast's Midday,
+which on its own day reads the morning's readings again (p487.003–008), is dropped. The print
+reads them before the Blessing and then begins the day's own (p487.012–017) and says nothing
+of the feast's Midday on these days; both 2023 Օրացոյցs read the seven in Great Friday's
+night office (Etchmiadzin at its opening, Antelias after the canon head) and give its
+Midday to the Crucifixion alone. The first office
+is the night where the print opens the day with one, the morning otherwise:
+
+| Day | First office | Lines |
+|---|---|---|
+| Palm Sunday | night | «Ի գիշերին հսկումն է» (p471.041–042), its Blessing in the vigil (p471.045–046); the morning at p471.053 |
+| Great Thursday | morning | no night office printed: the day opens on its morning (p474.076–077) |
+| Great Friday | night | «՚ի գիշերին հսկումն է» (p477.004); the morning at p477.089 |
+| Great Saturday | night | «Ի գիշերին» (p479.078), its Blessing in the night («յառաջ քան զՕրհնութիւնն», p479.080–081); the morning at p479.085 |
+| Easter | night | «Ի ԳԻՇԵՐԻՆ հսկումն է» (p483.003–004). The register serves the vigil's own readings as the morning (p483.008), so the night holds the feast alone |
+
+Where the first office is the night, the service is not the one the feast's own rows give
+its readings (the morning), so they carry `basis: "inferred"`; on Great Thursday they stay
+`rubric`, first in the morning. In the night the feast's readings come before any of the
+night's own. `ReadingsList` and `ReadingsRefs` do not change.
+
+The rule is applied where the register is paired with the served days
+(`dev/print_pass/services.ir16`), so `reading_services.json` states it: on these days the
+p487.006 re-read rows are not paired, and on the four days with a night the feast's
+readings are `night`, `inferred`. In 1924–2532 it applies on 91 days (Palm Sunday 17, Great
+Thursday 24, Great Friday 18, Great Saturday 15, Easter 17) and drops 637 re-read entries;
+it moves 469 readings on 67 days (Palm Sunday 119, Great Friday 126, Great Saturday 105,
+Easter 119). In 2001–2027 it applies on 2007-04-07, 2012-04-07 (Great Saturday) and
+2023-04-07 (Great Friday): 21 dropped, 21 moved.
+
+So 2023-04-07 (Great Friday) runs: the night vigil, the feast's seven readings
+(`inferred`) and then the vigil's own; the morning, Great Friday's John 18:28-19:16; the
+Crucifixion; the Burial. There is no Midday.
+
+<a id="the-fifty-days"></a>**The Fifty Days (printed, p487.037–038).** When the Annunciation
+falls in the Fifty Days, the Sunday of the World Church included, the canon goes on: «Իսկ ՚ի
+ճաշուն եւ յերեկոյին՝ սաղմոսք եւ գիրք եւ աւետարանք յարութեան են», "at Midday and in the
+evening the psalms, Books and Gospels are the Resurrection's". So the feast's Midday repeat
+(the p487.006 re-read rows) is not read on those days; the day's own Midday is. This is the
+print, not an inferred rule, and it is kept apart from IR-16 in the code
+(`dev/print_pass/services.fifty_days`, `FIFTY_DAYS`). The feast's seven stay in the morning,
+before the day's Gospel (p487.028–031). It applies on 267 days in 1924–2532 (1,869 re-read
+entries dropped) and 12 in 2001–2027.
+
+The calendars to hand for such a day differ (the maintainer's corpus; line numbers of the
+extracted text). Constantinople's Օրացոյց for 2021-04-07 (the
+Wednesday of Easter week) follows the print: «Ճաշու գիրք եւ սաղմոս յարութեան են», and its
+Liturgy has only Acts 3:22-4:12, James 1:1-12 and Luke 24:36-40
+(Կոստանդնուպոլիս 2021, l. 1142–1143). Antelias's for the same day
+dissents: under «Ճշ. ընթ.» it lists the day's three and then «Գիրք եւ Աւետարան աւետման», the
+feast's seven (Անթիլիաս 2021, l. 2440–2445). The print governs.
+
+**A repeat is an index appearing again.** There is no repeat flag: "already seen" is
+computable, and `basis` says `reread` where a rubric reads a service's readings again. An
+index can come back in another group or in the same one (Palm Sunday's evening reads John
+12:12-23 at the door, p472.029, and after the Andastan, p473.072). Where the source serves
+one citation twice (Great Friday's Jeremiah 11:18-12:8 and Isaiah 52:13-53:12, once in the
+Crucifixion and once in the Burial), those are two readings with two indexes. A citation is
+therefore not an identity key within a day; the index is.
+
+**Every reading is in `Services`.** The readings no rule covers go in one last group whose
+`id`, `name` and `hour` are `null` ([below](#the-register)). Today a day with no readings has
+`"Services": []`; that is a fact about today, not a promise (see
+[Forward compatibility](#forward-compatibility)). An install without `reading_services.json`
+serves every reading in that last group: the same shape with nothing known.
+
+**What varies with `language`.** Today: the group and part `name`s, and, outside
+`Services`, `ReadingsList`, `Liturgical Day` and `Observances[].name`. The ids, `index`,
+`hour`, `basis` and every key of `ReadingsRefs` (`book`, the spans, `citation`, `kind`,
+`ranges`) are the same in both languages. `alignment`, which #78 adds to `ReadingsRefs`, will
+follow `language` too: the Nor Ejmiatsin Bible under `hy`, the KJV/NKJV under `en` (decided
+2026-12-21). The ids come from a shipped catalog. They never change.
+
+**`basis` is a string whose values may grow.** It says what sets the **service** of that
+place, nothing else. A client that switches over its values keeps a default branch. Two
+sibling keys on a reading are reserved: `rule`, to name the inferred rule a basis rests on
+(`items` is IR-13, `default` IR-14, `inferred` IR-16), and `lines`, the print lines that set
+it. Both come with #81 and its approved follow-up.
+
+### Forward compatibility
+
+3.x only adds. A client written against 3.0.0 keeps working if it follows these:
+
+- **`ReadingsList`, `ReadingsRefs` and `Services[].readings` hold scripture readings only.**
+  Every item of `readings` has an `index` into `ReadingsRefs`, so the client loop above stays
+  right in every 3.x.
+- **New kinds of item come in new keys beside them**: psalms, hymns, prayers, rubrics, and
+  a service's full order, never inside these three lists.
+- **A group may have no readings, and new groups may appear** on a day, in the day's order,
+  between the ones served today (a morning office with only psalms and hymns; a day with no
+  readings may then have groups). Find a group by its `id`, never by its position, and do
+  not read an empty `Services` as "no services".
+- **Ids and enum values only grow**: service and part ids, `kind`, and `basis`. Treat an
+  unknown id as a named service you have no mapping for, and an unknown value as unknown.
+- **Skip keys you do not know**, at every level.
 
 **An id translates the book's own word.** Each `service` or `part` id is the
 English for the term the Տօնացոյց prints. It is not a term borrowed from another
@@ -194,17 +347,23 @@ evening's:
 | p523.044 | Assumption, Liturgy | «Սաղմոս եւ գիրք առաւօտեանն է» (its own Gospel, Luke 2:1-7, follows) |
 | p524.010 | Assumption, evening | «Գիրք առաւօտեանն է» |
 
-Each reading the book points back to is listed **again** in `ReadingsRefs`, under
-the second service. It is **not** listed again in `ReadingsList`, which stays one
-entry per printed reading. Without the repeats, the Annunciation's and
-Etchmiadzin's Liturgies would have no readings.
+Each reading the book points back to appears **again** in `Services`, as a reading of the
+second service with the first reading's `index`. It is **not** listed again in
+`ReadingsList` or `ReadingsRefs`, which stay one entry per reading. Without the repeats, the
+Annunciation's and Etchmiadzin's Liturgies would have no readings. The p487.006 repeat is
+not paired where the Annunciation falls on Palm Sunday or a great day
+([IR-16](inferred-rules.md#ir-16), [above](#ir-16-on-the-five-days)).
 
-So the contiguity test reads: in `ReadingsRefs`, the readings of each service and
-part are in print order and contiguous. The only exceptions are these
-back-referenced repeats.
+So the contiguity test reads: where a day's readings come from one printed day, each
+service's readings are together and in the book's order. A day that reads two printed days
+(a fixed feast on a movable one) lists each day's readings in turn, and its services follow
+the order above. `tests/test_reading_services.py` pins the days whose `Services` reach a reading
+before one `ReadingsList` lists earlier (Easter week, the Ascension, the Assumption's
+fourth and seventh days, and the Annunciation in Easter week), and the days where a part
+recurs inside a service.
 
-A reading the book **prints** twice in one day, where the source serves it once, is
-listed again the same way: Easter's Mark 16:2-8 (midday), Acts 1:1-8 and John 20:1-18
+A reading the book **prints** twice in one day, where the source serves it once, appears
+again the same way: Easter's Mark 16:2-8 (midday), Acts 1:1-8 and John 20:1-18
 (evening); Pentecost's Acts 2:1-21 (midday, evening) and John 14:15-24 (dismissal);
 Ascension's Acts 1:1-14 (morning Andastan).
 
@@ -237,7 +396,8 @@ How the draft reads the rubrics, beyond the sections above:
   pp. 496–497); the text is read in the book's order.
 - A day starts at a weekday, a canon («Կանոն»), an ordinal day or feast («Երկրորդ
   աւուր», «Երրորդ տօն»), «Ապա սրբոյն …», or a line listed in `DAY_STARTS`.
-- **How we read the Andastan** (a reading of the book, not a printed rule): it holds the
+- **How we read the Andastan** (a reading of the book, not a printed rule;
+  [IR-15](inferred-rules.md#ir-15)): it holds the
   readings after the last psalm before «տեառնագրեսցեն զանդաստանն», unless a part starts
   after that psalm. So where a procession is followed at once by a psalm and then the
   readings, the readings are the Andastan's, not the procession's. For example: the
@@ -249,11 +409,14 @@ How the draft reads the rubrics, beyond the sections above:
   morning-office items do («ահ.», «Հարց», «Մեծ.», «Մկք.», «Իւղաբերից աւետարան»), those
   readings are `morning` (see "The first reading of a day with no rubric" below). The book
   does not say "morning" there; the items are the morning office's, so this is our
-  reading of the book. Such rows have `rule` `items`, and `rubric` names the items' line.
-  Which days the rule should cover is with the maintainer.
+  reading of the book
+  ([IR-13](inferred-rules.md#ir-13)).
+  Such rows have `rule` `items`, and `rubric` names the items' line.
 - **`default` (12 rows).** A day that prints a Liturgy's readings (an Apostle, an
   Alleluia) after morning-office items, with no «Ճաշու» or «Առաւօտու» after them, reads
-  them at `midday` (p525.053, the Advent-week days of p549). They have no rubric.
+  them at `midday` (p525.053, and the days of the Fast of the Nativity and Theophany,
+  p549.033–034). They have no rubric
+  ([IR-14](inferred-rules.md#ir-14)).
 - A reading starts where its book is named, so a rubric earlier on the same line governs
   it («Արձակման աւետարան Մարկ. Ա. 14», p488.018). «Արձակման աւետ.» is the dismissal too.
 - A gathering the book times or names (`STARTS`) covers its line, so «Իսկ յերեկոյին ՚ի
@@ -337,23 +500,42 @@ vigils, which stay on the feast's date. p462.056 dates the Presentation's eve
 block «Ի փետրուարի 13 աւուր. յերեկոյին» ("on the 13th of February, in the
 evening"), so it is served on Feb 13. Feb 14 reads those six readings again as its
 morning's: p463.051 «ընթեռնուցուն զերեկոյեան գիրքն եւ զաւետարանն» ("let them read
-the evening's Book and Gospel"), so they are listed again on Feb 14, under `morning`. This is the opposite of Catena's
+the evening's Book and Gospel"), so on Feb 14 they appear again in `Services`, under
+`morning`. This is the opposite of Catena's
 Coptic data, which lists an eve's Vespers under the feast it leads into. Parishes
 usually hold night vigils the evening before; the date still follows the book.
 
 ## Mapping to clients
 
-The book's ids map to a client's groups in a table like this one. Each table
-lives beside its client's integration docs, not in the API:
+The book's ids map to a client's groups in a table like this one. Each table lives beside
+its client's integration docs, not in the API. A client walks `Services`, maps each
+group's `id` (and each reading's `part.id`) to its own key, and fills its slots from
+`ReadingsRefs[index].kind`.
 
-| Our `service` | Catena group (proposed) |
+Key the table on `(service, part)`, not on the service alone: Easter's evening has five
+Gospels, across the procession, the requiem, the Andastan and the dismissal, so one
+`gospel` slot cannot hold them. Each part needs its own entry (for Catena, its own
+`service_titles` entry).
+
+| Our `(service, part)` | Catena group (proposed) |
 |---|---|
-| `night` | to agree with Catena |
-| `morning` | `matins` |
-| `midday` | `liturgy` |
-| `evening` | `vespers` |
-| `lamplighting` | `liturgy` (Eve Liturgy) |
+| `(night, —)` | none: Catena has no key for it, to agree with Catena |
+| `(morning, —)` | `matins` |
+| `(morning, procession \| blessing_of_the_fields \| requiem)` | `matins`, each part its own `service_titles` entry |
+| `(midday, —)` | `liturgy` |
+| `(evening, —)` | `vespers` |
+| `(evening, procession \| requiem \| blessing_of_the_fields \| dismissal)` | `vespers`, each part its own `service_titles` entry |
+| `(lamplighting, —)` | `liturgy` (Eve Liturgy) |
 | rites (`crucifixion`, `burial`, …) | a named service with its own `service_titles` entry |
+
+Collisions are the client's to resolve, in its table:
+
+- `midday` and `lamplighting` both map to `liturgy`. No day in 1924–2532 has both today;
+  a client's table should still say which wins.
+- `night` has no Catena key.
+
+Catena lists an eve's Vespers under the feast it leads into. To do the same, a client takes
+the `evening` group of the day before (D−1) for the feast on D ([Dates](#dates)).
 
 ## Where this differs from Companion
 

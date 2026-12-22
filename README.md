@@ -226,18 +226,28 @@ curl "https://lectionary.andylitalo.com/readings?date=2026-06-01"
     "Tone": "ԱԿ",
     "Number": 2
   },
-  "Readings": {
-    "Old Testament": ["Proverbs 31.29-31", "Isaiah 61.10-62.3"],
-    "Epistle": ["Romans 15.30-16.2"],
-    "Gospel": ["Matthew 10.26-33"]
-  },
   "ReadingsList": ["Proverbs 31.29-31", "Isaiah 61.10-62.3",
                    "Romans 15.30-16.2", "Matthew 10.26-33"],
   "ReadingsRefs": [
     {"book": "Proverbs", "start_chapter": 31, "start_verse": 29,
-     "end_chapter": 31, "end_verse": 31, "citation": "Proverbs 31.29-31"},
-    {"book": "Isaiah", "start_chapter": 61, "start_verse": 10,
-     "end_chapter": 62, "end_verse": 3, "citation": "Isaiah 61.10-62.3"}
+     "end_chapter": 31, "end_verse": 31, "citation": "Proverbs 31.29-31",
+     "kind": "old_testament",
+     "ranges": [{"book": "Proverbs", "start_chapter": 31, "start_verse": 29,
+                 "end_chapter": 31, "end_verse": 31}]},
+    …,
+    {"book": "Matthew", "start_chapter": 10, "start_verse": 26,
+     "end_chapter": 10, "end_verse": 33, "citation": "Matthew 10.26-33",
+     "kind": "gospel",
+     "ranges": [{"book": "Matthew", "start_chapter": 10, "start_verse": 26,
+                 "end_chapter": 10, "end_verse": 33}]}
+  ],
+  "Services": [
+    {"id": "midday", "name": "Midday Office", "hour": null,
+     "readings": [
+       {"index": 0, "part": null, "basis": "rubric"},
+       {"index": 1, "part": null, "basis": "rubric"},
+       {"index": 2, "part": null, "basis": "rubric"},
+       {"index": 3, "part": null, "basis": "rubric"}]}
   ],
   "Observances": [
     {"id": "hripsime_and_her_companions", "name": "Sts. Hripsime and Her Companions",
@@ -249,12 +259,128 @@ curl "https://lectionary.andylitalo.com/readings?date=2026-06-01"
 ```
 
 `ReadingsRefs` gives the same readings as structured
-`{book, start_chapter, start_verse, end_chapter, end_verse, citation}` dicts, one per
-sub-reference, so a consumer does not have to parse citation strings like
-`"Mark 15.42-16.1"` back apart itself. `book` is always the English head, independent
-of `language`. A composite citation — currently only the Daniel/Azariah
-reading, `"Daniel 3.1-23, Azariah. 1-68"` — expands to two dicts sharing that
-`citation` string, the back-pointer to their shared `ReadingsList` entry.
+`{book, start_chapter, start_verse, end_chapter, end_verse, citation, kind, ranges}` dicts,
+so a consumer does not have to parse citation strings like `"Mark 15.42-16.1"` back apart
+itself. It is **one entry per `ReadingsList` entry, in the same order**. `book` is always
+the English head and `kind` (`old_testament`, `acts`, `epistle` or `gospel`) is English too,
+whatever the `language`. `ranges` (since 3.0.0) lists every range the citation names, each
+with the five span keys, and the entry's own span is the first of them. Every citation
+names one range but the Daniel/Azariah composite, `"Daniel 3.1-23, Azariah. 1-68"` (Jan 5
+and Great Saturday): one entry, spanning Daniel 3.1-23, with `ranges` holding Daniel 3.1-23
+and Azariah 1-68. Read `ranges` to fetch the text.
+
+#### `Services`: which service each reading is read in
+
+`Services` (since 3.0.0) says, from the printed Տօնացոյց's rubrics, which service of the
+day each reading is read in. It points at the readings by index; it does not copy them:
+
+```python
+for s in reading["Services"]:
+    for r in s["readings"]:
+        ref = reading["ReadingsRefs"][r["index"]]
+```
+
+| Key | Value |
+|---|---|
+| `id`, `name` | the service: `night`, `morning`, `midday` (the Liturgy's readings), `evening`, `lamplighting` (Ճրագալոյց), `prefeast`, or a rite (`blessing_of_water`, `washing_of_feet`, `crucifixion`, `burial`, …); `null` in the last group (below) |
+| `hour` | the hour the book gathers the service at (counted from sunrise: 9 is about 3 pm), or `null` where it prints none |
+| `readings` | the places the service reads a reading, in order |
+| `readings[].index` | the reading's place in `ReadingsList` and `ReadingsRefs` |
+| `readings[].part` | `{id, name}` or `null`: `procession`, `blessing_of_the_fields` (Անդաստան), `requiem` or `dismissal`, where the book prints readings inside one |
+| `readings[].basis` | what sets the service: `rubric` (a service word or a stated gathering in the print), `reread` (a rubric that reads another service's readings again), or `items` and `default`, which are **our reading of the book, not a printed rubric** ([IR-13](docs/sources/inferred-rules.md#ir-13), [IR-14](docs/sources/inferred-rules.md#ir-14)): `items` where morning-office items, and no service word, come before a day's first readings (`morning`), `default` where a Liturgy's readings follow them with no rubric (`midday`); `inferred` where an inferred rule moves a reading out of the service its own row gives it (today only [IR-16](docs/sources/inferred-rules.md#ir-16), below). `null` in the last group |
+
+- **One group per service, in the order the day first reaches it.** A service the day
+  comes back to would be merged into its first group (no day does today). Where the
+  Annunciation (Apr 7) falls on a movable day, the print orders the day: the day's offices,
+  in the day's order, with the feast's readings in the day's morning office where the
+  Canon of the Annunciation puts them (before the day's own on Palm Sunday and the great
+  days, after them on Lazarus Saturday and Great Monday to Wednesday, before the day's
+  Gospel in the Fifty Days; p487.009–036).
+- **The Annunciation on Palm Sunday, Great Thursday, Great Friday, Great Saturday or
+  Easter** ([IR-16](docs/sources/inferred-rules.md#ir-16), an inferred rule): the feast's
+  readings are read once, at the start of the day's first office, and the feast's Midday
+  repeat is dropped. The first office is the night on Palm Sunday (p471.041), Great
+  Friday (p477.004), Great Saturday (p479.078) and Easter (p483.003), where the feast's
+  readings carry `basis: "inferred"` and come before the night's own, and the morning on
+  Great Thursday (p474.076–077). So Great Friday 2023-04-07 is night (the feast's seven, then
+  the vigil's), morning, Crucifixion, Burial, with no Midday. `ReadingsList` and
+  `ReadingsRefs` are unchanged.
+- **The Annunciation in the Fifty Days**, the Sunday of the World Church included: the
+  print gives Midday and evening to the Resurrection (p487.037–038), so the feast's Midday
+  repeat is not read; its seven stay in the morning, before the day's Gospel.
+- **A repeat is an index appearing again**, in another group or in the same one. The book
+  has a service read another's readings again («Սաղմոս եւ Գիրք եւ Աւետարան՝ առաւօտեանն
+  է», "psalm, book and gospel are the morning's"), or prints a reading twice where the
+  source serves it once; `ReadingsList` and `ReadingsRefs` still list it once. Palm
+  Sunday's evening reads John 12.12-23 twice. Where the source itself serves a citation
+  twice (Great Friday's Jeremiah 11.18-12.8 and Isaiah 52.13-53.12), those are two
+  readings with two indexes.
+- **Every reading is in `Services` at least once.** Readings no rubric gives a service go
+  in a last group whose `id`, `name` and `hour` are `null`: in 1924–2532, Palm Sunday's
+  John 12.44-50 and Etchmiadzin's Matthew 14.27-36, which the book prints only on other
+  days. Today a day with no readings has `"Services": []` (a fact about today, not a
+  promise: see forward compatibility below), and an install without
+  `reading_services.json` serves every reading in that last group.
+- `basis` says what sets the **service** only, and is a string whose values may grow:
+  keep a default branch. Where a reading sits inside a part (the Andastan above all) is
+  our reading of where the print's part begins and ends
+  ([IR-15](docs/sources/inferred-rules.md#ir-15)). Two sibling keys are reserved on a
+  reading: `rule` (the inferred rule a basis rests on) and `lines` (the print lines that
+  set it), coming with #81.
+- **Language.** `name` (of groups and parts) is in `language`, as are `ReadingsList`,
+  `Liturgical Day` and `Observances[].name`. Ids, `index`, `hour`, `basis` and every key
+  of `ReadingsRefs` are the same in both languages today. `alignment`, which #78 adds to
+  `ReadingsRefs`, will follow `language` (Nor Ejmiatsin under `hy`, KJV/NKJV under `en`).
+  The ids are [`docs/sources/service-catalog.tsv`](docs/sources/service-catalog.tsv)'s.
+- **Dates.** A reading is served on the date the Տօնացոյց gives its service, vigils
+  included. A client that lists an eve's office under the feast it leads into (Catena's
+  convention) takes the `evening` group of the day before.
+
+##### Forward compatibility
+
+3.x only adds. A client written against 3.0.0 keeps working if it follows these:
+
+- `ReadingsList`, `ReadingsRefs` and `Services[].readings` hold **scripture readings only**;
+  every item of `readings` has an `index` into `ReadingsRefs`.
+- New kinds of item (psalms, hymns, prayers, rubrics) come in **new keys** beside them,
+  never inside them.
+- **A group may have no readings, and new groups may appear** on a day, between today's.
+  Find a group by its `id`, never by its position, and do not read an empty `Services` as
+  "no services".
+- **Ids and enum values only grow** (service and part ids, `kind`, `basis`): treat an
+  unknown one as unknown, not as an error.
+- **Skip keys you do not know**, at every level.
+
+A multi-service day, Easter (2026-04-05; `ReadingsList` 0 is John 20.1-18, 1 Acts 1.1-8,
+2 Mark 16.2-8, 9 Acts 1.15-26, 10 Luke 24.13-35):
+
+```json
+"Services": [
+  {"id": "morning", "name": "Morning Office", "hour": null,
+   "readings": [
+     {"index": 0, "part": null, "basis": "items"},
+     {"index": 1, "part": {"id": "procession", "name": "Procession"}, "basis": "items"},
+     …,
+     {"index": 8, "part": {"id": "requiem", "name": "Requiem"}, "basis": "items"}]},
+  {"id": "midday", "name": "Midday Office", "hour": null,
+   "readings": [
+     {"index": 9, "part": null, "basis": "rubric"},
+     {"index": 2, "part": null, "basis": "rubric"}]},
+  {"id": "evening", "name": "Evening Office", "hour": 10,
+   "readings": [
+     {"index": 1, "part": null, "basis": "rubric"},
+     {"index": 10, "part": null, "basis": "rubric"},
+     {"index": 0, "part": {"id": "procession", "name": "Procession"}, "basis": "rubric"},
+     …,
+     {"index": 13, "part": {"id": "dismissal", "name": "Dismissal"}, "basis": "rubric"}]}
+]
+```
+
+Easter's morning is `basis: "items"`: the print does not say "morning" there. The register
+behind `Services`, with the printed line of every rubric, is
+[`docs/sources/reading-services.tsv`](docs/sources/reading-services.tsv); the schema, its
+evidence and a mapping to clients' service names are in
+[`docs/sources/tonatsooyts-reading-services.md`](docs/sources/tonatsooyts-reading-services.md).
 
 English book heads are the NKJV's (since 3.0.0): `Acts`, `Romans`, `1 Corinthians`,
 `2 Corinthians`, `Galatians`, `Ephesians`, `Philippians`, `Colossians`,
@@ -263,7 +389,7 @@ English book heads are the NKJV's (since 3.0.0): `Acts`, `Romans`, `1 Corinthian
 source's longer heads (`Acts of the Apostles`, `St. Paul's Epistle to the Romans`,
 `St. John's First Epistle General`, …). Every other head except `Wisdom`, `Baruch`,
 `Judith`, `2 Maccabees` and `Azariah`, which the NKJV lacks and which keep their names,
-already matched it. The rename covers `ReadingsList`, `Readings`, and `ReadingsRefs`'
+already matched it. The rename covers `ReadingsList` and `ReadingsRefs`'
 `book` and `citation`; the table is `armenian_lectionary/book_names.py`.
 
 Citations are the printed Տօնացոյց's (since 3.0.0), in its own numbering: where it numbers
@@ -385,10 +511,17 @@ print(reading["Liturgical Day"])   # RESURRECTION OF OUR LORD JESUS CHRIST (East
 print(reading["Mode"])             # {'Tone': 'ԱՁ', 'Number': 1}
 print(reading["ReadingsList"])     # ['John 20.1-18', 'Acts 1.1-8', ...]
 print(reading["ReadingsRefs"][0])  # {'book': 'John', 'start_chapter': 20, 'start_verse': 1,
-                                    #  'end_chapter': 20, 'end_verse': 18, 'citation': 'John 20.1-18'}
+                                    #  'end_chapter': 20, 'end_verse': 18, 'citation': 'John 20.1-18',
+                                    #  'kind': 'gospel', 'ranges': [{'book': 'John', ...}]}
+for s in reading["Services"]:      # morning, midday, evening
+    for r in s["readings"]:
+        ref = reading["ReadingsRefs"][r["index"]]
+        print(s["name"], r["part"] and r["part"]["name"], ref["citation"])
 print(reading["ObservanceIds"])    # ['resurrection_of_our_lord'] -- stable across renames
 
-# Armenian names: pass language="hy" (default "en"). ReadingsRefs' "book" stays English.
+# Armenian: pass language="hy" (default "en"). ReadingsList and the names are in Armenian;
+# ReadingsRefs' keys are the same in both languages today (its coming `alignment` will
+# follow `language`), and in Services only the service and part names change.
 hy = armenian_lectionary.compute_armenian_lectionary(datetime.date(2026, 4, 5), language="hy")
 print(hy["Liturgical Day"])        # ՅԱՐՈՒԹԻՒՆ ՏԵԱՌՆ ՄԵՐՈՅ ՅԻՍՈՒՍԻ ՔՐԻՍՏՈՍԻ (Զատիկ)
 print(hy["ReadingsList"][0])       # Աւետարան ըստ Յովհաննէսի 20.1-18
