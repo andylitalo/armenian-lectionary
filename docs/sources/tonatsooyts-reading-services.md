@@ -49,7 +49,7 @@ for s in result["Services"]:
 | group | `readings` | list | The places the service reads a reading, in order. |
 | reading | `index` | integer | The reading's place in `ReadingsList` and `ReadingsRefs`. |
 | reading | `part` | `{id, name}` or `null` | A named section inside the service, when the book marks one **and** prints readings in it. |
-| reading | `basis` | `rubric` \| `items` \| `default` \| `reread`, or `null` | What sets the service ([the register](#the-register)): `rubric` and `reread` are printed rubrics; `items` ([IR-13](inferred-rules.md#ir-13-a-reading-after-the-morning-offices-items-is-read-at-the-morning-office)) and `default` ([IR-14](inferred-rules.md#ir-14-a-liturgys-readings-after-morning-items-with-no-ճաշու-after-them-are-the-middays)) are our reading of the book. `null` in the last group. |
+| reading | `basis` | `rubric` \| `items` \| `default` \| `reread` \| `inferred`, or `null` | What sets the service ([the register](#the-register)): `rubric` and `reread` are printed rubrics; `items` ([IR-13](inferred-rules.md#ir-13)) and `default` ([IR-14](inferred-rules.md#ir-14)) are our reading of the book; `inferred` is a reading an inferred rule moves out of the service its own row gives it (today only [IR-16](inferred-rules.md#ir-16), below). `null` in the last group. |
 
 **One citation, several ranges.** Every citation names one range but one: the Daniel/Azariah
 composite, «Daniel 3.1-23, Azariah. 1-68» (Jan 5 and Great Saturday). It is one entry whose
@@ -61,21 +61,21 @@ split moves into the alignment; `ranges` then holds one range, with no change of
 Each fact sits where it is true:
 
 - `hour` is a fact about the service on that day, so it is on the group. No day states two
-  hours for one service. One merge joins a stated hour to none: when the Annunciation falls
-  on Great Thursday, its Midday (no hour) joins the day's Midday at the sixth hour
-  (p475.086), and the group is at the sixth hour.
+  hours for one service. Should a merge join a stated hour to none, the group takes the
+  stated one; none does today (the Annunciation's Midday, which states none, is dropped on
+  Great Thursday, [below](#ir-16-on-the-five-days)).
 - `basis` and `part` are facts about one place a reading is read, so they are on the
   reading. `basis` can differ inside one service (the Annunciation's Liturgy holds
   `reread` readings and `rubric` ones), and a part can recur inside one (Palm Sunday's
   evening: unparted readings, the procession, the Andastan, then unparted readings again).
 - `basis` says what sets the **service** only. Where a part begins and ends (the Andastan
-  above all, [IR-15](inferred-rules.md#ir-15-the-andastan-holds-the-readings-between-the-last-psalm-and-the-signing-of-the-fields))
+  above all, [IR-15](inferred-rules.md#ir-15))
   is our reading of the book either way.
 
 **One group per service.** The groups are in the order the day first reaches each service.
 A service the day comes back to is merged into its first group, its readings in order. That
-happens only when the Annunciation (Apr 7) falls on a movable day (11 days in 2001–2027),
-and there the print gives the order:
+happens only when the Annunciation (Apr 7) falls on a movable day (8 days in 2001–2027 merge,
+all in the Fifty Days), and there the print gives the order:
 
 - The day's own order of offices governs, and the feast's readings join its morning office.
   On Palm Sunday, Great Thursday, Great Friday, Great Saturday and Easter they come before
@@ -90,11 +90,35 @@ and there the print gives the order:
 - The day's offices before its morning come first: Great Friday's night vigil, «՚ի գիշերին
   հսկումն է» (p477.004), before its morning office (p477.089); Great Thursday's Absolution
   at the third hour (p474.087) before its Midday at the sixth (p475.086).
-- A service only the feast has, its Midday (p487.003–008) on a day with none, comes after
-  the morning. On Great Friday the feast's Midday is kept ([IR-16](inferred-rules.md#ir-16-on-great-friday-the-annunciations-midday-readings-are-kept)).
+- A service only the feast has comes after the feast's service before it: Palm Sunday's
+  night vigil, which serves no reading of the day's own, holds the feast alone (below).
 
-So 2023-04-07 (Great Friday) runs: the night vigil; the morning, the feast's seven readings
-and then Great Friday's John 18:28-19:16; the feast's Midday; the Crucifixion; the Burial.
+<a id="ir-16-on-the-five-days"></a>**The five days of p487.009–017 ([IR-16](inferred-rules.md#ir-16), an inferred
+rule).** On Palm Sunday, Great Thursday, Great Friday, Great Saturday and Easter the feast's
+readings are read **once**, at the start of the day's first office, and the feast's Midday,
+which on its own day reads the morning's readings again (p487.003–008), is dropped. The print
+reads them before the Blessing and then begins the day's own (p487.012–017) and says nothing
+of the feast's Midday on these days; both 2023 Օրացոյցs read the seven at the opening of
+Great Friday's night office and give its Midday to the Crucifixion alone. The first office
+is the night vigil where the print opens the day with one, the morning otherwise:
+
+| Day | First office | Lines |
+|---|---|---|
+| Palm Sunday | night | «Ի գիշերին հսկումն է» (p471.041–042), its Blessing in the vigil (p471.045–046); the morning at p471.053 |
+| Great Thursday | morning | no vigil: the day opens on its morning (p474.076–077) |
+| Great Friday | night | «՚ի գիշերին հսկումն է» (p477.004); the morning at p477.089 |
+| Great Saturday | morning | the night only lights the lamp (p479.078–079), no vigil; the morning at p479.085 |
+| Easter | morning | the vigil (p483.003–004), which the register serves as the morning (p483.008) |
+
+Where the first office is the night vigil, the service is not the one the feast's own rows
+give its readings (the morning), so they carry `basis: "inferred"`; on the other three days
+they stay `rubric`. `ReadingsList` and `ReadingsRefs` do not change. The Fifty Days keep the
+feast's Midday for now (p487.037–038 gives their Midday and evening to the Resurrection);
+`engine._ANN_MIDDAY_NOT_REPEATED` is the one place that would change.
+
+So 2023-04-07 (Great Friday) runs: the night vigil, the feast's seven readings
+(`inferred`) and then the vigil's own; the morning, Great Friday's John 18:28-19:16; the
+Crucifixion; the Burial. There is no Midday.
 
 **A repeat is an index appearing again.** There is no repeat flag: "already seen" is
 computable, and `basis` says `reread` where a rubric reads a service's readings again. An
@@ -281,8 +305,8 @@ service's readings are together and in the book's order. A day that reads two pr
 (a fixed feast on a movable one) lists each day's readings in turn, and its services merge
 as above. `tests/test_reading_services.py` pins the days whose `Services` reach a reading
 before one `ReadingsList` lists earlier (Easter week, the Ascension, the Assumption's
-fourth and seventh days, the Annunciation in Easter week, and the Annunciation on Great
-Friday, whose night vigil comes first), and the days where a part recurs inside a service.
+fourth and seventh days, and the Annunciation in Easter week), and the days where a part
+recurs inside a service.
 
 A reading the book **prints** twice in one day, where the source serves it once, appears
 again the same way: Easter's Mark 16:2-8 (midday), Acts 1:1-8 and John 20:1-18
@@ -319,7 +343,7 @@ How the draft reads the rubrics, beyond the sections above:
 - A day starts at a weekday, a canon («Կանոն»), an ordinal day or feast («Երկրորդ
   աւուր», «Երրորդ տօն»), «Ապա սրբոյն …», or a line listed in `DAY_STARTS`.
 - **How we read the Andastan** (a reading of the book, not a printed rule;
-  [IR-15](inferred-rules.md#ir-15-the-andastan-holds-the-readings-between-the-last-psalm-and-the-signing-of-the-fields)): it holds the
+  [IR-15](inferred-rules.md#ir-15)): it holds the
   readings after the last psalm before «տեառնագրեսցեն զանդաստանն», unless a part starts
   after that psalm. So where a procession is followed at once by a psalm and then the
   readings, the readings are the Andastan's, not the procession's. For example: the
@@ -332,13 +356,13 @@ How the draft reads the rubrics, beyond the sections above:
   readings are `morning` (see "The first reading of a day with no rubric" below). The book
   does not say "morning" there; the items are the morning office's, so this is our
   reading of the book
-  ([IR-13](inferred-rules.md#ir-13-a-reading-after-the-morning-offices-items-is-read-at-the-morning-office)).
+  ([IR-13](inferred-rules.md#ir-13)).
   Such rows have `rule` `items`, and `rubric` names the items' line.
 - **`default` (12 rows).** A day that prints a Liturgy's readings (an Apostle, an
   Alleluia) after morning-office items, with no «Ճաշու» or «Առաւօտու» after them, reads
   them at `midday` (p525.053, and the days of the Fast of the Nativity and Theophany,
   p549.033–034). They have no rubric
-  ([IR-14](inferred-rules.md#ir-14-a-liturgys-readings-after-morning-items-with-no-ճաշու-after-them-are-the-middays)).
+  ([IR-14](inferred-rules.md#ir-14)).
 - A reading starts where its book is named, so a rubric earlier on the same line governs
   it («Արձակման աւետարան Մարկ. Ա. 14», p488.018). «Արձակման աւետ.» is the dismissal too.
 - A gathering the book times or names (`STARTS`) covers its line, so «Իսկ յերեկոյին ՚ի

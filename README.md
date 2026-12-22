@@ -287,7 +287,7 @@ for s in reading["Services"]:
 | `readings` | the places the service reads a reading, in order |
 | `readings[].index` | the reading's place in `ReadingsList` and `ReadingsRefs` |
 | `readings[].part` | `{id, name}` or `null`: `procession`, `blessing_of_the_fields` (Անդաստան), `requiem` or `dismissal`, where the book prints readings inside one |
-| `readings[].basis` | what sets the service: `rubric` (a service word or a stated gathering in the print), `reread` (a rubric that reads another service's readings again), or `items` and `default`, which are **our reading of the book, not a printed rubric** ([IR-13](docs/sources/inferred-rules.md#ir-13-a-reading-after-the-morning-offices-items-is-read-at-the-morning-office), [IR-14](docs/sources/inferred-rules.md#ir-14-a-liturgys-readings-after-morning-items-with-no-ճաշու-after-them-are-the-middays)): `items` where morning-office items, and no service word, come before a day's first readings (`morning`), `default` where a Liturgy's readings follow them with no rubric (`midday`). `null` in the last group |
+| `readings[].basis` | what sets the service: `rubric` (a service word or a stated gathering in the print), `reread` (a rubric that reads another service's readings again), or `items` and `default`, which are **our reading of the book, not a printed rubric** ([IR-13](docs/sources/inferred-rules.md#ir-13), [IR-14](docs/sources/inferred-rules.md#ir-14)): `items` where morning-office items, and no service word, come before a day's first readings (`morning`), `default` where a Liturgy's readings follow them with no rubric (`midday`); `inferred` where an inferred rule moves a reading out of the service its own row gives it (today only [IR-16](docs/sources/inferred-rules.md#ir-16), below). `null` in the last group |
 
 - **One group per service, in the order the day first reaches it.** A service the day
   comes back to is merged into its first group. That happens only when the Annunciation
@@ -295,8 +295,16 @@ for s in reading["Services"]:
   in the day's order, with the feast's readings in the day's morning office where the
   Canon of the Annunciation puts them (before the day's own on Palm Sunday and the great
   days, after them on Lazarus Saturday and Great Monday to Wednesday, before the day's
-  Gospel in the Fifty Days; p487.009–036). On Great Friday the night vigil comes first,
-  and the feast's Midday is kept after the morning.
+  Gospel in the Fifty Days; p487.009–036).
+- **The Annunciation on Palm Sunday, Great Thursday, Great Friday, Great Saturday or
+  Easter** ([IR-16](docs/sources/inferred-rules.md#ir-16), an inferred rule): the feast's
+  readings are read once, at the start of the day's first office, and the feast's Midday
+  repeat is dropped. The first office is the night vigil on Palm Sunday (p471.041) and
+  Great Friday (p477.004), where the feast's readings carry `basis: "inferred"`, and the
+  morning on the other three (Easter's vigil, p483.003, is its morning in the register).
+  So Great Friday 2023-04-07 is night (the feast's seven, then
+  the vigil's), morning, Crucifixion, Burial, with no Midday. `ReadingsList` and
+  `ReadingsRefs` are unchanged. The Fifty Days keep the feast's Midday for now.
 - **A repeat is an index appearing again**, in another group or in the same one. The book
   has a service read another's readings again («Սաղմոս եւ Գիրք եւ Աւետարան՝ առաւօտեանն
   է», "psalm, book and gospel are the morning's"), or prints a reading twice where the
@@ -311,7 +319,7 @@ for s in reading["Services"]:
   `reading_services.json` serves every reading in that last group.
 - `basis` says what sets the **service** only. Where a reading sits inside a part (the
   Andastan above all) is our reading of where the print's part begins and ends
-  ([IR-15](docs/sources/inferred-rules.md#ir-15-the-andastan-holds-the-readings-between-the-last-psalm-and-the-signing-of-the-fields)).
+  ([IR-15](docs/sources/inferred-rules.md#ir-15)).
 - **Forward compatibility.** Service and part ids are append-only: they never change or
   go away, but new ones may come, so treat an unknown id as a service you have no mapping
   for, and skip a key you do not know. `name` is in `language`; the ids are

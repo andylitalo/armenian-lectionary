@@ -294,46 +294,45 @@ FROZEN_IDS = {
                  "elevation_of_the_cross", "blessing_of_water", "blessing_of_grapes"},
     "parts": {"procession", "blessing_of_the_fields", "requiem", "dismissal"},
 }
-BASES = {"rubric", "items", "default", "reread"}
+# "inferred": a reading an inferred rule moves out of the service its own row gives it
+# (IR-16, engine._service_entries).
+BASES = {"rubric", "items", "default", "reread", "inferred"}
 SPAN = ("book", "start_chapter", "start_verse", "end_chapter", "end_verse")
 # The one citation that names two ranges (ReadingsRefs' "ranges").
 COMPOSITE = "Daniel 3.1-23, Azariah. 1-68"
 
 # Kinds of day in 1924-2532 (by ObservanceIds) where one service's readings come back
-# after another service's: the Annunciation on a movable day. Each merges into its
-# service's first group.
+# after another service's: the Annunciation in the Fifty Days, where the feast's Midday
+# reads its morning's readings again (p487.003-008) and the day's Midday follows. Each
+# merges into its service's first group. On the five days of p487.009-017 IR-16 reads the
+# feast once, in the day's first office, so none merges.
 MERGED = {
-    ("great_saturday", "eve_of_the_resurrection", "annunciation_to_the_virgin"),
     ("octave_of_easter_new", "annunciation_to_the_virgin"),
     ("twelfth_day_of_eastertide", "annunciation_to_the_virgin"),
     ("seventh_day_of_easter", "annunciation_to_the_virgin", "beheading_of_st_john"),
     ("eleventh_day_of_eastertide", "annunciation_to_the_virgin"),
-    ("great_friday", "passion_crucifixion_burial", "annunciation_to_the_virgin"),
     ("third_sunday_of_eastertide", "annunciation_to_the_virgin"),
     ("fourteenth_day_of_eastertide", "annunciation_to_the_virgin"),
-    ("great_thursday", "last_supper", "annunciation_to_the_virgin"),
     ("tenth_day_of_eastertide", "annunciation_to_the_virgin"),
     ("sixth_day_of_easter", "annunciation_to_the_virgin"),
-    ("palm_sunday", "annunciation_to_the_virgin"),
     ("thirteenth_day_of_eastertide", "annunciation_to_the_virgin"),
     ("ninth_day_of_eastertide", "annunciation_to_the_virgin"),
-    ("resurrection_of_our_lord", "annunciation_to_the_virgin"),
     ("sixteenth_day_of_eastertide", "annunciation_to_the_virgin"),
     ("seventeenth_day_of_eastertide", "annunciation_to_the_virgin"),
 }
-# Merged services whose entries state an hour in one place and none in another: Great
-# Thursday's Midday at the sixth hour (p475.086) and the Annunciation's, which states none.
-MIXED_HOURS = {(("great_thursday", "last_supper", "annunciation_to_the_virgin"), "midday")}
+# Merged services whose entries state an hour in one place and none in another (the group
+# takes the stated one). None since IR-16 drops the Annunciation's Midday, which states no
+# hour, from Great Thursday's Midday at the sixth hour (p475.086).
+MIXED_HOURS = set()
 
-# The 11 dates of 2001-2027 that merge.
+# The 8 dates of 2001-2027 that merge.
 MERGED_DATES = {datetime.date(y, 4, 7) for y in (
-    2002, 2005, 2007, 2008, 2012, 2013, 2016, 2018, 2023, 2024, 2027)}
+    2002, 2005, 2008, 2013, 2016, 2018, 2024, 2027)}
 
 # Kinds of day whose Services meet a reading (its first place in Services) before a reading
 # ReadingsList lists earlier. A reading the source serves once and the book prints in an
 # earlier service as well is placed at the earlier service (Easter week, the Ascension's
-# Andastan, the Assumption's 4th and 7th days); the Annunciation in Easter week; and Great
-# Friday's night vigil, which comes before the morning that reads the Annunciation first.
+# Andastan, the Assumption's 4th and 7th days); and the Annunciation in Easter week.
 OUT_OF_LIST_ORDER = {
     ("second_day_of_easter", "remembrance_of_the_dead"),
     ("second_day_of_easter", "annunciation_to_the_virgin", "remembrance_of_the_dead"),
@@ -347,7 +346,6 @@ OUT_OF_LIST_ORDER = {
     ("fifth_day_of_easter", "remembrance_of_the_armenian_genocide"),
     ("fortieth_day_of_eastertide", "ascension_of_our_lord"),
     ("fourth_day_of_assumption",), ("seventh_day_of_assumption",),
-    ("great_friday", "passion_crucifixion_burial", "annunciation_to_the_virgin"),
 }
 
 # Kinds of day where a service's readings leave a part and come back to it (F7 of the schema
@@ -361,8 +359,9 @@ RECURRING_PARTS = {
 }
 
 # Register repeats in 1924-2532: Services readings beyond one per reading, summed over days
-# (2,052 in 2001-2027).
-REPEATS = 46284
+# (2,031 in 2001-2027), less the Annunciation's Midday (7 readings) on the 91 days IR-16
+# drops it.
+REPEATS = 45647
 # Days in 1924-2532 with a reading whose basis is our reading of the book, not a rubric:
 # ratchets, which may only go down (457 and 117 days in 2001-2027).
 ITEMS_DAYS_CAP = 10336
@@ -372,6 +371,10 @@ DEFAULT_DAYS_CAP = 2612
 # The Canon of the Annunciation (First Volume p486.055-p487.041) on a movable day, by the
 # day's Easter offset: where the feast's readings go in the day's morning office.
 ANN_FEAST_FIRST = {-7, -3, -2, -1, 0}       # p487.009-017: before the day's Blessing
+# On those five days the feast is read once, at the start of the day's first office, and its
+# Midday repeat is dropped (inferred rule IR-16): the night vigil on Palm Sunday (p471.041)
+# and Great Friday (p477.004), the morning on the others.
+ANN_FIRST_OFFICE = {-7: "night", -3: "morning", -2: "night", -1: "morning", 0: "morning"}
 ANN_DAY_FIRST = {-8, -6, -5, -4}            # p487.017-028: after the day's Book and Gospel
 ANN_WORLD_CHURCH_SUNDAY = 14                # p487.031-036: the Andastan's, then the day's
 #   Gospel; offsets 1-49 otherwise are the Fifty Days (p487.028-031): the day's Gospel
@@ -433,21 +436,26 @@ class TestTheServicesShape(unittest.TestCase):
         data = ReadingServices.load()
         total = 0
         for (readings, ids), sv in _served_services().items():
-            again = sum(e.again for e in data.entries(readings, ids))
+            served = engine._service_entries(list(readings), list(ids))
+            again = sum(e.again for e in served)
             self.assertEqual(len(_readings(sv)) - len(readings), again, ids)
+            # The register's repeats, less the Annunciation's Midday where IR-16 drops it.
+            dropped = sum(e.again for e in data.entries(readings, ids)) - again
+            self.assertEqual(dropped, 7 if set(ids) & engine._ANN_MIDDAY_NOT_REPEATED
+                             and "annunciation_to_the_virgin" in ids else 0, ids)
             total += again * _days()[(readings, ids)][0]
         self.assertEqual(total, REPEATS)
 
     def test_one_group_per_service_and_one_hour_per_service(self):
-        data = ReadingServices.load()
         merged, mixed = set(), set()
         for (readings, ids), sv in _served_services().items():
+            served = engine._service_entries(list(readings), list(ids))
             sids = [g["id"] for g in sv]
             self.assertEqual(len(sids), len(set(sids)), ids)
             # A service's hour is the same wherever the day states one; a merge may join
             # a stated hour to none (MIXED_HOURS), and the group takes the stated one.
             hours = {}
-            for e in data.entries(readings, ids):
+            for e in served:
                 if e.assignment:
                     hours.setdefault(e.assignment.service, set()).add(e.assignment.hour)
             for g in sv:
@@ -457,7 +465,7 @@ class TestTheServicesShape(unittest.TestCase):
                     self.assertEqual(g["hour"], min(stated) if stated else None, ids)
                     if len(hours[g["id"]]) > 1:
                         mixed.add((ids, g["id"]))
-            seq = [e.assignment.service for e in data.entries(readings, ids) if e.assignment]
+            seq = [e.assignment.service for e in served if e.assignment]
             runs = [s for k, s in enumerate(seq) if k == 0 or seq[k - 1] != s]
             if len(runs) != len(set(runs)):
                 merged.add(ids)
@@ -505,8 +513,9 @@ class TestTheServicesShape(unittest.TestCase):
 
 class TestTheAnnunciationFollowsItsCanon(unittest.TestCase):
     """Every kind of day in 1924-2532 the Annunciation joins to a movable day: its readings
-    take the place in the day's morning office that p487.009-036 gives them, and the
-    services are the day's, in the day's order (``engine._annunciation_service_order``)."""
+    take the place in the day's office that p487.009-036 gives them (IR-16 on the five days
+    of p487.009-017), and the services are the day's, in the day's order
+    (``engine._annunciation_service_order``)."""
 
     @classmethod
     def setUpClass(cls):
@@ -519,13 +528,14 @@ class TestTheAnnunciationFollowsItsCanon(unittest.TestCase):
             offset = (first - engine.calculate_gregorian_easter(first.year)).days
             groups_ = {g["id"]: [("A" if readings[r["index"]] in feast else "D",
                                   r["part"] and r["part"]["id"],
-                                  engine._readings_refs([readings[r["index"]]])[0]["kind"])
+                                  engine._readings_refs([readings[r["index"]]])[0]["kind"],
+                                  r["basis"])
                                  for r in g["readings"]] for g in sv}
             cls.days.append((offset, ids, [g["id"] for g in sv], groups_))
 
     @staticmethod
     def runs(rows):
-        tags = [t for t, _, _ in rows]
+        tags = [t for t, *_ in rows]
         return "".join(t for k, t in enumerate(tags) if k == 0 or tags[k - 1] != t)
 
     def test_every_offset_is_covered(self):
@@ -537,10 +547,32 @@ class TestTheAnnunciationFollowsItsCanon(unittest.TestCase):
 
     def test_the_feast_before_the_day_on_palm_sunday_and_the_great_days(self):
         # p487.009-017: «յառաջ քան զօրհնութիւնն … եւ ապա զգիրքն եւ զաւետարանն կարդա … Եւ
-        # ապա սկսեա՛ զաւուր պատշաճն».
+        # ապա սկսեա՛ զաւուր պատշաճն». IR-16: once, at the start of the day's first office;
+        # where that is the night vigil, which their own rows do not give them, the basis
+        # is "inferred".
+        found = set()
+        for offset, ids, order, groups_ in self.days:
+            if offset not in ANN_FEAST_FIRST:
+                continue
+            found.add(offset)
+            first = ANN_FIRST_OFFICE[offset]
+            self.assertEqual(order[0], first, ids)
+            rows = groups_[first]
+            self.assertEqual([t for t, *_ in rows[:7]], ["A"] * 7, ids)
+            self.assertEqual({b for *_, b in rows[:7]},
+                             {"inferred" if first == "night" else "rubric"}, ids)
+            self.assertEqual(self.runs(rows), "A" if offset == -7 else "AD", ids)
+            # Read once: no other group reads a feast reading.
+            for sid, rows_ in groups_.items():
+                if sid != first:
+                    self.assertNotIn("A", self.runs(rows_), (ids, sid))
+        self.assertEqual(found, ANN_FEAST_FIRST)
+
+    def test_only_ir_16_reads_inferred(self):
         for offset, ids, _, groups_ in self.days:
-            if offset in ANN_FEAST_FIRST:
-                self.assertEqual(self.runs(groups_["morning"]), "AD", ids)
+            moved = [t for rows in groups_.values() for t, *_, b in rows if b == "inferred"]
+            self.assertEqual(moved, ["A"] * 7 if ANN_FIRST_OFFICE.get(offset) == "night"
+                             else [], ids)
 
     def test_the_day_before_the_feast_on_lazarus_saturday_and_great_mon_to_wed(self):
         # p487.017-028: the day's Blessing, Book and Gospel, «Եւ ապա սկսեա՛ զտօն Աւետեացն».
@@ -557,7 +589,7 @@ class TestTheAnnunciationFollowsItsCanon(unittest.TestCase):
                 continue
             morning = groups_["morning"]
             self.assertIn(self.runs(morning), {"AD", "DAD"}, ids)
-            before = [k for t, _, k in morning[:[t for t, _, _ in morning].index("A")]]
+            before = [k for t, _, k, _ in morning[:[t for t, *_ in morning].index("A")]]
             self.assertNotIn("gospel", before, ids)
             self.assertEqual(morning[-1][2], "gospel", ids)
 
@@ -571,7 +603,7 @@ class TestTheAnnunciationFollowsItsCanon(unittest.TestCase):
             found = True
             morning = groups_["morning"]
             self.assertEqual(self.runs(morning), "AD", ids)
-            day = [(p, k) for t, p, k in morning if t == "D"]
+            day = [(p, k) for t, p, k, _ in morning if t == "D"]
             self.assertEqual(day[-1], (None, "gospel"), ids)
             self.assertTrue(all(p == "blessing_of_the_fields" for p, _ in day[:-1]), ids)
             self.assertIn("gospel", [k for _, k in day[:-1]], ids)
@@ -585,15 +617,18 @@ class TestTheAnnunciationFollowsItsCanon(unittest.TestCase):
 
     def test_the_services_are_the_days_in_the_days_order(self):
         orders = {o: order for o, _, order, _ in self.days}
-        # Great Friday's night vigil (p477.004) before the morning; the feast's Midday,
-        # kept (IR-16), after the morning.
-        self.assertEqual(orders[-2], ["night", "morning", "midday", "crucifixion", "burial"])
+        # Great Friday's night vigil (p477.004) before the morning, and no Midday: IR-16
+        # drops the feast's, and the Crucifixion is the day's (p478.037).
+        self.assertEqual(orders[-2], ["night", "morning", "crucifixion", "burial"])
         # Great Thursday's Absolution at the third hour (p474.087) before the Midday at the
         # sixth (p475.086).
         self.assertEqual(orders[-3],
                          ["morning", "absolution_of_penitents", "midday", "washing_of_feet"])
-        self.assertEqual(orders[-1], ["morning", "midday", "lamplighting"])
-        self.assertEqual(orders[-7], ["morning", "midday", "evening", None])
+        self.assertEqual(orders[-1], ["morning", "lamplighting"])
+        # Palm Sunday's night vigil (p471.041) holds the feast alone (IR-16).
+        self.assertEqual(orders[-7], ["night", "morning", "midday", "evening", None])
+        # Easter's vigil (p483.003) is the register's morning (p483.008).
+        self.assertEqual(orders[0], ["morning", "midday", "evening"])
         for offset in (-6, -5, -4):
             self.assertEqual(orders[offset], ["morning", "midday", "evening"], offset)
 
@@ -654,17 +689,18 @@ class TestTheEngineServesThem(unittest.TestCase):
             self.assertIn(c, burial)
 
     def test_the_annunciation_on_great_friday(self):
-        # p487.009-017: the feast's readings before the day's Blessing, then the day's own
-        # order; the day's night vigil (p477.004) comes before its morning. The feast's
-        # Midday is kept (IR-16), after the morning.
+        # p487.009-017 and IR-16: the feast's readings once, at the opening of the day's
+        # first office, the night vigil (p477.004), then the vigil's own; the morning
+        # (p477.089) reads the day's; no Midday.
         r = self.result(datetime.date(2023, 4, 7))
         shape = self.shape(r["Services"])
         self.assertEqual([s for s, _, _ in shape],
-                         ["night", "morning", "midday", "crucifixion", "burial"])
-        self.assertEqual([k for k, _, _ in shape[0][2]], list(range(7, 13)))
-        self.assertEqual([k for k, _, _ in shape[1][2]], [0, 1, 2, 3, 4, 5, 6, 13])
+                         ["night", "morning", "crucifixion", "burial"])
+        self.assertEqual(shape[0][2], [(k, None, "inferred") for k in range(7)]
+                         + [(k, None, "rubric") for k in range(7, 13)])
+        self.assertEqual(shape[1][2], [(13, None, "rubric")])
         self.assertEqual(r["ReadingsList"][13], "John 18.28-19.16")
-        self.assertEqual(shape[2][2], [(k, None, "reread") for k in range(7)])
+        self.assertEqual(sum(len(rs) for _, _, rs in shape), len(r["ReadingsList"]))
 
     def test_the_annunciation_on_great_thursday(self):
         # Great Thursday, Easter 2039-04-10: the merged Midday is at the sixth hour (p475.086).
@@ -676,13 +712,13 @@ class TestTheEngineServesThem(unittest.TestCase):
 
     def test_merge_days(self):
         # A service the day comes back to merges into its first group, and only on these
-        # 11 days in 2001-2027, every one of them April 7.
+        # 8 days in 2001-2027, every one of them April 7.
         data = ReadingServices.load()
         for year in range(2001, 2028):
             day = datetime.date(year, 4, 7)
             r = self.result(day)
             seq = [e.assignment.service
-                   for e in data.entries(r["ReadingsList"], r["ObservanceIds"])
+                   for e in engine._service_entries(r["ReadingsList"], r["ObservanceIds"])
                    if e.assignment]
             runs = [s for k, s in enumerate(seq) if k == 0 or seq[k - 1] != s]
             self.assertEqual(len(runs) != len(set(runs)), day in MERGED_DATES, day)

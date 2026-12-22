@@ -44,7 +44,9 @@ class Assignment:
     basis: str | None = None  # what sets the service: "rubric" (a service word or a
     #                           stated gathering), "items" (morning-office items before
     #                           the reading, no service word), "default" (no rubric: the
-    #                           Liturgy's readings) or "reread" (a rubric reading it again)
+    #                           Liturgy's readings), "reread" (a rubric reading it again)
+    #                           or, set by the engine only, "inferred" (an inferred rule
+    #                           moves it: IR-16, engine._service_entries)
 
 
 @dataclass(frozen=True)

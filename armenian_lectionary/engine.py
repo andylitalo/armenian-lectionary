@@ -26,6 +26,7 @@ import hashlib
 import json
 import os
 import re
+import dataclasses
 from dataclasses import dataclass
 from typing import Optional
 
@@ -33,7 +34,7 @@ from .book_names import served_citation, served_head
 from .observance_catalog import ObservanceCatalog
 from .observance_name import OBSERVANCE_SEP, ObservanceName
 from . import print_citations as _print_citations
-from .reading_services import ReadingServices, groups, load_catalog
+from .reading_services import Assignment, ReadingServices, groups, load_catalog
 
 DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                          "data", "lectionary_data.json")
@@ -3542,6 +3543,60 @@ _SERVICE_CATALOG = load_catalog()
 # The Annunciation's readings on a day it joins (Apr 7 on a movable day), served heads.
 _ANNUNCIATION_PROPER_SERVED = frozenset(served_citation(r) for r in _ANNUNCIATION_PROPER)
 
+# Inferred rule IR-16 (docs/sources/inferred-rules.md#ir-16), on the five days of
+# p487.009-017: the Annunciation's readings are read ONCE, at the start of the day's first
+# office. The print reads them "before the Blessing ... and then begin the day's own"
+# (p487.012-017) and says nothing of the feast's Midday, which on its own day reads the
+# morning's readings again (p487.003-008); both 2023 Օրացոյցs read the seven at the opening
+# of Great Friday's night office and give its Midday to the Crucifixion alone. The first
+# office is the night vigil where the print opens the day with one, the morning otherwise:
+#   Palm Sunday      night    «Ի գիշերին հսկումն է» (p471.041-042), its Blessing in the
+#                             vigil (p471.045-046); the morning at p471.053
+#   Great Thursday   morning  no vigil: the day opens on its morning (p474.076-077)
+#   Great Friday     night    «՚ի գիշերին հսկումն է» (p477.004); the morning at p477.089
+#   Great Saturday   morning  the night only lights the lamp (p479.078-079), no vigil;
+#                             the morning at p479.085
+#   Easter           morning  the vigil (p483.003-004) is the register's morning: it
+#                             serves the vigil's readings there (p483.008)
+# A reading this moves out of the service its own row gives it has basis "inferred".
+_ANN_FIRST_OFFICE = {
+    "palm_sunday": "night",
+    "great_thursday": "morning",
+    "great_friday": "night",
+    "great_saturday": "morning",
+    "resurrection_of_our_lord": "morning",
+}
+# The day ids on which the feast's Midday repeat (the p487.006 reread rows) is dropped: the
+# five days above. The Fifty Days keep it (p487.037-038 gives their Midday and evening to
+# the Resurrection) until the maintainer rules; to drop it there too, add their ids here.
+_ANN_MIDDAY_NOT_REPEATED = frozenset(_ANN_FIRST_OFFICE)
+
+
+def _service_entries(readings_list: list, observance_ids: list) -> list:
+    """The register's entries for the day (``ReadingServices.entries``), with IR-16 applied
+    where the Annunciation joins one of the days of p487.009-017 (``_ANN_FIRST_OFFICE``):
+    the feast's Midday repeat dropped (``_ANN_MIDDAY_NOT_REPEATED``) and its readings moved
+    to the day's first office, basis ``inferred``, where that is not the service their own
+    rows give them. ``ReadingsList`` is untouched: only ``Services`` reads these."""
+    entries = _READING_SERVICES.entries(readings_list, observance_ids)
+    ids = set(observance_ids)
+    if "annunciation_to_the_virgin" not in ids:
+        return entries
+    feast = _ANNUNCIATION_PROPER_SERVED
+    if ids & _ANN_MIDDAY_NOT_REPEATED:
+        entries = [e for e in entries
+                   if not (e.again and e.citation in feast and e.assignment
+                           and e.assignment.service == "midday")]
+    first = next((_ANN_FIRST_OFFICE[i] for i in observance_ids if i in _ANN_FIRST_OFFICE),
+                 None)
+    if first is None:
+        return entries
+    return [dataclasses.replace(e, assignment=Assignment(first, None, None, "inferred"))
+            if (e.citation in feast and not e.again and e.assignment
+                and e.assignment.service != first)
+            else e
+            for e in entries]
+
 
 def _annunciation_service_order(entries) -> list | None:
     """The order of the services on a day the Annunciation joins to a movable day, or
@@ -3551,8 +3606,10 @@ def _annunciation_service_order(entries) -> list | None:
     The day's own order of offices governs, and the feast's readings join it. The Canon of
     the Annunciation reads the feast's Book and Gospel inside the day's morning office: on
     Palm Sunday, Great Thursday, Great Friday, Great Saturday and Easter "before the
-    Blessing ... and then begin the day's own order" (p487.009-017); on Lazarus Saturday and
-    Great Monday to Wednesday after the day's Blessing, Book and Gospel (p487.017-028); in
+    Blessing ... and then begin the day's own order" (p487.009-017; by inferred rule IR-16
+    once, at the start of the day's first office, :func:`_service_entries`); on Lazarus
+    Saturday and Great Monday to Wednesday after the day's Blessing, Book and Gospel
+    (p487.017-028); in
     the Fifty Days with the day's Gospel after the feast's Book and Gospel (p487.028-031),
     and on the Sunday of the World Church with the Andastan's Book and Gospel between them
     (p487.031-036). ``ReadingsList`` (:func:`_annunciation_composite`) already lists the
@@ -3561,8 +3618,9 @@ def _annunciation_service_order(entries) -> list | None:
     before its morning, as Great Friday's night vigil (p477.004, before its morning office
     at p477.089), and Great Thursday's Absolution at the third hour (p474.087) before the
     Midday at the sixth (p475.086). So the services are the day's, in the day's order, and a
-    service only the feast has (its Midday, p487.003-008, where the day has none, as on
-    Great Friday) comes after the feast's service before it."""
+    service only the feast has (Palm Sunday's night vigil under IR-16, p471.041, which
+    serves no reading of its own) comes after the feast's service before it, or first.
+    ``entries`` are :func:`_service_entries`'s."""
     def order_of(es):
         return list(dict.fromkeys(e.assignment.service for e in es if e.assignment))
     feast = [e for e in entries if e.citation in _ANNUNCIATION_PROPER_SERVED]
@@ -3604,9 +3662,10 @@ def _services(readings_list: list, observance_ids: list, language: str) -> list:
     ``index`` is its place in ``ReadingsList`` and ``ReadingsRefs``, and a reading the book
     reads again, in another service or in the same one, is its index appearing again.
     ``part`` (``{"id", "name"}`` or ``None``) is the named section of the service,
-    ``basis`` what sets the service (``rubric``, ``items``, ``default`` or ``reread``;
-    ``None`` in the last group)."""
-    entries = _READING_SERVICES.entries(readings_list, observance_ids)
+    ``basis`` what sets the service (``rubric``, ``items``, ``default``, ``reread``, or
+    ``inferred`` where IR-16 moves the reading, :func:`_service_entries`; ``None`` in the
+    last group)."""
+    entries = _service_entries(readings_list, observance_ids)
     found = groups(entries)
     if "annunciation_to_the_virgin" in observance_ids:
         order = _annunciation_service_order(entries)
