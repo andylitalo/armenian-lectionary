@@ -67,6 +67,43 @@ class TestTheWitnessLoader(unittest.TestCase):
         self.assertEqual(wit.verse_counts(prov), {24: 3})
 
 
+class TestPartialVerses(unittest.TestCase):
+    """Where the print's words sit in their verses gives the partial flags (#121 review)."""
+
+    def test_a_start_after_more_than_dropped_words_is_partial(self):
+        self.assertEqual(align.partial_start([]), "")
+        self.assertEqual(align.partial_start(["եւ"]), "")                 # a conjunction
+        self.assertEqual(align.partial_start(["այսպէս", "ասէ", "տէր"]), "")  # a formula
+        self.assertEqual(align.partial_start(["որդեակ", "իմ"]), "")
+        self.assertEqual(align.partial_start(["չ", "ի"]), "")              # split letters
+        self.assertEqual(align.partial_start(["բառ", "բառ"]), "partial")
+        self.assertEqual(align.partial_start(["այսպէս", "ասէ", "տէր", "բառ", "բառ"]), "partial")
+
+    def test_a_dropped_temporal_clause_is_not_partial(self):
+        # The maintainer, 2026-12-22: the Ezekiel 3:16 type, like a formula.
+        self.assertEqual(align.partial_start(["եւ", "եղեւ", "յետ", "բառ", "բառ"]), "temporal")
+        self.assertEqual(align.partial_start(["եւ", "եղեւ", "յետ"] + ["բառ"] * 9), "partial")
+
+    def test_the_songs_speaker_rubric_is_not_partial(self):
+        rubric = align.song_rubric("Song of Solomon", "Հարսնն ասէ. Բառ բառ:")
+        self.assertEqual(rubric, ["հարսնն", "ասէ"])
+        self.assertEqual(align.partial_start(rubric, rubric), "")
+        self.assertEqual(align.partial_start(rubric + ["բառ", "բառ"], rubric), "partial")
+        self.assertEqual(align.song_rubric("Isaiah", "Հարսնն ասէ. Բառ:"), [])
+
+    def test_an_end_more_than_two_words_short_is_partial(self):
+        self.assertFalse(align.partial_end(["բառ", "բառ"], False))
+        self.assertTrue(align.partial_end(["բառ", "բառ", "բառ"], False))
+        # An epistle's subscription is not read.
+        self.assertFalse(align.partial_end(["առ", "բառ", "գրեցաւ", "բառ"], True))
+        self.assertTrue(align.partial_end(["առ", "բառ", "գրեցաւ", "բառ"], False))
+
+    def test_an_explicit_that_recurs_in_its_verse_ends_at_the_last(self):
+        vm = {(1, 1): wit.Verse("", ["սկիզբն", "վերջն", "մէջն", "վերջն"], pos=0)}
+        self.assertEqual(wit.locate(vm, {1}, ["վերջն"], (1, 1), "end")["widx"], 3)
+        self.assertEqual(wit.locate(vm, {1}, ["վերջն"], (1, 1), "start")["widx"], 1)
+
+
 class TestTheRegister(unittest.TestCase):
 
     @classmethod
@@ -174,6 +211,26 @@ class TestTheRegister(unittest.TestCase):
             r = ents[(served, "")]
             self.assertEqual((r["grabar"], r["kjv"], r["ne"], r["check"]), want, served)
         self.assertEqual(ents[("Azariah 1.1-68", "")]["kjv_fit"], "approximate")
+        # The #121 review and the maintainer's rulings of 2026-12-22: the served
+        # sub-reference -> (flags, KJV, KJV fit).
+        pins = {
+            "Luke 9.37-44": ("partial-end", "LUK 9:37-43", "exact"),
+            "Luke 9.44-50": ("partial-start", "LUK 9:43-50", "exact"),
+            "1 Samuel 3.21-4.18": ("partial-start", "1SA 4:1-18", "partial"),
+            "Isaiah 45.16-26": ("", "ISA 45:17-25", "partial"),
+            "Proverbs 15.27-32": ("partial-start", "PRO 16:6 + PRO 15:28 + PRO 16:7 + PRO 15:29 "
+                                  "+ PRO 16:8-9 + PRO 15:30 + PRO 15:32", "exact"),
+            "Romans 16.17-27": ("", "ROM 16:17-23 + ROM 16:25-27", "exact"),
+            "Malachi 3.1-2": ("partial-end", "MAL 3:1-2", "exact"),
+            "Colossians 3.15-4.4": ("partial-start", "COL 3:15-4:4", "exact"),
+            "Ezekiel 3.16-19": ("", "EZK 3:16-19", "exact"),
+            "Proverbs 8.12-21": ("", "PRO 8:12-21", "partial"),
+            "Proverbs 20.6-22": ("", "PRO 20:6-22", "partial"),
+            "Proverbs 2.1-3.10": ("", "PRO 2:1-3:10", "partial"),
+        }
+        for served, want in pins.items():
+            r = ents[(served, "")]
+            self.assertEqual((r["flags"], r["kjv"], r["kjv_fit"]), want, served)
         sarkis = ents[("Isaiah 41.1-3", "sarkis")]
         self.assertEqual((sarkis["grabar"], sarkis["flags"]), ("ISA 41:1-4", "partial-end"))
         self.assertEqual(ents[("Isaiah 41.1-3", "")]["grabar"], "ISA 41:1-3")

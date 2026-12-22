@@ -29,14 +29,23 @@ each language's numbering.
   ``served``; empty where serving the base changes nothing.
 - ``flags``: ``heading`` (the base includes the heading verse before the words),
   ``partial-start`` / ``partial-end`` (the reading starts or ends inside a verse, which is
-  served whole), ``partial-inner`` (a piece of a cento starts or ends inside a verse).
+  served whole), ``partial-inner`` (a piece of a cento starts or ends inside a verse). The
+  draft sets the partial flags from where the print's words sit in their verses (and from
+  ``print-serve.tsv``'s ``partial``): a start after more than a dropped formula, a
+  conjunction or the Song's speaker rubric; an end more than ``END_SLACK`` words before the
+  verse's close, an epistle's subscription aside. An incipit that leaves out a temporal
+  clause (the opening of Ezekiel 3:16) is not partial: like the formulas, the lectionary
+  drops it (maintainer, 2026-12-22). Printings of one entry carry the same flags: every flag
+  any of them calls for, the note naming which.
 - ``kjv``: the ranges in the KJV's numbering (eBible ``eng-kjv`` with the Apocrypha; the
   NKJV has the same verse numbers): the English text, under ``language=en``. ``ESG`` is
   Greek Esther, ``S3Y`` the Song of the Three Children.
 - ``ne``: the ranges in Nor Ejmiatsin's numbering: the Armenian text, under ``language=hy``.
 - ``kjv_fit`` / ``ne_fit``: ``exact`` (the ranges hold the reading, verse for verse; a
-  reading that starts or ends inside a verse fetches the whole verse), ``partial`` (they lack
-  part of it) or ``approximate`` (the closest ranges, not verse for verse).
+  reading that starts or ends inside a verse fetches the whole verse), ``partial`` (the
+  target lacks some of the reading's text: a clause or more of the 1895 inside the range
+  that the target has nowhere in it, such as a Septuagint plus the KJV lacks; maintainer,
+  2026-12-22) or ``approximate`` (the closest ranges, not verse for verse).
 - ``check``: ``auto`` (the base is the served citation, and both maps are identity, found
   and checked by the machine), ``confirmed`` (read by a reviewer from the words: every row
   that is not identity, and every row the machine could not settle), ``decided`` (a
@@ -233,6 +242,53 @@ _CUT = re.compile(r"\s(?:Ալէ|Ալլէ|Աւետարան|Մարգարէ|Առա�
 _HEAD = re.compile(r"(ասէ|ասաց|պատասխանի|խօսեցաւ|խաւսեցաւ|տեսիլ|բան տեառն|բանն որ|առակք|"
                    r"կրկնեալ)", re.I)
 SCORE_FLOOR = 0.8
+# Words of a verse the print may leave out without the reading starting inside the verse: the
+# address and speech formulas the lectionary supplies or drops (normalized, as ``hnorm``), and
+# a temporal clause before the main clause (the opening of Ezekiel 3:16; maintainer,
+# 2026-12-22).
+_DROPPED_START = re.compile(
+    r"^(?:այսպէս ասէ տէր(?: աստուած)?|եղբարք|սիրելիք|որդեակք?)(?: իմ)?(?: |$)")
+_TEMPORAL = re.compile(r"^(?:եւ )?եղեւ (?:յետ|իբրեւ|ի|յ\S+|զկնի|մինչդեռ|ընդ)(?: |$)")
+TEMPORAL_MAX = 8
+# The Song's speaker rubrics, which the 1895 prints inside its verses: a verse's first
+# sentence that names a speaker (the bride, the bridegroom, the daughters, the maidens).
+_SONG_RUBRIC = re.compile(
+    r"^([^.:]*(?:Հարսն|հարսն|Փեսայ|փեսայ|Դստերք|դստերք|Օրիորդ|օրիորդ)[^.:]*)[.:]")
+RUBRIC_MAX = 10
+# More words than this left after the print's last word: the reading ends inside the verse.
+END_SLACK = 2
+
+
+def song_rubric(book: str, text: str) -> list[str]:
+    """The Song verse's opening speaker rubric, as normalized words; ``[]`` if none."""
+    from .align_witness import hnorm
+    m = _SONG_RUBRIC.match(text) if book == "Song of Solomon" else None
+    words = hnorm(m.group(1)) if m else []
+    return words if len(words) <= RUBRIC_MAX else []
+
+
+def partial_start(skip: list[str], rubric: list[str] | None = None) -> str:
+    """``"partial"`` if the print starts after ``skip``, the verse's first words, and they are
+    more than a dropped formula, the Song's ``rubric``, a conjunction or a temporal clause;
+    ``"temporal"`` for a temporal clause (not partial); else ``""``."""
+    if rubric and skip[:len(rubric)] == rubric:
+        skip = skip[len(rubric):]
+    rest = _DROPPED_START.sub("", " ".join(w for w in skip if len(w) > 1)).split()
+    if len(rest) <= 1:
+        return ""
+    if len(rest) <= TEMPORAL_MAX and _TEMPORAL.match(" ".join(rest)):
+        return "temporal"
+    return "partial"
+
+
+def partial_end(left: list[str], last_verse: bool) -> bool:
+    """Whether the print ends before ``left``, the verse's last words: more than
+    ``END_SLACK`` of them, and not an epistle's subscription (the note in its last verse of
+    where the letter was written)."""
+    rest = [w for w in left if len(w) > 1]
+    if last_verse and "գրեցաւ" in rest:
+        return False
+    return len(rest) > END_SLACK
 
 
 def phrases(incipit: str, explicit: str) -> tuple[list[str], list[str]]:
@@ -248,17 +304,17 @@ def phrases(incipit: str, explicit: str) -> tuple[list[str], list[str]]:
 def _locate(vm: dict, chapters: set, words: list[str], near: tuple, where: str,
             head: list[str] | None = None) -> dict | None:
     from .align_witness import locate
-    tries = [words]
+    tries = [(words, 0)]
     if where == "start":
-        tries += ([words[1:4]] if len(words) >= 3 else []) + (
-            [words[:3]] if len(words) > 3 else [])
+        tries += ([(words[1:4], 1)] if len(words) >= 3 else []) + (
+            [(words[:3], 0)] if len(words) > 3 else [])
     elif head and head != words:
-        tries.append(head)
+        tries.append((head, None))
     best = None
-    for w in tries:
+    for w, lead in tries:
         found = locate(vm, chapters, w, near, where) if w else None
         if found and (best is None or found["score"] > best["score"] + 0.05):
-            best = found
+            best = found | {"lead": lead}
         if best and best["score"] >= SCORE_FLOOR:
             break
     return best
@@ -310,12 +366,12 @@ def machine(ref: dict, pc, partial: str) -> dict:
     ``words``, ``grabar``, ``flags``, ``kjv``, ``ne`` and fits, and ``why`` it is not
     ``auto``."""
     from . import align_witness as wit
-    from .align_witness import hnorm
+    from .align_witness import hnorm, wsim
     book = ref["book"]
     served = ((ref["start_chapter"], ref["start_verse"]), (ref["end_chapter"], ref["end_verse"]))
     code, A = wit.usfm(book), wit.arak(book)
     out = {"why": [], "words": "", "grabar": "", "flags": [], "kjv": "", "ne": "",
-           "fit": "exact"}
+           "fit": "exact", "skip": [], "left": []}
     if not code or not A:
         out["why"].append("no witness book")
         return out
@@ -340,9 +396,14 @@ def machine(ref: dict, pc, partial: str) -> dict:
         if s:
             use = s["printed"] if s["printed_ok"] else s
             s_v, s_w = tuple(use["verse"]), use["widx"]
+            if s["lead"] and s_w and wsim(iw[0], A[s_v].words[s_w - 1]) >= 0.5:
+                s_w -= 1
+            out["skip"] = A[s_v].words[:s_w]
         if e:
             use = e["printed"] if e["printed_ok"] else e
             e_v, e_w = tuple(use["verse"]), use["widx"]
+            if e["lead"] is not None:
+                out["left"] = A[e_v].words[e_w + 1:]
         out["words"] = fmt_range(code, *s_v, *e_v)
     # The number check. A heading verse the print counts as the first is included in the
     # base (maintainer, 2026-12-21).
@@ -356,9 +417,13 @@ def machine(ref: dict, pc, partial: str) -> dict:
     if e_v != served[1]:
         out["why"].append(f"end words at {e_v[0]}:{e_v[1]}")
     out["grabar"] = fmt_range(code, *s_v, *e_v)
-    if partial.startswith("start"):
+    # Partial verses: from where the words sit in their verses, and from print-serve.
+    start = "" if "heading" in out["flags"] else partial_start(
+        out["skip"], song_rubric(book, A[s_v].text) if s_v in A else None)
+    out["temporal"] = start == "temporal"
+    if start == "partial" or partial.startswith("start"):
         out["flags"].append("partial-start")
-    if partial.startswith("end"):
+    if partial_end(out["left"], e_v == max(A)) or partial.startswith("end"):
         out["flags"].append("partial-end")
     for lang, (c, why) in _map(book, s_v, s_w, e_v, e_w).items():
         out[lang] = c
@@ -381,6 +446,8 @@ def _auto_reasons(row: dict, m: dict, rule: str, partial: str) -> list[str]:
         why.append(f"print-serve rule {rule}")
     if partial:
         why.append("partial: " + partial)
+    elif any(f.startswith("partial") for f in m["flags"]):
+        why.append("the words start or end inside a verse")
     return why
 
 

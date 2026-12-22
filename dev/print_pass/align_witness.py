@@ -372,9 +372,9 @@ def locate(vmap: dict, chapters, words: list[str], near: tuple[int, int], where:
     (``where="start"``) or the last (``"end"``).
 
     Candidates within ``eps`` of the best go to the verse nearest ``near``, in its chapter
-    first: the lectionary edits its incipits («Յետ այսորիկ էջ յիսուս» for John 2:12, which
-    reads «… էջ ի Կափառնայում»), so a verse elsewhere may match the edited words a little
-    better. ``printed_ok`` is set
+    first: the lectionary edits its incipits (it supplies the subject «յիսուս» at John
+    2:12), so a verse elsewhere may match the edited words a little better. ``printed_ok`` is
+    set
     when ``near`` holds the words almost as well (at least max(0.75, best - ``amb``)): then
     the words cannot tell the two apart, and the printed verse stands."""
     st = stream(vmap, chapters)
@@ -389,7 +389,9 @@ def locate(vmap: dict, chapters, words: list[str], near: tuple[int, int], where:
         if sc < 0.6:
             continue
         k = st[a][1] if where == "start" else st[b][1]
-        if sc > per.get(k, (0,))[0]:
+        # In one verse, the first place for a start, the last for an end (an explicit's
+        # words may recur in its verse).
+        if sc > per.get(k, (0,))[0] or (where == "end" and sc == per[k][0]):
             per[k] = (sc, a, b)
     if not per:
         return None
