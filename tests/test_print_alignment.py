@@ -227,6 +227,8 @@ class TestTheRegister(unittest.TestCase):
             "Proverbs 8.12-21": ("", "PRO 8:12-21", "partial"),
             "Proverbs 20.6-22": ("", "PRO 20:6-22", "partial"),
             "Proverbs 2.1-3.10": ("", "PRO 2:1-3:10", "partial"),
+            "Proverbs 8.33-36": ("", "PRO 8:33-36", "partial"),
+            "Matthew 9.35-10.15": ("", "MAT 9:35-10:15", "partial"),
         }
         for served, want in pins.items():
             r = ents[(served, "")]
@@ -236,7 +238,7 @@ class TestTheRegister(unittest.TestCase):
             "Genesis 6.9-9.17": ("GEN 6:9-9:17", "partial"),
             "Mark 11.12-26": ("MRK 11:12-25", "partial"),
             "John 7.24-36": ("JHN 7:24-36", "partial"),
-            "Song of Solomon 2.8-6.11": ("SNG 2:8-16 + SNG 4:16-5:1 + SNG 6:8-11", "approximate"),
+            "Song of Solomon 2.8-6.11": ("SNG 2:8-16 + SNG 5:1 + SNG 6:8-11", "exact"),
             "Joel 2.21-32": ("JOL 2:21-31", "exact"),
         }
         for served, want in pins.items():
