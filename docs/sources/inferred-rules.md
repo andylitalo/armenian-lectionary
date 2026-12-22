@@ -762,7 +762,8 @@ a service's readings again (`reread`, 42). IR-13 and IR-14 are the other two val
 service to a reading that no printed row gives the day. None of the five changes which
 readings a day serves. Every register row whose service or part rests on one of the five
 names it in its `note`, «inferred rule IR-n: …», with what the rule decides for the row
-(`services.inferred_rules`): 54 rows IR-13, 12 IR-14, 56 IR-15, 14 IR-16 and 1 IR-17.
+(`services.inferred_rules`): 54 rows IR-13, 12 IR-14, 71 IR-15, 14 IR-16 and 1 IR-17.
+IR-17's `inferred` entry has no register row of its own; its note is on the door row.
 `tests/test_reading_services.py` checks each row names its rules and no others, and that
 each rule named has an entry here and is adopted. The note is not served.
 
@@ -945,7 +946,15 @@ p508.079–080, since the source's Matthew 14.27–36 was corrected to it, 2026-
 10,353 days and 43,239 entries in 1924–2532; 459 days and 1,917 entries in 2001–2027.
 Leaving out the five rows the print places (p487.076–077, p489.029–037;
 `services.ANDASTAN_PRINTED`), 9,135 days in 1924–2532 and 405 in 2001–2027. The other 56
-rows have the note «inferred rule IR-15: the part».
+rows have the note «inferred rule IR-15: the part». The 15 procession rows the rule keeps
+the procession's have the note «inferred rule IR-15: the part (the procession's, not the
+Andastan's)»: Palm Sunday's evening (p472.018–029, 4) and Easter morning (p483.028–048, 6),
+before the last psalm, and the evenings of Pentecost (p504.016–022, 3) and the
+Transfiguration (p515.058–061, 2), with no psalm after the procession opens. The draft
+marks them where it meets the signing (`Assigned.procession_by_ir15`). Easter evening's
+procession Gospel (p484.062–063) is not one: the requiem opens at p484.065, before the
+psalm, and ends the procession; nor is that requiem's Gospel (p484.066–067), whose part the
+rule does not claim.
 
 **Would confirm or overturn.** The Ճաշոց's headings for the Andastan, once it is read; a
 service book that prints the Andastan rite in full.
@@ -1028,7 +1037,7 @@ Blessing the seven readings also move from `morning` to `night`: 67 days and 469
 seven under `night` on the four days with a night portion, and no Midday re-read. On `main`
 before #113 the file pairs these days with the p487.006 re-read rows and lists the seven
 under `morning`. The 14 register rows it governs name it in their note: the seven
-(p486.073–085), «inferred rule IR-16: the service is night when …», and their Midday re-read
+(p486.073–086), «inferred rule IR-16: the service is night when …», and their Midday re-read
 rows (p487.006), «inferred rule IR-16: not read when …».
 
 **Would confirm or overturn.** An Օրացոյց for a year with the Annunciation on Palm

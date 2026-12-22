@@ -306,10 +306,10 @@ p472.006	Proverbs 8.22	p471.039	evening		9	p472.004		rubric
 p472.008-009	Baruch 4.36-5.4	p471.039	evening		9	p472.004		rubric		
 p472.010-011	1 Peter 1.3-9	p471.039	evening		9	p472.004		rubric		
 p472.013-014	Luke 19.29-48	p471.039	evening		9	p472.004		rubric		
-p472.018-019	Matthew 21.1-9	p471.039	evening	procession	9	p472.004	p472.016	rubric		
-p472.022	Mark 11.1-10	p471.039	evening	procession	9	p472.004	p472.016	rubric		
-p472.025-026	Luke 18.31-19.28	p471.039	evening	procession	9	p472.004	p472.016	rubric		
-p472.029	John 12.12-23	p471.039	evening	procession	9	p472.004	p472.016	rubric		
+p472.018-019	Matthew 21.1-9	p471.039	evening	procession	9	p472.004	p472.016	rubric		inferred rule IR-15: the part (the procession's, not the Andastan's)
+p472.022	Mark 11.1-10	p471.039	evening	procession	9	p472.004	p472.016	rubric		inferred rule IR-15: the part (the procession's, not the Andastan's)
+p472.025-026	Luke 18.31-19.28	p471.039	evening	procession	9	p472.004	p472.016	rubric		inferred rule IR-15: the part (the procession's, not the Andastan's)
+p472.029	John 12.12-23	p471.039	evening	procession	9	p472.004	p472.016	rubric		inferred rule IR-15: the part (the procession's, not the Andastan's)
 p472.032-033	Matthew 24.27-35	p471.039	evening	blessing_of_the_fields	9	p472.004	p472.034	rubric		inferred rule IR-15: the part
 p473.072-073	John 12.12-23	p471.039	evening	opening_of_the_doors	9	p472.004	p472.037	rubric	p472.029	inferred rule IR-17: Palm Sunday's John 12.44-50 is read after it, in its service and part
 p473.086-087	Matthew 21.18-22.14	p473.077	morning			p473.078		rubric		
@@ -397,12 +397,12 @@ p480.077	1 Corinthians 15.1-11	p479.078	lamplighting		9	p480.012		rubric
 p480.079-080	Matthew 28.1-20	p479.078	lamplighting		9	p480.012		rubric		
 p480.092-093	Matthew 28.16-20	p479.078	prefeast			p480.084		rubric		
 p483.011-012	John 20.1-18	p483.001	morning			p483.008		items		inferred rule IR-13: the service
-p483.028	Acts 1.1-8	p483.001	morning	procession		p483.008	p483.024	items		inferred rule IR-13: the service
-p483.030	Mark 16.2-8	p483.001	morning	procession		p483.008	p483.024	items		inferred rule IR-13: the service
-p483.036-037	John 19.38-42	p483.001	morning	procession		p483.008	p483.024	items		inferred rule IR-13: the service
-p483.040-041	Luke 23.50-56	p483.001	morning	procession		p483.008	p483.024	items		inferred rule IR-13: the service
-p483.043-044	Mark 15.42-16.1	p483.001	morning	procession		p483.008	p483.024	items		inferred rule IR-13: the service
-p483.047-048	Matthew 27.57-66	p483.001	morning	procession		p483.008	p483.024	items		inferred rule IR-13: the service
+p483.028	Acts 1.1-8	p483.001	morning	procession		p483.008	p483.024	items		inferred rule IR-13: the service; inferred rule IR-15: the part (the procession's, not the Andastan's)
+p483.030	Mark 16.2-8	p483.001	morning	procession		p483.008	p483.024	items		inferred rule IR-13: the service; inferred rule IR-15: the part (the procession's, not the Andastan's)
+p483.036-037	John 19.38-42	p483.001	morning	procession		p483.008	p483.024	items		inferred rule IR-13: the service; inferred rule IR-15: the part (the procession's, not the Andastan's)
+p483.040-041	Luke 23.50-56	p483.001	morning	procession		p483.008	p483.024	items		inferred rule IR-13: the service; inferred rule IR-15: the part (the procession's, not the Andastan's)
+p483.043-044	Mark 15.42-16.1	p483.001	morning	procession		p483.008	p483.024	items		inferred rule IR-13: the service; inferred rule IR-15: the part (the procession's, not the Andastan's)
+p483.047-048	Matthew 27.57-66	p483.001	morning	procession		p483.008	p483.024	items		inferred rule IR-13: the service; inferred rule IR-15: the part (the procession's, not the Andastan's)
 p483.053-054	John 19.16-22	p483.001	morning	blessing_of_the_fields		p483.008	p483.055	items		inferred rule IR-13: the service; inferred rule IR-15: the part
 p483.062-063	John 11.1-46	p483.001	morning	requiem		p483.008	p483.061	items		inferred rule IR-13: the service
 p484.029-030	Acts 1.15-26	p483.001	midday			p484.027		rubric		
@@ -747,9 +747,9 @@ p497.048	Acts 2.1-21	p497.004	midday			p497.042		rubric	p497.023-024
 p497.050-051	John 14.25-31	p497.004	midday			p497.042		rubric		
 p504.009-010	Acts 2.1-21	p497.004	evening		10	p504.007		rubric	p497.023-024	
 p504.011-012	John 15.26-16.14	p497.004	evening		10	p504.007		rubric		
-p504.016-017	John 16.16-32	p497.004	evening	procession	10	p504.007	p504.014	rubric		
-p504.019-020	John 16.33-17.12	p497.004	evening	procession	10	p504.007	p504.014	rubric		
-p504.022	John 17.13-18.1	p497.004	evening	procession	10	p504.007	p504.014	rubric		
+p504.016-017	John 16.16-32	p497.004	evening	procession	10	p504.007	p504.014	rubric		inferred rule IR-15: the part (the procession's, not the Andastan's)
+p504.019-020	John 16.33-17.12	p497.004	evening	procession	10	p504.007	p504.014	rubric		inferred rule IR-15: the part (the procession's, not the Andastan's)
+p504.022	John 17.13-18.1	p497.004	evening	procession	10	p504.007	p504.014	rubric		inferred rule IR-15: the part (the procession's, not the Andastan's)
 p504.030-031	John 14.15-24	p497.004	evening	dismissal	10	p504.007	p504.029	rubric	p497.026-027	
 p504.049-050	Genesis 1.1-5	p504.044	morning			p504.047		rubric		
 p504.051-052	Proverbs 9.1-6	p504.044	morning			p504.047		rubric		
@@ -955,8 +955,8 @@ p515.050	Ecclesiastes 11.9-12.7	p515.001	evening		10	p515.050		reread	p515.022-0
 p515.050	Isaiah 33.20-22	p515.001	evening		10	p515.050		reread	p515.024-025	«սկսանիցին կարգաւ զառաւօտեան սաղմոս եւ զգիրքն ընթեռնուլ»
 p515.050	2 Peter 1.12-19	p515.001	evening		10	p515.050		reread	p515.026-027	«սկսանիցին կարգաւ զառաւօտեան սաղմոս եւ զգիրքն ընթեռնուլ»
 p515.053-054	Matthew 17.14-20	p515.001	evening		10	p515.049		rubric		
-p515.058-059	Mark 8.39-9.12	p515.001	evening	procession	10	p515.049	p515.055	rubric		
-p515.061	John 7.1-13	p515.001	evening	procession	10	p515.049	p515.055	rubric		
+p515.058-059	Mark 8.39-9.12	p515.001	evening	procession	10	p515.049	p515.055	rubric		inferred rule IR-15: the part (the procession's, not the Andastan's)
+p515.061	John 7.1-13	p515.001	evening	procession	10	p515.049	p515.055	rubric		inferred rule IR-15: the part (the procession's, not the Andastan's)
 p516.008	Exodus 24.12-18	p515.001	evening		10	p515.049		rubric		
 p516.009-010	1 Kings 19.11-16	p515.001	evening		10	p515.049		rubric		
 p516.011	Isaiah 40.9-17	p515.001	evening		10	p515.049		rubric		

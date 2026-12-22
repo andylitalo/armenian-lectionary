@@ -35,6 +35,16 @@ from dev.print_pass import services, text  # noqa: E402
 # Opening of the Doors. The last, null group stays in the schema (forward compatibility).
 NULL_DAYS_CAP = 0
 INFERRED_RULES = os.path.join(cli.REPO, "docs", "sources", "inferred-rules.md")
+# The procession readings IR-15 keeps the procession's: before the last psalm before the
+# signing of the fields (Palm Sunday's evening, Easter morning), or with no psalm after the
+# procession opens (the evenings of Pentecost and the Transfiguration). Easter evening's
+# p484.062-063 is not one: the requiem (p484.065) ends that procession before the psalm.
+IR15_PROCESSIONS = {
+    "p472.018-019", "p472.022", "p472.025-026", "p472.029",
+    "p483.028", "p483.030", "p483.036-037", "p483.040-041", "p483.043-044", "p483.047-048",
+    "p504.016-017", "p504.019-020", "p504.022",
+    "p515.058-059", "p515.061",
+}
 
 
 def _printed_lines() -> set[str]:
@@ -85,7 +95,8 @@ class TestTheRegister(unittest.TestCase):
     def test_every_row_resting_on_an_inferred_rule_names_it(self):
         # A row whose service or part rests on an inferred rule says so in its note,
         # «inferred rule IR-n: …», and names nothing else: IR-13 (rule items), IR-14
-        # (default), IR-15 (an Andastan the print does not place), IR-16 (the
+        # (default), IR-15 (an Andastan the print does not place, and the procession
+        # readings before it, IR15_PROCESSIONS), IR-16 (the
         # Annunciation's seven and their Midday re-read) and IR-17 (Palm Sunday's door
         # Gospel, after which John 12.44-50 is read).
         named = Counter()
@@ -93,19 +104,38 @@ class TestTheRegister(unittest.TestCase):
             want = ((["IR-13"] if r["rule"] == "items" else [])
                     + (["IR-14"] if r["rule"] == "default" else [])
                     + (["IR-15"] if r["part"] == "blessing_of_the_fields"
-                       and r["line"] not in services.ANDASTAN_PRINTED else [])
+                       and r["line"] not in services.ANDASTAN_PRINTED
+                       or r["part"] == "procession" and r["line"] in IR15_PROCESSIONS
+                       else [])
                     + (["IR-16"] if r["day"] == services.IR16_FEAST_DAY else [])
                     + (["IR-17"] if r["line"] == services.IR17_DOOR_GOSPEL
                        and r["rule"] != "reread" else []))
             self.assertEqual(re.findall(r"inferred rule (IR-\d+): ", r["note"]), want, r)
             self.assertEqual(len(re.findall(r"IR-\d+", r["note"])), len(want), r)
             named.update(want)
-        self.assertEqual(named, {"IR-13": 54, "IR-14": 12, "IR-15": 56, "IR-16": 14,
+        self.assertEqual(named, {"IR-13": 54, "IR-14": 12, "IR-15": 71, "IR-16": 14,
                                  "IR-17": 1})
         # The five Andastan rows the print places are rows of the register.
         self.assertLessEqual(services.ANDASTAN_PRINTED,
                              {r["line"] for r in self.rows
                               if r["part"] == "blessing_of_the_fields"})
+
+    def test_the_ir_16_notes_name_the_rules_days(self):
+        # The night days the seven's note names are IR16_FIRST_OFFICE's night offices, and
+        # the re-read rows' note names every day of IR16_FIRST_OFFICE.
+        names = services.IR16_DAY_NAMES
+        self.assertEqual(set(names), set(services.IR16_FIRST_OFFICE))
+        self.assertEqual(services.IR16_MIDDAY_DROPPED, set(services.IR16_FIRST_OFFICE))
+        night = {d for d, o in services.IR16_FIRST_OFFICE.items() if o == "night"}
+
+        def days(note):
+            said = note.split("inferred rule IR-16: ")[1].split(" when Apr 7 is ")[1]
+            return {d for d, n in names.items() if re.search(rf"\b{n}\b", said)}
+        rows = [r for r in self.rows if r["day"] == services.IR16_FEAST_DAY]
+        self.assertEqual(len(rows), 14)
+        for r in rows:
+            want = set(services.IR16_FIRST_OFFICE) if r["rule"] == "reread" else night
+            self.assertEqual(days(r["note"]), want, r)
 
     def test_every_rule_a_note_names_is_registered_and_adopted(self):
         with open(INFERRED_RULES, encoding="utf-8") as f:

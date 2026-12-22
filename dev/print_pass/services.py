@@ -379,9 +379,21 @@ ANDASTAN_PRINTED = frozenset({"p487.076-077", "p489.029-030", "p489.031-032",
                               "p489.033-034", "p489.036-037"})
 
 
-def inferred_rules(row: dict) -> list[tuple[str, str]]:
+# The days of IR-16, as its notes name them.
+IR16_DAY_NAMES = {"palm_sunday": "Palm Sunday", "great_thursday": "Great Thursday",
+                  "great_friday": "Great Friday", "great_saturday": "Great Saturday",
+                  "resurrection_of_our_lord": "Easter"}
+
+
+def _either(names: list[str]) -> str:
+    return ", ".join(names[:-1]) + " or " + names[-1]
+
+
+def inferred_rules(row: dict, procession_by_ir15: bool = False) -> list[tuple[str, str]]:
     """The inferred rules (``docs/sources/inferred-rules.md``) a register row's service or
-    part rests on, each with what it decides for the row. The row's note names them."""
+    part rests on, each with what it decides for the row. The row's note names them.
+    ``procession_by_ir15``: the row is a procession reading the draft's ``andastan`` event
+    leaves in the procession (``Assigned.procession_by_ir15``)."""
     out = []
     reread = row["rule"] == "reread"
     if row["rule"] == "items":
@@ -390,12 +402,14 @@ def inferred_rules(row: dict) -> list[tuple[str, str]]:
         out.append(("IR-14", "the service"))
     if row["part"] == "blessing_of_the_fields" and row["line"] not in ANDASTAN_PRINTED:
         out.append(("IR-15", "the part"))
+    elif procession_by_ir15:
+        out.append(("IR-15", "the part (the procession's, not the Andastan's)"))
     if row["day"] == IR16_FEAST_DAY and not reread:
-        out.append(("IR-16", "the service is night when Apr 7 is Palm Sunday, Great "
-                             "Friday, Great Saturday or Easter"))
+        night = [IR16_DAY_NAMES[d] for d, o in IR16_FIRST_OFFICE.items() if o == "night"]
+        out.append(("IR-16", f"the service is night when Apr 7 is {_either(night)}"))
     elif row["day"] == IR16_FEAST_DAY and row["line"] == IR16_MIDDAY_RUBRIC:
-        out.append(("IR-16", "not read when Apr 7 is Palm Sunday, Great Thursday, Great "
-                             "Friday, Great Saturday or Easter"))
+        days = [IR16_DAY_NAMES[d] for d in IR16_FIRST_OFFICE if d in IR16_MIDDAY_DROPPED]
+        out.append(("IR-16", f"not read when Apr 7 is {_either(days)}"))
     if row["line"] == IR17_DOOR_GOSPEL and not reread:
         out.append(("IR-17", "Palm Sunday's John 12.44-50 is read after it, in its service "
                              "and part"))
@@ -458,6 +472,9 @@ class Assigned:
     day: str
     basis: str          # rubric, items or default: what sets the service
     part_rubric: str = ""   # the line that sets the part
+    # A procession reading printed before the last psalm before the signing of the fields,
+    # or with no psalm after the procession opens: IR-15 keeps it the procession's.
+    procession_by_ir15: bool = False
 
 
 class _State:
@@ -479,6 +496,7 @@ class _State:
         self.part = self.part_line = ""
         self.psalm_at = None
         self.since_psalm: list[Assigned] = []
+        self.in_part: list[Assigned] = []
 
     def reading(self) -> Assigned:
         if self.service:
@@ -492,6 +510,8 @@ class _State:
             a = Assigned("midday", self.part, None, "", self.day, "default", self.part_line)
         if self.psalm_at is not None:
             self.since_psalm.append(a)
+        if self.part:
+            self.in_part.append(a)
         return a
 
     def event(self, e: Event) -> None:
@@ -521,6 +541,10 @@ class _State:
         elif k == "end":
             self.clear(day_ends=True)
         elif k == "andastan":
+            andastan = {id(a) for a in self.since_psalm}
+            for a in self.in_part:
+                if a.part == "procession" and id(a) not in andastan:
+                    a.procession_by_ir15 = True
             for a in self.since_psalm:
                 a.part, a.part_rubric = "blessing_of_the_fields", e.line
             self.clear_part()
@@ -605,6 +629,7 @@ def draft(pt: PrintText | None = None) -> list[dict]:
     got = assign(evs, [_offset(pt, c, printed.get(c)) for c in cells]
                  + [pt.start_of(r[0]) for r in rereads])
     rows = []
+    kept = {c for c, a in zip(cells, got) if a.procession_by_ir15}
     for c, a in zip(cells, got):
         rows.append({"line": c, "citation": citation[c], "day": a.day, "service": a.service,
                      "part": a.part, "hour": _hour(a.hour), "rubric": a.rubric,
@@ -635,7 +660,7 @@ def draft(pt: PrintText | None = None) -> list[dict]:
     for r in rows:
         r["note"] = "; ".join(([r["note"]] if r["note"] else [])
                               + [f"inferred rule {ir}: {what}"
-                                 for ir, what in inferred_rules(r)])
+                                 for ir, what in inferred_rules(r, r["line"] in kept)])
     return sorted(rows, key=lambda r: (_ordinal(_start(r["line"])), r["rule"] == "reread",
                                        _ordinal(_start(r["repeat_of"])) if r["repeat_of"]
                                        else 0))
