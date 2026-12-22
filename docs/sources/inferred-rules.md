@@ -953,17 +953,28 @@ service book that prints the Andastan rite in full.
 **Rule.** When April 7 is Palm Sunday, Great Thursday, Great Friday, Great Saturday or
 Easter, the Annunciation's seven readings (p486.073–086) are read once, at the start of the
 day's first office. The feast's Midday, which reads them again («Սաղմոս եւ Գիրք եւ
-Աւետարան՝ առաւօտեանն է», p487.005–006), is not kept on these days. On Great Friday and
-Palm Sunday the feast falls in the night office, so the seven are `night` there:
+Աւետարան՝ առաւօտեանն է», p487.005–006), is not kept on these days. Where the day opens with
+a printed night vigil, the feast falls in the night office, so the seven are `night`. That
+is four of the five days:
 
-- Great Friday's first office is the night vigil, «Աւագ Ուրբաթ. ՚ի գիշերին հսկումն է»
-  (p477.004).
-- Palm Sunday also opens with a night vigil, «Ծաղկազարդի Կիւրակէ։ Ի գիշերին հսկումն է»
-  (p471.041–042). The day's Blessing, «Օրհնութիւն աձ. Որ վերօրհնիս» (p471.045–046), and the
-  Myrrhbearers' Gospel (p471.047–048) are in it, and the morning begins only at «Առաւօտու
-  երգ» (p471.053). The canon puts the feast "before the Blessing" (p487.012), so it falls
-  in the night office. The rule changes no reading, only the service a reading is listed
-under, and it drops the Midday's re-read entries.
+- Great Friday: «Աւագ Ուրբաթ. ՚ի գիշերին հսկումն է» (p477.004).
+- Palm Sunday: «Ծաղկազարդի Կիւրակէ։ Ի գիշերին հսկումն է» (p471.041–042). The day's
+  Blessing, «Օրհնութիւն աձ. Որ վերօրհնիս» (p471.045–046), and the Myrrhbearers' Gospel
+  (p471.047–048) come before «Առաւօտու երգ» (p471.053).
+- Great Saturday: «Աւագ Շաբաթ. Ի գիշերին …» (p479.078), with «յառաջ քան զՕրհնութիւնն»
+  (p479.080–081) and the Blessing «ահ.» (p479.082) before «Առաւօտու երգ» (p479.085–086).
+- Easter: «ԶԱՏԿԻ ԿԻՒՐԱԿԷ. Ի ԳԻՇԵՐԻՆ հսկումն է» (p483.003–004), with the Blessing «ահ.»
+  (p483.008) and the Myrrhbearers' Gospel (p483.010–012).
+
+Great Thursday has no vigil: it opens with the Blessing and «Առաւօտու երգ» (p474.076–077),
+so there the seven stay `morning`. The rule changes no reading, only the service a reading
+is listed under, and it drops the Midday's re-read entries.
+
+**How this fits IR-13.** IR-13 counts the Blessing as the morning office's first item, and
+lists the readings after it as `morning`. The canon puts the feast "before the Blessing"
+(p487.012), so on a vigil day the feast closes the night portion, ahead of the Blessing and
+of every reading IR-13 lists as `morning`. On Great Friday both calendars below read it in
+the night office, before the vigil's hymn.
 
 **What the print says.** For these five days the canon reads «յառաջ քան զօրհնութիւնն՝
 զԽորհուրդն անճառն քաղեա իւր սարօքն. եւ ապա զգիրքն եւ զաւետարանն կարդա … Եւ ապա սկսեա՛
@@ -992,16 +1003,16 @@ corpus, `Էջմիածին/2023.txt` and `Անթիլիաս/2023.txt`; line number
   Խաչելութեանն» (Etchmiadzin, l. 2131–2132), «Ի ճաշու ժամուն կատարեսցեն զԿարգ
   Խաչելութեանն» (Antelias, l. 2103–2104).
 
-No calendar to hand covers the other four days, Palm Sunday included. The rule extends to
-them because the print gives all five in one clause (p487.009–017).
+No calendar to hand covers the other four days: Palm Sunday, Great Thursday, Great
+Saturday or Easter. The rule extends to them because the print gives all five in one clause
+(p487.009–017).
 
 **Applies to.** 91 days in 1924–2532: Palm Sunday 17, Great Thursday 24, Great Friday 18,
 Great Saturday 15, Easter 17. Three in 2001–2027: 2007-04-07 and 2012-04-07 (Great
 Saturday) and 2023-04-07 (Great Friday). On every one, seven Midday re-read entries go
-(637 in 1924–2532, 21 in 2001–2027). On the 18 Great Fridays and 17 Palm Sundays the seven
-readings also move from `morning` to `night`: 35 days and 245 entries in 1924–2532, one day
-and 7 entries in 2001–2027 (2023-04-07). On the other three days they stay `morning`. No
-day's readings change.
+(637 in 1924–2532, 21 in 2001–2027). On the four vigil days the seven readings also move
+from `morning` to `night`: 67 days and 469 entries in 1924–2532, 3 days and 21 entries in
+2001–2027. On the 24 Great Thursdays they stay `morning`. No day's readings change.
 
 **Applied.** Not yet. On `main`, `reading_services.json` pairs these days with the
 p487.006 re-read rows (`basis` `reread`) and lists the seven under `morning`. #80's
