@@ -40,9 +40,15 @@ book's own.
 | IR-10 | The Presentation on a Sunday after the Nativity or the Second Sunday of Lent keeps the Sunday's readings | adopted 2026-12-13, **provisional**; limited to the Sundays 2026-12-15; the Sunday's morning Gospel dropped 2026-12-16; open in `unresolved-conflicts.md`; acceptable for now, to be reviewed again (2026-12-16) |
 | IR-11 | The Annunciation on Lazarus Saturday keeps the Saturday's Midday readings after the feast's | adopted 2026-12-13, **provisional**; limited to Lazarus Saturday 2026-12-15; kept 2026-12-16; to be reviewed again by the maintainer; open in `unresolved-conflicts.md` §5 |
 | IR-12 | A great feast on a fast weekday is read alone, unless the print says to read the day's Book too | adopted 2026-12-16, Monday to Friday (a Saturday is never a fast weekday in the print's structure); changes no reading; the response does not name it yet (issue #81); evidence in `unresolved-conflicts.md` §13 |
+| IR-13 | A reading after the morning office's items, with no service word before it, is read at the morning office | adopted 2026-12-21 (all 54 rows, `basis` `items`); changes no reading; not served until #80's API change |
+| IR-14 | A Liturgy's readings after the morning office's items, with no «Ճաշու» after them, are read at the Midday office | proposed; changes no reading; in the data since #112 (`basis` `default`), not served until #80's API change |
+| IR-15 | The Andastan holds the readings between the last psalm and «տեառնագրեսցեն զանդաստանն» | proposed; changes no reading; in the data since #112, where the part has no `basis` of its own |
+| IR-16 | With the Annunciation on Great Friday, the Annunciation's services are listed before Great Friday's night vigil | proposed, for a ruling; changes no reading; the listing order only |
 
 IR-9 is held by the psalm-of-the-day work. Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
+IR-13 to IR-16 concern which service a reading is listed under, not which readings are read
+(see [Service labels](#service-labels-80)).
 
 
 ## Reading order: the order of the offices
@@ -741,3 +747,234 @@ type (2024-02-14, a Wednesday of Lent; 2017-04-07, a Friday of Lent; 2018, 2013)
 rubric on printed p.296).
 
 **Applied.** The engine's existing service of the 356 days; the response does not name the rule yet (issue #81).
+
+---
+
+## Service labels (#80)
+
+The register [`reading-services.tsv`](reading-services.tsv) gives each printed reading the
+`service` it is read in, and the `part` of that service where the book names one with
+readings of its own (`tonatsooyts-reading-services.md`). Most rows rest on a service word
+or a stated gathering in the print (`rule` `rubric`, 1,472 rows) or on a rubric that reads
+a service's readings again (`reread`, 42). IR-13 and IR-14 are the other two values of
+`rule`, and IR-15 and IR-16 are readings of the book that no column marks. None of the four
+changes which readings a day serves.
+
+`basis` in `reading_services.json` is the register's `rule`, and it covers the **service**
+only. A reading's `part` has no basis of its own: an Andastan reading under a printed
+service word is `basis: "rubric"` although its part rests on IR-15.
+
+Each entry gives the register rows it governs, and the days and reading entries the
+pairing in `dev/print_pass/services.py` gives them over 1924–2532 and 2001–2027 (one entry
+for each place a reading is read, re-readings included). Nothing in the engine reads the
+data yet; #80's API change will serve it.
+
+### IR-13. A reading after the morning office's items is read at the morning office
+
+**Rule.** Where no service word comes before a printed day's first readings, but items of
+the morning office do (the Blessing, which the book shortens to «ահ.»; «Հարց»; «Մեծ.»;
+«Մկք.»; «Իւղաբերից աւետարան»), those readings are `morning`, parts included, until the
+next service word or heading. The same holds after a night vigil («Ի գիշերին հսկումն է») when such
+items follow it: they start the morning.
+
+**Not printed.** «Առաւօտու», "in the morning", is not printed before these readings. The
+items are.
+
+**Basis in the book.**
+
+- The book calls the Blessing the morning's: «Եւ առաւօտու օրհնութիւն» (p457.006, the
+  Nativity), whose Gospels follow it (p457.016–023). «ահ.» is that Blessing: the
+  Annunciation's «ահ. ակ. Խորհուրդն անճառ» (p486.067–068) is «օրհնութիւն, Խորհուրդն
+  անճառ» at p487.026, and the Transfiguration spells it out, «սկսանիցին օրհնութիւն»
+  (p515.011).
+- Where the book prints the morning word, it follows these same items: «ահ. … Առաւօտու
+  երգ» (p486.067–069, p492.032–035, p523.009–011, p531.009–011).
+- Five days say, when another service reads them again, that the readings printed after
+  the items are the morning's: Ascension (p503.053–054, «զառաւօտեան գիրքն եւ
+  զաւետարանսն»), Etchmiadzin (p508.070–071, p508.077–078), the Transfiguration
+  (p515.050) and its second and third days (p516.040–041, p516.065–066). That is 20 of the
+  54 rows.
+- The octave of the Nativity (p459.044–056) is laid out "as in the night of the Nativity"
+  (p459.051), whose Gospels follow the morning Blessing.
+
+**Where a night word comes first.** The vigils of Easter (p483.003–008), the Ascension
+(p503.005–008) and the Transfiguration (p515.005–014), the night of the Birth of the Virgin
+(p527.068) and the night of the Theophany's Ճրագալոյց (p550.004–006) are followed by
+morning items, so their readings are `morning` (24 rows). Great Friday's vigil
+(p477.004) prints no morning item before its night Gospels, so they stay `night`, by
+rubric, until «Առաւօտու երգ» (p477.089).
+
+**Precedent outside the book.** The Ճաշոց heads the Lenten Sundays' first Gospel
+«Առաւօտեան Աւետարան», "Morning Gospel", as the Armenian Liturgical Companion shows
+(`tonatsooyts-reading-services.md`). That is a cross-check only.
+
+**Applied.** `dev/print_pass/services.py` (`_MORNING_ITEMS`, `_State.reading`): 54
+register rows with `rule` `items` and `rubric` naming the items' line. By printed day:
+
+| Day | Rows |
+|---|--:|
+| The octave of the Nativity (p459.044) | 2 |
+| The Bun Barekendan (p466.016) | 1 |
+| The Second to Sixth Sundays of Lent (p467.061, p468.045, p469.016, p469.072, p470.044), the morning Gospel | 5 |
+| Easter (p483.001): its first Gospel, the procession, the Andastan and the requiem | 9 |
+| The Wednesday of Easter week (p485.040) | 1 |
+| The Sunday of the World Church (p489.022) | 4 |
+| Second Palm Sunday (p498.051) | 4 |
+| The Ascension (p503.001) | 6 |
+| Etchmiadzin (p508.037) | 5 |
+| The Transfiguration (p515.001) and its second and third days (p516.021, p516.047) | 12 |
+| The Birth of the Virgin (p527.062) | 4 |
+| The Theophany's Ճրագալոյց (p550.001) | 1 |
+
+53 rows are served (the Bun Barekendan's Matthew 27.57–61, p466.045–046, is not): 10,336
+days and 32,260 entries in 1924–2532; 457 days and 1,429 entries in 2001–2027.
+
+**Would confirm or overturn.** A reading of «ահ.» or «Հարց» as the night office's rather
+than the morning's would make the rows after a vigil `night`. The Ճաշոց's headings, once
+it is read, as a cross-check.
+
+**Status.** Adopted by the maintainer, 2026-12-21: the rule's scope, all 54 rows, served
+with `basis: "items"`.
+
+### IR-14. A Liturgy's readings after morning items, with no «Ճաշու» after them, are the Midday's
+
+**Rule.** Where a day prints the morning office's items and then a Liturgy's readings (an
+Apostle, «Առաքեալն», and an Alleluia, «Ալէ.», before the Gospel), with no «Ճաշու» or
+«Առաւօտու» after them before the day ends, those readings are read at the Midday office
+(`midday`), not the morning. Readings inside a part (a procession, the Andastan) are left
+to IR-13.
+
+**Not printed.** «Ճաշու» is not printed on these days.
+
+**Basis in the book.**
+
+- The Fast of the Nativity and Theophany (p549.033–064). Its first day prints «Հարց
+  ապաշխարութեան։ Ճաշու ժամամուտ … Առաքեալն … Ալէ. … Աւետարան» (p549.035–041), and the
+  Wednesday and Friday before the fast the same with «Ճաշու սաղ.» (p549.013–024). Its
+  second, third and fourth days and its Friday print the same order with «Ճաշու» left out
+  (p549.042–046, p549.047–052, p549.053–058, p549.059–064).
+- The Saturday of the Apostles Thomas, James and Simon (p525.053–065) has the order of the
+  Thursday of Jeremiah two days before, «ահ. … Հարց … Մեծ. Ճաշու ժամամուտ … Սաղ. … Մարգարէ
+  … Կաթ. … Ալէ. … Աւետարան» (p525.034–046), without «Ճաշու ժամամուտ».
+- Read as the morning's, the readings would leave these days without Midday readings.
+
+**Against it.** An Apostle and an Alleluia after morning items do not by themselves mark
+the Liturgy. The Transfiguration's second and third days print them there and then say
+the Liturgy reads them again as "the morning's" (p516.021–041, p516.047–066). So the rule
+applies only where no «Ճաշու» follows. The morning Andastan has an Apostle and an Alleluia
+too (p489.033–035, p523.024–025, p531.020–022), so parts are left out.
+
+**What `default` also covers.** A reading with neither a service word nor morning items
+before it would also be `midday` (`rule` `default`). No row is labelled that way today.
+
+**Precedent outside the book.** None checked.
+
+**Applied.** `dev/print_pass/services.py` (`_LITURGY`, `_State.clear`): 12 register rows
+with `rule` `default` and no `rubric`: p525.058–065 (4) and p549.043–063 (8). 2,612 days and
+6,442 entries in 1924–2532; 117 days and 288 entries in 2001–2027.
+
+**Would confirm or overturn.** The Ճաշոց for these days, once it is read; an Օրացոյց that
+heads the services of a day of the Fast of the Nativity and Theophany.
+
+**Status.** Proposed. It is in `reading_services.json` since #112, as `basis: "default"`.
+
+### IR-15. The Andastan holds the readings between the last psalm and the signing of the fields
+
+**Rule.** In a service that signs the fields, the Andastan (part `blessing_of_the_fields`)
+holds the readings printed after the last psalm before «տեառնագրեսցեն զանդաստանն», "let
+them sign the fields", unless another part (a procession, a requiem) starts after that
+psalm. The part ends at that rubric: a reading printed after it is not the Andastan's.
+
+**Not printed.** The book names the Andastan only at its end: «Եւ տեառնագրեսցեն
+զանդաստանն» follows its readings (p471.066–069, p472.032–035, p483.053–056, and 19
+more). The procession that goes out to it, «ելցեն … ՚ի թափօր», is printed before them,
+most often with a psalm between. Where the procession's part ends and the Andastan's
+begins is not printed.
+
+**Basis in the book.**
+
+- Two places name where the Andastan's readings start, and both put them after the psalm.
+  The New Sunday evening has «Եւ ապա ելցեն խաչիւ եւ աւետարանաւ յանդաստան», "and then let
+  them go out with cross and Gospel to the Andastan", then Psalm 4 and Matthew 27.50–61
+  (p487.072–077). The Annunciation's canon, for the Sunday of the World Church, has «զգիրք
+  եւ զաւետարանն անդաստանին կարդա, եւ անդաստան արա», "read the Andastan's Book and Gospel
+  and do the Andastan" (p487.033–035): the readings after the procession's Psalm 67 on
+  that Sunday (p489.025–037).
+- The psalm before the Andastan's readings is Psalm 4, «Նշանեցաւ … Ի կարդալ», in ten of
+  the 22 places (p472.031, p483.052, p484.069, p487.075, p491.003, p492.065, p494.020,
+  p498.088, p524.015, p531.016). Elsewhere it is the feast's own psalm.
+- What follows the signing is the service's again: «Առաւօտու աւետարան» after the World
+  Church Sunday's Andastan (p489.040), Luke 18.1–14 after the Ascension's (p503.034–036).
+
+**What the rule decides.**
+
+- In a procession, the readings before its last psalm are the procession's and those after
+  it the Andastan's. Palm Sunday's evening has four procession Gospels, then Psalm 4 and
+  the Andastan's Matthew 24.27–35 (p472.014–034). Easter morning's four Gospels "toward the
+  four sides of the world" (p483.032–049) are the procession's; its Andastan has John
+  19.16–22, after the return to the chancel and Psalm 4 (p483.050–056).
+- Where a part starts after the psalm, the Andastan has no readings. Pentecost's evening
+  procession reads three Gospels before the signing with no psalm after it opens
+  (p504.012–024), and they are the procession's.
+- Read otherwise, the Andastan would be the signing alone and the procession would keep
+  every reading before it, or Easter morning's four-sides Gospels would be the Andastan's.
+
+**Precedent outside the book.** None checked.
+
+**Applied.** `dev/print_pass/services.py` (`_ANDASTAN`, `_PSALM`, the `andastan` event),
+and the part that `REREADS` gives the evening re-readings at p503.053 and p508.078. 61
+register rows have the part: 53 printed (`rule` 31 `rubric`, 22 `items`) and 8 re-read,
+in 22 places in the book. 60 rows are served (Etchmiadzin's evening Matthew 24.27–35,
+p508.079–080, is not): 10,353 days and 42,630 entries in 1924–2532; 459 days and 1,890
+entries in 2001–2027. Leaving out the five rows the print places (p487.076–077,
+p489.029–037), 9,135 days in 1924–2532 and 405 in 2001–2027.
+
+**Would confirm or overturn.** The Ճաշոց's headings for the Andastan, once it is read; a
+service book that prints the Andastan rite in full.
+
+**Status.** Proposed. It is in `reading_services.json` since #112, where the part is served
+with the service's `basis`.
+
+### IR-16. With the Annunciation on Great Friday, the Annunciation's services are listed first
+
+**Rule.** When April 7 is Great Friday (Easter April 9), the day lists the Annunciation's
+morning (its seven readings, p486.073–086) and its Midday's reading of them again
+(p487.005–006) first. Great Friday's night vigil (six Gospels, p477.004–075), its morning
+(John 18.28–19.16, p477.089–p478.002), the Crucifixion (the sixth hour, p478.037) and the
+Burial (the tenth hour, p479.031) follow. Grouped by service in order of first appearance,
+the morning comes first and the night third. It changes no reading, only the listing.
+
+**What the print says.** For Palm Sunday, Great Thursday, Great Friday, Great Saturday and
+Easter the Annunciation's canon reads «յառաջ քան զօրհնութիւնն՝ զԽորհուրդն անճառն քաղեա
+իւր սարօքն. եւ ապա զգիրքն եւ զաւետարանն կարդա … Եւ ապա սկսեա՛ զաւուր պատշաճն»
+(p487.009–017), "before the Blessing, gather 'Ineffable mystery' with its set, and then
+read the Book and the Gospel … and then begin the day's own order". The feast's readings
+come first, and the engine lists them first (see "Reading order" above).
+
+**Not printed.**
+
+- Great Friday's day opens with its night vigil, «Աւագ Ուրբաթ. ՚ի գիշերին հսկումն է»
+  (p477.004), whose Gospels come before its morning office (p477.089). The canon does not
+  say whether the Annunciation's readings come before that vigil or in Great Friday's
+  morning office, before its Gospel.
+- Nor does it say whether the feast's Midday (p487.003–008) is kept on Great Friday, whose
+  own order prints no «Ճաշու» (p477.004–p480.011). The listing keeps it.
+
+**Precedent outside the book.** The Armenian Liturgical Companion for 2023-04-07 lists the
+Annunciation's seven at Midday, with Great Friday's offices (`calendar-checks.md`). Its
+author's inference, not a calendar.
+
+**Applied.** The engine's order for the day (Annunciation first, by the canon) and the
+pairing in `dev/print_pass/services.py`, which places the Midday's re-reading after the
+morning readings it repeats. 18 days in 1924–2532 (1939, 1944, 1950, 2023, 2034, …), one
+in 2001–2027 (2023-04-07): 40 readings and 7 re-read entries each. With the Annunciation
+on Palm Sunday, Great Thursday, Great Saturday, Easter or in the Fifty Days the feast's
+Midday is likewise listed before the day's own morning. Great Friday is the one day whose
+own order starts before the morning, so the only day on which the feast's morning is
+listed before a night office.
+
+**Would confirm.** An Օրացոյց for 2023-04-07 that heads its services (the Antelias 2023
+edition is in hand: `docs/verification/oratsoyts.md`); the Ճաշոց's Annunciation canon
+(PDF pp.300–301).
+
+**Status.** Proposed, for the maintainer's ruling (services-schema review, decision 4).
