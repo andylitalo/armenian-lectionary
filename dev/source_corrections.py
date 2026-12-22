@@ -197,6 +197,19 @@ def apply_presentation_eve_completion(date_iso, readings):
 #     (p506.023-025): "And Jesus returned in the power of the Spirit" opens Luke 4.14, and
 #     the reading ends at "out of his mouth" in 4.22. Luke 3.14 opens with the soldiers'
 #     question to John the Baptist.
+#
+# One more, decided by the maintainer on 2026-12-22, where the print and the Ճաշոց agree
+# and the source reads neither:
+#
+#   * The feast of Holy Etchmiadzin (the Second Sunday after Pentecost). The evening
+#     office, at the tenth hour, reads the morning's Book again and then «Աւետարան Մատթ.
+#     ԻԴ. 27. Զի որպէս փայլակն. վ. 36. բանք իմ մի անցցեն» (First Volume p508.073-081):
+#     "For as the lightning" opens Matthew 24.27 and "my words shall not pass away" closes
+#     24.35 («36» is a misprint, docs/verification/tonatsooyts-errata.md §1). The Ճաշոց
+#     (Jerusalem, 1967) reads the same Gospel at the same office, Matthew 24:27-35 (Ճաշոց
+#     PDF p522.077-p523.025). The site has Matthew 14.27-36 on all 26 cached days, which
+#     neither book reads on the feast: probably the print's «ԻԴ» (24) read as «ԺԴ» (14).
+#     That is an inference; the site's own record was not checked.
 # --------------------------------------------------------------------------- #
 CITATION_CORRECTIONS = (
     # (the source's citation, the corrected citation, readings that mark the canon)
@@ -210,6 +223,9 @@ CITATION_CORRECTIONS = (
      ("1 Samuel 16.12-14", "Zechariah 12.8-10", "Matthew 1.18-21")),
     ("Luke 3.14-22", "Luke 4.14-22",
      ("Wisdom 7.21-24", "Isaiah 11.1-4", "St. John's First Epistle General 4.1-6")),
+    ("Matthew 14.27-36", "Matthew 24.27-35",
+     ("Proverbs 9.1-6", "Zechariah 3.7-4.9", "St. Paul's Epistle to the Hebrews 9.1-10",
+      "John 10.22-30", "Matthew 13.31-35")),
 )
 
 

@@ -8174,14 +8174,6 @@
     "service": "evening"
    }
   ],
-  "Matthew 14.27-36": [
-   {
-    "service": null,
-    "part": null,
-    "hour": null,
-    "basis": null
-   }
-  ],
   "Matthew 15.1-20": [
    {
     "any": [
@@ -8542,6 +8534,15 @@
    }
   ],
   "Matthew 24.27-35": [
+   {
+    "any": [
+     "second_sunday_after_pentecost"
+    ],
+    "basis": "rubric",
+    "hour": 10,
+    "part": "blessing_of_the_fields",
+    "service": "evening"
+   },
    {
     "any": [
      "exaltation_of_the_holy_cross"

@@ -934,10 +934,11 @@ begins is not printed.
 **Applied.** `dev/print_pass/services.py` (`_ANDASTAN`, `_PSALM`, the `andastan` event),
 and the part that `REREADS` gives the evening re-readings at p503.053 and p508.078. 61
 register rows have the part: 53 printed (`rule` 31 `rubric`, 22 `items`) and 8 re-read,
-in 22 places in the book. 60 rows are served (Etchmiadzin's evening Matthew 24.27–35,
-p508.079–080, is not): 10,353 days and 42,630 entries in 1924–2532; 459 days and 1,890
-entries in 2001–2027. Leaving out the five rows the print places (p487.076–077,
-p489.029–037), 9,135 days in 1924–2532 and 405 in 2001–2027.
+in 22 places in the book. All 61 are served (Etchmiadzin's evening Matthew 24.27–35,
+p508.079–080, since the source's Matthew 14.27–36 was corrected to it, 2026-12-22):
+10,353 days and 43,239 entries in 1924–2532; 459 days and 1,917 entries in 2001–2027.
+Leaving out the five rows the print places (p487.076–077, p489.029–037), 9,135 days in
+1924–2532 and 405 in 2001–2027.
 
 **Would confirm or overturn.** The Ճաշոց's headings for the Andastan, once it is read; a
 service book that prints the Andastan rite in full.

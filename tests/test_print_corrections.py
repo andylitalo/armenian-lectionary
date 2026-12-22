@@ -180,6 +180,64 @@ class TestPentecostWeekReadsChapterFour(unittest.TestCase):
                 self.assertIn(right, reference_day(iso)["readings"], iso)
 
 
+class TestEtchmiadzinReadsMatthew24AtTheEvening(unittest.TestCase):
+    """First Volume p508.073-081: the feast of Holy Etchmiadzin's evening office, at the
+    tenth hour, reads «Աւետարան Մատթ. ԻԴ. 27. Զի որպէս փայլակն. վ. 36. բանք իմ մի
+    անցցեն», Matthew 24.27-35 («36» a misprint). The Ճաշոց reads the same Gospel there
+    (Ճաշոց PDF p522.077-p523.025). The site's Matthew 14.27-36 is read on neither book's
+    feast (decided 2026-12-22)."""
+
+    CANON = ["Proverbs 9.1-6", "Zechariah 3.7-4.9", "St. Paul's Epistle to the Hebrews 9.1-10",
+             "John 10.22-30", "Matthew 13.31-35", "Matthew 24.27-35"]
+    WRONG = "Matthew 14.27-36"
+
+    def _feast(self, year):
+        return engine.calculate_gregorian_easter(year) + datetime.timedelta(days=63)
+
+    def test_every_feast_reads_matthew_24_at_the_evening(self):
+        years = list(range(engine.REFERENCE_MIN_YEAR, engine.REFERENCE_MAX_YEAR + 1))
+        years += [1924, 1981, 2100, 2285, 2532]
+        for year in years:
+            d = self._feast(year)
+            r = engine.compute_armenian_lectionary(d)
+            self.assertIn("feast_of_holy_etchmiadzin", r["ObservanceIds"], d)
+            self.assertEqual(r["ReadingsList"], _as_served(self.CANON), d)
+            self.assertEqual(r["Source"], "validated-table", d)
+            self.assertNotIn(None, [g["id"] for g in r["Services"]], d)
+            evening = next(g for g in r["Services"] if g["id"] == "evening")
+            self.assertEqual(evening["hour"], 10, d)
+            self.assertIn({"index": 5, "part": {"id": "blessing_of_the_fields",
+                                                "name": "Blessing of the Fields"},
+                           "basis": "rubric"}, evening["readings"], d)
+            # Served only there: the morning and Midday read the feast's other readings.
+            self.assertEqual([g["id"] for g in r["Services"]
+                              if 5 in {x["index"] for x in g["readings"]}], ["evening"], d)
+
+    def test_matthew_14_27_36_is_served_on_no_day(self):
+        feasts = 0
+        for d in _days():
+            got = engine._compute_lectionary(d)["ReadingsList"]
+            self.assertNotIn(self.WRONG, got, d.isoformat())
+            feasts += got == self.CANON
+        self.assertEqual(feasts, 27)
+
+    def test_the_source_is_corrected_only_inside_the_canon(self):
+        fix = source_corrections.apply_citation_corrections
+        site = self.CANON[:-1] + [self.WRONG]
+        self.assertEqual(fix(site), self.CANON)
+        self.assertEqual(fix(self.CANON), self.CANON)
+        self.assertEqual(fix([self.WRONG]), [self.WRONG])
+
+    @requires_reference_cache
+    def test_the_source_has_matthew_14_and_is_corrected_on_read(self):
+        # Stops before REFERENCE_MAX_YEAR: sacredtradition.am publishes nothing for 2027.
+        for year in range(engine.REFERENCE_MIN_YEAR, engine.REFERENCE_MAX_YEAR):
+            iso = self._feast(year).isoformat()
+            self.assertEqual(_raw_source(iso)["readings"], self.CANON[:-1] + [self.WRONG],
+                             iso)
+            self.assertEqual(reference_day(iso)["readings"], self.CANON, iso)
+
+
 class TestAnnunciationInEastertideKeepsTheDaysBooks(unittest.TestCase):
     """Canon of the Annunciation, First Volume p487.037-038: in the Fifty Days the Midday
     Books "are of the Resurrection". The three table keys that lacked them are withheld

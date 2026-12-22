@@ -424,15 +424,16 @@ How the draft reads the rubrics, beyond the sections above:
 - Service words inside a reading's opening words («Եւ եղեւ յառաւօտու», Exodus 14:24) or
   inside a note on the season (p498.009) start nothing (`NOT_RUBRICS`).
 
-Two readings in 1924–2532 have no service (`DECLINED`). Each is a lone reading the
-pairing finds only on another observance's printed day, so that day's service says
-nothing about it:
+One reading in 1924–2532 has no service (`DECLINED`). It is a lone reading the pairing
+finds only on another observance's printed day, so that day's service says nothing about
+it:
 
 - Palm Sunday's John 12:44-50: the book prints it only on the Wednesday after Second Palm
   Sunday (p499.056), and Palm Sunday's door-opening Gospel is John 12:12-23 (p473.072).
-- Etchmiadzin's Matthew 14:27-36: Etchmiadzin's day (p508.037) does not print it; the
-  book has Matthew 14:22-36 on the Monday after the Sixth Sunday after Pentecost
-  (p512.086) and in Eastertide (p493.034).
+
+Etchmiadzin's Matthew 14:27-36 was the other until the source's reading was corrected to
+the print's evening Gospel, Matthew 24:27-35 (p508.079-080; 2026-12-22), which takes its
+printed service.
 
 The rule is mechanical, and `DECLINED` must state each case it finds, or the build
 fails. A printed day "belongs" to the observances of the days that take most of their
