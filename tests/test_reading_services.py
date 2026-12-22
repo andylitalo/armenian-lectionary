@@ -126,7 +126,7 @@ class TestTheRegister(unittest.TestCase):
                     continue
                 self.assertIn(rule["service"], catalog["services"], c)
                 self.assertIn(rule["part"], {None} | set(catalog["parts"]), c)
-                self.assertIn(rule["basis"], {"rubric", "items", "default", "reread"}, c)
+                self.assertIn(rule["basis"], BASES, c)
         for x in data.extras:
             self.assertIn(x["service"], catalog["services"], x)
             self.assertIn(x["basis"], {"rubric", "items", "default", "reread"}, x)
@@ -295,7 +295,7 @@ FROZEN_IDS = {
     "parts": {"procession", "blessing_of_the_fields", "requiem", "dismissal"},
 }
 # "inferred": a reading an inferred rule moves out of the service its own row gives it
-# (IR-16, engine._service_entries).
+# (IR-16, services.ir16).
 BASES = {"rubric", "items", "default", "reread", "inferred"}
 SPAN = ("book", "start_chapter", "start_verse", "end_chapter", "end_verse")
 # The one citation that names two ranges (ReadingsRefs' "ranges").
@@ -436,20 +436,16 @@ class TestTheServicesShape(unittest.TestCase):
         data = ReadingServices.load()
         total = 0
         for (readings, ids), sv in _served_services().items():
-            served = engine._service_entries(list(readings), list(ids))
-            again = sum(e.again for e in served)
+            again = sum(e.again for e in data.entries(readings, ids))
             self.assertEqual(len(_readings(sv)) - len(readings), again, ids)
-            # The register's repeats, less the Annunciation's Midday where IR-16 drops it.
-            dropped = sum(e.again for e in data.entries(readings, ids)) - again
-            self.assertEqual(dropped, 7 if set(ids) & engine._ANN_MIDDAY_NOT_REPEATED
-                             and "annunciation_to_the_virgin" in ids else 0, ids)
             total += again * _days()[(readings, ids)][0]
         self.assertEqual(total, REPEATS)
 
     def test_one_group_per_service_and_one_hour_per_service(self):
+        data = ReadingServices.load()
         merged, mixed = set(), set()
         for (readings, ids), sv in _served_services().items():
-            served = engine._service_entries(list(readings), list(ids))
+            served = data.entries(readings, ids)
             sids = [g["id"] for g in sv]
             self.assertEqual(len(sids), len(set(sids)), ids)
             # A service's hour is the same wherever the day states one; a merge may join
@@ -509,6 +505,78 @@ class TestTheServicesShape(unittest.TestCase):
                 for r in g["readings"]:
                     if r["part"]:
                         self.assertIn(r["part"]["id"], catalog["parts"], ids)
+
+
+# Inferred rule IR-16 (docs/sources/inferred-rules.md#ir-16; services.ir16) in 1924-2532:
+# the days the Annunciation falls on one of the five days of p487.009-017, by day; the
+# feast's Midday re-read entries (p487.006) it drops, 7 a day; and the feast's readings it
+# moves into the night vigil, basis "inferred". In 2001-2027: IR16_DATES, 21 dropped, 7
+# moved (Great Friday 2023).
+IR16_DAYS = {"palm_sunday": 17, "great_thursday": 24, "great_friday": 18,
+             "great_saturday": 15, "resurrection_of_our_lord": 17}
+IR16_DROPPED = 637
+IR16_MOVED = {"great_friday": 126, "palm_sunday": 119}
+IR16_DATES = {datetime.date(2007, 4, 7), datetime.date(2012, 4, 7),
+              datetime.date(2023, 4, 7)}
+
+
+class TestInferredRule16(unittest.TestCase):
+    """IR-16 holds in the register's projection (``reading_services.json``), not only in
+    ``Services``: the pairing without the rule, the pairing with it, and the shipped data."""
+
+    def test_the_counts_in_1924_to_2532(self):
+        register, data = services.Register(), ReadingServices.load()
+        feast = engine._ANNUNCIATION_PROPER_SERVED
+        days, moved, dropped = Counter(), Counter(), 0
+        for (readings, ids), (n, _) in _days().items():
+            if services.IR16_FEAST not in ids:
+                continue
+            raw = register.pair_day(readings, ids)
+            paired, extras = services.ir16(ids, *raw)
+            midday = [x for x in raw[1] if x[0].line == services.IR16_MIDDAY_RUBRIC]
+            kept = [x for x in extras if x[0].line == services.IR16_MIDDAY_RUBRIC]
+            shipped = [e for e in data.entries(readings, ids)
+                       if e.again and e.citation in feast
+                       and e.assignment.service == "midday"]
+            self.assertEqual(len(shipped), len(kept), ids)
+            inferred = [e for e in data.entries(readings, ids)
+                        if e.assignment and e.assignment.basis == "inferred"]
+            self.assertEqual(len(inferred),
+                             sum(r is not None and r.rule == "inferred" for r in paired), ids)
+            day = set(ids) & set(services.IR16_FIRST_OFFICE)
+            if not day:
+                self.assertEqual((len(midday), len(kept), inferred), (7, 7, []), ids)
+                continue
+            (d,) = day
+            days[d] += n
+            self.assertEqual((len(midday), kept), (7, []), ids)
+            dropped += n * len(midday)
+            self.assertTrue(all(e.citation in feast for e in inferred), ids)
+            if inferred:
+                moved[d] += n * len(inferred)
+        self.assertEqual(dict(days), IR16_DAYS)
+        self.assertEqual(dropped, IR16_DROPPED)
+        self.assertEqual(dict(moved), IR16_MOVED)
+
+    def test_the_days_in_2001_to_2027(self):
+        data = ReadingServices.load()
+        found, dropped, moved = set(), 0, 0
+        for year in range(2001, 2028):
+            day = datetime.date(year, 4, 7)
+            r = engine.compute_armenian_lectionary(day)
+            ids = set(r["ObservanceIds"])
+            if not ids & set(services.IR16_FIRST_OFFICE):
+                continue
+            found.add(day)
+            entries = data.entries(r["ReadingsList"], r["ObservanceIds"])
+            self.assertFalse(any(e.again and e.assignment.service == "midday"
+                                 for e in entries
+                                 if e.citation in engine._ANNUNCIATION_PROPER_SERVED), day)
+            dropped += 7
+            moved += sum(x["basis"] == "inferred" for g in r["Services"]
+                         for x in g["readings"])
+        self.assertEqual(found, IR16_DATES)
+        self.assertEqual((dropped, moved), (21, 7))
 
 
 class TestTheAnnunciationFollowsItsCanon(unittest.TestCase):
@@ -718,7 +786,8 @@ class TestTheEngineServesThem(unittest.TestCase):
             day = datetime.date(year, 4, 7)
             r = self.result(day)
             seq = [e.assignment.service
-                   for e in engine._service_entries(r["ReadingsList"], r["ObservanceIds"])
+                   for e in ReadingServices.load().entries(r["ReadingsList"],
+                                                           r["ObservanceIds"])
                    if e.assignment]
             runs = [s for k, s in enumerate(seq) if k == 0 or seq[k - 1] != s]
             self.assertEqual(len(runs) != len(set(runs)), day in MERGED_DATES, day)

@@ -114,7 +114,15 @@ Where the first office is the night vigil, the service is not the one the feast'
 give its readings (the morning), so they carry `basis: "inferred"`; on the other three days
 they stay `rubric`. `ReadingsList` and `ReadingsRefs` do not change. The Fifty Days keep the
 feast's Midday for now (p487.037–038 gives their Midday and evening to the Resurrection);
-`engine._ANN_MIDDAY_NOT_REPEATED` is the one place that would change.
+`IR16_MIDDAY_DROPPED` in `dev/print_pass/services.py` is the one place that would change.
+
+The rule is applied where the register is paired with the served days
+(`dev/print_pass/services.ir16`), so `reading_services.json` states it: on these days the
+p487.006 re-read rows are not paired, and on Palm Sunday and Great Friday the feast's
+readings are `night`, `inferred`. In 1924–2532 it applies on 91 days (Palm Sunday 17, Great
+Thursday 24, Great Friday 18, Great Saturday 15, Easter 17), drops 637 re-read entries and
+moves 245 readings (Great Friday 126, Palm Sunday 119); in 2001–2027 on 2007-04-07,
+2012-04-07 and 2023-04-07 (21 dropped, 7 moved).
 
 So 2023-04-07 (Great Friday) runs: the night vigil, the feast's seven readings
 (`inferred`) and then the vigil's own; the morning, Great Friday's John 18:28-19:16; the
@@ -298,7 +306,9 @@ evening's:
 Each reading the book points back to appears **again** in `Services`, as a reading of the
 second service with the first reading's `index`. It is **not** listed again in
 `ReadingsList` or `ReadingsRefs`, which stay one entry per reading. Without the repeats, the
-Annunciation's and Etchmiadzin's Liturgies would have no readings.
+Annunciation's and Etchmiadzin's Liturgies would have no readings. The p487.006 repeat is
+not paired where the Annunciation falls on Palm Sunday or a great day
+([IR-16](inferred-rules.md#ir-16), [above](#ir-16-on-the-five-days)).
 
 So the contiguity test reads: where a day's readings come from one printed day, each
 service's readings are together and in the book's order. A day that reads two printed days

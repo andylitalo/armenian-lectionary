@@ -45,8 +45,8 @@ class Assignment:
     #                           stated gathering), "items" (morning-office items before
     #                           the reading, no service word), "default" (no rubric: the
     #                           Liturgy's readings), "reread" (a rubric reading it again)
-    #                           or, set by the engine only, "inferred" (an inferred rule
-    #                           moves it: IR-16, engine._service_entries)
+    #                           or "inferred" (an inferred rule moves it from the service
+    #                           its printed row gives it: IR-16, services.ir16)
 
 
 @dataclass(frozen=True)
