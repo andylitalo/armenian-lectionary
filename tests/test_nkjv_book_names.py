@@ -26,9 +26,9 @@ def unnamed(result: dict) -> dict:
     out = {k: v for k, v in result.items()
            if k not in ("Liturgical Day", "ReadingsList", "Language")}
     out["Observances"] = [{**o, "name": None} for o in result["Observances"]]
-    out["Services"] = [{**g, "service": g["service"] and g["service"]["id"],
-                        "items": [{**i, "part": i["part"] and i["part"]["id"]}
-                                  for i in g["items"]]} for g in result["Services"]]
+    out["Services"] = [{**g, "name": None,
+                        "readings": [{**r, "part": r["part"] and r["part"]["id"]}
+                                     for r in g["readings"]]} for g in result["Services"]]
     return out
 
 

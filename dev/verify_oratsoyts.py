@@ -280,7 +280,7 @@ def compare(days: list[dict]) -> dict:
         out["print_repairs"] += [(str(d["date"]), r["raw"], r["repaired"])
                                  for r in d["readings"] if "repaired" in r]
         eng = [(x["book"], x["start_chapter"], x["start_verse"], x["end_chapter"], x["end_verse"])
-               for x in e["ReadingsRefs"]]
+               for ref in e["ReadingsRefs"] for x in ref["ranges"]]
         printed = [key(r) if "book" in r else r["raw"] for r in d["readings"]]
         row = (str(d["date"]), d["name"][:60], [r["raw"] for r in d["readings"]], e["ReadingsList"],
                e["Source"])

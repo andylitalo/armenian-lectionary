@@ -3506,21 +3506,31 @@ def _parse_citation_ref(citation: str) -> list:
     return refs
 
 
+_SPAN_KEYS = ("book", "start_chapter", "start_verse", "end_chapter", "end_verse")
+
+
 def _build_readings_refs(readings_list: list) -> list:
-    """Flat-map :func:`_parse_citation_ref` over ``readings_list`` (English citation
-    strings as served in ``ReadingsList``, i.e. with NKJV heads); ``[]`` in, ``[]``
-    out. Only the citation's own fields: :func:`_readings_refs` adds ``kind``."""
+    """One structured entry per citation of ``readings_list`` (English citation strings as
+    served in ``ReadingsList``, i.e. with NKJV heads), in its order; ``[]`` in, ``[]`` out.
+
+    Each entry is ``{"book", "start_chapter", "start_verse", "end_chapter", "end_verse",
+    "citation", "ranges"}``. ``ranges`` lists every range the citation names, as
+    :func:`_parse_citation_ref` splits it, each with the five span keys; the top-level span
+    is ``ranges[0]``. Every citation names one range but the Daniel/Azariah composite
+    (``"Daniel 3.1-23, Azariah. 1-68"``), which names two. :func:`_readings_refs` adds
+    ``kind``."""
     refs = []
     for citation in readings_list:
-        refs.extend(_parse_citation_ref(citation))
+        ranges = [{k: r[k] for k in _SPAN_KEYS} for r in _parse_citation_ref(citation)]
+        refs.append({**ranges[0], "citation": citation, "ranges": ranges})
     return refs
 
 
 def _readings_refs(readings_list: list) -> list:
-    """``ReadingsRefs``: :func:`_build_readings_refs` with each entry's ``kind``. One
-    entry per ``ReadingsList`` entry, in its order, but for the Daniel/Azariah composite,
-    which gives two entries sharing its ``citation``."""
-    return [{**ref, "kind": _reading_kind(ref["book"])}
+    """``ReadingsRefs``: :func:`_build_readings_refs` with each entry's ``kind``, the kind of
+    its first range's book. One entry per ``ReadingsList`` entry, in its order."""
+    return [{**{k: ref[k] for k in (*_SPAN_KEYS, "citation")},
+             "kind": _reading_kind(ref["book"]), "ranges": ref["ranges"]}
             for ref in _build_readings_refs(readings_list)]
 
 
@@ -3529,13 +3539,43 @@ def _readings_refs(readings_list: list) -> list:
 _READING_SERVICES = ReadingServices.load()
 _SERVICE_CATALOG = load_catalog()
 
-# Days whose own services come before the Annunciation's in ``Services`` when Apr 7 falls
-# on them. The canon reads the proper first there ("and then begin the day's own order",
-# p487.009-017), so ReadingsList lists it first; but which services a consumer meets first
-# is not printed. The maintainer's ruling (2026-12-21, #113): on Great Friday, Great
-# Friday's services lead. Every other day keeps the order the readings give.
-_DAY_SERVICES_BEFORE_ANNUNCIATION = frozenset({"great_friday"})
+# The Annunciation's readings on a day it joins (Apr 7 on a movable day), served heads.
 _ANNUNCIATION_PROPER_SERVED = frozenset(served_citation(r) for r in _ANNUNCIATION_PROPER)
+
+
+def _annunciation_service_order(entries) -> list | None:
+    """The order of the services on a day the Annunciation joins to a movable day, or
+    ``None`` on any other day (the services then come in the order the day first reaches
+    them).
+
+    The day's own order of offices governs, and the feast's readings join it. The Canon of
+    the Annunciation reads the feast's Book and Gospel inside the day's morning office: on
+    Palm Sunday, Great Thursday, Great Friday, Great Saturday and Easter "before the
+    Blessing ... and then begin the day's own order" (p487.009-017); on Lazarus Saturday and
+    Great Monday to Wednesday after the day's Blessing, Book and Gospel (p487.017-028); in
+    the Fifty Days with the day's Gospel after the feast's Book and Gospel (p487.028-031),
+    and on the Sunday of the World Church with the Andastan's Book and Gospel between them
+    (p487.031-036). ``ReadingsList`` (:func:`_annunciation_composite`) already lists the
+    readings in that order, so within a service the entries keep theirs. What the order of
+    the entries does not give is the order of the services: the day's offices that come
+    before its morning, as Great Friday's night vigil (p477.004, before its morning office
+    at p477.089), and Great Thursday's Absolution at the third hour (p474.087) before the
+    Midday at the sixth (p475.086). So the services are the day's, in the day's order, and a
+    service only the feast has (its Midday, p487.003-008, where the day has none, as on
+    Great Friday) comes after the feast's service before it."""
+    def order_of(es):
+        return list(dict.fromkeys(e.assignment.service for e in es if e.assignment))
+    feast = [e for e in entries if e.citation in _ANNUNCIATION_PROPER_SERVED]
+    day = [e for e in entries if e.citation not in _ANNUNCIATION_PROPER_SERVED]
+    if not feast or not day:
+        return None
+    order = order_of(day)
+    before = None
+    for sid in order_of(feast):
+        if sid not in order:
+            order.insert(order.index(before) + 1 if before is not None else 0, sid)
+        before = sid
+    return order
 
 
 def _named(kind: str, sid, language: str):
@@ -3549,36 +3589,40 @@ def _named(kind: str, sid, language: str):
 
 def _services(readings_list: list, observance_ids: list, language: str) -> list:
     """``Services``: the day's readings by the service the printed Տօնացոյց's rubrics
-    read them in, as ``[{"service", "hour", "items"}]``.
+    read them in, as ``[{"id", "name", "hour", "readings"}]``.
 
     ``readings_list`` is the served English list (NKJV heads, the print's numbers) whatever
     the response's ``language`` -- the citations ``ReadingsRefs`` carries -- and
     ``observance_ids`` the day's ``ObservanceIds``, which pick the rule where one citation
     is read in different services on different days.
 
-    One group per service id (``{"id", "name"}``, ``name`` in ``language``), in the order
-    the ids first appear (:func:`reading_services.groups`), then one group with service
-    ``None`` holding the readings no rule covers. ``hour`` is the hour the book gathers
-    the service at, or ``None``. Each item is ``{"type": "reading", "index", "part",
-    "basis"}``: ``index`` is the reading's place in ``ReadingsList``; a reading the book
+    One group per service id, ``name`` in ``language``, in the order the day first reaches
+    it (:func:`reading_services.groups`), or on a day the Annunciation joins, the day's own
+    order (:func:`_annunciation_service_order`); then one group with ``id``, ``name`` and
+    ``hour`` ``None`` holding the readings no rule covers. ``hour`` is the hour the book
+    gathers the service at, or ``None``. Each reading is ``{"index", "part", "basis"}``:
+    ``index`` is its place in ``ReadingsList`` and ``ReadingsRefs``, and a reading the book
     reads again, in another service or in the same one, is its index appearing again.
     ``part`` (``{"id", "name"}`` or ``None``) is the named section of the service,
     ``basis`` what sets the service (``rubric``, ``items``, ``default`` or ``reread``;
-    ``None`` in the null group)."""
+    ``None`` in the last group)."""
     entries = _READING_SERVICES.entries(readings_list, observance_ids)
-    ids = set(observance_ids)
-    if "annunciation_to_the_virgin" in ids and ids & _DAY_SERVICES_BEFORE_ANNUNCIATION:
-        entries = ([e for e in entries if e.citation not in _ANNUNCIATION_PROPER_SERVED]
-                   + [e for e in entries if e.citation in _ANNUNCIATION_PROPER_SERVED])
+    found = groups(entries)
+    if "annunciation_to_the_virgin" in observance_ids:
+        order = _annunciation_service_order(entries)
+        if order is not None:
+            found.sort(key=lambda g: order.index(g.service) if g.service else len(order))
     out = []
-    for g in groups(entries):
+    for g in found:
+        named = _named("services", g.service, language) or {"id": None, "name": None}
         out.append({
-            "service": _named("services", g.service, language),
+            **named,
             "hour": g.hour,
-            "items": [{"type": "reading", "index": e.index,
-                       "part": _named("parts", e.assignment and e.assignment.part, language),
-                       "basis": e.assignment and e.assignment.basis}
-                      for e in g.entries],
+            "readings": [{"index": e.index,
+                          "part": _named("parts", e.assignment and e.assignment.part,
+                                         language),
+                          "basis": e.assignment and e.assignment.basis}
+                         for e in g.entries],
         })
     return out
 
@@ -4205,18 +4249,18 @@ def compute_armenian_lectionary(target_date: datetime.date,
 
     ``ReadingsRefs`` gives every reading in ``ReadingsList`` as a structured
     ``{"book", "start_chapter", "start_verse", "end_chapter", "end_verse", "citation",
-    "kind"}`` dict instead of an English citation string, so a consumer does not have to
-    parse "Mark 15.42-16.1" back apart itself. It is one dict per ``ReadingsList`` entry,
-    in the same order, with one exception: the Daniel/Azariah composite
-    (``"Daniel 3.1-23, Azariah. 1-68"``) expands to two dicts that share its ``citation``
-    value, the back-pointer to their shared ``ReadingsList`` entry. ``book`` is always the
-    served English head, independent of ``language``. ``kind`` is ``old_testament``,
-    ``acts``, ``epistle`` or ``gospel``.
+    "kind", "ranges"}`` dict instead of an English citation string, so a consumer does not
+    have to parse "Mark 15.42-16.1" back apart itself. It is one dict per ``ReadingsList``
+    entry, in the same order. ``ranges`` lists every range the citation names (each with the
+    five span keys), and the top-level span is the first of them; only the Daniel/Azariah
+    composite (``"Daniel 3.1-23, Azariah. 1-68"``) names two. ``book`` is always the served
+    English head, independent of ``language``. ``kind`` is ``old_testament``, ``acts``,
+    ``epistle`` or ``gospel``.
 
     ``Services`` says which service of the day each reading is read in, from the printed
-    Տօնացոյց's rubrics: one group per service, ``{"service": {"id", "name"} | None,
-    "hour", "items": [{"type": "reading", "index", "part", "basis"}]}``, with ``index`` a
-    place in ``ReadingsList``. A reading the book reads again («… առաւօտեանն է», "… is the
+    Տօնացոյց's rubrics: one group per service, ``{"id", "name", "hour", "readings":
+    [{"index", "part", "basis"}]}``, with ``index`` a place in ``ReadingsList`` and
+    ``ReadingsRefs``. A reading the book reads again («… առաւօտեանն է», "… is the
     morning's") is its index appearing again; ``ReadingsList`` and ``ReadingsRefs`` list it
     once. See :func:`_services` and ``docs/sources/tonatsooyts-reading-services.md``.
 
