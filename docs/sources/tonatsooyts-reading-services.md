@@ -1,0 +1,275 @@
+# Which service each reading belongs to: the schema and its evidence
+
+> **Source / provenance:** Տօնացոյց (*Tōnats'oyts'*, 1915), Volume I, pp. 457–551.
+> Grabar is quoted from the grabar-ocr **Phase 11** book-wide text
+> (`book.bookwide.txt`), taking the majority reading of the three correctors.
+> A citation such as **p475.088** means page 475, line 88 of that text. The
+> page is the scan page of the 1915 Jerusalem printing (`page_0475`), not always the
+> number printed on the page, and other printings paginate differently (#89). The
+> English renderings are ours, close to word for word.
+>
+> **Status:** agreed 2026-12-16 (issue #80, milestone 3.0.0). Nothing is built
+> yet.
+
+The Տօնացոյց prints a day's readings in one run of text. Rubrics in that run say
+which office or rite each reading belongs to, and sometimes at what hour it is
+read. This file records the fields that carry those labels in `ReadingsRefs`.
+For each decision it cites the print.
+
+## The fields
+
+Each `ReadingsRefs` entry gains four keys:
+
+```json
+{ "book": "John", "start_chapter": 20, "start_verse": 1, "end_chapter": 20, "end_verse": 18,
+  "citation": "John 20.1-18",
+  "kind": "gospel",
+  "service": {"id": "evening", "name": "Evening Office"},
+  "part":    {"id": "procession", "name": "Procession"},
+  "hour": 10 }
+```
+
+| Key | Type | Meaning |
+|---|---|---|
+| `kind` | `old_testament` \| `acts` \| `epistle` \| `gospel` | Which kind of book the reading comes from. |
+| `service` | `{id, name}` | The office or rite the reading is read in. |
+| `part` | `{id, name}` or `null` | A named section inside that service, when the book marks one **and** prints readings in it. |
+| `hour` | integer or `null` | The hour the book says the service starts. Hours are counted from sunrise, so 9 is about 3 pm. It is `null` when the book prints no hour. |
+
+`name` is localized by `language`. The ids come from a shipped catalog. They never
+change.
+
+**An id translates the book's own word.** Each `service` or `part` id is the
+English for the term the Տօնացոյց prints. It is not a term borrowed from another
+tradition or from a client. A client that groups readings differently, such as
+Catena's `vespers / matins / liturgy`, maps our ids to its own in a separate
+table ([below](#mapping-to-clients)). The API stays in the book's terms, and
+each client's choices stay in its own mapping.
+
+## Why `hour` is a separate field
+
+### Ճաշու is the third, sixth and ninth hours said together, and its readings are read once
+
+The Ճաշու office joins the three day hours. Each hour has its own Ողորմեա
+("Have mercy"). The book has the three said together, and then the day's Book
+read **once**, after all three:
+
+> p466.088 «՚ի Ճաշուն զերեք Ողորմեայսն միայն ասա … զկնի՝ Գիրք և Հոգւոց»
+> "At Midday say only the three Ողորմեա … then the Book and the requiem."
+
+> p463.004 «զերիս Ողորմեայսն ըստ կարգի աւուրն ասասցեն. եւ զաւուր Գիրքն ընթեռնուցուն»
+> "They say the three Ողորմեա in the day's order, and read the day's Book."
+
+> p463.081 «Ի Ճաշու զերեք Ողորմեայսն միայն ասա, ապա Հոգւոց, եւ ոչ զայլ ինչ, զի ընթերցմունք ոչ գոն»
+> "At Midday say only the three Ողորմեա, then the requiem and nothing else, for
+> there are no readings."
+
+> p478.033 «՚ի ցերեկի երեք ժամուն՝ եկեալ ասասցեն զերիս Ողորմեայսն»
+> "At the three hours of the day they come and say the three Ողորմեա." (Great Friday)
+
+We searched every «ժամ» in Volume I. None assigns a reading to one of the three
+hours inside Ճաշու. That is why `midday` is one service and not three.
+
+### An hour number gives the time a service starts, and Ճաշու itself moves
+
+When the book prints an hour, it says when people gather. Ճաշու is not tied to
+one hour:
+
+> p475.086 «Իսկ ՚ի վեցերորդ ժամուն ժողովեսցին յեկեղեցին … եւ ասասցեն զմնացեալ ողորմեայսն»
+> "At the sixth hour let them gather in the church … and say the remaining Ողորմեա."
+> (Great Thursday. The third hour went to the penitents' rite, p474.087. So the
+> Midday readings that follow are read at the sixth hour.)
+
+> p550.022 «Իսկ յինն ժամուն … Եւ ժողովեսցին յեկեղեցին … եւ ասիցեն զճաշուն»
+> "At the ninth hour … let them gather in the church … and say the Midday office."
+> (Jan 5, a fasting eve)
+
+So the hour and the service are separate facts, and the schema keeps them in
+separate fields. `hour` is filled only where the book prints one, about fifteen
+places. We do not infer it from custom.
+
+## Services and parts
+
+### The test: the book starts a new service by gathering the people
+
+The book starts each separately timed rite with «ժողովեսցին» ("let them gather").
+Each of the following is a `service`:
+
+| Citation | Book | Service | `hour` |
+|---|---|---|---|
+| p474.087 | «Իսկ ՚ի յերրորդում ժամու ժողովեսցին ՚ի դուռն եկեղեցւոյն վասն արձակելոյ զապաշխարողսն» "at the third hour let them gather at the church door to absolve the penitents" | `absolution_of_penitents` | 3 |
+| p478.037 | «Իսկ ՚ի վեցերորդ ժամուն ժողովեսցին ՚ի դուռն եկեղեցւոյն, եւ կատարեսցեն զկարգ Խաչելութեանն» "at the sixth hour … perform the order of the Crucifixion" | `crucifixion` | 6 |
+| p476.040 | «Իսկ յերեկոյին ՚ի տասներորդ ժամուն՝ ժողովեսցին ՚ի գաւիթ եկեղեցւոյն եւ կատարեսցեն զկարգ Ոտնալուային» "in the evening at the tenth hour … perform the order of the Washing of Feet" | `washing_of_feet` | 10 |
+| p479.031 | «Իսկ ՚ի տասներորդ ժամուն ժողովեալ յեկեղեցին՝ կատարեսցեն զկարգ թաղմանն Քրիստոսի Աստուծոյ» "at the tenth hour … perform the order of the burial of Christ God" | `burial` | 10 |
+| p480.013 | «իններորդ ժամուն՝ ժողովեսցին ՚ի սուրբ եկեղեցին» "at the ninth hour let them gather in the holy church" (Great Saturday Ճրագալոյց) | `lamplighting` | 9 |
+| p550.022 | as quoted above (Jan 5 Ճրագալոյց; the readings follow «ասիցեն զճաշուն») | `lamplighting` | 9 |
+| p531.057 | «յիններորդ ժամուն ժողովեսցին յեկեղեցին» "at the ninth hour let them gather in the church" (the Exaltation's Cross rite, «յառաջ քան զերեկոյին ժամն», "before the evening hour", p531.051) | `elevation_of_the_cross` | 9 |
+| p472.004 | «Իսկ յինն ժամուն, ժողովեսցին ՚ի դուռն եկեղեցւոյն» "at the ninth hour let them gather at the church door" (Palm Sunday) | `evening` | 9 |
+| p484.052, p504.007, p508.073, p515.050, p524.007 | «… տասն(երորդ) ժամուն ժողովեսցին / ժողովեալ յեկեղեցին» (Easter, Pentecost, Etchmiadzin, Transfiguration, Assumption) | `evening` | 10 |
+
+Two of these need a note:
+
+- **Palm Sunday's ninth hour is the evening office.** The gathering moves
+  through a procession and the Andastan. It ends with the evening psalms sung in
+  the vestibule: p472.036 «Եւ ապա եկեսցեն ՚ի դաւիթն՝ փակեալ ունելով զդուռն
+  եկեղեցւոյն. սկսանիցին զԽոնարհեցոն» ("then let them come to the vestibule with
+  the church door shut, and begin the Խոնարհեցո").
+- **The Exaltation's Cross rite is its own service.** It is timed before the
+  evening hour (p531.051), and the ordinary office follows it: p533.042 «Եւ ապա
+  զհասարակաց կարգն կատարեսցեն» ("and then let them perform the common order").
+
+The two blessings that follow the Liturgy are also services. The book gives each
+its own «կարգ» ("order"), starting after the Liturgy ends, though it does not
+say «ժողովեսցին»:
+
+- p458.002 «Իսկ զկնի պատարագին՝ երթիցեն ՚ի ջուրն խաչիւ եւ աւետարանաւ»
+  "after the Liturgy let them go to the water with cross and Gospel" →
+  `blessing_of_water`.
+- p523.050 «Իսկ զկնի պատարագին սկսանիցին կատարել զկարգ օրհնութեան խաղողոյ»
+  "after the Liturgy let them begin to perform the order of the blessing of
+  grapes" → `blessing_of_grapes`.
+
+### Sections inside a service are parts
+
+The Andastan, the procession, the graves and the Eastertide dismissal have no
+gathering. The book continues the service already under way («Եւ …», "and …").
+They become a `part` of that service, and only where the book prints readings in
+them:
+
+| Part id | Book | Example |
+|---|---|---|
+| `procession` | «ելցեն … ՚ի թափօր» "let them go out in procession" | p484.059 (Easter evening, before John 20:1-18) |
+| `blessing_of_the_fields` | «տեառնագրեսցեն զանդաստանն» "let them sign the fields [with the cross]" (Andastan, the four-corners blessing) | p471.069, p472.034 (Palm Sunday, morning and evening) |
+| `requiem` | Ps 129 «Ի խորոց», a Gospel, then «Հոգւոցն հանգուցելոց» "[the prayers] for the souls of the departed" | p471.070 «Եւ երթայցեն ՚ի գերեզմանսն» "and let them go to the graves", John 11:1-46, then p471.077 «Զկնի՝ Հոգւոցն հանգուց» (Palm Sunday); also p483.064 Easter, p508.065 Etchmiadzin, p523.036 Assumption, p497.035 |
+| `dismissal` | «Արձակման Սաղմոս … Աւետարան» "the dismissal psalm … Gospel" | p484.078 (Easter evening, John 20:19-25), then Eastertide weekdays (p485.015, p485.036) |
+
+A **requiem with no readings of its own** gets no `part`. On Lenten weekdays the
+requiem follows the day's Book (p466.088 above). Those readings belong to Ճաշու,
+so they are `midday` with `part: null`. The requiem `part` applies only where
+the book prints a Gospel inside the requiem: Ps 129, the Gospel, then «Հոգւոցն».
+Each such requiem sits between the morning Andastan and «Ճաշու ժամամուտ», so its
+service is `morning`.
+
+The procession is a part, not a service. It changes how the people pray, not
+when.
+
+### The pre-feast office is a service, and it rarely has readings
+
+«Նախատօնակ» ("pre-feast") is an office of its own. The book names it 23 times,
+usually as «Յերեկոյին նախատօնակ արա» ("in the evening hold the pre-feast",
+e.g. p506.074), with no readings. It has readings only twice. Both times it
+starts after the Ճրագալոյց Liturgy ends:
+
+> p480.084 «Իսկ զկնի արձակման պատարագին՝ սկըսանիցին նախատօնակ առնել անպատճառ»
+> "after the dismissal of the Liturgy let them begin the pre-feast without fail"
+> (Great Saturday, then Matthew 28:16-20)
+
+> p550.084 «Եւ զկնի արձակման պատարագին սկսանիցին նախատօնակ առնել»
+> (Jan 5, then Luke 2:8-14)
+
+So those two Gospels are `prefeast`, not `lamplighting`. The Ճրագալոյց's own
+Liturgy is still `lamplighting`, even though it opens with «Ճաշու ժամամուտ»
+(p480.070). Inside a Ճրագալոյց that phrase opens the Liturgy; it does not start a
+Midday office.
+
+## Readings the book says are "the morning's"
+
+In nine places the book does not print a service's readings again. It says the
+Liturgy or the evening office reads the morning's:
+
+| Citation | Day | Book |
+|---|---|---|
+| p487.006 | Annunciation, Liturgy | «Սաղմոս եւ Գիրք եւ Աւետարան՝ առաւօտեանն է» "Psalm, Book and Gospel are the morning's" |
+| p503.053 | Ascension, evening | «Ընթեռնուցուն զառաւօտեան գիրքն եւ զաւետարանսն» "let them read the morning's Book and Gospels" |
+| p508.071 | Etchmiadzin, Liturgy | «Սաղ. եւ Գիրք եւ Աւետարանն առաւօտեանն է» |
+| p508.078 | Etchmiadzin, evening | «Ընթեռնուցուն զառաւօտեան գիրքն» |
+| p515.050 | Transfiguration, evening | «սկսանիցին կարգաւ զառաւօտեան սաղմոս եւ զգիրքն ընթեռնուլ» |
+| p516.041 | Transfiguration day 2, Liturgy | «Գիրք եւ Աւետարան առաւօտեանն է» |
+| p516.066 | Transfiguration day 3, Liturgy | «Սաղմոս, Գիրք եւ Աւետարան առաւօտեանն է» |
+| p523.044 | Assumption, Liturgy | «Սաղմոս եւ գիրք առաւօտեանն է» (its own Gospel, Luke 2:1-7, follows) |
+| p524.010 | Assumption, evening | «Գիրք առաւօտեանն է» |
+
+Each reading the book points back to is listed **again** in `ReadingsRefs`, under
+the second service. It is **not** listed again in `ReadingsList`, which stays one
+entry per printed reading. Without the repeats, the Annunciation's and
+Etchmiadzin's Liturgies would have no readings.
+
+So the contiguity test reads: in `ReadingsRefs`, the readings of each service and
+part are in print order and contiguous. The only exceptions are these
+back-referenced repeats.
+
+## The first reading of a day with no rubric
+
+Some days print their first Gospel without a service word. Where the book
+abbreviates the morning rubric, the reading is `morning`: p458.090 «Չորրորդ
+աւուր առաւօ.» ("fourth day, morning", Nativity octave), and «առա.» on the days
+after it. On the Lenten Sundays the first Gospel comes among morning-office
+items («ահ.», «Մեծ.», «Մկք.») before «Ճաշու», so it is `morning` too. The Ճաշոց
+agrees: its annotation is «Առաւօտեան Աւետարան», "Morning Gospel", as Companion
+shows. That is a cross-check only.
+
+## The catalog
+
+| id | Book's word | en |
+|---|---|---|
+| **service** | | |
+| `night` | ՚ի գիշերին | Night Office |
+| `morning` | Առաւօտու | Morning Office |
+| `midday` | Ճաշու | Midday Office |
+| `evening` | Յերեկոյին | Evening Office |
+| `lamplighting` | Ճրագալոյց | Lamplighting |
+| `prefeast` | Նախատօնակ | Pre-feast Office |
+| `absolution_of_penitents` | արձակել զապաշխարողսն | Absolution of Penitents |
+| `washing_of_feet` | կարգ Ոտնալուային | Washing of Feet |
+| `crucifixion` | կարգ Խաչելութեանն | Crucifixion Service |
+| `burial` | կարգ թաղմանն | Burial Service |
+| `elevation_of_the_cross` | the rite at p531.051–p533.042 | Elevation of the Cross |
+| `blessing_of_water` | the water rite at p458.002 | Blessing of Water |
+| `blessing_of_grapes` | կարգ օրհնութեան խաղողոյ | Blessing of Grapes |
+| **part** | | |
+| `procession` | ՚ի թափօր | Procession |
+| `blessing_of_the_fields` | անդաստան | Blessing of the Fields |
+| `requiem` | Հոգւոց | Requiem |
+| `dismissal` | Արձակման | Dismissal |
+
+Notes on the English:
+
+- Ճրագալոյց is "Lamplighting" and not "Candlelight", because ճրագ means lamp and
+  մոմ means candle.
+- Անդաստան is "field". Parishes often call the rite "the Blessing of the Four
+  Corners".
+- The hy names served by the API are the book's words, normalized. The catalog
+  TSV settles the final spelling.
+
+Offices the book names but never with readings get no id: Արեւագալ,
+Խաղաղական, Հանգստեան, and the «հասարակ ժամ», "common hour".
+
+## Dates
+
+A reading is served on the date the Տօնացոյց gives its service, including night
+vigils, which stay on the feast's date. p462.056 dates the Presentation's eve
+block «Ի փետրուարի 13 աւուր. յերեկոյին» ("on the 13th of February, in the
+evening"), so it is served on Feb 13 only. This is the opposite of Catena's
+Coptic data, which lists an eve's Vespers under the feast it leads into. Parishes
+usually hold night vigils the evening before; the date still follows the book.
+
+## Mapping to clients
+
+The book's ids map to a client's groups in a table like this one. Each table
+lives beside its client's integration docs, not in the API:
+
+| Our `service` | Catena group (proposed) |
+|---|---|
+| `night` | to agree with Catena |
+| `morning` | `matins` |
+| `midday` | `liturgy` |
+| `evening` | `vespers` |
+| `lamplighting` | `liturgy` (Eve Liturgy) |
+| rites (`crucifixion`, `burial`, …) | a named service with its own `service_titles` entry |
+
+## Where this differs from Companion
+
+Companion (companion.achrct.org) takes its labels from the Ճաշոց. Where it
+disagrees with the readings above, the disagreement is logged in the
+maintainer's Companion notes and never served. Examples are the Jan 5 Ճրագալոյց
+Gospel under Morning, and the Exaltation's ninth-hour rite split three ways.
