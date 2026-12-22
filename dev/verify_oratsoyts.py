@@ -11,7 +11,7 @@ What a printed Օրացոյց lets us check, per new-calendar day:
 * weekday  -- the parse's own sanity check (dates are assigned by sequence);
 * tone     -- the day's ձայն (e.g. ԳՁ), against ``Mode.Tone``;
 * readings -- the Liturgy readings (``Ճշ. ընթ. (...)``), printed only on days
-              with a Divine Liturgy, against ``ReadingsList``. The engine also
+              with a Divine Liturgy, against ``ReadingsRefs``. The engine also
               serves vigil/Nocturn readings on great feasts, so the printed
               set must be a SUBSET of the engine's, in the engine's order;
 * name     -- the day's heading, printed against the engine's ``hy``
@@ -35,7 +35,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from armenian_lectionary import compute_armenian_lectionary  # noqa: E402
 from armenian_lectionary.book_names import served_head  # noqa: E402
-from armenian_lectionary.engine import _build_readings_refs  # noqa: E402
 
 WEEKDAYS = ["Բշ", "Գշ", "Դշ", "Եշ", "Ուր", "Շբ", "Կիր"]  # Monday=0, as date.weekday()
 # Holy Week spelled out (Antelias: "ԱՒԱԳ ԵՐԿՈՒՇԱԲԹԻ. ԲՁ.", "ԱՒԱԳ ԵՐԿՈՒՇԱԲԱԹ։ ԲՁ.")
@@ -281,10 +280,7 @@ def compare(days: list[dict]) -> dict:
         out["print_repairs"] += [(str(d["date"]), r["raw"], r["repaired"])
                                  for r in d["readings"] if "repaired" in r]
         eng = [(x["book"], x["start_chapter"], x["start_verse"], x["end_chapter"], x["end_verse"])
-               # One per ReadingsList entry: ReadingsRefs also lists the readings a
-               # service reads again, which the Օրացոյց prints once.
-               for x in _build_readings_refs(
-                   compute_armenian_lectionary(d["date"])["ReadingsList"])]
+               for x in e["ReadingsRefs"]]
         printed = [key(r) if "book" in r else r["raw"] for r in d["readings"]]
         row = (str(d["date"]), d["name"][:60], [r["raw"] for r in d["readings"]], e["ReadingsList"],
                e["Source"])

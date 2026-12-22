@@ -7,7 +7,8 @@ of their own (a procession, the Andastan, a requiem, the Eastertide dismissal), 
 gatherings the hour. ``ReadingServices.entries`` gives each reading a day serves that
 ``service``, ``part`` and ``hour``, and lists again, in the book's place, a reading the book
 has read twice in the day («… առաւօտեանն է», "… is the morning's") or prints twice where
-the source serves it once.
+the source serves it once. :func:`groups` gathers the entries by service, which is the
+shape of the engine's ``Services`` field.
 
 The data are the projection of the reviewed register ``docs/sources/reading-services.tsv``
 (one row per printed reading, its line as evidence), written by
@@ -48,9 +49,10 @@ class Assignment:
 
 @dataclass(frozen=True)
 class Entry:
-    index: int | None       # the reading's place in the day's list; None: listed again
+    index: int              # the reading's place in the day's list
     citation: str
     assignment: Assignment | None
+    again: bool = False     # a place the reading is read again, not its own printed place
 
 
 def _assignment(d: dict) -> Assignment | None:
@@ -96,8 +98,10 @@ class ReadingServices:
 
     def entries(self, readings: Sequence[str], observance_ids: Iterable[str]) -> list[Entry]:
         """The day's readings in order, each with its service, and the readings listed
-        again in their place. ``readings`` are served citations (NKJV heads, print
-        numbers); ``observance_ids`` the day's ``ObservanceIds``."""
+        again in their place (``again``), each with the ``index`` of the reading it
+        repeats: the first place its citation has in ``readings``. ``readings`` are the
+        served English citations (NKJV heads, print numbers), whatever the response's
+        language; ``observance_ids`` the day's ``ObservanceIds``."""
         ids = set(observance_ids)
         seen: dict[str, int] = {}
         place: dict[tuple[str, int], int] = {}
@@ -118,12 +122,42 @@ class ReadingServices:
                 if key not in place:
                     continue
                 anchor = place[key]
-            after.setdefault(anchor, []).append(Entry(None, x["citation"], _assignment(x)))
+            after.setdefault(anchor, []).append(
+                Entry(readings.index(x["citation"]), x["citation"], _assignment(x), True))
         result = list(after.get(-1, ()))
         for e in out:
             result.append(e)
             result.extend(after.get(e.index, ()))
         return result
+
+
+@dataclass(frozen=True)
+class Group:
+    service: str | None     # a service id, or None: the readings no rule gives a service
+    hour: int | None
+    entries: tuple[Entry, ...]
+
+
+def groups(entries: Sequence[Entry]) -> list[Group]:
+    """``entries`` gathered by service: one group per service id, in the order the ids
+    first appear, each holding its entries in their order (so a service the day comes
+    back to, as the Annunciation's morning on a movable day, is merged into its first
+    group). The entries with no service close the list, in one group with service
+    ``None``. A group's hour is the hour its entries state, or ``None``: no day states
+    two hours for one service (``tests/test_reading_services.py``). Only a merge mixes a
+    stated hour with none: on Great Thursday the Annunciation's Midday, which reads the
+    morning's readings with no hour, joins the day's own Midday at the sixth hour
+    (p475.086), so that group is at the sixth hour."""
+    by: dict[str | None, list[Entry]] = {}
+    for e in entries:
+        by.setdefault(e.assignment and e.assignment.service, []).append(e)
+    order = [s for s in by if s is not None] + ([None] if None in by else [])
+    return [Group(s, _hour(by[s]), tuple(by[s])) for s in order]
+
+
+def _hour(entries: Sequence[Entry]) -> int | None:
+    stated = {e.assignment.hour for e in entries if e.assignment and e.assignment.hour}
+    return min(stated) if stated else None
 
 
 def load_catalog(path: str = SERVICE_CATALOG_PATH) -> dict:

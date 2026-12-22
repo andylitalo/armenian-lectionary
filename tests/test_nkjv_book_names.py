@@ -20,10 +20,16 @@ from armenian_lectionary.book_names import (  # noqa: E402
     NKJV_BOOK_NAMES, served_citation, served_head)
 
 
-def unnamed(refs: list) -> list:
-    """``ReadingsRefs`` without the service and part names, the one part in ``language``."""
-    return [{**r, "service": r["service"] and r["service"]["id"],
-             "part": r["part"] and r["part"]["id"]} for r in refs]
+def unnamed(result: dict) -> dict:
+    """``result`` without what ``language`` changes: the day's name, ``ReadingsList``,
+    the observance and service names, and ``Language``."""
+    out = {k: v for k, v in result.items()
+           if k not in ("Liturgical Day", "ReadingsList", "Language")}
+    out["Observances"] = [{**o, "name": None} for o in result["Observances"]]
+    out["Services"] = [{**g, "service": g["service"] and g["service"]["id"],
+                        "items": [{**i, "part": i["part"] and i["part"]["id"]}
+                                  for i in g["items"]]} for g in result["Services"]]
+    return out
 
 
 SOURCE_HEADS = frozenset(NKJV_BOOK_NAMES)
@@ -140,7 +146,12 @@ class TestServedOutput(unittest.TestCase):
 
     def test_readings_refs_do_not_vary_by_language(self):
         for d, _source, en, hy in self.days:
-            self.assertEqual(unnamed(en["ReadingsRefs"]), unnamed(hy["ReadingsRefs"]), d)
+            self.assertEqual(en["ReadingsRefs"], hy["ReadingsRefs"], d)
+
+    def test_only_the_names_vary_by_language(self):
+        for d, _source, en, hy in self.days:
+            self.assertEqual(unnamed(en), unnamed(hy), d)
+            self.assertEqual(len(en["ReadingsList"]), len(hy["ReadingsList"]), d)
 
 
 if __name__ == "__main__":

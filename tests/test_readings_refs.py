@@ -15,14 +15,9 @@ from armenian_lectionary import compute_armenian_lectionary  # noqa: E402
 from armenian_lectionary import engine  # noqa: E402
 
 
-def unnamed(refs: list) -> list:
-    """``ReadingsRefs`` without the service and part names, the one part in ``language``."""
-    return [{**r, "service": r["service"] and r["service"]["id"],
-             "part": r["part"] and r["part"]["id"]} for r in refs]
-
-
+COMPOSITE = "Daniel 3.1-23, Azariah. 1-68"
 KEYS = ("book", "start_chapter", "start_verse", "end_chapter", "end_verse", "citation",
-        "kind", "service", "part", "hour")
+        "kind")
 
 
 class TestParseCitationRef(unittest.TestCase):
@@ -111,16 +106,21 @@ class TestReadingsRefsCorpus(unittest.TestCase):
             if not readings_list:
                 self.assertEqual(refs, [], f"non-empty ReadingsRefs on aliturgical {d}")
             else:
-                self.assertEqual({r["citation"] for r in refs}, set(readings_list),
-                                  f"ReadingsRefs citations diverge from ReadingsList on {d}")
+                # One entry per ReadingsList entry, in its order; the Daniel/Azariah
+                # composite, the one exception, gives two entries sharing its citation.
+                want = [c for c in readings_list
+                        for _ in range(2 if c == COMPOSITE else 1)]
+                self.assertEqual([r["citation"] for r in refs], want,
+                                 f"ReadingsRefs diverges from ReadingsList on {d}")
                 for r in refs:
-                    self.assertIn(r["kind"], {"old_testament", "acts", "epistle", "gospel"})
                     self.assertEqual(set(r), set(KEYS), d)
-                    if r["service"] is None:
-                        no_service.add(r["citation"])
+                    self.assertIn(r["kind"], {"old_testament", "acts", "epistle", "gospel"})
+                for g in result["Services"]:
+                    if g["service"] is None:
+                        no_service |= {readings_list[i["index"]] for i in g["items"]}
             d += one
-        # Palm Sunday's John 12.44-50 (dev/print_pass/services.DECLINED) and nothing else.
-        self.assertEqual(no_service, {"John 12.44-50"})
+        # dev/print_pass/services.DECLINED's two readings, and nothing else.
+        self.assertEqual(no_service, {"John 12.44-50", "Matthew 14.27-36"})
 
 
 class TestReadingsRefsLanguageIndependence(unittest.TestCase):
@@ -129,8 +129,7 @@ class TestReadingsRefsLanguageIndependence(unittest.TestCase):
     def test_book_stays_english_under_hy(self):
         en = compute_armenian_lectionary(self.DATE, language="en")
         hy = compute_armenian_lectionary(self.DATE, language="hy")
-        self.assertEqual(unnamed(en["ReadingsRefs"]), unnamed(hy["ReadingsRefs"]))
-        self.assertNotEqual(en["ReadingsRefs"], hy["ReadingsRefs"])
+        self.assertEqual(en["ReadingsRefs"], hy["ReadingsRefs"])
         self.assertTrue(any("Աւետարան" in r for r in hy["ReadingsList"]))
         self.assertTrue(any(ref["book"] == "John" for ref in hy["ReadingsRefs"]))
 
