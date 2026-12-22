@@ -4900,10 +4900,10 @@
     "service": "midday"
    },
    {
-    "service": null,
-    "part": null,
-    "hour": null,
-    "basis": null
+    "basis": "inferred",
+    "hour": 9,
+    "part": "opening_of_the_doors",
+    "service": "evening"
    }
   ],
   "John 13.1-11": [
@@ -10565,7 +10565,7 @@
    "citation": "John 12.12-23",
    "hour": 9,
    "line": "p473.072-073",
-   "part": null,
+   "part": "opening_of_the_doors",
    "service": "evening"
   },
   {
