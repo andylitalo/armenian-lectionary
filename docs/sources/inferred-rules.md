@@ -43,7 +43,7 @@ book's own.
 | IR-13 | A reading after the morning office's items, with no service word before it, is read at the morning office | adopted 2026-12-21 (all 54 rows, `basis` `items`); changes no reading; not served until #80's API change |
 | IR-14 | A Liturgy's readings after the morning office's items, with no «Ճաշու» or «Առաւօտու» after them, are read at the Midday office | adopted 2026-12-21; changes no reading; in the data since #112 (`basis` `default`), not served until #80's API change |
 | IR-15 | The Andastan holds the readings between the last psalm and «տեառնագրեսցեն զանդաստանն» | adopted 2026-12-21; changes no reading; in the data since #112, where the part has no `basis` of its own |
-| IR-16 | On Palm Sunday, Great Thursday to Saturday and Easter, the Annunciation is read once, at the start of the day's first office, and its Midday is not kept | adopted 2026-12-22; changes no reading, only the service; the order of the day is printed (p487.009–036) |
+| IR-16 | On Palm Sunday, Great Thursday to Saturday and Easter, the Annunciation is read once, at the start of the day's first office, and its Midday is not kept | adopted 2026-12-22; changes no reading, only the service; the feast's place before the day's order is printed (p487.009–036); its office is inferred |
 
 IR-9 is held by the psalm-of-the-day work. Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
@@ -873,7 +873,7 @@ too (p489.033–035, p523.024–025, p531.020–022), so parts are left out.
 **What `default` also covers.** A reading with neither a service word nor morning items
 before it would also be `midday` (`rule` `default`). No row is labelled that way today.
 
-**Precedent outside the book.** None checked.
+**Precedent outside the book.** None. The maintainer adopted it on 2026-12-21 without one.
 
 **Applied.** `dev/print_pass/services.py` (`_LITURGY`, `_State.clear`): 12 register rows
 with `rule` `default` and no `rubric`: p525.058–065 (4) and p549.043–063 (8). 2,612 days and
@@ -929,7 +929,7 @@ begins is not printed.
 - Read otherwise, the Andastan would be the signing alone and the procession would keep
   every reading before it, or Easter morning's four-sides Gospels would be the Andastan's.
 
-**Precedent outside the book.** None checked.
+**Precedent outside the book.** None. The maintainer adopted it on 2026-12-21 without one.
 
 **Applied.** `dev/print_pass/services.py` (`_ANDASTAN`, `_PSALM`, the `andastan` event),
 and the part that `REREADS` gives the evening re-readings at p503.053 and p508.078. 61
@@ -953,9 +953,16 @@ service book that prints the Andastan rite in full.
 **Rule.** When April 7 is Palm Sunday, Great Thursday, Great Friday, Great Saturday or
 Easter, the Annunciation's seven readings (p486.073–086) are read once, at the start of the
 day's first office. The feast's Midday, which reads them again («Սաղմոս եւ Գիրք եւ
-Աւետարան՝ առաւօտեանն է», p487.005–006), is not kept on these days. On Great Friday the
-first office is the night vigil, «Աւագ Ուրբաթ. ՚ի գիշերին հսկումն է» (p477.004), so the
-seven are `night` there. The rule changes no reading, only the service a reading is listed
+Աւետարան՝ առաւօտեանն է», p487.005–006), is not kept on these days. On Great Friday and
+Palm Sunday the feast falls in the night office, so the seven are `night` there:
+
+- Great Friday's first office is the night vigil, «Աւագ Ուրբաթ. ՚ի գիշերին հսկումն է»
+  (p477.004).
+- Palm Sunday also opens with a night vigil, «Ծաղկազարդի Կիւրակէ։ Ի գիշերին հսկումն է»
+  (p471.041–042). The day's Blessing, «Օրհնութիւն աձ. Որ վերօրհնիս» (p471.045–046), and the
+  Myrrhbearers' Gospel (p471.047–048) are in it, and the morning begins only at «Առաւօտու
+  երգ» (p471.053). The canon puts the feast "before the Blessing" (p487.012), so it falls
+  in the night office. The rule changes no reading, only the service a reading is listed
 under, and it drops the Midday's re-read entries.
 
 **What the print says.** For these five days the canon reads «յառաջ քան զօրհնութիւնն՝
@@ -968,12 +975,12 @@ feast (p487.017–028), so those days keep the feast's Midday. The canon goes on
 Days and the Sunday of the World Church (p487.028–036).
 
 **Not printed.** The clause gives the feast a place at the start of the day and says
-nothing of its Midday (p487.003–008). On Great Friday the day's own order prints no
+nothing of its Midday (p487.009–017). On Great Friday the day's own order prints no
 «Ճաշու» (p477.004–p480.011). Whether the feast is read at the night vigil or at the morning
 office, and whether its Midday is kept, are inferred.
 
 **Precedent outside the book.** For Great Friday, both Օրացոյցներ of 2023 (the maintainer's
-corpus; line numbers of the extracted text):
+corpus, `Էջմիածին/2023.txt` and `Անթիլիաս/2023.txt`; line numbers of the extracted text):
 
 - Etchmiadzin, 2023-04-07, reads the feast at the opening of the night office, after
   «Զքէն Գոհանամք» («Զկնի Զքէն Գոհանամքին՝ Աւետման օրհ.», l. 2091–2092) and before the
@@ -985,15 +992,16 @@ corpus; line numbers of the extracted text):
   Խաչելութեանն» (Etchmiadzin, l. 2131–2132), «Ի ճաշու ժամուն կատարեսցեն զԿարգ
   Խաչելութեանն» (Antelias, l. 2103–2104).
 
-No calendar to hand covers the other four days. The rule extends to them because the print
-gives all five in one clause (p487.009–017).
+No calendar to hand covers the other four days, Palm Sunday included. The rule extends to
+them because the print gives all five in one clause (p487.009–017).
 
 **Applies to.** 91 days in 1924–2532: Palm Sunday 17, Great Thursday 24, Great Friday 18,
 Great Saturday 15, Easter 17. Three in 2001–2027: 2007-04-07 and 2012-04-07 (Great
 Saturday) and 2023-04-07 (Great Friday). On every one, seven Midday re-read entries go
-(637 in 1924–2532, 21 in 2001–2027). On the 18 Great Fridays the seven readings also move
-from `morning` to `night` (126 entries; 7 in 2001–2027). On the other four days the first
-office's readings are already `morning`. No day's readings change.
+(637 in 1924–2532, 21 in 2001–2027). On the 18 Great Fridays and 17 Palm Sundays the seven
+readings also move from `morning` to `night`: 35 days and 245 entries in 1924–2532, one day
+and 7 entries in 2001–2027 (2023-04-07). On the other three days they stay `morning`. No
+day's readings change.
 
 **Applied.** Not yet. On `main`, `reading_services.json` pairs these days with the
 p487.006 re-read rows (`basis` `reread`) and lists the seven under `morning`. #80's
