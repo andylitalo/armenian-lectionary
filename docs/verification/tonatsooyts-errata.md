@@ -253,8 +253,9 @@ written by `dev/print_pass` (`python -m dev.print_pass`). The cases the Օրաց
 | Proverbs «Ա. 20. Իմաստութիւն … վ 23. յանդիմանութեան» | p507.026-027 | the 1895 text and Nor Ejmiatsin close 1:22 with «…յանդիմանութեանց»; shavigh.am's Grabar opens 1:23 with that clause, so the reading ends inside its 23. The Ճաշոց stops at the same words | The print's 1.20-23, served from 3.0.0 |
 | 1 Corinthians 1.1 «… վ. 6» | p516.074-076 | to 1:7 or 1:8 | 1.1-9, as served (maintainer, 2026-12-21): the Ճաշոց reads through 1:9, the explicit may abbreviate 1:9's ending, and nothing in the print drops 1:7-9 |
 | Isaiah 13.1 «Այսպէս ասէ տէր … վ. 11» | p527.055-056 | the formula only; 13:1 is the heading «Տեսիլ» | The print's 13.1-11, served from 3.0.0 |
-| Song of Songs «Ը. 14. Տէր արար զքեզ … անտխեղծ» | p523.019-022 | the Armenian addition after 8:14 (the 1895 text numbers it a second 8:6); not in the KJV or in Nor Ejmiatsin | 3.0.0 serves it as "Song of Solomon, Armenian addition 6" (`oratsoyts.md` §5.6, decision 7) |
-| Song of Songs «Ը. 14. Փախիր եղբօրորդի. վ. 24. անտխեղծ» | p544.027-028 | 8:14 and the whole addition after it | the engine serves 8.14 alone; 3.0.0 serves 8.14 and the addition, 1-6 (`oratsoyts.md` decision 7) |
+| Song of Songs «Ը. 14. Տէր արար զքեզ … անտխեղծ» | p523.019-022 | the Armenian addition after 8:14 (the 1895 text numbers it a second 8:6); not in the KJV or in Nor Ejmiatsin | "Song of Solomon 4.9-15, Song of Solomon 9.6" on the Assumption and its fourth and seventh days, served from 3.0.0. The 1895 Grabar numbers the addition a second 8:1-6 after 8:14; it is served as chapter 9 to keep the numbers unique (maintainer, 2026-12-21) (`oratsoyts.md` §5.6, decision 7; [`print-serve.tsv`](../sources/print-serve.tsv)) |
+| Song of Songs «Ը. 14. Փախիր եղբօրորդի. վ. 24. անտխեղծ» | p509.024-025, p544.027-028 | 8:14 and the whole addition after it | "Song of Solomon 8.14, Song of Solomon 9.1-6" for Nune and Mane and for Juliana and Basilla, served from 3.0.0 (`oratsoyts.md` decision 7) |
+| Song of Songs «Ը. 14. Փախիր եղբօրորդի. վ. 14. մարմին անտխեղծ» | p537.013-014 | 8:14 ends «խնկաբերաց»; «մարմին անտխեղծ» closes the addition's sixth verse, so the reading is the one p509 and p544 number «վ. 24» | the same, for Thecla, Barbara and Pelagia, served from 3.0.0 |
 
 ## 5. The transcription, not the print
 

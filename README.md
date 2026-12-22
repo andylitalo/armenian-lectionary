@@ -132,8 +132,8 @@ read differently, the engine's departures are tabulated in
 |---|---|---|---|
 | **Տօնացոյց** (its own misprints) | 116 citations are misprinted (one, 1 Samuel at p518.017, inferred; four are slips of a margin verse number), and 12 lines of the Second Volume's calendar and the Paschal table (one of them uncertain). For a citation, the engine serves the reading the print's own words give, except where the row's last column says otherwise; the calendar misprints change nothing served | The incipit and explicit settle the number. Proverbs 8.22 «… վ. 24» on the eve of the Presentation ends «որ զճանապարհս իմ պահիցէ», which is 8:34 (p462.073), so the engine reads Proverbs 8.22-34 | [`tonatsooyts-errata.md`](docs/verification/tonatsooyts-errata.md) |
 | **Օրացոյց** (seven editions) | 157 distinct differences, counted before the 2.2.1 corrections: 68 spans where the calendar prints the Տօնացոյց's verses and the engine does not, 24 spans where the calendar departs from the Տօնացոյց, 27 questions of the book's logic, 26 calendar misprints and 12 entries that are not citations | The engine's spans in the 68 come from the site: about half are the same words numbered otherwise, and the rest read a verse or more more or fewer. Since 3.0.0 the engine serves the print's numbers (all but the Holy Forefathers' Genesis and 1 Samuel, and three readings held: [`print-serve.tsv`](docs/sources/print-serve.tsv)). Where a calendar departs from a clear rubric, the engine keeps the rubric. For example, the canons of the Birth of the Virgin (September 8) and the Conception (December 9) close the Midday with «Եւ ապա զաւուր գիրքն կարդա», "and then read the day's Book" (p527.084–086, p546.015–017). So when either feast falls on a weekday the engine reads the feast's four and then the day's pair, except on December 9's saints' days (a Monday, Tuesday or Thursday) and on a Saturday, where it serves the feast alone (not registered as an inferred rule; issue #91), though four calendar entries on a Wednesday or Friday, and Etchmiadzin 2025-09-08 in the Holy Cross fast, print the feast alone. Whether "the day's Book" includes the Gospel is open. Two readings were corrected after the check: Ezekiel 34.23-27 for David and James (p548.040–042) and the Apostles James and Simon on September 2 (p567.068–071) | [`oratsoyts.md`](docs/verification/oratsoyts.md), [`oratsoyts-errata.md`](docs/verification/oratsoyts-errata.md) |
-| **Ճաշոց** (Jerusalem, 1967) | One difference so far. The Conception canon's Midday rubric says that on Thursday, Saturday, Monday and Wednesday the morning's Book and Gospel are read (printed p.344, in the maintainer's reading), so on a Wednesday December 9 the Ճաշոց would read the feast alone | The Տօնացոյց's rubric names no exception (p546.015–017), though the engine already serves the feast alone on a saint's day or a Saturday (issue #91), and a Wednesday in St. James of Nisibis's fast has its own pair (p546.051–056), so the engine reads both | [`chashots.md`](docs/verification/chashots.md) |
-| **sacredtradition.am** | 10 corrections to readings, 3 kinds of day reordered, and the days a rule of the engine serves instead (a canon of the print, or an inferred rule where the print is silent). Also 219 of 412 English feast names, 15 Armenian commemoration names the print words otherwise (§11 of the register), and 75 citations the print numbers otherwise (a verse more or fewer, a heading verse, or the Armenian Bible's own division), served in the print's numbers: 69 as printed and 6 as a misprint's meaning (errata section 1) | For a reading, the print's words settle it. The site's Acts 2.25-32 for St. Gregory the Theologian is the print's «Ի. 25», chapter 20 (p462.023–025). Three are misprints the site copies from the print, such as Galatians 3.1-7 on Wednesday of Pentecost week, whose words are 4:1-7 (p505.022–024). The order is the order of the offices in the canon. Where the print is silent, the inferred rule says so in the response. For names, the site's English contradicts its own Armenian in places, misspells saints and leaves fasts unnamed; its Armenian keeps spellings the print's colophon corrected (p642.024–027) | [`sacredtradition-discrepancies.md`](docs/verification/sacredtradition-discrepancies.md), [`observance-name-corrections.md`](docs/observance-name-corrections.md), [`print-serve.tsv`](docs/sources/print-serve.tsv) |
+| **Ճաշոց** (Jerusalem, 1967) | Two differences so far. The Conception canon's Midday rubric says that on Thursday, Saturday, Monday and Wednesday the morning's Book and Gospel are read (printed p.344, in the maintainer's reading), so on a Wednesday December 9 the Ճաշոց would read the feast alone. For the virgins Nune and Mane the Ճաշոց reads one Song reading, 8:14, 3:1-4 and the Armenian addition's verses 3-6 (Ճաշոց PDF p524.024-054) | The Տօնացոյց's rubric names no exception (p546.015–017), though the engine already serves the feast alone on a saint's day or a Saturday (issue #91), and a Wednesday in St. James of Nisibis's fast has its own pair (p546.051–056), so the engine reads both. For Nune and Mane the print's «Ը. 14 … վ. 24. անտխեղծ» (p509.024–025) is clear, so the engine serves 8.14 with the whole addition (9.1-6), and keeps the source's separate 3.1-4 | [`chashots.md`](docs/verification/chashots.md) |
+| **sacredtradition.am** | 10 corrections to readings, 3 kinds of day reordered, and the days a rule of the engine serves instead (a canon of the print, or an inferred rule where the print is silent). Also 219 of 412 English feast names, 15 Armenian commemoration names the print words otherwise (§11 of the register), and 83 citations the print numbers otherwise (a verse more or fewer, a heading verse, or the Armenian Bible's own division), served in the print's numbers: 73 as printed, 6 as a misprint's meaning (errata section 1), and 4 with the Song of Songs' Armenian addition, which the site leaves out (served as the Song's chapter 9). Two of the site's readings are not served: Palm Sunday's Song 4.16 and 6.9-11, which the print reads inside the morning cento 2.8-6.11 | For a reading, the print's words settle it. The site's Acts 2.25-32 for St. Gregory the Theologian is the print's «Ի. 25», chapter 20 (p462.023–025). Three are misprints the site copies from the print, such as Galatians 3.1-7 on Wednesday of Pentecost week, whose words are 4:1-7 (p505.022–024). The order is the order of the offices in the canon. Where the print is silent, the inferred rule says so in the response. For names, the site's English contradicts its own Armenian in places, misspells saints and leaves fasts unnamed; its Armenian keeps spellings the print's colophon corrected (p642.024–027) | [`sacredtradition-discrepancies.md`](docs/verification/sacredtradition-discrepancies.md), [`observance-name-corrections.md`](docs/observance-name-corrections.md), [`print-serve.tsv`](docs/sources/print-serve.tsv) |
 
 ### Feast-name accuracy
 
@@ -265,9 +265,28 @@ itself. It is **one entry per `ReadingsList` entry, in the same order**. `book` 
 the English head and `kind` (`old_testament`, `acts`, `epistle` or `gospel`) is English too,
 whatever the `language`. `ranges` (since 3.0.0) lists every range the citation names, each
 with the five span keys, and the entry's own span is the first of them. Every citation
-names one range but the Daniel/Azariah composite, `"Daniel 3.1-23, Azariah. 1-68"` (Jan 5
-and Great Saturday): one entry, spanning Daniel 3.1-23, with `ranges` holding Daniel 3.1-23
-and Azariah 1-68. Read `ranges` to fetch the text.
+names one range but the composites, which name two: the Daniel/Azariah reading,
+`"Daniel 3.1-23, Azariah. 1-68"` (Jan 5 and Great Saturday), one entry spanning Daniel
+3.1-23 with `ranges` holding Daniel 3.1-23 and Azariah 1-68; and a Song of Songs reading
+with its chapter 9 (below), such as `"Song of Solomon 8.14, Song of Solomon 9.1-6"`, one
+entry spanning 8.14 with `ranges` holding 8.14 and 9.1-6. Read `ranges` to fetch the text.
+
+The Song of Songs' Armenian addition (since 3.0.0) is the six verses the Grabar Bible
+carries after 8:14. The 1895 text numbers them a second 8:1–6; the engine serves them as
+**chapter 9**, to keep the numbers unique. The KJV and Nor Ejmiatsin do not have them, so
+**no English Bible has a Song of Songs chapter 9**: a consumer must not fetch it from an
+English text service. The print cites them within «Ը. 14». It reads them on the
+Assumption and its fourth and seventh days (`"Song of Solomon 4.9-15, Song of Solomon
+9.6"`) and on three virgins' days (`"Song of Solomon 8.14, Song of Solomon 9.1-6"`).
+Under `language="hy"` each piece takes the Armenian head (`"Երգ երգոց 8.14, Երգ երգոց
+9.1-6"`).
+
+Palm Sunday's morning Song reading is a cento, "gathered from here and there" (p471.060–061),
+served at its printed outer bounds, `"Song of Solomon 2.8-6.11"`; the Midday's
+`"Song of Solomon 1.1-2.3"` is one too. The Ճաշոց reads both as excerpts under one heading,
+and the morning one holds 4:16b and 6:8b–11a, so the source's separate 4.16 and 6.9-11 are
+not served (they would be read twice). The excerpts are listed in
+[`print-serve.tsv`](docs/sources/print-serve.tsv), for the verse alignment to use.
 
 #### `Services`: which service each reading is read in
 
@@ -394,7 +413,7 @@ already matched it. The rename covers `ReadingsList` and `ReadingsRefs`'
 
 Citations are the printed Տօնացոյց's (since 3.0.0), in its own numbering: where it numbers
 a reading otherwise than sacredtradition.am, the engine serves the print's citation on the
-days of that proper, in every field and both languages (75 citations, listed with their
+days of that proper, in every field and both languages (83 citations, listed with their
 printed lines in [`docs/sources/print-serve.tsv`](docs/sources/print-serve.tsv)). The
 print follows the Armenian Bible of its day, which is not the KJV's numbering and not any
 one modern edition's: 1 Samuel 3.21-4.18 starts with the last sentence of 3:21, «Եւ հեղի

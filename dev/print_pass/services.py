@@ -221,8 +221,7 @@ NOT_READINGS = {
 
 # Served citations read on a printed line under another reading: citation -> lines.
 ALIASES: dict[str, tuple[str, ...]] = {
-    "Song of Solomon 3.1-4": ("p509.024-025",),      # Nune and Mane; the Song waits for #79/#111
-    "Song of Solomon 6.9-11": ("p471.058-059",),     # inside the printed 2.8-6.11
+    "Song of Solomon 3.1-4": ("p509.024-025",),      # Nune and Mane, kept beside the print's
     "1 Samuel 25.1": ("p518.016-017",),              # errata section 1: «and 25.1»
     "Baruch 4.21-24": ("p469.008-009",),             # printed under Jeremiah's name
 }
@@ -655,7 +654,8 @@ class Register:
                 if r["line"] and r["served"]:
                     stands[r["line"]].add(r["served"])
         for r in serve.read():
-            stands[r["line"]].add(served_citation(r["to"]))
+            if r["to"]:                     # a ``piece`` row serves nothing
+                stands[r["line"]].add(served_citation(r["to"]))
         for citation, lines in ALIASES.items():
             for line in lines:
                 stands[line].add(citation)

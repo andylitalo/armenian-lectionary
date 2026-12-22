@@ -16,6 +16,10 @@ from armenian_lectionary import engine  # noqa: E402
 
 
 COMPOSITE = "Daniel 3.1-23, Azariah. 1-68"
+# Every citation that names two ranges: the Daniel/Azariah reading and the Song of Songs with
+# its chapter 9 (#79).
+COMPOSITES = {COMPOSITE, "Song of Solomon 4.9-15, Song of Solomon 9.6",
+              "Song of Solomon 8.14, Song of Solomon 9.1-6"}
 SPAN = ("book", "start_chapter", "start_verse", "end_chapter", "end_verse")
 KEYS = (*SPAN, "citation", "kind", "ranges")
 
@@ -71,6 +75,15 @@ class TestParseCitationRef(unittest.TestCase):
         self.assertEqual(refs[0]["citation"], citation)
         self.assertEqual(refs[1]["citation"], citation)
 
+    def test_song_with_its_chapter_9_splits_into_two_pieces(self):
+        # The Armenian addition after 8:14, served as chapter 9 (#79).
+        citation = "Song of Solomon 4.9-15, Song of Solomon 9.6"
+        refs = engine._parse_citation_ref(citation)
+        self.assertEqual([(r["book"], r["start_chapter"], r["start_verse"], r["end_chapter"],
+                           r["end_verse"], r["citation"]) for r in refs],
+                         [("Song of Solomon", 4, 9, 4, 15, citation),
+                          ("Song of Solomon", 9, 6, 9, 6, citation)])
+
     def test_unrecognized_book_raises(self):
         with self.assertRaises(ValueError):
             engine._parse_citation_ref("Nonesuch 1.1")
@@ -116,15 +129,15 @@ class TestReadingsRefsCorpus(unittest.TestCase):
             if not readings_list:
                 self.assertEqual(refs, [], f"non-empty ReadingsRefs on aliturgical {d}")
             else:
-                # One entry per ReadingsList entry, in its order; the Daniel/Azariah
-                # composite is one entry whose "ranges" hold its two ranges.
+                # One entry per ReadingsList entry, in its order; a composite (Daniel/Azariah,
+                # the Song with its chapter 9) is one entry whose "ranges" hold its two.
                 self.assertEqual([r["citation"] for r in refs], readings_list,
                                  f"ReadingsRefs diverges from ReadingsList on {d}")
                 for r in refs:
                     self.assertEqual(tuple(r), KEYS, d)
                     self.assertIn(r["kind"], {"old_testament", "acts", "epistle", "gospel"})
                     self.assertEqual({k: r[k] for k in SPAN}, r["ranges"][0], d)
-                    self.assertEqual(len(r["ranges"]), 2 if r["citation"] == COMPOSITE else 1,
+                    self.assertEqual(len(r["ranges"]), 2 if r["citation"] in COMPOSITES else 1,
                                      d)
                 for g in result["Services"]:
                     if g["id"] is None:

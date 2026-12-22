@@ -405,7 +405,8 @@ The witnesses:
   past 14, which none of our Bibles shows (8:14 and six verses would end at 20).
 
 Decided 2026-12-10: recorded now, and served in 3.0.0 under its own name, with the 1895
-numbering and no KJV alignment (decisions 4 and 7).
+numbering and no KJV alignment (decisions 4 and 7) (served as the Song's chapter 9
+instead; maintainer 2026-12-21, decision 7).
 
 ## 6. Decisions (2026-12-10; decisions 10 and 11, 2026-12-11)
 
@@ -431,7 +432,14 @@ numbering and no KJV alignment (decisions 4 and 7).
    on the virgins' days. The verses are numbered as the 1895 text numbers them, the only
    witness that has them; the reference has no KJV alignment, and a note says: "after
    8:14 in the Grabar Bible; printed as Ը. 14; not in the KJV or Nor Ejmiatsin". Nothing
-   changes before 3.0.0.
+   changes before 3.0.0. Served from 3.0.0 (`docs/sources/print-serve.tsv`, issue #79) as
+   the Song's chapter 9, not under a name of its own (maintainer, 2026-12-21): "Song of
+   Solomon 4.9-15, Song of Solomon 9.6" on the Assumption days, and "Song of Solomon 8.14,
+   Song of Solomon 9.1-6" on the virgins' days of p509.024 (Nune and Mane) and p537.013
+   (Thecla, Barbara and Pelagia, whose «վ. 14» closes on the addition's last words) as
+   well as p544.027. The Ճաշոց (read 2026-12-22) reads the same on the Assumption days and
+   for Thecla and for Juliana and Basilla; for Nune and Mane it reads otherwise, and the
+   print's clear citation is served (`chashots.md` §1a).
 8. **The Conception on a Sunday** (2001, 2007, 2012, 2018) keeps the Third Sunday of
    Advent's three readings after the feast's, until a calendar for one of those years
    says otherwise.

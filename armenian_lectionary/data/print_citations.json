@@ -1,7 +1,7 @@
 {
  "meta": {
   "source": "docs/sources/print-serve.tsv (python -m dev.print_pass.serve)",
-  "substitutions": 75
+  "substitutions": 85
  },
  "substitutions": [
   {
@@ -149,6 +149,38 @@
    "to": "St. Paul's First Epistle to the Thessalonians 4.12-17"
   },
   {
+   "line": "p471.058-059",
+   "ids": [
+    "palm_sunday"
+   ],
+   "from": "Song of Solomon 2.8-6.12",
+   "to": "Song of Solomon 2.8-6.11"
+  },
+  {
+   "line": "p471.058-059",
+   "ids": [
+    "palm_sunday"
+   ],
+   "from": "Song of Solomon 4.16",
+   "to": ""
+  },
+  {
+   "line": "p471.058-059",
+   "ids": [
+    "palm_sunday"
+   ],
+   "from": "Song of Solomon 6.9-11",
+   "to": ""
+  },
+  {
+   "line": "p471.086-087",
+   "ids": [
+    "palm_sunday"
+   ],
+   "from": "Song of Solomon 1.2-2.3",
+   "to": "Song of Solomon 1.1-2.3"
+  },
+  {
    "line": "p474.008-009",
    "ids": [
     "great_monday"
@@ -163,6 +195,14 @@
    ],
    "from": "Job 38.2-29",
    "to": "Job 38.1-29"
+  },
+  {
+   "line": "p486.073-074",
+   "ids": [
+    "annunciation_to_the_virgin"
+   ],
+   "from": "Song of Solomon 1.2-11",
+   "to": "Song of Solomon 1.1-11"
   },
   {
    "line": "p493.086-087",
@@ -269,6 +309,14 @@
    "to": "Isaiah 22.20-25"
   },
   {
+   "line": "p509.024-025",
+   "ids": [
+    "virgins_nune_and_mane"
+   ],
+   "from": "Song of Solomon 8.14",
+   "to": "Song of Solomon 8.14, Song of Solomon 9.1-6"
+  },
+  {
    "line": "p509.080",
    "ids": [
     "third_sunday_after_pentecost"
@@ -373,6 +421,16 @@
    "to": "Hosea 14.6-9"
   },
   {
+   "line": "p523.019-020",
+   "ids": [
+    "assumption_of_the_holy",
+    "fourth_day_of_assumption",
+    "seventh_day_of_assumption"
+   ],
+   "from": "Song of Solomon 4.9-15",
+   "to": "Song of Solomon 4.9-15, Song of Solomon 9.6"
+  },
+  {
    "line": "p525.021-022",
    "ids": [
     "joachim_and_anna_parents"
@@ -443,6 +501,14 @@
    ],
    "from": "Hosea 14.6-7",
    "to": "Hosea 14.6-8"
+  },
+  {
+   "line": "p537.013-014",
+   "ids": [
+    "virgins_thecla_barbara_and_pelagia"
+   ],
+   "from": "Song of Solomon 8.14",
+   "to": "Song of Solomon 8.14, Song of Solomon 9.1-6"
   },
   {
    "line": "p538.078",
@@ -525,6 +591,14 @@
    "to": "St. Paul's Epistle to the Philippians 4.8-24"
   },
   {
+   "line": "p543.020-021",
+   "ids": [
+    "presentation_of_the_holy_mother"
+   ],
+   "from": "Song of Solomon 1.2-11",
+   "to": "Song of Solomon 1.1-11"
+  },
+  {
    "line": "p543.077-078",
    "ids": [
     "advent_fast_day_4",
@@ -532,6 +606,16 @@
    ],
    "from": "St. Paul's Epistle to the Colossians 3.16-4.4",
    "to": "St. Paul's Epistle to the Colossians 3.15-4.4"
+  },
+  {
+   "line": "p544.027-028",
+   "ids": [
+    "virgins_juliana_and_basilla",
+    "virgins_juliana_and_basilla_with_abraham_and_khoren",
+    "virgins_juliana_and_basilla_with_indes_domna_and_clericus"
+   ],
+   "from": "Song of Solomon 8.14",
+   "to": "Song of Solomon 8.14, Song of Solomon 9.1-6"
   },
   {
    "line": "p544.029-030",

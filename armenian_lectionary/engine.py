@@ -3440,14 +3440,18 @@ _READING_SPLIT_RE = re.compile(r"^(.*?)(\d+[.:]\d.*)$")
 
 
 def _translate_reading(ref: str, book_map: dict) -> str:
-    """Return ``ref`` with its book name in the target language (unchanged if the
-    book head is not in ``book_map`` or the ref carries no chapter.verse tail)."""
-    m = _READING_SPLIT_RE.match(ref.strip())
-    if not m:
-        return ref
-    head, tail = m.group(1).strip(), m.group(2).strip()
-    hy = book_map.get(head)
-    return f"{hy} {tail}" if hy else ref
+    """Return ``ref`` with each piece's book name in the target language (a piece is
+    unchanged if its head is not in ``book_map`` or it carries no chapter.verse tail).
+    A composite's pieces ("Song of Solomon 8.14, Song of Solomon 9.1-6") each carry
+    their own head; Azariah's "Azariah. 1-68" has no chapter.verse tail and stays."""
+    def piece(p: str) -> str:
+        m = _READING_SPLIT_RE.match(p.strip())
+        if not m:
+            return p
+        head, tail = m.group(1).strip(), m.group(2).strip()
+        hy = book_map.get(head)
+        return f"{hy} {tail}" if hy else p
+    return ", ".join(piece(p) for p in ref.split(", "))
 
 
 # Book vocabulary for structured citation parsing (ReadingsRefs), in SERVED heads (the
@@ -3472,8 +3476,9 @@ _CITATION_TAIL_RE = re.compile(
 def _parse_citation_ref(citation: str) -> list:
     """Parse an English reading citation into one structured dict per sub-reference.
 
-    A composite citation -- currently only "Daniel 3.1-23, Azariah. 1-68", the sole
-    scripture composite in the corpus -- splits on ", " into multiple dicts that all
+    A composite citation -- "Daniel 3.1-23, Azariah. 1-68", and a Song of Songs reading
+    with the Armenian addition after 8:14, served as chapter 9 ("Song of Solomon 8.14, Song
+    of Solomon 9.1-6") -- splits on ", " into multiple dicts that all
     carry the original, unsplit ``citation`` string, the back-pointer that keeps them
     aligned to their shared entry in ``ReadingsList``.
     """
@@ -3515,9 +3520,10 @@ def _build_readings_refs(readings_list: list) -> list:
     Each entry is ``{"book", "start_chapter", "start_verse", "end_chapter", "end_verse",
     "citation", "ranges"}``. ``ranges`` lists every range the citation names, as
     :func:`_parse_citation_ref` splits it, each with the five span keys; the top-level span
-    is ``ranges[0]``. Every citation names one range but the Daniel/Azariah composite
-    (``"Daniel 3.1-23, Azariah. 1-68"``), which names two. :func:`_readings_refs` adds
-    ``kind``."""
+    is ``ranges[0]``. Every citation names one range but the composites, which name two:
+    the Daniel/Azariah reading (``"Daniel 3.1-23, Azariah. 1-68"``) and a Song of Songs
+    reading with its chapter 9 (``"Song of Solomon 8.14, Song of Solomon 9.1-6"``).
+    :func:`_readings_refs` adds ``kind``."""
     refs = []
     for citation in readings_list:
         ranges = [{k: r[k] for k in _SPAN_KEYS} for r in _parse_citation_ref(citation)]
@@ -3538,8 +3544,6 @@ def _readings_refs(readings_list: list) -> list:
 _READING_SERVICES = ReadingServices.load()
 _SERVICE_CATALOG = load_catalog()
 
-# The Annunciation's readings on a day it joins (Apr 7 on a movable day), served heads.
-_ANNUNCIATION_PROPER_SERVED = frozenset(served_citation(r) for r in _ANNUNCIATION_PROPER)
 
 def _annunciation_service_order(entries) -> list | None:
     """The order of the services on a day the Annunciation joins to a movable day, or
@@ -3755,16 +3759,25 @@ def _localize(result: dict, language: str) -> dict:
 # print_citations.py. Loaded at import; empty in a thin checkout.
 _PRINT_CITATIONS = _print_citations.load()
 
+# The Annunciation's readings on a day it joins (Apr 7 on a movable day), served heads, in
+# the source's numbers and in the print's (its Song is printed 1.1-11, p486.073), so the
+# set holds whichever ``_PRINT_CITATIONS`` is in force.
+_ANNUNCIATION_PROPER_SERVED = frozenset(
+    served_citation(r) for r in (*_ANNUNCIATION_PROPER,
+                                 *_PRINT_CITATIONS.apply(_ANNUNCIATION_PROPER,
+                                                         ["annunciation_to_the_virgin"])))
+
 
 def _serve_print_citations(result: dict) -> dict:
     """Replace, in ``ReadingsList`` and in place, each citation the printed Տօնացոյց
     numbers otherwise on this day's proper (``_PRINT_CITATIONS``, keyed on
     ``ObservanceIds``). Runs on the source's book heads, after every step that reads the
-    source's citations and before ``ReadingsRefs``, ``_localize`` and the NKJV rename."""
-    swap = _PRINT_CITATIONS.mapping(result.get("ReadingsList", []),
-                                    result.get("ObservanceIds", []))
-    if swap:
-        result["ReadingsList"] = [swap.get(r, r) for r in result["ReadingsList"]]
+    source's citations and before ``ReadingsRefs``, ``_localize`` and the NKJV rename.
+    A substitution may add a second piece of the same book (the Song of Songs' chapter 9),
+    or drop a reading the print reads inside another of the day's (an empty citation)."""
+    if "ReadingsList" in result:
+        result["ReadingsList"] = _PRINT_CITATIONS.apply(result["ReadingsList"],
+                                                        result.get("ObservanceIds", []))
     return result
 
 
@@ -4254,8 +4267,10 @@ def compute_armenian_lectionary(target_date: datetime.date,
     "kind", "ranges"}`` dict instead of an English citation string, so a consumer does not
     have to parse "Mark 15.42-16.1" back apart itself. It is one dict per ``ReadingsList``
     entry, in the same order. ``ranges`` lists every range the citation names (each with the
-    five span keys), and the top-level span is the first of them; only the Daniel/Azariah
-    composite (``"Daniel 3.1-23, Azariah. 1-68"``) names two. ``book`` is always the served
+    five span keys), and the top-level span is the first of them; only the composites name
+    two: the Daniel/Azariah reading (``"Daniel 3.1-23, Azariah. 1-68"``) and a Song of Songs
+    reading with the Armenian addition after 8:14, served as chapter 9 (``"Song of Solomon
+    8.14, Song of Solomon 9.1-6"``). ``book`` is always the served
     English head, independent of ``language``. ``kind`` is ``old_testament``, ``acts``,
     ``epistle`` or ``gospel``.
 

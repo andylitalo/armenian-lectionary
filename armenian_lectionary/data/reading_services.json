@@ -9929,7 +9929,7 @@
     "service": "midday"
    }
   ],
-  "Song of Solomon 1.2-11": [
+  "Song of Solomon 1.1-11": [
    {
     "any": [
      "great_saturday",
@@ -9949,7 +9949,7 @@
     "service": "morning"
    }
   ],
-  "Song of Solomon 1.2-2.3": [
+  "Song of Solomon 1.1-2.3": [
    {
     "basis": "rubric",
     "hour": null,
@@ -9957,7 +9957,7 @@
     "service": "midday"
    }
   ],
-  "Song of Solomon 2.8-6.12": [
+  "Song of Solomon 2.8-6.11": [
    {
     "basis": "rubric",
     "hour": null,
@@ -9981,15 +9981,7 @@
     "service": "morning"
    }
   ],
-  "Song of Solomon 4.16": [
-   {
-    "basis": "rubric",
-    "hour": null,
-    "part": "blessing_of_the_fields",
-    "service": "morning"
-   }
-  ],
-  "Song of Solomon 4.9-15": [
+  "Song of Solomon 4.9-15, Song of Solomon 9.6": [
    {
     "any": [
      "assumption_of_the_holy"
@@ -10025,14 +10017,6 @@
     "service": "morning"
    }
   ],
-  "Song of Solomon 6.9-11": [
-   {
-    "basis": "rubric",
-    "hour": null,
-    "part": "blessing_of_the_fields",
-    "service": "morning"
-   }
-  ],
   "Song of Solomon 6.9-8.13": [
    {
     "basis": "items",
@@ -10041,7 +10025,7 @@
     "service": "morning"
    }
   ],
-  "Song of Solomon 8.14": [
+  "Song of Solomon 8.14, Song of Solomon 9.1-6": [
    {
     "basis": "rubric",
     "hour": null,
@@ -10895,7 +10879,7 @@
     0
    ],
    "basis": "reread",
-   "citation": "Song of Solomon 1.2-11",
+   "citation": "Song of Solomon 1.1-11",
    "hour": null,
    "line": "p487.006",
    "of": "p486.073-074",
@@ -11586,7 +11570,7 @@
    ],
    "after": null,
    "basis": "rubric",
-   "citation": "Song of Solomon 4.9-15",
+   "citation": "Song of Solomon 4.9-15, Song of Solomon 9.6",
    "hour": null,
    "line": "p523.019-020",
    "part": "blessing_of_the_fields",
@@ -11627,7 +11611,7 @@
     0
    ],
    "basis": "reread",
-   "citation": "Song of Solomon 4.9-15",
+   "citation": "Song of Solomon 4.9-15, Song of Solomon 9.6",
    "hour": null,
    "line": "p523.044",
    "of": "p523.019-020",
@@ -11675,7 +11659,7 @@
     0
    ],
    "basis": "reread",
-   "citation": "Song of Solomon 4.9-15",
+   "citation": "Song of Solomon 4.9-15, Song of Solomon 9.6",
    "hour": 10,
    "line": "p524.010",
    "of": "p523.019-020",
@@ -11692,7 +11676,7 @@
     0
    ],
    "basis": "reread",
-   "citation": "Song of Solomon 4.9-15",
+   "citation": "Song of Solomon 4.9-15, Song of Solomon 9.6",
    "hour": 10,
    "line": "p524.010",
    "of": "p523.019-020",

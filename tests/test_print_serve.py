@@ -64,12 +64,18 @@ class TestTheRegister(unittest.TestCase):
         for r in self.rows:
             self.assertEqual(tuple(r), serve.COLUMNS, r)
             self.assertIn(r["rule"], serve.RULES, r)
-            self.assertTrue(r["ids"] and r["from"] and r["to"] and r["date"], r)
-            # Only the print, a misprint's meaning and a decision change what is served.
+            self.assertTrue(r["ids"] and r["from"] and r["date"], r)
+            # Only the print, a misprint's meaning, a decision and a cento's piece change
+            # what is served; only a piece serves nothing.
             if r["rule"] not in serve.CHANGING:
                 self.assertEqual(r["to"], r["from"], r)
-            for c in (r["from"], r["to"]):
-                self.assertIsNotNone(parse(c), r)
+            self.assertEqual(r["to"] == "", r["rule"] == "piece", r)
+            for c in (r["from"], r["to"]) if r["to"] else (r["from"],):
+                # A composite (the Song with its chapter 9) parses piece by piece, each piece
+                # in the first one's book.
+                pieces = [parse(p) for p in c.split(", ")]
+                self.assertTrue(all(pieces), r)
+                self.assertEqual({p.book for p in pieces}, {pieces[0].book}, r)
                 self.assertNotIn("  ", c, r)
 
     def test_every_id_is_an_observance(self):
@@ -87,18 +93,21 @@ class TestTheRegister(unittest.TestCase):
         self.assertEqual(len(keys), len(set(keys)))
 
     def test_the_decisions_are_registered_as_decided(self):
-        rule = {r["line"]: r["rule"] for r in self.rows}
-        for lines, want in ((serve.HOLDS, "hold"), (serve.DECIDED, "decided"),
-                            (serve.EXCERPT, "excerpt")):
-            for line in lines:
-                self.assertEqual(rule.get(line), want, line)
+        # A decision is keyed on a line (all its rows) or on a line and the source's citation.
+        for keys, want in ((serve.HOLDS, "hold"), (serve.DECIDED, "decided"),
+                           (serve.EXCERPT, "excerpt"), (serve.PIECES, "piece")):
+            for key in keys:
+                rows = [r for r in self.rows if key in (r["line"], (r["line"], r["from"]))]
+                self.assertTrue(rows, key)
+                for r in rows:
+                    self.assertEqual(r["rule"], want, key)
         for line, (to, _why) in serve.DECIDED.items():
             (row,) = [r for r in self.rows if r["line"] == line]
             self.assertEqual(row["to"], to, line)
 
     def test_a_partial_verse_is_noted_on_its_line(self):
         for r in self.rows:
-            self.assertEqual(r["partial"], serve.PARTIAL.get(r["line"], ""), r)
+            self.assertEqual(r["partial"], serve.partial(r["line"], r["from"]), r)
 
     def test_every_printed_line_that_is_not_served_is_accounted_for(self):
         # A line with no exact reading is in the register, or needs none
@@ -119,12 +128,14 @@ class TestTheRegister(unittest.TestCase):
                              "run python -m dev.print_pass.serve")
 
     def test_no_hold_or_kept_reading_is_shipped(self):
-        shipped = {s.line for s in engine._PRINT_CITATIONS.substitutions}
+        # Keyed on (line, the source's citation): one line can hold a changed reading and
+        # another that is not (Palm Sunday's morning cento, p471.058, and its pieces).
+        shipped = {(s.line, s.source) for s in engine._PRINT_CITATIONS.substitutions}
         for r in self.rows:
-            self.assertEqual(r["line"] in shipped and r["from"] != r["to"],
-                             r["from"] != r["to"], r)
-        for line in serve.HOLDS:
-            self.assertNotIn(line, shipped)
+            self.assertEqual((r["line"], r["from"]) in shipped, r["from"] != r["to"], r)
+        held = [(r["line"], r["from"]) for r in self.rows if r["rule"] == "hold"]
+        self.assertEqual(len(held), len(serve.HOLDS))
+        self.assertFalse(set(held) & shipped)
 
 
 class TestEachRowOnItsDay(unittest.TestCase):
@@ -137,7 +148,8 @@ class TestEachRowOnItsDay(unittest.TestCase):
             self.assertIn(served_citation(r["from"]), before["ReadingsList"], r)
             self.assertTrue(set(r["ids"].split("|")) & set(before["ObservanceIds"]), r)
             after = _day(r["date"])["ReadingsList"]
-            self.assertIn(served_citation(r["to"]), after, r)
+            if r["to"]:
+                self.assertIn(served_citation(r["to"]), after, r)
             if r["to"] != r["from"]:
                 self.assertNotIn(served_citation(r["from"]), after, r)
 
@@ -211,6 +223,69 @@ class TestTheSubstitutions(unittest.TestCase):
         self.assertIn("Exodus 15.22-27", _day("2026-01-06")["ReadingsList"])
 
 
+class TestTheSongOfSongs(unittest.TestCase):
+    """Issue #79: the Armenian addition after 8:14, served as the Song's chapter 9 (the 1895
+    text numbers it a second 8:1-6), and the Song's other readings in the print's numbers."""
+
+    ASSUMPTION = "Song of Solomon 4.9-15, Song of Solomon 9.6"
+    VIRGINS = "Song of Solomon 8.14, Song of Solomon 9.1-6"
+
+    def test_the_assumption_and_its_fourth_and_seventh_days(self):
+        # p523.019-022: 4:9-15, then «Ը. 14. Տէր արար զքեզ … անտխեղծ», the addition's 6.
+        for iso in ("2026-08-16", "2026-08-19", "2026-08-22"):
+            got = _day(iso)["ReadingsList"]
+            self.assertIn(self.ASSUMPTION, got, iso)
+            self.assertNotIn("Song of Solomon 4.9-15", got, iso)
+        # The third, sixth and ninth days read 6.3-8 (p524.071), with no addition.
+        self.assertIn("Song of Solomon 6.3-8", _day("2026-08-18")["ReadingsList"])
+
+    def test_the_virgins_days(self):
+        # Nune and Mane (p509.024), Thecla, Barbara and Pelagia (p537.013), Juliana and
+        # Basilla (p544.027): «Ը. 14. Փախիր եղբօրորդի … անտխեղծ».
+        for iso in ("2026-06-09", "2026-10-06", "2026-11-23"):
+            got = _day(iso)
+            self.assertIn(self.VIRGINS, got["ReadingsList"], (iso, got["ObservanceIds"]))
+            self.assertNotIn("Song of Solomon 8.14", got["ReadingsList"], iso)
+
+    def test_chapter_9_is_a_second_piece_in_readings_refs(self):
+        # One entry, as for every ReadingsList entry, naming both ranges.
+        (ref,) = [r for r in _day("2026-11-23")["ReadingsRefs"] if r["citation"] == self.VIRGINS]
+        self.assertEqual([(r["book"], r["start_chapter"], r["start_verse"], r["end_chapter"],
+                           r["end_verse"]) for r in ref["ranges"]],
+                         [("Song of Solomon", 8, 14, 8, 14), ("Song of Solomon", 9, 1, 9, 6)])
+        self.assertEqual((ref["start_chapter"], ref["end_chapter"], ref["end_verse"]),
+                         (8, 8, 14))
+
+    def test_the_armenian_names_both_pieces(self):
+        self.assertIn("Երգ երգոց 4.9-15, Երգ երգոց 9.6",
+                      _day("2026-08-16", language="hy")["ReadingsList"])
+        self.assertIn("Երգ երգոց 8.14, Երգ երգոց 9.1-6",
+                      _day("2026-11-23", language="hy")["ReadingsList"])
+
+    def test_the_songs_numbers_are_the_prints(self):
+        palm = _day("2026-03-29")["ReadingsList"]
+        # The morning cento at its outer bounds (p471.058), without the source's 4.16 and
+        # 6.9-11, which the Ճաշոց reads inside it, and the Midday's 1:1-2:3 (p471.086), in
+        # the 1895 numbering.
+        self.assertEqual([r for r in palm if r.startswith("Song")],
+                         ["Song of Solomon 2.8-6.11", "Song of Solomon 1.1-2.3"])
+        # The Annunciation (p486.073) and the Presentation (p543.020).
+        self.assertIn("Song of Solomon 1.1-11", _day("2026-04-07")["ReadingsList"])
+        self.assertIn("Song of Solomon 1.1-11", _day("2026-11-21")["ReadingsList"])
+
+    def test_every_song_reading_has_its_service(self):
+        # Each Song reading served in the print's numbers, with or without its chapter 9,
+        # is in a named group of Services (reading_services.json keys the served citation).
+        for iso in ("2026-03-29", "2026-04-07", "2026-06-09", "2026-08-16", "2026-08-19",
+                    "2026-08-22", "2026-10-06", "2026-11-21", "2026-11-23"):
+            got = _day(iso)
+            named = {x["index"] for g in got["Services"] if g["id"] for x in g["readings"]}
+            songs = [i for i, c in enumerate(got["ReadingsList"]) if c.startswith("Song")]
+            self.assertTrue(songs, iso)
+            for i in songs:
+                self.assertIn(i, named, (iso, got["ReadingsList"][i]))
+
+
 @functools.lru_cache(maxsize=None)
 def _source_days():
     """Every distinct day of 1924-2532 as the source has it, swept once (about 70 s of CPU,
@@ -234,7 +309,7 @@ class TestTheRegisterIsTheDraft(unittest.TestCase):
         # otherwise is in the register, or is said to need no row, or belongs to another
         # proper the day also reads (serve.NOT_OWN_DAY).
         rows = _register()
-        explained = {(r["line"], served_citation(r["to"])) for r in rows}
+        explained = {(r["line"], served_citation(r["to"])) for r in rows if r["to"]}
         explained |= set(serve.NOT_OWN_DAY)
         unexplained = [
             (first, n, ids, reading, cands)

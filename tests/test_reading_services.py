@@ -298,8 +298,10 @@ FROZEN_IDS = {
 # (IR-16, services.ir16).
 BASES = {"rubric", "items", "default", "reread", "inferred"}
 SPAN = ("book", "start_chapter", "start_verse", "end_chapter", "end_verse")
-# The one citation that names two ranges (ReadingsRefs' "ranges").
-COMPOSITE = "Daniel 3.1-23, Azariah. 1-68"
+# The citations that name two ranges (ReadingsRefs' "ranges"): the Daniel/Azariah reading
+# and the Song of Songs with its chapter 9 (#79).
+COMPOSITES = {"Daniel 3.1-23, Azariah. 1-68", "Song of Solomon 4.9-15, Song of Solomon 9.6",
+              "Song of Solomon 8.14, Song of Solomon 9.1-6"}
 
 # Kinds of day in 1924-2532 (by ObservanceIds) where one service's readings come back
 # after another service's, so the group merges into the service's first: none. The
@@ -391,7 +393,7 @@ class TestTheServicesShape(unittest.TestCase):
             for ref in refs:
                 self.assertEqual(list(ref), [*SPAN, "citation", "kind", "ranges"], ids)
                 self.assertEqual({k: ref[k] for k in SPAN}, ref["ranges"][0], ids)
-                self.assertEqual(len(ref["ranges"]), 2 if ref["citation"] == COMPOSITE else 1,
+                self.assertEqual(len(ref["ranges"]), 2 if ref["citation"] in COMPOSITES else 1,
                                  ids)
 
     def test_every_reading_is_covered_and_every_index_is_in_range(self):
