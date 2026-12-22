@@ -975,8 +975,8 @@ is listed under, and it drops the Midday's re-read entries.
 **How this fits IR-13.** IR-13 counts the Blessing as the morning office's first item, and
 lists the readings after it as `morning`. The canon puts the feast "before the Blessing"
 (p487.012), so the feast falls in the night portion, ahead of the Blessing and of every
-reading IR-13 lists as `morning`; on Great Friday both calendars read it at the start of the
-night office, before the vigil's hymn and Gospels.
+reading IR-13 lists as `morning`; on Great Friday both calendars read it in the night office,
+before the vigil's hymn and Gospels (Etchmiadzin at the opening, Antelias after the canon).
 
 **What the print says.** For these five days the canon reads «յառաջ քան զօրհնութիւնն՝
 զԽորհուրդն անճառն քաղեա իւր սարօքն. եւ ապա զգիրքն եւ զաւետարանն կարդա … Եւ ապա սկսեա՛
