@@ -128,7 +128,11 @@ _RUN = re.compile(r"(?:[ԱԲԳԴ]\.?\s?)?(?:[Ա-Ֆ][ա-ֆւ]*\.?\s*)?\d[\d.\s-]*
 # bare. Only a group that opens with a citation is read.
 _GROUP = re.compile(r"\(((?:[ԱԲԳԴ]\.\s?)?[Ա-Ֆ][ա-ֆւ]+\.?\s*\d[^()]*)\)")
 # Etchmiadzin 2013-2017 label none: the citations follow the hymns, colon-separated.
-_CIT_INLINE = r"(?:[ԱԲԳԴ]\.?\s*)?[Ա-Ֆ][ա-ֆւ]{0,6}\.\s*\d+\.\d+(?:\s*-\s*\d+(?:\.\d+)?)?"
+# A book is abbreviated with a period, or without one if the abbreviation is known.
+_STEMS = sorted({k[1:] if k[0] in "ԱԲԳԴ" and k[1:2].isupper() else k for k in BOOKS},
+                key=len, reverse=True)
+_CIT_INLINE = (r"(?:[ԱԲԳԴ]\.?\s*)?(?:[Ա-Ֆ][ա-ֆւ]{0,6}\.|(?:%s)(?![ա-ֆւ]))\s*\d+\.\d+"
+               r"(?:\s*-\s*\d+(?:\.\d+)?)?" % "|".join(_STEMS))
 _INLINE = re.compile(r"%s(?:\s*[:։,]\s*(?:%s|\d+\.\d+(?:-\d+(?:\.\d+)?)?)(?![\d.]))*"
                      % (_CIT_INLINE, _CIT_INLINE))
 _CIT = re.compile(r"^(?:(\D+?)\s*)?(\d+)\.(\d+)(?:-(?:(\d+)\.)?(\d+))?$")
