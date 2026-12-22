@@ -35,7 +35,8 @@ The rules, in the order the text is read (the book's order: ``BOOK_PLACE``):
 - parts: «՚ի թափօր» opens the ``procession``; Psalm 129 («ՃԻԹ») opens the ``requiem``,
   which «Հոգւոց» closes; «Արձակման» opens the ``dismissal``. The readings after the last
   psalm before «տեառնագրեսցեն զանդաստանն» are the ``blessing_of_the_fields``, unless a
-  part starts after that psalm. A part lasts until the next part, service word or heading.
+  part starts after that psalm. «փակեալ ունելով զդուռն» opens Palm Sunday's
+  ``opening_of_the_doors``. A part lasts until the next part, service word or heading.
 
 A reading is placed where its printed book name stands (``_offset``), so a rubric earlier
 on its own line governs it.
@@ -55,7 +56,8 @@ reading in ``DECLINED`` gets no service. Inferred rule IR-16 (``ir16``) then rea
 Annunciation once on the five days of p487.009-017: its Midday re-read rows dropped, and its
 readings in the day's first office (basis ``inferred`` where that moves them); and, by the
 print (``fifty_days``, p487.037-038), drops the Annunciation's Midday re-read rows in the
-Fifty Days.
+Fifty Days. Inferred rule IR-17 (``ir17``) puts Palm Sunday's John 12.44-50, which the
+print does not give the day, at the Opening of the Doors (basis ``inferred``).
 ``service_catalog.json`` is the projection of ``docs/sources/service-catalog.tsv``.
 """
 from __future__ import annotations
@@ -122,6 +124,10 @@ _PARTS = (
     ("procession", rf"(?<![{_W}])թափօր(?![{_W}])"),
     ("requiem", rf"(?<![{_W}])ՃԻԹ(?![{_W}])"),
     ("dismissal", rf"(?<![{_W}])[Աա]րձակման\s+(?:[Սս]աղ|[Աա]ւետ)"),
+    # Palm Sunday's Opening of the Doors: «եկեսցեն ՚ի գաւիթն՝ փակեալ ունելով զդուռն
+    # եկեղեցւոյն» (p472.036-038), after the evening's Andastan; it holds the door Gospel
+    # «՚ի բեմն կարդա» (p473.072-074).
+    ("opening_of_the_doors", rf"(?<![{_W}])փակեալ\s+ունելով\s+զդուռն"),
 )
 _REQUIEM_END = rf"(?<![{_W}])[Հհ]ոգւոց"
 # The Liturgy's Apostle and Alleluia. A day that prints them after morning-office items
@@ -340,15 +346,34 @@ def fifty_days(ids, paired: list, extras: list) -> tuple[list, list]:
                   if not (x[0].reread and x[0].line == IR16_MIDDAY_RUBRIC)]
     return paired, extras
 
+# Inferred rule IR-17 (docs/sources/inferred-rules.md#ir-17): Palm Sunday serves John
+# 12.44-50, which the print reads only on the Wednesday after Second Palm Sunday (p499.056).
+# The Ճաշոց (Jerusalem, 1967) reads it at the Opening of the Doors, at the bema, where the
+# print reads John 12.12-23 again (p473.072-074), and says the Տօնացոյցs put another Gospel
+# there by mistake (Ճաշոց PDF p177.045-070). The print's rubric is kept: John 12.12-23 is
+# read at the door, and John 12.44-50 after it, in the same service and part as the print's
+# door Gospel, with basis "inferred".
+IR17_DAY = "palm_sunday"
+IR17_READING = "John 12.44-50"
+IR17_DOOR_GOSPEL = "p473.072-073"
+
+
+def ir17(ids, readings, paired: list, register: Register) -> list:
+    """``paired`` with IR-17 applied to a kind of day with ``ids``; unchanged on any
+    other."""
+    if IR17_DAY not in ids or IR17_READING not in readings:
+        return paired
+    door = next(r for r in register.rows if r.line == IR17_DOOR_GOSPEL and not r.reread)
+    return [replace(door, citation=c, repeat_of="", rule="inferred")
+            if c == IR17_READING and r is None else r for c, r in zip(readings, paired)]
+
+
 # Readings a day serves that its printed days do not hold, left with no service:
 # (observance id, served citation) -> why. The pairing finds them (a lone reading paired
 # with another observance's printed day, ``Register.pair_day``); ``paired_days`` raises
 # unless this states exactly those.
-DECLINED: dict[tuple[str, str], str] = {
-    ("palm_sunday", "John 12.44-50"): "printed only on the Wednesday after Second Palm "
-                                      "Sunday (p499.056); Palm Sunday prints John "
-                                      "12.12-23 at the opening of the door (p473.072)",
-}
+# None in 1924-2532 since IR-17.
+DECLINED: dict[tuple[str, str], str] = {}
 
 
 @dataclass(frozen=True)
@@ -781,6 +806,7 @@ def paired_days(days: dict, register: Register | None = None) -> dict:
     out = {}
     for (readings, ids) in days:
         paired, extras = fifty_days(ids, *ir16(ids, *register.pair_day(readings, ids, own)))
+        paired = ir17(ids, readings, paired, register)
         out[(readings, ids)] = _entries(readings, paired, extras)
     found = declined(out, days)
     unstated = {(ids, c) for (readings, ids) in days for i, c, v in out[(readings, ids)]

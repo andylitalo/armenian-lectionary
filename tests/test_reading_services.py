@@ -30,8 +30,9 @@ from dev.print_pass import __main__ as cli  # noqa: E402
 from dev.print_pass import services, text  # noqa: E402
 
 # Readings a day serves with no service: services.DECLINED's and nothing else, on at most
-# this many days of 1924-2532 (Palm Sunday's John 12.44-50: 609).
-NULL_DAYS_CAP = 609
+# this many days of 1924-2532: none since IR-17 reads Palm Sunday's John 12.44-50 at the
+# Opening of the Doors. The last, null group stays in the schema (forward compatibility).
+NULL_DAYS_CAP = 0
 
 
 def _printed_lines() -> set[str]:
@@ -58,7 +59,7 @@ class TestTheRegister(unittest.TestCase):
         ids = [r["id"] for r in self.catalog]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(Counter(r["kind"] for r in self.catalog),
-                         {"service": 13, "part": 4})
+                         {"service": 13, "part": 5})
         for r in self.catalog:
             self.assertRegex(r["id"], r"^[a-z_]+$")
             self.assertTrue(r["en"] and r["hy"] and r["book"], r)
@@ -236,7 +237,9 @@ class TestEveryServedReading(unittest.TestCase):
         self.assertEqual(palm[("John 11.1-46", False)]["part"], "requiem")
         self.assertEqual(palm[("Luke 19.29-48", False)],
                          {"service": "evening", "part": None, "hour": 9, "basis": "rubric"})
-        self.assertIsNone(palm[("John 12.44-50", False)])
+        self.assertEqual(palm[("John 12.44-50", False)],
+                         {"service": "evening", "part": "opening_of_the_doors", "hour": 9,
+                          "basis": "inferred"})
         thursday = day("great_thursday", "last_supper")
         self.assertEqual(thursday[("Luke 7.36-50", False)]["service"],
                          "absolution_of_penitents")
@@ -253,12 +256,19 @@ class TestEveryServedReading(unittest.TestCase):
 
     def test_a_lone_reading_from_another_observances_day_has_no_service(self):
         # Palm Sunday serves John 12.44-50, which only the Wednesday after Second Palm
-        # Sunday prints (p499.056): it gets no service from that Wednesday.
-        for (readings, ids), entries in _paired().items():
+        # Sunday prints (p499.056): the pairing gives it no service from that Wednesday.
+        # IR-17 then gives it one (TestInferredRule17).
+        register = services.Register()
+        own = services.owners(_days(), register)
+        n = 0
+        for (readings, ids) in _days():
             if "palm_sunday" in ids:
-                got = {c: v for i, c, v in entries if i is not None}
-                self.assertIsNone(got["John 12.44-50"])
-                self.assertEqual(got["Luke 19.29-48"]["service"], "evening")
+                n += 1
+                paired, _ = register.pair_day(readings, ids, own)
+                got = dict(zip(readings, paired))
+                self.assertIsNone(got["John 12.44-50"], ids)
+                self.assertEqual(got["Luke 19.29-48"].service, "evening", ids)
+        self.assertEqual(n, 2)
 
     def test_etchmiadzins_evening_gospel_is_printed_at_the_evening(self):
         # «Յերեկոյին ՚ի տասն ժամուն … Աւետարան Մատթ. ԻԴ. 27 … վ. 36. բանք իմ մի
@@ -287,30 +297,34 @@ class TestEveryServedReading(unittest.TestCase):
                 self.assertEqual(got["Luke 12.1-12"]["service"], "midday")
 
     def test_declined_must_state_what_the_pairing_declines(self):
-        saved = dict(services.DECLINED)
+        saved, day = dict(services.DECLINED), services.IR17_DAY
         try:
-            del services.DECLINED[("palm_sunday", "John 12.44-50")]
+            # Without IR-17, Palm Sunday's John 12.44-50 is left with no service, and
+            # DECLINED must say so.
+            services.IR17_DAY = "no_such_observance"
             with self.assertRaisesRegex(ValueError, "John 12.44-50"):
                 services.paired_days(_days())
-            services.DECLINED.update(saved)
+            services.IR17_DAY = day
             services.DECLINED[("palm_sunday", "Luke 2.1-7")] = "declines nothing"
             with self.assertRaisesRegex(ValueError, "declining nothing"):
                 services.paired_days(_days())
         finally:
+            services.IR17_DAY = day
             services.DECLINED.clear()
             services.DECLINED.update(saved)
 
 
-# The 17 service and part ids. Ids are append-only: adding one is allowed, removing or
+# The 18 service and part ids. Ids are append-only: adding one is allowed, removing or
 # renaming one is a breaking change for every consumer that maps them.
 FROZEN_IDS = {
     "services": {"night", "morning", "midday", "evening", "lamplighting", "prefeast",
                  "absolution_of_penitents", "washing_of_feet", "crucifixion", "burial",
                  "elevation_of_the_cross", "blessing_of_water", "blessing_of_grapes"},
-    "parts": {"procession", "blessing_of_the_fields", "requiem", "dismissal"},
+    "parts": {"procession", "blessing_of_the_fields", "requiem", "dismissal",
+              "opening_of_the_doors"},
 }
 # "inferred": a reading an inferred rule moves out of the service its own row gives it
-# (IR-16, services.ir16).
+# (IR-16, services.ir16), or gives a service no printed row gives it (IR-17, services.ir17).
 BASES = {"rubric", "items", "default", "reread", "inferred"}
 SPAN = ("book", "start_chapter", "start_verse", "end_chapter", "end_verse")
 # The citations that name two ranges (ReadingsRefs' "ranges"): the Daniel/Azariah reading
@@ -351,13 +365,11 @@ OUT_OF_LIST_ORDER = {
 }
 
 # Kinds of day where a service's readings leave a part and come back to it (F7 of the schema
-# review): Palm Sunday's evening (unparted readings, the procession, the Andastan, then
-# unparted again) and the Transfiguration's evening. The Annunciation adds two: Palm
-# Sunday's evening again, and the Sunday of the World Church's morning (the feast's
-# readings, the Andastan, then the day's Gospel, p487.031-036).
+# review): the Transfiguration's evening, and with the Annunciation the Sunday of the World
+# Church's morning (the feast's readings, the Andastan, then the day's Gospel,
+# p487.031-036). Palm Sunday's evening (unparted readings, the procession, the Andastan)
+# ends in the Opening of the Doors, so it no longer comes back to no part.
 RECURRING_PARTS = {
-    (("palm_sunday",), "evening", None),
-    (("palm_sunday", "annunciation_to_the_virgin"), "evening", None),
     (("transfiguration_of_our_lord",), "evening", None),
     (("third_sunday_of_eastertide", "annunciation_to_the_virgin"), "morning", None),
 }
@@ -546,7 +558,8 @@ class TestInferredRule16(unittest.TestCase):
                        and e.assignment.service == "midday"]
             self.assertEqual(len(shipped), len(kept), ids)
             inferred = [e for e in data.entries(readings, ids)
-                        if e.assignment and e.assignment.basis == "inferred"]
+                        if e.assignment and e.assignment.basis == "inferred"
+                        and e.citation != services.IR17_READING]
             self.assertEqual(len(inferred),
                              sum(r is not None and r.rule == "inferred" for r in paired), ids)
             day = set(ids) & set(services.IR16_FIRST_OFFICE)
@@ -587,6 +600,57 @@ class TestInferredRule16(unittest.TestCase):
                          for x in g["readings"])
         self.assertEqual(found, IR16_DATES)
         self.assertEqual((dropped, moved), (21, 21))
+
+
+# Inferred rule IR-17 (docs/sources/inferred-rules.md#ir-17; services.ir17) in 1924-2532:
+# Palm Sunday's John 12.44-50 at the Opening of the Doors, one entry a day, on every Palm
+# Sunday (592 alone, 17 with the Annunciation); 27 in 2001-2027.
+IR17_DAYS = {("palm_sunday",): 592, ("palm_sunday", "annunciation_to_the_virgin"): 17}
+IR17_DATES_2001_2027 = 27
+
+
+class TestInferredRule17(unittest.TestCase):
+    """IR-17: the Ճաշոց reads John 12.44-50 at the Opening of the Doors (Ճաշոց PDF
+    p177.045-070); the print reads John 12.12-23 again there (p473.072-074), and keeps it."""
+
+    def test_the_counts_in_1924_to_2532(self):
+        register, data = services.Register(), ReadingServices.load()
+        own = services.owners(_days(), register)
+        days = Counter()
+        for (readings, ids), (n, _) in _days().items():
+            raw, _ = register.pair_day(readings, ids, own)
+            paired = services.ir17(ids, readings, raw, register)
+            added = [c for c, a, b in zip(readings, raw, paired) if a != b]
+            if services.IR17_DAY not in ids:
+                self.assertEqual(added, [], ids)
+                continue
+            self.assertEqual(added, [services.IR17_READING], ids)
+            days[ids] += n
+            got = [e for e in data.entries(readings, ids)
+                   if e.citation == services.IR17_READING]
+            self.assertEqual(len(got), 1, ids)
+            a = got[0].assignment
+            self.assertEqual((a.service, a.part, a.hour, a.basis),
+                             ("evening", "opening_of_the_doors", 9, "inferred"), ids)
+            # The print's door Gospel is still read, in the same part, before it.
+            door = [e for e in data.entries(readings, ids)
+                    if e.again and e.citation == "John 12.12-23"]
+            self.assertEqual([(e.assignment.part, e.assignment.basis) for e in door],
+                             [("opening_of_the_doors", "rubric")], ids)
+        self.assertEqual(dict(days), IR17_DAYS)
+
+    def test_the_days_in_2001_to_2027(self):
+        n = 0
+        for year in range(2001, 2028):
+            day = engine.calculate_gregorian_easter(year) - datetime.timedelta(days=7)
+            r = engine.compute_armenian_lectionary(day)
+            self.assertIn(services.IR17_DAY, r["ObservanceIds"], day)
+            k = r["ReadingsList"].index(services.IR17_READING)
+            where = [(g["id"], x["part"]["id"], x["basis"]) for g in r["Services"]
+                     for x in g["readings"] if x["index"] == k]
+            self.assertEqual(where, [("evening", "opening_of_the_doors", "inferred")], day)
+            n += 1
+        self.assertEqual(n, IR17_DATES_2001_2027)
 
 
 # The Annunciation in the Fifty Days (printed, p487.037-038; services.fifty_days): its
@@ -694,11 +758,12 @@ class TestTheAnnunciationFollowsItsCanon(unittest.TestCase):
                     self.assertNotIn("A", self.runs(rows_), (ids, sid))
         self.assertEqual(found, ANN_FEAST_FIRST)
 
-    def test_only_ir_16_reads_inferred(self):
+    def test_only_ir_16_and_ir_17_read_inferred(self):
+        # IR-17 adds the day's own John 12.44-50 on Palm Sunday (-7).
         for offset, ids, _, groups_ in self.days:
             moved = [t for rows in groups_.values() for t, *_, b in rows if b == "inferred"]
-            self.assertEqual(moved, ["A"] * 7 if ANN_FIRST_OFFICE.get(offset) == "night"
-                             else [], ids)
+            self.assertEqual(moved, (["A"] * 7 if ANN_FIRST_OFFICE.get(offset) == "night"
+                                     else []) + (["D"] if offset == -7 else []), ids)
 
     def test_the_day_before_the_feast_on_lazarus_saturday_and_great_mon_to_wed(self):
         # p487.017-028: the day's Blessing, Book and Gospel, «Եւ ապա սկսեա՛ զտօն Աւետեացն».
@@ -752,7 +817,7 @@ class TestTheAnnunciationFollowsItsCanon(unittest.TestCase):
                          ["morning", "absolution_of_penitents", "midday", "washing_of_feet"])
         self.assertEqual(orders[-1], ["night", "morning", "lamplighting"])
         # Palm Sunday's night vigil (p471.041) holds the feast alone (IR-16).
-        self.assertEqual(orders[-7], ["night", "morning", "midday", "evening", None])
+        self.assertEqual(orders[-7], ["night", "morning", "midday", "evening"])
         # Easter's vigil (p483.003) holds the feast; its own readings are the register's
         # morning (p483.008).
         self.assertEqual(orders[0], ["night", "morning", "midday", "evening"])
@@ -863,13 +928,29 @@ class TestTheEngineServesThem(unittest.TestCase):
         twice = [k for k in set(indexes) if indexes.count(k) > 1]
         self.assertEqual([r["ReadingsList"][k] for k in twice], ["John 12.12-23"])
 
-    def test_readings_with_no_service(self):
-        for day, citation in ((datetime.date(2026, 3, 29), "John 12.44-50"),):
+    def test_no_reading_is_left_with_no_service(self):
+        # The two readings that had none: Palm Sunday's John 12.44-50 (IR-17) and
+        # Etchmiadzin's evening Gospel, now Matthew 24.27-35 as printed.
+        for day in (datetime.date(2026, 3, 29), datetime.date(2026, 6, 7)):
             r = self.result(day)
-            last = r["Services"][-1]
-            self.assertEqual((last["id"], last["name"], last["hour"]), (None, None, None), day)
-            self.assertEqual([(r["ReadingsList"][x["index"]], x["part"], x["basis"])
-                              for x in last["readings"]], [(citation, None, None)], day)
+            self.assertNotIn(None, [g["id"] for g in r["Services"]], day)
+
+    def test_palm_sundays_doors(self):
+        # After the Andastan, the Opening of the Doors (p472.036-p473.076): the print's
+        # John 12.12-23 again at the bema (p473.072-074, a rubric), then John 12.44-50,
+        # the Ճաշոց's door Gospel (IR-17, inferred).
+        for language, doors in (("en", "Opening of the Doors"), ("hy", "Դռնբացէք")):
+            r = self.result(datetime.date(2026, 3, 29), language)
+            evening = next(g for g in r["Services"] if g["id"] == "evening")
+            self.assertEqual(evening["hour"], 9)
+            tail = [(r["ReadingsRefs"][x["index"]]["citation"],
+                     x["part"] and x["part"]["id"], x["basis"])
+                    for x in evening["readings"][-3:]]
+            self.assertEqual(tail, [
+                ("Matthew 24.27-35", "blessing_of_the_fields", "rubric"),
+                ("John 12.12-23", "opening_of_the_doors", "rubric"),
+                ("John 12.44-50", "opening_of_the_doors", "inferred")])
+            self.assertEqual(evening["readings"][-1]["part"]["name"], doors)
 
     def test_the_composite_is_one_entry_with_two_ranges(self):
         r = self.result(datetime.date(2026, 1, 5))

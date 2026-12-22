@@ -49,7 +49,7 @@ for s in result["Services"]:
 | group | `readings` | list | The places the service reads a reading, in order. |
 | reading | `index` | integer | The reading's place in `ReadingsList` and `ReadingsRefs`. |
 | reading | `part` | `{id, name}` or `null` | A named section inside the service, when the book marks one **and** prints readings in it. |
-| reading | `basis` | `rubric` \| `items` \| `default` \| `reread` \| `inferred`, or `null` | What sets the service ([the register](#the-register)): `rubric` and `reread` are printed rubrics; `items` ([IR-13](inferred-rules.md#ir-13)) and `default` ([IR-14](inferred-rules.md#ir-14)) are our reading of the book; `inferred` is a reading an inferred rule moves out of the service its own row gives it (today only [IR-16](inferred-rules.md#ir-16), below). `null` in the last group. |
+| reading | `basis` | `rubric` \| `items` \| `default` \| `reread` \| `inferred`, or `null` | What sets the service ([the register](#the-register)): `rubric` and `reread` are printed rubrics; `items` ([IR-13](inferred-rules.md#ir-13)) and `default` ([IR-14](inferred-rules.md#ir-14)) are our reading of the book; `inferred` is a reading an inferred rule moves out of the service its own row gives it ([IR-16](inferred-rules.md#ir-16), below) or gives a service no printed row gives it ([IR-17](inferred-rules.md#ir-17), Palm Sunday's John 12:44-50). `null` in the last group. |
 
 **One citation, several ranges.** Every citation names one range but one: the Daniel/Azariah
 composite, «Daniel 3.1-23, Azariah. 1-68» (Jan 5 and Great Saturday). It is one entry whose
@@ -66,8 +66,8 @@ Each fact sits where it is true:
   Great Thursday, [below](#ir-16-on-the-five-days)).
 - `basis` and `part` are facts about one place a reading is read, so they are on the
   reading. `basis` can differ inside one service (the Annunciation's Liturgy holds
-  `reread` readings and `rubric` ones), and a part can recur inside one (Palm Sunday's
-  evening: unparted readings, the procession, the Andastan, then unparted readings again).
+  `reread` readings and `rubric` ones), and a part can recur inside one (the
+  Transfiguration's evening).
 - `basis` says what sets the **service** only. Where a part begins and ends (the Andastan
   above all, [IR-15](inferred-rules.md#ir-15))
   is our reading of the book either way.
@@ -157,7 +157,9 @@ Crucifixion and once in the Burial), those are two readings with two indexes. A 
 therefore not an identity key within a day; the index is.
 
 **Every reading is in `Services`.** The readings no rule covers go in one last group whose
-`id`, `name` and `hour` are `null` ([below](#the-register)). Today a day with no readings has
+`id`, `name` and `hour` are `null` ([below](#the-register)). In 1924–2532 no reading is left
+there today; the group stays in the schema for the readings a later change may serve before
+a rule covers them. Today a day with no readings has
 `"Services": []`; that is a fact about today, not a promise (see
 [Forward compatibility](#forward-compatibility)). An install without `reading_services.json`
 serves every reading in that last group: the same shape with nothing known.
@@ -285,8 +287,8 @@ say «ժողովեսցին»:
 
 ### Sections inside a service are parts
 
-The Andastan, the procession, the graves and the Eastertide dismissal have no
-gathering. The book continues the service already under way («Եւ …», "and …").
+The Andastan, the procession, the graves, the Eastertide dismissal and Palm Sunday's
+Opening of the Doors have no gathering. The book continues the service already under way («Եւ …», "and …").
 They become a `part` of that service, and only where the book prints readings in
 them:
 
@@ -296,6 +298,7 @@ them:
 | `blessing_of_the_fields` | «տեառնագրեսցեն զանդաստանն» "let them sign the fields [with the cross]" (Andastan, the four-corners blessing) | p471.069, p472.034 (Palm Sunday, morning and evening) |
 | `requiem` | Ps 129 «Ի խորոց», a Gospel, then «Հոգւոցն հանգուցելոց» "[the prayers] for the souls of the departed" | p471.070 «Եւ երթայցեն ՚ի գերեզմանսն» "and let them go to the graves", John 11:1-46, then p471.077 «Զկնի՝ Հոգւոցն հանգուց» (Palm Sunday); also p483.064 Easter, p508.065 Etchmiadzin, p523.036 Assumption, p497.035 |
 | `dismissal` | «Արձակման Սաղմոս … Աւետարան» "the dismissal psalm … Gospel" | p484.078 (Easter evening, John 20:19-25), then Eastertide weekdays (p485.015, p485.036) |
+| `opening_of_the_doors` | «եկեսցեն ՚ի գաւիթն՝ փակեալ ունելով զդուռն եկեղեցւոյն» "let them come to the narthex, keeping the church's door shut", then «Բացէ՛ք ինձ զդրունս արդարութեան» and «բացցեն զդուռն» (Դռնբացէք, the Opening of the Doors) | p472.036–p473.074 (Palm Sunday evening, after the Andastan; the part opens at the shut door, so it covers the psalmody sung there, p472.038–080, and the door dialogue from p472.081): John 12:12-23 again at the bema (p473.072), then John 12:44-50 by [IR-17](inferred-rules.md#ir-17) |
 
 A **requiem with no readings of its own** gets no `part`. On Lenten weekdays the
 requiem follows the day's Book (p466.088 above). Those readings belong to Ճաշու,
@@ -424,16 +427,13 @@ How the draft reads the rubrics, beyond the sections above:
 - Service words inside a reading's opening words («Եւ եղեւ յառաւօտու», Exodus 14:24) or
   inside a note on the season (p498.009) start nothing (`NOT_RUBRICS`).
 
-One reading in 1924–2532 has no service (`DECLINED`). It is a lone reading the pairing
-finds only on another observance's printed day, so that day's service says nothing about
-it:
-
-- Palm Sunday's John 12:44-50: the book prints it only on the Wednesday after Second Palm
-  Sunday (p499.056), and Palm Sunday's door-opening Gospel is John 12:12-23 (p473.072).
-
-Etchmiadzin's Matthew 14:27-36 was the other until the source's reading was corrected to
-the print's evening Gospel, Matthew 24:27-35 (p508.079-080; 2026-12-22), which takes its
-printed service.
+No reading in 1924–2532 has no service, so `DECLINED` is empty. A lone reading the pairing
+finds only on another observance's printed day gets no service from that day, which says
+nothing about it. Palm Sunday's John 12:44-50 is one: the book prints it only on the
+Wednesday after Second Palm Sunday (p499.056). [IR-17](inferred-rules.md#ir-17) gives it the
+Opening of the Doors (`ir17`, basis `inferred`). Etchmiadzin's evening Gospel was the other,
+until the source's Matthew 14:27-36 was corrected to the print's Matthew 24:27-35
+(p508.079-080), which takes its printed service.
 
 The rule is mechanical, and `DECLINED` must state each case it finds, or the build
 fails. A printed day "belongs" to the observances of the days that take most of their
@@ -474,6 +474,7 @@ shows. That is a cross-check only.
 | `blessing_of_the_fields` | անդաստան | Blessing of the Fields |
 | `requiem` | Հոգւոց | Requiem |
 | `dismissal` | Արձակման | Dismissal |
+| `opening_of_the_doors` | Դռնբացէք (no heading in the print or the Ճաշոց; from «Բացէք ինձ զդրունս», p472.086 and p473.064, and «բացցեն զդուռն», p473.067) | Opening of the Doors |
 
 Notes on the English:
 
@@ -525,7 +526,7 @@ Gospels, across the procession, the requiem, the Andastan and the dismissal, so 
 | `(morning, procession \| blessing_of_the_fields \| requiem)` | `matins`, each part its own `service_titles` entry |
 | `(midday, —)` | `liturgy` |
 | `(evening, —)` | `vespers` |
-| `(evening, procession \| requiem \| blessing_of_the_fields \| dismissal)` | `vespers`, each part its own `service_titles` entry |
+| `(evening, procession \| requiem \| blessing_of_the_fields \| dismissal \| opening_of_the_doors)` | `vespers`, each part its own `service_titles` entry |
 | `(lamplighting, —)` | `liturgy` (Eve Liturgy) |
 | rites (`crucifixion`, `burial`, …) | a named service with its own `service_titles` entry |
 

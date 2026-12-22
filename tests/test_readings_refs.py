@@ -143,8 +143,9 @@ class TestReadingsRefsCorpus(unittest.TestCase):
                     if g["id"] is None:
                         no_service |= {readings_list[x["index"]] for x in g["readings"]}
             d += one
-        # dev/print_pass/services.DECLINED's one reading, and nothing else.
-        self.assertEqual(no_service, {"John 12.44-50"})
+        # services.DECLINED is empty: every reading has a service (IR-17 gives Palm
+        # Sunday's John 12.44-50 the Opening of the Doors).
+        self.assertEqual(no_service, set())
 
 
 class TestReadingsRefsLanguageIndependence(unittest.TestCase):

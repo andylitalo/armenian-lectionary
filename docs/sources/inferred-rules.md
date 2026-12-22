@@ -44,10 +44,11 @@ book's own.
 | IR-14 | A Liturgy's readings after the morning office's items, with no «Ճաշու» or «Առաւօտու» after them, are read at the Midday office | adopted 2026-12-21; changes no reading; in the data since #112 (`basis` `default`), not served until #80's API change |
 | IR-15 | The Andastan holds the readings between the last psalm and «տեառնագրեսցեն զանդաստանն» | adopted 2026-12-21; changes no reading; in the data since #112, where the part has no `basis` of its own |
 | IR-16 | On Palm Sunday, Great Thursday to Saturday and Easter, the Annunciation is read once, at the start of the day's first office, and its Midday is not kept | adopted 2026-12-22; changes no reading, only the service; the feast's place before the day's order is printed (p487.009–036); its office is inferred |
+| IR-17 | Palm Sunday's John 12.44–50 is read at the Opening of the Doors, after the print's John 12.12–23 is read again there | adopted 2026-12-22; changes no reading, only the service; from the Ճաշոց; no calendar checked |
 
 IR-9 is held by the psalm-of-the-day work. Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
-IR-13 to IR-16 concern which service a reading is listed under, not which readings are read
+IR-13 to IR-17 concern which service a reading is listed under, not which readings are read
 (see [Service labels](#service-labels-80)).
 
 
@@ -758,8 +759,8 @@ readings of its own (`tonatsooyts-reading-services.md`). Most rows rest on a ser
 or a stated gathering in the print (`rule` `rubric`, 1,472 rows) or on a rubric that reads
 a service's readings again (`reread`, 42). IR-13 and IR-14 are the other two values of
 `rule`. IR-15 and IR-16 are readings of the book that no column marks (a note naming the
-rule follows #113). None of the four
-changes which readings a day serves.
+rule follows #113). IR-17 gives a service to a reading that no printed row gives the day.
+None of the five changes which readings a day serves.
 
 `basis` in `reading_services.json` is the register's `rule`, and it covers the **service**
 only. A reading's `part` has no basis of its own: an Andastan reading under a printed
@@ -1028,3 +1029,74 @@ canon (PDF pp.300–301, its rubric on printed p.296).
 
 **Status.** Adopted by the maintainer, 2026-12-22, superseding the decision of 2026-12-21
 to keep the feast's Midday on Great Friday.
+
+<a id="ir-17"></a>
+
+### IR-17. Palm Sunday's John 12.44–50 is read at the Opening of the Doors
+
+**Rule.** On Palm Sunday, John 12.44–50 is read at the Opening of the Doors
+(`opening_of_the_doors`, Դռնբացէք), at the end of the evening office, after the print's
+John 12.12–23 is read there again at the bema. It is listed under the evening (hour 9), in
+the part the print's door Gospel is in, with `basis: "inferred"`.
+
+**Why it is not printed.** The Տօնացոյց does not give Palm Sunday John 12.44–50 at all. It
+prints the reading once, as the Midday Gospel of the Wednesday after Second Palm Sunday
+(«Աւետարան Յովհ. ԺԲ. 44 Եւ յիսուս աղաղակէր. վ. 50. այնպէս խօսիմ», p499.055–057). The
+engine serves it on Palm Sunday because the source does: sacredtradition.am lists it last
+on all 26 cached Palm Sundays (2001–2026). Until this rule it was served in `Services`' last,
+null group.
+
+**What the print says.** After the evening's Andastan (p472.034–035) the clergy go out to
+the narthex «փակեալ ունելով զդուռն եկեղեցւոյն», "keeping the church's door shut"
+(p472.036–038), and sing the evening hour's psalmody there (p472.038–080). The dialogue
+at the door follows from p472.081: «Բացէք ինձ զդրունս արդարութեան» (p472.086, and again
+p473.064), then «Եւ բացցեն զդուռն» (p473.067). Then: «Եւ սկսանիցին Շարական դկ. Զողորմութեան
+քո զդուռն բաց։ Եւ ապա՝ Որթիւ։ Աւետարան Յովհ. ԺԲ. 12. Ի վաղիւ անդր. վ. 23 … Զայս
+աւետարանս ՚ի բեմն կարդա» (p473.070–074): John 12.12–23, the procession's Gospel
+(p472.029), read again at the bema. The day ends there (p473.075–077). The print's part
+for the door rite (`opening_of_the_doors`, from «փակեալ ունելով զդուռն», p472.037) is a
+reading of the print, and holds only that repeat.
+
+**The Ճաշոց.** At the same point, after the same door dialogue and hymn (Ճաշոց PDF
+p176.079–p177.044), the Ճաշոց reads a different Gospel, John 12.44–50 (Ճաշոց PDF
+p177.045–068), at the bema. Its rubric then says, in a parenthesis, that the Տօնացոյցs put
+another Gospel in its place by mistake (Ճաշոց PDF p177.069–070). The word "by mistake" is on
+p177.069, which the machine draft does not flag. The draft flags p177.070, where the two OCR
+engines differ from each other and from the draft (one engine on two words, the other on four); on the clause's key words
+("another Gospel is put") both engines read as the draft does, and so does the page image
+(checked 2026-12-22 by the worker who wrote this entry, not by a person reviewing the run).
+Nothing else in the Ճաշոց's
+Palm Sunday reads John 12.44–50. The Ճաշոց is cited here by line id only: its OCR is private
+until the edition's licensing is settled.
+
+**Against the register's criterion 2.** The book's own practice points the other way: the
+print puts John 12.12–23 at the door, and nowhere puts John 12.44–50 on Palm Sunday. So the
+rule rests on the Ճաշոց alone, with sacredtradition.am's serving of the reading on the day
+(criterion 3); it is adopted because it decides only where that reading is listed.
+
+**What the rule decides.** The Տօնացոյց governs, so its rubric is kept: John 12.12–23 is
+still read again at the door. The Ճաշոց's Gospel is read too, after it, in the same part.
+The rule settles where to list a reading the engine already serves. It changes no reading,
+and it does not follow the Ճաշոց where the Ճաշոց differs from the print (it does not drop
+the repeat).
+
+**Precedent outside the book.** The Ճաշոց (Jerusalem, 1967), above. sacredtradition.am
+serves the reading on the day, last, but not under any service. No Օրացոյց or other
+calendar was checked.
+
+**Applies to.** Every Palm Sunday: 609 days and 609 entries in 1924–2532 (592 Palm Sundays
+alone, 17 with the Annunciation, where IR-16 also applies); 27 days and 27 entries in
+2001–2027. The print's door repeat of John 12.12–23 takes the part on the same days (a
+printed row, `basis: "rubric"`). With these, no reading the engine serves in 1924–2532 is
+left with no service (`services.DECLINED` is empty).
+
+**Applied.** `dev/print_pass/services.py`: `ir17`, which puts the reading in the register
+row of the print's door Gospel (p473.072–073) with basis `inferred`, and the
+`opening_of_the_doors` part in `_PARTS`. Pinned by `tests/test_reading_services.py`
+(`TestInferredRule17`, `test_palm_sundays_doors`).
+
+**Would confirm or overturn.** An Օրացոյց or another service book that prints Palm Sunday's
+evening with its Gospels; a later Տօնացոյց that prints John 12.44–50 at the door, or keeps
+John 12.12–23 there; a reading of the Ճաշոց's page image that changes Ճաշոց PDF p177.069–070.
+
+**Status.** Adopted by the maintainer, 2026-12-22.
