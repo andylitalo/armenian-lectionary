@@ -3247,8 +3247,7 @@ def _reading_kind(book: str) -> str:
         return "acts"
     if book in _EPISTLE_BOOKS:
         return "epistle"
-    if book == "Revelation":
-        raise ValueError("Revelation has no kind: the Տօնացոյց reads none of it")
+    # Revelation is neither: the Տօնացոյց reads none of it, so no served head is Revelation.
     return "old_testament"
 
 

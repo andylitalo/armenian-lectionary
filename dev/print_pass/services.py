@@ -264,8 +264,8 @@ DECIDED: dict[str, dict] = {}
 # read ONCE, at the start of the day's first office. The print reads them "before the
 # Blessing ... and then begin the day's own" (p487.012-017) and says nothing of the feast's
 # Midday, which on its own day reads the morning's readings again (the p487.006 re-read
-# rows); both 2023 Օրացոյցs read the seven at the opening of Great Friday's night office and
-# give its Midday to the Crucifixion alone. The first office is the night office where the
+# rows); both 2023 Օրացոյցs read the seven in Great Friday's night office (Etchmiadzin at its
+# opening, Antelias after the canon head) and give its Midday to the Crucifixion alone. The first office is the night office where the
 # print opens the day with one, the morning otherwise:
 #   Palm Sunday      night    «Ի գիշերին հսկումն է» (p471.041-042), its Blessing in the
 #                             vigil (p471.045-046); the morning at p471.053

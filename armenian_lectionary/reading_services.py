@@ -142,14 +142,12 @@ class Group:
 
 def groups(entries: Sequence[Entry]) -> list[Group]:
     """``entries`` gathered by service: one group per service id, in the order the ids
-    first appear, each holding its entries in their order (so a service the day comes
-    back to, as the Annunciation's morning on a movable day, is merged into its first
-    group). The entries with no service close the list, in one group with service
-    ``None``. A group's hour is the hour its entries state, or ``None``: no day states
-    two hours for one service (``tests/test_reading_services.py``). Only a merge mixes a
-    stated hour with none: on Great Thursday the Annunciation's Midday, which reads the
-    morning's readings with no hour, joins the day's own Midday at the sixth hour
-    (p475.086), so that group is at the sixth hour."""
+    first appear, each holding its entries in their order. A service the day came back to
+    would be merged into its first group; no day in 1924-2532 does today
+    (``tests/test_reading_services.py``, ``MERGED``). The entries with no service close the
+    list, in one group with service ``None``. A group's hour is the hour its entries state,
+    or ``None``; no day states two hours for one service, and should a group's entries
+    state an hour in one place and none in another, the group takes the stated one."""
     by: dict[str | None, list[Entry]] = {}
     for e in entries:
         by.setdefault(e.assignment and e.assignment.service, []).append(e)

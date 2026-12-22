@@ -335,7 +335,9 @@ OUT_OF_LIST_ORDER = {
 
 # Kinds of day where a service's readings leave a part and come back to it (F7 of the schema
 # review): Palm Sunday's evening (unparted readings, the procession, the Andastan, then
-# unparted again) and the Transfiguration's evening; the Annunciation's merges add two.
+# unparted again) and the Transfiguration's evening. The Annunciation adds two: Palm
+# Sunday's evening again, and the Sunday of the World Church's morning (the feast's
+# readings, the Andastan, then the day's Gospel, p487.031-036).
 RECURRING_PARTS = {
     (("palm_sunday",), "evening", None),
     (("palm_sunday", "annunciation_to_the_virgin"), "evening", None),
@@ -811,7 +813,8 @@ class TestTheEngineServesThem(unittest.TestCase):
         self.assertEqual(sum(len(rs) for _, _, rs in shape), len(r["ReadingsList"]))
 
     def test_the_annunciation_on_great_thursday(self):
-        # Great Thursday, Easter 2039-04-10: the merged Midday is at the sixth hour (p475.086).
+        # Great Thursday, Easter 2039-04-10: the day's Midday at the sixth hour (p475.086);
+        # the feast's Midday repeat is dropped (IR-16).
         r = self.result(datetime.date(2039, 4, 7))
         self.assertIn("great_thursday", r["ObservanceIds"])
         self.assertEqual([(s, h) for s, h, _ in self.shape(r["Services"])],
@@ -826,8 +829,7 @@ class TestTheEngineServesThem(unittest.TestCase):
             day = datetime.date(year, 4, 7)
             r = self.result(day)
             seq = [e.assignment.service
-                   for e in ReadingServices.load().entries(r["ReadingsList"],
-                                                           r["ObservanceIds"])
+                   for e in data.entries(r["ReadingsList"], r["ObservanceIds"])
                    if e.assignment]
             runs = [s for k, s in enumerate(seq) if k == 0 or seq[k - 1] != s]
             self.assertEqual(len(runs) != len(set(runs)), day in MERGED_DATES, day)

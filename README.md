@@ -332,6 +332,9 @@ for s in reading["Services"]:
   of `ReadingsRefs` are the same in both languages today. `alignment`, which #78 adds to
   `ReadingsRefs`, will follow `language` (Nor Ejmiatsin under `hy`, KJV/NKJV under `en`).
   The ids are [`docs/sources/service-catalog.tsv`](docs/sources/service-catalog.tsv)'s.
+- **Dates.** A reading is served on the date the Տօնացոյց gives its service, vigils
+  included. A client that lists an eve's office under the feast it leads into (Catena's
+  convention) takes the `evening` group of the day before.
 
 ##### Forward compatibility
 
@@ -347,9 +350,6 @@ for s in reading["Services"]:
 - **Ids and enum values only grow** (service and part ids, `kind`, `basis`): treat an
   unknown one as unknown, not as an error.
 - **Skip keys you do not know**, at every level.
-- **Dates.** A reading is served on the date the Տօնացոյց gives its service, vigils
-  included. A client that lists an eve's office under the feast it leads into (Catena's
-  convention) takes the `evening` group of the day before.
 
 A multi-service day, Easter (2026-04-05; `ReadingsList` 0 is John 20.1-18, 1 Acts 1.1-8,
 2 Mark 16.2-8, 9 Acts 1.15-26, 10 Luke 24.13-35):

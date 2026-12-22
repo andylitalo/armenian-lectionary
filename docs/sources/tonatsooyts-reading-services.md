@@ -99,8 +99,9 @@ rule).** On Palm Sunday, Great Thursday, Great Friday, Great Saturday and Easter
 readings are read **once**, at the start of the day's first office, and the feast's Midday,
 which on its own day reads the morning's readings again (p487.003–008), is dropped. The print
 reads them before the Blessing and then begins the day's own (p487.012–017) and says nothing
-of the feast's Midday on these days; both 2023 Օրացոյցs read the seven at the opening of
-Great Friday's night office and give its Midday to the Crucifixion alone. The first office
+of the feast's Midday on these days; both 2023 Օրացոյցs read the seven in Great Friday's
+night office (Etchmiadzin at its opening, Antelias after the canon head) and give its
+Midday to the Crucifixion alone. The first office
 is the night where the print opens the day with one, the morning otherwise:
 
 | Day | First office | Lines |
@@ -172,8 +173,7 @@ follow `language` too: the Nor Ejmiatsin Bible under `hy`, the KJV/NKJV under `e
 place, nothing else. A client that switches over its values keeps a default branch. Two
 sibling keys on a reading are reserved: `rule`, to name the inferred rule a basis rests on
 (`items` is IR-13, `default` IR-14, `inferred` IR-16), and `lines`, the print lines that set
-it. Both come with #81 and its approved follow-up; per-reading provenance elsewhere will use
-another key name than `basis`.
+it. Both come with #81 and its approved follow-up.
 
 ### Forward compatibility
 
@@ -530,8 +530,8 @@ Gospels, across the procession, the requiem, the Andastan and the dismissal, so 
 
 Collisions are the client's to resolve, in its table:
 
-- `midday` and `lamplighting` both map to `liturgy`. On 2007-04-07 (Great Saturday and the
-  Annunciation) both occur.
+- `midday` and `lamplighting` both map to `liturgy`. No day in 1924–2532 has both today;
+  a client's table should still say which wins.
 - `night` has no Catena key.
 
 Catena lists an eve's Vespers under the feast it leads into. To do the same, a client takes
