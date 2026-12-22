@@ -9,9 +9,12 @@ read as evidence of practice, where the print's rubric is unclear or does not re
 
 Pages are cited as `unresolved-conflicts.md` cites them: the page of the scanned PDF, with
 the book's printed page where it was noted. Line ids (`p546.015`) are the Տօնացոյց's, from
-the grabar-ocr book-wide run.
+the grabar-ocr book-wide run. Lines read in the machine draft of the Ճաշոց (its own
+grabar-ocr run, 2026-12-22, not checked by a person) are cited as "Ճաշոց PDF p522.077": PDF
+page and line of the Ճաշոց, never a Տօնացոյց id. That run is private until the edition's
+licensing is settled, so its text is not quoted here: only its line ids and verse numbers.
 
-## 1. Read so far (2026-12-11 to 2026-12-18)
+## 1. Read so far (2026-12-11 to 2026-12-22)
 
 | Canon | Ճաշոց | The Տօնացոյց | Agrees? | The engine |
 |---|---|---|---|---|
@@ -21,17 +24,27 @@ the grabar-ocr book-wide run.
 | Wednesday of Pentecost week | «Պօղոսի առաքելոյն ՚ի Գաղատացւոց թղթոյն է ընթերցուածս. Գլ. Դ. 1», from «Զայս ասեմ. ցորքան ժամանակս ժառանգն տղայ է» to «…եւ ժառանգ Աստուծոյ»: Galatians 4.1-7. PDF p.501, printed 75 | «Գաղ. Գ. 1. Զայս ասեմ. վ. 7. ժառանգ աստուծոյ» (p505.022–024): chapter Գ (3), with chapter 4's opening and closing words | Yes, once the print's Գ is read as the misprint for Դ (`tonatsooyts-errata.md` §1) | Galatians 4.1-7 (`dev/source_corrections.CITATION_CORRECTIONS`) |
 | Saturday of Pentecost week | «ըստ Ղուկասու. Գլ. Դ. 14», from «Եւ դարձաւ Յիսուս զօրութեամբ Հոգւոյն ՚ի Գալիլեա» to «…՚ի բերանոյ նորա»: Luke 4.14-22. PDF pp.508–509, printed 82–83 | «Ղուկ. Գ. 14. Եւ դարձաւ յիսուս. վ. 22. ՚ի բերանոյ նորա» (p506.023–025): chapter Գ (3), with chapter 4's words | Yes, as for Galatians | Luke 4.14-22 (`dev/source_corrections.CITATION_CORRECTIONS`) |
 | Great Thursday, the Absolution of Penitents | Headed «Գլ. Ժ. 19», from «Ունիմք այսուհետեւ, եղբարք, համարձակութիւն» to «Ահ մեծ է անկանել ՚ի ձեռս Աստուծոյ կենդանւոյ»: Hebrews 10.19-31, then Luke 7.36. PDF p.198, printed 192 | «Եբր. Ժ. 19. Ունիմք այսուհետեւ. վ. 21. աստուծոյ կենդանւոյ» (p475.056–058): verse 21, with verse 31's closing words; the print has the same reading as «… վ. 31» at p479.006–007 | Yes, once the print's «վ. 21» is read as the misprint for 31 (`tonatsooyts-errata.md` §1) | Hebrews 10.19-31, as sacredtradition.am serves it |
+| The feast of Holy Etchmiadzin, the evening | At the evening, at the tenth hour, the morning's Book read again, then Matthew 24.27-35 (Ճաշոց PDF p522.077-p523.025, printed 96–97) | «Յերեկոյին ՚ի տասն ժամուն … Աւետարան Մատթ. ԻԴ. 27. Զի որպէս փայլակն. վ. 36. բանք իմ մի անցցեն» (p508.073-081): «36» is a misprint for 35 (`tonatsooyts-errata.md` §1) | Yes | Matthew 24.27-35 at the evening, in place of sacredtradition.am's Matthew 14.27-36, which neither book reads on the feast (`dev/source_corrections.CITATION_CORRECTIONS`, 2026-12-22) |
+| Tuesday of the Twelve Prophets, Obadiah | Headed 1:21, then the formula and the words of 1:21 only (Ճաշոց PDF p606.061-065, printed 180; image) | «Ա. 20. Այսպէս ասէ տէր եւ ելցեն … վ. 21» (p518.091-092): the formula, then 1:21 | Yes, on the words; the print numbers the formula 20 (`tonatsooyts-errata.md` §4) | Obadiah 1.21, as served (`print-serve.tsv`, decided 2026-12-22) |
+| Theophany, Exodus | Exodus 15.22-27, to the end of 15:27 (Ճաշոց PDF p12.027-053, printed 6) | «ԺԵ. 22 … վ. 26. եւ փորձեաց զնա» (p458.010-011): the words end 15:25, the number says 26 | The print's end is unclear twice over; the Ճաշոց settles it at 27 (`tonatsooyts-errata.md` §4) | Exodus 15.22-27, as served (`print-serve.tsv`, decided 2026-12-22) |
 
 The Wednesday difference was the only one found to 2026-12-18 (§1a adds a second). Both 2020 calendars also read the
 feast alone on 2020-12-09 (`oratsoyts.md` §5.4, decision 11), and so does the Armenian
 Liturgical Companion (`../sources/inferred-rules.md`, IR-8; `../sources/unresolved-conflicts.md`
 §7). The engine still follows the Տօնացոյց's rubric, because the rubric is clear.
 
-In the last three rows the Ճաշոց agrees with the print once a misprinted number is
-corrected. Galatians, Luke and Hebrews were read in the Companion's scan (2026-12-18), so
-their PDF pages are the scan's. The book numbers its pages twice: Great Thursday is printed
-p.192 (PDF p.198), and Pentecost week, later in the book, printed pp.75–83 (PDF
-pp.501–509).
+In the Galatians, Luke and Great Thursday rows the Ճաշոց agrees with the print once a
+misprinted number is corrected. Galatians, Luke and Hebrews were read in the Companion's
+scan (2026-12-18), so their PDF pages are the scan's. The book numbers its pages twice:
+Great Thursday is printed p.192 (PDF p.198), and Pentecost week, later in the book, printed
+pp.75–83 (PDF pp.501–509).
+
+The last three rows were read in the machine draft of the whole Ճաշոց (2026-12-22), so their
+PDF pages are that run's; Obadiah's heading was checked on the page image. None of them is a
+difference. In each the Ճաշոց settles what the engine serves where the print or the source is
+in doubt: Etchmiadzin's evening Gospel, which sacredtradition.am gives as Matthew 14.27-36,
+and the two readings `print-serve.tsv` held until then (decided by the maintainer,
+2026-12-22).
 
 The Holy Forefathers' 1 Samuel looked like a second difference: the print ends it at 16:13,
 the Ճաշոց at 25:1. It is not one. The print's own evidence shows «ԺԶ. 13» to be the

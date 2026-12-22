@@ -57,10 +57,6 @@ _ADDITION_NOTE = ("the 1895 Grabar numbers this a second 8:1-6 after 8:14; serve
 # The maintainer's holds: the source's citation stays until the question is settled. Keyed
 # on the line, or on (line, the source's citation) where only one of a line's readings waits.
 HOLDS = {
-    "p458.010-011": "Exodus 15.22 «… վ. 26. եւ փորձեաց զնա» (words end 15:25): held while "
-                    "the maintainer gathers a larger Օրացոյց corpus (2026-12-21)",
-    "p518.091-092": "Obadiah «Ա. 20. Այսպէս ասէ տէր եւ ելցեն»: after the formula the words "
-                    "open 1:21; a Zohrab-type division is untested (2026-12-21)",
     "p541.036-037": "Luke 8.40 «… վ. 47. ՚ի խաղաղութիւն»: the words close 8:48 in every "
                     "witness, and the Ճաշոց reads to 8:48 too (2026-12-21); whether «47» is "
                     "a misprint waits for the numbering decision held for the Ճաշոց OCR",
@@ -68,6 +64,14 @@ HOLDS = {
 
 # Decisions other than the print's number: line -> (citation served, why).
 DECIDED = {
+    "p458.010-011": ("Exodus 15.22-27",
+                     "printed «վ. 26. եւ փորձեաց զնա», whose words end 15:25; the Ճաշոց reads "
+                     "15:22 to 15:27 (Ճաշոց PDF p12.027-053) (maintainer, 2026-12-22; errata "
+                     "section 4)"),
+    "p518.091-092": ("Obadiah 1.21",
+                     "printed «Ա. 20. Այսպէս ասէ տէր եւ ելցեն»: after the formula the words "
+                     "are 1:21; the Ճաշոց heads them 1:21 and reads 1:21 only (Ճաշոց PDF "
+                     "p606.061-065) (maintainer, 2026-12-22; errata section 4)"),
     "p516.074-075": ("St. Paul's First Epistle to the Corinthians 1.1-9",
                      "printed «վ. 6. յիսուսի քրիստոսի»; the Ճաշոց reads through 1:9, the "
                      "explicit may abbreviate 1:9's ending, and nothing in the print drops "

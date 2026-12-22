@@ -348,10 +348,6 @@ DECLINED: dict[tuple[str, str], str] = {
     ("palm_sunday", "John 12.44-50"): "printed only on the Wednesday after Second Palm "
                                       "Sunday (p499.056); Palm Sunday prints John "
                                       "12.12-23 at the opening of the door (p473.072)",
-    ("feast_of_holy_etchmiadzin", "Matthew 14.27-36"): "Etchmiadzin's day (p508.037) does "
-                                      "not print it; the book has Matthew 14.22-36 on the "
-                                      "Monday after the Sixth Sunday after Pentecost "
-                                      "(p512.086) and in Eastertide (p493.034)",
 }
 
 

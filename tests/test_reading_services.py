@@ -30,9 +30,8 @@ from dev.print_pass import __main__ as cli  # noqa: E402
 from dev.print_pass import services, text  # noqa: E402
 
 # Readings a day serves with no service: services.DECLINED's and nothing else, on at most
-# this many days of 1924-2532 (Palm Sunday's John 12.44-50 and Etchmiadzin's
-# Matthew 14.27-36: 609 each).
-NULL_DAYS_CAP = 1218
+# this many days of 1924-2532 (Palm Sunday's John 12.44-50: 609).
+NULL_DAYS_CAP = 609
 
 
 def _printed_lines() -> set[str]:
@@ -253,13 +252,29 @@ class TestEveryServedReading(unittest.TestCase):
                           "basis": "rubric"})
 
     def test_a_lone_reading_from_another_observances_day_has_no_service(self):
-        # Etchmiadzin serves Matthew 14.27-36, which only a Monday after Pentecost prints
-        # (p512.086): it gets no service from that Monday.
+        # Palm Sunday serves John 12.44-50, which only the Wednesday after Second Palm
+        # Sunday prints (p499.056): it gets no service from that Wednesday.
+        for (readings, ids), entries in _paired().items():
+            if "palm_sunday" in ids:
+                got = {c: v for i, c, v in entries if i is not None}
+                self.assertIsNone(got["John 12.44-50"])
+                self.assertEqual(got["Luke 19.29-48"]["service"], "evening")
+
+    def test_etchmiadzins_evening_gospel_is_printed_at_the_evening(self):
+        # «Յերեկոյին ՚ի տասն ժամուն … Աւետարան Մատթ. ԻԴ. 27 … վ. 36. բանք իմ մի
+        # անցցեն» (p508.073-081; 36 a misprint for 35): Matthew 24.27-35, inside the
+        # evening's Andastan, which «տեառնագրեսցեն զանդաստանն» closes.
+        n = 0
         for (readings, ids), entries in _paired().items():
             if "feast_of_holy_etchmiadzin" in ids:
+                n += 1
                 got = {c: v for i, c, v in entries if i is not None}
-                self.assertIsNone(got["Matthew 14.27-36"])
+                self.assertNotIn("Matthew 14.27-36", got)
+                self.assertEqual(got["Matthew 24.27-35"],
+                                 {"service": "evening", "part": "blessing_of_the_fields",
+                                  "hour": 10, "basis": "rubric"})
                 self.assertEqual(got["John 10.22-30"]["service"], "morning")
+        self.assertEqual(n, 1)
 
     def test_another_days_liturgy_keeps_its_service(self):
         # On Nov 21 the Advent weekday's Epistle and Gospel are read too, though
@@ -274,8 +289,8 @@ class TestEveryServedReading(unittest.TestCase):
     def test_declined_must_state_what_the_pairing_declines(self):
         saved = dict(services.DECLINED)
         try:
-            del services.DECLINED[("feast_of_holy_etchmiadzin", "Matthew 14.27-36")]
-            with self.assertRaisesRegex(ValueError, "Matthew 14.27-36"):
+            del services.DECLINED[("palm_sunday", "John 12.44-50")]
+            with self.assertRaisesRegex(ValueError, "John 12.44-50"):
                 services.paired_days(_days())
             services.DECLINED.update(saved)
             services.DECLINED[("palm_sunday", "Luke 2.1-7")] = "declines nothing"
@@ -849,8 +864,7 @@ class TestTheEngineServesThem(unittest.TestCase):
         self.assertEqual([r["ReadingsList"][k] for k in twice], ["John 12.12-23"])
 
     def test_readings_with_no_service(self):
-        for day, citation in ((datetime.date(2026, 3, 29), "John 12.44-50"),
-                              (datetime.date(2026, 6, 7), "Matthew 14.27-36")):
+        for day, citation in ((datetime.date(2026, 3, 29), "John 12.44-50"),):
             r = self.result(day)
             last = r["Services"][-1]
             self.assertEqual((last["id"], last["name"], last["hour"]), (None, None, None), day)

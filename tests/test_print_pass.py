@@ -225,8 +225,9 @@ class TestCommittedTable(unittest.TestCase):
                 self.assertIn(r["how"], match.NEAR_KINDS, r)
             self.assertTrue(r["line"] or r["served"], r)
 
-    def test_a_held_difference_is_recorded_as_it_is(self):
-        # Exodus 15.22 «… վ. 26»: held (docs/sources/print-serve.tsv), the source's served.
+    def test_a_decided_difference_is_recorded_as_it_is(self):
+        # Exodus 15.22 «… վ. 26»: the source's 15.22-27 is served, as the Ճաշոց reads it
+        # (decided, docs/sources/print-serve.tsv).
         (row,) = self.find("p458.010")
         self.assertEqual((row["citation"], row["served"], row["how"]),
                          ("Exodus 15.22-26", "Exodus 15.22-27", "shift"))
