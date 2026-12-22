@@ -17,6 +17,7 @@ import datetime
 import functools
 import json
 import os
+import re
 import sys
 import unittest
 from collections import Counter
@@ -33,6 +34,7 @@ from dev.print_pass import services, text  # noqa: E402
 # this many days of 1924-2532: none since IR-17 reads Palm Sunday's John 12.44-50 at the
 # Opening of the Doors. The last, null group stays in the schema (forward compatibility).
 NULL_DAYS_CAP = 0
+INFERRED_RULES = os.path.join(cli.REPO, "docs", "sources", "inferred-rules.md")
 
 
 def _printed_lines() -> set[str]:
@@ -79,6 +81,63 @@ class TestTheRegister(unittest.TestCase):
         # The register's basis for each service, as the schema doc states it.
         self.assertEqual(Counter(r["rule"] for r in self.rows),
                          {"rubric": 1472, "items": 54, "reread": 42, "default": 12})
+
+    def test_every_row_resting_on_an_inferred_rule_names_it(self):
+        # A row whose service or part rests on an inferred rule says so in its note,
+        # «inferred rule IR-n: …», and names nothing else: IR-13 (rule items), IR-14
+        # (default), IR-15 (an Andastan the print does not place), IR-16 (the
+        # Annunciation's seven and their Midday re-read) and IR-17 (Palm Sunday's door
+        # Gospel, after which John 12.44-50 is read).
+        named = Counter()
+        for r in self.rows:
+            want = ((["IR-13"] if r["rule"] == "items" else [])
+                    + (["IR-14"] if r["rule"] == "default" else [])
+                    + (["IR-15"] if r["part"] == "blessing_of_the_fields"
+                       and r["line"] not in services.ANDASTAN_PRINTED else [])
+                    + (["IR-16"] if r["day"] == services.IR16_FEAST_DAY else [])
+                    + (["IR-17"] if r["line"] == services.IR17_DOOR_GOSPEL
+                       and r["rule"] != "reread" else []))
+            self.assertEqual(re.findall(r"inferred rule (IR-\d+): ", r["note"]), want, r)
+            self.assertEqual(len(re.findall(r"IR-\d+", r["note"])), len(want), r)
+            named.update(want)
+        self.assertEqual(named, {"IR-13": 54, "IR-14": 12, "IR-15": 56, "IR-16": 14,
+                                 "IR-17": 1})
+        # The five Andastan rows the print places are rows of the register.
+        self.assertLessEqual(services.ANDASTAN_PRINTED,
+                             {r["line"] for r in self.rows
+                              if r["part"] == "blessing_of_the_fields"})
+
+    def test_every_rule_a_note_names_is_registered_and_adopted(self):
+        with open(INFERRED_RULES, encoding="utf-8") as f:
+            doc = f.read()
+        named = {ir for r in self.rows for ir in re.findall(r"IR-(\d+)", r["note"])}
+        self.assertEqual(named, {"13", "14", "15", "16", "17"})
+        for n in named:
+            anchor = f'<a id="ir-{n}"></a>'
+            self.assertEqual(doc.count(anchor), 1, n)
+            entry = doc.split(anchor)[1].split('<a id="ir-')[0]
+            self.assertRegex(entry, rf"\n### IR-{n}\. ", n)
+            self.assertRegex(entry, r"\*\*Status\.\*\* Adopted", n)
+
+    def test_a_row_an_inferred_rule_moves_or_drops_names_it(self):
+        # Tied to the code that applies the rules: every row ``ir16`` gives basis
+        # "inferred" or drops, and the row ``ir17`` lists John 12.44-50 under, names it.
+        register = services.Register(self.rows)
+        note = {row.index: r["note"] for row, r in zip(register.rows, self.rows)}
+        printed = [row for row in register.rows if not row.reread]
+        rereads = [(row, row.citation, -1) for row in register.rows if row.reread]
+        moved, dropped = set(), set()
+        for day in services.IR16_FIRST_OFFICE:
+            paired, extras = services.ir16({services.IR16_FEAST, day}, printed, rereads)
+            moved |= {row.index for row in paired if row.rule == "inferred"}
+            dropped |= {x[0].index for x in rereads} - {x[0].index for x in extras}
+        self.assertEqual((len(moved), len(dropped)), (7, 7))
+        for i in moved | dropped:
+            self.assertIn("inferred rule IR-16: ", note[i])
+        [door] = services.ir17({services.IR17_DAY}, (services.IR17_READING,), [None],
+                               register)
+        self.assertEqual(door.rule, "inferred")
+        self.assertIn("inferred rule IR-17: ", note[door.index])
 
     def test_every_printed_reading_has_one_row(self):
         printed = Counter(r["line"] for r in self.rows if r["rule"] != "reread")

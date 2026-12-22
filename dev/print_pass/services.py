@@ -11,7 +11,9 @@
 readings of its own, the ``hour`` the book says the service starts, and the ``rubric`` line
 that sets its service and hour (``part_rubric``: its part). ``rule`` says what sets the
 service: ``rubric``, ``items``, ``default`` or ``reread``. ``day`` is the line that opens
-the printed day the reading belongs to. It is
+the printed day the reading belongs to. ``note`` says why where a row needs it, and names
+each inferred rule the row's service or part rests on, «inferred rule IR-n: …»
+(``inferred_rules``; ``docs/sources/inferred-rules.md``). It is
 reviewed by hand; the schema and the evidence for each decision are in
 ``docs/sources/tonatsooyts-reading-services.md``. ``--draft`` writes it from the book text
 (``text.load``) by the rules below and the decisions stated in this module. It never
@@ -368,6 +370,38 @@ def ir17(ids, readings, paired: list, register: Register) -> list:
             if c == IR17_READING and r is None else r for c, r in zip(readings, paired)]
 
 
+# The Andastan rows whose part the print itself places, so IR-15 decides nothing there: the
+# New Sunday evening's «ելցեն խաչիւ եւ աւետարանաւ յանդաստան», then Psalm 4 and the
+# Gospel (p487.072-077), and the Sunday of the World Church, whose Andastan readings the
+# Annunciation's canon names, «զգիրք եւ զաւետարանն անդաստանին կարդա» (p487.033-035), after
+# the procession's psalm (p489.025-037).
+ANDASTAN_PRINTED = frozenset({"p487.076-077", "p489.029-030", "p489.031-032",
+                              "p489.033-034", "p489.036-037"})
+
+
+def inferred_rules(row: dict) -> list[tuple[str, str]]:
+    """The inferred rules (``docs/sources/inferred-rules.md``) a register row's service or
+    part rests on, each with what it decides for the row. The row's note names them."""
+    out = []
+    reread = row["rule"] == "reread"
+    if row["rule"] == "items":
+        out.append(("IR-13", "the service"))
+    elif row["rule"] == "default":
+        out.append(("IR-14", "the service"))
+    if row["part"] == "blessing_of_the_fields" and row["line"] not in ANDASTAN_PRINTED:
+        out.append(("IR-15", "the part"))
+    if row["day"] == IR16_FEAST_DAY and not reread:
+        out.append(("IR-16", "the service is night when Apr 7 is Palm Sunday, Great "
+                             "Friday, Great Saturday or Easter"))
+    elif row["day"] == IR16_FEAST_DAY and row["line"] == IR16_MIDDAY_RUBRIC:
+        out.append(("IR-16", "not read when Apr 7 is Palm Sunday, Great Thursday, Great "
+                             "Friday, Great Saturday or Easter"))
+    if row["line"] == IR17_DOOR_GOSPEL and not reread:
+        out.append(("IR-17", "Palm Sunday's John 12.44-50 is read after it, in its service "
+                             "and part"))
+    return out
+
+
 # Readings a day serves that its printed days do not hold, left with no service:
 # (observance id, served citation) -> why. The pairing finds them (a lone reading paired
 # with another observance's printed day, ``Register.pair_day``); ``paired_days`` raises
@@ -598,6 +632,10 @@ def draft(pt: PrintText | None = None) -> list[dict]:
                      "service": svc, "part": part, "hour": _hour(hour), "rubric": rubric,
                      "part_rubric": rubric if part else "", "rule": "reread",
                      "repeat_of": line, "note": note})
+    for r in rows:
+        r["note"] = "; ".join(([r["note"]] if r["note"] else [])
+                              + [f"inferred rule {ir}: {what}"
+                                 for ir, what in inferred_rules(r)])
     return sorted(rows, key=lambda r: (_ordinal(_start(r["line"])), r["rule"] == "reread",
                                        _ordinal(_start(r["repeat_of"])) if r["repeat_of"]
                                        else 0))
