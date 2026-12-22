@@ -1,0 +1,11639 @@
+{
+ "meta": {
+  "source": "docs/sources/reading-services.tsv (python -m dev.print_pass.services)"
+ },
+ "rules": {
+  "1 Corinthians 1.1-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 1.10-18": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 1.18-24": [
+   {
+    "any": [
+     "seventh_sunday_of_the_holy_cross"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "1 Corinthians 1.18-31": [
+   {
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "crucifixion"
+   }
+  ],
+  "1 Corinthians 1.25-30": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 10.1-4": [
+   {
+    "any": [
+     "nativity_and_theophany"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "blessing_of_water"
+   },
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "washing_of_feet"
+   }
+  ],
+  "1 Corinthians 11.1-16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 11.23-32": [
+   {
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 12.1-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 12.26-13.10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 12.28-13.10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 12.28-13.3": [
+   {
+    "any": [
+     "zechariah_the_prophet"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "default",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 12.4-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 12.8-27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 13.11-14.5": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 14.18-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 14.26-40": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 15.1-11": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "1 Corinthians 15.1-28": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 15.20-33": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 15.34-49": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 15.50-57": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 15.58-16.11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 16.12-24": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 2.12-3.10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 2.6-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 4.9-16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 5.9-6.10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 6.18-7.11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 7.25-35": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Corinthians 8.5-9.23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 John 1.1-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 John 1.1-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 John 2.1-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 John 2.18-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 John 2.24-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 John 2.26-28": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 John 2.28-3.1": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 John 2.7-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 John 2.7-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 John 3.10-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 John 3.2-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 John 3.21-4.6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 John 3.7-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 John 4.1-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "1 John 4.7-21": [
+   {
+    "any": [
+     "forty_first_day_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "washing_of_feet"
+   }
+  ],
+  "1 John 5.1-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 John 5.1-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 John 5.13-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 John 5.9-12": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "1 Kings 18.29-46": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Kings 19.11-16": [
+   {
+    "any": [
+     "transfiguration_of_our_lord"
+    ],
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "evening"
+   },
+   {
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "1 Kings 2.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Kings 7.38-40": [
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "washing_of_feet"
+   }
+  ],
+  "1 Peter 1.1-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Peter 1.13-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Peter 1.3-9": [
+   {
+    "any": [
+     "ghevond"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "1 Peter 2.1-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Peter 2.11-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Peter 2.18-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Peter 3.1-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Peter 3.10-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Peter 3.17-20": [
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "burial"
+   }
+  ],
+  "1 Peter 4.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Peter 4.12-19": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Peter 5.1-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Peter 5.1-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Peter 5.8-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Samuel 1.1-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Samuel 1.23-2.26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Samuel 15.34-35": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Samuel 16.12-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "1 Samuel 25.1": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Samuel 3.21-4.18": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Samuel 6.18-7.2": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Thessalonians 1.1-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Thessalonians 2.1-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Thessalonians 2.13-16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Thessalonians 2.17-19": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Thessalonians 2.9-16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Thessalonians 4.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Thessalonians 4.12-17": [
+   {
+    "any": [
+     "lazarus"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Thessalonians 5.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Thessalonians 5.12-28": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Timothy 1.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Timothy 1.12-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Timothy 2.1-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Timothy 2.8-3.13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Timothy 3.14-16": [
+   {
+    "any": [
+     "feast_of_holy_church_for_dedication_of_holy_cross",
+     "thirty_ninth_day_of_great_lent"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "1 Timothy 4.1-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Timothy 4.12-5.10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Timothy 5.17-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Timothy 5.17-6.5": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "1 Timothy 6.13-16": [
+   {
+    "any": [
+     "feast_of_the_holy_cross"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "crucifixion"
+   }
+  ],
+  "2 Chronicles 4.2-6": [
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "washing_of_feet"
+   }
+  ],
+  "2 Corinthians 1.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 1.12-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 1.23-2.11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 1.3-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 10.18-11.10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 10.3-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 10.7-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 11.10-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 11.21-29": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 11.30-12.9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 12.10-18": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 12.19-13.4": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 13.5-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 2.12-3.3": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 2.14-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 2.14-3.3": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 3.18-4.6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 3.4-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 4.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 4.10-5.5": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 4.6-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 5.1-5": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 5.6-18": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 6.1-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 6.1-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 6.1-7.1": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 6.16-7.1": [
+   {
+    "any": [
+     "fifth_day_of_assumption",
+     "gayane_and_her_companions",
+     "second_day_of_assumption",
+     "second_sunday_of_the_assumption",
+     "virgins_febronia_mariana_and_shoushan",
+     "virgins_juliana_and_basilla",
+     "virgins_juliana_and_basilla_with_abraham_and_khoren",
+     "virgins_juliana_and_basilla_with_indes_domna_and_clericus"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "2 Corinthians 7.4-16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 8.1-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 8.16-24": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 9.1-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Corinthians 9.10-10.6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 John 1.1-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Kings 13.14-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Kings 2.1-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Kings 2.1-22": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "2 Kings 2.19-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "blessing_of_water"
+   }
+  ],
+  "2 Kings 2.9-12": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "2 Maccabees 6.18-7.42": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Peter 1.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Peter 1.12-19": [
+   {
+    "any": [
+     "transfiguration_of_our_lord"
+    ],
+    "basis": "items",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Peter 1.20-2.8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Peter 2.9-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Peter 2.9-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Peter 3.1-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Peter 3.10-18": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Samuel 5.1-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Samuel 6.12-19": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Thessalonians 1.1-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Thessalonians 2.1-16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Thessalonians 3.1-18": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Timothy 1.6-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Timothy 1.6-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Timothy 2.15-19": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Timothy 2.15-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Timothy 2.20-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Timothy 2.3-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Timothy 2.3-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Timothy 3.1-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Timothy 3.1-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Timothy 3.10-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Timothy 3.10-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Timothy 3.16-4.8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Timothy 4.1-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "2 Timothy 4.8-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "3 John 1.1-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 1.1-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 1.1-8": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "procession",
+    "service": "morning"
+   }
+  ],
+  "Acts 1.12-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 1.15-26": [
+   {
+    "any": [
+     "last_supper"
+    ],
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 10.1-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 10.24-48": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 10.44-48": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Acts 11.1-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 11.27-12.24": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 12.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 12.25-13.15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 13.1-5": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Acts 13.16-43": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 13.25-33": [
+   {
+    "any": [
+     "feast_of_the_birth_of_st_john_the_forerunner",
+     "john_the_forerunner_baptist_and_job_the_righteous"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Acts 13.44-14.6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 14.18-27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 14.7-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 15.1-29": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 15.30-16.5": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 16.6-40": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 17.1-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 17.16-34": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 18.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 18.12-28": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 19.1-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 19.1-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Acts 19.21-40": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 2.1-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Acts 2.22-41": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 2.42-3.21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 20.1-16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 20.17-38": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 20.22-32": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 20.25-32": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 20.25-38": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 21.1-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 21.15-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 21.27-36": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 21.37-22.29": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 22.30-23.11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 23.12-35": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 24.1-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 24.27-25.12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 25.13-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 25.23-26.32": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 27.1-28.16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 28.17-32": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 3.22-4.12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 4.13-31": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 4.32-5.11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 5.12-33": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 5.34-6.7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 6.8-7.29": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 6.8-8.2": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 7.30-8.2": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 7.47-50": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 8.14-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 8.26-40": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 8.3-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 9.1-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 9.23-31": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Acts 9.32-43": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Amos 3.12-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Amos 5.10-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Amos 8.9-12": [
+   {
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "crucifixion"
+   }
+  ],
+  "Baruch 3.31-4.4": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Baruch 4.21-24": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Baruch 4.36-5.4": [
+   {
+    "any": [
+     "gayane_and_her_companions"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Baruch 4.36-5.9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Colossians 1.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Colossians 1.12-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Colossians 1.21-29": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Colossians 1.24-2.7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Colossians 2.8-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Colossians 2.8-3.17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Colossians 2.8-3.4": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Colossians 3.15-4.4": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Colossians 4.5-18": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Daniel 2.1-49": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Daniel 3.1-23, Azariah. 1-68": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Daniel 7.2-27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Deuteronomy 10.1-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Deuteronomy 11.10-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Deuteronomy 34.5-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Deuteronomy 6.4-7.10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Deuteronomy 7.11-8.1": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Deuteronomy 8.11-9.10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Deuteronomy 9.11-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ecclesiastes 11.9-12.7": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Ephesians 1.1-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ephesians 1.15-2.3": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ephesians 1.3-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Ephesians 1.3-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ephesians 2.4-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ephesians 3.1-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ephesians 3.14-4.13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ephesians 4.17-5.14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ephesians 4.7-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ephesians 5.15-33": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ephesians 6.1-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ephesians 6.10-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ephesians 6.10-18": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ephesians 6.13-24": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Esther 10.4-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Exodus 1.1-2.10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Exodus 12.1-24": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Exodus 14.24-15.21": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Exodus 15.22-27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "blessing_of_water"
+   }
+  ],
+  "Exodus 15.23-27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Exodus 15.27-16.1": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Exodus 19.16-20": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Exodus 19.9-13": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Exodus 2.11-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Exodus 2.23-3.15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Exodus 24.12-18": [
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Exodus 25.10-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Exodus 3.16-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Exodus 30.17-21": [
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "washing_of_feet"
+   }
+  ],
+  "Exodus 30.22-29": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Exodus 4.1-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Exodus 4.21-5.3": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ezekiel 1.1-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ezekiel 1.3-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ezekiel 12.17-19": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ezekiel 18.20-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ezekiel 18.30-32": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ezekiel 3.16-19": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ezekiel 34.23-27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ezekiel 36.24-31": [
+   {
+    "basis": "rubric",
+    "hour": 3,
+    "part": null,
+    "service": "absolution_of_penitents"
+   }
+  ],
+  "Ezekiel 37.1-14": [
+   {
+    "any": [
+     "thirty_ninth_day_of_great_lent"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Ezekiel 40.3-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ezekiel 44.1-2": [
+   {
+    "any": [
+     "presentation_of_our_lord"
+    ],
+    "basis": "reread",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "evening"
+   }
+  ],
+  "Ezekiel 44.23-24": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Ezekiel 47.1-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "blessing_of_water"
+   }
+  ],
+  "Ezekiel 9.2-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Galatians 1.1-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Galatians 1.11-24": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Galatians 2.1-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Galatians 2.11-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Galatians 2.20-3.12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Galatians 3.13-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Galatians 3.24-29": [
+   {
+    "any": [
+     "feast_of_the_birth_of_st_mary"
+    ],
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "any": [
+     "presentation_of_our_lord"
+    ],
+    "basis": "reread",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "any": [
+     "ninth_day_of_assumption",
+     "sixth_day_of_assumption",
+     "third_day_of_assumption"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "any": [
+     "feast_of_the_conception_of_st_mary"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "evening"
+   }
+  ],
+  "Galatians 3.29-4.7": [
+   {
+    "any": [
+     "assumption_of_the_holy"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   },
+   {
+    "basis": "reread",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Galatians 4.1-7": [
+   {
+    "any": [
+     "fourth_day_of_pentecost"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Galatians 4.19-5.1": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Galatians 4.3-18": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Galatians 5.16-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Galatians 5.2-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Galatians 6.1-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Galatians 6.14-18": [
+   {
+    "any": [
+     "fifth_sunday_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   },
+   {
+    "any": [
+     "exaltation_of_the_holy_cross"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "any": [
+     "third_sunday_of_the_holy_cross"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "crucifixion"
+   }
+  ],
+  "Genesis 1.1-3.24": [
+   {
+    "any": [
+     "great_monday"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   },
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Genesis 1.1-5": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Genesis 14.14-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Genesis 18.1-19.30": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Genesis 18.33-19.2": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Genesis 22.1-18": [
+   {
+    "any": [
+     "last_supper"
+    ],
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Genesis 25.7-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Genesis 35.27-29": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Genesis 4.1-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Genesis 49.32-50.13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Genesis 5.23-24": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Genesis 5.3-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Genesis 5.32": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Genesis 50.24-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Genesis 6.9-9.17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Genesis 8.6-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Genesis 9.28-29": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Habakkuk 1.1-3": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Haggai 2.7-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 1.1-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 1.1-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 1.6-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 10.1-18": [
+   {
+    "basis": "default",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 10.19-31": [
+   {
+    "any": [
+     "passion_crucifixion_burial"
+    ],
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "crucifixion"
+   },
+   {
+    "basis": "rubric",
+    "hour": 3,
+    "part": null,
+    "service": "absolution_of_penitents"
+   }
+  ],
+  "Hebrews 10.32-36": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 11.1-31": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 11.32-12.2": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 11.32-40": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 12.1-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 12.18-27": [
+   {
+    "any": [
+     "third_day_of_transfiguration"
+    ],
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "any": [
+     "transfiguration_of_our_lord"
+    ],
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "evening"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 12.25-13.6": [
+   {
+    "basis": "default",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 12.5-17": [
+   {
+    "basis": "default",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 13.10-16": [
+   {
+    "basis": "default",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 13.17-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 13.18-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 13.7-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 2.1-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 2.11-18": [
+   {
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "crucifixion"
+   }
+  ],
+  "Hebrews 2.14-18": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 3.1-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 3.12-4.10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 4.11-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 4.16-5.10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 5.11-6.8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 6.18-7.7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "blessing_of_grapes"
+   }
+  ],
+  "Hebrews 6.9-7.10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 7.11-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 7.26-8.13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 9.1-10": [
+   {
+    "any": [
+     "remembrance_of_the_old_ark"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Hebrews 9.11-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hebrews 9.11-28": [
+   {
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "crucifixion"
+   }
+  ],
+  "Hebrews 9.24-28": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Hosea 10.11-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hosea 10.12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hosea 14.6-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hosea 14.6-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Hosea 14.9-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 1.1-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 1.16-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 1.21-31": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 10.12-19": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 11.1-4": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Isaiah 11.1-9": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Isaiah 12.1-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 12.3-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "blessing_of_water"
+   }
+  ],
+  "Isaiah 13.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 14.3-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 17.7-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 18.7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 18.7-19.7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 19.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 19.19-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 2.1-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 2.5-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 20.2-21.6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 22.15-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 22.20-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 24.1-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 24.21-25.8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 25.9-26.7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 27.11-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 28.16-19": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 29.11-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 3.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 3.16-4.1": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 3.9-15": [
+   {
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "crucifixion"
+   }
+  ],
+  "Isaiah 33.2-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 33.2-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 33.20-22": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Isaiah 33.22-34.1": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Isaiah 33.5-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 35.1-2": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 35.3-8": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Isaiah 35.4-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 36.1-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 36.22-37.11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 37.14-38": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 38.1-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 4.2-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 40.1-8": [
+   {
+    "any": [
+     "fifth_day_of_great_lent"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Isaiah 40.10-17": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Isaiah 40.18-31": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 40.3-5": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 40.3-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Isaiah 40.9-17": [
+   {
+    "any": [
+     "transfiguration_of_our_lord"
+    ],
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "evening"
+   },
+   {
+    "any": [
+     "twelfth_day_of_great_lent"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Isaiah 41.1-3": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 41.15-19": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 41.15-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 41.4-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 42.1-8": [
+   {
+    "any": [
+     "eve_of_the_nativity"
+    ],
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 43.1-3": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 43.16-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 43.22-44.8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 44.1-5": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 44.2-6": [
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "washing_of_feet"
+   }
+  ],
+  "Isaiah 44.24-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 45.1-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 45.1-2": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 45.1-3": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 45.16-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 46.12-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 46.3-47.4": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 48.16-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 48.17-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 49.1-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 49.13-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 49.8-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 49.8-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 5.1-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 50.4-9": [
+   {
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "crucifixion"
+   }
+  ],
+  "Isaiah 51.15-52.3": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 51.22-52.3": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 51.4-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 52.13-53.12": [
+   {
+    "nth": 0,
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "crucifixion"
+   },
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "burial"
+   }
+  ],
+  "Isaiah 52.7-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Isaiah 53.1-54.5": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 54.1-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 54.11-55.13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 55.10-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 56.1-57.21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 56.3-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 56.6-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 57.15-16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 58.1-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 58.13-59.7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 6.1-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 6.1-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 60.1-13": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Isaiah 60.20-22": [
+   {
+    "basis": "rubric",
+    "hour": 3,
+    "part": null,
+    "service": "absolution_of_penitents"
+   }
+  ],
+  "Isaiah 60.20-61.7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 60.8-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 61.1-7": [
+   {
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 61.10-62.3": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 61.10-62.9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 61.3-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 61.6-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 61.6-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 61.9": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Isaiah 61.9-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 62.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 62.11-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Isaiah 62.6-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 63.1-6": [
+   {
+    "any": [
+     "passion_crucifixion_burial"
+    ],
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "crucifixion"
+   },
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Isaiah 63.18-64.12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 63.7-18": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 65.22-25": [
+   {
+    "any": [
+     "third_sunday_of_the_holy_cross"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 65.8-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "blessing_of_grapes"
+   }
+  ],
+  "Isaiah 65.8-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 66.1-24": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 66.12-16": [
+   {
+    "any": [
+     "feast_of_holy_church_for_dedication_of_holy_cross"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Isaiah 66.18-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 7.1-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 7.10-16": [
+   {
+    "any": [
+     "assumption_of_the_holy"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   },
+   {
+    "basis": "reread",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 7.10-17": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Isaiah 8.5-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Isaiah 9.5-7": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Isaiah 9.8-19": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "James 1.1-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "James 1.1-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "James 1.13-27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "James 2.1-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "James 2.14-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "James 3.1-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "James 3.13-4.6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "James 4.7-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "James 5.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "James 5.12-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "James 5.16-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "James 5.7-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Jeremiah 1.1-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Jeremiah 1.11-2.3": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Jeremiah 11.18-12.8": [
+   {
+    "nth": 0,
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "crucifixion"
+   },
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "burial"
+   }
+  ],
+  "Jeremiah 15.19-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Jeremiah 16.16-19": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Jeremiah 16.16-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Jeremiah 17.7-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Jeremiah 2.31-3.16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Jeremiah 30.18-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Jeremiah 31.31-34": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Jeremiah 32.19-44": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Jeremiah 33.14-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Jeremiah 38.1-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Jeremiah 6.16-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Job 12.1-13.6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Job 16.1-17.16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Job 19.1-29": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Job 21.1-34": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Job 38.1-29": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Job 38.1-39.35": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Job 38.4-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Job 42.12-16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Job 6.2-7.13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Job 9.1-10.2": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Joel 1.14-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Joel 2.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Joel 2.12-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Joel 2.21-32": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Joel 3.1-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Joel 3.9-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 1.1-17": [
+   {
+    "any": [
+     "second_day_of_transfiguration"
+    ],
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "any": [
+     "octave_of_easter_new"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "any": [
+     "fourth_day_of_nativity"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "night"
+   }
+  ],
+  "John 1.18-28": [
+   {
+    "any": [
+     "fifth_day_of_nativity"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 1.29-34": [
+   {
+    "any": [
+     "fourth_day_of_pentecost"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   },
+   {
+    "any": [
+     "sixth_day_of_nativity",
+     "third_day_of_pentecost"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 1.35-42": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 1.35-51": [
+   {
+    "any": [
+     "seventh_day_of_nativity"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 1.43-51": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 10.11-16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 10.11-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 10.22-30": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "John 10.22-42": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 11.1-46": [
+   {
+    "any": [
+     "assumption_of_the_holy",
+     "palm_sunday"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": "requiem",
+    "service": "morning"
+   },
+   {
+    "any": [
+     "sixth_day_of_nativity",
+     "thirty_ninth_day_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "requiem",
+    "service": "morning"
+   }
+  ],
+  "John 11.1-54": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "John 11.47-54": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 11.55-12.11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 12.12-23": [
+   {
+    "any": [
+     "seventh_sunday_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": "procession",
+    "service": "evening"
+   }
+  ],
+  "John 12.24-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 12.27-43": [
+   {
+    "any": [
+     "forty_fifth_day_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "John 12.28-33": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "elevation_of_the_cross"
+   }
+  ],
+  "John 12.44-50": [
+   {
+    "any": [
+     "forty_sixth_day_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "service": null,
+    "part": null,
+    "hour": null,
+    "basis": null
+   }
+  ],
+  "John 13.1-11": [
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "washing_of_feet"
+   }
+  ],
+  "John 13.1-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 13.12-15": [
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "washing_of_feet"
+   }
+  ],
+  "John 13.16-18.1": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "night"
+   }
+  ],
+  "John 13.16-30": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 13.31-14.13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 14.1-13": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "elevation_of_the_cross"
+   }
+  ],
+  "John 14.15-24": [
+   {
+    "any": [
+     "second_day_of_pentecost"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "John 14.25-31": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 15.1-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "blessing_of_grapes"
+   }
+  ],
+  "John 15.11-16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 15.17-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 15.17-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 15.26-16.14": [
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "John 16.1-4": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 16.1-5": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 16.16-32": [
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": "procession",
+    "service": "evening"
+   }
+  ],
+  "John 16.33-17.12": [
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": "procession",
+    "service": "evening"
+   }
+  ],
+  "John 16.33-17.8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 17.13-18.1": [
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": "procession",
+    "service": "evening"
+   }
+  ],
+  "John 18.2-27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "night"
+   }
+  ],
+  "John 18.28-19.16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "John 19.16-22": [
+   {
+    "any": [
+     "friday_fast"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "John 19.17-37": [
+   {
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "crucifixion"
+   }
+  ],
+  "John 19.25-30": [
+   {
+    "any": [
+     "assumption_of_the_holy"
+    ],
+    "basis": "rubric",
+    "hour": 10,
+    "part": "blessing_of_the_fields",
+    "service": "evening"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "evening"
+   }
+  ],
+  "John 19.31-37": [
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": "blessing_of_the_fields",
+    "service": "evening"
+   }
+  ],
+  "John 19.38-42": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "procession",
+    "service": "morning"
+   }
+  ],
+  "John 2.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 2.12-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 2.23-3.12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 20.1-18": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "John 20.19-23": [
+   {
+    "any": [
+     "fifth_day_of_pentecost"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "John 20.19-25": [
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "John 20.24-31": [
+   {
+    "basis": "default",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 20.26-31": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "John 21.1-14": [
+   {
+    "any": [
+     "seventh_day_of_easter"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "John 21.15-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 21.15-25": [
+   {
+    "any": [
+     "seventh_day_of_easter"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "John 21.20-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 3.1-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "John 3.1-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "John 3.13-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 3.22-34": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "John 3.22-36": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 4.1-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 4.24-42": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 4.43-54": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 5.1-18": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 5.19-30": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 5.24-30": [
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": "requiem",
+    "service": "evening"
+   }
+  ],
+  "John 5.31-47": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 6.1-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 6.15-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 6.22-38": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 6.39-47": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 6.39-71": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 6.48-55": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 6.64-72": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 7.1-13": [
+   {
+    "any": [
+     "transfiguration_of_our_lord"
+    ],
+    "basis": "rubric",
+    "hour": 10,
+    "part": "procession",
+    "service": "evening"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 7.14-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 7.24-36": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 7.37-52": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 7.37-8.11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 8.12-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 8.21-30": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 8.31-59": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 9.1-38": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "John 9.39-10.10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Jonah 1.1-4.11": [
+   {
+    "any": [
+     "remembrance_of_the_prophet_jonah"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Jonah 4.2": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Joshua 1.1-9": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Joshua 24.29-33": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Joshua 3.14-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "blessing_of_water"
+   }
+  ],
+  "Joshua 3.14-4.18": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Jude 1.1-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Jude 1.16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Jude 1.17-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Jude 1.8-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Judith 15.8-16.4": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Lamentations 3.22-56": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Leviticus 12.6-8": [
+   {
+    "any": [
+     "presentation_of_our_lord"
+    ],
+    "basis": "reread",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "evening"
+   }
+  ],
+  "Luke 1.1-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 1.26-38": [
+   {
+    "any": [
+     "eve_of_the_nativity"
+    ],
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "any": [
+     "assumption_of_the_holy",
+     "fourth_day_of_assumption",
+     "seventh_day_of_assumption"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   },
+   {
+    "any": [
+     "fourth_day_of_nativity"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 1.39-56": [
+   {
+    "any": [
+     "assumption_of_the_holy"
+    ],
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "evening"
+   },
+   {
+    "any": [
+     "fifth_day_of_assumption",
+     "fifth_day_of_nativity",
+     "second_day_of_assumption",
+     "second_sunday_of_the_assumption"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 1.39-80": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 1.57-80": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 10.1-24": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 10.1-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 10.1-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 10.16-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 10.21-24": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 10.25-42": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 11.1-13": [
+   {
+    "any": [
+     "twenty_seventh_day_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 11.14-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 11.14-32": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 11.27-32": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 11.29-32": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 11.33-12.12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 11.33-42": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 11.49-54": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 12.1-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 12.13-31": [
+   {
+    "any": [
+     "first_sunday_of_advent"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 12.2-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 12.2-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 12.32-40": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 12.32-48": [
+   {
+    "any": [
+     "fourth_sunday_of_great_lent"
+    ],
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 12.4-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 12.4-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 12.4-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 12.41-48": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 12.49-13.9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 12.49-59": [
+   {
+    "any": [
+     "pentecost"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": "requiem",
+    "service": "morning"
+   },
+   {
+    "all": [
+     "friday_fast"
+    ],
+    "none": [
+     "presentation_of_our_lord"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "night"
+   }
+  ],
+  "Luke 13.1-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 13.10-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 13.10-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 13.22-30": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 13.22-35": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 13.31-35": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 14.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 14.1-24": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 14.12-24": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 14.25-15.32": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 14.25-27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 15.1-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 15.1-32": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 15.1-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 16.1-31": [
+   {
+    "any": [
+     "thirty_seventh_day_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 17.1-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 17.1-19": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 17.11-19": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 17.20-18.14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 17.20-37": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 18.1-14": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 18.1-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 18.15-34": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 18.18-27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 18.31-19.28": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": "procession",
+    "service": "evening"
+   }
+  ],
+  "Luke 18.35-19.28": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 18.9-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 19.1-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 19.12-28": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 19.29-48": [
+   {
+    "any": [
+     "seventh_sunday_of_eastertide"
+    ],
+    "basis": "items",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Luke 2.1-7": [
+   {
+    "any": [
+     "fifth_day_of_assumption",
+     "nativity_and_theophany",
+     "second_day_of_assumption",
+     "second_sunday_of_the_assumption"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 2.15-20": [
+   {
+    "any": [
+     "nativity_and_theophany"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 2.21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 2.22-40": [
+   {
+    "any": [
+     "presentation_of_our_lord"
+    ],
+    "basis": "reread",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "evening"
+   }
+  ],
+  "Luke 2.41-52": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 2.8-14": [
+   {
+    "any": [
+     "nativity_and_theophany"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "any": [
+     "eve_of_the_nativity"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "prefeast"
+   },
+   {
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 2.8-20": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Luke 20.1-8": [
+   {
+    "any": [
+     "forty_fourth_day_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 20.20-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 20.27-21.4": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 20.34-40": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 20.41-21.4": [
+   {
+    "basis": "default",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 20.9-18": [
+   {
+    "basis": "default",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 20.9-19": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 21.10-19": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 21.12-19": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 21.20-33": [
+   {
+    "basis": "default",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 21.34-38": [
+   {
+    "basis": "default",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 21.5-38": [
+   {
+    "any": [
+     "forty_eighth_day_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 22.1-30": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 22.1-65": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "night"
+   }
+  ],
+  "Luke 22.24-30": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 22.66-23.49": [
+   {
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "crucifixion"
+   }
+  ],
+  "Luke 23.32-46": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "evening"
+   }
+  ],
+  "Luke 23.50-56": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "procession",
+    "service": "morning"
+   }
+  ],
+  "Luke 24.1-12": [
+   {
+    "any": [
+     "second_day_of_easter"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Luke 24.13-35": [
+   {
+    "any": [
+     "fourth_day_of_easter"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   },
+   {
+    "any": [
+     "third_day_of_easter"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Luke 24.36-40": [
+   {
+    "any": [
+     "fourth_day_of_easter"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Luke 24.41-53": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Luke 3.1-4.13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 4.14-22": [
+   {
+    "any": [
+     "seventh_day_of_pentecost"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 4.14-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 4.14-30": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 4.25-30": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 4.31-40": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 4.31-41": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 4.42-5.11": [
+   {
+    "any": [
+     "second_sunday_of_great_lent"
+    ],
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 5.12-16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 5.17-26": [
+   {
+    "any": [
+     "friday_fast"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 5.27-39": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 6.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 6.12-49": [
+   {
+    "any": [
+     "third_sunday_of_great_lent"
+    ],
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 6.13-19": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 6.13-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 6.20-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 6.20-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 7.1-10": [
+   {
+    "any": [
+     "sixteenth_day_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 7.11-35": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 7.36-48": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 7.36-50": [
+   {
+    "any": [
+     "eighteenth_day_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": 3,
+    "part": null,
+    "service": "absolution_of_penitents"
+   }
+  ],
+  "Luke 8.1-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 8.1-3": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 8.17-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 8.22-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 8.22-56": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 8.4-16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 8.40-48": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 8.48-57": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 9.1-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 9.1-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 9.10-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 9.18-36": [
+   {
+    "any": [
+     "transfiguration_of_our_lord"
+    ],
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "evening"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 9.23-27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 9.27-36": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 9.37-44": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 9.37-50": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Luke 9.44-48": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 9.44-50": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Luke 9.51-62": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Malachi 1.4-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Malachi 2.5-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Malachi 3.1-2": [
+   {
+    "any": [
+     "ninth_day_of_assumption",
+     "sixth_day_of_assumption",
+     "third_day_of_assumption"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Malachi 3.1-4": [
+   {
+    "any": [
+     "presentation_of_our_lord"
+    ],
+    "basis": "reread",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "evening"
+   }
+  ],
+  "Malachi 4.4-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Malachi 4.5-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 1.1-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Mark 1.14-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 1.21-34": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 1.35-45": [
+   {
+    "any": [
+     "friday_fast"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 10.1-12": [
+   {
+    "any": [
+     "second_sunday_of_the_holy_cross"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 10.13-27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 10.17-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 10.28-32": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 10.28-34": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 10.33-45": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 10.35-45": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 10.46-11.11": [
+   {
+    "any": [
+     "seventh_sunday_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Mark 11.1-10": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": "procession",
+    "service": "evening"
+   }
+  ],
+  "Mark 11.12-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 11.15-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 11.27-12.17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 11.27-33": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 12.1-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 12.13-44": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Mark 12.18-34": [
+   {
+    "any": [
+     "friday_fast"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 12.35-44": [
+   {
+    "any": [
+     "fifth_sunday_of_the_holy_cross"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 13.1-37": [
+   {
+    "any": [
+     "forty_eighth_day_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   },
+   {
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Mark 13.14-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 13.24-37": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 13.32-37": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "night"
+   }
+  ],
+  "Mark 13.9-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 14.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Mark 14.1-26": [
+   {
+    "any": [
+     "forty_ninth_day_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   },
+   {
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 14.27-72": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "night"
+   }
+  ],
+  "Mark 15.1-41": [
+   {
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "crucifixion"
+   }
+  ],
+  "Mark 15.20-26": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "elevation_of_the_cross"
+   }
+  ],
+  "Mark 15.20-37": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "evening"
+   }
+  ],
+  "Mark 15.42-16.1": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "procession",
+    "service": "morning"
+   }
+  ],
+  "Mark 16.2-8": [
+   {
+    "any": [
+     "second_day_of_easter"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   },
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "procession",
+    "service": "morning"
+   }
+  ],
+  "Mark 16.9-20": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Mark 2.1-12": [
+   {
+    "any": [
+     "twelfth_day_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 2.13-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 2.13-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 2.23-3.5": [
+   {
+    "any": [
+     "assumption_fast_day_2"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 3.13-19": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 3.20-30": [
+   {
+    "any": [
+     "assumption_fast_day_4"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 3.31-35": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 3.31-4.8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 3.6-12": [
+   {
+    "any": [
+     "assumption_fast_day_3"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 4.1-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 4.10-20": [
+   {
+    "any": [
+     "wednesday_fast"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 4.21-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 4.26-34": [
+   {
+    "any": [
+     "friday_fast"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 4.35-40": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 4.35-5.20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 5.21-34": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 5.35-43": [
+   {
+    "any": [
+     "wednesday_fast"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 6.1-6": [
+   {
+    "any": [
+     "friday_fast"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 6.14-29": [
+   {
+    "any": [
+     "twenty_eighth_day_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Mark 6.30-44": [
+   {
+    "any": [
+     "fourth_sunday_of_the_assumption"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 6.45-52": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 6.45-56": [
+   {
+    "any": [
+     "phocas_and_irenaeus",
+     "wednesday_fast"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 6.6-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 6.7-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 7.1-16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 7.17-30": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 7.24-30": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 7.31-37": [
+   {
+    "any": [
+     "thirty_third_day_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 8.1-9": [
+   {
+    "any": [
+     "holy_cross_fast_day_1"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 8.10-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 8.10-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 8.22-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 8.27-9.12": [
+   {
+    "any": [
+     "sixth_sunday_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   },
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Mark 8.39-9.12": [
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": "procession",
+    "service": "evening"
+   }
+  ],
+  "Mark 9.13-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 9.13-28": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 9.29-49": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "dismissal",
+    "service": "evening"
+   }
+  ],
+  "Mark 9.32-36": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Mark 9.37-49": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 1.1-17": [
+   {
+    "any": [
+     "nativity_and_theophany"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Matthew 1.17-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 1.18-21": [
+   {
+    "any": [
+     "fourth_day_of_pentecost"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 1.18-25": [
+   {
+    "any": [
+     "nativity_and_theophany"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Matthew 10.16-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 10.16-40": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 10.23-33": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 10.26-33": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 10.34-42": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 10.37-42": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 11.1-24": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 11.2-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 11.25-30": [
+   {
+    "any": [
+     "friday_fast"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 12.1-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 12.1-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 12.15-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 12.22-32": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 12.22-37": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 12.38-45": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 12.38-50": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 12.9-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 13.1-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 13.1-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 13.16-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 13.24-30": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 13.24-35": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 13.31-35": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "requiem",
+    "service": "morning"
+   }
+  ],
+  "Matthew 13.31-42": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 13.36-52": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 13.43-52": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 13.53-58": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 14.1-12": [
+   {
+    "any": [
+     "john_the_forerunner_baptist_and_job_the_righteous"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 14.13-21": [
+   {
+    "any": [
+     "sixth_sunday_after_pentecost"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 14.22-36": [
+   {
+    "any": [
+     "transfiguration_fast_day_1"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 14.27-36": [
+   {
+    "service": null,
+    "part": null,
+    "hour": null,
+    "basis": null
+   }
+  ],
+  "Matthew 15.1-20": [
+   {
+    "any": [
+     "transfiguration_fast_day_2"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 15.21-28": [
+   {
+    "any": [
+     "transfiguration_fast_day_3"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 15.29-16.12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 15.29-38": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 15.39-16.12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 16.13-17.13": [
+   {
+    "any": [
+     "transfiguration_of_our_lord"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 16.13-19": [
+   {
+    "any": [
+     "feast_of_dedication_of_etchmiadzin",
+     "wednesday_fast"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Matthew 16.24-28": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 17.14-20": [
+   {
+    "any": [
+     "thirty_seventh_day_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   },
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 17.21-18.4": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 17.21-18.9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 18.10-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 18.10-35": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 18.15-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 18.2-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 18.23-35": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 19.1-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 19.13-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 19.16-20.16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 19.27-29": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 19.3-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 2.1-12": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Matthew 2.13-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 2.16-18": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 20.17-28": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 20.29-21.17": [
+   {
+    "any": [
+     "seventh_sunday_of_eastertide"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 21.1-9": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": "procession",
+    "service": "evening"
+   }
+  ],
+  "Matthew 21.12-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 21.18-22.14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Matthew 21.18-32": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 21.33-46": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 22.1-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 22.15-46": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 22.34-23.39": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 22.41-46": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 23.1-39": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 23.34-39": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 24.1-26.2": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 24.27-35": [
+   {
+    "any": [
+     "exaltation_of_the_holy_cross"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": "blessing_of_the_fields",
+    "service": "evening"
+   }
+  ],
+  "Matthew 24.27-36": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Matthew 24.30-36": [
+   {
+    "any": [
+     "third_sunday_of_the_holy_cross"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Matthew 24.9-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 26.17-30": [
+   {
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 26.3-16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 26.31-56": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "night"
+   }
+  ],
+  "Matthew 26.57-75": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "night"
+   }
+  ],
+  "Matthew 27.1-56": [
+   {
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "crucifixion"
+   }
+  ],
+  "Matthew 27.36-50": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "evening"
+   }
+  ],
+  "Matthew 27.50-61": [
+   {
+    "any": [
+     "longinus_the_centurion_joseph"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "evening"
+   }
+  ],
+  "Matthew 27.57-61": [
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "burial"
+   }
+  ],
+  "Matthew 27.57-66": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "procession",
+    "service": "morning"
+   }
+  ],
+  "Matthew 27.62-66": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Matthew 28.1-20": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Matthew 28.16-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 3.1-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "blessing_of_water"
+   }
+  ],
+  "Matthew 3.1-4.11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Matthew 3.16-4.2": [
+   {
+    "any": [
+     "second_day_of_pentecost"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 4.12-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 4.23-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 5.1-12": [
+   {
+    "any": [
+     "sixth_day_of_easter"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 5.1-16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 5.17-20": [
+   {
+    "any": [
+     "maccabees_eleazar_the_priest",
+     "remembrance_of_the_old_ark"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "night"
+   }
+  ],
+  "Matthew 5.17-48": [
+   {
+    "any": [
+     "second_sunday_of_great_lent"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 6.1-21": [
+   {
+    "any": [
+     "eve_of_great_lent"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 6.22-34": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 6.22-7.27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Matthew 7.1-8.17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 7.28-8.4": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 7.6-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 8.18-27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 8.18-9.8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 8.28-34": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 8.5-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 9.1-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 9.18-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 9.27-34": [
+   {
+    "any": [
+     "friday_fast"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 9.35-10.1": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 9.35-10.15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Matthew 9.35-10.7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 9.36-10.7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 9.9-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Matthew 9.9-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Micah 4.1-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Micah 5.2-7": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Micah 7.18-20": [
+   {
+    "any": [
+     "david_of_dvin_and_martyrs"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "default",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Micah 7.7-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Micah 7.7-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Nahum 1.7-9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Nahum 2.1-4": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Nahum 2.1-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Numbers 11.24-27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Numbers 20.23-30": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Obadiah 1.21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Philippians 1.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Philippians 1.12-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Philippians 1.27-2.4": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Philippians 2.5-11": [
+   {
+    "any": [
+     "friday_fast"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "crucifixion"
+   }
+  ],
+  "Philippians 3.1-4.9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Philippians 4.1-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Philippians 4.4-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Philippians 4.8-24": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 1.1-33": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 1.1-9": [
+   {
+    "any": [
+     "eve_of_the_nativity"
+    ],
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   },
+   {
+    "any": [
+     "callistratus_and_his_companions",
+     "james_nisibis_fast_day_4"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Proverbs 1.10-19": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Proverbs 1.20-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 1.20-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 10.1-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 10.1-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 11.2-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 11.30-12.4": [
+   {
+    "any": [
+     "fifth_day_of_assumption",
+     "second_day_of_assumption",
+     "second_sunday_of_the_assumption",
+     "sophia_and_her_three_daughters"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Proverbs 12.8-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 12.9-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 13.1-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 14.1-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 14.27-35": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 15.21-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 15.27-32": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 15.33-16.7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 16.9-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 2.1-3.10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 20.6-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 21.15-24": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 21.15-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 22.1-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 23.15-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 24.1-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 27.1-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 28.10-18": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 29.2-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 3.1-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 3.11-4.14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 3.13-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 3.18-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Proverbs 3.19-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 3.9-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "blessing_of_grapes"
+   }
+  ],
+  "Proverbs 3.9-17": [
+   {
+    "any": [
+     "feast_of_holy_church_for_dedication_of_holy_cross"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Proverbs 31.29-31": [
+   {
+    "any": [
+     "hripsime_and_her_companions"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Proverbs 4.10-27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 4.20-27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 6.1-5": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 7.1-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 8.1-4": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 8.12-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 8.22-31": [
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Proverbs 8.22-34": [
+   {
+    "any": [
+     "presentation_of_our_lord"
+    ],
+    "basis": "reread",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "evening"
+   }
+  ],
+  "Proverbs 8.33-36": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 8.4-11": [
+   {
+    "any": [
+     "feast_of_the_birth_of_st_john_the_forerunner"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Proverbs 8.9-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Proverbs 9.1-10.6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   }
+  ],
+  "Proverbs 9.1-6": [
+   {
+    "any": [
+     "second_day_of_pentecost"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Romans 1.1-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 1.1-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 1.18-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 10.5-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 11.1-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 11.13-24": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 11.2-5": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 11.25-36": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 12.1-13.10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 13.11-14.25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 15.1-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 15.14-29": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 15.30-16.16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 15.30-16.2": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 15.30-33": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 16.17-27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 2.12-24": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 2.2-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 2.25-3.9": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 3.19-31": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 4.1-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 4.13-22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 5.1-5": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 5.12-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 5.6-11": [
+   {
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "crucifixion"
+   }
+  ],
+  "Romans 6.12-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 6.3-14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 7.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 7.12-25": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 7.25-8.11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 8.12-27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 8.18-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 8.18-27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 8.2-6": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Romans 8.28-39": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 9.1-16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 9.17-27": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Romans 9.30-10.4": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Song of Solomon 1.2-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Song of Solomon 1.2-2.3": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Song of Solomon 2.8-6.12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Song of Solomon 3.1-4": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Song of Solomon 3.6-4.3": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Song of Solomon 4.16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Song of Solomon 4.9-15": [
+   {
+    "any": [
+     "assumption_of_the_holy"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   },
+   {
+    "basis": "reread",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Song of Solomon 6.3-8": [
+   {
+    "any": [
+     "ninth_day_of_assumption",
+     "sixth_day_of_assumption",
+     "third_day_of_assumption"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Song of Solomon 6.9-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Song of Solomon 6.9-8.13": [
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Song of Solomon 8.14": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Titus 1.1-11": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Titus 1.12-2.10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Titus 2.11-15": [
+   {
+    "any": [
+     "nativity_and_theophany"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": 9,
+    "part": null,
+    "service": "lamplighting"
+   }
+  ],
+  "Titus 3.1-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Titus 3.3-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 1.1-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 1.11-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 1.15-2.22": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 1.5-7": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Wisdom 10.9-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 10.9-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Wisdom 14.1-8": [
+   {
+    "any": [
+     "seventh_sunday_of_the_holy_cross"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Wisdom 2.1-22": [
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "burial"
+   }
+  ],
+  "Wisdom 2.23-3.8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 3.1-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 3.11-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 4.7-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 5.1-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 5.16-18": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 5.16-23": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 6.11-17": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Wisdom 6.11-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 6.12-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 6.2-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 6.22-26": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 7.12-18": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 7.12-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 7.21-24": [
+   {
+    "any": [
+     "seventh_day_of_pentecost"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 7.25-8.4": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 8.19-9.5": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 8.7-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 9.13-10.2": [
+   {
+    "any": [
+     "fifth_day_of_pentecost"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 9.13-10.3": [
+   {
+    "basis": "default",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 9.9-10.2": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Wisdom 9.9-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Zechariah 11.11-14": [
+   {
+    "any": [
+     "great_wednesday"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "evening"
+   },
+   {
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "crucifixion"
+   }
+  ],
+  "Zechariah 12.6-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Zechariah 12.8-10": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Zechariah 12.8-14": [
+   {
+    "basis": "rubric",
+    "hour": 10,
+    "part": null,
+    "service": "burial"
+   }
+  ],
+  "Zechariah 14.16-21": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Zechariah 14.5-11": [
+   {
+    "any": [
+     "friday_fast"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": 6,
+    "part": null,
+    "service": "crucifixion"
+   }
+  ],
+  "Zechariah 2.10-13": [
+   {
+    "any": [
+     "fifth_day_of_assumption",
+     "second_day_of_assumption",
+     "second_sunday_of_the_assumption"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   }
+  ],
+  "Zechariah 3.7-4.9": [
+   {
+    "any": [
+     "zechariah_the_prophet"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   },
+   {
+    "basis": "items",
+    "hour": null,
+    "part": "blessing_of_the_fields",
+    "service": "morning"
+   }
+  ],
+  "Zechariah 6.1-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Zechariah 7.9-13": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Zechariah 8.1-3": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Zechariah 8.4-5": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Zechariah 9.9-15": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Zechariah 9.9-16": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Zephaniah 1.7-8": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Zephaniah 3.14-18": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
+  "Zephaniah 3.19-20": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ]
+ },
+ "extras": [
+  {
+   "any": [
+    "lazarus"
+   ],
+   "after": [
+    "Proverbs 14.27-35",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "1 Thessalonians 4.12-17",
+   "hour": null,
+   "line": "p471.024",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "palm_sunday"
+   ],
+   "after": [
+    "Matthew 24.27-35",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "John 12.12-23",
+   "hour": 9,
+   "line": "p473.072-073",
+   "part": null,
+   "service": "evening"
+  },
+  {
+   "any": [
+    "resurrection_of_our_lord"
+   ],
+   "after": [
+    "Acts 1.15-26",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "Mark 16.2-8",
+   "hour": null,
+   "line": "p484.033-034",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "resurrection_of_our_lord"
+   ],
+   "after": [
+    "Acts 1.15-26",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "Acts 1.1-8",
+   "hour": 10,
+   "line": "p484.054-055",
+   "part": null,
+   "service": "evening"
+  },
+  {
+   "any": [
+    "resurrection_of_our_lord"
+   ],
+   "after": [
+    "Luke 24.13-35",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "John 20.1-18",
+   "hour": 10,
+   "line": "p484.062-063",
+   "part": "procession",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "second_day_of_easter"
+   ],
+   "after": [
+    "Luke 1.26-38",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "Luke 24.1-12",
+   "hour": null,
+   "line": "p484.091",
+   "part": null,
+   "service": "morning"
+  },
+  {
+   "all": [
+    "remembrance_of_the_dead",
+    "second_day_of_easter"
+   ],
+   "none": [
+    "annunciation_to_the_virgin"
+   ],
+   "after": null,
+   "basis": "rubric",
+   "citation": "Luke 24.1-12",
+   "hour": null,
+   "line": "p484.091",
+   "part": null,
+   "service": "morning"
+  },
+  {
+   "any": [
+    "second_day_of_easter"
+   ],
+   "after": [
+    "Mark 16.2-8",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "Luke 24.1-12",
+   "hour": null,
+   "line": "p485.017-018",
+   "part": "dismissal",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "third_day_of_easter"
+   ],
+   "after": [
+    "Luke 1.26-38",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "Luke 24.13-35",
+   "hour": null,
+   "line": "p485.023",
+   "part": null,
+   "service": "morning"
+  },
+  {
+   "all": [
+    "third_day_of_easter"
+   ],
+   "none": [
+    "annunciation_to_the_virgin"
+   ],
+   "after": null,
+   "basis": "rubric",
+   "citation": "Luke 24.13-35",
+   "hour": null,
+   "line": "p485.023",
+   "part": null,
+   "service": "morning"
+  },
+  {
+   "any": [
+    "third_day_of_easter"
+   ],
+   "after": [
+    "Luke 24.1-12",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "Luke 24.13-35",
+   "hour": null,
+   "line": "p485.037-038",
+   "part": "dismissal",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "fourth_day_of_easter"
+   ],
+   "after": [
+    "Luke 1.26-38",
+    0
+   ],
+   "basis": "items",
+   "citation": "Luke 24.36-40",
+   "hour": null,
+   "line": "p485.043-044",
+   "part": null,
+   "service": "morning"
+  },
+  {
+   "all": [
+    "fourth_day_of_easter"
+   ],
+   "none": [
+    "annunciation_to_the_virgin"
+   ],
+   "after": null,
+   "basis": "items",
+   "citation": "Luke 24.36-40",
+   "hour": null,
+   "line": "p485.043-044",
+   "part": null,
+   "service": "morning"
+  },
+  {
+   "any": [
+    "fourth_day_of_easter"
+   ],
+   "after": [
+    "Luke 24.13-35",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "Luke 24.36-40",
+   "hour": null,
+   "line": "p485.060-061",
+   "part": "dismissal",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "fifth_day_of_easter"
+   ],
+   "after": [
+    "Luke 1.26-38",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "Matthew 5.1-12",
+   "hour": null,
+   "line": "p485.066-067",
+   "part": null,
+   "service": "morning"
+  },
+  {
+   "all": [
+    "fifth_day_of_easter"
+   ],
+   "none": [
+    "annunciation_to_the_virgin"
+   ],
+   "after": null,
+   "basis": "rubric",
+   "citation": "Matthew 5.1-12",
+   "hour": null,
+   "line": "p485.066-067",
+   "part": null,
+   "service": "morning"
+  },
+  {
+   "any": [
+    "fifth_day_of_easter"
+   ],
+   "after": [
+    "Luke 24.36-40",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "Matthew 5.1-12",
+   "hour": null,
+   "line": "p485.083-084",
+   "part": "dismissal",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "sixth_day_of_easter"
+   ],
+   "after": [
+    "James 2.1-13",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "John 21.1-14",
+   "hour": null,
+   "line": "p486.004-005",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "sixth_day_of_easter"
+   ],
+   "after": [
+    "Matthew 5.1-12",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "John 21.1-14",
+   "hour": null,
+   "line": "p486.012-013",
+   "part": "dismissal",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "seventh_day_of_easter"
+   ],
+   "after": [
+    "John 21.1-14",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "John 21.15-25",
+   "hour": null,
+   "line": "p486.051-052",
+   "part": "dismissal",
+   "service": "evening"
+  },
+  {
+   "all": [
+    "beheading_of_st_john",
+    "seventh_day_of_easter"
+   ],
+   "none": [
+    "annunciation_to_the_virgin"
+   ],
+   "after": [
+    "John 21.15-25",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "John 21.15-25",
+   "hour": null,
+   "line": "p486.051-052",
+   "part": "dismissal",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "annunciation_to_the_virgin"
+   ],
+   "after": [
+    "Luke 1.26-38",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Song of Solomon 1.2-11",
+   "hour": null,
+   "line": "p487.006",
+   "of": "p486.073-074",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "annunciation_to_the_virgin"
+   ],
+   "after": [
+    "Luke 1.26-38",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Proverbs 11.30-12.4",
+   "hour": null,
+   "line": "p487.006",
+   "of": "p486.075-076",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "annunciation_to_the_virgin"
+   ],
+   "after": [
+    "Luke 1.26-38",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Isaiah 52.7-10",
+   "hour": null,
+   "line": "p487.006",
+   "of": "p486.077-078",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "annunciation_to_the_virgin"
+   ],
+   "after": [
+    "Luke 1.26-38",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Zechariah 2.10-13",
+   "hour": null,
+   "line": "p487.006",
+   "of": "p486.079",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "annunciation_to_the_virgin"
+   ],
+   "after": [
+    "Luke 1.26-38",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Malachi 3.1-2",
+   "hour": null,
+   "line": "p487.006",
+   "of": "p486.080-081",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "annunciation_to_the_virgin"
+   ],
+   "after": [
+    "Luke 1.26-38",
+    0
+   ],
+   "basis": "reread",
+   "citation": "2 Corinthians 6.16-7.1",
+   "hour": null,
+   "line": "p487.006",
+   "of": "p486.082-083",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "annunciation_to_the_virgin"
+   ],
+   "after": [
+    "Luke 1.26-38",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Luke 1.26-38",
+   "hour": null,
+   "line": "p487.006",
+   "of": "p486.085",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "fortieth_day_of_eastertide"
+   ],
+   "after": [
+    "Isaiah 63.1-6",
+    0
+   ],
+   "basis": "items",
+   "citation": "Acts 1.1-14",
+   "hour": null,
+   "line": "p503.024",
+   "part": "blessing_of_the_fields",
+   "service": "morning"
+  },
+  {
+   "any": [
+    "fortieth_day_of_eastertide"
+   ],
+   "after": [
+    "Matthew 28.16-20",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Song of Solomon 3.6-4.3",
+   "hour": null,
+   "line": "p503.053",
+   "of": "p503.020-021",
+   "part": "blessing_of_the_fields",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "fortieth_day_of_eastertide"
+   ],
+   "after": [
+    "Matthew 28.16-20",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Isaiah 63.1-6",
+   "hour": null,
+   "line": "p503.053",
+   "of": "p503.022-023",
+   "part": "blessing_of_the_fields",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "fortieth_day_of_eastertide"
+   ],
+   "after": [
+    "Matthew 28.16-20",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Acts 1.1-14",
+   "hour": null,
+   "line": "p503.053",
+   "of": "p503.024",
+   "part": "blessing_of_the_fields",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "fortieth_day_of_eastertide"
+   ],
+   "after": [
+    "Matthew 28.16-20",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Luke 24.41-53",
+   "hour": null,
+   "line": "p503.053",
+   "of": "p503.026-027",
+   "part": "blessing_of_the_fields",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "fortieth_day_of_eastertide"
+   ],
+   "after": [
+    "Matthew 28.16-20",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Mark 16.9-20",
+   "hour": null,
+   "line": "p503.053",
+   "of": "p503.030-031",
+   "part": "blessing_of_the_fields",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "pentecost"
+   ],
+   "after": [
+    "Luke 12.49-59",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "Acts 2.1-21",
+   "hour": null,
+   "line": "p497.048",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "pentecost"
+   ],
+   "after": [
+    "John 14.25-31",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "Acts 2.1-21",
+   "hour": 10,
+   "line": "p504.009-010",
+   "part": null,
+   "service": "evening"
+  },
+  {
+   "any": [
+    "pentecost"
+   ],
+   "after": [
+    "John 17.13-18.1",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "John 14.15-24",
+   "hour": 10,
+   "line": "p504.030-031",
+   "part": "dismissal",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "second_day_of_pentecost"
+   ],
+   "after": [
+    "John 14.15-24",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "Matthew 3.16-4.2",
+   "hour": null,
+   "line": "p504.074-075",
+   "part": "dismissal",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "third_day_of_pentecost"
+   ],
+   "after": [
+    "Matthew 3.16-4.2",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "John 1.29-34",
+   "hour": null,
+   "line": "p505.012-013",
+   "part": "dismissal",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "fourth_day_of_pentecost"
+   ],
+   "after": [
+    "John 1.29-34",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "Matthew 1.18-21",
+   "hour": null,
+   "line": "p505.041-042",
+   "part": "dismissal",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "fifth_day_of_pentecost"
+   ],
+   "after": [
+    "Matthew 1.18-21",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "John 20.19-23",
+   "hour": null,
+   "line": "p505.073-074",
+   "part": "dismissal",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "sixth_day_of_pentecost"
+   ],
+   "after": [
+    "John 20.19-23",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "John 3.1-8",
+   "hour": null,
+   "line": "p506.010-011",
+   "part": "dismissal",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "second_sunday_after_pentecost"
+   ],
+   "after": [
+    "Matthew 13.31-35",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Proverbs 9.1-6",
+   "hour": null,
+   "line": "p508.071",
+   "of": "p508.050-051",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "second_sunday_after_pentecost"
+   ],
+   "after": [
+    "Matthew 13.31-35",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Zechariah 3.7-4.9",
+   "hour": null,
+   "line": "p508.071",
+   "of": "p508.052-053",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "second_sunday_after_pentecost"
+   ],
+   "after": [
+    "Matthew 13.31-35",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Hebrews 9.1-10",
+   "hour": null,
+   "line": "p508.071",
+   "of": "p508.053-054",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "second_sunday_after_pentecost"
+   ],
+   "after": [
+    "Matthew 13.31-35",
+    0
+   ],
+   "basis": "reread",
+   "citation": "John 10.22-30",
+   "hour": null,
+   "line": "p508.071",
+   "of": "p508.056",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "second_sunday_after_pentecost"
+   ],
+   "after": [
+    "Matthew 13.31-35",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Proverbs 9.1-6",
+   "hour": 10,
+   "line": "p508.078",
+   "of": "p508.050-051",
+   "part": "blessing_of_the_fields",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "second_sunday_after_pentecost"
+   ],
+   "after": [
+    "Matthew 13.31-35",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Zechariah 3.7-4.9",
+   "hour": 10,
+   "line": "p508.078",
+   "of": "p508.052-053",
+   "part": "blessing_of_the_fields",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "second_sunday_after_pentecost"
+   ],
+   "after": [
+    "Matthew 13.31-35",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Hebrews 9.1-10",
+   "hour": 10,
+   "line": "p508.078",
+   "of": "p508.053-054",
+   "part": "blessing_of_the_fields",
+   "service": "evening"
+  },
+  {
+   "any": [
+    "transfiguration_of_our_lord"
+   ],
+   "after": [
+    "Matthew 16.13-17.13",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Ecclesiastes 11.9-12.7",
+   "hour": 10,
+   "line": "p515.050",
+   "of": "p515.022-023",
+   "part": null,
+   "service": "evening"
+  },
+  {
+   "any": [
+    "transfiguration_of_our_lord"
+   ],
+   "after": [
+    "Matthew 16.13-17.13",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Isaiah 33.20-22",
+   "hour": 10,
+   "line": "p515.050",
+   "of": "p515.024-025",
+   "part": null,
+   "service": "evening"
+  },
+  {
+   "any": [
+    "transfiguration_of_our_lord"
+   ],
+   "after": [
+    "Matthew 16.13-17.13",
+    0
+   ],
+   "basis": "reread",
+   "citation": "2 Peter 1.12-19",
+   "hour": 10,
+   "line": "p515.050",
+   "of": "p515.026-027",
+   "part": null,
+   "service": "evening"
+  },
+  {
+   "any": [
+    "second_day_of_transfiguration"
+   ],
+   "after": [
+    "John 1.1-17",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Exodus 19.9-13",
+   "hour": null,
+   "line": "p516.041",
+   "of": "p516.028-029",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "second_day_of_transfiguration"
+   ],
+   "after": [
+    "John 1.1-17",
+    0
+   ],
+   "basis": "reread",
+   "citation": "2 Kings 2.9-12",
+   "hour": null,
+   "line": "p516.041",
+   "of": "p516.030-031",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "second_day_of_transfiguration"
+   ],
+   "after": [
+    "John 1.1-17",
+    0
+   ],
+   "basis": "reread",
+   "citation": "1 John 5.9-12",
+   "hour": null,
+   "line": "p516.041",
+   "of": "p516.032-033",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "second_day_of_transfiguration"
+   ],
+   "after": [
+    "John 1.1-17",
+    0
+   ],
+   "basis": "reread",
+   "citation": "John 1.1-17",
+   "hour": null,
+   "line": "p516.041",
+   "of": "p516.034-035",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "third_day_of_transfiguration"
+   ],
+   "after": [
+    "Luke 9.27-36",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Exodus 19.16-20",
+   "hour": null,
+   "line": "p516.066",
+   "of": "p516.054",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "third_day_of_transfiguration"
+   ],
+   "after": [
+    "Luke 9.27-36",
+    0
+   ],
+   "basis": "reread",
+   "citation": "1 Kings 19.11-16",
+   "hour": null,
+   "line": "p516.066",
+   "of": "p516.055-056",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "third_day_of_transfiguration"
+   ],
+   "after": [
+    "Luke 9.27-36",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Hebrews 12.18-27",
+   "hour": null,
+   "line": "p516.066",
+   "of": "p516.057-058",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "third_day_of_transfiguration"
+   ],
+   "after": [
+    "Luke 9.27-36",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Luke 9.27-36",
+   "hour": null,
+   "line": "p516.066",
+   "of": "p516.060",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "fourth_day_of_assumption",
+    "seventh_day_of_assumption"
+   ],
+   "after": null,
+   "basis": "rubric",
+   "citation": "Song of Solomon 4.9-15",
+   "hour": null,
+   "line": "p523.019-020",
+   "part": "blessing_of_the_fields",
+   "service": "morning"
+  },
+  {
+   "any": [
+    "fourth_day_of_assumption",
+    "seventh_day_of_assumption"
+   ],
+   "after": null,
+   "basis": "rubric",
+   "citation": "Isaiah 7.10-16",
+   "hour": null,
+   "line": "p523.022-023",
+   "part": "blessing_of_the_fields",
+   "service": "morning"
+  },
+  {
+   "any": [
+    "fourth_day_of_assumption",
+    "seventh_day_of_assumption"
+   ],
+   "after": null,
+   "basis": "rubric",
+   "citation": "Galatians 3.29-4.7",
+   "hour": null,
+   "line": "p523.024-025",
+   "part": "blessing_of_the_fields",
+   "service": "morning"
+  },
+  {
+   "any": [
+    "assumption_of_the_holy"
+   ],
+   "after": [
+    "John 11.1-46",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Song of Solomon 4.9-15",
+   "hour": null,
+   "line": "p523.044",
+   "of": "p523.019-020",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "assumption_of_the_holy"
+   ],
+   "after": [
+    "John 11.1-46",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Isaiah 7.10-16",
+   "hour": null,
+   "line": "p523.044",
+   "of": "p523.022-023",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "assumption_of_the_holy"
+   ],
+   "after": [
+    "John 11.1-46",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Galatians 3.29-4.7",
+   "hour": null,
+   "line": "p523.044",
+   "of": "p523.024-025",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "assumption_of_the_holy"
+   ],
+   "after": [
+    "John 15.1-8",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Song of Solomon 4.9-15",
+   "hour": 10,
+   "line": "p524.010",
+   "of": "p523.019-020",
+   "part": null,
+   "service": "evening"
+  },
+  {
+   "any": [
+    "fourth_day_of_assumption",
+    "seventh_day_of_assumption"
+   ],
+   "after": [
+    "Luke 2.1-7",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Song of Solomon 4.9-15",
+   "hour": 10,
+   "line": "p524.010",
+   "of": "p523.019-020",
+   "part": null,
+   "service": "evening"
+  },
+  {
+   "any": [
+    "assumption_of_the_holy"
+   ],
+   "after": [
+    "John 15.1-8",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Isaiah 7.10-16",
+   "hour": 10,
+   "line": "p524.010",
+   "of": "p523.022-023",
+   "part": null,
+   "service": "evening"
+  },
+  {
+   "any": [
+    "fourth_day_of_assumption",
+    "seventh_day_of_assumption"
+   ],
+   "after": [
+    "Luke 2.1-7",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Isaiah 7.10-16",
+   "hour": 10,
+   "line": "p524.010",
+   "of": "p523.022-023",
+   "part": null,
+   "service": "evening"
+  },
+  {
+   "any": [
+    "assumption_of_the_holy"
+   ],
+   "after": [
+    "John 15.1-8",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Galatians 3.29-4.7",
+   "hour": 10,
+   "line": "p524.010",
+   "of": "p523.024-025",
+   "part": null,
+   "service": "evening"
+  },
+  {
+   "any": [
+    "fourth_day_of_assumption",
+    "seventh_day_of_assumption"
+   ],
+   "after": [
+    "Luke 2.1-7",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Galatians 3.29-4.7",
+   "hour": 10,
+   "line": "p524.010",
+   "of": "p523.024-025",
+   "part": null,
+   "service": "evening"
+  },
+  {
+   "any": [
+    "exaltation_of_the_holy_cross"
+   ],
+   "after": [
+    "John 3.13-21",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "1 Corinthians 1.18-24",
+   "hour": 9,
+   "line": "p532.013-014",
+   "part": null,
+   "service": "elevation_of_the_cross"
+  },
+  {
+   "any": [
+    "exaltation_of_the_holy_cross"
+   ],
+   "after": [
+    "John 12.28-33",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "John 3.13-21",
+   "hour": 9,
+   "line": "p532.025-026",
+   "part": null,
+   "service": "elevation_of_the_cross"
+  },
+  {
+   "any": [
+    "exaltation_of_the_holy_cross"
+   ],
+   "after": [
+    "John 12.28-33",
+    0
+   ],
+   "basis": "rubric",
+   "citation": "Matthew 24.27-35",
+   "hour": 9,
+   "line": "p532.060-061",
+   "part": null,
+   "service": "elevation_of_the_cross"
+  }
+ ]
+}

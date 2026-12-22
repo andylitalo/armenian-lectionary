@@ -1,0 +1,135 @@
+"""Which service of the day each reading is read in, as the printed Տօնացոյց says (#80).
+
+The Տօնացոյց (Jerusalem, 1915) prints a day's readings under its offices: the morning
+office, the Liturgy (Ճաշու), the evening office, and rites of their own (the Blessing of
+Water, the Washing of Feet, the Ճրագալոյց). Inside a service it names parts with readings
+of their own (a procession, the Andastan, a requiem, the Eastertide dismissal), and for some
+gatherings the hour. ``ReadingServices.entries`` gives each reading a day serves that
+``service``, ``part`` and ``hour``, and lists again, in the book's place, a reading the book
+has read twice in the day («… առաւօտեանն է», "… is the morning's") or prints twice where
+the source serves it once.
+
+The data are the projection of the reviewed register ``docs/sources/reading-services.tsv``
+(one row per printed reading, its line as evidence), written by
+``python -m dev.print_pass.services``. A rule is keyed by the served citation. Where one
+citation is read in different services on different days, a rule names the observance ids
+that pick its day (``any``: one of them; ``all``: every one; ``none``: not one), and
+``nth`` the occurrence
+where a day reads it twice; the rule with neither is the default. ``extras`` are the
+readings listed again, each after a reading of the day (``after``: citation and occurrence)
+or before them all.
+
+The ids are the catalog's (``observance_catalog.json``), the service and part ids
+``service_catalog.json``'s. Both files degrade to empty if absent: every reading then has
+no service.
+"""
+from __future__ import annotations
+
+import json
+import os
+from dataclasses import dataclass
+from typing import Iterable, Sequence
+
+_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+READING_SERVICES_PATH = os.path.join(_DATA, "reading_services.json")
+SERVICE_CATALOG_PATH = os.path.join(_DATA, "service_catalog.json")
+
+
+@dataclass(frozen=True)
+class Assignment:
+    service: str            # a service id of service_catalog.json
+    part: str | None        # a part id, or None
+    hour: int | None        # the hour the book gathers the service at, or None
+    basis: str | None = None  # what sets the service: "rubric" (a service word or a
+    #                           stated gathering), "items" (morning-office items before
+    #                           the reading, no service word), "default" (no rubric: the
+    #                           Liturgy's readings) or "reread" (a rubric reading it again)
+
+
+@dataclass(frozen=True)
+class Entry:
+    index: int | None       # the reading's place in the day's list; None: listed again
+    citation: str
+    assignment: Assignment | None
+
+
+def _assignment(d: dict) -> Assignment | None:
+    if d.get("service") is None:
+        return None
+    return Assignment(d["service"], d.get("part"), d.get("hour"), d.get("basis"))
+
+
+def _applies(rule: dict, ids: set) -> bool:
+    if "any" in rule and not ids.intersection(rule["any"]):
+        return False
+    if "all" in rule and not ids.issuperset(rule["all"]):
+        return False
+    return not ids.intersection(rule.get("none", ()))
+
+
+class ReadingServices:
+    """The rules and extras, indexed by citation. Never written in place."""
+
+    def __init__(self, data: dict | None = None):
+        data = data or {}
+        self.rules: dict[str, list[dict]] = data.get("rules", {})
+        self.extras: list[dict] = data.get("extras", [])
+
+    @classmethod
+    def load(cls, path: str = READING_SERVICES_PATH) -> "ReadingServices":
+        try:
+            with open(path, encoding="utf-8") as f:
+                return cls(json.load(f))
+        except FileNotFoundError:
+            return cls()
+
+    def __len__(self) -> int:
+        return len(self.rules)
+
+    def assignment(self, citation: str, nth: int, ids: set) -> Assignment | None:
+        for rule in self.rules.get(citation, ()):
+            if "nth" in rule and rule["nth"] != nth:
+                continue
+            if _applies(rule, ids):
+                return _assignment(rule)
+        return None
+
+    def entries(self, readings: Sequence[str], observance_ids: Iterable[str]) -> list[Entry]:
+        """The day's readings in order, each with its service, and the readings listed
+        again in their place. ``readings`` are served citations (NKJV heads, print
+        numbers); ``observance_ids`` the day's ``ObservanceIds``."""
+        ids = set(observance_ids)
+        seen: dict[str, int] = {}
+        place: dict[tuple[str, int], int] = {}
+        out: list[Entry] = []
+        for i, c in enumerate(readings):
+            nth = seen.get(c, 0)
+            seen[c] = nth + 1
+            place[(c, nth)] = i
+            out.append(Entry(i, c, self.assignment(c, nth, ids)))
+        served = set(readings)
+        after: dict[int, list[Entry]] = {}
+        for x in self.extras:
+            if x["citation"] not in served or not _applies(x, ids):
+                continue
+            anchor = -1
+            if x.get("after") is not None:
+                key = (x["after"][0], x["after"][1])
+                if key not in place:
+                    continue
+                anchor = place[key]
+            after.setdefault(anchor, []).append(Entry(None, x["citation"], _assignment(x)))
+        result = list(after.get(-1, ()))
+        for e in out:
+            result.append(e)
+            result.extend(after.get(e.index, ()))
+        return result
+
+
+def load_catalog(path: str = SERVICE_CATALOG_PATH) -> dict:
+    """``{"services": {id: {en, hy}}, "parts": {id: {en, hy}}}``, or empty ones."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {"services": {}, "parts": {}}
