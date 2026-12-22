@@ -1,0 +1,1558 @@
+line	served	ids	words	grabar	to	flags	kjv	kjv_fit	ne	ne_fit	check	note
+p457.016-017	Luke 2.8-14		LUK 2:8-14	LUK 2:8-14			LUK 2:8-14	exact	LUK 2:8-14	exact	auto	
+p457.033-034	Luke 1.1-25		LUK 1:1-25	LUK 1:1-25			LUK 1:1-25	exact	LUK 1:1-25	exact	auto	
+p457.036-037	Luke 1.26-38		LUK 1:26-38	LUK 1:26-38			LUK 1:26-38	exact	LUK 1:26-38	exact	auto	
+p457.040-041	Luke 1.39-80		LUK 1:39-80	LUK 1:39-80			LUK 1:39-80	exact	LUK 1:39-80	exact	auto	
+p457.043-044	Luke 2.1-7		LUK 2:1-7	LUK 2:1-7			LUK 2:1-7	exact	LUK 2:1-7	exact	auto	
+p457.047-048	Matthew 1.1-17		MAT 1:1-17	MAT 1:1-17			MAT 1:1-17	exact	MAT 1:1-17	exact	auto	
+p457.062	Titus 2.11-15		TIT 2:11-15	TIT 2:11-15			TIT 2:11-15	exact	TIT 2:11-15	exact	auto	
+p457.065-066	Matthew 1.18-25		MAT 1:18-25	MAT 1:18-25			MAT 1:18-25	exact	MAT 1:18-25	exact	auto	
+p458.006-007	Isaiah 12.3-6		ISA 12:3-6	ISA 12:3-6			ISA 12:3-6	exact	ISA 12:3-6	exact	auto	
+p458.008-009	Joshua 3.14-17		JOS 3:14-17	JOS 3:14-17			JOS 3:14-17	exact	JOS 3:14-17	exact	auto	
+p458.010-011	Exodus 15.22-27		EXO 15:22-25	EXO 15:22-27			EXO 15:22-27	exact	EXO 15:22-27	exact	decided	maintainer decision (2026-12-22, print-serve): served 15.22-27 kept; the printed «վ. 26» and its words end at 1895 15:25; the Ճաշոց (PDF p12.027-053) reads 15:22-27; 1895 = KJV = NE
+p458.012-013	2 Kings 2.19-22		2KI 2:19-22	2KI 2:19-22			2KI 2:19-22	exact	2KI 2:19-22	exact	auto	
+p458.014	Ezekiel 47.1-12		EZK 47:1-12	EZK 47:1-12			EZK 47:1-12	exact	EZK 47:1-12	exact	auto	
+p458.016	1 Corinthians 10.1-4		1CO 10:1-4	1CO 10:1-4			1CO 10:1-4	exact	1CO 10:1-4	exact	auto	
+p458.018-019	Matthew 3.1-17		MAT 3:1-17	MAT 3:1-17			MAT 3:1-17	exact	MAT 3:1-17	exact	auto	
+p458.067-068	Mark 1.1-13		MRK 1:1-13	MRK 1:1-13			MRK 1:1-13	exact	MRK 1:1-13	exact	auto	
+p458.073-074	Acts 6.8-8.2		ACT 6:8-8:2	ACT 6:8-8:2			ACT 6:8-8:2	exact	ACT 6:8-8:2	exact	auto	
+p458.076-077	John 12.24-26		JHN 12:24-26	JHN 12:24-26			JHN 12:24-26	exact	JHN 12:24-26	exact	auto	
+p458.081-082	Matthew 3.1-4.11		MAT 3:1-4:11	MAT 3:1-4:11			MAT 3:1-4:11	exact	MAT 3:1-4:11	exact	auto	
+p458.086	Hebrews 1.1-12		HEB 1:1-12	HEB 1:1-12			HEB 1:1-12	exact	HEB 1:1-12	exact	auto	
+p458.088-089	John 2.12-22			JHN 2:12-22			JHN 2:12-22	exact	JHN 2:12-22	exact	confirmed	the served citation is not this line's own reading (print-citations pairs them by its numbers); the line reads Matthew 2.13-23 (the print heads it with a book slip); the served citation's own printing is p460.003-004, so its numbers stand here
+p458.092-093	John 1.1-17		JHN 1:1-17	JHN 1:1-17			JHN 1:1-17	exact	JHN 1:1-17	exact	auto	
+p459.003	Galatians 4.1-7		GAL 4:1-7	GAL 4:1-7			GAL 4:1-7	exact	GAL 4:1-7	exact	auto	
+p459.005-006	Luke 1.26-38		LUK 1:26-38	LUK 1:26-38			LUK 1:26-38	exact	LUK 1:26-38	exact	auto	
+p459.010-011	John 1.18-28		JHN 1:18-28	JHN 1:18-28			JHN 1:18-28	exact	JHN 1:18-28	exact	confirmed	the words are 1895 John 1.18-28; the Ճաշոց (PDF p26.047) heads 1.18 and reads 1.18-28; KJV = NE = 1895
+p459.015	Hebrews 12.18-27		HEB 12:18-27	HEB 12:18-27			HEB 12:18-27	exact	HEB 12:18-27	exact	auto	
+p459.018	Luke 1.39-56		LUK 1:39-56	LUK 1:39-56			LUK 1:39-56	exact	LUK 1:39-56	exact	auto	
+p459.022-023	John 1.29-34		JHN 1:29-34	JHN 1:29-34			JHN 1:29-34	exact	JHN 1:29-34	exact	auto	
+p459.026-027	1 Thessalonians 4.12-17		1TH 4:12-17	1TH 4:12-17			1TH 4:13-18	exact	1TH 4:12-17	exact	confirmed	1895 4:12 = KJV 4:13 (the 1895 counts 4:1-11 where the KJV counts 4:1-12); NE = 1895
+p459.029-030	John 11.1-46		JHN 11:1-46	JHN 11:1-46			JHN 11:1-46	exact	JHN 11:1-46	exact	auto	
+p459.034-035	John 1.35-51		JHN 1:35-51	JHN 1:35-51			JHN 1:35-51	exact	JHN 1:35-51	exact	auto	
+p459.039-040	Romans 1.1-7		ROM 1:1-7	ROM 1:1-7			ROM 1:1-7	exact	ROM 1:1-7	exact	auto	
+p459.042-043	Luke 2.1-7		LUK 2:1-7	LUK 2:1-7			LUK 2:1-7	exact	LUK 2:1-7	exact	auto	
+p459.048	Luke 2.8-14			LUK 2:8-14			LUK 2:8-14	exact	LUK 2:8-14	exact	confirmed	the print gives the first verse only; the Ճաշոց (PDF p823.077) heads 2.8 and reads 2.8-14; KJV = NE = 1895
+p459.059-060	Luke 3.1-4.13		LUK 3:1-4:13	LUK 3:1-4:13			LUK 3:1-4:13	exact	LUK 3:1-4:13	exact	auto	
+p459.063-064	Colossians 2.8-15		COL 2:8-15	COL 2:8-15			COL 2:8-15	exact	COL 2:8-15	exact	auto	
+p459.066	Luke 2.21		LUK 2:21	LUK 2:21			LUK 2:21	exact	LUK 2:21	exact	auto	
+p459.081-082	Luke 4.14-30		LUK 4:14-30	LUK 4:14-30			LUK 4:14-30	exact	LUK 4:14-30	exact	auto	
+p459.085	Isaiah 54.1-13		ISA 54:1-13	ISA 54:1-13			ISA 54:1-13	exact	ISA 54:1-13	exact	auto	
+p459.089	John 2.1-11			JHN 2:1-11			JHN 2:1-11	exact	JHN 2:1-11	exact	confirmed	the print gives the first verse only; the Ճաշոց (PDF p35.002) heads 2.1 and reads 2.1-11; KJV = NE = 1895
+p459.093-p460.001	1 Timothy 2.8-3.13		1TI 2:8-3:13	1TI 2:8-3:13			1TI 2:8-3:13	exact	1TI 2:8-3:13	exact	auto	
+p460.003-004	John 2.12-22		JHN 2:12-22	JHN 2:12-22			JHN 2:12-22	exact	JHN 2:12-22	exact	confirmed	the words are 1895 John 2.12-22; the Ճաշոց (PDF p36.007) heads 2.12 and reads 2.12-22; KJV = NE = 1895
+p460.007-008	1 Timothy 4.1-12		1TI 4:1-12	1TI 4:1-12			1TI 4:1-12	exact	1TI 4:1-12	exact	auto	
+p460.010-011	John 2.23-3.12		JHN 2:23-3:12	JHN 2:23-3:12			JHN 2:23-3:12	exact	JHN 2:23-3:12	exact	auto	
+p460.013-015	Isaiah 58.13-59.7		ISA 58:13-59:7	ISA 58:13-59:7			ISA 58:13-59:7	exact	ISA 58:13-59:7	exact	confirmed	print = 1895 at both ends; KJV = NE = 1895
+p460.016-017	1 Timothy 4.12-5.10		1TI 4:12-5:10	1TI 4:12-5:10			1TI 4:12-5:10	exact	1TI 4:12-5:10	exact	auto	
+p460.018-019	John 3.13-21		JHN 3:13-21	JHN 3:13-21			JHN 3:13-21	exact	JHN 3:13-21	exact	auto	
+p460.022-023	1 Timothy 5.17-6.5		1TI 5:17-6:5	1TI 5:17-6:5			1TI 5:17-6:5	exact	1TI 5:17-6:5	exact	auto	
+p460.024-025	John 3.22-36		JHN 3:22-36	JHN 3:22-36			JHN 3:22-36	exact	JHN 3:22-36	exact	auto	
+p460.027-028	2 Timothy 2.3-14		2TI 2:3-14	2TI 2:3-14			2TI 2:3-14	exact	2TI 2:3-14	exact	auto	
+p460.029-030	John 5.31-47		JHN 5:31-47	JHN 5:31-47			JHN 5:31-47	exact	JHN 5:31-47	exact	auto	
+p460.032-033	Isaiah 62.1-11		ISA 62:1-11	ISA 62:1-11			ISA 62:1-11	exact	ISA 62:1-11	exact	auto	
+p460.034-035	2 Timothy 2.15-19		2TI 2:15-19	2TI 2:15-19			2TI 2:15-19	exact	2TI 2:15-19	exact	auto	
+p460.037-038	John 6.39-47		JHN 6:39-47	JHN 6:39-47			JHN 6:39-47	exact	JHN 6:39-47	exact	auto	
+p460.041-042	2 Timothy 2.20-26		2TI 2:20-26	2TI 2:20-26			2TI 2:20-26	exact	2TI 2:20-26	exact	auto	
+p460.044-045	John 6.48-55		JHN 6:48-55	JHN 6:48-55			JHN 6:48-54	exact	JHN 6:48-55	exact	confirmed	the 1895 counts one verse more than the KJV inside 6:48-55; NE = 1895
+p460.048	2 Timothy 3.1-7		2TI 3:1-7	2TI 3:1-7			2TI 3:1-7	exact	2TI 3:1-7	exact	auto	
+p460.049-050	John 6.64-72		JHN 6:64-72	JHN 6:64-72			JHN 6:63-71	exact	JHN 6:64-72	exact	confirmed	1895 6:64 = KJV 6:63; 6:72 = KJV 6:71; NE = 1895
+p460.064-065	Proverbs 8.4-11		PRO 8:4-11	PRO 8:4-11			PRO 8:4-11	exact	PRO 8:4-11	exact	auto	
+p460.066-067	Malachi 4.5-7			MAL 4:5-6 + MAL 4:4	Malachi 4.5-6, Malachi 4.4		MAL 4:5-6 + MAL 4:4	exact	MAL 4:4-6	exact	decided	maintainer decision: a reading out of one 1895 order gets a list. The words read 1895 4:5-6 then 4:4 (the 1895 numbers Malachi 4 as the KJV, but reads the law verse last, as the Septuagint orders it); NE prints the Septuagint's order, its 4:4-6 = 1895 4:5, 4:6, 4:4
+p460.067-068	Isaiah 40.3-5		ISA 40:3-5	ISA 40:3-5			ISA 40:3-5	exact	ISA 40:3-5	exact	auto	
+p460.069-070	Acts 13.25-33		ACT 13:25-33	ACT 13:25-33			ACT 13:25-33	exact	ACT 13:25-33	exact	auto	
+p460.072-073	Luke 1.57-80		LUK 1:57-80	LUK 1:57-80			LUK 1:57-80	exact	LUK 1:57-80	exact	auto	
+p460.082-083	Wisdom 5.1-8		WIS 5:1-8	WIS 5:1-8			WIS 5:1-8	exact	WIS 5:1-8	exact	auto	
+p460.084-085	Baruch 3.31-4.4		BAR 3:31-4:4	BAR 3:31-4:4			BAR 3:31-4:4	exact	BAR 3:31-4:4	exact	auto	
+p460.086-087	Romans 8.28-39		ROM 8:28-39	ROM 8:28-39			ROM 8:28-39	exact	ROM 8:28-39	exact	auto	
+p461.001	John 10.11-16		JHN 10:11-16	JHN 10:11-16			JHN 10:11-16	exact	JHN 10:11-16	exact	auto	
+p461.007-008	Proverbs 21.15-24		PRO 21:15-24	PRO 21:15-24			PRO 21:15-24	exact	PRO 21:15-24	exact	auto	
+p461.010-011	Isaiah 19.19-21		ISA 19:19-21	ISA 19:19-21			ISA 19:19-21	exact	ISA 19:19-21	exact	auto	
+p461.012-013	Hebrews 11.32-40		HEB 11:32-40	HEB 11:32-40			HEB 11:32-40	exact	HEB 11:32-40	exact	auto	
+p461.015-016	Matthew 10.37-42		MAT 10:37-42	MAT 10:37-42			MAT 10:37-42	exact	MAT 10:37-42	exact	auto	
+p461.023-024	Wisdom 6.2-10		WIS 6:2-10	WIS 6:2-10			WIS 6:1-9	exact	WIS 6:1-10	exact	confirmed	the 1895 has no 6:1: its 6:2 = KJV 6:1 = NE 6:1-2; 6:10 = KJV 6:9 = NE 6:10
+p461.025-026	Isaiah 45.1-2		ISA 45:1-2	ISA 45:1-2			ISA 45:1-2	exact	ISA 45:1-2	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p48.025) heads 45.1 and reads 45.1-2; KJV = NE = 1895
+p461.027-028	1 Timothy 2.1-7		1TI 2:1-7	1TI 2:1-7			1TI 2:1-7	exact	1TI 2:1-7	exact	auto	
+p461.030-031	Luke 7.1-10		LUK 7:1-10	LUK 7:1-10			LUK 7:1-10	exact	LUK 7:1-10	exact	auto	
+p461.037-038	Proverbs 14.1-6		PRO 14:1-6	PRO 14:1-6			PRO 14:1-6	exact	PRO 14:1-6	exact	auto	
+p461.040-041	Zechariah 8.4-5		ZEC 8:4-5	ZEC 8:4-5			ZEC 8:4-5	exact	ZEC 8:4-5	exact	auto	
+p461.042	Isaiah 60.8-9		ISA 60:8-9	ISA 60:8-9			ISA 60:8-9	exact	ISA 60:8-9	exact	auto	
+p461.043-044	Hebrews 2.14-18		HEB 2:14-18	HEB 2:14-18			HEB 2:14-18	exact	HEB 2:14-18	exact	auto	
+p461.046-047	Luke 9.44-48		LUK 9:44-48	LUK 9:44-48			LUK 9:43-48	exact	LUK 9:44-48	exact	confirmed	1895 9:44 opens with KJV 9:43's second sentence; NE = 1895
+p461.051	Proverbs 7.1-7		PRO 7:1-7	PRO 7:1-7			PRO 7:1-7	exact	PRO 7:1-7	exact	auto	
+p461.052-053	Ezekiel 12.17-19		EZK 12:17-19	EZK 12:17-19			EZK 12:17-19	exact	EZK 12:17-19	exact	auto	
+p461.055	Romans 8.12-27		ROM 8:12-27	ROM 8:12-27			ROM 8:12-27	exact	ROM 8:12-27	exact	auto	
+p461.057-058	Luke 9.23-27		LUK 9:23-27	LUK 9:23-27			LUK 9:23-27	exact	LUK 9:23-27	exact	auto	
+p461.064-065	Isaiah 41.15-20		ISA 41:15-20	ISA 41:15-20			ISA 41:15-20	exact	ISA 41:15-20	exact	auto	
+p461.066-067	2 Peter 2.9-15		2PE 2:9-15	2PE 2:9-15			2PE 2:9-15	exact	2PE 2:9-15	exact	auto	
+p461.069-070	John 9.39-10.10		JHN 9:39-10:10	JHN 9:39-10:10			JHN 9:39-10:10	exact	JHN 9:39-10:10	exact	auto	
+p461.076-077	Proverbs 11.2-11		PRO 11:2-11	PRO 11:2-11			PRO 11:2-11	exact	PRO 11:2-11	exact	auto	
+p461.077-078	Isaiah 61.3-7		ISA 61:3-7	ISA 61:3-7			ISA 61:3-7	exact	ISA 61:3-7	exact	auto	
+p461.079-080	Hebrews 13.7-9		HEB 13:7-9	HEB 13:7-9			HEB 13:7-9	exact	HEB 13:7-9	exact	auto	
+p461.082	John 16.33-17.8		JHN 16:33-17:8	JHN 16:33-17:8			JHN 16:33-17:8	exact	JHN 16:33-17:8	exact	auto	
+p461.086-087	Wisdom 2.23-3.8		WIS 2:23-3:8	WIS 2:23-3:8			WIS 2:23-3:8	exact	WIS 2:23-3:8	exact	auto	
+p461.090-091	2 Corinthians 5.1-5		2CO 5:1-5	2CO 5:1-5			2CO 5:1-5	exact	2CO 5:1-5	exact	auto	
+p461.092-093	Luke 21.12-19		LUK 21:12-19	LUK 21:12-19			LUK 21:12-19	exact	LUK 21:12-19	exact	auto	
+p462.005-006	Proverbs 1.20-25		PRO 1:20-25	PRO 1:20-25			PRO 1:20-25	exact	PRO 1:20-25	exact	confirmed	the words are 1895 Proverbs 1.20-25; the Ճաշոց (PDF p54.069) heads 1.20 and reads 1.20-25; KJV = NE = 1895
+p462.007-008	Isaiah 55.10-13		ISA 55:10-13	ISA 55:10-13			ISA 55:10-13	exact	ISA 55:10-13	exact	auto	
+p462.009-010	Romans 15.30-33		ROM 15:30-33	ROM 15:30-33			ROM 15:30-33	exact	ROM 15:30-33	exact	auto	
+p462.011-012	Luke 12.32-40		LUK 12:32-40	LUK 12:32-40			LUK 12:32-40	exact	LUK 12:32-40	exact	auto	
+p462.018-019	Proverbs 8.33-36		PRO 8:33-36	PRO 8:33-36			PRO 8:33-36	exact	PRO 8:33-36	exact	auto	
+p462.020-021	Hosea 10.12		HOS 10:12	HOS 10:12			HOS 10:12	exact	HOS 10:12	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p56.011) heads 10.12 and reads 10.12; KJV = NE = 1895
+p462.022-023	Amos 5.10-14		AMO 5:10-14	AMO 5:10-14			AMO 5:10-14	exact	AMO 5:10-14	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p56.019) heads 5.10 and reads 5.10-14; KJV = NE = 1895
+p462.024	Acts 20.25-32		ACT 20:25-32	ACT 20:25-32			ACT 20:25-32	exact	ACT 20:25-32	exact	auto	
+p462.026-027	John 10.11-16		JHN 10:11-16	JHN 10:11-16			JHN 10:11-16	exact	JHN 10:11-16	exact	auto	
+p462.031-032	Zephaniah 3.19-20		ZEP 3:19-20	ZEP 3:19-20			ZEP 3:19-20	exact	ZEP 3:19-20	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p57.012) heads 3.19 and reads 3.19-20; KJV = NE = 1895
+p462.033-034	2 Corinthians 10.3-6		2CO 10:3-6	2CO 10:3-6			2CO 10:3-6	exact	2CO 10:3-6	exact	auto	
+p462.036-037	Matthew 10.23-33		MAT 10:23-33	MAT 10:23-33			MAT 10:23-33	exact	MAT 10:23-33	exact	auto	
+p462.042-043	Isaiah 61.10-62.9		ISA 61:10-62:9	ISA 61:10-62:9			ISA 61:10-62:9	exact	ISA 61:10-62:9	exact	auto	
+p462.045-046	2 Timothy 2.15-26		2TI 2:15-26	2TI 2:15-26			2TI 2:15-26	exact	2TI 2:15-26	exact	auto	
+p462.047-048	John 6.15-21		JHN 6:15-21	JHN 6:15-21			JHN 6:15-21	exact	JHN 6:15-21	exact	auto	
+p462.071-072	Leviticus 12.6-8		LEV 12:6-8	LEV 12:6-8			LEV 12:6-8	exact	LEV 12:6-8	exact	confirmed	the words are 1895 Leviticus 12.6-8; KJV = NE = 1895
+p462.073	Proverbs 8.22-34		PRO 8:22-34	PRO 8:22-34			PRO 8:22-34	exact	PRO 8:22-34	exact	auto	
+p462.075	Ezekiel 44.1-2		EZK 44:1-2	EZK 44:1-2			EZK 44:1-2	exact	EZK 44:1-2	exact	auto	
+p462.076-077	Malachi 3.1-4		MAL 3:1-4	MAL 3:1-4			MAL 3:1-4	exact	MAL 3:1-4	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p60.006) heads 3.1 and reads 3.1-4; KJV = NE = 1895
+p462.078-079	Galatians 3.24-29		GAL 3:24-29	GAL 3:24-29			GAL 3:24-29	exact	GAL 3:24-29	exact	auto	
+p462.081-082	Luke 2.22-40		LUK 2:22-40	LUK 2:22-40			LUK 2:22-40	exact	LUK 2:22-40	exact	auto	
+p463.024-025	Matthew 5.17-20		MAT 5:17-20	MAT 5:17-20			MAT 5:17-20	exact	MAT 5:17-20	exact	auto	
+p463.030-031	Mark 13.32-37		MRK 13:32-37	MRK 13:32-37			MRK 13:32-37	exact	MRK 13:32-37	exact	auto	
+p463.035	Luke 12.49-59		LUK 12:49-59	LUK 12:49-59			LUK 12:49-59	exact	LUK 12:49-59	exact	auto	
+p463.040-041	John 1.1-17		JHN 1:1-17	JHN 1:1-17			JHN 1:1-17	exact	JHN 1:1-17	exact	auto	
+p463.060-061	Isaiah 24.21-25.8		ISA 24:21-25:8	ISA 24:21-25:8			ISA 24:21-25:8	exact	ISA 24:21-25:8	exact	auto	
+p463.062	Acts 7.47-50		ACT 7:47-50	ACT 7:47-50			ACT 7:47-50	exact	ACT 7:47-50	exact	auto	
+p463.063-064	Galatians 4.1-7		GAL 4:1-7	GAL 4:1-7			GAL 4:1-7	exact	GAL 4:1-7	exact	auto	
+p463.066	Luke 2.41-52			LUK 2:41-52			LUK 2:41-52	exact	LUK 2:41-52	exact	confirmed	the print gives the first verse only; the Ճաշոց (PDF p63.055) heads 2.41 and reads 2.41-52; KJV = NE = 1895
+p463.092-p464.001	Jonah 1.1-4.11		JON 1:1-4:11	JON 1:1-4:11			JON 1:1-4:11	exact	JON 1:1-4:11	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p64.019) heads 1.1 and reads 1.1-4.11; KJV = NE = 1895
+p464.018-019	Proverbs 3.13-17		PRO 3:13-17	PRO 3:13-17			PRO 3:13-17	exact	PRO 3:13-17	exact	auto	
+p464.020	Isaiah 41.1-3	sarkis	ISA 41:1-4	ISA 41:1-4	Isaiah 41.1-4	partial-end	ISA 41:1-3	partial	ISA 41:1-4	exact	confirmed	Sarkis's reading: the explicit is the opening clause of 1895 41:4, a Septuagint clause the KJV lacks (KJV 41:1-3 holds the rest); NE 41:4 opens with it. The Ճաշոց (PDF p66.040) stops at 41:3. Callistratus's printing (p512.007) reads 41:1-3
+p464.021-022	Ephesians 6.10-17		EPH 6:10-17	EPH 6:10-17			EPH 6:10-17	exact	EPH 6:10-17	exact	auto	
+p464.024-025	Luke 21.10-19		LUK 21:10-19	LUK 21:10-19			LUK 21:10-19	exact	LUK 21:10-19	exact	auto	
+p464.029-030	Isaiah 63.7-18		ISA 63:7-18	ISA 63:7-18			ISA 63:7-18	exact	ISA 63:7-18	exact	auto	
+p464.031	2 Timothy 3.1-12		2TI 3:1-12	2TI 3:1-12			2TI 3:1-12	exact	2TI 3:1-12	exact	auto	
+p464.033-034	John 6.22-38		JHN 6:22-38	JHN 6:22-38			JHN 6:22-38	exact	JHN 6:22-38	exact	auto	
+p464.051-052	Wisdom 6.12-21		WIS 6:12-21	WIS 6:12-21			WIS 6:11-20	exact	WIS 6:12-21	exact	confirmed	from 6:3 the 1895 = NE = KJV + 1
+p464.053-054	Isaiah 18.7-19.7		ISA 18:7-19:7	ISA 18:7-19:7			ISA 18:7-19:7	exact	ISA 18:7-19:7	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p69.032) heads 18.7 and reads 18.7-19.7; KJV = NE = 1895
+p464.055-056	2 Corinthians 4.10-5.5		2CO 4:10-5:5	2CO 4:10-5:5			2CO 4:10-5:5	exact	2CO 4:10-5:5	exact	auto	
+p464.058-059	John 16.1-5		JHN 16:1-4	JHN 16:1-4	John 16.1-4		JHN 16:1-4	exact	JHN 16:1-4	exact	confirmed	the words end at 1895 16:4 (= KJV = NE 16:4); the print's 5 matches no witness's end
+p464.065-066	Proverbs 22.1-12		PRO 22:1-12	PRO 22:1-12			PRO 22:1-12	exact	PRO 22:1-12	exact	auto	
+p464.067-068	Isaiah 56.6-7		ISA 56:6-7	ISA 56:6-7			ISA 56:6-7	exact	ISA 56:6-7	exact	decided	maintainer decision: kept 56.6-7; the reading ends on the bare speech formula that opens 1895 56:8, which the Ճաշոց (PDF p71.002) ends its 56:7 with too; 1895 = KJV = NE
+p464.069-070	Hebrews 11.32-40		HEB 11:32-40	HEB 11:32-40			HEB 11:32-40	exact	HEB 11:32-40	exact	auto	
+p464.071-072	Luke 12.4-8		LUK 12:4-8	LUK 12:4-8			LUK 12:4-8	exact	LUK 12:4-8	exact	auto	
+p464.076-078	2 Timothy 3.16-4.8		2TI 3:16-4:8	2TI 3:16-4:8			2TI 3:16-4:8	exact	2TI 3:16-4:8	exact	auto	
+p464.079-080	John 7.1-13		JHN 7:1-13	JHN 7:1-13			JHN 7:1-13	exact	JHN 7:1-13	exact	auto	
+p464.084-085	Proverbs 24.1-12		PRO 24:1-12	PRO 24:1-12			PRO 24:1-12	exact	PRO 24:1-12	exact	auto	
+p464.086-087	Jeremiah 30.18-22		JER 30:18-22	JER 30:18-22			JER 30:18-22	exact	JER 30:18-22	exact	auto	
+p464.088-089	2 Timothy 3.10-12		2TI 3:10-12	2TI 3:10-12			2TI 3:10-12	exact	2TI 3:10-12	exact	auto	
+p464.091-092	Matthew 5.1-12		MAT 5:1-12	MAT 5:1-12			MAT 5:1-12	exact	MAT 5:1-12	exact	auto	
+p465.002-003	2 Timothy 4.8-22		2TI 4:9-22	2TI 4:9-22	2 Timothy 4.9-22		2TI 4:9-22	exact	2TI 4:9-22	exact	confirmed	the words start at 1895 4:9 (= KJV = NE 4:9)
+p465.004-005	John 7.14-23		JHN 7:14-23	JHN 7:14-23			JHN 7:14-23	exact	JHN 7:14-23	exact	auto	
+p465.013-014	Wisdom 7.12-18		WIS 7:12-18	WIS 7:12-18			WIS 7:12-18	exact	WIS 7:12-18	exact	auto	
+p465.015	Isaiah 61.3-7		ISA 61:3-7	ISA 61:3-7			ISA 61:3-7	exact	ISA 61:3-7	exact	auto	
+p465.016-017	Hebrews 13.17-21		HEB 13:17-21	HEB 13:17-21			HEB 13:17-21	exact	HEB 13:17-21	exact	auto	
+p465.019-020	John 10.11-16		JHN 10:11-16	JHN 10:11-16			JHN 10:11-16	exact	JHN 10:11-16	exact	auto	
+p465.024-025	Isaiah 63.18-64.12		ISA 63:18-64:12	ISA 63:18-64:12			ISA 63:18-64:12	exact	ISA 63:18-64:12	exact	auto	
+p465.026	Titus 1.1-11		TIT 1:1-11	TIT 1:1-11			TIT 1:1-11	exact	TIT 1:1-11	exact	auto	
+p465.028-029	John 7.37-52		JHN 7:37-52	JHN 7:37-52			JHN 7:37-53	exact	JHN 7:37-52	exact	confirmed	the 1895's 7:52 holds KJV 7:52-53; NE = 1895
+p465.035-036	Zechariah 8.1-3		ZEC 8:1-3	ZEC 8:1-3			ZEC 8:1-3	exact	ZEC 8:1-3	exact	auto	
+p465.037-038	Romans 8.28-39		ROM 8:28-39	ROM 8:28-39			ROM 8:28-39	exact	ROM 8:28-39	exact	auto	
+p465.039-040	John 15.17-21		JHN 15:17-21	JHN 15:17-21			JHN 15:17-21	exact	JHN 15:17-21	exact	auto	
+p465.048-049	Wisdom 5.16-23		WIS 5:16-23	WIS 5:16-23			WIS 5:15-22	exact	WIS 5:16-23	exact	confirmed	1895 5:16 = KJV 5:15; 5:23 = KJV 5:22; NE = 1895
+p465.050-051	Isaiah 35.1-2		ISA 35:1-2	ISA 35:1-2			ISA 35:1-2	exact	ISA 35:1-2	exact	auto	
+p465.052-053	Isaiah 61.6-7		ISA 61:6-7	ISA 61:6-7			ISA 61:6-7	exact	ISA 61:6-7	exact	auto	
+p465.054-055	1 Peter 1.3-9		1PE 1:3-9	1PE 1:3-9			1PE 1:3-9	exact	1PE 1:3-9	exact	auto	
+p465.056-057	Luke 12.4-10		LUK 12:4-10	LUK 12:4-10			LUK 12:4-10	exact	LUK 12:4-10	exact	auto	
+p465.060-061	Titus 1.12-2.10		TIT 1:12-2:10	TIT 1:12-2:10			TIT 1:12-2:10	exact	TIT 1:12-2:10	exact	auto	
+p465.063	John 8.12-20		JHN 8:12-20	JHN 8:12-20			JHN 8:12-20	exact	JHN 8:12-20	exact	auto	
+p465.073-074	Wisdom 3.1-8		WIS 3:1-8	WIS 3:1-8			WIS 3:1-8	exact	WIS 3:1-8	exact	auto	
+p465.075-076	Isaiah 49.8-9		ISA 49:8-9	ISA 49:8-9			ISA 49:8-9	exact	ISA 49:8-9	exact	auto	
+p465.077	Hebrews 12.1-7		HEB 12:1-7	HEB 12:1-7			HEB 12:1-7	exact	HEB 12:1-7	exact	auto	
+p465.079-080	Luke 6.20-26		LUK 6:20-26	LUK 6:20-26			LUK 6:20-26	exact	LUK 6:20-26	exact	auto	
+p465.083-084	Titus 3.1-15		TIT 3:1-15	TIT 3:1-15			TIT 3:1-15	exact	TIT 3:1-15	exact	auto	
+p465.085-086	John 8.21-30		JHN 8:21-30	JHN 8:21-30			JHN 8:21-30	exact	JHN 8:21-30	exact	auto	
+p466.001-002	Ezekiel 3.16-19		EZK 3:16-19	EZK 3:16-19			EZK 3:16-19	exact	EZK 3:16-19	exact	auto	
+p466.003	2 Corinthians 6.1-14		2CO 6:1-14	2CO 6:1-14			2CO 6:1-14	exact	2CO 6:1-14	exact	auto	
+p466.005-006	Matthew 12.22-32		MAT 12:22-32	MAT 12:22-32			MAT 12:22-32	exact	MAT 12:22-32	exact	auto	
+p466.045-046	Matthew 27.57-61		MAT 27:57-61	MAT 27:57-61			MAT 27:57-61	exact	MAT 27:57-61	exact	auto	
+p466.054-055	Matthew 6.22-7.27		MAT 6:22-7:27	MAT 6:22-7:27			MAT 6:22-7:27	exact	MAT 6:22-7:27	exact	auto	
+p466.061	Isaiah 58.1-14		ISA 58:1-14	ISA 58:1-14			ISA 58:1-14	exact	ISA 58:1-14	exact	auto	
+p466.064-065	Romans 13.11-14.25		ROM 13:11-14:25	ROM 13:11-14:25			ROM 13:11-14:23 + ROM 16:25-27	exact	ROM 13:11-14:26	exact	confirmed	the 1895 reads the doxology after 14:23 as 14:24-25; the KJV files it at 16:25-27, NE at 14:24-26
+p466.067-068	Matthew 6.1-21		MAT 6:1-21	MAT 6:1-21			MAT 6:1-21	exact	MAT 6:1-21	exact	auto	
+p466.086-087	Isaiah 1.16-20		ISA 1:16-20	ISA 1:16-20			ISA 1:16-20	exact	ISA 1:16-20	exact	auto	
+p467.006-007	Ezekiel 18.20-23		EZK 18:20-23	EZK 18:20-23			EZK 18:20-23	exact	EZK 18:20-23	exact	auto	
+p467.018-019	Exodus 1.1-2.10		EXO 1:1-2:10	EXO 1:1-2:10			EXO 1:1-2:10	exact	EXO 1:1-2:10	exact	auto	
+p467.020-021	Joel 1.14-20		JOL 1:14-20	JOL 1:14-20			JOL 1:14-20	exact	JOL 1:14-20	exact	auto	
+p467.030-031	Romans 6.3-14		ROM 6:3-14	ROM 6:3-14			ROM 6:3-14	exact	ROM 6:3-14	exact	auto	
+p467.034-035	Deuteronomy 6.4-7.10		DEU 6:4-7:10	DEU 6:4-7:10			DEU 6:4-7:10	exact	DEU 6:4-7:10	exact	auto	
+p467.036-037	Job 6.2-7.13		JOB 6:2-7:13	JOB 6:2-7:13			JOB 6:2-7:13	exact	JOB 6:2-7:13	exact	auto	
+p467.038-039	Isaiah 40.1-8		ISA 40:1-8	ISA 40:1-8			ISA 40:1-8	exact	ISA 40:1-8	exact	auto	
+p467.050-051	Wisdom 8.19-9.5		WIS 8:19-9:5	WIS 8:19-9:5			WIS 8:19-9:5	exact	WIS 8:19-9:5	exact	auto	
+p467.052-053	Isaiah 62.6-9		ISA 62:6-9	ISA 62:6-9			ISA 62:6-9	exact	ISA 62:6-9	exact	confirmed	the words are 1895 Isaiah 62.6-9; the Ճաշոց (PDF p93.084) heads 62.6 and reads 62.6-9; KJV = NE = 1895
+p467.054-055	Romans 8.28-39		ROM 8:28-39	ROM 8:28-39			ROM 8:28-39	exact	ROM 8:28-39	exact	auto	
+p467.057-058	Matthew 10.16-22		MAT 10:16-22	MAT 10:16-22			MAT 10:16-22	exact	MAT 10:16-22	exact	auto	
+p467.064-065	Luke 4.42-5.11		LUK 4:43-5:11	LUK 4:43-5:11	Luke 4.43-5.11		LUK 4:42-5:11	exact	LUK 4:43-5:11	exact	confirmed	the words start at 1895 4:43 = KJV 4:42 = NE 4:43
+p467.067-068	Isaiah 33.2-22		ISA 33:2-22	ISA 33:2-22			ISA 33:2-22	exact	ISA 33:2-22	exact	auto	
+p467.070-071	Romans 12.1-13.10		ROM 12:1-13:10	ROM 12:1-13:10			ROM 12:1-13:10	exact	ROM 12:1-13:10	exact	auto	
+p467.073	Matthew 5.17-48		MAT 5:17-48	MAT 5:17-48			MAT 5:17-48	exact	MAT 5:17-48	exact	auto	
+p467.077-078	1 Samuel 1.1-23		1SA 1:1-23	1SA 1:1-23			1SA 1:1-23	exact	1SA 1:1-23	exact	auto	
+p467.078-079	Proverbs 1.1-33		PRO 1:2-33	PRO 1:1-33		heading	PRO 1:1-33	exact	PRO 1:1-33	exact	decided	maintainer ruling: the heading verse is included; the Ճաշոց (PDF p100.001) heads 1.1 and reads 1.2-33; KJV = NE = 1895
+p467.080-081	Jeremiah 1.1-10		JER 1:1-10	JER 1:1-10			JER 1:1-10	exact	JER 1:1-10	exact	auto	
+p467.086-087	1 Samuel 1.23-2.26		1SA 1:23-2:26	1SA 1:23-2:26			1SA 1:23-2:26	exact	1SA 1:23-2:26	exact	auto	
+p467.088-089	Proverbs 2.1-3.10		PRO 2:1-3:10	PRO 2:1-3:10			PRO 2:1-3:10	exact	PRO 2:1-3:10	exact	auto	
+p467.090-091	Jeremiah 1.11-2.3		JER 1:11-2:3	JER 1:11-2:3			JER 1:11-2:3	exact	JER 1:11-2:3	exact	confirmed	1895 1:11-2:3 = KJV = NE at both ends
+p468.003-004	Exodus 2.11-22		EXO 2:11-22	EXO 2:11-22			EXO 2:11-22	exact	EXO 2:11-22	exact	auto	
+p468.005	Joel 2.1-11		JOL 2:1-11	JOL 2:1-11			JOL 2:1-11	exact	JOL 2:1-11	exact	auto	
+p468.006-007	Micah 4.1-7		MIC 4:1-7	MIC 4:1-7			MIC 4:1-7	exact	MIC 4:1-7	exact	auto	
+p468.012-013	1 Samuel 3.21-4.18		1SA 3:21-4:18	1SA 3:21-4:18			1SA 3:21-4:18	exact	1SA 3:21-4:18	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p105.076) heads 3.21 and reads 3.21-4.18; KJV = NE = 1895
+p468.014-015	Proverbs 3.11-4.14		PRO 3:11-4:14	PRO 3:11-4:14			PRO 3:11-4:14	exact	PRO 3:11-4:14	exact	auto	
+p468.016-017	Jeremiah 2.31-3.16		JER 2:31-3:16	JER 2:31-3:16			JER 2:31-3:16	exact	JER 2:31-3:16	exact	auto	
+p468.022-023	Deuteronomy 7.11-8.1		DEU 7:11-8:1	DEU 7:11-8:1			DEU 7:11-8:1	exact	DEU 7:11-8:1	exact	auto	
+p468.025	Job 9.1-10.2		JOB 9:2-10:2	JOB 9:1-10:2		heading	JOB 9:1-10:2	exact	JOB 9:1-10:2	exact	decided	maintainer ruling: the heading verse is included; the Ճաշոց (PDF p109.086) heads 9.1 and reads 9.2-22; KJV = NE = 1895
+p468.027	Isaiah 40.9-17		ISA 40:9-17	ISA 40:9-17			ISA 40:9-17	exact	ISA 40:9-17	exact	auto	
+p468.036	Proverbs 11.2-11		PRO 11:2-11	PRO 11:2-11			PRO 11:2-11	exact	PRO 11:2-11	exact	auto	
+p468.038-039	Isaiah 61.3-7		ISA 61:3-7	ISA 61:3-7			ISA 61:3-7	exact	ISA 61:3-7	exact	auto	
+p468.040	2 Timothy 4.1-8		2TI 4:1-8	2TI 4:1-8			2TI 4:1-8	exact	2TI 4:1-8	exact	auto	
+p468.042-043	John 10.11-16		JHN 10:11-16	JHN 10:11-16			JHN 10:11-16	exact	JHN 10:11-16	exact	auto	
+p468.048-049	Luke 6.12-49		LUK 6:12-49	LUK 6:12-49			LUK 6:12-49	exact	LUK 6:12-49	exact	auto	
+p468.051-052	Isaiah 54.11-55.13		ISA 54:11-55:13	ISA 54:11-55:13			ISA 54:11-55:13	exact	ISA 54:11-55:13	exact	auto	
+p468.054	2 Corinthians 6.1-7.1		2CO 6:1-7:1	2CO 6:1-7:1			2CO 6:1-7:1	exact	2CO 6:1-7:1	exact	auto	
+p468.057	Luke 15.1-32		LUK 15:1-32	LUK 15:1-32			LUK 15:1-32	exact	LUK 15:1-32	exact	auto	
+p468.061-062	Colossians 2.8-3.4		COL 2:8-3:4	COL 2:8-3:4			COL 2:8-3:4	exact	COL 2:8-3:4	exact	auto	
+p468.065-066	Hebrews 11.1-31		HEB 11:1-31	HEB 11:1-31			HEB 11:1-31	exact	HEB 11:1-31	exact	auto	
+p468.070-071	Exodus 2.23-3.15		EXO 2:23-3:15	EXO 2:23-3:15			EXO 2:23-3:15	exact	EXO 2:23-3:15	exact	auto	
+p468.072-073	Joel 2.21-32		JOL 2:21-32	JOL 2:21-32			JOL 2:21-32	exact	JOL 2:21-31	exact	confirmed	NE 2:31 holds the 1895's 2:31-32; KJV = 1895
+p468.077-078	Isaiah 45.16-26		ISA 45:17-25	ISA 45:17-25	Isaiah 45.17-25		ISA 45:17-25	exact	ISA 45:17-25	exact	confirmed	the words are 1895 45:17-25, = KJV = NE
+p468.079-080	Ephesians 3.14-4.13		EPH 3:14-4:13	EPH 3:14-4:13			EPH 3:14-4:13	exact	EPH 3:14-4:13	exact	auto	
+p468.083-084	Deuteronomy 8.11-9.10		DEU 8:11-9:10	DEU 8:11-9:10			DEU 8:11-9:10	exact	DEU 8:11-9:10	exact	auto	
+p468.085-086	Job 12.1-13.6		JOB 12:2-13:6	JOB 12:1-13:6		heading	JOB 12:1-13:6	exact	JOB 12:1-13:6	exact	decided	maintainer ruling: the heading verse is included; the Ճաշոց (PDF p122.015) heads 12.1 and reads 12.2-13.6; KJV = NE = 1895
+p468.087-088	Isaiah 42.1-8		ISA 42:1-8	ISA 42:1-8			ISA 42:1-8	exact	ISA 42:1-8	exact	auto	
+p469.006-007	Proverbs 20.6-22		PRO 20:6-22	PRO 20:6-22			PRO 20:6-22	exact	PRO 20:6-22	exact	auto	
+p469.010-011	2 Corinthians 4.1-11		2CO 4:1-11	2CO 4:1-11			2CO 4:1-11	exact	2CO 4:1-11	exact	confirmed	1895 4:1-11 = KJV = NE at both ends
+p469.013-014	John 9.39-10.10		JHN 9:39-10:10	JHN 9:39-10:10			JHN 9:39-10:10	exact	JHN 9:39-10:10	exact	auto	
+p469.019-020	Luke 12.32-48		LUK 12:32-48	LUK 12:32-48			LUK 12:32-48	exact	LUK 12:32-48	exact	auto	
+p469.022	Isaiah 56.1-57.21		ISA 56:1-57:21	ISA 56:1-57:21			ISA 56:1-57:21	exact	ISA 56:1-57:20	exact	confirmed	NE 57:20 holds the 1895's 57:20-21; KJV = 1895
+p469.024-025	Ephesians 4.17-5.14		EPH 4:17-5:14	EPH 4:17-5:14			EPH 4:17-5:14	exact	EPH 4:17-5:14	exact	auto	
+p469.027	Luke 16.1-31		LUK 16:1-31	LUK 16:1-31			LUK 16:1-31	exact	LUK 16:1-31	exact	confirmed	the words are 1895 Luke 16.1-31; the Ճաշոց (PDF p128.016) heads 16.1 and reads 16.1-31; KJV = NE = 1895
+p469.031-032	Jeremiah 32.19-44		JER 32:19-44	JER 32:19-44			JER 32:19-44	exact	JER 32:19-44	exact	auto	
+p469.036-037	Job 38.1-39.35		JOB 38:2-39:35	JOB 38:1-39:35		heading	JOB 38:1-40:5	exact	JOB 38:1-39:35	exact	decided	maintainer ruling: the heading verse 38:1 is included; the words are 1895 38:2-39:35; the 1895's 39:31-35 are KJV 40:1-5; NE = 1895
+p469.040-041	Exodus 3.16-22		EXO 3:16-22	EXO 3:16-22			EXO 3:16-22	exact	EXO 3:16-22	exact	auto	
+p469.042-043	Joel 3.1-8		JOL 3:1-8	JOL 3:1-8			JOL 3:1-8	exact	JOL 3:1-8	exact	auto	
+p469.047-048	1 Corinthians 8.5-9.23		1CO 8:5-9:23	1CO 8:5-9:23			1CO 8:5-9:23	exact	1CO 8:5-9:23	exact	auto	
+p469.051-052	Deuteronomy 9.11-23		DEU 9:11-23	DEU 9:11-23			DEU 9:11-23	exact	DEU 9:11-23	exact	auto	
+p469.053-054	Job 16.1-17.16		JOB 16:2-17:16	JOB 16:1-17:16		heading	JOB 16:1-17:16	exact	JOB 16:1-17:16	exact	decided	maintainer ruling: the heading verse 16:1 is included; 1895 = KJV = NE
+p469.055-056	Isaiah 43.22-44.8		ISA 43:22-44:8	ISA 43:22-44:8			ISA 43:22-44:8	exact	ISA 43:22-44:8	exact	auto	
+p469.061-062	Wisdom 3.1-8		WIS 3:1-8	WIS 3:1-8			WIS 3:1-8	exact	WIS 3:1-8	exact	auto	
+p469.063-064	Nahum 2.1-4		NAM 2:1-4	NAM 2:1-4			NAM 2:1-4	exact	NAM 2:1-4	exact	auto	
+p469.065-066	Isaiah 43.1-3		ISA 43:1-3	ISA 43:1-3			ISA 43:1-3	exact	ISA 43:1-3	exact	auto	
+p469.067	Ephesians 6.10-18		EPH 6:10-18	EPH 6:10-18			EPH 6:10-18	exact	EPH 6:10-18	exact	auto	
+p469.069-070	Matthew 13.43-52		MAT 13:43-52	MAT 13:43-52			MAT 13:43-52	exact	MAT 13:43-52	exact	auto	
+p469.075-076	Mark 13.1-37		MRK 13:1-37	MRK 13:1-37			MRK 13:1-37	exact	MRK 13:1-37	exact	auto	
+p469.078-079	Isaiah 65.8-25		ISA 65:8-25	ISA 65:8-25			ISA 65:8-25	exact	ISA 65:8-25	exact	auto	
+p469.081-082	Philippians 3.1-4.9		PHP 3:1-4:9	PHP 3:1-4:9			PHP 3:1-4:9	exact	PHP 3:1-4:9	exact	auto	
+p469.083-084	Luke 17.20-18.14		LUK 17:20-18:14	LUK 17:20-18:14			LUK 17:20-18:14	exact	LUK 17:20-18:14	exact	auto	
+p469.087-088	Hebrews 1.1-14		HEB 1:1-14	HEB 1:1-14			HEB 1:1-14	exact	HEB 1:1-14	exact	auto	
+p469.091-092	Isaiah 8.5-10		ISA 8:5-10	ISA 8:5-10			ISA 8:5-10	exact	ISA 8:5-10	exact	auto	
+p470.003	Exodus 4.1-21		EXO 4:1-21	EXO 4:1-21			EXO 4:1-21	exact	EXO 4:1-21	exact	auto	
+p470.004-005	Joel 3.9-21		JOL 3:9-22	JOL 3:9-22	Joel 3.9-22		JOL 3:9-21	exact	JOL 3:9-22	exact	confirmed	the words end at 1895 3:22 = KJV 3:21 = NE 3:22
+p470.008-009	Isaiah 53.1-54.5		ISA 53:1-54:5	ISA 53:1-54:5			ISA 53:1-54:5	exact	ISA 53:1-54:5	exact	auto	
+p470.010	1 Corinthians 15.1-28		1CO 15:1-28	1CO 15:1-28			1CO 15:1-28	exact	1CO 15:1-28	exact	auto	
+p470.014-015	Deuteronomy 10.1-15		DEU 10:1-15	DEU 10:1-15			DEU 10:1-15	exact	DEU 10:1-15	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p147.063) heads 10.1 and reads 10.1-15; KJV = NE = 1895
+p470.016-017	Job 19.1-29		JOB 19:2-29	JOB 19:1-29		heading	JOB 19:1-29	exact	JOB 19:1-29	exact	decided	maintainer ruling: the heading verse is included; the Ճաշոց (PDF p148.039) heads 19.1 and reads 19.2-29; KJV = NE = 1895
+p470.018	Isaiah 45.1-13		ISA 45:1-13	ISA 45:1-13			ISA 45:1-13	exact	ISA 45:1-13	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p149.014) heads 45.1 and reads 45.1-13; KJV = NE = 1895
+p470.034-035	Wisdom 1.15-2.22		WIS 1:15-2:22	WIS 1:15-2:22			WIS 1:15-2:22	exact	WIS 1:15-2:22	exact	auto	
+p470.036-037	Micah 7.7-10		MIC 7:7-10	MIC 7:7-10			MIC 7:7-10	exact	MIC 7:7-10	exact	auto	
+p470.038-039	Philippians 1.12-21		PHP 1:12-21	PHP 1:12-21			PHP 1:12-21	exact	PHP 1:12-21	exact	auto	
+p470.041	Matthew 16.24-28		MAT 16:24-28	MAT 16:24-28			MAT 16:24-28	exact	MAT 16:24-28	exact	auto	
+p470.047	Luke 21.5-38		LUK 21:5-38	LUK 21:5-38			LUK 21:5-38	exact	LUK 21:5-38	exact	auto	
+p470.049-050	Isaiah 66.1-24		ISA 66:1-24	ISA 66:1-24			ISA 66:1-24	exact	ISA 66:1-24	exact	auto	
+p470.052-053	Colossians 2.8-3.17		COL 2:8-3:17	COL 2:8-3:17			COL 2:8-3:17	exact	COL 2:8-3:17	exact	auto	
+p470.055	Matthew 22.34-23.39		MAT 22:34-23:39	MAT 22:34-23:39			MAT 22:34-23:39	exact	MAT 22:34-23:39	exact	auto	
+p470.059-060	Daniel 7.2-27		DAN 7:2-27	DAN 7:2-27			DAN 7:2-27	exact	DAN 7:2-27	exact	auto	
+p470.060-061	1 Corinthians 12.1-7		1CO 12:1-7	1CO 12:1-7			1CO 12:1-7	exact	1CO 12:1-7	exact	auto	
+p470.064-065	1 Corinthians 12.8-27		1CO 12:8-27	1CO 12:8-27			1CO 12:8-27	exact	1CO 12:8-27	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p158.031) heads 12.8 and reads 12.8-27; KJV = NE = 1895
+p470.068-069	Exodus 4.21-5.3		EXO 4:21-5:3	EXO 4:21-5:3			EXO 4:21-5:3	exact	EXO 4:21-5:3	exact	auto	
+p470.070-071	Zechariah 9.9-16		ZEC 9:9-16	ZEC 9:9-16			ZEC 9:9-16	exact	ZEC 9:9-16	exact	auto	
+p470.075-076	Ezekiel 37.1-14		EZK 37:1-14	EZK 37:1-14			EZK 37:1-14	exact	EZK 37:1-14	exact	auto	
+p470.077-078	1 Timothy 3.14-16		1TI 3:14-16	1TI 3:14-16			1TI 3:14-16	exact	1TI 3:14-16	exact	auto	
+p470.082	Deuteronomy 11.10-25		DEU 11:10-25	DEU 11:10-25			DEU 11:10-25	exact	DEU 11:10-25	exact	auto	
+p470.084	Job 21.1-34		JOB 21:2-34	JOB 21:1-34		heading	JOB 21:1-34	exact	JOB 21:1-34	exact	decided	heading start; end misprint 24 for 34; the Ճաշոց (PDF p161.072) heads 21.1 and reads 21.2-34; KJV = NE = 1895
+p470.085-086	Isaiah 46.3-47.4		ISA 46:3-47:4	ISA 46:3-47:4			ISA 46:3-47:4	exact	ISA 46:3-47:4	exact	auto	
+p471.009-010	Wisdom 10.9-20		WIS 10:9-20	WIS 10:9-20			WIS 10:9-20	exact	WIS 10:9-20	exact	auto	
+p471.012	1 Thessalonians 4.12-17		1TH 4:12-17	1TH 4:12-17			1TH 4:13-18	exact	1TH 4:12-17	exact	confirmed	1895 4:12 = KJV 4:13 (the 1895 counts 4:1-11 where the KJV counts 4:1-12); NE = 1895
+p471.014-015	John 11.1-54		JHN 11:1-54	JHN 11:1-54			JHN 11:1-54	exact	JHN 11:1-54	exact	auto	
+p471.022	Proverbs 14.27-35		PRO 14:27-35	PRO 14:27-35			PRO 14:27-35	exact	PRO 14:27-35	exact	confirmed	the words are 1895 Proverbs 14.27-35; the Ճաշոց (PDF p165.080) heads 14.27 and reads 14.27-35; KJV = NE = 1895
+p471.024	1 Thessalonians 4.12-17		1TH 4:12-17	1TH 4:12-17			1TH 4:13-18	exact	1TH 4:12-17	exact	confirmed	1895 4:12 = KJV 4:13 (the 1895 counts 4:1-11 where the KJV counts 4:1-12); NE = 1895
+p471.026-027	John 11.55-12.11		JHN 11:55-12:11	JHN 11:55-12:11			JHN 11:55-12:11	exact	JHN 11:55-12:11	exact	auto	
+p471.058-059	Song of Solomon 2.8-6.11			SNG 2:8-16 + SNG 4:16 + SNG 6:8-11	Song of Solomon 2.8-16, Song of Solomon 4.16, Song of Solomon 6.8-11	partial-end,partial-inner	SNG 2:8-16 + SNG 4:16 + SNG 6:9-11	partial	SNG 2:8-16 + SNG 4:16 + SNG 6:8-11	exact	decided	maintainer decision: the Palm Sunday morning cento gets a list: 2:8-16, 4:16b, 6:8b-11a (Ճաշոց PDF p167.013-054). KJV: 1895 6:8-10 = KJV 6:9-11; the 1895's 6:11a (the Septuagint's «there will I give thee my breasts») has no KJV verse
+p471.058-059	Song of Solomon 3.1-4			SNG 3:1-4			SNG 3:1-4	exact	SNG 3:1-4	exact	confirmed	the served citation is not this line's own reading (print-citations pairs them by containment); the line reads the Palm Sunday morning cento; the served citation's own printing is not a line of its own, so its numbers stand here; 1895 3:1-4 = KJV = NE
+p471.062-063	Isaiah 62.11-12		ISA 62:11-12	ISA 62:11-12			ISA 62:11-12	exact	ISA 62:11-12	exact	auto	
+p471.063-064	Ephesians 1.3-10		EPH 1:3-10	EPH 1:3-10			EPH 1:3-10	exact	EPH 1:3-10	exact	auto	
+p471.066-067	Mark 10.46-11.11		MRK 10:46-11:11	MRK 10:46-11:11			MRK 10:46-11:11	exact	MRK 10:46-11:11	exact	auto	
+p471.076-077	John 11.1-46		JHN 11:1-46	JHN 11:1-46			JHN 11:1-46	exact	JHN 11:1-46	exact	auto	
+p471.086-087	Song of Solomon 1.1-2.3			SNG 1:1-4 + SNG 1:6 + SNG 1:9-11 + SNG 1:2 + SNG 5:10 + SNG 2:3	Song of Solomon 1.1-4, Song of Solomon 1.6, Song of Solomon 1.9-11, Song of Solomon 1.2, Song of Solomon 5.10, Song of Solomon 2.3	partial-inner	SNG 1:2-5 + SNG 1:7 + SNG 1:10-12 + SNG 1:3 + SNG 5:10 + SNG 2:3	exact	SNG 1:1-4 + SNG 1:6 + SNG 1:9-11 + SNG 1:2 + SNG 5:10 + SNG 2:3	exact	decided	maintainer decision: the Palm Sunday Midday cento gets a list, as the Ճաշոց reads it (PDF p170.024-055): 1:1-4, a phrase of 1:6, 1:9-11a, an echo of 1:2b, 5:10a, 2:3; in chapter 1 the KJV numbers one higher (its 1:1 is the title)
+p471.088	Zechariah 9.9-15		ZEC 9:9-15	ZEC 9:9-15			ZEC 9:9-15	exact	ZEC 9:9-15	exact	auto	
+p471.089-090	Philippians 4.4-7		PHP 4:4-7	PHP 4:4-7			PHP 4:4-7	exact	PHP 4:4-7	exact	auto	
+p472.001-002	Matthew 20.29-21.17		MAT 20:29-21:17	MAT 20:29-21:17			MAT 20:29-21:17	exact	MAT 20:29-21:17	exact	confirmed	1895 20:29-21:17 = KJV = NE at both ends
+p472.006	Proverbs 8.22-31			PRO 8:22-31			PRO 8:22-31	exact	PRO 8:22-31	exact	confirmed	the print gives the first verse only; the Ճաշոց (PDF p171.087) heads 8.22 and reads 8.22-31; KJV = NE = 1895
+p472.008-009	Baruch 4.36-5.4		BAR 4:36-5:4	BAR 4:36-5:4			BAR 4:36-5:4	exact	BAR 4:36-5:4	exact	auto	
+p472.010-011	1 Peter 1.3-9		1PE 1:3-9	1PE 1:3-9			1PE 1:3-9	exact	1PE 1:3-9	exact	auto	
+p472.013-014	Luke 19.29-48		LUK 19:29-48	LUK 19:29-48			LUK 19:29-48	exact	LUK 19:29-48	exact	auto	
+p472.018-019	Matthew 21.1-9		MAT 21:1-9	MAT 21:1-9			MAT 21:1-9	exact	MAT 21:1-9	exact	auto	
+p472.022	Mark 11.1-10		MRK 11:1-10	MRK 11:1-10			MRK 11:1-10	exact	MRK 11:1-10	exact	auto	
+p472.025-026	Luke 18.31-19.28		LUK 18:31-19:28	LUK 18:31-19:28			LUK 18:31-19:28	exact	LUK 18:31-19:28	exact	auto	
+p472.029	John 12.12-23		JHN 12:12-23	JHN 12:12-23			JHN 12:12-23	exact	JHN 12:12-23	exact	auto	
+p472.032-033	Matthew 24.27-35		MAT 24:27-35	MAT 24:27-35			MAT 24:27-35	exact	MAT 24:27-35	exact	auto	
+p473.072-073	John 12.12-23		JHN 12:12-23	JHN 12:12-23			JHN 12:12-23	exact	JHN 12:12-23	exact	auto	
+p473.086-087	Matthew 21.18-22.14		MAT 21:18-22:14	MAT 21:18-22:14			MAT 21:18-22:14	exact	MAT 21:18-22:14	exact	auto	
+p474.006-007	Genesis 1.1-3.24		GEN 1:1-3:24	GEN 1:1-3:24			GEN 1:1-3:24	exact	GEN 1:1-3:24	exact	auto	
+p474.008-009	Proverbs 1.1-9		PRO 1:2-9	PRO 1:1-9		heading	PRO 1:1-9	exact	PRO 1:1-9	exact	decided	maintainer ruling: the heading verse is included; the Ճաշոց (PDF p182.055) heads 1.1 and reads 1.2-9; KJV = NE = 1895
+p474.010-011	Isaiah 40.1-8		ISA 40:1-8	ISA 40:1-8			ISA 40:1-8	exact	ISA 40:1-8	exact	auto	
+p474.017-018	Matthew 20.17-28		MAT 20:17-28	MAT 20:17-28			MAT 20:17-28	exact	MAT 20:17-28	exact	auto	
+p474.025-026	Mark 12.13-44		MRK 12:13-44	MRK 12:13-44			MRK 12:13-44	exact	MRK 12:13-44	exact	auto	
+p474.031-032	Genesis 6.9-9.17		GEN 6:9-9:17	GEN 6:9-9:17			GEN 6:9-9:17	exact	GEN 6:9-9:17	exact	auto	
+p474.033-034	Proverbs 9.1-10.6		PRO 9:1-10:6	PRO 9:1-10:6			PRO 9:1-10:6	exact	PRO 9:1-10:6	exact	auto	
+p474.035-036	Isaiah 40.9-17		ISA 40:9-17	ISA 40:9-17			ISA 40:9-17	exact	ISA 40:9-17	exact	auto	
+p474.045-046	Matthew 24.1-26.2		MAT 24:1-26:2	MAT 24:1-26:2			MAT 24:1-26:2	exact	MAT 24:1-26:2	exact	auto	
+p474.054-055	Mark 14.1-11		MRK 14:1-11	MRK 14:1-11			MRK 14:1-11	exact	MRK 14:1-11	exact	auto	
+p474.061-062	Genesis 18.1-19.30		GEN 18:1-19:30	GEN 18:1-19:30			GEN 18:1-19:30	exact	GEN 18:1-19:30	exact	auto	
+p474.063-064	Proverbs 1.10-19		PRO 1:10-19	PRO 1:10-19			PRO 1:10-19	exact	PRO 1:10-19	exact	auto	
+p474.066-067	Zechariah 11.11-14		ZEC 11:11-14	ZEC 11:11-14			ZEC 11:11-14	exact	ZEC 11:11-14	exact	auto	
+p474.072-073	Matthew 26.3-16		MAT 26:3-16	MAT 26:3-16			MAT 26:3-16	exact	MAT 26:3-16	exact	auto	
+p474.082-084	John 12.27-43		JHN 12:27-43	JHN 12:27-43			JHN 12:27-43	exact	JHN 12:27-43	exact	auto	
+p475.027	Jonah 1.1-4.11			JON 1:1-4:11			JON 1:1-4:11	exact	JON 1:1-4:11	exact	confirmed	the served citation is not this line's own reading (print-citations pairs them by containment); the line reads Jonah 2.3-10; the served citation's own printing is p463.092-p464.001, so its numbers stand here
+p475.052-053	Isaiah 60.20-22		ISA 60:20-22	ISA 60:20-22			ISA 60:20-22	exact	ISA 60:20-22	exact	auto	
+p475.054-055	Ezekiel 36.24-31		EZK 36:24-31	EZK 36:24-31			EZK 36:24-31	exact	EZK 36:24-31	exact	auto	
+p475.057	Hebrews 10.19-31		HEB 10:19-31	HEB 10:19-31			HEB 10:19-31	exact	HEB 10:19-31	exact	auto	
+p475.060	Luke 7.36-50		LUK 7:36-50	LUK 7:36-50			LUK 7:36-50	exact	LUK 7:36-50	exact	auto	
+p475.092	Genesis 22.1-18		GEN 22:1-18	GEN 22:1-18			GEN 22:1-18	exact	GEN 22:1-18	exact	auto	
+p475.093-094	Isaiah 61.1-7		ISA 61:1-7	ISA 61:1-7			ISA 61:1-7	exact	ISA 61:1-7	exact	auto	
+p475.095-p476.001	Acts 1.15-26		ACT 1:15-26	ACT 1:15-26			ACT 1:15-26	exact	ACT 1:15-26	exact	auto	
+p476.005	Mark 14.1-26		MRK 14:1-26	MRK 14:1-26			MRK 14:1-26	exact	MRK 14:1-26	exact	auto	
+p476.017-018	1 Corinthians 11.23-32		1CO 11:23-32	1CO 11:23-32			1CO 11:23-32	exact	1CO 11:23-32	exact	auto	
+p476.020	Matthew 26.17-30		MAT 26:17-30	MAT 26:17-30			MAT 26:17-30	exact	MAT 26:17-30	exact	auto	
+p476.058-059	Exodus 30.17-21		EXO 30:17-21	EXO 30:17-21			EXO 30:17-21	exact	EXO 30:17-21	exact	auto	
+p476.060-061	1 Kings 7.38-40		1KI 7:38-40	1KI 7:38-40			1KI 7:38-40	exact	1KI 7:38-40	exact	auto	
+p476.062	2 Chronicles 4.2-6		2CH 4:2-6	2CH 4:2-6			2CH 4:2-6	exact	2CH 4:2-6	exact	auto	
+p476.063-064	Isaiah 44.2-6		ISA 44:2-6	ISA 44:2-6			ISA 44:2-6	exact	ISA 44:2-6	exact	auto	
+p476.066-067	1 Corinthians 10.1-4		1CO 10:1-4	1CO 10:1-4			1CO 10:1-4	exact	1CO 10:1-4	exact	auto	
+p476.068-069	1 John 4.7-21		1JN 4:7-21	1JN 4:7-21			1JN 4:7-21	exact	1JN 4:7-21	exact	confirmed	1895 4:7-21 = KJV = NE at both ends
+p476.074-075	John 13.1-11		JHN 13:1-11	JHN 13:1-11			JHN 13:1-11	exact	JHN 13:1-11	exact	confirmed	the words are 1895 John 13.1-11; the Ճաշոց (PDF p216.045) heads 13.1 and reads 13.1-11; KJV = NE = 1895
+p476.095-p477.001	John 13.12-15		JHN 13:12-15	JHN 13:12-15			JHN 13:12-15	exact	JHN 13:12-15	exact	auto	
+p477.025-026	John 13.16-18.1		JHN 13:16-18:1	JHN 13:16-18:1			JHN 13:16-18:1	exact	JHN 13:16-18:1	exact	auto	
+p477.040-041	Luke 22.1-65		LUK 22:1-65	LUK 22:1-65			LUK 22:1-65	exact	LUK 22:1-65	exact	auto	
+p477.049-050	Mark 14.27-72		MRK 14:27-72	MRK 14:27-72			MRK 14:27-72	exact	MRK 14:27-72	exact	auto	
+p477.057-058	Matthew 26.31-56		MAT 26:31-56	MAT 26:31-56			MAT 26:31-56	exact	MAT 26:31-56	exact	auto	
+p477.066-067	Matthew 26.57-75		MAT 26:57-75	MAT 26:57-75			MAT 26:57-75	exact	MAT 26:57-75	exact	auto	
+p477.074-075	John 18.2-27		JHN 18:2-27	JHN 18:2-27			JHN 18:2-27	exact	JHN 18:2-27	exact	auto	
+p478.001-002	John 18.28-19.16		JHN 18:28-19:16	JHN 18:28-19:16			JHN 18:28-19:16	exact	JHN 18:28-19:16	exact	confirmed	1895 18:28-19:16 = KJV = NE at both ends
+p478.046-047	Zechariah 11.11-14		ZEC 11:11-14	ZEC 11:11-14			ZEC 11:11-14	exact	ZEC 11:11-14	exact	auto	
+p478.048-049	Galatians 6.14-18		GAL 6:14-18	GAL 6:14-18			GAL 6:14-18	exact	GAL 6:14-18	exact	auto	
+p478.057	Isaiah 3.9-15		ISA 3:9-15	ISA 3:9-15			ISA 3:9-15	exact	ISA 3:9-15	exact	auto	
+p478.058-059	Philippians 2.5-11		PHP 2:5-11	PHP 2:5-11			PHP 2:5-11	exact	PHP 2:5-11	exact	confirmed	1895 2:5-11 = KJV = NE at both ends
+p478.064-065	Isaiah 50.4-9		ISA 50:4-9	ISA 50:4-9			ISA 50:4-9	exact	ISA 50:4-9	exact	auto	
+p478.066-067	Romans 5.6-11		ROM 5:6-11	ROM 5:6-11			ROM 5:6-11	exact	ROM 5:6-11	exact	auto	
+p478.072	Amos 8.9-12		AMO 8:9-12	AMO 8:9-12			AMO 8:9-12	exact	AMO 8:9-12	exact	auto	
+p478.073-074	1 Corinthians 1.18-31		1CO 1:18-31	1CO 1:18-31			1CO 1:18-31	exact	1CO 1:18-31	exact	auto	
+p478.078-079	Isaiah 52.13-53.12		ISA 52:13-53:12	ISA 52:13-53:12			ISA 52:13-53:12	exact	ISA 52:13-53:12	exact	auto	
+p478.080-081	Hebrews 2.11-18		HEB 2:11-18	HEB 2:11-18			HEB 2:11-18	exact	HEB 2:11-18	exact	auto	
+p478.083-084	Matthew 27.1-56		MAT 27:1-56	MAT 27:1-56			MAT 27:1-56	exact	MAT 27:1-56	exact	auto	
+p478.083-084	Matthew 27.36-50			MAT 27:36-50			MAT 27:36-50	exact	MAT 27:36-50	exact	confirmed	the served citation is not this line's own reading (print-citations pairs them by containment); the line reads Matthew 27.1-56; the served citation's own printing is not a line of its own, so its numbers stand here
+p478.088-089	Isaiah 63.1-6		ISA 63:1-6	ISA 63:1-6			ISA 63:1-6	exact	ISA 63:1-6	exact	auto	
+p478.090-091	Hebrews 9.11-28		HEB 9:11-28	HEB 9:11-28			HEB 9:11-28	exact	HEB 9:11-28	exact	auto	
+p478.092-093	Mark 15.1-41		MRK 15:1-41	MRK 15:1-41			MRK 15:1-41	exact	MRK 15:1-41	exact	auto	
+p479.004-005	Jeremiah 11.18-12.8		JER 11:18-12:8	JER 11:18-12:8			JER 11:18-12:8	exact	JER 11:18-12:8	exact	auto	
+p479.006-007	Hebrews 10.19-31		HEB 10:19-31	HEB 10:19-31			HEB 10:19-31	exact	HEB 10:19-31	exact	auto	
+p479.008-009	Luke 22.66-23.49		LUK 22:66-23:49	LUK 22:66-23:49			LUK 22:66-23:49	exact	LUK 22:66-23:49	exact	auto	
+p479.013-014	Zechariah 14.5-11		ZEC 14:5-11	ZEC 14:5-11			ZEC 14:5-11	exact	ZEC 14:5-11	exact	auto	
+p479.015-016	1 Timothy 6.13-16		1TI 6:13-16	1TI 6:13-16			1TI 6:13-16	exact	1TI 6:13-16	exact	auto	
+p479.017-018	John 19.17-37		JHN 19:17-37	JHN 19:17-37			JHN 19:17-37	exact	JHN 19:17-37	exact	auto	
+p479.037	Jeremiah 11.18-12.8		JER 11:18-12:8	JER 11:18-12:8			JER 11:18-12:8	exact	JER 11:18-12:8	exact	auto	
+p479.038-039	Isaiah 52.13-53.12		ISA 52:13-53:12	ISA 52:13-53:12			ISA 52:13-53:12	exact	ISA 52:13-53:12	exact	auto	
+p479.050	Wisdom 2.1-22		WIS 2:1-22	WIS 2:1-22			WIS 2:1-22	exact	WIS 2:1-22	exact	auto	
+p479.052	Zechariah 12.8-14		ZEC 12:8-14	ZEC 12:8-14			ZEC 12:8-14	exact	ZEC 12:8-14	exact	auto	
+p479.054-055	1 Peter 3.17-20		1PE 3:17-20	1PE 3:17-20			1PE 3:17-20	exact	1PE 3:17-20	exact	auto	
+p479.057	Matthew 27.57-61		MAT 27:57-61	MAT 27:57-61			MAT 27:57-61	exact	MAT 27:57-61	exact	auto	
+p479.093	Matthew 27.62-66			MAT 27:62-66			MAT 27:62-66	exact	MAT 27:62-66	exact	confirmed	the print gives the first verse only; the Ճաշոց (PDF p255.061) heads 27.62 and reads 27.62-66; KJV = NE = 1895
+p480.025-026	Genesis 1.1-3.24		GEN 1:1-3:24	GEN 1:1-3:24			GEN 1:1-3:24	exact	GEN 1:1-3:24	exact	auto	
+p480.029-030	Genesis 22.1-18		GEN 22:1-18	GEN 22:1-18			GEN 22:1-18	exact	GEN 22:1-18	exact	auto	
+p480.032	Exodus 12.1-24		EXO 12:1-24	EXO 12:1-24			EXO 12:1-24	exact	EXO 12:1-24	exact	auto	
+p480.034-035	Jonah 1.1-4.11		JON 1:1-4:11	JON 1:1-4:11			JON 1:1-4:11	exact	JON 1:1-4:11	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p64.019) heads 1.1 and reads 1.1-4.11; KJV = NE = 1895
+p480.037-038	Exodus 14.24-15.21		EXO 14:24-15:21	EXO 14:24-15:21			EXO 14:24-15:21	exact	EXO 14:24-15:21	exact	auto	
+p480.044	Isaiah 60.1-13		ISA 60:1-13	ISA 60:1-13			ISA 60:1-13	exact	ISA 60:1-13	exact	auto	
+p480.046-047	Job 38.1-29		JOB 38:2-29	JOB 38:1-29		heading	JOB 38:1-29	exact	JOB 38:1-30	exact	decided	maintainer ruling: the heading verse 38:1 is included; the words end at 1895 38:29 = KJV 38:29, whose second half NE numbers 38:30
+p480.048-049	Joshua 1.1-9		JOS 1:1-9	JOS 1:1-9			JOS 1:1-9	exact	JOS 1:1-9	exact	auto	
+p480.051	2 Kings 2.1-22		2KI 2:1-22	2KI 2:1-22			2KI 2:1-22	exact	2KI 2:1-22	exact	auto	
+p480.053-054	Jeremiah 31.31-34		JER 31:31-34	JER 31:31-34			JER 31:31-34	exact	JER 31:31-34	exact	auto	
+p480.055-056	Ezekiel 37.1-14		EZK 37:1-14	EZK 37:1-14			EZK 37:1-14	exact	EZK 37:1-14	exact	auto	
+p480.077	1 Corinthians 15.1-11		1CO 15:1-11	1CO 15:1-11			1CO 15:1-11	exact	1CO 15:1-11	exact	auto	
+p480.079-080	Matthew 28.1-20		MAT 28:1-20	MAT 28:1-20			MAT 28:1-20	exact	MAT 28:1-20	exact	auto	
+p480.092-093	Matthew 28.16-20		MAT 28:16-20	MAT 28:16-20			MAT 28:16-20	exact	MAT 28:16-20	exact	auto	
+p483.011-012	John 20.1-18		JHN 20:1-18	JHN 20:1-18			JHN 20:1-18	exact	JHN 20:1-18	exact	auto	
+p483.028	Acts 1.1-8		ACT 1:1-8	ACT 1:1-8			ACT 1:1-8	exact	ACT 1:1-8	exact	auto	
+p483.030	Mark 16.2-8		MRK 16:2-8	MRK 16:2-8			MRK 16:2-8	exact	MRK 16:2-8	exact	auto	
+p483.036-037	John 19.38-42		JHN 19:38-42	JHN 19:38-42			JHN 19:38-42	exact	JHN 19:38-42	exact	auto	
+p483.040-041	Luke 23.50-56		LUK 23:50-56	LUK 23:50-56			LUK 23:50-56	exact	LUK 23:50-56	exact	auto	
+p483.043-044	Mark 15.42-16.1		MRK 15:42-16:1	MRK 15:42-16:1			MRK 15:42-16:1	exact	MRK 15:42-16:1	exact	auto	
+p483.047-048	Matthew 27.57-66		MAT 27:57-66	MAT 27:57-66			MAT 27:57-66	exact	MAT 27:57-66	exact	auto	
+p483.053-054	John 19.16-22		JHN 19:16-22	JHN 19:16-22			JHN 19:16-22	exact	JHN 19:16-22	exact	confirmed	1895 19:16-22 = KJV = NE at both ends
+p483.062-063	John 11.1-46		JHN 11:1-46	JHN 11:1-46			JHN 11:1-46	exact	JHN 11:1-46	exact	auto	
+p484.029-030	Acts 1.15-26		ACT 1:15-26	ACT 1:15-26			ACT 1:15-26	exact	ACT 1:15-26	exact	auto	
+p484.033-034	Mark 16.2-8		MRK 16:2-8	MRK 16:2-8			MRK 16:2-8	exact	MRK 16:2-8	exact	auto	
+p484.054-055	Acts 1.1-8		ACT 1:1-8	ACT 1:1-8			ACT 1:1-8	exact	ACT 1:1-8	exact	auto	
+p484.056-057	Luke 24.13-35		LUK 24:13-35	LUK 24:13-35			LUK 24:13-35	exact	LUK 24:13-35	exact	auto	
+p484.062-063	John 20.1-18		JHN 20:1-18	JHN 20:1-18			JHN 20:1-18	exact	JHN 20:1-18	exact	auto	
+p484.066-067	John 5.24-30		JHN 5:24-30	JHN 5:24-30			JHN 5:24-30	exact	JHN 5:24-30	exact	auto	
+p484.070-071	John 19.31-37		JHN 19:31-37	JHN 19:31-37			JHN 19:31-37	exact	JHN 19:31-37	exact	auto	
+p484.080	John 20.19-25		JHN 20:19-25	JHN 20:19-25			JHN 20:19-25	exact	JHN 20:19-25	exact	auto	
+p484.091	Luke 24.1-12		LUK 24:1-12	LUK 24:1-12			LUK 24:1-12	exact	LUK 24:1-12	exact	auto	
+p485.006-007	Acts 2.22-41		ACT 2:22-41	ACT 2:22-41			ACT 2:22-41	exact	ACT 2:22-41	exact	auto	
+p485.009-010	Luke 24.1-12		LUK 24:1-12	LUK 24:1-12			LUK 24:1-12	exact	LUK 24:1-12	exact	auto	
+p485.012-013	Mark 16.2-8		MRK 16:2-8	MRK 16:2-8			MRK 16:2-8	exact	MRK 16:2-8	exact	auto	
+p485.017-018	Luke 24.1-12		LUK 24:1-12	LUK 24:1-12			LUK 24:1-12	exact	LUK 24:1-12	exact	auto	
+p485.023	Luke 24.13-35		LUK 24:13-35	LUK 24:13-35			LUK 24:13-35	exact	LUK 24:13-35	exact	auto	
+p485.026-027	Acts 2.42-3.21		ACT 2:42-3:21	ACT 2:42-3:21			ACT 2:42-3:21	exact	ACT 2:42-3:21	exact	auto	
+p485.029-030	Luke 24.13-35		LUK 24:13-35	LUK 24:13-35			LUK 24:13-35	exact	LUK 24:13-35	exact	auto	
+p485.032-033	Luke 24.1-12		LUK 24:1-12	LUK 24:1-12			LUK 24:1-12	exact	LUK 24:1-12	exact	auto	
+p485.037-038	Luke 24.13-35		LUK 24:13-35	LUK 24:13-35			LUK 24:13-35	exact	LUK 24:13-35	exact	auto	
+p485.043-044	Luke 24.36-40		LUK 24:36-40	LUK 24:36-40			LUK 24:36-40	exact	LUK 24:36-40	exact	auto	
+p485.046-047	Acts 3.22-4.12		ACT 3:22-4:12	ACT 3:22-4:12			ACT 3:22-4:12	exact	ACT 3:22-4:12	exact	auto	
+p485.049-050	James 1.1-12		JAS 1:1-12	JAS 1:1-12			JAS 1:1-12	exact	JAS 1:1-12	exact	auto	
+p485.052-053	Luke 24.36-40		LUK 24:36-40	LUK 24:36-40			LUK 24:36-40	exact	LUK 24:36-40	exact	auto	
+p485.055-056	Luke 24.13-35		LUK 24:13-35	LUK 24:13-35			LUK 24:13-35	exact	LUK 24:13-35	exact	auto	
+p485.060-061	Luke 24.36-40		LUK 24:36-40	LUK 24:36-40			LUK 24:36-40	exact	LUK 24:36-40	exact	auto	
+p485.066-067	Matthew 5.1-12		MAT 5:1-12	MAT 5:1-12			MAT 5:1-12	exact	MAT 5:1-12	exact	auto	
+p485.069-070	Acts 4.13-31		ACT 4:13-31	ACT 4:13-31			ACT 4:13-31	exact	ACT 4:13-31	exact	auto	
+p485.072-073	James 1.13-27		JAS 1:13-27	JAS 1:13-27			JAS 1:13-27	exact	JAS 1:13-27	exact	auto	
+p485.075-076	Matthew 5.1-12		MAT 5:1-12	MAT 5:1-12			MAT 5:1-12	exact	MAT 5:1-12	exact	auto	
+p485.079	Luke 24.36-40		LUK 24:36-40	LUK 24:36-40			LUK 24:36-40	exact	LUK 24:36-40	exact	auto	
+p485.083-084	Matthew 5.1-12		MAT 5:1-12	MAT 5:1-12			MAT 5:1-12	exact	MAT 5:1-12	exact	auto	
+p485.088-089	John 21.1-14		JHN 21:1-14	JHN 21:1-14			JHN 21:1-14	exact	JHN 21:1-14	exact	auto	
+p485.092	Acts 4.32-5.11		ACT 4:32-5:11	ACT 4:32-5:11			ACT 4:32-5:11	exact	ACT 4:32-5:11	exact	auto	
+p486.001-002	James 2.1-13		JAS 2:1-13	JAS 2:1-13			JAS 2:1-13	exact	JAS 2:1-13	exact	auto	
+p486.004-005	John 21.1-14		JHN 21:1-14	JHN 21:1-14			JHN 21:1-14	exact	JHN 21:1-14	exact	auto	
+p486.008-009	Matthew 5.1-12		MAT 5:1-12	MAT 5:1-12			MAT 5:1-12	exact	MAT 5:1-12	exact	auto	
+p486.012-013	John 21.1-14		JHN 21:1-14	JHN 21:1-14			JHN 21:1-14	exact	JHN 21:1-14	exact	auto	
+p486.020	Proverbs 8.4-11		PRO 8:4-11	PRO 8:4-11			PRO 8:4-11	exact	PRO 8:4-11	exact	auto	
+p486.021-022	Isaiah 40.3-8		ISA 40:3-8	ISA 40:3-8			ISA 40:3-8	exact	ISA 40:3-8	exact	auto	
+p486.023-024	Malachi 4.4-6			MAL 4:5-6 + MAL 4:4	Malachi 4.5-6, Malachi 4.4		MAL 4:5-6 + MAL 4:4	exact	MAL 4:4-6	exact	decided	as p460.066-067: 1895 4:5-6 then 4:4; NE's Septuagint order 4:4-6
+p486.024-025	Acts 13.25-33		ACT 13:25-33	ACT 13:25-33			ACT 13:25-33	exact	ACT 13:25-33	exact	auto	
+p486.027-028	Mark 6.14-29		MRK 6:14-29	MRK 6:14-29			MRK 6:14-29	exact	MRK 6:14-29	exact	auto	
+p486.033-034	Acts 5.12-33		ACT 5:12-33	ACT 5:12-33			ACT 5:12-33	exact	ACT 5:12-33	exact	auto	
+p486.036-037	James 2.14-26		JAS 2:14-26	JAS 2:14-26			JAS 2:14-26	exact	JAS 2:14-26	exact	auto	
+p486.039-040	John 21.15-25		JHN 21:15-25	JHN 21:15-25			JHN 21:15-25	exact	JHN 21:15-25	exact	auto	
+p486.045	John 21.1-14		JHN 21:1-14	JHN 21:1-14			JHN 21:1-14	exact	JHN 21:1-14	exact	auto	
+p486.051-052	John 21.15-25		JHN 21:15-25	JHN 21:15-25			JHN 21:15-25	exact	JHN 21:15-25	exact	auto	
+p486.073-074	Song of Solomon 1.1-11		SNG 1:1-11	SNG 1:1-11		partial-end	SNG 1:2-12	exact	SNG 1:1-11	exact	confirmed	the words end inside 1895 1:11 (its first clause) = KJV 1:12's first clause = NE 1:11; the KJV numbers chapter 1 one higher
+p486.075-076	Proverbs 11.30-12.4		PRO 11:30-12:4	PRO 11:30-12:4			PRO 11:30-12:4	exact	PRO 11:30-12:4	exact	auto	
+p486.077-078	Isaiah 52.7-10		ISA 52:7-10	ISA 52:7-10			ISA 52:7-10	exact	ISA 52:7-10	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p301.002) heads 52.7 and reads 52.7-10; KJV = NE = 1895
+p486.079	Zechariah 2.10-13		ZEC 2:10-13	ZEC 2:10-13			ZEC 2:10-13	exact	ZEC 2:10-13	exact	auto	
+p486.080-081	Malachi 3.1-2		MAL 3:1-2	MAL 3:1-2			MAL 3:1-2	exact	MAL 3:1-2	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p301.037) heads 3.1 and reads 3.1-2; KJV = NE = 1895
+p486.082-083	2 Corinthians 6.16-7.1		2CO 6:16-7:1	2CO 6:16-7:1			2CO 6:16-7:1	exact	2CO 6:16-7:1	exact	auto	
+p486.085	Luke 1.26-38		LUK 1:26-38	LUK 1:26-38			LUK 1:26-38	exact	LUK 1:26-38	exact	auto	
+p487.052	Luke 4.14-30		LUK 4:14-30	LUK 4:14-30			LUK 4:14-30	exact	LUK 4:14-30	exact	auto	
+p487.061-062	Acts 5.34-6.7		ACT 5:34-6:7	ACT 5:34-6:7			ACT 5:34-6:7	exact	ACT 5:34-6:7	exact	auto	
+p487.063-064	James 3.1-12		JAS 3:1-12	JAS 3:1-12			JAS 3:1-12	exact	JAS 3:1-12	exact	auto	
+p487.066-067	John 1.1-17		JHN 1:1-17	JHN 1:1-17			JHN 1:1-17	exact	JHN 1:1-17	exact	auto	
+p487.071-072	John 21.15-25		JHN 21:15-25	JHN 21:15-25			JHN 21:15-25	exact	JHN 21:15-25	exact	auto	
+p487.076-077	Matthew 27.50-61		MAT 27:50-61	MAT 27:50-61			MAT 27:50-61	exact	MAT 27:50-61	exact	auto	
+p487.086	John 20.26-31		JHN 20:26-31	JHN 20:26-31			JHN 20:26-31	exact	JHN 20:26-31	exact	auto	
+p487.090-091	Luke 4.31-41		LUK 4:31-42	LUK 4:31-42	Luke 4.31-42		LUK 4:31-41	exact	LUK 4:31-42	exact	confirmed	the words end at 1895 4:42 = KJV 4:41 = NE 4:42
+p488.001-002	Acts 6.8-7.29		ACT 6:8-7:29	ACT 6:8-7:29			ACT 6:8-7:29	exact	ACT 6:8-7:29	exact	auto	
+p488.003-004	James 3.13-4.6		JAS 3:13-4:6	JAS 3:13-4:6			JAS 3:13-4:6	exact	JAS 3:13-4:6	exact	auto	
+p488.006-007	John 1.18-28		JHN 1:18-28	JHN 1:18-28			JHN 1:18-28	exact	JHN 1:18-28	exact	confirmed	as p459.010; the Ճաշոց (PDF p26.047) heads 1.18 and reads 1.18-28; KJV = NE = 1895
+p488.015	Matthew 4.12-25		MAT 4:12-25	MAT 4:12-25			MAT 4:12-25	exact	MAT 4:12-25	exact	auto	
+p488.018-019	Mark 1.14-20		MRK 1:14-20	MRK 1:14-20			MRK 1:14-20	exact	MRK 1:14-20	exact	auto	
+p488.023-024	Luke 4.42-5.11		LUK 4:43-5:11	LUK 4:43-5:11	Luke 4.43-5.11		LUK 4:42-5:11	exact	LUK 4:43-5:11	exact	confirmed	the words start at 1895 4:43 = KJV 4:42 = NE 4:43
+p488.026-027	Acts 7.30-8.2		ACT 7:30-8:2	ACT 7:30-8:2			ACT 7:30-8:2	exact	ACT 7:30-8:2	exact	auto	
+p488.030	James 4.7-17		JAS 4:7-17	JAS 4:7-17			JAS 4:7-17	exact	JAS 4:7-17	exact	auto	
+p488.032-033	John 1.29-34		JHN 1:29-34	JHN 1:29-34			JHN 1:29-34	exact	JHN 1:29-34	exact	auto	
+p488.035	Matthew 5.1-16		MAT 5:1-16	MAT 5:1-16			MAT 5:1-16	exact	MAT 5:1-16	exact	auto	
+p488.038	Mark 1.21-34		MRK 1:21-34	MRK 1:21-34			MRK 1:21-34	exact	MRK 1:21-34	exact	auto	
+p488.042-043	Luke 5.12-16		LUK 5:12-16	LUK 5:12-16			LUK 5:12-16	exact	LUK 5:12-16	exact	auto	
+p488.045-046	Acts 8.3-13		ACT 8:3-13	ACT 8:3-13			ACT 8:3-13	exact	ACT 8:3-13	exact	auto	
+p488.046-047	James 5.1-11		JAS 5:1-11	JAS 5:1-11			JAS 5:1-11	exact	JAS 5:1-11	exact	auto	
+p488.049	John 1.35-42		JHN 1:35-42	JHN 1:35-42			JHN 1:35-42	exact	JHN 1:35-42	exact	auto	
+p488.052	Matthew 5.17-48		MAT 5:17-48	MAT 5:17-48			MAT 5:17-48	exact	MAT 5:17-48	exact	auto	
+p488.055-056	Mark 1.35-45		MRK 1:35-45	MRK 1:35-45			MRK 1:35-45	exact	MRK 1:35-45	exact	auto	
+p488.059-060	Luke 5.17-26		LUK 5:17-26	LUK 5:17-26			LUK 5:17-26	exact	LUK 5:17-26	exact	auto	
+p488.062-063	Acts 8.14-25		ACT 8:14-25	ACT 8:14-25			ACT 8:14-25	exact	ACT 8:14-25	exact	auto	
+p488.065	James 5.12-20		JAS 5:12-20	JAS 5:12-20			JAS 5:12-20	exact	JAS 5:12-20	exact	auto	
+p488.067-068	John 1.43-51		JHN 1:43-51	JHN 1:43-51			JHN 1:43-51	exact	JHN 1:43-51	exact	auto	
+p488.070	Matthew 6.1-21		MAT 6:1-21	MAT 6:1-21			MAT 6:1-21	exact	MAT 6:1-21	exact	auto	
+p488.073-074	Mark 2.1-12		MRK 2:1-12	MRK 2:1-12			MRK 2:1-12	exact	MRK 2:1-12	exact	auto	
+p488.077-078	Luke 5.27-39		LUK 5:27-39	LUK 5:27-39			LUK 5:27-39	exact	LUK 5:27-39	exact	auto	
+p488.080-081	Acts 8.26-40		ACT 8:26-40	ACT 8:26-40			ACT 8:26-40	exact	ACT 8:26-40	exact	auto	
+p488.083	1 Peter 1.1-12		1PE 1:1-12	1PE 1:1-12			1PE 1:1-12	exact	1PE 1:1-12	exact	auto	
+p488.086-087	John 2.1-11		JHN 2:1-11	JHN 2:1-11			JHN 2:1-11	exact	JHN 2:1-11	exact	auto	
+p488.089	Matthew 6.22-34		MAT 6:22-34	MAT 6:22-34			MAT 6:22-34	exact	MAT 6:22-34	exact	auto	
+p489.001	Mark 2.13-22		MRK 2:13-22	MRK 2:13-22			MRK 2:13-22	exact	MRK 2:13-22	exact	auto	
+p489.005-006	Luke 6.1-11		LUK 6:1-11	LUK 6:1-11			LUK 6:1-11	exact	LUK 6:1-11	exact	auto	
+p489.008-009	Acts 9.1-22		ACT 9:1-22	ACT 9:1-22			ACT 9:1-22	exact	ACT 9:1-22	exact	auto	
+p489.010-011	1 Peter 1.13-25		1PE 1:13-25	1PE 1:13-25			1PE 1:13-25	exact	1PE 1:13-25	exact	auto	
+p489.013	John 2.12-22		JHN 2:12-22	JHN 2:12-22			JHN 2:12-22	exact	JHN 2:12-22	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p36.007) heads 2.12 and reads 2.12-22; KJV = NE = 1895
+p489.016	Matthew 7.1-8.17		MAT 7:1-8:17	MAT 7:1-8:17			MAT 7:1-8:17	exact	MAT 7:1-8:17	exact	auto	
+p489.020-021	Mark 2.23-3.5		MRK 2:23-3:5	MRK 2:23-3:5			MRK 2:23-3:5	exact	MRK 2:23-3:5	exact	auto	
+p489.029-030	Proverbs 3.9-17		PRO 3:9-17	PRO 3:9-17			PRO 3:9-17	exact	PRO 3:9-17	exact	auto	
+p489.031-032	Isaiah 66.12-16		ISA 66:12-16	ISA 66:12-16			ISA 66:12-16	exact	ISA 66:12-16	exact	auto	
+p489.033-034	1 Timothy 3.14-16		1TI 3:14-16	1TI 3:14-16			1TI 3:14-16	exact	1TI 3:14-16	exact	auto	
+p489.036-037	Matthew 16.13-19		MAT 16:13-19	MAT 16:13-19			MAT 16:13-19	exact	MAT 16:13-19	exact	auto	
+p489.040-041	Luke 6.12-49		LUK 6:12-49	LUK 6:12-49			LUK 6:12-49	exact	LUK 6:12-49	exact	auto	
+p489.046	Acts 9.23-31		ACT 9:23-31	ACT 9:23-31			ACT 9:23-31	exact	ACT 9:23-31	exact	auto	
+p489.048-049	1 Peter 2.1-10		1PE 2:1-10	1PE 2:1-10			1PE 2:1-10	exact	1PE 2:1-10	exact	auto	
+p489.051	John 2.23-3.12		JHN 2:23-3:12	JHN 2:23-3:12			JHN 2:23-3:12	exact	JHN 2:23-3:12	exact	auto	
+p489.054	Matthew 8.18-9.8		MAT 8:18-9:8	MAT 8:18-9:8			MAT 8:18-9:8	exact	MAT 8:18-9:8	exact	auto	
+p489.058-059	Mark 3.6-12		MRK 3:6-12	MRK 3:6-12			MRK 3:6-12	exact	MRK 3:6-12	exact	auto	
+p489.062-063	Luke 7.1-10		LUK 7:1-10	LUK 7:1-10			LUK 7:1-10	exact	LUK 7:1-10	exact	auto	
+p489.065-066	Acts 9.32-43		ACT 9:32-43	ACT 9:32-43			ACT 9:32-43	exact	ACT 9:32-43	exact	auto	
+p489.067-068	1 Peter 2.11-17		1PE 2:11-17	1PE 2:11-17			1PE 2:11-17	exact	1PE 2:11-17	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p333.038) heads 2.11 and reads 2.11-17; KJV = NE = 1895
+p489.070	John 3.13-21		JHN 3:13-21	JHN 3:13-21			JHN 3:13-21	exact	JHN 3:13-21	exact	auto	
+p489.073	Matthew 9.9-17		MAT 9:9-17	MAT 9:9-17			MAT 9:9-17	exact	MAT 9:9-17	exact	auto	
+p489.076-077	Mark 3.13-19		MRK 3:13-19	MRK 3:13-19			MRK 3:13-19	exact	MRK 3:13-19	exact	auto	
+p489.080-081	Luke 7.11-35		LUK 7:11-35	LUK 7:11-35			LUK 7:11-35	exact	LUK 7:11-35	exact	auto	
+p489.083-084	Acts 10.1-23		ACT 10:1-23	ACT 10:1-23			ACT 10:1-23	exact	ACT 10:1-23	exact	auto	
+p489.086-087	1 Peter 2.18-25		1PE 2:18-25	1PE 2:18-25			1PE 2:18-25	exact	1PE 2:18-25	exact	auto	
+p489.088-089	John 3.22-36		JHN 3:22-36	JHN 3:22-36			JHN 3:22-36	exact	JHN 3:22-36	exact	auto	
+p489.091	Matthew 9.18-26		MAT 9:18-26	MAT 9:18-26			MAT 9:18-26	exact	MAT 9:18-26	exact	auto	
+p490.002-003	Mark 3.20-30		MRK 3:20-30	MRK 3:20-30			MRK 3:20-30	exact	MRK 3:20-30	exact	auto	
+p490.006-007	Luke 7.36-50		LUK 7:36-50	LUK 7:36-50			LUK 7:36-50	exact	LUK 7:36-50	exact	auto	
+p490.009-010	Acts 10.24-48		ACT 10:24-48	ACT 10:24-48			ACT 10:24-48	exact	ACT 10:24-48	exact	auto	
+p490.012	1 Peter 3.1-9		1PE 3:1-9	1PE 3:1-9			1PE 3:1-9	exact	1PE 3:1-9	exact	auto	
+p490.014-015	John 4.1-23		JHN 4:1-23	JHN 4:1-23			JHN 4:1-23	exact	JHN 4:1-23	exact	auto	
+p490.017	Matthew 9.27-34		MAT 9:27-34	MAT 9:27-34			MAT 9:27-34	exact	MAT 9:27-34	exact	auto	
+p490.020-021	Mark 3.31-35		MRK 3:31-35	MRK 3:31-35			MRK 3:31-35	exact	MRK 3:31-35	exact	auto	
+p490.024-025	Luke 8.1-21		LUK 8:1-21	LUK 8:1-21			LUK 8:1-21	exact	LUK 8:1-21	exact	auto	
+p490.027-028	Acts 11.1-26		ACT 11:1-26	ACT 11:1-26			ACT 11:1-26	exact	ACT 11:1-26	exact	auto	
+p490.029-030	1 Peter 3.10-22		1PE 3:10-22	1PE 3:10-22			1PE 3:10-22	exact	1PE 3:10-22	exact	auto	
+p490.032	John 4.24-42		JHN 4:24-42	JHN 4:24-42			JHN 4:24-42	exact	JHN 4:24-42	exact	auto	
+p490.035	Matthew 9.35-10.15		MAT 9:35-10:15	MAT 9:35-10:15			MAT 9:35-10:15	exact	MAT 9:35-10:15	exact	auto	
+p490.039	Mark 4.1-9		MRK 4:1-9	MRK 4:1-9			MRK 4:1-9	exact	MRK 4:1-9	exact	auto	
+p490.043-044	Luke 8.22-56		LUK 8:22-57	LUK 8:22-57	Luke 8.22-57		LUK 8:22-56	exact	LUK 8:22-56	exact	confirmed	the words end at 1895 8:57 = KJV 8:56 = NE 8:56
+p490.046-047	Acts 11.27-12.24		ACT 11:27-12:24	ACT 11:27-12:24			ACT 11:27-12:24	exact	ACT 11:27-12:24	exact	auto	
+p490.048-049	1 Peter 4.1-11		1PE 4:1-11	1PE 4:1-11			1PE 4:1-11	exact	1PE 4:1-11	exact	auto	
+p490.051-052	John 4.43-54		JHN 4:43-54	JHN 4:43-54			JHN 4:43-54	exact	JHN 4:43-54	exact	auto	
+p490.054	Matthew 10.16-40		MAT 10:16-40	MAT 10:16-40			MAT 10:16-40	exact	MAT 10:16-40	exact	auto	
+p490.057-058	Mark 4.10-20		MRK 4:10-20	MRK 4:10-20			MRK 4:10-20	exact	MRK 4:10-20	exact	auto	
+p490.061	Luke 9.1-17		LUK 9:1-17	LUK 9:1-17			LUK 9:1-17	exact	LUK 9:1-17	exact	auto	
+p490.064-065	Acts 12.25-13.15		ACT 12:25-13:15	ACT 12:25-13:15			ACT 12:25-13:15	exact	ACT 12:25-13:15	exact	auto	
+p490.067-068	1 Peter 4.12-19		1PE 4:12-19	1PE 4:12-19			1PE 4:12-19	exact	1PE 4:12-19	exact	auto	
+p490.069-070	John 5.1-18		JHN 5:1-18	JHN 5:1-18			JHN 5:1-18	exact	JHN 5:1-18	exact	auto	
+p490.072	Matthew 11.1-24		MAT 11:1-24	MAT 11:1-24			MAT 11:1-24	exact	MAT 11:1-24	exact	confirmed	the words are 1895 Matthew 11.1-24; the Ճաշոց (PDF p353.003) heads 11.1 and reads 11.1-24; KJV = NE = 1895
+p490.075-076	Mark 4.21-25		MRK 4:21-25	MRK 4:21-25			MRK 4:21-25	exact	MRK 4:21-25	exact	auto	
+p490.079-080	Luke 9.18-36		LUK 9:18-36	LUK 9:18-36			LUK 9:18-36	exact	LUK 9:18-36	exact	auto	
+p490.083	Acts 13.16-43		ACT 13:16-43	ACT 13:16-43			ACT 13:16-43	exact	ACT 13:16-43	exact	auto	
+p490.085-086	1 Peter 5.1-14		1PE 5:1-14	1PE 5:1-14			1PE 5:1-14	exact	1PE 5:1-14	exact	auto	
+p490.088-089	John 5.19-30		JHN 5:19-30	JHN 5:19-30			JHN 5:19-30	exact	JHN 5:19-30	exact	auto	
+p490.091	Matthew 11.25-30		MAT 11:25-30	MAT 11:25-30			MAT 11:25-30	exact	MAT 11:25-30	exact	auto	
+p491.004-005	Luke 23.32-46		LUK 23:32-46	LUK 23:32-46			LUK 23:32-46	exact	LUK 23:32-46	exact	auto	
+p491.011-012	Mark 4.26-34		MRK 4:26-34	MRK 4:26-34			MRK 4:26-34	exact	MRK 4:26-34	exact	auto	
+p491.015-016	Luke 9.37-50		LUK 9:37-50	LUK 9:37-50			LUK 9:37-50	exact	LUK 9:37-50	exact	auto	
+p491.018-019	Acts 13.44-14.6		ACT 13:44-14:6	ACT 13:44-14:6			ACT 13:44-14:7	exact	ACT 13:44-14:6	exact	confirmed	the 1895's 14:6 holds KJV 14:6-7; NE = 1895
+p491.021-022	2 Peter 1.1-11		2PE 1:1-11	2PE 1:1-11			2PE 1:1-11	exact	2PE 1:1-11	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p359.038) heads 1.1 and reads 1.1-11; KJV = NE = 1895
+p491.024	John 5.31-47		JHN 5:31-47	JHN 5:31-47			JHN 5:31-47	exact	JHN 5:31-47	exact	auto	
+p491.027	Matthew 12.1-21		MAT 12:1-21	MAT 12:1-21			MAT 12:1-21	exact	MAT 12:1-21	exact	auto	
+p491.030-031	Mark 4.35-5.20		MRK 4:35-5:20	MRK 4:35-5:20			MRK 4:35-5:20	exact	MRK 4:35-5:20	exact	auto	
+p491.034-035	Luke 9.51-62		LUK 9:51-62	LUK 9:51-62			LUK 9:51-62	exact	LUK 9:51-62	exact	auto	
+p491.037-038	Acts 14.7-17		ACT 14:7-17	ACT 14:7-17			ACT 14:8-18	exact	ACT 14:7-17	exact	confirmed	1895 14:7 = KJV 14:8; 14:17 = KJV 14:18; NE = 1895
+p491.039-040	2 Peter 1.12-19		2PE 1:12-19	2PE 1:12-19			2PE 1:12-19	exact	2PE 1:12-19	exact	auto	
+p491.042-043	John 6.1-14		JHN 6:1-14	JHN 6:1-14			JHN 6:1-14	exact	JHN 6:1-14	exact	auto	
+p491.045	Matthew 12.22-37		MAT 12:22-37	MAT 12:22-37			MAT 12:22-37	exact	MAT 12:22-37	exact	auto	
+p491.049-050	Mark 5.21-34		MRK 5:21-34	MRK 5:21-34			MRK 5:21-34	exact	MRK 5:21-34	exact	auto	
+p491.053-054	Luke 10.1-24		LUK 10:1-24	LUK 10:1-24			LUK 10:1-24	exact	LUK 10:1-24	exact	auto	
+p491.056	Acts 14.18-27		ACT 14:18-27	ACT 14:18-27			ACT 14:19-28	exact	ACT 14:18-27	exact	confirmed	1895 14:18 = KJV 14:19; 14:27 = KJV 14:28; NE = 1895
+p491.058-059	2 Peter 1.20-2.8		2PE 1:20-2:8	2PE 1:20-2:8			2PE 1:20-2:8	exact	2PE 1:20-2:8	exact	auto	
+p491.060-061	John 6.15-21		JHN 6:15-21	JHN 6:15-21			JHN 6:15-21	exact	JHN 6:15-21	exact	auto	
+p491.063	Matthew 12.38-50		MAT 12:38-50	MAT 12:38-50			MAT 12:38-50	exact	MAT 12:38-50	exact	auto	
+p491.066-067	Mark 5.35-43		MRK 5:35-43	MRK 5:35-43			MRK 5:35-43	exact	MRK 5:35-43	exact	auto	
+p491.070-071	Luke 10.25-42		LUK 10:25-42	LUK 10:25-42			LUK 10:25-42	exact	LUK 10:25-42	exact	auto	
+p491.073-074	Acts 15.1-29		ACT 15:1-29	ACT 15:1-29			ACT 15:1-29	exact	ACT 15:1-29	exact	auto	
+p491.075-076	2 Peter 2.9-22		2PE 2:9-22	2PE 2:9-22			2PE 2:9-22	exact	2PE 2:9-22	exact	auto	
+p491.078	John 6.22-38		JHN 6:22-38	JHN 6:22-38			JHN 6:22-38	exact	JHN 6:22-38	exact	auto	
+p491.081	Matthew 13.1-23		MAT 13:1-23	MAT 13:1-23			MAT 13:1-23	exact	MAT 13:1-23	exact	auto	
+p491.084-085	Mark 6.1-6		MRK 6:1-6	MRK 6:1-6			MRK 6:1-6	exact	MRK 6:1-6	exact	auto	
+p491.088-089	Luke 11.1-13		LUK 11:1-13	LUK 11:1-13			LUK 11:1-13	exact	LUK 11:1-13	exact	auto	
+p491.091-092	Acts 15.30-16.5		ACT 15:30-16:5	ACT 15:30-16:5			ACT 15:30-16:5	exact	ACT 15:30-16:5	exact	auto	
+p492.001-002	2 Peter 3.1-9		2PE 3:1-9	2PE 3:1-9			2PE 3:1-9	exact	2PE 3:1-9	exact	auto	
+p492.004-005	John 6.39-71		JHN 6:39-72	JHN 6:39-72	John 6.39-72		JHN 6:39-71	exact	JHN 6:39-72	exact	confirmed	the print's 71 is the KJV's last verse; the words end 1895 6:72 = KJV 6:71 = NE 6:72
+p492.007	Matthew 13.24-35		MAT 13:24-35	MAT 13:24-35			MAT 13:24-35	exact	MAT 13:24-35	exact	auto	
+p492.011-012	Mark 6.7-13		MRK 6:6-13	MRK 6:6-13	Mark 6.6-13	partial-start	MRK 6:6-13	exact	MRK 6:6-13	exact	confirmed	the words start inside 1895 6:6 (its second half), as in KJV and NE 6:6
+p492.015-016	Luke 11.14-32		LUK 11:14-32	LUK 11:14-32			LUK 11:14-32	exact	LUK 11:14-32	exact	auto	
+p492.018-019	Acts 16.6-40		ACT 16:6-40	ACT 16:6-40			ACT 16:6-40	exact	ACT 16:6-40	exact	auto	
+p492.020-021	2 Peter 3.10-18		2PE 3:10-18	2PE 3:10-18			2PE 3:10-18	exact	2PE 3:10-18	exact	auto	
+p492.023-024	John 7.1-13		JHN 7:1-13	JHN 7:1-13			JHN 7:1-13	exact	JHN 7:1-13	exact	auto	
+p492.026	Matthew 13.36-52		MAT 13:36-52	MAT 13:36-52			MAT 13:36-52	exact	MAT 13:36-52	exact	auto	
+p492.029-030	Mark 6.14-29		MRK 6:14-29	MRK 6:14-29			MRK 6:14-29	exact	MRK 6:14-29	exact	auto	
+p492.042-043	Galatians 6.14-18		GAL 6:14-18	GAL 6:14-18			GAL 6:14-18	exact	GAL 6:14-18	exact	auto	
+p492.044-045	Matthew 24.30-36		MAT 24:30-36	MAT 24:30-36			MAT 24:30-36	exact	MAT 24:30-36	exact	auto	
+p492.049-050	Luke 11.33-12.12		LUK 11:33-12:12	LUK 11:33-12:12			LUK 11:33-12:12	exact	LUK 11:33-12:12	exact	auto	
+p492.053-054	Acts 17.1-15		ACT 17:1-15	ACT 17:1-15			ACT 17:1-15	exact	ACT 17:1-15	exact	auto	
+p492.055-056	1 John 1.1-10		1JN 1:1-10	1JN 1:1-10			1JN 1:1-10	exact	1JN 1:1-10	exact	auto	
+p492.058-059	John 7.14-23		JHN 7:14-23	JHN 7:14-23			JHN 7:14-23	exact	JHN 7:14-23	exact	auto	
+p492.061	Matthew 13.53-58		MAT 13:53-58	MAT 13:53-58			MAT 13:53-58	exact	MAT 13:53-58	exact	auto	
+p492.066-067	John 19.25-30		JHN 19:25-30	JHN 19:25-30			JHN 19:25-30	exact	JHN 19:25-30	exact	auto	
+p492.074-075	Mark 6.30-44		MRK 6:30-44	MRK 6:30-44			MRK 6:30-44	exact	MRK 6:30-44	exact	auto	
+p492.078-079	Luke 12.13-31		LUK 12:13-31	LUK 12:13-31			LUK 12:13-31	exact	LUK 12:13-31	exact	auto	
+p492.081-082	Acts 17.16-34		ACT 17:16-34	ACT 17:16-34			ACT 17:16-34	exact	ACT 17:16-34	exact	auto	
+p492.084	1 John 2.1-6		1JN 2:1-6	1JN 2:1-6			1JN 2:1-6	exact	1JN 2:1-6	exact	auto	
+p492.086-087	John 7.24-36		JHN 7:24-36	JHN 7:24-36			JHN 7:24-36	exact	JHN 7:24-36	exact	auto	
+p492.089	Matthew 14.1-12		MAT 14:1-12	MAT 14:1-12			MAT 14:1-12	exact	MAT 14:1-12	exact	auto	
+p492.093	Mark 6.45-56		MRK 6:45-56	MRK 6:45-56			MRK 6:45-56	exact	MRK 6:45-56	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p389.051) heads 6.45 and reads 6.45-56; KJV = NE = 1895
+p493.003-004	Luke 12.32-48		LUK 12:32-48	LUK 12:32-48			LUK 12:32-48	exact	LUK 12:32-48	exact	auto	
+p493.006-007	Acts 18.1-11		ACT 18:1-11	ACT 18:1-11			ACT 18:1-11	exact	ACT 18:1-11	exact	auto	
+p493.009	1 John 2.7-17		1JN 2:7-17	1JN 2:7-17			1JN 2:7-17	exact	1JN 2:7-17	exact	auto	
+p493.011-012	John 7.37-8.11		JHN 7:37-8:11	JHN 7:37-8:11			JHN 7:37-8:11	exact	JHN 7:37-8:11	exact	auto	
+p493.015	Matthew 14.13-21		MAT 14:13-21	MAT 14:13-21			MAT 14:13-21	exact	MAT 14:13-21	exact	auto	
+p493.019-020	Mark 7.1-16		MRK 7:1-16	MRK 7:1-16			MRK 7:1-16	exact	MRK 7:1-16	exact	auto	
+p493.023-024	Luke 12.49-13.9		LUK 12:49-13:9	LUK 12:49-13:9			LUK 12:49-13:9	exact	LUK 12:49-13:9	exact	auto	
+p493.026-027	Acts 18.12-28		ACT 18:12-28	ACT 18:12-28			ACT 18:12-28	exact	ACT 18:12-28	exact	auto	
+p493.028-029	1 John 2.18-23		1JN 2:18-23	1JN 2:18-23			1JN 2:18-23	exact	1JN 2:18-23	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p394.085) heads 2.18 and reads 2.18-23; KJV = NE = 1895
+p493.031-032	John 8.12-20		JHN 8:12-20	JHN 8:12-20			JHN 8:12-20	exact	JHN 8:12-20	exact	auto	
+p493.034	Matthew 14.22-36		MAT 14:22-36	MAT 14:22-36			MAT 14:22-36	exact	MAT 14:22-36	exact	auto	
+p493.039	Mark 7.17-30		MRK 7:17-30	MRK 7:17-30			MRK 7:17-30	exact	MRK 7:17-30	exact	auto	
+p493.043-044	Luke 13.10-21		LUK 13:10-21	LUK 13:10-21			LUK 13:10-21	exact	LUK 13:10-21	exact	auto	
+p493.047	Acts 19.1-20		ACT 19:1-20	ACT 19:1-20			ACT 19:1-20	exact	ACT 19:1-20	exact	auto	
+p493.049-050	1 John 2.24-25		1JN 2:24-25	1JN 2:24-25			1JN 2:24-25	exact	1JN 2:24-25	exact	auto	
+p493.052	John 8.21-30		JHN 8:21-30	JHN 8:21-30			JHN 8:21-30	exact	JHN 8:21-30	exact	auto	
+p493.055	Matthew 15.1-20		MAT 15:1-20	MAT 15:1-20			MAT 15:1-20	exact	MAT 15:1-20	exact	auto	
+p493.059	Mark 7.31-37		MRK 7:31-37	MRK 7:31-37			MRK 7:31-37	exact	MRK 7:31-37	exact	auto	
+p493.063-064	Luke 13.22-35		LUK 13:22-35	LUK 13:22-35			LUK 13:22-35	exact	LUK 13:22-35	exact	auto	
+p493.066-067	Acts 19.21-40		ACT 19:21-40	ACT 19:21-40			ACT 19:21-41	exact	ACT 19:21-40	exact	confirmed	the 1895's 19:40 holds KJV 19:40-41; NE = 1895
+p493.069-070	1 John 2.26-28		1JN 2:26-28	1JN 2:26-28			1JN 2:26-28	exact	1JN 2:26-28	exact	auto	
+p493.071-072	John 8.31-59		JHN 8:31-59	JHN 8:31-59			JHN 8:31-59	exact	JHN 8:31-59	exact	auto	
+p493.074	Matthew 15.21-28		MAT 15:21-28	MAT 15:21-28			MAT 15:21-28	exact	MAT 15:21-28	exact	auto	
+p493.077-078	Mark 8.1-9		MRK 8:1-9	MRK 8:1-9			MRK 8:1-9	exact	MRK 8:1-9	exact	auto	
+p493.081	Luke 14.1-24		LUK 14:1-24	LUK 14:1-24			LUK 14:1-24	exact	LUK 14:1-24	exact	auto	
+p493.084	Acts 20.1-16		ACT 20:1-16	ACT 20:1-16			ACT 20:1-16	exact	ACT 20:1-16	exact	auto	
+p493.086-087	1 John 2.28-3.1		1JN 2:28-3:1	1JN 2:28-3:1			1JN 2:28-3:1	exact	1JN 2:28-3:1	exact	auto	
+p493.089-090	John 9.1-38		JHN 9:1-38	JHN 9:1-38			JHN 9:1-38	exact	JHN 9:1-38	exact	auto	
+p493.092	Matthew 15.29-16.12		MAT 15:29-16:12	MAT 15:29-16:12			MAT 15:29-16:12	exact	MAT 15:29-16:12	exact	auto	
+p494.002	Mark 8.10-26		MRK 8:10-26	MRK 8:10-26			MRK 8:10-26	exact	MRK 8:10-26	exact	auto	
+p494.007	Luke 14.25-15.32		LUK 14:25-15:32	LUK 14:25-15:32			LUK 14:25-15:32	exact	LUK 14:25-15:32	exact	auto	
+p494.009-010	Acts 20.17-38		ACT 20:17-38	ACT 20:17-38			ACT 20:17-38	exact	ACT 20:17-38	exact	auto	
+p494.012	1 John 3.2-6		1JN 3:2-6	1JN 3:2-6			1JN 3:2-6	exact	1JN 3:2-6	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p409.013) heads 3.2 and reads 3.2-6; KJV = NE = 1895
+p494.014-015	John 9.39-10.10		JHN 9:39-10:10	JHN 9:39-10:10			JHN 9:39-10:10	exact	JHN 9:39-10:10	exact	auto	
+p494.017	Matthew 16.13-17.13		MAT 16:13-17:13	MAT 16:13-17:13			MAT 16:13-17:13	exact	MAT 16:13-17:13	exact	auto	
+p494.029-030	Mark 8.27-9.12		MRK 8:27-9:12	MRK 8:27-9:12			MRK 8:27-9:13	exact	MRK 8:27-9:12	exact	confirmed	the 1895 ends chapter 8 one verse later (8:39 = KJV 9:1); 9:12 = KJV 9:13; NE = 1895
+p494.033-034	Luke 16.1-31		LUK 16:1-31	LUK 16:1-31			LUK 16:1-31	exact	LUK 16:1-31	exact	confirmed	as p469.027; the Ճաշոց (PDF p128.016) heads 16.1 and reads 16.1-31; KJV = NE = 1895
+p494.036	Acts 21.1-14		ACT 21:1-14	ACT 21:1-14			ACT 21:1-14	exact	ACT 21:1-14	exact	auto	
+p494.038-039	1 John 3.7-10		1JN 3:7-10	1JN 3:7-10			1JN 3:7-10	exact	1JN 3:7-10	exact	auto	
+p494.041-042	John 10.11-21		JHN 10:11-21	JHN 10:11-21			JHN 10:11-21	exact	JHN 10:11-21	exact	auto	
+p494.044	Matthew 17.14-20		MAT 17:14-20	MAT 17:14-20			MAT 17:14-21	exact	MAT 17:14-20	exact	confirmed	the 1895's 17:20 holds KJV 17:20-21; NE = 1895
+p494.047-048	Mark 9.13-28		MRK 9:13-28	MRK 9:13-28			MRK 9:14-29	exact	MRK 9:13-28	exact	confirmed	1895 9:13 = KJV 9:14; NE = 1895
+p494.051	Luke 17.1-19		LUK 17:1-19	LUK 17:1-19			LUK 17:1-19	exact	LUK 17:1-19	exact	confirmed	1895 17:1-19 = KJV = NE at both ends
+p494.053-054	Acts 21.15-26		ACT 21:15-26	ACT 21:15-26			ACT 21:15-26	exact	ACT 21:15-26	exact	auto	
+p494.056-057	1 John 3.10-20		1JN 3:10-20	1JN 3:10-20			1JN 3:10-20	exact	1JN 3:10-20	exact	auto	
+p494.058-059	John 10.22-42		JHN 10:22-42	JHN 10:22-42			JHN 10:22-42	exact	JHN 10:22-42	exact	auto	
+p494.061	Matthew 17.21-18.9		MAT 17:21-18:9	MAT 17:21-18:9			MAT 17:22-18:9	exact	MAT 17:21-18:9	exact	confirmed	1895 17:21 = KJV 17:22; NE = 1895
+p494.065	Mark 9.29-49		MRK 9:29-49	MRK 9:29-49			MRK 9:30-50	exact	MRK 9:29-49	exact	confirmed	1895 9:29 = KJV 9:30; NE = 1895
+p494.069-070	Luke 17.20-37		LUK 17:20-37	LUK 17:20-37			LUK 17:20-37	exact	LUK 17:20-37	exact	auto	
+p494.072	Acts 21.27-36		ACT 21:27-36	ACT 21:27-36			ACT 21:27-36	exact	ACT 21:27-36	exact	auto	
+p494.074-075	1 John 3.21-4.6		1JN 3:21-4:6	1JN 3:21-4:6			1JN 3:21-4:6	exact	1JN 3:21-4:6	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p420.078) heads 3.21 and reads 3.21-4.6; KJV = NE = 1895
+p494.076-077	John 11.1-46		JHN 11:1-46	JHN 11:1-46			JHN 11:1-46	exact	JHN 11:1-46	exact	auto	
+p494.080	Matthew 18.10-35		MAT 18:10-35	MAT 18:10-35			MAT 18:10-35	exact	MAT 18:10-35	exact	auto	
+p494.083-084	Mark 10.1-12		MRK 10:1-12	MRK 10:1-12			MRK 10:1-12	exact	MRK 10:1-12	exact	auto	
+p497.023-024	Acts 2.1-21		ACT 2:1-21	ACT 2:1-21			ACT 2:1-21	exact	ACT 2:1-21	exact	auto	
+p497.026-027	John 14.15-24		JHN 14:15-24	JHN 14:15-24			JHN 14:15-24	exact	JHN 14:15-24	exact	auto	
+p497.033-034	Luke 12.49-59		LUK 12:49-59	LUK 12:49-59			LUK 12:49-59	exact	LUK 12:49-59	exact	auto	
+p497.048	Acts 2.1-21		ACT 2:1-21	ACT 2:1-21			ACT 2:1-21	exact	ACT 2:1-21	exact	auto	
+p497.050-051	John 14.25-31		JHN 14:25-31	JHN 14:25-31			JHN 14:25-31	exact	JHN 14:25-31	exact	auto	
+p498.002-003	Mark 10.13-27		MRK 10:13-27	MRK 10:13-27			MRK 10:13-27	exact	MRK 10:13-27	exact	auto	
+p498.011-012	Luke 18.15-34		LUK 18:15-34	LUK 18:15-34			LUK 18:15-34	exact	LUK 18:15-34	exact	auto	
+p498.015-016	Acts 21.37-22.29		ACT 21:37-22:29	ACT 21:37-22:29			ACT 21:37-22:29	exact	ACT 21:37-22:29	exact	auto	
+p498.018	1 John 4.7-21		1JN 4:7-21	1JN 4:7-21			1JN 4:7-21	exact	1JN 4:7-21	exact	confirmed	1895 4:7-21 = KJV = NE at both ends
+p498.020-021	John 11.47-54		JHN 11:47-54	JHN 11:47-54			JHN 11:47-54	exact	JHN 11:47-54	exact	auto	
+p498.023-024	Matthew 19.16-20.16		MAT 19:16-20:16	MAT 19:16-20:16			MAT 19:16-20:16	exact	MAT 19:16-20:16	exact	auto	
+p498.029	Mark 10.28-32		MRK 10:28-32	MRK 10:28-32			MRK 10:28-32	exact	MRK 10:28-32	exact	auto	
+p498.033-034	Luke 18.35-19.28		LUK 18:35-19:28	LUK 18:35-19:28			LUK 18:35-19:28	exact	LUK 18:35-19:28	exact	auto	
+p498.037-038	Acts 22.30-23.11		ACT 22:30-23:11	ACT 22:30-23:11			ACT 22:30-23:11	exact	ACT 22:30-23:11	exact	auto	
+p498.040-041	1 John 5.1-12		1JN 5:1-12	1JN 5:1-12			1JN 5:1-12	exact	1JN 5:1-12	exact	auto	
+p498.043	John 11.55-12.11		JHN 11:55-12:11	JHN 11:55-12:11			JHN 11:55-12:11	exact	JHN 11:55-12:11	exact	auto	
+p498.046	Matthew 20.17-28		MAT 20:17-28	MAT 20:17-28			MAT 20:17-28	exact	MAT 20:17-28	exact	auto	
+p498.049-050	Mark 10.33-45		MRK 10:32-45	MRK 10:32-45	Mark 10.32-45	partial-start	MRK 10:32-45	exact	MRK 10:32-45	exact	confirmed	the words start inside 1895 10:32 (its second half), as in KJV and NE 10:32
+p498.060-061	Song of Solomon 6.9-8.13		SNG 6:9-8:13	SNG 6:9-8:13			SNG 6:10-8:13	exact	SNG 6:9-8:13	exact	confirmed	1895 6:9 = KJV 6:10 (the KJV's chapter 6 has 13 verses); NE = 1895
+p498.062	Isaiah 63.1-6		ISA 63:1-6	ISA 63:1-6			ISA 63:1-6	exact	ISA 63:1-6	exact	auto	
+p498.063-064	Hebrews 9.24-28		HEB 9:24-28	HEB 9:24-28			HEB 9:24-28	exact	HEB 9:24-28	exact	auto	
+p498.067-068	Luke 19.29-48		LUK 19:29-48	LUK 19:29-48			LUK 19:29-48	exact	LUK 19:29-48	exact	auto	
+p498.076-077	Acts 23.12-35		ACT 23:12-35	ACT 23:12-35			ACT 23:12-35	exact	ACT 23:12-35	exact	auto	
+p498.079	1 John 5.13-21		1JN 5:13-21	1JN 5:13-21			1JN 5:13-21	exact	1JN 5:13-21	exact	auto	
+p498.081-082	John 12.12-23		JHN 12:12-23	JHN 12:12-23			JHN 12:12-23	exact	JHN 12:12-23	exact	auto	
+p498.084	Matthew 20.29-21.17		MAT 20:29-21:17	MAT 20:29-21:17			MAT 20:29-21:17	exact	MAT 20:29-21:17	exact	confirmed	1895 20:29-21:17 = KJV = NE at both ends
+p498.089-090	Mark 15.20-37		MRK 15:20-37	MRK 15:20-37			MRK 15:20-37	exact	MRK 15:20-37	exact	auto	
+p499.003	Mark 10.46-11.11		MRK 10:46-11:11	MRK 10:46-11:11			MRK 10:46-11:11	exact	MRK 10:46-11:11	exact	auto	
+p499.007-008	Luke 20.1-8		LUK 20:1-8	LUK 20:1-8			LUK 20:1-8	exact	LUK 20:1-8	exact	auto	
+p499.010-011	Acts 24.1-26		ACT 24:1-26	ACT 24:1-26			ACT 24:1-26	exact	ACT 24:1-26	exact	auto	
+p499.013	2 John 1.1-13		2JN 1:1-13	2JN 1:1-13			2JN 1:1-13	exact	2JN 1:1-13	exact	auto	
+p499.015-016	John 12.24-26		JHN 12:24-26	JHN 12:24-26			JHN 12:24-26	exact	JHN 12:24-26	exact	auto	
+p499.018	Matthew 21.18-32		MAT 21:18-32	MAT 21:18-32			MAT 21:18-32	exact	MAT 21:18-32	exact	auto	
+p499.022-023	Mark 11.12-26		MRK 11:12-26	MRK 11:12-26			MRK 11:12-26	exact	MRK 11:12-25	exact	confirmed	NE 11:25 holds the 1895's 11:25-26; KJV = 1895
+p499.026	Luke 20.9-19		LUK 20:9-19	LUK 20:9-19			LUK 20:9-19	exact	LUK 20:9-19	exact	auto	
+p499.030-031	Acts 24.27-25.12		ACT 24:27-25:12	ACT 24:27-25:12			ACT 24:27-25:12	exact	ACT 24:27-25:12	exact	auto	
+p499.032-033	3 John 1.1-15		3JN 1:1-15	3JN 1:1-15			3JN 1:1-14	exact	3JN 1:1-15	exact	confirmed	the 1895's 1:14-15 hold KJV 1:14; NE = 1895
+p499.035	John 12.27-43		JHN 12:27-43	JHN 12:27-43			JHN 12:27-43	exact	JHN 12:27-43	exact	auto	
+p499.038	Matthew 21.33-46		MAT 21:33-46	MAT 21:33-46			MAT 21:33-46	exact	MAT 21:33-46	exact	auto	
+p499.042-043	Mark 11.27-12.17		MRK 11:27-12:17	MRK 11:27-12:17			MRK 11:27-12:17	exact	MRK 11:27-12:17	exact	auto	
+p499.047-048	Luke 20.20-26		LUK 20:20-26	LUK 20:20-26			LUK 20:20-26	exact	LUK 20:20-26	exact	auto	
+p499.051	Acts 25.13-22		ACT 25:13-22	ACT 25:13-22			ACT 25:13-22	exact	ACT 25:13-22	exact	auto	
+p499.053-054	Jude 1.1-7		JUD 1:1-7	JUD 1:1-7			JUD 1:1-7	exact	JUD 1:1-7	exact	auto	
+p499.056	John 12.44-50		JHN 12:44-50	JHN 12:44-50			JHN 12:44-50	exact	JHN 12:44-50	exact	auto	
+p499.059	Matthew 22.1-14		MAT 22:1-14	MAT 22:1-14			MAT 22:1-14	exact	MAT 22:1-14	exact	auto	
+p499.063-064	Mark 12.18-34		MRK 12:18-34	MRK 12:18-34			MRK 12:18-34	exact	MRK 12:18-34	exact	auto	
+p499.068-069	Luke 20.27-21.4		LUK 20:27-21:4	LUK 20:27-21:4			LUK 20:27-21:4	exact	LUK 20:27-21:4	exact	auto	
+p499.072-073	Acts 25.23-26.32		ACT 25:23-26:32	ACT 25:23-26:32			ACT 25:23-26:32	exact	ACT 25:23-26:32	exact	auto	
+p499.074-075	Jude 1.8-15		JUD 1:8-15	JUD 1:8-15			JUD 1:8-15	exact	JUD 1:8-15	exact	auto	
+p499.077-078	John 13.1-15		JHN 13:1-15	JHN 13:1-15			JHN 13:1-15	exact	JHN 13:1-15	exact	auto	
+p499.080	Matthew 22.15-46		MAT 22:15-46	MAT 22:15-46			MAT 22:15-46	exact	MAT 22:15-46	exact	auto	
+p499.084-085	Mark 12.35-44		MRK 12:35-44	MRK 12:35-44			MRK 12:35-44	exact	MRK 12:35-44	exact	auto	
+p499.088-089	Luke 21.5-38		LUK 21:5-38	LUK 21:5-38			LUK 21:5-38	exact	LUK 21:5-38	exact	auto	
+p499.092-093	Acts 27.1-28.16		ACT 27:1-28:16	ACT 27:1-28:16			ACT 27:1-28:16	exact	ACT 27:1-28:16	exact	auto	
+p500.001-002	Jude 1.16		JUD 1:16	JUD 1:16			JUD 1:16	exact	JUD 1:16	exact	auto	
+p500.003-004	John 13.16-30		JHN 13:16-30	JHN 13:16-30			JHN 13:16-30	exact	JHN 13:16-30	exact	auto	
+p500.007	Matthew 23.1-39		MAT 23:1-39	MAT 23:1-39			MAT 23:1-39	exact	MAT 23:1-39	exact	auto	
+p500.011-012	Mark 13.1-37		MRK 13:1-37	MRK 13:1-37			MRK 13:1-37	exact	MRK 13:1-37	exact	auto	
+p500.016-017	Luke 22.1-30		LUK 22:1-30	LUK 22:1-30			LUK 22:1-30	exact	LUK 22:1-30	exact	auto	
+p500.021-022	Acts 28.17-32		ACT 28:17-32	ACT 28:17-32			ACT 28:17-31	exact	ACT 28:17-32	exact	confirmed	the 1895's 28:31-32 hold KJV 28:31; NE = 1895
+p500.023-024	Jude 1.17-25		JUD 1:17-25	JUD 1:17-25			JUD 1:17-25	exact	JUD 1:17-25	exact	auto	
+p500.026-027	John 13.31-14.13		JHN 13:31-14:13	JHN 13:31-14:13			JHN 13:31-14:13	exact	JHN 13:31-14:13	exact	auto	
+p500.029	Matthew 24.1-26.2		MAT 24:1-26:2	MAT 24:1-26:2			MAT 24:1-26:2	exact	MAT 24:1-26:2	exact	auto	
+p500.038-039	Mark 14.1-26		MRK 14:1-26	MRK 14:1-26			MRK 14:1-26	exact	MRK 14:1-26	exact	auto	
+p503.020-021	Song of Solomon 3.6-4.3		SNG 3:6-4:3	SNG 3:6-4:3			SNG 3:6-4:3	exact	SNG 3:6-4:3	exact	auto	
+p503.022-023	Isaiah 63.1-6		ISA 63:1-6	ISA 63:1-6			ISA 63:1-6	exact	ISA 63:1-6	exact	auto	
+p503.024	Acts 1.1-14		ACT 1:1-14	ACT 1:1-14			ACT 1:1-14	exact	ACT 1:1-14	exact	auto	
+p503.026-027	Luke 24.41-53		LUK 24:41-53	LUK 24:41-53			LUK 24:41-53	exact	LUK 24:41-53	exact	auto	
+p503.030-031	Mark 16.9-20		MRK 16:9-20	MRK 16:9-20			MRK 16:9-20	exact	MRK 16:9-20	exact	auto	
+p503.035-036	Luke 18.1-14		LUK 18:1-14	LUK 18:1-14			LUK 18:1-14	exact	LUK 18:1-14	exact	auto	
+p503.043	Acts 1.1-14		ACT 1:1-14	ACT 1:1-14			ACT 1:1-14	exact	ACT 1:1-14	exact	auto	
+p503.046-047	Matthew 28.16-20		MAT 28:16-20	MAT 28:16-20			MAT 28:16-20	exact	MAT 28:16-20	exact	auto	
+p503.059-060	Matthew 19.1-15		MAT 19:1-15	MAT 19:1-15			MAT 19:1-15	exact	MAT 19:1-15	exact	auto	
+p504.009-010	Acts 2.1-21		ACT 2:1-21	ACT 2:1-21			ACT 2:1-21	exact	ACT 2:1-21	exact	auto	
+p504.011-012	John 15.26-16.14		JHN 15:26-16:14	JHN 15:26-16:14			JHN 15:26-16:14	exact	JHN 15:26-16:14	exact	auto	
+p504.016-017	John 16.16-32		JHN 16:16-32	JHN 16:16-32			JHN 16:16-32	exact	JHN 16:16-32	exact	auto	
+p504.019-020	John 16.33-17.12		JHN 16:33-17:12	JHN 16:33-17:12			JHN 16:33-17:12	exact	JHN 16:33-17:12	exact	auto	
+p504.022	John 17.13-18.1		JHN 17:13-18:1	JHN 17:13-18:1			JHN 17:13-18:1	exact	JHN 17:13-18:1	exact	auto	
+p504.030-031	John 14.15-24		JHN 14:15-24	JHN 14:15-24			JHN 14:15-24	exact	JHN 14:15-24	exact	auto	
+p504.049-050	Genesis 1.1-5		GEN 1:1-5	GEN 1:1-5			GEN 1:1-5	exact	GEN 1:1-5	exact	auto	
+p504.051-052	Proverbs 9.1-6		PRO 9:1-6	PRO 9:1-6			PRO 9:1-6	exact	PRO 9:1-6	exact	auto	
+p504.052-053	Acts 10.44-48		ACT 10:44-48	ACT 10:44-48			ACT 10:44-48	exact	ACT 10:44-48	exact	auto	
+p504.055-056	Matthew 3.16-4.2		MAT 3:16-4:2	MAT 3:16-4:2			MAT 3:16-4:2	exact	MAT 3:16-4:2	exact	auto	
+p504.062-063	Romans 1.1-17		ROM 1:1-17	ROM 1:1-17			ROM 1:1-17	exact	ROM 1:1-17	exact	auto	
+p504.065	Matthew 7.28-8.4		MAT 7:28-8:4	MAT 7:28-8:4			MAT 7:28-8:4	exact	MAT 7:28-8:4	exact	auto	
+p504.069-070	John 14.15-24		JHN 14:15-24	JHN 14:15-24			JHN 14:15-24	exact	JHN 14:15-24	exact	auto	
+p504.074-075	Matthew 3.16-4.2		MAT 3:16-4:2	MAT 3:16-4:2			MAT 3:16-4:2	exact	MAT 3:16-4:2	exact	auto	
+p504.083-084	Genesis 8.6-11		GEN 8:6-11	GEN 8:6-11			GEN 8:6-11	exact	GEN 8:6-11	exact	auto	
+p504.085	Wisdom 1.5-7		WIS 1:5-7	WIS 1:5-7			WIS 1:5-7	exact	WIS 1:5-7	exact	auto	
+p504.086-087	Acts 13.1-5		ACT 13:1-5	ACT 13:1-5			ACT 13:1-5	exact	ACT 13:1-5	exact	confirmed	the words are 1895 Acts 13.1-5; the Ճաշոց (PDF p498.078) heads 13.1 and reads 13.1-4; KJV = NE = 1895
+p504.089	John 1.29-34		JHN 1:29-34	JHN 1:29-34			JHN 1:29-34	exact	JHN 1:29-34	exact	auto	
+p505.001-002	Romans 1.18-25		ROM 1:18-25	ROM 1:18-25			ROM 1:18-25	exact	ROM 1:18-25	exact	auto	
+p505.004	Matthew 8.5-13		MAT 8:5-13	MAT 8:5-13			MAT 8:5-13	exact	MAT 8:5-13	exact	auto	
+p505.008-009	Matthew 3.16-4.2		MAT 3:16-4:2	MAT 3:16-4:2			MAT 3:16-4:2	exact	MAT 3:16-4:2	exact	auto	
+p505.012-013	John 1.29-34		JHN 1:29-34	JHN 1:29-34			JHN 1:29-34	exact	JHN 1:29-34	exact	auto	
+p505.019-020	1 Samuel 16.12-14		1SA 16:12-14	1SA 16:12-14			1SA 16:12-14	exact	1SA 16:12-14	exact	auto	
+p505.021-022	Zechariah 12.8-10		ZEC 12:8-10	ZEC 12:8-10			ZEC 12:8-10	exact	ZEC 12:8-10	exact	auto	
+p505.023	Galatians 4.1-7		GAL 4:1-7	GAL 4:1-7			GAL 4:1-7	exact	GAL 4:1-7	exact	auto	
+p505.026-027	Matthew 1.18-21		MAT 1:18-21	MAT 1:18-21			MAT 1:18-21	exact	MAT 1:18-21	exact	auto	
+p505.031	Romans 2.2-11		ROM 2:2-11	ROM 2:2-11			ROM 2:2-11	exact	ROM 2:2-11	exact	auto	
+p505.033-034	Matthew 8.18-27		MAT 8:18-27	MAT 8:18-27			MAT 8:18-27	exact	MAT 8:18-27	exact	auto	
+p505.037	John 1.29-34		JHN 1:29-34	JHN 1:29-34			JHN 1:29-34	exact	JHN 1:29-34	exact	auto	
+p505.041-042	Matthew 1.18-21		MAT 1:18-21	MAT 1:18-21			MAT 1:18-21	exact	MAT 1:18-21	exact	auto	
+p505.049-050	Exodus 30.22-29		EXO 30:22-29	EXO 30:22-29			EXO 30:22-29	exact	EXO 30:22-29	exact	auto	
+p505.051-052	Wisdom 9.13-10.2		WIS 9:13-10:2	WIS 9:13-10:2			WIS 9:13-10:2	exact	WIS 9:13-10:2	exact	auto	
+p505.052-053	Acts 19.1-7		ACT 19:1-7	ACT 19:1-7			ACT 19:1-7	exact	ACT 19:1-7	exact	auto	
+p505.056-057	John 20.19-23		JHN 20:19-23	JHN 20:19-23			JHN 20:19-23	exact	JHN 20:19-23	exact	auto	
+p505.061-062	Romans 2.12-24		ROM 2:12-24	ROM 2:12-24			ROM 2:12-24	exact	ROM 2:12-24	exact	auto	
+p505.064-065	Matthew 8.28-34		MAT 8:28-34	MAT 8:28-34			MAT 8:28-34	exact	MAT 8:28-34	exact	auto	
+p505.068-069	Matthew 1.18-21		MAT 1:18-21	MAT 1:18-21			MAT 1:18-21	exact	MAT 1:18-21	exact	auto	
+p505.073-074	John 20.19-23		JHN 20:19-23	JHN 20:19-23			JHN 20:19-23	exact	JHN 20:19-23	exact	auto	
+p505.081	Numbers 11.24-27		NUM 11:24-27	NUM 11:24-27			NUM 11:24-27	exact	NUM 11:24-27	exact	auto	
+p505.082-083	Wisdom 6.11-17		WIS 6:11-17	WIS 6:11-17			WIS 6:10-16	exact	WIS 6:11-17	exact	confirmed	from 6:3 the 1895 = NE = KJV + 1
+p505.084-085	Romans 8.2-6		ROM 8:2-6	ROM 8:2-6			ROM 8:2-6	exact	ROM 8:2-6	exact	auto	
+p505.087-088	John 3.1-8		JHN 3:1-8	JHN 3:1-8			JHN 3:1-8	exact	JHN 3:1-8	exact	auto	
+p505.092-093	Romans 2.25-3.9		ROM 2:25-3:9	ROM 2:25-3:9			ROM 2:25-3:9	exact	ROM 2:25-3:9	exact	auto	
+p506.002-003	Matthew 9.1-8		MAT 9:1-8	MAT 9:1-8			MAT 9:1-8	exact	MAT 9:1-8	exact	auto	
+p506.006-007	John 20.19-23		JHN 20:19-23	JHN 20:19-23			JHN 20:19-23	exact	JHN 20:19-23	exact	auto	
+p506.010-011	John 3.1-8		JHN 3:1-8	JHN 3:1-8			JHN 3:1-8	exact	JHN 3:1-8	exact	auto	
+p506.017-018	Wisdom 7.21-24		WIS 7:21-24	WIS 7:21-24			WIS 7:21-24	exact	WIS 7:21-24	exact	auto	
+p506.019-020	Isaiah 11.1-4		ISA 11:1-4	ISA 11:1-4			ISA 11:1-4	exact	ISA 11:1-4	exact	auto	
+p506.021-022	1 John 4.1-6		1JN 4:1-6	1JN 4:1-6			1JN 4:1-6	exact	1JN 4:1-6	exact	auto	
+p506.024-025	Luke 4.14-22		LUK 4:14-22	LUK 4:14-22			LUK 4:14-22	exact	LUK 4:14-22	exact	auto	
+p506.029-030	Jeremiah 1.1-10		JER 1:1-10	JER 1:1-10			JER 1:1-10	exact	JER 1:1-10	exact	auto	
+p506.031-032	Jeremiah 38.1-13		JER 38:1-13	JER 38:1-13			JER 38:1-13	exact	JER 38:1-13	exact	auto	
+p506.033	2 Peter 2.9-22		2PE 2:9-22	2PE 2:9-22			2PE 2:9-22	exact	2PE 2:9-22	exact	auto	
+p506.035-036	Matthew 2.16-18		MAT 2:16-18	MAT 2:16-18			MAT 2:16-18	exact	MAT 2:16-18	exact	auto	
+p506.035-036	Matthew 2.13-23			MAT 2:13-23			MAT 2:13-23	exact	MAT 2:13-23	exact	confirmed	the served citation is not this line's own reading (print-citations pairs them by containment); the line reads Matthew 2.16-18; the served citation's own printing is p458.088-089 (headed with a book slip; print-citations pairs that line with John 2.12-22), so its numbers stand here
+p506.038-039	John 3.1-6		JHN 3:1-6	JHN 3:1-6			JHN 3:1-6	exact	JHN 3:1-6	exact	auto	
+p506.043-044	John 3.22-34		JHN 3:22-34	JHN 3:22-34			JHN 3:22-34	exact	JHN 3:22-34	exact	auto	
+p506.056-057	1 Kings 18.29-46		1KI 18:29-46	1KI 18:29-46			1KI 18:29-46	exact	1KI 18:29-46	exact	auto	
+p506.057-058	2 Kings 2.1-15		2KI 2:1-15	2KI 2:1-15			2KI 2:1-15	exact	2KI 2:1-15	exact	auto	
+p506.060-061	James 5.16-20		JAS 5:16-20	JAS 5:16-20			JAS 5:16-20	exact	JAS 5:16-20	exact	auto	
+p506.063	Luke 4.25-30		LUK 4:25-30	LUK 4:25-30			LUK 4:25-30	exact	LUK 4:25-30	exact	auto	
+p507.003-004	Proverbs 31.29-31		PRO 31:29-31	PRO 31:29-31			PRO 31:29-31	exact	PRO 31:29-31	exact	auto	
+p507.005-006	Isaiah 61.10-62.3		ISA 61:10-62:3	ISA 61:10-62:3			ISA 61:10-62:3	exact	ISA 61:10-62:3	exact	auto	
+p507.007-008	Romans 15.30-16.2		ROM 15:30-16:2	ROM 15:30-16:2			ROM 15:30-16:2	exact	ROM 15:30-16:2	exact	auto	
+p507.009-010	Matthew 10.26-33		MAT 10:26-33	MAT 10:26-33		partial-start	MAT 10:26-33	exact	MAT 10:26-33	exact	confirmed	locator artifact; the Ճաշոց (PDF p515.004) heads 10.26 and reads 10.26-33; KJV = NE = 1895
+p507.026	Proverbs 1.20-23		PRO 1:20-22	PRO 1:20-22	Proverbs 1.20-22		PRO 1:20-22	exact	PRO 1:20-22	exact	confirmed	the words end at 1895 1:22 = KJV = NE 1:22
+p507.027-028	Baruch 4.36-5.4		BAR 4:36-5:4	BAR 4:36-5:4			BAR 4:36-5:4	exact	BAR 4:36-5:4	exact	auto	
+p507.029-030	2 Corinthians 6.16-7.1		2CO 6:16-7:1	2CO 6:16-7:1			2CO 6:16-7:1	exact	2CO 6:16-7:1	exact	auto	
+p507.032	John 16.1-5		JHN 16:1-4	JHN 16:1-4	John 16.1-4		JHN 16:1-4	exact	JHN 16:1-4	exact	confirmed	the words end at 1895 16:4 (= KJV = NE 16:4); the print's 5 matches no witness's end
+p507.059-060	Romans 3.19-31		ROM 3:19-31	ROM 3:19-31			ROM 3:19-31	exact	ROM 3:19-31	exact	auto	
+p507.061-062	Matthew 9.9-15		MAT 9:9-15	MAT 9:9-15			MAT 9:9-15	exact	MAT 9:9-15	exact	auto	
+p507.074-075	Proverbs 15.21-26		PRO 15:21-26	PRO 15:21-26			PRO 15:21-26	exact	PRO 15:21-26	exact	confirmed	1895 15:21-26 = KJV = NE at both ends
+p507.076-077	Isaiah 22.20-25		ISA 22:20-25	ISA 22:20-25			ISA 22:20-25	exact	ISA 22:20-25	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p517.046) heads 22.20 and reads 22.20-24; KJV = NE = 1895
+p507.078	1 Peter 5.1-7		1PE 5:1-7	1PE 5:1-7			1PE 5:1-7	exact	1PE 5:1-7	exact	auto	
+p507.080-081	Matthew 11.2-14		MAT 11:2-14	MAT 11:2-14			MAT 11:2-14	exact	MAT 11:2-14	exact	auto	
+p508.004-005	Romans 4.1-12		ROM 4:1-12	ROM 4:1-12			ROM 4:1-12	exact	ROM 4:1-12	exact	auto	
+p508.007	Matthew 9.27-34		MAT 9:27-34	MAT 9:27-34			MAT 9:27-34	exact	MAT 9:27-34	exact	auto	
+p508.021-022	Wisdom 5.1-8		WIS 5:1-8	WIS 5:1-8			WIS 5:1-8	exact	WIS 5:1-8	exact	auto	
+p508.023-024	Isaiah 60.20-61.7		ISA 60:20-61:7	ISA 60:20-61:7			ISA 60:20-61:7	exact	ISA 60:20-61:7	exact	auto	
+p508.025-026	Hebrews 13.17-21		HEB 13:17-21	HEB 13:17-21			HEB 13:17-21	exact	HEB 13:17-21	exact	auto	
+p508.028-029	Matthew 19.27-29		MAT 19:27-29	MAT 19:27-29			MAT 19:27-29	exact	MAT 19:27-29	exact	auto	
+p508.050-051	Proverbs 9.1-6		PRO 9:1-6	PRO 9:1-6			PRO 9:1-6	exact	PRO 9:1-6	exact	auto	
+p508.052-053	Zechariah 3.7-4.9		ZEC 3:7-4:9	ZEC 3:7-4:9			ZEC 3:7-4:9	exact	ZEC 3:7-4:9	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p521.020) heads 3.7 and reads 3.7-4.9; KJV = NE = 1895
+p508.053-054	Hebrews 9.1-10		HEB 9:1-10	HEB 9:1-10			HEB 9:1-10	exact	HEB 9:1-10	exact	auto	
+p508.056	John 10.22-30		JHN 10:22-30	JHN 10:22-30			JHN 10:22-30	exact	JHN 10:22-30	exact	auto	
+p508.064	Matthew 13.31-35		MAT 13:31-35	MAT 13:31-35			MAT 13:31-35	exact	MAT 13:31-35	exact	auto	
+p508.079-080	Matthew 24.27-36			MAT 24:27-36			MAT 24:27-36	exact	MAT 24:27-36	exact	confirmed	the served citation is not this line's own reading (print-citations pairs them by its numbers); the line reads Matthew 24.27-35 (24.36 is a misprint, tonatsooyts-errata.md); the served citation's own printing is p539.071-072, so its numbers stand here
+p508.079-080	Matthew 24.27-35		MAT 24:27-35	MAT 24:27-35			MAT 24:27-35	exact	MAT 24:27-35	exact	confirmed	the misprinted «վ. 36» reads Matthew 24.27-35 (tonatsooyts-errata.md); the words end at 1895 24:35; base = served
+p509.011-012	Proverbs 29.2-7		PRO 29:2-7	PRO 29:2-7			PRO 29:2-7	exact	PRO 29:2-7	exact	auto	
+p509.013-014	Isaiah 18.7		ISA 18:7	ISA 18:7			ISA 18:7	exact	ISA 18:7	exact	auto	
+p509.014-015	Hebrews 2.14-18		HEB 2:14-18	HEB 2:14-18			HEB 2:14-18	exact	HEB 2:14-18	exact	auto	
+p509.017-018	Matthew 2.16-18		MAT 2:16-18	MAT 2:16-18			MAT 2:16-18	exact	MAT 2:16-18	exact	auto	
+p509.017-018	Matthew 2.13-23			MAT 2:13-23			MAT 2:13-23	exact	MAT 2:13-23	exact	confirmed	the served citation is not this line's own reading (print-citations pairs them by containment); the line reads Matthew 2.16-18; the served citation's own printing is p458.088-089 (headed with a book slip; print-citations pairs that line with John 2.12-22), so its numbers stand here
+p509.024-025	Song of Solomon 8.14			SNG 8:14			SNG 8:14	exact	SNG 8:14	exact	decided	the first piece of the reading 8:14 + the Armenian addition (maintainer decision 7)
+p509.024-025	Song of Solomon 9.1-6			SNG 9:1-6			armenian SNG 9:1-6	exact	armenian SNG 9:1-6	exact	decided	the Armenian addition after 8:14, which the 1895 numbers a second 8:1-6, served as chapter 9 (maintainer decision 7); no KJV or NE verse has it
+p509.025-026	Isaiah 27.11-13		ISA 27:11-13	ISA 27:11-13			ISA 27:11-13	exact	ISA 27:11-13	exact	auto	
+p509.027-028	1 Peter 5.8-11		1PE 5:8-11	1PE 5:8-11			1PE 5:8-11	exact	1PE 5:8-11	exact	auto	
+p509.029-030	John 12.24-26		JHN 12:24-26	JHN 12:24-26			JHN 12:24-26	exact	JHN 12:24-26	exact	auto	
+p509.033-034	Romans 4.13-22		ROM 4:13-22	ROM 4:13-22			ROM 4:13-22	exact	ROM 4:13-22	exact	auto	
+p509.035-036	Matthew 10.34-42		MAT 10:34-42	MAT 10:34-42			MAT 10:34-42	exact	MAT 10:34-42	exact	auto	
+p509.048-049	Proverbs 6.1-5		PRO 6:1-5	PRO 6:1-5			PRO 6:1-5	exact	PRO 6:1-5	exact	confirmed	the words are 1895 Proverbs 6.1-5; the Ճաշոց (PDF p526.013) heads 6.1 and reads 6.1-5; KJV = NE = 1895
+p509.050	Isaiah 33.5-8		ISA 33:5-8	ISA 33:5-8			ISA 33:5-8	exact	ISA 33:5-8	exact	auto	
+p509.051-052	Romans 8.18-27		ROM 8:18-27	ROM 8:18-27			ROM 8:18-27	exact	ROM 8:18-27	exact	auto	
+p509.054	Luke 21.12-19		LUK 21:12-19	LUK 21:12-19			LUK 21:12-19	exact	LUK 21:12-19	exact	auto	
+p509.057-058	Romans 5.12-21		ROM 5:12-21	ROM 5:12-21			ROM 5:12-21	exact	ROM 5:12-21	exact	auto	
+p509.060-061	Matthew 11.25-30		MAT 11:25-30	MAT 11:25-30			MAT 11:25-30	exact	MAT 11:25-30	exact	auto	
+p509.067	Wisdom 2.23-3.8		WIS 2:23-3:8	WIS 2:23-3:8			WIS 2:23-3:8	exact	WIS 2:23-3:8	exact	auto	
+p509.068-069	Isaiah 57.15-16		ISA 57:15-16	ISA 57:15-16			ISA 57:15-16	exact	ISA 57:15-16	exact	auto	
+p509.070-071	Hebrews 13.7-9		HEB 13:7-9	HEB 13:7-9			HEB 13:7-9	exact	HEB 13:7-9	exact	auto	
+p509.073	Matthew 10.16-22		MAT 10:16-22	MAT 10:16-22			MAT 10:16-22	exact	MAT 10:16-22	exact	auto	
+p509.080	Isaiah 1.1-15		ISA 1:2-15	ISA 1:1-15		heading	ISA 1:1-15	exact	ISA 1:1-15	exact	decided	maintainer ruling: the heading verse is included; the Ճաշոց (PDF p529.006) heads 1.1 and reads 1.2-15; KJV = NE = 1895
+p509.082-083	Romans 6.12-23		ROM 6:12-23	ROM 6:12-23			ROM 6:12-23	exact	ROM 6:12-23	exact	auto	
+p509.084-085	Matthew 12.1-8		MAT 12:1-8	MAT 12:1-8			MAT 12:1-8	exact	MAT 12:1-8	exact	auto	
+p510.009-010	Wisdom 8.7-10		WIS 8:7-10	WIS 8:7-10			WIS 8:7-10	exact	WIS 8:7-10	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p530.054) heads 8.7 and reads 8.7-10; KJV = NE = 1895
+p510.011	Nahum 1.7-9		NAM 1:7-9	NAM 1:7-9			NAM 1:7-9	exact	NAM 1:7-9	exact	auto	
+p510.012-013	1 Corinthians 12.4-11		1CO 12:4-11	1CO 12:4-11			1CO 12:4-11	exact	1CO 12:4-11	exact	auto	
+p510.015	Mark 6.45-52		MRK 6:45-52	MRK 6:45-52			MRK 6:45-52	exact	MRK 6:45-52	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p531.019) heads 6.45 and reads 6.45-52; KJV = NE = 1895
+p510.024-025	Proverbs 16.9-17		PRO 16:9-17	PRO 16:9-17			PRO 16:9-17	exact	PRO 16:9-17	exact	auto	
+p510.026-027	Baruch 3.31-4.4		BAR 3:31-4:4	BAR 3:31-4:4			BAR 3:31-4:4	exact	BAR 3:31-4:4	exact	auto	
+p510.028	1 Timothy 2.1-7		1TI 2:1-7	1TI 2:1-7			1TI 2:1-7	exact	1TI 2:1-7	exact	auto	
+p510.030-031	Luke 7.1-10		LUK 7:1-10	LUK 7:1-10			LUK 7:1-10	exact	LUK 7:1-10	exact	auto	
+p510.034-035	Romans 7.1-11		ROM 7:1-11	ROM 7:1-11			ROM 7:1-11	exact	ROM 7:1-11	exact	auto	
+p510.036-037	Matthew 12.9-15		MAT 12:9-15	MAT 12:9-15			MAT 12:9-15	exact	MAT 12:9-15	exact	auto	
+p510.043	Wisdom 6.11-21		WIS 6:11-21	WIS 6:11-21			WIS 6:10-20	exact	WIS 6:11-21	exact	confirmed	from 6:3 the 1895 = NE = KJV + 1
+p510.044-045	2 Corinthians 6.1-10		2CO 6:1-10	2CO 6:1-10			2CO 6:1-10	exact	2CO 6:1-10	exact	auto	
+p510.046-047	John 16.1-5		JHN 16:1-4	JHN 16:1-4	John 16.1-4		JHN 16:1-4	exact	JHN 16:1-4	exact	confirmed	the words end at 1895 16:4 (= KJV = NE 16:4); the print's 5 matches no witness's end
+p510.050-051	Romans 7.12-25		ROM 7:12-25	ROM 7:12-25			ROM 7:12-25	exact	ROM 7:12-25	exact	auto	
+p510.052-053	Matthew 12.15-21		MAT 12:15-21	MAT 12:15-21			MAT 12:15-21	exact	MAT 12:15-21	exact	auto	
+p510.065-066	Wisdom 4.7-15		WIS 4:7-15	WIS 4:7-15			WIS 4:7-15	exact	WIS 4:7-15	exact	auto	
+p510.067-068	Micah 7.7-10		MIC 7:7-10	MIC 7:7-10			MIC 7:7-10	exact	MIC 7:7-10	exact	auto	
+p510.068-069	Acts 20.22-32		ACT 20:22-32	ACT 20:22-32			ACT 20:22-32	exact	ACT 20:22-32	exact	confirmed	the words are 1895 Acts 20.22-32; the Ճաշոց (PDF p536.015) heads 20.22 and reads 20.22-32; KJV = NE = 1895
+p510.071	John 10.11-16		JHN 10:11-16	JHN 10:11-16			JHN 10:11-16	exact	JHN 10:11-16	exact	auto	
+p510.080-081	Isaiah 1.21-31		ISA 1:21-31	ISA 1:21-31			ISA 1:21-31	exact	ISA 1:21-31	exact	auto	
+p510.082-083	Romans 7.25-8.11		ROM 7:25-8:11	ROM 7:25-8:11			ROM 7:25-8:11	exact	ROM 7:25-8:11	exact	auto	
+p510.085	Matthew 12.38-45		MAT 12:38-45	MAT 12:38-45			MAT 12:38-45	exact	MAT 12:38-45	exact	auto	
+p511.007	Wisdom 3.1-8		WIS 3:1-8	WIS 3:1-8			WIS 3:1-8	exact	WIS 3:1-8	exact	auto	
+p511.008-009	Isaiah 48.16-17		ISA 48:16-17	ISA 48:16-17			ISA 48:16-17	exact	ISA 48:16-17	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p538.068) heads 48.16 and reads 48.16-17; KJV = NE = 1895
+p511.010-011	2 Timothy 3.10-15		2TI 3:10-15	2TI 3:10-15			2TI 3:10-15	exact	2TI 3:10-15	exact	auto	
+p511.012-013	John 15.11-16		JHN 15:11-16	JHN 15:11-16			JHN 15:11-16	exact	JHN 15:11-16	exact	auto	
+p511.023-024	Daniel 2.1-49		DAN 2:1-49	DAN 2:1-49			DAN 2:1-49	exact	DAN 2:1-49	exact	auto	
+p511.025-026	Hebrews 11.32-40		HEB 11:32-40	HEB 11:32-40			HEB 11:32-40	exact	HEB 11:32-40	exact	auto	
+p511.027-028	Matthew 24.9-15		MAT 24:9-15	MAT 24:9-15			MAT 24:9-15	exact	MAT 24:9-15	exact	auto	
+p511.031-032	Romans 9.1-16		ROM 9:1-16	ROM 9:1-16			ROM 9:1-16	exact	ROM 9:1-16	exact	auto	
+p511.033-034	Matthew 13.1-8		MAT 13:1-8	MAT 13:1-8			MAT 13:1-8	exact	MAT 13:1-8	exact	auto	
+p511.039-040	Wisdom 8.7-10		WIS 8:7-10	WIS 8:7-10			WIS 8:7-10	exact	WIS 8:7-10	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p530.054) heads 8.7 and reads 8.7-10; KJV = NE = 1895
+p511.041-042	Isaiah 61.6-9		ISA 61:6-10	ISA 61:6-10	Isaiah 61.6-10	partial-end	ISA 61:6-10	exact	ISA 61:6-10	exact	confirmed	the words end inside 1895 61:10 (its first clause), as in KJV and NE 61:10
+p511.043-044	1 Corinthians 12.4-11		1CO 12:4-11	1CO 12:4-11			1CO 12:4-11	exact	1CO 12:4-11	exact	auto	
+p511.045-046	Luke 12.32-40		LUK 12:32-40	LUK 12:32-40			LUK 12:32-40	exact	LUK 12:32-40	exact	auto	
+p511.049-050	Romans 9.17-27		ROM 9:17-27	ROM 9:17-27			ROM 9:17-27	exact	ROM 9:17-27	exact	auto	
+p511.052	Matthew 13.16-23		MAT 13:16-23	MAT 13:16-23			MAT 13:16-23	exact	MAT 13:16-23	exact	auto	
+p511.061	Wisdom 6.2-10		WIS 6:2-10	WIS 6:2-10			WIS 6:1-9	exact	WIS 6:1-10	exact	confirmed	the 1895 has no 6:1: its 6:2 = KJV 6:1 = NE 6:1-2; 6:10 = KJV 6:9 = NE 6:10
+p511.062-063	Isaiah 45.1-3		ISA 45:1-3	ISA 45:1-3			ISA 45:1-3	exact	ISA 45:1-3	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p545.071) heads 45.1 and reads 45.1-3; KJV = NE = 1895
+p511.064-065	1 Timothy 2.1-7		1TI 2:1-7	1TI 2:1-7			1TI 2:1-7	exact	1TI 2:1-7	exact	auto	
+p511.066-067	Luke 11.14-23		LUK 11:14-23	LUK 11:14-23			LUK 11:14-23	exact	LUK 11:14-23	exact	auto	
+p511.078-079	Luke 1.26-38		LUK 1:26-38	LUK 1:26-38			LUK 1:26-38	exact	LUK 1:26-38	exact	auto	
+p511.083-084	Isaiah 2.5-11		ISA 2:5-11	ISA 2:5-11			ISA 2:5-11	exact	ISA 2:5-11	exact	auto	
+p511.086	Romans 9.30-10.4		ROM 9:30-10:4	ROM 9:30-10:4			ROM 9:30-10:4	exact	ROM 9:30-10:4	exact	auto	
+p511.088-089	Matthew 13.24-30		MAT 13:24-30	MAT 13:24-30			MAT 13:24-30	exact	MAT 13:24-30	exact	auto	
+p512.005-006	Proverbs 1.1-9		PRO 1:2-9	PRO 1:1-9		heading	PRO 1:1-9	exact	PRO 1:1-9	exact	decided	maintainer ruling: the heading verse is included; the Ճաշոց (PDF p182.055) heads 1.1 and reads 1.2-9; KJV = NE = 1895
+p512.007-008	Isaiah 41.1-3		ISA 41:1-3	ISA 41:1-3			ISA 41:1-3	exact	ISA 41:1-3	exact	confirmed	1895 41:1-3 = KJV = NE
+p512.009-010	Hebrews 12.1-7		HEB 12:1-7	HEB 12:1-7			HEB 12:1-7	exact	HEB 12:1-7	exact	auto	
+p512.012	Mark 13.9-13		MRK 13:9-13	MRK 13:9-13			MRK 13:9-13	exact	MRK 13:9-13	exact	auto	
+p512.019	Zechariah 3.7-4.9		ZEC 3:7-4:9	ZEC 3:7-4:9			ZEC 3:7-4:9	exact	ZEC 3:7-4:9	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p521.020) heads 3.7 and reads 3.7-4.9; KJV = NE = 1895
+p512.023	1 Corinthians 12.28-13.3		1CO 12:28-13:3	1CO 12:28-13:3			1CO 12:28-13:3	exact	1CO 12:28-13:3	exact	auto	
+p512.025-026	Matthew 23.34-39		MAT 23:34-39	MAT 23:34-39			MAT 23:34-39	exact	MAT 23:34-39	exact	auto	
+p512.029-030	Romans 10.5-17		ROM 10:5-17	ROM 10:5-17			ROM 10:5-17	exact	ROM 10:5-17	exact	auto	
+p512.032-033	Matthew 13.31-42		MAT 13:31-42	MAT 13:31-42			MAT 13:31-42	exact	MAT 13:31-42	exact	auto	
+p512.041-042	2 Kings 13.14-21		2KI 13:14-21	2KI 13:14-21			2KI 13:14-21	exact	2KI 13:14-21	exact	auto	
+p512.043-044	1 Corinthians 2.6-10		1CO 2:6-10	1CO 2:6-10			1CO 2:6-10	exact	1CO 2:6-10	exact	auto	
+p512.045-046	Luke 4.25-30		LUK 4:25-30	LUK 4:25-30			LUK 4:25-30	exact	LUK 4:25-30	exact	auto	
+p512.049-050	Romans 11.1-12		ROM 11:1-12	ROM 11:1-12			ROM 11:1-12	exact	ROM 11:1-12	exact	auto	
+p512.051-052	Matthew 13.43-52		MAT 13:43-52	MAT 13:43-52			MAT 13:43-52	exact	MAT 13:43-52	exact	auto	
+p512.061-062	Wisdom 9.9-10.2		WIS 9:9-10:2	WIS 9:9-10:2			WIS 9:9-10:2	exact	WIS 9:9-10:2	exact	auto	
+p512.063	Exodus 15.23-27		EXO 15:23-27	EXO 15:23-27			EXO 15:23-27	exact	EXO 15:23-27	exact	confirmed	the words are 1895 Exodus 15.23-27; the Ճաշոց (PDF p555.060) heads 15.23 and reads 15.23-27; KJV = NE = 1895
+p512.066-067	1 Thessalonians 2.9-16		1TH 2:9-16	1TH 2:9-16			1TH 2:9-16	exact	1TH 2:9-16	exact	auto	
+p512.068-069	Matthew 9.36-10.7		MAT 9:36-10:7	MAT 9:36-10:7			MAT 9:36-10:7	exact	MAT 9:36-10:7	exact	auto	
+p512.077-078	Isaiah 3.1-11		ISA 3:1-11	ISA 3:1-11			ISA 3:1-11	exact	ISA 3:1-11	exact	auto	
+p512.079	Romans 11.13-24		ROM 11:13-24	ROM 11:13-24			ROM 11:13-24	exact	ROM 11:13-24	exact	auto	
+p512.081-082	Matthew 14.13-21		MAT 14:13-21	MAT 14:13-21			MAT 14:13-21	exact	MAT 14:13-21	exact	auto	
+p512.088-089	Romans 11.25-36		ROM 11:25-36	ROM 11:25-36			ROM 11:25-36	exact	ROM 11:25-36	exact	auto	
+p512.091-092	Matthew 14.22-36		MAT 14:22-36	MAT 14:22-36			MAT 14:22-36	exact	MAT 14:22-36	exact	auto	
+p513.003-004	Romans 15.1-13		ROM 15:1-13	ROM 15:1-13			ROM 15:1-13	exact	ROM 15:1-13	exact	auto	
+p513.006	Matthew 15.1-20		MAT 15:1-20	MAT 15:1-20			MAT 15:1-20	exact	MAT 15:1-20	exact	auto	
+p513.010-011	Romans 15.14-29		ROM 15:14-29	ROM 15:14-29			ROM 15:14-29	exact	ROM 15:14-29	exact	auto	
+p513.013-014	Matthew 15.21-28		MAT 15:21-28	MAT 15:21-28			MAT 15:21-28	exact	MAT 15:21-28	exact	auto	
+p513.017-018	Romans 15.30-16.16		ROM 15:30-16:16	ROM 15:30-16:16			ROM 15:30-16:16	exact	ROM 15:30-16:16	exact	auto	
+p513.019-020	Matthew 15.29-38		MAT 15:29-38	MAT 15:29-38			MAT 15:29-38	exact	MAT 15:29-38	exact	auto	
+p513.024-025	Romans 16.17-27		ROM 16:17-26	ROM 16:17-26	Romans 16.17-26		ROM 16:17-23 + ROM 16:25-27	exact	ROM 16:17-26	exact	confirmed	the words end with the doxology, 1895 16:24-26 (16:27 is the grace, not read); the KJV reads the grace at 16:24 and the doxology at 16:25-27; NE = 1895
+p513.027	Matthew 15.39-16.12		MAT 15:39-16:12	MAT 15:39-16:12			MAT 15:39-16:12	exact	MAT 15:39-16:12	exact	confirmed	rubric absorbed; the Ճաշոց (PDF p563.023) heads 15.39 and reads 15.39-16.12; KJV = NE = 1895
+p513.040-041	Exodus 25.10-14		EXO 25:10-14	EXO 25:10-14			EXO 25:10-14	exact	EXO 25:10-14	exact	confirmed	the words are 1895 Exodus 25.10-14; the Ճաշոց (PDF p563.066) heads 25.10 and reads 25.10-14; KJV = NE = 1895
+p513.042-043	Joshua 3.14-4.18		JOS 3:14-4:18	JOS 3:14-4:18			JOS 3:14-4:18	exact	JOS 3:14-4:18	exact	auto	
+p513.044-045	1 Samuel 6.18-7.2		1SA 6:19-7:2	1SA 6:19-7:2	1 Samuel 6.19-7.2	partial-end	1SA 6:19-7:2	exact	1SA 6:18-7:2	exact	confirmed	the words start at 1895 6:19 = KJV 6:19, which NE begins at 6:18's last sentence; they end inside 7:2
+p513.045-046	2 Samuel 6.12-19		2SA 6:12-19	2SA 6:12-19			2SA 6:12-19	exact	2SA 6:12-19	exact	auto	
+p513.049-050	Hebrews 9.1-10		HEB 9:1-10	HEB 9:1-10			HEB 9:1-10	exact	HEB 9:1-10	exact	auto	
+p513.051-052	Matthew 5.17-20		MAT 5:17-20	MAT 5:17-20			MAT 5:17-20	exact	MAT 5:17-20	exact	auto	
+p515.022-023	Ecclesiastes 11.9-12.7		ECC 11:9-12:7	ECC 11:9-12:7			ECC 11:9-12:7	exact	ECC 11:9-12:7	exact	auto	
+p515.024-025	Isaiah 33.20-22		ISA 33:20-22	ISA 33:20-22			ISA 33:20-22	exact	ISA 33:20-22	exact	auto	
+p515.026-027	2 Peter 1.12-19		2PE 1:12-19	2PE 1:12-19			2PE 1:12-19	exact	2PE 1:12-19	exact	auto	
+p515.029	Mark 8.27-9.12		MRK 8:27-9:12	MRK 8:27-9:12			MRK 8:27-9:13	exact	MRK 8:27-9:12	exact	confirmed	the 1895 ends chapter 8 one verse later (8:39 = KJV 9:1); 9:12 = KJV 9:13; NE = 1895
+p515.040-041	Wisdom 7.25-8.4		WIS 7:25-8:4	WIS 7:25-8:4			WIS 7:25-8:4	exact	WIS 7:25-8:4	exact	confirmed	the words are 1895 Wisdom 7.25-8.4; the Ճաշոց (PDF p569.065) heads 7.25 and reads 7.25-8.4; KJV = NE = 1895
+p515.042-043	Zechariah 14.16-21		ZEC 14:16-21	ZEC 14:16-21			ZEC 14:16-21	exact	ZEC 14:16-21	exact	auto	
+p515.044	1 John 1.1-7		1JN 1:1-7	1JN 1:1-7			1JN 1:1-7	exact	1JN 1:1-7	exact	auto	
+p515.046-047	Matthew 16.13-17.13		MAT 16:13-17:13	MAT 16:13-17:13			MAT 16:13-17:13	exact	MAT 16:13-17:13	exact	auto	
+p515.053-054	Matthew 17.14-20		MAT 17:14-20	MAT 17:14-20			MAT 17:14-21	exact	MAT 17:14-20	exact	confirmed	the 1895's 17:20 holds KJV 17:20-21; NE = 1895
+p515.058-059	Mark 8.39-9.12		MRK 8:39-9:12	MRK 8:39-9:12			MRK 9:1-13	exact	MRK 8:39-9:12	exact	confirmed	1895 8:39 = KJV 9:1; 9:12 = KJV 9:13; NE = 1895
+p515.061	John 7.1-13		JHN 7:1-13	JHN 7:1-13			JHN 7:1-13	exact	JHN 7:1-13	exact	auto	
+p516.008	Exodus 24.12-18		EXO 24:12-18	EXO 24:12-18			EXO 24:12-18	exact	EXO 24:12-18	exact	auto	
+p516.009-010	1 Kings 19.11-16		1KI 19:11-16	1KI 19:11-16			1KI 19:11-16	exact	1KI 19:11-16	exact	confirmed	subject supplied; the Ճաշոց (PDF p573.048) heads 19.11 and reads 19.11-16; KJV = NE = 1895
+p516.011	Isaiah 40.9-17		ISA 40:9-17	ISA 40:9-17			ISA 40:9-17	exact	ISA 40:9-17	exact	auto	
+p516.012-013	Hebrews 12.18-27		HEB 12:18-27	HEB 12:18-27			HEB 12:18-27	exact	HEB 12:18-27	exact	auto	
+p516.015-016	Luke 9.18-36		LUK 9:18-36	LUK 9:18-36			LUK 9:18-36	exact	LUK 9:18-36	exact	auto	
+p516.028-029	Exodus 19.9-13		EXO 19:9-13	EXO 19:9-13			EXO 19:9-13	exact	EXO 19:9-13	exact	auto	
+p516.030-031	2 Kings 2.9-12		2KI 2:9-12	2KI 2:9-12			2KI 2:9-12	exact	2KI 2:9-12	exact	auto	
+p516.032-033	1 John 5.9-12		1JN 5:9-12	1JN 5:9-12			1JN 5:9-12	exact	1JN 5:9-12	exact	auto	
+p516.034-035	John 1.1-17		JHN 1:1-17	JHN 1:1-17			JHN 1:1-17	exact	JHN 1:1-17	exact	auto	
+p516.054	Exodus 19.16-20		EXO 19:16-20	EXO 19:16-20			EXO 19:16-20	exact	EXO 19:16-20	exact	auto	
+p516.055-056	1 Kings 19.11-16		1KI 19:11-16	1KI 19:11-16			1KI 19:11-16	exact	1KI 19:11-16	exact	confirmed	the print names another book; the words and numbers are the 1895's; the Ճաշոց (PDF p584.002) heads 19.11 and reads 19.11-16; KJV = NE = 1895
+p516.057-058	Hebrews 12.18-27		HEB 12:18-27	HEB 12:18-27			HEB 12:18-27	exact	HEB 12:18-27	exact	auto	
+p516.060	Luke 9.27-36		LUK 9:27-36	LUK 9:27-36			LUK 9:27-36	exact	LUK 9:27-36	exact	auto	
+p516.074-075	1 Corinthians 1.1-9			1CO 1:1-9			1CO 1:1-9	exact	1CO 1:1-9	exact	decided	maintainer ruling: kept 1.1-9 (the printed «վ. 6» words end at 1:7 or 1:8); the Ճաշոց reads 1:1-9; 1895 = KJV = NE
+p516.077-078	Matthew 17.21-18.4		MAT 17:21-18:4	MAT 17:21-18:4			MAT 17:22-18:4	exact	MAT 17:21-18:4	exact	confirmed	1895 17:21 = KJV 17:22; NE = 1895
+p516.086-087	Isaiah 6.1-10		ISA 6:1-10	ISA 6:1-10			ISA 6:1-10	exact	ISA 6:1-10	exact	auto	
+p516.090-091	Hebrews 11.32-40		HEB 11:32-40	HEB 11:32-40			HEB 11:32-40	exact	HEB 11:32-40	exact	auto	
+p516.092-093	Luke 4.14-23			LUK 4:14-23			LUK 4:14-23	exact	LUK 4:14-23	exact	confirmed	the served citation is not this line's own reading (print-citations pairs them by its numbers); the line reads Luke 4.14-22 (4.23 is a misprint, tonatsooyts-errata.md); the served citation's own printing is p538.065-066, so its numbers stand here
+p516.092-093	Luke 4.14-22		LUK 4:14-22	LUK 4:14-22			LUK 4:14-22	exact	LUK 4:14-22	exact	auto	
+p517.003-004	1 Corinthians 1.10-18		1CO 1:10-18	1CO 1:10-18			1CO 1:10-18	exact	1CO 1:10-18	exact	auto	
+p517.006	Matthew 18.2-9		MAT 18:2-9	MAT 18:2-9			MAT 18:2-9	exact	MAT 18:2-9	exact	auto	
+p517.026-027	Wisdom 1.1-7		WIS 1:1-7	WIS 1:1-7			WIS 1:1-7	exact	WIS 1:1-7	exact	auto	
+p517.028-029	Jeremiah 16.16-21		JER 16:16-21	JER 16:16-21			JER 16:16-21	exact	JER 16:16-21	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p588.067) heads 16.16 and reads 16.16-21; KJV = NE = 1895
+p517.030-031	1 Corinthians 12.28-13.10		1CO 12:28-13:10	1CO 12:28-13:10			1CO 12:28-13:10	exact	1CO 12:28-13:10	exact	auto	
+p517.033-034	Luke 9.1-6		LUK 9:1-6	LUK 9:1-6			LUK 9:1-6	exact	LUK 9:1-6	exact	auto	
+p517.041-042	Isaiah 3.16-4.1		ISA 3:16-4:1	ISA 3:16-4:1			ISA 3:16-4:1	exact	ISA 3:16-4:1	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p589.084) heads 3.16 and reads 3.16-4.1; KJV = NE = 1895
+p517.043-044	1 Corinthians 1.25-30		1CO 1:25-30	1CO 1:25-30			1CO 1:25-30	exact	1CO 1:25-30	exact	auto	
+p517.046-047	Matthew 18.10-14		MAT 18:10-14	MAT 18:10-14			MAT 18:10-14	exact	MAT 18:10-14	exact	auto	
+p517.058-059	Isaiah 46.12-13		ISA 46:12-13	ISA 46:12-13			ISA 46:12-13	exact	ISA 46:12-13	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p591.007) heads 46.12 and reads 46.12-13; KJV = NE = 1895
+p517.060-061	Galatians 3.13-22		GAL 3:13-22	GAL 3:13-22			GAL 3:13-22	exact	GAL 3:13-22	exact	auto	
+p517.062-063	Luke 15.1-10		LUK 15:1-10	LUK 15:1-10			LUK 15:1-10	exact	LUK 15:1-10	exact	auto	
+p517.070	Proverbs 8.1-4		PRO 8:1-4	PRO 8:1-4			PRO 8:1-4	exact	PRO 8:1-4	exact	auto	
+p517.071-072	Malachi 2.5-7		MAL 2:5-7	MAL 2:5-7			MAL 2:5-7	exact	MAL 2:5-7	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p592.021) heads 2.5 and reads 2.5-7; KJV = NE = 1895
+p517.073	1 Peter 5.1-7		1PE 5:1-7	1PE 5:1-7			1PE 5:1-7	exact	1PE 5:1-7	exact	auto	
+p517.075-076	John 16.33-17.8		JHN 16:33-17:8	JHN 16:33-17:8			JHN 16:33-17:8	exact	JHN 16:33-17:8	exact	auto	
+p517.079-080	1 Corinthians 2.12-3.10		1CO 2:12-3:10	1CO 2:12-3:10			1CO 2:12-3:10	exact	1CO 2:12-3:10	exact	auto	
+p517.082	Matthew 18.15-22		MAT 18:15-22	MAT 18:15-22			MAT 18:15-22	exact	MAT 18:15-22	exact	auto	
+p518.008-009	Genesis 14.14-20			GEN 14:14-20			GEN 14:14-20	exact	GEN 14:14-20	exact	decided	the words are 1895 Genesis 14.14-20; KJV = NE = 1895
+p518.008-009	Genesis 25.7-11			GEN 25:7-11			GEN 25:7-11	exact	GEN 25:7-11	exact	decided	the words are 1895 Genesis 25.7-11; KJV = NE = 1895
+p518.008-009	Genesis 35.27-29			GEN 35:27-29			GEN 35:27-29	exact	GEN 35:27-29	exact	decided	the words are 1895 Genesis 35.27-29; KJV = NE = 1895
+p518.008-009	Genesis 4.1-8			GEN 4:1-8			GEN 4:1-8	exact	GEN 4:1-8	exact	decided	the words are 1895 Genesis 4.1-8; KJV = NE = 1895
+p518.008-009	Genesis 49.32-50.13			GEN 49:32-50:13			GEN 49:33-50:13	exact	GEN 49:32-50:13	exact	decided	Holy Forefathers: served as the Ճաշոց's excerpts (maintainer, 2026-12-18); the 1895 counts 32 verses in Genesis 49: its 49:32 = KJV 49:33 = NE 49:32
+p518.008-009	Genesis 5.23-24			GEN 5:23-24			GEN 5:23-24	exact	GEN 5:23-24	exact	decided	the words are 1895 Genesis 5.23-24; KJV = NE = 1895
+p518.008-009	Genesis 5.3-11			GEN 5:3-11			GEN 5:3-11	exact	GEN 5:3-11	exact	decided	the words are 1895 Genesis 5.3-11; KJV = NE = 1895
+p518.008-009	Genesis 5.32			GEN 5:32			GEN 5:32	exact	GEN 5:32	exact	decided	the words are 1895 Genesis 5.32; KJV = NE = 1895
+p518.008-009	Genesis 50.24-26			GEN 50:24-26			GEN 50:24-26	exact	GEN 50:24-26	exact	decided	the words are 1895 Genesis 50.24-26; KJV = NE = 1895
+p518.008-009	Genesis 9.28-29			GEN 9:28-29			GEN 9:28-29	exact	GEN 9:28-29	exact	decided	the words are 1895 Genesis 9.28-29; KJV = NE = 1895
+p518.011	Numbers 20.23-30		NUM 20:23-29	NUM 20:23-29	Numbers 20.23-29		NUM 20:23-29	exact	NUM 20:23-30	exact	confirmed	the words end at 1895 20:29 = KJV 20:29 = NE 20:30
+p518.012-013	Deuteronomy 34.5-12		DEU 34:5-12	DEU 34:5-12			DEU 34:5-12	exact	DEU 34:5-12	exact	auto	
+p518.014-015	Joshua 24.29-33		JOS 24:29-33	JOS 24:29-33		partial-end	JOS 24:29-33	exact	JOS 24:29-33	exact	confirmed	the words end inside the 1895's 24:33, before the Septuagint's addition; the 1895 (and NE) order 24:29-31 as KJV 24:31, 24:29, 24:30: the same five verses
+p518.016-017	1 Samuel 15.34-35			1SA 15:34-35			1SA 15:34-35	exact	1SA 15:34-35	exact	decided	Holy Forefathers: the first piece of the excerpt (maintainer, 2026-12-18); 1895 = KJV = NE
+p518.018-019	Hebrews 11.1-31		HEB 11:1-31	HEB 11:1-31			HEB 11:1-31	exact	HEB 11:1-31	exact	auto	
+p518.021-022	Luke 20.34-40		LUK 20:34-40	LUK 20:34-40			LUK 20:34-40	exact	LUK 20:34-40	exact	confirmed	the words are 1895 Luke 20.34-40; the Ճաշոց (PDF p598.026) heads 20.34 and reads 20.34-40; KJV = NE = 1895
+p518.025-026	1 Corinthians 5.9-6.10		1CO 5:9-6:10	1CO 5:9-6:10			1CO 5:9-6:10	exact	1CO 5:9-6:10	exact	auto	
+p518.027-028	Matthew 18.23-35		MAT 18:23-35	MAT 18:23-35			MAT 18:23-35	exact	MAT 18:23-35	exact	auto	
+p518.038-039	Jeremiah 17.7-8		JER 17:7-8	JER 17:7-8			JER 17:7-8	exact	JER 17:7-8	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p599.063) heads 17.7 and reads 17.7-8; KJV = NE = 1895
+p518.040-041	Isaiah 61.3-7		ISA 61:3-7	ISA 61:3-7			ISA 61:3-7	exact	ISA 61:3-7	exact	auto	
+p518.042-043	2 Timothy 1.6-14		2TI 1:6-14	2TI 1:6-14			2TI 1:6-14	exact	2TI 1:6-14	exact	auto	
+p518.045	Luke 11.29-32		LUK 11:29-32	LUK 11:29-32			LUK 11:29-32	exact	LUK 11:29-32	exact	auto	
+p518.053	Isaiah 5.1-10		ISA 5:1-10	ISA 5:1-10			ISA 5:1-10	exact	ISA 5:1-10	exact	auto	
+p518.055-056	1 Corinthians 6.18-7.11		1CO 6:18-7:11	1CO 6:18-7:11			1CO 6:18-7:11	exact	1CO 6:18-7:11	exact	auto	
+p518.057-058	Matthew 19.3-12		MAT 19:3-12	MAT 19:3-12			MAT 19:3-12	exact	MAT 19:3-12	exact	auto	
+p518.065-066	Proverbs 29.2-7		PRO 29:2-7	PRO 29:2-7			PRO 29:2-7	exact	PRO 29:2-7	exact	auto	
+p518.067-068	2 Maccabees 6.18-7.42		2MA 6:18-7:42	2MA 6:18-7:42			2MA 6:18-7:42	exact	2MA 6:18-7:42	exact	auto	
+p518.069-070	Hebrews 11.32-40		HEB 11:32-40	HEB 11:32-40			HEB 11:32-40	exact	HEB 11:32-40	exact	auto	
+p518.071-072	Matthew 5.17-20		MAT 5:17-20	MAT 5:17-20			MAT 5:17-20	exact	MAT 5:17-20	exact	auto	
+p518.084	Hosea 10.11-12		HOS 10:11-12	HOS 10:11-12			HOS 10:11-12	exact	HOS 10:11-12	exact	confirmed	the words are 1895 Hosea 10.11-12; the Ճաշոց (PDF p56.011) heads 10.12 and reads 10.12; KJV = NE = 1895
+p518.085-086	Amos 5.10-14		AMO 5:10-14	AMO 5:10-14			AMO 5:10-14	exact	AMO 5:10-14	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p56.019) heads 5.10 and reads 5.10-14; KJV = NE = 1895
+p518.087-088	Micah 7.7-9		MIC 7:7-9	MIC 7:7-9			MIC 7:7-9	exact	MIC 7:7-9	exact	auto	
+p518.089-090	Joel 2.12-13		JOL 2:12-13	JOL 2:12-13			JOL 2:12-13	exact	JOL 2:12-13	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p606.052) heads 2.12 and reads 2.12-13; KJV = NE = 1895
+p518.091-092	Obadiah 1.21		OBA 1:21	OBA 1:21			OBA 1:21	exact	OBA 1:21	exact	decided	maintainer decision (2026-12-22, print-serve): after the formula the words are 1895 1:21; the Ճաշոց (PDF p606.061-065) reads 1:21 only; 1895 = KJV = NE
+p518.093-p519.001	Jonah 4.2		JON 4:2	JON 4:2			JON 4:2	exact	JON 4:2	exact	auto	
+p519.002-003	Nahum 1.7-9		NAM 1:7-9	NAM 1:7-9			NAM 1:7-9	exact	NAM 1:7-9	exact	auto	
+p519.004	Habakkuk 1.1-3		HAB 1:2-3	HAB 1:1-3		heading	HAB 1:1-3	exact	HAB 1:1-3	exact	decided	maintainer ruling: the heading verse is included; the Ճաշոց (PDF p607.002) heads 1.1 and reads 1.2-3; KJV = NE = 1895
+p519.006	Zephaniah 1.7-8		ZEP 1:7-8	ZEP 1:7-8			ZEP 1:7-8	exact	ZEP 1:7-8	exact	auto	
+p519.007-008	Haggai 2.7-10		HAG 2:6-9	HAG 2:6-9	Haggai 2.6-9		HAG 2:6-9	exact	HAG 2:7-10	exact	confirmed	the words are 1895 2:6-9 = KJV 2:6-9 = NE 2:7-10
+p519.009-010	Zechariah 7.9-13		ZEC 7:9-13	ZEC 7:9-13			ZEC 7:9-13	exact	ZEC 7:9-13	exact	auto	
+p519.011-012	Malachi 1.4-6		MAL 1:4-6	MAL 1:4-6		partial-start	MAL 1:4-6	exact	MAL 1:4-6	exact	confirmed	the words are 1895 Malachi 1.4-6; the Ճաշոց (PDF p607.037) heads 1.6 and reads 1.6; KJV = NE = 1895
+p519.013-014	Romans 11.2-5		ROM 11:2-5	ROM 11:2-5			ROM 11:2-5	exact	ROM 11:2-5	exact	auto	
+p519.015-016	Luke 13.31-35		LUK 13:31-35	LUK 13:31-35			LUK 13:31-35	exact	LUK 13:31-35	exact	auto	
+p519.019-020	1 Corinthians 7.25-35		1CO 7:25-35	1CO 7:25-35			1CO 7:25-35	exact	1CO 7:25-35	exact	auto	
+p519.022-023	Matthew 19.13-26		MAT 19:13-26	MAT 19:13-26			MAT 19:13-26	exact	MAT 19:13-26	exact	auto	
+p519.027-028	Proverbs 11.30-12.4		PRO 11:30-12:4	PRO 11:30-12:4			PRO 11:30-12:4	exact	PRO 11:30-12:4	exact	auto	
+p519.029-030	Hosea 14.6-9		HOS 14:6-8	HOS 14:6-8	Hosea 14.6-8		HOS 14:5-7	partial	HOS 14:6-9	exact	confirmed	the words end on the 1895's 14:8, whose last word (Ephraim) opens KJV 14:8 (left out: KJV 14:5-7 hold the rest); NE ends that sentence in 14:9
+p519.031-032	2 Corinthians 4.6-14		2CO 4:6-14	2CO 4:6-14			2CO 4:6-14	exact	2CO 4:6-14	exact	auto	
+p519.033-034	Luke 12.2-10		LUK 12:2-10	LUK 12:2-10			LUK 12:2-10	exact	LUK 12:2-10	exact	confirmed	locator artifact; the Ճաշոց (PDF p609.066) heads 12.2 and reads 12.2-10; KJV = NE = 1895
+p519.037	1 Corinthians 11.1-16		1CO 11:1-16	1CO 11:1-16			1CO 11:1-16	exact	1CO 11:1-16	exact	auto	
+p519.039-040	Mark 1.35-45		MRK 1:35-45	MRK 1:35-45			MRK 1:35-45	exact	MRK 1:35-45	exact	auto	
+p519.057-058	Ezekiel 3.16-19		EZK 3:16-19	EZK 3:16-19			EZK 3:16-19	exact	EZK 3:16-19	exact	auto	
+p519.059	2 Timothy 1.6-14		2TI 1:6-14	2TI 1:6-14			2TI 1:6-14	exact	2TI 1:6-14	exact	auto	
+p519.061-062	Luke 10.16-20		LUK 10:16-20	LUK 10:16-20			LUK 10:16-20	exact	LUK 10:16-20	exact	auto	
+p519.068-069	Isaiah 7.1-9		ISA 7:1-9	ISA 7:1-9			ISA 7:1-9	exact	ISA 7:1-9	exact	auto	
+p519.070-071	1 Corinthians 13.11-14.5		1CO 13:11-14:5	1CO 13:11-14:5			1CO 13:11-14:5	exact	1CO 13:11-14:5	exact	auto	
+p519.073-074	Mark 2.1-12		MRK 2:1-12	MRK 2:1-12			MRK 2:1-12	exact	MRK 2:1-12	exact	auto	
+p519.082-083	1 Corinthians 14.18-25		1CO 14:18-25	1CO 14:18-25			1CO 14:18-25	exact	1CO 14:18-25	exact	auto	
+p519.084-085	Mark 2.13-20		MRK 2:13-20	MRK 2:13-20			MRK 2:13-20	exact	MRK 2:13-20	exact	auto	
+p519.088	1 Corinthians 14.26-40		1CO 14:26-40	1CO 14:26-40			1CO 14:26-40	exact	1CO 14:26-40	exact	auto	
+p519.090-091	Mark 2.23-3.5		MRK 2:23-3:5	MRK 2:23-3:5			MRK 2:23-3:5	exact	MRK 2:23-3:5	exact	auto	
+p520.003-004	1 Corinthians 15.20-33		1CO 15:20-33	1CO 15:20-33			1CO 15:20-33	exact	1CO 15:20-33	exact	auto	
+p520.007-008	Mark 3.6-12		MRK 3:6-12	MRK 3:6-12			MRK 3:6-12	exact	MRK 3:6-12	exact	auto	
+p520.011-012	1 Corinthians 15.34-49		1CO 15:34-49	1CO 15:34-49			1CO 15:34-49	exact	1CO 15:34-49	exact	confirmed	the words are 1895 1 Corinthians 15.34-49; the Ճաշոց (PDF p616.005) heads 15.34 and reads 15.34-49; KJV = NE = 1895
+p520.013-014	Mark 3.20-30		MRK 3:20-30	MRK 3:20-30			MRK 3:20-30	exact	MRK 3:20-30	exact	auto	
+p520.017	1 Corinthians 15.50-57		1CO 15:50-57	1CO 15:50-57			1CO 15:50-57	exact	1CO 15:50-57	exact	auto	
+p520.019-020	Mark 3.31-4.8		MRK 3:31-4:8	MRK 3:31-4:8			MRK 3:31-4:8	exact	MRK 3:31-4:8	exact	auto	
+p520.038-039	Proverbs 3.19-26		PRO 3:19-26	PRO 3:19-26			PRO 3:19-26	exact	PRO 3:19-26	exact	confirmed	the words are 1895 Proverbs 3.19-26; the Ճաշոց (PDF p617.086) heads 3.19 and reads 3.19-26; KJV = NE = 1895
+p520.040-041	Ezekiel 40.3-10		EZK 40:3-10	EZK 40:3-10			EZK 40:3-10	exact	EZK 40:3-10	exact	auto	
+p520.042-043	1 Peter 2.1-10		1PE 2:1-10	1PE 2:1-10			1PE 2:1-10	exact	1PE 2:1-10	exact	auto	
+p520.045	Matthew 16.13-19		MAT 16:13-19	MAT 16:13-19			MAT 16:13-19	exact	MAT 16:13-19	exact	auto	
+p523.019-020	Song of Solomon 4.9-15		SNG 4:9-15	SNG 4:9-15			SNG 4:9-15	exact	SNG 4:9-15	exact	decided	the first piece of the compiled reading 4:9-15 + 9:6 (maintainer decision 7); 1895 = KJV = NE
+p523.019-020	Song of Solomon 9.6			SNG 9:6			armenian SNG 9:6	exact	armenian SNG 9:6	exact	decided	the Armenian addition's sixth verse, served as chapter 9 (maintainer decision 7); no KJV or NE verse has it
+p523.022-023	Isaiah 7.10-16		ISA 7:10-16	ISA 7:10-16			ISA 7:10-16	exact	ISA 7:10-16	exact	auto	
+p523.024-025	Galatians 3.29-4.7		GAL 3:29-4:7	GAL 3:29-4:7			GAL 3:29-4:7	exact	GAL 3:29-4:7	exact	auto	
+p523.026-027	Luke 1.26-38		LUK 1:26-38	LUK 1:26-38			LUK 1:26-38	exact	LUK 1:26-38	exact	auto	
+p523.034-035	John 11.1-46		JHN 11:1-46	JHN 11:1-46			JHN 11:1-46	exact	JHN 11:1-46	exact	auto	
+p523.045-047	Luke 2.1-7		LUK 2:1-7	LUK 2:1-7			LUK 2:1-7	exact	LUK 2:1-7	exact	auto	
+p523.054-055	Proverbs 3.9-10		PRO 3:9-10	PRO 3:9-10			PRO 3:9-10	exact	PRO 3:9-10	exact	auto	
+p523.056	Isaiah 65.8-10		ISA 65:8-10	ISA 65:8-10			ISA 65:8-10	exact	ISA 65:8-10	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p624.069) heads 65.8 and reads 65.8-10; KJV = NE = 1895
+p523.057-058	Hebrews 6.18-7.7		HEB 6:18-7:7	HEB 6:18-7:7			HEB 6:18-7:7	exact	HEB 6:18-7:7	exact	auto	
+p523.060-061	John 15.1-8		JHN 15:1-8	JHN 15:1-8			JHN 15:1-8	exact	JHN 15:1-8	exact	auto	
+p524.011-012	Luke 1.39-56		LUK 1:39-56	LUK 1:39-56			LUK 1:39-56	exact	LUK 1:39-56	exact	auto	
+p524.016-017	John 19.25-30		JHN 19:25-30	JHN 19:25-30			JHN 19:25-30	exact	JHN 19:25-30	exact	auto	
+p524.036-037	Luke 2.1-7		LUK 2:1-7	LUK 2:1-7			LUK 2:1-7	exact	LUK 2:1-7	exact	auto	
+p524.044-045	Proverbs 11.30-12.4		PRO 11:30-12:4	PRO 11:30-12:4			PRO 11:30-12:4	exact	PRO 11:30-12:4	exact	auto	
+p524.046-047	Zechariah 2.10-13		ZEC 2:10-13	ZEC 2:10-13			ZEC 2:10-13	exact	ZEC 2:10-13	exact	auto	
+p524.048-049	2 Corinthians 6.16-7.1		2CO 6:16-7:1	2CO 6:16-7:1			2CO 6:16-7:1	exact	2CO 6:16-7:1	exact	auto	
+p524.051	Luke 1.39-56		LUK 1:39-56	LUK 1:39-56			LUK 1:39-56	exact	LUK 1:39-56	exact	auto	
+p524.064-065	Luke 1.26-38		LUK 1:26-38	LUK 1:26-38			LUK 1:26-38	exact	LUK 1:26-38	exact	auto	
+p524.071-072	Song of Solomon 6.3-8		SNG 6:3-8	SNG 6:3-8			SNG 6:4-9	exact	SNG 6:3-8	exact	confirmed	1895 6:3 = KJV 6:4; 6:8 = KJV 6:9; NE = 1895
+p524.073-074	Malachi 3.1-2		MAL 3:1-2	MAL 3:1-2			MAL 3:1-2	exact	MAL 3:1-2	exact	auto	
+p524.075-076	Galatians 3.24-29		GAL 3:24-29	GAL 3:24-29			GAL 3:24-29	exact	GAL 3:24-29	exact	auto	
+p524.078-079	Luke 2.1-7		LUK 2:1-7	LUK 2:1-7			LUK 2:1-7	exact	LUK 2:1-7	exact	auto	
+p525.018	Wisdom 9.9-10.2		WIS 9:9-10:2	WIS 9:9-10:2			WIS 9:9-10:2	exact	WIS 9:9-10:2	exact	auto	
+p525.019-020	Esther 10.4-9			EST 10:4-9			ESG 10:4-9	exact	EST 10:4-9	exact	decided	kept by the maintainer: arak29 has no Esther 5-10, so the 1895 cannot be read; the Ճաշոց heads it 10.4 and reads the served 10:4-9; KJV Greek Esther 10:4-9; NE 10:4-9
+p525.021-022	Judith 15.8-16.4		JDT 15:8-16:4	JDT 15:8-16:4			JDT 15:7-16:3	exact	JDT 15:8-16:4	exact	confirmed	1895 15:8 = KJV 15:7; 16:4 = KJV 16:3; NE = 1895
+p525.023-024	Ephesians 1.3-12		EPH 1:3-12	EPH 1:3-12			EPH 1:3-12	exact	EPH 1:3-12	exact	auto	
+p525.026-027	Matthew 1.17-21		MAT 1:17-21	MAT 1:17-21			MAT 1:17-21	exact	MAT 1:17-21	exact	auto	
+p525.030-031	1 Corinthians 15.58-16.11		1CO 15:58-16:11	1CO 15:58-16:11			1CO 15:58-16:11	exact	1CO 15:58-16:11	exact	auto	
+p525.032-033	Mark 4.10-20		MRK 4:10-20	MRK 4:10-20			MRK 4:10-20	exact	MRK 4:10-20	exact	auto	
+p525.040	Jeremiah 1.1-10		JER 1:1-10	JER 1:1-10			JER 1:1-10	exact	JER 1:1-10	exact	auto	
+p525.041-042	Jeremiah 38.1-13		JER 38:1-13	JER 38:1-13			JER 38:1-13	exact	JER 38:1-13	exact	auto	
+p525.043-044	2 Peter 2.9-22		2PE 2:9-22	2PE 2:9-22			2PE 2:9-22	exact	2PE 2:9-22	exact	auto	
+p525.045-046	Matthew 2.16-18		MAT 2:16-18	MAT 2:16-18			MAT 2:16-18	exact	MAT 2:16-18	exact	auto	
+p525.045-046	Matthew 2.13-23			MAT 2:13-23			MAT 2:13-23	exact	MAT 2:13-23	exact	confirmed	the served citation is not this line's own reading (print-citations pairs them by containment); the line reads Matthew 2.16-18; the served citation's own printing is p458.088-089 (headed with a book slip; print-citations pairs that line with John 2.12-22), so its numbers stand here
+p525.049-050	1 Corinthians 16.12-24		1CO 16:12-24	1CO 16:12-24			1CO 16:12-24	exact	1CO 16:12-24	exact	auto	
+p525.051-052	Mark 4.26-34		MRK 4:26-34	MRK 4:26-34			MRK 4:26-34	exact	MRK 4:26-34	exact	auto	
+p525.058-059	Wisdom 9.13-10.3		WIS 9:13-10:3	WIS 9:13-10:3			WIS 9:13-10:3	exact	WIS 9:13-10:3	exact	auto	
+p525.060-061	Micah 7.18-20		MIC 7:18-20	MIC 7:18-20			MIC 7:18-20	exact	MIC 7:18-20	exact	auto	
+p525.062-063	1 Corinthians 12.28-13.3		1CO 12:28-13:3	1CO 12:28-13:3			1CO 12:28-13:3	exact	1CO 12:28-13:3	exact	auto	
+p525.064-065	John 20.24-31		JHN 20:24-31	JHN 20:24-31			JHN 20:24-31	exact	JHN 20:24-31	exact	auto	
+p525.080-081	Luke 1.39-56		LUK 1:39-56	LUK 1:39-56			LUK 1:39-56	exact	LUK 1:39-56	exact	auto	
+p525.085-086	Isaiah 9.8-19		ISA 9:8-19	ISA 9:8-19			ISA 9:8-19	exact	ISA 9:8-19	exact	auto	
+p525.088-089	2 Corinthians 1.1-11		2CO 1:1-11	2CO 1:1-11			2CO 1:1-11	exact	2CO 1:1-11	exact	auto	
+p526.001	Mark 4.35-40		MRK 4:35-40	MRK 4:35-40			MRK 4:35-41	exact	MRK 4:35-41	exact	confirmed	the 1895's 4:40 holds KJV and NE 4:40-41
+p526.014	Proverbs 10.1-7		PRO 10:1-7	PRO 10:1-7			PRO 10:1-7	exact	PRO 10:1-7	exact	auto	
+p526.015-016	Isaiah 44.24-26		ISA 44:24-26	ISA 44:24-26			ISA 44:24-26	exact	ISA 44:24-26	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p640.085) heads 44.24 and reads 44.24-26; KJV = NE = 1895
+p526.017-018	Hebrews 4.11-15		HEB 4:11-15	HEB 4:11-15			HEB 4:11-15	exact	HEB 4:11-15	exact	auto	
+p526.020-021	Matthew 5.1-12		MAT 5:1-12	MAT 5:1-12			MAT 5:1-12	exact	MAT 5:1-12	exact	auto	
+p526.029	Ezekiel 18.30-32		EZK 18:30-32	EZK 18:30-32			EZK 18:30-32	exact	EZK 18:30-32	exact	confirmed	1895 18:30-32 = KJV = NE
+p526.030-031	1 Corinthians 2.6-10		1CO 2:6-10	1CO 2:6-10			1CO 2:6-10	exact	1CO 2:6-10	exact	auto	
+p526.033	Matthew 23.34-39		MAT 23:34-39	MAT 23:34-39			MAT 23:34-39	exact	MAT 23:34-39	exact	auto	
+p526.038	2 Corinthians 3.4-17		2CO 3:4-17	2CO 3:4-17			2CO 3:4-17	exact	2CO 3:4-17	exact	auto	
+p526.040-041	Mark 6.45-56		MRK 6:45-56	MRK 6:45-56			MRK 6:45-56	exact	MRK 6:45-56	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p389.051) heads 6.45 and reads 6.45-56; KJV = NE = 1895
+p526.047-048	Proverbs 20.6-22		PRO 20:6-22	PRO 20:6-22			PRO 20:6-22	exact	PRO 20:6-22	exact	auto	
+p526.049-050	Job 42.12-16		JOB 42:12-17	JOB 42:12-17	Job 42.12-17	partial-end	JOB 42:12-17	partial	JOB 42:12-17	exact	confirmed	the words end inside the 1895's 42:17, in the Septuagint's addition the KJV lacks; NE 42:17 holds it
+p526.051-052	Lamentations 3.22-56			LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	Lamentations 3.22-34, Lamentations 4.20, Lamentations 3.55-56	partial-end,partial-inner	LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	exact	LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	exact	decided	maintainer decision: a cento gets a list. The words read 3:22-34 (ending inside 3:34), 4:20, then 3:55-56 (ending inside 3:56); 1895 = KJV = NE numbers
+p526.053	Acts 13.25-33		ACT 13:25-33	ACT 13:25-33			ACT 13:25-33	exact	ACT 13:25-33	exact	auto	
+p526.054-055	James 5.7-11		JAS 5:7-11	JAS 5:7-11			JAS 5:7-11	exact	JAS 5:7-11	exact	auto	
+p526.057-058	Matthew 14.1-12		MAT 14:1-12	MAT 14:1-12			MAT 14:1-12	exact	MAT 14:1-12	exact	auto	
+p526.061-062	2 Corinthians 5.6-18		2CO 5:6-18	2CO 5:6-18			2CO 5:6-18	exact	2CO 5:6-18	exact	auto	
+p526.063-064	Mark 7.24-30		MRK 7:24-30	MRK 7:24-30			MRK 7:24-30	exact	MRK 7:24-30	exact	auto	
+p526.072-073	Ezekiel 44.23-24		EZK 44:23-24	EZK 44:23-24			EZK 44:23-24	exact	EZK 44:23-24	exact	confirmed	the words are 1895 Ezekiel 44.23-24; the Ճաշոց (PDF p646.071) heads 24.23 and reads 44.23-24; KJV = NE = 1895
+p526.074-075	Hebrews 12.1-7		HEB 12:1-7	HEB 12:1-7			HEB 12:1-7	exact	HEB 12:1-7	exact	auto	
+p526.076-077	John 14.25-31		JHN 14:25-31	JHN 14:25-31			JHN 14:25-31	exact	JHN 14:25-31	exact	auto	
+p527.001-002	Isaiah 10.12-19		ISA 10:12-19	ISA 10:12-19			ISA 10:12-19	exact	ISA 10:12-19	exact	auto	
+p527.003	2 Corinthians 2.12-3.3		2CO 2:12-3:3	2CO 2:12-3:3			2CO 2:12-3:3	exact	2CO 2:12-3:3	exact	auto	
+p527.005-006	Mark 6.30-44		MRK 6:30-44	MRK 6:30-44			MRK 6:30-44	exact	MRK 6:30-44	exact	auto	
+p527.011-012	Proverbs 4.10-27		PRO 4:10-27	PRO 4:10-27			PRO 4:10-27	exact	PRO 4:10-27	exact	auto	
+p527.013	Isaiah 48.17-21		ISA 48:17-22	ISA 48:17-22	Isaiah 48.17-22		ISA 48:17-22	exact	ISA 48:17-21	exact	confirmed	the words end at 1895 48:22 = KJV 48:22; NE 48:21 holds the 1895's 48:21-22
+p527.015	2 Corinthians 10.3-6		2CO 10:3-6	2CO 10:3-6			2CO 10:3-6	exact	2CO 10:3-6	exact	auto	
+p527.017-018	Matthew 10.37-42		MAT 10:37-42	MAT 10:37-42			MAT 10:37-42	exact	MAT 10:37-42	exact	auto	
+p527.023-024	Lamentations 3.22-56			LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	Lamentations 3.22-34, Lamentations 4.20, Lamentations 3.55-56	partial-end,partial-inner	LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	exact	LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	exact	decided	maintainer decision: a cento gets a list. The words read 3:22-34 (ending inside 3:34), 4:20, then 3:55-56 (ending inside 3:56); 1895 = KJV = NE numbers
+p527.025-026	Romans 8.18-27		ROM 8:18-27	ROM 8:18-27			ROM 8:18-27	exact	ROM 8:18-27	exact	auto	
+p527.028-029	John 16.1-5		JHN 16:1-4	JHN 16:1-4	John 16.1-4		JHN 16:1-4	exact	JHN 16:1-4	exact	confirmed	the words end at 1895 16:4 (= KJV = NE 16:4); the print's 5 matches no witness's end
+p527.032-033	2 Corinthians 1.12-22		2CO 1:12-22	2CO 1:12-22			2CO 1:12-22	exact	2CO 1:12-22	exact	auto	
+p527.034-035	Mark 5.35-43		MRK 5:35-43	MRK 5:35-43			MRK 5:35-43	exact	MRK 5:35-43	exact	auto	
+p527.044-045	2 Corinthians 1.23-2.11		2CO 1:23-2:11	2CO 1:23-2:11			2CO 1:23-2:11	exact	2CO 1:23-2:11	exact	auto	
+p527.046-047	Mark 6.1-6		MRK 6:1-6	MRK 6:1-6			MRK 6:1-6	exact	MRK 6:1-6	exact	auto	
+p527.055-056	Isaiah 13.1-11		ISA 13:2-11	ISA 13:1-11		heading	ISA 13:1-11	exact	ISA 13:1-11	exact	decided	maintainer ruling: the heading verse is included; the Ճաշոց (PDF p653.016) heads 13.1 and reads 13.2-11; KJV = NE = 1895
+p527.057-058	2 Corinthians 7.4-16		2CO 7:4-16	2CO 7:4-16			2CO 7:4-16	exact	2CO 7:4-16	exact	auto	
+p527.060-061	Mark 7.31-37		MRK 7:31-37	MRK 7:31-37			MRK 7:31-37	exact	MRK 7:31-37	exact	auto	
+p527.073-074	Proverbs 31.29-31		PRO 31:29-31	PRO 31:29-31			PRO 31:29-31	exact	PRO 31:29-31	exact	auto	
+p527.075	Isaiah 61.9		ISA 61:9-10	ISA 61:9-10	Isaiah 61.9-10	partial-end	ISA 61:9-10	exact	ISA 61:9-10	exact	confirmed	the words end inside 1895 61:10 (its first clause), as in KJV and NE 61:10
+p527.076-077	Galatians 3.24-29		GAL 3:24-29	GAL 3:24-29			GAL 3:24-29	exact	GAL 3:24-29	exact	auto	
+p527.079-080	Matthew 1.1-17		MAT 1:1-17	MAT 1:1-17			MAT 1:1-17	exact	MAT 1:1-17	exact	auto	
+p528.009-010	2 Corinthians 8.1-15		2CO 8:1-15	2CO 8:1-15			2CO 8:1-15	exact	2CO 8:1-15	exact	auto	
+p528.012	Mark 8.1-9		MRK 8:1-9	MRK 8:1-9			MRK 8:1-9	exact	MRK 8:1-9	exact	auto	
+p528.016	2 Corinthians 8.16-24		2CO 8:16-24	2CO 8:16-24			2CO 8:16-24	exact	2CO 8:16-24	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p656.073) heads 8.16 and reads 8.16-24; KJV = NE = 1895
+p528.018-019	Mark 8.10-21		MRK 8:10-21	MRK 8:10-21			MRK 8:10-21	exact	MRK 8:10-21	exact	auto	
+p528.022-023	2 Corinthians 9.1-9		2CO 9:1-9	2CO 9:1-9			2CO 9:1-9	exact	2CO 9:1-9	exact	auto	
+p528.024-025	Mark 8.22-26		MRK 8:22-26	MRK 8:22-26			MRK 8:22-26	exact	MRK 8:22-26	exact	auto	
+p528.028-029	2 Corinthians 9.10-10.6		2CO 9:10-10:6	2CO 9:10-10:6			2CO 9:10-10:6	exact	2CO 9:10-10:6	exact	auto	
+p528.030-031	Mark 9.13-26		MRK 9:13-26	MRK 9:13-26			MRK 9:14-27	exact	MRK 9:13-26	exact	confirmed	1895 9:13 = KJV 9:14; NE = 1895
+p528.034-035	2 Corinthians 10.7-17		2CO 10:7-17	2CO 10:7-17			2CO 10:7-17	exact	2CO 10:7-17	exact	auto	
+p528.036-037	Mark 9.37-49		MRK 9:37-49	MRK 9:37-49			MRK 9:38-50	exact	MRK 9:37-49	exact	confirmed	1895 9:37 = KJV 9:38; NE = 1895
+p528.049-050	Proverbs 3.9-17		PRO 3:9-17	PRO 3:9-17			PRO 3:9-17	exact	PRO 3:9-17	exact	auto	
+p528.051-052	Isaiah 66.12-16		ISA 66:12-16	ISA 66:12-16			ISA 66:12-16	exact	ISA 66:12-16	exact	auto	
+p528.053-054	1 Timothy 3.14-16		1TI 3:14-16	1TI 3:14-16			1TI 3:14-16	exact	1TI 3:14-16	exact	auto	
+p528.055-056	John 10.22-42		JHN 10:22-42	JHN 10:22-42			JHN 10:22-42	exact	JHN 10:22-42	exact	auto	
+p531.017-018	Wisdom 14.1-8		WIS 14:1-8	WIS 14:1-8			WIS 14:1-8	exact	WIS 14:1-8	exact	auto	
+p531.019-020	Ezekiel 9.2-6		EZK 9:2-6	EZK 9:2-6			EZK 9:2-6	exact	EZK 9:2-6	exact	auto	
+p531.021	1 Corinthians 1.18-24		1CO 1:18-24	1CO 1:18-24			1CO 1:18-24	exact	1CO 1:18-24	exact	auto	
+p531.023-024	Matthew 24.27-35		MAT 24:27-35	MAT 24:27-35			MAT 24:27-35	exact	MAT 24:27-35	exact	auto	
+p531.044-045	Isaiah 49.13-23		ISA 49:13-23	ISA 49:13-23			ISA 49:13-23	exact	ISA 49:13-23	exact	auto	
+p531.046-047	Galatians 6.14-18		GAL 6:14-18	GAL 6:14-18			GAL 6:14-18	exact	GAL 6:14-18	exact	auto	
+p531.048-049	John 3.13-21		JHN 3:13-21	JHN 3:13-21			JHN 3:13-21	exact	JHN 3:13-21	exact	auto	
+p532.013-014	1 Corinthians 1.18-24		1CO 1:18-24	1CO 1:18-24			1CO 1:18-24	exact	1CO 1:18-24	exact	auto	
+p532.015-016	John 12.28-33		JHN 12:28-33	JHN 12:28-33			JHN 12:28-33	exact	JHN 12:28-33	exact	auto	
+p532.025-026	John 3.13-21		JHN 3:13-21	JHN 3:13-21			JHN 3:13-21	exact	JHN 3:13-21	exact	auto	
+p532.060-061	Matthew 24.27-35		MAT 24:27-35	MAT 24:27-35			MAT 24:27-35	exact	MAT 24:27-35	exact	auto	
+p532.085	Mark 15.20-26		MRK 15:20-26	MRK 15:20-26			MRK 15:20-26	exact	MRK 15:20-26	exact	auto	
+p533.012-013	John 14.1-13		JHN 14:1-13	JHN 14:1-13			JHN 14:1-13	exact	JHN 14:1-13	exact	auto	
+p533.061-062	Isaiah 65.22-25		ISA 65:22-25	ISA 65:22-25			ISA 65:22-25	exact	ISA 65:22-25	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p669.031) heads 65.22 and reads 65.22-25; KJV = NE = 1895
+p533.063-064	1 Corinthians 2.6-10		1CO 2:6-10	1CO 2:6-10			1CO 2:6-10	exact	1CO 2:6-10	exact	auto	
+p533.065-066	John 3.22-36		JHN 3:22-36	JHN 3:22-36			JHN 3:22-36	exact	JHN 3:22-36	exact	auto	
+p533.084-085	Baruch 4.36-5.9		BAR 4:36-5:9	BAR 4:36-5:9			BAR 4:36-5:9	exact	BAR 4:36-5:9	exact	auto	
+p533.086-087	Hebrews 3.1-6		HEB 3:1-6	HEB 3:1-6			HEB 3:1-6	exact	HEB 3:1-6	exact	auto	
+p533.089-090	John 2.12-22		JHN 2:12-22	JHN 2:12-22			JHN 2:12-22	exact	JHN 2:12-22	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p36.007) heads 2.12 and reads 2.12-22; KJV = NE = 1895
+p534.011-012	Zephaniah 3.14-18		ZEP 3:14-18	ZEP 3:14-18			ZEP 3:14-18	exact	ZEP 3:14-18	exact	auto	
+p534.013	Hebrews 9.11-15		HEB 9:11-15	HEB 9:11-15			HEB 9:11-15	exact	HEB 9:11-15	exact	auto	
+p534.015-016	Matthew 16.13-19		MAT 16:13-19	MAT 16:13-19			MAT 16:13-19	exact	MAT 16:13-19	exact	auto	
+p534.032	Isaiah 2.1-6		ISA 2:2-6	ISA 2:1-6		heading	ISA 2:1-6	exact	ISA 2:1-6	exact	decided	maintainer ruling: the heading verse is included; the Ճաշոց (PDF p672.051) heads 2.1 and reads 2.2-6; KJV = NE = 1895
+p534.033-034	Hebrews 12.18-27		HEB 12:18-27	HEB 12:18-27			HEB 12:18-27	exact	HEB 12:18-27	exact	auto	
+p534.036	Matthew 21.12-17		MAT 21:12-17	MAT 21:12-17			MAT 21:12-17	exact	MAT 21:12-17	exact	auto	
+p534.050-051	Zechariah 14.5-11		ZEC 14:5-11	ZEC 14:5-11			ZEC 14:5-11	exact	ZEC 14:5-11	exact	auto	
+p534.052-053	Philippians 2.5-11		PHP 2:5-11	PHP 2:5-11			PHP 2:5-11	exact	PHP 2:5-11	exact	confirmed	1895 2:5-11 = KJV = NE at both ends
+p534.054-055	John 19.16-22		JHN 19:16-22	JHN 19:16-22			JHN 19:16-22	exact	JHN 19:16-22	exact	confirmed	1895 19:16-22 = KJV = NE at both ends
+p534.069-070	Isaiah 51.4-11		ISA 51:4-11	ISA 51:4-11			ISA 51:4-11	exact	ISA 51:4-11	exact	auto	
+p534.071	1 Timothy 6.13-16		1TI 6:13-16	1TI 6:13-16			1TI 6:13-16	exact	1TI 6:13-16	exact	auto	
+p534.073-074	John 7.37-52		JHN 7:37-52	JHN 7:37-52			JHN 7:37-53	exact	JHN 7:37-52	exact	confirmed	the 1895's 7:52 holds KJV 7:52-53; NE = 1895
+p534.087-088	Isaiah 14.3-17		ISA 14:3-17	ISA 14:3-17			ISA 14:3-17	exact	ISA 14:3-17	exact	auto	
+p534.089-090	2 Corinthians 10.18-11.10		2CO 10:18-11:10	2CO 10:18-11:10			2CO 10:18-11:10	exact	2CO 10:18-11:10	exact	auto	
+p534.091-p535.001	Mark 10.1-12		MRK 10:1-12	MRK 10:1-12			MRK 10:1-12	exact	MRK 10:1-12	exact	auto	
+p535.007-008	Proverbs 8.9-11		PRO 8:9-11	PRO 8:9-11			PRO 8:9-11	exact	PRO 8:9-11	exact	auto	
+p535.009	Isaiah 55.10-13		ISA 55:10-13	ISA 55:10-13			ISA 55:10-13	exact	ISA 55:10-13	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p55.004) heads 55.10 and reads 55.10-13; KJV = NE = 1895
+p535.011	2 Corinthians 5.1-5		2CO 5:1-5	2CO 5:1-5			2CO 5:1-5	exact	2CO 5:1-5	exact	auto	
+p535.013-014	Luke 21.12-19		LUK 21:12-19	LUK 21:12-19			LUK 21:12-19	exact	LUK 21:12-19	exact	auto	
+p535.021-022	Proverbs 23.15-25		PRO 23:15-25	PRO 23:15-25			PRO 23:15-25	exact	PRO 23:15-25	exact	auto	
+p535.023	Hosea 14.6-8		HOS 14:6-8	HOS 14:6-8			HOS 14:5-7	partial	HOS 14:6-9	exact	confirmed	the words end on the 1895's 14:8, whose last word (Ephraim) opens KJV 14:8 (left out: KJV 14:5-7 hold the rest); NE ends that sentence in 14:9
+p535.024-025	2 Corinthians 6.16-7.1		2CO 6:16-7:1	2CO 6:16-7:1			2CO 6:16-7:1	exact	2CO 6:16-7:1	exact	auto	
+p535.027	Luke 6.20-23		LUK 6:20-23	LUK 6:20-23			LUK 6:20-23	exact	LUK 6:20-23	exact	auto	
+p535.031-032	2 Corinthians 11.10-23		2CO 11:10-23	2CO 11:10-23			2CO 11:10-23	exact	2CO 11:10-23	exact	auto	
+p535.033-034	Mark 10.17-23		MRK 10:17-23	MRK 10:17-23			MRK 10:17-23	exact	MRK 10:17-23	exact	auto	
+p535.041-042	Wisdom 10.9-12		WIS 10:9-12	WIS 10:9-12			WIS 10:9-12	exact	WIS 10:9-12	exact	auto	
+p535.043	Malachi 2.5-7		MAL 2:5-7	MAL 2:5-7			MAL 2:5-7	exact	MAL 2:5-7	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p592.021) heads 2.5 and reads 2.5-7; KJV = NE = 1895
+p535.044-045	1 Peter 5.1-7		1PE 5:1-7	1PE 5:1-7			1PE 5:1-7	exact	1PE 5:1-7	exact	auto	
+p535.046-047	John 10.11-16		JHN 10:11-16	JHN 10:11-16			JHN 10:11-16	exact	JHN 10:11-16	exact	auto	
+p535.050-051	2 Corinthians 11.30-12.9		2CO 11:30-12:9	2CO 11:30-12:9			2CO 11:30-12:9	exact	2CO 11:30-12:9	exact	confirmed	1895 11:30 and 12:9 open and close as KJV and NE (the machine's map was off by one)
+p535.053	Mark 10.28-34		MRK 10:28-34	MRK 10:28-34			MRK 10:28-34	exact	MRK 10:28-34	exact	auto	
+p535.062-063	Wisdom 8.19-9.5		WIS 8:19-9:5	WIS 8:19-9:5			WIS 8:19-9:5	exact	WIS 8:19-9:5	exact	auto	
+p535.064-065	Isaiah 42.1-8		ISA 42:1-8	ISA 42:1-8			ISA 42:1-8	exact	ISA 42:1-8	exact	auto	
+p535.065-066	2 Corinthians 1.3-7		2CO 1:3-7	2CO 1:3-7			2CO 1:3-7	exact	2CO 1:3-7	exact	auto	
+p535.068-069	Luke 12.2-9		LUK 12:2-9	LUK 12:2-9			LUK 12:2-9	exact	LUK 12:2-9	exact	auto	
+p535.081	Proverbs 3.18-26		PRO 3:18-26	PRO 3:18-26			PRO 3:18-26	exact	PRO 3:18-26	exact	confirmed	= 3:26; the Ճաշոց (PDF p683.041) heads 3.18 and reads 3.18-26; KJV = NE = 1895
+p535.082-083	Isaiah 65.22-25		ISA 65:22-25	ISA 65:22-25			ISA 65:22-25	exact	ISA 65:22-25	exact	auto	
+p535.084-085	Galatians 6.14-18		GAL 6:14-18	GAL 6:14-18			GAL 6:14-18	exact	GAL 6:14-18	exact	auto	
+p535.086-087	Matthew 24.30-36		MAT 24:30-36	MAT 24:30-36			MAT 24:30-36	exact	MAT 24:30-36	exact	auto	
+p536.016-017	Proverbs 13.1-7		PRO 13:1-7	PRO 13:1-7			PRO 13:1-7	exact	PRO 13:1-7	exact	auto	
+p536.018-019	Micah 7.18-20		MIC 7:18-20	MIC 7:18-20			MIC 7:18-20	exact	MIC 7:18-20	exact	auto	
+p536.020-021	Hebrews 12.1-7		HEB 12:1-7	HEB 12:1-7			HEB 12:1-7	exact	HEB 12:1-7	exact	auto	
+p536.023	Luke 13.22-30		LUK 13:22-30	LUK 13:22-30			LUK 13:22-30	exact	LUK 13:22-30	exact	auto	
+p536.030-031	Lamentations 3.22-56			LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	Lamentations 3.22-34, Lamentations 4.20, Lamentations 3.55-56	partial-end,partial-inner	LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	exact	LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	exact	decided	maintainer decision: a cento gets a list. The words read 3:22-34 (ending inside 3:34), 4:20, then 3:55-56 (ending inside 3:56); 1895 = KJV = NE numbers
+p536.032-033	2 Timothy 3.10-15		2TI 3:10-15	2TI 3:10-15			2TI 3:10-15	exact	2TI 3:10-15	exact	auto	
+p536.035	Matthew 5.1-12		MAT 5:1-12	MAT 5:1-12			MAT 5:1-12	exact	MAT 5:1-12	exact	auto	
+p536.039-040	2 Corinthians 12.10-18		2CO 12:10-18	2CO 12:10-18			2CO 12:10-18	exact	2CO 12:10-18	exact	auto	
+p536.041-042	Mark 10.35-45		MRK 10:35-45	MRK 10:35-45			MRK 10:35-45	exact	MRK 10:35-45	exact	auto	
+p536.047-048	Wisdom 6.11-21		WIS 6:11-21	WIS 6:11-21			WIS 6:10-20	exact	WIS 6:11-21	exact	confirmed	from 6:3 the 1895 = NE = KJV + 1
+p536.049	Jeremiah 17.7-8		JER 17:7-8	JER 17:7-8			JER 17:7-8	exact	JER 17:7-8	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p599.063) heads 17.7 and reads 17.7-8; KJV = NE = 1895
+p536.050-051	Romans 8.18-26		ROM 8:18-26	ROM 8:18-26			ROM 8:18-26	exact	ROM 8:18-26	exact	auto	
+p536.053-054	John 16.1-4		JHN 16:1-4	JHN 16:1-4			JHN 16:1-4	exact	JHN 16:1-4	exact	auto	
+p536.057-058	2 Corinthians 12.19-13.4		2CO 12:19-13:4	2CO 12:19-13:4			2CO 12:19-13:4	exact	2CO 12:19-13:4	exact	auto	
+p536.059-060	Mark 11.15-26		MRK 11:15-26	MRK 11:15-26			MRK 11:15-26	exact	MRK 11:15-25	exact	confirmed	NE 11:25 holds the 1895's 11:25-26; KJV = 1895
+p536.066-067	Wisdom 9.9-10.2		WIS 9:9-10:2	WIS 9:9-10:2			WIS 9:9-10:2	exact	WIS 9:9-10:2	exact	auto	
+p536.068-069	Exodus 15.27-16.1		EXO 15:27-16:1	EXO 15:27-16:1			EXO 15:27-16:1	exact	EXO 15:27-16:1	exact	auto	
+p536.070-071	2 Corinthians 2.14-3.3		2CO 2:14-3:3	2CO 2:14-3:3			2CO 2:14-3:3	exact	2CO 2:14-3:3	exact	auto	
+p536.073	Luke 10.1-9		LUK 10:1-9	LUK 10:1-9			LUK 10:1-9	exact	LUK 10:1-9	exact	auto	
+p536.083	Isaiah 17.7-14		ISA 17:7-14	ISA 17:7-14			ISA 17:7-14	exact	ISA 17:7-14	exact	auto	
+p536.084-085	2 Corinthians 13.5-13		2CO 13:5-13	2CO 13:5-13			2CO 13:5-14	exact	2CO 13:5-13	exact	confirmed	the 1895's 13:13 holds KJV 13:13-14; NE = 1895
+p536.087-088	Mark 11.27-33		MRK 11:27-33	MRK 11:27-33			MRK 11:27-33	exact	MRK 11:27-33	exact	auto	
+p536.092-p537.001	Proverbs 27.1-6		PRO 27:1-6	PRO 27:1-6			PRO 27:1-6	exact	PRO 27:1-6	exact	auto	
+p537.002-003	Isaiah 43.16-21		ISA 43:16-21	ISA 43:16-21			ISA 43:16-21	exact	ISA 43:16-21	exact	confirmed	chapter misprint; the Ճաշոց (PDF p692.044) heads 43.16 and reads 43.16-21; KJV = NE = 1895
+p537.004-005	2 Corinthians 11.21-29		2CO 11:21-29	2CO 11:21-29			2CO 11:21-29	exact	2CO 11:21-29	exact	confirmed	1895 11:21 and 11:29 open and close as KJV and NE 11:21 and 11:29 (the machine's map was off by one)
+p537.007-008	Mark 6.45-56		MRK 6:45-56	MRK 6:45-56			MRK 6:45-56	exact	MRK 6:45-56	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p389.051) heads 6.45 and reads 6.45-56; KJV = NE = 1895
+p537.013-014	Song of Solomon 8.14			SNG 8:14			SNG 8:14	exact	SNG 8:14	exact	decided	the first piece of the reading 8:14 + the Armenian addition (maintainer decision 7)
+p537.013-014	Song of Solomon 9.1-6			SNG 9:1-6			armenian SNG 9:1-6	exact	armenian SNG 9:1-6	exact	decided	the Armenian addition after 8:14, which the 1895 numbers a second 8:1-6, served as chapter 9 (maintainer decision 7); no KJV or NE verse has it
+p537.015-016	Isaiah 61.9-11		ISA 61:9-11	ISA 61:9-11			ISA 61:9-11	exact	ISA 61:9-11	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p693.078) heads 61.9 and reads 61.9-11; KJV = NE = 1895
+p537.017	1 Peter 5.8-11		1PE 5:8-11	1PE 5:8-11			1PE 5:8-11	exact	1PE 5:8-11	exact	auto	
+p537.019-020	Luke 12.32-40		LUK 12:32-40	LUK 12:32-40			LUK 12:32-40	exact	LUK 12:32-40	exact	auto	
+p537.023-024	Galatians 1.1-10		GAL 1:1-10	GAL 1:1-10			GAL 1:1-10	exact	GAL 1:1-10	exact	auto	
+p537.025-026	Mark 12.1-12		MRK 12:1-12	MRK 12:1-12			MRK 12:1-12	exact	MRK 12:1-12	exact	auto	
+p537.032	Proverbs 4.20-27		PRO 4:20-27	PRO 4:20-27			PRO 4:20-27	exact	PRO 4:20-27	exact	auto	
+p537.033-034	Jeremiah 15.19-20		JER 15:19-20	JER 15:19-20			JER 15:19-20	exact	JER 15:19-20	exact	confirmed	the words are 1895 Jeremiah 15.19-20; the Ճաշոց (PDF p780.044) heads 15.19 and reads 15.19-20; KJV = NE = 1895
+p537.035-036	1 Corinthians 12.1-7		1CO 12:1-7	1CO 12:1-7			1CO 12:1-7	exact	1CO 12:1-7	exact	auto	
+p537.038	Matthew 9.35-10.1		MAT 9:35-10:1	MAT 9:35-10:1			MAT 9:35-10:1	exact	MAT 9:35-10:1	exact	auto	
+p537.042	Galatians 1.11-24		GAL 1:11-24	GAL 1:11-24			GAL 1:11-24	exact	GAL 1:11-24	exact	auto	
+p537.044-045	Mark 12.18-34		MRK 12:18-34	MRK 12:18-34			MRK 12:18-34	exact	MRK 12:18-34	exact	auto	
+p537.053-054	Wisdom 8.7-10		WIS 8:7-10	WIS 8:7-10			WIS 8:7-10	exact	WIS 8:7-10	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p530.054) heads 8.7 and reads 8.7-10; KJV = NE = 1895
+p537.055-056	Amos 5.10-14		AMO 5:10-14	AMO 5:10-14			AMO 5:10-14	exact	AMO 5:10-14	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p56.019) heads 5.10 and reads 5.10-14; KJV = NE = 1895
+p537.057-058	1 Corinthians 12.4-11		1CO 12:4-11	1CO 12:4-11			1CO 12:4-11	exact	1CO 12:4-11	exact	auto	
+p537.060-061	Matthew 7.6-12		MAT 7:6-12	MAT 7:6-12			MAT 7:6-12	exact	MAT 7:6-12	exact	auto	
+p537.065-066	Isaiah 19.1-11		ISA 19:1-11	ISA 19:1-11			ISA 19:1-11	exact	ISA 19:1-11	exact	auto	
+p537.067-068	Galatians 2.1-10		GAL 2:1-10	GAL 2:1-10			GAL 2:1-10	exact	GAL 2:1-10	exact	auto	
+p537.070	Mark 12.35-44		MRK 12:35-44	MRK 12:35-44			MRK 12:35-44	exact	MRK 12:35-44	exact	auto	
+p537.084-085	Jeremiah 33.14-22		JER 33:14-22	JER 33:14-22			JER 33:14-22	exact	JER 33:14-22	exact	auto	
+p537.086-087	Isaiah 18.7		ISA 18:7	ISA 18:7			ISA 18:7	exact	ISA 18:7	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p523.061) heads 18.7 and reads 18.7; KJV = NE = 1895
+p537.088-089	Hebrews 10.32-36		HEB 10:32-36	HEB 10:32-36			HEB 10:32-36	exact	HEB 10:32-36	exact	auto	
+p537.090-091	Luke 10.21-24		LUK 10:21-24	LUK 10:21-24			LUK 10:21-24	exact	LUK 10:21-24	exact	auto	
+p538.008-009	Zechariah 8.1-3		ZEC 8:1-3	ZEC 8:1-3			ZEC 8:1-3	exact	ZEC 8:1-3	exact	auto	
+p538.009-010	Acts 9.1-22		ACT 9:1-22	ACT 9:1-22			ACT 9:1-22	exact	ACT 9:1-22	exact	auto	
+p538.012-013	Luke 9.1-6		LUK 9:1-6	LUK 9:1-6			LUK 9:1-6	exact	LUK 9:1-6	exact	auto	
+p538.016-017	Galatians 2.11-20		GAL 2:11-20	GAL 2:11-20			GAL 2:11-20	exact	GAL 2:11-20	exact	confirmed	rubric absorbed; the Ճաշոց (PDF p702.058) heads 2.11 and reads 2.11-20; KJV = NE = 1895
+p538.018-019	Mark 13.14-23		MRK 13:14-23	MRK 13:14-23			MRK 13:14-23	exact	MRK 13:14-23	exact	auto	
+p538.025-026	Isaiah 33.2-6		ISA 33:2-6	ISA 33:2-6			ISA 33:2-6	exact	ISA 33:2-6	exact	auto	
+p538.027	Acts 17.16-34		ACT 17:16-34	ACT 17:16-34			ACT 17:16-34	exact	ACT 17:16-34	exact	auto	
+p538.028-029	2 Thessalonians 1.1-12		2TH 1:1-12	2TH 1:1-12			2TH 1:1-12	exact	2TH 1:1-12	exact	auto	
+p538.031	Luke 10.1-7		LUK 10:1-7	LUK 10:1-7			LUK 10:1-7	exact	LUK 10:1-7	exact	auto	
+p538.035	Galatians 2.20-3.12		GAL 2:20-3:12	GAL 2:20-3:12			GAL 2:20-3:12	exact	GAL 2:20-3:12	exact	auto	
+p538.037-038	Mark 13.24-37		MRK 13:24-37	MRK 13:24-37			MRK 13:24-37	exact	MRK 13:24-37	exact	auto	
+p538.045-046	Wisdom 9.13-10.2		WIS 9:13-10:2	WIS 9:13-10:2			WIS 9:13-10:2	exact	WIS 9:13-10:2	exact	auto	
+p538.047-048	Ezekiel 1.3-11		EZK 1:3-11	EZK 1:3-11			EZK 1:3-11	exact	EZK 1:3-11	exact	auto	
+p538.049-050	Zechariah 6.1-8		ZEC 6:1-8	ZEC 6:1-8			ZEC 6:1-8	exact	ZEC 6:1-8	exact	confirmed	1895 6:1-8 = KJV = NE
+p538.051	Ephesians 4.7-13		EPH 4:7-13	EPH 4:7-13			EPH 4:7-13	exact	EPH 4:7-13	exact	auto	
+p538.053-054	Luke 6.13-19		LUK 6:13-19	LUK 6:13-19			LUK 6:13-19	exact	LUK 6:13-19	exact	auto	
+p538.061-062	Isaiah 20.2-21.6		ISA 20:2-21:6	ISA 20:2-21:6			ISA 20:2-21:6	exact	ISA 20:2-21:6	exact	confirmed	the words are 1895 Isaiah 20.2-21.6; the Ճաշոց (PDF p708.021) heads 20.2 and reads 20.2-21.6; KJV = NE = 1895
+p538.063	Galatians 4.3-18		GAL 4:3-18	GAL 4:3-18			GAL 4:3-18	exact	GAL 4:3-18	exact	auto	
+p538.065-066	Luke 4.14-23		LUK 4:14-23	LUK 4:14-23			LUK 4:14-23	exact	LUK 4:14-23	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p709.027) heads 4.14 and reads 4.14-23; KJV = NE = 1895
+p538.078	Proverbs 15.27-32		PRO 15:27-32	PRO 15:27-32			PRO 15:27-32	partial	PRO 15:27-32	exact	confirmed	the 1895 (and NE) follow the Septuagint: 15:27-30 also hold KJV 16:6-8, and there is no 15:31; KJV 15:27-32 hold the rest
+p538.079-080	Joel 2.12-13		JOL 2:12-13	JOL 2:12-13			JOL 2:12-13	exact	JOL 2:12-13	exact	confirmed	the words are 1895 Joel 2.12-13; the Ճաշոց (PDF p606.052) heads 2.12 and reads 2.12-13; KJV = NE = 1895
+p538.082	1 Timothy 1.12-17		1TI 1:12-17	1TI 1:12-17			1TI 1:12-17	exact	1TI 1:12-17	exact	auto	
+p538.084-085	Matthew 27.50-61		MAT 27:50-61	MAT 27:50-61			MAT 27:50-61	exact	MAT 27:50-61	exact	auto	
+p538.090-091	Wisdom 1.11-15		WIS 1:11-15	WIS 1:11-15			WIS 1:11-15	exact	WIS 1:11-15	exact	auto	
+p539.001-002	Lamentations 3.22-56			LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	Lamentations 3.22-34, Lamentations 4.20, Lamentations 3.55-56	partial-end,partial-inner	LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	exact	LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	exact	decided	maintainer decision: a cento gets a list. The words read 3:22-34 (ending inside 3:34), 4:20, then 3:55-56 (ending inside 3:56); 1895 = KJV = NE numbers
+p539.003-004	1 Timothy 5.17-21		1TI 5:17-21	1TI 5:17-21			1TI 5:17-21	exact	1TI 5:17-21	exact	auto	
+p539.006	Matthew 10.26-33		MAT 10:26-33	MAT 10:26-33		partial-start	MAT 10:26-33	exact	MAT 10:26-33	exact	confirmed	as p507.009; the Ճաշոց (PDF p711.064) heads 10.26 and reads 10.26-33; KJV = NE = 1895
+p539.009-010	Galatians 4.19-5.1		GAL 4:19-5:1	GAL 4:19-5:1			GAL 4:19-5:1	exact	GAL 4:19-5:1	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p712.004) heads 4.19 and reads 4.19-5.1; KJV = NE = 1895
+p539.011-012	Luke 4.31-40		LUK 4:31-41	LUK 4:31-41	Luke 4.31-41		LUK 4:31-40	exact	LUK 4:31-41	exact	confirmed	the words end at 1895 4:41 = KJV 4:40 = NE 4:41
+p539.019-020	Wisdom 3.11-17		WIS 3:11-17	WIS 3:11-17			WIS 3:11-17	exact	WIS 3:11-17	exact	auto	
+p539.021-022	Isaiah 51.22-52.3		ISA 51:22-52:3	ISA 51:22-52:3			ISA 51:22-52:3	exact	ISA 51:22-52:3	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p713.032) heads 51.22 and reads 51.22-52.3; KJV = NE = 1895
+p539.023-024	1 Thessalonians 2.13-16		1TH 2:13-16	1TH 2:13-16			1TH 2:13-16	exact	1TH 2:13-16	exact	auto	
+p539.026-027	John 15.11-16		JHN 15:11-16	JHN 15:11-16			JHN 15:11-16	exact	JHN 15:11-16	exact	auto	
+p539.030-031	Galatians 5.2-15		GAL 5:2-15	GAL 5:2-15			GAL 5:2-15	exact	GAL 5:2-15	exact	auto	
+p539.032-033	Luke 5.17-26		LUK 5:17-26	LUK 5:17-26			LUK 5:17-26	exact	LUK 5:17-26	exact	auto	
+p539.047-048	Proverbs 11.2-11		PRO 11:2-11	PRO 11:2-11			PRO 11:2-11	exact	PRO 11:2-11	exact	auto	
+p539.049	Isaiah 61.3-7			ISA 61:3-7			ISA 61:3-7	exact	ISA 61:3-7	exact	confirmed	the print gives the first verse only; the Ճաշոց (PDF p75.007) heads 61.3 and reads 61.3-7; KJV = NE = 1895
+p539.050-051	Hebrews 13.7-9		HEB 13:7-9	HEB 13:7-9			HEB 13:7-9	exact	HEB 13:7-9	exact	auto	
+p539.053-054	John 16.33-17.8		JHN 16:33-17:8	JHN 16:33-17:8			JHN 16:33-17:8	exact	JHN 16:33-17:8	exact	auto	
+p539.065-066	Wisdom 14.1-8		WIS 14:1-8	WIS 14:1-8			WIS 14:1-8	exact	WIS 14:1-8	exact	auto	
+p539.067-068	Isaiah 33.22-34.1		ISA 33:22-34:1	ISA 33:22-34:1			ISA 33:22-34:1	exact	ISA 33:22-34:1	exact	auto	
+p539.068-069	1 Corinthians 1.18-24		1CO 1:18-24	1CO 1:18-24			1CO 1:18-24	exact	1CO 1:18-24	exact	auto	
+p539.071-072	Matthew 24.27-36		MAT 24:27-36	MAT 24:27-36			MAT 24:27-36	exact	MAT 24:27-36	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p717.019) heads 24.27 and reads 24.27-36; KJV = NE = 1895
+p540.001	Proverbs 3.1-6		PRO 3:1-6	PRO 3:1-6			PRO 3:1-6	exact	PRO 3:1-6	exact	auto	
+p540.002-003	Jeremiah 17.7-8		JER 17:7-8	JER 17:7-8			JER 17:7-8	exact	JER 17:7-8	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p599.063) heads 17.7 and reads 17.7-8; KJV = NE = 1895
+p540.004-005	2 Timothy 2.3-10		2TI 2:3-10	2TI 2:3-10			2TI 2:3-10	exact	2TI 2:3-10	exact	auto	
+p540.007-008	Matthew 19.27-29		MAT 19:27-29	MAT 19:27-29			MAT 19:27-29	exact	MAT 19:27-29	exact	auto	
+p540.019-020	Proverbs 12.8-13		PRO 12:8-13	PRO 12:8-13			PRO 12:8-13	exact	PRO 12:8-13	exact	auto	
+p540.021-022	Isaiah 49.8-11		ISA 49:8-11	ISA 49:8-11			ISA 49:8-11	exact	ISA 49:8-11	exact	auto	
+p540.023-024	2 Corinthians 4.6-14		2CO 4:6-14	2CO 4:6-14			2CO 4:6-14	exact	2CO 4:6-14	exact	auto	
+p540.026	Luke 10.21-24		LUK 10:21-24	LUK 10:21-24			LUK 10:21-24	exact	LUK 10:21-24	exact	auto	
+p540.030-031	Galatians 5.16-26		GAL 5:16-26	GAL 5:16-26			GAL 5:16-26	exact	GAL 5:16-26	exact	auto	
+p540.032-033	Luke 7.36-48		LUK 7:36-48	LUK 7:36-48			LUK 7:36-48	exact	LUK 7:36-48	exact	auto	
+p540.038-039	Proverbs 15.27-32		PRO 15:27-32	PRO 15:27-32			PRO 15:27-32	partial	PRO 15:27-32	exact	confirmed	the 1895 (and NE) follow the Septuagint: 15:27-30 also hold KJV 16:6-8, and there is no 15:31; KJV 15:27-32 hold the rest
+p540.040-041	Isaiah 66.18-21		ISA 66:18-21	ISA 66:18-21			ISA 66:18-21	exact	ISA 66:18-21	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p720.085) heads 66.18 and reads 66.18-21; KJV = NE = 1895
+p540.042	1 John 2.7-11		1JN 2:7-11	1JN 2:7-11			1JN 2:7-11	exact	1JN 2:7-11	exact	auto	
+p540.044-045	John 16.1-4		JHN 16:1-4	JHN 16:1-4			JHN 16:1-4	exact	JHN 16:1-4	exact	auto	
+p540.048-049	Galatians 6.1-13		GAL 6:1-13	GAL 6:1-13			GAL 6:1-13	exact	GAL 6:1-13	exact	auto	
+p540.050-051	Luke 8.4-16		LUK 8:4-16	LUK 8:4-16			LUK 8:4-16	exact	LUK 8:4-16	exact	auto	
+p540.057-058	Isaiah 49.1-6		ISA 49:1-6	ISA 49:1-6			ISA 49:1-6	exact	ISA 49:1-6	exact	auto	
+p540.058-059	Acts 20.25-38		ACT 20:25-38	ACT 20:25-38			ACT 20:25-38	exact	ACT 20:25-38	exact	auto	
+p540.061	John 15.17-25		JHN 15:17-25	JHN 15:17-25			JHN 15:17-25	exact	JHN 15:17-25	exact	auto	
+p540.067-068	Isaiah 22.15-25		ISA 22:15-25	ISA 22:15-25		partial-end	ISA 22:15-25	exact	ISA 22:15-25	exact	confirmed	the words are 1895 Isaiah 22.15-25; the Ճաշոց (PDF p723.081) heads 22.15 and reads 22.15-24; KJV = NE = 1895
+p540.069-070	Ephesians 1.1-14		EPH 1:1-14	EPH 1:1-14			EPH 1:1-14	exact	EPH 1:1-14	exact	auto	
+p540.071-072	Luke 8.17-21		LUK 8:17-21	LUK 8:17-21			LUK 8:17-21	exact	LUK 8:17-21	exact	auto	
+p540.079-080	Wisdom 5.1-8		WIS 5:1-8	WIS 5:1-8			WIS 5:1-8	exact	WIS 5:1-8	exact	auto	
+p540.081-082	Amos 3.12-15		AMO 3:12-15	AMO 3:12-15			AMO 3:12-15	exact	AMO 3:12-15	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p725.041) heads 3.12 and reads 3.12-15; KJV = NE = 1895
+p540.083-084	Ephesians 3.1-10		EPH 3:1-10	EPH 3:1-10			EPH 3:1-10	exact	EPH 3:1-10	exact	auto	
+p540.086	John 10.11-16		JHN 10:11-16	JHN 10:11-16			JHN 10:11-16	exact	JHN 10:11-16	exact	auto	
+p541.001-002	Proverbs 8.12-21		PRO 8:12-21	PRO 8:12-21			PRO 8:12-21	exact	PRO 8:12-21	exact	auto	
+p541.003-004	Nahum 2.1-7		NAM 2:1-7	NAM 2:1-7			NAM 2:1-7	exact	NAM 2:1-7	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p726.064) heads 2.2 and reads 2.2-6; KJV = NE = 1895
+p541.005-006	1 Timothy 5.17-21		1TI 5:17-21	1TI 5:17-21			1TI 5:17-21	exact	1TI 5:17-21	exact	auto	
+p541.007-008	Luke 9.23-27		LUK 9:23-27	LUK 9:23-27			LUK 9:23-27	exact	LUK 9:23-27	exact	auto	
+p541.012-013	Ephesians 1.15-2.3		EPH 1:15-2:3	EPH 1:15-2:3			EPH 1:15-2:3	exact	EPH 1:15-2:3	exact	auto	
+p541.014-015	Luke 8.22-25		LUK 8:22-25	LUK 8:22-25			LUK 8:22-25	exact	LUK 8:22-25	exact	auto	
+p541.024-025	Wisdom 6.22-26		WIS 6:22-26	WIS 6:22-26			WIS 6:21-24	exact	WIS 6:22-26	exact	confirmed	1895 6:22 = KJV 6:21; the 1895's 6:25-26 hold KJV 6:23-24; NE = 1895
+p541.026-027	Zechariah 12.6-10		ZEC 12:6-10	ZEC 12:6-10			ZEC 12:6-10	exact	ZEC 12:6-10	exact	auto	
+p541.028-029	Hebrews 13.7-9		HEB 13:7-9	HEB 13:7-9			HEB 13:7-9	exact	HEB 13:7-9	exact	auto	
+p541.030-031	Matthew 4.23-25		MAT 4:23-25	MAT 4:23-25			MAT 4:23-25	exact	MAT 4:23-25	exact	auto	
+p541.034	Ephesians 2.4-22		EPH 2:4-22	EPH 2:4-22			EPH 2:4-22	exact	EPH 2:4-22	exact	auto	
+p541.036-037	Luke 8.40-48		LUK 8:40-48	LUK 8:40-48			LUK 8:40-48	exact	LUK 8:40-48	exact	confirmed	the printed «վ. 47» words end at 1895 8:48 (the hold in print-serve is on the number only); the Ճաշոց (PDF p730.003) reads 8:40-48; 1895 = KJV = NE
+p541.058-059	Genesis 18.33-19.2		GEN 18:33-19:2	GEN 18:33-19:2			GEN 18:33-19:2	exact	GEN 18:33-19:2	exact	auto	
+p541.060-061	Job 38.4-7		JOB 38:4-7	JOB 38:4-7			JOB 38:4-7	exact	JOB 38:4-7	exact	auto	
+p541.062	Isaiah 6.1-7		ISA 6:1-7	ISA 6:1-7			ISA 6:1-7	exact	ISA 6:1-7	exact	auto	
+p541.063-064	Ezekiel 1.1-20		EZK 1:1-20	EZK 1:1-20			EZK 1:1-20	exact	EZK 1:1-20	exact	auto	
+p541.065-066	Hebrews 1.6-14		HEB 1:6-14	HEB 1:6-14			HEB 1:6-14	exact	HEB 1:6-14	exact	auto	
+p541.067-068	Matthew 18.10-14		MAT 18:10-14	MAT 18:10-14			MAT 18:10-14	exact	MAT 18:10-14	exact	auto	
+p541.076-077	Isaiah 24.1-13		ISA 24:1-12	ISA 24:1-12	Isaiah 24.1-12	partial-end	ISA 24:1-13	exact	ISA 24:1-12	exact	confirmed	the words end inside 1895 24:12, whose last sentence is KJV 24:13's first; NE = 1895
+p541.078-079	Ephesians 5.15-33		EPH 5:15-33	EPH 5:15-33			EPH 5:15-33	exact	EPH 5:15-33	exact	auto	
+p541.080-081	Luke 8.48-57		LUK 8:49-57	LUK 8:48-57			LUK 8:48-56	exact	LUK 8:48-56	exact	decided	maintainer ruling: 8.48 kept (the woman healed, 1895 8:48); the words and the Ճաշոց (heading 8.49) start at 8:49; 1895 8:57 = KJV 8:56 = NE 8:56
+p541.088-089	Wisdom 4.7-15		WIS 4:7-15	WIS 4:7-15			WIS 4:7-15	exact	WIS 4:7-15	exact	auto	
+p541.090-091	Isaiah 12.1-6		ISA 12:1-6	ISA 12:1-6			ISA 12:1-6	exact	ISA 12:1-6	exact	auto	
+p541.092-093	1 John 5.1-6		1JN 5:1-6	1JN 5:1-6			1JN 5:1-6	exact	1JN 5:1-6	exact	auto	
+p542.001-002	Luke 9.23-27		LUK 9:23-27	LUK 9:23-27			LUK 9:23-27	exact	LUK 9:23-27	exact	auto	
+p542.007-008	Proverbs 15.33-16.7		PRO 15:33-16:7	PRO 15:33-16:7			PRO 15:33-16:7	exact	PRO 15:33-16:7	exact	auto	
+p542.009-010	Hosea 14.9-10		HOS 14:9-10	HOS 14:9-10			HOS 14:8-9	exact	HOS 14:9-10	exact	confirmed	1895 14:9 = KJV 14:8 without its first word; NE 14:9's second sentence
+p542.011-012	Titus 3.3-8		TIT 3:3-8	TIT 3:3-8			TIT 3:3-8	exact	TIT 3:3-8	exact	auto	
+p542.013-014	Mark 13.9-13		MRK 13:9-13	MRK 13:9-13			MRK 13:9-13	exact	MRK 13:9-13	exact	auto	
+p542.017-018	Ephesians 6.1-9		EPH 6:1-9	EPH 6:1-9			EPH 6:1-9	exact	EPH 6:1-9	exact	auto	
+p542.019-020	Luke 9.10-17		LUK 9:10-17	LUK 9:10-17			LUK 9:10-17	exact	LUK 9:10-17	exact	auto	
+p542.026-027	Proverbs 28.10-18		PRO 28:10-18	PRO 28:10-18			PRO 28:10-18	exact	PRO 28:10-18	exact	confirmed	the words are 1895 Proverbs 28.10-18; the Ճաշոց (PDF p736.072) heads 28.10 and reads 28.10-18; KJV = NE = 1895
+p542.028-029	Baruch 3.31-4.4		BAR 3:31-4:4	BAR 3:31-4:4			BAR 3:31-4:4	exact	BAR 3:31-4:4	exact	auto	
+p542.030-031	2 Timothy 1.6-12		2TI 1:6-12	2TI 1:6-12			2TI 1:6-12	exact	2TI 1:6-12	exact	auto	
+p542.033-034	Matthew 19.27-29		MAT 19:27-29	MAT 19:27-29			MAT 19:27-29	exact	MAT 19:27-29	exact	auto	
+p542.037	Ephesians 6.13-24		EPH 6:13-24	EPH 6:13-24			EPH 6:13-24	exact	EPH 6:13-24	exact	auto	
+p542.039-040	Luke 9.37-44		LUK 9:37-44	LUK 9:37-44			LUK 9:37-44	exact	LUK 9:37-44	exact	confirmed	1895 9:37-44 = KJV 9:37-44 at both ends (the KJV's 9:42-43 split inside differs); NE = 1895
+p542.045-046	Wisdom 9.13-10.2		WIS 9:13-10:2	WIS 9:13-10:2			WIS 9:13-10:2	exact	WIS 9:13-10:2	exact	auto	
+p542.047-048	Jeremiah 16.16-19		JER 16:16-19	JER 16:16-19			JER 16:16-19	exact	JER 16:16-19	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p588.067) heads 16.16 and reads 16.16-21; KJV = NE = 1895
+p542.049-050	Acts 8.26-40		ACT 8:26-40	ACT 8:26-40			ACT 8:26-40	exact	ACT 8:26-40	exact	auto	
+p542.051-052	John 1.35-51		JHN 1:35-51	JHN 1:35-51			JHN 1:35-51	exact	JHN 1:35-51	exact	auto	
+p542.058-059	Isaiah 25.9-26.7		ISA 25:9-26:7	ISA 25:9-26:7			ISA 25:9-26:7	exact	ISA 25:9-26:7	exact	auto	
+p542.060-061	Philippians 1.1-11		PHP 1:1-11	PHP 1:1-11			PHP 1:1-11	exact	PHP 1:1-11	exact	auto	
+p542.063	Luke 9.44-50		LUK 9:44-50	LUK 9:44-50			LUK 9:43-50	exact	LUK 9:44-50	exact	confirmed	1895 9:44 opens with KJV 9:43's second sentence; NE = 1895
+p542.085-086	Wisdom 3.1-8		WIS 3:1-8	WIS 3:1-8			WIS 3:1-8	exact	WIS 3:1-8	exact	auto	
+p542.087	Isaiah 33.5-8		ISA 33:5-8	ISA 33:5-8			ISA 33:5-8	exact	ISA 33:5-8	exact	auto	
+p542.088-089	Hebrews 11.32-12.2		HEB 11:32-12:2	HEB 11:32-12:2			HEB 11:32-12:2	exact	HEB 11:32-12:2	exact	auto	
+p542.091-092	Luke 12.4-9		LUK 12:4-9	LUK 12:4-9			LUK 12:4-9	exact	LUK 12:4-9	exact	auto	
+p543.003-004	Isaiah 29.11-20		ISA 29:11-20	ISA 29:11-20			ISA 29:11-20	exact	ISA 29:11-20	exact	auto	
+p543.005-006	Philippians 4.8-24		PHP 4:8-24	PHP 4:8-24			PHP 4:8-23	exact	PHP 4:8-24	exact	confirmed	the 1895's 4:23-24 hold KJV 4:23 and the subscription; NE = 1895
+p543.008	Luke 11.1-13		LUK 11:1-13	LUK 11:1-13			LUK 11:1-13	exact	LUK 11:1-13	exact	auto	
+p543.020-021	Song of Solomon 1.1-11		SNG 1:1-11	SNG 1:1-11		partial-end	SNG 1:2-12	exact	SNG 1:1-11	exact	confirmed	the words end inside 1895 1:11 (its first clause) = KJV 1:12's first clause = NE 1:11; the KJV numbers chapter 1 one higher
+p543.022-023	Proverbs 11.30-12.4		PRO 11:30-12:4	PRO 11:30-12:4			PRO 11:30-12:4	exact	PRO 11:30-12:4	exact	auto	
+p543.024-025	Isaiah 52.7-10		ISA 52:7-10	ISA 52:7-10			ISA 52:7-10	exact	ISA 52:7-10	exact	auto	
+p543.026-027	Zechariah 2.10-13		ZEC 2:10-13	ZEC 2:10-13			ZEC 2:10-13	exact	ZEC 2:10-13	exact	auto	
+p543.028-029	Malachi 3.1-2		MAL 3:1-2	MAL 3:1-2			MAL 3:1-2	exact	MAL 3:1-2	exact	auto	
+p543.030-031	2 Corinthians 6.16-7.1		2CO 6:16-7:1	2CO 6:16-7:1			2CO 6:16-7:1	exact	2CO 6:16-7:1	exact	auto	
+p543.032-033	Luke 1.39-56		LUK 1:39-56	LUK 1:39-56			LUK 1:39-56	exact	LUK 1:39-56	exact	auto	
+p543.056-057	Colossians 1.1-11		COL 1:1-11	COL 1:1-11			COL 1:1-11	exact	COL 1:1-11	exact	auto	
+p543.059	Luke 11.14-23		LUK 11:14-23	LUK 11:14-23			LUK 11:14-23	exact	LUK 11:14-23	exact	auto	
+p543.063-064	Colossians 1.12-23		COL 1:12-23	COL 1:12-23			COL 1:12-23	exact	COL 1:12-23	exact	auto	
+p543.066-067	Luke 11.27-32		LUK 11:27-32	LUK 11:27-32			LUK 11:27-32	exact	LUK 11:27-32	exact	auto	
+p543.071	Colossians 1.24-2.7		COL 1:24-2:7	COL 1:24-2:7			COL 1:24-2:7	exact	COL 1:24-2:7	exact	auto	
+p543.073-074	Luke 11.33-42		LUK 11:33-42	LUK 11:33-42			LUK 11:33-42	exact	LUK 11:33-42	exact	auto	
+p543.077-078	Colossians 3.15-4.4		COL 3:15-4:4	COL 3:15-4:4			COL 3:15-4:4	exact	COL 3:15-4:4	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p749.064) heads 3.16 and reads 3.16-4.4; KJV = NE = 1895
+p543.079-080	Luke 11.49-54		LUK 11:49-54	LUK 11:49-54			LUK 11:49-54	exact	LUK 11:49-54	exact	auto	
+p543.083-084	Colossians 4.5-18		COL 4:5-18	COL 4:5-18			COL 4:5-18	exact	COL 4:5-18	exact	auto	
+p543.086	Luke 12.1-12		LUK 12:1-12	LUK 12:1-12			LUK 12:1-12	exact	LUK 12:1-12	exact	auto	
+p544.006-007	Wisdom 10.9-12		WIS 10:9-12	WIS 10:9-12			WIS 10:9-12	exact	WIS 10:9-12	exact	auto	
+p544.008-009	Malachi 2.5-7		MAL 2:5-7	MAL 2:5-7			MAL 2:5-7	exact	MAL 2:5-7	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p592.021) heads 2.5 and reads 2.5-7; KJV = NE = 1895
+p544.010	1 Peter 5.1-7		1PE 5:1-7	1PE 5:1-7			1PE 5:1-7	exact	1PE 5:1-7	exact	auto	
+p544.012-013	John 10.11-16		JHN 10:11-16	JHN 10:11-16			JHN 10:11-16	exact	JHN 10:11-16	exact	auto	
+p544.016-017	Isaiah 36.1-9		ISA 36:1-9	ISA 36:1-9			ISA 36:1-9	exact	ISA 36:1-9	exact	auto	
+p544.018-019	1 Thessalonians 1.1-10		1TH 1:1-10	1TH 1:1-10			1TH 1:1-10	exact	1TH 1:1-10	exact	auto	
+p544.021-022	Luke 12.13-31		LUK 12:13-31	LUK 12:13-31			LUK 12:13-31	exact	LUK 12:13-31	exact	auto	
+p544.027-028	Song of Solomon 8.14			SNG 8:14			SNG 8:14	exact	SNG 8:14	exact	decided	the first piece of the reading 8:14 + the Armenian addition (maintainer decision 7)
+p544.027-028	Song of Solomon 9.1-6			SNG 9:1-6			armenian SNG 9:1-6	exact	armenian SNG 9:1-6	exact	decided	the Armenian addition after 8:14, which the 1895 numbers a second 8:1-6, served as chapter 9 (maintainer decision 7); no KJV or NE verse has it
+p544.029-030	Hosea 14.6-8		HOS 14:6-8	HOS 14:6-8			HOS 14:5-7	partial	HOS 14:6-9	exact	confirmed	the words end on the 1895's 14:8, whose last word (Ephraim) opens KJV 14:8 (left out: KJV 14:5-7 hold the rest); NE ends that sentence in 14:9
+p544.031-032	2 Corinthians 6.16-7.1		2CO 6:16-7:1	2CO 6:16-7:1			2CO 6:16-7:1	exact	2CO 6:16-7:1	exact	auto	
+p544.033-034	Luke 8.1-3		LUK 8:1-3	LUK 8:1-3			LUK 8:1-3	exact	LUK 8:1-3	exact	auto	
+p544.040-041	Wisdom 9.9-12		WIS 9:9-12	WIS 9:9-12			WIS 9:9-12	exact	WIS 9:9-12	exact	auto	
+p544.042-043	Isaiah 41.15-19		ISA 41:15-19	ISA 41:15-19			ISA 41:15-19	exact	ISA 41:15-19	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p755.026) heads 41.15 and reads 41.15-19; KJV = NE = 1895
+p544.044-045	2 Corinthians 2.14-17		2CO 2:14-17	2CO 2:14-17			2CO 2:14-17	exact	2CO 2:14-17	exact	auto	
+p544.046-047	Luke 6.13-20		LUK 6:13-20	LUK 6:13-20			LUK 6:13-20	exact	LUK 6:13-20	exact	auto	
+p544.051-052	1 Thessalonians 2.1-12		1TH 2:1-12	1TH 2:1-12			1TH 2:1-12	exact	1TH 2:1-12	exact	auto	
+p544.053-054	Luke 12.41-48		LUK 12:41-48	LUK 12:41-48			LUK 12:41-48	exact	LUK 12:41-48	exact	auto	
+p544.060-061	Proverbs 8.33-36		PRO 8:33-36	PRO 8:33-36			PRO 8:33-36	exact	PRO 8:33-36	exact	auto	
+p544.062-063	Isaiah 66.18-21		ISA 66:18-21	ISA 66:18-21			ISA 66:18-21	exact	ISA 66:18-21	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p720.085) heads 66.18 and reads 66.18-21; KJV = NE = 1895
+p544.064-065	Philippians 4.1-7		PHP 4:1-7	PHP 4:1-7			PHP 4:1-7	exact	PHP 4:1-7	exact	auto	
+p544.066-067	Luke 9.1-6		LUK 9:1-6	LUK 9:1-6			LUK 9:1-6	exact	LUK 9:1-6	exact	auto	
+p544.071-072	1 Thessalonians 2.17-19		1TH 2:17-19	1TH 2:17-19			1TH 2:17-19	exact	1TH 2:17-19	exact	auto	
+p544.073-074	Luke 12.49-59		LUK 12:49-59	LUK 12:49-59			LUK 12:49-59	exact	LUK 12:49-59	exact	auto	
+p544.080-081	Wisdom 9.13-10.2		WIS 9:13-10:2	WIS 9:13-10:2			WIS 9:13-10:2	exact	WIS 9:13-10:2	exact	auto	
+p544.082-083	Jeremiah 16.16-19		JER 16:16-19	JER 16:16-19			JER 16:16-19	exact	JER 16:16-19	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p588.067) heads 16.16 and reads 16.16-21; KJV = NE = 1895
+p544.084-085	1 Corinthians 12.26-13.10		1CO 12:26-13:10	1CO 12:26-13:10			1CO 12:26-13:10	exact	1CO 12:26-13:10	exact	auto	
+p544.086-087	Matthew 9.35-10.7		MAT 9:35-10:7	MAT 9:35-10:7			MAT 9:35-10:7	exact	MAT 9:35-10:7	exact	auto	
+p544.091-p545.001	Isaiah 36.22-37.11		ISA 36:22-37:11	ISA 36:22-37:11			ISA 36:22-37:11	exact	ISA 36:22-37:11	exact	auto	
+p545.002-003	1 Thessalonians 4.1-11		1TH 4:1-11	1TH 4:1-11			1TH 4:1-12	exact	1TH 4:1-11	exact	confirmed	the 1895's 4:11 holds KJV 4:11-12; NE = 1895
+p545.005	Luke 13.1-9		LUK 13:1-9	LUK 13:1-9			LUK 13:1-9	exact	LUK 13:1-9	exact	auto	
+p545.012-013	Isaiah 35.4-8		ISA 35:4-8	ISA 35:4-8			ISA 35:4-8	exact	ISA 35:4-8	exact	auto	
+p545.014-015	2 Corinthians 3.18-4.6		2CO 3:18-4:6	2CO 3:18-4:6			2CO 3:18-4:6	exact	2CO 3:18-4:6	exact	auto	
+p545.017	Luke 21.12-19		LUK 21:12-19	LUK 21:12-19			LUK 21:12-19	exact	LUK 21:12-19	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p54.044) heads 21.12 and reads 21.12-19; KJV = NE = 1895
+p545.022	Proverbs 12.9-17		PRO 12:9-17	PRO 12:9-17			PRO 12:9-17	exact	PRO 12:9-17	exact	auto	
+p545.023-024	Lamentations 3.22-56			LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	Lamentations 3.22-34, Lamentations 4.20, Lamentations 3.55-56	partial-end,partial-inner	LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	exact	LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	exact	decided	maintainer decision: a cento gets a list. The words read 3:22-34 (ending inside 3:34), 4:20, then 3:55-56 (ending inside 3:56); 1895 = KJV = NE numbers
+p545.025-026	Romans 5.1-5		ROM 5:1-5	ROM 5:1-5			ROM 5:1-5	exact	ROM 5:1-5	exact	auto	
+p545.028-029	Luke 12.2-9		LUK 12:2-9	LUK 12:2-9			LUK 12:2-9	exact	LUK 12:2-9	exact	auto	
+p545.032-033	1 Thessalonians 5.1-11		1TH 5:1-11	1TH 5:1-11			1TH 5:1-11	exact	1TH 5:1-11	exact	auto	
+p545.034-035	Luke 13.10-17		LUK 13:10-17	LUK 13:10-17			LUK 13:10-17	exact	LUK 13:10-17	exact	auto	
+p545.046-047	Proverbs 21.15-25		PRO 21:15-25	PRO 21:15-25			PRO 21:15-25	exact	PRO 21:15-25	exact	auto	
+p545.048	Isaiah 19.19-21		ISA 19:19-21	ISA 19:19-21			ISA 19:19-21	exact	ISA 19:19-21	exact	auto	
+p545.049-050	Hebrews 11.32-40		HEB 11:32-40	HEB 11:32-40			HEB 11:32-40	exact	HEB 11:32-40	exact	auto	
+p545.052-053	Matthew 10.37-42		MAT 10:37-42	MAT 10:37-42			MAT 10:37-42	exact	MAT 10:37-42	exact	auto	
+p545.056-057	1 Thessalonians 5.12-28		1TH 5:12-28	1TH 5:12-28			1TH 5:12-28	exact	1TH 5:12-28	exact	auto	
+p545.058-059	Luke 14.1-11		LUK 14:1-11	LUK 14:1-11			LUK 14:1-11	exact	LUK 14:1-11	exact	auto	
+p545.066	Ezekiel 3.16-19		EZK 3:16-19	EZK 3:16-19			EZK 3:16-19	exact	EZK 3:16-19	exact	auto	
+p545.067-068	2 Timothy 3.10-15		2TI 3:10-15	2TI 3:10-15			2TI 3:10-15	exact	2TI 3:10-15	exact	auto	
+p545.070	John 10.11-16		JHN 10:11-16	JHN 10:11-16			JHN 10:11-16	exact	JHN 10:11-16	exact	auto	
+p545.076	Isaiah 37.14-38		ISA 37:14-38	ISA 37:14-38			ISA 37:14-38	exact	ISA 37:14-38	exact	auto	
+p545.077-078	2 Thessalonians 1.1-12		2TH 1:1-12	2TH 1:1-12			2TH 1:1-12	exact	2TH 1:1-12	exact	auto	
+p545.080-081	Luke 14.12-24		LUK 14:12-24	LUK 14:12-24			LUK 14:12-24	exact	LUK 14:12-24	exact	auto	
+p546.005	Song of Solomon 6.3-8		SNG 6:3-8	SNG 6:3-8			SNG 6:4-9	exact	SNG 6:3-8	exact	confirmed	1895 6:3 = KJV 6:4; 6:8 = KJV 6:9; NE = 1895
+p546.006-007	Malachi 3.1-2		MAL 3:1-2	MAL 3:1-2			MAL 3:1-2	exact	MAL 3:1-2	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p301.037) heads 3.1 and reads 3.1-2; KJV = NE = 1895
+p546.008-009	Galatians 3.24-29		GAL 3:24-29	GAL 3:24-29			GAL 3:24-29	exact	GAL 3:24-29	exact	auto	
+p546.011-012	Luke 1.39-56		LUK 1:39-56	LUK 1:39-56			LUK 1:39-56	exact	LUK 1:39-56	exact	auto	
+p546.029-030	Proverbs 15.33-16.7		PRO 15:33-16:7	PRO 15:33-16:7			PRO 15:33-16:7	exact	PRO 15:33-16:7	exact	auto	
+p546.031-032	Isaiah 18.7		ISA 18:7	ISA 18:7			ISA 18:7	exact	ISA 18:7	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p523.061) heads 18.7 and reads 18.7; KJV = NE = 1895
+p546.033-034	Philippians 1.27-2.4		PHP 1:27-2:4	PHP 1:27-2:4			PHP 1:27-2:4	exact	PHP 1:27-2:4	exact	auto	
+p546.035-036	Matthew 10.37-42		MAT 10:37-42	MAT 10:37-42			MAT 10:37-42	exact	MAT 10:37-42	exact	auto	
+p546.043-044	Wisdom 1.1-7		WIS 1:1-7	WIS 1:1-7			WIS 1:1-7	exact	WIS 1:1-7	exact	auto	
+p546.045-046	Jeremiah 16.16-21		JER 16:16-21	JER 16:16-21			JER 16:16-21	exact	JER 16:16-21	exact	auto	
+p546.047-048	Acts 1.12-14		ACT 1:12-14	ACT 1:12-14			ACT 1:12-14	exact	ACT 1:12-14	exact	auto	
+p546.049-050	Mark 6.6-13		MRK 6:6-13	MRK 6:6-13		partial-start	MRK 6:6-13	exact	MRK 6:6-13	exact	confirmed	the words are 1895 Mark 6.6-13; the Ճաշոց (PDF p375.070) heads 6.7 and reads 6.6-13; KJV = NE = 1895
+p546.053-054	2 Thessalonians 2.1-16		2TH 2:1-16	2TH 2:1-16			2TH 2:1-17	exact	2TH 2:1-16	exact	confirmed	the 1895's 2:16 holds KJV 2:16-17; NE = 1895
+p546.055-056	Luke 14.25-27		LUK 14:25-27	LUK 14:25-27			LUK 14:25-27	exact	LUK 14:25-27	exact	auto	
+p546.061-062	Proverbs 1.1-9		PRO 1:2-9	PRO 1:1-9		heading	PRO 1:1-9	exact	PRO 1:1-9	exact	decided	maintainer ruling: the heading verse is included; the Ճաշոց (PDF p182.055) heads 1.1 and reads 1.2-9; KJV = NE = 1895
+p546.063-064	Nahum 2.1-7		NAM 2:1-7	NAM 2:1-7			NAM 2:1-7	exact	NAM 2:1-7	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p726.064) heads 2.2 and reads 2.2-6; KJV = NE = 1895
+p546.065-066	Romans 5.1-5		ROM 5:1-5	ROM 5:1-5			ROM 5:1-5	exact	ROM 5:1-5	exact	auto	
+p546.067	Matthew 5.1-12		MAT 5:1-12	MAT 5:1-12			MAT 5:1-12	exact	MAT 5:1-12	exact	auto	
+p546.070-071	2 Thessalonians 3.1-18		2TH 3:1-18	2TH 3:1-18			2TH 3:1-18	exact	2TH 3:1-18	exact	confirmed	the words are 1895 2 Thessalonians 3.1-18; the Ճաշոց (PDF p775.006) heads 3.1 and reads 3.1-18; KJV = NE = 1895
+p546.072-073	Luke 15.1-7		LUK 15:1-7	LUK 15:1-7			LUK 15:1-7	exact	LUK 15:1-7	exact	auto	
+p546.080-081	Wisdom 7.12-20		WIS 7:12-20	WIS 7:12-20			WIS 7:12-20	exact	WIS 7:12-20	exact	auto	
+p546.082-083	Isaiah 44.1-5		ISA 44:1-5	ISA 44:1-5			ISA 44:1-5	exact	ISA 44:1-5	exact	auto	
+p546.084	Hebrews 13.17-21		HEB 13:17-21	HEB 13:17-21			HEB 13:17-21	exact	HEB 13:17-21	exact	auto	
+p546.086-087	John 9.39-10.10		JHN 9:39-10:10	JHN 9:39-10:10			JHN 9:39-10:10	exact	JHN 9:39-10:10	exact	auto	
+p547.003-004	Isaiah 38.1-8		ISA 38:1-8	ISA 38:1-8			ISA 38:1-8	exact	ISA 38:1-8	exact	auto	
+p547.005-006	Hebrews 1.1-14		HEB 1:1-14	HEB 1:1-14			HEB 1:1-14	exact	HEB 1:1-14	exact	auto	
+p547.007-008	Luke 17.1-10		LUK 17:1-10	LUK 17:1-10			LUK 17:1-10	exact	LUK 17:1-10	exact	auto	
+p547.018-019	Wisdom 5.1-8		WIS 5:1-8	WIS 5:1-8			WIS 5:1-8	exact	WIS 5:1-8	exact	auto	
+p547.019-020	Jeremiah 6.16-21		JER 6:16-21	JER 6:16-21			JER 6:16-21	exact	JER 6:16-21	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p779.023) heads 6.16 and reads 6.16-21; KJV = NE = 1895
+p547.021-022	1 Corinthians 4.9-16		1CO 4:9-16	1CO 4:9-16			1CO 4:9-16	exact	1CO 4:9-16	exact	auto	
+p547.023-024	Mark 9.32-36		MRK 9:32-36	MRK 9:32-36			MRK 9:33-37	exact	MRK 9:32-36	exact	confirmed	1895 9:32 = KJV 9:33; NE = 1895
+p547.031-032	Proverbs 24.1-12		PRO 24:1-12	PRO 24:1-12			PRO 24:1-12	exact	PRO 24:1-12	exact	auto	
+p547.033	Jeremiah 15.19-20		JER 15:19-20	JER 15:19-20			JER 15:19-20	exact	JER 15:19-20	exact	confirmed	as p537.033; the Ճաշոց (PDF p780.044) heads 15.19 and reads 15.19-20; KJV = NE = 1895
+p547.034-035	Hebrews 12.1-7		HEB 12:1-7	HEB 12:1-7			HEB 12:1-7	exact	HEB 12:1-7	exact	auto	
+p547.037	Matthew 10.26-33		MAT 10:26-33	MAT 10:26-33		partial-start	MAT 10:26-33	exact	MAT 10:26-33	exact	confirmed	as p507.009; the Ճաշոց (PDF p781.002) heads 10.26 and reads 10.26-33; KJV = NE = 1895
+p547.041-042	Hebrews 2.1-10		HEB 2:1-10	HEB 2:1-10			HEB 2:1-10	exact	HEB 2:1-10	exact	auto	
+p547.043-044	Luke 17.11-19		LUK 17:11-19	LUK 17:11-19			LUK 17:11-19	exact	LUK 17:11-19	exact	confirmed	1895 17:11-19 = KJV = NE at both ends
+p547.051-052	Wisdom 3.1-8		WIS 3:1-8	WIS 3:1-8			WIS 3:1-8	exact	WIS 3:1-8	exact	auto	
+p547.053	Jeremiah 30.18-22		JER 30:18-22	JER 30:18-22			JER 30:18-22	exact	JER 30:18-22	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p73.009) heads 30.18 and reads 30.18-22; KJV = NE = 1895
+p547.054-055	1 Peter 4.12-19		1PE 4:12-19	1PE 4:12-19			1PE 4:12-19	exact	1PE 4:12-19	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p352.002) heads 4.12 and reads 4.12-19; KJV = NE = 1895
+p547.057-058	John 15.17-25		JHN 15:17-25	JHN 15:17-25			JHN 15:17-25	exact	JHN 15:17-25	exact	auto	
+p547.061	Hebrews 3.12-4.10		HEB 3:12-4:10	HEB 3:12-4:10			HEB 3:12-4:10	exact	HEB 3:12-4:10	exact	auto	
+p547.063-064	Luke 18.1-8		LUK 18:1-8	LUK 18:1-8			LUK 18:1-8	exact	LUK 18:1-8	exact	auto	
+p547.071-072	Wisdom 6.2-10		WIS 6:2-10	WIS 6:2-10			WIS 6:1-9	exact	WIS 6:1-10	exact	confirmed	the 1895 has no 6:1: its 6:2 = KJV 6:1 = NE 6:1-2; 6:10 = KJV 6:9 = NE 6:10
+p547.073-074	Isaiah 45.1-3		ISA 45:1-3	ISA 45:1-3			ISA 45:1-3	exact	ISA 45:1-3	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p545.071) heads 45.1 and reads 45.1-3; KJV = NE = 1895
+p547.075-076	1 Timothy 2.1-7		1TI 2:1-7	1TI 2:1-7			1TI 2:1-7	exact	1TI 2:1-7	exact	auto	
+p547.077-078	Luke 7.1-10		LUK 7:1-10	LUK 7:1-10			LUK 7:1-10	exact	LUK 7:1-10	exact	auto	
+p547.083-084	Isaiah 40.18-31		ISA 40:18-31	ISA 40:18-31			ISA 40:18-31	exact	ISA 40:18-31	exact	auto	
+p547.085-086	Hebrews 4.16-5.10		HEB 4:16-5:10	HEB 4:16-5:10			HEB 4:16-5:10	exact	HEB 4:16-5:10	exact	auto	
+p547.088	Luke 18.9-14		LUK 18:9-14	LUK 18:9-14			LUK 18:9-14	exact	LUK 18:9-14	exact	auto	
+p548.002	Wisdom 5.16-18		WIS 5:16-18	WIS 5:16-18			WIS 5:15-17	exact	WIS 5:16-18	exact	confirmed	1895 5:16 = KJV 5:15; NE = 1895
+p548.004	Lamentations 3.22-56			LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	Lamentations 3.22-34, Lamentations 4.20, Lamentations 3.55-56	partial-end,partial-inner	LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	exact	LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	exact	decided	maintainer decision: a cento gets a list. The words read 3:22-34 (ending inside 3:34), 4:20, then 3:55-56 (ending inside 3:56); 1895 = KJV = NE numbers
+p548.005-006	2 Timothy 3.10-15		2TI 3:10-15	2TI 3:10-15			2TI 3:10-15	exact	2TI 3:10-15	exact	auto	
+p548.008	Luke 12.32-40		LUK 12:32-40	LUK 12:32-40			LUK 12:32-40	exact	LUK 12:32-40	exact	auto	
+p548.012-013	Proverbs 10.1-6		PRO 10:1-6	PRO 10:1-6			PRO 10:1-6	exact	PRO 10:1-6	exact	auto	
+p548.014-015	Isaiah 56.3-8		ISA 56:3-8	ISA 56:3-8			ISA 56:3-8	exact	ISA 56:3-8	exact	confirmed	print = 1895 at both ends; the Ճաշոց (PDF p788.048) heads 56.3 and reads 56.3-7; KJV = NE = 1895
+p548.016-017	2 Timothy 2.3-10		2TI 2:3-10	2TI 2:3-10			2TI 2:3-10	exact	2TI 2:3-10	exact	auto	
+p548.018-019	Matthew 10.16-22		MAT 10:16-22	MAT 10:16-22			MAT 10:16-22	exact	MAT 10:16-22	exact	auto	
+p548.037-038	2 Samuel 5.1-10		2SA 5:1-10	2SA 5:1-10			2SA 5:1-10	exact	2SA 5:1-10	exact	auto	
+p548.039-040	1 Kings 2.1-11		1KI 2:1-11	1KI 2:1-11			1KI 2:1-11	exact	1KI 2:1-11	exact	auto	
+p548.041	Ezekiel 34.23-27		EZK 34:23-27	EZK 34:23-27			EZK 34:23-27	exact	EZK 34:23-27	exact	confirmed	chapter misprint; the Ճաշոց (PDF p790.035) heads 34.23 and reads 34.23-27; KJV = NE = 1895
+p548.043	James 1.1-12		JAS 1:1-12	JAS 1:1-12			JAS 1:1-12	exact	JAS 1:1-12	exact	auto	
+p548.045-046	Matthew 22.41-46		MAT 22:41-46	MAT 22:41-46			MAT 22:41-46	exact	MAT 22:41-46	exact	auto	
+p548.053-054	Acts 6.8-8.2		ACT 6:8-8:2	ACT 6:8-8:2			ACT 6:8-8:2	exact	ACT 6:8-8:2	exact	auto	
+p548.056-057	John 12.24-26		JHN 12:24-26	JHN 12:24-26			JHN 12:24-26	exact	JHN 12:24-26	exact	auto	
+p548.063-064	Wisdom 9.13-10.2		WIS 9:13-10:2	WIS 9:13-10:2			WIS 9:13-10:2	exact	WIS 9:13-10:2	exact	auto	
+p548.065-066	Isaiah 28.16-19		ISA 28:16-20	ISA 28:16-20	Isaiah 28.16-20	partial-end	ISA 28:16-19	exact	ISA 28:16-19	exact	confirmed	the words end on the opening phrase of 1895 28:20, which NE ends 28:19 with and the KJV renders as 28:19's last clause («to understand the report»)
+p548.067-068	2 Peter 1.12-19		2PE 1:12-19	2PE 1:12-19			2PE 1:12-19	exact	2PE 1:12-19	exact	auto	
+p548.069	2 Timothy 4.1-8		2TI 4:1-8	2TI 4:1-8			2TI 4:1-8	exact	2TI 4:1-8	exact	auto	
+p548.071-072	John 21.15-22		JHN 21:15-22	JHN 21:15-22			JHN 21:15-22	exact	JHN 21:15-22	exact	auto	
+p548.092-093	Wisdom 7.21-24		WIS 7:21-24	WIS 7:21-24			WIS 7:21-24	exact	WIS 7:21-24	exact	auto	
+p548.094-p549.001	Jeremiah 16.16-21		JER 16:16-21	JER 16:16-21			JER 16:16-21	exact	JER 16:16-21	exact	auto	
+p549.002	Acts 12.1-11		ACT 12:1-11	ACT 12:1-11			ACT 12:1-11	exact	ACT 12:1-11	exact	auto	
+p549.003-004	James 1.1-10		JAS 1:1-10	JAS 1:1-10			JAS 1:1-10	exact	JAS 1:1-10	exact	auto	
+p549.005-006	1 John 1.1-7		1JN 1:1-7	1JN 1:1-7			1JN 1:1-7	exact	1JN 1:1-7	exact	auto	
+p549.008	John 21.20-25		JHN 21:20-25	JHN 21:20-25			JHN 21:20-25	exact	JHN 21:20-25	exact	auto	
+p549.015-016	Hebrews 5.11-6.8		HEB 5:11-6:8	HEB 5:11-6:8			HEB 5:11-6:8	exact	HEB 5:11-6:8	exact	auto	
+p549.017-018	Luke 18.18-27		LUK 18:18-27	LUK 18:18-27			LUK 18:18-27	exact	LUK 18:18-27	exact	auto	
+p549.021	Hebrews 6.9-7.10		HEB 6:9-7:10	HEB 6:9-7:10			HEB 6:9-7:10	exact	HEB 6:9-7:10	exact	auto	
+p549.023-024	Luke 19.1-10		LUK 19:1-10	LUK 19:1-10			LUK 19:1-10	exact	LUK 19:1-10	exact	auto	
+p549.027-028	Isaiah 41.4-14		ISA 41:4-14	ISA 41:4-14			ISA 41:4-14	exact	ISA 41:4-14	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p802.082) heads 41.4 and reads 41.4-14; KJV = NE = 1895
+p549.029-030	Hebrews 7.11-25		HEB 7:11-25	HEB 7:11-25			HEB 7:11-25	exact	HEB 7:11-25	exact	auto	
+p549.031-032	Luke 19.12-28		LUK 19:12-28	LUK 19:12-28			LUK 19:12-28	exact	LUK 19:12-28	exact	auto	
+p549.038-039	Hebrews 7.26-8.13		HEB 7:26-8:13	HEB 7:26-8:13			HEB 7:26-8:13	exact	HEB 7:26-8:13	exact	auto	
+p549.040-041	Luke 20.1-8		LUK 20:1-8	LUK 20:1-8			LUK 20:1-8	exact	LUK 20:1-8	exact	auto	
+p549.043-044	Hebrews 10.1-18		HEB 10:1-18	HEB 10:1-18			HEB 10:1-18	exact	HEB 10:1-18	exact	auto	
+p549.045-046	Luke 20.9-18		LUK 20:9-18	LUK 20:9-18			LUK 20:9-18	exact	LUK 20:9-18	exact	auto	
+p549.048-049	Hebrews 12.5-17		HEB 12:5-17	HEB 12:5-17			HEB 12:5-17	exact	HEB 12:5-17	exact	auto	
+p549.050-051	Luke 20.41-21.4		LUK 20:41-21:4	LUK 20:41-21:4			LUK 20:41-21:4	exact	LUK 20:41-21:4	exact	auto	
+p549.054-055	Hebrews 12.25-13.6		HEB 12:25-13:6	HEB 12:25-13:6			HEB 12:25-13:6	exact	HEB 12:25-13:6	exact	auto	
+p549.057	Luke 21.20-33		LUK 21:20-33	LUK 21:20-33			LUK 21:20-33	exact	LUK 21:20-33	exact	auto	
+p549.060-061	Hebrews 13.10-16		HEB 13:10-16	HEB 13:10-16			HEB 13:10-16	exact	HEB 13:10-16	exact	auto	
+p549.063	Luke 21.34-38		LUK 21:34-38	LUK 21:34-38			LUK 21:34-38	exact	LUK 21:34-38	exact	auto	
+p549.072-073	Proverbs 11.2-11		PRO 11:2-11	PRO 11:2-11			PRO 11:2-11	exact	PRO 11:2-11	exact	auto	
+p549.074-075	Isaiah 4.2-6		ISA 4:2-6	ISA 4:2-6			ISA 4:2-6	exact	ISA 4:2-6	exact	auto	
+p549.076	Colossians 1.21-29		COL 1:21-29	COL 1:21-29			COL 1:21-29	exact	COL 1:21-29	exact	auto	
+p549.078-079	John 10.11-16		JHN 10:11-16	JHN 10:11-16			JHN 10:11-16	exact	JHN 10:11-16	exact	auto	
+p549.083-084	Isaiah 51.15-52.3		ISA 51:15-52:3	ISA 51:15-52:3			ISA 51:15-52:3	exact	ISA 51:15-52:3	exact	auto	
+p549.085-086	Hebrews 13.18-25		HEB 13:18-25	HEB 13:18-25			HEB 13:18-25	exact	HEB 13:18-25	exact	confirmed	the words are 1895 Hebrews 13.18-25; the Ճաշոց (PDF p811.012) heads 13.18 and reads 13.18-25; KJV = NE = 1895
+p549.087-088	Luke 22.24-30		LUK 22:24-30	LUK 22:24-30			LUK 22:24-30	exact	LUK 22:24-30	exact	auto	
+p550.015-016	Luke 1.26-38		LUK 1:26-38	LUK 1:26-38			LUK 1:26-38	exact	LUK 1:26-38	exact	auto	
+p550.031	Luke 2.8-20		LUK 2:8-20	LUK 2:8-20			LUK 2:8-20	exact	LUK 2:8-20	exact	auto	
+p550.031	Luke 2.15-20			LUK 2:15-20			LUK 2:15-20	exact	LUK 2:15-20	exact	confirmed	the served citation is not this line's own reading (print-citations pairs them by containment); the line reads Luke 2.8-20; the served citation's own printing is not a line of its own, so its numbers stand here
+p550.038-039	Matthew 1.18-25		MAT 1:18-25	MAT 1:18-25			MAT 1:18-25	exact	MAT 1:18-25	exact	auto	
+p550.048-049	Genesis 1.1-3.24		GEN 1:1-3:24	GEN 1:1-3:24			GEN 1:1-3:24	exact	GEN 1:1-3:24	exact	auto	
+p550.050-051	Isaiah 7.10-17		ISA 7:10-17	ISA 7:10-17			ISA 7:10-17	exact	ISA 7:10-17	exact	auto	
+p550.052-053	Exodus 14.24-15.21		EXO 14:24-15:21	EXO 14:24-15:21			EXO 14:24-15:21	exact	EXO 14:24-15:21	exact	auto	
+p550.054	Micah 5.2-7		MIC 5:2-7	MIC 5:2-7			MIC 5:2-7	exact	MIC 5:2-7	exact	auto	
+p550.055-056	Proverbs 1.1-9		PRO 1:2-9	PRO 1:1-9		heading	PRO 1:1-9	exact	PRO 1:1-9	exact	decided	maintainer ruling: the heading verse is included; the Ճաշոց (PDF p182.055) heads 1.1 and reads 1.2-9; KJV = NE = 1895
+p550.057-058	Isaiah 9.5-7		ISA 9:5-7	ISA 9:5-7			ISA 9:5-7	exact	ISA 9:5-7	exact	auto	
+p550.059	Isaiah 11.1-9		ISA 11:1-9	ISA 11:1-9			ISA 11:1-9	exact	ISA 11:1-9	exact	auto	
+p550.060-061	Isaiah 35.3-8		ISA 35:3-8	ISA 35:3-8			ISA 35:3-8	exact	ISA 35:3-8	exact	auto	
+p550.062	Isaiah 40.10-17		ISA 40:10-17	ISA 40:10-17			ISA 40:10-17	exact	ISA 40:10-17	exact	auto	
+p550.063-064	Isaiah 42.1-8		ISA 42:1-8	ISA 42:1-8			ISA 42:1-8	exact	ISA 42:1-8	exact	auto	
+p550.079	Titus 2.11-15		TIT 2:11-15	TIT 2:11-15			TIT 2:11-15	exact	TIT 2:11-15	exact	auto	
+p550.081-082	Matthew 2.1-12		MAT 2:1-12	MAT 2:1-12			MAT 2:1-12	exact	MAT 2:1-12	exact	auto	
+p551.001-002	Luke 2.8-14		LUK 2:8-14	LUK 2:8-14			LUK 2:8-14	exact	LUK 2:8-14	exact	auto	
+p642.023	Luke 22.1-30		LUK 22:1-30	LUK 22:1-30			LUK 22:1-30	exact	LUK 22:1-30	exact	auto	
+	1 Samuel 25.1			1SA 25:1			1SA 25:1	exact	1SA 25:1	exact	decided	Holy Forefathers: the second piece of p518.016-017's excerpt, the print's «ԺԶ. 13» read as 25.1 (inferred misprint, maintainer 2026-12-18); 1895 = KJV = NE
+	1 Timothy 1.1-11			1TI 1:1-11			1TI 1:1-11	exact	1TI 1:1-11	exact	confirmed	no printing in the pages read: the source's citation; 1895 1:1-11 = KJV = NE at both ends
+	Baruch 4.21-24			BAR 4:21-24			BAR 4:21-24	exact	BAR 4:21-24	exact	confirmed	printed at p469.008-009 under Jeremiah (book slip); the words are 1895 Baruch 4:21-24; KJV = NE
+	Daniel 3.1-23			DAN 3:1-23			DAN 3:1-23	exact	DAN 3:1-23	exact	confirmed	the first piece of the Daniel/Azariah composite, printed nowhere as its own line; 1895 3:1-23 ends where the Prayer of Azariah begins (3:24), as KJV 3:23 and NE 3:23 do
+	Azariah 1.1-68			DAN 3:24-90	Daniel 3.24-90		S3Y 1:1-68	approximate	DAN 3:24-90	exact	decided	maintainer decision (2026-12-21): Azariah's base is the 1895's Daniel 3:24-90 (67 verses); English: the Song of the Three Children, S3Y 1:1-68, approximate (68 verses, not verse for verse); Armenian: NE has no standalone Azariah book, its Daniel 3:24-90 holds the same text

@@ -180,6 +180,8 @@ class PrintedCitation:
     to_printed: str         # the closing verse: «վ. 20»; "" if none is printed
     range: Range
     note: str | None        # a doubt in the reading: "no ordinal", ...
+    incipit: str = ""       # the words between the first verse and «վ.» (the alignment's)
+    explicit: str = ""      # the words after the closing verse, to the sentence's end
 
     @property
     def lines(self) -> str:
@@ -237,11 +239,14 @@ def extract(pt: PrintText) -> list[PrintedCitation]:
             rng = Range(book, ch, int(m.group(2)), ch2, int(end.group(2)))
             end_line = pt.line_at(seg_start + end.end() - 1)
             to_printed = _clean(end.group())
+            incipit = _clean(seg[:end.start()]).strip(" .")
+            explicit = _clean(seg[end.end():].split("։")[0]).strip(" .")
         else:
             rng = Range(book, ch, int(m.group(2)), ch, None)
             end_line = pt.line_at(m.start())
-            to_printed = ""
+            to_printed = incipit = explicit = ""
         out.append(PrintedCitation(
             line=pt.line_at(m.start()), end_line=end_line, book_printed=book_printed,
-            from_printed=_clean(m.group()), to_printed=to_printed, range=rng, note=note))
+            from_printed=_clean(m.group()), to_printed=to_printed, range=rng, note=note,
+            incipit=incipit, explicit=explicit))
     return out
