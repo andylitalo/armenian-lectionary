@@ -231,6 +231,17 @@ class TestTheRegister(unittest.TestCase):
         for served, want in pins.items():
             r = ents[(served, "")]
             self.assertEqual((r["flags"], r["kjv"], r["kjv_fit"]), want, served)
+        # The same definition for NE (2026-12-22): the served sub-reference -> (NE, NE fit).
+        pins = {
+            "Genesis 6.9-9.17": ("GEN 6:9-9:17", "partial"),
+            "Mark 11.12-26": ("MRK 11:12-25", "partial"),
+            "John 7.24-36": ("JHN 7:24-36", "partial"),
+            "Song of Solomon 2.8-6.11": ("SNG 2:8-16 + SNG 4:16-5:1 + SNG 6:8-11", "approximate"),
+            "Joel 2.21-32": ("JOL 2:21-31", "exact"),
+        }
+        for served, want in pins.items():
+            r = ents[(served, "")]
+            self.assertEqual((r["ne"], r["ne_fit"]), want, served)
         sarkis = ents[("Isaiah 41.1-3", "sarkis")]
         self.assertEqual((sarkis["grabar"], sarkis["flags"]), ("ISA 41:1-4", "partial-end"))
         self.assertEqual(ents[("Isaiah 41.1-3", "")]["grabar"], "ISA 41:1-3")

@@ -44,8 +44,10 @@ each language's numbering.
 - ``kjv_fit`` / ``ne_fit``: ``exact`` (the ranges hold the reading, verse for verse; a
   reading that starts or ends inside a verse fetches the whole verse), ``partial`` (the
   target lacks some of the reading's text: a clause or more of the 1895 inside the range
-  that the target has nowhere in it, such as a Septuagint plus the KJV lacks; maintainer,
-  2026-12-22) or ``approximate`` (the closest ranges, not verse for verse).
+  that the target has nowhere in it, such as a Septuagint plus the KJV lacks or a verse
+  NE omits; the Song's speaker rubrics, the epistles' subscriptions and section titles do
+  not count; maintainer, 2026-12-22) or ``approximate`` (the closest ranges, not verse for
+  verse).
 - ``check``: ``auto`` (the base is the served citation, and both maps are identity, found
   and checked by the machine), ``confirmed`` (read by a reviewer from the words: every row
   that is not identity, and every row the machine could not settle), ``decided`` (a
