@@ -43,7 +43,7 @@ book's own.
 | IR-13 | A reading after the morning office's items, with no service word before it, is read at the morning office | adopted 2026-12-21 (all 54 rows, `basis` `items`); changes no reading; not served until #80's API change |
 | IR-14 | A Liturgy's readings after the morning office's items, with no «Ճաշու» after them, are read at the Midday office | proposed; changes no reading; in the data since #112 (`basis` `default`), not served until #80's API change |
 | IR-15 | The Andastan holds the readings between the last psalm and «տեառնագրեսցեն զանդաստանն» | proposed; changes no reading; in the data since #112, where the part has no `basis` of its own |
-| IR-16 | With the Annunciation on Great Friday, the Annunciation's services are listed before Great Friday's night vigil | proposed, for a ruling; changes no reading; the listing order only |
+| IR-16 | On Great Friday the Annunciation's Midday readings are kept | adopted 2026-12-21, open for the Ճաշոց; changes no reading (seven re-read entries); the order of the day is printed (p487.009–017) |
 
 IR-9 is held by the psalm-of-the-day work. Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
@@ -757,7 +757,7 @@ The register [`reading-services.tsv`](reading-services.tsv) gives each printed r
 readings of its own (`tonatsooyts-reading-services.md`). Most rows rest on a service word
 or a stated gathering in the print (`rule` `rubric`, 1,472 rows) or on a rubric that reads
 a service's readings again (`reread`, 42). IR-13 and IR-14 are the other two values of
-`rule`, and IR-15 and IR-16 are readings of the book that no column marks. None of the four
+`rule`. IR-15 and IR-16 are readings of the book that no column marks. None of the four
 changes which readings a day serves.
 
 `basis` in `reading_services.json` is the register's `rule`, and it covers the **service**
@@ -935,46 +935,44 @@ service book that prints the Andastan rite in full.
 **Status.** Proposed. It is in `reading_services.json` since #112, where the part is served
 with the service's `basis`.
 
-### IR-16. With the Annunciation on Great Friday, the Annunciation's services are listed first
+### IR-16. On Great Friday the Annunciation's Midday readings are kept
 
-**Rule.** When April 7 is Great Friday (Easter April 9), the day lists the Annunciation's
-morning (its seven readings, p486.073–086) and its Midday's reading of them again
-(p487.005–006) first. Great Friday's night vigil (six Gospels, p477.004–075), its morning
-(John 18.28–19.16, p477.089–p478.002), the Crucifixion (the sixth hour, p478.037) and the
-Burial (the tenth hour, p479.031) follow. Grouped by service in order of first appearance,
-the morning comes first and the night third. It changes no reading, only the listing.
+**Rule.** When April 7 is Great Friday (Easter April 9), the Annunciation's Midday is kept:
+its re-reading of the feast's seven morning readings («Սաղմոս եւ Գիրք եւ Աւետարան՝
+առաւօտեանն է», p487.005–006) is listed under `midday`. It adds seven re-read entries and
+changes no reading.
 
-**What the print says.** For Palm Sunday, Great Thursday, Great Friday, Great Saturday and
+**The order is printed.** For Palm Sunday, Great Thursday, Great Friday, Great Saturday and
 Easter the Annunciation's canon reads «յառաջ քան զօրհնութիւնն՝ զԽորհուրդն անճառն քաղեա
 իւր սարօքն. եւ ապա զգիրքն եւ զաւետարանն կարդա … Եւ ապա սկսեա՛ զաւուր պատշաճն»
 (p487.009–017), "before the Blessing, gather 'Ineffable mystery' with its set, and then
-read the Book and the Gospel … and then begin the day's own order". The feast's readings
-come first, and the engine lists them first (see "Reading order" above).
+read the Book and the Gospel … and then begin the day's own order". The feast's Book and
+Gospel come before the day's morning Blessing. On Great Friday the day's night vigil, «Աւագ
+Ուրբաթ. ՚ի գիշերին հսկումն է» (p477.004), comes before its morning office (p477.089), so
+the vigil comes before the feast too. For Lazarus Saturday and Great Monday to Wednesday the
+day's Blessing, Book and Gospel come first (p487.017–028), and the canon goes on to the
+Fifty Days and the Sunday of the World Church (p487.028–036). Nothing about the order is
+inferred.
 
-**Not printed.**
-
-- Great Friday's day opens with its night vigil, «Աւագ Ուրբաթ. ՚ի գիշերին հսկումն է»
-  (p477.004), whose Gospels come before its morning office (p477.089). The canon does not
-  say whether the Annunciation's readings come before that vigil or in Great Friday's
-  morning office, before its Gospel.
-- Nor does it say whether the feast's Midday (p487.003–008) is kept on Great Friday, whose
-  own order prints no «Ճաշու» (p477.004–p480.011). The listing keeps it.
+**Not printed.** Whether the feast's Midday is kept on Great Friday. The canon gives the
+feast a Midday (p487.003–008), and the Great Friday clause says nothing of it. Great
+Friday's own order prints no «Ճաշու»: its readings are the night vigil's, the morning's,
+the Crucifixion's at the sixth hour (p478.037) and the Burial's at the tenth (p479.031),
+over p477.004–p480.011.
 
 **Precedent outside the book.** The Armenian Liturgical Companion for 2023-04-07 lists the
 Annunciation's seven at Midday, with Great Friday's offices (`calendar-checks.md`). Its
 author's inference, not a calendar.
 
-**Applied.** The engine's order for the day (Annunciation first, by the canon) and the
-pairing in `dev/print_pass/services.py`, which places the Midday's re-reading after the
-morning readings it repeats. 18 days in 1924–2532 (1939, 1944, 1950, 2023, 2034, …), one
-in 2001–2027 (2023-04-07): 40 readings and 7 re-read entries each. With the Annunciation
-on Palm Sunday, Great Thursday, Great Saturday, Easter or in the Fifty Days the feast's
-Midday is likewise listed before the day's own morning. Great Friday is the one day whose
-own order starts before the morning, so the only day on which the feast's morning is
-listed before a night office.
+**Applied.** The pairing in `dev/print_pass/services.py` adds the re-read rows of p487.006
+(`basis` `reread`) on every day it pairs with the Annunciation's printed day, Great Friday
+included. 18 days in 1924–2532 (1939, 1944, 1950, 2023, 2034, …), 126 entries; one in
+2001–2027 (2023-04-07), 7 entries. On those days the `reread` basis does not show that
+the Midday rests on this rule.
 
-**Would confirm.** An Օրացոյց for 2023-04-07 that heads its services (the Antelias 2023
-edition is in hand: `docs/verification/oratsoyts.md`); the Ճաշոց's Annunciation canon
-(PDF pp.300–301).
+**Would confirm or overturn.** The Ճաշոց's Annunciation canon (PDF pp.300–301, its rubric
+on printed p.296), which may settle it; an Օրացոյց for 2023-04-07 (the Antelias 2023
+edition is in hand: `docs/verification/oratsoyts.md`).
 
-**Status.** Proposed, for the maintainer's ruling (services-schema review, decision 4).
+**Status.** Adopted by the maintainer, 2026-12-21: the Midday is kept. The question stays
+open, for the Ճաշոց.
