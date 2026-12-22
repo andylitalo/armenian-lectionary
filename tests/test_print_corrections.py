@@ -204,8 +204,8 @@ class TestAnnunciationInEastertideKeepsTheDaysBooks(unittest.TestCase):
         for iso, added in self.ADDED.items():
             res = _served(iso)
             got = res["ReadingsList"]
-            self.assertEqual(got[:7], _as_served(self.PROPER), iso)
-            for r in _as_served(added):
+            self.assertEqual(got[:7], _as_served(self.PROPER, iso), iso)
+            for r in _as_served(added, iso):
                 self.assertIn(r, got, iso)
             self.assertEqual((res["Source"], res["Confidence"]),
                              ("first-volume-canon", "source-derived"), iso)
@@ -214,8 +214,8 @@ class TestAnnunciationInEastertideKeepsTheDaysBooks(unittest.TestCase):
     def test_the_engine_differs_from_the_source_by_exactly_those_books(self):
         for iso, added in self.ADDED.items():
             got = _served(iso)["ReadingsList"]
-            site = _as_served(reference_day(iso)["readings"])
-            self.assertEqual([r for r in got if r not in _as_served(added)], site, iso)
+            site = _as_served(reference_day(iso)["readings"], iso)
+            self.assertEqual([r for r in got if r not in _as_served(added, iso)], site, iso)
             self.assertEqual(len(got), len(site) + len(added), iso)
 
     def test_antelias_2021(self):
@@ -437,7 +437,8 @@ class TestAnnunciationOnTheSixthSundayOfLent(unittest.TestCase):
         res = _served("2019-04-07")
         self.assertEqual(res["ReadingsList"], [
             "Luke 21.5-38",
-            "Song of Solomon 1.2-11", "Proverbs 11.30-12.4", "Isaiah 52.7-10",
+            # The Song as the print numbers it (p486.073).
+            "Song of Solomon 1.1-11", "Proverbs 11.30-12.4", "Isaiah 52.7-10",
             "Zechariah 2.10-13", "Malachi 3.1-2",
             "2 Corinthians 6.16-7.1", "Luke 1.26-38",
             "Isaiah 66.1-24", "Colossians 2.8-3.17",
@@ -561,7 +562,7 @@ class TestAnnunciationOnLazarusSaturday(unittest.TestCase):
         self.assertEqual(res["ReadingsList"],
                          # 1 Thessalonians as the print numbers it (p471.012).
                          ["Wisdom 10.9-20", "1 Thessalonians 4.12-17", "John 11.1-54"]
-                         + _as_served(self.PROPER)
+                         + _as_served(self.PROPER, "2001-04-07")
                          + ["Proverbs 14.27-35", "John 11.55-12.11"])
         self.assertEqual((res["Source"], res["Confidence"]),
                          ("generative-composite", "inferred-rule"))
@@ -571,7 +572,7 @@ class TestAnnunciationOnLazarusSaturday(unittest.TestCase):
         # Etchmiadzin 2025-04-07 and the Companion (every such date in 2001-2027, "fast
         # lifted") read the feast alone; Antelias 2022 and 2025 print the day's two first.
         for iso in ("2022-04-07", "2025-04-07"):
-            self.assertEqual(_served(iso)["ReadingsList"], _as_served(self.PROPER), iso)
+            self.assertEqual(_served(iso)["ReadingsList"], _as_served(self.PROPER, iso), iso)
 
     def test_the_addition_is_registered_against_the_source(self):
         added = source_corrections.INFERRED_RULE_ADDITIONS

@@ -59,6 +59,10 @@ class TestTheRenameTable(unittest.TestCase):
     def test_books_outside_the_nkjv_keep_their_names(self):
         for head in ("Wisdom", "Baruch", "Judith", "2 Maccabees", "Azariah"):
             self.assertEqual(served_head(head), head)
+        # The Song's Armenian addition is served as its chapter 9, under the Song's own
+        # head, in both pieces of the composite (#79).
+        self.assertEqual(served_citation("Song of Solomon 8.14, Song of Solomon 9.1-6"),
+                         "Song of Solomon 8.14, Song of Solomon 9.1-6")
 
     def test_the_armenian_map_stays_keyed_on_the_source_heads(self):
         # language="hy" translates BEFORE the rename, so book_names_hy.json is not

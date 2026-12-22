@@ -20,6 +20,16 @@ written by ``python -m dev.print_pass.serve``.
 The numbers are the print's own, the Armenian Bible of its day's, which follows no single
 edition. Where they differ from the KJV's, a consumer fetching English text needs the
 alignment (a later 3.0.0 PR), not these numbers.
+
+Where the print reads the Song of Songs' Armenian addition after 8:14, the substitution
+adds it as a second piece of the same book, chapter 9 ("Song of Solomon 8.14, Song of
+Solomon 9.1-6"), joined as the source joins its Daniel/Azariah composite. The 1895 text
+numbers those verses a second 8:1-6; chapter 9 keeps the numbers unique. No English
+Bible has a chapter 9.
+
+A substitution whose ``to`` is empty drops the source's reading: the print reads it inside
+another reading the day serves, as an excerpt of a cento (Palm Sunday's Song 4.16 and
+6.9-11, inside 2.8-6.11), so serving it apart would read it twice.
 """
 from __future__ import annotations
 
@@ -37,7 +47,7 @@ class Substitution:
     line: str               # the printed line, e.g. "p468.012-013" (provenance only)
     ids: frozenset          # the proper's observance ids: any one of them selects the day
     source: str             # the source's citation, verbatim, in the source's book heads
-    printed: str            # the print's citation, in the source's book heads
+    printed: str            # the print's citation, in the source's book heads; "" drops it
 
 
 class PrintCitations:
@@ -66,10 +76,12 @@ class PrintCitations:
         return {s.source: s.printed for s in self.matches(readings, observance_ids)}
 
     def apply(self, readings: Iterable[str], observance_ids: Iterable[str]) -> list[str]:
-        """``readings`` with each citation the print numbers otherwise replaced."""
+        """``readings`` with each citation the print numbers otherwise replaced, and each
+        one the print reads inside another of the day's readings (``printed`` empty)
+        left out."""
         readings = list(readings)
         swap = self.mapping(readings, observance_ids)
-        return [swap.get(r, r) for r in readings]
+        return [c for c in (swap.get(r, r) for r in readings) if c]
 
 
 def load(path: str = PRINT_CITATIONS_PATH) -> PrintCitations:

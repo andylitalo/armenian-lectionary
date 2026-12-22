@@ -9,7 +9,10 @@ A served citation is
 
 A printed citation no served one is matched to is then matched from its own side, to the
 closest served citation by the same rules (``near``), or listed with match ``none``.
-Nothing but the two citations is compared: no Bible text is read.
+Nothing but the two citations is compared: no Bible text is read. A served composite
+(``Song of Solomon 8.14, Song of Solomon 9.1-6``) is matched by its pieces, split on ", "
+as the engine splits it; a piece that is no plain range (``Azariah. 1-68``) is skipped,
+and every row keeps the whole composite in ``served``.
 
 A printed citation is read into the source's English book heads (``citations``), and the
 engine serves the NKJV's (``armenian_lectionary.book_names``): each comparison takes the
@@ -43,6 +46,11 @@ _STRIDE = 1000      # verses per chapter in a position: more than any chapter ha
 
 def normalize(citation: str) -> str:
     return re.sub(r"\s+", " ", citation.strip())
+
+
+def ranges(served: str) -> list[Range]:
+    """The parseable pieces of a served citation, as ranges: one for a plain citation."""
+    return [r for r in (parse(p) for p in normalize(served).split(", ")) if r]
 
 
 def _pos(ch: int, v: int) -> int:
@@ -111,7 +119,9 @@ def match(printed: list[PrintedCitation], served: dict[str, str],
     unprinted: list[Row] = []
     for s in sorted(served):
         key, first = normalize(s), served[s]
-        exact = by_citation.get(key, [])
+        pieces = ranges(s)
+        exact = [i for k in dict.fromkeys([key] + [str(r) for r in pieces])
+                 for i in by_citation.get(k, [])]
         for i in exact:
             links[i].append(Row(printed[i], s, first, EXACT, ""))
         if key in meant:
@@ -120,10 +130,10 @@ def match(printed: list[PrintedCitation], served: dict[str, str],
             continue
         if exact:
             continue
-        rng = parse(s)
         best, kind, hits = None, "", []
         for i, pc in enumerate(printed):
-            found = near_kind(rng, pc.range) if rng else None
+            found = min((f for f in (near_kind(r, pc.range) for r in pieces) if f),
+                        default=None)
             if found is None:
                 continue
             score = (found[0], str(pc.range))
@@ -139,13 +149,13 @@ def match(printed: list[PrintedCitation], served: dict[str, str],
     # A printed citation still unmatched may differ from a citation served exactly
     # elsewhere: Mark 12.17-34 at p499.063, where the engine serves 12.18-34, which another
     # day prints. Search the served citations from its side, the same way.
-    served_ranges = [(s, parse(s)) for s in sorted(served)]
+    served_ranges = [(s, r) for s in sorted(served) for r in ranges(s)]
     for i, pc in enumerate(printed):
         if links[i]:
             continue
         best = None
         for s, rng in served_ranges:
-            found = near_kind(rng, pc.range) if rng else None
+            found = near_kind(rng, pc.range)
             if found is not None and (best is None or (found[0], s) < best[:2]):
                 best = (found[0], s, found[1])
         if best:

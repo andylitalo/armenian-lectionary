@@ -16,12 +16,13 @@ A row's ``rule``:
 - ``misprint``: errata section 1 (``text.MISPRINTS``); the citation as meant.
 - ``decided``: a maintainer's decision other than the print's number (``DECIDED``).
 - ``hold``: waits for a source the maintainer is reading; the source's citation is kept.
-- ``out-of-scope``: belongs to another issue (the Song of Songs, #79).
 - ``excerpt``: the print gives the outer bounds of excerpts (the Holy Forefathers).
 - ``no-end``: the print gives the first verse only.
+- ``piece``: a reading the source serves apart that the print reads inside another of the
+  day's readings, as an excerpt of a cento (``PIECES``); not served (``to`` is empty).
 
-Every rule but ``print``, ``misprint`` and ``decided`` serves the source's citation
-(``to == from``). ``from`` and ``to`` are in the source's book heads, which the engine
+Every rule but ``print``, ``misprint``, ``decided`` and ``piece`` serves the source's
+citation (``to == from``). ``from`` and ``to`` are in the source's book heads, which the engine
 substitutes in; ``ids`` are the observance ids that pick out the line's own proper.
 """
 from __future__ import annotations
@@ -45,10 +46,16 @@ from .text import MISPRINTS
 
 REGISTER = os.path.join(cli.REPO, "docs", "sources", "print-serve.tsv")
 COLUMNS = ("line", "ids", "date", "from", "to", "rule", "partial", "note")
-RULES = ("print", "misprint", "decided", "hold", "out-of-scope", "excerpt", "no-end")
-CHANGING = ("print", "misprint", "decided")
+RULES = ("print", "misprint", "decided", "hold", "excerpt", "no-end", "piece")
+CHANGING = ("print", "misprint", "decided", "piece")
 
-# The maintainer's holds: the source's citation stays until the question is settled.
+_ADDITION_NOTE = ("the 1895 Grabar numbers this a second 8:1-6 after 8:14; served as chapter 9 "
+                  "to keep the numbers unique; the print cites it within «Ը. 14»; not in the "
+                  "KJV or Nor Ejmiatsin (decision 7, oratsoyts.md section 6; maintainer, "
+                  "2026-12-21)")
+
+# The maintainer's holds: the source's citation stays until the question is settled. Keyed
+# on the line, or on (line, the source's citation) where only one of a line's readings waits.
 HOLDS = {
     "p458.010-011": "Exodus 15.22 «… վ. 26. եւ փորձեաց զնա» (words end 15:25): held while "
                     "the maintainer gathers a larger Օրացոյց corpus (2026-12-21)",
@@ -65,16 +72,54 @@ DECIDED = {
                      "printed «վ. 6. յիսուսի քրիստոսի»; the Ճաշոց reads through 1:9, the "
                      "explicit may abbreviate 1:9's ending, and nothing in the print drops "
                      "1:7-9 (maintainer, 2026-12-21; errata section 4)"),
+    # The Song of Songs' Armenian addition (#79): the six verses the Grabar Bible carries
+    # after 8:14, served as the Song's chapter 9, a second piece of the reading.
+    "p523.019-020": ("Song of Solomon 4.9-15, Song of Solomon 9.6",
+                     "compiled («Քաղուածոյ է», p523.022): 4:9-15, then «Ը. 14. Տէր արար "
+                     "զքեզ … վ. Ը. 14. անտխեղծ» (p523.020-021), the addition's sixth verse; "
+                     + _ADDITION_NOTE + ". The Ճաշոց reads the same, 4:9-15 then the "
+                     "addition's sixth verse (Ճաշոց PDF p621.008-034), and its canon repeats "
+                     "the three days' readings three times, so days 4 and 7 read day 1's "
+                     "(Ճաշոց PDF p631.043)"),
+    "p509.024-025": ("Song of Solomon 8.14, Song of Solomon 9.1-6",
+                     "«Ը. 14 … վ. 24. անտխեղծ»: 8:14 and the whole addition, which ends "
+                     "«մարմին անտխեղծ»; " + _ADDITION_NOTE + ". The Ճաշոց reads otherwise "
+                     "here: one reading, 8:14, 3:1-4, then the addition's 3-6 (Ճաշոց PDF "
+                     "p524.024-054); the print's citation is clear and governs, and the "
+                     "source's separate 3.1-4 is kept (chashots.md; maintainer, 2026-12-22)"),
+    "p537.013-014": ("Song of Solomon 8.14, Song of Solomon 9.1-6",
+                     "«Ը. 14 … վ. 14. մարմին անտխեղծ»: the words close the addition's sixth "
+                     "verse, as at p509.024 and p544.027 («վ. 24»), not 8:14 «խնկաբերաց»; "
+                     + _ADDITION_NOTE + ". The Ճաշոց reads the same, 8:14 then the addition "
+                     "(9:1 from its second clause; Ճաշոց PDF p693.057-076)"),
+    "p544.027-028": ("Song of Solomon 8.14, Song of Solomon 9.1-6",
+                     "«Ը. 14 … վ. 24. անտխեղծ»: 8:14 and the whole addition, which ends "
+                     "«մարմին անտխեղծ»; " + _ADDITION_NOTE + ". The Ճաշոց reads the same, "
+                     "8:14 then the addition (9:1 from its second clause; Ճաշոց PDF "
+                     "p754.025-044)"),
 }
 
-OUT_OF_SCOPE_BOOKS = {"Song of Solomon": "the Song of Songs waits for #79"}
+# Readings the source serves apart that the print reads inside another of the day's, as
+# excerpts of a cento: (line, the source's citation) -> why. Not served, so each is read once.
+_MORNING_CENTO = ("the morning cento «Բ. 8 … վ. Զ. 11» (p471.058-061), which the day serves "
+                  "as 2.8-6.11")
+PIECES = {
+    ("p471.058-059", "Song of Solomon 4.16"):
+        "a piece of " + _MORNING_CENTO + ": the Ճաշոց reads 4:16b inside it (Ճաշոց PDF "
+        "p167.041-043); not served apart, so it is read once (maintainer, 2026-12-22)",
+    ("p471.058-059", "Song of Solomon 6.9-11"):
+        "a piece of " + _MORNING_CENTO + ": the Ճաշոց reads 6:8b-11a inside it, closing it "
+        "(Ճաշոց PDF p167.044-053); not served apart, so it is read once (maintainer, "
+        "2026-12-22)",
+}
 
 EXCERPT = {
     "p518.008-009": "Holy Forefathers: the outer bounds of the Ճաշոց's ten excerpts, served "
                     "as excerpts (decided 2026-12-18)",
 }
 
-# Where the print starts or ends inside a verse: the whole verse is served.
+# Where the print starts or ends inside a verse: the whole verse is served. Keyed on the
+# line, or on (line, the source's citation) where the line's other readings are not its own.
 PARTIAL = {
     "p468.012-013": "start: of 3:21 only its last sentence, «Եւ հեղի ծերացեալ էր յոյժ» "
                     "(a Septuagint plus the KJV lacks)",
@@ -94,6 +139,12 @@ PARTIAL = {
                     "(1895, Nor Ejmiatsin, shavigh.am, KJV); the print numbers it 6:7",
     "p498.049-050": "start: «Եւ առեալ» is the second half of 10:32 in every witness "
                     "(1895, Nor Ejmiatsin, shavigh.am, KJV); the print numbers it 10:33",
+    ("p471.058-059", "Song of Solomon 2.8-6.12"): "end: of 6:11 only its opening, «Անդ տաց "
+                                                  "զստինս իմ քեզ»",
+    "p486.073-074": "end: of 1:11 only its first clause, «մինչեւ արքայ ՚ի գիրկս իւր ընկալցի "
+                    "զքեզ»",
+    "p543.020-021": "end: of 1:11 only its first clause, «մինչեւ արքայ ՚ի գիրկս իւր ընկալցի "
+                    "զքեզ»",
 }
 
 NOTES = {
@@ -106,6 +157,21 @@ NOTES = {
     "p468.077-078": "a Zohrab-type division (errata section 4); the Ճաշոց heads it «ԽԵ. 17»",
     "p465.002-003": "a Zohrab-type division: «Փութասջիր գալ» closes its 4:8 (errata section 4)",
     "p480.046-047": "the Ճաշոց reads one verse more, to 38:30",
+    "p471.058-059": "a cento («Այս ՚ի յԵրգ երգոցէն աստուստ և անտուստ է ժողովեալ», "
+                    "p471.060-061), served at the print's outer bounds. The Ճաշոց reads it "
+                    "under one heading, with no inner numbers (Ճաշոց PDF p167.013-054): 2:8; "
+                    "2:9a; 2:10b-13a; 2:13b-14a; 2:14b; 2:15; 2:16; 4:16b; 6:8b; 6:9; 6:10; "
+                    "6:11a. It ends inside 6:11, after 6:10's words, not at 7:12. The source's "
+                    "4.16 and 6.9-11 are pieces of it, not served apart",
+    "p471.086-087": "a cento: the Ճաշոց reads it under one heading, with no inner numbers "
+                    "(Ճաշոց PDF p170.024-055): 1:1-4; a phrase from the middle of 1:6; 1:9; "
+                    "1:10 and 1:11's first clause; an echo of 1:2b; 5:10a, its words "
+                    "reversed, outside the print's bounds; 2:3. Served at the print's outer "
+                    "bounds",
+    "p486.073-074": "the Ճաշոց reads 1:1-11, ending at 1:11's first clause (Ճաշոց PDF "
+                    "p300.037-076)",
+    "p543.020-021": "the Ճաշոց reads 1:1-11, ending at 1:11's first clause (Ճաշոց PDF "
+                    "p745.008-047)",
 }
 
 # Day-first pairings that cross days: (line, served citation). The reading belongs to another
@@ -122,8 +188,9 @@ NOT_OWN_DAY = {
     # (p467.073); p463.024 is the feast's own 5.17-20.
     ("p463.024-025", "Matthew 5.17-48"),
     # The Annunciation on Palm Sunday reads its own Song 1.2-11 (p486.073), not Palm
-    # Sunday's 1.1-2.3.
+    # Sunday's 1.1-2.3; served as the print numbers it, 1.1-11.
     ("p471.086-087", "Song of Solomon 1.2-11"),
+    ("p471.086-087", "Song of Solomon 1.1-11"),
 }
 
 _SOURCE_HEAD = {v: k for k, v in NKJV_BOOK_NAMES.items()}
@@ -162,6 +229,19 @@ OWN_DAY = {
     # Sunday propers whose day always carries a second observance; the print heads the Sunday.
     ("p509.080", "Isaiah 1.2-15"): ("third_sunday_after_pentecost",),
     ("p526.001", "Mark 4.35-41"): ("third_sunday_of_the_assumption",),
+    # The Song of Songs' Armenian addition (DECIDED): the proper's own Song reading, printed
+    # exactly or paired with another line by the readings, carries the addition.
+    ("p523.019-020", "Song of Solomon 4.9-15"): ("assumption_of_the_holy",
+                                                 "fourth_day_of_assumption",
+                                                 "seventh_day_of_assumption"),
+    ("p509.024-025", "Song of Solomon 8.14"): ("virgins_nune_and_mane",),
+    ("p537.013-014", "Song of Solomon 8.14"): ("virgins_thecla_barbara_and_pelagia",),
+    ("p544.027-028", "Song of Solomon 8.14"): (
+        "virgins_juliana_and_basilla", "virgins_juliana_and_basilla_with_abraham_and_khoren",
+        "virgins_juliana_and_basilla_with_indes_domna_and_clericus"),
+    # Palm Sunday's morning cento; the readings pair the source's 6.9-11 with the Second Palm
+    # Sunday's 6.9-8.13 (p498.060), which its own day serves as printed.
+    ("p471.058-059", "Song of Solomon 6.9-11"): ("palm_sunday",),
 }
 
 # Lines with no exact reading that need no row: nothing served is to change for them.
@@ -175,7 +255,6 @@ UNREGISTERED = {
     "p471.024": "the same reading as p471.012, read again at the day's other service",
     "p475.027": "the Prayer of Jonah as a canticle of the Great Thursday penitents' order; "
                 "not a reading the engine serves",
-    "p509.024-025": "the Song of Songs waits for #79",
     "p539.049": "Isaiah 61.3-7, served as printed: the end «վ. 7. գլխոց նոցա» is on p539.050, "
                 "after a full stop the extraction stops at",
 }
@@ -253,16 +332,27 @@ def _span(cell: str) -> tuple[str, str]:
     return (a, a) if not b else (a, b if b.startswith("p") else a[:5] + b)
 
 
-def target(cell: str, printed: dict) -> tuple[str, str, str]:
-    """(rule, citation served or "" for the source's, note) for a printed line."""
+def _keyed(table: dict, cell: str, frm: str, default=None):
+    """``table``'s entry for (line, the source's citation), else for the line."""
+    return table.get((cell, frm), table.get(cell, default))
+
+
+def partial(cell: str, frm: str) -> str:
+    """The ``partial`` column of the row for ``cell`` and the source's citation ``frm``."""
+    return _keyed(PARTIAL, cell, frm, "")
+
+
+def target(cell: str, printed: dict, frm: str = "") -> tuple[str, str, str]:
+    """(rule, citation served or "" for the source's, note) for a printed line and the
+    source's citation ``frm`` paired with it. A ``piece`` serves nothing."""
     r = printed[cell]
-    book = r["citation"].rpartition(" ")[0]
-    if cell in HOLDS:
-        return "hold", "", HOLDS[cell]
+    hold = _keyed(HOLDS, cell, frm)
+    if hold:
+        return "hold", "", hold
+    if (cell, frm) in PIECES:
+        return "piece", "", PIECES[(cell, frm)]
     if cell in DECIDED:
         return "decided", DECIDED[cell][0], DECIDED[cell][1]
-    if book in OUT_OF_SCOPE_BOOKS:
-        return "out-of-scope", "", OUT_OF_SCOPE_BOOKS[book]
     if cell in EXCERPT:
         return "excerpt", "", EXCERPT[cell]
     start = _span(cell)[0]
@@ -404,14 +494,14 @@ def draft(days: dict | None = None) -> list[dict]:
         ids = OWN_DAY.get((cell, s)) or _separating_ids(keys, other_ids, days)
         if set(ids) & other_ids:
             raise ValueError(f"{cell}: {ids} also name a day {s} is not printed for")
-        rule, to, note = target(cell, printed)
         frm = source_citation(s)
-        to = to or frm
-        if to == frm and rule in ("print", "misprint") and cell not in PARTIAL:
+        rule, to, note = target(cell, printed, frm)
+        to = to if rule == "piece" else to or frm
+        if to == frm and rule in ("print", "misprint") and not partial(cell, frm):
             continue
         rows.append({"line": cell, "ids": "|".join(ids),
                      "date": min(days[k][1] for k in keys), "from": frm, "to": to,
-                     "rule": rule, "partial": PARTIAL.get(cell, ""), "note": note})
+                     "rule": rule, "partial": partial(cell, frm), "note": note})
     return sorted(rows, key=lambda r: (_ordinal(r["line"]), r["from"]))
 
 

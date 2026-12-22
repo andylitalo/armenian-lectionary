@@ -22,7 +22,7 @@ the grabar-ocr book-wide run.
 | Saturday of Pentecost week | «ըստ Ղուկասու. Գլ. Դ. 14», from «Եւ դարձաւ Յիսուս զօրութեամբ Հոգւոյն ՚ի Գալիլեա» to «…՚ի բերանոյ նորա»: Luke 4.14-22. PDF pp.508–509, printed 82–83 | «Ղուկ. Գ. 14. Եւ դարձաւ յիսուս. վ. 22. ՚ի բերանոյ նորա» (p506.023–025): chapter Գ (3), with chapter 4's words | Yes, as for Galatians | Luke 4.14-22 (`dev/source_corrections.CITATION_CORRECTIONS`) |
 | Great Thursday, the Absolution of Penitents | Headed «Գլ. Ժ. 19», from «Ունիմք այսուհետեւ, եղբարք, համարձակութիւն» to «Ահ մեծ է անկանել ՚ի ձեռս Աստուծոյ կենդանւոյ»: Hebrews 10.19-31, then Luke 7.36. PDF p.198, printed 192 | «Եբր. Ժ. 19. Ունիմք այսուհետեւ. վ. 21. աստուծոյ կենդանւոյ» (p475.056–058): verse 21, with verse 31's closing words; the print has the same reading as «… վ. 31» at p479.006–007 | Yes, once the print's «վ. 21» is read as the misprint for 31 (`tonatsooyts-errata.md` §1) | Hebrews 10.19-31, as sacredtradition.am serves it |
 
-The Wednesday difference is the only one found so far. Both 2020 calendars also read the
+The Wednesday difference was the only one found to 2026-12-18 (§1a adds a second). Both 2020 calendars also read the
 feast alone on 2020-12-09 (`oratsoyts.md` §5.4, decision 11), and so does the Armenian
 Liturgical Companion (`../sources/inferred-rules.md`, IR-8; `../sources/unresolved-conflicts.md`
 §7). The engine still follows the Տօնացոյց's rubric, because the rubric is clear.
@@ -51,6 +51,27 @@ prints the excerpts. Of the other readings, Numbers runs to the chapter's last v
 
 Neither rubric names Friday, so on a Friday September 8 or December 9 the Ճաշոց does not
 depart from the Տօնացոյց (`../sources/unresolved-conflicts.md` §8).
+
+## 1a. The Song of Songs (read 2026-12-22)
+
+Read in the machine draft of the Ճաշոց (grabar-ocr's book-wide OCR, not yet checked by a
+person), with the page image where a verdict needed it. Its line ids are the **Ճաշոց's**,
+cited "Ճաշոց PDF p524.024" (PDF page and line), not the Տօնացոյց's. Verses are the 1895
+Grabar Bible's, mapped by the words; the Armenian addition after 8:14 is numbered as the
+engine serves it, chapter 9.
+
+| Canon | Ճաշոց | The Տօնացոյց | Agrees? | The engine |
+|---|---|---|---|---|
+| The virgins Nune and Mane | One reading, headed «ԳԼ. Ը. 14»: 8:14, then 3:1-4, then the addition's verses 3-6 (9.3-6); the addition's 1-2 are not read. Ճաշոց PDF p524.024-054, printed p.98, read from the image; the column break falls between 3:4 and 9:3 on the same page, so nothing is missing | «Ը. 14 … վ. 24. անտխեղծ» (p509.024–025): 8:14 and the whole addition, the same citation as Juliana and Basilla's (p544.027–028) | **No.** The Ճաշոց reads 3:1-4 inside the reading and leaves out the addition's 1-2; under the same heading it reads Juliana and Basilla's text otherwise | The Տօնացոյց, whose citation is clear: Song of Solomon 8.14, Song of Solomon 9.1-6, and the source's separate Song of Solomon 3.1-4, kept under the keep-readings rule (maintainer, 2026-12-22) |
+| The Assumption and its fourth and seventh days | 4:9-15, then the addition's sixth verse (Ճաշոց PDF p621.008-034). The canon gives three days in turn and repeats them three times (Ճաշոց PDF p631.043), so days 4 and 7 read day 1's | 4:9-15, then «Ը. 14. Տէր արար զքեզ … անտխեղծ» (p523.019–022) | Yes | Song of Solomon 4.9-15, Song of Solomon 9.6 |
+| The virgins Thecla, Barbara and Pelagia; Juliana and Basilla | 8:14, then the addition 1-6, its first verse from the second clause (Ճաշոց PDF p693.057-076; p754.025-044) | «Ը. 14 … վ. 14. մարմին անտխեղծ» (p537.013–014); «… վ. 24. անտխեղծ» (p544.027–028) | Yes | Song of Solomon 8.14, Song of Solomon 9.1-6 |
+| The Annunciation; the Presentation | 1:1-11, continuous, ending at 1:11's first clause (Ճաշոց PDF p300.037-076; p745.008-047) | «Ա 1 … վ. 11» (p486.073–074), «Ա. 1 … վ. 11» (p543.020–021) | Yes | Song of Solomon 1.1-11 |
+| Palm Sunday, Midday | A cento under one heading, with no inner numbers: 1:1-4; a phrase from the middle of 1:6; 1:9; 1:10 and 1:11's first clause; an echo of 1:2b; 5:10a, its words reversed; 2:3. All on one page (Ճաշոց PDF p170.024-055, printed p.164, image) | «Ա. 1 … վ. Բ. 3» (p471.086–087) | Yes, but for the 5:10 phrase, outside the print's bounds | Song of Solomon 1.1-2.3, at the print's outer bounds |
+| Palm Sunday, morning | A cento under one heading, with no inner numbers, closed by the same note as the print's: 2:8; 2:9a; 2:10b-13a; 2:13b-14a; 2:14b; 2:15; 2:16; 4:16b; 6:8b; 6:9; 6:10; 6:11a. It ends inside 6:11, after 6:10's words, not at 7:12 (Ճաշոց PDF p167.013-054, printed p.161, image) | «Բ. 8 … վ. Զ. 11», marked as gathered «աստուստ եւ անտուստ» (p471.058–061) | Yes | Song of Solomon 2.8-6.11. The source's separate 4.16 and 6.9-11 are pieces of this cento and are not served, so they are read once (maintainer, 2026-12-22) |
+
+The excerpts of the two Palm Sunday centos are recorded in `../sources/print-serve.tsv`
+too, for the multi-range alignment (#78). The Տօնացոյց governs where it is clear; for Nune
+and Mane it is, so the Ճաշոց's text is recorded here and not served.
 
 ## 2. Not yet read
 
