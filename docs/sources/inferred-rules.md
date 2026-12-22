@@ -758,9 +758,14 @@ The register [`reading-services.tsv`](reading-services.tsv) gives each printed r
 readings of its own (`tonatsooyts-reading-services.md`). Most rows rest on a service word
 or a stated gathering in the print (`rule` `rubric`, 1,472 rows) or on a rubric that reads
 a service's readings again (`reread`, 42). IR-13 and IR-14 are the other two values of
-`rule`. IR-15 and IR-16 are readings of the book that no column marks (a note naming the
-rule follows #113). IR-17 gives a service to a reading that no printed row gives the day.
-None of the five changes which readings a day serves.
+`rule`. IR-15 and IR-16 are readings of the book that no other column marks. IR-17 gives a
+service to a reading that no printed row gives the day. None of the five changes which
+readings a day serves. Every register row whose service or part rests on one of the five
+names it in its `note`, «inferred rule IR-n: …», with what the rule decides for the row
+(`services.inferred_rules`): 54 rows IR-13, 12 IR-14, 72 IR-15, 14 IR-16 and 1 IR-17.
+IR-17's `inferred` entry has no register row of its own; its note is on the door row.
+`tests/test_reading_services.py` checks each row names its rules and no others, and that
+each rule named has an entry here and is adopted. The note is not served.
 
 `basis` in `reading_services.json` is the register's `rule`, and it covers the **service**
 only. A reading's `part` has no basis of its own: an Andastan reading under a printed
@@ -813,7 +818,8 @@ rubric, until «Առաւօտու երգ» (p477.089).
 (`tonatsooyts-reading-services.md`). That is a cross-check only.
 
 **Applied.** `dev/print_pass/services.py` (`_MORNING_ITEMS`, `_State.reading`): 54
-register rows with `rule` `items` and `rubric` naming the items' line. By printed day:
+register rows with `rule` `items` and `rubric` naming the items' line, each with the note
+«inferred rule IR-13: the service». By printed day:
 
 | Day | Rows |
 |---|--:|
@@ -877,7 +883,7 @@ before it would also be `midday` (`rule` `default`). No row is labelled that way
 **Precedent outside the book.** None. The maintainer adopted it on 2026-12-21 without one.
 
 **Applied.** `dev/print_pass/services.py` (`_LITURGY`, `_State.clear`): 12 register rows
-with `rule` `default` and no `rubric`: p525.058–065 (4) and p549.043–063 (8). 2,612 days and
+with `rule` `default`, no `rubric` and the note «inferred rule IR-14: the service»: p525.058–065 (4) and p549.043–063 (8). 2,612 days and
 6,442 entries in 1924–2532; 117 days and 288 entries in 2001–2027.
 
 **Would confirm or overturn.** The Ճաշոց for these days, once it is read; an Օրացոյց that
@@ -938,15 +944,26 @@ register rows have the part: 53 printed (`rule` 31 `rubric`, 22 `items`) and 8 r
 in 22 places in the book. All 61 are served (Etchmiadzin's evening Matthew 24.27–35,
 p508.079–080, since the source's Matthew 14.27–36 was corrected to it, 2026-12-22):
 10,353 days and 43,239 entries in 1924–2532; 459 days and 1,917 entries in 2001–2027.
-Leaving out the five rows the print places (p487.076–077, p489.029–037), 9,135 days in
-1924–2532 and 405 in 2001–2027.
+Leaving out the five rows the print places (p487.076–077, p489.029–037;
+`services.ANDASTAN_PRINTED`), 9,135 days in 1924–2532 and 405 in 2001–2027. The other 56
+rows have the note «inferred rule IR-15: the part». The 15 procession rows the rule keeps
+the procession's have the note «inferred rule IR-15: the part (the procession's, not the
+Andastan's)»: Palm Sunday's evening (p472.018–029, 4) and Easter morning (p483.028–048, 6),
+before the last psalm, and the evenings of Pentecost (p504.016–022, 3) and the
+Transfiguration (p515.058–061, 2), with no psalm after the procession opens. Easter
+evening's requiem Gospel (p484.066–067) has «inferred rule IR-15: the part (the requiem's,
+not the Andastan's)»: no «Հոգւոց» closes that requiem before the signing, so the rule's
+psalm (p484.069) is what ends it. The draft marks these 16 rows where it meets the signing:
+each reading of the open part not after the last psalm (`Assigned.part_by_ir15`). Easter
+evening's procession Gospel (p484.062–063) is not one: the requiem opens at p484.065 and
+ends the procession by the print.
 
 **Would confirm or overturn.** The Ճաշոց's headings for the Andastan, once it is read; a
 service book that prints the Andastan rite in full.
 
 **Status.** Adopted by the maintainer, 2026-12-21. It is in `reading_services.json` since
-#112, where the part is served with the service's `basis` (a note naming the rule follows
-#113).
+#112, where the part is served with the service's `basis`; the register's `note` names the
+rule.
 
 <a id="ir-16"></a>
 
@@ -1021,7 +1038,9 @@ Blessing the seven readings also move from `morning` to `night`: 67 days and 469
 **Applied.** In #113, which states it in `reading_services.json` (`basis: "inferred"`): the
 seven under `night` on the four days with a night portion, and no Midday re-read. On `main`
 before #113 the file pairs these days with the p487.006 re-read rows and lists the seven
-under `morning`.
+under `morning`. The 14 register rows it governs name it in their note: the seven
+(p486.073–086), «inferred rule IR-16: the service is night when …», and their Midday re-read
+rows (p487.006), «inferred rule IR-16: not read when …».
 
 **Would confirm or overturn.** An Օրացոյց for a year with the Annunciation on Palm
 Sunday, Great Thursday, Great Saturday (2007, 2012) or Easter; the Ճաշոց's Annunciation
@@ -1092,8 +1111,9 @@ left with no service (`services.DECLINED` is empty).
 
 **Applied.** `dev/print_pass/services.py`: `ir17`, which puts the reading in the register
 row of the print's door Gospel (p473.072–073) with basis `inferred`, and the
-`opening_of_the_doors` part in `_PARTS`. Pinned by `tests/test_reading_services.py`
-(`TestInferredRule17`, `test_palm_sundays_doors`).
+`opening_of_the_doors` part in `_PARTS`. That row's note names the rule («inferred rule
+IR-17: Palm Sunday's John 12.44-50 is read after it, in its service and part»). Pinned by
+`tests/test_reading_services.py` (`TestInferredRule17`, `test_palm_sundays_doors`).
 
 **Would confirm or overturn.** An Օրացոյց or another service book that prints Palm Sunday's
 evening with its Gospels; a later Տօնացոյց that prints John 12.44–50 at the door, or keeps

@@ -174,7 +174,8 @@ follow `language` too: the Nor Ejmiatsin Bible under `hy`, the KJV/NKJV under `e
 **`basis` is a string whose values may grow.** It says what sets the **service** of that
 place, nothing else. A client that switches over its values keeps a default branch. Two
 sibling keys on a reading are reserved: `rule`, to name the inferred rule a basis rests on
-(`items` is IR-13, `default` IR-14, `inferred` IR-16), and `lines`, the print lines that set
+(`items` is IR-13, `default` IR-14, `inferred` IR-16 or IR-17; the register's `note` names
+it on each row), and `lines`, the print lines that set
 it. Both come with #81 and its approved follow-up.
 
 ### Forward compatibility
@@ -384,6 +385,15 @@ part, so a part row cites both. `rule` says what sets the service:
 | `items` | 54 | morning-office items before the reading, with no service word (below) |
 | `reread` | 42 | one of the ten rubrics above that read a service's readings again; one row per reading (`repeat_of`) |
 | `default` | 12 | nothing printed: the Liturgy's readings (below) |
+
+`note` says why where a row needs it, and names each inferred rule the row's service or
+part rests on, «inferred rule IR-n: …»: IR-13 on the `items` rows, IR-14 on the `default`
+rows, IR-15 on the Andastan rows whose part the print does not place and on the
+procession and requiem readings it keeps out of the Andastan, IR-16 on the Annunciation's seven and
+their Midday re-read, and IR-17 on Palm Sunday's door Gospel
+([inferred-rules.md](inferred-rules.md#service-labels-80)). The note is not served. IR-17's
+`inferred` entry, John 12:44-50, has no register row of its own: `ir17` lists it under the
+door row p473.072–073, and that row's note names the rule.
 
 `reading_services.json` carries the same fact as each reading's `basis`. [`service-catalog.tsv`](service-catalog.tsv) names the
 ids in English and Armenian. `python -m dev.print_pass.services --draft` writes the
