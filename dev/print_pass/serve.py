@@ -141,10 +141,8 @@ PARTIAL = {
                     "(1895, Nor Ejmiatsin, shavigh.am, KJV); the print numbers it 10:33",
     ("p471.058-059", "Song of Solomon 2.8-6.12"): "end: of 6:11 only its opening, «Անդ տաց "
                                                   "զստինս իմ քեզ»",
-    "p486.073-074": "end: of 1:11 only its first clause, «մինչեւ արքայ ՚ի գիրկս իւր ընկալցի "
-                    "զքեզ»",
-    "p543.020-021": "end: of 1:11 only its first clause, «մինչեւ արքայ ՚ի գիրկս իւր ընկալցի "
-                    "զքեզ»",
+    "p486.073-074": "end: of 1:11 only its first clause, to «ընկալցի զքեզ»",
+    "p543.020-021": "end: of 1:11 only its first clause, to «ընկալցի զքեզ»",
 }
 
 NOTES = {
