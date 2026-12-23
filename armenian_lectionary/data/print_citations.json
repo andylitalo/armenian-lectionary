@@ -1,7 +1,7 @@
 {
  "meta": {
   "source": "docs/sources/print-serve.tsv (python -m dev.print_pass.serve)",
-  "substitutions": 85
+  "substitutions": 87
  },
  "substitutions": [
   {
@@ -195,6 +195,14 @@
    ],
    "from": "Job 38.2-29",
    "to": "Job 38.1-29"
+  },
+  {
+   "line": "p480.060-065",
+   "ids": [
+    "great_saturday"
+   ],
+   "from": "Daniel 3.1-23, Azariah. 1-68",
+   "to": "Daniel 3.1-90"
   },
   {
    "line": "p486.073-074",
@@ -691,6 +699,14 @@
    ],
    "from": "Proverbs 1.2-9",
    "to": "Proverbs 1.1-9"
+  },
+  {
+   "line": "p550.066-067",
+   "ids": [
+    "eve_of_the_nativity"
+   ],
+   "from": "Daniel 3.1-23, Azariah. 1-68",
+   "to": "Daniel 3.1-90"
   }
  ]
 }

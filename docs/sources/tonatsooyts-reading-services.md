@@ -51,12 +51,13 @@ for s in result["Services"]:
 | reading | `part` | `{id, name}` or `null` | A named section inside the service, when the book marks one **and** prints readings in it. |
 | reading | `basis` | `rubric` \| `items` \| `default` \| `reread` \| `inferred`, or `null` | What sets the service ([the register](#the-register)): `rubric` and `reread` are printed rubrics; `items` ([IR-13](inferred-rules.md#ir-13)) and `default` ([IR-14](inferred-rules.md#ir-14)) are our reading of the book; `inferred` is a reading an inferred rule moves out of the service its own row gives it ([IR-16](inferred-rules.md#ir-16), below) or gives a service no printed row gives it ([IR-17](inferred-rules.md#ir-17), Palm Sunday's John 12:44-50). `null` in the last group. |
 
-**One citation, several ranges.** Every citation names one range but one: the Daniel/Azariah
-composite, «Daniel 3.1-23, Azariah. 1-68» (Jan 5 and Great Saturday). It is one entry whose
-`ranges` hold both, and whose own span is the first (Daniel 3:1-23). A consumer that fetches
-text reads `ranges`; one that reads only the span gets the first range. Once the readings
-are served on the 1895 Bible's numbering, the composite becomes one Daniel 3 range, and the
-split moves into the alignment; `ranges` then holds one range, with no change of shape.
+**One citation, several ranges.** Every citation names one range but the Song of Songs
+readings with the Armenian addition after 8:14, served as chapter 9 («Song of Solomon 8.14,
+Song of Solomon 9.1-6»). Each is one entry whose `ranges` hold both, and whose own span is
+the first. A consumer that fetches text reads `ranges`; one that reads only the span gets
+the first range. The source's Daniel/Azariah composite («Daniel 3.1-23, Azariah. 1-68», Jan
+5 and Great Saturday) is served as the print cites it, one range, «Daniel 3.1-90»
+(p480.060-065, p550.066-067).
 
 Each fact sits where it is true:
 

@@ -26,6 +26,10 @@ from dev.print_pass import serve  # noqa: E402
 from dev.print_pass.citations import parse  # noqa: E402
 
 
+# The source's composite, which the print reads as one reading, Daniel 3.1-90.
+DANIEL_COMPOSITE = "Daniel 3.1-23, Azariah. 1-68"
+
+
 def _register():
     return serve.read()
 
@@ -71,6 +75,8 @@ class TestTheRegister(unittest.TestCase):
                 self.assertEqual(r["to"], r["from"], r)
             self.assertEqual(r["to"] == "", r["rule"] == "piece", r)
             for c in (r["from"], r["to"]) if r["to"] else (r["from"],):
+                if c == DANIEL_COMPOSITE:
+                    continue
                 # A composite (the Song with its chapter 9) parses piece by piece, each piece
                 # in the first one's book.
                 pieces = [parse(p) for p in c.split(", ")]
@@ -284,6 +290,30 @@ class TestTheSongOfSongs(unittest.TestCase):
             self.assertTrue(songs, iso)
             for i in songs:
                 self.assertIn(i, named, (iso, got["ReadingsList"][i]))
+
+
+class TestDaniel(unittest.TestCase):
+    """The print reads Daniel 3:1-90 as one reading, «Գ. 1 … վ. 90», at the lamplighting of
+    Great Saturday (p480.060-065) and of the eve of the Theophany (p550.066-067); it is
+    served so in place of the source's composite (maintainer, 2026-12-22)."""
+
+    def test_the_two_rows(self):
+        rows = {r["line"]: r for r in _register() if r["from"] == DANIEL_COMPOSITE}
+        self.assertEqual({line: (r["ids"], r["to"], r["rule"]) for line, r in rows.items()},
+                         {"p480.060-065": ("great_saturday", "Daniel 3.1-90", "print"),
+                          "p550.066-067": ("eve_of_the_nativity", "Daniel 3.1-90", "print")})
+
+    def test_no_day_serves_the_composite(self):
+        for d, source, en, hy in _sweep():
+            for r in (en, hy):
+                self.assertFalse([c for c in r["ReadingsList"] if "Azariah" in c
+                                  or "Ազարիա" in c], d)
+            if DANIEL_COMPOSITE in source:
+                i = source.index(DANIEL_COMPOSITE)
+                self.assertEqual(en["ReadingsList"][i], "Daniel 3.1-90", d)
+                self.assertTrue(hy["ReadingsList"][i].endswith(" 3.1-90"), d)
+                self.assertTrue({"great_saturday", "eve_of_the_nativity"}
+                                & set(en["ObservanceIds"]), d)
 
 
 @functools.lru_cache(maxsize=None)

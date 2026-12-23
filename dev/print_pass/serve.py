@@ -17,7 +17,8 @@ A row's ``rule``:
 - ``decided``: a maintainer's decision other than the print's number (``DECIDED``).
 - ``hold``: waits for a source the maintainer is reading; the source's citation is kept.
 - ``excerpt``: the print gives the outer bounds of excerpts (the Holy Forefathers).
-- ``no-end``: the print gives the first verse only.
+- ``no-end``: the print gives the first verse only (no line does now: every printed citation
+  has its end).
 - ``piece``: a reading the source serves apart that the print reads inside another of the
   day's readings, as an excerpt of a cento (``PIECES``); not served (``to`` is empty).
 
@@ -149,6 +150,10 @@ PARTIAL = {
     "p543.020-021": "end: of 1:11 only its first clause, to «ընկալցի զքեզ»",
 }
 
+_DANIEL_NOTE = ("one reading, «Գ. 1 … վ. 90», the Prayer of Azariah and the Song of the Three "
+                "Children inside it: served as one reading, as printed, in place of the "
+                "source's composite (maintainer, 2026-12-22)")
+
 NOTES = {
     "p541.080-081": "the print's start is kept, so the woman healed of bleeding (8:48 in 1895, "
                     "«Քաջալերեաց, դուստր») is read with the Jairus episode; its incipit «նա "
@@ -159,6 +164,8 @@ NOTES = {
     "p468.077-078": "a Zohrab-type division (errata section 4); the Ճաշոց heads it «ԽԵ. 17»",
     "p465.002-003": "a Zohrab-type division: «Փութասջիր գալ» closes its 4:8 (errata section 4)",
     "p480.046-047": "the Ճաշոց reads one verse more, to 38:30",
+    "p480.060-065": _DANIEL_NOTE,
+    "p550.066-067": _DANIEL_NOTE,
     "p471.058-059": "a cento («Այս ՚ի յԵրգ երգոցէն աստուստ և անտուստ է ժողովեալ», "
                     "p471.060-061), served at the print's outer bounds. The Ճաշոց reads it "
                     "under one heading, with no inner numbers (Ճաշոց PDF p167.013-054): 2:8; "
@@ -184,8 +191,6 @@ NOT_OWN_DAY = {
     ("p462.033-034", "2 Corinthians 9.10-10.6"),
     # Second Palm Sunday repeats Palm Sunday's readings; its own Mark 10.46-11.11 is p499.003.
     ("p472.022", "Mark 10.46-11.11"),
-    # The Nativity's Luke 2.15-20 is not among the pages read; p550.031 is the eve's 2.8-20.
-    ("p550.031", "Luke 2.15-20"),
     # The Presentation on the Second Sunday of Lent reads the Sunday's Matthew 5.17-48
     # (p467.073); p463.024 is the feast's own 5.17-20.
     ("p463.024-025", "Matthew 5.17-48"),
@@ -244,21 +249,20 @@ OWN_DAY = {
     # Palm Sunday's morning cento; the readings pair the source's 6.9-11 with the Second Palm
     # Sunday's 6.9-8.13 (p498.060), which its own day serves as printed.
     ("p471.058-059", "Song of Solomon 6.9-11"): ("palm_sunday",),
+    # The source's Daniel/Azariah composite, which no printed range is near: the print reads
+    # Daniel 3.1-90 at the lamplighting of Great Saturday and of the eve of the Theophany.
+    ("p480.060-065", "Daniel 3.1-23, Azariah. 1-68"): ("great_saturday",),
+    ("p550.066-067", "Daniel 3.1-23, Azariah. 1-68"): ("eve_of_the_nativity",),
 }
 
 # Lines with no exact reading that need no row: nothing served is to change for them.
 UNREGISTERED = {
     "p486.036-037": "James 2.14-26, served so: the print's second digit is damaged and its "
                     "incipit «Զինչ օգուտ իցէ» is 2:14 (errata section 5)",
-    "p458.088-089": "Matthew 2.13-23, served as printed: print-citations.tsv takes the book "
-                    "from the Alleluia «Կարապետն յովհաննէս» before it",
     "p461.088-089": "Sts. Gordius, Polyeuctus and Grigoris: their proper is never served (#103)",
-    "p469.008-009": "Baruch 4.21-24, served so: the print cites it under Jeremiah's name",
     "p471.024": "the same reading as p471.012, read again at the day's other service",
     "p475.027": "the Prayer of Jonah as a canticle of the Great Thursday penitents' order; "
                 "not a reading the engine serves",
-    "p539.049": "Isaiah 61.3-7, served as printed: the end «վ. 7. գլխոց նոցա» is on p539.050, "
-                "after a full stop the extraction stops at",
 }
 FIRST_YEAR, LAST_YEAR = 1924, 2532
 

@@ -113,6 +113,116 @@ class TestParser(unittest.TestCase):
         self.assertIsNone(citations.parse("Daniel 3.1-23, Azariah. 1-68"))
 
 
+class TestRubricProse(unittest.TestCase):
+    """The citations the print gives in a rubric's prose or in a shape the plain reader
+    missed (docs/sources/print-citations.tsv, #78): read on lines typed here, in the
+    print's words."""
+
+    def read(self, *lines):
+        return [(p.lines, p.book_printed, p.from_printed, p.to_printed, str(p.range))
+                for p in citations.extract(text.from_lines(lines))]
+
+    def test_a_closing_verse_right_after_a_full_stop_is_read(self):
+        self.assertEqual(
+            self.read("p902.001\tԱւետարան Յովհ. Բ. 1. Եւ յաւուրն եր-",
+                      "p902.002\tրորդի։ վ. 11. աշակերտքն նորա։"),
+            [("p902.001-002", "Յովհ.", "Բ. 1", "վ. 11", "John 2.1-11")])
+
+    def test_a_full_stop_with_words_after_it_still_ends_the_citation(self):
+        self.assertEqual(
+            self.read("p902.001\tԱռակ. Ը. 22. Տէր ստացաւ զիս։ Եւ ապա. վ. 31. մարդկան։"),
+            [("p902.001", "Առակ.", "Ը. 22", "", "Proverbs 8.22")])
+
+    def test_a_book_in_prose_with_the_object_prefix(self):
+        self.assertEqual(
+            self.read("p902.001\tանդ ընթեռնուցուն զԴանիելին Գ 1. Յամին ու-",
+                      "p902.002\tթուտասաներորդի. վ. 90. ողորմութիւն նորա։"),
+            [("p902.001-002", "զԴանիելին", "Գ 1", "վ. 90", "Daniel 3.1-90")])
+
+    def test_the_rest_of_the_gospel_reads_on_in_its_book(self):
+        # «զմնացորդ» is not Chronicles («Մնացորդաց») here: the Gospel read on.
+        got = citations.extract(text.from_lines([
+            "p902.001\tԱւետարան Ղուկ. Բ. 8. Եւ հովիւքն. վ. 14. Աստուծոյ։ Եւ ապա",
+            "p902.002\tզմնացորդ աւետարանն կարդասցեն, Բ. 15. Եւ եղեւ իբ-",
+            "p902.003\tրեւ. վ. 20. որպէս պատմեցաւ նոցա։"]))
+        self.assertEqual([(p.lines, str(p.range), p.note) for p in got],
+                         [("p902.001", "Luke 2.8-14", None),
+                          ("p902.002-003", "Luke 2.15-20",
+                           "the Gospel read on from the citation before")])
+
+    def test_the_rest_of_the_gospel_needs_a_gospel_before_it(self):
+        # The citation before is no Gospel (an Isaiah), or there is none: nothing is read.
+        self.assertEqual(self.read(
+            "p902.001\tԵսայ. Թ. 6. Մանուկ ծնաւ. վ. 7. զայս։ Եւ ապա",
+            "p902.002\tզմնացորդ աւետարանն կարդասցեն, Բ. 15. Եւ եղեւ. վ. 20. նոցա։"),
+            [("p902.001", "Եսայ.", "Թ. 6", "վ. 7", "Isaiah 9.6-7")])
+        self.assertEqual(self.read(
+            "p902.001\tզմնացորդ աւետարանն կարդասցեն, Բ. 15. Եւ եղեւ. վ. 20. նոցա։"), [])
+
+    def test_only_daniel_is_read_through_the_object_prefix(self):
+        self.assertEqual(citations.resolve_book(["զԴանիէլի", "գիրքն"]), ("Daniel", None))
+        for words in (["զՂուկասու"], ["զյովհաննէս"], ["զերգս"], ["զմնացորդ", "աւետարանն"]):
+            self.assertEqual(citations.resolve_book(words), (None, "unresolved book"), words)
+
+    def test_a_book_named_in_prose_is_printed_as_its_naming_words(self):
+        got = citations.extract(text.from_lines([
+            "p902.001\tԱւետարան Ղուկ. Բ. 8. Եւ հովիւքն. վ. 14. Աստուծոյ։ Ընթերցցի",
+            "p902.002\tզԴանիէլի գիրքն, Գ. 1. Յամին. վ. 90. նորա։ Եւ ապա",
+            "p902.003\tզմնացորդ աւետարանն կարդասցեն, Բ. 15. Եւ եղեւ. վ. 20. նոցա։"]))
+        self.assertEqual([(p.book_printed, str(p.range)) for p in got],
+                         [("Ղուկ.", "Luke 2.8-14"), ("զԴանիէլի", "Daniel 3.1-90"),
+                          ("զմնացորդ աւետարանն", "Luke 2.15-20")])
+
+    def test_a_doubled_period_after_the_chapter(self):
+        self.assertEqual(self.read("p902.001\tԱւետարան Մատթ. ԻԷ.. 36. Եւ հանեալ. վ. 50. "
+                                   "արձակեաց զոգին։"),
+                         [("p902.001", "Մատթ.", "ԻԷ.. 36", "վ. 50", "Matthew 27.36-50")])
+
+    def test_the_book_is_read_after_the_gospel_heading(self):
+        # «յովհաննէս» closes the Alleluia: the book is «Մատթ.», after «Աւետարան».
+        self.assertEqual(
+            self.read("p902.001\tԱլէ. Կարապետն յովհաննէս. Աւետարան Մատթ. Բ. 13. Եւ իբրեւ "
+                      "գնացին. վ. 23. նազովրեցի կոչեսցի։"),
+            [("p902.001", "Մատթ.", "Բ. 13", "վ. 23", "Matthew 2.13-23")])
+
+    def test_the_one_offs(self):
+        # Each is keyed on its line id, so the lines are typed under the print's ids.
+        got = {p.line: p for p in citations.extract(text.from_lines([
+            "p459.048\tԱւետարան Ղուկ. Բ.",
+            "p459.049\t8. Եւ հովիւքն էին. մինչ գայ յայն տեղին",
+            "p459.050\tզոր ասէ՝ Փառք ՚ի բարձունս Աստուծոյ։",
+            "p459.086\tմանկունք քո։ Առաքեալն ա. Տիմ. Պօղոս",
+            "p459.087\tառաքեալ յիսուսի քրիստոսի. վ. 11. որոյ",
+            "p459.088\tեղէ ես հաւատարիմ։",
+            "p469.008\tլիցի։ Մարգարէ Երեմ. Դ. 21. Քաջա-",
+            "p469.009\tլերեցարուք. վ 24. յաւիտենականին։",
+            "p480.059\tրայ բեմին ընթերցցի զԴանիէլի գիրքն,",
+            "p480.060\tԳ. 1. Յամին ութուտասաներորդի։ Եւ",
+            "p480.061\tյորժամ եկեսցէ յայն տունն յորում ասէ՝",
+            "p480.062\tՕրհնեցէք գովեցէք եւ բարձր արարէք",
+            "p480.063\tզնա յաւիտեան. վ. 90. ողորմութիւն",
+            "p480.064\tնորա։"]))}
+        self.assertEqual(sorted(got), ["p459.048", "p459.086", "p469.008", "p480.060"])
+        words = got["p459.048"]
+        self.assertEqual((words.lines, str(words.range), words.explicit),
+                         ("p459.048-050", "Luke 2.8-14", "Փառք ՚ի բարձունս Աստուծոյ"))
+        tim = got["p459.086"]
+        self.assertEqual((tim.lines, tim.book_printed, tim.from_printed, tim.to_printed,
+                          str(tim.range), tim.incipit),
+                         ("p459.086-087", "ա. Տիմ.", "", "վ. 11",
+                          "St. Paul's First Epistle to Timothy 1.1-11",
+                          "Պօղոս առաքեալ յիսուսի քրիստոսի"))
+        self.assertEqual(str(got["p469.008"].range), "Baruch 4.21-24")
+        self.assertIn("Երեմ.", got["p469.008"].note)
+        dan = got["p480.060"]
+        self.assertEqual((dan.lines, str(dan.range), dan.incipit),
+                         ("p480.060-063", "Daniel 3.1-90", "Յամին ութուտասաներորդի"))
+
+    def test_a_one_off_that_misses_its_line_raises(self):
+        with self.assertRaises(ValueError):
+            citations.extract(text.from_lines(["p459.086\tԱռաքեալն Պօղոս. վ. 11. որոյ։"]))
+
+
 class TestMatch(unittest.TestCase):
 
     def near(self, served, printed):
@@ -139,7 +249,7 @@ class TestMatch(unittest.TestCase):
             "Matthew 13.43-52": "2026-07-01",                # near: a registered misprint
             "1 Kings 19.11-16": "2026-07-02",                # near: a registered misprint
             "Hosea 10.12": "2026-01-01",                     # exact: one verse
-            "Baruch 4.21-24": "2026-03-22",                  # printed nowhere
+            "Baruch 4.21-24": "2026-03-22",                  # printed nowhere in these lines
         }
         rows = {(r.printed.line if r.printed else "", r.served): (r.match, r.how)
                 for r in match.match(printed, served)}
@@ -290,6 +400,54 @@ class TestCommittedTable(unittest.TestCase):
         section5 = errata[errata.index("## 5."):]
         registered = set(re.findall(r"^\| (p\d{3}\.\d{3}) \|", section5, re.M))
         self.assertLessEqual(set(text.IMAGE_READINGS), registered)
+
+
+# The citations the print gives in rubric prose or in a shape the reader once missed, as
+# the committed table reads them: line -> (citation, closing verse as printed, served).
+RUBRIC_PROSE = {
+    "p457.022-023": ("Luke 2.15-20", "վ. 20", "Luke 2.15-20"),
+    "p458.088-089": ("Matthew 2.13-23", "վ. 23", "Matthew 2.13-23"),
+    "p459.048-050": ("Luke 2.8-14", "մինչ գայ յայն տեղին զոր ասէ՝ Փառք ՚ի բարձունս Աստուծոյ",
+                     "Luke 2.8-14"),
+    "p459.053-054": ("Luke 2.15-20", "վ. 20", "Luke 2.15-20"),
+    "p459.086-087": ("St. Paul's First Epistle to Timothy 1.1-11", "վ. 11", "1 Timothy 1.1-11"),
+    "p459.089-090": ("John 2.1-11", "վ. 11", "John 2.1-11"),
+    "p463.066-067": ("Luke 2.41-52", "վ. 52", "Luke 2.41-52"),
+    "p469.008-009": ("Baruch 4.21-24", "վ 24", "Baruch 4.21-24"),
+    "p472.006-007": ("Proverbs 8.22-31", "վ. 31", "Proverbs 8.22-31"),
+    "p479.093-094": ("Matthew 27.62-66", "վ. 66", "Matthew 27.62-66"),
+    "p480.060-065": ("Daniel 3.1-90", "վ. 90", "Daniel 3.1-90"),
+    "p494.022": ("Matthew 27.36-50", "վ. 50", "Matthew 27.36-50"),
+    "p539.049-050": ("Isaiah 61.3-7", "վ. 7", "Isaiah 61.3-7"),
+    "p550.066-067": ("Daniel 3.1-90", "վ. 90", "Daniel 3.1-90"),
+}
+
+
+class TestRubricProseRows(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = _table()
+
+    def test_each_is_one_exact_row(self):
+        for line, (cited, to, served) in RUBRIC_PROSE.items():
+            rows = [r for r in self.rows if r["line"] == line]
+            self.assertEqual([(r["citation"], r["to_printed"], r["served"], r["match"])
+                              for r in rows], [(cited, to, served, "exact")], line)
+
+    def test_every_printed_citation_has_its_end(self):
+        self.assertEqual([r["line"] for r in self.rows if r["line"] and not r["to_printed"]],
+                         [])
+
+    def test_every_one_off_is_a_row(self):
+        starts = {r["line"].split("-")[0] for r in self.rows if r["line"]}
+        for table in (citations.END_PAST_STOP, citations.UNNUMBERED,
+                      citations.BOOK_AS_MEANT, citations.END_IN_WORDS):
+            self.assertLessEqual(set(table), starts)
+
+    def test_no_served_citation_is_printed_nowhere_but_25_1(self):
+        # 1 Samuel 25.1 is the second piece of a misprinted line (errata section 1).
+        self.assertEqual([r["served"] for r in self.rows if not r["line"]], ["1 Samuel 25.1"])
 
 
 class TestServedColumnIsCurrent(unittest.TestCase):

@@ -265,11 +265,11 @@ itself. It is **one entry per `ReadingsList` entry, in the same order**. `book` 
 the English head and `kind` (`old_testament`, `acts`, `epistle` or `gospel`) is English too,
 whatever the `language`. `ranges` (since 3.0.0) lists every range the citation names, each
 with the five span keys, and the entry's own span is the first of them. Every citation
-names one range but the composites, which name two: the Daniel/Azariah reading,
-`"Daniel 3.1-23, Azariah. 1-68"` (Jan 5 and Great Saturday), one entry spanning Daniel
-3.1-23 with `ranges` holding Daniel 3.1-23 and Azariah 1-68; and a Song of Songs reading
-with its chapter 9 (below), such as `"Song of Solomon 8.14, Song of Solomon 9.1-6"`, one
-entry spanning 8.14 with `ranges` holding 8.14 and 9.1-6. Read `ranges` to fetch the text.
+names one range but the composites, which name two: a Song of Songs reading with its
+chapter 9 (below), such as `"Song of Solomon 8.14, Song of Solomon 9.1-6"`, one entry
+spanning 8.14 with `ranges` holding 8.14 and 9.1-6. Read `ranges` to fetch the text. The
+source's Daniel/Azariah composite (`"Daniel 3.1-23, Azariah. 1-68"`, Jan 5 and Great
+Saturday) is served as the print cites it, one reading, `"Daniel 3.1-90"`.
 
 The Song of Songs' Armenian addition (since 3.0.0) is the six verses the Grabar Bible
 carries after 8:14. The 1895 text numbers them a second 8:1–6; the engine serves them as

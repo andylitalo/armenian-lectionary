@@ -4268,9 +4268,9 @@ def compute_armenian_lectionary(target_date: datetime.date,
     have to parse "Mark 15.42-16.1" back apart itself. It is one dict per ``ReadingsList``
     entry, in the same order. ``ranges`` lists every range the citation names (each with the
     five span keys), and the top-level span is the first of them; only the composites name
-    two: the Daniel/Azariah reading (``"Daniel 3.1-23, Azariah. 1-68"``) and a Song of Songs
-    reading with the Armenian addition after 8:14, served as chapter 9 (``"Song of Solomon
-    8.14, Song of Solomon 9.1-6"``). ``book`` is always the served
+    two: a Song of Songs reading with the Armenian addition after 8:14, served as chapter 9
+    (``"Song of Solomon 8.14, Song of Solomon 9.1-6"``). The source's Daniel/Azariah
+    composite is served as the print cites it, one range, ``"Daniel 3.1-90"``. ``book`` is always the served
     English head, independent of ``language``. ``kind`` is ``old_testament``, ``acts``,
     ``epistle`` or ``gospel``.
 

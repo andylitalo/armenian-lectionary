@@ -205,23 +205,6 @@ NOT_RUBRICS: dict[str, str] = {
     "p498.009": "«առաւօտեան և երեկոյին առաջին սաղմոսն այս է»: which psalm, until Pentecost",
 }
 
-# Lines the citation reader does not read (``print-citations.tsv`` has no row for them):
-# line -> the reading as served.
-UNREAD = {
-    "p457.022-023": "Luke 2.15-20",                  # «զմնացորդ աւետարանն կարդասցեն, Բ. 15»
-    "p459.053-054": "Luke 2.15-20",                  # the same, on the octave
-    "p459.086-087": "1 Timothy 1.1-11",              # «ա. Տիմ. Պօղոս առաքեալ … վ. 11»: no chapter
-    "p480.059-065": "Daniel 3.1-23, Azariah. 1-68",  # «զԴանիէլի գիրքն, Գ. 1 … վ. 90»
-    "p494.022": "Matthew 27.36-50",                  # «Մատթ. ԻԷ.. 36»: the OCR's two periods
-    "p550.066-067": "Daniel 3.1-23, Azariah. 1-68",  # «զԴանիելին Գ 1 … վ. 90»
-}
-
-# Lines whose reading ``print-citations.tsv`` reads otherwise than the print: line -> the
-# reading as printed, served-headed.
-READ_AS = {
-    "p458.088-089": "Matthew 2.13-23",   # «Աւետարան Մատթ. Բ. 13»; the reader took «յովհաննէս»
-}
-
 # Printed citations that are no reading: line -> why.
 NOT_READINGS = {
     "p642.023": "the preface's example of how citations are shortened",
@@ -231,7 +214,6 @@ NOT_READINGS = {
 ALIASES: dict[str, tuple[str, ...]] = {
     "Song of Solomon 3.1-4": ("p509.024-025",),      # Nune and Mane, kept beside the print's
     "1 Samuel 25.1": ("p518.016-017",),              # errata section 1: «and 25.1»
-    "Baruch 4.21-24": ("p469.008-009",),             # printed under Jeremiah's name
 }
 
 # Rubrics that have a service read again what is printed elsewhere: (rubric line, lines read
@@ -589,8 +571,6 @@ def printed_rows() -> dict[str, dict]:
 
 def as_read(cell: str, row: dict) -> str:
     """A printed line's reading, served-headed, a misprint read as meant."""
-    if cell in READ_AS:
-        return READ_AS[cell]
     start = _start(cell)
     return served_citation(MISPRINTS[start][1] if start in MISPRINTS else row["citation"])
 
@@ -603,7 +583,7 @@ def _offset(pt: PrintText, cell: str, row: dict | None) -> int:
     """Where a printed reading starts in the text: its printed book name, on its line or
     the line before («Յերեկոյին առաջին աւետարան Մատթ.» / «Դ. 12.»), so that a rubric
     earlier on its own line («Արձակման աւետարան Մարկ. Ա. 14») governs it. The line's
-    start where the name is not found (``UNREAD``)."""
+    start where the name is not found."""
     i = pt.line_ids.index(_start(cell))
     start = pt.starts[i]
     book = (row or {}).get("book_printed", "").rstrip(".")
@@ -623,8 +603,8 @@ def draft(pt: PrintText | None = None) -> list[dict]:
     """The register as the rules and the decisions give it."""
     pt = pt or load()
     printed = printed_rows()
-    cells = list(printed) + list(UNREAD)
-    citation = {c: as_read(c, printed[c]) for c in printed} | dict(UNREAD)
+    cells = list(printed)
+    citation = {c: as_read(c, printed[c]) for c in printed}
     rereads = [(rubric, line, svc, part, hour, note)
                for rubric, lines, svc, part, hour, note in REREADS for line in lines]
     evs = events(pt)
@@ -637,11 +617,6 @@ def draft(pt: PrintText | None = None) -> list[dict]:
                      "part": a.part, "hour": _hour(a.hour), "rubric": a.rubric,
                      "part_rubric": a.part_rubric if a.part else "", "rule": a.basis,
                      "repeat_of": "", "note": ""})
-    for r in rows:
-        if r["line"] in UNREAD:
-            r["note"] = "no row in print-citations.tsv; the citation is UNREAD's"
-        elif r["line"] in READ_AS:
-            r["note"] = "print-citations.tsv reads it otherwise; the citation is READ_AS's"
     by_line = {r["line"]: r for r in rows}
     for line, d in DECIDED.items():
         by_line[line].update(d)
