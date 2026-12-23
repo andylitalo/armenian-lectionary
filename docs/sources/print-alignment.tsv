@@ -1,5 +1,6 @@
 line	served	ids	words	grabar	to	flags	kjv	kjv_fit	ne	ne_fit	check	note
 p457.016-017	Luke 2.8-14		LUK 2:8-14	LUK 2:8-14			LUK 2:8-14	exact	LUK 2:8-14	exact	auto	
+p457.022-023	Luke 2.15-20		LUK 2:15-20	LUK 2:15-20			LUK 2:15-20	exact	LUK 2:15-20	exact	auto	
 p457.033-034	Luke 1.1-25		LUK 1:1-25	LUK 1:1-25			LUK 1:1-25	exact	LUK 1:1-25	exact	auto	
 p457.036-037	Luke 1.26-38		LUK 1:26-38	LUK 1:26-38			LUK 1:26-38	exact	LUK 1:26-38	exact	auto	
 p457.040-041	Luke 1.39-80		LUK 1:39-80	LUK 1:39-80			LUK 1:39-80	exact	LUK 1:39-80	exact	auto	
@@ -19,7 +20,7 @@ p458.073-074	Acts 6.8-8.2		ACT 6:8-8:2	ACT 6:8-8:2			ACT 6:8-8:2	exact	ACT 6:8-8
 p458.076-077	John 12.24-26		JHN 12:24-26	JHN 12:24-26			JHN 12:24-26	exact	JHN 12:24-26	exact	auto	
 p458.081-082	Matthew 3.1-4.11		MAT 3:1-4:11	MAT 3:1-4:11			MAT 3:1-4:11	exact	MAT 3:1-4:11	exact	auto	
 p458.086	Hebrews 1.1-12		HEB 1:1-12	HEB 1:1-12			HEB 1:1-12	exact	HEB 1:1-12	exact	auto	
-p458.088-089	John 2.12-22			JHN 2:12-22			JHN 2:12-22	exact	JHN 2:12-22	exact	confirmed	the served citation is not this line's own reading (print-citations pairs them by its numbers); the line reads Matthew 2.13-23 (the print heads it with a book slip); the served citation's own printing is p460.003-004, so its numbers stand here
+p458.088-089	Matthew 2.13-23		MAT 2:13-23	MAT 2:13-23			MAT 2:13-23	exact	MAT 2:13-23	exact	auto	
 p458.092-093	John 1.1-17		JHN 1:1-17	JHN 1:1-17			JHN 1:1-17	exact	JHN 1:1-17	exact	auto	
 p459.003	Galatians 4.1-7		GAL 4:1-7	GAL 4:1-7			GAL 4:1-7	exact	GAL 4:1-7	exact	auto	
 p459.005-006	Luke 1.26-38		LUK 1:26-38	LUK 1:26-38			LUK 1:26-38	exact	LUK 1:26-38	exact	auto	
@@ -32,13 +33,15 @@ p459.029-030	John 11.1-46		JHN 11:1-46	JHN 11:1-46			JHN 11:1-46	exact	JHN 11:1-
 p459.034-035	John 1.35-51		JHN 1:35-51	JHN 1:35-51			JHN 1:35-51	exact	JHN 1:35-51	exact	auto	
 p459.039-040	Romans 1.1-7		ROM 1:1-7	ROM 1:1-7			ROM 1:1-7	exact	ROM 1:1-7	exact	auto	
 p459.042-043	Luke 2.1-7		LUK 2:1-7	LUK 2:1-7			LUK 2:1-7	exact	LUK 2:1-7	exact	auto	
-p459.048	Luke 2.8-14			LUK 2:8-14			LUK 2:8-14	exact	LUK 2:8-14	exact	confirmed	the print gives the first verse only; the Ճաշոց (PDF p823.077) heads 2.8 and reads 2.8-14; KJV = NE = 1895
+p459.048-050	Luke 2.8-14		LUK 2:8-14	LUK 2:8-14			LUK 2:8-14	exact	LUK 2:8-14	exact	confirmed	the print gives the end in words, «մինչ գայ յայն տեղին զոր ասէ՝ Փառք ՚ի բարձունս Աստուծոյ», 2:14's opening, and reads it as on the night of the Nativity (p459.051), whose printing p457.016-019 reads «վերջ 14» with the whole of 2:14 as its explicit: 2:14 is read whole, not partial; the Ճաշոց (PDF p823.077) heads 2.8 and reads 2.8-14; KJV = NE = 1895
+p459.053-054	Luke 2.15-20		LUK 2:15-20	LUK 2:15-20			LUK 2:15-20	exact	LUK 2:15-20	exact	auto	
 p459.059-060	Luke 3.1-4.13		LUK 3:1-4:13	LUK 3:1-4:13			LUK 3:1-4:13	exact	LUK 3:1-4:13	exact	auto	
 p459.063-064	Colossians 2.8-15		COL 2:8-15	COL 2:8-15			COL 2:8-15	exact	COL 2:8-15	exact	auto	
 p459.066	Luke 2.21		LUK 2:21	LUK 2:21			LUK 2:21	exact	LUK 2:21	exact	auto	
 p459.081-082	Luke 4.14-30		LUK 4:14-30	LUK 4:14-30			LUK 4:14-30	exact	LUK 4:14-30	exact	auto	
 p459.085	Isaiah 54.1-13		ISA 54:1-13	ISA 54:1-13			ISA 54:1-13	exact	ISA 54:1-13	exact	auto	
-p459.089	John 2.1-11			JHN 2:1-11			JHN 2:1-11	exact	JHN 2:1-11	exact	confirmed	the print gives the first verse only; the Ճաշոց (PDF p35.002) heads 2.1 and reads 2.1-11; KJV = NE = 1895
+p459.086-087	1 Timothy 1.1-11		1TI 1:1-11	1TI 1:1-11			1TI 1:1-11	exact	1TI 1:1-11	exact	auto	
+p459.089-090	John 2.1-11		JHN 2:1-11	JHN 2:1-11			JHN 2:1-11	exact	JHN 2:1-11	exact	auto	
 p459.093-p460.001	1 Timothy 2.8-3.13		1TI 2:8-3:13	1TI 2:8-3:13			1TI 2:8-3:13	exact	1TI 2:8-3:13	exact	auto	
 p460.003-004	John 2.12-22		JHN 2:12-22	JHN 2:12-22			JHN 2:12-22	exact	JHN 2:12-22	exact	confirmed	the words are 1895 John 2.12-22; the Ճաշոց (PDF p36.007) heads 2.12 and reads 2.12-22; KJV = NE = 1895
 p460.007-008	1 Timothy 4.1-12		1TI 4:1-12	1TI 4:1-12		partial-end	1TI 4:1-12	exact	1TI 4:1-12	exact	confirmed	the words end inside 1895 4:12; the printed numbers are the 1895's; the Ճաշոց (PDF p36.046) heads 4.1 and reads 4.1-12; KJV = NE = 1895
@@ -121,7 +124,7 @@ p463.040-041	John 1.1-17		JHN 1:1-17	JHN 1:1-17			JHN 1:1-17	exact	JHN 1:1-17	ex
 p463.060-061	Isaiah 24.21-25.8		ISA 24:21-25:8	ISA 24:21-25:8		partial-end	ISA 24:21-25:8	exact	ISA 24:21-25:8	exact	confirmed	the words end inside 1895 25:8; the printed numbers are the 1895's; the Ճաշոց (PDF p62.069) heads 24.21 and reads 24.21-25.8; KJV = NE = 1895
 p463.062	Acts 7.47-50		ACT 7:47-50	ACT 7:47-50			ACT 7:47-50	exact	ACT 7:47-50	exact	auto	
 p463.063-064	Galatians 4.1-7		GAL 4:1-7	GAL 4:1-7			GAL 4:1-7	exact	GAL 4:1-7	exact	auto	
-p463.066	Luke 2.41-52			LUK 2:41-52			LUK 2:41-52	exact	LUK 2:41-52	exact	confirmed	the print gives the first verse only; the Ճաշոց (PDF p63.055) heads 2.41 and reads 2.41-52; KJV = NE = 1895
+p463.066-067	Luke 2.41-52		LUK 2:41-52	LUK 2:41-52			LUK 2:41-52	exact	LUK 2:41-52	exact	auto	
 p463.092-p464.001	Jonah 1.1-4.11		JON 1:1-4:11	JON 1:1-4:11			JON 1:1-4:11	exact	JON 1:1-4:11	exact	confirmed	the printed numbers are the 1895's; the Ճաշոց (PDF p64.019) heads 1.1 and reads 1.1-4.11; KJV = NE = 1895
 p464.018-019	Proverbs 3.13-17		PRO 3:13-17	PRO 3:13-17			PRO 3:13-17	partial	PRO 3:13-17	exact	confirmed	the 1895's 3:15 and 3:16 hold Septuagint pluses the KJV lacks (NE has them); the printed numbers are the 1895's; the Ճաշոց (PDF p66.018) heads 3.13 and reads 3.13-17; otherwise KJV = NE = 1895
 p464.020	Isaiah 41.1-3	sarkis	ISA 41:1-4	ISA 41:1-4	Isaiah 41.1-4	partial-end	ISA 41:1-3	partial	ISA 41:1-4	exact	confirmed	the words end inside 1895 41:4; Sarkis's reading: the explicit is the opening clause of 1895 41:4, a Septuagint clause the KJV lacks (KJV 41:1-3 holds the rest); NE 41:4 opens with it. The Ճաշոց (PDF p66.040) stops at 41:3. Callistratus's printing (p512.007) reads 41:1-3
@@ -226,6 +229,7 @@ p468.083-084	Deuteronomy 8.11-9.10		DEU 8:11-9:10	DEU 8:11-9:10			DEU 8:11-9:10	
 p468.085-086	Job 12.1-13.6		JOB 12:2-13:6	JOB 12:1-13:6		heading	JOB 12:1-13:6	exact	JOB 12:1-13:6	exact	decided	maintainer ruling: the heading verse is included; the Ճաշոց (PDF p122.015) heads 12.1 and reads 12.2-13.6; KJV = NE = 1895
 p468.087-088	Isaiah 42.1-8		ISA 42:1-8	ISA 42:1-8		partial-end	ISA 42:1-8	exact	ISA 42:1-8	exact	confirmed	the printing p535.064-065 ends inside the verse, the others do not; KJV = NE = 1895
 p469.006-007	Proverbs 20.6-22		PRO 20:6-22	PRO 20:6-22			PRO 20:6-22	partial	PRO 20:6-22	exact	confirmed	the 1895's 20:10 holds a Septuagint plus the KJV lacks (NE has it); the printed numbers are the 1895's; the Ճաշոց (PDF p123.033) heads 20.6 and reads 20.6-22; otherwise KJV = NE = 1895
+p469.008-009	Baruch 4.21-24		BAR 4:21-24	BAR 4:21-24			BAR 4:21-24	exact	BAR 4:21-24	exact	auto	
 p469.010-011	2 Corinthians 4.1-11		2CO 4:1-11	2CO 4:1-11			2CO 4:1-11	exact	2CO 4:1-11	exact	confirmed	1895 4:1-11 = KJV = NE at both ends
 p469.013-014	John 9.39-10.10		JHN 9:39-10:10	JHN 9:39-10:10			JHN 9:39-10:10	exact	JHN 9:39-10:10	exact	auto	
 p469.019-020	Luke 12.32-48		LUK 12:32-48	LUK 12:32-48			LUK 12:32-48	exact	LUK 12:32-48	exact	auto	
@@ -292,7 +296,7 @@ p471.086-087	Song of Solomon 1.1-2.3			SNG 1:1-4 + SNG 1:6 + SNG 1:9-11 + SNG 1:
 p471.088	Zechariah 9.9-15		ZEC 9:9-15	ZEC 9:9-15		partial-end	ZEC 9:9-15	exact	ZEC 9:9-15	exact	confirmed	the words end inside 1895 9:15; the printed numbers are the 1895's; the Ճաշոց (PDF p159.064) heads 9.9 and reads 9.9-16; KJV = NE = 1895
 p471.089-090	Philippians 4.4-7		PHP 4:4-7	PHP 4:4-7			PHP 4:4-7	exact	PHP 4:4-7	exact	auto	
 p472.001-002	Matthew 20.29-21.17		MAT 20:29-21:17	MAT 20:29-21:17			MAT 20:29-21:17	exact	MAT 20:29-21:17	exact	confirmed	1895 20:29-21:17 = KJV = NE at both ends
-p472.006	Proverbs 8.22-31			PRO 8:22-31			PRO 8:22-31	exact	PRO 8:22-31	exact	confirmed	the print gives the first verse only; the Ճաշոց (PDF p171.087) heads 8.22 and reads 8.22-31; KJV = NE = 1895
+p472.006-007	Proverbs 8.22-31		PRO 8:22-31	PRO 8:22-31			PRO 8:22-31	exact	PRO 8:22-31	exact	auto	
 p472.008-009	Baruch 4.36-5.4		BAR 4:36-5:4	BAR 4:36-5:4			BAR 4:36-5:4	exact	BAR 4:36-5:4	exact	auto	
 p472.010-011	1 Peter 1.3-9		1PE 1:3-9	1PE 1:3-9			1PE 1:3-9	exact	1PE 1:3-9	exact	auto	
 p472.013-014	Luke 19.29-48		LUK 19:29-48	LUK 19:29-48			LUK 19:29-48	exact	LUK 19:29-48	exact	auto	
@@ -355,7 +359,6 @@ p478.073-074	1 Corinthians 1.18-31		1CO 1:18-31	1CO 1:18-31			1CO 1:18-31	exact	
 p478.078-079	Isaiah 52.13-53.12		ISA 52:13-53:12	ISA 52:13-53:12			ISA 52:13-53:12	exact	ISA 52:13-53:12	exact	auto	
 p478.080-081	Hebrews 2.11-18		HEB 2:11-18	HEB 2:11-18			HEB 2:11-18	exact	HEB 2:11-18	exact	auto	
 p478.083-084	Matthew 27.1-56		MAT 27:1-56	MAT 27:1-56			MAT 27:1-56	partial	MAT 27:1-56	exact	confirmed	the 1895's 27:16 and 27:17 hold a plus of the Armenian text the KJV lacks (NE has it); otherwise KJV = NE = 1895
-p478.083-084	Matthew 27.36-50			MAT 27:36-50			MAT 27:36-50	exact	MAT 27:36-50	exact	confirmed	the served citation is not this line's own reading (print-citations pairs them by containment); the line reads Matthew 27.1-56; the served citation's own printing is not a line of its own, so its numbers stand here
 p478.088-089	Isaiah 63.1-6		ISA 63:1-6	ISA 63:1-6			ISA 63:1-6	exact	ISA 63:1-6	exact	auto	
 p478.090-091	Hebrews 9.11-28		HEB 9:11-28	HEB 9:11-28			HEB 9:11-28	exact	HEB 9:11-28	exact	auto	
 p478.092-093	Mark 15.1-41		MRK 15:1-41	MRK 15:1-41			MRK 15:1-41	partial	MRK 15:1-41	exact	confirmed	the 1895's 15:13 holds a plus of the Armenian text the KJV lacks (NE has it); otherwise KJV = NE = 1895
@@ -371,7 +374,7 @@ p479.050	Wisdom 2.1-22		WIS 2:1-22	WIS 2:1-22			WIS 2:1-22	partial	WIS 2:1-22	pa
 p479.052	Zechariah 12.8-14		ZEC 12:8-14	ZEC 12:8-14			ZEC 12:8-14	exact	ZEC 12:8-14	exact	auto	
 p479.054-055	1 Peter 3.17-20		1PE 3:17-20	1PE 3:17-20		partial-end	1PE 3:17-20	exact	1PE 3:17-20	exact	confirmed	the words end inside 1895 3:20; the printed numbers are the 1895's; the Ճաշոց (PDF p254.085) heads 3.17 and reads 3.17-20; KJV = NE = 1895
 p479.057	Matthew 27.57-61		MAT 27:57-61	MAT 27:57-61			MAT 27:57-61	exact	MAT 27:57-61	exact	auto	
-p479.093	Matthew 27.62-66			MAT 27:62-66			MAT 27:62-66	exact	MAT 27:62-66	exact	confirmed	the print gives the first verse only; the Ճաշոց (PDF p255.061) heads 27.62 and reads 27.62-66; KJV = NE = 1895
+p479.093-094	Matthew 27.62-66		MAT 27:62-66	MAT 27:62-66			MAT 27:62-66	exact	MAT 27:62-66	exact	auto	
 p480.025-026	Genesis 1.1-3.24		GEN 1:1-3:24	GEN 1:1-3:24			GEN 1:1-3:24	partial	GEN 1:1-3:24	exact	confirmed	the 1895's 1:9 holds a Septuagint plus the KJV lacks (NE has it); the printed numbers are the 1895's; the Ճաշոց (PDF p179.048) heads 1.1 and reads 1.1-3.24; otherwise KJV = NE = 1895
 p480.029-030	Genesis 22.1-18		GEN 22:1-18	GEN 22:1-18			GEN 22:1-18	exact	GEN 22:1-18	exact	auto	
 p480.032	Exodus 12.1-24		EXO 12:1-24	EXO 12:1-24			EXO 12:1-24	exact	EXO 12:1-24	exact	auto	
@@ -383,6 +386,7 @@ p480.048-049	Joshua 1.1-9		JOS 1:1-9	JOS 1:1-9			JOS 1:1-9	exact	JOS 1:1-9	exact
 p480.051	2 Kings 2.1-22		2KI 2:1-22	2KI 2:1-22			2KI 2:1-22	exact	2KI 2:1-22	exact	auto	
 p480.053-054	Jeremiah 31.31-34		JER 31:31-34	JER 31:31-34			JER 31:31-34	exact	JER 31:31-34	exact	auto	
 p480.055-056	Ezekiel 37.1-14		EZK 37:1-14	EZK 37:1-14			EZK 37:1-14	exact	EZK 37:1-14	exact	auto	
+p480.060-065	Daniel 3.1-90		DAN 3:1-90	DAN 3:1-90			DAN 3:1-23 + S3Y 1:1-68	approximate	DAN 3:1-90	exact	decided	one reading, 1895 Daniel 3:1-90: the incipit «Յամին ութուտասաներորդի» opens 3:1 and the explicit «ողորմութիւն նորա» closes 3:90; the print cites it in rubric prose, «ընթերցցի զԴանիէլի գիրքն, Գ. 1 … վ. 90» (p480.058-066); the maintainer approved serving it as one reading, as printed (2026-12-22); carried from the Azariah row (maintainer decision, 2026-12-21): the 1895's 3:24-90 (67 verses) is the Prayer of Azariah and the Song of the Three, served as Daniel; English: KJV Daniel 3:1-23, then the Song of the Three Children, S3Y 1:1-68, approximate (68 verses, not verse for verse; Daniel 3:1-23 itself is exact); Armenian: NE Daniel 3:1-90 holds the same text, exact
 p480.077	1 Corinthians 15.1-11		1CO 15:1-11	1CO 15:1-11			1CO 15:1-11	exact	1CO 15:1-11	exact	auto	
 p480.079-080	Matthew 28.1-20		MAT 28:1-20	MAT 28:1-20			MAT 28:1-20	partial	MAT 28:1-20	exact	confirmed	the 1895's 28:18 holds a plus of the Armenian text the KJV lacks (NE has it); the printed numbers are the 1895's; otherwise KJV = NE = 1895
 p480.092-093	Matthew 28.16-20		MAT 28:16-20	MAT 28:16-20			MAT 28:16-20	partial	MAT 28:16-20	exact	confirmed	the 1895's 28:18 holds a plus of the Armenian text the KJV lacks (NE has it); the printed numbers are the 1895's; otherwise KJV = NE = 1895
@@ -630,6 +634,7 @@ p494.009-010	Acts 20.17-38		ACT 20:17-38	ACT 20:17-38			ACT 20:17-38	exact	ACT 2
 p494.012	1 John 3.2-6		1JN 3:2-6	1JN 3:2-6			1JN 3:2-6	exact	1JN 3:2-6	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p409.013) heads 3.2 and reads 3.2-6; KJV = NE = 1895
 p494.014-015	John 9.39-10.10		JHN 9:39-10:10	JHN 9:39-10:10			JHN 9:39-10:10	exact	JHN 9:39-10:10	exact	auto	
 p494.017	Matthew 16.13-17.13		MAT 16:13-17:13	MAT 16:13-17:13			MAT 16:13-17:13	exact	MAT 16:13-17:13	exact	auto	
+p494.022	Matthew 27.36-50		MAT 27:35-50	MAT 27:35-50	Matthew 27.35-50		MAT 27:35-50	exact	MAT 27:35-50	exact	confirmed	the incipit «Եւ հանեալ» opens 1895 27:35 («Եւ հանեալ զնա ի խաչ»), not 27:36 «Եւ նստեալ պահէին», and the explicit «արձակեաց զոգին» closes 27:50: the base is 27:35-50 from its first word, so no partial start; the printed number stays 36 (print-citations.tsv); KJV 27:35 «And they crucified him» and NE 27:35 open the same, so KJV = NE = 1895
 p494.029-030	Mark 8.27-9.12		MRK 8:27-9:12	MRK 8:27-9:12			MRK 8:27-9:13	exact	MRK 8:27-9:12	exact	confirmed	the 1895 ends chapter 8 one verse later (8:39 = KJV 9:1); 9:12 = KJV 9:13; NE = 1895
 p494.033-034	Luke 16.1-31		LUK 16:1-31	LUK 16:1-31			LUK 16:1-31	exact	LUK 16:1-31	exact	confirmed	as p469.027; the Ճաշոց (PDF p128.016) heads 16.1 and reads 16.1-31; KJV = NE = 1895
 p494.036	Acts 21.1-14		ACT 21:1-14	ACT 21:1-14			ACT 21:1-14	exact	ACT 21:1-14	exact	auto	
@@ -776,7 +781,6 @@ p506.029-030	Jeremiah 1.1-10		JER 1:1-10	JER 1:1-10			JER 1:1-10	exact	JER 1:1-1
 p506.031-032	Jeremiah 38.1-13		JER 38:1-13	JER 38:1-13			JER 38:1-13	exact	JER 38:1-13	exact	auto	
 p506.033	2 Peter 2.9-22		2PE 2:9-22	2PE 2:9-22			2PE 2:9-22	exact	2PE 2:9-22	exact	auto	
 p506.035-036	Matthew 2.16-18		MAT 2:16-18	MAT 2:16-18			MAT 2:16-18	exact	MAT 2:16-18	exact	auto	
-p506.035-036	Matthew 2.13-23			MAT 2:13-23			MAT 2:13-23	exact	MAT 2:13-23	exact	confirmed	the served citation is not this line's own reading (print-citations pairs them by containment); the line reads Matthew 2.16-18; the served citation's own printing is p458.088-089 (headed with a book slip; print-citations pairs that line with John 2.12-22), so its numbers stand here
 p506.038-039	John 3.1-6		JHN 3:1-6	JHN 3:1-6			JHN 3:1-6	exact	JHN 3:1-6	exact	auto	
 p506.043-044	John 3.22-34		JHN 3:22-34	JHN 3:22-34			JHN 3:22-34	exact	JHN 3:22-34	exact	auto	
 p506.056-057	1 Kings 18.29-46		1KI 18:29-46	1KI 18:29-46		partial-start	1KI 18:29-46	partial	1KI 18:29-46	exact	confirmed	the words start inside 1895 18:29; the 1895's 18:29 holds a Septuagint plus the KJV lacks (NE has it); the printed numbers are the 1895's; the Ճաշոց (PDF p512.012) heads 18.29 and reads 18.29-46; otherwise KJV = NE = 1895
@@ -814,7 +818,6 @@ p509.011-012	Proverbs 29.2-7		PRO 29:2-7	PRO 29:2-7			PRO 29:2-7	exact	PRO 29:2-
 p509.013-014	Isaiah 18.7		ISA 18:7	ISA 18:7			ISA 18:7	exact	ISA 18:7	exact	auto	
 p509.014-015	Hebrews 2.14-18		HEB 2:14-18	HEB 2:14-18			HEB 2:14-18	exact	HEB 2:14-18	exact	auto	
 p509.017-018	Matthew 2.16-18		MAT 2:16-18	MAT 2:16-18			MAT 2:16-18	exact	MAT 2:16-18	exact	auto	
-p509.017-018	Matthew 2.13-23			MAT 2:13-23			MAT 2:13-23	exact	MAT 2:13-23	exact	confirmed	the served citation is not this line's own reading (print-citations pairs them by containment); the line reads Matthew 2.16-18; the served citation's own printing is p458.088-089 (headed with a book slip; print-citations pairs that line with John 2.12-22), so its numbers stand here
 p509.024-025	Song of Solomon 8.14			SNG 8:14			SNG 8:14	exact	SNG 8:14	exact	decided	the first piece of the reading 8:14 + the Armenian addition (maintainer decision 7)
 p509.024-025	Song of Solomon 9.1-6			SNG 9:1-6			armenian SNG 9:1-6	exact	armenian SNG 9:1-6	exact	decided	the Armenian addition after 8:14, which the 1895 numbers a second 8:1-6, served as chapter 9 (maintainer decision 7); no KJV or NE verse has it
 p509.025-026	Isaiah 27.11-13		ISA 27:11-13	ISA 27:11-13			ISA 27:11-13	exact	ISA 27:11-13	exact	auto	
@@ -1070,7 +1073,6 @@ p525.040	Jeremiah 1.1-10		JER 1:1-10	JER 1:1-10			JER 1:1-10	exact	JER 1:1-10	ex
 p525.041-042	Jeremiah 38.1-13		JER 38:1-13	JER 38:1-13			JER 38:1-13	exact	JER 38:1-13	exact	auto	
 p525.043-044	2 Peter 2.9-22		2PE 2:9-22	2PE 2:9-22			2PE 2:9-22	exact	2PE 2:9-22	exact	auto	
 p525.045-046	Matthew 2.16-18		MAT 2:16-18	MAT 2:16-18			MAT 2:16-18	exact	MAT 2:16-18	exact	auto	
-p525.045-046	Matthew 2.13-23			MAT 2:13-23			MAT 2:13-23	exact	MAT 2:13-23	exact	confirmed	the served citation is not this line's own reading (print-citations pairs them by containment); the line reads Matthew 2.16-18; the served citation's own printing is p458.088-089 (headed with a book slip; print-citations pairs that line with John 2.12-22), so its numbers stand here
 p525.049-050	1 Corinthians 16.12-24		1CO 16:12-24	1CO 16:12-24			1CO 16:12-24	exact	1CO 16:12-24	exact	auto	
 p525.051-052	Mark 4.26-34		MRK 4:26-34	MRK 4:26-34			MRK 4:26-34	exact	MRK 4:26-34	exact	auto	
 p525.058-059	Wisdom 9.13-10.3		WIS 9:13-10:3	WIS 9:13-10:3		partial-end	WIS 9:13-10:3	exact	WIS 9:13-10:3	exact	confirmed	the words end inside 1895 10:3; the printed numbers are the 1895's; the Ճաշոց (PDF p637.030) heads 9.13 and reads 9.13-10.3; KJV = NE = 1895
@@ -1280,7 +1282,7 @@ p539.026-027	John 15.11-16		JHN 15:11-16	JHN 15:11-16			JHN 15:11-16	exact	JHN 1
 p539.030-031	Galatians 5.2-15		GAL 5:2-15	GAL 5:2-15			GAL 5:2-15	exact	GAL 5:2-15	exact	auto	
 p539.032-033	Luke 5.17-26		LUK 5:17-26	LUK 5:17-26			LUK 5:17-26	exact	LUK 5:17-26	exact	auto	
 p539.047-048	Proverbs 11.2-11		PRO 11:2-11	PRO 11:2-11		partial-start	PRO 11:2-11	partial	PRO 11:2-11	exact	confirmed	the words start inside 1895 11:2; the 1895's 11:4 holds a Septuagint plus the KJV lacks (NE has it); the printed numbers are the 1895's; the Ճաշոց (PDF p52.054) heads 11.2 and reads 11.2-11; otherwise KJV = NE = 1895
-p539.049	Isaiah 61.3-7			ISA 61:3-7		partial-start	ISA 61:3-7	exact	ISA 61:3-7	exact	confirmed	the printings p461.077-078, p465.015, p468.038-039, p518.040-041 start inside the verse, the others do not; the print gives the first verse only; the Ճաշոց (PDF p75.007) heads 61.3 and reads 61.3-7; KJV = NE = 1895
+p539.049-050	Isaiah 61.3-7		ISA 61:3-7	ISA 61:3-7		partial-start	ISA 61:3-7	exact	ISA 61:3-7	exact	confirmed	the printings p461.077-078, p465.015, p468.038-039, p518.040-041 start inside the verse, the others do not; here «Եւ կոչեսցին» starts inside 61:3 and «վ. 7. գլխոց նոցա» (p539.050) closes 61:7; the Ճաշոց (PDF p75.007) heads 61.3 and reads 61.3-7; KJV = NE = 1895
 p539.050-051	Hebrews 13.7-9		HEB 13:7-9	HEB 13:7-9			HEB 13:7-9	exact	HEB 13:7-9	exact	auto	
 p539.053-054	John 16.33-17.8		JHN 16:33-17:8	JHN 16:33-17:8			JHN 16:33-17:8	exact	JHN 16:33-17:8	exact	auto	
 p539.065-066	Wisdom 14.1-8		WIS 14:1-8	WIS 14:1-8		partial-end	WIS 14:1-8	exact	WIS 14:1-8	exact	confirmed	the words end inside 1895 14:8; the printed numbers are the 1895's; the Ճաշոց (PDF p663.009) heads 14.1 and reads 14.1-7; KJV = NE = 1895
@@ -1535,7 +1537,6 @@ p549.085-086	Hebrews 13.18-25		HEB 13:18-25	HEB 13:18-25			HEB 13:18-25	exact	HE
 p549.087-088	Luke 22.24-30		LUK 22:24-30	LUK 22:24-30			LUK 22:24-30	exact	LUK 22:24-30	exact	auto	
 p550.015-016	Luke 1.26-38		LUK 1:26-38	LUK 1:26-38			LUK 1:26-38	exact	LUK 1:26-38	exact	auto	
 p550.031	Luke 2.8-20		LUK 2:8-20	LUK 2:8-20			LUK 2:8-20	exact	LUK 2:8-20	exact	auto	
-p550.031	Luke 2.15-20			LUK 2:15-20			LUK 2:15-20	exact	LUK 2:15-20	exact	confirmed	the served citation is not this line's own reading (print-citations pairs them by containment); the line reads Luke 2.8-20; the served citation's own printing is not a line of its own, so its numbers stand here
 p550.038-039	Matthew 1.18-25		MAT 1:18-25	MAT 1:18-25			MAT 1:18-25	exact	MAT 1:18-25	exact	auto	
 p550.048-049	Genesis 1.1-3.24		GEN 1:1-3:24	GEN 1:1-3:24			GEN 1:1-3:24	partial	GEN 1:1-3:24	exact	confirmed	the 1895's 1:9 holds a Septuagint plus the KJV lacks (NE has it); the printed numbers are the 1895's; the Ճաշոց (PDF p179.048) heads 1.1 and reads 1.1-3.24; otherwise KJV = NE = 1895
 p550.050-051	Isaiah 7.10-17		ISA 7:10-17	ISA 7:10-17			ISA 7:10-17	exact	ISA 7:10-17	exact	auto	
@@ -1547,12 +1548,9 @@ p550.059	Isaiah 11.1-9		ISA 11:1-9	ISA 11:1-9			ISA 11:1-9	exact	ISA 11:1-9	exac
 p550.060-061	Isaiah 35.3-8		ISA 35:3-8	ISA 35:3-8			ISA 35:3-8	exact	ISA 35:3-8	exact	auto	
 p550.062	Isaiah 40.10-17		ISA 40:10-17	ISA 40:10-17			ISA 40:10-17	exact	ISA 40:10-17	exact	auto	
 p550.063-064	Isaiah 42.1-8		ISA 42:1-8	ISA 42:1-8		partial-end	ISA 42:1-8	exact	ISA 42:1-8	exact	confirmed	the printing p535.064-065 ends inside the verse, the others do not; KJV = NE = 1895
+p550.066-067	Daniel 3.1-90		DAN 3:1-90	DAN 3:1-90			DAN 3:1-23 + S3Y 1:1-68	approximate	DAN 3:1-90	exact	decided	one reading, 1895 Daniel 3:1-90: the incipit «Յամին ութուտասաներորդի» opens 3:1 and the explicit «ողորմութիւն նորա» closes 3:90; the print cites it in rubric prose, «ընթեռնուցուն զԴանիելին Գ 1 … վ. 90» (p550.065-068); the maintainer approved serving it as one reading, as printed (2026-12-22); carried from the Azariah row (maintainer decision, 2026-12-21): the 1895's 3:24-90 (67 verses) is the Prayer of Azariah and the Song of the Three, served as Daniel; English: KJV Daniel 3:1-23, then the Song of the Three Children, S3Y 1:1-68, approximate (68 verses, not verse for verse; Daniel 3:1-23 itself is exact); Armenian: NE Daniel 3:1-90 holds the same text, exact
 p550.079	Titus 2.11-15		TIT 2:11-15	TIT 2:11-15			TIT 2:11-15	exact	TIT 2:11-15	exact	auto	
 p550.081-082	Matthew 2.1-12		MAT 2:1-12	MAT 2:1-12			MAT 2:1-12	exact	MAT 2:1-12	exact	auto	
 p551.001-002	Luke 2.8-14		LUK 2:8-14	LUK 2:8-14			LUK 2:8-14	exact	LUK 2:8-14	exact	auto	
 p642.023	Luke 22.1-30		LUK 22:1-30	LUK 22:1-30			LUK 22:1-30	exact	LUK 22:1-30	exact	auto	
 	1 Samuel 25.1			1SA 25:1			1SA 25:1	exact	1SA 25:1	exact	decided	Holy Forefathers: the second piece of p518.016-017's excerpt, the print's «ԺԶ. 13» read as 25.1 (inferred misprint, maintainer 2026-12-18); 1895 = KJV = NE
-	1 Timothy 1.1-11			1TI 1:1-11			1TI 1:1-11	exact	1TI 1:1-11	exact	confirmed	no printing in the pages read: the source's citation; 1895 1:1-11 = KJV = NE at both ends
-	Baruch 4.21-24			BAR 4:21-24			BAR 4:21-24	exact	BAR 4:21-24	exact	confirmed	printed at p469.008-009 under Jeremiah (book slip); the words are 1895 Baruch 4:21-24; KJV = NE
-	Daniel 3.1-23			DAN 3:1-23			DAN 3:1-23	exact	DAN 3:1-23	exact	confirmed	the first piece of the Daniel/Azariah composite, printed nowhere as its own line; 1895 3:1-23 ends where the Prayer of Azariah begins (3:24), as KJV 3:23 and NE 3:23 do
-	Azariah 1.1-68			DAN 3:24-90	Daniel 3.24-90		S3Y 1:1-68	approximate	DAN 3:24-90	exact	decided	maintainer decision (2026-12-21): Azariah's base is the 1895's Daniel 3:24-90 (67 verses), and A2 serves it as Daniel 3.24-90 (maintainer, 2026-12-22); English: the Song of the Three Children, S3Y 1:1-68, approximate (68 verses, not verse for verse); Armenian: NE has no standalone Azariah book, its Daniel 3:24-90 holds the same text

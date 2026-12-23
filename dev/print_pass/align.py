@@ -16,7 +16,8 @@ each language's numbering.
 ``print-citations.tsv``, plus one per served sub-reference printed nowhere. A row's columns:
 
 - ``line``, ``served``: the key. ``served`` is one range of a ``ReadingsRefs`` entry (a
-  composite's pieces are rows of their own: ``Daniel 3.1-23``, ``Azariah 1.1-68``).
+  composite's pieces are rows of their own: ``Song of Solomon 8.14``, ``Song of Solomon
+  9.1-6``).
 - ``ids``: empty, unless printings of one served citation have different bases; then the
   observance ids that pick out the line's own proper, ``|``-joined, as in ``print-serve.tsv``.
 - ``words``: where the print's incipit and explicit sit in the 1895 Grabar Bible (arak29).

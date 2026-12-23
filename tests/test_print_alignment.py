@@ -198,7 +198,10 @@ class TestTheRegister(unittest.TestCase):
             "Romans 13.11-14.25": ("ROM 13:11-14:25", "ROM 13:11-14:23 + ROM 16:25-27",
                                    "ROM 13:11-14:26", "confirmed"),
             "Esther 10.4-9": ("EST 10:4-9", "ESG 10:4-9", "EST 10:4-9", "decided"),
-            "Azariah 1.1-68": ("DAN 3:24-90", "S3Y 1:1-68", "DAN 3:24-90", "decided"),
+            # One reading, as printed (p480.060-065, p550.066-067; maintainer, 2026-12-22).
+            "Daniel 3.1-90": ("DAN 3:1-90", "DAN 3:1-23 + S3Y 1:1-68", "DAN 3:1-90", "decided"),
+            # «Եւ հանեալ» opens 27:35; the print numbers it 36 (p494.022).
+            "Matthew 27.36-50": ("MAT 27:35-50", "MAT 27:35-50", "MAT 27:35-50", "confirmed"),
             "Malachi 4.5-7": ("MAL 4:5-6 + MAL 4:4", "MAL 4:5-6 + MAL 4:4", "MAL 4:4-6",
                               "decided"),
             "Hosea 14.6-9": ("HOS 14:6-8", "HOS 14:5-7", "HOS 14:6-9", "confirmed"),
@@ -211,7 +214,10 @@ class TestTheRegister(unittest.TestCase):
         for served, want in pins.items():
             r = ents[(served, "")]
             self.assertEqual((r["grabar"], r["kjv"], r["ne"], r["check"]), want, served)
-        self.assertEqual(ents[("Azariah 1.1-68", "")]["kjv_fit"], "approximate")
+        self.assertEqual(ents[("Daniel 3.1-90", "")]["kjv_fit"], "approximate")
+        self.assertEqual(ents[("Daniel 3.1-90", "")]["ne_fit"], "exact")
+        # The end given in words, 2:14's opening, reads 2:14 whole (p459.048-050, p457.016).
+        self.assertEqual(ents[("Luke 2.8-14", "")]["flags"], "")
         # The #121 review and the maintainer's rulings of 2026-12-22: the served
         # sub-reference -> (flags, KJV, KJV fit).
         pins = {
@@ -284,7 +290,6 @@ class TestTheRegister(unittest.TestCase):
             "Job 38.1-29": ("exact", "exact"),             # the plus is in the heading verse
             "Proverbs 15.27-32": ("exact", "exact"),       # the KJV has it in 16:6-9
             "Romans 13.11-14.25": ("exact", "exact"),      # the KJV has it in 16:25-27
-            "Daniel 3.1-23": ("exact", "exact"),
         }
         for served, want in pins.items():
             r = ents[(served, "")]
@@ -455,10 +460,11 @@ class TestCoverage(unittest.TestCase):
     def test_what_serving_the_bases_changes_in_2001_2027(self):
         # 3.0.0's A2 serves the ``grabar`` column. Reconciled with
         # docs/lectionary-verification base1895-verification.md: its 27 citations on 832
-        # days, plus the two Palm Sunday Song centos (27 days) and Azariah's base (54 days).
+        # days, plus the two Palm Sunday Song centos (27 days) and the Sixth Sunday of
+        # Eastertide's Matthew 27.35-50 (27 days, p494.022).
         ch = align.served_changes(_rows())
         self.assertEqual(len({(s, t) for _, s, t in ch}), 30)
-        self.assertEqual(len({d for d, _, _ in ch}), 913)
+        self.assertEqual(len({d for d, _, _ in ch}), 886)
         self.assertNotIn(None, {t for _, _, t in ch})
 
 
