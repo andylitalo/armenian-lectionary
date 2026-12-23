@@ -1308,6 +1308,8 @@ the canon rather than read, and an uncited rubric is not counted either way.
 **Status.** Adopted by the maintainer, 2026-12-22. Kept as adopted on 2026-12-23, with
 Constantinople 2021-12-09 recorded against it.
 
+<a id="ir-19"></a>
+
 ### IR-19. The Conception on a Wednesday is read alone
 
 **Rule.** When the Conception of the Holy Mother of God (December 9) falls on a Wednesday,

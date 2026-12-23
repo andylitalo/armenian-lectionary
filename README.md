@@ -100,7 +100,7 @@ clear. The per-question records, with page and line references into the print, a
 |---|---|
 | **Տօնացոյց**, 4th ed., St. James Press, Jerusalem, 1915 | The rubric. Volume I gives each feast's canon and readings; Volume II lays out the movable saints for each of the 36 year types. Read from a line-by-line transcription checked against the page images ([grabar-ocr](https://github.com/andylitalo/grabar-ocr)) |
 | **Official Օրացոյց** (Antelias 2020–2023, 2025; Etchmiadzin 2020, 2025) | Verification. The Church's published practice, which clarifies the print where it is unclear or mistyped and never overrides it where it is clear: [`calendar-checks.md`](docs/sources/calendar-checks.md). Every day of these seven editions compared with the engine: [`docs/verification/oratsoyts.md`](docs/verification/oratsoyts.md). Antelias 2024, Etchmiadzin 2013–2019 and 2022–2024, Constantinople 2021 and Antelias 1967 (which cites no readings on the pages read) were read for the open questions only: [`inferred-rules.md`](docs/sources/inferred-rules.md), [`unresolved-conflicts.md`](docs/sources/unresolved-conflicts.md) (§13 by day type) and [`calendar-checks.md`](docs/sources/calendar-checks.md). Misprints and discrepancies: [`docs/verification/`](docs/verification/) |
-| **Ճաշոց**, Jerusalem, 1967 | A second opinion on how to read the Տօնացոյց where its rubric is unclear. Not a source of readings, and not followed where it differs from the Տօնացոյց (maintainer, 2026-12-13), with one registered exception: Palm Sunday's two Song of Songs readings are served as the Ճաշոց's excerpts ([IR-20](docs/sources/inferred-rules.md#ir-20)): [`docs/verification/chashots.md`](docs/verification/chashots.md) |
+| **Ճաշոց**, Jerusalem, 1967 | A second opinion on how to read the Տօնացոյց where its rubric is unclear. Not a source of readings, and not followed where it differs from the Տօնացոյց (maintainer, 2026-12-13), with two registered exceptions: the Conception on a Wednesday is read alone ([IR-19](docs/sources/inferred-rules.md#ir-19)), and Palm Sunday's two Song of Songs readings are served as the Ճաշոց's excerpts ([IR-20](docs/sources/inferred-rules.md#ir-20)): [`docs/verification/chashots.md`](docs/verification/chashots.md) |
 | **sacredtradition.am**, 2001–2026 | Where the engine started: the day-by-day reference the table was distilled from and is tested against. Not a source of truth. Never contacted at runtime |
 | **Vemkar Daily Lectionary** (Eastern Diocese) | A second witness, consulted on open questions only |
 | **Armenian Liturgical Companion** (ACHRCT, [companion.achrct.org](https://companion.achrct.org)) | A second witness for the readings, consulted on open questions only: it is one of the precedents for several inferred rules (below), and it is compared with the Օրացոյց in [`calendar-checks.md`](docs/sources/calendar-checks.md). Some Ճաշոց pages ([`chashots.md`](docs/verification/chashots.md)) and the Etchmiadzin Օրացոյց 2026 were read in its page scans. It decides between its own sources by their consensus, and many of its English commemoration names come from the diocese's past calendars (its author, 2026-12-18). Its English wording of commemorations is served where it is clearer or more correct than ours, the Armenian supports it, and anything it adds to the Armenian has an Armenian Church source ([`observance-name-corrections.md`](docs/observance-name-corrections.md) §0) |
@@ -780,9 +780,10 @@ The order of a full rebuild, and of each register's redraft, is in [`CLAUDE.md`]
 ## Contributing
 
 - **The 1915 Տօնացոյց governs.** Other sources clarify it only where it is unclear or
-  mistyped, and never contradict it; the one recorded exception is
-  [IR-20](docs/sources/inferred-rules.md#ir-20), Palm Sunday's Midday Song reading, served
-  as the Ճաշոց's excerpts. A rule the print does not state is an inferred rule,
+  mistyped, and never contradict it. The recorded exceptions are
+  [IR-19](docs/sources/inferred-rules.md#ir-19), the Conception read alone on a Wednesday,
+  and [IR-20](docs/sources/inferred-rules.md#ir-20), Palm Sunday's Midday Song reading
+  served as the Ճաշոց's excerpts. A rule the print does not state is an inferred rule,
   registered in [`docs/sources/inferred-rules.md`](docs/sources/inferred-rules.md) before
   anything is built on it, and never presented as printed.
 - **The registers are the edit points**, in `docs/sources/`: `print-serve.tsv` (which
