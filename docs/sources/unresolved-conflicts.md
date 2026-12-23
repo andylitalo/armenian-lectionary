@@ -21,8 +21,8 @@ Gospel beside the Presentation is not read (§12, decided 2026-12-22). On a fast
 Monday to Friday, a great feast is read alone unless its canon says to read the day's
 readings too (IR-12, adopted 2026-12-16); Antelias's practice, which keeps the day's, is
 recorded here. On a Saturday, and on a saints' day of December 9, a feast of the Mother of
-God is read alone (IR-18, adopted 2026-12-22). A Saturday is not a fast weekday in the
-print's structure (§13).
+God is read alone (IR-18, adopted 2026-12-22), and so is the Conception on a Wednesday
+(IR-19, adopted 2026-12-23). A Saturday is not a fast weekday in the print's structure (§13).
 
 The two stances pull against each other, and the maintainer recorded this as a real
 conflict of interpretation (2026-12-22). Keep-by-default governs the Sundays and Lazarus
@@ -83,7 +83,7 @@ or the inferred rule that holds the evidence.
 | 8 | Presentation on a Wednesday or Friday before Lent (78; 2001, 2007, 2020) | the feast alone | ✓ | ✗ (2020) adds the day's pair, listed first | ✓ (2020) | ✓ "fast lifted" | §3, IR-12 |
 | 9 | Presentation on a weekday of Lent (151; 6 years) | the feast alone | ✓ | ✗ (2024) adds the day's two, listed first | ✓ (2013, 2024; 2018 uncited) | ✓ | §4, IR-12 |
 | 10 | Annunciation on a weekday of Lent, Monday to Friday before Holy Week (127; 7 years) | the feast alone | ✓ | ✗ (2022, 2025) adds the day's two, listed first | ✓ (2014, 2025; 2017, 2022 uncited) | ✓ | §6, IR-12 |
-| 11 | December 9 on a Wednesday (88; 2009, 2015, 2020, 2026) | the feast, then the day's pair, by the print's rubric «Եւ ապա զաւուր գիրքն կարդա», "and then read the day's Book" | ✓ (2009, 2015, 2020, 2026) | ✗ the feast alone (2020) | ✗ the feast alone (2020) | ✗ the feast alone (2020, 2026) | §7 |
+| 11 | December 9 on a Wednesday, IR-19 (88; 2009, 2015, 2020, 2026) | the feast alone, since 2026-12-23: IR-19 limits the rubric «Եւ ապա զաւուր գիրքն կարդա», "and then read the day's Book", on a Wednesday | ✗ adds the Wednesday's pair (2009, 2015, 2020, 2026) | ✓ (2020) | ✓ (2015, 2020) | ✓ (2020, 2026) | §7, IR-19 |
 | 12 | September 8 or December 9 on a Friday (85 and 88; Sep 8: 2006, 2017, 2023; Dec 9: 2005, 2011, 2016, 2022) | the feast, then the day's pair, by the same rubric (kept and open, decided 2026-12-22) | ✓ (all seven) | ✗ the feast alone (2022-12-09, 2023-09-08) | ✗ the feast alone (2016-12-09, 2022-12-09; 2023-09-08 after the canon's rubric, §10); 2017-09-08 the rubric, uncited | mixed: ✓ (2023-09-08) lists the pair as "also appointed"; ✗ (2022-12-09) the feast alone, "fast lifted" | §8 |
 | 13 | September 8 on another weekday of the Holy Cross fast (350; 16 years) | the feast, then the day's pair, by the same rubric | ✓ (all 15 cached years) | ✓ (2020–2022, 2025), the day's pair listed first | ✗ the feast alone (2014, 2015, 2016, 2020, 2022, 2025); in 2014–2016 and 2020 the canon's rubric introduces the feast's four (§10) | not checked | §10 |
 | 13a | November 21 on a weekday of Advent's first week (435; 19 years) | the feast, then the day's pair, by the canon's «ըստ աւուր պատշաճին» (p543.038–041) | ✓ (all 19) | ✓ (2022–2025), the day's pair listed first | ✗ the feast alone (2013, 2014, 2016, 2019, 2022, 2023; 2017 and 2018 uncited); ✓ (2024, 2025) the feast's readings at the morning office, the day's at Midday | not checked | §13 |
@@ -257,22 +257,34 @@ April 7 at Easter−18 … −16, −13 … −9; 127 days in 1924–2532, 7 in 
 
 ## 7. December 9 on a Wednesday
 
-The Conception of the Virgin on a Wednesday of Advent (St. James of Nisibis's fast).
+The Conception of the Virgin on a Wednesday of Advent (St. James of Nisibis's fast). 88
+days in 1924–2532; 2009, 2015, 2020 and 2026, next 2037. **Served since 2026-12-23: the
+feast's four alone, by inferred rule IR-19 (decided).**
 
 - **Print.** The Conception's canon closes the Midday with «Եւ ապա զաւուր գիրքն կարդա»
-  (p546.015–017), "and then read the day's Book"; the Wednesday's pair is p546.051–056.
-- **Sources.** 2020-12-09: Antelias and Etchmiadzin both print the feast's four alone. The
-  Armenian Liturgical Companion: the feast alone (2020, 2026). sacredtradition.am: the
-  feast's four, then the Wednesday's pair, on all four cached years (2009, 2015, 2020,
-  2026). The classical Ճաշոց's Conception canon (PDF p.769, its Midday rubric on the
-  following page) names Thursday, Saturday, Monday and Wednesday (printed p.344), in the
-  maintainer's reading, so Wednesday is among them. The Ճաշոց is not a source of truth
-  where it differs from the Տօնացոյց (maintainer, 2026-12-13). See
-  `docs/verification/oratsoyts.md` §5.4 (PR #72).
-- **Engine.** The feast's four, then the day's pair (`validated-composite`, as in 2.2.0 and
-  PR #72), as the Տօնացոյց's rubric gives.
-- **Would settle it.** More Օրացոյց years with December 9 on a Wednesday; a second witness
-  to the Ճաշոց's practice.
+  (p546.015–017), "and then read the day's Book". It names no weekday. The Wednesday has
+  its own pair, set out after the canon in the fast's first week: 2 Thessalonians 2.1–16 and
+  Luke 14.25–27 (p546.051–056).
+- **Sources.** 2020-12-09: Antelias and Etchmiadzin both print the feast's four alone.
+  Etchmiadzin 2015-12-09: the feast's four alone. The Armenian Liturgical Companion: the
+  feast alone (2020, 2026). The Ճաշոց's Conception canon names four days on which the
+  morning's Book and Gospel are read in place of the day's: Thursday (printed «Է», most
+  likely a misprint for «Ե»), Saturday, Monday and Wednesday (Ճաշոց PDF p770.049–051;
+  `../verification/chashots.md`). sacredtradition.am: the feast's four, then the
+  Wednesday's pair, on all four cached years (2009, 2015, 2020, 2026). See
+  `docs/verification/oratsoyts.md` §5.4.
+- **Decided** (maintainer, 2026-12-23). The Տօնացոյց does not name this case, so the
+  engine had read its rubric's default, the pair. The calendars, the Companion and the
+  Ճաշոց agree that the feast is read alone on a Wednesday, and that agreement "speaks
+  louder than the silence of the Տօնացոյց". Inferred rule IR-19 limits the rubric there
+  (`inferred-rules.md`). A Wednesday is a fast weekday with readings of its own, so the
+  rule drops a reading the print sets out: the Wednesday's pair (p546.051–056).
+- **Engine.** The feast's four alone, `Source: generative-composite`, `Confidence:
+  inferred-rule`. Until 2026-12-23 the feast's four, then the day's pair
+  (`validated-composite`, as in 2.2.0 and PR #72). The source's pair on the four cached
+  Wednesdays is registered in `dev/source_corrections.INFERRED_RULE_REMOVALS`.
+- **Would overturn it.** An Օրացոյց that prints the Wednesday's pair beside the feast on
+  December 9; the next is 2037.
 
 ## 8. September 8 or December 9 on a Friday
 
@@ -521,10 +533,11 @@ p302.024–046) are as silent on a fast weekday as the print.
 where the print is silent: the Presentation on a Wednesday or Friday before Lent (78) or a
 weekday of Lent (151), the Annunciation on a weekday of Lent (127). The feast and the day's
 readings wherever a canon says so: September 8 (435), November 21 on a weekday of Advent's
-first week (435), December 9 on a Wednesday or Friday (176), and the Annunciation in Holy
-Week (103). On no fast weekday does the engine keep a fast day's readings beside a feast
+first week (435), December 9 on a Friday (88), and the Annunciation in Holy Week (103). On no fast weekday does the engine keep a fast day's readings beside a feast
 without a printed rubric. On a Saturday it serves the feast alone: February 14 on a
 Saturday of Lent (25 days) and April 7 at Easter−15 (16 days; the Second Volume moves St.
 Gregory's Saturday to March 24, p628.021–025). Under IR-18 it also serves the feast alone
 on September 8, November 21 and December 9 on a Saturday (88, 88 and 85 days), and on
-December 9 on a Monday, Tuesday or Thursday (86, 88 and 86): 521 days.
+December 9 on a Monday, Tuesday or Thursday (86, 88 and 86): 521 days. Under IR-19 it
+serves the Conception alone on a Wednesday (88 days), where the canon's rubric would keep
+the day's pair.

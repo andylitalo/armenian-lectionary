@@ -1332,9 +1332,10 @@ _REPLACE_KS = {"AdvSat", "AdvSatB", "PnSat", "PnJohn", "PnEve"}
 
 # Inferred rule IR-19 (docs/sources/inferred-rules.md; adopted 2026-12-23): the
 # Conception of the Holy Mother of God on a Wednesday is read alone. Its canon closes the
-# Midday with "and then read the day's Book" (p546.015-017), which on any other fast
-# weekday adds the day's pair; the rule limits that rubric on a Wednesday, so the
-# Wednesday's own pair (p546.051-056, 2 Thessalonians 2 and Luke 14.25-27) is not read.
+# Midday with "and then read the day's Book" (p546.015-017), which on a Friday adds the
+# day's pair (a Monday, Tuesday or Thursday is a saints' day: IR-18); the rule limits that
+# rubric on a Wednesday, so the Wednesday's own pair (p546.051-056, 2 Thessalonians 2 and
+# Luke 14.25-27) is not read.
 # Every Dec 9 Wednesday falls in the Fast of St. James of Nisibis (88 in 1924-2532). The
 # print does not name the case; the Antelias and Etchmiadzin calendars for 2020, the
 # Etchmiadzin calendar for 2015, the Armenian Liturgical Companion and the Chashots's

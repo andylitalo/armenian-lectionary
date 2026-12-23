@@ -46,6 +46,7 @@ book's own.
 | IR-16 | On Palm Sunday, Great Thursday to Saturday and Easter, the Annunciation is read once, at the start of the day's first office, and its Midday is not kept | adopted 2026-12-22; changes no reading, only the service; the feast's place before the day's order is printed (p487.009–036); its office is inferred |
 | IR-17 | Palm Sunday's John 12.44–50 is read at the Opening of the Doors, after the print's John 12.12–23 is read again there | adopted 2026-12-22; changes no reading, only the service; from the Ճաշոց; no calendar checked |
 | IR-18 | A feast of the Mother of God on a Saturday, or December 9 on a Monday, Tuesday or Thursday, is read alone | adopted 2026-12-22; changes no reading (521 days in 1924–2532) |
+| IR-19 | The Conception (December 9) on a Wednesday is read alone, without the Wednesday's pair | adopted 2026-12-23; drops the Wednesday's two readings (88 days in 1924–2532); served from 3.0.0 as `inferred-rule` |
 
 IR-9 is held by the psalm-of-the-day work. Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
@@ -555,7 +556,9 @@ own Midday set (p546.051–056). The maintainer ruled the same day that the Ճա
 source of truth where it differs from the Տօնացոյց: the pair is kept on a Wednesday
 December 9. The disagreement, with both 2020 calendars and companion.achrct.org, which
 serve the feast alone that day, is recorded as an open question
-(`docs/sources/unresolved-conflicts.md`).
+(`docs/sources/unresolved-conflicts.md`). On 2026-12-23 the maintainer adopted IR-19 for
+the Wednesday alone: the Conception on a Wednesday is read without the pair. The Friday,
+and the Birth of the Virgin on any weekday, keep it as this withdrawal left them.
 
 ### IR-10. The Presentation on a Sunday after the Nativity or the Second Sunday of Lent keeps the Sunday's readings
 
@@ -731,12 +734,13 @@ Sundays (IR-5, IR-7, IR-10 and the canons govern those). Five feasts with full r
 | The Annunciation, Great Monday to Great Friday | keeps the day's readings (p487.009–028) | the exception: the canon |
 | The Birth of the Virgin, any weekday | «Եւ ապա զաւուր գիրքն կարդա» at Midday (p527.084–086) | the exception: the feast, then the day's pair |
 | The Presentation of the Virgin, a weekday of Advent's first week | the day's Psalm, Book and Gospel at Midday (p543.038–041) | the exception: the feast, then the day's pair |
-| The Conception, a Wednesday or Friday | «Եւ ապա զաւուր գիրքն կարդա» at Midday (p546.015–017) | the exception: the feast, then the day's pair |
+| The Conception, a Friday | «Եւ ապա զաւուր գիրքն կարդա» at Midday (p546.015–017) | the exception: the feast, then the day's pair |
+| The Conception, a Wednesday | the same rubric | not the exception: the feast alone, by IR-19 (2026-12-23) |
 
 The exception covers every canon that keeps the day's readings: the Birth of the Virgin
 (September 8, p527.084–086), the Presentation of the Virgin (November 21, p543.038–041),
-the Conception (December 9, p546.015–017) and the Annunciation in Holy Week
-(p487.009–028).
+the Conception (December 9, p546.015–017; on a Friday, IR-19 reading it alone on a
+Wednesday) and the Annunciation in Holy Week (p487.009–028).
 
 **Not printed.** No sentence of the print states the rule. The two canons it governs give
 the Midday, the hour at which a fast weekday's readings are read (Lent: p466.081–p467.027),
@@ -1242,7 +1246,7 @@ readings are not read on these days.
   keeps the day's Book. The calendars read the feast alone on a Tuesday (Etchmiadzin
   2014-12-09; both 2025-12-09), and the Տօնացոյց's Tuesday of the fast is a saints' day
   (p546.037–050). The rule follows the print's structure and the calendars. (The
-  Ճաշոց's Wednesday is not this rule's: `unresolved-conflicts.md` §7.)
+  Ճաշոց's Wednesday is IR-19's: `unresolved-conflicts.md` §7.)
 
 **Applied.** The engine's existing service, unchanged: 521 days in 1924–2532. They are
 September 8, November 21 and December 9 on a Saturday (88, 88 and 85 days), and December 9
@@ -1251,10 +1255,66 @@ on a Monday, Tuesday or Thursday (86, 88 and 86). 22 of them fall in 2001–2026
 2026-12-22 this service was described in `../verification/oratsoyts.md` §5.4 and listed
 for review in issue #91, but not registered.
 
-**What is left to the rubric.** December 9 on a Wednesday or a Friday, and September 8 and
-November 21 on a weekday (`unresolved-conflicts.md` §7, §8, §10, §13).
+**What is left to the rubric.** December 9 on a Friday, and September 8 and November 21 on
+a weekday (`unresolved-conflicts.md` §8, §10, §13). December 9 on a Wednesday is IR-19's
+(§7).
 
 **Would confirm or overturn.** A calendar that prints the day's readings beside the feast
 on one of these days. None of the 13 cited entries to hand does.
 
 **Status.** Adopted by the maintainer, 2026-12-22.
+
+### IR-19. The Conception on a Wednesday is read alone
+
+**Rule.** When the Conception of the Holy Mother of God (December 9) falls on a Wednesday,
+the feast's four readings are read (Song of Songs 6.3–8, Malachi 3.1–2, Galatians 3.24–29,
+Luke 1.39–56; p546.004–012), and the Wednesday's own pair is not: the canon's Midday rubric
+«Եւ ապա զաւուր գիրքն կարդա», "and then read the day's Book" (p546.015–017), does not reach
+a Wednesday.
+
+**Why it is not printed.** The rubric names no weekday. The Wednesday is a fast weekday
+with readings of its own: every December 9 on a Wednesday is the third day of St. James of
+Nisibis's fast (p546.022–023), whose Wednesday reads 2 Thessalonians 2.1–16 and Luke
+14.25–27 at Midday (p546.051–056). Read by itself the rubric adds that pair, and until
+2026-12-23 the engine served it (IR-8, which dropped it, was withdrawn on 2026-12-11).
+
+**Basis in the book.** None stronger than its silence. The print sets the Wednesday's pair
+out in the same week as the Monday and Tuesday it calls saints' days (p546.022–050), and
+its rubric is the same as the Birth of the Virgin's (p527.084–086), which IR-12's table
+keeps on every weekday. The rule rests on the sources below.
+
+**Precedent outside the book.**
+- The Ճաշոց's Conception canon names four days on which the morning's Book and Gospel are
+  read in place of the day's: Thursday (printed «Է», most likely a misprint for «Ե»),
+  Saturday, Monday and Wednesday (Ճաշոց PDF p770.049–051; `../verification/chashots.md`
+  §1b). Wednesday is among them; Friday is not.
+- The Օրացոյցներ: Antelias and Etchmiadzin on 2020-12-09, and Etchmiadzin on 2015-12-09,
+  print the feast's four alone. No calendar to hand prints the pair on a Wednesday
+  December 9.
+- The Armenian Liturgical Companion: the feast alone on 2020-12-09 and 2026-12-09.
+- **Against:** sacredtradition.am serves the feast's four, then the Wednesday's pair, on all
+  four cached Wednesdays (2009, 2015, 2020, 2026).
+
+**Why it is adopted though the rubric is unconditional.** The maintainer, 2026-12-23: the
+Տօնացոյց does not call out this exception, so the engine had assumed the default, "but
+there is strong support in Օրացոյց and Ճաշոց that to me speaks louder than the silence of
+the Տօնացոյց". The Ճաշոց and the calendars agree on the Wednesday, and the Ճաշոց states it
+as a rubric. On a Friday they do not agree (the Ճաշոց keeps the pair), and the pair is kept
+(`unresolved-conflicts.md` §8).
+
+**Applies to.** December 9 on a Wednesday: 88 days in 1924–2532, 4 in 2001–2027 (2009,
+2015, 2020, 2026), the next 2037.
+
+**Applied.** `armenian_lectionary/engine.py`: `_EMBEDDED_ALONE_ON_WEEKDAY` and
+`_embedded_inferred_rule`, read by `_embedded_composite` and `_tier_embedded_composite`.
+The day is served `Source: generative-composite`, `Confidence: inferred-rule`, with a `Note`
+naming the rule (`_NOTE_CONCEPTION_ON_WEDNESDAY`). The source's pair on the four cached
+Wednesdays is registered in `dev/source_corrections.INFERRED_RULE_REMOVALS`. Pinned by
+`tests/test_print_corrections.py` (`TestTheConceptionOnAWednesdayIsReadAlone`,
+`TestInferredRuleDaysSayWhichRule`).
+
+**Would confirm or overturn.** An Օրացոյց that prints the Wednesday's pair beside the feast
+on December 9 (next 2037); a second witness to the Ճաշոց's practice; a reading of the
+Ճաշոց's page image that changes p770.049–051.
+
+**Status.** Adopted by the maintainer, 2026-12-23.
