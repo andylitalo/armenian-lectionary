@@ -67,9 +67,21 @@ class TestTheFastIsNamedOnTheOctaveDaysItReaches(unittest.TestCase):
                     self.assertEqual(_day(D(y, 1, day))["ReadingsList"],
                                      _day(D(2026, 1, day))["ReadingsList"])
 
-    def test_armenian(self):
-        self.assertEqual(_day(D(2285, 1, 12), "hy")["Liturgical Day"],
-                         "Ա օր Առաջաւորաց պահոց — Է օր Ս. Ծննդեան")
+    def test_armenian_and_the_observances(self):
+        hy = {12: "Ա օր Առաջաւորաց պահոց — Է օր Ս. Ծննդեան",
+              13: "Բ օր Առաջաւորաց պահոց — Ը օր Ս. Ծննդեան — "
+                  "Տօն Անուանակոչութեան Տեառն մերոյ Յիսուսի Քրիստոսի"}
+        for y in TWO_DAY_YEARS:
+            for day in (12, 13):
+                with self.subTest(year=y, day=day):
+                    en, arm = _day(D(y, 1, day)), _day(D(y, 1, day), "hy")
+                    self.assertEqual(arm["Liturgical Day"], hy[day])
+                    self.assertEqual(arm["ObservanceIds"], en["ObservanceIds"])
+                    for got in (en, arm):
+                        self.assertEqual([o["id"] for o in got["Observances"]],
+                                         got["ObservanceIds"])
+                        self.assertEqual(" — ".join(o["name"] for o in got["Observances"]),
+                                         got["Liturgical Day"])
 
     def test_the_fast_alone_after_the_octave(self):
         self.assertEqual(_day(D(2285, 1, 14))["Liturgical Day"].split(" — ")[0],
@@ -93,24 +105,44 @@ class TestTheEveLeadsOnAnOctaveDay(unittest.TestCase):
         self.assertEqual(found, sorted([D(y, 1, 11) for y in self.ON_JANUARY_11]
                                        + [D(y, 1, 13) for y in self.ON_JANUARY_13]))
 
+    JAN_11_IDS = ["eve_of_fast_of_catechumens", "sixth_day_of_nativity"]
+    JAN_13_IDS = ["eve_of_fast_of_catechumens", "eighth_day_of_nativity",
+                  "feast_of_naming_of_our_lord"]
+    JAN_11_HY = "Բարեկենդան Առաջաւորաց պահոց — Զ օր Ս. Ծննդեան"
+    JAN_13_HY = ("Բարեկենդան Առաջաւորաց պահոց — Ը օր Ս. Ծննդեան — "
+                 "Տօն Անուանակոչութեան Տեառն մերոյ Յիսուսի Քրիստոսի")
+
+    def _assert_day(self, d, en, ids, hy):
+        for language, name in (("en", en), ("hy", hy)):
+            with self.subTest(date=d, language=language):
+                day = _day(d, language)
+                self.assertEqual(day["Liturgical Day"], name)
+                self.assertEqual(day["ObservanceIds"], ids)
+                self.assertEqual([o["id"] for o in day["Observances"]], ids)
+                self.assertEqual(" — ".join(o["name"] for o in day["Observances"]), name)
+
     def test_january_11(self):
         for y in self.ON_JANUARY_11:
-            with self.subTest(year=y):
-                day = _day(D(y, 1, 11))
-                self.assertEqual(day["Liturgical Day"], f"{self.EVE} — Sixth day of Nativity")
-                self.assertEqual(day["ObservanceIds"],
-                                 ["eve_of_fast_of_catechumens", "sixth_day_of_nativity"])
+            self._assert_day(D(y, 1, 11), f"{self.EVE} — Sixth day of Nativity",
+                             self.JAN_11_IDS, self.JAN_11_HY)
 
     def test_january_13(self):
         for y in self.ON_JANUARY_13:
-            with self.subTest(year=y):
-                self.assertEqual(_day(D(y, 1, 13))["Liturgical Day"],
-                                 f"{self.EVE} — Eighth day of Nativity — {NAMING}")
+            self._assert_day(D(y, 1, 13), f"{self.EVE} — Eighth day of Nativity — {NAMING}",
+                             self.JAN_13_IDS, self.JAN_13_HY)
 
-    def test_armenian(self):
-        self.assertEqual(_day(D(2008, 1, 13), "hy")["Liturgical Day"],
-                         "Բարեկենդան Առաջաւորաց պահոց — Ը օր Ս. Ծննդեան — "
-                         "Տօն Անուանակոչութեան Տեառն մերոյ Յիսուսի Քրիստոսի")
+    def test_a_stored_eve_is_moved_to_the_head(self):
+        # No day in 1924-2532 reaches the overlay with the eve already in its name; this is
+        # the branch that would serve one (a table entry or a composite naming the eve).
+        d = D(2285, 1, 11)
+        stored = f"Sixth day of Nativity — {self.EVE}"
+        readings = engine._compute_lectionary(d)["ReadingsList"]
+        for given in (None, readings):
+            with self.subTest(readings=given is not None):
+                self.assertEqual(engine._apply_eve_label(stored, d, given),
+                                 f"{self.EVE} — Sixth day of Nativity")
+        self.assertEqual(engine._apply_eve_label(f"{self.EVE} — Sixth day of Nativity", d),
+                         f"{self.EVE} — Sixth day of Nativity")
 
     def test_the_eve_is_last_off_the_octave(self):
         # 2026: Easter April 5, the eve January 25.

@@ -26,8 +26,9 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 - **The eve of that fast leads on a Nativity octave day**, as the Second Volume prints it
   («Բարեկենդան Առաջաւորի պահոցն։ Վեցերորդ օր Ծննդեան», p557.008–010; p562.006–008):
   "Eve of the Fast of the Catechumens (Arachavorats) — Sixth day of Nativity", where the eve
-  was last. Elsewhere the eve stays last. Names only: 11 days in 1924–2532, January 11 of
-  the four years above and January 13 of 2008, 2160, 2228, 2380, 2391, 2475 and 2532.
+  was last. Elsewhere the eve stays last. On 11 days in 1924–2532 (January 11 of 2285,
+  2353, 2437 and 2505; January 13 of 2008, 2160, 2228, 2380, 2391, 2475 and 2532) the name
+  and the order of `Observances` and `ObservanceIds` change; the readings do not.
 - Three English names: "Sts. Arethas (Aret) and His Companions, …" (Խարիթեանցն), "… and the
   Voluntary Poor John and Alexis" (կամաւոր աղքատացն) and "The Twelve Holy Doctors of the
   Church: …"; and "Holy Virgins Juliana and Basilla" on their own day and the two packed days

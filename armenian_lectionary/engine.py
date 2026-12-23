@@ -4301,20 +4301,23 @@ def _is_position_component(component: str) -> bool:
 
 
 def _apply_eve_label(label: str, d: datetime.date, readings=None) -> str:
-    """Append ``d``'s regenerated ``Eve of ...`` component to ``label``.
+    """Add ``d``'s regenerated ``Eve of ...`` component to ``label``, last or first.
 
     The source prints the eve last, after the commemoration, so this appends where
     :func:`_apply_position_label` prepends -- except on a day of the Nativity octave, where
     the Second Volume prints the eve first: «11. Կիր. ԱՁ. Բարեկենդան Առաջաւորի պահոցն։
     Վեցերորդ օր Ծննդեան» (p557.008-010), «13. Կիր. ԱՁ. Բարեկենդան Առաջաւորի պահոց։ Ը. օր
-    Ծննդեան եւ Թըլփատութիւն» (p562.006-008); also p560.026-028. There the eve leads, a
-    stored eve moved to the front as well. A name that already carries an eve keeps it
-    untouched -- either the table kept it (every year sharing the key agreed) or a
-    composite named the day, and in both cases the stored wording is normally the
-    validated one, trusted over a fresh recomputation for the same reason
-    :func:`_apply_position_label` trusts a stored position component. The one exception is
-    a catalogued rename (``readings`` lets :func:`_resolve_generated_text` find one), which
-    overrides even a stored eve component.
+    Ծննդեան եւ Թըլփատութիւն» (p562.006-008); also p560.026-028. There the eve is put at
+    the head.
+
+    A name that already carries an eve keeps its wording -- either the table kept it (every
+    year sharing the key agreed) or a composite named the day, and in both cases the stored
+    wording is normally the validated one, trusted over a fresh recomputation for the same
+    reason :func:`_apply_position_label` trusts a stored position component. The one
+    exception is a catalogued rename (``readings`` lets :func:`_resolve_generated_text`
+    find one), which replaces even a stored eve component. Its place is not kept: on a
+    Nativity octave day a stored eve is moved to the head as well (no day in 1924-2532 has
+    one stored there; ``tests/test_fast_over_octave.py`` calls this with one).
 
     ``readings`` behaves exactly as it does for :func:`_apply_position_label`, and the
     coordinate guard documented there applies here too, against the stored eve component.
