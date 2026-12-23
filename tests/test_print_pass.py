@@ -150,6 +150,29 @@ class TestRubricProse(unittest.TestCase):
                           ("p902.002-003", "Luke 2.15-20",
                            "the Gospel read on from the citation before")])
 
+    def test_the_rest_of_the_gospel_needs_a_gospel_before_it(self):
+        # The citation before is no Gospel (an Isaiah), or there is none: nothing is read.
+        self.assertEqual(self.read(
+            "p902.001\tԵսայ. Թ. 6. Մանուկ ծնաւ. վ. 7. զայս։ Եւ ապա",
+            "p902.002\tզմնացորդ աւետարանն կարդասցեն, Բ. 15. Եւ եղեւ. վ. 20. նոցա։"),
+            [("p902.001", "Եսայ.", "Թ. 6", "վ. 7", "Isaiah 9.6-7")])
+        self.assertEqual(self.read(
+            "p902.001\tզմնացորդ աւետարանն կարդասցեն, Բ. 15. Եւ եղեւ. վ. 20. նոցա։"), [])
+
+    def test_only_daniel_is_read_through_the_object_prefix(self):
+        self.assertEqual(citations.resolve_book(["զԴանիէլի", "գիրքն"]), ("Daniel", None))
+        for words in (["զՂուկասու"], ["զյովհաննէս"], ["զերգս"], ["զմնացորդ", "աւետարանն"]):
+            self.assertEqual(citations.resolve_book(words), (None, "unresolved book"), words)
+
+    def test_a_book_named_in_prose_is_printed_as_its_naming_words(self):
+        got = citations.extract(text.from_lines([
+            "p902.001\tԱւետարան Ղուկ. Բ. 8. Եւ հովիւքն. վ. 14. Աստուծոյ։ Ընթերցցի",
+            "p902.002\tզԴանիէլի գիրքն, Գ. 1. Յամին. վ. 90. նորա։ Եւ ապա",
+            "p902.003\tզմնացորդ աւետարանն կարդասցեն, Բ. 15. Եւ եղեւ. վ. 20. նոցա։"]))
+        self.assertEqual([(p.book_printed, str(p.range)) for p in got],
+                         [("Ղուկ.", "Luke 2.8-14"), ("զԴանիէլի", "Daniel 3.1-90"),
+                          ("զմնացորդ աւետարանն", "Luke 2.15-20")])
+
     def test_a_doubled_period_after_the_chapter(self):
         self.assertEqual(self.read("p902.001\tԱւետարան Մատթ. ԻԷ.. 36. Եւ հանեալ. վ. 50. "
                                    "արձակեաց զոգին։"),
@@ -226,7 +249,7 @@ class TestMatch(unittest.TestCase):
             "Matthew 13.43-52": "2026-07-01",                # near: a registered misprint
             "1 Kings 19.11-16": "2026-07-02",                # near: a registered misprint
             "Hosea 10.12": "2026-01-01",                     # exact: one verse
-            "Baruch 4.21-24": "2026-03-22",                  # printed nowhere
+            "Baruch 4.21-24": "2026-03-22",                  # printed nowhere in these lines
         }
         rows = {(r.printed.line if r.printed else "", r.served): (r.match, r.how)
                 for r in match.match(printed, served)}

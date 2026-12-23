@@ -78,6 +78,11 @@ _PROPHETS_AND_REST = [
 ]
 
 
+# The stems read through the object prefix «զ» as well: the books the print names in prose.
+_PROSE_PREFIXED = ("դան",)
+_GOSPEL_BOOKS = {book for _, book in _GOSPELS} - {"Acts of the Apostles"}
+
+
 def resolve_book(words: list[str]) -> tuple[str | None, str | None]:
     """The engine's English name for the book the words before a chapter name, and a note
     where the reading is doubtful. (None, note) when no book is named."""
@@ -88,8 +93,10 @@ def resolve_book(words: list[str]) -> tuple[str | None, str | None]:
     nth = _ORDINAL_NAMES.get(ordinal, "?")
 
     def has(*stems):
-        # A book named in prose may carry the object prefix «զ»: «զԴանիէլի գիրքն».
-        return any(w.startswith(s) or (w[:1] == "զ" and w[1:].startswith(s))
+        # Daniel, named in prose, carries the object prefix «զ»: «զԴանիէլի գիրքն» (p480.059),
+        # «զԴանիելին» (p550.066). No other book is read through the prefix.
+        return any(w.startswith(s) or (s in _PROSE_PREFIXED and w[:1] == "զ"
+                                       and w[1:].startswith(s))
                    for w in lower for s in stems)
 
     if has("կաթ"):              # «Կաթողիկէ», the Catholic epistles
@@ -185,7 +192,8 @@ class PrintedCitation:
     """One citation as the print gives it, and as read."""
     line: str               # the line of the chapter numeral
     end_line: str           # the line of the closing verse's number (else ``line``)
-    book_printed: str       # the words naming the book: «Ա. Կորն.»
+    book_printed: str       # the words naming the book: «Ա. Կորն.»; in prose, the words
+                            # that name it: «զԴանիէլի», «զմնացորդ աւետարանն»
     from_printed: str       # the chapter and first verse: «Բ. 8»
     to_printed: str         # the closing verse: «վ. 20»; "" if none is printed
     range: Range
@@ -257,10 +265,12 @@ def _after_heading(words: list[re.Match]) -> list[re.Match]:
     return words[last + 1:]
 
 
-def _rest_of_gospel(words: list[re.Match]) -> bool:
-    lower = [w.group().lower() for w in words]
-    return any(_REST_OF.match(a) and b.startswith(_GOSPEL_WORD)
-               for a, b in zip(lower, lower[1:]))
+def _rest_of_gospel(words: list[re.Match]) -> tuple[re.Match, re.Match] | None:
+    """The words «զմնացորդ աւետարանն» among ``words``, else None."""
+    for a, b in zip(words, words[1:]):
+        if _REST_OF.match(a.group().lower()) and b.group().lower().startswith(_GOSPEL_WORD):
+            return a, b
+    return None
 
 
 def _closing(seg: str, line: str) -> re.Match | None:
@@ -343,7 +353,7 @@ def extract(pt: PrintText) -> list[PrintedCitation]:
             range=Range(book, ch, v1, ch2, v2), note=note, incipit=incipit,
             explicit=explicit)))
 
-    last_book = None
+    last_gospel = None
     for m, all_words in anchors:
         line = pt.line_at(m.start())
         words = _after_heading(all_words)[-_BOOK_WORDS:]
@@ -351,23 +361,28 @@ def extract(pt: PrintText) -> list[PrintedCitation]:
         ch = armenian_number(m.group(1))
         if ch is None or ch > _MAX_CHAPTER:              # Ռ has no value here
             continue
-        if _rest_of_gospel(all_words[-_BOOK_WORDS:]) and last_book:
-            book, note = last_book, "the Gospel read on from the citation before"
-            words = all_words[-_BOOK_WORDS:]
-            k = next(i for i, w in enumerate(words) if _REST_OF.match(w.group().lower()))
+        rest = _rest_of_gospel(all_words[-_BOOK_WORDS:])
+        if rest:
+            if last_gospel is None:                      # no Gospel before it to read on
+                continue
+            book, note = last_gospel, "the Gospel read on from the citation before"
+            book_printed = _clean(text[rest[0].start():rest[1].end()])
         elif book is None:
             continue
         else:
             # The fewest closing words that still name the same book: «Ա. Կորն.», not
-            # «Առաքեալն Ա. Կորն.».
+            # «Առաքեալն Ա. Կորն.». A book named in prose is the word that names it.
             k = next(k for k in range(len(words) - 1, -1, -1)
                      if resolve_book([w.group() for w in words[k:]]) == (book, note))
+            book_printed = (words[k].group() if words[k].group()[:1] == "զ"
+                            else _clean(text[words[k].start():m.start()]))
         if line in BOOK_AS_MEANT:
             book, why = BOOK_AS_MEANT[line]
             note = "; ".join(n for n in (note, why) if n)
-        last_book = book
-        cite(m.start(), line, _clean(text[words[k].start():m.start()]), _clean(m.group()),
-             m.end(), book, ch, int(m.group(2)), note)
+        if book in _GOSPEL_BOOKS:
+            last_gospel = book
+        cite(m.start(), line, book_printed, _clean(m.group()), m.end(), book, ch,
+             int(m.group(2)), note)
     for at, line, printed, book, ch, v1 in _unnumbered(pt):
         cite(at, line, printed, "", at + len(printed), book, ch, v1, UNNUMBERED[line][4])
     return [pc for _, pc in sorted(found, key=lambda f: f[0])]
