@@ -19,7 +19,8 @@ written by ``python -m dev.print_pass.serve``.
 
 The numbers are the print's own, the Armenian Bible of its day's, which follows no single
 edition. Where they differ from the KJV's, a consumer fetching English text needs the
-alignment (a later 3.0.0 PR), not these numbers.
+alignment (``alignment.py``, served as ``ReadingsRefs[i]["alignment"]``), not these
+numbers.
 
 Where the print reads the Song of Songs' Armenian addition after 8:14, the substitution
 adds it as a second piece of the same book, chapter 9 ("Song of Solomon 8.14, Song of

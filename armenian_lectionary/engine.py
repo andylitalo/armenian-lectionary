@@ -3584,7 +3584,7 @@ _READING_SERVICES = ReadingServices.load()
 _SERVICE_CATALOG = load_catalog()
 
 
-def _annunciation_service_order(entries) -> list | None:
+def _annunciation_service_order(entries) -> Optional[list]:
     """The order of the services on a day the Annunciation joins to a movable day, or
     ``None`` on any other day (the services then come in the order the day first reaches
     them).
@@ -3649,8 +3649,8 @@ def _services(readings_list: list, observance_ids: list, language: str) -> list:
     reads again, in another service or in the same one, is its index appearing again.
     ``part`` (``{"id", "name"}`` or ``None``) is the named section of the service,
     ``basis`` what sets the service (``rubric``, ``items``, ``default``, ``reread``, or
-    ``inferred`` where inferred rule IR-16 moves the reading; ``None`` in the last
-    group)."""
+    ``inferred`` where inferred rule IR-16 moves the reading or IR-17 gives it a service;
+    ``None`` in the last group)."""
     entries = _READING_SERVICES.entries(readings_list, observance_ids)
     found = groups(entries)
     if "annunciation_to_the_virgin" in observance_ids:
@@ -4443,6 +4443,10 @@ def compute_armenian_lectionary(target_date: datetime.date,
     means "this day did not resolve" and nothing else -- check it before reading the
     attributes, as on a thin checkout (no ``observance_catalog.json``) every day is ``[]``.
 
+    ``Language`` names the language of the names (``"en"`` or ``"hy"``), and ``Version``
+    the package version that served the response (``armenian_lectionary.__version__``,
+    semver), the last key.
+
     Raises ``ValueError`` for a date outside ``MIN_YEAR``-``MAX_YEAR``: by default, before
     1924, the year the Armenian Church adopted the Gregorian calendar. There is no upper
     limit by default. :func:`calculate_liturgical_mode` is NOT restricted this way; it is
@@ -4486,7 +4490,13 @@ def compute_armenian_lectionary(target_date: datetime.date,
     result["ReadingsRefs"] = _readings_refs(
         [a.citation if a else p for p, a in zip(printed, aligned)], printed, aligned,
         language)
-    return _serve_book_names(_localize(result, language))
+    result = _serve_book_names(_localize(result, language))
+    # The package version, on every response, so a client of the hosted API can tell which
+    # release served it. Imported here, not at module level: the package's __init__
+    # imports this module before it sets __version__.
+    from armenian_lectionary import __version__
+    result["Version"] = __version__
+    return result
 
 
 @dataclass(frozen=True)

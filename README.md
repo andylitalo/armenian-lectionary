@@ -11,6 +11,15 @@ readings for any day, as the Տօնացոյց (Jerusalem, 1915) appoints them. U
 No network is used at runtime. The readings are produced by a calendar
 **algorithm** combined with an embedded, cross-year-validated **data table**.
 
+The data may still contain errors, and places where it departs from the print. The
+discrepancies already known are recorded chiefly in
+[`docs/sources/unresolved-conflicts.md`](docs/sources/unresolved-conflicts.md), the
+[inferred-rules register](docs/sources/inferred-rules.md),
+[`docs/sources/print-serve.tsv`](docs/sources/print-serve.tsv) and
+[`docs/verification/`](docs/verification/README.md). If you find another, please
+[open an issue](https://github.com/andylitalo/armenian-lectionary/issues); see also
+[Contributing](#contributing).
+
 **Live:** the service is hosted on Google Cloud Run at
 **https://lectionary.andylitalo.com** — try it:
 
@@ -75,7 +84,8 @@ Patriarchate of Jerusalem kept the Julian calendar and is not modeled). There is
 limit. A day's readings depend on the **year type** — the date of Easter and whether the
 year is leap — and each year type was verified against the printed Տօնացոյց, not only the
 years the reference calendar covers. Of the 194,309 days of 2001–2532, none is served
-without a stated basis: 225 rest on an inferred rule (below) and say so in `Confidence`.
+without a stated basis: 373 say in `Confidence` that they rest on an inferred rule (below,
+with the rules that are not labelled there).
 One year type lies outside what was verified: a **leap year with Easter on April 25**,
 which does not occur between 1924 and 2532.
 
@@ -90,7 +100,7 @@ clear. The per-question records, with page and line references into the print, a
 |---|---|
 | **Տօնացոյց**, 4th ed., St. James Press, Jerusalem, 1915 | The rubric. Volume I gives each feast's canon and readings; Volume II lays out the movable saints for each of the 36 year types. Read from a line-by-line transcription checked against the page images ([grabar-ocr](https://github.com/andylitalo/grabar-ocr)) |
 | **Official Օրացոյց** (Antelias 2020–2023, 2025; Etchmiadzin 2020, 2025) | Verification. The Church's published practice, which clarifies the print where it is unclear or mistyped and never overrides it where it is clear: [`calendar-checks.md`](docs/sources/calendar-checks.md). Every day of these seven editions compared with the engine: [`docs/verification/oratsoyts.md`](docs/verification/oratsoyts.md). Antelias 2024, Etchmiadzin 2013–2019 and 2022–2024, Constantinople 2021 and Antelias 1967 (which cites no readings on the pages read) were read for the open questions only: [`inferred-rules.md`](docs/sources/inferred-rules.md), [`unresolved-conflicts.md`](docs/sources/unresolved-conflicts.md) (§13 by day type) and [`calendar-checks.md`](docs/sources/calendar-checks.md). Misprints and discrepancies: [`docs/verification/`](docs/verification/) |
-| **Ճաշոց**, Jerusalem, 1967 | A second opinion on how to read the Տօնացոյց where its rubric is unclear. Not a source of readings, and not followed where it differs from the Տօնացոյց (maintainer, 2026-12-13): [`docs/verification/chashots.md`](docs/verification/chashots.md) |
+| **Ճաշոց**, Jerusalem, 1967 | A second opinion on how to read the Տօնացոյց where its rubric is unclear. Not a source of readings, and not followed where it differs from the Տօնացոյց (maintainer, 2026-12-13), with two registered exceptions: the Conception on a Wednesday is read alone ([IR-19](docs/sources/inferred-rules.md#ir-19)), and Palm Sunday's two Song of Songs readings are served as the Ճաշոց's excerpts ([IR-20](docs/sources/inferred-rules.md#ir-20)): [`docs/verification/chashots.md`](docs/verification/chashots.md) |
 | **sacredtradition.am**, 2001–2026 | Where the engine started: the day-by-day reference the table was distilled from and is tested against. Not a source of truth. Never contacted at runtime |
 | **Vemkar Daily Lectionary** (Eastern Diocese) | A second witness, consulted on open questions only |
 | **Armenian Liturgical Companion** (ACHRCT, [companion.achrct.org](https://companion.achrct.org)) | A second witness for the readings, consulted on open questions only: it is one of the precedents for several inferred rules (below), and it is compared with the Օրացոյց in [`calendar-checks.md`](docs/sources/calendar-checks.md). Some Ճաշոց pages ([`chashots.md`](docs/verification/chashots.md)) and the Etchmiadzin Օրացոյց 2026 were read in its page scans. It decides between its own sources by their consensus, and many of its English commemoration names come from the diocese's past calendars (its author, 2026-12-18). Its English wording of commemorations is served where it is clearer or more correct than ours, the Armenian supports it, and anything it adds to the Armenian has an Armenian Church source ([`observance-name-corrections.md`](docs/observance-name-corrections.md) §0) |
@@ -98,9 +108,16 @@ clear. The per-question records, with page and line references into the print, a
 Where the print does not state a case, the engine follows an **inferred rule**: an answer
 drawn from the book's own logic and from published precedent, adopted by the maintainer and
 written up in [`docs/sources/inferred-rules.md`](docs/sources/inferred-rules.md) with its
-basis and what would confirm or overturn it. A day served by one carries
-`Confidence: "inferred-rule"` and a `Note` naming the rule, except IR-12's days, which keep
-their `Source` and `Confidence` until issue #81 redefines those fields.
+basis and what would confirm or overturn it. A day served by IR-3, IR-4, IR-5, IR-7, IR-10,
+IR-11 or IR-19 carries `Confidence: "inferred-rule"` and a `Note` naming the rule, and so
+does a day of IR-1 served from the Second Volume's printed row (17 days in 1924–2532; its
+other days keep their tier's label). The other rules are not named in `Confidence`: IR-0 and
+IR-6 correct the Paschal table every day rests on; IR-2's days are served `source-derived`
+(for example 2022-02-15 and 2023-02-06); IR-12's and IR-18's, which change no reading, keep
+their `Source` and `Confidence`; IR-13 to IR-17 show only in
+`Services[].readings[].basis` (`items`, `default`, `inferred`), and IR-15, which sets a
+part's bounds, not even there; and IR-20 shows as a `citation` that differs from `printed`.
+Labelling every rule is issue #81.
 
 | Rule | In brief | Outside support |
 |---|---|---|
@@ -114,8 +131,10 @@ their `Source` and `Confidence` until issue #81 redefines those fields.
 | IR-10 | The Presentation on a Sunday after the Nativity or the Second Sunday of Lent: the feast's readings, then the Sunday's Midday (provisional) | the Companion 2016, 2027 (which also keeps the Sunday's morning Gospel); Antelias 2021 for the Bun Barekendan, by analogy. Against: Etchmiadzin 2016, sacredtradition.am and Vemkar 2016 read the feast alone |
 | IR-11 | The Annunciation on Lazarus Saturday: the Saturday's morning readings, the feast's, then its Midday (kept by default, 2026-12-22) | the Companion 2001 |
 | IR-12 | A great feast on a fast weekday, Monday to Friday, is read alone unless its canon says to read the day's readings too. Changes no reading; its days are not yet labelled (issue #81) | sacredtradition.am, the Companion, Etchmiadzin on the 5 cited days in 2013–2025 (2021 not to hand; 3 uncited days not counted). Antelias keeps the day's |
+| IR-13 to IR-17 | Which service a reading is listed under where the print names none: after the morning office's items (IR-13), a Liturgy's readings with no service word (IR-14), the Andastan's bounds (IR-15), the Annunciation once on the great days (IR-16), Palm Sunday's John 12.44-50 at the Opening of the Doors (IR-17). Change no reading; shown in `Services`' `basis`, IR-15 excepted | The book's own practice; the Ճաշոց for IR-17 |
 | IR-18 | A feast of the Mother of God on a Saturday, or December 9 on a Monday, Tuesday or Thursday, is read alone. Changes no reading | every cited Antelias and Etchmiadzin entry (13); sacredtradition.am. Against: Constantinople 2021-12-09 prints the canon's Midday rubric, uncited, and its cited 2021-09-08 shows it means the day's pair by it (reviewed 2026-12-23, kept as adopted). Etchmiadzin 2018-09-08 has the same Midday rubric, uncited, but on every cited September 8 but the Sunday 2024-09-08 Etchmiadzin reads the rubric as the feast's own (§10) |
 | IR-19 | The Conception (December 9) on a Wednesday is read alone, without the Wednesday's pair | the Ճաշոց's Conception rubric; Antelias 2020, Etchmiadzin 2015 and 2020; the Companion 2020, 2026. Against: sacredtradition.am |
+| IR-20 | Palm Sunday's two Song of Songs readings are served as the Ճաշոց's excerpts, not the printed spans (Song 2.8-6.11, which the print marks as gathered; Song 1.1-2.3, a plain printed span). `printed` keeps the print's span | The Ճաշոց alone |
 
 Questions the print leaves open and the sources answer differently are listed, with what
 would settle each, in
@@ -134,7 +153,7 @@ read differently, the engine's departures are tabulated in
 |---|---|---|---|
 | **Տօնացոյց** (its own misprints) | 116 citations are misprinted (one, 1 Samuel at p518.017, inferred; four are slips of a margin verse number), and 12 lines of the Second Volume's calendar and the Paschal table (one of them uncertain). For a citation, the engine serves the reading the print's own words give, except where the row's last column says otherwise; the calendar misprints change nothing served | The incipit and explicit settle the number. Proverbs 8.22 «… վ. 24» on the eve of the Presentation ends «որ զճանապարհս իմ պահիցէ», which is 8:34 (p462.073), so the engine reads Proverbs 8.22-34 | [`tonatsooyts-errata.md`](docs/verification/tonatsooyts-errata.md) |
 | **Օրացոյց** (seven editions) | 157 distinct differences, counted before the 2.2.1 corrections: 68 spans where the calendar prints the Տօնացոյց's verses and the engine does not, 24 spans where the calendar departs from the Տօնացոյց, 27 questions of the book's logic, 26 calendar misprints and 12 entries that are not citations | The engine's spans in the 68 come from the site: about half are the same words numbered otherwise, and the rest read a verse or more more or fewer. Since 3.0.0 the engine serves the print's numbers (all but the Holy Forefathers' Genesis and 1 Samuel, and one reading held: [`print-serve.tsv`](docs/sources/print-serve.tsv)). Where a calendar departs from a clear rubric, the engine keeps the rubric. For example, the canons of the Birth of the Virgin (September 8) and the Conception (December 9) close the Midday with «Եւ ապա զաւուր գիրքն կարդա», "and then read the day's Book" (p527.084–086, p546.015–017). So when either feast falls on a weekday the engine reads the feast's four and then the day's pair, except on December 9's saints' days (a Monday, Tuesday or Thursday) and on a Saturday (inferred rule IR-18), and on December 9 on a Wednesday (IR-19, since 2026-12-23, as the calendars and the Ճաշոց read it), where it serves the feast alone, though calendar entries on a Friday, and Etchmiadzin 2020-09-08 (after the rubric) and 2025-09-08 in the Holy Cross fast, print the feast alone. "The day's Book" is read as the Book and the Gospel (settled 2026-12-22). Two readings were corrected after the check: Ezekiel 34.23-27 for David and James (p548.040–042) and the Apostles James and Simon on September 2 (p567.068–071) | [`oratsoyts.md`](docs/verification/oratsoyts.md), [`oratsoyts-errata.md`](docs/verification/oratsoyts-errata.md) |
-| **Ճաշոց** (Jerusalem, 1967) | Three differences so far. The Conception canon's Midday rubric says that on Thursday, Saturday, Monday and Wednesday the morning's Book and Gospel are read (printed p.344, in the maintainer's reading), so on a Wednesday December 9 the Ճաշոց would read the feast alone. For the virgins Nune and Mane the Ճաշոց reads one Song reading, 8:14, 3:1-4 and the Armenian addition's verses 3-6 (Ճաշոց PDF p524.024-054). And at Palm Sunday's Opening of the Doors it reads John 12.44-50 in place of the print's John 12.12-23, saying the Տօնացոյց is mistaken there (Ճաշոց PDF p177.045-070) | The Տօնացոյց's rubric names no exception (p546.015–017), and a Wednesday in St. James of Nisibis's fast has its own pair (p546.051–056), so until 2026-12-23 the engine read both. It now reads the feast alone on the Wednesday, as the Ճաշոց does, by IR-19, with the calendars and the Companion; on a saint's day or a Saturday it serves the feast alone by IR-18. For Nune and Mane the print's «Ը. 14 … վ. 24. անտխեղծ» (p509.024–025) is clear, so the engine serves 8.14 with the whole addition (9.1-6), and keeps the source's separate 3.1-4. At the Doors the print's John 12.12-23 is kept (p473.072–074), and John 12.44-50, which the source serves on the day, is read after it by IR-17 | [`chashots.md`](docs/verification/chashots.md) |
+| **Ճաշոց** (Jerusalem, 1967) | Four differences so far. The Conception canon's Midday rubric says that on Thursday, Saturday, Monday and Wednesday the morning's Book and Gospel are read (printed p.344, in the maintainer's reading), so on a Wednesday December 9 the Ճաշոց would read the feast alone. For the virgins Nune and Mane the Ճաշոց reads one Song reading, 8:14, 3:1-4 and the Armenian addition's verses 3-6 (Ճաշոց PDF p524.024-054). And at Palm Sunday's Opening of the Doors it reads John 12.44-50 in place of the print's John 12.12-23, saying the Տօնացոյց is mistaken there (Ճաշոց PDF p177.045-070). And Palm Sunday's Midday Song reading, which the print gives as the plain span 1.1-2.3 (p471.085–087), the Ճաշոց reads as a cento that leaves out verses of that span and adds a phrase of 5:10 (Ճաշոց PDF p170.024-055) | The Տօնացոյց's rubric names no exception (p546.015–017), and a Wednesday in St. James of Nisibis's fast has its own pair (p546.051–056), so until 2026-12-23 the engine read both. It now reads the feast alone on the Wednesday, as the Ճաշոց does, by IR-19, with the calendars and the Companion; on a saint's day or a Saturday it serves the feast alone by IR-18. For Nune and Mane the print's «Ը. 14 … վ. 24. անտխեղծ» (p509.024–025) is clear, so the engine serves 8.14 with the whole addition (9.1-6), and keeps the source's separate 3.1-4. At the Doors the print's John 12.12-23 is kept (p473.072–074), and John 12.44-50, which the source serves on the day, is read after it by IR-17. For Palm Sunday the Ճաշոց's pieces are served for both Song readings, the Midday's included, by IR-20, with `printed` the print's span: the incipit and explicit are the print's | [`chashots.md`](docs/verification/chashots.md) |
 | **sacredtradition.am** | 11 corrections to readings, 3 kinds of day reordered, and the days a rule of the engine serves instead (a canon of the print, or an inferred rule where the print is silent). Also 219 of 412 English feast names, 15 Armenian commemoration names the print words otherwise (§11 of the register), and 83 citations the print numbers otherwise (a verse more or fewer, a heading verse, or the Armenian Bible's own division), served in the print's numbers (since 3.0.0 at their 1895 base where the print's words give another range: see Versification): 73 as printed, 6 as a misprint's meaning (errata section 1), and 4 with the Song of Songs' Armenian addition, which the site leaves out (served as the Song's chapter 9). Two of the site's readings are not served: Palm Sunday's Song 4.16 and 6.9-11, which the print reads inside the morning cento 2.8-6.11 | For a reading, the print's words settle it. The site's Acts 2.25-32 for St. Gregory the Theologian is the print's «Ի. 25», chapter 20 (p462.023–025). Three are misprints the site copies from the print, such as Galatians 3.1-7 on Wednesday of Pentecost week, whose words are 4:1-7 (p505.022–024). The site's Matthew 14.27-36 on the feast of Holy Etchmiadzin is read by neither the print nor the Ճաշոց, whose evening Gospel is Matthew 24.27-35 (p508.073–081). The order is the order of the offices in the canon. Where the print is silent, the inferred rule says so in the response. For names, the site's English contradicts its own Armenian in places, misspells saints and leaves fasts unnamed; its Armenian keeps spellings the print's colophon corrected (p642.024–027) | [`sacredtradition-discrepancies.md`](docs/verification/sacredtradition-discrepancies.md), [`observance-name-corrections.md`](docs/observance-name-corrections.md), [`print-serve.tsv`](docs/sources/print-serve.tsv) |
 
 ### Feast-name accuracy
@@ -264,9 +283,20 @@ curl "https://lectionary.andylitalo.com/readings?date=2026-06-01"
      "is_fast": false, "is_comm": true}
   ],
   "ObservanceIds": ["hripsime_and_her_companions"],
-  "Source": "validated-table"
+  "Source": "validated-table",
+  "Language": "en",
+  "Version": "3.0.0"
 }
 ```
+
+`Language` names the language of the names (`en` or `hy`), and `Version` (since 3.0.0) the
+release of the package that served the response, the same as `armenian_lectionary.__version__`.
+The sample shows the keys in reading order. The hosted API sends them in alphabetical order,
+and in the Python dict `Version` is the last key.
+The Python package also returns `Season`, which the hosted API leaves out: it labels which of
+the engine's tiers served the day, not the liturgical season, and is not yet derived the same
+way by every tier. `Confidence` and `Note` appear where the tier gives them (see
+[Gating on `Source` / `Confidence`](#gating-on-source--confidence)).
 
 `ReadingsRefs` gives the same readings as structured
 `{book, start_chapter, start_verse, end_chapter, end_verse, citation, printed, kind, ranges,
@@ -295,12 +325,15 @@ Under `language="hy"` each piece takes the Armenian head (`"Երգ երգոց 8.
 9.1-6"`).
 
 Palm Sunday's morning Song reading is a cento, "gathered from here and there" (p471.060–061),
-printed at its outer bounds, 2.8-6.11; the Midday's 1.1-2.3 is one too. The Ճաշոց reads both
-as excerpts under one heading, and the morning one holds 4:16b and 6:8b–11a, so the source's
-separate 4.16 and 6.9-11 are not served (they would be read twice). Each is served as its
-excerpts: `"Song of Solomon 2.8-16, Song of Solomon 4.16, Song of Solomon 6.8-11"` and
-`"Song of Solomon 1.1-4, Song of Solomon 1.6, Song of Solomon 1.9-11, Song of Solomon 1.2,
-Song of Solomon 5.10, Song of Solomon 2.3"`, with `printed` the outer bounds.
+printed at its outer bounds, 2.8-6.11, without its pieces. The Midday's is printed as a plain
+span, 1.1-2.3 (p471.085–087). The Ճաշոց reads both as excerpts under one heading, and the
+engine serves its excerpts, by inferred rule [IR-20](docs/sources/inferred-rules.md#ir-20)
+(the maintainer's decision, 2026-12-22; for the Midday reading it rests on the Ճաշոց alone):
+`"Song of Solomon 2.8-16, Song of Solomon 4.16, Song of Solomon 6.8-11"` and `"Song of
+Solomon 1.1-4, Song of Solomon 1.6, Song of Solomon 1.9-11, Song of Solomon 1.2, Song of
+Solomon 5.10, Song of Solomon 2.3"`, with `printed` the print's span. The source's separate
+4.16 and 6.9-11 lie inside the printed span 2.8-6.11, so they are not served apart (they
+would be read twice).
 
 #### `Services`: which service each reading is read in
 
@@ -379,10 +412,15 @@ for s in reading["Services"]:
 
 3.x only adds. A client written against 3.0.0 keeps working if it follows these:
 
-- `ReadingsList`, `ReadingsRefs` and `Services[].readings` hold **scripture readings only**;
-  every item of `readings` has an `index` into `ReadingsRefs`.
+- `ReadingsList`, `ReadingsRefs` and `Services[].readings` hold **only lectionary
+  readings**, each of one `kind`. Today's kinds are `old_testament` (the Book: Law, prophets,
+  wisdom), `acts`, `epistle` and `gospel`; `kind` may grow (below), so skip a kind you do
+  not know. A psalm, a Մեսեդի, an Alleluia verse or a hymn is never an entry, even when it is
+  said whole. Every item of `readings` has an `index` into `ReadingsRefs`.
 - New kinds of item (psalms, hymns, prayers, rubrics) come in **new keys** beside them,
-  never inside them.
+  never inside them. The names `Psalms` (top level), and `psalms` and `order` (in a
+  `Services` group) are reserved for them. An item in a new key may have no Bible reference
+  (a refrain, a hymn text that is not scripture).
 - **A group may have no readings, and new groups may appear** on a day, between today's.
   Find a group by its `id`, never by its position, and do not read an empty `Services` as
   "no services".
@@ -390,6 +428,8 @@ for s in reading["Services"]:
   `ReadingsRefs`' `mid_verse`, `alignment[].numbering` and `alignment[].fit`): treat an
   unknown one as unknown, not as an error.
 - **Skip keys you do not know**, at every level.
+- **`Version` follows semver**: a 3.x release only adds, and a change that breaks one of
+  these promises is a new major version.
 
 A multi-service day, Easter (2026-04-05; `ReadingsList` 0 is John 20.1-18, 1 Acts 1.1-8,
 2 Mark 16.2-8, 9 Acts 1.15-26, 10 Luke 24.13-35):
@@ -612,7 +652,7 @@ print(reading["ReadingsList"])     # ['John 20.1-18', 'Acts 1.1-8', ...]
 print(reading["ReadingsRefs"][0])  # {'book': 'John', 'start_chapter': 20, 'start_verse': 1,
                                     #  'end_chapter': 20, 'end_verse': 18, 'citation': 'John 20.1-18',
                                     #  'printed': 'John 20.1-18', 'kind': 'gospel',
-                                    #  'ranges': [{'book': 'John', ...}], 'partial': [],
+                                    #  'ranges': [{'book': 'John', ...}], 'mid_verse': [],
                                     #  'alignment': [{'usfm': 'JHN', ..., 'numbering': 'kjv',
                                     #                 'fit': 'exact'}]}
 for s in reading["Services"]:      # morning, midday, evening
@@ -620,6 +660,7 @@ for s in reading["Services"]:      # morning, midday, evening
         ref = reading["ReadingsRefs"][r["index"]]
         print(s["name"], r["part"] and r["part"]["name"], ref["citation"])
 print(reading["ObservanceIds"])    # ['resurrection_of_our_lord'] -- stable across renames
+print(reading["Version"])          # '3.0.0', the same as armenian_lectionary.__version__
 
 # Armenian: pass language="hy" (default "en"). ReadingsList and the names are in Armenian;
 # in ReadingsRefs only `alignment` changes (Nor Ejmiatsin's numbering), and in Services only
@@ -707,24 +748,66 @@ Scales to zero (~$0/month at < 1000 req/day). A custom domain is attached via
 |------|---------|
 | `pyproject.toml` | Package metadata + build config (hatchling); defines the `armenian-lectionary` distribution and console script. |
 | `armenian_lectionary/` | The installable Python package. |
-| `armenian_lectionary/engine.py` | Offline engine: calendar coordinates + table lookup. Public entry: `compute_armenian_lectionary`. |
+| `armenian_lectionary/engine.py` | Offline engine: calendar coordinates, the tier ladder and table lookup, and the response. Public entry: `compute_armenian_lectionary`. |
 | `armenian_lectionary/cli.py` | `armenian-lectionary` console entry point. |
-| `armenian_lectionary/data/lectionary_data.json` | Embedded, validated readings table (shipped in the wheel). |
-| `armenian_lectionary/data/{second_volume_cycles,saint_readings,saint_schedule}.json` | Shipped source-derived saint data (Tōnats'oyts Second Volume laydown) feeding the `second-volume-cycle` and `generative-saint` tiers. |
-| `app.py` | Flask app (one endpoint); imports the package. |
+| `armenian_lectionary/observance_catalog.py`, `observance_name.py` | The observance catalog (ids, names, marks) and a day's name as an ordered list of observances. |
+| `armenian_lectionary/print_citations.py` | The print's citations served in place of the source's (`printed`). |
+| `armenian_lectionary/alignment.py` | The 1895 bases served in `ReadingsList` and `citation`, `mid_verse`, and the KJV and Nor Ejmiatsin ranges in `alignment`. |
+| `armenian_lectionary/reading_services.py` | Which service and part each reading is read in (`Services`). |
+| `armenian_lectionary/book_names.py` | The NKJV's English book heads, applied at output. |
+| `armenian_lectionary/data/` | The shipped data, all in the wheel: `lectionary_data.json` (the validated table), `second_volume_cycles.json`, `saint_readings.json` and `saint_schedule.json` (the Second Volume's saints), `observance_catalog.json` and `observance_readings_index.json`, `book_names_hy.json`, and the projections of the registers in `docs/sources/`: `print_citations.json`, `print_alignment.json`, `reading_services.json`, `service_catalog.json`. |
+| `app.py` | Flask app (`/readings`, `/health`, `/`); imports the package. |
 | `Dockerfile` | Container image for Cloud Run (`pip install .` + gunicorn). |
-| `dev/` | **Dev-only** tooling: ground-truth fetcher, analysis, table builder, comparison harness. Not used at runtime; not shipped in the package. |
+| `dev/` | **Dev-only** tooling: table and catalog builds, audits, the source-correction registries. Not used at runtime; not shipped in the package. |
+| `dev/print_pass/` | **Dev-only** tooling for the print pass: reads the Տօնացոյց's transcription (kept outside the repository) and writes and checks the registers `print-citations.tsv`, `print-serve.tsv`, `print-alignment.tsv` and `reading-services.tsv`, and their JSON projections. |
+| `docs/sources/` | The registers and the records behind them, with line ids into the print: inferred rules, unresolved conflicts, the print-pass TSVs. |
+| `docs/verification/` | Every discrepancy found between the sources, source by source. |
+| `tests/` | The `unittest` suite. |
 
-### Rebuilding / extending the table (dev)
+### Rebuilding the shipped data (dev)
+
+The shipped data is rebuilt from the committed registers, never from the network. The
+sacredtradition.am cache in `dev/reference_data/` is the maintainer's, git-ignored and not
+rebuilt: do not fetch the site. Without the cache, the tests that need it skip.
 
 ```bash
-python dev/bulk_fetch.py 2014-01-01 2027-12-31   # cache ground truth (network)
-python dev/build_table.py                        # rebuild & validate -> armenian_lectionary/data/lectionary_data.json
-python dev/compare_app.py                        # runtime accuracy report
+python dev/build_table.py                        # rebuild & validate -> armenian_lectionary/data/lectionary_data.json (needs the cache)
+python dev/compare_app.py                        # runtime accuracy report (needs the cache)
 ```
 
-`sacredtradition.am` is used **only** as the development ground-truth source;
-the shipped app never contacts it.
+The order of a full rebuild, and of each register's redraft, is in [`CLAUDE.md`](CLAUDE.md).
+
+## Contributing
+
+- **The 1915 Տօնացոյց governs.** Other sources clarify it only where it is unclear or
+  mistyped, and never contradict it. The recorded exceptions are
+  [IR-19](docs/sources/inferred-rules.md#ir-19), the Conception read alone on a Wednesday,
+  and [IR-20](docs/sources/inferred-rules.md#ir-20), Palm Sunday's Midday Song reading
+  served as the Ճաշոց's excerpts. A rule the print does not state is an inferred rule,
+  registered in [`docs/sources/inferred-rules.md`](docs/sources/inferred-rules.md) before
+  anything is built on it, and never presented as printed.
+- **The registers are the edit points**, in `docs/sources/`: `print-serve.tsv` (which
+  citation is served), `print-alignment.tsv` (the 1895 base and the alignment),
+  `reading-services.tsv` and `service-catalog.tsv` (the services),
+  `second_volume_laydown.tsv` (the Second Volume's saints), `inferred-rules.md` and
+  `unresolved-conflicts.md`; feast names in `dev/observance_name_review.tsv`. The JSON in
+  `armenian_lectionary/data/` is their projection: regenerate it, never edit it by hand.
+- **Tests:** `python -m unittest discover -s tests -t .`. The suite runs without the
+  reference cache, the book text and the Bible witnesses; the tests that need them skip.
+  Point `GRABAR_BOOKWIDE` at grabar-ocr's `book.bookwide.txt`, and `NE_BIBLE_DIR` and the
+  other variables in `dev/print_pass/align_witness.py` at the witnesses, to run them too.
+- **Checks:** each register has a `--check` that fails if it or its projection is stale:
+
+  ```bash
+  python -m dev.print_pass --check              # print-citations.tsv (needs the book text)
+  python -m dev.print_pass.serve --check        # print_citations.json
+  python -m dev.print_pass.services --check     # reading_services.json, service_catalog.json
+  python -m dev.print_pass.services --check-draft   # reading-services.tsv (needs the book text)
+  python -m dev.print_pass.align --check        # print-alignment.tsv (needs the witnesses)
+  python -m dev.print_pass.align_project --check    # print_alignment.json
+  ```
+- [`CLAUDE.md`](CLAUDE.md) holds the working rules: the layout in detail, the tier ladder,
+  the observance ids, the rebuild orders.
 
 ## Data provenance & attribution
 
