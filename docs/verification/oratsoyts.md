@@ -306,7 +306,7 @@ on December 5, where the print names him first.)
 | Annunciation on a Lenten weekday (2022-04-07, 2025-04-07) | the Lenten day's two readings, then the feast's seven | the feast's seven (2025) | the feast's seven |
 | Presentation on a Friday (2020-02-14) | the Friday's two, then the feast's four | the feast's four | the feast's four (with the eve and morning) |
 | Presentation on a Friday (2025-02-14) | the feast's four | the feast's four | the feast's four |
-| Birth of the Virgin in the Holy Cross fast (2020-09-08, 2021, 2022, 2025) | the fast day's two, then the feast's four | the feast's four (2020, 2025); 2020 adds the canon's rubric to read the day's Book (and Gospel) | the feast's four, then the fast day's two |
+| Birth of the Virgin in the Holy Cross fast (2020-09-08, 2021, 2022, 2025) | the fast day's two, then the feast's four | the feast's four (2020, 2025); in 2020 after the canon's rubric, which Etchmiadzin reads as naming the feast's own readings (`../sources/unresolved-conflicts.md` §10) | the feast's four, then the fast day's two |
 | Presentation of the Virgin in Advent (2022, 2023, 2025-11-21) | the fast day's two, then the feast's seven | the feast's readings in the morning, the fast day's at Midday (2025) | the feast's seven, then the fast day's two |
 | **Conception of the Virgin on an Advent Wednesday or Friday (2020-12-09, 2022-12-09)** | the feast's four | the feast's four (2020) | the feast's four, then the day's pair (the print's rubric) |
 | **Birth of the Virgin on a Friday after the Assumption (2023-09-08)** | the feast's four | — | the feast's four, then the day's pair (the print's rubric) |
@@ -326,10 +326,11 @@ Midday hour with «Եւ ապա զաւուր գիրքն կարդա», "and then r
 against a feast's (p487.022–023, p487.029–030, p463.004–005).
 
 The rubric reaches every weekday the feast can fall on. In the Holy Cross fast, which
-follows the Birth canon with its own pair for each weekday (p528.006–037), Etchmiadzin 2020
-quotes it on 2020-09-08 (adding the Gospel) and Antelias prints the pair with the feast
-(2020–2022, 2025); on the Presentation of the Virgin, in Advent's first week, both
-calendars read the pair too. The running Wednesday and Friday of Advent and after the
+follows the Birth canon with its own pair for each weekday (p528.006–037), Antelias prints
+the pair with the feast (2020–2022, 2025). Etchmiadzin 2020 prints the rubric on 2020-09-08,
+naming the Book and the Gospel, and then cites the feast's four: it reads "the day's Book"
+as the feast's own (`../sources/unresolved-conflicts.md` §10). On the Presentation of the
+Virgin, in Advent's first week, Antelias reads the pair too, and so does Etchmiadzin 2025. The running Wednesday and Friday of Advent and after the
 Assumption (keyed `AdvFer` and `AsFer`) are set out in the print the same way, inside
 numbered weeks, each with its own Midday set in the same form as the Holy Cross fast's
 weekdays (the Friday after the Assumption, p527.042–047, beside the Holy Cross fast's
@@ -354,12 +355,26 @@ on a Monday, Tuesday, Thursday or Saturday; September 8 and November 21 on a Sat
 days in 1924–2532) the engine serves the feast alone. The rubrics are unconditional
 (p527.086, p546.017; the Presentation of the Virgin's «Սաղմոս, գիրք եւ աւետարան, ըստ
 աւուր պատշաճին», p543.038–041); the Second Volume's December 9 rows drop the saints' names
-(p563.076, p561.060), and IR-12's scope excludes these days. It is not registered as an
-inferred rule; it is listed for review in issue #91. On a Sunday the Sunday's three follow the feast's four: December 9 on the Third
+(p563.076, p561.060), and IR-12's scope excludes these days. It is registered as inferred
+rule IR-18 (adopted 2026-12-22; `../sources/inferred-rules.md`). On a Sunday the Sunday's three follow the feast's four: December 9 on the Third
 Sunday of Advent (2001, 2007, 2012, 2018) and September 8 on the Barekendan of the Holy
 Cross fast (2002, 2013, 2019, 2024). Inferred rule IR-8, which followed the calendars on
 the running Wednesday and Friday (11 days in 2001–2027, 227 in 2001–2532), was adopted on
 2026-12-10 and withdrawn on 2026-12-11 (decision 11).
+
+**Later checks (2026-12-21 and 2026-12-22).** The comparison above covers the seven
+editions. For the questions of this section the maintainer's other editions were read as
+well: Antelias 2024, and Etchmiadzin 2013–2019 and 2022–2024. The results, by day type,
+are in `../sources/unresolved-conflicts.md` §13; Etchmiadzin's reading of the rubric is in
+§10 there, and the Saturdays and saints' days are in IR-18. They bear out this section:
+- Etchmiadzin reads the feast alone on every fast weekday where the print is silent (5
+  cited days, 3 uncited). Where a canon keeps the day's readings it reads the feast alone
+  on 17 of 19 cited days. The two exceptions are November 21 in 2024 and 2025: the feast's
+  readings at the morning office, the day's pair at the Liturgy.
+- Antelias 2024 keeps the day's pair beside the feast on 2024-02-14 (a Wednesday of Lent,
+  where the print is silent) and 2024-11-21, the day's first.
+- Etchmiadzin 2016-12-09 and 2022-12-09 (Fridays) and 2015-12-09 (a Wednesday) print the
+  feast's four alone. 2023-09-08 (a Friday) prints the rubric, then the feast's four.
 
 ### 5.5 The Apostles James and Simon on September 2
 
