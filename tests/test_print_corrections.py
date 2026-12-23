@@ -840,7 +840,7 @@ class TestTheMarianFeastsKeepTheDaysPairAtMidday(unittest.TestCase):
 
     def _check(self, iso, feast, pair):
         res = _served(iso)
-        self.assertEqual(res["ReadingsList"], _as_served(feast + pair), iso)
+        self.assertEqual(res["ReadingsList"], _as_served(feast + pair, iso), iso)
         self.assertEqual(res["Source"], "validated-composite", iso)
         self.assertNotEqual(res.get("Confidence"), "inferred-rule", iso)
 
@@ -866,7 +866,7 @@ class TestTheMarianFeastsKeepTheDaysPairAtMidday(unittest.TestCase):
             self.assertEqual(_served(iso)["ReadingsList"], _as_served(self.BIRTH + [
                 # Isaiah as the print numbers it (p527.055; the source's is 13.2-11).
                 "Isaiah 13.1-11", "St. Paul's Second Epistle to the Corinthians 7.4-16",
-                "Mark 7.31-37"]), iso)
+                "Mark 7.31-37"], iso), iso)
 
 
 class TestTheConceptionOnAWednesdayIsReadAlone(unittest.TestCase):

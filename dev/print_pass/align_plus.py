@@ -376,11 +376,11 @@ def candidates(rows: list[dict], scans: dict, run: float = RUN) -> list[dict]:
     by_book: dict = {}
     for r in align.entries(rows).values():
         for lang in LANGUAGES:
-            if r[f"{lang}_fit"] != "exact":
+            if not align.all_exact(r, lang):
                 continue
-            if any(s.armenian for s in align.parse_cell(r[lang]) or []):
+            if any(s.grabar for s in align.parse_cell(r[lang]) or []):
                 continue          # text the target has no verses for: decided
-            spans = [s for s in align.parse_cell(r["grabar"]) or [] if not s.armenian]
+            spans = [s for s in align.parse_cell(r["grabar"]) or [] if not s.grabar]
             for book in {align.HEADS[s.code] for s in spans}:
                 inside = range_verses(book, [s for s in spans if align.HEADS[s.code] == book])
                 by_book.setdefault((book, lang), []).append((r, inside))
@@ -445,7 +445,7 @@ def write_sheet(rows: list[dict], path: str, run: float = RUN) -> int:
     """Scan the register's books and write every candidate to ``path``; the count."""
     from . import align
     books = sorted({align.HEADS[s.code] for r in rows for s in align.parse_cell(r["grabar"])
-                    or [] if not s.armenian})
+                    or [] if not s.grabar})
     cs = candidates(rows, scan(books), run)
     with open(path, "w", encoding="utf-8") as f:
         for n, c in enumerate(cs, 1):

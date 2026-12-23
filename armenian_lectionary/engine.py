@@ -29,7 +29,8 @@ import re
 from dataclasses import dataclass
 from typing import Optional
 
-from .book_names import served_citation, served_head
+from . import alignment as _alignment
+from .book_names import served_citation, served_head, source_citation
 from .observance_catalog import ObservanceCatalog
 from .observance_name import OBSERVANCE_SEP, ObservanceName
 from . import print_citations as _print_citations
@@ -3546,10 +3547,9 @@ def _build_readings_refs(readings_list: list) -> list:
     Each entry is ``{"book", "start_chapter", "start_verse", "end_chapter", "end_verse",
     "citation", "ranges"}``. ``ranges`` lists every range the citation names, as
     :func:`_parse_citation_ref` splits it, each with the five span keys; the top-level span
-    is ``ranges[0]``. Every citation names one range but the composites, which name two:
-    the Daniel/Azariah reading (``"Daniel 3.1-23, Azariah. 1-68"``) and a Song of Songs
-    reading with its chapter 9 (``"Song of Solomon 8.14, Song of Solomon 9.1-6"``).
-    :func:`_readings_refs` adds ``kind``."""
+    is ``ranges[0]``. A citation of several pieces (``"Song of Solomon 8.14, Song of Solomon
+    9.1-6"``, ``"Malachi 4.5-6, Malachi 4.4"``) names one range per piece.
+    :func:`_readings_refs` adds ``kind`` and the alignment's keys."""
     refs = []
     for citation in readings_list:
         ranges = [{k: r[k] for k in _SPAN_KEYS} for r in _parse_citation_ref(citation)]
@@ -3557,12 +3557,25 @@ def _build_readings_refs(readings_list: list) -> list:
     return refs
 
 
-def _readings_refs(readings_list: list) -> list:
+def _readings_refs(readings_list: list, printed: Optional[list] = None,
+                   aligned: Optional[list] = None, language: str = "en") -> list:
     """``ReadingsRefs``: :func:`_build_readings_refs` with each entry's ``kind``, the kind of
-    its first range's book. One entry per ``ReadingsList`` entry, in its order."""
+    its first range's book. One entry per ``ReadingsList`` entry, in its order.
+
+    ``readings_list`` is the served list, at the 1895 bases. ``printed`` is the print's
+    citation of each (served as ``printed``; ``readings_list`` itself if not given), and
+    ``aligned`` each one's :class:`alignment.Aligned` (or ``None``), which gives
+    ``mid_verse`` and, in ``language``'s column, ``alignment``; both are ``None`` where it
+    is ``None``."""
+    printed = readings_list if printed is None else printed
+    aligned = [None] * len(readings_list) if aligned is None else aligned
+    col = _alignment.LANGUAGE_COLUMNS[language]
     return [{**{k: ref[k] for k in (*_SPAN_KEYS, "citation")},
-             "kind": _reading_kind(ref["book"]), "ranges": ref["ranges"]}
-            for ref in _build_readings_refs(readings_list)]
+             "printed": p,
+             "kind": _reading_kind(ref["book"]), "ranges": ref["ranges"],
+             "mid_verse": a.mid_verse if a else None,
+             "alignment": a.targets[col] if a else None}
+            for ref, p, a in zip(_build_readings_refs(readings_list), printed, aligned)]
 
 
 # Which service each reading is read in, from the printed Տօնացոյց's rubrics (#80); see
@@ -3756,8 +3769,9 @@ def _localize(result: dict, language: str) -> dict:
     book names inside ``ReadingsList``. Provenance/metadata fields
     (``Season``, ``Source``, ``Confidence``, ``Note``) stay in English; they are engine
     annotations, not source data, and have no scraped Armenian form. ``ReadingsRefs``
-    is structured, language-independent data -- its ``book``, ``citation`` and ``kind``
-    stay English regardless of ``language``. In ``Services`` only the service and part
+    is structured data -- its ``book``, ``citation``, ``printed`` and ``kind`` stay English
+    regardless of ``language``; only its ``alignment`` (built with the response's
+    ``language`` by :func:`_readings_refs`) varies. In ``Services`` only the service and part
     ``name`` are in ``language``, and :func:`_services` sets those. The result always
     carries a ``Language`` key naming the language its names are in.
 
@@ -3785,6 +3799,10 @@ def _localize(result: dict, language: str) -> dict:
 # print_citations.py. Loaded at import; empty in a thin checkout.
 _PRINT_CITATIONS = _print_citations.load()
 
+# The 1895 base of each printed reading, and the ranges to fetch its text by (#78); see
+# alignment.py. Loaded at import; empty in a thin checkout (the print's citations are served).
+_PRINT_ALIGNMENT = _alignment.load()
+
 # The Annunciation's readings on a day it joins (Apr 7 on a movable day), served heads, in
 # the source's numbers and in the print's (its Song is printed 1.1-11, p486.073), so the
 # set holds whichever ``_PRINT_CITATIONS`` is in force.
@@ -3805,6 +3823,25 @@ def _serve_print_citations(result: dict) -> dict:
         result["ReadingsList"] = _PRINT_CITATIONS.apply(result["ReadingsList"],
                                                         result.get("ObservanceIds", []))
     return result
+
+
+def _serve_print_alignment(result: dict, printed: list) -> list:
+    """Serve each reading of ``ReadingsList`` at its 1895 base, in place, and return each
+    one's :class:`alignment.Aligned` (``None`` where the register has no entry for it).
+
+    ``printed`` is ``ReadingsList`` as the print cites it, in NKJV heads. Runs after
+    ``Services`` (keyed on the print's citations, as every register before it is) and
+    before ``ReadingsRefs``, ``_localize`` and the NKJV rename, so both languages and every
+    field carry the base. A citation whose base is its own is left as it is; one that moves
+    is written in the source's heads, which ``_localize`` translates. A reading's place in
+    the list never moves, so ``Services``' indexes still point at it."""
+    ids = result.get("ObservanceIds", [])
+    aligned = [_PRINT_ALIGNMENT.align(p, ids) for p in printed]
+    if "ReadingsList" in result:
+        result["ReadingsList"] = [
+            source_citation(a.citation) if a and a.citation != p else r
+            for r, p, a in zip(result["ReadingsList"], printed, aligned)]
+    return aligned
 
 
 def _serve_book_names(result: dict) -> dict:
@@ -4321,15 +4358,25 @@ def compute_armenian_lectionary(target_date: datetime.date,
 
     ``ReadingsRefs`` gives every reading in ``ReadingsList`` as a structured
     ``{"book", "start_chapter", "start_verse", "end_chapter", "end_verse", "citation",
-    "kind", "ranges"}`` dict instead of an English citation string, so a consumer does not
-    have to parse "Mark 15.42-16.1" back apart itself. It is one dict per ``ReadingsList``
-    entry, in the same order. ``ranges`` lists every range the citation names (each with the
-    five span keys), and the top-level span is the first of them; only the composites name
-    two: a Song of Songs reading with the Armenian addition after 8:14, served as chapter 9
-    (``"Song of Solomon 8.14, Song of Solomon 9.1-6"``). The source's Daniel/Azariah
-    composite is served as the print cites it, one range, ``"Daniel 3.1-90"``. ``book`` is always the served
-    English head, independent of ``language``. ``kind`` is ``old_testament``, ``acts``,
-    ``epistle`` or ``gospel``.
+    "printed", "kind", "ranges", "mid_verse", "alignment"}`` dict instead of an English
+    citation string, so a consumer does not have to parse "Mark 15.42-16.1" back apart
+    itself. It is one dict per ``ReadingsList`` entry, in the same order. ``ranges`` lists
+    every range the citation names (each with the five span keys), and the top-level span is
+    the first of them; a citation of several pieces names one each: a Song of Songs
+    reading with the Armenian addition after 8:14, served as chapter 9 (``"Song of Solomon
+    8.14, Song of Solomon 9.1-6"``), and a reading whose 1895 base is a list (a cento). The
+    source's Daniel/Azariah composite is served as the print cites it, one range,
+    ``"Daniel 3.1-90"``. ``book`` is always the
+    served English head, independent of ``language``. ``kind`` is ``old_testament``,
+    ``acts``, ``epistle`` or ``gospel``.
+
+    ``ReadingsList`` and ``ReadingsRefs`` serve each reading at its 1895 Grabar base
+    (``alignment.py``, from ``docs/sources/print-alignment.tsv``). ``printed`` is the
+    printed Տօնացոյց's citation, ``mid_verse`` the verses the reading starts or ends inside
+    (``"start"``, ``"end"``, ``"inner"``), and ``alignment`` the ranges to fetch its text by,
+    ``[{"usfm", "start_chapter", "start_verse", "end_chapter", "end_verse", "numbering",
+    "fit"}]``, in the KJV's numbering under ``"en"`` and Nor Ejmiatsin's under ``"hy"``:
+    the one key of ``ReadingsRefs`` that varies with ``language``.
 
     ``Services`` says which service of the day each reading is read in, from the printed
     Տօնացոյց's rubrics: one group per service, ``{"id", "name", "hour", "readings":
@@ -4409,9 +4456,13 @@ def compute_armenian_lectionary(target_date: datetime.date,
     result["Observances"] = _observances(result["Liturgical Day"])
     result["ObservanceIds"] = _ids_of(result["Observances"])
     _serve_print_citations(result)
-    served = [served_citation(r) for r in result.get("ReadingsList", [])]
-    result["ReadingsRefs"] = _readings_refs(served)
-    result["Services"] = _services(served, result["ObservanceIds"], language)
+    # The print's citations (NKJV heads): what every register behind Services is keyed on.
+    printed = [served_citation(r) for r in result.get("ReadingsList", [])]
+    result["Services"] = _services(printed, result["ObservanceIds"], language)
+    aligned = _serve_print_alignment(result, printed)
+    result["ReadingsRefs"] = _readings_refs(
+        [a.citation if a else p for p, a in zip(printed, aligned)], printed, aligned,
+        language)
     return _serve_book_names(_localize(result, language))
 
 

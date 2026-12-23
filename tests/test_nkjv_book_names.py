@@ -20,11 +20,18 @@ from armenian_lectionary.book_names import (  # noqa: E402
     NKJV_BOOK_NAMES, served_citation, served_head)
 
 
+def unaligned(refs: list) -> list:
+    """``ReadingsRefs`` without ``alignment``, the one key of it that follows ``language``
+    (the KJV's ranges under ``en``, Nor Ejmiatsin's under ``hy``)."""
+    return [{k: v for k, v in ref.items() if k != "alignment"} for ref in refs]
+
+
 def unnamed(result: dict) -> dict:
     """``result`` without what ``language`` changes: the day's name, ``ReadingsList``,
-    the observance and service names, and ``Language``."""
+    the observance and service names, ``ReadingsRefs``' ``alignment`` and ``Language``."""
     out = {k: v for k, v in result.items()
            if k not in ("Liturgical Day", "ReadingsList", "Language")}
+    out["ReadingsRefs"] = unaligned(result["ReadingsRefs"])
     out["Observances"] = [{**o, "name": None} for o in result["Observances"]]
     out["Services"] = [{**g, "name": None,
                         "readings": [{**r, "part": r["part"] and r["part"]["id"]}
@@ -109,9 +116,13 @@ class TestServedOutput(unittest.TestCase):
         while d <= end:
             en = engine.compute_armenian_lectionary(d, language="en")
             # The source's list in its own heads, with the print's citations where it
-            # numbers a reading otherwise (print_citations.py), which come first.
+            # numbers a reading otherwise (print_citations.py), which come first, then
+            # each at its 1895 base (alignment.py), still in the source's heads.
             source = engine._PRINT_CITATIONS.apply(
                 engine._compute_lectionary(d)["ReadingsList"], en["ObservanceIds"])
+            day = {"ReadingsList": source, "ObservanceIds": en["ObservanceIds"]}
+            engine._serve_print_alignment(day, [served_citation(r) for r in source])
+            source = day["ReadingsList"]
             cls.days.append((d, source, en,
                              engine.compute_armenian_lectionary(d, language="hy")))
             d += datetime.timedelta(days=1)
@@ -149,8 +160,9 @@ class TestServedOutput(unittest.TestCase):
                 [engine._translate_reading(r, engine._BOOK_NAMES_HY) for r in source], d)
 
     def test_readings_refs_do_not_vary_by_language(self):
+        # But for ``alignment``, which is in the language's Bible's numbering.
         for d, _source, en, hy in self.days:
-            self.assertEqual(en["ReadingsRefs"], hy["ReadingsRefs"], d)
+            self.assertEqual(unaligned(en["ReadingsRefs"]), unaligned(hy["ReadingsRefs"]), d)
 
     def test_only_the_names_vary_by_language(self):
         for d, _source, en, hy in self.days:
