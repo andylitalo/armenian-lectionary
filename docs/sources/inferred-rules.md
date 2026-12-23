@@ -35,7 +35,7 @@ book's own.
 | IR-4 | The Nativity octave day on the Barekendan Sunday of the Catechumens | adopted 2026-12-09; the 2008 Օրացոյց is still wanted; reviewed again and kept 2026-12-22 |
 | IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel and its Midday readings | adopted 2026-12-09; re-examined against the print and kept 2026-12-13; kept 2026-12-22, though Etchmiadzin 2019 drops the Sunday's Midday three |
 | IR-6 | The Great Paschal table's two cells for 1956 and 2040 are corrected by its pattern | adopted 2026-12-09 |
-| IR-7 | The Presentation on a Barekendan Sunday reads the feast's Midday and then the Sunday's | adopted 2026-12-09, on the Antelias Օրացոյց; extended the same day to the Barekendan of the Catechumens; re-examined against the print and kept 2026-12-13; the Bun Barekendan's morning Gospel kept 2026-12-15 and dropped 2026-12-16, decided not read 2026-12-22 (`unresolved-conflicts.md` §12); the Bun Barekendan case kept 2026-12-22, Antelias 2021 printing what the engine serves; the extension unchanged; Constantinople 2021, read 2026-12-23, reads the feast alone at Midday (not yet reviewed) |
+| IR-7 | The Presentation on a Barekendan Sunday reads the feast's Midday and then the Sunday's | adopted 2026-12-09, on the Antelias Օրացոյց; extended the same day to the Barekendan of the Catechumens; re-examined against the print and kept 2026-12-13; the Bun Barekendan's morning Gospel kept 2026-12-15 and dropped 2026-12-16, decided not read 2026-12-22 (`unresolved-conflicts.md` §12); the Bun Barekendan case kept 2026-12-22, Antelias 2021 printing what the engine serves; the extension unchanged; Constantinople 2021 reads the feast alone at Midday, reviewed 2026-12-23: kept as served (keep-by-default; the 2021 calendars split, Antelias for, Constantinople against) |
 | IR-8 | The Conception and the Birth of the Virgin on a Wednesday or Friday of the running Advent or after-Assumption sequence are read without the sequence's pair | **withdrawn** 2026-12-11: the canons' Midday rubric keeps the pair; never reuse the number |
 | IR-10 | The Presentation on a Sunday after the Nativity or the Second Sunday of Lent keeps the Sunday's readings | adopted 2026-12-13, **provisional**; limited to the Sundays 2026-12-15; the Sunday's morning Gospel dropped 2026-12-16; kept provisional for both Sundays 2026-12-22, with Etchmiadzin 2016 against it; open in `unresolved-conflicts.md` §1–§2 |
 | IR-11 | The Annunciation on Lazarus Saturday keeps the Saturday's Midday readings after the feast's | adopted 2026-12-13; limited to Lazarus Saturday 2026-12-15; kept by default 2026-12-22; open in `unresolved-conflicts.md` §5 |
@@ -45,7 +45,7 @@ book's own.
 | IR-15 | The Andastan holds the readings between the last psalm and «տեառնագրեսցեն զանդաստանն» | adopted 2026-12-21; changes no reading; in the data since #112, where the part has no `basis` of its own |
 | IR-16 | On Palm Sunday, Great Thursday to Saturday and Easter, the Annunciation is read once, at the start of the day's first office, and its Midday is not kept | adopted 2026-12-22; changes no reading, only the service; the feast's place before the day's order is printed (p487.009–036); its office is inferred |
 | IR-17 | Palm Sunday's John 12.44–50 is read at the Opening of the Doors, after the print's John 12.12–23 is read again there | adopted 2026-12-22; changes no reading, only the service; from the Ճաշոց; no calendar checked |
-| IR-18 | A feast of the Mother of God on a Saturday, or December 9 on a Monday, Tuesday or Thursday, is read alone | adopted 2026-12-22; changes no reading (521 days in 1924–2532) |
+| IR-18 | A feast of the Mother of God on a Saturday, or December 9 on a Monday, Tuesday or Thursday, is read alone | adopted 2026-12-22; changes no reading (521 days in 1924–2532); Constantinople 2021-12-09 reviewed 2026-12-23: an uncited contrary entry, kept because IR-18 rests on the print's structure and Antelias reads the feast alone that day |
 
 IR-9 is held by the psalm-of-the-day work. Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
@@ -487,7 +487,9 @@ Gospel. At the morning office it reads the previous evening's Book and Gospel, w
 Matthew 6.22–7.27, as Antelias does. At Midday it cites the feast's four alone (Isaiah
 24.21–25.8, Acts 7.47–50, Galatians 4.1–7, Luke 2.41–52), with none of the Sunday's three.
 So on the Midday the two calendars of 2021 split, Antelias for the rule and Constantinople
-against it, as sacredtradition.am is. Not yet reviewed by the maintainer.
+against it, as sacredtradition.am is. Reviewed by the maintainer 2026-12-23: kept as served,
+under keep-by-default, with Constantinople 2021 recorded as contrary evidence for future
+reference.
 
 **Re-examined against the print and kept (2026-12-13).** The question was whether the
 canon is clear enough to drop the Sunday's readings. The evidence, both ways:
@@ -1250,8 +1252,10 @@ readings are not read on these days.
   the canon's rubric to read the day's Book, with no citation, and it marks the day a fast.
   It does not say which readings it means: its Fathers of Egypt are on December 7, as the
   engine's are, and its Wednesday and Friday of that week carry their own pairs. But it
-  does not read the feast alone, as Antelias does on the same day. Not yet reviewed by the
-  maintainer.
+  does not read the feast alone, as Antelias does on the same day. Reviewed by the
+  maintainer 2026-12-23: an uncited contrary entry, recorded for future reference. IR-18 is
+  kept as adopted, because it rests on the print's structure and Antelias reads the feast
+  alone that day. Other Constantinople years will be checked if they come to hand.
 - sacredtradition.am serves the feast alone on all 22 cached days (2001–2026).
 - The Ճաշոց's Birth canon names Saturday as the day on which the morning's Book and Gospel
   are read in place of the day's (Ճաշոց PDF p655.071–072). Its Conception canon names four
@@ -1278,4 +1282,5 @@ on one of these days. None of the 13 cited Antelias and Etchmiadzin entries does
 Constantinople 2021-12-09 prints the rubric but cites nothing. Other Constantinople years
 would show whether it means a reading.
 
-**Status.** Adopted by the maintainer, 2026-12-22.
+**Status.** Adopted by the maintainer, 2026-12-22. Kept as adopted on 2026-12-23, with
+Constantinople 2021-12-09 recorded against it.

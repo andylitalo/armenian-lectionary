@@ -97,7 +97,7 @@ or the inferred rule that holds the evidence.
 **Constantinople 2021**, the one Constantinople edition read for these questions
 (2026-12-23), by row:
 - Row 2: ✗. On 2021-02-14 it cites the feast's four alone at Midday, with none of the
-  Sunday's three. Not yet reviewed by the maintainer (IR-7).
+  Sunday's three. Reviewed 2026-12-23: kept as served (keep-by-default; the 2021 calendars split, Antelias for, Constantinople against) (IR-7).
 - Row 13: ✓. On 2021-09-08 it reads the feast at the morning office and, after the canon's
   rubric, the day's pair at Midday (2 Corinthians 9.1–9, Mark 8.22–26).
 - Row 14: it names the burial portion of the Myrrhbearers' Gospel on 2021-02-14, uncited.
@@ -108,8 +108,8 @@ or the inferred rule that holds the evidence.
   serves what the engine serves, by the canon's Fifty Days clause (p487.037–038).
 - IR-18: on 2021-12-09, a Thursday, it reads the feast's Book and Gospel at the morning
   office and prints the canon's Midday rubric with no citation, marking the day a fast. It
-  is the one entry to hand that does not read the feast alone on such a day (IR-18 in
-  `inferred-rules.md`).
+  is the one entry to hand that does not read the feast alone on such a day. Reviewed
+  2026-12-23: IR-18 is kept as adopted (IR-18 in `inferred-rules.md`).
 
 The open question that is not a row: the survey of every great feast on a fast weekday
 behind IR-12 (§13). What «զաւուր գիրքն» covers (§9) is settled: the Book and the Gospel

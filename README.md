@@ -110,11 +110,11 @@ their `Source` and `Confidence` until issue #81 redefines those fields.
 | IR-3 | A borrowed summer week reads the next unread Wednesday or Friday | Antelias 2021; Vemkar 2021 |
 | IR-4 | The Nativity octave on the Barekendan Sunday of the Catechumens: both sets, the octave's first | the Companion 2008; sacredtradition.am 2008 has both sets but lacks Colossians 2.8–15 and Luke 2.21 (no Օրացոյց yet) |
 | IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's readings | the Companion and Vemkar 2019; sacredtradition.am 2019 and Etchmiadzin 2019 keep the Sunday's Gospel but not its Midday three |
-| IR-7 | The Presentation on a Barekendan Sunday: the feast's readings with the Sunday's | Antelias 2021; the Companion 2021 |
+| IR-7 | The Presentation on a Barekendan Sunday: the feast's readings with the Sunday's | Antelias 2021; the Companion 2021. Against: Constantinople 2021 reads the feast alone at Midday (reviewed 2026-12-23, kept as served) |
 | IR-10 | The Presentation on a Sunday after the Nativity or the Second Sunday of Lent: the feast's readings, then the Sunday's Midday (provisional) | the Companion 2016, 2027 (which also keeps the Sunday's morning Gospel); Antelias 2021 for the Bun Barekendan, by analogy. Against: Etchmiadzin 2016, sacredtradition.am and Vemkar 2016 read the feast alone |
 | IR-11 | The Annunciation on Lazarus Saturday: the Saturday's morning readings, the feast's, then its Midday (kept by default, 2026-12-22) | the Companion 2001 |
 | IR-12 | A great feast on a fast weekday, Monday to Friday, is read alone unless its canon says to read the day's readings too. Changes no reading; its days are not yet labelled (issue #81) | sacredtradition.am, the Companion, Etchmiadzin on the 5 cited days in 2013–2025 (2021 not to hand; 3 uncited days not counted). Antelias keeps the day's |
-| IR-18 | A feast of the Mother of God on a Saturday, or December 9 on a Monday, Tuesday or Thursday, is read alone. Changes no reading | every Antelias and Etchmiadzin entry to hand (13 cited); sacredtradition.am. Against: Constantinople 2021-12-09 prints the canon's Midday rubric, uncited |
+| IR-18 | A feast of the Mother of God on a Saturday, or December 9 on a Monday, Tuesday or Thursday, is read alone. Changes no reading | every Antelias and Etchmiadzin entry to hand (13 cited); sacredtradition.am. Against: Constantinople 2021-12-09 prints the canon's Midday rubric, uncited (reviewed 2026-12-23, kept as adopted) |
 
 Questions the print leaves open and the sources answer differently are listed, with what
 would settle each, in

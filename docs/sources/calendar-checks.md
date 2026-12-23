@@ -99,11 +99,11 @@ Constantinople 2021, for the same days. What they showed:
 | 2024-02-14 | Antelias | the Lenten Wednesday's Exodus 1.1–2.10 and Joel 1.14–20, then the feast's four | `unresolved-conflicts.md` §4 |
 | 2013-02-14, 2024-02-14 | Etchmiadzin | the feast's four alone (2018-02-14 uncited) | §4, IR-12 |
 | September 8, November 21, December 9 in every edition | Etchmiadzin | `unresolved-conflicts.md` §13 (by day type) and §10 (its reading of the rubric) | IR-12, IR-18 |
-| 2021-02-14 | Constantinople | the feast's four Gospels and the burial portion of the Myrrhbearers' Gospel at the night office; the previous evening's Book and Gospel at the morning office; the feast's four alone at Midday | IR-7, against its Midday (not yet reviewed); §12, agrees |
+| 2021-02-14 | Constantinople | the feast's four Gospels and the burial portion of the Myrrhbearers' Gospel at the night office; the previous evening's Book and Gospel at the morning office; the feast's four alone at Midday | IR-7, against its Midday (reviewed 2026-12-23: kept as served (keep-by-default; the 2021 calendars split, Antelias for, Constantinople against)); §12, agrees |
 | 2021-04-07 | Constantinople | the Annunciation on the Wednesday of Easter week: what the engine serves, by the canon's Fifty Days clause | agrees |
 | 2021-09-08 | Constantinople | the feast at the morning office; after the canon's rubric, the day's pair at Midday (2 Corinthians 9.1–9, Mark 8.22–26) | agrees; §9, §10, §13 |
 | 2021-11-21 | Constantinople | the feast at the morning office; after the canon's rubric, the Sunday's three at Midday | agrees; §9 |
-| 2021-12-09 | Constantinople | the feast's Book and Gospel at the morning office; the canon's Midday rubric, uncited; the day marked a fast | IR-18, against (not yet reviewed) |
+| 2021-12-09 | Constantinople | the feast's Book and Gospel at the morning office; the canon's Midday rubric, uncited; the day marked a fast | IR-18, against (reviewed 2026-12-23: an uncited contrary entry, kept because IR-18 rests on the print's structure and Antelias reads the feast alone that day) |
 
 ### Calendars still wanted
 
@@ -111,6 +111,7 @@ Constantinople 2021, for the same days. What they showed:
 |---|---|---|
 | 2008 | Jan 13 | IR-4, octave on the Barekendan Sunday (the only year since 1924) |
 | 1996 | Jan 27; Aug 3 | IR-1, pair ՂՁ (no other year before 2080) |
+| 2021 (Etchmiadzin), or 2010, 1999; any other Constantinople year | Feb 14 on the Bun Barekendan | IR-7, kept as served with the 2021 calendars split |
 | 2027 (Antelias) | Feb 14 | IR-10, provisional (`unresolved-conflicts.md` §1) |
 | 2001 | Apr 7 | IR-11 (`unresolved-conflicts.md` §5) |
 | 2028 (Sep 8), 2033 (Dec 9) | Fridays | the Friday pair, kept and open (`unresolved-conflicts.md` §8) |
