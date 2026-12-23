@@ -1,6 +1,6 @@
 line	citation	day	service	part	hour	rubric	part_rubric	rule	repeat_of	note
 p457.016-017	Luke 2.8-14	p457.001	morning			p457.006		rubric		
-p457.022-023	Luke 2.15-20	p457.001	morning			p457.006		rubric		no row in print-citations.tsv; the citation is UNREAD's
+p457.022-023	Luke 2.15-20	p457.001	morning			p457.006		rubric		
 p457.033-034	Luke 1.1-25	p457.001	morning			p457.025		rubric		
 p457.036-037	Luke 1.26-38	p457.001	morning			p457.025		rubric		
 p457.040-041	Luke 1.39-80	p457.001	morning			p457.025		rubric		
@@ -20,7 +20,7 @@ p458.073-074	Acts 6.8-8.2	p458.063	midday			p458.071		rubric
 p458.076-077	John 12.24-26	p458.063	midday			p458.071		rubric		
 p458.081-082	Matthew 3.1-4.11	p458.078	morning			p458.078		rubric		
 p458.086	Hebrews 1.1-12	p458.078	midday			p458.083		rubric		
-p458.088-089	Matthew 2.13-23	p458.078	midday			p458.083		rubric		print-citations.tsv reads it otherwise; the citation is READ_AS's
+p458.088-089	Matthew 2.13-23	p458.078	midday			p458.083		rubric		
 p458.092-093	John 1.1-17	p458.090	morning			p458.090		rubric		
 p459.003	Galatians 4.1-7	p458.090	midday			p459.001		rubric		
 p459.005-006	Luke 1.26-38	p458.090	midday			p459.001		rubric		
@@ -33,15 +33,15 @@ p459.029-030	John 11.1-46	p459.020	midday			p459.023		rubric
 p459.034-035	John 1.35-51	p459.032	morning			p459.032		rubric		
 p459.039-040	Romans 1.1-7	p459.032	midday			p459.036		rubric		
 p459.042-043	Luke 2.1-7	p459.032	midday			p459.036		rubric		
-p459.048	Luke 2.8	p459.044	morning			p459.046		items		inferred rule IR-13: the service
-p459.053-054	Luke 2.15-20	p459.044	morning			p459.046		items		no row in print-citations.tsv; the citation is UNREAD's; inferred rule IR-13: the service
+p459.048-050	Luke 2.8-14	p459.044	morning			p459.046		items		inferred rule IR-13: the service
+p459.053-054	Luke 2.15-20	p459.044	morning			p459.046		items		inferred rule IR-13: the service
 p459.059-060	Luke 3.1-4.13	p459.044	morning			p459.056		rubric		
 p459.063-064	Colossians 2.8-15	p459.044	midday			p459.061		rubric		
 p459.066	Luke 2.21	p459.044	midday			p459.061		rubric		
 p459.081-082	Luke 4.14-30	p459.077	morning			p459.078		rubric		
 p459.085	Isaiah 54.1-13	p459.077	midday			p459.084		rubric		
-p459.086-087	1 Timothy 1.1-11	p459.077	midday			p459.084		rubric		no row in print-citations.tsv; the citation is UNREAD's
-p459.089	John 2.1	p459.077	midday			p459.084		rubric		
+p459.086-087	1 Timothy 1.1-11	p459.077	midday			p459.084		rubric		
+p459.089-090	John 2.1-11	p459.077	midday			p459.084		rubric		
 p459.093-p460.001	1 Timothy 2.8-3.13	p459.091	midday			p459.091		rubric		
 p460.003-004	John 2.12-22	p459.091	midday			p459.091		rubric		
 p460.007-008	1 Timothy 4.1-12	p460.005	midday			p460.005		rubric		
@@ -131,7 +131,7 @@ p463.051	Luke 2.22-40	p463.010	morning			p463.051		reread	p462.081-082	«ընթ�
 p463.060-061	Isaiah 24.21-25.8	p463.010	midday			p463.056		rubric		
 p463.062	Acts 7.47-50	p463.010	midday			p463.056		rubric		
 p463.063-064	Galatians 4.1-7	p463.010	midday			p463.056		rubric		
-p463.066	Luke 2.41	p463.010	midday			p463.056		rubric		
+p463.066-067	Luke 2.41-52	p463.010	midday			p463.056		rubric		
 p463.092-p464.001	Jonah 1.1-4.11	p463.086	midday			p463.090		rubric		
 p464.018-019	Proverbs 3.13-17	p464.011	midday			p464.016		rubric		
 p464.020	Isaiah 41.1-3	p464.011	midday			p464.016		rubric		
@@ -236,7 +236,7 @@ p468.083-084	Deuteronomy 8.11-9.10	p468.081	midday			p468.082		rubric
 p468.085-086	Job 12.1-13.6	p468.081	midday			p468.082		rubric		
 p468.087-088	Isaiah 42.1-8	p468.081	midday			p468.082		rubric		
 p469.006-007	Proverbs 20.6-22	p468.091	midday			p469.004		rubric		
-p469.008-009	Jeremiah 4.21-24	p468.091	midday			p469.004		rubric		
+p469.008-009	Baruch 4.21-24	p468.091	midday			p469.004		rubric		
 p469.010-011	2 Corinthians 4.1-11	p468.091	midday			p469.004		rubric		
 p469.013-014	John 9.39-10.10	p468.091	midday			p469.004		rubric		
 p469.019-020	Luke 12.32-48	p469.016	morning			p469.016		items		inferred rule IR-13: the service
@@ -302,7 +302,7 @@ p471.086-087	Song of Solomon 1.1-2.3	p471.039	midday			p471.082		rubric
 p471.088	Zechariah 9.9-15	p471.039	midday			p471.082		rubric		
 p471.089-090	Philippians 4.4-7	p471.039	midday			p471.082		rubric		
 p472.001-002	Matthew 20.29-21.17	p471.039	midday			p471.082		rubric		
-p472.006	Proverbs 8.22	p471.039	evening		9	p472.004		rubric		
+p472.006-007	Proverbs 8.22-31	p471.039	evening		9	p472.004		rubric		
 p472.008-009	Baruch 4.36-5.4	p471.039	evening		9	p472.004		rubric		
 p472.010-011	1 Peter 1.3-9	p471.039	evening		9	p472.004		rubric		
 p472.013-014	Luke 19.29-48	p471.039	evening		9	p472.004		rubric		
@@ -380,7 +380,7 @@ p479.050	Wisdom 2.1-22	p477.004	burial		10	p479.031		rubric
 p479.052	Zechariah 12.8-14	p477.004	burial		10	p479.031		rubric		
 p479.054-055	1 Peter 3.17-20	p477.004	burial		10	p479.031		rubric		
 p479.057	Matthew 27.57-61	p477.004	burial		10	p479.031		rubric		
-p479.093	Matthew 27.62	p479.078	morning			p479.085		rubric		
+p479.093-094	Matthew 27.62-66	p479.078	morning			p479.085		rubric		
 p480.025-026	Genesis 1.1-3.24	p479.078	lamplighting		9	p480.012		rubric		
 p480.029-030	Genesis 22.1-18	p479.078	lamplighting		9	p480.012		rubric		
 p480.032	Exodus 12.1-24	p479.078	lamplighting		9	p480.012		rubric		
@@ -392,7 +392,7 @@ p480.048-049	Joshua 1.1-9	p479.078	lamplighting		9	p480.012		rubric
 p480.051	2 Kings 2.1-22	p479.078	lamplighting		9	p480.012		rubric		
 p480.053-054	Jeremiah 31.31-34	p479.078	lamplighting		9	p480.012		rubric		
 p480.055-056	Ezekiel 37.1-14	p479.078	lamplighting		9	p480.012		rubric		
-p480.059-065	Daniel 3.1-23, Azariah. 1-68	p479.078	lamplighting		9	p480.012		rubric		no row in print-citations.tsv; the citation is UNREAD's
+p480.060-065	Daniel 3.1-90	p479.078	lamplighting		9	p480.012		rubric		
 p480.077	1 Corinthians 15.1-11	p479.078	lamplighting		9	p480.012		rubric		
 p480.079-080	Matthew 28.1-20	p479.078	lamplighting		9	p480.012		rubric		
 p480.092-093	Matthew 28.16-20	p479.078	prefeast			p480.084		rubric		
@@ -647,7 +647,7 @@ p494.009-010	Acts 20.17-38	p494.004	midday			p494.008		rubric
 p494.012	1 John 3.2-6	p494.004	midday			p494.008		rubric		
 p494.014-015	John 9.39-10.10	p494.004	midday			p494.008		rubric		
 p494.017	Matthew 16.13-17.13	p494.004	evening			p494.016		rubric		
-p494.022	Matthew 27.36-50	p494.004	evening	blessing_of_the_fields		p494.016	p494.023	rubric		no row in print-citations.tsv; the citation is UNREAD's; inferred rule IR-15: the part
+p494.022	Matthew 27.36-50	p494.004	evening	blessing_of_the_fields		p494.016	p494.023	rubric		inferred rule IR-15: the part
 p494.029-030	Mark 8.27-9.12	p494.004	evening	dismissal		p494.016	p494.028	rubric		
 p494.033-034	Luke 16.1-31	p494.031	morning			p494.032		rubric		
 p494.036	Acts 21.1-14	p494.031	midday			p494.034		rubric		
@@ -1310,7 +1310,7 @@ p539.026-027	John 15.11-16	p539.014	midday			p539.018		rubric
 p539.030-031	Galatians 5.2-15	p539.028	midday			p539.028		rubric		
 p539.032-033	Luke 5.17-26	p539.028	midday			p539.028		rubric		
 p539.047-048	Proverbs 11.2-11	p539.034	midday			p539.044		rubric		
-p539.049	Isaiah 61.3	p539.034	midday			p539.044		rubric		
+p539.049-050	Isaiah 61.3-7	p539.034	midday			p539.044		rubric		
 p539.050-051	Hebrews 13.7-9	p539.034	midday			p539.044		rubric		
 p539.053-054	John 16.33-17.8	p539.034	midday			p539.044		rubric		
 p539.065-066	Wisdom 14.1-8	p539.060	morning			p539.062		rubric		
@@ -1575,7 +1575,7 @@ p550.059	Isaiah 11.1-9	p550.001	lamplighting		9	p550.022		rubric
 p550.060-061	Isaiah 35.3-8	p550.001	lamplighting		9	p550.022		rubric		
 p550.062	Isaiah 40.10-17	p550.001	lamplighting		9	p550.022		rubric		
 p550.063-064	Isaiah 42.1-8	p550.001	lamplighting		9	p550.022		rubric		
-p550.066-067	Daniel 3.1-23, Azariah. 1-68	p550.001	lamplighting		9	p550.022		rubric		no row in print-citations.tsv; the citation is UNREAD's
+p550.066-067	Daniel 3.1-90	p550.001	lamplighting		9	p550.022		rubric		
 p550.079	Titus 2.11-15	p550.001	lamplighting		9	p550.022		rubric		
 p550.081-082	Matthew 2.1-12	p550.001	lamplighting		9	p550.022		rubric		
 p551.001-002	Luke 2.8-14	p550.001	prefeast			p550.084		rubric		

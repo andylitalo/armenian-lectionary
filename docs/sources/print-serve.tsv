@@ -1,13 +1,10 @@
 line	ids	date	from	to	rule	partial	note
 p458.010-011	nativity_and_theophany	1924-01-06	Exodus 15.22-27	Exodus 15.22-27	decided		printed «վ. 26. եւ փորձեաց զնա», whose words end 15:25; the Ճաշոց reads 15:22 to 15:27 (Ճաշոց PDF p12.027-053) (maintainer, 2026-12-22; errata section 4)
 p459.026-027	sixth_day_of_nativity	1924-01-11	St. Paul's First Epistle to the Thessalonians 4.13-18	St. Paul's First Epistle to the Thessalonians 4.12-17	misprint		errata section 1
-p459.048	eighth_day_of_nativity	1924-01-13	Luke 2.8-14	Luke 2.8-14	no-end		the print gives the first verse only
-p459.089	first_sunday_after_nativity|fourth_sunday_of_the_transfiguration	1924-01-20	John 2.1-11	John 2.1-11	no-end		the print gives the first verse only
 p460.044-045	wednesday_fast	1924-01-30	John 6.48-54	John 6.48-55	print		
 p460.049-050	friday_fast	1924-02-01	John 6.64-71	John 6.64-72	print		
 p460.066-067	feast_of_the_birth_of_st_john_the_forerunner	1924-01-14	Malachi 4.4-6	Malachi 4.5-7	print		
 p461.023-024	theodosius_and_the_children	1924-01-19	Wisdom 6.1-9	Wisdom 6.2-10	print		
-p463.066	presentation_of_our_lord	1924-02-14	Luke 2.41-52	Luke 2.41-52	no-end		the print gives the first verse only
 p464.051-052	atom	1933-02-13	Wisdom 6.11-20	Wisdom 6.12-21	print		
 p464.058-059	atom	1933-02-13	John 16.1-4	John 16.1-5	print		
 p465.002-003	friday_fast	1924-02-22	St. Paul's Second Epistle to Timothy 4.9-22	St. Paul's Second Epistle to Timothy 4.8-22	print		a Zohrab-type division: «Փութասջիր գալ» closes its 4:8 (errata section 4)
@@ -25,10 +22,9 @@ p471.058-059	palm_sunday	1924-04-13	Song of Solomon 2.8-6.12	Song of Solomon 2.8
 p471.058-059	palm_sunday	1924-04-13	Song of Solomon 4.16		piece		a piece of the morning cento «Բ. 8 … վ. Զ. 11» (p471.058-061), which the day serves as 2.8-6.11: the Ճաշոց reads 4:16b inside it (Ճաշոց PDF p167.041-043); not served apart, so it is read once (maintainer, 2026-12-22)
 p471.058-059	palm_sunday	1924-04-13	Song of Solomon 6.9-11		piece		a piece of the morning cento «Բ. 8 … վ. Զ. 11» (p471.058-061), which the day serves as 2.8-6.11: the Ճաշոց reads 6:8b-11a inside it, closing it (Ճաշոց PDF p167.044-053); not served apart, so it is read once (maintainer, 2026-12-22)
 p471.086-087	palm_sunday	1924-04-13	Song of Solomon 1.2-2.3	Song of Solomon 1.1-2.3	print		a cento: the Ճաշոց reads it under one heading, with no inner numbers (Ճաշոց PDF p170.024-055): 1:1-4; a phrase from the middle of 1:6; 1:9; 1:10 and 1:11's first clause; an echo of 1:2b; 5:10a, its words reversed, outside the print's bounds; 2:3. Served at the print's outer bounds
-p472.006	palm_sunday	1924-04-13	Proverbs 8.22-31	Proverbs 8.22-31	no-end		the print gives the first verse only
 p474.008-009	great_monday	1924-04-14	Proverbs 1.2-9	Proverbs 1.1-9	print		
-p479.093	eve_of_the_resurrection	1924-04-19	Matthew 27.62-66	Matthew 27.62-66	no-end		the print gives the first verse only
 p480.046-047	eve_of_the_resurrection	1924-04-19	Job 38.2-29	Job 38.1-29	misprint		errata section 1
+p480.060-065	great_saturday	1924-04-19	Daniel 3.1-23, Azariah. 1-68	Daniel 3.1-90	print		one reading, «Գ. 1 … վ. 90», the Prayer of Azariah and the Song of the Three Children inside it: served as one reading, as printed, in place of the source's composite (maintainer, 2026-12-22)
 p486.073-074	annunciation_to_the_virgin	1924-04-07	Song of Solomon 1.2-11	Song of Solomon 1.1-11	print	end: of 1:11 only its first clause, to «ընկալցի զքեզ»	the Ճաշոց reads 1:1-11, ending at 1:11's first clause (Ճաշոց PDF p300.037-076)
 p492.011-012	twenty_seventh_day_of_eastertide	1924-05-16	Mark 6.7-13	Mark 6.7-13	print	start: «Եւ շրջէր շուրջ» is the second half of 6:6 in every witness (1895, Nor Ejmiatsin, shavigh.am, KJV); the print numbers it 6:7	
 p493.086-087	thirty_fifth_day_of_eastertide	1924-05-24	St. John's First Epistle General 2.28-3.6	St. John's First Epistle General 2.28-3.1	print		
@@ -104,3 +100,4 @@ p547.071-072	abgar_the_witness_and_king	1924-12-20	Wisdom 6.1-9	Wisdom 6.2-10	pr
 p548.002	abraham_and_khoren_moneyless|abraham_and_khoren_moneyless_and_theodoron	1924-12-22	Wisdom 5.15-17	Wisdom 5.16-18	print		
 p548.014-015	theodoron_the_martyr	1925-12-22	Isaiah 56.3-7	Isaiah 56.3-8	print	end: of 56:8 only its opening, «ասէ տէր»	
 p550.055-056	eve_of_the_nativity	1924-01-05	Proverbs 1.2-9	Proverbs 1.1-9	print		
+p550.066-067	eve_of_the_nativity	1924-01-05	Daniel 3.1-23, Azariah. 1-68	Daniel 3.1-90	print		one reading, «Գ. 1 … վ. 90», the Prayer of Azariah and the Song of the Three Children inside it: served as one reading, as printed, in place of the source's composite (maintainer, 2026-12-22)

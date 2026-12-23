@@ -74,7 +74,9 @@ the print reads one Genesis span, 4.1–50.26, then Numbers 20.23–30, Joshua 2
 1 Samuel 15.34–16.13 (p518.008–017); the site serves ten Genesis pieces, Numbers 20.23–29,
 Deuteronomy 34.5–12, Joshua 24.29–33, 1 Samuel 15.34–35 and 1 Samuel 25.1. The print reads
 Daniel 3.1–90 as one reading, with the Song of Azariah and of the Three
-(p550.066–068); the site splits it in two. The Twelve Prophets' canon has five start verses
+(p480.060–065, p550.066–068); the site splits it in two. That one is changed: from 3.0.0
+the engine serves Daniel 3.1-90, as printed (`docs/sources/print-serve.tsv`; maintainer,
+2026-12-22). The Twelve Prophets' canon has five start verses
 one off (p518.083–p519.012).
 
 They are also collected in a working ledger outside the repository,

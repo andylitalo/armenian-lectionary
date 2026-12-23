@@ -15,10 +15,9 @@ from armenian_lectionary import compute_armenian_lectionary  # noqa: E402
 from armenian_lectionary import engine  # noqa: E402
 
 
-COMPOSITE = "Daniel 3.1-23, Azariah. 1-68"
-# Every citation that names two ranges: the Daniel/Azariah reading and the Song of Songs with
-# its chapter 9 (#79).
-COMPOSITES = {COMPOSITE, "Song of Solomon 4.9-15, Song of Solomon 9.6",
+# Every served citation that names two ranges: the Song of Songs with its chapter 9 (#79).
+# The source's Daniel/Azariah composite is served as the print cites it, Daniel 3.1-90.
+COMPOSITES = {"Song of Solomon 4.9-15, Song of Solomon 9.6",
               "Song of Solomon 8.14, Song of Solomon 9.1-6"}
 SPAN = ("book", "start_chapter", "start_verse", "end_chapter", "end_verse")
 KEYS = (*SPAN, "citation", "kind", "ranges")
@@ -129,8 +128,8 @@ class TestReadingsRefsCorpus(unittest.TestCase):
             if not readings_list:
                 self.assertEqual(refs, [], f"non-empty ReadingsRefs on aliturgical {d}")
             else:
-                # One entry per ReadingsList entry, in its order; a composite (Daniel/Azariah,
-                # the Song with its chapter 9) is one entry whose "ranges" hold its two.
+                # One entry per ReadingsList entry, in its order; a composite (the Song with
+                # its chapter 9) is one entry whose "ranges" hold its two.
                 self.assertEqual([r["citation"] for r in refs], readings_list,
                                  f"ReadingsRefs diverges from ReadingsList on {d}")
                 for r in refs:

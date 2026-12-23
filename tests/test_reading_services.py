@@ -174,7 +174,7 @@ class TestTheRegister(unittest.TestCase):
     def test_every_printed_reading_has_one_row(self):
         printed = Counter(r["line"] for r in self.rows if r["rule"] != "reread")
         self.assertEqual([line for line, n in printed.items() if n > 1], [])
-        want = (_printed_lines() - set(services.NOT_READINGS)) | set(services.UNREAD)
+        want = _printed_lines() - set(services.NOT_READINGS)
         self.assertEqual(set(printed), want)
 
     def test_a_reread_points_at_a_printed_row(self):
@@ -336,7 +336,7 @@ class TestEveryServedReading(unittest.TestCase):
                          "absolution_of_penitents")
         self.assertEqual(thursday[("John 13.1-11", False)]["service"], "washing_of_feet")
         jan5 = day("eve_of_the_nativity")
-        self.assertEqual(jan5[("Daniel 3.1-23, Azariah. 1-68", False)]["service"],
+        self.assertEqual(jan5[("Daniel 3.1-90", False)]["service"],
                          "lamplighting")
         self.assertEqual(jan5[("Luke 2.8-14", False)]["service"], "prefeast")
         # Easter's evening requiem (p484.065).
@@ -418,9 +418,9 @@ FROZEN_IDS = {
 # (IR-16, services.ir16), or gives a service no printed row gives it (IR-17, services.ir17).
 BASES = {"rubric", "items", "default", "reread", "inferred"}
 SPAN = ("book", "start_chapter", "start_verse", "end_chapter", "end_verse")
-# The citations that name two ranges (ReadingsRefs' "ranges"): the Daniel/Azariah reading
-# and the Song of Songs with its chapter 9 (#79).
-COMPOSITES = {"Daniel 3.1-23, Azariah. 1-68", "Song of Solomon 4.9-15, Song of Solomon 9.6",
+# The citations that name two ranges (ReadingsRefs' "ranges"): the Song of Songs with its
+# chapter 9 (#79). The source's Daniel/Azariah composite is served as Daniel 3.1-90.
+COMPOSITES = {"Song of Solomon 4.9-15, Song of Solomon 9.6",
               "Song of Solomon 8.14, Song of Solomon 9.1-6"}
 
 # Kinds of day in 1924-2532 (by ObservanceIds) where one service's readings come back
@@ -1043,19 +1043,27 @@ class TestTheEngineServesThem(unittest.TestCase):
                 ("John 12.44-50", "opening_of_the_doors", "inferred")])
             self.assertEqual(evening["readings"][-1]["part"]["name"], doors)
 
-    def test_the_composite_is_one_entry_with_two_ranges(self):
-        r = self.result(datetime.date(2026, 1, 5))
-        k = r["ReadingsList"].index("Daniel 3.1-23, Azariah. 1-68")
-        ref = r["ReadingsRefs"][k]
-        self.assertEqual(len(r["ReadingsRefs"]), len(r["ReadingsList"]))
-        self.assertEqual((ref["book"], ref["start_chapter"], ref["start_verse"],
-                          ref["end_chapter"], ref["end_verse"], ref["kind"]),
-                         ("Daniel", 3, 1, 3, 23, "old_testament"))
-        self.assertEqual(ref["ranges"], [
-            {"book": "Daniel", "start_chapter": 3, "start_verse": 1, "end_chapter": 3,
-             "end_verse": 23},
-            {"book": "Azariah", "start_chapter": 1, "start_verse": 1, "end_chapter": 1,
-             "end_verse": 68}])
+    def test_daniel_is_one_reading_as_printed(self):
+        # The print reads Daniel 3:1-90 as one reading at the lamplighting of the eve of the
+        # Theophany (p550.066-067) and of Great Saturday (p480.060-065), in place of the
+        # source's composite "Daniel 3.1-23, Azariah. 1-68" (maintainer, 2026-12-22).
+        for day in (datetime.date(2026, 1, 5), datetime.date(2026, 4, 4)):
+            for lang in ("en", "hy"):
+                r = self.result(day, lang)
+                (k,) = [i for i, ref in enumerate(r["ReadingsRefs"])
+                        if ref["book"] == "Daniel"]
+                ref = r["ReadingsRefs"][k]
+                self.assertEqual(ref["citation"], "Daniel 3.1-90", (day, lang))
+                self.assertEqual((ref["start_chapter"], ref["start_verse"],
+                                  ref["end_chapter"], ref["end_verse"], ref["kind"]),
+                                 (3, 1, 3, 90, "old_testament"))
+                self.assertEqual(ref["ranges"], [
+                    {"book": "Daniel", "start_chapter": 3, "start_verse": 1,
+                     "end_chapter": 3, "end_verse": 90}])
+                self.assertNotIn("Azariah", " ".join(r["ReadingsList"]))
+                (group,) = [g for g in r["Services"] if k in
+                            [x["index"] for x in g["readings"]]]
+                self.assertEqual((group["id"], group["hour"]), ("lamplighting", 9))
 
     def test_names_are_in_the_language_and_nothing_else_is(self):
         def unnamed(services_):

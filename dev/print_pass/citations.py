@@ -3,10 +3,17 @@
 A citation is an Armenian-numeral chapter and an Arabic verse after a book abbreviation
 («Ղուկ. Բ. 8»), usually followed by its incipit, «վ.» and the closing verse, then the
 explicit (the reading's last words). The book is resolved from the last few words before
-the chapter. Ported from the 2026-12-10 print pass (versification ledger §9).
+the chapter, after the heading «Աւետարան» where one stands among them; a book named in
+prose may carry the object prefix «զ» («զԴանիէլի գիրքն»), and «զմնացորդ աւետարանն» ("the
+rest of the Gospel") reads on in the book of the citation before. The closing verse is
+searched to the next citation and the sentence's «։», unless the «։» stands right before
+«վ.». The print's one-offs are stated in ``END_PAST_STOP``, ``UNNUMBERED``,
+``BOOK_AS_MEANT`` and ``END_IN_WORDS``. Ported from the 2026-12-10 print pass
+(versification ledger §9).
 """
 from __future__ import annotations
 
+import bisect
 import re
 from dataclasses import dataclass
 
@@ -23,7 +30,8 @@ _VALUE = {
 }
 
 # A chapter numeral and a verse, followed by the incipit: «Բ. 8. Եւ հովիւքն».
-_ANCHOR = re.compile(rf"(?<![{_LETTER}])([{NUMERALS}]{{1,3}})\s*\.?\s*(\d{{1,3}})"
+# Up to two periods between them: the OCR doubles one at p494.022, «ԻԷ.. 36».
+_ANCHOR = re.compile(rf"(?<![{_LETTER}])([{NUMERALS}]{{1,3}})\s*\.{{0,2}}\s*(\d{{1,3}})"
                      rf"(?=\s*\.?\s*[{_LETTER}«(])")
 # The closing verse, with its chapter when the reading crosses one: «վ. 20», «վ. Գ. 5».
 _VERSE_END = re.compile(rf"(?<![{_LETTER}])(?:վ|վերջ)\s*\.?\s*"
@@ -80,7 +88,9 @@ def resolve_book(words: list[str]) -> tuple[str | None, str | None]:
     nth = _ORDINAL_NAMES.get(ordinal, "?")
 
     def has(*stems):
-        return any(w.startswith(s) for w in lower for s in stems)
+        # A book named in prose may carry the object prefix «զ»: «զԴանիէլի գիրքն».
+        return any(w.startswith(s) or (w[:1] == "զ" and w[1:].startswith(s))
+                   for w in lower for s in stems)
 
     if has("կաթ"):              # «Կաթողիկէ», the Catholic epistles
         if has("յովհ", "յով"):
@@ -205,6 +215,87 @@ def _clean(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+# A Gospel read on from a citation before it, with no book named: «զմնացորդ աւետարանն
+# կարդասցեն, Բ. 15» ("let them read the rest of the Gospel", p457.022, p459.053). The book is
+# the one of the citation before.
+_REST_OF = re.compile(r"^զ?մնացորդ$")
+_GOSPEL_WORD = "աւետարան"
+
+# The print's one-offs, each checked against the line (``tests/test_print_pass.py``).
+# A closing verse that stands past a «։» inside the reading, other than right before «վ.»:
+# the line of the chapter -> why.
+END_PAST_STOP = {
+    "p480.060": "a rubric on singing the canticle stands inside the reading, before «վ. 90»",
+}
+# A citation with no chapter and no first verse: the line of the book's name -> (the book as
+# printed, the book, chapter and first verse the incipit gives, why).
+UNNUMBERED = {
+    "p459.086": ("ա. Տիմ.", "St. Paul's First Epistle to Timothy", 1, 1,
+                 "no chapter or first verse printed; the incipit «Պօղոս առաքեալ» is 1:1"),
+}
+# A book printed under another's name: the line of the chapter -> (the book meant, why).
+BOOK_AS_MEANT = {
+    "p469.008": ("Baruch", "printed «Երեմ.»: the print heads Baruch under Jeremiah "
+                           "(«Երեմ. Բարուք.», p472.008); the incipit «Քաջալերեցարուք» is "
+                           "Baruch 4:21"),
+}
+# A closing verse given in words, not by number: the line of the chapter -> (its chapter,
+# its verse, the words that give it, the reading's last words among them, why).
+END_IN_WORDS = {
+    "p459.048": (2, 14, "մինչ գայ յայն տեղին զոր ասէ՝ Փառք ՚ի բարձունս Աստուծոյ",
+                 "Փառք ՚ի բարձունս Աստուծոյ",
+                 "the end is given in words: «Փառք ՚ի բարձունս Աստուծոյ» opens 2:14"),
+}
+
+
+def _after_heading(words: list[re.Match]) -> list[re.Match]:
+    """The words after the reading's heading «Աւետարան», where one stands among them: the
+    words before it belong to the Alleluia («Կարապետն յովհաննէս. Աւետարան Մատթ.»,
+    p458.088)."""
+    last = max((i for i, w in enumerate(words)
+                if w.group().lower().startswith(_GOSPEL_WORD)), default=-1)
+    return words[last + 1:]
+
+
+def _rest_of_gospel(words: list[re.Match]) -> bool:
+    lower = [w.group().lower() for w in words]
+    return any(_REST_OF.match(a) and b.startswith(_GOSPEL_WORD)
+               for a, b in zip(lower, lower[1:]))
+
+
+def _closing(seg: str, line: str) -> re.Match | None:
+    """The closing verse in ``seg``, the text after the first verse up to the next citation:
+    «վ. 20», «վ. Գ. 5». A «։» ends the citation's sentence, so a «վ.» past one is another
+    reading's, unless the «։» stands right before it («Եւ յաւուրն երրորդի։ վ. 11»,
+    p459.089) or ``END_PAST_STOP`` names the line."""
+    end = _VERSE_END.search(seg)
+    if end is None:
+        return None
+    stop = seg.find("։")
+    if (stop != -1 and end.start() > stop and line not in END_PAST_STOP
+            and not (seg.count("։", 0, end.start()) == 1
+                     and not seg[stop + 1:end.start()].strip())):
+        return None                                     # past the citation's sentence
+    if end.group(1) and armenian_number(end.group(1)) is None:
+        return None                                     # a closing chapter with no value
+    return end
+
+
+def _unnumbered(pt: PrintText) -> list[tuple[int, str, str, str, int, int]]:
+    """``UNNUMBERED``'s citations: (offset of the book's name, line, book as printed, book,
+    chapter, first verse)."""
+    out = []
+    for line, (printed, book, ch, v1, _why) in UNNUMBERED.items():
+        if line not in pt.line_ids:
+            continue
+        lo = pt.start_of(line)
+        at = pt.text.find(printed, lo, lo + 120)
+        if at == -1:
+            raise ValueError(f"{line}: «{printed}» is not on the line")
+        out.append((at, line, printed, book, ch, v1))
+    return out
+
+
 def extract(pt: PrintText) -> list[PrintedCitation]:
     """Every citation printed in the text, in book order."""
     text = pt.text
@@ -213,40 +304,70 @@ def extract(pt: PrintText) -> list[PrintedCitation]:
         words = _book_words(pt, m.start())
         if words and words[-1].group() == "վ":      # a closing verse in another chapter
             continue
-        anchors.append((m, words[-_BOOK_WORDS:]))
-    out = []
-    for i, (m, words) in enumerate(anchors):
-        book, note = resolve_book([w.group() for w in words])
-        ch = armenian_number(m.group(1))
-        if book is None or ch is None or ch > _MAX_CHAPTER:     # Ռ has no value here
-            continue
-        # The fewest closing words that still name the same book: «Ա. Կորն.», not
-        # «Առաքեալն Ա. Կորն.».
-        k = next(k for k in range(len(words) - 1, -1, -1)
-                 if resolve_book([w.group() for w in words[k:]]) == (book, note))
-        book_printed = _clean(text[words[k].start():m.start()])
-        nxt = anchors[i + 1][0].start() if i + 1 < len(anchors) else len(text)
-        seg_start = m.end()
-        seg = text[seg_start:min(nxt, seg_start + _LOOKAHEAD)]
-        end = _VERSE_END.search(seg)
-        stop = seg.find("։")
-        if end and stop != -1 and end.start() > stop:
-            end = None                                  # past the citation's sentence
-        if end and end.group(1) and armenian_number(end.group(1)) is None:
-            end = None                                  # a closing chapter with no value
-        if end:
+        anchors.append((m, words))
+    starts = sorted([m.start() for m, _ in anchors]
+                    + [u[0] for u in _unnumbered(pt)])
+    found: list[tuple[int, PrintedCitation]] = []
+
+    def next_start(offset: int) -> int:
+        i = bisect.bisect_right(starts, offset)
+        return starts[i] if i < len(starts) else len(text)
+
+    def cite(offset, line, book_printed, from_printed, seg_start, book, ch, v1, note):
+        seg = text[seg_start:min(next_start(offset), seg_start + _LOOKAHEAD)]
+        incipit = explicit = to_printed = ""
+        end_line, v2, ch2 = line, None, ch
+        words_end = END_IN_WORDS.get(line)
+        end = None if words_end else _closing(seg, line)
+        if words_end:
+            ch2, v2, said, last, why = words_end
+            at = seg.find(said)
+            if at == -1 or last not in said:
+                raise ValueError(f"{line}: the closing words are not in the citation")
+            note = "; ".join(n for n in (note, why) if n)
+            end_line = pt.line_at(seg_start + at + len(said) - 1)
+            to_printed, explicit = said, last
+            incipit = _clean(seg[:at]).strip(" .")
+        elif end:
             ch2 = armenian_number(end.group(1)) if end.group(1) else ch
-            rng = Range(book, ch, int(m.group(2)), ch2, int(end.group(2)))
+            v2 = int(end.group(2))
             end_line = pt.line_at(seg_start + end.end() - 1)
             to_printed = _clean(end.group())
-            incipit = _clean(seg[:end.start()]).strip(" .")
+            # The incipit stops at a «։» inside the reading (``END_PAST_STOP``).
+            head = seg[:end.start()].split("։")[0] if line in END_PAST_STOP else seg[:end.start()]
+            incipit = _clean(head).strip(" .։")
             explicit = _clean(seg[end.end():].split("։")[0]).strip(" .")
+        found.append((offset, PrintedCitation(
+            line=line, end_line=end_line, book_printed=book_printed,
+            from_printed=from_printed, to_printed=to_printed,
+            range=Range(book, ch, v1, ch2, v2), note=note, incipit=incipit,
+            explicit=explicit)))
+
+    last_book = None
+    for m, all_words in anchors:
+        line = pt.line_at(m.start())
+        words = _after_heading(all_words)[-_BOOK_WORDS:]
+        book, note = resolve_book([w.group() for w in words])
+        ch = armenian_number(m.group(1))
+        if ch is None or ch > _MAX_CHAPTER:              # Ռ has no value here
+            continue
+        if _rest_of_gospel(all_words[-_BOOK_WORDS:]) and last_book:
+            book, note = last_book, "the Gospel read on from the citation before"
+            words = all_words[-_BOOK_WORDS:]
+            k = next(i for i, w in enumerate(words) if _REST_OF.match(w.group().lower()))
+        elif book is None:
+            continue
         else:
-            rng = Range(book, ch, int(m.group(2)), ch, None)
-            end_line = pt.line_at(m.start())
-            to_printed = incipit = explicit = ""
-        out.append(PrintedCitation(
-            line=pt.line_at(m.start()), end_line=end_line, book_printed=book_printed,
-            from_printed=_clean(m.group()), to_printed=to_printed, range=rng, note=note,
-            incipit=incipit, explicit=explicit))
-    return out
+            # The fewest closing words that still name the same book: «Ա. Կորն.», not
+            # «Առաքեալն Ա. Կորն.».
+            k = next(k for k in range(len(words) - 1, -1, -1)
+                     if resolve_book([w.group() for w in words[k:]]) == (book, note))
+        if line in BOOK_AS_MEANT:
+            book, why = BOOK_AS_MEANT[line]
+            note = "; ".join(n for n in (note, why) if n)
+        last_book = book
+        cite(m.start(), line, _clean(text[words[k].start():m.start()]), _clean(m.group()),
+             m.end(), book, ch, int(m.group(2)), note)
+    for at, line, printed, book, ch, v1 in _unnumbered(pt):
+        cite(at, line, printed, "", at + len(printed), book, ch, v1, UNNUMBERED[line][4])
+    return [pc for _, pc in sorted(found, key=lambda f: f[0])]

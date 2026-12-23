@@ -1,5 +1,6 @@
 line	book_printed	from_printed	to_printed	citation	note	served	first_served	match	how
 p457.016-017	Ղուկ.	Բ. 8	վերջ 14	Luke 2.8-14		Luke 2.8-14	1924-01-05	exact	
+p457.022-023	զմնացորդ աւետարանն կարդասցեն,	Բ. 15	վ. 20	Luke 2.15-20	the Gospel read on from the citation before	Luke 2.15-20	1924-01-06	exact	
 p457.033-034	Ղուկ.	Ա. 1	վ. 25	Luke 1.1-25		Luke 1.1-25	1924-01-06	exact	
 p457.036-037	Ղուկ.	Ա. 26	վ. 38	Luke 1.26-38		Luke 1.26-38	1924-01-05	exact	
 p457.040-041	Ղուկ.	Ա. 39	վ. 80	Luke 1.39-80		Luke 1.39-80	1924-01-06	exact	
@@ -19,7 +20,7 @@ p458.073-074	Գործք առա.	Զ. 8	վ. Ը. 2	Acts of the Apostles 6.8-8.2		Ac
 p458.076-077	Յովհ.	ԺԲ. 24	վ. 26	John 12.24-26		John 12.24-26	1924-01-07	exact	
 p458.081-082	Մատթ.	Գ. 1	վ. 11	Matthew 3.1-11	misprint for Matthew 3.1-4.11 (tonatsooyts-errata.md)	Matthew 3.1-4.11	1924-01-08	near	misprint
 p458.086	Եբր.	Ա. 1	վ. 12	St. Paul's Epistle to the Hebrews 1.1-12		Hebrews 1.1-12	1924-01-08	exact	
-p458.088-089	յովհաննէս. Աւետարան Մատթ.	Բ. 13	վ. 23	John 2.13-23		John 2.12-22	1924-01-16	near	shift
+p458.088-089	Մատթ.	Բ. 13	վ. 23	Matthew 2.13-23		Matthew 2.13-23	1924-01-08	exact	
 p458.092-093	Յովհ.	Ա. 1	վ. 17	John 1.1-17		John 1.1-17	1924-01-09	exact	
 p459.003	Գաղ.	Դ. 1	վ. 7	St. Paul's Epistle to the Galatians 4.1-7		Galatians 4.1-7	1924-01-09	exact	
 p459.005-006	Ղուկ.	Ա. 26	վ. 38	Luke 1.26-38		Luke 1.26-38	1924-01-05	exact	
@@ -32,13 +33,15 @@ p459.029-030	Յովհ.	ԺԱ. 1	վ. 46	John 11.1-46		John 11.1-46	1924-01-11	exac
 p459.034-035	Յովհ.	Ա. 35	վ. 51	John 1.35-51		John 1.35-51	1924-01-12	exact	
 p459.039-040	Հռով.	Ա. 1	վ. 7	St. Paul's Epistle to the Romans 1.1-7		Romans 1.1-7	1924-01-12	exact	
 p459.042-043	Ղուկ.	Բ. 1	վ. 7	Luke 2.1-7		Luke 2.1-7	1924-01-06	exact	
-p459.048	Ղուկ.	Բ. 8		Luke 2.8		Luke 2.8-14	1924-01-05	near	same start
+p459.048-050	Ղուկ.	Բ. 8	մինչ գայ յայն տեղին զոր ասէ՝ Փառք ՚ի բարձունս Աստուծոյ	Luke 2.8-14	the end is given in words: «Փառք ՚ի բարձունս Աստուծոյ» opens 2:14	Luke 2.8-14	1924-01-05	exact	
+p459.053-054	զմնացորդ աւետարանն կարդասցեն.	Բ. 15	վ. 20	Luke 2.15-20	the Gospel read on from the citation before	Luke 2.15-20	1924-01-06	exact	
 p459.059-060	Ղուկ.	Գ. 1	վ. Դ. 13	Luke 3.1-4.13		Luke 3.1-4.13	1924-01-13	exact	
 p459.063-064	Կողոս.	Բ. 8	վ. 15	St. Paul's Epistle to the Colossians 2.8-15		Colossians 2.8-15	1924-01-13	exact	
 p459.066	Ղուկ.	Բ. 21	վ. 21	Luke 2.21		Luke 2.21	1924-01-13	exact	
 p459.081-082	Ղուկ.	Դ. 14	վ. 30	Luke 4.14-30		Luke 4.14-30	1924-01-20	exact	
 p459.085	Եսայ.	ԾԴ. 1	վ.13	Isaiah 54.1-13		Isaiah 54.1-13	1924-01-20	exact	
-p459.089	Յովհ.	Բ. 1		John 2.1		John 2.1-11	1924-01-20	near	same start
+p459.086-087	ա. Տիմ.		վ. 11	St. Paul's First Epistle to Timothy 1.1-11	no chapter or first verse printed; the incipit «Պօղոս առաքեալ» is 1:1	1 Timothy 1.1-11	1924-01-20	exact	
+p459.089-090	Յովհ.	Բ. 1	վ. 11	John 2.1-11		John 2.1-11	1924-01-20	exact	
 p459.093-p460.001	ա. Տիմ.	Բ. 8	վ. Գ. 13	St. Paul's First Epistle to Timothy 2.8-3.13		1 Timothy 2.8-3.13	1924-01-16	exact	
 p460.003-004	Յովհ.	Բ. 12	վ. 22	John 2.12-22		John 2.12-22	1924-01-16	exact	
 p460.007-008	ա. Տիմ.	Դ. 1	վ. 12	St. Paul's First Epistle to Timothy 4.1-12		1 Timothy 4.1-12	1924-01-18	exact	
@@ -122,7 +125,7 @@ p463.040-041	Յովհ.	Ա. 1	վ. 17	John 1.1-17		John 1.1-17	1924-01-09	exact
 p463.060-061	Եսայ.	ԻԴ. 21	վ. ԻԵ. 8	Isaiah 24.21-25.8		Isaiah 24.21-25.8	1924-02-14	exact	
 p463.062	Գործք.	Ե. 47	վ. 50	Acts of the Apostles 5.47-50	misprint for Acts 7.47-50 (tonatsooyts-errata.md)	Acts 7.47-50	1924-02-14	near	misprint
 p463.063-064	Գաղ.	Դ. 1	վ. 7	St. Paul's Epistle to the Galatians 4.1-7		Galatians 4.1-7	1924-01-09	exact	
-p463.066	Ղուկ.	Բ. 41		Luke 2.41		Luke 2.41-52	1924-02-14	near	same start
+p463.066-067	Ղուկ.	Բ. 41	վ. 52	Luke 2.41-52		Luke 2.41-52	1924-02-14	exact	
 p463.092-p464.001	Յովնան.	Ա. 1	վ. Դ. 11	Jonah 1.1-4.11		Jonah 1.1-4.11	1924-02-15	exact	
 p464.018-019	Առակ.	Գ. 13	վ. 17	Proverbs 3.13-17		Proverbs 3.13-17	1924-02-16	exact	
 p464.020	Եսայ.	ԽԱ. 1	վ. 3	Isaiah 41.1-3		Isaiah 41.1-3	1924-02-16	exact	
@@ -227,7 +230,7 @@ p468.083-084	Օրինաց.	Ը. 11	վ. Թ. 10	Deuteronomy 8.11-9.10		Deuteronomy 
 p468.085-086	Յոբայ.	ԺԲ. 1	վ. ԺԳ. 6	Job 12.1-13.6		Job 12.1-13.6	1924-03-21	exact	
 p468.087-088	Եսայ.	ԽԲ. 1	վ. 8	Isaiah 42.1-8		Isaiah 42.1-8	1924-01-05	exact	
 p469.006-007	Առակ	Ի. 6	վ. 22	Proverbs 20.6-22		Proverbs 20.6-22	1924-03-22	exact	
-p469.008-009	Երեմ.	Դ. 21	վ 24	Jeremiah 4.21-24				none	
+p469.008-009	Երեմ.	Դ. 21	վ 24	Baruch 4.21-24	printed «Երեմ.»: the print heads Baruch under Jeremiah («Երեմ. Բարուք.», p472.008); the incipit «Քաջալերեցարուք» is Baruch 4:21	Baruch 4.21-24	1924-03-22	exact	
 p469.010-011	բ. Կորն.	Դ. 1	վ. 11	St. Paul's Second Epistle to the Corinthians 4.1-11		2 Corinthians 4.1-11	1924-03-22	exact	
 p469.013-014	Յովհ.	Թ 39	վ. Ժ. 10	John 9.39-10.10		John 9.39-10.10	1924-01-24	exact	
 p469.019-020	Ղուկ.	ԺԲ. 32	վ. 48	Luke 12.32-48		Luke 12.32-48	1924-03-23	exact	
@@ -294,7 +297,7 @@ p471.086-087	երգոց.	Ա. 1	վ. Բ. 3	Song of Solomon 1.1-2.3		Song of Solomo
 p471.088	Զաքար.	Թ. 9	վ. 15	Zechariah 9.9-15		Zechariah 9.9-15	1924-04-13	exact	
 p471.089-090	Փիլիպ.	Դ. 4	վ. 7	St. Paul's Epistle to the Philippians 4.4-7		Philippians 4.4-7	1924-04-13	exact	
 p472.001-002	Մատթ.	Ի. 29	վ. ԻԱ. 47	Matthew 20.29-21.47	misprint for Matthew 20.29-21.17 (tonatsooyts-errata.md)	Matthew 20.29-21.17	1924-04-13	near	misprint
-p472.006	Առակ.	Ը. 22		Proverbs 8.22		Proverbs 8.22-31	1924-04-13	near	same start
+p472.006-007	Առակ.	Ը. 22	վ. 31	Proverbs 8.22-31		Proverbs 8.22-31	1924-04-13	exact	
 p472.008-009	Բարուք.	Դ. 36	վ. Ե. 4	Baruch 4.36-5.4		Baruch 4.36-5.4	1924-04-13	exact	
 p472.010-011	Պետրոս ա. Կաթ.	Ա. 3	վ. 9	St. Peter's First Epistle General 1.3-9		1 Peter 1.3-9	1924-02-26	exact	
 p472.013-014	Ղուկ.	ԺԹ. 29	վ. 48	Luke 19.29-48		Luke 19.29-48	1924-04-13	exact	
@@ -357,7 +360,6 @@ p478.073-074	ա. Կորն.	Ա. 18	վ. 31	St. Paul's First Epistle to the Corinth
 p478.078-079	Եսայ.	ԾԲ. 13	վ. ԾԴ. 12	Isaiah 52.13-54.12	misprint for Isaiah 52.13-53.12 (tonatsooyts-errata.md)	Isaiah 52.13-53.12	1924-04-18	near	misprint
 p478.080-081	Եբր.	Բ. 11	վ. 18	St. Paul's Epistle to the Hebrews 2.11-18		Hebrews 2.11-18	1924-04-18	exact	
 p478.083-084	Մատթ.	ԻԷ. 1	վ. 56	Matthew 27.1-56		Matthew 27.1-56	1924-04-18	exact	
-p478.083-084	Մատթ.	ԻԷ. 1	վ. 56	Matthew 27.1-56		Matthew 27.36-50	1924-05-25	near	contains
 p478.088-089	Եսայ.	ԿԳ. 1	վ. 6	Isaiah 63.1-6		Isaiah 63.1-6	1924-04-18	exact	
 p478.090-091	Եբր.	Թ. 11	վ. 28	St. Paul's Epistle to the Hebrews 9.11-28		Hebrews 9.11-28	1924-04-18	exact	
 p478.092-093	Մարկ.	ԺԵ. 1	վ. 41	Mark 15.1-41		Mark 15.1-41	1924-04-18	exact	
@@ -373,7 +375,7 @@ p479.050	Իմաս.	Բ. 1	վ. 22	Wisdom 2.1-22		Wisdom 2.1-22	1924-04-18	exact
 p479.052	Զաքար.	ԺԲ. 8	վ. 14	Zechariah 12.8-14		Zechariah 12.8-14	1924-04-18	exact	
 p479.054-055	Պետ. ա. Կաթ.	Գ. 17	վ. 20	St. Peter's First Epistle General 3.17-20		1 Peter 3.17-20	1924-04-18	exact	
 p479.057	Մատթ.	ԻԷ. 57	վ. 11	Matthew 27.57-11	end before start; misprint for Matthew 27.57-61 (tonatsooyts-errata.md)	Matthew 27.57-61	1924-04-18	near	misprint
-p479.093	Մատթ.	ԻԷ. 62		Matthew 27.62		Matthew 27.62-66	1924-04-19	near	same start
+p479.093-094	Մատթ.	ԻԷ. 62	վ. 66	Matthew 27.62-66		Matthew 27.62-66	1924-04-19	exact	
 p480.025-026	Ծննդոց	Ա. 1	վ. Գ. 24	Genesis 1.1-3.24		Genesis 1.1-3.24	1924-01-05	exact	
 p480.029-030	Ծննդոց	ԻԲ. 1	վ. 18	Genesis 22.1-18		Genesis 22.1-18	1924-04-17	exact	
 p480.032	Ելից	ԺԲ. 1	վ. 24	Exodus 12.1-24		Exodus 12.1-24	1924-04-19	exact	
@@ -385,6 +387,7 @@ p480.048-049	Յեսուայ	Ա. 1	վ. 9	Joshua 1.1-9		Joshua 1.1-9	1924-04-19	ex
 p480.051	գ. Թագ.	Բ. 1	վ. 22	1 Kings 2.1-22	misprint for 2 Kings 2.1-22 (tonatsooyts-errata.md)	2 Kings 2.1-22	1924-04-19	near	misprint
 p480.053-054	Երեմ.	ԼԱ. 31	վ. 34	Jeremiah 31.31-34		Jeremiah 31.31-34	1924-04-19	exact	
 p480.055-056	Եզեկ.	ԼԷ. 1	վ. 14	Ezekiel 37.1-14		Ezekiel 37.1-14	1924-04-10	exact	
+p480.060-065	զԴանիէլի գիրքն,	Գ. 1	վ. 90	Daniel 3.1-90		Daniel 3.1-90	1924-01-05	exact	
 p480.077	ա. Կորն.	ԺԵ. 1	վ. 11	St. Paul's First Epistle to the Corinthians 15.1-11		1 Corinthians 15.1-11	1924-04-19	exact	
 p480.079-080	Մատթ.	ԻԸ. 1	վ. 20	Matthew 28.1-20		Matthew 28.1-20	1924-04-19	exact	
 p480.092-093	Մատթ.	ԻԸ. 16	վ. 20	Matthew 28.16-20		Matthew 28.16-20	1924-05-29	exact	
@@ -632,6 +635,7 @@ p494.009-010	Գործք.	Ի. 17	վ. 38	Acts of the Apostles 20.17-38		Acts 20.17
 p494.012	Կաթ. ա. Յովհ.	Գ.2	վ. 6	St. John's First Epistle General 3.2-6		1 John 3.2-6	1924-05-25	exact	
 p494.014-015	Յովհ.	Թ. 39	վ. Ժ. 10	John 9.39-10.10		John 9.39-10.10	1924-01-24	exact	
 p494.017	Մատթ.	ԺԶ. 13	վ. ԺԷ. 13	Matthew 16.13-17.13		Matthew 16.13-17.13	1924-05-25	exact	
+p494.022	Մատթ.	ԻԷ.. 36	վ. 50	Matthew 27.36-50		Matthew 27.36-50	1924-05-25	exact	
 p494.029-030	Մարկ.	Ը. 27	վ. Թ. 13	Mark 8.27-9.13	misprint for Mark 8.27-9.12 (tonatsooyts-errata.md)	Mark 8.27-9.12	1924-05-25	near	misprint
 p494.033-034	Ղուկ.	ԺԶ. 1	վ. 31	Luke 16.1-31		Luke 16.1-31	1924-03-23	exact	
 p494.036	Գործք.	ԻԱ. 1	վ. 15	Acts of the Apostles 21.1-15	misprint for Acts 21.1-14 (tonatsooyts-errata.md)	Acts 21.1-14	1924-05-26	near	misprint
@@ -778,7 +782,6 @@ p506.029-030	Երեմ.	Ա. 1	վ. 10	Jeremiah 1.1-10		Jeremiah 1.1-10	1924-03-10	
 p506.031-032	Երեմ.	ԼԸ. 1	վ. 13	Jeremiah 38.1-13		Jeremiah 38.1-13	1924-06-14	exact	
 p506.033	բ. Պետ.	Բ. 9	վ. 22	St. Peter's Second Epistle General 2.9-22		2 Peter 2.9-22	1924-05-15	exact	
 p506.035-036	Մատթ.	Բ. 16	վ. 18	Matthew 2.16-18		Matthew 2.16-18	1924-06-14	exact	
-p506.035-036	Մատթ.	Բ. 16	վ. 18	Matthew 2.16-18		Matthew 2.13-23	1924-01-08	near	contains
 p506.038-039	Յովհ.	Գ. 1	վ. 6	John 3.1-6		John 3.1-6	1924-06-14	exact	
 p506.043-044	Յովհ.	Գ. 32	վ. 34	John 3.32-34	misprint for John 3.22-34 (tonatsooyts-errata.md)	John 3.22-34	1924-06-14	near	misprint
 p506.056-057	գ. Թագ.	ԺԸ. 29	վ. 46	1 Kings 18.29-46		1 Kings 18.29-46	1924-06-15	exact	
@@ -816,7 +819,6 @@ p509.011-012	Առակ.	ԻԹ. 2	վ. 7	Proverbs 29.2-7		Proverbs 29.2-7	1924-02-04
 p509.013-014	Եսայ.	ԺԸ. 7	վ. 7	Isaiah 18.7		Isaiah 18.7	1924-06-23	exact	
 p509.014-015	Եբր.	Բ. 14	վ. 18	St. Paul's Epistle to the Hebrews 2.14-18		Hebrews 2.14-18	1924-01-21	exact	
 p509.017-018	Մատթ.	Բ. 16	վ. 18	Matthew 2.16-18		Matthew 2.16-18	1924-06-14	exact	
-p509.017-018	Մատթ.	Բ. 16	վ. 18	Matthew 2.16-18		Matthew 2.13-23	1924-01-08	near	contains
 p509.024-025	երգոց	Ը. 14	վ. 24	Song of Solomon 8.14-24		Song of Solomon 8.14, Song of Solomon 9.1-6	1924-06-24	near	same start
 p509.025-026	Եսայ.	ԻԷ. 11	վ. 13	Isaiah 27.11-13		Isaiah 27.11-13	1924-06-24	exact	
 p509.027-028	Պետ.	Ե. 8	վ. 11	St. Peter's First Epistle General 5.8-11		1 Peter 5.8-11	1924-06-24	exact	
@@ -1070,7 +1072,6 @@ p525.040	Երեմ.	Ա. 1	վ. 10	Jeremiah 1.1-10		Jeremiah 1.1-10	1924-03-10	exac
 p525.041-042	Երեմիա	ԼԸ. 1	վ. 13	Jeremiah 38.1-13		Jeremiah 38.1-13	1924-06-14	exact	
 p525.043-044	բ. Պետ.	Բ. 9	վ. 22	St. Peter's Second Epistle General 2.9-22		2 Peter 2.9-22	1924-05-15	exact	
 p525.045-046	Մատթ.	Բ. 16	վ. 18	Matthew 2.16-18		Matthew 2.16-18	1924-06-14	exact	
-p525.045-046	Մատթ.	Բ. 16	վ. 18	Matthew 2.16-18		Matthew 2.13-23	1924-01-08	near	contains
 p525.049-050	ա. Կորն.	ԺԶ. 12	վ. 24	St. Paul's First Epistle to the Corinthians 16.12-24		1 Corinthians 16.12-24	1924-08-29	exact	
 p525.051-052	Մարկ.	Դ. 26	վ. 24	Mark 4.26-24	end before start; misprint for Mark 4.26-34 (tonatsooyts-errata.md)	Mark 4.26-34	1924-05-11	near	misprint
 p525.058-059	Իմաստ.	Թ. 13	վ. Ժ. 3	Wisdom 9.13-10.3		Wisdom 9.13-10.3	1924-08-30	exact	
@@ -1279,7 +1280,7 @@ p539.026-027	Յովհ.	ԺԵ. 11	վ. 16	John 15.11-16		John 15.11-16	1924-07-07	e
 p539.030-031	Գաղ.	Ե. 2	վ. 15	St. Paul's Epistle to the Galatians 5.2-15		Galatians 5.2-15	1924-10-24	exact	
 p539.032-033	Ղուկ.	Ե. 17	վ. 26	Luke 5.17-26		Luke 5.17-26	1924-05-01	exact	
 p539.047-048	Առակ.	ԺԱ. 2	վ 11	Proverbs 11.2-11		Proverbs 11.2-11	1924-01-26	exact	
-p539.049	Եսայ.	ԿԱ. 3		Isaiah 61.3		Isaiah 61.3-7	1924-01-26	near	same start
+p539.049-050	Եսայ.	ԿԱ. 3	վ. 7	Isaiah 61.3-7		Isaiah 61.3-7	1924-01-26	exact	
 p539.050-051	Եբր.	ԺԳ. 7	վ. 9	St. Paul's Epistle to the Hebrews 13.7-9		Hebrews 13.7-9	1924-01-26	exact	
 p539.053-054	Յովհ.	ԺԶ. 33	վ. ԺԷ. 8	John 16.33-17.8		John 16.33-17.8	1924-01-26	exact	
 p539.065-066	Իմաս.	ԺԴ. 1	վ. 8	Wisdom 14.1-8		Wisdom 14.1-8	1924-09-14	exact	
@@ -1533,7 +1534,6 @@ p549.085-086	Եբր.	ԺԳ. 18	վ. 25	St. Paul's Epistle to the Hebrews 13.18-25	
 p549.087-088	Ղուկ.	ԻԲ. 24	վ. 30	Luke 22.24-30		Luke 22.24-30	1925-01-04	exact	
 p550.015-016	Ղուկ.	Ա. 26	վ. 38	Luke 1.26-38		Luke 1.26-38	1924-01-05	exact	
 p550.031	Ղուկ.	Բ. 8	վ. 20	Luke 2.8-20		Luke 2.8-20	1924-01-05	exact	
-p550.031	Ղուկ.	Բ. 8	վ. 20	Luke 2.8-20		Luke 2.15-20	1924-01-06	near	contains
 p550.038-039	Մատթ.	Ա. 18	վ. 25	Matthew 1.18-25		Matthew 1.18-25	1924-01-05	exact	
 p550.048-049	Ծննդոց	Ա. 1	վ. Գ. 24	Genesis 1.1-3.24		Genesis 1.1-3.24	1924-01-05	exact	
 p550.050-051	Եսայ.	Է. 10	վ. 17	Isaiah 7.10-17		Isaiah 7.10-17	1924-01-05	exact	
@@ -1545,11 +1545,9 @@ p550.059	Եսայ.	ԺԱ. 1	վ. 9	Isaiah 11.1-9		Isaiah 11.1-9	1924-01-05	exact
 p550.060-061	Եսայ.	ԼԵ. 3	վ. 8	Isaiah 35.3-8		Isaiah 35.3-8	1924-01-05	exact	
 p550.062	Եսայ.	Խ. 10	վ. 17	Isaiah 40.10-17		Isaiah 40.10-17	1924-01-05	exact	
 p550.063-064	Եսայ.	ԽԲ. 1	վ. 8	Isaiah 42.1-8		Isaiah 42.1-8	1924-01-05	exact	
+p550.066-067	զԴանիելին	Գ 1	վ. 90	Daniel 3.1-90		Daniel 3.1-90	1924-01-05	exact	
 p550.079	Տիտոս.	Բ. 11	վ. 15	St. Paul's Epistle to Titus 2.11-15		Titus 2.11-15	1924-01-05	exact	
 p550.081-082	Մատթ.	Բ. 1	վ. 12	Matthew 2.1-12		Matthew 2.1-12	1924-01-05	exact	
 p551.001-002	Ղուկ.	Բ. 8	վ. 14	Luke 2.8-14		Luke 2.8-14	1924-01-05	exact	
 p642.023	Ղուկ.	ԻԲ. 1	վ. 30	Luke 22.1-30		Luke 22.1-30	1924-06-07	exact	
 						1 Samuel 25.1	1924-08-07	none	
-						1 Timothy 1.1-11	1924-01-20	none	
-						Baruch 4.21-24	1924-03-22	none	
-						Daniel 3.1-23, Azariah. 1-68	1924-01-05	none	
