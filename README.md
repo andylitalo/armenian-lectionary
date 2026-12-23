@@ -84,7 +84,7 @@ Patriarchate of Jerusalem kept the Julian calendar and is not modeled). There is
 limit. A day's readings depend on the **year type** — the date of Easter and whether the
 year is leap — and each year type was verified against the printed Տօնացոյց, not only the
 years the reference calendar covers. Of the 194,309 days of 2001–2532, none is served
-without a stated basis: 297 say in `Confidence` that they rest on an inferred rule (below,
+without a stated basis: 373 say in `Confidence` that they rest on an inferred rule (below,
 with the rules that are not labelled there).
 One year type lies outside what was verified: a **leap year with Easter on April 25**,
 which does not occur between 1924 and 2532.
@@ -108,15 +108,16 @@ clear. The per-question records, with page and line references into the print, a
 Where the print does not state a case, the engine follows an **inferred rule**: an answer
 drawn from the book's own logic and from published precedent, adopted by the maintainer and
 written up in [`docs/sources/inferred-rules.md`](docs/sources/inferred-rules.md) with its
-basis and what would confirm or overturn it. A day served by IR-3, IR-4, IR-5, IR-7, IR-10
-or IR-11 carries `Confidence: "inferred-rule"` and a `Note` naming the rule, and so does a
-day of IR-1 served from the Second Volume's printed row (17 days in 1924–2532; its other days
-keep their tier's label). The other rules are not named in `Confidence`: IR-0 and IR-6
-correct the Paschal table every day rests on; IR-2's days are served `source-derived` (for
-example 2022-02-15 and 2023-02-06); IR-12's keep their `Source` and `Confidence`; IR-13 to
-IR-17 show only in `Services[].readings[].basis` (`items`, `default`, `inferred`), and IR-15,
-which sets a part's bounds, not even there; and IR-20 shows as a `citation` that differs from
-`printed`. Labelling every rule is issue #81.
+basis and what would confirm or overturn it. A day served by IR-3, IR-4, IR-5, IR-7, IR-10,
+IR-11 or IR-19 carries `Confidence: "inferred-rule"` and a `Note` naming the rule, and so
+does a day of IR-1 served from the Second Volume's printed row (17 days in 1924–2532; its
+other days keep their tier's label). The other rules are not named in `Confidence`: IR-0 and
+IR-6 correct the Paschal table every day rests on; IR-2's days are served `source-derived`
+(for example 2022-02-15 and 2023-02-06); IR-12's and IR-18's, which change no reading, keep
+their `Source` and `Confidence`; IR-13 to IR-17 show only in
+`Services[].readings[].basis` (`items`, `default`, `inferred`), and IR-15, which sets a
+part's bounds, not even there; and IR-20 shows as a `citation` that differs from `printed`.
+Labelling every rule is issue #81.
 
 | Rule | In brief | Outside support |
 |---|---|---|
