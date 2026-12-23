@@ -109,7 +109,7 @@ p462.042-043	Isaiah 61.10-62.9		ISA 61:10-62:9	ISA 61:10-62:9		partial-start	ISA
 p462.045-046	2 Timothy 2.15-26		2TI 2:15-26	2TI 2:15-26			2TI 2:15-26	exact	2TI 2:15-26	exact	auto	
 p462.047-048	John 6.15-21		JHN 6:15-21	JHN 6:15-21			JHN 6:15-21	exact	JHN 6:15-21	exact	auto	
 p462.071-072	Leviticus 12.6-8		LEV 12:6-8	LEV 12:6-8			LEV 12:6-8	exact	LEV 12:6-8	exact	confirmed	the words are 1895 Leviticus 12.6-8; KJV = NE = 1895
-p462.073	Proverbs 8.22-34		PRO 8:22-34	PRO 8:22-34		partial-end	PRO 8:22-34	exact	PRO 8:22-34	exact	confirmed	the words end inside 1895 8:34; the printed number matches no witness; the words give the served correction; the Ճաշոց (PDF p59.056) heads 8.22 and reads 8.22-34; KJV = NE = 1895
+p462.073	Proverbs 8.22-34		PRO 8:22-34	PRO 8:22-34		partial-end	PRO 8:22-34	partial	PRO 8:22-34	exact	confirmed	the words end inside 1895 8:34, after its Septuagint plus the KJV lacks (NE has it); the printed number matches no witness; the words give the served correction; the Ճաշոց (PDF p59.056) heads 8.22 and reads 8.22-34; otherwise KJV = NE = 1895
 p462.075	Ezekiel 44.1-2		EZK 44:1-2	EZK 44:1-2			EZK 44:1-2	exact	EZK 44:1-2	exact	auto	
 p462.076-077	Malachi 3.1-4		MAL 3:1-4	MAL 3:1-4			MAL 3:1-4	exact	MAL 3:1-4	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p60.006) heads 3.1 and reads 3.1-4; KJV = NE = 1895
 p462.078-079	Galatians 3.24-29		GAL 3:24-29	GAL 3:24-29			GAL 3:24-29	exact	GAL 3:24-29	exact	auto	
@@ -205,7 +205,7 @@ p468.006-007	Micah 4.1-7		MIC 4:1-7	MIC 4:1-7			MIC 4:1-7	exact	MIC 4:1-7	exact	
 p468.012-013	1 Samuel 3.21-4.18		1SA 3:21-4:18	1SA 3:21-4:18		partial-start	1SA 4:1-18	partial	1SA 3:21-4:18	exact	confirmed	the printed numbers are the 1895's, but the words start inside 1895 3:21, with its last sentence, a Septuagint plus the KJV lacks (KJV 4:1-18 hold the rest); NE 3:21 holds it; the Ճաշոց (PDF p105.076) heads 3.21 and reads 3.21-4.18
 p468.014-015	Proverbs 3.11-4.14		PRO 3:11-4:14	PRO 3:11-4:14			PRO 3:11-4:14	partial	PRO 3:11-4:14	exact	confirmed	the 1895's 3:15, 3:16, 3:22 and 3:28 hold Septuagint pluses the KJV lacks (NE has them); the printed numbers are the 1895's; the Ճաշոց (PDF p106.078) heads 3.11 and reads 3.11-4.14; otherwise KJV = NE = 1895
 p468.016-017	Jeremiah 2.31-3.16		JER 2:31-3:16	JER 2:31-3:16		partial-end	JER 2:31-3:16	exact	JER 2:31-3:16	exact	confirmed	the words end inside 1895 3:16; the printed numbers are the 1895's; the Ճաշոց (PDF p108.003) heads 2.31 and reads 2.31-3.16; KJV = NE = 1895
-p468.022-023	Deuteronomy 7.11-8.1		DEU 7:11-8:1	DEU 7:11-8:1			DEU 7:11-8:1	exact	DEU 7:11-8:1	exact	auto	
+p468.022-023	Deuteronomy 7.11-8.1		DEU 7:11-8:1	DEU 7:11-8:1			DEU 7:11-8:1	partial	DEU 7:11-8:1	exact	confirmed	the 1895's 7:22 holds a Septuagint plus the KJV lacks (NE has it); otherwise KJV = NE = 1895
 p468.025	Job 9.1-10.2		JOB 9:2-10:2	JOB 9:1-10:2		heading,partial-end	JOB 9:1-10:2	exact	JOB 9:1-10:2	exact	decided	the words end inside 1895 10:2; maintainer ruling: the heading verse is included; the Ճաշոց (PDF p109.086) heads 9.1 and reads 9.2-22; KJV = NE = 1895
 p468.027	Isaiah 40.9-17		ISA 40:9-17	ISA 40:9-17			ISA 40:9-17	exact	ISA 40:9-17	exact	auto	
 p468.036	Proverbs 11.2-11		PRO 11:2-11	PRO 11:2-11		partial-start	PRO 11:2-11	partial	PRO 11:2-11	exact	confirmed	the words start inside 1895 11:2; the 1895's 11:4 holds a Septuagint plus the KJV lacks (NE has it); the printed numbers are the 1895's; the Ճաշոց (PDF p52.054) heads 11.2 and reads 11.2-11; otherwise KJV = NE = 1895
@@ -232,7 +232,7 @@ p469.019-020	Luke 12.32-48		LUK 12:32-48	LUK 12:32-48			LUK 12:32-48	exact	LUK 1
 p469.022	Isaiah 56.1-57.21		ISA 56:1-57:21	ISA 56:1-57:21			ISA 56:1-57:21	exact	ISA 56:1-57:20	exact	confirmed	NE 57:20 holds the 1895's 57:20-21; KJV = 1895
 p469.024-025	Ephesians 4.17-5.14		EPH 4:17-5:14	EPH 4:17-5:14			EPH 4:17-5:14	exact	EPH 4:17-5:14	exact	auto	
 p469.027	Luke 16.1-31		LUK 16:1-31	LUK 16:1-31			LUK 16:1-31	exact	LUK 16:1-31	exact	confirmed	the words are 1895 Luke 16.1-31; the Ճաշոց (PDF p128.016) heads 16.1 and reads 16.1-31; KJV = NE = 1895
-p469.031-032	Jeremiah 32.19-44		JER 32:19-44	JER 32:19-44		partial-start	JER 32:19-44	exact	JER 32:19-44	exact	confirmed	the words start inside 1895 32:19; the printed numbers are the 1895's; the Ճաշոց (PDF p129.035) heads 32.19 and reads 32.19-44; KJV = NE = 1895
+p469.031-032	Jeremiah 32.19-44		JER 32:19-44	JER 32:19-44		partial-start	JER 32:19-44	partial	JER 32:19-44	exact	confirmed	the words start inside 1895 32:19; the 1895's 32:25 holds a Septuagint plus the KJV lacks (NE has it); the printed numbers are the 1895's; the Ճաշոց (PDF p129.035) heads 32.19 and reads 32.19-44; otherwise KJV = NE = 1895
 p469.036-037	Job 38.1-39.35		JOB 38:2-39:35	JOB 38:1-39:35		heading	JOB 38:1-40:5	partial	JOB 38:1-39:35	exact	decided	the 1895's 39:34 holds a Septuagint plus the KJV lacks (NE has it); maintainer ruling: the heading verse 38:1 is included; the words are 1895 38:2-39:35; the 1895's 39:31-35 are KJV 40:1-5; NE = 1895
 p469.040-041	Exodus 3.16-22		EXO 3:16-22	EXO 3:16-22			EXO 3:16-22	exact	EXO 3:16-22	exact	auto	
 p469.042-043	Joel 3.1-8		JOL 3:1-8	JOL 3:1-8			JOL 3:1-8	exact	JOL 3:1-8	exact	auto	
@@ -279,11 +279,11 @@ p470.085-086	Isaiah 46.3-47.4		ISA 46:3-47:4	ISA 46:3-47:4			ISA 46:3-47:4	exact
 p471.009-010	Wisdom 10.9-20		WIS 10:9-20	WIS 10:9-20		partial-end	WIS 10:9-20	exact	WIS 10:9-20	exact	confirmed	the words end inside 1895 10:20; the printed numbers are the 1895's; the Ճաշոց (PDF p163.034) heads 10.9 and reads 10.9-20; KJV = NE = 1895
 p471.012	1 Thessalonians 4.12-17		1TH 4:12-17	1TH 4:12-17			1TH 4:13-18	exact	1TH 4:12-17	exact	confirmed	1895 4:12 = KJV 4:13 (the 1895 counts 4:1-11 where the KJV counts 4:1-12); NE = 1895
 p471.014-015	John 11.1-54		JHN 11:1-54	JHN 11:1-54			JHN 11:1-54	exact	JHN 11:1-54	exact	auto	
-p471.022	Proverbs 14.27-35		PRO 14:27-35	PRO 14:27-35			PRO 14:27-35	exact	PRO 14:27-35	exact	confirmed	the words are 1895 Proverbs 14.27-35; the Ճաշոց (PDF p165.080) heads 14.27 and reads 14.27-35; KJV = NE = 1895
+p471.022	Proverbs 14.27-35		PRO 14:27-35	PRO 14:27-35			PRO 14:27-35	partial	PRO 14:27-35	exact	confirmed	the 1895's 14:35 holds a Septuagint plus the KJV lacks (NE has it); the words are 1895 Proverbs 14.27-35; the Ճաշոց (PDF p165.080) heads 14.27 and reads 14.27-35; otherwise KJV = NE = 1895
 p471.024	1 Thessalonians 4.12-17		1TH 4:12-17	1TH 4:12-17			1TH 4:13-18	exact	1TH 4:12-17	exact	confirmed	1895 4:12 = KJV 4:13 (the 1895 counts 4:1-11 where the KJV counts 4:1-12); NE = 1895
 p471.026-027	John 11.55-12.11		JHN 11:55-12:11	JHN 11:55-12:11			JHN 11:55-12:11	exact	JHN 11:55-12:11	exact	auto	
 p471.058-059	Song of Solomon 2.8-6.11			SNG 2:8-16 + SNG 4:16 + SNG 6:8-11	Song of Solomon 2.8-16, Song of Solomon 4.16, Song of Solomon 6.8-11	partial-end,partial-inner	SNG 2:8-16 + SNG 4:16 + SNG 6:9-11	partial	SNG 2:8-16 + SNG 5:1 + SNG 6:8-11	exact	decided	the words end inside 1895 6:11; maintainer decision: the Palm Sunday morning cento gets a list: 2:8-16, 4:16b, 6:8b-11a (Ճաշոց PDF p167.013-054). KJV: 1895 6:8-10 = KJV 6:9-11; the 1895's 6:11a (the Septuagint's «there will I give thee my breasts») has no KJV verse. NE: the 1895's 4:16b, the piece read, is NE 5:1a, and NE 4:16 holds none of it
-p471.058-059	Song of Solomon 3.1-4			SNG 3:1-4			SNG 3:1-4	exact	SNG 3:1-4	exact	confirmed	the served citation is not this line's own reading (print-citations pairs them by containment); the line reads the Palm Sunday morning cento; the served citation's own printing is not a line of its own, so its numbers stand here; 1895 3:1-4 = KJV = NE; kept as the source serves it, on the Nune and Mane day (maintainer, 2026-12-22)
+p471.058-059	Song of Solomon 3.1-4			SNG 3:1-4			SNG 3:1-4	partial	SNG 3:1-4	exact	confirmed	the served citation is not this line's own reading (print-citations pairs them by containment); the line reads the Palm Sunday morning cento; the served citation's own printing is not a line of its own, so its numbers stand here; 1895 3:1-4 = KJV = NE, but the 1895's 3:1 holds a Septuagint plus the KJV lacks (NE has it); kept as the source serves it, on the Nune and Mane day (maintainer, 2026-12-22)
 p471.062-063	Isaiah 62.11-12		ISA 62:11-12	ISA 62:11-12		partial-start	ISA 62:11-12	exact	ISA 62:11-12	exact	confirmed	the words start inside 1895 62:11; the printed numbers are the 1895's; the Ճաշոց (PDF p167.056) heads 62.11 and reads 62.11-12; KJV = NE = 1895
 p471.063-064	Ephesians 1.3-10		EPH 1:3-10	EPH 1:3-10			EPH 1:3-10	exact	EPH 1:3-10	exact	auto	
 p471.066-067	Mark 10.46-11.11		MRK 10:46-11:11	MRK 10:46-11:11			MRK 10:46-11:11	exact	MRK 10:46-11:11	exact	auto	
@@ -314,7 +314,7 @@ p474.035-036	Isaiah 40.9-17		ISA 40:9-17	ISA 40:9-17			ISA 40:9-17	exact	ISA 40:
 p474.045-046	Matthew 24.1-26.2		MAT 24:1-26:2	MAT 24:1-26:2			MAT 24:1-26:2	exact	MAT 24:1-26:2	exact	auto	
 p474.054-055	Mark 14.1-11		MRK 14:1-11	MRK 14:1-11			MRK 14:1-11	exact	MRK 14:1-11	exact	auto	
 p474.061-062	Genesis 18.1-19.30		GEN 18:1-19:30	GEN 18:1-19:30			GEN 18:1-19:30	exact	GEN 18:1-19:30	exact	auto	
-p474.063-064	Proverbs 1.10-19		PRO 1:10-19	PRO 1:10-19			PRO 1:10-19	exact	PRO 1:10-19	exact	auto	
+p474.063-064	Proverbs 1.10-19		PRO 1:10-19	PRO 1:10-19			PRO 1:10-19	partial	PRO 1:10-19	exact	confirmed	the 1895's 1:18 holds a Septuagint plus the KJV lacks (NE has it); otherwise KJV = NE = 1895
 p474.066-067	Zechariah 11.11-14		ZEC 11:11-14	ZEC 11:11-14		partial-start	ZEC 11:11-14	exact	ZEC 11:11-14	exact	confirmed	the words start inside 1895 11:11; the printed numbers are the 1895's; the Ճաշոց (PDF p195.076) heads 11.11 and reads 11.11-14; KJV = NE = 1895
 p474.072-073	Matthew 26.3-16		MAT 26:3-16	MAT 26:3-16			MAT 26:3-16	exact	MAT 26:3-16	exact	auto	
 p474.082-084	John 12.27-43		JHN 12:27-43	JHN 12:27-43			JHN 12:27-43	exact	JHN 12:27-43	exact	auto	
@@ -339,7 +339,7 @@ p476.074-075	John 13.1-11		JHN 13:1-11	JHN 13:1-11			JHN 13:1-11	exact	JHN 13:1-
 p476.095-p477.001	John 13.12-15		JHN 13:12-15	JHN 13:12-15			JHN 13:12-15	exact	JHN 13:12-15	exact	auto	
 p477.025-026	John 13.16-18.1		JHN 13:16-18:1	JHN 13:16-18:1			JHN 13:16-18:1	exact	JHN 13:16-18:1	exact	auto	
 p477.040-041	Luke 22.1-65		LUK 22:1-65	LUK 22:1-65			LUK 22:1-65	partial	LUK 22:1-65	exact	confirmed	the 1895's 22:47 holds a plus of the Armenian text the KJV lacks (NE has it); the printed numbers are the 1895's; the Ճաշոց (PDF p227.037) heads 22.1 and reads 22.1-65; otherwise KJV = NE = 1895
-p477.049-050	Mark 14.27-72		MRK 14:27-72	MRK 14:27-72			MRK 14:27-72	exact	MRK 14:27-72	exact	auto	
+p477.049-050	Mark 14.27-72		MRK 14:27-72	MRK 14:27-72			MRK 14:27-72	partial	MRK 14:27-72	exact	confirmed	the 1895's 14:65 holds a plus of the Armenian text the KJV lacks (NE has it); otherwise KJV = NE = 1895
 p477.057-058	Matthew 26.31-56		MAT 26:31-56	MAT 26:31-56			MAT 26:31-56	exact	MAT 26:31-56	exact	auto	
 p477.066-067	Matthew 26.57-75		MAT 26:57-75	MAT 26:57-75			MAT 26:57-75	exact	MAT 26:57-75	exact	auto	
 p477.074-075	John 18.2-27		JHN 18:2-27	JHN 18:2-27			JHN 18:2-27	exact	JHN 18:2-27	exact	auto	
@@ -551,12 +551,12 @@ p491.024	John 5.31-47		JHN 5:31-47	JHN 5:31-47			JHN 5:31-47	exact	JHN 5:31-47	e
 p491.027	Matthew 12.1-21		MAT 12:1-21	MAT 12:1-21			MAT 12:1-21	exact	MAT 12:1-21	exact	auto	
 p491.030-031	Mark 4.35-5.20		MRK 4:35-5:20	MRK 4:35-5:20			MRK 4:35-5:20	exact	MRK 4:35-5:20	exact	auto	
 p491.034-035	Luke 9.51-62		LUK 9:51-62	LUK 9:51-62			LUK 9:51-62	exact	LUK 9:51-62	exact	auto	
-p491.037-038	Acts 14.7-17		ACT 14:7-17	ACT 14:7-17			ACT 14:8-18	exact	ACT 14:7-17	exact	confirmed	1895 14:7 = KJV 14:8; 14:17 = KJV 14:18; NE = 1895
+p491.037-038	Acts 14.7-17		ACT 14:7-17	ACT 14:7-17			ACT 14:8-18	partial	ACT 14:7-17	exact	confirmed	the 1895's 14:9 holds a plus of the Armenian text the KJV lacks (NE has it); 1895 14:7 = KJV 14:8; 14:17 = KJV 14:18; NE = 1895
 p491.039-040	2 Peter 1.12-19		2PE 1:12-19	2PE 1:12-19			2PE 1:12-19	exact	2PE 1:12-19	exact	auto	
 p491.042-043	John 6.1-14		JHN 6:1-14	JHN 6:1-14			JHN 6:1-14	exact	JHN 6:1-14	exact	auto	
 p491.045	Matthew 12.22-37		MAT 12:22-37	MAT 12:22-37			MAT 12:22-37	exact	MAT 12:22-37	exact	auto	
 p491.049-050	Mark 5.21-34		MRK 5:21-34	MRK 5:21-34			MRK 5:21-34	exact	MRK 5:21-34	exact	auto	
-p491.053-054	Luke 10.1-24		LUK 10:1-24	LUK 10:1-24			LUK 10:1-24	exact	LUK 10:1-24	exact	auto	
+p491.053-054	Luke 10.1-24		LUK 10:1-24	LUK 10:1-24			LUK 10:1-24	partial	LUK 10:1-24	exact	confirmed	the 1895's 10:16 holds a plus of the Armenian text the KJV lacks (NE has it); otherwise KJV = NE = 1895
 p491.056	Acts 14.18-27		ACT 14:18-27	ACT 14:18-27			ACT 14:19-28	partial	ACT 14:18-27	exact	confirmed	the 1895's 14:18 holds a plus of the Armenian text the KJV lacks (NE has it); 1895 14:18 = KJV 14:19; 14:27 = KJV 14:28; NE = 1895
 p491.058-059	2 Peter 1.20-2.8		2PE 1:20-2:8	2PE 1:20-2:8			2PE 1:20-2:8	exact	2PE 1:20-2:8	exact	auto	
 p491.060-061	John 6.15-21		JHN 6:15-21	JHN 6:15-21			JHN 6:15-21	exact	JHN 6:15-21	exact	auto	
@@ -667,7 +667,7 @@ p498.040-041	1 John 5.1-12		1JN 5:1-12	1JN 5:1-12			1JN 5:1-12	exact	1JN 5:1-12	
 p498.043	John 11.55-12.11		JHN 11:55-12:11	JHN 11:55-12:11			JHN 11:55-12:11	exact	JHN 11:55-12:11	exact	auto	
 p498.046	Matthew 20.17-28		MAT 20:17-28	MAT 20:17-28			MAT 20:17-28	exact	MAT 20:17-28	exact	auto	
 p498.049-050	Mark 10.33-45		MRK 10:32-45	MRK 10:32-45	Mark 10.32-45	partial-start	MRK 10:32-45	exact	MRK 10:32-45	exact	confirmed	the words start inside 1895 10:32 (its second half), as in KJV and NE 10:32
-p498.060-061	Song of Solomon 6.9-8.13		SNG 6:9-8:13	SNG 6:9-8:13			SNG 6:10-8:13	exact	SNG 6:9-8:13	exact	confirmed	1895 6:9 = KJV 6:10 (the KJV's chapter 6 has 13 verses); NE = 1895
+p498.060-061	Song of Solomon 6.9-8.13		SNG 6:9-8:13	SNG 6:9-8:13			SNG 6:10-8:13	partial	SNG 6:9-8:13	exact	confirmed	the 1895's 6:11 holds a Septuagint plus the KJV lacks (NE has it); 1895 6:9 = KJV 6:10 (the KJV's chapter 6 has 13 verses); NE = 1895
 p498.062	Isaiah 63.1-6		ISA 63:1-6	ISA 63:1-6			ISA 63:1-6	exact	ISA 63:1-6	exact	auto	
 p498.063-064	Hebrews 9.24-28		HEB 9:24-28	HEB 9:24-28			HEB 9:24-28	exact	HEB 9:24-28	exact	auto	
 p498.067-068	Luke 19.29-48		LUK 19:29-48	LUK 19:29-48			LUK 19:29-48	exact	LUK 19:29-48	exact	auto	
@@ -839,7 +839,7 @@ p510.009-010	Wisdom 8.7-10		WIS 8:7-10	WIS 8:7-10			WIS 8:7-10	exact	WIS 8:7-10	
 p510.011	Nahum 1.7-9		NAM 1:7-9	NAM 1:7-9			NAM 1:7-9	exact	NAM 1:7-9	exact	auto	
 p510.012-013	1 Corinthians 12.4-11		1CO 12:4-11	1CO 12:4-11			1CO 12:4-11	exact	1CO 12:4-11	exact	auto	
 p510.015	Mark 6.45-52		MRK 6:45-52	MRK 6:45-52			MRK 6:45-52	exact	MRK 6:45-52	exact	confirmed	the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p531.019) heads 6.45 and reads 6.45-52; KJV = NE = 1895
-p510.024-025	Proverbs 16.9-17		PRO 16:9-17	PRO 16:9-17		partial-end	PRO 16:9-17	exact	PRO 16:9-17	exact	confirmed	the words end inside 1895 16:17; the printed numbers are the 1895's; the Ճաշոց (PDF p531.053) heads 16.9 and reads 16.9-17; KJV = NE = 1895
+p510.024-025	Proverbs 16.9-17		PRO 16:9-17	PRO 16:9-17		partial-end	PRO 16:9-17	partial	PRO 16:9-17	exact	confirmed	the words end inside 1895 16:17, after its Septuagint plus the KJV lacks (NE has it); the printed numbers are the 1895's; the Ճաշոց (PDF p531.053) heads 16.9 and reads 16.9-17; otherwise KJV = NE = 1895
 p510.026-027	Baruch 3.31-4.4		BAR 3:31-4:4	BAR 3:31-4:4			BAR 3:31-4:4	exact	BAR 3:31-4:4	exact	auto	
 p510.028	1 Timothy 2.1-7		1TI 2:1-7	1TI 2:1-7			1TI 2:1-7	exact	1TI 2:1-7	exact	auto	
 p510.030-031	Luke 7.1-10		LUK 7:1-10	LUK 7:1-10			LUK 7:1-10	exact	LUK 7:1-10	exact	auto	
@@ -877,7 +877,7 @@ p511.062-063	Isaiah 45.1-3		ISA 45:1-3	ISA 45:1-3			ISA 45:1-3	exact	ISA 45:1-3	
 p511.064-065	1 Timothy 2.1-7		1TI 2:1-7	1TI 2:1-7			1TI 2:1-7	exact	1TI 2:1-7	exact	auto	
 p511.066-067	Luke 11.14-23		LUK 11:14-23	LUK 11:14-23			LUK 11:14-23	exact	LUK 11:14-23	exact	auto	
 p511.078-079	Luke 1.26-38		LUK 1:26-38	LUK 1:26-38			LUK 1:26-38	exact	LUK 1:26-38	exact	auto	
-p511.083-084	Isaiah 2.5-11		ISA 2:5-11	ISA 2:5-11			ISA 2:5-11	exact	ISA 2:5-11	exact	auto	
+p511.083-084	Isaiah 2.5-11		ISA 2:5-11	ISA 2:5-11			ISA 2:5-11	partial	ISA 2:5-11	exact	confirmed	the 1895's 2:10 holds a Septuagint plus the KJV lacks (NE has it); otherwise KJV = NE = 1895
 p511.086	Romans 9.30-10.4		ROM 9:30-10:4	ROM 9:30-10:4			ROM 9:30-10:4	exact	ROM 9:30-10:4	exact	auto	
 p511.088-089	Matthew 13.24-30		MAT 13:24-30	MAT 13:24-30			MAT 13:24-30	exact	MAT 13:24-30	exact	auto	
 p512.005-006	Proverbs 1.1-9		PRO 1:2-9	PRO 1:1-9		heading	PRO 1:1-9	partial	PRO 1:1-9	exact	decided	the 1895's 1:7 holds a Septuagint plus the KJV lacks (NE has it); maintainer ruling: the heading verse is included; the Ճաշոց (PDF p182.055) heads 1.1 and reads 1.2-9; otherwise KJV = NE = 1895
@@ -977,7 +977,7 @@ p518.008-009	Genesis 50.24-26			GEN 50:24-26			GEN 50:24-26	exact	GEN 50:24-26	e
 p518.008-009	Genesis 9.28-29			GEN 9:28-29			GEN 9:28-29	exact	GEN 9:28-29	exact	decided	Holy Forefathers: the print gives the outer bounds of the Ճաշոց's ten Genesis excerpts (4.1 to 50.26), not each excerpt's words, so words is empty; served as the excerpts (maintainer, 2026-12-11 and 2026-12-18); 1895 = KJV = NE
 p518.011	Numbers 20.23-30		NUM 20:23-29	NUM 20:23-29	Numbers 20.23-29		NUM 20:23-29	exact	NUM 20:23-30	exact	confirmed	the words end at 1895 20:29 = KJV 20:29 = NE 20:30
 p518.012-013	Deuteronomy 34.5-12		DEU 34:5-12	DEU 34:5-12			DEU 34:5-12	exact	DEU 34:5-12	exact	auto	
-p518.014-015	Joshua 24.29-33		JOS 24:29-33	JOS 24:29-33		partial-end	JOS 24:29-33	exact	JOS 24:29-33	exact	confirmed	the words end inside the 1895's 24:33, before the Septuagint's addition; the 1895 (and NE) order 24:29-31 as KJV 24:31, 24:29, 24:30: the same five verses
+p518.014-015	Joshua 24.29-33		JOS 24:29-33	JOS 24:29-33		partial-end	JOS 24:29-33	partial	JOS 24:29-33	exact	confirmed	the words end inside the 1895's 24:33, before the Septuagint's addition; the 1895's 24:31 holds a Septuagint plus the KJV lacks (NE has it); the 1895 (and NE) order 24:29-31 as KJV 24:31, 24:29, 24:30: the same five verses
 p518.016-017	1 Samuel 15.34-35			1SA 15:34-35			1SA 15:34-35	exact	1SA 15:34-35	exact	decided	Holy Forefathers: the first piece of the excerpt (maintainer, 2026-12-18); 1895 = KJV = NE
 p518.018-019	Hebrews 11.1-31		HEB 11:1-31	HEB 11:1-31			HEB 11:1-31	exact	HEB 11:1-31	exact	auto	
 p518.021-022	Luke 20.34-40		LUK 20:34-40	LUK 20:34-40			LUK 20:34-40	exact	LUK 20:34-40	exact	confirmed	the words are 1895 Luke 20.34-40; the Ճաշոց (PDF p598.026) heads 20.34 and reads 20.34-40; KJV = NE = 1895
@@ -1018,7 +1018,7 @@ p519.037	1 Corinthians 11.1-16		1CO 11:1-16	1CO 11:1-16			1CO 11:1-16	exact	1CO 
 p519.039-040	Mark 1.35-45		MRK 1:35-45	MRK 1:35-45			MRK 1:35-45	exact	MRK 1:35-45	exact	auto	
 p519.057-058	Ezekiel 3.16-19		EZK 3:16-19	EZK 3:16-19			EZK 3:16-19	exact	EZK 3:16-19	exact	auto	
 p519.059	2 Timothy 1.6-14		2TI 1:6-14	2TI 1:6-14			2TI 1:6-14	exact	2TI 1:6-14	exact	auto	
-p519.061-062	Luke 10.16-20		LUK 10:16-20	LUK 10:16-20			LUK 10:16-20	exact	LUK 10:16-20	exact	auto	
+p519.061-062	Luke 10.16-20		LUK 10:16-20	LUK 10:16-20			LUK 10:16-20	partial	LUK 10:16-20	exact	confirmed	the 1895's 10:16 holds a plus of the Armenian text the KJV lacks (NE has it); otherwise KJV = NE = 1895
 p519.068-069	Isaiah 7.1-9		ISA 7:1-9	ISA 7:1-9		partial-end	ISA 7:1-9	exact	ISA 7:1-9	exact	confirmed	the words end inside 1895 7:9; the printed numbers are the 1895's; the Ճաշոց (PDF p612.006) heads 7.1 and reads 7.1-9; KJV = NE = 1895
 p519.070-071	1 Corinthians 13.11-14.5		1CO 13:11-14:5	1CO 13:11-14:5			1CO 13:11-14:5	exact	1CO 13:11-14:5	exact	auto	
 p519.073-074	Mark 2.1-12		MRK 2:1-12	MRK 2:1-12			MRK 2:1-12	exact	MRK 2:1-12	exact	auto	
@@ -1081,7 +1081,7 @@ p525.080-081	Luke 1.39-56		LUK 1:39-56	LUK 1:39-56			LUK 1:39-56	exact	LUK 1:39-
 p525.085-086	Isaiah 9.8-19		ISA 9:8-19	ISA 9:8-19		partial-end	ISA 9:8-19	exact	ISA 9:8-19	exact	confirmed	the words end inside 1895 9:19; the printed numbers are the 1895's; the Ճաշոց (PDF p639.015) heads 9.8 and reads 9.8-19; KJV = NE = 1895
 p525.088-089	2 Corinthians 1.1-11		2CO 1:1-11	2CO 1:1-11			2CO 1:1-11	exact	2CO 1:1-11	exact	auto	
 p526.001	Mark 4.35-40		MRK 4:35-40	MRK 4:35-40			MRK 4:35-41	exact	MRK 4:35-41	exact	confirmed	the 1895's 4:40 holds KJV and NE 4:40-41
-p526.014	Proverbs 10.1-7		PRO 10:1-7	PRO 10:1-7			PRO 10:1-7	exact	PRO 10:1-7	exact	auto	
+p526.014	Proverbs 10.1-7		PRO 10:1-7	PRO 10:1-7			PRO 10:1-7	partial	PRO 10:1-7	exact	confirmed	the 1895's 10:5 holds a Septuagint plus the KJV lacks (NE has it); otherwise KJV = NE = 1895
 p526.015-016	Isaiah 44.24-26		ISA 44:24-26	ISA 44:24-26		partial-end	ISA 44:24-26	exact	ISA 44:24-26	exact	confirmed	the words end inside 1895 44:26; the incipit is a formula; the end fits the 1895; the Ճաշոց (PDF p640.085) heads 44.24 and reads 44.24-26; KJV = NE = 1895
 p526.017-018	Hebrews 4.11-15		HEB 4:11-15	HEB 4:11-15			HEB 4:11-15	exact	HEB 4:11-15	exact	auto	
 p526.020-021	Matthew 5.1-12		MAT 5:1-12	MAT 5:1-12			MAT 5:1-12	exact	MAT 5:1-12	exact	auto	
@@ -1256,7 +1256,7 @@ p538.031	Luke 10.1-7		LUK 10:1-7	LUK 10:1-7		partial-end	LUK 10:1-7	exact	LUK 10
 p538.035	Galatians 2.20-3.12		GAL 2:20-3:12	GAL 2:20-3:12		partial-start	GAL 2:20-3:12	exact	GAL 2:20-3:12	exact	confirmed	the words start inside 1895 2:20; the printed numbers are the 1895's; the Ճաշոց (PDF p705.040) heads 2.20 and reads 2.20-3.12; KJV = NE = 1895
 p538.037-038	Mark 13.24-37		MRK 13:24-37	MRK 13:24-37			MRK 13:24-37	exact	MRK 13:24-37	exact	auto	
 p538.045-046	Wisdom 9.13-10.2		WIS 9:13-10:2	WIS 9:13-10:2			WIS 9:13-10:2	exact	WIS 9:13-10:2	exact	auto	
-p538.047-048	Ezekiel 1.3-11		EZK 1:3-11	EZK 1:3-11			EZK 1:3-11	exact	EZK 1:3-11	exact	auto	
+p538.047-048	Ezekiel 1.3-11		EZK 1:3-11	EZK 1:3-11			EZK 1:3-11	partial	EZK 1:3-11	exact	confirmed	the 1895's 1:7 holds a Septuagint plus the KJV lacks (NE has it); otherwise KJV = NE = 1895
 p538.049-050	Zechariah 6.1-8		ZEC 6:1-8	ZEC 6:1-8			ZEC 6:1-8	exact	ZEC 6:1-8	exact	confirmed	1895 6:1-8 = KJV = NE
 p538.051	Ephesians 4.7-13		EPH 4:7-13	EPH 4:7-13			EPH 4:7-13	exact	EPH 4:7-13	exact	auto	
 p538.053-054	Luke 6.13-19		LUK 6:13-19	LUK 6:13-19			LUK 6:13-19	exact	LUK 6:13-19	exact	auto	
@@ -1317,7 +1317,7 @@ p541.001-002	Proverbs 8.12-21		PRO 8:12-21	PRO 8:12-21			PRO 8:12-21	partial	PRO
 p541.003-004	Nahum 2.1-7		NAM 2:1-7	NAM 2:1-7		partial-start,partial-end	NAM 2:1-7	exact	NAM 2:1-7	exact	confirmed	the words start inside 1895 2:1 and end inside 1895 2:7; the printed numbers are the 1895's; the Ճաշոց (PDF p726.064) heads 2.2 and reads 2.2-6; KJV = NE = 1895
 p541.005-006	1 Timothy 5.17-21		1TI 5:17-21	1TI 5:17-21		partial-end	1TI 5:17-21	exact	1TI 5:17-21	exact	confirmed	the words end inside 1895 5:21; the printed numbers are the 1895's; the Ճաշոց (PDF p711.045) heads 5.17 and reads 5.17-21; KJV = NE = 1895
 p541.007-008	Luke 9.23-27		LUK 9:23-27	LUK 9:23-27			LUK 9:23-27	exact	LUK 9:23-27	exact	auto	
-p541.012-013	Ephesians 1.15-2.3		EPH 1:15-2:3	EPH 1:15-2:3			EPH 1:15-2:3	exact	EPH 1:15-2:3	exact	auto	
+p541.012-013	Ephesians 1.15-2.3		EPH 1:15-2:3	EPH 1:15-2:3			EPH 1:15-2:3	exact	EPH 1:15-2:3	partial	confirmed	NE's 1:19 lacks the 1895's words on us who believe and the working of his mighty power (the KJV has them); otherwise KJV = NE = 1895
 p541.014-015	Luke 8.22-25		LUK 8:22-25	LUK 8:22-25			LUK 8:22-25	exact	LUK 8:22-25	exact	auto	
 p541.024-025	Wisdom 6.22-26		WIS 6:22-26	WIS 6:22-26			WIS 6:21-24	exact	WIS 6:22-26	exact	confirmed	1895 6:22 = KJV 6:21; the 1895's 6:25-26 hold KJV 6:23-24; NE = 1895
 p541.026-027	Zechariah 12.6-10		ZEC 12:6-10	ZEC 12:6-10		partial-end	ZEC 12:6-10	exact	ZEC 12:6-10	exact	confirmed	the words end inside 1895 12:10; the printed numbers are the 1895's; the Ճաշոց (PDF p728.052) heads 12.6 and reads 12.6-10; KJV = NE = 1895
@@ -1328,7 +1328,7 @@ p541.036-037	Luke 8.40-48		LUK 8:40-48	LUK 8:40-48			LUK 8:40-48	exact	LUK 8:40-
 p541.058-059	Genesis 18.33-19.2		GEN 18:33-19:2	GEN 18:33-19:2		partial-end	GEN 18:33-19:2	exact	GEN 18:33-19:2	exact	confirmed	the words end inside 1895 19:2; the printed numbers are the 1895's; the Ճաշոց (PDF p730.050) heads 18.33 and reads 18.33-19.2; KJV = NE = 1895
 p541.060-061	Job 38.4-7		JOB 38:4-7	JOB 38:4-7			JOB 38:4-7	exact	JOB 38:4-7	exact	auto	
 p541.062	Isaiah 6.1-7		ISA 6:1-7	ISA 6:1-7			ISA 6:1-7	exact	ISA 6:1-7	exact	auto	
-p541.063-064	Ezekiel 1.1-20		EZK 1:1-20	EZK 1:1-20			EZK 1:1-20	exact	EZK 1:1-20	exact	auto	
+p541.063-064	Ezekiel 1.1-20		EZK 1:1-20	EZK 1:1-20			EZK 1:1-20	partial	EZK 1:1-20	exact	confirmed	the 1895's 1:7 holds a Septuagint plus the KJV lacks (NE has it); otherwise KJV = NE = 1895
 p541.065-066	Hebrews 1.6-14		HEB 1:6-14	HEB 1:6-14			HEB 1:6-14	exact	HEB 1:6-14	exact	auto	
 p541.067-068	Matthew 18.10-14		MAT 18:10-14	MAT 18:10-14			MAT 18:10-14	exact	MAT 18:10-14	exact	auto	
 p541.076-077	Isaiah 24.1-13		ISA 24:1-12	ISA 24:1-12	Isaiah 24.1-12	partial-end	ISA 24:1-13	exact	ISA 24:1-12	exact	confirmed	the words end inside 1895 24:12, whose last sentence is KJV 24:13's first; NE = 1895
@@ -1487,7 +1487,7 @@ p548.002	Wisdom 5.16-18		WIS 5:16-18	WIS 5:16-18			WIS 5:15-17	exact	WIS 5:16-18
 p548.004	Lamentations 3.22-56			LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	Lamentations 3.22-34, Lamentations 4.20, Lamentations 3.55-56	partial-end,partial-inner	LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	exact	LAM 3:22-34 + LAM 4:20 + LAM 3:55-56	exact	decided	maintainer decision: a cento gets a list. The words read 3:22-34 (ending inside 3:34), 4:20, then 3:55-56 (ending inside 3:56); 1895 = KJV = NE numbers
 p548.005-006	2 Timothy 3.10-15		2TI 3:10-15	2TI 3:10-15			2TI 3:10-15	exact	2TI 3:10-15	exact	auto	
 p548.008	Luke 12.32-40		LUK 12:32-40	LUK 12:32-40			LUK 12:32-40	exact	LUK 12:32-40	exact	auto	
-p548.012-013	Proverbs 10.1-6		PRO 10:1-6	PRO 10:1-6			PRO 10:1-6	exact	PRO 10:1-6	exact	auto	
+p548.012-013	Proverbs 10.1-6		PRO 10:1-6	PRO 10:1-6			PRO 10:1-6	partial	PRO 10:1-6	exact	confirmed	the 1895's 10:5 holds a Septuagint plus the KJV lacks (NE has it); otherwise KJV = NE = 1895
 p548.014-015	Isaiah 56.3-8		ISA 56:3-8	ISA 56:3-8		partial-end	ISA 56:3-8	exact	ISA 56:3-8	exact	confirmed	the words end inside 1895 56:8; the printed numbers are the 1895's; the Ճաշոց (PDF p788.048) heads 56.3 and reads 56.3-7; KJV = NE = 1895
 p548.016-017	2 Timothy 2.3-10		2TI 2:3-10	2TI 2:3-10			2TI 2:3-10	exact	2TI 2:3-10	exact	auto	
 p548.018-019	Matthew 10.16-22		MAT 10:16-22	MAT 10:16-22			MAT 10:16-22	exact	MAT 10:16-22	exact	auto	

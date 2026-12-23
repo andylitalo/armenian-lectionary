@@ -18,7 +18,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from armenian_lectionary import engine  # noqa: E402
 from armenian_lectionary.print_citations import served_readings  # noqa: E402
-from dev.print_pass import align, align_witness as wit, text  # noqa: E402
+from dev.print_pass import align, align_plus as plus, align_witness as wit, text  # noqa: E402
+from dev.print_pass.align_map import KJV, NE  # noqa: E402
 from dev.print_pass.serve import source_citation  # noqa: E402
 
 
@@ -244,9 +245,158 @@ class TestTheRegister(unittest.TestCase):
         for served, want in pins.items():
             r = ents[(served, "")]
             self.assertEqual((r["ne"], r["ne_fit"]), want, served)
+        # The short-plus scan's finds, read by hand (align_plus): the served sub-reference
+        # -> (KJV fit, NE fit).
+        pins = {
+            "Acts 14.7-17": ("partial", "exact"),          # 14:9, in the Lord's name
+            "Deuteronomy 7.11-8.1": ("partial", "exact"),  # 7:22, lest the land be desolate
+            "Ezekiel 1.3-11": ("partial", "exact"),        # 1:7, their wings were swift
+            "Ezekiel 1.1-20": ("partial", "exact"),
+            "Isaiah 2.5-11": ("partial", "exact"),         # 2:10, when he rises to shake
+            "Jeremiah 32.19-44": ("partial", "exact"),     # 32:25, I wrote the deed
+            "Joshua 24.29-33": ("partial", "exact"),       # 24:31, the knives of stone
+            "Luke 10.1-24": ("partial", "exact"),          # 10:16, he that heareth me
+            "Luke 10.16-20": ("partial", "exact"),
+            "Mark 14.27-72": ("partial", "exact"),         # 14:65, who struck thee
+            "Proverbs 1.10-19": ("partial", "exact"),
+            "Proverbs 8.22-34": ("partial", "exact"),      # the explicit is the plus
+            "Proverbs 10.1-7": ("partial", "exact"),
+            "Proverbs 10.1-6": ("partial", "exact"),
+            "Proverbs 14.27-35": ("partial", "exact"),     # the explicit is the plus
+            "Proverbs 16.9-17": ("partial", "exact"),      # the explicit ends the plus
+            "Song of Solomon 3.1-4": ("partial", "exact"),  # 3:1, I called him
+            "Song of Solomon 6.9-8.13": ("partial", "exact"),  # 6:11, my breasts
+            "Ephesians 1.15-2.3": ("exact", "partial"),    # NE 1:19
+            # read and left exact: rewording, or the plus is not read
+            "Exodus 2.11-22": ("exact", "exact"),
+            "Job 38.1-29": ("exact", "exact"),             # the plus is in the heading verse
+            "Proverbs 15.27-32": ("exact", "exact"),       # the KJV has it in 16:6-9
+            "Romans 13.11-14.25": ("exact", "exact"),      # the KJV has it in 16:25-27
+            "Daniel 3.1-23": ("exact", "exact"),
+        }
+        for served, want in pins.items():
+            r = ents[(served, "")]
+            self.assertEqual((r["kjv_fit"], r["ne_fit"]), want, served)
         sarkis = ents[("Isaiah 41.1-3", "sarkis")]
         self.assertEqual((sarkis["grabar"], sarkis["flags"]), ("ISA 41:1-4", "partial-end"))
         self.assertEqual(ents[("Isaiah 41.1-3", "")]["grabar"], "ISA 41:1-3")
+
+
+class TestTheShortPlusScan(unittest.TestCase):
+    """``align_plus``: the word-level scan for pluses the verse-length scan cannot see."""
+
+    def test_the_segment_is_where_unlinked_words_most_outnumber_linked_ones(self):
+        T, F = True, False
+        self.assertEqual(plus.segment([T, T, T], 0.5), (0.0, -1, -1))
+        self.assertEqual(plus.segment([T, F, F, T, F, T], 0.5), (2.5, 1, 4))
+        self.assertEqual(plus.segment([F, T, T, T, F], 0.5), (1.0, 0, 0))
+        self.assertEqual(plus.segment([T, F, F, T, F, T], 2.0), (2.0, 1, 2))
+
+    def test_an_epistles_subscription_is_not_scanned(self):
+        v = wit.Verse("", ["շնորհք", "ընդ", "ձեզ", "առ", "կորնթացիս", "առաջին", "թուղթ",
+                           "գրեցաւ", "յեփեսոսէ"])
+        self.assertEqual(plus.subscription(v), 3)
+        v = wit.Verse("", ["ողջոյն", "տաջիք", "առ", "նոսա", "առ", "տիտոս", "գրեցաւ"])
+        self.assertEqual(plus.subscription(v), 4)        # the last before the verb
+        v = wit.Verse("", ["եւ", "եկն", "առ", "նա"])
+        self.assertEqual(plus.subscription(v), 4)
+
+    def test_function_words_are_not_content(self):
+        v = wit.Verse("", ["իմ", "տեսիլ", "եւ"], [{"my"}, {"vision"}, set()])
+        self.assertEqual([plus.is_arm_content(v, i) for i in range(3)], [False, True, False])
+        v = wit.Verse("", ["իսրայէլ", "ի"])              # no gloss: by length and stop list
+        self.assertEqual([plus.is_arm_content(v, i) for i in range(2)], [True, False])
+        self.assertFalse(plus.is_eng_content("unto"))
+        self.assertTrue(plus.is_eng_content("vision"))
+
+    def test_words_link_directly_by_gloss_or_shared_stem(self):
+        a = plus.a_tokens((1, 1), wit.Verse("", ["տեսիլ"], [{"vision"}]), KJV)[0]
+        self.assertTrue(plus.direct(a, plus.t_tokens((1, 1), wit.Verse("", ["visions"]), KJV)[0]))
+        self.assertFalse(plus.direct(a, plus.t_tokens((1, 1), wit.Verse("", ["house"]), KJV)[0]))
+        a = plus.a_tokens((1, 1), wit.Verse("", ["զտեսիլն"], [{"vision"}]), NE)[0]
+        self.assertTrue(plus.direct(a, plus.t_tokens((1, 1), wit.Verse("", ["տեսիլքը"]), NE)[0]))
+        self.assertFalse(plus.direct(a, plus.t_tokens((1, 1), wit.Verse("", ["տունը"]), NE)[0]))
+
+    def test_linking_is_one_to_one_and_leaves_what_the_target_lacks(self):
+        A = wit.Verse("", ["տեսիլ", "տուն", "տեսիլ"], [{"vision"}, {"house"}, {"vision"}])
+        a = plus.a_tokens((1, 1), A, KJV)
+        t = plus.t_tokens((1, 1), wit.Verse("", ["vision", "house"]), KJV)
+        used: set = set()
+        self.assertEqual(plus.link(a, t, None, 0, used), {0, 1})   # the nearer vision
+        self.assertEqual(used, {0, 1})
+
+    def test_a_candidate_must_lie_in_an_exact_entry(self):
+        rows = [{"line": "p1", "served": "Luke 10.16-20", "ids": "", "grabar": "LUK 10:16-20",
+                 "kjv_fit": "exact", "ne_fit": "partial", "kjv": "LUK 10:16-20",
+                 "ne": "LUK 10:16-20"}]
+        g = plus.GroupScan(((10, 16),), ((10, 16),),
+                           [plus.Token((10, 16), i, ("x",), frozenset()) for i in range(4)],
+                           [False, False, False, True], [])
+        with mock.patch.object(plus.wit, "arak",
+                               return_value={(10, v): None for v in range(1, 43)}):
+            cs = plus.candidates(rows, {("Luke", KJV): [g], ("Luke", NE): [g]})
+        self.assertEqual([(c["lang"], c["verses"], c["score"]) for c in cs],
+                         [(KJV, [(10, 16)], 3.0)])
+
+
+# The pluses the scan is measured on: the #121 register's (its 54 KJV partials, the
+# reviewer's Matthew 10:12 and Proverbs 8:34 among them; its NE minuses) and this scan's
+# own finds, every one read by hand.
+KNOWN_PLUSES = {
+    KJV: {
+        "Proverbs": ["7:1", "11:4", "8:34", "3:15", "3:16", "22:9", "1:7", "2:2", "2:19", "2:20",
+                     "3:6", "3:22", "3:28", "20:10", "9:12", "9:18", "4:27", "12:11", "12:13",
+                     "8:21", "16:3", "16:5", "28:17"],
+        "Isaiah": ["41:4", "33:21", "45:17", "1:25"], "Exodus": ["1:11", "4:19"],
+        "1 Samuel": ["1:5", "1:8", "1:13", "1:14", "1:18", "1:25", "2:10", "3:21"],
+        "Job": ["39:34", "19:4", "42:17"], "Wisdom": ["2:19"], "Song of Solomon": ["6:11", "6:6"],
+        "Genesis": ["1:9", "7:3"], "Luke": ["22:47"], "Matthew": ["28:18", "10:12"],
+        "Acts": ["9:40", "14:18"], "John": ["7:30"], "1 Kings": ["18:29"],
+        "2 Maccabees": ["7:3", "7:22"], "Haggai": ["2:9"], "Ezekiel": ["18:32"],
+    },
+    NE: {"Genesis": ["7:8"], "Mark": ["11:26"], "Proverbs": ["2:21"], "John": ["7:30"],
+         "Wisdom": ["2:19"]},
+}
+FOUND_PLUSES = {
+    KJV: {"Acts": ["14:9"], "Deuteronomy": ["7:22"], "Ezekiel": ["1:7"], "Isaiah": ["2:10"],
+          "Jeremiah": ["32:25"], "Joshua": ["24:31"], "Luke": ["10:16"], "Mark": ["14:65"],
+          "Proverbs": ["1:18", "8:34", "10:5", "14:35", "16:17"],
+          "Song of Solomon": ["3:1", "6:11"]},
+    NE: {"Ephesians": ["1:19"]},
+}
+
+
+def _verses(d):
+    return {(b, tuple(map(int, x.split(":")))) for b, xs in d.items() for x in xs}
+
+
+@unittest.skipIf(wit.missing(), "the witnesses are not here (ARAK29_DIR, NE_BIBLE_DIR, "
+                                 "KJV_USFM_ZIP)")
+class TestTheShortPlusScanFindsThePluses(unittest.TestCase):
+    """The scan's recall on the pluses known before it (a ratchet: lower ``MISSED`` when a
+    change finds more), and every find of its own."""
+
+    MISSED = {KJV: 10, NE: 1}   # of 56 and 5 verses
+
+    @classmethod
+    def setUpClass(cls):
+        books = sorted({b for d in (KNOWN_PLUSES, FOUND_PLUSES) for x in d.values() for b in x})
+        scans = plus.scan(books)
+        cls.flagged = {lang: {(b, v) for (b, l), gs in scans.items() if l == lang for g in gs
+                              if plus.score(g, lang) >= plus.RUN for v in g.segment_verses()}
+                       for lang in plus.LANGUAGES}
+
+    def test_the_recall_on_the_known_pluses(self):
+        for lang, n in self.MISSED.items():
+            known = _verses(KNOWN_PLUSES[lang])
+            self.assertLessEqual(len(known - self.flagged[lang]), n,
+                                 sorted(known - self.flagged[lang]))
+        self.assertIn(("Proverbs", (8, 34)), self.flagged[KJV])    # the reviewer's misses
+        self.assertNotIn(("Matthew", (10, 12)), self.flagged[KJV])  # (lower MISSED if found)
+
+    def test_every_find_is_flagged(self):
+        for lang, d in FOUND_PLUSES.items():
+            self.assertEqual(_verses(d) - self.flagged[lang], set(), lang)
 
 
 class TestCoverage(unittest.TestCase):
