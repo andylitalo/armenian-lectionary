@@ -6,6 +6,8 @@ each language's numbering.
     python -m dev.print_pass.align --check        # exit 1 if the draft differs from the register
     python -m dev.print_pass.align --sheet PATH   # the review sheet (witness text: keep it
                                                   # out of the repository)
+    python -m dev.print_pass.align --pluses PATH  # short-plus candidates to read (align_plus;
+                                                  # witness text: keep it out too)
     python -m dev.print_pass.align --counts       # the register's counts
     python -m dev.print_pass.align --changes      # what serving the bases changes, 2001-2027
     python -m dev.print_pass.align --verse-counts # rewrite tests/data/*_verse_counts.json
@@ -43,10 +45,12 @@ each language's numbering.
 - ``ne``: the ranges in Nor Ejmiatsin's numbering: the Armenian text, under ``language=hy``.
 - ``kjv_fit`` / ``ne_fit``: ``exact`` (the ranges hold the reading, verse for verse; a
   reading that starts or ends inside a verse fetches the whole verse), ``partial`` (the
-  target lacks some of the reading's text: a clause or more of the 1895 inside the range
-  that the target has nowhere in it, such as a Septuagint plus the KJV lacks or a verse
-  NE omits; the Song's speaker rubrics, the epistles' subscriptions and section titles do
-  not count; maintainer, 2026-12-22) or ``approximate`` (the closest ranges, not verse for
+  target lacks content the print reads: words of the 1895 inside the range, read by the
+  print, whose content the target has nowhere in it, such as a Septuagint plus the KJV
+  lacks or a verse NE omits. It is a test of content, not of syntax: a clause, a phrase or
+  a name counts alike. A rewording or an amplification (the 1895 restating what the target
+  says) does not, nor do the Song's speaker rubrics, the epistles' subscriptions and section
+  titles; maintainer, 2026-12-22) or ``approximate`` (the closest ranges, not verse for
   verse).
 - ``check``: ``auto`` (the base is the served citation, and both maps are identity, found
   and checked by the machine), ``confirmed`` (read by a reviewer from the words: every row
@@ -615,13 +619,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--check", action="store_true",
                     help="exit 1 if a fresh draft is not the register")
     ap.add_argument("--sheet", metavar="PATH", help="write the review sheet to PATH")
+    ap.add_argument("--pluses", metavar="PATH",
+                    help="write the short-plus candidates (align_plus) to PATH")
     ap.add_argument("--counts", action="store_true", help="print the register's counts")
     ap.add_argument("--changes", action="store_true",
                     help="list the served sub-references whose base differs, 2001-2027")
     ap.add_argument("--verse-counts", action="store_true",
                     help="rewrite the witnesses' verse counts the tests read")
     args = ap.parse_args(argv)
-    if args.draft or args.sheet or args.check or args.verse_counts:
+    if args.draft or args.sheet or args.pluses or args.check or args.verse_counts:
         from . import align_witness as wit
         if wit.missing():
             print("witness texts missing: " + ", ".join(wit.missing()), file=sys.stderr)
@@ -643,6 +649,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.sheet:
         from . import align_sheet
         print(f"wrote {align_sheet.write_sheet(read(), args.sheet)} entries to {args.sheet}")
+    if args.pluses:
+        from . import align_plus
+        print(f"wrote {align_plus.write_sheet(read(), args.pluses)} candidates to "
+              f"{args.pluses}")
     if args.verse_counts:
         for col, text in verse_counts(read()).items():
             with open(VERSE_COUNTS[col], "w", encoding="utf-8") as f:
