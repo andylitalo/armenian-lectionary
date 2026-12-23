@@ -302,6 +302,9 @@ class TestFitsPerRange(unittest.TestCase):
         self.assertEqual([(r["usfm"], r["end_verse"], r["fit"]) for r in got],
                          [("DAN", 90, "exact")])
 
+    def test_an_empty_cell_is_not_exact(self):
+        self.assertFalse(align.all_exact({"kjv": "", "kjv_fit": ""}, "kjv"))
+
     def test_a_list_that_does_not_match_the_ranges_is_refused(self):
         for cell in ("exact + exact + exact", "exact + nearly", "nearly"):
             with self.assertRaises(ValueError, msg=cell):

@@ -150,8 +150,9 @@ def cell_fits(r: dict, col: str) -> list[str]:
 
 
 def all_exact(r: dict, col: str) -> bool:
-    """Every range of the row's ``col`` cell fits ``exact``."""
-    return all(f == "exact" for f in cell_fits(r, col))
+    """The row's ``col`` cell has ranges, and every one fits ``exact``."""
+    fits = cell_fits(r, col)
+    return bool(fits) and all(f == "exact" for f in fits)
 
 
 def fmt_range(code: str, c1: int, v1: int, c2: int, v2: int, grabar: bool = False) -> str:
