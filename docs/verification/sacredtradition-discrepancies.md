@@ -38,7 +38,8 @@ as the canon prints it, p544.006-013). Registered in `READING_ORDER_FIXES`.
 | The Presentation on the Bun Barekendan Sunday (2010, 2021) | the engine adds the Sunday's three Midday readings after the feast's, by IR-7 | `INFERRED_RULE_ADDITIONS` |
 | The Presentation on the Second Sunday of Lent (2016) | the engine adds the Sunday's three Midday readings after the feast's, by IR-10 (provisional) | `INFERRED_RULE_ADDITIONS` |
 | The Annunciation on the Sixth Sunday of Lent (2019) | the engine adds the Sunday's readings, by IR-5 | `INFERRED_RULE_ADDITIONS` |
-| The Annunciation on Lazarus Saturday (2001) | the engine adds the Saturday's Midday, Proverbs 14.27-35 and John 11.55-12.11, after the feast's seven, by IR-11 (provisional) | `INFERRED_RULE_ADDITIONS` |
+| The Annunciation on Lazarus Saturday (2001) | the engine adds the Saturday's Midday, Proverbs 14.27-35 and John 11.55-12.11, after the feast's seven, by IR-11 (adopted, kept by default 2026-12-22) | `INFERRED_RULE_ADDITIONS` |
+| The Conception on a Wednesday (2009, 2015, 2020, 2026) | the engine reads the feast's four alone, without the Wednesday's 2 Thessalonians 2.1-17 (the site's numbering; the print's is 2.1–16) and Luke 14.25-27, by IR-19 | `INFERRED_RULE_REMOVALS` |
 
 IR-10 also covers the Presentation on a Sunday after the Nativity, which does not fall in
 2001–2026. The inferred rules are written up in `docs/sources/inferred-rules.md`, and the

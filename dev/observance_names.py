@@ -70,6 +70,7 @@ _SEASONS = sorted([
     _served_season_name("illuminator_fast_day_1", "the Fast of St. Gregory the Illuminator"),
     _served_season_name("james_nisibis_fast_day_1", "the Fast of St. James the Bishop of Nisibis"),
     _served_season_name("second_day_of_pentecost", "the Fast of Prophet Elijah"),
+    _served_season_name("catechumens_fast_day_1", "the Fast of the Catechumens"),
     # The Assumption's own two families each need the LIVE, currently-served form
     # alongside the short bare forms above -- the fast now reads "the Fast of the
     # Assumption of the Holy Mother of God", the day-count family "the Assumption of the
@@ -225,6 +226,12 @@ def commemoration_of(feast_str):
     if s.strip() in PLACEHOLDERS:
         return s.strip()                       # kept verbatim; never collapsed to ""
     s = _strip_leading_position(s)
+    # An eve on a Nativity octave day leads the name ("Eve of ... — Sixth day of
+    # Nativity", as the Second Volume prints it): a leading eve is taken off first, so the
+    # position after it is stripped as well.
+    for e in _EVES:
+        if s.startswith(e):
+            s = _strip_leading_position(s[len(e):])
     for e in _EVES:
         idx = s.find(e)
         while idx != -1:

@@ -1331,6 +1331,27 @@ _EMBEDDED_FEAST = {
 # Dedicated saint-weekday slots a floating feast displaces (proper only).
 _REPLACE_KS = {"AdvSat", "AdvSatB", "PnSat", "PnJohn", "PnEve"}
 
+# Inferred rule IR-19 (docs/sources/inferred-rules.md; adopted 2026-12-23): the
+# Conception of the Holy Mother of God on a Wednesday is read alone. Its canon closes the
+# Midday with "and then read the day's Book" (p546.015-017), which on a Friday adds the
+# day's pair (a Monday, Tuesday or Thursday is a saints' day: IR-18); the rule limits that
+# rubric on a Wednesday, so the Wednesday's own pair (p546.051-056, 2 Thessalonians 2 and
+# Luke 14.25-27) is not read.
+# Every Dec 9 Wednesday falls in the Fast of St. James of Nisibis (88 in 1924-2532). The
+# print does not name the case; the Antelias and Etchmiadzin calendars for 2020, the
+# Etchmiadzin calendar for 2015, the Armenian Liturgical Companion and the Chashots's
+# list of the weekdays its rubric excepts all read the feast alone, against
+# sacredtradition.am (the pair, 4 of 4 cached years). A Friday keeps the pair.
+_EMBEDDED_ALONE_ON_WEEKDAY = {(12, 9): (2, "IR-19")}
+
+
+def _embedded_inferred_rule(d):
+    """The inferred rule that reads ``d``'s embedded feast alone, or ``None``."""
+    entry = _EMBEDDED_ALONE_ON_WEEKDAY.get((d.month, d.day))
+    if entry is not None and d.weekday() == entry[0]:
+        return entry[1]
+    return None
+
 
 def _embedded_composite(d, tables):
     """Readings for an embedded fixed-feast via the displace/co-celebrate rule,
@@ -1341,6 +1362,9 @@ def _embedded_composite(d, tables):
     cs = _movable_coords(d)
     # Saturday, or any dedicated winter saint-weekday slot -> feast displaces it.
     if d.weekday() == 5 or any(ks in cs for ks in _REPLACE_KS):
+        return list(proper)
+    # The feast alone by an inferred rule (IR-19: December 9 on a Wednesday).
+    if _embedded_inferred_rule(d) is not None:
         return list(proper)
     # Otherwise co-celebrate: proper ++ the resolved movable slot's readings.
     slot = _movable_slot_readings(d, tables, with_band=False)
@@ -1438,7 +1462,7 @@ _ANN_DAY_EVENING_GOSPEL = {6: ("John 21.1-14",)}
 _ANN_DAY_MIDDAY_KEPT = frozenset({-14})
 
 # Offsets where the movable day's Midday readings are read AFTER the proper, by inferred
-# rule IR-11 (docs/sources/inferred-rules.md; provisional, 2026-12-13): Lazarus Saturday
+# rule IR-11 (docs/sources/inferred-rules.md; adopted, kept by default 2026-12-22): Lazarus Saturday
 # (-8). The canon reads the day's Book and Gospel there (p487.017-028) and gives the
 # Midday to the feast (p487.005-006), but never says the Saturday's Midday readings are
 # dropped. The Lenten weekdays are the proper alone (maintainer, 2026-12-15: the Companion
@@ -1718,7 +1742,7 @@ _POSITION_IDS = {
         37: 'thirty_seventh_day_of_great_lent', 38: 'thirty_eighth_day_of_great_lent',
         39: 'thirty_ninth_day_of_great_lent', 40: 'fortieth_day_of_great_lent',
     },
-    '{ord} day of the Fast of the Catechumens': {
+    '{ord} day of the Fast of the Catechumens (Arachavorats)': {
         1: 'catechumens_fast_day_1', 2: 'catechumens_fast_day_2', 3: 'catechumens_fast_day_3',
         4: 'catechumens_fast_day_4', 5: 'catechumens_fast_day_5',
     },
@@ -1878,7 +1902,8 @@ _POSITION_FAMILIES = (
     # prints "Forty First day of Great Lent" there; the engine does not serve it, from this
     # rule or from the table (_UNSERVED_POSITION_LABELS). Issue #82, docs section 5.
     ("E", (-48, -9), None, "days", 49, "{ord} day of Great Lent"),
-    ("E", (-69, -65), _MON_TO_FRI, "days", 70, "{ord} day of the Fast of the Catechumens"),
+    ("E", (-69, -65), _MON_TO_FRI, "days", 70,
+     "{ord} day of the Fast of the Catechumens (Arachavorats)"),
     # -- Easter and Eastertide -------------------------------------------------
     ("E", (1, 6), _MON_TO_SAT, "days", 1, "{ord} day of Easter"),
     ("E", (14, 14), _SUN, "sundays", 1,
@@ -2138,7 +2163,8 @@ def _position_observance_id(d: datetime.date):
 # dev/verify_eve_labels.py compares against the source (the calendar rule's own text, not
 # whatever rename is currently being served).
 _EVE_FAMILIES = (
-    ("E",  -70, "eve_of_fast_of_catechumens", "Eve of the Fast of the Catechumens"),
+    ("E",  -70, "eve_of_fast_of_catechumens",
+     "Eve of the Fast of the Catechumens (Arachavorats)"),
     ("E",  -49, "eve_of_great_lent", "Eve of Great Lent"),
     ("E",   -1, "eve_of_the_resurrection", "Eve of the Resurrection of Our Lord Jesus Christ"),
     ("PE",   0, "eve_of_fast_of_prophet_elijah", "Eve of the Fast of the Prophet Elijah"),
@@ -2268,7 +2294,7 @@ def _annunciation_is_canon_settled(d):
        -8  Lazarus Saturday. The canon reads the day's Book and Gospel first
            (p487.017-028) and gives the Midday to the feast (p487.005-006), without
            saying the Saturday's own Midday readings are dropped; that they are read
-           after the proper is inferred rule IR-11, provisional."""
+           after the proper is inferred rule IR-11, kept by default."""
     e_off = (d - calculate_gregorian_easter(d.year)).days
     return e_off not in _ANN_UNSETTLED
 
@@ -4087,6 +4113,36 @@ def _stored_generated_component(name, sid, has_shape):
     return name.find(has_shape)
 
 
+# The Nativity octave reaching into the Fast of the Catechumens (issue #86). "When the year's
+# letter is Ա the Nativity octave takes two days into the fast, and when it is Բ one day"
+# (p464.003-006): with Easter on March 22 in a common year the fast opens on January 12,
+# and January 12 and 13 are both octave days; with Easter on March 23 in a common year, or
+# March 22 in a leap year, it opens on January 13, the octave's last day. The octave is
+# kept there "with office and Liturgies" (p464.006-007), so the table's stored octave day
+# stays, readings and name; but the Second Volume names the fast as well, first:
+# «12. Բշ. ԱԿ. պահոց։ Եօթներորդ օր Ծննդեան» and «13. Գշ. ԲՁ. պահոց։ Ութերորդ օր Ծննդեան»
+# (p557.011-014). So there the fast's day is served ahead of the octave's, the one place two
+# position components stand in one name. 8 days in 1924-2532 (January 12 and 13 of the
+# four common years with Easter on March 22), the first 2285-01-12; the one-day case falls
+# in no year of the range.
+_FAST_OVER_OCTAVE = (
+    frozenset(_POSITION_IDS["{ord} day of the Fast of the Catechumens (Arachavorats)"].values()),
+    frozenset(_POSITION_IDS["{ord} day of Nativity"].values()),
+)
+_OCTAVE_DAY_TEXTS = frozenset(
+    f"{_ORDINAL_WORDS[n - 1]} day of Nativity" for n in _POSITION_IDS["{ord} day of Nativity"])
+
+
+def _fast_over_octave(stored, d) -> bool:
+    """True where ``d``'s position rule names a day of the Fast of the Catechumens and the
+    stored position component ``stored`` is a day of the Nativity octave: the two are both
+    served, the fast first (see _FAST_OVER_OCTAVE)."""
+    fast_ids, octave_ids = _FAST_OVER_OCTAVE
+    return (_position_observance_id(d) in fast_ids
+            and (stored in _OCTAVE_DAY_TEXTS
+                 or _OBSERVANCE_CATALOG.id_of(stored) in octave_ids))
+
+
 def _apply_position_label(label: str, d: datetime.date, readings=None) -> str:
     """Head ``label`` with ``d``'s regenerated calendar-position label.
 
@@ -4157,6 +4213,12 @@ def _apply_position_label(label: str, d: datetime.date, readings=None) -> str:
         resolved = _resolve_generated_text(
             position, readings, "position", coordinate if agrees else None,
             declared if agrees else None)
+    if stored is not None and _fast_over_octave(stored, d):
+        # Not a disagreement but two observances of the day: the fast's day is served
+        # ahead of the stored octave day, as the Second Volume prints them (#86).
+        fast = position if readings is None else _resolve_generated_text(
+            position, readings, "position", coordinate, declared)
+        return name.with_head(fast).render()
     if stored is not None:
         # Only a catalogued RENAME (resolution produced something other than the rule's
         # own literal) may touch a stored component. Comparing against ``stored`` instead
@@ -4239,16 +4301,23 @@ def _is_position_component(component: str) -> bool:
 
 
 def _apply_eve_label(label: str, d: datetime.date, readings=None) -> str:
-    """Append ``d``'s regenerated ``Eve of ...`` component to ``label``.
+    """Add ``d``'s regenerated ``Eve of ...`` component to ``label``, last or first.
 
     The source prints the eve last, after the commemoration, so this appends where
-    :func:`_apply_position_label` prepends. A name that already carries an eve keeps it
-    untouched -- either the table kept it (every year sharing the key agreed) or a
-    composite named the day, and in both cases the stored wording is normally the
-    validated one, trusted over a fresh recomputation for the same reason
-    :func:`_apply_position_label` trusts a stored position component. The one exception is
-    a catalogued rename (``readings`` lets :func:`_resolve_generated_text` find one), which
-    overrides even a stored eve component.
+    :func:`_apply_position_label` prepends -- except on a day of the Nativity octave, where
+    the Second Volume prints the eve first: «11. Կիր. ԱՁ. Բարեկենդան Առաջաւորի պահոցն։
+    Վեցերորդ օր Ծննդեան» (p557.008-010), «13. Կիր. ԱՁ. Բարեկենդան Առաջաւորի պահոց։ Ը. օր
+    Ծննդեան եւ Թըլփատութիւն» (p562.006-008); also p560.026-028. There the eve is put at
+    the head.
+
+    A name that already carries an eve keeps its wording -- either the table kept it (every
+    year sharing the key agreed) or a composite named the day, and in both cases the stored
+    wording is normally the validated one, trusted over a fresh recomputation for the same
+    reason :func:`_apply_position_label` trusts a stored position component. The one
+    exception is a catalogued rename (``readings`` lets :func:`_resolve_generated_text`
+    find one), which replaces even a stored eve component. Its place is not kept: on a
+    Nativity octave day a stored eve is moved to the head as well (no day in 1924-2532 has
+    one stored there; ``tests/test_fast_over_octave.py`` calls this with one).
 
     ``readings`` behaves exactly as it does for :func:`_apply_position_label`, and the
     coordinate guard documented there applies here too, against the stored eve component.
@@ -4269,11 +4338,22 @@ def _apply_eve_label(label: str, d: datetime.date, readings=None) -> str:
             declared if agrees else None)   # see _apply_position_label's note
     else:
         stored, resolved = name.find(_is_eve_component), eve
+    first = name.has(_is_octave_day_component)
     if stored is not None:
         if resolved != eve:                       # see _apply_position_label
             name = name.replace(lambda p: p == stored, resolved)
+            stored = resolved
+        if first:
+            name = name.without((stored,)).with_head(stored)
         return name.render() or label
-    return name.with_tail(resolved).render()
+    return (name.with_head(resolved) if first else name.with_tail(resolved)).render()
+
+
+def _is_octave_day_component(part) -> bool:
+    """True if ``part`` is a day of the Nativity octave ("Sixth day of Nativity"), by its
+    English or its catalogued id (see _FAST_OVER_OCTAVE)."""
+    return (part in _OCTAVE_DAY_TEXTS
+            or _OBSERVANCE_CATALOG.id_of(part) in _FAST_OVER_OCTAVE[1])
 
 
 def compute_armenian_lectionary(target_date: datetime.date,
@@ -4512,7 +4592,7 @@ _NOTE_ANNUNCIATION_SIXTH_SUNDAY = (
     "Source/Confidence if you need only validated readings.")
 
 _NOTE_ANNUNCIATION_DAY_MIDDAY = (
-    "Readings by inferred rule IR-11 (docs/sources/inferred-rules.md), provisional. The "
+    "Readings by inferred rule IR-11 (docs/sources/inferred-rules.md), kept by default. The "
     "Annunciation (Apr 7) falls on Lazarus Saturday. The Canon of the Annunciation "
     "(Tonatsooyts First Volume pp.486-487) reads the Saturday's morning readings first "
     "and gives the Midday to the feast, but does not say the Saturday's own Midday "
@@ -4540,6 +4620,18 @@ _NOTE_PRESENTATION_ON_BAREKENDAN = (
     "rule the Sunday's morning Gospel, where it has one, is not read. Not "
     "cross-year validated. Filter on Source/Confidence if you need only validated "
     "readings.")
+
+_NOTE_CONCEPTION_ON_WEDNESDAY = (
+    "Readings by inferred rule IR-19 (docs/sources/inferred-rules.md). The Conception of "
+    "the Holy Mother of God (Dec 9) falls on a Wednesday of the Fast of St. James of "
+    "Nisibis. Its canon (Tonats'oyts First Volume p546) closes the Midday with \"and then "
+    "read the day's Book\" (p546.015-017); by this rule that rubric does not reach a "
+    "Wednesday, and the feast's four proper readings are read alone, without the "
+    "Wednesday's own pair (p546.051-056). Not cross-year validated. Filter on "
+    "Source/Confidence if you need only validated readings.")
+
+# Inferred rule id -> the Note that names it, for the embedded feasts (_EMBEDDED_ALONE_ON_WEEKDAY).
+_NOTE_EMBEDDED_INFERRED_RULES = {"IR-19": _NOTE_CONCEPTION_ON_WEDNESDAY}
 
 _NOTE_PRESENTATION_EVE = (
     "Readings for February 13 by the canon of the Presentation of the Lord (Tonats'oyts "
@@ -4688,6 +4780,11 @@ def _tier_embedded_composite(d):
         return None
     entry = _EMBEDDED_FEAST.get((d.month, d.day))
     feast = _catalog_text(*entry) if entry else "Feast"
+    rule = _embedded_inferred_rule(d)
+    if rule is not None:
+        return _TierResult(label=feast, season="Feast", readings=refs,
+                           source="generative-composite", confidence="inferred-rule",
+                           note=_NOTE_EMBEDDED_INFERRED_RULES[rule])
     return _TierResult(label=feast, season="Feast", readings=refs,
                        source="validated-composite")
 

@@ -90,7 +90,7 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 |---|---|---|
 | 2020-01-18, 2020-01-21, 2020-01-23, 2020-10-27 | On a packed saints' day, the second canon's Gospel | oratsoyts.md §5.1 (IR-2) |
 | 2020-02-14 | The Presentation on a Friday: the Friday's two readings, then the feast's | oratsoyts.md §5.4 |
-| 2020-12-09 | The Conception on a Wednesday of St. James's fast: the feast's four alone, without the day's pair that the canon's Midday rubric keeps (p546.015-017) | oratsoyts.md §5.4 |
+| 2020-12-09 | The Conception on a Wednesday of St. James's fast: the feast's four alone, without the day's pair that the canon's Midday rubric keeps (p546.015-017). Since 2026-12-23 the engine serves it so too, by inferred rule IR-19 | oratsoyts.md §5.4 |
 
 ## Antelias 2021
 
@@ -387,7 +387,7 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 
 | Days | What the edition reads | See |
 |---|---|---|
-| 2020-12-09 | The Conception on a Wednesday of St. James's fast: the feast's four alone, without the day's pair that the canon's Midday rubric keeps (p546.015-017) | oratsoyts.md §5.4 |
+| 2020-12-09 | The Conception on a Wednesday of St. James's fast: the feast's four alone, without the day's pair that the canon's Midday rubric keeps (p546.015-017). Since 2026-12-23 the engine serves it so too, by inferred rule IR-19 | oratsoyts.md §5.4 |
 
 ## Etchmiadzin 2025
 

@@ -874,8 +874,8 @@
    "Holy Evangelists Matthew, Mark, Luke and John": "evangelists_matthew_mark",
    "Sts. Longinus the Centurion, Joseph the Father of God, Joseph of Arimathea and Lazarus the Friend of Christ and His Sisters Martha and Mary": "longinus_the_centurion",
    "Sts. Theodoret the Priest of Antioch, Zeno the Soldier, Macarius and Eudoxius, Martyrs of Melitene, and Romulus the Roman Commander": "theodoret_the_priest",
-   "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina": "st_aret_and",
-   "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria": "twelve_holy_doctors",
+   "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina": "st_aret_and",
+   "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria": "twelve_holy_doctors",
    "Sts. Anastasius the Persian Priest, Varus of Egypt, and Theodota the Widow, Her Three Sons and Those Who Were Martyred with Her": "anastasius_the_priest",
    "Sts. Hipparchus and His Companions Who Were Martyred in Samosata, and Sts. Severianus of Sebastia and Babylas and His 84 Disciples": "hipparchus_and_his",
    "St. Hipparchus and His Companions Who Were Martyred in Samosata": "hipparchus_and_his",
@@ -1127,7 +1127,7 @@
    },
    {
     "id": "st_aret_and",
-    "label": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "label": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "order": 22,
     "support_years": 26,
     "anchor": "head",
@@ -1137,7 +1137,7 @@
    },
    {
     "id": "twelve_holy_doctors",
-    "label": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "label": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "order": 23,
     "support_years": 26,
     "anchor": "pin:Sat",

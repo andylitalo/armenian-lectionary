@@ -283,11 +283,11 @@ years — only by reading the source against itself.
 
 | Source | Served | Armenian, and what it shows |
 |---|---|---|
-| `… and the poor mans John and Alexis` | `… the poor men …` | `կամաւոր աղքատացն` — plural. (See the open question below: it is also *voluntary* poor.) |
+| `… and the poor mans John and Alexis` | `… the poor men …` | `կամաւոր աղքատացն` — plural. (Since 2026-12-23 `the Voluntary Poor`: see the answered questions below.) |
 | `… deacons and many faithfuls` | `… many faithful` | `ժողովրդոցն` — the people; `faithfuls` is not an English plural. |
 | `Gregory of Theologian` | `Gregory the Theologian` | `Գրիգորի Աստուածաբանին` — Gregory **the** Theologian. |
 | `Saint Patriarchs Barlaam, …` | `Saints Patriarchs …` | `Սրբոց հայրապետացն` — plural. |
-| `Saint Virgins Juliana and Basilla` | `Saints Virgins …` | `Սրբոց կուսանացն` — plural; and the source itself writes `Saints Virgins Nune and Mane` on other days. |
+| `Saint Virgins Juliana and Basilla` | `Saints Virgins …` | `Սրբոց կուսանացն` — plural; and the source itself writes `Saints Virgins Nune and Mane` on other days. (Since 2026-12-23 `Holy Virgins Juliana and Basilla`, the wording of their packed days: see the answered questions below.) |
 | `Clement the Bishop Rome` | `Clement the Bishop of Rome` | A dropped preposition. |
 | `… and other Nicholas the Bishop …` | `… and the Other Nicholas …` | `միւս Նիկողայոսի` is "**the** other Nicholas" — the English capitalized `Other` (correctly treating it as part of how this second Nicholas is distinguished from the first) but dropped the article the Armenian states. |
 
@@ -296,7 +296,7 @@ years — only by reading the source against itself.
 | Source | Served | Why |
 |---|---|---|
 | `… and Saints Saints Jacoc and Themistocles` | `… and Saints Jacoc …` | The word typed twice. |
-| `Saints St. Aret and His Companions …` | `Saints Aret …` | Two titles stacked on one name. |
+| `Saints St. Aret and His Companions …` | `Saints Aret …` | Two titles stacked on one name. (Since 2026-12-23 `Sts. Arethas (Aret) …`.) |
 | `Discovery of the Holy Cross.` | `Discovery of the Holy Cross` | A trailing period no other component carries; the Armenian `Գիւտ խաչի` has none. |
 | `Begining of the Fast` | `Beginning of the Weekly Fasts` | Plain misspelling; the rest of the change is the §6 disambiguation. |
 | `… Ignatius the Bishop of Antiosh …` | `… of Antioch …` | Ignatius of **Antioch**. |
@@ -632,6 +632,58 @@ Reordered from `[Weekday-genitive] պահք` (`Ուրբաթի պահք`, `Չոր
 convention as the Illuminator fast directly above — a plain editorial word-order preference
 on maintainer-supplied text, on explicit request, with no source text of any kind on either
 side of the change to be consistent or inconsistent with.
+
+### The Fast of the Catechumens keeps its English and gains the Armenian name
+
+`Առաջաւորաց պահք` is served in English as `the Fast of the Catechumens`, the usual English
+name, which does not translate `Առաջաւոր` ("forerunning"). Since 2026-12-23 (maintainer,
+issue #86) the eve and the five days add the name as the Armenian Liturgical Companion
+spells it: `Eve of the Fast of the Catechumens (Arachavorats)`, `First day of the Fast of
+the Catechumens (Arachavorats)` … `Fifth day …`, the parenthesis the catalog already uses
+for `TRANSFIGURATION OF OUR LORD (Vardavar)`. The spelling is the Companion's, `ch` for
+`ջ`, not the `j` of the catalog's other Eastern forms. Six rows, ids unchanged, the
+Armenian unchanged. The templates in `engine._POSITION_FAMILIES` and `_EVE_FAMILIES`
+carry the new text, as the Elijah fast's do.
+
+### The fast on the Nativity octave days it reaches
+
+The Fast of the Catechumens can open inside the Nativity octave: "when the year's letter is
+Ա the octave of the Nativity takes two days into the fast, and when it is Բ one day"
+(p464.003–006). With Easter on March 22 in a common year the fast opens on January 12, so
+January 12 and 13 are both octave days; with Easter on March 23 in a common year, or March
+22 in a leap year, it opens on January 13, the octave's last day. The octave is kept there
+"with office and Liturgies" (p464.006–007), so the day keeps the octave's readings and its
+stored name; but
+the Second Volume prints the fast as well, first: «12. Բշ. ԱԿ. պահոց։ Եօթներորդ օր
+Ծննդեան» and «13. Գշ. ԲՁ. պահոց։ Ութերորդ օր Ծննդեան» (p557.011–014). Since 2026-12-23
+(issue #86) both are served, the fast's day first:
+
+| Date | Served |
+|---|---|
+| 2285-01-12 | `First day of the Fast of the Catechumens (Arachavorats) — Seventh day of Nativity` |
+| 2285-01-13 | `Second day of the Fast of the Catechumens (Arachavorats) — Eighth day of Nativity — Feast of the Naming of Our Lord Jesus Christ` |
+
+and the same on January 12 and 13 of 2353, 2437 and 2505: 8 days in 1924–2532, none in the
+reference years. The one-day case (January 13 alone) falls in no year of the range. It is
+the one place two position components stand in one name (`engine._fast_over_octave`);
+elsewhere a stored position component is kept alone. The issue named January 13 only; the
+print names the fast on the 12th too.
+
+The fast's eve, its Barekendan, can fall on an octave day too, and there the Second
+Volume prints it first: «11. Կիր. ԱՁ. Բարեկենդան Առաջաւորի պահոցն։ Վեցերորդ օր Ծննդեան»
+(p557.008–010), «13. Կիր. ԱՁ. Բարեկենդան Առաջաւորի պահոց։ Ը. օր Ծննդեան եւ Թըլփատութիւն»
+(p562.006–008), and «12. … Բարեկենդան Առաջաւորի պահոցն։ - Է. օր ծննդեան» (p560.026–028).
+Since 2026-12-23 the eve is served first on those days, and last everywhere else:
+
+| Date | Served |
+|---|---|
+| 2285-01-11 | `Eve of the Fast of the Catechumens (Arachavorats) — Sixth day of Nativity` |
+| 2008-01-13 | `Eve of the Fast of the Catechumens (Arachavorats) — Eighth day of Nativity — Feast of the Naming of Our Lord Jesus Christ` |
+
+January 11 of 2285, 2353, 2437 and 2505 and January 13 of 2008, 2160, 2228, 2380, 2391,
+2475 and 2532: 11 days in 1924–2532, names only. sacredtradition.am prints the eve last on
+2008-01-13 ("… — Eve of Fast of Catechumens"); the print is followed
+(`engine._apply_eve_label`).
 
 ### Lazarus Saturday is not the Forty First day of Great Lent
 
@@ -1837,13 +1889,24 @@ These are recorded in `dev/observance_name_review.tsv` with `status = review`. T
 as published until someone who reads Armenian decides. Enter the preferred English in the
 `approved_en` column of that file.
 
-Three are still open:
+None is still open.
+
+Answered on 2026-12-23 (maintainer), and served:
 
 | Component | Served now | Question |
 |---|---|---|
-| `Saints Aret and His Companions …` | `Sts. Aret and His Companions, …` | `Aret` renders `Խարիթեանցն`; the saint is usually **Arethas** of Najran in English. |
-| `… and the poor men John and Alexis` | `… and the Poor Men John and Alexis` | `կամաւոր աղքատացն` is the **voluntary** poor — perhaps `the Voluntary Poor John and Alexis`. |
-| `The Twelve Holy Doctors of Church: …` | `The Twelve Holy Doctors of Church: …` | `of Church` wants an article — `of the Church`. Also the longest name served, 289 characters. |
+| `Saint Virgins Juliana and Basilla` and the two packed days that begin with them | `Holy Virgins Juliana and Basilla` on all three (`Holy Virgins Juliana and Basilla, and Sts. Abraham and Khoren, …`; `Holy Virgins Juliana and Basilla, and Holy Virgins Indes and Domna, …`) | Their own day read `Sts. Virgins`, the packed days `The Holy Virgins`, over the same Armenian head (`Սրբոց կուսանացն Յուլիանեայ եւ Վասիլուհւոյ`). One wording, as `Holy Virgins Indes and Domna`. |
+| `Saints Aret and His Companions …` | `Sts. Arethas (Aret) and His Companions, …` | `Aret` renders `Խարիթեանցն`; the saint is **Arethas** of Najran in English. `Aret`, the source's form, is kept in parentheses. |
+| `… and the poor men John and Alexis` | `… and the Voluntary Poor John and Alexis` | `կամաւոր աղքատացն` is the **voluntary** poor. |
+| `The Twelve Holy Doctors of Church: …` | `The Twelve Holy Doctors of the Church: …` | `of Church` wanted an article. The Armenian (`վարդապետացն`) has no word for "Church"; it is kept, as `Doctors` alone reads as medical. The name stays the longest served. |
+| `… Aristakes, Vrtanes, Housik, …` | unchanged | `Housik` (Յուսիկ), not Wikipedia's `Husik`: the catalog writes `ou` for ու (§0). |
+| `Saints Eugenios, Makarios, Valerian, Candidus and Aquila` | unchanged | The Orthodox group of Trebizond is four, without Macarius; the Armenian names all five (`Եւգինէոսի, Մակարիոսի, Վաղերիոսի, Կանդիտոսի եւ Ակիւղասայ`), and the Armenian governs. |
+
+The nine other questions `dev/observance_name_review.py` still listed as open were closed the
+same day, their answers already served: the Cornelius rows (one observance, both source
+spellings), the two Gregory the Wonderworker lines (their Armenian names different
+companions, so two printed lines), `the Other Nicholas`, `the Pit`, `Herbivorous`, the
+Second and Sixth Sundays of Lent (§5) and `Fast day` (below). Each row's note says so.
 
 The others first listed here are answered by the names now served: Hakovik, Theodore, the
 Holy Martyrs, Vartan and Nicaea through the Companion's wording (§0), the rest by earlier

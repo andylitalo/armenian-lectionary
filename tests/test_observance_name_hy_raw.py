@@ -94,7 +94,10 @@ HY_CONTRADICTION_CEILING = int(os.environ.get("HY_CONTRADICTION_CEILING", "3"))
 HY_OMISSION_CEILING = int(os.environ.get("HY_OMISSION_CEILING", "2"))
 
 # Days carrying the right components in a different order. Monotonic DOWN.
-HY_ORDER_CEILING = int(os.environ.get("HY_ORDER_CEILING", "1"))
+# 1 -> 2 (2026-12-23): 2008-01-13 serves the Barekendan of the Catechumens ahead of the
+# Nativity octave day, as the Second Volume prints it (p562.006-008); sacredtradition.am
+# prints it last. The other is 2010-02-14.
+HY_ORDER_CEILING = int(os.environ.get("HY_ORDER_CEILING", "2"))
 
 # Days where the source states a component the engine deliberately does not serve. Two
 # families, both declared:

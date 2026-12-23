@@ -58,8 +58,10 @@ DIRECTORY = {"second-volume-cycle"}
 # February 14ths on the Bun Barekendan Sunday are served by inferred rule IR-7
 # (dev/source_corrections.INFERRED_RULE_ADDITIONS): 9385 / 9496 = 98.83%. And the
 # Presentation on the Second Sunday of Lent (2016-02-14) is served by the provisional
-# inferred rule IR-10: 9384 / 9496 = 98.82%.
-COVERAGE_PCT_FLOOR = float(os.environ.get("COVERAGE_PCT_FLOOR", "98.82"))
+# inferred rule IR-10: 9384 / 9496 = 98.82%. And the Conception on a Wednesday (2009,
+# 2015, 2020, 2026-12-09) is read alone by inferred rule IR-19, without the day's pair the
+# source adds (dev/source_corrections.INFERRED_RULE_REMOVALS): 9380 / 9496 = 98.78%.
+COVERAGE_PCT_FLOOR = float(os.environ.get("COVERAGE_PCT_FLOOR", "98.77"))
 # Lower bound on processed reference days; guards against silent data loss.
 EXPECTED_TOTAL_DAYS = int(os.environ.get("EXPECTED_TOTAL_DAYS", "9495"))
 # Floor on the fraction of all days that ship ANY readings (validated + best-guess).

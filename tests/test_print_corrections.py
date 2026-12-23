@@ -605,8 +605,8 @@ class TestPresentationOnAWeekday(unittest.TestCase):
 
 
 class TestAnnunciationOnLazarusSaturday(unittest.TestCase):
-    """Inferred rule IR-11 (docs/sources/inferred-rules.md), provisional, adopted
-    2026-12-13 under the same stance as IR-10. On Lazarus Saturday the canon reads the
+    """Inferred rule IR-11 (docs/sources/inferred-rules.md), adopted 2026-12-13 under the
+    same stance as IR-10 and kept by default since 2026-12-22. On Lazarus Saturday the canon reads the
     day's Book and Gospel first (p487.017-028) and gives the Midday to the feast
     (p487.005-006); it never says the Saturday's Midday readings are dropped. So they are
     read after the Annunciation's seven, as the Armenian Liturgical Companion has
@@ -646,15 +646,15 @@ class TestInferredRuleDaysSayWhichRule(unittest.TestCase):
 
     # IR-1 has sixteen days in all; five fall in the months this scan visits (the summer).
     EXPECTED = {"IR-1": 5, "IR-3": 156, "IR-4": 7, "IR-5": 20, "IR-7": 26, "IR-10": 50,
-                "IR-11": 22}
+                "IR-11": 22, "IR-19": 76}
 
     def test_counts_and_notes(self):
         import re
         counts = {}
         d, end = datetime.date(2001, 1, 1), datetime.date(2532, 12, 31)
-        # Only the days these rules can reach: Jan 13, Feb 14, Apr 7, and the summer.
+        # Only the days these rules can reach: Jan 13, Feb 14, Apr 7, Dec 9 and the summer.
         while d <= end:
-            if (d.month, d.day) in ((1, 13), (2, 14), (4, 7)) or d.month in (7, 8):
+            if (d.month, d.day) in ((1, 13), (2, 14), (4, 7), (12, 9)) or d.month in (7, 8):
                 res = engine._compute_lectionary(d)
                 if res.get("Confidence") == "inferred-rule":
                     self.assertIn("docs/sources/inferred-rules.md", res["Note"], d)
@@ -666,9 +666,10 @@ class TestInferredRuleDaysSayWhichRule(unittest.TestCase):
     def test_no_other_day_in_the_served_range_is_so_labelled(self):
         got = [d.isoformat() for d in _days()
                if engine._compute_lectionary(d).get("Confidence") == "inferred-rule"]
-        self.assertEqual(got, ["2001-04-07", "2008-01-13", "2010-02-14", "2010-08-06",
-                               "2015-08-05", "2015-08-07", "2016-02-14", "2019-04-07",
-                               "2021-02-14", "2021-08-06", "2026-08-05", "2026-08-07",
+        self.assertEqual(got, ["2001-04-07", "2008-01-13", "2009-12-09", "2010-02-14",
+                               "2010-08-06", "2015-08-05", "2015-08-07", "2015-12-09",
+                               "2016-02-14", "2019-04-07", "2020-12-09", "2021-02-14",
+                               "2021-08-06", "2026-08-05", "2026-08-07", "2026-12-09",
                                "2027-02-14"])
 
 
@@ -821,9 +822,10 @@ class TestTheMarianFeastsKeepTheDaysPairAtMidday(unittest.TestCase):
     after the Assumption, which the print sets out week by week in the same form (the
     Friday after the Assumption p527.042-047; the Advent Friday p545.054-059; the
     Wednesday of St. James's fast p546.051-056). The Antelias and Etchmiadzin Օրացոյցներ
-    that print the feast's four alone on such a Wednesday or Friday depart from the print
+    that print the feast's four alone on such a Friday depart from the print
     (docs/verification/oratsoyts.md 5.4); inferred rule IR-8, which followed them, was
-    withdrawn on 2026-12-11."""
+    withdrawn on 2026-12-11. The Conception on a Wednesday is the one exception, read
+    alone by inferred rule IR-19 (TestTheConceptionOnAWednesdayIsReadAlone)."""
 
     CONCEPTION = ["Song of Solomon 6.3-8", "Malachi 3.1-2",
                   "St. Paul's Epistle to the Galatians 3.24-29", "Luke 1.39-56"]
@@ -841,10 +843,6 @@ class TestTheMarianFeastsKeepTheDaysPairAtMidday(unittest.TestCase):
         self.assertEqual(res["ReadingsList"], _as_served(feast + pair, iso), iso)
         self.assertEqual(res["Source"], "validated-composite", iso)
         self.assertNotEqual(res.get("Confidence"), "inferred-rule", iso)
-
-    def test_the_conception_on_a_wednesday_of_st_jamess_fast(self):
-        for iso in ("2009-12-09", "2015-12-09", "2020-12-09", "2026-12-09"):
-            self._check(iso, self.CONCEPTION, self.ADVENT_WEDNESDAY)
 
     def test_the_conception_on_an_advent_friday(self):
         for iso in ("2005-12-09", "2011-12-09", "2016-12-09", "2022-12-09"):
@@ -869,6 +867,63 @@ class TestTheMarianFeastsKeepTheDaysPairAtMidday(unittest.TestCase):
                 # Isaiah as the print numbers it (p527.055; the source's is 13.2-11).
                 "Isaiah 13.1-11", "St. Paul's Second Epistle to the Corinthians 7.4-16",
                 "Mark 7.31-37"], iso), iso)
+
+
+class TestTheConceptionOnAWednesdayIsReadAlone(unittest.TestCase):
+    """Inferred rule IR-19 (docs/sources/inferred-rules.md; adopted 2026-12-23). The
+    Conception's canon closes the Midday with «Եւ ապա զաւուր գիրքն կարդա» (p546.015-017),
+    which on a fast weekday adds the day's pair. On a Wednesday the feast's four are read
+    alone, without the Wednesday's own pair (p546.051-056): the print does not name the
+    case, and the Antelias and Etchmiadzin Օրացոյցներ for 2020-12-09, the Etchmiadzin one
+    for 2015-12-09, the Armenian Liturgical Companion and the Ճաշոց's list of the
+    weekdays that read the feast's own Book and Gospel all have the feast alone.
+    sacredtradition.am serves the pair on the four cached Wednesdays; the difference is
+    registered in dev/source_corrections.INFERRED_RULE_REMOVALS. The Friday keeps its pair
+    (TestTheMarianFeastsKeepTheDaysPairAtMidday)."""
+
+    CONCEPTION = TestTheMarianFeastsKeepTheDaysPairAtMidday.CONCEPTION
+    WEDNESDAYS = ("2009-12-09", "2015-12-09", "2020-12-09", "2026-12-09")
+
+    def test_the_cached_wednesdays(self):
+        for iso in self.WEDNESDAYS:
+            res = _served(iso)
+            self.assertEqual(res["ReadingsList"], _as_served(self.CONCEPTION), iso)
+            self.assertEqual((res["Source"], res["Confidence"]),
+                             ("generative-composite", "inferred-rule"), iso)
+            self.assertIn("inferred rule IR-19", res["Note"], iso)
+            self.assertTrue(res["Liturgical Day"].startswith(
+                "Third day of the Fast of St. James"), iso)
+
+    def test_every_wednesday_in_range(self):
+        wednesdays = 0
+        for y in range(1924, 2533):
+            d = datetime.date(y, 12, 9)
+            res = engine._compute_lectionary(d)
+            if d.weekday() == 2:
+                wednesdays += 1
+                self.assertEqual(res["ReadingsList"], self.CONCEPTION, y)
+                self.assertEqual(res["Confidence"], "inferred-rule", y)
+            else:
+                self.assertNotEqual(res.get("Confidence"), "inferred-rule", y)
+        self.assertEqual(wednesdays, 88)
+
+    def test_the_wednesdays_pair_is_read_on_no_december_9(self):
+        pair = TestTheMarianFeastsKeepTheDaysPairAtMidday.ADVENT_WEDNESDAY
+        for y in range(1924, 2533):
+            got = _served(f"{y}-12-09")["ReadingsList"]
+            for r in _as_served(pair):
+                self.assertNotIn(r, got, y)
+
+    @requires_reference_cache
+    def test_the_removal_is_registered_against_the_source(self):
+        removed = source_corrections.INFERRED_RULE_REMOVALS
+        self.assertEqual(sorted(i for i, v in removed.items() if v[0] == "IR-19"),
+                         list(self.WEDNESDAYS))
+        for iso in self.WEDNESDAYS:
+            self.assertEqual(
+                _as_served(source_corrections.apply_inferred_rules(
+                    iso, reference_day(iso)["readings"]), iso),
+                _served(iso)["ReadingsList"], iso)
 
 
 if __name__ == "__main__":
