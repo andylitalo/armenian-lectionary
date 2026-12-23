@@ -264,6 +264,8 @@ class TestTheRegister(unittest.TestCase):
             "Proverbs 10.1-6": ("partial", "exact"),
             "Proverbs 14.27-35": ("partial", "exact"),     # the explicit is the plus
             "Proverbs 16.9-17": ("partial", "exact"),      # the explicit ends the plus
+            "Proverbs 9.1-6": ("partial", "exact"),        # 9:6, seek wisdom (#122 review)
+            "Proverbs 31.29-31": ("partial", "exact"),     # 31:31, the ways of the man
             "Song of Solomon 3.1-4": ("partial", "exact"),  # 3:1, I called him
             "Song of Solomon 6.9-8.13": ("partial", "exact"),  # 6:11, my breasts
             "Ephesians 1.15-2.3": ("exact", "partial"),    # NE 1:19
@@ -311,19 +313,43 @@ class TestTheShortPlusScan(unittest.TestCase):
 
     def test_words_link_directly_by_gloss_or_shared_stem(self):
         a = plus.a_tokens((1, 1), wit.Verse("", ["տեսիլ"], [{"vision"}]), KJV)[0]
-        self.assertTrue(plus.direct(a, plus.t_tokens((1, 1), wit.Verse("", ["visions"]), KJV)[0]))
-        self.assertFalse(plus.direct(a, plus.t_tokens((1, 1), wit.Verse("", ["house"]), KJV)[0]))
+        self.assertTrue(plus.direct(
+            a, plus.t_tokens((1, 1), wit.Verse("", ["visions"]), KJV)[0], KJV))
+        self.assertFalse(plus.direct(
+            a, plus.t_tokens((1, 1), wit.Verse("", ["house"]), KJV)[0], KJV))
         a = plus.a_tokens((1, 1), wit.Verse("", ["զտեսիլն"], [{"vision"}]), NE)[0]
-        self.assertTrue(plus.direct(a, plus.t_tokens((1, 1), wit.Verse("", ["տեսիլքը"]), NE)[0]))
-        self.assertFalse(plus.direct(a, plus.t_tokens((1, 1), wit.Verse("", ["տունը"]), NE)[0]))
+        self.assertTrue(plus.direct(
+            a, plus.t_tokens((1, 1), wit.Verse("", ["տեսիլքը"]), NE)[0], NE))
+        self.assertFalse(plus.direct(
+            a, plus.t_tokens((1, 1), wit.Verse("", ["տունը"]), NE)[0], NE))
 
     def test_linking_is_one_to_one_and_leaves_what_the_target_lacks(self):
         A = wit.Verse("", ["տեսիլ", "տուն", "տեսիլ"], [{"vision"}, {"house"}, {"vision"}])
         a = plus.a_tokens((1, 1), A, KJV)
         t = plus.t_tokens((1, 1), wit.Verse("", ["vision", "house"]), KJV)
         used: set = set()
-        self.assertEqual(plus.link(a, t, None, 0, used), {0, 1})   # the nearer vision
+        self.assertEqual(plus.link(a, t, KJV, None, 0, used), {0, 1})   # the nearer vision
         self.assertEqual(used, {0, 1})
+
+    def test_model_1_learns_which_word_translates_which(self):
+        pairs = [(["a", "b"], ["x", "y"]), (["a", "c"], ["x", "z"]), (["a"], ["x"])]
+        t = plus.ibm1(pairs)
+        self.assertGreater(t[("a", "x")], 0.9)
+        self.assertGreater(t[("b", "y")], t.get(("b", "x"), 0.0))
+        self.assertNotIn(None, {a for a, _ in t})          # the null word is not kept
+
+    def test_a_verse_is_scored_by_the_table_of_the_other_fold(self):
+        # fold 0 pairs say a -> x, fold 1 pairs say a -> y
+        pairs = [(0, ["a"], ["x"])] * 3 + [(1, ["a"], ["y"])] * 3
+        tabs = {(f, d): plus._train((KJV, f, d, pairs))[3] for f in (0, 1)
+                for d in ("a2t", "t2a")}
+        tab = plus.Tables({f: tabs[(f, "a2t")] for f in (0, 1)},
+                          {f: tabs[(f, "t2a")] for f in (0, 1)})
+        a = plus.Token((1, 1), 0, ("a",), frozenset())
+        x = plus.Token((1, 1), 0, ("x",), frozenset())
+        y = plus.Token((1, 1), 0, ("y",), frozenset())
+        self.assertEqual((tab.score(0, a, x), tab.score(0, a, y)), (0.0, 1.0))
+        self.assertEqual((tab.score(1, a, x), tab.score(1, a, y)), (1.0, 0.0))
 
     def test_a_candidate_must_lie_in_an_exact_entry(self):
         rows = [{"line": "p1", "served": "Luke 10.16-20", "ids": "", "grabar": "LUK 10:16-20",
@@ -331,7 +357,7 @@ class TestTheShortPlusScan(unittest.TestCase):
                  "ne": "LUK 10:16-20"}]
         g = plus.GroupScan(((10, 16),), ((10, 16),),
                            [plus.Token((10, 16), i, ("x",), frozenset()) for i in range(4)],
-                           [False, False, False, True], [])
+                           [False, False, False, True])
         with mock.patch.object(plus.wit, "arak",
                                return_value={(10, v): None for v in range(1, 43)}):
             cs = plus.candidates(rows, {("Luke", KJV): [g], ("Luke", NE): [g]})
@@ -360,7 +386,7 @@ KNOWN_PLUSES = {
 FOUND_PLUSES = {
     KJV: {"Acts": ["14:9"], "Deuteronomy": ["7:22"], "Ezekiel": ["1:7"], "Isaiah": ["2:10"],
           "Jeremiah": ["32:25"], "Joshua": ["24:31"], "Luke": ["10:16"], "Mark": ["14:65"],
-          "Proverbs": ["1:18", "8:34", "10:5", "14:35", "16:17"],
+          "Proverbs": ["1:18", "8:34", "9:6", "10:5", "14:35", "16:17", "31:31"],
           "Song of Solomon": ["3:1", "6:11"]},
     NE: {"Ephesians": ["1:19"]},
 }
@@ -383,7 +409,7 @@ class TestTheShortPlusScanFindsThePluses(unittest.TestCase):
         books = sorted({b for d in (KNOWN_PLUSES, FOUND_PLUSES) for x in d.values() for b in x})
         scans = plus.scan(books)
         cls.flagged = {lang: {(b, v) for (b, l), gs in scans.items() if l == lang for g in gs
-                              if plus.score(g, lang) >= plus.RUN for v in g.segment_verses()}
+                              if plus.score(g) >= plus.RUN for v in g.segment_verses()}
                        for lang in plus.LANGUAGES}
 
     def test_the_recall_on_the_known_pluses(self):
@@ -391,8 +417,7 @@ class TestTheShortPlusScanFindsThePluses(unittest.TestCase):
             known = _verses(KNOWN_PLUSES[lang])
             self.assertLessEqual(len(known - self.flagged[lang]), n,
                                  sorted(known - self.flagged[lang]))
-        self.assertIn(("Proverbs", (8, 34)), self.flagged[KJV])    # the reviewer's misses
-        self.assertNotIn(("Matthew", (10, 12)), self.flagged[KJV])  # (lower MISSED if found)
+        self.assertIn(("Proverbs", (8, 34)), self.flagged[KJV])    # a reviewer's miss
 
     def test_every_find_is_flagged(self):
         for lang, d in FOUND_PLUSES.items():

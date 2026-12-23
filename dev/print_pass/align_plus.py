@@ -30,6 +30,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass, field
 from typing import NamedTuple
 
 from . import align_map as am
@@ -38,7 +39,7 @@ from . import align_witness as wit
 LANGUAGES = (am.KJV, am.NE)
 RUN = 2.5
 PENALTY = 0.5
-FREE = {am.KJV: 0.5, am.NE: 0.5}
+FREE = 0.5
 LINK_FLOOR = 0.15
 ITERATIONS = 5
 PRUNE = 0.01
@@ -220,19 +221,20 @@ def tables(lang: str, books=None) -> Tables:
 
 # --------------------------------------------------------------------------- linking
 
-def direct(x: Token, y: Token) -> bool:
-    """A link without the table: a shared key (the gloss's, for the KJV), or for an
-    Armenian target (NE), a shared stem: the first three letters of the four-letter keys."""
+def direct(x: Token, y: Token, lang: str) -> bool:
+    """A link without the table: a shared key (the gloss's, for the KJV), or for NE, a
+    shared stem: the first three letters of the four-letter keys."""
     if x.direct & y.direct:
         return True
-    if len(y.keys[0]) and not y.keys[0].isascii():
+    if lang == am.NE:
         a, b = x.keys[0], y.keys[0]
         n = next((k for k, (p, q) in enumerate(zip(a, b)) if p != q), min(len(a), len(b)))
         return n >= 3
     return False
 
 
-def link(a: list[Token], t: list[Token], tab: Tables | None, f: int, used: set) -> set[int]:
+def link(a: list[Token], t: list[Token], lang: str, tab: Tables | None, f: int,
+         used: set) -> set[int]:
     """Competitive linking: the indexes into ``a`` linked to a token of ``t`` whose index is
     not in ``used`` (updated). Strongest first, a direct key counting 1.0; ties go to the
     nearer place in the two sequences."""
@@ -241,7 +243,7 @@ def link(a: list[Token], t: list[Token], tab: Tables | None, f: int, used: set) 
         for j, y in enumerate(t):
             if j in used:
                 continue
-            s = 1.0 if direct(x, y) else (tab.score(f, x, y) if tab else 0.0)
+            s = 1.0 if direct(x, y, lang) else (tab.score(f, x, y) if tab else 0.0)
             if s >= LINK_FLOOR:
                 pairs.append((-s, abs(i / max(1, len(a)) - j / max(1, len(t))), i, j))
     pairs.sort()
@@ -266,12 +268,14 @@ def segment(linked: list[bool], penalty: float = PENALTY) -> tuple[float, int, i
     return best
 
 
-class GroupScan(NamedTuple):
+@dataclass
+class GroupScan:
+    """One verse group, linked: ``scan_book`` fills ``linked`` in two passes, then ``free``."""
     verses: tuple             # the 1895 verses of the group
     targets: tuple            # its target verses
     tokens: list[Token]       # the 1895 content words, in order
     linked: list[bool]
-    free: list[Token]         # the target verses' content words left unlinked
+    free: list[Token] = field(default_factory=list)  # target content words left unlinked
 
     def segment(self) -> tuple[float, int, int]:
         return segment(self.linked)
@@ -296,11 +300,11 @@ def scan_book(book: str, lang: str, tab: Tables | None) -> list[GroupScan]:
         a = [x for v in As for x in a_tokens(v, A[v], lang)]
         flat = [(k, j) for k in Ts for j in range(len(ttok[k]))]
         used: set = set()
-        done = link(a, [ttok[k][j] for k, j in flat], tab, fold(As[0]), used)
+        done = link(a, [ttok[k][j] for k, j in flat], lang, tab, fold(As[0]), used)
         for n in used:
             k, j = flat[n]
             tused[k].add(j)
-        out.append(GroupScan(As, Ts, a, [i in done for i in range(len(a))], []))
+        out.append(GroupScan(As, Ts, a, [i in done for i in range(len(a))]))
     # A word left over may link to what a neighbouring target verse left.
     for gi, g in enumerate(out):
         if g.targets:
@@ -315,7 +319,7 @@ def scan_book(book: str, lang: str, tab: Tables | None) -> list[GroupScan]:
                 break
             free = [j for j in range(len(ttok[k])) if j not in tused[k]]
             used = set()
-            done = link([g.tokens[n] for n in left], [ttok[k][j] for j in free], tab,
+            done = link([g.tokens[n] for n in left], [ttok[k][j] for j in free], lang, tab,
                         fold(g.verses[0]), used)
             for n in used:
                 tused[k].add(free[n])
@@ -349,10 +353,10 @@ def scan(books, langs=LANGUAGES, tabs: dict | None = None) -> dict:
                                                               for lang in langs])}
 
 
-def score(g: GroupScan, lang: str) -> float:
+def score(g: GroupScan) -> float:
     """The group's segment, less ``FREE`` for each target word left unlinked: words the
     1895 has and the target lacks, not words each has the other lacks (a rewording)."""
-    return g.segment()[0] - FREE[lang] * len(g.free)
+    return g.segment()[0] - FREE * len(g.free)
 
 
 def range_verses(book: str, spans) -> set:
@@ -382,7 +386,7 @@ def candidates(rows: list[dict], scans: dict, run: float = RUN) -> list[dict]:
     out = []
     for (book, lang), ents in sorted(by_book.items()):
         for g in scans.get((book, lang), []):
-            sc = score(g, lang)
+            sc = score(g)
             if sc < run:
                 continue
             seg = g.segment_verses()
@@ -410,7 +414,7 @@ def sheet_lines(c: dict) -> list[str]:
     seg = {(x.verse, x.index): ok for x, ok in zip(g.tokens[i:j + 1], g.linked[i:j + 1])}
     out = [f"## {book} {' '.join(f'{c}:{v}' for c, v in g.verses)} -> {lang} "
            f"{' '.join(f'{c}:{v}' for c, v in g.targets) or '(none)'}  score {sc:g}-"
-           f"{FREE[lang]:g}x{len(g.free)}={c['score']:g}",
+           f"{FREE:g}x{len(g.free)}={c['score']:g}",
            "   entries: " + "; ".join(s + (f" [{ids}]" if ids else "") for s, ids in c["entries"])]
     for v in g.verses:
         words = []
