@@ -107,16 +107,10 @@ FIELDS = ("status", "days", "last", "source_en", "id", "is_fast", "is_comm",
 # Open questions -- keyed by the SOURCE spelling, so they survive a correction landing.
 # Each is a name that reads oddly but that nothing available settles: the Armenian is
 # itself a transliteration, or the awkwardness is the source's English style rather than
-# an error. They are deliberately NOT corrected; this is the list to review. The others
-# once listed here were closed on 2026-12-23 (maintainer): each row's note in
-# observance_name_review.tsv says how, and docs/observance-name-corrections.md records it.
-OPEN_QUESTIONS = {
-    "Saint Virgins Juliana and Basilla":
-        "possible duplicate: the same two saints are also named 'The Holy Virgins Juliana "
-        "and Basilla' elsewhere in the corpus (a different phrasing, never published "
-        "alone). Same commemoration worded inconsistently across years, or two different "
-        "occasions?",
-}
+# an error. They are deliberately NOT corrected; this is the list to review. None is open:
+# the last fifteen were closed on 2026-12-23 (maintainer), and each row's note in
+# observance_name_review.tsv says how; docs/observance-name-corrections.md records them.
+OPEN_QUESTIONS = {}
 
 # Why a row has no ``id`` -- keyed by the SOURCE spelling, like OPEN_QUESTIONS, so the
 # explanation survives a rebuild. An empty id is a deliberate statement ("this row is not

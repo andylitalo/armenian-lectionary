@@ -1860,14 +1860,14 @@
   "status": "fixed"
  },
  "Saint Virgins Juliana and Basilla": {
-  "approved_en": "Sts. Virgins Juliana and Basilla",
+  "approved_en": "Holy Virgins Juliana and Basilla",
   "approved_hy": "Սրբոց կուսանացն Յուլիանեայ եւ Վասիլուհւոյ",
   "id": "virgins_juliana_and_basilla",
   "is_comm": "x",
   "is_fast": "",
-  "note": "reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it | decided 2026-12-23 (maintainer): one wording on every day, 'Holy Virgins Juliana and Basilla', as 'Holy Virgins Indes and Domna' (Սրբոց կուսանացն, the same Armenian head on all three rows).",
   "source_hy": "Սրբոց կուսանացն Յուլիանեայ եւ Վասիլուհւոյ",
-  "status": "review"
+  "status": "fixed"
  },
  "Saint Zechariah the Prophet": {
   "approved_en": "St. Zechariah the Prophet",
@@ -3420,22 +3420,22 @@
   "status": "fixed"
  },
  "The Holy Virgins Juliana and Basilla, and Saints Abraham and Khoren, Moneyless Physicians Cosmas and Damian, and Theodoron the Martyr": {
-  "approved_en": "The Holy Virgins Juliana and Basilla, and Sts. Abraham and Khoren, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
+  "approved_en": "Holy Virgins Juliana and Basilla, and Sts. Abraham and Khoren, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
   "approved_hy": "Սրբոց կուսանացն Յուլիանեայ եւ Վասիլուհւոյ, նաեւ սրբոցն Աբրահամու եւ Խորենայ եւ անարծաթ բժշկացն Կոզմայի եւ Դամիանոսի եւ Աստուածատրոյ վկային",
   "id": "virgins_juliana_and_basilla_with_abraham_and_khoren",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: hand-composed from its parts' current wording (abraham_and_khoren_moneyless_and_theodoron); a later rename of a part does not reach it; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): \"Priests of Armenia\" dropped (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/december/commemoration-of-sts-abraham-and-khoren-kozma-and-damianos); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "3.0.0: hand-composed from its parts' current wording (abraham_and_khoren_moneyless_and_theodoron); a later rename of a part does not reach it; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): \"Priests of Armenia\" dropped (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/december/commemoration-of-sts-abraham-and-khoren-kozma-and-damianos); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it | decided 2026-12-23 (maintainer): one wording on every day, 'Holy Virgins Juliana and Basilla', as 'Holy Virgins Indes and Domna' (Սրբոց կուսանացն, the same Armenian head on all three rows).",
   "source_hy": "Սրբոց կուսանացն Յուլիանեայ եւ Վասիլուհւոյ, նաեւ սրբոցն Աբրահամու եւ Խորենայ եւ անարծաթ բժշկացն Կոզմայի եւ Դամիանոսի եւ Աստուածատրոյ վկային",
   "status": "fixed"
  },
  "The Holy Virgins Juliana and Basilla, and Saints virgins Indes and Domna, and Clericus the Priest along with the 20,000 Martyrs of Nicomedia": {
-  "approved_en": "The Holy Virgins Juliana and Basilla, and Holy Virgins Indes and Domna, and Clericus the Priest Along with the 20,000 Martyrs of Nicomedia",
+  "approved_en": "Holy Virgins Juliana and Basilla, and Holy Virgins Indes and Domna, and Clericus the Priest Along with the 20,000 Martyrs of Nicomedia",
   "approved_hy": "Սրբոց կուսանացն Յուլիանեայ եւ Վասիլուհւոյ, Ինդոսի, Դոմնայի եւ Գղերիկոսի քահանային եւ երկուց բիւրոցն, որք այրեցան յեկեղեցին Նիկոմիդացւոց",
   "id": "virgins_juliana_and_basilla_with_indes_domna_and_clericus",
   "is_comm": "x",
   "is_fast": "",
-  "note": "reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it | decided 2026-12-23 (maintainer): one wording on every day, 'Holy Virgins Juliana and Basilla', as 'Holy Virgins Indes and Domna' (Սրբոց կուսանացն, the same Armenian head on all three rows).",
   "source_hy": "Սրբոց կուսանացն Յուլիանեայ եւ Վասիլուհւոյ, Ինդոսի, Դոմնայի եւ Գղերիկոսի քահանային եւ երկուց բիւրոցն, որք այրեցան յեկեղեցին Նիկոմիդացւոց",
   "status": "fixed"
  },

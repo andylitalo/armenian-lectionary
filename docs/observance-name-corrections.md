@@ -287,7 +287,7 @@ years — only by reading the source against itself.
 | `… deacons and many faithfuls` | `… many faithful` | `ժողովրդոցն` — the people; `faithfuls` is not an English plural. |
 | `Gregory of Theologian` | `Gregory the Theologian` | `Գրիգորի Աստուածաբանին` — Gregory **the** Theologian. |
 | `Saint Patriarchs Barlaam, …` | `Saints Patriarchs …` | `Սրբոց հայրապետացն` — plural. |
-| `Saint Virgins Juliana and Basilla` | `Saints Virgins …` | `Սրբոց կուսանացն` — plural; and the source itself writes `Saints Virgins Nune and Mane` on other days. |
+| `Saint Virgins Juliana and Basilla` | `Saints Virgins …` | `Սրբոց կուսանացն` — plural; and the source itself writes `Saints Virgins Nune and Mane` on other days. (Since 2026-12-23 `Holy Virgins Juliana and Basilla`, the wording of their packed days: see the answered questions below.) |
 | `Clement the Bishop Rome` | `Clement the Bishop of Rome` | A dropped preposition. |
 | `… and other Nicholas the Bishop …` | `… and the Other Nicholas …` | `միւս Նիկողայոսի` is "**the** other Nicholas" — the English capitalized `Other` (correctly treating it as part of how this second Nicholas is distinguished from the first) but dropped the article the Armenian states. |
 
@@ -1868,16 +1868,13 @@ These are recorded in `dev/observance_name_review.tsv` with `status = review`. T
 as published until someone who reads Armenian decides. Enter the preferred English in the
 `approved_en` column of that file.
 
-One is still open:
-
-| Component | Served now | Question |
-|---|---|---|
-| `Saint Virgins Juliana and Basilla` | `Sts. Virgins Juliana and Basilla` | The same Armenian head (`Սրբոց կուսանացն Յուլիանեայ եւ Վասիլուհւոյ`) is served as `The Holy Virgins Juliana and Basilla` on the two packed days that begin with it. One wording for both? |
+None is still open.
 
 Answered on 2026-12-23 (maintainer), and served:
 
 | Component | Served now | Question |
 |---|---|---|
+| `Saint Virgins Juliana and Basilla` and the two packed days that begin with them | `Holy Virgins Juliana and Basilla` on all three (`Holy Virgins Juliana and Basilla, and Sts. Abraham and Khoren, …`; `Holy Virgins Juliana and Basilla, and Holy Virgins Indes and Domna, …`) | Their own day read `Sts. Virgins`, the packed days `The Holy Virgins`, over the same Armenian head (`Սրբոց կուսանացն Յուլիանեայ եւ Վասիլուհւոյ`). One wording, as `Holy Virgins Indes and Domna`. |
 | `Saints Aret and His Companions …` | `Sts. Arethas (Aret) and His Companions, …` | `Aret` renders `Խարիթեանցն`; the saint is **Arethas** of Najran in English. `Aret`, the source's form, is kept in parentheses. |
 | `… and the poor men John and Alexis` | `… and the Voluntary Poor John and Alexis` | `կամաւոր աղքատացն` is the **voluntary** poor. |
 | `The Twelve Holy Doctors of Church: …` | `The Twelve Holy Doctors of the Church: …` | `of Church` wanted an article. The Armenian (`վարդապետացն`) has no word for "Church"; it is kept, as `Doctors` alone reads as medical. The name stays the longest served. |

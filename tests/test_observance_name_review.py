@@ -172,10 +172,14 @@ class TestApprovedNames(unittest.TestCase):
                               f"{part!r} is a canon of a packed day with no observance id")
 
     def test_open_questions_are_still_flagged(self):
-        """The unresolved rows keep their question until someone answers it."""
+        """The unresolved rows keep their question until someone answers it. Since
+        2026-12-23 none is open (every question was answered), so the guard is that the
+        review status follows dev/observance_name_review.OPEN_QUESTIONS exactly, rather
+        than that some row carries it."""
+        from dev.observance_name_review import OPEN_QUESTIONS
         open_rows = [r for r in self.rows if r["status"] == "review"]
-        self.assertGreater(len(open_rows), 0,
-                           "the review status was dropped from every row")
+        self.assertEqual(sorted(r["source_en"] for r in open_rows), sorted(OPEN_QUESTIONS),
+                         "the review status does not follow OPEN_QUESTIONS")
         silent = [r["source_en"] for r in open_rows if not r["note"].strip()]
         self.assertEqual(silent[:5], [],
                          f"{len(silent)} rows are marked for review with no question")

@@ -23,7 +23,8 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
   The readings are the octave's, unchanged. 8 days in 1924–2532, the first 2285-01-12.
 - Three English names: "Sts. Arethas (Aret) and His Companions, …" (Խարիթեանցն), "… and the
   Voluntary Poor John and Alexis" (կամաւոր աղքատացն) and "The Twelve Holy Doctors of the
-  Church: …". The ids are unchanged.
+  Church: …"; and "Holy Virgins Juliana and Basilla" on their own day and the two packed days
+  that begin with them (were "Sts. Virgins …" and "The Holy Virgins …"). The ids are unchanged.
 - The `Note` of the Annunciation on Lazarus Saturday says inferred rule IR-11 is kept by
   default (decided 2026-12-22), no longer "provisional".
 
