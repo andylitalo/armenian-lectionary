@@ -92,7 +92,7 @@ class TestTheRegister(unittest.TestCase):
     def test_the_rules_counts(self):
         # The register's basis for each service, as the schema doc states it.
         self.assertEqual(Counter(r["rule"] for r in self.rows),
-                         {"rubric": 1472, "items": 54, "reread": 42, "default": 12})
+                         {"rubric": 1472, "items": 54, "reread": 50, "default": 12})
 
     def test_every_row_resting_on_an_inferred_rule_names_it(self):
         # A row whose service or part rests on an inferred rule says so in its note,
@@ -469,9 +469,10 @@ RECURRING_PARTS = {
 }
 
 # Register repeats in 1924-2532: Services readings beyond one per reading, summed over days
-# (1,947 in 2001-2027). The Annunciation's Midday (7 re-reads) is not among them on the 91
-# days of IR-16 nor on the 267 Fifty Days days (p487.037-038).
-REPEATS = 43778
+# (2,163 in 2001-2027). The Annunciation's Midday (7 re-reads) is not among them on the 91
+# days of IR-16 nor on the 267 Fifty Days days (p487.037-038). Varag's and the Discovery's
+# Midday (4 re-reads each, p536.006, p539.078) are 4,872 of them: 609 days each.
+REPEATS = 48650
 # Days in 1924-2532 with a reading whose basis is our reading of the book, not a rubric:
 # ratchets, which may only go down (457 and 117 days in 2001-2027).
 ITEMS_DAYS_CAP = 10336
@@ -939,6 +940,22 @@ class TestTheEngineServesThem(unittest.TestCase):
         self.assertEqual(r["Services"], [
             {"id": "midday", "name": "Midday Office", "hour": None,
              "readings": [{"index": k, "part": None, "basis": "rubric"} for k in range(4)]}])
+
+    def test_varag_and_the_discovery_read_the_mornings_at_midday(self):
+        # After «Ճաշու ժամամուտ» (p536.003, p539.075) the print reads the morning's psalm,
+        # book and gospel again: «Սաղ. գիրք եւ աւետարան առաւօտեանքն են» (p536.005-006,
+        # Varag) and «Սաղմոս, գիրք, եւ աւետարան առաւօտեանքն են» (p539.077-078, the
+        # Discovery of the Cross). The repeats add nothing to ReadingsList.
+        for day, feast in ((datetime.date(2027, 9, 26), "feast_of_the_holy_cross_of_varag"),
+                           (datetime.date(2027, 10, 24), "discovery_of_the_holy_cross")):
+            for language in ("en", "hy"):
+                with self.subTest(day=day, language=language):
+                    r = self.result(day, language)
+                    self.assertIn(feast, r["ObservanceIds"])
+                    self.assertEqual(len(r["ReadingsList"]), 4)
+                    self.assertEqual(self.shape(r["Services"]), [
+                        ("morning", None, [(k, None, "rubric") for k in range(4)]),
+                        ("midday", None, [(k, None, "reread") for k in range(4)])])
 
     def test_the_client_loop(self):
         r = self.result(datetime.date(2026, 4, 5))

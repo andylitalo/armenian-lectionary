@@ -348,7 +348,7 @@ for s in reading["Services"]:
 
 | Key | Value |
 |---|---|
-| `id`, `name` | the service: `night`, `morning`, `midday` (the Liturgy's readings), `evening`, `lamplighting` (Ճրագալոյց), `prefeast`, or a rite (`blessing_of_water`, `washing_of_feet`, `crucifixion`, `burial`, …); `null` in the last group (below) |
+| `id`, `name` | the service: `night`, `morning`, `midday` (Ճաշու ժամ, the third, sixth and ninth hours said together, then the day's readings: the Liturgy's on a day with a Liturgy, the Book alone on the Lenten fast weekdays and the Friday of the Catechumens fast, none on that fast's Monday to Thursday (p463.081); not the Sixth Hour alone, [one id](docs/sources/tonatsooyts-reading-services.md#is-midday-the-sixth-hour)), `evening`, `lamplighting` (Ճրագալոյց), `prefeast`, or a rite (`blessing_of_water`, `washing_of_feet`, `crucifixion`, `burial`, …); `null` in the last group (below) |
 | `hour` | the hour the book gathers the service at (counted from sunrise: 9 is about 3 pm), or `null` where it prints none |
 | `readings` | the places the service reads a reading, in order |
 | `readings[].index` | the reading's place in `ReadingsList` and `ReadingsRefs` |

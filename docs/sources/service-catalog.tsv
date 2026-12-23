@@ -1,7 +1,7 @@
 id	kind	hy	en	book	note
 night	service	Գիշերային ժամ	Night Office	«՚ի գիշերին» p457.004	the vigil; the book times no hour
 morning	service	Առաւօտեան ժամ	Morning Office	«Առաւօտու» p457.025	also the first readings after morning-office items («ահ.», «Հարց», «Մեծ.», «Մկք.») where no service word precedes
-midday	service	Ճաշու ժամ	Midday Office	«Ճաշու ժամամուտ» p457.056	the Liturgy's readings
+midday	service	Ճաշու ժամ	Midday Office	«Ճաշու ժամամուտ» p457.056	the third, sixth and ninth hours said together, then the day's readings (p466.088), not the Sixth Hour alone: on a day with a Liturgy, the Liturgy's; on the Lenten fast weekdays and the Friday of the Catechumens fast, the Book alone; none on Monday to Thursday of the Catechumens fast («զի ընթերցմունք ոչ գոն», p463.081-083)
 evening	service	Երեկոյեան ժամ	Evening Office	«Յերեկոյին» p459.067	
 lamplighting	service	Ճրագալոյց	Lamplighting	«Ճրագալոյց» p480.012, p550.022	inside it «Ճաշու ժամամուտ» opens its Liturgy (p480.070)
 prefeast	service	Նախատօնակ	Pre-feast Office	«նախատօնակ» p480.084, p550.084	read only after the Ճրագալոյց Liturgy

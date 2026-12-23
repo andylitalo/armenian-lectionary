@@ -161,7 +161,7 @@ STARTS: dict[str, tuple[str, int | None]] = {
     "p458.001": ("blessing_of_water", None),         # «զկնի պատարագին՝ երթիցեն ՚ի ջուրն»
     "p472.004": ("evening", 9),                      # Palm Sunday (decided 2026-12-16)
     "p474.087": ("absolution_of_penitents", 3),
-    "p475.086": ("midday", 6),                       # the third hour went to the penitents
+    "p475.086": ("midday", 6),                       # Great Thursday's Midday, sixth hour
     "p476.040": ("washing_of_feet", 10),
     "p478.037": ("crucifixion", 6),
     "p479.031": ("burial", 10),
@@ -243,6 +243,10 @@ REREADS: list[tuple[str, tuple[str, ...], str, str, int | None, str]] = [
      "«Սաղմոս եւ գիրք առաւօտեանն է»"),
     ("p524.010", ("p523.019-020", "p523.022-023", "p523.024-025"), "evening", "", 10,
      "«Գիրք առաւօտեանն է»"),
+    ("p536.006", ("p535.081", "p535.082-083", "p535.084-085", "p535.086-087"), "midday", "",
+     None, "«Սաղ. գիրք եւ աւետարան առաւօտեանքն են»"),
+    ("p539.078", ("p539.065-066", "p539.067-068", "p539.068-069", "p539.071-072"), "midday",
+     "", None, "«Սաղմոս, գիրք, եւ աւետարան առաւօտեանքն են»"),
 ]
 
 # Decisions for single lines: line -> {column: value}, with "note" saying why.
