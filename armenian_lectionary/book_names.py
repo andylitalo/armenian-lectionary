@@ -58,6 +58,21 @@ def _served_piece(piece: str) -> str:
     return piece
 
 
+_SOURCE_HEADS = {served: source for source, served in NKJV_BOOK_NAMES.items()}
+
+
+def source_citation(citation: str) -> str:
+    """``served_citation``'s inverse: a served (NKJV-headed) citation in the source's heads,
+    piece by piece (``"Romans 16.17-26"`` -> ``"St. Paul's Epistle to the Romans
+    16.17-26"``). What the engine's Armenian translation, keyed on the source's heads, reads."""
+    def piece(p: str) -> str:
+        for served, source in _SOURCE_HEADS.items():
+            if p.startswith(served + " "):
+                return source + p[len(served):]
+        return p
+    return _PIECE_SEP.join(piece(p.strip()) for p in citation.split(_PIECE_SEP))
+
+
 def served_citation(citation: str) -> str:
     """``citation`` with each piece's source book head replaced by its served head, and
     each run of spaces made one.

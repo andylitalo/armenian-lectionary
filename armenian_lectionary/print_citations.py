@@ -96,12 +96,27 @@ def load(path: str = PRINT_CITATIONS_PATH) -> PrintCitations:
                           for r in rows)
 
 
-def served_readings(readings: Iterable[str], observance_ids: Iterable[str]) -> list[str]:
+def printed_readings(readings: Iterable[str], observance_ids: Iterable[str]) -> list[str]:
     """The source's ``readings`` (its citations and book heads, as the shipped tables and
-    sacredtradition.am give them) as the engine serves them on a day with
-    ``observance_ids``: the print's citations, then the NKJV's heads. What a test or a dev
-    script compares the served output with when it reads the source."""
+    sacredtradition.am give them) as the print cites them on a day with ``observance_ids``:
+    the print's citations, then the NKJV's heads. ``ReadingsRefs[i]["printed"]``, and what
+    the print-pass registers are keyed on."""
     from . import engine
     from .book_names import served_citation
+    observance_ids = list(observance_ids)
     return [served_citation(r)
             for r in engine._PRINT_CITATIONS.apply(readings, observance_ids)]
+
+
+def served_readings(readings: Iterable[str], observance_ids: Iterable[str]) -> list[str]:
+    """The source's ``readings`` as the engine serves them in ``ReadingsList`` on a day with
+    ``observance_ids``: :func:`printed_readings`, each at its 1895 base
+    (``alignment.py``). What a test or a dev script compares the served output with when
+    it reads the source."""
+    from . import engine
+    observance_ids = list(observance_ids)
+    out = []
+    for p in printed_readings(readings, observance_ids):
+        a = engine._PRINT_ALIGNMENT.align(p, observance_ids)
+        out.append(a.citation if a else p)
+    return out

@@ -43,6 +43,7 @@ from armenian_lectionary.print_citations import PRINT_CITATIONS_PATH
 from . import __main__ as cli
 from .citations import parse
 from .match import near_kind
+from .served import printed
 from .text import MISPRINTS
 
 REGISTER = os.path.join(cli.REPO, "docs", "sources", "print-serve.tsv")
@@ -310,7 +311,7 @@ def _one_year(year: int) -> dict:
     d = datetime.date(year, 1, 1)
     while d.year == year:
         r = engine.compute_armenian_lectionary(d)
-        e = out.setdefault((tuple(r["ReadingsList"]), tuple(r["ObservanceIds"])),
+        e = out.setdefault((tuple(printed(r)), tuple(r["ObservanceIds"])),
                            [0, d.isoformat()])
         e[0] += 1
         d += datetime.timedelta(days=1)

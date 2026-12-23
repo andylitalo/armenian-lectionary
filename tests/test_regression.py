@@ -563,10 +563,12 @@ class TestPreLentCohort(unittest.TestCase):
 
     def test_source_verse_ranges_served(self):
         # The engine serves the SOURCE ranges, not the cache's (Atom Wisdom 6.12-21 /
-        # John 16.1-5), per the reviewed corrections.
+        # John 16.1-5), per the reviewed corrections. Since 3.0.0 John 16.1-5 is served at
+        # its 1895 base, 16.1-4 (alignment.py), and is still the print's citation.
         res = compute_armenian_lectionary(datetime.date(2011, 2, 21))  # Atom, clean year
         self.assertIn("Wisdom 6.12-21", res["ReadingsList"])
-        self.assertIn("John 16.1-5", res["ReadingsList"])
+        self.assertIn("John 16.1-4", res["ReadingsList"])
+        self.assertIn("John 16.1-5", [r["printed"] for r in res["ReadingsRefs"]])
 
     def test_forward_year_served_without_oracle(self):
         # The whole point of source-derivation: a forward year (no cache) still ships the

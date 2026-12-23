@@ -662,11 +662,12 @@ def write(rows: list[dict], path: str) -> None:
 
 def _one_year(year: int) -> dict:
     from armenian_lectionary.engine import compute_armenian_lectionary
+    from .served import printed
     out: dict = {}
     d = datetime.date(year, 1, 1)
     while d.year == year:
         r = compute_armenian_lectionary(d)
-        e = out.setdefault((tuple(r["ReadingsList"]), tuple(r["ObservanceIds"])),
+        e = out.setdefault((tuple(printed(r)), tuple(r["ObservanceIds"])),
                            [0, d.isoformat()])
         e[0] += 1
         d += datetime.timedelta(days=1)
@@ -674,7 +675,8 @@ def _one_year(year: int) -> dict:
 
 
 def served_days(first: int = FIRST_YEAR, last: int = LAST_YEAR) -> dict:
-    """``{(ReadingsList, ObservanceIds): [days, first date]}``, as served in English."""
+    """``{(readings as printed, ObservanceIds): [days, first date]}``, as served in English
+    (``served.printed``: the citations ``Services`` is keyed on)."""
     agg: dict = {}
     with ProcessPoolExecutor() as pool:
         for res in pool.map(_one_year, range(first, last + 1), chunksize=8):
