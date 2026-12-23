@@ -104,6 +104,10 @@ Constantinople 2021, for the same days. What they showed:
 | 2021-09-08 | Constantinople | the feast at the morning office; after the canon's rubric, the day's pair at Midday (2 Corinthians 9.1–9, Mark 8.22–26) | agrees; §9, §10, §13 |
 | 2021-11-21 | Constantinople | the feast at the morning office; after the canon's rubric, the Sunday's three at Midday | agrees; §9 |
 | 2021-12-09 | Constantinople | the feast's Book and Gospel at the morning office; the canon's Midday rubric, uncited; the day marked a fast | IR-18, against (reviewed 2026-12-23: an uncited contrary entry, kept because IR-18 rests on the print's structure and Antelias reads the feast alone that day) |
+| 1967-02-14 (Tuesday of Lent) | Antelias 1967 | the previous evening's Book and Gospel at the morning office; hymns only at Midday. On the pages read (February, September, November, December) the edition cites no readings, and it names none for the Lenten weekdays around this day | IR-12, §4: says nothing either way (uncited, not counted) |
+| 1967-09-08 (Friday) | Antelias 1967 | after the Midday hymn, the canon's rubric «Զաւուրն գիրքն եւ զԱւետարանն կարդա», uncited | §8: leans to the pair, uncited, not counted |
+| 1967-11-21 (Tuesday of Advent's first week) | Antelias 1967 | hymns only at Midday, no rubric (the print's canon has none either) | §13: says nothing either way (uncited, not counted) |
+| 1967-12-09 (Saturday) | Antelias 1967 | after the Midday hymn, the canon's rubric «Ապա զաւուր Գիրքն կարդա», uncited. The day is misprinted «Ուր.» (Friday); the 10th is «Կիր.», so the 9th is the Saturday | IR-18: the same uncited rubric as Constantinople 2021-12-09, from a See whose cited entries (2020–2025) read the feast alone on these days, so the rubric looks copied from the canon rather than read; not counted |
 
 ### On hand, not yet read
 
@@ -111,7 +115,6 @@ Scans only; none has been read.
 
 | Edition | Days it would test |
 |---|---|
-| Antelias 1967 (`resources/oratsoyts/Անթիլիաս/1967.pdf`) | December 9 on a Saturday (IR-18); September 8 on a Friday (`unresolved-conflicts.md` §8); February 14 on a Tuesday of Lent (IR-12, §4); November 21 on the Tuesday of Advent's first week (§13) |
 | Constantinople 1829 and 1836 (`resources/oratsoyts/Կոստանդնուպոլիս/`) | Constantinople's reading of the canons' Midday rubric (IR-18) |
 
 ### Calendars still wanted
@@ -123,7 +126,7 @@ Scans only; none has been read.
 | Etchmiadzin 2021, 2010 or 1999; Constantinople 1926, 1988, 1999 or 2010 | Feb 14 on the Bun Barekendan (1926, 1988, 1999, 2010 and 2021 in 1924–2082; next 2083) | IR-7, kept as served with the 2021 calendars split |
 | 2027 (Antelias) | Feb 14 | IR-10, provisional (`unresolved-conflicts.md` §1) |
 | 2001 | Apr 7 | IR-11 (`unresolved-conflicts.md` §5) |
-| 2028 (Sep 8), 2033 (Dec 9); Antelias 1967 (Sep 8) on hand | Fridays | the Friday pair, kept and open (`unresolved-conflicts.md` §8) |
+| 2028 (Sep 8), 2033 (Dec 9) | Fridays | the Friday pair, kept and open (`unresolved-conflicts.md` §8) |
 | 2021 (Etchmiadzin) | the dates above | the Antelias results, from the Mother See |
 
 ### A second reading of the print

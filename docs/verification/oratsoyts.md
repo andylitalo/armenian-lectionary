@@ -369,7 +369,9 @@ the running Wednesday and Friday (11 days in 2001–2027, 227 in 2001–2532), w
 
 **Later checks (2026-12-21 to 2026-12-23).** The comparison above covers the seven
 editions. For the questions of this section the maintainer's other editions were read as
-well: Antelias 2024, Etchmiadzin 2013–2019 and 2022–2024, and Constantinople 2021. The results, by day type,
+well: Antelias 2024, Etchmiadzin 2013–2019 and 2022–2024, and Constantinople 2021, and Antelias 1967
+(which cites no readings on the pages read, so its four test days are recorded as uncited in
+`../sources/calendar-checks.md`). The results, by day type,
 are in `../sources/unresolved-conflicts.md` §13; Etchmiadzin's reading of the rubric is in
 §10 there, and the Saturdays and saints' days are in IR-18. They bear out this section:
 - Etchmiadzin reads the feast alone on every fast weekday where the print is silent (5
