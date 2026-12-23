@@ -44,6 +44,13 @@ def _printed_lines():
     return lines
 
 
+def _printed(result):
+    """A day's readings as the print cites them (``ReadingsRefs[i]["printed"]``): what this
+    register substitutes, before ``ReadingsList`` serves each at its 1895 base
+    (``alignment.py``)."""
+    return [r["printed"] for r in result["ReadingsRefs"]]
+
+
 def _day(iso, language="en", substitute=True):
     if substitute:
         return engine.compute_armenian_lectionary(datetime.date.fromisoformat(iso),
@@ -151,9 +158,9 @@ class TestEachRowOnItsDay(unittest.TestCase):
     def test_before_and_after(self):
         for r in _register():
             before = _day(r["date"], substitute=False)
-            self.assertIn(served_citation(r["from"]), before["ReadingsList"], r)
+            self.assertIn(served_citation(r["from"]), _printed(before), r)
             self.assertTrue(set(r["ids"].split("|")) & set(before["ObservanceIds"]), r)
-            after = _day(r["date"])["ReadingsList"]
+            after = _printed(_day(r["date"]))
             if r["to"]:
                 self.assertIn(served_citation(r["to"]), after, r)
             if r["to"] != r["from"]:
@@ -192,7 +199,11 @@ class TestTheSubstitutions(unittest.TestCase):
         for d, _source, en, hy in _sweep():
             self.assertEqual([numbers.search(r).group() for r in en["ReadingsList"]],
                              [numbers.search(r).group() for r in hy["ReadingsList"]], d)
-            self.assertEqual(en["ReadingsRefs"], hy["ReadingsRefs"], d)
+            # ``alignment`` alone is in the language's Bible's numbering.
+            self.assertEqual([{k: v for k, v in x.items() if k != "alignment"}
+                              for x in en["ReadingsRefs"]],
+                             [{k: v for k, v in x.items() if k != "alignment"}
+                              for x in hy["ReadingsRefs"]], d)
 
     def test_no_served_citation_has_a_double_space(self):
         for d, _source, en, hy in _sweep():
@@ -206,12 +217,15 @@ class TestTheSubstitutions(unittest.TestCase):
 
     def test_one_citation_printed_three_ways(self):
         # Hosea 14.6-7 in the source: Sophia (p519.029), the Varag fast (p535.023) and
-        # Juliana (p544.029, a misprinted chapter) print three different ends.
+        # Juliana (p544.029, a misprinted chapter) print three different ends. All three
+        # are served at one 1895 base, 14.6-8 (alignment.py).
         for iso, want in (("2026-07-30", "Hosea 14.6-9"), ("2026-09-22", "Hosea 14.6-8"),
                           ("2026-11-23", "Hosea 14.6-8")):
             got = _day(iso)
-            hosea = [r for r in got["ReadingsList"] if r.startswith("Hosea")]
+            hosea = [r for r in _printed(got) if r.startswith("Hosea")]
             self.assertEqual(hosea, [want], (iso, got["ObservanceIds"]))
+            self.assertEqual([r for r in got["ReadingsList"] if r.startswith("Hosea")],
+                             ["Hosea 14.6-8"], iso)
 
     def test_two_propers_serving_one_list_are_told_apart(self):
         # The Fathers of Egypt (p545.046) print Proverbs 21.15-25, Anthony the Hermit
@@ -269,10 +283,10 @@ class TestTheSongOfSongs(unittest.TestCase):
                       _day("2026-11-23", language="hy")["ReadingsList"])
 
     def test_the_songs_numbers_are_the_prints(self):
-        palm = _day("2026-03-29")["ReadingsList"]
+        palm = _printed(_day("2026-03-29"))
         # The morning cento at its outer bounds (p471.058), without the source's 4.16 and
         # 6.9-11, which the Ճաշոց reads inside it, and the Midday's 1:1-2:3 (p471.086), in
-        # the 1895 numbering.
+        # the 1895 numbering. ReadingsList serves each as its pieces (alignment.py).
         self.assertEqual([r for r in palm if r.startswith("Song")],
                          ["Song of Solomon 2.8-6.11", "Song of Solomon 1.1-2.3"])
         # The Annunciation (p486.073) and the Presentation (p543.020).

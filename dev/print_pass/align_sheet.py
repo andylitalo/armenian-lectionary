@@ -47,7 +47,7 @@ def _target_lines(book: str, rng: str, lang: str) -> list[str]:
         return [f"    {lang}: {rng or '—'}"]
     out = [f"    {lang} {rng}"]
     for p in pieces:
-        if p.armenian:
+        if p.grabar:
             vm = wit.arak(book)
         elif lang == "kjv":
             vm = wit.kjv_book(p.code)

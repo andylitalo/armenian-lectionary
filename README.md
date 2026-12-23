@@ -133,7 +133,7 @@ read differently, the engine's departures are tabulated in
 | **Տօնացոյց** (its own misprints) | 116 citations are misprinted (one, 1 Samuel at p518.017, inferred; four are slips of a margin verse number), and 12 lines of the Second Volume's calendar and the Paschal table (one of them uncertain). For a citation, the engine serves the reading the print's own words give, except where the row's last column says otherwise; the calendar misprints change nothing served | The incipit and explicit settle the number. Proverbs 8.22 «… վ. 24» on the eve of the Presentation ends «որ զճանապարհս իմ պահիցէ», which is 8:34 (p462.073), so the engine reads Proverbs 8.22-34 | [`tonatsooyts-errata.md`](docs/verification/tonatsooyts-errata.md) |
 | **Օրացոյց** (seven editions) | 157 distinct differences, counted before the 2.2.1 corrections: 68 spans where the calendar prints the Տօնացոյց's verses and the engine does not, 24 spans where the calendar departs from the Տօնացոյց, 27 questions of the book's logic, 26 calendar misprints and 12 entries that are not citations | The engine's spans in the 68 come from the site: about half are the same words numbered otherwise, and the rest read a verse or more more or fewer. Since 3.0.0 the engine serves the print's numbers (all but the Holy Forefathers' Genesis and 1 Samuel, and one reading held: [`print-serve.tsv`](docs/sources/print-serve.tsv)). Where a calendar departs from a clear rubric, the engine keeps the rubric. For example, the canons of the Birth of the Virgin (September 8) and the Conception (December 9) close the Midday with «Եւ ապա զաւուր գիրքն կարդա», "and then read the day's Book" (p527.084–086, p546.015–017). So when either feast falls on a weekday the engine reads the feast's four and then the day's pair, except on December 9's saints' days (a Monday, Tuesday or Thursday) and on a Saturday, where it serves the feast alone (not registered as an inferred rule; issue #91), though four calendar entries on a Wednesday or Friday, and Etchmiadzin 2025-09-08 in the Holy Cross fast, print the feast alone. Whether "the day's Book" includes the Gospel is open. Two readings were corrected after the check: Ezekiel 34.23-27 for David and James (p548.040–042) and the Apostles James and Simon on September 2 (p567.068–071) | [`oratsoyts.md`](docs/verification/oratsoyts.md), [`oratsoyts-errata.md`](docs/verification/oratsoyts-errata.md) |
 | **Ճաշոց** (Jerusalem, 1967) | Three differences so far. The Conception canon's Midday rubric says that on Thursday, Saturday, Monday and Wednesday the morning's Book and Gospel are read (printed p.344, in the maintainer's reading), so on a Wednesday December 9 the Ճաշոց would read the feast alone. For the virgins Nune and Mane the Ճաշոց reads one Song reading, 8:14, 3:1-4 and the Armenian addition's verses 3-6 (Ճաշոց PDF p524.024-054). And at Palm Sunday's Opening of the Doors it reads John 12.44-50 in place of the print's John 12.12-23, saying the Տօնացոյց is mistaken there (Ճաշոց PDF p177.045-070) | The Տօնացոյց's rubric names no exception (p546.015–017), though the engine already serves the feast alone on a saint's day or a Saturday (issue #91), and a Wednesday in St. James of Nisibis's fast has its own pair (p546.051–056), so the engine reads both. For Nune and Mane the print's «Ը. 14 … վ. 24. անտխեղծ» (p509.024–025) is clear, so the engine serves 8.14 with the whole addition (9.1-6), and keeps the source's separate 3.1-4. At the Doors the print's John 12.12-23 is kept (p473.072–074), and John 12.44-50, which the source serves on the day, is read after it by IR-17 | [`chashots.md`](docs/verification/chashots.md) |
-| **sacredtradition.am** | 11 corrections to readings, 3 kinds of day reordered, and the days a rule of the engine serves instead (a canon of the print, or an inferred rule where the print is silent). Also 219 of 412 English feast names, 15 Armenian commemoration names the print words otherwise (§11 of the register), and 83 citations the print numbers otherwise (a verse more or fewer, a heading verse, or the Armenian Bible's own division), served in the print's numbers: 73 as printed, 6 as a misprint's meaning (errata section 1), and 4 with the Song of Songs' Armenian addition, which the site leaves out (served as the Song's chapter 9). Two of the site's readings are not served: Palm Sunday's Song 4.16 and 6.9-11, which the print reads inside the morning cento 2.8-6.11 | For a reading, the print's words settle it. The site's Acts 2.25-32 for St. Gregory the Theologian is the print's «Ի. 25», chapter 20 (p462.023–025). Three are misprints the site copies from the print, such as Galatians 3.1-7 on Wednesday of Pentecost week, whose words are 4:1-7 (p505.022–024). The site's Matthew 14.27-36 on the feast of Holy Etchmiadzin is read by neither the print nor the Ճաշոց, whose evening Gospel is Matthew 24.27-35 (p508.073–081). The order is the order of the offices in the canon. Where the print is silent, the inferred rule says so in the response. For names, the site's English contradicts its own Armenian in places, misspells saints and leaves fasts unnamed; its Armenian keeps spellings the print's colophon corrected (p642.024–027) | [`sacredtradition-discrepancies.md`](docs/verification/sacredtradition-discrepancies.md), [`observance-name-corrections.md`](docs/observance-name-corrections.md), [`print-serve.tsv`](docs/sources/print-serve.tsv) |
+| **sacredtradition.am** | 11 corrections to readings, 3 kinds of day reordered, and the days a rule of the engine serves instead (a canon of the print, or an inferred rule where the print is silent). Also 219 of 412 English feast names, 15 Armenian commemoration names the print words otherwise (§11 of the register), and 83 citations the print numbers otherwise (a verse more or fewer, a heading verse, or the Armenian Bible's own division), served in the print's numbers (since 3.0.0 at their 1895 base where the print's words give another range: see Versification): 73 as printed, 6 as a misprint's meaning (errata section 1), and 4 with the Song of Songs' Armenian addition, which the site leaves out (served as the Song's chapter 9). Two of the site's readings are not served: Palm Sunday's Song 4.16 and 6.9-11, which the print reads inside the morning cento 2.8-6.11 | For a reading, the print's words settle it. The site's Acts 2.25-32 for St. Gregory the Theologian is the print's «Ի. 25», chapter 20 (p462.023–025). Three are misprints the site copies from the print, such as Galatians 3.1-7 on Wednesday of Pentecost week, whose words are 4:1-7 (p505.022–024). The site's Matthew 14.27-36 on the feast of Holy Etchmiadzin is read by neither the print nor the Ճաշոց, whose evening Gospel is Matthew 24.27-35 (p508.073–081). The order is the order of the offices in the canon. Where the print is silent, the inferred rule says so in the response. For names, the site's English contradicts its own Armenian in places, misspells saints and leaves fasts unnamed; its Armenian keeps spellings the print's colophon corrected (p642.024–027) | [`sacredtradition-discrepancies.md`](docs/verification/sacredtradition-discrepancies.md), [`observance-name-corrections.md`](docs/observance-name-corrections.md), [`print-serve.tsv`](docs/sources/print-serve.tsv) |
 
 ### Feast-name accuracy
 
@@ -229,17 +229,25 @@ curl "https://lectionary.andylitalo.com/readings?date=2026-06-01"
   "ReadingsList": ["Proverbs 31.29-31", "Isaiah 61.10-62.3",
                    "Romans 15.30-16.2", "Matthew 10.26-33"],
   "ReadingsRefs": [
-    {"book": "Proverbs", "start_chapter": 31, "start_verse": 29,
-     "end_chapter": 31, "end_verse": 31, "citation": "Proverbs 31.29-31",
-     "kind": "old_testament",
-     "ranges": [{"book": "Proverbs", "start_chapter": 31, "start_verse": 29,
-                 "end_chapter": 31, "end_verse": 31}]},
     …,
+    {"book": "Romans", "start_chapter": 15, "start_verse": 30,
+     "end_chapter": 16, "end_verse": 2, "citation": "Romans 15.30-16.2",
+     "printed": "Romans 15.30-16.2", "kind": "epistle",
+     "ranges": [{"book": "Romans", "start_chapter": 15, "start_verse": 30,
+                 "end_chapter": 16, "end_verse": 2}],
+     "mid_verse": [],
+     "alignment": [{"usfm": "ROM", "start_chapter": 15, "start_verse": 30,
+                    "end_chapter": 16, "end_verse": 2, "numbering": "kjv",
+                    "fit": "exact"}]},
     {"book": "Matthew", "start_chapter": 10, "start_verse": 26,
      "end_chapter": 10, "end_verse": 33, "citation": "Matthew 10.26-33",
-     "kind": "gospel",
+     "printed": "Matthew 10.26-33", "kind": "gospel",
      "ranges": [{"book": "Matthew", "start_chapter": 10, "start_verse": 26,
-                 "end_chapter": 10, "end_verse": 33}]}
+                 "end_chapter": 10, "end_verse": 33}],
+     "mid_verse": ["start"],
+     "alignment": [{"usfm": "MAT", "start_chapter": 10, "start_verse": 26,
+                    "end_chapter": 10, "end_verse": 33, "numbering": "kjv",
+                    "fit": "exact"}]}
   ],
   "Services": [
     {"id": "midday", "name": "Midday Office", "hour": null,
@@ -259,17 +267,20 @@ curl "https://lectionary.andylitalo.com/readings?date=2026-06-01"
 ```
 
 `ReadingsRefs` gives the same readings as structured
-`{book, start_chapter, start_verse, end_chapter, end_verse, citation, kind, ranges}` dicts,
-so a consumer does not have to parse citation strings like `"Mark 15.42-16.1"` back apart
-itself. It is **one entry per `ReadingsList` entry, in the same order**. `book` is always
-the English head and `kind` (`old_testament`, `acts`, `epistle` or `gospel`) is English too,
-whatever the `language`. `ranges` (since 3.0.0) lists every range the citation names, each
-with the five span keys, and the entry's own span is the first of them. Every citation
-names one range but the composites, which name two: a Song of Songs reading with its
-chapter 9 (below), such as `"Song of Solomon 8.14, Song of Solomon 9.1-6"`, one entry
-spanning 8.14 with `ranges` holding 8.14 and 9.1-6. Read `ranges` to fetch the text. The
-source's Daniel/Azariah composite (`"Daniel 3.1-23, Azariah. 1-68"`, Jan 5 and Great
-Saturday) is served as the print cites it, one reading, `"Daniel 3.1-90"`.
+`{book, start_chapter, start_verse, end_chapter, end_verse, citation, printed, kind, ranges,
+mid_verse, alignment}` dicts, so a consumer does not have to parse citation strings like
+`"Mark 15.42-16.1"` back apart itself. It is **one entry per `ReadingsList` entry, in the
+same order**. `book` is always the English head and `kind` (`old_testament`, `acts`,
+`epistle` or `gospel`) is English too, whatever the `language`. `ranges` (since 3.0.0) lists
+every range the citation names, each with the five span keys, and the entry's own span is
+the first of them. Most citations name one range. A reading the 1895 Grabar Bible does not
+hold as one range names several, one per piece (see [Versification](#versification-the-1895-base-the-print-and-the-alignment)
+below): a Song of Songs reading with its chapter 9 (below), such as `"Song of Solomon
+8.14, Song of Solomon 9.1-6"`, and the centos, such as Lamentations' `"Lamentations
+3.22-34, Lamentations 4.20, Lamentations 3.55-56"`. The source's Daniel/Azariah composite
+(`"Daniel 3.1-23, Azariah. 1-68"`, Jan 5 and Great Saturday) is served as the print cites
+it, one reading, `"Daniel 3.1-90"`. `printed`, `mid_verse` and `alignment` (since 3.0.0) are described under
+Versification. Read `alignment` to fetch the text.
 
 The Song of Songs' Armenian addition (since 3.0.0) is the six verses the Grabar Bible
 carries after 8:14. The 1895 text numbers them a second 8:1–6; the engine serves them as
@@ -282,11 +293,12 @@ Under `language="hy"` each piece takes the Armenian head (`"Երգ երգոց 8.
 9.1-6"`).
 
 Palm Sunday's morning Song reading is a cento, "gathered from here and there" (p471.060–061),
-served at its printed outer bounds, `"Song of Solomon 2.8-6.11"`; the Midday's
-`"Song of Solomon 1.1-2.3"` is one too. The Ճաշոց reads both as excerpts under one heading,
-and the morning one holds 4:16b and 6:8b–11a, so the source's separate 4.16 and 6.9-11 are
-not served (they would be read twice). The excerpts are listed in
-[`print-serve.tsv`](docs/sources/print-serve.tsv), for the verse alignment to use.
+printed at its outer bounds, 2.8-6.11; the Midday's 1.1-2.3 is one too. The Ճաշոց reads both
+as excerpts under one heading, and the morning one holds 4:16b and 6:8b–11a, so the source's
+separate 4.16 and 6.9-11 are not served (they would be read twice). Each is served as its
+excerpts: `"Song of Solomon 2.8-16, Song of Solomon 4.16, Song of Solomon 6.8-11"` and
+`"Song of Solomon 1.1-4, Song of Solomon 1.6, Song of Solomon 1.9-11, Song of Solomon 1.2,
+Song of Solomon 5.10, Song of Solomon 2.3"`, with `printed` the outer bounds.
 
 #### `Services`: which service each reading is read in
 
@@ -352,9 +364,10 @@ for s in reading["Services"]:
   reading: `rule` (the inferred rule a basis rests on) and `lines` (the print lines that
   set it), coming with #81.
 - **Language.** `name` (of groups and parts) is in `language`, as are `ReadingsList`,
-  `Liturgical Day` and `Observances[].name`. Ids, `index`, `hour`, `basis` and every key
-  of `ReadingsRefs` are the same in both languages today. `alignment`, which #78 adds to
-  `ReadingsRefs`, will follow `language` (Nor Ejmiatsin under `hy`, KJV/NKJV under `en`).
+  `Liturgical Day`, `Observances[].name` and `ReadingsRefs[].alignment` (KJV/NKJV
+  numbering under `en`, Nor Ejmiatsin's under `hy`). Ids, `index`, `hour`, `basis` and
+  every other key of `ReadingsRefs` (spans, `citation`, `printed`, `kind`, `mid_verse`) are
+  the same in both languages.
   The ids are [`docs/sources/service-catalog.tsv`](docs/sources/service-catalog.tsv)'s.
 - **Dates.** A reading is served on the date the Տօնացոյց gives its service, vigils
   included. A client that lists an eve's office under the feast it leads into (Catena's
@@ -371,7 +384,8 @@ for s in reading["Services"]:
 - **A group may have no readings, and new groups may appear** on a day, between today's.
   Find a group by its `id`, never by its position, and do not read an empty `Services` as
   "no services".
-- **Ids and enum values only grow** (service and part ids, `kind`, `basis`): treat an
+- **Ids and enum values only grow** (service and part ids, `kind`, `basis`, and
+  `ReadingsRefs`' `mid_verse`, `alignment[].numbering` and `alignment[].fit`): treat an
   unknown one as unknown, not as an error.
 - **Skip keys you do not know**, at every level.
 
@@ -413,18 +427,77 @@ English book heads are the NKJV's (since 3.0.0): `Acts`, `Romans`, `1 Corinthian
 source's longer heads (`Acts of the Apostles`, `St. Paul's Epistle to the Romans`,
 `St. John's First Epistle General`, …). Every other head except `Wisdom`, `Baruch`,
 `Judith`, `2 Maccabees` and `Azariah`, which the NKJV lacks and which keep their names,
-already matched it. The rename covers `ReadingsList` and `ReadingsRefs`'
-`book` and `citation`; the table is `armenian_lectionary/book_names.py`.
+already matched it. No reading is served with an `Azariah` head any more: the source's
+Daniel/Azariah composite is the print's `"Daniel 3.1-90"` (above).
+The rename covers `ReadingsList` and `ReadingsRefs`' `book`, `citation` and `printed`; the
+table is `armenian_lectionary/book_names.py`.
 
-Citations are the printed Տօնացոյց's (since 3.0.0), in its own numbering: where it numbers
-a reading otherwise than sacredtradition.am, the engine serves the print's citation on the
-days of that proper, in every field and both languages (83 citations, listed with their
-printed lines in [`docs/sources/print-serve.tsv`](docs/sources/print-serve.tsv)). The
-print follows the Armenian Bible of its day, which is not the KJV's numbering and not any
-one modern edition's: 1 Samuel 3.21-4.18 starts with the last sentence of 3:21, «Եւ հեղի
-ծերացեալ էր յոյժ», a Septuagint plus the KJV lacks, and Mark 8.39-9.12 is the KJV's
-Mark 9.1-13. A consumer fetching English
-text by these numbers can be off by a verse until the alignment to the KJV is served.
+#### Versification: the 1895 base, the print and the alignment
+
+Three numberings meet in a reading, and since 3.0.0 each entry of `ReadingsRefs` carries all
+three.
+
+**`citation` (and `ReadingsList`): the 1895 base.** A reading is served at the range of the
+1895 Grabar Bible (the arak29 transcription) that holds the printed Տօնացոյց's words, in
+every field and both languages. On most readings that is the print's own citation. Where
+the print's incipit and explicit sit in other verses, the base is where they sit: the print's
+John 16.1-5 is served as John 16.1-4, its 2 Timothy 4.8-22 as 4.9-22, and its Matthew
+27.36-50 (the Sixth Sunday of Eastertide), whose incipit «Եւ հանեալ» opens 27:35, as
+27.35-50. Where the words are
+not one range of the 1895 (a cento, or a reading out of the 1895's order), the base is a
+list, served as a citation of several pieces, one range each in `ranges`: Lamentations
+3.22-56 is `"Lamentations 3.22-34, Lamentations 4.20, Lamentations 3.55-56"`, Malachi 4.5-7
+and 4.4-6 are `"Malachi 4.5-6, Malachi 4.4"`. In 2001–2027 the base differs from the
+print's citation for 30 citations on 886 days. The register, with the evidence for every row, is
+[`docs/sources/print-alignment.tsv`](docs/sources/print-alignment.tsv) (`grabar` column).
+
+**`citation`, `ranges` and the span are in the 1895's numbering, not the KJV's: fetch text
+by `alignment`.** Fetched from a KJV-numbered Bible by `ranges`, Daniel 3.1-90 runs past
+the KJV's Daniel 3:30 (the 1895's 3:24-90 is the KJV's Song of the Three Children), and
+John 6.39-72, Luke 8.22-57 and Joel 3.9-22 run past the KJV's chapter end. For a citation of several pieces the top-level span is `ranges[0]` only
+(Lamentations 3.22-34 for the Lamentations cento).
+
+**`printed`: the print's citation**, in the same form as `citation` (English NKJV heads, in
+both languages): the citation the printed Տօնացոյց gives the reading on the day's proper,
+with its misprints read as meant (83 differ from sacredtradition.am, listed with their
+printed lines in [`docs/sources/print-serve.tsv`](docs/sources/print-serve.tsv)). Where
+the print does not cite the reading, it is the source's citation. The print follows the
+Armenian Bible of its day, which is not the KJV's numbering and not any one modern
+edition's.
+
+**`mid_verse`: verses the reading starts or ends inside.** A citation names whole verses,
+so a reading that starts or ends mid-verse is flagged instead: `"start"` (it begins inside
+the first verse), `"end"` (it stops inside the last), `"inner"` (a piece of a list begins
+or ends inside a verse). `[]` where none. 1 Samuel 3.21-4.18 starts with the last
+sentence of 3:21, «Եւ հեղի ծերացեալ էր յոյժ»: `["start"]`. (`mid_verse` is about the
+reading's own verses; `fit`, below, is about how a Bible's ranges hold them.)
+
+**`alignment`: the ranges to fetch the text by**, in the numbering of the `language`'s
+Bible: under `en` the KJV's (the NKJV has the same verse numbers; the Apocrypha as the KJV
+with Apocrypha files them), under `hy` Nor Ejmiatsin's. It is a list, in reading order,
+because a reading may need several ranges, even in different books:
+
+| Key | Value |
+|---|---|
+| `usfm` | the range's book, as a USFM code (`MRK`, `WIS`; `ESG` for Greek Esther, `S3Y` for the Song of the Three Children). Every Bible API is addressed by these. |
+| `start_chapter` … `end_verse` | the range |
+| `numbering` | `kjv` (under `en`) or `ne` (under `hy`); `grabar` for verses that Bible does not have, kept in the 1895's numbers: the Song's chapter 9 (above). Fetch no text for a `grabar` range from that Bible. |
+| `fit` | this range's own fit, relative to its `numbering`, and measured over **the words the print reads**, not the whole served base: Job 38.1-39.35's base counts the heading verse 38:1, but its fit is judged on the words from 38:2 on. `exact`: the range holds those words verse for verse (a mid-verse start or end fetches the whole verse); `partial`: that Bible lacks some of them, such as a Septuagint plus the KJV does not have; `approximate`: the closest range, not verse for verse. A `grabar` range (the Song's chapter 9) is `exact` against the 1895 Grabar; the KJV and Nor Ejmiatsin lack that text. The ranges of one reading may differ in fit (Daniel 3.1-90's two, below). |
+
+```json
+{"citation": "Daniel 3.1-90", "printed": "Daniel 3.1-90", "mid_verse": [],
+ "alignment": [
+   {"usfm": "DAN", "start_chapter": 3, "start_verse": 1, "end_chapter": 3, "end_verse": 23,
+    "numbering": "kjv", "fit": "exact"},
+   {"usfm": "S3Y", "start_chapter": 1, "start_verse": 1, "end_chapter": 1, "end_verse": 68,
+    "numbering": "kjv", "fit": "approximate"}]}
+```
+
+Under `hy` the same entry aligns to one range, Nor Ejmiatsin's `DAN 3:1-90`, `exact`. Other examples: Wisdom 6.2-10 is KJV `WIS 6:1-9`; Mark 8.27-9.12 is KJV
+`MRK 8:27-9:13`; Romans 13.11-14.25 is KJV `ROM 13:11-14:23` and `ROM 16:25-27` (the
+doxology). `mid_verse` and `alignment` are `null` only on an install without
+`data/print_alignment.json`; with it, every reading from 1924 to 2532 has both. The note
+behind each row is kept in the register, not in the response.
 
 ### Observances: the day as a list, with its marks
 
@@ -536,7 +609,10 @@ print(reading["Mode"])             # {'Tone': 'ԱՁ', 'Number': 1}
 print(reading["ReadingsList"])     # ['John 20.1-18', 'Acts 1.1-8', ...]
 print(reading["ReadingsRefs"][0])  # {'book': 'John', 'start_chapter': 20, 'start_verse': 1,
                                     #  'end_chapter': 20, 'end_verse': 18, 'citation': 'John 20.1-18',
-                                    #  'kind': 'gospel', 'ranges': [{'book': 'John', ...}]}
+                                    #  'printed': 'John 20.1-18', 'kind': 'gospel',
+                                    #  'ranges': [{'book': 'John', ...}], 'partial': [],
+                                    #  'alignment': [{'usfm': 'JHN', ..., 'numbering': 'kjv',
+                                    #                 'fit': 'exact'}]}
 for s in reading["Services"]:      # morning, midday, evening
     for r in s["readings"]:
         ref = reading["ReadingsRefs"][r["index"]]
@@ -544,8 +620,8 @@ for s in reading["Services"]:      # morning, midday, evening
 print(reading["ObservanceIds"])    # ['resurrection_of_our_lord'] -- stable across renames
 
 # Armenian: pass language="hy" (default "en"). ReadingsList and the names are in Armenian;
-# ReadingsRefs' keys are the same in both languages today (its coming `alignment` will
-# follow `language`), and in Services only the service and part names change.
+# in ReadingsRefs only `alignment` changes (Nor Ejmiatsin's numbering), and in Services only
+# the service and part names change.
 hy = armenian_lectionary.compute_armenian_lectionary(datetime.date(2026, 4, 5), language="hy")
 print(hy["Liturgical Day"])        # ՅԱՐՈՒԹԻՒՆ ՏԵԱՌՆ ՄԵՐՈՅ ՅԻՍՈՒՍԻ ՔՐԻՍՏՈՍԻ (Զատիկ)
 print(hy["ReadingsList"][0])       # Աւետարան ըստ Յովհաննէսի 20.1-18
