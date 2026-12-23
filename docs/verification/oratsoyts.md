@@ -364,9 +364,9 @@ Cross fast (2002, 2013, 2019, 2024). Inferred rule IR-8, which followed the cale
 the running Wednesday and Friday (11 days in 2001–2027, 227 in 2001–2532), was adopted on
 2026-12-10 and withdrawn on 2026-12-11 (decision 11).
 
-**Later checks (2026-12-21 and 2026-12-22).** The comparison above covers the seven
+**Later checks (2026-12-21 to 2026-12-23).** The comparison above covers the seven
 editions. For the questions of this section the maintainer's other editions were read as
-well: Antelias 2024, and Etchmiadzin 2013–2019 and 2022–2024. The results, by day type,
+well: Antelias 2024, Etchmiadzin 2013–2019 and 2022–2024, and Constantinople 2021. The results, by day type,
 are in `../sources/unresolved-conflicts.md` §13; Etchmiadzin's reading of the rubric is in
 §10 there, and the Saturdays and saints' days are in IR-18. They bear out this section:
 - Etchmiadzin reads the feast alone on every fast weekday where the print is silent (5
@@ -377,6 +377,11 @@ are in `../sources/unresolved-conflicts.md` §13; Etchmiadzin's reading of the r
   where the print is silent) and 2024-11-21, the day's first.
 - Etchmiadzin 2016-12-09 and 2022-12-09 (Fridays) and 2015-12-09 (a Wednesday) print the
   feast's four alone. 2023-09-08 (a Friday) prints the rubric, then the feast's four.
+- Constantinople 2021-09-08 (a weekday of the Holy Cross fast) reads the feast at the
+  morning office and, after the rubric, the day's pair at Midday, as the engine does; so
+  does its 2021-11-21 (a Sunday), with the Sunday's three. Its 2021-12-09 (a Thursday)
+  prints the rubric uncited, against IR-18 (reviewed 2026-12-23, IR-18 kept). Details in
+  `../sources/unresolved-conflicts.md`, the note under the departures table.
 
 ### 5.5 The Apostles James and Simon on September 2
 

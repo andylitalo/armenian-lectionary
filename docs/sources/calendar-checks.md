@@ -111,7 +111,7 @@ Constantinople 2021, for the same days. What they showed:
 |---|---|---|
 | 2008 | Jan 13 | IR-4, octave on the Barekendan Sunday (the only year since 1924) |
 | 1996 | Jan 27; Aug 3 | IR-1, pair ՂՁ (no other year before 2080) |
-| 2021 (Etchmiadzin), or 2010, 1999; any other Constantinople year | Feb 14 on the Bun Barekendan | IR-7, kept as served with the 2021 calendars split |
+| Etchmiadzin 2021, 2010 or 1999; Constantinople 1999 or 2010 | Feb 14 on the Bun Barekendan (1926, 1988, 1999, 2010 and 2021 in 1924–2082; next 2083) | IR-7, kept as served with the 2021 calendars split |
 | 2027 (Antelias) | Feb 14 | IR-10, provisional (`unresolved-conflicts.md` §1) |
 | 2001 | Apr 7 | IR-11 (`unresolved-conflicts.md` §5) |
 | 2028 (Sep 8), 2033 (Dec 9) | Fridays | the Friday pair, kept and open (`unresolved-conflicts.md` §8) |

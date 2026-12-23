@@ -108,8 +108,10 @@ or the inferred rule that holds the evidence.
   serves what the engine serves, by the canon's Fifty Days clause (p487.037–038).
 - IR-18: on 2021-12-09, a Thursday, it reads the feast's Book and Gospel at the morning
   office and prints the canon's Midday rubric with no citation, marking the day a fast. It
-  is the one entry to hand that does not read the feast alone on such a day. Reviewed
-  2026-12-23: IR-18 is kept as adopted (IR-18 in `inferred-rules.md`).
+  is the one entry to hand taken as not reading the feast alone on such a day: its cited
+  2021-09-08 shows it means the day's pair by the rubric. Etchmiadzin 2018-09-08 has the
+  same uncited shape, but Etchmiadzin's cited entries read the rubric as the feast's own
+  (§10). Reviewed 2026-12-23: IR-18 is kept as adopted (IR-18 in `inferred-rules.md`).
 
 The open question that is not a row: the survey of every great feast on a fast weekday
 behind IR-12 (§13). What «զաւուր գիրքն» covers (§9) is settled: the Book and the Gospel

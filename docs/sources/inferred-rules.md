@@ -472,7 +472,9 @@ cached days leave the validated tier, and what the engine adds to the source on 
 registered in `dev/source_corrections.INFERRED_RULE_ADDITIONS`. Citations are the
 engine's own for those Sundays (Romans 13.11–14.26 in its numbering).
 
-**Would confirm.** The Etchmiadzin Օրացոյց for 2021, 2010 or 1999, February 14.
+**Would confirm.** The Etchmiadzin Օրացոյց for 2021, 2010 or 1999, February 14, or any
+other Constantinople year with February 14 on the Bun Barekendan (1926, 1988, 1999, 2010;
+the next is 2083).
 
 **Status.** Adopted by the maintainer, 2026-12-09, on the Antelias entry. It is also the
 nearest precedent for IR-4. Reviewed again on 2026-12-22. The Bun Barekendan case is kept,
@@ -776,10 +778,10 @@ outside precedent and the print's structure point to the feast alone.
 - sacredtradition.am serves the feast alone on all 16 cached days the rule governs.
 - The Armenian Liturgical Companion serves the feast alone, marking the day "fast lifted",
   on all 16 such dates in 2001–2027.
-- Etchmiadzin prints the feast alone on every such day in its calendars for 2013–2025: it
-  cites the feast's readings alone on 2013-02-14, 2014-04-07, 2020-02-14, 2024-02-14 and
-  2025-04-07, and gives the feast's office, uncited, on 2017-04-07, 2018-02-14 and
-  2022-04-07.
+- Etchmiadzin cites the feast's readings alone on the 5 cited such days in its calendars
+  for 2013–2025: 2013-02-14, 2014-04-07, 2020-02-14, 2024-02-14 and 2025-04-07. Its 2021 is
+  not to hand. On 2017-04-07, 2018-02-14 and 2022-04-07 it gives the feast's office
+  uncited, with none of the day's readings; those 3 are not counted.
 - The maintainer's decision of 2026-12-15: the feast alone on these weekdays.
 
 **Precedent against it.**
@@ -789,10 +791,6 @@ outside precedent and the print's structure point to the feast alone.
   Advent's first week it prints (8 of 8). Antelias 2025-02-14, the Friday of the Fast of
   the Catechumens, prints the feast alone; it is not counted, because that Friday's Jonah
   is moved to the 13th (p622.060–062).
-- Constantinople 2021 (read 2026-12-23) has no day the rule governs. On 2021-09-08, a
-  weekday of the Holy Cross fast, it reads the feast at the morning office and, after the
-  canon's rubric, the day's pair at Midday (2 Corinthians 9.1–9, Mark 8.22–26), as the
-  engine does.
 - In the print, lifting the fast is not a rule about readings. All five feasts are among the
   days kept as a Sunday (p551.007–022), and three of them still keep the day's readings; and
   the print keeps a feast's services while the fasting stands (p464.003–008,
@@ -807,12 +805,15 @@ outside precedent and the print's structure point to the feast alone.
 exception, no source holds it. sacredtradition.am keeps the pair on every day of the Mother
 of God's feasts (45 of 45), Antelias on every weekday of the Holy Cross fast and of
 Advent's first week (8 of 8), Etchmiadzin on 2024-11-21 and 2025-11-21 (the feast in the
-morning office, the day's at the Liturgy). The entries that read those feasts alone depart
+morning office, the day's at the Liturgy), and Constantinople on 2021-09-08 (the feast at
+the morning office and, after the canon's rubric, the day's pair at Midday: 2 Corinthians
+9.1–9, Mark 8.22–26). Constantinople 2021, read 2026-12-23, has no day the rule itself
+governs. The entries that read those feasts alone depart
 from a clear rubric, and under the governing principle they cannot override it: Antelias
 2020-12-09, 2022-12-09 and 2023-09-08, and Etchmiadzin on 17 days from 2013 to 2025
 (`unresolved-conflicts.md` §13), where on September 8 it reads the rubric as naming the
 feast's own readings (§10 there). On the days the rule governs, the two Օրացոյց publishers
-split (Antelias the pair 4 times, Etchmiadzin the feast alone 8 times, 3 of them uncited),
+split (Antelias the pair 4 times, Etchmiadzin the feast alone on 5 cited days),
 so the Օրացոյց does not settle the question.
 
 **Conclusion.** The feast-alone pattern holds only where the print is silent, and there
@@ -1242,11 +1243,18 @@ readings are not read on these days.
   put on another day.
 
 **Precedent outside the book.**
-- Every Antelias and Etchmiadzin entry to hand prints the feast alone on such a day.
+- Every cited Antelias and Etchmiadzin entry prints the feast alone on such a day.
   Antelias: 2020-11-21, 2021-12-09, 2023-12-09, 2024-12-09, 2025-12-09. Etchmiadzin:
   2013-12-09, 2014-12-09, 2015-11-21, 2019-12-09, 2020-11-21, 2023-12-09, 2024-12-09,
-  2025-12-09. That is 13 cited entries. Two more are uncited: Etchmiadzin 2017-12-09, and
-  2018-09-08, which prints the canon's rubric with no citation.
+  2025-12-09. That is 13 cited entries.
+- Two Etchmiadzin entries are uncited and not counted. 2017-12-09 gives the feast's
+  office with no readings and no rubric. 2018-09-08, a Saturday, gives the feast's Book and
+  Gospel at the morning office and at Midday the canon's rubric, both uncited. That is the
+  same shape as Constantinople 2021-12-09 (next bullet), but the two Sees mean different
+  things by the rubric. Wherever Etchmiadzin cites under it on September 8, it cites the
+  feast's own four (`unresolved-conflicts.md` §10), so its uncited rubric most likely means
+  the feast alone. Constantinople's one cited entry under the rubric, 2021-09-08, cites the
+  day's pair, so its uncited rubric most likely means the day's readings.
 - **Against it: Constantinople 2021-12-09** (a Thursday; read 2026-12-23, after the rule was
   adopted). At the morning office it reads the feast's Book and Gospel. At Midday it prints
   the canon's rubric to read the day's Book, with no citation, and it marks the day a fast.
@@ -1255,7 +1263,8 @@ readings are not read on these days.
   does not read the feast alone, as Antelias does on the same day. Reviewed by the
   maintainer 2026-12-23: an uncited contrary entry, recorded for future reference. IR-18 is
   kept as adopted, because it rests on the print's structure and Antelias reads the feast
-  alone that day. Other Constantinople years will be checked if they come to hand.
+  alone that day. Constantinople 1829 and 1836 are on hand as scans (`resources/oratsoyts/Կոստանդնուպոլիս/`), not yet read; they would show
+  whether Constantinople reads the day's Book on such a day.
 - sacredtradition.am serves the feast alone on all 22 cached days (2001–2026).
 - The Ճաշոց's Birth canon names Saturday as the day on which the morning's Book and Gospel
   are read in place of the day's (Ճաշոց PDF p655.071–072). Its Conception canon names four
@@ -1279,8 +1288,7 @@ November 21 on a weekday (`unresolved-conflicts.md` §7, §8, §10, §13).
 
 **Would confirm or overturn.** A calendar that prints the day's readings beside the feast
 on one of these days. None of the 13 cited Antelias and Etchmiadzin entries does;
-Constantinople 2021-12-09 prints the rubric but cites nothing. Other Constantinople years
-would show whether it means a reading.
+Constantinople 2021-12-09 prints the rubric but cites nothing. Constantinople 1829 and 1836 are on hand as scans (`resources/oratsoyts/Կոստանդնուպոլիս/`), not yet read.
 
 **Status.** Adopted by the maintainer, 2026-12-22. Kept as adopted on 2026-12-23, with
 Constantinople 2021-12-09 recorded against it.
