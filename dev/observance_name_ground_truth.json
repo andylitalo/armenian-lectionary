@@ -105,9 +105,9 @@
   "id": "discovery_of_relics_of_st_grigoris",
   "is_comm": "x",
   "is_fast": "",
-  "note": "resolved: kept \"Herbivorous Hermits\"; added the previously-dropped closing clause \"որք յԻննակնեայ վանսն կատարեցան\" (\"who reposed at the Monastery of Innaknia\") to approved_en, which had omitted it entirely. | corrected \"Innaknia\" to \"Innaknya\" and dropped the trailing period, per request.",
+  "note": "resolved: kept \"Herbivorous Hermits\"; added the previously-dropped closing clause \"որք յԻննակնեայ վանսն կատարեցան\" (\"who reposed at the Monastery of Innaknia\") to approved_en, which had omitted it entirely. | corrected \"Innaknia\" to \"Innaknya\" and dropped the trailing period, per request. | closed 2026-12-23: answered as the note says.",
   "source_hy": "Գիւտ նշխարաց սրբոյն Գրիգորիսի Աղուանից կաթողիկոսին եւ սրբոց հարցն Թաթլոյ, Վարոսի, Թումասու, Անտոնի, Կրօնիդեայ եւ եօթն խոտաճարակացն, որք յԻննակնեայ վանսն կատարեցան",
-  "status": "review"
+  "status": "fixed"
  },
  "Discovery of the Holy Cross.": {
   "approved_en": "Discovery of the Holy Cross",
@@ -220,12 +220,12 @@
   "status": "fixed"
  },
  "Eve of Fast of Catechumens": {
-  "approved_en": "Eve of the Fast of the Catechumens",
+  "approved_en": "Eve of the Fast of the Catechumens (Arachavorats)",
   "approved_hy": "Բարեկենդան Առաջաւորաց պահոց",
   "id": "eve_of_fast_of_catechumens",
   "is_comm": "x",
   "is_fast": "",
-  "note": "reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it | renamed 2026-12-23 (maintainer, issue #86): the fast is named as the Companion names it, with the established English kept: '(Arachavorats)' transliterates Առաջաւորաց in the Companion's spelling. The id does not change.",
   "source_hy": "Բարեկենդան Առաջաւորաց պահոց",
   "status": "fixed"
  },
@@ -345,9 +345,9 @@
   "id": "fast_day",
   "is_comm": "",
   "is_fast": "x",
-  "note": "TWO open questions, both deferred as their own change. (a) Is a fast marker a NAME at all? It is arguably an attribute of the day -- served in its own field, the way is-a-fast already is -- rather than a component of what the observance is called. (b) If it stays a name, the ordinary-time instances should say which fast: 1,575 of the 2,108 served days are the generated Wed/Fri position label (784 Wed, 783 Fri, plus 8 Advent-fast weekdays on Dec 9), and those are the weekly fast, not a generic one. The remaining 533 are stored table text inside Holy Week and the week-long fasts, where Wed/Fri is not the reason -- so the two groups need different answers and cannot be folded together. Not corrected here because either answer rewrites Liturgical Day on >2,000 days, needs an engine._POSITION_FAMILIES change plus a table rebuild, and would move the omission ratchet in test_feast_name_raw off 0. See the 'Begining of the Fast' row, which is blocked on the same decision.",
+  "note": "TWO open questions, both deferred as their own change. (a) Is a fast marker a NAME at all? It is arguably an attribute of the day -- served in its own field, the way is-a-fast already is -- rather than a component of what the observance is called. (b) If it stays a name, the ordinary-time instances should say which fast: 1,575 of the 2,108 served days are the generated Wed/Fri position label (784 Wed, 783 Fri, plus 8 Advent-fast weekdays on Dec 9), and those are the weekly fast, not a generic one. The remaining 533 are stored table text inside Holy Week and the week-long fasts, where Wed/Fri is not the reason -- so the two groups need different answers and cannot be folded together. Not corrected here because either answer rewrites Liturgical Day on >2,000 days, needs an engine._POSITION_FAMILIES change plus a table rebuild, and would move the omission ratchet in test_feast_name_raw off 0. See the 'Begining of the Fast' row, which is blocked on the same decision. | closed 2026-12-23: both questions answered (docs, 'Fast day -- a name, or an attribute?').",
   "source_hy": "Պահք",
-  "status": "review"
+  "status": "ok"
  },
  "Fast day, Remembrance of the Ten Virgins": {
   "approved_en": "Fast day — Remembrance of the Ten Virgins",
@@ -710,14 +710,14 @@
   "status": "generated"
  },
  "Fifth day of the Fast of the Catechumens": {
-  "approved_en": "Fifth day of the Fast of the Catechumens",
+  "approved_en": "Fifth day of the Fast of the Catechumens (Arachavorats)",
   "approved_hy": "Ե օր Առաջաւորաց պահոց",
   "id": "catechumens_fast_day_5",
   "is_comm": "",
   "is_fast": "x",
-  "note": "",
+  "note": "renamed 2026-12-23 (maintainer, issue #86): the fast is named as the Companion names it, with the established English kept: '(Arachavorats)' transliterates Առաջաւորաց in the Companion's spelling. The id does not change.",
   "source_hy": "Ե օր Առաջաւորաց պահոց",
-  "status": "ok"
+  "status": "fixed"
  },
  "Fifth day of the Fast of the Holy Cross": {
   "approved_en": "Fifth day of the Fast of the Holy Cross",
@@ -850,14 +850,14 @@
   "status": "generated"
  },
  "First day of the Fast of the Catechumens": {
-  "approved_en": "First day of the Fast of the Catechumens",
+  "approved_en": "First day of the Fast of the Catechumens (Arachavorats)",
   "approved_hy": "Ա օր Առաջաւորաց պահոց",
   "id": "catechumens_fast_day_1",
   "is_comm": "",
   "is_fast": "x",
-  "note": "",
+  "note": "renamed 2026-12-23 (maintainer, issue #86): the fast is named as the Companion names it, with the established English kept: '(Arachavorats)' transliterates Առաջաւորաց in the Companion's spelling. The id does not change.",
   "source_hy": "Ա օր Առաջաւորաց պահոց",
-  "status": "ok"
+  "status": "fixed"
  },
  "First day of the Fast of the Holy Cross": {
   "approved_en": "First day of the Fast of the Holy Cross",
@@ -1200,14 +1200,14 @@
   "status": "generated"
  },
  "Fourth day of the Fast of the Catechumens": {
-  "approved_en": "Fourth day of the Fast of the Catechumens",
+  "approved_en": "Fourth day of the Fast of the Catechumens (Arachavorats)",
   "approved_hy": "Դ օր Առաջաւորաց պահոց",
   "id": "catechumens_fast_day_4",
   "is_comm": "",
   "is_fast": "x",
-  "note": "",
+  "note": "renamed 2026-12-23 (maintainer, issue #86): the fast is named as the Companion names it, with the established English kept: '(Arachavorats)' transliterates Առաջաւորաց in the Companion's spelling. The id does not change.",
   "source_hy": "Դ օր Առաջաւորաց պահոց",
-  "status": "ok"
+  "status": "fixed"
  },
  "Fourth day of the Fast of the Holy Cross": {
   "approved_en": "Fourth day of the Fast of the Holy Cross",
@@ -1685,9 +1685,9 @@
   "id": "gregory_the_illuminator_sons_and_grandsons",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: kept ours: the Companion's \"Sts. Aristakes and Vrtanes, sons of St. Gregory the Illuminator, and Sts. Housik, Grigoris, and Daniel, grandsons\" not adopted: the Armenian (որդւոց եւ թոռանց ... Արիստակիսի, Վրթանիսի, Յուսկանն, Գրիգորիսի եւ Դանիէլի) does not say which are sons and which grandsons, and calling Daniel a grandson is unattested; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it | Wikipedia's own article (St. Vrtanes I) spells these 'Aristaces' and 'Husik', not 'Aristakes'/'Housik' -- but Armenian Church diocese sites are inconsistent between transliteration conventions (cf. Ghevond vs Ghevont). Worth a call: Wikipedia form or church-website form?",
+  "note": "3.0.0: kept ours: the Companion's \"Sts. Aristakes and Vrtanes, sons of St. Gregory the Illuminator, and Sts. Housik, Grigoris, and Daniel, grandsons\" not adopted: the Armenian (որդւոց եւ թոռանց ... Արիստակիսի, Վրթանիսի, Յուսկանն, Գրիգորիսի եւ Դանիէլի) does not say which are sons and which grandsons, and calling Daniel a grandson is unattested; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it | Wikipedia's own article (St. Vrtanes I) spells these 'Aristaces' and 'Husik', not 'Aristakes'/'Housik' -- but Armenian Church diocese sites are inconsistent between transliteration conventions (cf. Ghevond vs Ghevont). Worth a call: Wikipedia form or church-website form? | closed 2026-12-23 (maintainer): 'Housik' kept, the catalog's convention of ou for ու (docs section 0).",
   "source_hy": "Սրբոց որդւոց եւ թոռանց սրբոյն Գրիգորի Լուսաւորչին մերոյ Արիստակիսի, Վրթանիսի, Յուսկանն, Գրիգորիսի եւ Դանիելի",
-  "status": "review"
+  "status": "fixed"
  },
  "Saint Gregory the Illuminator’s Commitment to the Pit": {
   "approved_en": "St. Gregory the Illuminator's Torture and Imprisonment in the Pit",
@@ -2025,9 +2025,9 @@
   "id": "cornelius_the_centurion_simeon",
   "is_comm": "x",
   "is_fast": "",
-  "note": "reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it | closed 2026-12-23: one observance, both source spellings served as one name with 'the Relative of Christ'.",
   "source_hy": "Սրբոցն Կուռնելիոսի հարիւրապետին եւ Շմաւոնի` ազգականին Քրիստոսի, որ խաչեցաւ յԵրուսաղէմ, Պօղիկարպոսի հայրապետին Զմիւռնիոյ եւ սրբոց վկայիցն, որք յարեւելս կատարեցան",
-  "status": "review"
+  "status": "fixed"
  },
  "Saints Cornelius the Centurion, Simeon, martyred in Jerusalem, Polycarp the Bishop of Smyrna, and the Martyrs that perished in the East": {
   "approved_en": "Sts. Cornelius the Centurion, Simeon the Relative of Christ, Martyred in Jerusalem, Polycarp the Bishop of Smyrna, and the Martyrs That Perished in the East",
@@ -2035,9 +2035,9 @@
   "id": "cornelius_the_centurion_simeon",
   "is_comm": "x",
   "is_fast": "",
-  "note": "reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it | merged into cornelius_the_centurion_simeon: approved_hy already identical to the with-title row; approved_en aligned to match (source omitted the title, not a different observance)",
+  "note": "reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it | merged into cornelius_the_centurion_simeon: approved_hy already identical to the with-title row; approved_en aligned to match (source omitted the title, not a different observance) | closed 2026-12-23: one observance, both source spellings served as one name with 'the Relative of Christ'.",
   "source_hy": "Սրբոցն Կուռնելիոսի հարիւրապետին եւ Շմաւոնի` ազգականին Քրիստոսի, որ խաչեցաւ յԵրուսաղէմ, Պօղիկարպոսի հայրապետին Զմիւռնիոյ եւ սրբոց վկայիցն, որք յարեւելս կատարեցան",
-  "status": "review"
+  "status": "fixed"
  },
  "Saints Cyprian the Bishop, the Forty-five Martyrs and the Virgins Justina, Euphemia and Christina": {
   "approved_en": "Sts. Cyprian the Bishop, the Forty-Five Martyrs and the Virgins Justina, Euphemia and Christina",
@@ -2165,9 +2165,9 @@
   "id": "eugenius_macarius_valerius_candidus",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: kept ours: the print's single group of five martyrs (Սրբոց վկայիցն Եւգինէոսի, Մակարիոսի, Վաղերիոսի, Կանդիտոսի եւ Ակիւղասայ); added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): the Companion's split into \"Eugenius and Macarius the Priests, Martyrs of Antioch\" and \"Valerius, Candidus and Aquila, Martyrs of Trebizond\" not adopted, the page gives no places at all (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/august/stseugenios); previously: same 5-martyr group as the row 'Saints Eugenia...and Saints Eugenius, Marcarius, Alerius, Canditus and Aquila' (registered fix folds that one to Eugenius/Macarius/Valerius/Candidus/Aquila) -- folded to match for consistency, since this row's different raw spelling wasn't caught by that exact-text fold. Note: the standard Orthodox 'Eugene/Candidus/Valerian/Aquila of Trebizond' group is only 4 people, no Macarius -- Armenian tradition may add a 5th, or this may be a distinct pairing; worth a sanity check, not just a spelling question.",
+  "note": "3.0.0: kept ours: the print's single group of five martyrs (Սրբոց վկայիցն Եւգինէոսի, Մակարիոսի, Վաղերիոսի, Կանդիտոսի եւ Ակիւղասայ); added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): the Companion's split into \"Eugenius and Macarius the Priests, Martyrs of Antioch\" and \"Valerius, Candidus and Aquila, Martyrs of Trebizond\" not adopted, the page gives no places at all (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/august/stseugenios); previously: same 5-martyr group as the row 'Saints Eugenia...and Saints Eugenius, Marcarius, Alerius, Canditus and Aquila' (registered fix folds that one to Eugenius/Macarius/Valerius/Candidus/Aquila) -- folded to match for consistency, since this row's different raw spelling wasn't caught by that exact-text fold. Note: the standard Orthodox 'Eugene/Candidus/Valerian/Aquila of Trebizond' group is only 4 people, no Macarius -- Armenian tradition may add a 5th, or this may be a distinct pairing; worth a sanity check, not just a spelling question. | closed 2026-12-23: the Armenian names all five (Եւգինէոսի, Մակարիոսի, Վաղերիոսի, Կանդիտոսի, Ակիւղասայ); the print's Armenian governs.",
   "source_hy": "Սրբոց վկայիցն Եւգինէոսի, Մակարիոսի, Վաղերիոսի, Կանդիտոսի եւ Ակիւղասայ",
-  "status": "review"
+  "status": "fixed"
  },
  "Saints Eugenius, Marcarius, Alerius, Canditus and Aquila, and Saints Andrew the General and his army, and Callinicus and Diomedes the Martyrs": {
   "approved_en": "Sts. Eugenius, Macarius, Valerius, Candidus and Aquila — Sts. Andrew the General and His Army, and Callinicus and Diomedes the Martyrs",
@@ -2275,9 +2275,9 @@
   "id": "gregory_and_nicholas_wonderworkers",
   "is_comm": "x",
   "is_fast": "",
-  "note": "reviewed correction: hy \"միւս Նիկողայոսի\" is \"the other Nicholas\" -- the English capitalized \"Other\" but dropped the article the Armenian states. See docs/observance-name-corrections.md.",
+  "note": "reviewed correction: hy \"միւս Նիկողայոսի\" is \"the other Nicholas\" -- the English capitalized \"Other\" but dropped the article the Armenian states. See docs/observance-name-corrections.md. | closed 2026-12-23: the article is served ('the Other Nicholas').",
   "source_hy": "Սրբոցն Նիկողայոսի եւ Գրիգորի սքանչելագործ հայրապետացն եւ միւս Նիկողայոսի հայրապետին եւ Միւռոնայ եպիսկոպոսին",
-  "status": "review"
+  "status": "fixed"
  },
  "Saints Gregory the Wonderworker, Nicholas the Bishop and Myron the Bishop": {
   "approved_en": "Sts. Gregory the Wonderworker, Nicholas the Bishop and Myron the Bishop",
@@ -2285,9 +2285,9 @@
   "id": "gregory_the_wonderworker",
   "is_comm": "x",
   "is_fast": "",
-  "note": "reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it | closed 2026-12-23: not a duplicate -- its Armenian names one Nicholas (Նիկողայոսի հայրապետին), gregory_and_nicholas_wonderworkers's names Nicholas the Wonderworker and the other Nicholas; two printed lines.",
   "source_hy": "Սրբոցն Գրիգորի Սքանչելագործին, Նիկողայոսի հայրապետին եւ Միւռոնայ եպիսկոպոսին",
-  "status": "review"
+  "status": "fixed"
  },
  "Saints Gurias, Samonas and Habibus (Abibas) the Deacon, Martyrs of Edessa, and Romanus the Monk, Barula the Confessing Child and Hesychius the Soldier": {
   "approved_en": "Sts. Gurias, Samonas and Habibus (Abibas) the Deacon, Martyrs of Edessa, and Romanus the Monk, Barula the Confessing Child and Hesychius the Soldier",
@@ -2450,22 +2450,22 @@
   "status": "fixed"
  },
  "Saints Menas, Hermogenes, Eugraphus and the poor mans John and Alexis": {
-  "approved_en": "Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+  "approved_en": "Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
   "approved_hy": "Սրբոցն Մինասայ, Երմոգինեայ, Եւգրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի",
   "id": "menas_hermogenes_eugraphus_and_poor_men",
   "is_comm": "x",
   "is_fast": "",
-  "note": "issue #100: Armenian follows the 1915 Տօնացոյց (p546.024-027); was «Սրբոցն Մինասայ, Երմոգինեայ, Գրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի»; docs §11a; 3.0.0: kept ours: the Companion's \"St. Minas, Patriarch of Alexandria, St. Hermogenes, martyr, St. Eugraphus, martyr, and Sts. John and Alexis the Poor\" not adopted: the Armenian (Մինասայ) gives Menas no title, and the rest differs from ours in style and spelling only; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): \"Patriarch of Alexandria\" is not supported: the page has Menas an imperial official sent to Alexandria to calm the city, not its patriarch (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/december/commemoration-of-sts-minas-yermogines-grabus-voluntary-poor-hovhannes-and-alexius); previously: Corrected to 'the poor men'. But hy 'կամաւոր աղքատացն' is the VOLUNTARY poor -- 'the voluntary poor John and Alexis' may be the intended sense. Confirm.",
+  "note": "issue #100: Armenian follows the 1915 Տօնացոյց (p546.024-027); was «Սրբոցն Մինասայ, Երմոգինեայ, Գրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի»; docs §11a; 3.0.0: kept ours: the Companion's \"St. Minas, Patriarch of Alexandria, St. Hermogenes, martyr, St. Eugraphus, martyr, and Sts. John and Alexis the Poor\" not adopted: the Armenian (Մինասայ) gives Menas no title, and the rest differs from ours in style and spelling only; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): \"Patriarch of Alexandria\" is not supported: the page has Menas an imperial official sent to Alexandria to calm the city, not its patriarch (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/december/commemoration-of-sts-minas-yermogines-grabus-voluntary-poor-hovhannes-and-alexius); previously: Corrected to 'the poor men'. But hy 'կամաւոր աղքատացն' is the VOLUNTARY poor -- 'the voluntary poor John and Alexis' may be the intended sense. Confirm. | decided 2026-12-23 (maintainer): կամաւոր աղքատացն is the voluntary poor.",
   "source_hy": "Սրբոցն Մինասայ, Երմոգինեայ, Գրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի",
-  "status": "review"
+  "status": "fixed"
  },
  "Saints Menas, Hermongenes, Eugraphius and the poor mans John and Alexis": {
-  "approved_en": "Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+  "approved_en": "Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
   "approved_hy": "Սրբոցն Մինասայ, Երմոգինեայ, Եւգրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի",
   "id": "menas_hermogenes_eugraphus_and_poor_men",
   "is_comm": "x",
   "is_fast": "",
-  "note": "issue #100: Armenian follows the 1915 Տօնացոյց (p546.024-027); was «Սրբոցն Մինասայ, Երմոգինեայ, Գրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի»; docs §11a; 3.0.0: kept ours: the Companion's \"St. Minas, Patriarch of Alexandria, St. Hermogenes, martyr, St. Eugraphus, martyr, and Sts. John and Alexis the Poor\" not adopted: the Armenian (Մինասայ) gives Menas no title, and the rest differs from ours in style and spelling only; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): \"Patriarch of Alexandria\" is not supported: the page has Menas an imperial official sent to Alexandria to calm the city, not its patriarch (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/december/commemoration-of-sts-minas-yermogines-grabus-voluntary-poor-hovhannes-and-alexius); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "issue #100: Armenian follows the 1915 Տօնացոյց (p546.024-027); was «Սրբոցն Մինասայ, Երմոգինեայ, Գրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի»; docs §11a; 3.0.0: kept ours: the Companion's \"St. Minas, Patriarch of Alexandria, St. Hermogenes, martyr, St. Eugraphus, martyr, and Sts. John and Alexis the Poor\" not adopted: the Armenian (Մինասայ) gives Menas no title, and the rest differs from ours in style and spelling only; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): \"Patriarch of Alexandria\" is not supported: the page has Menas an imperial official sent to Alexandria to calm the city, not its patriarch (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/december/commemoration-of-sts-minas-yermogines-grabus-voluntary-poor-hovhannes-and-alexius); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it | decided 2026-12-23 (maintainer): կամաւոր աղքատացն is the voluntary poor.",
   "source_hy": "Սրբոցն Մինասայ, Երմոգինեայ, Գրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի",
   "status": "fixed"
  },
@@ -2570,14 +2570,14 @@
   "status": "fixed"
  },
  "Saints St. Aret and His Companions, the martyrs Artemius and Christopher and the Women Callinice and Aquilina": {
-  "approved_en": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+  "approved_en": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
   "approved_hy": "Սրբոց Խարիթեանցն եւ սրբոց վկայիցն Արտեմեայ եւ Քրիստափորի եւ երկուց կանանցն Կալինիկեայ եւ Ակիւլինեայ",
   "id": "aret_and_his_companions",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: \"the Two Women\" for երկուց կանանցն, which ours left out, with a comma before the group; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): the Companion's \"of Alexandria\" for Artemius dropped, the page has him commander of the army of Egypt, not of Alexandria; its \"of Scythia\" for Christopher dropped, the page has him living in Lycia (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/october/commemoration-of-st-aret-and-his-companions-holy-martyrs-artemeos-sts-christopher-and-the-two-women-kalinike-and-akyouline). The same page places Aret's companions in \"the town Nehran of Ethiopia\", so the Companion's \"Martyrs of Ethiopia\" has an Armenian Church source; it is not added here (the Armenian Խարիթեանցն and the print, p539.014, do not name it); previously: The doubled title was dropped. 'Aret' renders hy 'Խարիթեանցն'; the saint is usually Arethas of Najran in English. 'Saints Arethas and His Companions'?",
+  "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: \"the Two Women\" for երկուց կանանցն, which ours left out, with a comma before the group; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): the Companion's \"of Alexandria\" for Artemius dropped, the page has him commander of the army of Egypt, not of Alexandria; its \"of Scythia\" for Christopher dropped, the page has him living in Lycia (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/october/commemoration-of-st-aret-and-his-companions-holy-martyrs-artemeos-sts-christopher-and-the-two-women-kalinike-and-akyouline). The same page places Aret's companions in \"the town Nehran of Ethiopia\", so the Companion's \"Martyrs of Ethiopia\" has an Armenian Church source; it is not added here (the Armenian Խարիթեանցն and the print, p539.014, do not name it); previously: The doubled title was dropped. 'Aret' renders hy 'Խարիթեանցն'; the saint is usually Arethas of Najran in English. 'Saints Arethas and His Companions'? | decided 2026-12-23 (maintainer): Խարիթ is the Arabic Ḥārith, Arethas of Najran in English; 'Aret', the source's form, kept in parentheses at the maintainer's request.",
   "source_hy": "Սրբոց Խարիթեանցն եւ սրբոց վկայիցն Արտեմեայ եւ Քրիստափորի եւ երկուց կանանցն Կալինիկեայ եւ Ակիւլինեայ",
-  "status": "review"
+  "status": "fixed"
  },
  "Saints Stephen of Oulnia and the Martyrs Goharinus, Zamidus, Tuchicus and Raticus": {
   "approved_en": "Sts. Stephen of Oulnia and the Martyrs Goharinus of Sebastia and His Brothers Zamidus, Tuchicus and Raticus",
@@ -2835,9 +2835,9 @@
   "id": "second_sunday_of_great_lent",
   "is_comm": "x",
   "is_fast": "x",
-  "note": "resolved: this position label was a hardcoded engine._POSITION_FAMILIES template, since colon-normalized (see the sibling row, the registration for the dominant 25-occurrence source text). This row is the minority comma-source variant (1 occurrence, 2016); both now agree on the colon form.",
+  "note": "resolved: this position label was a hardcoded engine._POSITION_FAMILIES template, since colon-normalized (see the sibling row, the registration for the dominant 25-occurrence source text). This row is the minority comma-source variant (1 occurrence, 2016); both now agree on the colon form. | closed 2026-12-23: answered as the note says.",
   "source_hy": "Բ կիւրակէ Քառասնորդական պահոց (Արտաքսման)",
-  "status": "review"
+  "status": "fixed"
  },
  "Second Sunday of Great Lent. Sunday of the Expulsion": {
   "approved_en": "Second Sunday of Great Lent: Sunday of the Expulsion",
@@ -2970,14 +2970,14 @@
   "status": "generated"
  },
  "Second day of the Fast of the Catechumens": {
-  "approved_en": "Second day of the Fast of the Catechumens",
+  "approved_en": "Second day of the Fast of the Catechumens (Arachavorats)",
   "approved_hy": "Բ օր Առաջաւորաց պահոց",
   "id": "catechumens_fast_day_2",
   "is_comm": "",
   "is_fast": "x",
-  "note": "",
+  "note": "renamed 2026-12-23 (maintainer, issue #86): the fast is named as the Companion names it, with the established English kept: '(Arachavorats)' transliterates Առաջաւորաց in the Companion's spelling. The id does not change.",
   "source_hy": "Բ օր Առաջաւորաց պահոց",
-  "status": "ok"
+  "status": "fixed"
  },
  "Second day of the Fast of the Holy Cross": {
   "approved_en": "Second day of the Fast of the Holy Cross",
@@ -3215,9 +3215,9 @@
   "id": "sixth_sunday_of_great_lent",
   "is_comm": "x",
   "is_fast": "x",
-  "note": "resolved: this position label was a hardcoded engine._POSITION_FAMILIES template (period, not colon); now edited to match the other five Sundays of Great Lent. This row is the minority comma-source variant (1 occurrence, 2019) -- the registration is the sibling row with the dominant (25-occurrence) source text; both now agree on the colon form.",
+  "note": "resolved: this position label was a hardcoded engine._POSITION_FAMILIES template (period, not colon); now edited to match the other five Sundays of Great Lent. This row is the minority comma-source variant (1 occurrence, 2019) -- the registration is the sibling row with the dominant (25-occurrence) source text; both now agree on the colon form. | closed 2026-12-23: answered as the note says.",
   "source_hy": "Զ կիւրակէ Քառասնորդական պահոց (Գալստեան)",
-  "status": "review"
+  "status": "fixed"
  },
  "Sixth Sunday of Great Lent. Sunday of the Advent": {
   "approved_en": "Sixth Sunday of Great Lent: Sunday of the Advent",
@@ -3295,9 +3295,9 @@
   "id": "gregory_the_illuminator_coming_out_of_pit",
   "is_comm": "x",
   "is_fast": "",
-  "note": "reviewed correction: fixes the source's own typo (\"Staint\" -> \"St.\") and missing article (\"of Pit\" -> \"of the Pit\"); \"coming\" kept lowercase to match its companion feast's now-lowercased \"descent\". See docs/observance-name-corrections.md. | capitalization reverted per request; supersedes the earlier \"pair consistency\" lowercase note — see docs/observance-name-corrections.md update",
+  "note": "reviewed correction: fixes the source's own typo (\"Staint\" -> \"St.\") and missing article (\"of Pit\" -> \"of the Pit\"); \"coming\" kept lowercase to match its companion feast's now-lowercased \"descent\". See docs/observance-name-corrections.md. | capitalization reverted per request; supersedes the earlier \"pair consistency\" lowercase note — see docs/observance-name-corrections.md update | closed 2026-12-23: answered as the note says.",
   "source_hy": "Սրբոյն Գրիգորի Լուսաւորչին մերոյ ելն ի վիրապէն",
-  "status": "review"
+  "status": "fixed"
  },
  "Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris": {
   "approved_en": "Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris",
@@ -3450,14 +3450,14 @@
   "status": "fixed"
  },
  "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria": {
-  "approved_en": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+  "approved_en": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
   "approved_hy": "Սրբոց երկոտասանից վարդապետացն Ռեթէոսի Աթենացւոյն, Դիոնիսիոսի Արիսպագացւոյն, Սեղբեստրոսի Հռովմայեցւոյն, Աթանասի Աղեքսանդրացւոյն, Կիւրղի Երուսաղեմացւոյն, Եփրեմի Խուրին Ասորւոյ, Բարսղի Կեսարացւոյն, Գրիգորի Նիւսացւոյն, Գրիգորի Աստուածաբանին, Եպիփանու Կիպրացւոյն, Յովհաննու Ոսկեբերանին եւ Կիւրղի Աղեքսանդրացւոյն",
   "id": "twelve_holy_doctors_of_church",
   "is_comm": "x",
   "is_fast": "",
-  "note": "issue #100: Armenian follows the 1915 Տօնացոյց (p539.034-043); was «Սրբոց երկոտասանից վարդապետացն Ռեթէոսի, Դիոնիսիոսի, Սեղբեստրոսի, Աթանասի, Կիւրղի Երուսաղեմացւոյն, Եփրեմի Խուրին Ասորւոյ, Բարսղի Կեսարացւոյն, Գրիգորի Նիւսացւոյն, Գրիգորի Աստուածաբանին, Եպիփանու Կիպրացւոյն, Յովհաննու Ոսկեբերանին եւ Կիւրղի Աղեքսանդրացւոյն»; docs §11a; 'of Church' is missing an article -- 'of the Church'. Also the longest name served, at 289 characters.",
+  "note": "issue #100: Armenian follows the 1915 Տօնացոյց (p539.034-043); was «Սրբոց երկոտասանից վարդապետացն Ռեթէոսի, Դիոնիսիոսի, Սեղբեստրոսի, Աթանասի, Կիւրղի Երուսաղեմացւոյն, Եփրեմի Խուրին Ասորւոյ, Բարսղի Կեսարացւոյն, Գրիգորի Նիւսացւոյն, Գրիգորի Աստուածաբանին, Եպիփանու Կիպրացւոյն, Յովհաննու Ոսկեբերանին եւ Կիւրղի Աղեքսանդրացւոյն»; docs §11a; 'of Church' is missing an article -- 'of the Church'. Also the longest name served, at 289 characters. | decided 2026-12-23 (maintainer): 'of the Church', the English term; the Armenian (վարդապետացն) has no word for it, and 'Doctors' alone reads as medical.",
   "source_hy": "Սրբոց երկոտասանից վարդապետացն Ռեթէոսի, Դիոնիսիոսի, Սեղբեստրոսի, Աթանասի, Կիւրղի Երուսաղեմացւոյն, Եփրեմի Խուրին Ասորւոյ, Բարսղի Կեսարացւոյն, Գրիգորի Նիւսացւոյն, Գրիգորի Աստուածաբանին, Եպիփանու Կիպրացւոյն, Յովհաննու Ոսկեբերանին եւ Կիւրղի Աղեքսանդրացւոյն",
-  "status": "review"
+  "status": "fixed"
  },
  "Third Sunday after Assumption": {
   "approved_en": "Third Sunday of the Assumption of the Holy Mother of God",
@@ -3670,14 +3670,14 @@
   "status": "generated"
  },
  "Third day of the Fast of the Catechumens": {
-  "approved_en": "Third day of the Fast of the Catechumens",
+  "approved_en": "Third day of the Fast of the Catechumens (Arachavorats)",
   "approved_hy": "Գ օր Առաջաւորաց պահոց",
   "id": "catechumens_fast_day_3",
   "is_comm": "",
   "is_fast": "x",
-  "note": "",
+  "note": "renamed 2026-12-23 (maintainer, issue #86): the fast is named as the Companion names it, with the established English kept: '(Arachavorats)' transliterates Առաջաւորաց in the Companion's spelling. The id does not change.",
   "source_hy": "Գ օր Առաջաւորաց պահոց",
-  "status": "ok"
+  "status": "fixed"
  },
  "Third day of the Fast of the Holy Cross": {
   "approved_en": "Third day of the Fast of the Holy Cross",

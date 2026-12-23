@@ -474,7 +474,7 @@
   },
   "PrLE": {
    "02-13:-66": {
-    "feast": "Fourth day of the Fast of the Catechumens — Remembrance of the Prophet Jonah",
+    "feast": "Fourth day of the Fast of the Catechumens (Arachavorats) — Remembrance of the Prophet Jonah",
     "observance_ids": [
      "catechumens_fast_day_4",
      "remembrance_of_the_prophet_jonah"
@@ -888,7 +888,7 @@
     ]
    },
    "5:-67": {
-    "feast": "Third day of the Fast of the Catechumens",
+    "feast": "Third day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_3"
     ],
@@ -927,7 +927,7 @@
     ]
    },
    "4:-69": {
-    "feast": "First day of the Fast of the Catechumens",
+    "feast": "First day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_1"
     ],
@@ -1418,7 +1418,7 @@
     ]
    },
    "2:-67": {
-    "feast": "Third day of the Fast of the Catechumens",
+    "feast": "Third day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_3"
     ],
@@ -1657,7 +1657,7 @@
     ]
    },
    "1:-67": {
-    "feast": "Third day of the Fast of the Catechumens",
+    "feast": "Third day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_3"
     ],
@@ -1674,7 +1674,7 @@
     ]
    },
    "1:-65": {
-    "feast": "Fifth day of the Fast of the Catechumens — Remembrance of the Prophet Jonah",
+    "feast": "Fifth day of the Fast of the Catechumens (Arachavorats) — Remembrance of the Prophet Jonah",
     "observance_ids": [
      "catechumens_fast_day_5",
      "remembrance_of_the_prophet_jonah"
@@ -2570,7 +2570,7 @@
     ]
    },
    "2:-65": {
-    "feast": "Fifth day of the Fast of the Catechumens — Remembrance of the Prophet Jonah",
+    "feast": "Fifth day of the Fast of the Catechumens (Arachavorats) — Remembrance of the Prophet Jonah",
     "observance_ids": [
      "catechumens_fast_day_5",
      "remembrance_of_the_prophet_jonah"
@@ -2740,7 +2740,7 @@
     ]
    },
    "0:-65": {
-    "feast": "Fifth day of the Fast of the Catechumens — Remembrance of the Prophet Jonah",
+    "feast": "Fifth day of the Fast of the Catechumens (Arachavorats) — Remembrance of the Prophet Jonah",
     "observance_ids": [
      "catechumens_fast_day_5",
      "remembrance_of_the_prophet_jonah"
@@ -2984,7 +2984,7 @@
     ]
    },
    "6:-68": {
-    "feast": "Second day of the Fast of the Catechumens",
+    "feast": "Second day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_2"
     ],
@@ -3122,14 +3122,14 @@
     ]
    },
    "3:-66": {
-    "feast": "Fourth day of the Fast of the Catechumens",
+    "feast": "Fourth day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_4"
     ],
     "readings": []
    },
    "6:-70": {
-    "feast": "Fourth Sunday after Nativity — Eve of the Fast of the Catechumens",
+    "feast": "Fourth Sunday after Nativity — Eve of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "fourth_sunday_after_nativity",
      "eve_of_fast_of_catechumens"
@@ -3870,7 +3870,7 @@
     ]
    },
    "4:-68": {
-    "feast": "Second day of the Fast of the Catechumens",
+    "feast": "Second day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_2"
     ],
@@ -4085,7 +4085,7 @@
     ]
    },
    "0:-69": {
-    "feast": "First day of the Fast of the Catechumens",
+    "feast": "First day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_1"
     ],
@@ -4903,7 +4903,7 @@
     ]
    },
    "3:-67": {
-    "feast": "Third day of the Fast of the Catechumens",
+    "feast": "Third day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_3"
     ],
@@ -4970,7 +4970,7 @@
     ]
    },
    "2:-69": {
-    "feast": "First day of the Fast of the Catechumens",
+    "feast": "First day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_1"
     ],
@@ -5696,7 +5696,7 @@
     ]
    },
    "6:-69": {
-    "feast": "First day of the Fast of the Catechumens",
+    "feast": "First day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_1"
     ],
@@ -6383,7 +6383,7 @@
     ]
    },
    "5:-66": {
-    "feast": "Fourth day of the Fast of the Catechumens",
+    "feast": "Fourth day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_4"
     ],
@@ -6747,7 +6747,7 @@
     ]
    },
    "6:-67": {
-    "feast": "Third day of the Fast of the Catechumens",
+    "feast": "Third day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_3"
     ],
@@ -7189,7 +7189,7 @@
     ]
    },
    "2:-70": {
-    "feast": "Second Sunday after Nativity — Eve of the Fast of the Catechumens",
+    "feast": "Second Sunday after Nativity — Eve of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "second_sunday_after_nativity",
      "eve_of_fast_of_catechumens"
@@ -7443,7 +7443,7 @@
     ]
    },
    "3:-68": {
-    "feast": "Second day of the Fast of the Catechumens",
+    "feast": "Second day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_2"
     ],
@@ -8046,7 +8046,7 @@
     ]
    },
    "0:-70": {
-    "feast": "First Sunday after Nativity — Eve of the Fast of the Catechumens",
+    "feast": "First Sunday after Nativity — Eve of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "first_sunday_after_nativity",
      "eve_of_fast_of_catechumens"
@@ -8415,7 +8415,7 @@
     ]
    },
    "4:-67": {
-    "feast": "Third day of the Fast of the Catechumens",
+    "feast": "Third day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_3"
     ],
@@ -8494,7 +8494,7 @@
     ]
    },
    "5:-70": {
-    "feast": "Fourth Sunday after Nativity — Eve of the Fast of the Catechumens",
+    "feast": "Fourth Sunday after Nativity — Eve of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "fourth_sunday_after_nativity",
      "eve_of_fast_of_catechumens"
@@ -8588,7 +8588,7 @@
     ]
    },
    "2:-68": {
-    "feast": "Second day of the Fast of the Catechumens",
+    "feast": "Second day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_2"
     ],
@@ -9256,7 +9256,7 @@
     ]
    },
    "2:-66": {
-    "feast": "Fourth day of the Fast of the Catechumens",
+    "feast": "Fourth day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_4"
     ],
@@ -9341,7 +9341,7 @@
     ]
    },
    "0:-66": {
-    "feast": "Fourth day of the Fast of the Catechumens",
+    "feast": "Fourth day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_4"
     ],
@@ -9817,7 +9817,7 @@
     ]
    },
    "1:-66": {
-    "feast": "Fourth day of the Fast of the Catechumens",
+    "feast": "Fourth day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_4"
     ],
@@ -10258,7 +10258,7 @@
     ]
    },
    "4:-70": {
-    "feast": "Third Sunday after Nativity — Eve of the Fast of the Catechumens",
+    "feast": "Third Sunday after Nativity — Eve of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "third_sunday_after_nativity",
      "eve_of_fast_of_catechumens"
@@ -10400,7 +10400,7 @@
     ]
    },
    "3:-70": {
-    "feast": "Third Sunday after Nativity — Eve of the Fast of the Catechumens",
+    "feast": "Third Sunday after Nativity — Eve of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "third_sunday_after_nativity",
      "eve_of_fast_of_catechumens"
@@ -11369,7 +11369,7 @@
     ]
    },
    "5:-68": {
-    "feast": "Second day of the Fast of the Catechumens",
+    "feast": "Second day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_2"
     ],
@@ -11430,7 +11430,7 @@
     ]
    },
    "3:-65": {
-    "feast": "Fifth day of the Fast of the Catechumens — Remembrance of the Prophet Jonah",
+    "feast": "Fifth day of the Fast of the Catechumens (Arachavorats) — Remembrance of the Prophet Jonah",
     "observance_ids": [
      "catechumens_fast_day_5",
      "remembrance_of_the_prophet_jonah"
@@ -11638,7 +11638,7 @@
     ]
    },
    "5:-69": {
-    "feast": "First day of the Fast of the Catechumens",
+    "feast": "First day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_1"
     ],
@@ -12424,7 +12424,7 @@
     ]
    },
    "1:-69": {
-    "feast": "First day of the Fast of the Catechumens",
+    "feast": "First day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_1"
     ],
@@ -12744,7 +12744,7 @@
     ]
    },
    "5:-65": {
-    "feast": "Fifth day of the Fast of the Catechumens — Remembrance of the Prophet Jonah",
+    "feast": "Fifth day of the Fast of the Catechumens (Arachavorats) — Remembrance of the Prophet Jonah",
     "observance_ids": [
      "catechumens_fast_day_5",
      "remembrance_of_the_prophet_jonah"
@@ -13129,7 +13129,7 @@
     ]
    },
    "0:-67": {
-    "feast": "Third day of the Fast of the Catechumens",
+    "feast": "Third day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_3"
     ],
@@ -13723,7 +13723,7 @@
     ]
    },
    "1:-68": {
-    "feast": "Second day of the Fast of the Catechumens",
+    "feast": "Second day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_2"
     ],
@@ -13933,7 +13933,7 @@
     ]
    },
    "4:-66": {
-    "feast": "Fourth day of the Fast of the Catechumens",
+    "feast": "Fourth day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_4"
     ],
@@ -14580,7 +14580,7 @@
     ]
    },
    "3:-69": {
-    "feast": "First day of the Fast of the Catechumens",
+    "feast": "First day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_1"
     ],
@@ -15109,7 +15109,7 @@
     ]
    },
    "4:-65": {
-    "feast": "Fifth day of the Fast of the Catechumens — Remembrance of the Prophet Jonah",
+    "feast": "Fifth day of the Fast of the Catechumens (Arachavorats) — Remembrance of the Prophet Jonah",
     "observance_ids": [
      "catechumens_fast_day_5",
      "remembrance_of_the_prophet_jonah"
@@ -16048,7 +16048,7 @@
     ]
    },
    "0:-68": {
-    "feast": "Second day of the Fast of the Catechumens",
+    "feast": "Second day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_2"
     ],
@@ -17449,7 +17449,7 @@
     ]
    },
    "-67": {
-    "feast": "Third day of the Fast of the Catechumens",
+    "feast": "Third day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_3"
     ],
@@ -17488,7 +17488,7 @@
     ]
    },
    "-69": {
-    "feast": "First day of the Fast of the Catechumens",
+    "feast": "First day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_1"
     ],
@@ -17947,7 +17947,7 @@
     ]
    },
    "-66": {
-    "feast": "Fourth day of the Fast of the Catechumens",
+    "feast": "Fourth day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_4"
     ],
@@ -18075,7 +18075,7 @@
     ]
    },
    "-65": {
-    "feast": "Fifth day of the Fast of the Catechumens — Remembrance of the Prophet Jonah",
+    "feast": "Fifth day of the Fast of the Catechumens (Arachavorats) — Remembrance of the Prophet Jonah",
     "observance_ids": [
      "catechumens_fast_day_5",
      "remembrance_of_the_prophet_jonah"
@@ -18738,7 +18738,7 @@
     ]
    },
    "-68": {
-    "feast": "Second day of the Fast of the Catechumens",
+    "feast": "Second day of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "catechumens_fast_day_2"
     ],
@@ -19405,7 +19405,7 @@
   },
   "PnEveN": {
    "4": {
-    "feast": "Fourth Sunday after Nativity — Eve of the Fast of the Catechumens",
+    "feast": "Fourth Sunday after Nativity — Eve of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "fourth_sunday_after_nativity",
      "eve_of_fast_of_catechumens"
@@ -19417,7 +19417,7 @@
     ]
    },
    "2": {
-    "feast": "Second Sunday after Nativity — Eve of the Fast of the Catechumens",
+    "feast": "Second Sunday after Nativity — Eve of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "second_sunday_after_nativity",
      "eve_of_fast_of_catechumens"
@@ -19429,7 +19429,7 @@
     ]
    },
    "1": {
-    "feast": "First Sunday after Nativity — Eve of the Fast of the Catechumens",
+    "feast": "First Sunday after Nativity — Eve of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "first_sunday_after_nativity",
      "eve_of_fast_of_catechumens"
@@ -19442,7 +19442,7 @@
     ]
    },
    "3": {
-    "feast": "Third Sunday after Nativity — Eve of the Fast of the Catechumens",
+    "feast": "Third Sunday after Nativity — Eve of the Fast of the Catechumens (Arachavorats)",
     "observance_ids": [
      "third_sunday_after_nativity",
      "eve_of_fast_of_catechumens"
@@ -22005,7 +22005,7 @@
     ]
    },
    "48:3:Mon": {
-    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "james_nisibis_fast_day_1",
      "menas_hermogenes_eugraphus_and_poor_men"
@@ -22555,7 +22555,7 @@
     ]
    },
    "51:3:Mon": {
-    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "james_nisibis_fast_day_1",
      "menas_hermogenes_eugraphus_and_poor_men"
@@ -22797,7 +22797,7 @@
     ]
    },
    "52:3:Mon": {
-    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "james_nisibis_fast_day_1",
      "menas_hermogenes_eugraphus_and_poor_men"
@@ -23139,7 +23139,7 @@
     ]
    },
    "46:3:Mon": {
-    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "james_nisibis_fast_day_1",
      "menas_hermogenes_eugraphus_and_poor_men"
@@ -23199,7 +23199,7 @@
     ]
    },
    "47:3:Mon": {
-    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "james_nisibis_fast_day_1",
      "menas_hermogenes_eugraphus_and_poor_men"
@@ -23283,7 +23283,7 @@
     ]
    },
    "49:3:Mon": {
-    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "james_nisibis_fast_day_1",
      "menas_hermogenes_eugraphus_and_poor_men"
@@ -23512,7 +23512,7 @@
     ]
    },
    "50:2:Tue": {
-    "feast": "Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "menas_hermogenes_eugraphus_and_poor_men"
     ],
@@ -23982,7 +23982,7 @@
     ]
    },
    "48:3:Mon": {
-    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "james_nisibis_fast_day_1",
      "menas_hermogenes_eugraphus_and_poor_men"
@@ -24532,7 +24532,7 @@
     ]
    },
    "51:4:Mon": {
-    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "james_nisibis_fast_day_1",
      "menas_hermogenes_eugraphus_and_poor_men"
@@ -24774,7 +24774,7 @@
     ]
    },
    "52:4:Mon": {
-    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "james_nisibis_fast_day_1",
      "menas_hermogenes_eugraphus_and_poor_men"
@@ -25116,7 +25116,7 @@
     ]
    },
    "46:3:Mon": {
-    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "james_nisibis_fast_day_1",
      "menas_hermogenes_eugraphus_and_poor_men"
@@ -25176,7 +25176,7 @@
     ]
    },
    "47:3:Mon": {
-    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "james_nisibis_fast_day_1",
      "menas_hermogenes_eugraphus_and_poor_men"
@@ -25260,7 +25260,7 @@
     ]
    },
    "49:3:Mon": {
-    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "james_nisibis_fast_day_1",
      "menas_hermogenes_eugraphus_and_poor_men"
@@ -25489,7 +25489,7 @@
     ]
    },
    "50:4:Tue": {
-    "feast": "Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "menas_hermogenes_eugraphus_and_poor_men"
     ],
@@ -25745,7 +25745,7 @@
     ]
    },
    "3:Mon": {
-    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "james_nisibis_fast_day_1",
      "menas_hermogenes_eugraphus_and_poor_men"
@@ -38378,7 +38378,7 @@
     ]
    },
    "st_aret_and:10-20": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -38613,7 +38613,7 @@
     ]
    },
    "st_aret_and:10-25": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -39357,7 +39357,7 @@
     ]
    },
    "twelve_holy_doctors:10-24": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -39442,7 +39442,7 @@
     ]
    },
    "twelve_holy_doctors:10-27": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -39657,7 +39657,7 @@
     ]
    },
    "twelve_holy_doctors:10-26": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -39744,7 +39744,7 @@
     ]
    },
    "st_aret_and:10-23": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -39964,7 +39964,7 @@
     ]
    },
    "st_aret_and:10-22": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -40215,7 +40215,7 @@
     ]
    },
    "st_aret_and:10-26": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -40311,7 +40311,7 @@
     ]
    },
    "twelve_holy_doctors:10-23": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -40623,7 +40623,7 @@
     ]
    },
    "twelve_holy_doctors:10-25": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -40722,7 +40722,7 @@
     ]
    },
    "twelve_holy_doctors:10-28": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -40831,7 +40831,7 @@
     ]
    },
    "st_aret_and:10-21": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -40906,7 +40906,7 @@
     ]
    },
    "twelve_holy_doctors:10-22": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -41124,7 +41124,7 @@
     ]
    },
    "st_aret_and:10-24": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -41380,7 +41380,7 @@
     ]
    },
    "0:st_aret_and": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -41547,7 +41547,7 @@
     ]
    },
    "1:st_aret_and": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -42137,7 +42137,7 @@
     ]
    },
    "2:twelve_holy_doctors": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -42236,7 +42236,7 @@
     ]
    },
    "3:twelve_holy_doctors": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -42428,7 +42428,7 @@
     ]
    },
    "1:twelve_holy_doctors": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -42440,7 +42440,7 @@
     ]
    },
    "4:twelve_holy_doctors": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -42525,7 +42525,7 @@
     ]
    },
    "6:st_aret_and": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -42643,7 +42643,7 @@
     ]
    },
    "5:st_aret_and": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -42706,7 +42706,7 @@
     ]
    },
    "4:st_aret_and": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -42944,7 +42944,7 @@
     ]
    },
    "3:st_aret_and": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -43241,7 +43241,7 @@
     ]
    },
    "6:twelve_holy_doctors": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -43366,7 +43366,7 @@
     ]
    },
    "5:twelve_holy_doctors": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -43414,7 +43414,7 @@
     ]
    },
    "2:st_aret_and": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -43777,7 +43777,7 @@
     ]
    },
    "0:twelve_holy_doctors": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -44121,7 +44121,7 @@
     ]
    },
    "st_aret_and": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -44323,7 +44323,7 @@
     ]
    },
    "twelve_holy_doctors": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -44544,7 +44544,7 @@
     ]
    },
    "Thu:10-20": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -44779,7 +44779,7 @@
     ]
    },
    "Thu:10-25": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -45535,7 +45535,7 @@
     ]
    },
    "Sat:10-24": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -45620,7 +45620,7 @@
     ]
    },
    "Sat:10-27": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -45835,7 +45835,7 @@
     ]
    },
    "Sat:10-26": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -45922,7 +45922,7 @@
     ]
    },
    "Thu:10-23": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -46142,7 +46142,7 @@
     ]
    },
    "Thu:10-22": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -46393,7 +46393,7 @@
     ]
    },
    "Thu:10-26": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -46489,7 +46489,7 @@
     ]
    },
    "Sat:10-23": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -46813,7 +46813,7 @@
     ]
    },
    "Sat:10-25": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -46912,7 +46912,7 @@
     ]
    },
    "Sat:10-28": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -47032,7 +47032,7 @@
     ]
    },
    "Thu:10-21": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -47107,7 +47107,7 @@
     ]
    },
    "Sat:10-22": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -47337,7 +47337,7 @@
     ]
    },
    "Thu:10-24": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -47629,7 +47629,7 @@
     ]
    },
    "69:5:Thu": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -47793,7 +47793,7 @@
     ]
    },
    "62:5:Thu": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -48138,7 +48138,7 @@
     ]
    },
    "62:5:Sat": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -48301,7 +48301,7 @@
     ]
    },
    "69:5:Sat": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -48507,7 +48507,7 @@
     ]
    },
    "69:4:Thu": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -48671,7 +48671,7 @@
     ]
    },
    "62:3:Thu": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -49016,7 +49016,7 @@
     ]
    },
    "62:3:Sat": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -49179,7 +49179,7 @@
     ]
    },
    "69:4:Sat": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -49669,7 +49669,7 @@
     ]
    },
    "5:Thu": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -49895,7 +49895,7 @@
     ]
    },
    "5:Sat": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -50637,7 +50637,7 @@
     ]
    },
    "39": {
-    "feast": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+    "feast": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
     "observance_ids": [
      "aret_and_his_companions"
     ],
@@ -51108,7 +51108,7 @@
     ]
    },
    "41": {
-    "feast": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+    "feast": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
     "observance_ids": [
      "twelve_holy_doctors_of_church"
     ],
@@ -51724,7 +51724,7 @@
     ]
    },
    "48:22": {
-    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "james_nisibis_fast_day_1",
      "menas_hermogenes_eugraphus_and_poor_men"
@@ -52772,7 +52772,7 @@
     ]
    },
    "51:22": {
-    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "james_nisibis_fast_day_1",
      "menas_hermogenes_eugraphus_and_poor_men"
@@ -53164,7 +53164,7 @@
     ]
    },
    "52:22": {
-    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "james_nisibis_fast_day_1",
      "menas_hermogenes_eugraphus_and_poor_men"
@@ -53638,7 +53638,7 @@
     ]
    },
    "46:22": {
-    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "james_nisibis_fast_day_1",
      "menas_hermogenes_eugraphus_and_poor_men"
@@ -53771,7 +53771,7 @@
     ]
    },
    "47:22": {
-    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "james_nisibis_fast_day_1",
      "menas_hermogenes_eugraphus_and_poor_men"
@@ -53863,7 +53863,7 @@
     ]
    },
    "49:22": {
-    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "james_nisibis_fast_day_1",
      "menas_hermogenes_eugraphus_and_poor_men"
@@ -54266,7 +54266,7 @@
     ]
    },
    "50:16": {
-    "feast": "Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "menas_hermogenes_eugraphus_and_poor_men"
     ],
@@ -54721,7 +54721,7 @@
     ]
    },
    "22": {
-    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+    "feast": "First day of the Fast of St. James the Bishop of Nisibis — Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
     "observance_ids": [
      "james_nisibis_fast_day_1",
      "menas_hermogenes_eugraphus_and_poor_men"

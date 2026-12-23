@@ -107,91 +107,15 @@ FIELDS = ("status", "days", "last", "source_en", "id", "is_fast", "is_comm",
 # Open questions -- keyed by the SOURCE spelling, so they survive a correction landing.
 # Each is a name that reads oddly but that nothing available settles: the Armenian is
 # itself a transliteration, or the awkwardness is the source's English style rather than
-# an error. They are deliberately NOT corrected; this is the list to review.
+# an error. They are deliberately NOT corrected; this is the list to review. The others
+# once listed here were closed on 2026-12-23 (maintainer): each row's note in
+# observance_name_review.tsv says how, and docs/observance-name-corrections.md records it.
 OPEN_QUESTIONS = {
-    "Staint Gregory the Illuminator's coming out of Pit":
-        "Missing article, and lowercase 'coming' where the companion feast reads "
-        "'Commitment to the Pit'. 'Coming out of the Pit'? Left alone as the source's "
-        "own wording rather than silently rewritten.",
-    "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, "
-    "Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, "
-    "Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, "
-    "John Chrysostom, and Cyril of Alexandria":
-        "'of Church' is missing an article -- 'of the Church'. Also the longest name "
-        "served, at 289 characters.",
-    "Saints Gregory and Nicholas the Wonderworkers, and other Nicholas the Bishop and "
-    "Myron the Bishop":
-        "'and other Nicholas' -- hy 'միւս Նիկողայոսի' is 'the other Nicholas'. Add the "
-        "article?",
-    "Discovery of Relics of St. Gregoris the Catholicos of Aghvank, and the Holy Fathers "
-    "Tatоul, Varus and Thomas, Anton and Cronides, and the Seven Herbivorous Hermits":
-        "'Herbivorous Hermits' renders hy 'խոտաճարակացն' literally (grass-eating). The "
-        "usual English is 'the Seven Grass-eating Hermits'. Preferred form?",
-    "Saints Menas, Hermogenes, Eugraphus and the poor mans John and Alexis":
-        "Corrected to 'the poor men'. But hy 'կամաւոր աղքատացն' is the VOLUNTARY poor -- "
-        "'the voluntary poor John and Alexis' may be the intended sense. Confirm.",
-    "Saints St. Aret and His Companions, the martyrs Artemius and Christopher and the "
-    "Women Callinice and Aquilina":
-        "The doubled title was dropped. 'Aret' renders hy 'Խարիթեանցն'; the saint is "
-        "usually Arethas of Najran in English. 'Saints Arethas and His Companions'?",
-
-    # Found during the atomic-unit / Wikipedia-verification review pass.
     "Saint Virgins Juliana and Basilla":
         "possible duplicate: the same two saints are also named 'The Holy Virgins Juliana "
         "and Basilla' elsewhere in the corpus (a different phrasing, never published "
         "alone). Same commemoration worded inconsistently across years, or two different "
         "occasions?",
-    "Saints Cornelius the Centurion, Simeon the Relative of Christ, martyred in "
-    "Jerusalem, Polycarp the Bishop of Smyrna, and the Martyrs that perished in the East":
-        "possible duplicate: the companion row drops 'the Relative of Christ' from "
-        "Simeon's name. Same group worded inconsistently across years, or intentional?",
-    "Saints Cornelius the Centurion, Simeon, martyred in Jerusalem, Polycarp the Bishop "
-    "of Smyrna, and the Martyrs that perished in the East":
-        "possible duplicate: the companion row includes 'the Relative of Christ' after "
-        "Simeon's name. Same group worded inconsistently across years, or intentional?",
-    "Saints Gregory the Wonderworker, Nicholas the Bishop and Myron the Bishop":
-        "possible duplicate: the companion row names a second, 'other' Nicholas "
-        "('Saints Gregory and Nicholas the Wonderworkers, and other Nicholas the Bishop "
-        "and Myron the Bishop'). Same group worded inconsistently across years, or a "
-        "genuinely different day?",
-    "Saint Gregory the Illuminator's Sons and Grandsons: Saints Aristakes, Vrtanes, "
-    "Housik, Grogoris and Daniel":
-        "Wikipedia's own article (St. Vrtanes I) spells these 'Aristaces' and 'Husik', "
-        "not 'Aristakes'/'Housik' -- but Armenian Church diocese sites are inconsistent "
-        "on this convention generally (cf. Ghevond vs Ghevont). Wikipedia form or "
-        "church-website form?",
-    "Saints Eugenios, Makarios, Valerian, Candidus and Aquila":
-        "folded to match the registered spelling of the same group elsewhere (Eugenius, "
-        "Macarius, Valerius, Candidus, Aquila) for consistency, but the standard Orthodox "
-        "'Eugene/Candidus/Valerian/Aquila of Trebizond' is a group of FOUR -- no Macarius "
-        "at all. Armenian tradition may add a fifth companion, or this may be an "
-        "inherited error further upstream. Worth a closer look.",
-    "Second Sunday of Great Lent, Sunday of the Expulsion":
-        "the served form (period, not comma) is a hardcoded template in "
-        "engine._POSITION_FAMILIES, already a deliberate fix. A different 'approved_en' here "
-        "has no effect on what is served.",
-    "Sixth Sunday of Great Lent, Sunday of the Advent":
-        "the served form (period, 'the Advent') is a hardcoded template in "
-        "engine._POSITION_FAMILIES, already reviewed. 'Sunday of the Second Coming' would "
-        "be a real theological content change, not a mechanical fix -- needs explicit "
-        "sign-off before it could go anywhere, and even then requires an engine.py edit "
-        "since a text correction here has no effect on what is served.",
-    "Fast day":
-        "TWO open questions, both deferred as their own change. (a) Is a fast marker a "
-        "NAME at all? It is arguably an attribute of the day -- served in its own field, "
-        "the way is-a-fast already is -- rather than a component of what the observance "
-        "is called. (b) If it stays a name, the ordinary-time instances should say which "
-        "fast: 1,575 of the 2,108 served days are the generated Wed/Fri position label "
-        "(784 Wed, 783 Fri, plus 8 Advent-fast weekdays on Dec 9), and those are the "
-        "weekly fast, not a generic one. The remaining 533 are stored table text inside "
-        "Holy Week and the week-long fasts, where Wed/Fri is not the reason -- so the two "
-        "groups need different answers and cannot be folded together. Not corrected here "
-        "because either answer rewrites Liturgical Day on >2,000 days, needs an "
-        "engine._POSITION_FAMILIES change plus a table rebuild, and would move the "
-        "omission ratchet in test_observance_name_raw off 0. 'Beginning of the Weekly Fasts' "
-        "(the Friday after Ascension) is already named on the assumption this lands: once "
-        "Wed/Fri carry their own labels that day reads '... -- Friday Fast -- Beginning "
-        "of the Weekly Fasts' and needs no further change.",
 }
 
 # Why a row has no ``id`` -- keyed by the SOURCE spelling, like OPEN_QUESTIONS, so the

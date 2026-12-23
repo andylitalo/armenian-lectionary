@@ -402,11 +402,14 @@ in a docstring, a `Source` value or a report.
 
 A day the engine serves by an adopted inferred rule says so in the response:
 `Confidence: "inferred-rule"`, with a `Note` that names the rule id and
-`docs/sources/inferred-rules.md` (IR-3, IR-4, IR-5, IR-7, IR-10, IR-11; counted by
+`docs/sources/inferred-rules.md` (IR-3, IR-4, IR-5, IR-7, IR-10, IR-11, IR-19; counted by
 `tests/test_print_corrections.py`). IR-12 is the stated exception: it changes no reading,
 and its days keep their `Source` and `Confidence` until issue #81 redefines those fields. Where such a rule adds readings to a day the source
 publishes, the addition is listed in `dev/source_corrections.INFERRED_RULE_ADDITIONS` (what
-is read before the source's list and what after). A question the print leaves open and the
+is read before the source's list and what after); where one reads fewer than the source
+(IR-19, the Conception on a Wednesday alone), the readings it does not read are in
+`INFERRED_RULE_REMOVALS`, and the oracle tests apply both through `apply_inferred_rules`.
+A question the print leaves open and the
 sources answer differently is recorded in `docs/sources/unresolved-conflicts.md`.
 
 ### Departing from the source's readings
@@ -422,7 +425,8 @@ oracle tests, so a reading that differs from sacredtradition.am is always stated
   Armenian page.
 - `WITHHELD_TABLE_KEYS`: a key the source states consistently is kept out of the table,
   so a rule of the engine serves the day under its own `Source`.
-- `INFERRED_RULE_ADDITIONS`: readings an inferred rule adds; not applied on read.
+- `INFERRED_RULE_ADDITIONS` and `INFERRED_RULE_REMOVALS`: readings an inferred rule adds,
+  or does not read; not applied on read.
 
 Every discrepancy found between our sources (the print, the official Օրացոյցներ, the
 Ճաշոց, sacredtradition.am) is written up under `docs/verification/`, and the README's

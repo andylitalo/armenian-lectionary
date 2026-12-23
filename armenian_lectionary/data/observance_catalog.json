@@ -144,7 +144,7 @@
   "is_fast": false
  },
  "aret_and_his_companions": {
-  "en": "Sts. Aret and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
+  "en": "Sts. Arethas (Aret) and His Companions, the Martyrs Artemius and Christopher, and the Two Women Callinice and Aquilina",
   "hy": "Սրբոց Խարիթեանցն եւ սրբոց վկայիցն Արտեմեայ եւ Քրիստափորի եւ երկուց կանանցն Կալինիկեայ եւ Ակիւլինեայ",
   "is_comm": true,
   "is_fast": false
@@ -234,31 +234,31 @@
   "is_fast": false
  },
  "catechumens_fast_day_1": {
-  "en": "First day of the Fast of the Catechumens",
+  "en": "First day of the Fast of the Catechumens (Arachavorats)",
   "hy": "Ա օր Առաջաւորաց պահոց",
   "is_comm": false,
   "is_fast": true
  },
  "catechumens_fast_day_2": {
-  "en": "Second day of the Fast of the Catechumens",
+  "en": "Second day of the Fast of the Catechumens (Arachavorats)",
   "hy": "Բ օր Առաջաւորաց պահոց",
   "is_comm": false,
   "is_fast": true
  },
  "catechumens_fast_day_3": {
-  "en": "Third day of the Fast of the Catechumens",
+  "en": "Third day of the Fast of the Catechumens (Arachavorats)",
   "hy": "Գ օր Առաջաւորաց պահոց",
   "is_comm": false,
   "is_fast": true
  },
  "catechumens_fast_day_4": {
-  "en": "Fourth day of the Fast of the Catechumens",
+  "en": "Fourth day of the Fast of the Catechumens (Arachavorats)",
   "hy": "Դ օր Առաջաւորաց պահոց",
   "is_comm": false,
   "is_fast": true
  },
  "catechumens_fast_day_5": {
-  "en": "Fifth day of the Fast of the Catechumens",
+  "en": "Fifth day of the Fast of the Catechumens (Arachavorats)",
   "hy": "Ե օր Առաջաւորաց պահոց",
   "is_comm": false,
   "is_fast": true
@@ -480,7 +480,7 @@
   "is_fast": false
  },
  "eve_of_fast_of_catechumens": {
-  "en": "Eve of the Fast of the Catechumens",
+  "en": "Eve of the Fast of the Catechumens (Arachavorats)",
   "hy": "Բարեկենդան Առաջաւորաց պահոց",
   "is_comm": true,
   "is_fast": false
@@ -1284,7 +1284,7 @@
   "is_fast": false
  },
  "menas_hermogenes_eugraphus_and_poor_men": {
-  "en": "Sts. Menas, Hermogenes, Eugraphus and the Poor Men John and Alexis",
+  "en": "Sts. Menas, Hermogenes, Eugraphus and the Voluntary Poor John and Alexis",
   "hy": "Սրբոցն Մինասայ, Երմոգինեայ, Եւգրափոսի եւ կամաւոր աղքատացն Յովհաննու եւ Ալեքսիանոսի",
   "is_comm": true,
   "is_fast": false
@@ -2160,7 +2160,7 @@
   "is_fast": false
  },
  "twelve_holy_doctors_of_church": {
-  "en": "The Twelve Holy Doctors of Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
+  "en": "The Twelve Holy Doctors of the Church: Hierotheus of Athens, Dionysius the Areopagite, Sylvester of Rome, Athanasius of Alexandria, Cyril of Jerusalem, Ephraim the Syrian, Basil the Great, Gregory of Nyssa, Gregory the Theologian, Epiphanius of Cyprus, John Chrysostom, and Cyril of Alexandria",
   "hy": "Սրբոց երկոտասանից վարդապետացն Ռեթէոսի Աթենացւոյն, Դիոնիսիոսի Արիսպագացւոյն, Սեղբեստրոսի Հռովմայեցւոյն, Աթանասի Աղեքսանդրացւոյն, Կիւրղի Երուսաղեմացւոյն, Եփրեմի Խուրին Ասորւոյ, Բարսղի Կեսարացւոյն, Գրիգորի Նիւսացւոյն, Գրիգորի Աստուածաբանին, Եպիփանու Կիպրացւոյն, Յովհաննու Ոսկեբերանին եւ Կիւրղի Աղեքսանդրացւոյն",
   "is_comm": true,
   "is_fast": false

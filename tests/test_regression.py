@@ -57,7 +57,10 @@ def _expected(res, readings):
 # And 9385 -> 9384: the Presentation on the Second Sunday of Lent (2016-02-14) is served
 # by the provisional inferred rule IR-10, with the Sunday's readings beside the validated
 # entry's (dev/source_corrections.INFERRED_RULE_ADDITIONS).
-COVERAGE_RATCHET = int(os.environ.get("COVERAGE_RATCHET", "9384"))
+# And 9384 -> 9380: the Conception on a Wednesday (2009, 2015, 2020, 2026-12-09) is read
+# alone by inferred rule IR-19, without the Wednesday's pair the source adds
+# (dev/source_corrections.INFERRED_RULE_REMOVALS).
+COVERAGE_RATCHET = int(os.environ.get("COVERAGE_RATCHET", "9380"))
 
 
 @requires_reference_cache
@@ -456,7 +459,7 @@ class TestAnnunciationCompositeCompleteness(unittest.TestCase):
         # Lazarus Saturday: "read the day's Book and Gospel ... then begin the feast of
         # the Annunciation" (p487.017-028) -- the day's morning readings, then the proper.
         # The Saturday's Midday Proverbs 14.27-35 and John 11.55-12.11 follow by inferred
-        # rule IR-11 (provisional, 2026-12-13); the source has the first ten, the two are
+        # rule IR-11 (kept by default, 2026-12-22); the source has the first ten, the two are
         # registered in dev/source_corrections.INFERRED_RULE_ADDITIONS.
         from dev.source_corrections import apply_inferred_rule_additions
         res = compute_armenian_lectionary(datetime.date(2001, 4, 7))

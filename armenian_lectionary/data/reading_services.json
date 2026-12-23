@@ -4733,18 +4733,18 @@
   "John 1.35-51": [
    {
     "any": [
-     "seventh_day_of_nativity"
+     "apostles_andrew_and_philip"
     ],
     "basis": "rubric",
     "hour": null,
     "part": null,
-    "service": "morning"
+    "service": "midday"
    },
    {
     "basis": "rubric",
     "hour": null,
     "part": null,
-    "service": "midday"
+    "service": "morning"
    }
   ],
   "John 1.43-51": [

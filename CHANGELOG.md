@@ -6,6 +6,27 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 
 ## [Unreleased]
 
+### Changed
+- **The Conception (Dec 9) on a Wednesday is read alone**: the feast's four, without the
+  Wednesday's 2 Thessalonians 2.1–16 and Luke 14.25–27 (p546.051–056). Inferred rule
+  IR-19 (`Source: generative-composite`, `Confidence: inferred-rule`), which limits the
+  canon's «Եւ ապա զաւուր գիրքն կարդա» (p546.015–017) on a Wednesday: the Antelias and
+  Etchmiadzin Օրացոյցներ, the Armenian Liturgical Companion and the Ճաշոց read the feast
+  alone. 88 days in 1924–2532 (2009, 2015, 2020, 2026; next 2037). A Friday keeps the pair.
+- **The Fast of the Catechumens is named "… (Arachavorats)"** in English, on its eve and
+  its five days: "First day of the Fast of the Catechumens (Arachavorats)". The ids and
+  the Armenian are unchanged.
+- **The fast is named on the Nativity octave days it reaches** (issue #86). In a year whose
+  Easter is March 22 or 23, January 12 and 13 are both octave days and days of the fast, and
+  the Second Volume prints both (p557.011–014): "Second day of the Fast of the Catechumens
+  (Arachavorats) — Eighth day of Nativity — Feast of the Naming of Our Lord Jesus Christ".
+  The readings are the octave's, unchanged. 8 days in 1924–2532, the first 2285-01-12.
+- Three English names: "Sts. Arethas (Aret) and His Companions, …" (Խարիթեանցն), "… and the
+  Voluntary Poor John and Alexis" (կամաւոր աղքատացն) and "The Twelve Holy Doctors of the
+  Church: …". The ids are unchanged.
+- The `Note` of the Annunciation on Lazarus Saturday says inferred rule IR-11 is kept by
+  default (decided 2026-12-22), no longer "provisional".
+
 ## [2.2.1] — 2026-12-18
 
 Every day of seven official Օրացոյցներ (Antelias 2020–2023, 2025; Etchmiadzin 2020, 2025)

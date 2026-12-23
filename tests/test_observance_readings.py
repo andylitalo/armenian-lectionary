@@ -38,7 +38,7 @@ from dev.analyze import load_all                                        # noqa: 
 from armenian_lectionary.print_citations import served_readings  # noqa: E402
 from tests._reference_cache import requires_reference_cache             # noqa: E402
 from tests.test_full_dataset import apply_cohort_corrections            # noqa: E402
-from dev.source_corrections import apply_inferred_rule_additions       # noqa: E402
+from dev.source_corrections import apply_inferred_rules                # noqa: E402
 
 # Days whose served name is not the source's byte for byte. Informational, but pinned as a
 # floor so a refactor cannot quietly empty the population this test measures and leave it
@@ -70,8 +70,9 @@ class TestObservanceMatchesReadings(unittest.TestCase):
                         if got["Source"] == "first-volume-cohort" else src_reads)
             if got.get("Confidence") == "inferred-rule":
                 # An adopted inferred rule adds the Sunday's readings to the source's
-                # day; registered in dev/source_corrections.INFERRED_RULE_ADDITIONS.
-                expected = apply_inferred_rule_additions(iso, expected)
+                # day, or reads a feast without the day's: registered in
+                # dev/source_corrections.INFERRED_RULE_ADDITIONS and _REMOVALS.
+                expected = apply_inferred_rules(iso, expected)
             # The cache keeps the source's citations and book heads; the engine serves
             # the print's citations and the NKJV's heads.
             expected = served_readings(expected, got["ObservanceIds"])

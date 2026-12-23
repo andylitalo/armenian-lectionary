@@ -384,14 +384,14 @@ def apply_james_and_simon_readings(day):
 #   IR-5  the Annunciation (Apr 7) on the Sixth Sunday of Great Lent: the Sunday's three
 #         Midday readings after the Annunciation's seven.
 #
-# Two more, provisional, on 2026-12-13, under the maintainer's stance that a day's own
-# readings are kept where the print does not explicitly drop them:
+# Two more on 2026-12-13, under the maintainer's stance that a day's own readings are kept
+# where the print does not explicitly drop them:
 #
-#   IR-10 the Presentation on a Sunday after the Nativity or the Second Sunday of Lent:
-#         the Sunday's Midday readings after the feast's; its morning Gospel is not read
-#         (p463.051-053; maintainer, 2026-12-16).
-#   IR-11 the Annunciation on Lazarus Saturday: the Saturday's Midday readings after the
-#         Annunciation's seven.
+#   IR-10 (provisional) the Presentation on a Sunday after the Nativity or the Second
+#         Sunday of Lent: the Sunday's Midday readings after the feast's; its morning
+#         Gospel is not read (p463.051-053; maintainer, 2026-12-16).
+#   IR-11 (kept by default, 2026-12-22) the Annunciation on Lazarus Saturday: the
+#         Saturday's Midday readings after the Annunciation's seven.
 #
 # These are NOT applied when the cache is read (the table is built from what the source
 # has). The oracle tests that compare a non-validated day with the source apply them to
@@ -439,6 +439,37 @@ def apply_inferred_rule_additions(date_iso, readings):
         if reading not in out:
             out.insert(out.index(before), reading)
     return out + [r for r in after if r not in out]
+
+
+# --------------------------------------------------------------------------- #
+# Readings an adopted inferred rule does not read
+#
+# The other direction: a day the source publishes with readings the engine, by an adopted
+# inferred rule, does not serve. Inferred rule IR-19 (adopted 2026-12-23) reads the
+# Conception of the Holy Mother of God on a Wednesday alone, so the Wednesday's own pair
+# (p546.051-056) that sacredtradition.am serves after the feast's four is not read on the
+# four cached Wednesdays. Not applied on read, like INFERRED_RULE_ADDITIONS; the oracle
+# tests remove these from the source's list first (``apply_inferred_rules``).
+# --------------------------------------------------------------------------- #
+_CONCEPTION_WEDNESDAY_PAIR = ("St. Paul's Second Epistle to the Thessalonians 2.1-17",
+                              "Luke 14.25-27")
+
+INFERRED_RULE_REMOVALS = {
+    # date: (rule, readings of the source's not read)
+    "2009-12-09": ("IR-19", _CONCEPTION_WEDNESDAY_PAIR),
+    "2015-12-09": ("IR-19", _CONCEPTION_WEDNESDAY_PAIR),
+    "2020-12-09": ("IR-19", _CONCEPTION_WEDNESDAY_PAIR),
+    "2026-12-09": ("IR-19", _CONCEPTION_WEDNESDAY_PAIR),
+}
+
+
+def apply_inferred_rules(date_iso, readings):
+    """The source's readings for ``date_iso`` as an adopted inferred rule serves them:
+    without what INFERRED_RULE_REMOVALS drops, then with what INFERRED_RULE_ADDITIONS adds;
+    ``readings`` unchanged on any other day."""
+    _rule, removed = INFERRED_RULE_REMOVALS.get(date_iso, (None, ()))
+    kept = [r for r in readings if r not in removed]
+    return apply_inferred_rule_additions(date_iso, kept)
 
 
 # --------------------------------------------------------------------------- #

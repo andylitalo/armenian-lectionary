@@ -70,6 +70,7 @@ _SEASONS = sorted([
     _served_season_name("illuminator_fast_day_1", "the Fast of St. Gregory the Illuminator"),
     _served_season_name("james_nisibis_fast_day_1", "the Fast of St. James the Bishop of Nisibis"),
     _served_season_name("second_day_of_pentecost", "the Fast of Prophet Elijah"),
+    _served_season_name("catechumens_fast_day_1", "the Fast of the Catechumens"),
     # The Assumption's own two families each need the LIVE, currently-served form
     # alongside the short bare forms above -- the fast now reads "the Fast of the
     # Assumption of the Holy Mother of God", the day-count family "the Assumption of the

@@ -89,7 +89,7 @@ class TestTheCanonPerPosition(unittest.TestCase):
 
     def test_lazarus_saturday_is_its_morning_readings_the_proper_then_its_midday(self):
         # p487.017-028; morning p471.007-015, Midday p471.021-028, kept after the proper
-        # by inferred rule IR-11 (provisional, 2026-12-13).
+        # by inferred rule IR-11 (adopted, kept by default 2026-12-22).
         for off, y, res in self._composite_years([-8]):
             day = _day(y)
             self.assertEqual(day[2], "John 11.1-54")
@@ -161,7 +161,7 @@ class TestSourceAndConfidence(unittest.TestCase):
                     self.assertIn("IR-5", res["Note"])
                     self.assertIn("docs/sources/inferred-rules.md", res["Note"])
                 elif off == -8:
-                    # Inferred rule IR-11 (provisional): Lazarus Saturday.
+                    # Inferred rule IR-11 (kept by default): Lazarus Saturday.
                     want = ("generative-composite", "inferred-rule")
                     self.assertIn("IR-11", res["Note"])
                     self.assertIn("docs/sources/unresolved-conflicts.md", res["Note"])
