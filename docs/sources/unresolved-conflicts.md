@@ -49,7 +49,8 @@ Week and on Lazarus Saturday.
 
 **Sources.** Line ids (`p463.045`) are the grabar-ocr book-wide run's. Calendars are cited
 by edition and date (`resources/oratsoyts/`): Antelias 2020–2025, Etchmiadzin 2013–2020
-and 2022–2025. Their text is not quoted. An Etchmiadzin entry marked "uncited" names the
+and 2022–2025, and Constantinople 2021 (read for these questions 2026-12-23; the note below
+the table). Their text is not quoted. An Etchmiadzin entry marked "uncited" names the
 offices' hymns and rubrics but no citations: the 2017 and 2018 editions print none, and
 some days of other editions none at Midday. The Ճաշոց is cited by page, as evidence of
 practice. It is not a source of truth where it differs from the Տօնացոյց (maintainer,
@@ -72,7 +73,7 @@ or the inferred rule that holds the evidence.
 | # | Case | Engine serves | sacredtradition.am | Antelias | Etchmiadzin | Companion | See |
 |--:|---|---|---|---|---|---|---|
 | | **A. The engine adds the day's own readings beside a feast (inferred rules)** | | | | | | |
-| 1 | Annunciation on the Sixth Sunday of Lent, IR-5 (23; 2019) | the Sunday's morning Gospel Luke 21.5–38, the feast's seven, the Sunday's Midday three | ✗ drops the Sunday's Midday three | — | ✗ (2019) drops the Sunday's Midday three; reads Luke 21.5–38 at the night office | ✓ | IR-5 |
+| 1 | Annunciation on the Sixth Sunday of Lent, IR-5 (23; 2019) | the Sunday's morning Gospel Luke 21.5–38, the feast's seven, the Sunday's Midday three | ✗ drops the Sunday's Midday three | — | ✗ (2019) drops the Sunday's Midday three; reads the Sunday's Gospel at the night office (uncited; the print's Luke 21.5–38, p470.044–047) | ✓ | IR-5 |
 | 2 | Presentation on the Bun Barekendan, IR-7 (24; 2010, 2021) | the feast, the Sunday's Midday three | ✗ the feast alone | ✓ (2021) | — | ✗ (2021) adds Matt 6.22–7.27 at the morning service | §12, IR-7 |
 | 3 | Presentation on the Barekendan of the Catechumens, IR-7 (6; none) | the feast, the Sunday's Midday three | — | — | — | — | IR-7 |
 | 4 | Presentation on the Second Sunday of Lent, IR-10 (17; 2016, 2027) | the feast, the Sunday's Midday three | ✗ the feast alone (2016) | — | ✗ (2016) the feast alone at Midday | ✗ (2016, 2027) adds Luke 4.42–5.11 at the morning service | §1, §12, IR-10 |
@@ -92,6 +93,25 @@ or the inferred rule that holds the evidence.
 | 15 | Joined day "A, — and B": the first-named canon's readings, IR-2 (5 crowded days) | the first-named canon | ✓ (about 120 days) | ✗ 2020–2022 read the second canon's Gospel; ✓ 2023, 2025 | ✓ (2025) | — | IR-2 |
 | 16 | A Sunday's morning Gospel beside the Presentation: the Bun Barekendan's Matt 6.22–7.27 (IR-7; 24; 2010, 2021) and the Second Sunday of Lent's Luke 4.42–5.11 (IR-10; 17; 2016, 2027). **Decided 2026-12-22: not read.** Vemkar splits: it keeps the Gospel in 2021 (one unlabelled list) and has the feast alone in 2016 | not read: the canon's morning office reads the evening's Book and Gospel in that slot (p463.051–053), and so does the Ճաշոց's (Ճաշոց PDF p62.062) | ✓ omits it (the feast alone; 2010, 2016, 2021) | ✓ (2021) the morning office reads the eve's Book and Gospel | ✓ (2016) the same | ✗ keeps it at the morning service (2021, 2016, 2027) | §12, IR-7, IR-10 |
 | 17 | September 8 on a Sunday, the Fourth Sunday after the Assumption (86; 2002, 2013, 2019, 2024) | the feast's four, then the Sunday's three, by the rubric | ✓ (all four) | ✓ (2024), the Sunday's three listed first | ✗ the feast alone after the rubric (2013, 2019); ✓ (2024), the feast's readings at the morning office and the Sunday's three after the rubric | not checked | §10 |
+
+**Constantinople 2021**, the one Constantinople edition read for these questions
+(2026-12-23), by row:
+- Row 2: ✗. On 2021-02-14 it cites the feast's four alone at Midday, with none of the
+  Sunday's three. Reviewed 2026-12-23: kept as served (keep-by-default; the 2021 calendars split, Antelias for, Constantinople against) (IR-7).
+- Row 13: ✓. On 2021-09-08 it reads the feast at the morning office and, after the canon's
+  rubric, the day's pair at Midday (2 Corinthians 9.1–9, Mark 8.22–26).
+- Row 14: it names the burial portion of the Myrrhbearers' Gospel on 2021-02-14, uncited.
+- Row 16: ✓. Its morning office on 2021-02-14 reads the previous evening's Book and Gospel.
+- Not a row: on 2021-11-21, a Sunday, it reads the feast at the morning office and, after
+  the canon's rubric, the Sunday's three at Midday (Isaiah 29.11–20, Philippians 4.8–24,
+  Luke 11.1–13), as the engine does. On 2021-04-07, the Wednesday of Easter week, it
+  serves what the engine serves, by the canon's Fifty Days clause (p487.037–038).
+- IR-18: on 2021-12-09, a Thursday, it reads the feast's Book and Gospel at the morning
+  office and prints the canon's Midday rubric with no citation, marking the day a fast. It
+  is the one entry to hand taken as not reading the feast alone on such a day: its cited
+  2021-09-08 shows it means the day's pair by the rubric. Etchmiadzin 2018-09-08 has the
+  same Midday rubric, uncited, but on every cited September 8 but the Sunday 2024-09-08
+  Etchmiadzin reads the rubric as the feast's own (§10). Reviewed 2026-12-23: IR-18 is kept as adopted (IR-18 in `inferred-rules.md`).
 
 The open question that is not a row: the survey of every great feast on a fast weekday
 behind IR-12 (§13). What «զաւուր գիրքն» covers (§9) is settled: the Book and the Gospel
@@ -192,7 +212,8 @@ February 14 at Easter−48 … −38, Monday to Friday; 151 days in 1924–2532,
 - **Open.** Antelias's practice, as §3: it keeps the Lenten weekday's readings here too.
   IR-12 (adopted 2026-12-16), §13.
 - **Would settle it.** More Antelias years with the Presentation on a weekday of Lent (next
-  2029). The Ճաշոց's Presentation canon is silent on it (§3).
+  2029). Antelias 1967 (1967-02-14, a Tuesday of Lent) is on hand as a scan, not yet read.
+  The Ճաշոց's Presentation canon is silent on it (§3).
 
 ## 5. The Annunciation on Lazarus Saturday
 
@@ -246,8 +267,9 @@ April 7 at Easter−18 … −16, −13 … −9; 127 days in 1924–2532, 7 in 
   dropped.
 - **Sources.** The Armenian Liturgical Companion serves the feast alone on all seven and
   marks the day "fast lifted". Etchmiadzin cites the feast's seven alone on 2014-04-07 and
-  2025-04-07; on 2017-04-07 and 2022-04-07 it gives the feast's office, uncited, with
-  nothing of the day's. sacredtradition.am: the feast alone on every cached year.
+  2025-04-07; on 2017-04-07 and 2022-04-07 it gives the feast's office, uncited, with none
+  of the day's readings (it sings the Lenten weekday's penitential hymn in place of the rest
+  hymn). sacredtradition.am: the feast alone on every cached year.
   **Antelias 2022-04-07 and 2025-04-07: the day's two readings, then the feast's seven.**
 - **Engine.** The seven alone, as 2.2.0 (maintainer, 2026-12-15).
 - **Open.** Antelias's practice, as §3. IR-12 (adopted 2026-12-16), §13.
@@ -316,7 +338,8 @@ Friday's pair (kept and open, decided 2026-12-22).**
 - **Decided 2026-12-22.** The pair is kept, because it serves more readings, and the
   question stays open. It is hard to call either way.
 - **Would settle it.** The calendars for the next such days: September 8, 2028, and
-  December 9, 2033.
+  December 9, 2033. Antelias 1967 (1967-09-08, a Friday) is on hand as a scan, not yet
+  read.
 
 ## 9. What «զաւուր գիրքն» covers
 
@@ -332,6 +355,9 @@ Book". The evidence that it means the Book and the Gospel:
   (p487.022–023, p487.029–030).
 - Wherever Etchmiadzin prints the rubric, it names both the Book and the Gospel
   (2013–2020, 2023, 2024; §10).
+- Constantinople 2021 names both on 2021-09-08 and cites the day's Epistle and Gospel
+  (2 Corinthians 9.1–9, Mark 8.22–26); on 2021-11-21 it cites the Sunday's three under the
+  Presentation of the Virgin's rubric.
 - The Ճաշոց's Birth canon sets the day's Book against the morning's Book and Gospel, which
   is read instead on a Saturday (Ճաշոց PDF p655.071–072). Its Conception canon does the
   same for the days it lists (p770.049–051).
@@ -352,11 +378,12 @@ uncited. The one exception is 2024-09-08, a Sunday: there the rubric introduces 
 Sunday's three (Isaiah 13.1–11, 2 Corinthians 7.4–16, Mark 7.31–37), and the feast's
 readings belong to the morning office.
 
-The engine and Antelias read the rubric as the weekday's own readings. The Ճաշոց supports
-that reading: its Birth canon sets "the day's Book" against the morning's Book and Gospel,
+The engine and Antelias read the rubric as the weekday's own readings, and so does
+Constantinople 2021: on 2021-09-08 its rubric introduces the day's pair, 2 Corinthians
+9.1–9 and Mark 8.22–26. The Ճաշոց supports that reading: its Birth canon sets "the day's Book" against the morning's Book and Gospel,
 which it reads instead on a Saturday (Ճաշոց PDF p655.071–072). The maintainer recorded
 Etchmiadzin's reading as a difference of interpretation (2026-12-22). One calendar against
-the print's rubric, the Ճաշոց and Antelias does not change what is served.
+the print's rubric, the Ճաշոց, Antelias and Constantinople does not change what is served.
 
 ## 11. The Myrrhbearers' Gospel on a Sunday feast
 
@@ -381,6 +408,7 @@ is a later PR; until then the engine does not serve it, on any Sunday.
   Eve of the Theophany on a Sunday); on 2025-04-13 (Palm Sunday) the burial only; on
   2025-06-15 (a Sunday) the burial and resurrection accounts read together. The Armenian
   Liturgical Companion cites Matthew 27.57–61 on 2021-02-14, under "also appointed".
+  Constantinople 2021 names the burial portion on 2021-02-14, uncited.
   sacredtradition.am never has it.
 - **Open.** Which Myrrhbearers' Gospel the print means on a Sunday feast outside Lent and
   the Fifty Days (the Nativity, the Eve of the Theophany, the Presentation on a Sunday
@@ -419,7 +447,8 @@ morning office. It does not read Luke 4.42–5.11, which the print reads after t
 hymn (p467.061–066): at the night office, where it sings that hymn, it reads a Gospel it
 calls the Temple's (§1). The
 Ճաշոց's Presentation canon has the same morning office as the print: the evening's Book and
-Gospel (Ճաշոց PDF p62.062). With Antelias 2021, both dated calendars to hand leave the
+Gospel (Ճաշոց PDF p62.062). Constantinople 2021-02-14 reads the previous evening's Book and
+Gospel at the morning office too. With Antelias 2021, all the dated calendars to hand leave the
 Sunday's morning Gospel out. Decided by the maintainer, 2026-12-22.
 
 ## 13. A great feast on a fast weekday: every source, by day type
@@ -481,6 +510,10 @@ and is not counted.
 | Conception on a Friday of Advent | feast alone: 2022 | feast alone: 2016, 2022 |
 | **Where the print is silent** (first three rows) | **pair 4, feast alone 0** | **pair 0, feast alone 5** (8 with the uncited) |
 | **Where the print keeps the day's** (the other rows) | **pair 8, feast alone 3** | **pair 2, feast alone 17** |
+
+Constantinople 2021, the one edition of that See read (2026-12-23), has one day of this
+table: 2021-09-08, the Birth of the Virgin on a weekday of the Holy Cross fast, where it
+reads the pair, the feast at the morning office and the day's pair at Midday.
 
 Beside the tally, not in it: Antelias 2025-02-14, the Friday of the Fast of the
 Catechumens, prints the feast alone. That is the Friday whose Jonah the Second Volume moves

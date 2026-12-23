@@ -313,8 +313,10 @@ on December 5, where the print names him first.)
 
 The Annunciation canon puts the feast's readings at Midday («Սաղմոս եւ Գիրք եւ Աւետարան՝
 առաւօտեանն է», p487.005–006); the Presentation's has no sentence for a weekday. The engine
-agrees with Etchmiadzin on the first two and with both calendars' readings, in one office
-or two, on the Birth and the Presentation of the Virgin.
+agrees with Etchmiadzin on the first two. On the Birth of the Virgin it agrees with
+Antelias's readings; Etchmiadzin reads the Birth alone (2020, 2025). On the Presentation of
+the Virgin it agrees with Antelias and with Etchmiadzin 2025, which reads the feast at the
+morning office and the day's pair at Midday.
 
 The engine lists the feast's readings first and the day's after, as the offices run: the
 morning, then Midday. Antelias lists the day's pair first; the readings are the same.
@@ -365,9 +367,9 @@ Cross fast (2002, 2013, 2019, 2024). Inferred rule IR-8, which followed the cale
 the running Wednesday and Friday (11 days in 2001–2027, 227 in 2001–2532), was adopted on
 2026-12-10 and withdrawn on 2026-12-11 (decision 11).
 
-**Later checks (2026-12-21 and 2026-12-22).** The comparison above covers the seven
+**Later checks (2026-12-21 to 2026-12-23).** The comparison above covers the seven
 editions. For the questions of this section the maintainer's other editions were read as
-well: Antelias 2024, and Etchmiadzin 2013–2019 and 2022–2024. The results, by day type,
+well: Antelias 2024, Etchmiadzin 2013–2019 and 2022–2024, and Constantinople 2021. The results, by day type,
 are in `../sources/unresolved-conflicts.md` §13; Etchmiadzin's reading of the rubric is in
 §10 there, and the Saturdays and saints' days are in IR-18. They bear out this section:
 - Etchmiadzin reads the feast alone on every fast weekday where the print is silent (5
@@ -378,6 +380,11 @@ are in `../sources/unresolved-conflicts.md` §13; Etchmiadzin's reading of the r
   where the print is silent) and 2024-11-21, the day's first.
 - Etchmiadzin 2016-12-09 and 2022-12-09 (Fridays) and 2015-12-09 (a Wednesday) print the
   feast's four alone. 2023-09-08 (a Friday) prints the rubric, then the feast's four.
+- Constantinople 2021-09-08 (a weekday of the Holy Cross fast) reads the feast at the
+  morning office and, after the rubric, the day's pair at Midday, as the engine does; so
+  does its 2021-11-21 (a Sunday), with the Sunday's three. Its 2021-12-09 (a Thursday)
+  prints the rubric uncited, against IR-18 (reviewed 2026-12-23, IR-18 kept). Details in
+  `../sources/unresolved-conflicts.md`, the note under the departures table.
 
 ### 5.5 The Apostles James and Simon on September 2
 
@@ -477,7 +484,7 @@ instead; maintainer 2026-12-21, decision 7).
     p546.022–023) or on a Thursday (outside the fast, the Thursday after the Second Sunday
     of Advent, the Fathers of Egypt's day, p545.036),
     as 2.2.0 did. (On those days and on a Saturday the engine serves the feast
-    alone; this is not registered as an inferred rule: issue #91.) The four calendar entries that print the feast alone are recorded as practice
+    alone: inferred rule IR-18, adopted 2026-12-22.) The four calendar entries that print the feast alone are recorded as practice
     that departs from the print (`oratsoyts-errata.md`). The classical Ճաշոց's Conception
     rubric (printed p. 344) excepts Wednesday; the maintainer ruled on 2026-12-13 that it
     does not override the Տօնացոյց, so the pair is kept on a Wednesday December 9, and the
