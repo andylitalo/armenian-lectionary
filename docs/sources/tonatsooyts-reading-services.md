@@ -250,10 +250,13 @@ the print times the gathering: 6 on Great Thursday.
 
 What Ճաշու reads depends on the day. On a day with a Liturgy, its readings are the
 Liturgy's: they stand under «Ճաշու ժամամուտ», the Liturgy's entrance hymn. On the Lenten
-and Catechumens fast weekdays the print gives Ճաշու no Gospel: the three Ողորմեա, the Book
-and the requiem (p466.088). The print says outright that no Liturgy is offered only on
-Great Monday to Wednesday («ոչ պատարագ մատուցանելոյ», p473.094–p474.001); on the other
-fast weekdays that is our reading of what it prints.
+fast weekdays, and the Friday of the Catechumens fast, Ճաշու reads the Book alone, with no
+Gospel: the three Ողորմեա, the Book and the requiem (p466.088, the first Monday and Tuesday
+of Lent; Jonah on the Catechumens Friday, p463.090–p464.002). Monday to Thursday of the
+Catechumens fast have no readings at all, «զի ընթերցմունք ոչ գոն», "for there are no
+readings" (p463.081–083), so no `midday` is served on them. The print says outright that
+no Liturgy is offered only on Great Monday to Wednesday («ոչ պատարագ մատուցանելոյ»,
+p473.094–p474.001); on the other fast weekdays that is our reading of what it prints.
 
 ### An hour number gives the time a service starts, and Ճաշու itself moves
 
@@ -390,8 +393,8 @@ evening's:
 Each reading the book points back to appears **again** in `Services`, as a reading of the
 second service with the first reading's `index`. It is **not** listed again in
 `ReadingsList` or `ReadingsRefs`, which stay one entry per reading. Without the repeats, the
-Liturgies of the Annunciation, Etchmiadzin, Varag and the Discovery of the Cross would have
-no readings. The p487.006 repeat is not paired where the Annunciation falls on Palm Sunday
+Liturgies of the Annunciation, Etchmiadzin, the second and third days of the Transfiguration
+(p516.041, p516.066), Varag and the Discovery of the Cross would have no readings. The p487.006 repeat is not paired where the Annunciation falls on Palm Sunday
 or a great day ([IR-16](inferred-rules.md#ir-16), [above](#ir-16-on-the-five-days)).
 
 So the contiguity test reads: where a day's readings come from one printed day, each

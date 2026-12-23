@@ -161,7 +161,7 @@ STARTS: dict[str, tuple[str, int | None]] = {
     "p458.001": ("blessing_of_water", None),         # «զկնի պատարագին՝ երթիցեն ՚ի ջուրն»
     "p472.004": ("evening", 9),                      # Palm Sunday (decided 2026-12-16)
     "p474.087": ("absolution_of_penitents", 3),
-    "p475.086": ("midday", 6),                       # the third hour went to the penitents
+    "p475.086": ("midday", 6),                       # Great Thursday's Midday, sixth hour
     "p476.040": ("washing_of_feet", 10),
     "p478.037": ("crucifixion", 6),
     "p479.031": ("burial", 10),
