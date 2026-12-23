@@ -212,7 +212,8 @@ February 14 at Easter−48 … −38, Monday to Friday; 151 days in 1924–2532,
 - **Open.** Antelias's practice, as §3: it keeps the Lenten weekday's readings here too.
   IR-12 (adopted 2026-12-16), §13.
 - **Would settle it.** More Antelias years with the Presentation on a weekday of Lent (next
-  2029). Antelias 1967 (1967-02-14, a Tuesday of Lent) is on hand as a scan, not yet read.
+  2029). Antelias 1967 (1967-02-14, a Tuesday of Lent, read 2026-12-23) cites no
+  readings on the pages read and settles nothing.
   The Ճաշոց's Presentation canon is silent on it (§3).
 
 ## 5. The Annunciation on Lazarus Saturday
@@ -338,8 +339,9 @@ Friday's pair (kept and open, decided 2026-12-22).**
 - **Decided 2026-12-22.** The pair is kept, because it serves more readings, and the
   question stays open. It is hard to call either way.
 - **Would settle it.** The calendars for the next such days: September 8, 2028, and
-  December 9, 2033. Antelias 1967 (1967-09-08, a Friday) is on hand as a scan, not yet
-  read.
+  December 9, 2033. Antelias 1967 (1967-09-08, a Friday, read 2026-12-23) prints the
+  canon's rubric «Զաւուրն գիրքն եւ զԱւետարանն կարդա» after the Midday hymn but cites
+  nothing, so it is not counted.
 
 ## 9. What «զաւուր գիրքն» covers
 

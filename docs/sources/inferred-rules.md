@@ -1294,7 +1294,10 @@ a weekday (`unresolved-conflicts.md` §8, §10, §13). December 9 on a Wednesday
 
 **Would confirm or overturn.** A calendar that prints the day's readings beside the feast
 on one of these days. None of the 13 cited Antelias and Etchmiadzin entries does;
-Constantinople 2021-12-09 prints the rubric but cites nothing. Constantinople 1829 and 1836 are on hand as scans (`resources/oratsoyts/Կոստանդնուպոլիս/`), not yet read. Antelias 1967 is on hand as a scan (`resources/oratsoyts/Անթիլիաս/1967.pdf`), not yet read; its 1967-12-09 is a Saturday.
+Constantinople 2021-12-09 prints the rubric but cites nothing. Constantinople 1829 and 1836 are on hand as scans (`resources/oratsoyts/Կոստանդնուպոլիս/`), not yet read. Antelias 1967 (read 2026-12-23) cites no readings on any page read; on 1967-12-09, a Saturday, it
+prints the canon's Midday rubric «Ապա զաւուր Գիրքն կարդա», uncited. Antelias's cited
+entries for 2020–2025 read the feast alone on these days, so the rubric looks copied from
+the canon rather than read, and an uncited rubric is not counted either way.
 
 **Status.** Adopted by the maintainer, 2026-12-22. Kept as adopted on 2026-12-23, with
 Constantinople 2021-12-09 recorded against it.
