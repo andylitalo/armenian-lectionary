@@ -853,7 +853,7 @@ The register [`reading-services.tsv`](reading-services.tsv) gives each printed r
 `service` it is read in, and the `part` of that service where the book names one with
 readings of its own (`tonatsooyts-reading-services.md`). Most rows rest on a service word
 or a stated gathering in the print (`rule` `rubric`, 1,472 rows) or on a rubric that reads
-a service's readings again (`reread`, 42). IR-13 and IR-14 are the other two values of
+a service's readings again (`reread`, 50). IR-13 and IR-14 are the other two values of
 `rule`. IR-15 and IR-16 are readings of the book that no other column marks. IR-17 gives a
 service to a reading that no printed row gives the day. None of the five changes which
 readings a day serves. Every register row whose service or part rests on one of the five

@@ -11794,6 +11794,134 @@
    "line": "p532.060-061",
    "part": null,
    "service": "elevation_of_the_cross"
+  },
+  {
+   "any": [
+    "third_sunday_of_the_holy_cross"
+   ],
+   "after": [
+    "Matthew 24.30-36",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Proverbs 3.18-26",
+   "hour": null,
+   "line": "p536.006",
+   "of": "p535.081",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "third_sunday_of_the_holy_cross"
+   ],
+   "after": [
+    "Matthew 24.30-36",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Isaiah 65.22-25",
+   "hour": null,
+   "line": "p536.006",
+   "of": "p535.082-083",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "third_sunday_of_the_holy_cross"
+   ],
+   "after": [
+    "Matthew 24.30-36",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Galatians 6.14-18",
+   "hour": null,
+   "line": "p536.006",
+   "of": "p535.084-085",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "third_sunday_of_the_holy_cross"
+   ],
+   "after": [
+    "Matthew 24.30-36",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Matthew 24.30-36",
+   "hour": null,
+   "line": "p536.006",
+   "of": "p535.086-087",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "seventh_sunday_of_the_holy_cross"
+   ],
+   "after": [
+    "Matthew 24.27-36",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Wisdom 14.1-8",
+   "hour": null,
+   "line": "p539.078",
+   "of": "p539.065-066",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "seventh_sunday_of_the_holy_cross"
+   ],
+   "after": [
+    "Matthew 24.27-36",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Isaiah 33.22-34.1",
+   "hour": null,
+   "line": "p539.078",
+   "of": "p539.067-068",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "seventh_sunday_of_the_holy_cross"
+   ],
+   "after": [
+    "Matthew 24.27-36",
+    0
+   ],
+   "basis": "reread",
+   "citation": "1 Corinthians 1.18-24",
+   "hour": null,
+   "line": "p539.078",
+   "of": "p539.068-069",
+   "part": null,
+   "service": "midday"
+  },
+  {
+   "any": [
+    "seventh_sunday_of_the_holy_cross"
+   ],
+   "after": [
+    "Matthew 24.27-36",
+    0
+   ],
+   "basis": "reread",
+   "citation": "Matthew 24.27-36",
+   "hour": null,
+   "line": "p539.078",
+   "of": "p539.071-072",
+   "part": null,
+   "service": "midday"
   }
  ]
 }
