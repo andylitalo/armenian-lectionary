@@ -4113,13 +4113,18 @@ def _stored_generated_component(name, sid, has_shape):
     return name.find(has_shape)
 
 
-# The Nativity octave reaching into the Fast of the Catechumens (issue #86). In a year whose
-# Easter is March 22 or 23 the fast opens on January 12 or 13, inside the octave. The
-# octave is kept there "with office and Liturgies" (p464.003-005), so the table's stored
-# octave day stays, readings and name; but the Second Volume names the fast as well, first:
+# The Nativity octave reaching into the Fast of the Catechumens (issue #86). "When the year's
+# letter is Ա the Nativity octave takes two days into the fast, and when it is Բ one day"
+# (p464.003-006): with Easter on March 22 in a common year the fast opens on January 12,
+# and January 12 and 13 are both octave days; with Easter on March 23 in a common year, or
+# March 22 in a leap year, it opens on January 13, the octave's last day. The octave is
+# kept there "with office and Liturgies" (p464.006-007), so the table's stored octave day
+# stays, readings and name; but the Second Volume names the fast as well, first:
 # «12. Բշ. ԱԿ. պահոց։ Եօթներորդ օր Ծննդեան» and «13. Գշ. ԲՁ. պահոց։ Ութերորդ օր Ծննդեան»
 # (p557.011-014). So there the fast's day is served ahead of the octave's, the one place two
-# position components stand in one name. 8 days in 1924-2532, the first 2285-01-12.
+# position components stand in one name. 8 days in 1924-2532 (January 12 and 13 of the
+# four common years with Easter on March 22), the first 2285-01-12; the one-day case falls
+# in no year of the range.
 _FAST_OVER_OCTAVE = (
     frozenset(_POSITION_IDS["{ord} day of the Fast of the Catechumens (Arachavorats)"].values()),
     frozenset(_POSITION_IDS["{ord} day of Nativity"].values()),

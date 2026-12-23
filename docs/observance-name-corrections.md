@@ -647,9 +647,13 @@ carry the new text, as the Elijah fast's do.
 
 ### The fast on the Nativity octave days it reaches
 
-In a year whose Easter is March 22 or 23 the Fast of the Catechumens opens inside the
-Nativity octave, on January 12 or 13. The octave is kept there "with office and
-Liturgies" (p464.003–005), so the day keeps the octave's readings and its stored name; but
+The Fast of the Catechumens can open inside the Nativity octave: "when the year's letter is
+Ա the octave of the Nativity takes two days into the fast, and when it is Բ one day"
+(p464.003–006). With Easter on March 22 in a common year the fast opens on January 12, so
+January 12 and 13 are both octave days; with Easter on March 23 in a common year, or March
+22 in a leap year, it opens on January 13, the octave's last day. The octave is kept there
+"with office and Liturgies" (p464.006–007), so the day keeps the octave's readings and its
+stored name; but
 the Second Volume prints the fast as well, first: «12. Բշ. ԱԿ. պահոց։ Եօթներորդ օր
 Ծննդեան» and «13. Գշ. ԲՁ. պահոց։ Ութերորդ օր Ծննդեան» (p557.011–014). Since 2026-12-23
 (issue #86) both are served, the fast's day first:
@@ -660,7 +664,7 @@ the Second Volume prints the fast as well, first: «12. Բշ. ԱԿ. պահոց։
 | 2285-01-13 | `Second day of the Fast of the Catechumens (Arachavorats) — Eighth day of Nativity — Feast of the Naming of Our Lord Jesus Christ` |
 
 and the same on January 12 and 13 of 2353, 2437 and 2505: 8 days in 1924–2532, none in the
-reference years. It is the one place two position components stand in one name
+reference years. The one-day case (January 13 alone) falls in no year of the range. It is the one place two position components stand in one name
 (`engine._fast_over_octave`); elsewhere a stored position component is kept alone. The
 issue named January 13 only; the print names the fast on the 12th too.
 

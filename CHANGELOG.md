@@ -16,10 +16,12 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 - **The Fast of the Catechumens is named "… (Arachavorats)"** in English, on its eve and
   its five days: "First day of the Fast of the Catechumens (Arachavorats)". The ids and
   the Armenian are unchanged.
-- **The fast is named on the Nativity octave days it reaches** (issue #86). In a year whose
-  Easter is March 22 or 23, January 12 and 13 are both octave days and days of the fast, and
-  the Second Volume prints both (p557.011–014): "Second day of the Fast of the Catechumens
-  (Arachavorats) — Eighth day of Nativity — Feast of the Naming of Our Lord Jesus Christ".
+- **The fast is named on the Nativity octave days it reaches** (issue #86). With Easter on
+  March 22 in a common year, January 12 and 13 are both octave days and days of the fast
+  (with Easter on March 23 in a common year, or March 22 in a leap year, January 13 only;
+  p464.003–006), and the Second Volume prints both (p557.011–014): "Second day of the
+  Fast of the Catechumens (Arachavorats) — Eighth day of Nativity — Feast of the Naming of
+  Our Lord Jesus Christ".
   The readings are the octave's, unchanged. 8 days in 1924–2532, the first 2285-01-12.
 - Three English names: "Sts. Arethas (Aret) and His Companions, …" (Խարիթեանցն), "… and the
   Voluntary Poor John and Alexis" (կամաւոր աղքատացն) and "The Twelve Holy Doctors of the

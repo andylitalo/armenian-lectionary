@@ -241,13 +241,13 @@ Tryphon. A note to its author is held until the author answers the follow-up of
 
 ## Lately decided
 
-IR-2 to IR-7, IR-10 and IR-11 are adopted and built (IR-10 provisionally);
+IR-2 to IR-7, IR-10, IR-11 and IR-19 are adopted and built (IR-10 provisionally);
 IR-8 was withdrawn; IR-12 is adopted and changes no reading (its days are not yet labelled
 `inferred-rule`: issue #81). The rules that read a day's own readings beside a feast (IR-4,
 IR-5, IR-7, IR-10, IR-11) were reviewed again by the maintainer on 2026-12-21 and
-2026-12-22, and all are kept as served: IR-10 provisionally, IR-11 by default. A day the engine serves by IR-3, IR-4, IR-5, IR-7, IR-10 or IR-11
-carries `Confidence: "inferred-rule"` and a `Note` that names the rule and this file
-(`tests/test_print_corrections.py` counts them: 156, 7, 20, 26, 50 and 22 days in
+2026-12-22, and all are kept as served: IR-10 provisionally, IR-11 by default. A day the engine serves by IR-3, IR-4, IR-5, IR-7, IR-10, IR-11 or
+IR-19 carries `Confidence: "inferred-rule"` and a `Note` that names the rule and this file
+(`tests/test_print_corrections.py` counts them: 156, 7, 20, 26, 50, 22 and 76 days in
 2001–2532).
 Each is an open question from the verification of
 2026-12; the write-ups and line images are in the review report
