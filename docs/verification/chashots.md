@@ -93,13 +93,33 @@ The excerpts of the two Palm Sunday centos are recorded in `../sources/print-ser
 too, for the multi-range alignment (#78). The Տօնացոյց governs where it is clear; for Nune
 and Mane it is, so the Ճաշոց's text is recorded here and not served.
 
+## 1b. The four canons behind the inferred rules (read 2026-12-22)
+
+Read in the machine draft, and for the Conception's rubric on the page image of the full
+scan. Line ids are the Ճաշոց's. Where the Տօնացոյց is silent, the Ճաշոց is too. The two
+Midday rubrics add weekday exceptions the Տօնացոյց does not print. The Birth's Saturday
+agrees with what the engine serves (IR-18); the Conception's Wednesday is the difference in
+§1.
+
+| Canon | Ճաշոց | The Տօնացոյց | Bears on |
+|---|---|---|---|
+| The Presentation of the Lord, PDF pp.59–64 (printed 53–58) | The February 13 clause: in the Fast of the Catechumens or in Lent, the day's Book is read at the Midday of the 13th (Ճաշոց PDF p61.018–022). The one Sunday clause adds the Myrrhbearers' Gospel at the night office (p62.058–059). The morning office reads the evening's Book and Gospel (p62.062). The Midday is the feast's four, then the evening (p64.003–006). Nothing on a Sunday's Midday or on a weekday's readings; the Lenten Sundays do not mention the Presentation | The same: p463.001–009, p463.045–047, p463.051–053, p463.056–068 | Silent, like the print: IR-7, IR-10, IR-12 (`../sources/unresolved-conflicts.md` §1–4, §12) |
+| The Annunciation, rubric at PDF p302.024–046 (printed 296) | The Midday is the morning's Psalm, Book and Gospel. Then the clauses for Palm Sunday and the great days, for Lazarus Saturday and Great Monday to Wednesday, for the Fifty Days and for the Sunday of the World Church | Word for word p487.005–041 | Silent, like the print: IR-5, IR-11, IR-12 (§5–6) |
+| The Birth of the Virgin, PDF p.655 (printed 229) | The Midday rubric, "then read the day's Book", and on a Saturday the morning's Book and Gospel instead (Ճաշոց PDF p655.071–072) | The rubric with no exception (p527.084–086) | The Saturday: IR-18. "The day's Book" set against "the morning's Book and Gospel": the Book and the Gospel (§9, settled 2026-12-22) |
+| The Conception, PDF p.770 (printed 344) | The same rubric, and on four days the morning's Book and Gospel instead (Ճաշոց PDF p770.049–051). The scan reads the first day «Է», not «Ե»: the letter lacks Ե's large bowl. The last is «Դ», Wednesday: it has no cross-stroke, so it is not «Գ». The others are Saturday and Monday | The rubric with no exception (p546.015–017) | «Է» is most likely a misprint for «Ե», Thursday, since a seventh day of the week would be Saturday, which the list names next (maintainer, 2026-12-22). So the list is Thursday, Saturday, Monday and Wednesday: IR-18 for Thursday, Saturday and Monday; Wednesday is §7. It leaves out Tuesday, which IR-18 reads as the feast alone |
+
+The machine draft reads the Conception's first letter as «Է» too. The full-resolution scan
+confirms it, so the letter is the print's, not an OCR error. The crops checked are kept
+outside the repository.
+
 ## 2. Not yet read
 
 These pages could settle open questions. None of them would override a clear rubric of the
-Տօնացոյց.
+Տօնացոյց. The Presentation and Annunciation canons, and the days the rubric «զաւուր գիրքն»
+covers, were read on 2026-12-22 (§1b).
 
 | Pages | The question | Where it is open |
 |---|---|---|
-| The Presentation canon, PDF pp.59–63 (the Feb 13 eve and vigil rubric on p.61) | The Presentation on a Sunday (IR-7, IR-10) and on a weekday (the feast alone, decided 2026-12-15; IR-12) | `../sources/inferred-rules.md`; `../sources/unresolved-conflicts.md` §1–4, §12 |
-| The Annunciation canon, PDF pp.300–301 (its rubric in small print on printed p.296) | The Annunciation on the Sixth Sunday of Lent (IR-5), on Lazarus Saturday (IR-11) and on a Lenten weekday (the feast alone, decided 2026-12-15; IR-12) | `../sources/inferred-rules.md`; `../sources/unresolved-conflicts.md` §5–6 |
-| A day the rubric «զաւուր գիրքն» covers | Whether "the day's Book" means the Book alone or the Book and Gospel | `../sources/unresolved-conflicts.md` §9 |
+| The Sundays after the Nativity (Easter−63 and −56), for a cross-reference to the Presentation | The Presentation on a Sunday after the Nativity (IR-10, provisional) | `../sources/unresolved-conflicts.md` §2 |
+| The Nativity octave (January 13) and the Barekendan of the Catechumens | The octave on that Sunday (IR-4) | `../sources/inferred-rules.md` IR-4 |
+| The Myrrhbearers' Gospels and the Sunday order they are read in | Which Myrrhbearers' Gospel a Sunday feast reads outside Lent and the Fifty Days | `../sources/unresolved-conflicts.md` §11 |
