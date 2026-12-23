@@ -664,9 +664,10 @@ the Second Volume prints the fast as well, first: «12. Բշ. ԱԿ. պահոց։
 | 2285-01-13 | `Second day of the Fast of the Catechumens (Arachavorats) — Eighth day of Nativity — Feast of the Naming of Our Lord Jesus Christ` |
 
 and the same on January 12 and 13 of 2353, 2437 and 2505: 8 days in 1924–2532, none in the
-reference years. The one-day case (January 13 alone) falls in no year of the range. It is the one place two position components stand in one name
-(`engine._fast_over_octave`); elsewhere a stored position component is kept alone. The
-issue named January 13 only; the print names the fast on the 12th too.
+reference years. The one-day case (January 13 alone) falls in no year of the range. It is
+the one place two position components stand in one name (`engine._fast_over_octave`);
+elsewhere a stored position component is kept alone. The issue named January 13 only; the
+print names the fast on the 12th too.
 
 ### Lazarus Saturday is not the Forty First day of Great Lent
 
