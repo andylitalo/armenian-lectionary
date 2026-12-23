@@ -425,6 +425,13 @@ INFERRED_RULE_ADDITIONS = {
                    (),
                    ("Proverbs 14.27-35",
                     "John 11.55-12.11")),
+    # The Nativity octave day on the Barekendan of the Catechumens: both sets read whole,
+    # the octave day's first. The source has the Barekendan's alone after the octave's
+    # Gospels; the Naming's Epistle and Gospel go before its Isaiah.
+    "2008-01-13": ("IR-4",
+                   (("St. Paul's Epistle to the Colossians 2.8-15", "Isaiah 61.10-62.9"),
+                    ("Luke 2.21", "Isaiah 61.10-62.9")),
+                   ()),
 }
 
 

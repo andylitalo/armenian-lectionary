@@ -200,6 +200,18 @@ class TestEighthDayOfTheNativity(unittest.TestCase):
                 "Isaiah 61.10-62.9", "St. Paul's Second Epistle to Timothy 2.15-26",
                 "John 6.15-21"], y)
 
+    def test_the_addition_is_registered_against_the_source(self):
+        # sacredtradition.am's 2008-01-13 (the one cached day): the octave's Gospels and
+        # the Barekendan's three, without the Naming's Epistle and Gospel.
+        source = ["Luke 2.8-14", "Luke 2.15-20", "Luke 3.1-4.13", "Isaiah 61.10-62.9",
+                  "St. Paul's Second Epistle to Timothy 2.15-26", "John 6.15-21"]
+        added = source_corrections.INFERRED_RULE_ADDITIONS
+        self.assertEqual(sorted(i for i, v in added.items() if v[0] == "IR-4"),
+                         ["2008-01-13"])
+        self.assertEqual(
+            source_corrections.apply_inferred_rule_additions("2008-01-13", source),
+            engine._compute_lectionary(datetime.date(2008, 1, 13))["ReadingsList"])
+
 
 class TestJohnTheForerunnerMovedOutOfTheFast(unittest.TestCase):
 
