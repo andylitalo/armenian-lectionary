@@ -394,8 +394,9 @@ Each reading the book points back to appears **again** in `Services`, as a readi
 second service with the first reading's `index`. It is **not** listed again in
 `ReadingsList` or `ReadingsRefs`, which stay one entry per reading. Without the repeats, the
 Liturgies of the Annunciation, Etchmiadzin, the second and third days of the Transfiguration
-(p516.041, p516.066), Varag and the Discovery of the Cross would have no readings. The p487.006 repeat is not paired where the Annunciation falls on Palm Sunday
-or a great day ([IR-16](inferred-rules.md#ir-16), [above](#ir-16-on-the-five-days)).
+(p516.041, p516.066), Varag and the Discovery of the Cross would have no readings. The
+p487.006 repeat is not paired where the Annunciation falls on Palm Sunday or a great day
+([IR-16](inferred-rules.md#ir-16), [above](#ir-16-on-the-five-days)).
 
 So the contiguity test reads: where a day's readings come from one printed day, each
 service's readings are together and in the book's order. A day that reads two printed days
