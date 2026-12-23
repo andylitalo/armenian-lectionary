@@ -1249,11 +1249,12 @@ readings are not read on these days.
   2025-12-09. That is 13 cited entries.
 - Two Etchmiadzin entries are uncited and not counted. 2017-12-09 gives the feast's
   office with no readings and no rubric. 2018-09-08, a Saturday, gives the feast's Book and
-  Gospel at the morning office and at Midday the canon's rubric, both uncited. That is the
-  same shape as Constantinople 2021-12-09 (next bullet), but the two Sees mean different
-  things by the rubric. Wherever Etchmiadzin cites under it on September 8, it cites the
-  feast's own four (`unresolved-conflicts.md` §10), so its uncited rubric most likely means
-  the feast alone. Constantinople's one cited entry under the rubric, 2021-09-08, cites the
+  Gospel at the morning office and at Midday the canon's rubric, both uncited. Its Midday
+  rubric, uncited, is the same as Constantinople 2021-12-09's (next bullet), whose morning
+  office is cited. The two Sees mean different things by the rubric. On every cited
+  September 8 but the Sunday 2024-09-08, Etchmiadzin cites the feast's own four under it
+  (`unresolved-conflicts.md` §10), so its uncited rubric most likely means the feast
+  alone. Constantinople's one cited entry under the rubric, 2021-09-08, cites the
   day's pair, so its uncited rubric most likely means the day's readings.
 - **Against it: Constantinople 2021-12-09** (a Thursday; read 2026-12-23, after the rule was
   adopted). At the morning office it reads the feast's Book and Gospel. At Midday it prints
@@ -1288,7 +1289,7 @@ November 21 on a weekday (`unresolved-conflicts.md` §7, §8, §10, §13).
 
 **Would confirm or overturn.** A calendar that prints the day's readings beside the feast
 on one of these days. None of the 13 cited Antelias and Etchmiadzin entries does;
-Constantinople 2021-12-09 prints the rubric but cites nothing. Constantinople 1829 and 1836 are on hand as scans (`resources/oratsoyts/Կոստանդնուպոլիս/`), not yet read.
+Constantinople 2021-12-09 prints the rubric but cites nothing. Constantinople 1829 and 1836 are on hand as scans (`resources/oratsoyts/Կոստանդնուպոլիս/`), not yet read. Antelias 1967 is on hand as a scan (`resources/oratsoyts/Անթիլիաս/1967.pdf`), not yet read; its 1967-12-09 is a Saturday.
 
 **Status.** Adopted by the maintainer, 2026-12-22. Kept as adopted on 2026-12-23, with
 Constantinople 2021-12-09 recorded against it.

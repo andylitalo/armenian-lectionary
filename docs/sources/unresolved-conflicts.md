@@ -110,8 +110,8 @@ or the inferred rule that holds the evidence.
   office and prints the canon's Midday rubric with no citation, marking the day a fast. It
   is the one entry to hand taken as not reading the feast alone on such a day: its cited
   2021-09-08 shows it means the day's pair by the rubric. Etchmiadzin 2018-09-08 has the
-  same uncited shape, but Etchmiadzin's cited entries read the rubric as the feast's own
-  (§10). Reviewed 2026-12-23: IR-18 is kept as adopted (IR-18 in `inferred-rules.md`).
+  same Midday rubric, uncited, but on every cited September 8 but the Sunday 2024-09-08
+  Etchmiadzin reads the rubric as the feast's own (§10). Reviewed 2026-12-23: IR-18 is kept as adopted (IR-18 in `inferred-rules.md`).
 
 The open question that is not a row: the survey of every great feast on a fast weekday
 behind IR-12 (§13). What «զաւուր գիրքն» covers (§9) is settled: the Book and the Gospel
@@ -212,7 +212,8 @@ February 14 at Easter−48 … −38, Monday to Friday; 151 days in 1924–2532,
 - **Open.** Antelias's practice, as §3: it keeps the Lenten weekday's readings here too.
   IR-12 (adopted 2026-12-16), §13.
 - **Would settle it.** More Antelias years with the Presentation on a weekday of Lent (next
-  2029). The Ճաշոց's Presentation canon is silent on it (§3).
+  2029). Antelias 1967 (1967-02-14, a Tuesday of Lent) is on hand as a scan, not yet read.
+  The Ճաշոց's Presentation canon is silent on it (§3).
 
 ## 5. The Annunciation on Lazarus Saturday
 
@@ -325,7 +326,8 @@ Friday's pair (kept and open, decided 2026-12-22).**
 - **Decided 2026-12-22.** The pair is kept, because it serves more readings, and the
   question stays open. It is hard to call either way.
 - **Would settle it.** The calendars for the next such days: September 8, 2028, and
-  December 9, 2033.
+  December 9, 2033. Antelias 1967 (1967-09-08, a Friday) is on hand as a scan, not yet
+  read.
 
 ## 9. What «զաւուր գիրքն» covers
 

@@ -84,7 +84,7 @@ lists are identical. On 2020-04-07 they differ in layout only (note 3).
   Antelias entry; re-examined against the print and kept, 2026-12-13
   (inferred-rules.md).
 
-### Read later (2026-12-21 and 2026-12-22)
+### Read later (2026-12-21 to 2026-12-23)
 
 The maintainer's other editions were read for the open questions: Antelias 2024, and
 Etchmiadzin 2013–2019 and 2022–2024 (Etchmiadzin 2021 is not to hand); and on 2026-12-23
@@ -105,16 +105,25 @@ Constantinople 2021, for the same days. What they showed:
 | 2021-11-21 | Constantinople | the feast at the morning office; after the canon's rubric, the Sunday's three at Midday | agrees; §9 |
 | 2021-12-09 | Constantinople | the feast's Book and Gospel at the morning office; the canon's Midday rubric, uncited; the day marked a fast | IR-18, against (reviewed 2026-12-23: an uncited contrary entry, kept because IR-18 rests on the print's structure and Antelias reads the feast alone that day) |
 
+### On hand, not yet read
+
+Scans only; none has been read.
+
+| Edition | Days it would test |
+|---|---|
+| Antelias 1967 (`resources/oratsoyts/Անթիլիաս/1967.pdf`) | December 9 on a Saturday (IR-18); September 8 on a Friday (`unresolved-conflicts.md` §8); February 14 on a Tuesday of Lent (IR-12, §4); November 21 on the Tuesday of Advent's first week (§13) |
+| Constantinople 1829 and 1836 (`resources/oratsoyts/Կոստանդնուպոլիս/`) | Constantinople's reading of the canons' Midday rubric (IR-18) |
+
 ### Calendars still wanted
 
 | Year | Dates | Confirms |
 |---|---|---|
 | 2008 | Jan 13 | IR-4, octave on the Barekendan Sunday (the only year since 1924) |
 | 1996 | Jan 27; Aug 3 | IR-1, pair ՂՁ (no other year before 2080) |
-| Etchmiadzin 2021, 2010 or 1999; Constantinople 1999 or 2010 | Feb 14 on the Bun Barekendan (1926, 1988, 1999, 2010 and 2021 in 1924–2082; next 2083) | IR-7, kept as served with the 2021 calendars split |
+| Etchmiadzin 2021, 2010 or 1999; Constantinople 1926, 1988, 1999 or 2010 | Feb 14 on the Bun Barekendan (1926, 1988, 1999, 2010 and 2021 in 1924–2082; next 2083) | IR-7, kept as served with the 2021 calendars split |
 | 2027 (Antelias) | Feb 14 | IR-10, provisional (`unresolved-conflicts.md` §1) |
 | 2001 | Apr 7 | IR-11 (`unresolved-conflicts.md` §5) |
-| 2028 (Sep 8), 2033 (Dec 9) | Fridays | the Friday pair, kept and open (`unresolved-conflicts.md` §8) |
+| 2028 (Sep 8), 2033 (Dec 9); Antelias 1967 (Sep 8) on hand | Fridays | the Friday pair, kept and open (`unresolved-conflicts.md` §8) |
 | 2021 (Etchmiadzin) | the dates above | the Antelias results, from the Mother See |
 
 ### A second reading of the print
