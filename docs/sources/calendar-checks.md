@@ -87,17 +87,23 @@ lists are identical. On 2020-04-07 they differ in layout only (note 3).
 ### Read later (2026-12-21 and 2026-12-22)
 
 The maintainer's other editions were read for the open questions: Antelias 2024, and
-Etchmiadzin 2013–2019 and 2022–2024 (Etchmiadzin 2021 is not to hand). What they showed:
+Etchmiadzin 2013–2019 and 2022–2024 (Etchmiadzin 2021 is not to hand); and on 2026-12-23
+Constantinople 2021, for the same days. What they showed:
 
 | Date | Source | What it prints | Bears on |
 |---|---|---|---|
 | 2016-07-16 to 2016-08-06 | Etchmiadzin | the saints the engine serves on every day: Athanasius and Cyril on July 23, the Theologian alone on July 30, no repeat of St. Peter | IR-1 (a), confirmed |
 | 2024-01-18, 2024-08-01 | Antelias; Etchmiadzin | Anton alone on January 18; Tryphon on August 1 | IR-1 (b), confirmed |
 | 2016-02-14 | Etchmiadzin | the eve's Book and Gospel at the morning office; the feast's four alone at Midday; at the night office a Gospel it calls the Temple's | IR-10, against; `unresolved-conflicts.md` §1, §12 |
-| 2019-04-07 | Etchmiadzin | the Sunday's Gospel, Luke 21.5–38, at the night office; the Annunciation's Book and Gospel at the morning office; the feast's seven alone at Midday | IR-5, against its Midday half |
+| 2019-04-07 | Etchmiadzin | the Sunday's Gospel at the night office, uncited (the print's Luke 21.5–38, p470.044–047); the Annunciation's Book and Gospel at the morning office; the feast's seven alone at Midday | IR-5, against its Midday half |
 | 2024-02-14 | Antelias | the Lenten Wednesday's Exodus 1.1–2.10 and Joel 1.14–20, then the feast's four | `unresolved-conflicts.md` §4 |
 | 2013-02-14, 2024-02-14 | Etchmiadzin | the feast's four alone (2018-02-14 uncited) | §4, IR-12 |
 | September 8, November 21, December 9 in every edition | Etchmiadzin | `unresolved-conflicts.md` §13 (by day type) and §10 (its reading of the rubric) | IR-12, IR-18 |
+| 2021-02-14 | Constantinople | the feast's four Gospels and the burial portion of the Myrrhbearers' Gospel at the night office; the previous evening's Book and Gospel at the morning office; the feast's four alone at Midday | IR-7, against its Midday (not yet reviewed); §12, agrees |
+| 2021-04-07 | Constantinople | the Annunciation on the Wednesday of Easter week: what the engine serves, by the canon's Fifty Days clause | agrees |
+| 2021-09-08 | Constantinople | the feast at the morning office; after the canon's rubric, the day's pair at Midday (2 Corinthians 9.1–9, Mark 8.22–26) | agrees; §9, §10, §13 |
+| 2021-11-21 | Constantinople | the feast at the morning office; after the canon's rubric, the Sunday's three at Midday | agrees; §9 |
+| 2021-12-09 | Constantinople | the feast's Book and Gospel at the morning office; the canon's Midday rubric, uncited; the day marked a fast | IR-18, against (not yet reviewed) |
 
 ### Calendars still wanted
 
@@ -105,7 +111,6 @@ Etchmiadzin 2013–2019 and 2022–2024 (Etchmiadzin 2021 is not to hand). What 
 |---|---|---|
 | 2008 | Jan 13 | IR-4, octave on the Barekendan Sunday (the only year since 1924) |
 | 1996 | Jan 27; Aug 3 | IR-1, pair ՂՁ (no other year before 2080) |
-| 2021 (Etchmiadzin), or 2010, 1999 | Feb 14 | IR-7 |
 | 2027 (Antelias) | Feb 14 | IR-10, provisional (`unresolved-conflicts.md` §1) |
 | 2001 | Apr 7 | IR-11 (`unresolved-conflicts.md` §5) |
 | 2028 (Sep 8), 2033 (Dec 9) | Fridays | the Friday pair, kept and open (`unresolved-conflicts.md` §8) |

@@ -313,8 +313,10 @@ on December 5, where the print names him first.)
 
 The Annunciation canon puts the feast's readings at Midday («Սաղմոս եւ Գիրք եւ Աւետարան՝
 առաւօտեանն է», p487.005–006); the Presentation's has no sentence for a weekday. The engine
-agrees with Etchmiadzin on the first two and with both calendars' readings, in one office
-or two, on the Birth and the Presentation of the Virgin.
+agrees with Etchmiadzin on the first two. On the Birth of the Virgin it agrees with
+Antelias's readings; Etchmiadzin reads the Birth alone (2020, 2025). On the Presentation of
+the Virgin it agrees with Antelias and with Etchmiadzin 2025, which reads the feast at the
+morning office and the day's pair at Midday.
 
 The engine lists the feast's readings first and the day's after, as the offices run: the
 morning, then Midday. Antelias lists the day's pair first; the readings are the same.
@@ -474,7 +476,7 @@ instead; maintainer 2026-12-21, decision 7).
     p546.022–023) or on a Thursday (outside the fast, the Thursday after the Second Sunday
     of Advent, the Fathers of Egypt's day, p545.036),
     as 2.2.0 did. (On those days and on a Saturday the engine serves the feast
-    alone; this is not registered as an inferred rule: issue #91.) The four calendar entries that print the feast alone are recorded as practice
+    alone: inferred rule IR-18, adopted 2026-12-22.) The four calendar entries that print the feast alone are recorded as practice
     that departs from the print (`oratsoyts-errata.md`). The classical Ճաշոց's Conception
     rubric (printed p. 344) excepts Wednesday; the maintainer ruled on 2026-12-13 that it
     does not override the Տօնացոյց, so the pair is kept on a Wednesday December 9, and the
