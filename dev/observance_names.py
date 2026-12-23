@@ -226,6 +226,12 @@ def commemoration_of(feast_str):
     if s.strip() in PLACEHOLDERS:
         return s.strip()                       # kept verbatim; never collapsed to ""
     s = _strip_leading_position(s)
+    # An eve on a Nativity octave day leads the name ("Eve of ... — Sixth day of
+    # Nativity", as the Second Volume prints it): a leading eve is taken off first, so the
+    # position after it is stripped as well.
+    for e in _EVES:
+        if s.startswith(e):
+            s = _strip_leading_position(s[len(e):])
     for e in _EVES:
         idx = s.find(e)
         while idx != -1:

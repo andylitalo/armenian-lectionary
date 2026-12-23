@@ -4304,7 +4304,11 @@ def _apply_eve_label(label: str, d: datetime.date, readings=None) -> str:
     """Append ``d``'s regenerated ``Eve of ...`` component to ``label``.
 
     The source prints the eve last, after the commemoration, so this appends where
-    :func:`_apply_position_label` prepends. A name that already carries an eve keeps it
+    :func:`_apply_position_label` prepends -- except on a day of the Nativity octave, where
+    the Second Volume prints the eve first: «11. Կիր. ԱՁ. Բարեկենդան Առաջաւորի պահոցն։
+    Վեցերորդ օր Ծննդեան» (p557.008-010), «13. Կիր. ԱՁ. Բարեկենդան Առաջաւորի պահոց։ Ը. օր
+    Ծննդեան եւ Թըլփատութիւն» (p562.006-008); also p560.026-028. There the eve leads, a
+    stored eve moved to the front as well. A name that already carries an eve keeps it
     untouched -- either the table kept it (every year sharing the key agreed) or a
     composite named the day, and in both cases the stored wording is normally the
     validated one, trusted over a fresh recomputation for the same reason
@@ -4331,11 +4335,22 @@ def _apply_eve_label(label: str, d: datetime.date, readings=None) -> str:
             declared if agrees else None)   # see _apply_position_label's note
     else:
         stored, resolved = name.find(_is_eve_component), eve
+    first = name.has(_is_octave_day_component)
     if stored is not None:
         if resolved != eve:                       # see _apply_position_label
             name = name.replace(lambda p: p == stored, resolved)
+            stored = resolved
+        if first:
+            name = name.without((stored,)).with_head(stored)
         return name.render() or label
-    return name.with_tail(resolved).render()
+    return (name.with_head(resolved) if first else name.with_tail(resolved)).render()
+
+
+def _is_octave_day_component(part) -> bool:
+    """True if ``part`` is a day of the Nativity octave ("Sixth day of Nativity"), by its
+    English or its catalogued id (see _FAST_OVER_OCTAVE)."""
+    return (part in _OCTAVE_DAY_TEXTS
+            or _OBSERVANCE_CATALOG.id_of(part) in _FAST_OVER_OCTAVE[1])
 
 
 def compute_armenian_lectionary(target_date: datetime.date,

@@ -669,6 +669,22 @@ the one place two position components stand in one name (`engine._fast_over_octa
 elsewhere a stored position component is kept alone. The issue named January 13 only; the
 print names the fast on the 12th too.
 
+The fast's eve, its Barekendan, can fall on an octave day too, and there the Second
+Volume prints it first: «11. Կիր. ԱՁ. Բարեկենդան Առաջաւորի պահոցն։ Վեցերորդ օր Ծննդեան»
+(p557.008–010), «13. Կիր. ԱՁ. Բարեկենդան Առաջաւորի պահոց։ Ը. օր Ծննդեան եւ Թըլփատութիւն»
+(p562.006–008), and «12. … Բարեկենդան Առաջաւորի պահոցն։ - Է. օր ծննդեան» (p560.026–028).
+Since 2026-12-23 the eve is served first on those days, and last everywhere else:
+
+| Date | Served |
+|---|---|
+| 2285-01-11 | `Eve of the Fast of the Catechumens (Arachavorats) — Sixth day of Nativity` |
+| 2008-01-13 | `Eve of the Fast of the Catechumens (Arachavorats) — Eighth day of Nativity — Feast of the Naming of Our Lord Jesus Christ` |
+
+January 11 of 2285, 2353, 2437 and 2505 and January 13 of 2008, 2160, 2228, 2380, 2391,
+2475 and 2532: 11 days in 1924–2532, names only. sacredtradition.am prints the eve last on
+2008-01-13 ("… — Eve of Fast of Catechumens"); the print is followed
+(`engine._apply_eve_label`).
+
 ### Lazarus Saturday is not the Forty First day of Great Lent
 
 | | Source | Served |

@@ -76,5 +76,46 @@ class TestTheFastIsNamedOnTheOctaveDaysItReaches(unittest.TestCase):
                          f"Third day of {FAST}")
 
 
+class TestTheEveLeadsOnAnOctaveDay(unittest.TestCase):
+    """The Barekendan of the Catechumens on a Nativity octave day is named first, as the
+    Second Volume prints it: «11. Կիր. ԱՁ. Բարեկենդան Առաջաւորի պահոցն։ Վեցերորդ օր
+    Ծննդեան» (p557.008-010) and «13. Կիր. ԱՁ. Բարեկենդան Առաջաւորի պահոց։ Ը. օր Ծննդեան եւ
+    Թըլփատութիւն» (p562.006-008); also «12. Կիր. ԱՁ. Բարեկենդան Առաջաւորի պահոցն։ - Է. օր
+    ծննդեան» (p560.026-028), a year type outside 1924-2532. Elsewhere the eve is last."""
+
+    EVE = f"Eve of {FAST}"
+    ON_JANUARY_11 = TWO_DAY_YEARS
+    ON_JANUARY_13 = (2008, 2160, 2228, 2380, 2391, 2475, 2532)
+
+    def test_the_eve_days_on_the_octave(self):
+        found = [d for y in range(1924, 2533) for d in (D(y, 1, day) for day in range(6, 14))
+                 if (engine.calculate_gregorian_easter(y) - d).days == 70]
+        self.assertEqual(found, sorted([D(y, 1, 11) for y in self.ON_JANUARY_11]
+                                       + [D(y, 1, 13) for y in self.ON_JANUARY_13]))
+
+    def test_january_11(self):
+        for y in self.ON_JANUARY_11:
+            with self.subTest(year=y):
+                day = _day(D(y, 1, 11))
+                self.assertEqual(day["Liturgical Day"], f"{self.EVE} — Sixth day of Nativity")
+                self.assertEqual(day["ObservanceIds"],
+                                 ["eve_of_fast_of_catechumens", "sixth_day_of_nativity"])
+
+    def test_january_13(self):
+        for y in self.ON_JANUARY_13:
+            with self.subTest(year=y):
+                self.assertEqual(_day(D(y, 1, 13))["Liturgical Day"],
+                                 f"{self.EVE} — Eighth day of Nativity — {NAMING}")
+
+    def test_armenian(self):
+        self.assertEqual(_day(D(2008, 1, 13), "hy")["Liturgical Day"],
+                         "Բարեկենդան Առաջաւորաց պահոց — Ը օր Ս. Ծննդեան — "
+                         "Տօն Անուանակոչութեան Տեառն մերոյ Յիսուսի Քրիստոսի")
+
+    def test_the_eve_is_last_off_the_octave(self):
+        # 2026: Easter April 5, the eve January 25.
+        self.assertEqual(_day(D(2026, 1, 25))["Liturgical Day"].split(" — ")[-1], self.EVE)
+
+
 if __name__ == "__main__":
     unittest.main()
