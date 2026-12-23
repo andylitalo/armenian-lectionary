@@ -88,12 +88,16 @@ engine serves it, chapter 9.
 | The Assumption and its fourth and seventh days | 4:9-15, then the addition's sixth verse (Ճաշոց PDF p621.008-034). The canon gives three days in turn and repeats them three times (Ճաշոց PDF p631.043), so days 4 and 7 read day 1's | 4:9-15, then «Ը. 14. Տէր արար զքեզ … անտխեղծ» (p523.019–022) | Yes | Song of Solomon 4.9-15, Song of Solomon 9.6 |
 | The virgins Thecla, Barbara and Pelagia; Juliana and Basilla | 8:14, then the addition 1-6, its first verse from the second clause (Ճաշոց PDF p693.057-076; p754.025-044) | «Ը. 14 … վ. 14. մարմին անտխեղծ» (p537.013–014); «… վ. 24. անտխեղծ» (p544.027–028) | Yes | Song of Solomon 8.14, Song of Solomon 9.1-6 |
 | The Annunciation; the Presentation | 1:1-11, continuous, ending at 1:11's first clause (Ճաշոց PDF p300.037-076; p745.008-047) | «Ա 1 … վ. 11» (p486.073–074), «Ա. 1 … վ. 11» (p543.020–021) | Yes | Song of Solomon 1.1-11 |
-| Palm Sunday, Midday | A cento under one heading, with no inner numbers: 1:1-4; a phrase from the middle of 1:6; 1:9; 1:10 and 1:11's first clause; an echo of 1:2b; 5:10a, its words reversed; 2:3. All on one page (Ճաշոց PDF p170.024-055, printed p.164, image) | «Ա. 1 … վ. Բ. 3» (p471.086–087) | Yes, but for the 5:10 phrase, outside the print's bounds | Song of Solomon 1.1-2.3, at the print's outer bounds |
-| Palm Sunday, morning | A cento under one heading, with no inner numbers, closed by the same note as the print's: 2:8; 2:9a; 2:10b-13a; 2:13b-14a; 2:14b; 2:15; 2:16; 4:16b; 6:8b; 6:9; 6:10; 6:11a. It ends inside 6:11, after 6:10's words, not at 7:12 (Ճաշոց PDF p167.013-054, printed p.161, image) | «Բ. 8 … վ. Զ. 11», marked as gathered «աստուստ եւ անտուստ» (p471.058–061) | Yes | Song of Solomon 2.8-6.11. The source's separate 4.16 and 6.9-11 are pieces of this cento and are not served, so they are read once (maintainer, 2026-12-22) |
+| Palm Sunday, Midday | A cento under one heading, with no inner numbers: 1:1-4; a phrase from the middle of 1:6; 1:9; 1:10 and 1:11's first clause; an echo of 1:2b; 5:10a, its words reversed; 2:3. All on one page (Ճաշոց PDF p170.024-055, printed p.164, image) | «Ա. 1 … վ. Բ. 3» (p471.086–087) | Yes, but for the 5:10 phrase, outside the print's bounds, and for the verses the print's plain span holds and the Ճաշոց leaves out | The Ճաշոց's pieces, by inferred rule IR-20 (maintainer, 2026-12-22): Song of Solomon 1.1-4, 1.6, 1.9-11, 1.2, 5.10, 2.3, with `printed` the print's Song of Solomon 1.1-2.3 |
+| Palm Sunday, morning | A cento under one heading, with no inner numbers, closed by the same note as the print's: 2:8; 2:9a; 2:10b-13a; 2:13b-14a; 2:14b; 2:15; 2:16; 4:16b; 6:8b; 6:9; 6:10; 6:11a. It ends inside 6:11, after 6:10's words, not at 7:12 (Ճաշոց PDF p167.013-054, printed p.161, image) | «Բ. 8 … վ. Զ. 11», marked as gathered «աստուստ եւ անտուստ» (p471.058–061) | Yes | The Ճաշոց's pieces, by inferred rule IR-20 (maintainer, 2026-12-22): Song of Solomon 2.8-16, 4.16, 6.8-11, with `printed` the print's Song of Solomon 2.8-6.11. The source's separate 4.16 and 6.9-11 lie inside the printed span and are not served, so they are read once (maintainer, 2026-12-22) |
 
-The excerpts of the two Palm Sunday centos are recorded in `../sources/print-serve.tsv`
-too, for the multi-range alignment (#78). The Տօնացոյց governs where it is clear; for Nune
-and Mane it is, so the Ճաշոց's text is recorded here and not served.
+The excerpts of the two Palm Sunday centos are served as their 1895 bases, from
+`../sources/print-alignment.tsv` (rows p471.058-059 and p471.086-087). This rests on the
+Ճաշոց, not on the print, and is registered as inferred rule IR-20
+(`../sources/inferred-rules.md`): for the morning reading the print marks the cento but
+names no pieces, and for the Midday reading it prints a plain span. Elsewhere the Տօնացոյց
+governs where it is clear; for Nune and Mane it is, so the Ճաշոց's text is recorded here
+and not served.
 
 ## 1b. The four canons behind the inferred rules (read 2026-12-22)
 

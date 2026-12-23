@@ -51,13 +51,17 @@ for s in result["Services"]:
 | reading | `part` | `{id, name}` or `null` | A named section inside the service, when the book marks one **and** prints readings in it. |
 | reading | `basis` | `rubric` \| `items` \| `default` \| `reread` \| `inferred`, or `null` | What sets the service ([the register](#the-register)): `rubric` and `reread` are printed rubrics; `items` ([IR-13](inferred-rules.md#ir-13)) and `default` ([IR-14](inferred-rules.md#ir-14)) are our reading of the book; `inferred` is a reading an inferred rule moves out of the service its own row gives it ([IR-16](inferred-rules.md#ir-16), below) or gives a service no printed row gives it ([IR-17](inferred-rules.md#ir-17), Palm Sunday's John 12:44-50). `null` in the last group. |
 
-**One citation, several ranges.** Every citation names one range but the Song of Songs
-readings with the Armenian addition after 8:14, served as chapter 9 («Song of Solomon 8.14,
-Song of Solomon 9.1-6»). Each is one entry whose `ranges` hold both, and whose own span is
-the first. A consumer that fetches text reads `ranges`; one that reads only the span gets
-the first range. The source's Daniel/Azariah composite («Daniel 3.1-23, Azariah. 1-68», Jan
-5 and Great Saturday) is served as the print cites it, one range, «Daniel 3.1-90»
-(p480.060-065, p550.066-067).
+**One citation, several ranges.** Most citations name one range. A citation names several
+where the reading is several pieces: the Song of Songs readings with the Armenian addition
+after 8:14, served as chapter 9 («Song of Solomon 8.14, Song of Solomon 9.1-6»), and a
+reading whose 1895 base is a list ([`print-alignment.tsv`](print-alignment.tsv)): a cento,
+such as Lamentations' «Lamentations 3.22-34, Lamentations 4.20, Lamentations 3.55-56» or
+Palm Sunday's two Song readings ([IR-20](inferred-rules.md#ir-20)), and a reading out of
+the 1895's order, such as «Malachi 4.5-6, Malachi 4.4». Each is one entry whose `ranges`
+hold every piece, and whose own span is the first. A consumer that fetches text reads
+`ranges`; one that reads only the span gets the first range. The source's Daniel/Azariah
+composite («Daniel 3.1-23, Azariah. 1-68», Jan 5 and Great Saturday) is served as the print
+cites it, one range, «Daniel 3.1-90» (p480.060-065, p550.066-067).
 
 Each fact sits where it is true:
 
@@ -165,12 +169,12 @@ a rule covers them. Today a day with no readings has
 [Forward compatibility](#forward-compatibility)). An install without `reading_services.json`
 serves every reading in that last group: the same shape with nothing known.
 
-**What varies with `language`.** Today: the group and part `name`s, and, outside
-`Services`, `ReadingsList`, `Liturgical Day` and `Observances[].name`. The ids, `index`,
-`hour`, `basis` and every key of `ReadingsRefs` (`book`, the spans, `citation`, `kind`,
-`ranges`) are the same in both languages. `alignment`, which #78 adds to `ReadingsRefs`, will
-follow `language` too: the Nor Ejmiatsin Bible under `hy`, the KJV/NKJV under `en` (decided
-2026-12-21). The ids come from a shipped catalog. They never change.
+**What varies with `language`.** The group and part `name`s, and, outside `Services`,
+`ReadingsList`, `Liturgical Day`, `Observances[].name` and `ReadingsRefs[].alignment` (the
+KJV's numbering under `en`, Nor Ejmiatsin's under `hy`; decided 2026-12-21). The ids,
+`index`, `hour`, `basis` and every other key of `ReadingsRefs` (`book`, the spans,
+`citation`, `printed`, `kind`, `ranges`, `mid_verse`) are the same in both languages. The
+ids come from a shipped catalog. They never change.
 
 **`basis` is a string whose values may grow.** It says what sets the **service** of that
 place, nothing else. A client that switches over its values keeps a default branch. Two
@@ -183,18 +187,25 @@ it. Both come with #81 and its approved follow-up.
 
 3.x only adds. A client written against 3.0.0 keeps working if it follows these:
 
-- **`ReadingsList`, `ReadingsRefs` and `Services[].readings` hold scripture readings only.**
-  Every item of `readings` has an `index` into `ReadingsRefs`, so the client loop above stays
-  right in every 3.x.
+- **`ReadingsList`, `ReadingsRefs` and `Services[].readings` hold only lectionary
+  readings**, each of one `kind`. Today's kinds are `old_testament`, `acts`, `epistle` and
+  `gospel`; `kind` may grow (below), so skip a kind you do not know. A psalm, a Մեսեդի, an
+  Alleluia verse or a hymn is never an entry, even when it is said whole. Every item of
+  `readings` has an `index` into `ReadingsRefs`, so the client loop above stays right in
+  every 3.x.
 - **New kinds of item come in new keys beside them**: psalms, hymns, prayers, rubrics, and
-  a service's full order, never inside these three lists.
+  a service's full order, never inside these three lists. The names `Psalms` (top level),
+  and `psalms` and `order` (in a group) are reserved for them. An item in a new key may have
+  no Bible reference (a refrain, a hymn text that is not scripture).
 - **A group may have no readings, and new groups may appear** on a day, in the day's order,
   between the ones served today (a morning office with only psalms and hymns; a day with no
   readings may then have groups). Find a group by its `id`, never by its position, and do
   not read an empty `Services` as "no services".
-- **Ids and enum values only grow**: service and part ids, `kind`, and `basis`. Treat an
+- **Ids and enum values only grow**: service and part ids, `kind`, `basis`, and
+  `ReadingsRefs`' `mid_verse`, `alignment[].numbering` and `alignment[].fit`. Treat an
   unknown id as a named service you have no mapping for, and an unknown value as unknown.
 - **Skip keys you do not know**, at every level.
+- **`Version`** (top level) is the package version that served the response, in semver.
 
 **An id translates the book's own word.** Each `service` or `part` id is the
 English for the term the Տօնացոյց prints. It is not a term borrowed from another

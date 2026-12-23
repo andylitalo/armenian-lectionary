@@ -99,8 +99,9 @@ class TestTheRegister(unittest.TestCase):
         # «inferred rule IR-n: …», and names nothing else: IR-13 (rule items), IR-14
         # (default), IR-15 (an Andastan the print does not place, and the procession
         # requiem readings before it, IR15_PARTS), IR-16 (the
-        # Annunciation's seven and their Midday re-read) and IR-17 (Palm Sunday's door
-        # Gospel, after which John 12.44-50 is read).
+        # Annunciation's seven and their Midday re-read), IR-17 (Palm Sunday's door
+        # Gospel, after which John 12.44-50 is read) and IR-20 (Palm Sunday's two Song
+        # centos, served as the Ճաշոց's excerpts: the reading, not the service).
         named = Counter()
         for r in self.rows:
             want = ((["IR-13"] if r["rule"] == "items" else [])
@@ -111,12 +112,14 @@ class TestTheRegister(unittest.TestCase):
                        else [])
                     + (["IR-16"] if r["day"] == services.IR16_FEAST_DAY else [])
                     + (["IR-17"] if r["line"] == services.IR17_DOOR_GOSPEL
+                       and r["rule"] != "reread" else [])
+                    + (["IR-20"] if r["line"] in services.IR20_CENTOS
                        and r["rule"] != "reread" else []))
             self.assertEqual(re.findall(r"inferred rule (IR-\d+): ", r["note"]), want, r)
             self.assertEqual(len(re.findall(r"IR-\d+", r["note"])), len(want), r)
             named.update(want)
         self.assertEqual(named, {"IR-13": 54, "IR-14": 12, "IR-15": 72, "IR-16": 14,
-                                 "IR-17": 1})
+                                 "IR-17": 1, "IR-20": 2})
         # The five Andastan rows the print places are rows of the register.
         self.assertLessEqual(services.ANDASTAN_PRINTED,
                              {r["line"] for r in self.rows
@@ -143,7 +146,7 @@ class TestTheRegister(unittest.TestCase):
         with open(INFERRED_RULES, encoding="utf-8") as f:
             doc = f.read()
         named = {ir for r in self.rows for ir in re.findall(r"IR-(\d+)", r["note"])}
-        self.assertEqual(named, {"13", "14", "15", "16", "17"})
+        self.assertEqual(named, {"13", "14", "15", "16", "17", "20"})
         for n in named:
             anchor = f'<a id="ir-{n}"></a>'
             self.assertEqual(doc.count(anchor), 1, n)

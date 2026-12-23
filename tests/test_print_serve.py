@@ -286,7 +286,8 @@ class TestTheSongOfSongs(unittest.TestCase):
         palm = _printed(_day("2026-03-29"))
         # The morning cento at its outer bounds (p471.058), without the source's 4.16 and
         # 6.9-11, which the Ճաշոց reads inside it, and the Midday's 1:1-2:3 (p471.086), in
-        # the 1895 numbering. ReadingsList serves each as its pieces (alignment.py).
+        # the 1895 numbering. ReadingsList serves each as the Ճաշոց's pieces (alignment.py;
+        # inferred rule IR-20).
         self.assertEqual([r for r in palm if r.startswith("Song")],
                          ["Song of Solomon 2.8-6.11", "Song of Solomon 1.1-2.3"])
         # The Annunciation (p486.073) and the Presentation (p543.020).
