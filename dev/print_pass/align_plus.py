@@ -22,9 +22,10 @@ book-wide alignment can be a verse off). A group's ``segment`` is its stretch of
 words where unlinked words most outnumber linked ones (each unlinked word +1, each linked
 one -``PENALTY``), less ``FREE`` for each content word of its target verses left unlinked: a
 rewording leaves words over on both sides, a plus on one. The group is a candidate where that
-is ``RUN`` or more, inside an entry whose fit for that target is ``exact``: a clause the
-target may lack. The scan only finds candidates. Each is read by hand: a ``partial`` fit is a clause
-or more of what is read that the target has nowhere in the range (``align``'s docstring).
+is ``RUN`` or more, inside an entry whose fit for that target is ``exact``: content the
+target may lack. The scan only finds candidates. Each is read by hand: a fit is ``partial``
+where the target lacks content the print reads, whatever its syntax (``align``'s docstring).
+A plus of one or two words seldom reaches ``RUN``, so the scan finds few of those.
 """
 from __future__ import annotations
 

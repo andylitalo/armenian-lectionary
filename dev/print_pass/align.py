@@ -45,10 +45,12 @@ each language's numbering.
 - ``ne``: the ranges in Nor Ejmiatsin's numbering: the Armenian text, under ``language=hy``.
 - ``kjv_fit`` / ``ne_fit``: ``exact`` (the ranges hold the reading, verse for verse; a
   reading that starts or ends inside a verse fetches the whole verse), ``partial`` (the
-  target lacks some of the reading's text: a clause or more of the 1895 inside the range
-  that the target has nowhere in it, such as a Septuagint plus the KJV lacks or a verse
-  NE omits; the Song's speaker rubrics, the epistles' subscriptions and section titles do
-  not count; maintainer, 2026-12-22) or ``approximate`` (the closest ranges, not verse for
+  target lacks content the print reads: words of the 1895 inside the range, read by the
+  print, whose content the target has nowhere in it, such as a Septuagint plus the KJV
+  lacks or a verse NE omits. It is a test of content, not of syntax: a clause, a phrase or
+  a name counts alike. A rewording or an amplification (the 1895 restating what the target
+  says) does not, nor do the Song's speaker rubrics, the epistles' subscriptions and section
+  titles; maintainer, 2026-12-22) or ``approximate`` (the closest ranges, not verse for
   verse).
 - ``check``: ``auto`` (the base is the served citation, and both maps are identity, found
   and checked by the machine), ``confirmed`` (read by a reviewer from the words: every row

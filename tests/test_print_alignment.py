@@ -266,6 +266,16 @@ class TestTheRegister(unittest.TestCase):
             "Proverbs 16.9-17": ("partial", "exact"),      # the explicit ends the plus
             "Proverbs 9.1-6": ("partial", "exact"),        # 9:6, seek wisdom (#122 review)
             "Proverbs 31.29-31": ("partial", "exact"),     # 31:31, the ways of the man
+            # content, whatever its syntax (maintainer, 2026-12-22)
+            "Isaiah 49.13-23": ("partial", "exact"),       # 49:13, the hills righteousness
+            "Isaiah 48.16-17": ("partial", "exact"),       # 48:16, nor in a dark place
+            "Isaiah 33.22-34.1": ("partial", "exact"),     # the incipit's "our father"
+            "Matthew 27.1-56": ("partial", "exact"),       # 27:16-17, Jesus Barabbas
+            "Mark 15.1-41": ("partial", "exact"),          # 15:13, stirred up by the priests
+            "Acts 4.13-31": ("partial", "exact"),          # 4:25, by the Holy Spirit
+            "2 Peter 1.1-11": ("partial", "exact"),        # 1:10, by good works
+            "Jude 1.17-25": ("partial", "exact"),          # 1:25, before all ages
+            "Deuteronomy 34.5-12": ("partial", "exact"),   # 34:8, by the Jordan
             "Song of Solomon 3.1-4": ("partial", "exact"),  # 3:1, I called him
             "Song of Solomon 6.9-8.13": ("partial", "exact"),  # 6:11, my breasts
             "Ephesians 1.15-2.3": ("exact", "partial"),    # NE 1:19
@@ -384,10 +394,12 @@ KNOWN_PLUSES = {
          "Wisdom": ["2:19"]},
 }
 FOUND_PLUSES = {
-    KJV: {"Acts": ["14:9"], "Deuteronomy": ["7:22"], "Ezekiel": ["1:7"], "Isaiah": ["2:10"],
-          "Jeremiah": ["32:25"], "Joshua": ["24:31"], "Luke": ["10:16"], "Mark": ["14:65"],
+    KJV: {"Acts": ["14:9", "4:25"], "Deuteronomy": ["7:22", "34:8"], "Ezekiel": ["1:7"],
+          "Isaiah": ["2:10", "33:22", "48:16", "49:13"],
+          "Jeremiah": ["32:25"], "Joshua": ["24:31"], "Luke": ["10:16"], "Mark": ["14:65", "15:13"],
           "Proverbs": ["1:18", "8:34", "9:6", "10:5", "14:35", "16:17", "31:31"],
-          "Song of Solomon": ["3:1", "6:11"]},
+          "Song of Solomon": ["3:1", "6:11", "8:4"], "Matthew": ["27:16"],
+          "2 Peter": ["1:10"], "Jude": ["1:25"]},
     NE: {"Ephesians": ["1:19"]},
 }
 
