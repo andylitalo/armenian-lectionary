@@ -427,8 +427,8 @@ English book heads are the NKJV's (since 3.0.0): `Acts`, `Romans`, `1 Corinthian
 source's longer heads (`Acts of the Apostles`, `St. Paul's Epistle to the Romans`,
 `St. John's First Epistle General`, …). Every other head except `Wisdom`, `Baruch`,
 `Judith`, `2 Maccabees` and `Azariah`, which the NKJV lacks and which keep their names,
-already matched it. `Azariah` is in no `citation` or `ranges` any more (its reading is cited
-as Daniel 3.24-90); only `printed` keeps the source's `"Azariah. 1-68"`.
+already matched it. No reading is served with an `Azariah` head any more: the source's
+Daniel/Azariah composite is the print's `"Daniel 3.1-90"` (above).
 The rename covers `ReadingsList` and `ReadingsRefs`' `book`, `citation` and `printed`; the
 table is `armenian_lectionary/book_names.py`.
 
@@ -441,21 +441,20 @@ three.
 1895 Grabar Bible (the arak29 transcription) that holds the printed Տօնացոյց's words, in
 every field and both languages. On most readings that is the print's own citation. Where
 the print's incipit and explicit sit in other verses, the base is where they sit: the print's
-John 16.1-5 is served as John 16.1-4, its 2 Timothy 4.8-22 as 4.9-22. Where the words are
+John 16.1-5 is served as John 16.1-4, its 2 Timothy 4.8-22 as 4.9-22, and its Matthew
+27.36-50 (the Sixth Sunday of Eastertide), whose incipit «Եւ հանեալ» opens 27:35, as
+27.35-50. Where the words are
 not one range of the 1895 (a cento, or a reading out of the 1895's order), the base is a
 list, served as a citation of several pieces, one range each in `ranges`: Lamentations
 3.22-56 is `"Lamentations 3.22-34, Lamentations 4.20, Lamentations 3.55-56"`, Malachi 4.5-7
-and 4.4-6 are `"Malachi 4.5-6, Malachi 4.4"`. The Prayer of Azariah is cited at its place in
-the 1895, **Daniel 3.24-90**, so the composite is `"Daniel 3.1-23, Daniel 3.24-90"`: no
-`ReadingsList` entry, `citation` or `ranges` names an `Azariah` book any more, and only
-`printed` keeps the source's `"Daniel 3.1-23, Azariah. 1-68"`. In 2001–2027 the base differs from the print's
-citation for 30 citations on 913 days. The register, with the evidence for every row, is
+and 4.4-6 are `"Malachi 4.5-6, Malachi 4.4"`. In 2001–2027 the base differs from the
+print's citation for 30 citations on 886 days. The register, with the evidence for every row, is
 [`docs/sources/print-alignment.tsv`](docs/sources/print-alignment.tsv) (`grabar` column).
 
 **`citation`, `ranges` and the span are in the 1895's numbering, not the KJV's: fetch text
-by `alignment`.** Fetched from a KJV-numbered Bible by `ranges`, Daniel 3.24-90 gives KJV
-Daniel 3:24-30, the wrong text, and John 6.39-72, Luke 8.22-57 and Joel 3.9-22 run past the
-KJV's chapter end. For a citation of several pieces the top-level span is `ranges[0]` only
+by `alignment`.** Fetched from a KJV-numbered Bible by `ranges`, Daniel 3.1-90 runs past
+the KJV's Daniel 3:30 (the 1895's 3:24-90 is the KJV's Song of the Three Children), and
+John 6.39-72, Luke 8.22-57 and Joel 3.9-22 run past the KJV's chapter end. For a citation of several pieces the top-level span is `ranges[0]` only
 (Lamentations 3.22-34 for the Lamentations cento).
 
 **`printed`: the print's citation**, in the same form as `citation` (English NKJV heads, in
@@ -483,11 +482,10 @@ because a reading may need several ranges, even in different books:
 | `usfm` | the range's book, as a USFM code (`MRK`, `WIS`; `ESG` for Greek Esther, `S3Y` for the Song of the Three Children). Every Bible API is addressed by these. |
 | `start_chapter` … `end_verse` | the range |
 | `numbering` | `kjv` (under `en`) or `ne` (under `hy`); `grabar` for verses that Bible does not have, kept in the 1895's numbers: the Song's chapter 9 (above). Fetch no text for a `grabar` range from that Bible. |
-| `fit` | this range's own fit, relative to its `numbering`, and measured over **the words the print reads**, not the whole served base: Job 38.1-39.35's base counts the heading verse 38:1, but its fit is judged on the words from 38:2 on. `exact`: the range holds those words verse for verse (a mid-verse start or end fetches the whole verse); `partial`: that Bible lacks some of them, such as a Septuagint plus the KJV does not have; `approximate`: the closest range, not verse for verse. A `grabar` range (the Song's chapter 9) is `exact` against the 1895 Grabar; the KJV and Nor Ejmiatsin lack that text. The ranges of one reading may differ in fit (Daniel 3's two below). |
+| `fit` | this range's own fit, relative to its `numbering`, and measured over **the words the print reads**, not the whole served base: Job 38.1-39.35's base counts the heading verse 38:1, but its fit is judged on the words from 38:2 on. `exact`: the range holds those words verse for verse (a mid-verse start or end fetches the whole verse); `partial`: that Bible lacks some of them, such as a Septuagint plus the KJV does not have; `approximate`: the closest range, not verse for verse. A `grabar` range (the Song's chapter 9) is `exact` against the 1895 Grabar; the KJV and Nor Ejmiatsin lack that text. The ranges of one reading may differ in fit (Daniel 3.1-90's two, below). |
 
 ```json
-{"citation": "Daniel 3.1-23, Daniel 3.24-90", "printed": "Daniel 3.1-23, Azariah. 1-68",
- "mid_verse": [],
+{"citation": "Daniel 3.1-90", "printed": "Daniel 3.1-90", "mid_verse": [],
  "alignment": [
    {"usfm": "DAN", "start_chapter": 3, "start_verse": 1, "end_chapter": 3, "end_verse": 23,
     "numbering": "kjv", "fit": "exact"},
@@ -495,8 +493,7 @@ because a reading may need several ranges, even in different books:
     "numbering": "kjv", "fit": "approximate"}]}
 ```
 
-Under `hy` the same entry aligns to Nor Ejmiatsin's `DAN 3:1-23` and `DAN 3:24-90`, both
-`exact`. Other examples: Wisdom 6.2-10 is KJV `WIS 6:1-9`; Mark 8.27-9.12 is KJV
+Under `hy` the same entry aligns to one range, Nor Ejmiatsin's `DAN 3:1-90`, `exact`. Other examples: Wisdom 6.2-10 is KJV `WIS 6:1-9`; Mark 8.27-9.12 is KJV
 `MRK 8:27-9:13`; Romans 13.11-14.25 is KJV `ROM 13:11-14:23` and `ROM 16:25-27` (the
 doxology). `mid_verse` and `alignment` are `null` only on an install without
 `data/print_alignment.json`; with it, every reading from 1924 to 2532 has both. The note

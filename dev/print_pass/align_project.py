@@ -14,12 +14,12 @@ one entry agree, ``tests/test_print_alignment.py``), with:
 - ``kjv``, ``ne``: the cell's ranges, each ``{usfm, start_chapter, start_verse,
   end_chapter, end_verse, numbering, fit}``. ``numbering`` is the column's (``kjv``,
   ``ne``), or ``grabar`` for a range the target has no verses for (the register's
-  ``armenian``: the Song's chapter 9), kept in the 1895's numbers.
+  ``grabar`` token: the Song's chapter 9), kept in the 1895's numbers.
 
 A range's ``fit`` comes from the ``kjv_fit`` / ``ne_fit`` cell, which is either one fit,
 for every range of the cell, or one fit per range, joined by `` + `` in the ranges' order,
 as the ranges are: ``kjv`` ``DAN 3:1-23 + S3Y 1:1-68`` with ``kjv_fit`` ``exact +
-approximate`` (``range_fits``).
+approximate`` (``align.range_fits``).
 
 Needs no witness and no book text: it reads the register only.
 """
@@ -35,28 +35,17 @@ from . import align
 
 # The register's flags -> the served ``mid_verse`` values (``heading`` is not served).
 MID_VERSE_FLAGS = {"partial-start": "start", "partial-end": "end", "partial-inner": "inner"}
-GRABAR = "grabar"
-
-
-def range_fits(cell: str, n: int) -> list[str]:
-    """A fit cell as one fit per range of an ``n``-range cell: a single fit applies to every
-    range; a `` + ``-joined list gives each range its own, in order."""
-    fits = cell.split(align.JOIN)
-    if len(fits) == 1:
-        fits = fits * n
-    if len(fits) != n or not all(f in align.FITS for f in fits):
-        raise ValueError(f"fit cell {cell!r} does not fit {n} range(s)")
-    return fits
+GRABAR = align.GRABAR
 
 
 def _ranges(row: dict, col: str) -> list[dict]:
     spans = align.parse_cell(row[col])
     if spans is None:
         raise ValueError(f"{row['line']} {row['served']}: no {col} range: {row[col]!r}")
-    fits = range_fits(row[f"{col}_fit"], len(spans))
+    fits = align.range_fits(row[f"{col}_fit"], len(spans))
     return [{"usfm": s.code, "start_chapter": s.c1, "start_verse": s.v1,
              "end_chapter": s.c2, "end_verse": s.v2,
-             "numbering": GRABAR if s.armenian else col, "fit": fit}
+             "numbering": GRABAR if s.grabar else col, "fit": fit}
             for s, fit in zip(spans, fits)]
 
 

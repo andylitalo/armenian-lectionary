@@ -84,14 +84,25 @@ class TestTheResponse(unittest.TestCase):
                     self.assertEqual(tuple(a), RANGE_KEYS)
 
     def test_readings_list_and_refs_serve_the_base(self):
-        got = _day("2026-01-05")       # Eve of the Theophany: the Daniel/Azariah reading
-        i = got["ReadingsList"].index("Daniel 3.1-23, Daniel 3.24-90")
+        # Sixth Sunday of Eastertide: the print numbers it 27.36, but its incipit «Եւ հանեալ»
+        # opens the 1895's 27:35 (p494.022).
+        got = _day("2026-05-10")
+        i = got["ReadingsList"].index("Matthew 27.35-50")
         ref = got["ReadingsRefs"][i]
-        self.assertEqual(ref["citation"], "Daniel 3.1-23, Daniel 3.24-90")
-        self.assertEqual(ref["printed"], "Daniel 3.1-23, Azariah. 1-68")
-        self.assertEqual([r["book"] for r in ref["ranges"]], ["Daniel", "Daniel"])
-        self.assertEqual([(r["start_verse"], r["end_verse"]) for r in ref["ranges"]],
-                         [(1, 23), (24, 90)])
+        self.assertEqual((ref["citation"], ref["printed"]), ("Matthew 27.35-50", "Matthew 27.36-50"))
+        self.assertEqual((ref["start_chapter"], ref["start_verse"], ref["end_verse"]), (27, 35, 50))
+        self.assertEqual(_ranges(ref), [("MAT", 27, 35, 27, 50, "kjv", "exact")])
+        (group,) = [g for g in got["Services"] if i in [r["index"] for r in g["readings"]]]
+        self.assertEqual(group["id"], "evening")
+
+    def test_daniel_is_one_reading_with_two_english_ranges(self):
+        # The print cites it in rubric prose, 3.1 to 90 (p480.058-066, p550.065-068).
+        for iso in ("2026-01-05", "2026-04-04"):
+            ref = _ref(iso, "Daniel 3.1-90")
+            self.assertEqual(ref["citation"], "Daniel 3.1-90")
+            self.assertEqual(ref["mid_verse"], [])
+            self.assertEqual(_ranges(ref), [("DAN", 3, 1, 3, 23, "kjv", "exact"),
+                                            ("S3Y", 1, 1, 1, 68, "kjv", "approximate")])
 
     def test_a_cento_is_served_as_its_pieces(self):
         got = _day("2026-03-29")       # Palm Sunday
@@ -111,20 +122,18 @@ class TestTheResponse(unittest.TestCase):
         self.assertEqual((ref["citation"], ref["mid_verse"]), ("Matthew 10.26-33", ["start"]))
 
     def test_the_armenian_serves_the_same_base(self):
-        en, hy = _day("2026-01-05"), _day("2026-01-05", "hy")
-        self.assertIn("Դանիէլի մարգարէութիւնը 3.1-23, Դանիէլի մարգարէութիւնը 3.24-90",
-                      hy["ReadingsList"])
+        en, hy = _day("2026-05-10"), _day("2026-05-10", "hy")
+        self.assertIn("Աւետարան ըստ Մատթէոսի 27.35-50", hy["ReadingsList"])
         for e, h in zip(en["ReadingsRefs"], hy["ReadingsRefs"]):
             self.assertEqual({k: v for k, v in e.items() if k != "alignment"},
                              {k: v for k, v in h.items() if k != "alignment"})
 
     def test_alignment_follows_the_language(self):
-        en = _ref("2026-01-05", "Daniel 3.1-23, Azariah. 1-68")
-        hy = _ref("2026-01-05", "Daniel 3.1-23, Azariah. 1-68", "hy")
+        en = _ref("2026-01-05", "Daniel 3.1-90")
+        hy = _ref("2026-01-05", "Daniel 3.1-90", "hy")
         self.assertEqual(_ranges(en), [("DAN", 3, 1, 3, 23, "kjv", "exact"),
                                        ("S3Y", 1, 1, 1, 68, "kjv", "approximate")])
-        self.assertEqual(_ranges(hy), [("DAN", 3, 1, 3, 23, "ne", "exact"),
-                                       ("DAN", 3, 24, 3, 90, "ne", "exact")])
+        self.assertEqual(_ranges(hy), [("DAN", 3, 1, 3, 90, "ne", "exact")])
 
     def test_services_point_at_the_same_places(self):
         # The base never moves a reading, so Services' indexes are the print's.
@@ -146,8 +155,12 @@ class TestPins(unittest.TestCase):
                                           [("WIS", 6, 1, 6, 9, "kjv", "exact")]),
         ("2001-05-20", "Mark 8.27-9.12"): ("Mark 8.27-9.12", [],
                                            [("MRK", 8, 27, 9, 13, "kjv", "exact")]),
+        # The 1895's 14:9 holds a plus the KJV lacks (#122's word-level scan).
         ("2001-05-08", "Acts 14.7-17"): ("Acts 14.7-17", [],
-                                         [("ACT", 14, 8, 14, 18, "kjv", "exact")]),
+                                         [("ACT", 14, 8, 14, 18, "kjv", "partial")]),
+        # Printed 27.36, read from 27:35's first word (p494.022).
+        ("2026-05-10", "Matthew 27.36-50"): ("Matthew 27.35-50", [],
+                                             [("MAT", 27, 35, 27, 50, "kjv", "exact")]),
         # The heading verse is counted (decision 4): KJV 38:1 opens the range.
         ("2001-03-20", "Job 38.1-39.35"): ("Job 38.1-39.35", [],
                                            [("JOB", 38, 1, 40, 5, "kjv", "partial")]),
@@ -239,8 +252,8 @@ class TestPins(unittest.TestCase):
         self.assertEqual((en["citation"], en["ranges"]), (hy["citation"], hy["ranges"]))
 
     def test_azariah_in_armenian_is_nor_ejmiatsins_daniel(self):
-        ref = _ref("2026-01-05", "Daniel 3.1-23, Azariah. 1-68", "hy")
-        self.assertEqual(_ranges(ref)[1], ("DAN", 3, 24, 3, 90, "ne", "exact"))
+        ref = _ref("2026-04-04", "Daniel 3.1-90", "hy")
+        self.assertEqual(_ranges(ref), [("DAN", 3, 1, 3, 90, "ne", "exact")])
 
     def test_the_songs_addition_in_armenian(self):
         ref = _ref("2001-06-19", "Song of Solomon 8.14, Song of Solomon 9.1-6", "hy")
@@ -273,13 +286,13 @@ class TestPieces(unittest.TestCase):
 
 class TestFitsPerRange(unittest.TestCase):
     """A register fit cell is one fit for every range of its cell, or one per range, joined
-    by `` + `` in the ranges' order (``align_project.range_fits``)."""
+    by `` + `` in the ranges' order (``align.range_fits``)."""
 
     ROW = {"line": "", "served": "Daniel 3.1-90", "kjv": "DAN 3:1-23 + S3Y 1:1-68",
            "ne": "DAN 3:1-90"}
 
     def test_one_fit_is_every_ranges(self):
-        self.assertEqual(align_project.range_fits("exact", 3), ["exact"] * 3)
+        self.assertEqual(align.range_fits("exact", 3), ["exact"] * 3)
 
     def test_a_list_gives_each_range_its_own(self):
         got = align_project._ranges(dict(self.ROW, kjv_fit="exact + approximate"), "kjv")
@@ -292,7 +305,7 @@ class TestFitsPerRange(unittest.TestCase):
     def test_a_list_that_does_not_match_the_ranges_is_refused(self):
         for cell in ("exact + exact + exact", "exact + nearly", "nearly"):
             with self.assertRaises(ValueError, msg=cell):
-                align_project.range_fits(cell, 2)
+                align.range_fits(cell, 2)
 
     def test_the_runtime_serves_each_ranges_fit(self):
         rows = [dict(self.ROW, kjv_fit="exact + approximate", ne_fit="exact")]
@@ -314,10 +327,10 @@ class TestAThinCheckout(unittest.TestCase):
         shipped = engine._PRINT_ALIGNMENT
         engine._PRINT_ALIGNMENT = alignment.load("/nonexistent/print_alignment.json")
         try:
-            got = _day("2026-01-05")
+            got = _day("2026-05-10")
         finally:
             engine._PRINT_ALIGNMENT = shipped
-        self.assertIn("Daniel 3.1-23, Azariah. 1-68", got["ReadingsList"])
+        self.assertIn("Matthew 27.36-50", got["ReadingsList"])
         for ref in got["ReadingsRefs"]:
             self.assertEqual(ref["citation"], ref["printed"])
             self.assertIsNone(ref["mid_verse"])

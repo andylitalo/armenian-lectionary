@@ -52,7 +52,9 @@ each language's numbering.
   a name counts alike. A rewording or an amplification (the 1895 restating what the target
   says) does not, nor do the Song's speaker rubrics, the epistles' subscriptions and section
   titles; maintainer, 2026-12-22) or ``approximate`` (the closest ranges, not verse for
-  verse).
+  verse). A cell of several ranges takes one fit for them all, or one per range, joined by
+  `` + `` in the ranges' order (``DAN 3:1-23 + S3Y 1:1-68``: ``exact + approximate``;
+  ``range_fits``).
 - ``check``: ``auto`` (the base is the served citation, and both maps are identity, found
   and checked by the machine), ``confirmed`` (read by a reviewer from the words: every row
   that is not identity, and every row the machine could not settle), ``decided`` (a
@@ -61,7 +63,7 @@ each language's numbering.
 
 A range is ``USFM c:v-c:v`` (``WIS 6:1-9``, ``MRK 8:27-9:13``, ``HOS 10:12``), each naming its
 own book; a cell holds one or more, in reading order, joined by `` + `` (``MAL 4:5-6 + MAL
-4:4``: the 1895 reads Malachi 4 in the Septuagint's order). ``armenian SNG 9:1-6`` is a range
+4:4``: the 1895 reads Malachi 4 in the Septuagint's order). ``grabar SNG 9:1-6`` is a range
 in the 1895's numbering for text the target has no verses for (the Song's Armenian addition).
 
 The draft maps ``words`` verse by verse to each target (``align_map``) and keeps a row
@@ -94,7 +96,7 @@ COLUMNS = ("line", "served", "ids", "words", "grabar", "to", "flags", "kjv", "kj
 FITS = ("exact", "partial", "approximate")
 CHECKS = ("auto", "confirmed", "decided")
 FLAGS = ("heading", "partial-start", "partial-end", "partial-inner")
-ARMENIAN = "armenian"
+GRABAR = "grabar"            # a range in the 1895's own numbering (served ``numbering``)
 LANGUAGES = ("kjv", "ne")
 JOIN = " + "
 
@@ -107,21 +109,21 @@ class Span(NamedTuple):
     v1: int
     c2: int
     v2: int
-    armenian: bool = False
+    grabar: bool = False
 
 
-_RANGE = re.compile(r"^(?:(?P<arm>armenian) )?(?P<code>[0-9A-Z]{3}) (?P<c1>\d+):(?P<v1>\d+)"
+_RANGE = re.compile(r"^(?:(?P<grabar>grabar) )?(?P<code>[0-9A-Z]{3}) (?P<c1>\d+):(?P<v1>\d+)"
                     r"(?:-(?:(?P<c2>\d+):)?(?P<v2>\d+))?$")
 
 
 def parse_range(text: str) -> Span | None:
-    """``"MRK 8:27-9:13"`` -> ``Span("MRK", 8, 27, 9, 13)``; ``"armenian SNG 9:1-6"`` ->
-    ``Span("SNG", 9, 1, 9, 6, armenian=True)``. None if it is not one."""
+    """``"MRK 8:27-9:13"`` -> ``Span("MRK", 8, 27, 9, 13)``; ``"grabar SNG 9:1-6"`` ->
+    ``Span("SNG", 9, 1, 9, 6, grabar=True)``. None if it is not one."""
     m = _RANGE.match(text)
     if not m:
         return None
     c1, v1 = int(m["c1"]), int(m["v1"])
-    return Span(m["code"], c1, v1, int(m["c2"] or c1), int(m["v2"] or v1), bool(m["arm"]))
+    return Span(m["code"], c1, v1, int(m["c2"] or c1), int(m["v2"] or v1), bool(m["grabar"]))
 
 
 def parse_cell(text: str) -> list[Span] | None:
@@ -130,8 +132,30 @@ def parse_cell(text: str) -> list[Span] | None:
     return pieces if pieces and all(pieces) else None
 
 
-def fmt_range(code: str, c1: int, v1: int, c2: int, v2: int, armenian: bool = False) -> str:
-    head = f"{ARMENIAN} {code}" if armenian else code
+def range_fits(cell: str, n: int) -> list[str]:
+    """A fit cell as one fit per range of an ``n``-range cell: a single fit applies to every
+    range; a `` + ``-joined list gives each range its own, in order. ValueError if the list
+    does not match the ranges or names an unknown fit."""
+    fits = cell.split(JOIN)
+    if len(fits) == 1:
+        fits = fits * n
+    if len(fits) != n or not all(f in FITS for f in fits):
+        raise ValueError(f"fit cell {cell!r} does not fit {n} range(s)")
+    return fits
+
+
+def cell_fits(r: dict, col: str) -> list[str]:
+    """The row's ``col`` fits, one per range of its ``col`` cell."""
+    return range_fits(r[f"{col}_fit"], len(parse_cell(r[col]) or ()))
+
+
+def all_exact(r: dict, col: str) -> bool:
+    """Every range of the row's ``col`` cell fits ``exact``."""
+    return all(f == "exact" for f in cell_fits(r, col))
+
+
+def fmt_range(code: str, c1: int, v1: int, c2: int, v2: int, grabar: bool = False) -> str:
+    head = f"{GRABAR} {code}" if grabar else code
     if (c1, v1) == (c2, v2):
         return f"{head} {c1}:{v1}"
     if c1 == c2:
@@ -223,7 +247,7 @@ def is_identity(r: dict, col: str) -> bool:
     """The row's ``col`` cell is one range, the served citation's own numbers in its own
     book (and, for a target, fits exactly)."""
     return (parse_cell(r[col]) == [identity_range(r["served"])]
-            and (col == "grabar" or r[f"{col}_fit"] == "exact"))
+            and (col == "grabar" or all_exact(r, col)))
 
 
 def to_cell(r: dict) -> str:
@@ -342,7 +366,7 @@ def _map(book: str, s_v, s_w, e_v, e_w) -> dict:
     for lang, target in (("kjv", am.KJV), ("ne", am.NE)):
         bounds = wit.verse_counts(wit.kjv(book) if lang == "kjv" else wit.ne(book))
         if s_v[0] == e_v[0] and s_v[0] not in bounds and s_v in A and e_v in A:
-            out[lang] = (fmt_range(code, *s_v, *e_v, armenian=True), [])
+            out[lang] = (fmt_range(code, *s_v, *e_v, grabar=True), [])
             continue
         why = []
         a = am.map_pos(book, target, s_v, s_w, "start")[0] if s_v in A else None
@@ -542,7 +566,7 @@ def verse_counts(rows: list[dict]) -> dict[str, str]:
     out = {}
     for col, get in load.items():
         codes = sorted({s.code for r in rows for s in parse_cell(r[col]) or []
-                        if not s.armenian})
+                        if not s.grabar})
         lines = []
         for code in codes:
             vc = wit.verse_counts(get(code))
@@ -559,8 +583,8 @@ def read_verse_counts(col: str) -> dict[str, dict[int, int]]:
 
 
 def counts(rows: list[dict]) -> dict:
-    """Projection entries by check, base and flag, and per language by identity, fit and
-    numbering."""
+    """Projection entries by check, base and flag, and per language by identity, fit (per
+    range) and numbering."""
     ent = entries(rows).values()
     out = {"rows": len(rows), "entries": len(ent), "check": dict(Counter(r["check"] for r in ent)),
            "base changes": sum(1 for r in ent if r["to"]),
@@ -569,9 +593,9 @@ def counts(rows: list[dict]) -> dict:
     for lang in LANGUAGES:
         ident = sum(1 for r in ent if is_identity(r, lang))
         out[lang] = {"identity": ident, "non-identity": len(ent) - ident,
-                     "fit": dict(Counter(r[f"{lang}_fit"] for r in ent)),
+                     "fit": dict(Counter(f for r in ent for f in cell_fits(r, lang))),
                      "lists": sum(1 for r in ent if JOIN in r[lang]),
-                     "armenian": sum(1 for r in ent if ARMENIAN in r[lang])}
+                     "grabar": sum(1 for r in ent if any(s.grabar for s in parse_cell(r[lang]) or []))}
     return out
 
 

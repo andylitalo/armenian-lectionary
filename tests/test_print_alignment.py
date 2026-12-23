@@ -130,7 +130,8 @@ class TestTheRegister(unittest.TestCase):
             for col in ("grabar", "kjv", "ne"):
                 self.assertTrue(align.parse_cell(r[col]), (col, r))
             for lang in align.LANGUAGES:
-                self.assertIn(r[f"{lang}_fit"], align.FITS, r)
+                # One fit, or one per range joined by " + " (align.range_fits raises if not).
+                self.assertTrue(align.cell_fits(r, lang), r)
             if r["words"]:
                 self.assertTrue(align.parse_cell(r["words"]), r)
 
@@ -164,11 +165,11 @@ class TestTheRegister(unittest.TestCase):
             seen.setdefault((r["served"], r["ids"]), set()).add(val)
         self.assertEqual({k: v for k, v in seen.items() if len(v) > 1}, {})
 
-    def test_only_the_songs_addition_is_in_armenian_numbering(self):
+    def test_only_the_songs_addition_is_in_grabar_numbering(self):
         for r in self.rows:
             for lang in align.LANGUAGES:
                 for s in align.parse_cell(r[lang]):
-                    if s.armenian:
+                    if s.grabar:
                         self.assertEqual((s.code, s.c1, s.c2), ("SNG", 9, 9), r)
 
     def test_ranges_run_forward_inside_their_books(self):
@@ -178,7 +179,7 @@ class TestTheRegister(unittest.TestCase):
                 for s in align.parse_cell(r[col]):
                     where = (col, r["line"], r["served"], r[col])
                     self.assertLessEqual((s.c1, s.v1), (s.c2, s.v2), where)
-                    if s.armenian:
+                    if s.grabar:
                         continue
                     vc = bounds[col][s.code]
                     if col == "grabar" and s.code == "EST" and s.c1 == 10:
@@ -208,14 +209,14 @@ class TestTheRegister(unittest.TestCase):
             "Hosea 14.6-9": ("HOS 14:6-8", "HOS 14:5-7", "HOS 14:6-9", "confirmed"),
             "Hosea 14.6-8": ("HOS 14:6-8", "HOS 14:5-7", "HOS 14:6-9", "confirmed"),
             "Hosea 14.9-10": ("HOS 14:9-10", "HOS 14:8-9", "HOS 14:9-10", "confirmed"),
-            "Song of Solomon 9.1-6": ("SNG 9:1-6", "armenian SNG 9:1-6", "armenian SNG 9:1-6",
+            "Song of Solomon 9.1-6": ("SNG 9:1-6", "grabar SNG 9:1-6", "grabar SNG 9:1-6",
                                       "decided"),
         }
         ents = align.entries(self.rows)
         for served, want in pins.items():
             r = ents[(served, "")]
             self.assertEqual((r["grabar"], r["kjv"], r["ne"], r["check"]), want, served)
-        self.assertEqual(ents[("Daniel 3.1-90", "")]["kjv_fit"], "approximate")
+        self.assertEqual(ents[("Daniel 3.1-90", "")]["kjv_fit"], "exact + approximate")
         self.assertEqual(ents[("Daniel 3.1-90", "")]["ne_fit"], "exact")
         # The end given in words, 2:14's opening, reads 2:14 whole (p459.048-050, p457.016).
         self.assertEqual(ents[("Luke 2.8-14", "")]["flags"], "")
