@@ -48,12 +48,13 @@ book's own.
 | IR-18 | A feast of the Mother of God on a Saturday, or December 9 on a Monday, Tuesday or Thursday, is read alone | adopted 2026-12-22; changes no reading (521 days in 1924–2532); Constantinople 2021-12-09 reviewed 2026-12-23: an uncited contrary entry, kept because IR-18 rests on the print's structure and Antelias reads the feast alone that day |
 | IR-19 | The Conception (December 9) on a Wednesday is read alone, without the Wednesday's pair | adopted 2026-12-23; drops the Wednesday's two readings (88 days in 1924–2532); served from 3.0.0 as `inferred-rule` |
 | IR-20 | Palm Sunday's two Song of Songs readings are served as the Ճաշոց's excerpts, not as the printed spans | adopted 2026-12-22; changes the served pieces, not which readings are read (Song 1.1-2.3 and 2.8-6.11 stay `printed`); from the Ճաշոց alone; for the Midday reading against a plain printed span |
+| IR-21 | The Holy Forefathers' Genesis and 1 Samuel readings are served as the Ճաշոց's excerpts, one entry each | adopted 2026-12-23, registering the decisions of 2026-12-11 (Genesis) and 2026-12-18 (1 Samuel); twelve entries, each with `printed` its excerpt, not the print's span; changes nothing served |
 
 IR-9 is held by the psalm-of-the-day work. Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
 IR-13 to IR-17 concern which service a reading is listed under, not which readings are read
-(see [Service labels](#service-labels-80)). [IR-20](#ir-20) decides which verses of a printed
-reading are served, and not its service.
+(see [Service labels](#service-labels-80)). [IR-20](#ir-20) and [IR-21](#ir-21) decide which
+verses of a printed reading are served, and not its service.
 
 
 ## Reading order: the order of the offices
@@ -861,7 +862,9 @@ names it in its `note`, «inferred rule IR-n: …», with what the rule decides 
 (`services.inferred_rules`): 54 rows IR-13, 12 IR-14, 72 IR-15, 14 IR-16 and 1 IR-17.
 IR-17's `inferred` entry has no register row of its own; its note is on the door row.
 The two Palm Sunday Song of Songs rows (p471.058-059, p471.086-087) also name IR-20
-(`services.IR20_CENTOS`), which decides the reading's verses and not its service.
+(`services.IR20_CENTOS`), and the Holy Forefathers' Genesis and 1 Samuel rows (p518.008-009,
+p518.016-017) IR-21 (`services.IR21_EXCERPTS`); each decides the reading's verses and not its
+service.
 `tests/test_reading_services.py` checks each row names its rules and no others, and that
 each rule named has an entry here and is adopted. The note is not served.
 
@@ -1414,7 +1417,8 @@ register's three conditions:
 
 So the morning reading's excerpts clarify a print that says it is excerpted, and the
 Midday reading rests on the Ճաշոց alone. This is the one place where the engine serves the
-Ճաշոց's verses where the print states a plain span. It is adopted because the incipit and
+Ճաշոց's verses where the print states a plain span and the span is not read as a misprint
+(the Holy Forefathers' 1 Samuel is: [IR-21](#ir-21)). It is adopted because the incipit and
 explicit are the print's, so the reading the print names is still the one read.
 
 **What the rule decides.** The verses served inside each printed reading. It does not add
@@ -1439,3 +1443,81 @@ service book that prints the pieces; a reading of the Ճաշոց's page images t
 Ճաշոց PDF p167.013-054 or p170.024-055.
 
 **Status.** Adopted by the maintainer, 2026-12-22.
+
+<a id="ir-21"></a>
+
+### IR-21. The Holy Forefathers' Genesis and 1 Samuel readings are served as the Ճաշոց's excerpts
+
+**Rule.** On the feast of the Holy Forefathers (`forefathers_adam_abel_seth`) the Midday's
+Genesis reading and its 1 Samuel reading are served as the excerpts the Ճաշոց (Jerusalem,
+1967) reads, each excerpt an entry of its own, with `printed` the excerpt:
+
+| The print | Served (`ReadingsList`, `citation`, `printed`) |
+|---|---|
+| «Գիրք Ծննդոց. Դ. 1. Եմուտ ադամ առ եւա. վ. Ծ. 26 ՚ի տապանի յեգիպտոս», then «Քաղուածոյ է ընթերցուածս», "this reading is excerpted" (p518.008–010) | ten entries: `Genesis 4.1-8`, `Genesis 5.3-11`, `Genesis 5.23-24`, `Genesis 5.32`, `Genesis 9.28-29`, `Genesis 14.14-20`, `Genesis 25.7-11`, `Genesis 35.27-29`, `Genesis 49.32-50.13`, `Genesis 50.24-26` |
+| «Գիրք ա. Թագ. ԺԵ. 34. Եւ գնաց սամուէլ. վ. ԺԶ. 13. յարիմաթեմ» (p518.016–017), with no such note | two entries: `1 Samuel 15.34-35`, `1 Samuel 25.1` |
+
+The shape differs from IR-20's, where each cento is one entry with several `ranges` and
+`printed` keeps the print's span. Here the print's spans, Genesis 4.1-50.26 and 1 Samuel
+15.34-16.13, are served nowhere, and `printed` is not the print's citation.
+
+**What is printed.** Both readings, in the Midday (p518.005–008), each with its first and
+last words. For Genesis the print gives the outer verses, 4:1 and 50:26, and says that the
+reading is excerpted, but names no excerpt. For 1 Samuel it gives one run, 15:34 to «ԺԶ. 13.
+յարիմաթեմ», with no note.
+
+**What is inferred, and why.**
+- The ten Genesis pieces. The print names none. They are the Ճաշոց's, under one heading
+  (printed pp. 168–171; [`../verification/chashots.md`](../verification/chashots.md) §1).
+- The 1 Samuel pieces. The line image reads «ԺԶ. 13» clearly, and 16:13, the close of the
+  anointing of David, does end on the print's last word, «յարիմաթեմ». The reading is taken
+  as 15:34-35 and 25:1, Samuel's death, which ends on the same word. The print's «ԺԶ. 13» is read as the compiler's
+  misprint for 25.1 ([`../verification/tonatsooyts-errata.md`](../verification/tonatsooyts-errata.md)
+  §1). So `1 Samuel 25.1` is the one served citation the print gives nowhere
+  ([`print-citations.tsv`](print-citations.tsv), match `none`).
+- The shape: one entry per excerpt, as sacredtradition.am serves them, kept when 3.0.0 began
+  serving the print's citations.
+
+**Basis.** Against the register's three conditions:
+
+1. Neither reading's pieces are printed (above).
+2. For Genesis the book's own note says the reading is excerpted, and the Ճաշոց's pieces lie
+   inside the printed bounds: they open on the print's incipit (4:1) and close on its
+   explicit (50:26). For 1 Samuel the book's evidence is in the errata: the feast names
+   Samuel, not David, among the forefathers (p517.084–091), and its readings give the death
+   of each forefather it names but Enoch and Melchizedek, whose deaths Scripture does not
+   record.
+3. The Ճաշոց prints the pieces, and sacredtradition.am serves the same twelve. The Antelias
+   Օրացոյց (2020–2023, 2025) prints the print's bounds, Genesis 4.1-50.26 and 1 Samuel
+   15.34-16.13 ([`../verification/oratsoyts.md`](../verification/oratsoyts.md) §3). A
+   calendar cites a reading by its bounds, so for Genesis it neither confirms nor overturns
+   the pieces; for 1 Samuel it keeps the print's «ԺԶ. 13».
+
+So the Genesis pieces clarify a print that says the reading is excerpted, as IR-20's
+morning reading does, and the 1 Samuel pieces rest on a misprint inferred from the print's
+own evidence. The incipit and the last word are the print's in both.
+
+**What the rule decides.** Which verses of the two printed readings are served, and that each
+excerpt is its own entry. It does not add or drop a reading, and it does not change a
+reading's service (all twelve are `midday`, `basis: "rubric"`). Nothing served changes with
+the rule: the engine served these twelve before 3.0.0, from the source.
+
+**Applies to.** Every feast of the Holy Forefathers: 609 days in 1924–2532 and 27 in
+2001–2027, twelve entries each.
+
+**Applied.** [`print-serve.tsv`](print-serve.tsv): the ten Genesis rows, rule `excerpt`
+(`serve.EXCERPT`); 1 Samuel is a misprint row of `dev/print_pass/text.py`, with 25.1 an alias
+of its line (`services.ALIASES`). [`print-alignment.tsv`](print-alignment.tsv): the ten
+Genesis rows (p518.008-009), the 1 Samuel row (p518.016-017) and the `1 Samuel 25.1` row,
+`check` `decided`, whose notes name this rule. The [`reading-services.tsv`](reading-services.tsv)
+rows for the two readings name it in their note (`services.IR21_EXCERPTS`). The response does
+not name the rule (issue #81).
+
+**Would confirm or overturn.** A Տօնացոյց or Ճաշոց of another edition that numbers the
+pieces, or prints 1 Samuel as 15:34-16:13 with no break; an Օրացոյց or service book that
+prints the pieces; a reading of the Ճաշոց's page images that changes printed pp. 168–171. A
+decision to serve each reading as one entry with several `ranges` and `printed` the print's
+span, as IR-20 does, would change the shape and not the verses.
+
+**Status.** Adopted by the maintainer, 2026-12-23, registering the serving decided on
+2026-12-11 (Genesis) and 2026-12-18 (1 Samuel).

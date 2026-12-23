@@ -781,7 +781,7 @@ rebuild order was run end to end from the cache and reproduces every artifact by
 byte, with `build_table.py` self-validating at 0 wrong over 9,496 days.
 
 This name is provisional in one direction only: it anticipates the [`Fast day`
-question](#fast-day--a-name-or-an-attribute) below. If the weekly Wed/Fri fasts get their
+question](#fast-day--a-name-or-an-attribute-answered) below. If the weekly Wed/Fri fasts get their
 own labels, the day reads `… — Friday Fast — Beginning of the Weekly Fasts` and this
 component needs no further change.
 

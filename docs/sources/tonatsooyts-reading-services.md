@@ -190,13 +190,19 @@ it. Both come with #81 and its approved follow-up.
 - **`ReadingsList`, `ReadingsRefs` and `Services[].readings` hold only lectionary
   readings**, each of one `kind`. Today's kinds are `old_testament`, `acts`, `epistle` and
   `gospel`; `kind` may grow (below), so skip a kind you do not know. A psalm, a Մեսեդի, an
-  Alleluia verse or a hymn is never an entry, even when it is said whole. Every item of
-  `readings` has an `index` into `ReadingsRefs`, so the client loop above stays right in
-  every 3.x.
-- **New kinds of item come in new keys beside them**: psalms, hymns, prayers, rubrics, and
-  a service's full order, never inside these three lists. The names `Psalms` (top level),
-  and `psalms` and `order` (in a group) are reserved for them. An item in a new key may have
-  no Bible reference (a refrain, a hymn text that is not scripture).
+  Alleluia verse, a canticle or prayer from scripture, or a hymn is never an entry, even
+  when it is said whole or cited by chapter and verse: the Prayer of Jonah in the Great
+  Thursday penitents' order (Jonah 2.3-10 in the print's numbers, p475.026–028) and the
+  Magnificat («Մեծացուսցէ», Luke 1.46-55), one of the evening Մեսեդի (p458.053–054,
+  p528.002), are not entries. Every item of `readings` has an `index` into `ReadingsRefs`,
+  so the client loop above stays right in every 3.x.
+- **New kinds of item come in new keys beside them**: psalms, canticles, hymns, prayers,
+  rubrics, and a service's full order, never inside these three lists. The names `Psalms`
+  (top level), and `psalms` and `order` (in a group) are reserved for them; `Psalms` will
+  hold the psalmody whatever its book, a canticle from Luke included. An item in a new key
+  may have no Bible reference (a refrain, a hymn text that is not scripture). No response
+  uses a reserved name today (`tests/test_reading_services.py`,
+  `test_the_reserved_names_are_served_nowhere`).
 - **A group may have no readings, and new groups may appear** on a day, in the day's order,
   between the ones served today (a morning office with only psalms and hymns; a day with no
   readings may then have groups). Find a group by its `id`, never by its position, and do
@@ -354,8 +360,8 @@ when.
 
 «Նախատօնակ» ("pre-feast") is an office of its own. The book names it 23 times,
 usually as «Յերեկոյին նախատօնակ արա» ("in the evening hold the pre-feast",
-e.g. p506.074), with no readings. It has readings only twice. Both times it
-starts after the Ճրագալոյց Liturgy ends:
+e.g. p506.074), with no readings. The print gives it readings only twice. Both
+times it starts after the Ճրագալոյց Liturgy ends:
 
 > p480.084 «Իսկ զկնի արձակման պատարագին՝ սկըսանիցին նախատօնակ առնել անպատճառ»
 > "after the dismissal of the Liturgy let them begin the pre-feast without fail"
@@ -364,9 +370,11 @@ starts after the Ճրագալոյց Liturgy ends:
 > p550.084 «Եւ զկնի արձակման պատարագին սկսանիցին նախատօնակ առնել»
 > (Jan 5, then Luke 2:8-14)
 
-So those two Gospels are `prefeast`, not `lamplighting`. The Ճրագալոյց's own
-Liturgy is still `lamplighting`, even though it opens with «Ճաշու ժամամուտ»
-(p480.070). Inside a Ճրագալոյց that phrase opens the Liturgy; it does not start a
+So those two Gospels are `prefeast`, not `lamplighting`. January 5's Luke 2.8-14 is
+served so. Great Saturday's Matthew 28.16-20 (p480.084–093) is not yet served on the day
+(the same citation is served on the Ascension); a 3.0.0 data change is to serve it. The
+Ճրագալոյց's own Liturgy is still `lamplighting`, even though it opens with «Ճաշու
+ժամամուտ» (p480.070). Inside a Ճրագալոյց that phrase opens the Liturgy; it does not start a
 Midday office.
 
 ## Readings the book says are "the morning's"
@@ -431,7 +439,9 @@ part rests on, «inferred rule IR-n: …»: IR-13 on the `items` rows, IR-14 on 
 rows, IR-15 on the Andastan rows whose part the print does not place and on the
 procession and requiem readings it keeps out of the Andastan, IR-16 on the Annunciation's seven and
 their Midday re-read, and IR-17 on Palm Sunday's door Gospel
-([inferred-rules.md](inferred-rules.md#service-labels-80)). The note is not served. IR-17's
+([inferred-rules.md](inferred-rules.md#service-labels-80)). IR-20 (Palm Sunday's two Song
+readings) and IR-21 (the Holy Forefathers' Genesis and 1 Samuel) are named too: they decide
+the reading's verses, not its service. The note is not served. IR-17's
 `inferred` entry, John 12:44-50, has no register row of its own: `ir17` lists it under the
 door row p473.072–073, and that row's note names the rule.
 
@@ -577,8 +587,14 @@ Gospels, across the procession, the requiem, the Andastan and the dismissal, so 
 | `(midday, —)` | `liturgy` |
 | `(evening, —)` | `vespers` |
 | `(evening, procession \| requiem \| blessing_of_the_fields \| dismissal \| opening_of_the_doors)` | `vespers`, each part its own `service_titles` entry |
-| `(lamplighting, —)` | `liturgy` (Eve Liturgy) |
-| rites (`crucifixion`, `burial`, …) | a named service with its own `service_titles` entry |
+| `(lamplighting, —)` | `liturgy` (Eve Liturgy); an eve (below) |
+| `(prefeast, —)` | a named service with its own `service_titles` entry (Pre-feast Office); an eve (below) |
+| the seven rites, each `(rite, —)`: `absolution_of_penitents`, `washing_of_feet`, `crucifixion`, `burial`, `elevation_of_the_cross`, `blessing_of_water`, `blessing_of_grapes` | a named service with its own `service_titles` entry |
+
+The rows cover all 13 service ids of [the catalog](#the-catalog) and every `(service,
+part)` pair served in 1924–2532 (21). A slot holds a list, not one reading: a Midday often
+has several Old Testament readings (the Holy Forefathers' Midday has fifteen), and a few
+have two Gospels.
 
 Collisions are the client's to resolve, in its table:
 
@@ -586,8 +602,28 @@ Collisions are the client's to resolve, in its table:
   a client's table should still say which wins.
 - `night` has no Catena key.
 
-Catena lists an eve's Vespers under the feast it leads into. To do the same, a client takes
-the `evening` group of the day before (D−1) for the feast on D ([Dates](#dates)).
+Catena lists an eve's Vespers under the feast it leads into. To do the same, a client moves
+only the eves to the next day ([Dates](#dates)):
+
+- February 13's `evening`, which the print dates as the Presentation's eve (p462.056);
+- the `lamplighting` and `prefeast` groups, on January 5 (the eve of the Nativity and
+  Theophany) and Great Saturday (the eve of Easter).
+
+Every other `evening` is the day's own and stays on its date: Easter Sunday's evening (at
+the tenth hour) is Easter's, not Easter Monday's. So are the evenings of Pentecost, the
+Transfiguration and the Assumption, and the dismissal Gospels of the Eastertide evenings.
+
+### Not served yet
+
+What a client like Catena needs and 3.0.0 does not serve. Each would come as a new key or a
+new parameter, under the forward-compatibility rules above; none changes what 3.0.0 serves.
+
+| Need | Today | Later |
+|---|---|---|
+| A psalm in every service | not served (issue #88) | `Psalms`, and `psalms` in a group (reserved) |
+| One chapter per item | a reading may cross a chapter; the client splits it by its own Bible's verse counts | a new key with per-chapter pieces |
+| RSV numbering (Catena's Bible) | `alignment` under `en` is the KJV's | a new parameter or a new `numbering` value, never a change to `en` |
+| A date-level "is this a fast day" | `is_fast` marks an observance, not the date | a new key (the `Calendar` of PR #16) |
 
 ## Where this differs from Companion
 

@@ -14,7 +14,7 @@ IR-3 and IR-7. This file covers every day of every edition.
 
 | Edition | Days with readings | Text |
 |---|---:|---|
-| Antelias 2020, 2021, 2022, 2023, 2025 | 356–360 a year | Extracted from the publisher's PDFs. The fonts are ArmSCII-8, converted per span (a run of one font) |
+| Antelias 2020, 2021, 2022, 2023, 2025 | 359–362 a year | Extracted from the publisher's PDFs. The fonts are ArmSCII-8, converted per span (a run of one font) |
 | Etchmiadzin («Պաշտօնական Օրացոյց») 2020, 2025 | 121, 129 | Extracted from the publisher's PDFs (Unicode) |
 
 Etchmiadzin prints readings on Liturgy days only. Antelias prints them almost every day.
@@ -42,22 +42,32 @@ no day is skipped.
 
 ## 2. Results
 
-With the engine as corrected on 2026-12-10 and 2026-12-11 (section 6):
+On the current data (3.0.0 before its release; `python dev/verify_oratsoyts.py` on each
+edition, 2026-12-23):
 
 | Edition | Tone | Printed days | Exact | Within engine | Other order | Disagree |
 |---|---|---:|---:|---:|---:|---:|
-| Antelias 2020 | 366/366 | 360 | 230 | 43 | 1 | 86 |
-| Antelias 2021 | 365/365 | 356 | 228 | 40 | 1 | 87 |
-| Antelias 2022 | 365/365 | 359 | 226 | 43 | 1 | 89 |
-| Antelias 2023 | 364/365 | 357 | 233 | 42 | 1 | 81 |
-| Antelias 2025 | 364/365 | 359 | 234 | 42 | 1 | 82 |
-| Etchmiadzin 2020 | 366/366 | 121 | 72 | 28 | 2 | 19 |
-| Etchmiadzin 2025 | 365/365 | 129 | 80 | 33 | 2 | 14 |
+| Antelias 2020 | 366/366 | 362 | 251 | 46 | 4 | 61 |
+| Antelias 2021 | 365/365 | 359 | 247 | 43 | 3 | 66 |
+| Antelias 2022 | 365/365 | 361 | 245 | 46 | 2 | 68 |
+| Antelias 2023 | 364/365 | 360 | 249 | 48 | 2 | 61 |
+| Antelias 2025 | 364/365 | 361 | 252 | 45 | 4 | 60 |
+| Etchmiadzin 2020 | 366/366 | 121 | 75 | 32 | 3 | 11 |
+| Etchmiadzin 2025 | 365/365 | 129 | 79 | 34 | 3 | 13 |
+| **All seven** | | **2,053** | **1,398** | **294** | **21** | **340** |
 
-"Other order" days are Great Friday and Easter Sunday: the same readings, listed by office.
-Before the corrections 464 days disagreed (458 now). Counted before the corrections, they
-come down to **157 distinct differences** once the same printed citation against the same
-engine citation is counted once across years and editions:
+"Other order" days have the same readings, listed in another order: Lazarus Saturday in every
+edition, the Friday after Easter in every Antelias year, and in some editions Great Friday,
+Easter, the Annunciation, September 8 and November 21. Since 3.0.0 the tool compares each calendar
+with the engine's `ranges`, which are the 1895 base, not `printed`
+([`../../README.md`](../../README.md#versification-the-1895-base-the-print-and-the-alignment)),
+so a calendar that prints the Տօնացոյց's number disagrees on a day whose base differs from
+it.
+
+At 2.2.1 the disagreeing days were 464 before that release's corrections (2026-12-10 and
+2026-12-11, section 6) and 458 after. As counted at 2.2.1, before the corrections, they come
+down to **157 distinct differences** once the same printed citation against the same engine
+citation is counted once across years and editions:
 
 | What the difference is | Distinct | Section |
 |---|---:|---|
@@ -166,7 +176,8 @@ The 3.0.0 print pass settles these rows. It serves the print's own number, the h
 verse included (Job 9.1, Isaiah 2.1) and where the Bibles divide the verses otherwise, and
 renumbers only a clear misprint (a Գ/Դ slip, as in Pentecost week; Job 21 «վ. 24»):
 decided 2026-12-11, revising 2026-12-10's "Option B". The Holy Forefathers' Genesis
-4.1–50.26 and 1 Samuel 15.34–16.13 stay as served. The calendars confirm that the Church's
+4.1–50.26 and 1 Samuel 15.34–16.13 stay as served, as the Ճաշոց's twelve excerpts
+(inferred rule IR-21, `../sources/inferred-rules.md`). The calendars confirm that the Church's
 published lists cite the print's numbers. They add no new decision, except Ezekiel 34
 (decision 1), a misprinted chapter, corrected from 2.2.1.
 

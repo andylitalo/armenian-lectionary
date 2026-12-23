@@ -61,7 +61,7 @@ citations that differ from the print. It serves the print's own number, the head
 included (Job 9.1, Isaiah 2.1) and where the Bibles divide the verses otherwise, and
 renumbers only a clear misprint (a Գ/Դ slip; Job 21 «վ. 24»): decided 2026-12-11, revising
 2026-12-10's "Option B". The Holy Forefathers' Genesis 4.1–50.26 and 1 Samuel 15.34–16.13
-stay as served. Three misprints the site copies are corrected from 2.2.1 (§1): Galatians
+stay as served, as the site's twelve excerpts (inferred rule IR-21). Three misprints the site copies are corrected from 2.2.1 (§1): Galatians
 4.1-7 and Luke 4.14-22 in Pentecost week, and Ezekiel 34.23-27. The print pass is outside
 the repository until 3.0.0 (`church/docs/versification-tools/print_pass/`).
 

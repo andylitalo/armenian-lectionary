@@ -22,14 +22,85 @@ that governs it.
 | [`sources/tonatsooyts-prelent-cohort.md`](sources/tonatsooyts-prelent-cohort.md) | Տօնացոյց, pp. 464–465 | The pre-Lent martyr cohort (Sargis · Atom · Sukias · Voskian · Ghevond) and its propers, plus the Mark/Pionius canon a week later — source for the `first-volume-cohort` tier and for when that canon is packed onto the Generals' day. |
 | [`sources/tonatsooyts-packed-saint-pools.md`](sources/tonatsooyts-packed-saint-pools.md) | Տօնացոյց, pp. 461–462, 526, 556, 574 | When one printed line carries several canons **and when it must not**: preface Sixth's abbreviation warrant and the clause that conditions it, the variable gap that causes packing (p. 526, stated of the autumn interval), and the book unpacking a pair by hand (p. 574). The rule behind `engine._drop_owned_companions`. |
 | [`sources/great_paschal_cycle_index.md`](sources/great_paschal_cycle_index.md) | Տօնացոյց, p. 637 (printed page number; p. 641 of the scanned PDF) | The 532-year year-letter table: Taregir decoded as a **Julian** Easter-date code (closed form in `dev/paschal_index.py`, validated 171/171). Why it is not a Gregorian year-key, and how a Julian source transfers to the Gregorian engine via Easter-offset. |
+| [`sources/inferred-rules.md`](sources/inferred-rules.md) | Տօնացոյց, where it states no rule | Every rule the engine follows that the print does not print (IR-0 to IR-21; IR-8 withdrawn, IR-9 held): the rule, why it is not printed, its basis in the book and outside it, where it is applied, what would overturn it, and its status. |
+| [`sources/unresolved-conflicts.md`](sources/unresolved-conflicts.md) | Տօնացոյց, the Օրացոյցներ, the Ճաշոց, the Companion, sacredtradition.am | The questions the print leaves open and the sources answer differently, each with the print's text, every source's practice, what is served and what would settle it; and the engine's departures from each source, case by case. |
+| [`sources/calendar-checks.md`](sources/calendar-checks.md) | the official Օրացոյցներ | The targeted calendar checks behind 2.2.0's decisions and several inferred rules. |
 | [`sources/tonatsooyts-reading-services.md`](sources/tonatsooyts-reading-services.md) | Տօնացոյց, Vol. I, pp. 457–551 (Phase 11 OCR, with line ids) | Which service each reading belongs to (3.0.0, issue #80): the `service`, `part` and `hour` fields, the test that separates a service from a part, the vocabulary and its English names, readings the book says are "the morning's", and the mapping to clients. |
 | [`observance-name-corrections.md`](observance-name-corrections.md) | sacredtradition.am (English vs. its own Armenian) | Every place the engine deliberately departs from the source's feast text, with the evidence for each — plus the questions still open. Companion to [`dev/observance_name_review.tsv`](../dev/observance_name_review.tsv), the approved-name ground truth. |
 | [`verification/`](verification/README.md) | Տօնացոյց, the official Օրացոյցներ, the Ճաշոց, sacredtradition.am | Every discrepancy found between the sources, and what was decided: the Տօնացոյց's misprints, each Օրացոյց's misprints, the site's departures from the print, and the day-by-day check of seven Օրացոյցներ. |
 | [`sources/print-citations.tsv`](sources/print-citations.tsv) | Տօնացոյց, every citation it prints (line ids of the grabar-ocr book-wide run) | Each printed citation as printed (book, chapter and verses) and as read, matched to the citations the engine serves: `exact`, `near` (with `how`: shift, same start, chapter, contains, or a misprint registered in [`verification/tonatsooyts-errata.md`](verification/tonatsooyts-errata.md)) or `none`. A served citation printed nowhere is a row of its own. Written by `python -m dev.print_pass` from grabar-ocr's `book.bookwide.txt`, which stays outside the repository; `tests/test_print_pass.py` re-builds it byte for byte where that text is present. The basis for serving the print's citations in 3.0.0 (#78); nothing at runtime reads it. |
-| [`sources/print-serve.tsv`](sources/print-serve.tsv) | Տօնացոյց, every printed line whose own day the source serves with another citation | The print's citation served in place of the source's (`from` → `to`), with the rule (`print`, `misprint`, `decided`, `hold`, `excerpt`, `no-end`, `piece`) and the evidence. Written by `python -m dev.print_pass.serve --draft` from the decisions in `dev/print_pass/serve.py`; `python -m dev.print_pass.serve` projects it into `armenian_lectionary/data/print_citations.json`, which `ReadingsRefs[].printed` serves. `tests/test_print_serve.py` checks it. (#78) |
+| [`sources/print-serve.tsv`](sources/print-serve.tsv) | Տօնացոյց, every printed line whose own day the source serves with another citation | The print's citation served in place of the source's (`from` → `to`), with the rule and the evidence (columns below). Written by `python -m dev.print_pass.serve --draft` from the decisions in `dev/print_pass/serve.py`; `python -m dev.print_pass.serve` projects it into `armenian_lectionary/data/print_citations.json`, which `ReadingsRefs[].printed` serves. `tests/test_print_serve.py` checks it. (#78) |
 | [`sources/print-alignment.tsv`](sources/print-alignment.tsv) | Տօնացոյց, each served reading's words in the 1895 Grabar Bible, the KJV and Nor Ejmiatsin | Each printed reading's 1895 base (served in `ReadingsList` and `ReadingsRefs[].citation`), its mid-verse flags and its ranges in the KJV's and Nor Ejmiatsin's numbering, each with a fit. Drafted by `python -m dev.print_pass.align --draft` and reviewed by hand; `python -m dev.print_pass.align_project` projects it into `armenian_lectionary/data/print_alignment.json`. `tests/test_print_alignment.py` and `tests/test_alignment.py` check it. (#78) |
 | [`sources/reading-services.tsv`](sources/reading-services.tsv), [`sources/service-catalog.tsv`](sources/service-catalog.tsv) | Տօնացոյց, Vol. I, pp. 457–551 (line ids of the grabar-ocr book-wide run) | Every printed reading with the `service`, `part` and `hour` its rubrics give it, the rubric line, its printed day, and the readings a rubric reads again; and the service and part ids with their English and Armenian names. Written by `python -m dev.print_pass.services --draft` from the book text and the decisions in `dev/print_pass/services.py`; `python -m dev.print_pass.services` projects them into `armenian_lectionary/data/reading_services.json` and `service_catalog.json`. `tests/test_reading_services.py` re-drafts the register where the book text is present, and sweeps 1924–2532 for a service on every served reading. (#80) |
 | [`sources/second_volume_index.md`](sources/second_volume_index.md) | Տօնացոյց Second Volume, pp. ~555–643 | Per-year-type "Roman cycle" calendars: saint groups (preface §6), the floating-feast list (§7), leap-year rules. Coverage: **42/50** non-validated days (and **22/22** floating saints) are named in the Second Volume. Plus the section→calendar-letter index (`second_volume_index.csv`) and how to verify/label it. |
+
+### Register columns
+
+The four print-pass registers in `sources/`, column by column. Each is written by its tool
+(the table above), and the tool's `--check` fails if the register or its projection is
+stale. A line id (`p518.016`) is the page and line of the grabar-ocr book-wide run of the
+Տօնացոյց; `p518.008-009` spans two lines.
+
+**[`print-citations.tsv`](sources/print-citations.tsv)**: one row per printed citation and
+the served citation matched to it, and one per served citation printed nowhere.
+
+| Column | Meaning |
+|---|---|
+| `line` | the printed line or lines; empty for a served citation printed nowhere |
+| `book_printed`, `from_printed`, `to_printed` | the citation as printed: book, first and last verse |
+| `citation` | the printed citation as read, in the source's English book heads |
+| `note` | a misprint (registered in `verification/tonatsooyts-errata.md`), an end before the start, or another reading note |
+| `served` | the served citation matched to it (`ReadingsRefs[].printed`, NKJV heads); empty for a printed citation never served |
+| `first_served` | the first date in 1924–2532 that serves it |
+| `match` | `exact` (same book, chapters and verses), `near` (close: see `how`) or `none` |
+| `how` | for `near`: `misprint` (a registered misprint, meant as served), `shift` (both ends within 3 verses), `same start` (the same first verse), `chapter` (the same verses a chapter or two off), `contains` (one range inside the other) |
+
+**[`print-serve.tsv`](sources/print-serve.tsv)**: one row per printed line whose own day
+serves a citation other than the one printed there.
+
+| Column | Meaning |
+|---|---|
+| `line` | the printed line |
+| `ids` | the observance ids that pick out the line's own proper, `\|`-joined |
+| `date` | the first date in 1924–2532 that serves it |
+| `from` | the source's citation, in the source's book heads |
+| `to` | what is served from 3.0.0 as `printed`; empty for a `piece` |
+| `rule` | `print` (the print's citation, the default), `misprint` (errata §1: the citation as meant), `decided` (a maintainer's decision), `hold` (the source's citation, kept while a source is read), `excerpt` (the print gives the outer bounds of excerpts, the Holy Forefathers: IR-21), `piece` (a reading the source serves apart that the print reads inside another of the day's; not served). `no-end` (the print gives the first verse only) is defined, and no row has it now |
+| `partial` | where the print starts or ends inside a verse (the whole verse is served) |
+| `note` | the evidence and the decision |
+
+**[`print-alignment.tsv`](sources/print-alignment.tsv)**: one row per (printed line, served
+sub-reference), and one per sub-reference printed nowhere.
+
+| Column | Meaning |
+|---|---|
+| `line`, `served` | the key: the printed line, and one range of a served reading (a composite's pieces are rows of their own) |
+| `ids` | empty, unless printings of one citation have different bases; then the ids of the line's own proper |
+| `words` | where the print's incipit and explicit sit in the 1895 Grabar Bible (arak29); empty where the base is not found from the words, the note saying why |
+| `grabar` | the 1895 range or ranges served as the reading's citation (the base); several, ` + `-joined, for a cento |
+| `to` | the citation `grabar` serves (`ReadingsList`'s form), where it differs from `served` |
+| `flags` | `heading` (the base includes the heading verse), `partial-start`, `partial-end`, `partial-inner` (served as `mid_verse`) |
+| `kjv`, `ne` | the ranges in the KJV's and Nor Ejmiatsin's numbering, `USFM c:v-c:v`, ` + `-joined (served as `alignment` under `en` and `hy`) |
+| `kjv_fit`, `ne_fit` | `exact`, `partial` (that Bible lacks some of the words the print reads) or `approximate`; one per range where they differ, ` + `-joined |
+| `check` | `auto` (found and checked by the machine), `confirmed` (read by a reviewer), `decided` (a maintainer's ruling, named in the note). Reviewed rows are kept on a redraft |
+| `note` | the evidence, and the inferred rule a row rests on; required unless `auto` |
+
+**[`reading-services.tsv`](sources/reading-services.tsv)**: one row per printed reading,
+and one per reading a rubric reads again.
+
+| Column | Meaning |
+|---|---|
+| `line`, `citation` | the printed reading: its line, and its citation as `printed` serves it |
+| `day` | the line that opens its printed day |
+| `service`, `part`, `hour` | the service id, the part id (empty if none) and the hour, from [`service-catalog.tsv`](sources/service-catalog.tsv) |
+| `rubric`, `part_rubric` | the line that sets the service and hour, and the line that sets the part |
+| `rule` | what sets the service, served as `basis`: `rubric` (a service word or a stated gathering), `items` (morning-office items, no service word: IR-13), `default` (a Liturgy's readings with no rubric: IR-14), `reread` (a rubric that reads another service's readings again) |
+| `repeat_of` | for a `reread` row, or a reading printed twice in a day: the line of the reading read again |
+| `note` | why, where a row needs it, and «inferred rule IR-n: …» for each inferred rule the row rests on; not served |
+
+[`service-catalog.tsv`](sources/service-catalog.tsv) has one row per id: `id`, `kind`
+(`service` or `part`), `hy` and `en` (the names served), `book` (the print's word) and
+`note`.
 
 ### Per-year observance tables
 
@@ -80,5 +151,5 @@ especially the "embedded irregular feasts" whose readings *looked* unpredictable
 cross-year statistical build but are in fact prescribed by a rubric. The Annunciation
 canon is the first such case: it turns the single largest residual block of
 `algorithmic-estimate` days (Apr 7 + Apr 6, ~55 days in the 2001–2026 cache) into a
-computable **composite** — see `lectionary.py` (`_annunciation_composite`) and the
+computable **composite** — see `armenian_lectionary/engine.py` (`_annunciation_composite`) and the
 audit in `reports/certainty_2027.md`.

@@ -121,7 +121,7 @@ PIECES = {
 
 EXCERPT = {
     "p518.008-009": "Holy Forefathers: the outer bounds of the Ճաշոց's ten excerpts, served "
-                    "as excerpts (decided 2026-12-18)",
+                    "as excerpts, one entry each (inferred rule IR-21; decided 2026-12-18)",
 }
 
 # Where the print starts or ends inside a verse: the whole verse is served. Keyed on the
