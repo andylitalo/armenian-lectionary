@@ -161,7 +161,7 @@ STARTS: dict[str, tuple[str, int | None]] = {
     "p458.001": ("blessing_of_water", None),         # «զկնի պատարագին՝ երթիցեն ՚ի ջուրն»
     "p472.004": ("evening", 9),                      # Palm Sunday (decided 2026-12-16)
     "p474.087": ("absolution_of_penitents", 3),
-    "p475.086": ("midday", 6),                       # the third hour went to the penitents
+    "p475.086": ("midday", 6),                       # Great Thursday's Midday, sixth hour
     "p476.040": ("washing_of_feet", 10),
     "p478.037": ("crucifixion", 6),
     "p479.031": ("burial", 10),
@@ -243,6 +243,10 @@ REREADS: list[tuple[str, tuple[str, ...], str, str, int | None, str]] = [
      "«Սաղմոս եւ գիրք առաւօտեանն է»"),
     ("p524.010", ("p523.019-020", "p523.022-023", "p523.024-025"), "evening", "", 10,
      "«Գիրք առաւօտեանն է»"),
+    ("p536.006", ("p535.081", "p535.082-083", "p535.084-085", "p535.086-087"), "midday", "",
+     None, "«Սաղ. գիրք եւ աւետարան առաւօտեանքն են»"),
+    ("p539.078", ("p539.065-066", "p539.067-068", "p539.068-069", "p539.071-072"), "midday",
+     "", None, "«Սաղմոս, գիրք, եւ աւետարան առաւօտեանքն են»"),
 ]
 
 # Decisions for single lines: line -> {column: value}, with "note" saying why.
@@ -352,6 +356,15 @@ def ir17(ids, readings, paired: list, register: Register) -> list:
             if c == IR17_READING and r is None else r for c, r in zip(readings, paired)]
 
 
+# Inferred rule IR-20 (docs/sources/inferred-rules.md#ir-20): Palm Sunday's two Song of
+# Songs readings are served as the Ճաշոց's excerpts (print-alignment.tsv), not as the
+# printed spans: the morning's «Բ. 8 … վ. Զ. 11», which the print marks as gathered
+# «աստուստ և անտուստ» without naming the pieces (p471.058-061, Ճաշոց PDF p167.013-054),
+# and the Midday's «Ա. 1 … վ. Բ. 3», a plain span (p471.085-087, Ճաշոց PDF p170.024-055).
+# It decides the reading, not its service; the rows' notes name it.
+IR20_CENTOS = frozenset({"p471.058-059", "p471.086-087"})
+
+
 # The Andastan rows whose part the print itself places, so IR-15 decides nothing there: the
 # New Sunday evening's «ելցեն խաչիւ եւ աւետարանաւ յանդաստան», then Psalm 4 and the
 # Gospel (p487.072-077), and the Sunday of the World Church, whose Andastan readings the
@@ -373,7 +386,8 @@ def _either(names: list[str]) -> str:
 
 def inferred_rules(row: dict, part_by_ir15: bool = False) -> list[tuple[str, str]]:
     """The inferred rules (``docs/sources/inferred-rules.md``) a register row's service or
-    part rests on, each with what it decides for the row. The row's note names them.
+    part rests on, each with what it decides for the row, and IR-20, which decides the
+    reading itself (its excerpts), not its service. The row's note names them.
     ``part_by_ir15``: the row is a reading of a part (a procession, a requiem) that the
     draft's ``andastan`` event leaves in that part (``Assigned.part_by_ir15``)."""
     out = []
@@ -396,6 +410,8 @@ def inferred_rules(row: dict, part_by_ir15: bool = False) -> list[tuple[str, str
     if row["line"] == IR17_DOOR_GOSPEL and not reread:
         out.append(("IR-17", "Palm Sunday's John 12.44-50 is read after it, in its service "
                              "and part"))
+    if row["line"] in IR20_CENTOS and not reread:
+        out.append(("IR-20", "the reading, served as the Ճաշոց's excerpts, not the service"))
     return out
 
 

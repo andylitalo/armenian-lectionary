@@ -51,13 +51,17 @@ for s in result["Services"]:
 | reading | `part` | `{id, name}` or `null` | A named section inside the service, when the book marks one **and** prints readings in it. |
 | reading | `basis` | `rubric` \| `items` \| `default` \| `reread` \| `inferred`, or `null` | What sets the service ([the register](#the-register)): `rubric` and `reread` are printed rubrics; `items` ([IR-13](inferred-rules.md#ir-13)) and `default` ([IR-14](inferred-rules.md#ir-14)) are our reading of the book; `inferred` is a reading an inferred rule moves out of the service its own row gives it ([IR-16](inferred-rules.md#ir-16), below) or gives a service no printed row gives it ([IR-17](inferred-rules.md#ir-17), Palm Sunday's John 12:44-50). `null` in the last group. |
 
-**One citation, several ranges.** Every citation names one range but the Song of Songs
-readings with the Armenian addition after 8:14, served as chapter 9 («Song of Solomon 8.14,
-Song of Solomon 9.1-6»). Each is one entry whose `ranges` hold both, and whose own span is
-the first. A consumer that fetches text reads `ranges`; one that reads only the span gets
-the first range. The source's Daniel/Azariah composite («Daniel 3.1-23, Azariah. 1-68», Jan
-5 and Great Saturday) is served as the print cites it, one range, «Daniel 3.1-90»
-(p480.060-065, p550.066-067).
+**One citation, several ranges.** Most citations name one range. A citation names several
+where the reading is several pieces: the Song of Songs readings with the Armenian addition
+after 8:14, served as chapter 9 («Song of Solomon 8.14, Song of Solomon 9.1-6»), and a
+reading whose 1895 base is a list ([`print-alignment.tsv`](print-alignment.tsv)): a cento,
+such as Lamentations' «Lamentations 3.22-34, Lamentations 4.20, Lamentations 3.55-56» or
+Palm Sunday's two Song readings ([IR-20](inferred-rules.md#ir-20)), and a reading out of
+the 1895's order, such as «Malachi 4.5-6, Malachi 4.4». Each is one entry whose `ranges`
+hold every piece, and whose own span is the first. A consumer that fetches text reads
+`ranges`; one that reads only the span gets the first range. The source's Daniel/Azariah
+composite («Daniel 3.1-23, Azariah. 1-68», Jan 5 and Great Saturday) is served as the print
+cites it, one range, «Daniel 3.1-90» (p480.060-065, p550.066-067).
 
 Each fact sits where it is true:
 
@@ -165,12 +169,12 @@ a rule covers them. Today a day with no readings has
 [Forward compatibility](#forward-compatibility)). An install without `reading_services.json`
 serves every reading in that last group: the same shape with nothing known.
 
-**What varies with `language`.** Today: the group and part `name`s, and, outside
-`Services`, `ReadingsList`, `Liturgical Day` and `Observances[].name`. The ids, `index`,
-`hour`, `basis` and every key of `ReadingsRefs` (`book`, the spans, `citation`, `kind`,
-`ranges`) are the same in both languages. `alignment`, which #78 adds to `ReadingsRefs`, will
-follow `language` too: the Nor Ejmiatsin Bible under `hy`, the KJV/NKJV under `en` (decided
-2026-12-21). The ids come from a shipped catalog. They never change.
+**What varies with `language`.** The group and part `name`s, and, outside `Services`,
+`ReadingsList`, `Liturgical Day`, `Observances[].name` and `ReadingsRefs[].alignment` (the
+KJV's numbering under `en`, Nor Ejmiatsin's under `hy`; decided 2026-12-21). The ids,
+`index`, `hour`, `basis` and every other key of `ReadingsRefs` (`book`, the spans,
+`citation`, `printed`, `kind`, `ranges`, `mid_verse`) are the same in both languages. The
+ids come from a shipped catalog. They never change.
 
 **`basis` is a string whose values may grow.** It says what sets the **service** of that
 place, nothing else. A client that switches over its values keeps a default branch. Two
@@ -183,18 +187,25 @@ it. Both come with #81 and its approved follow-up.
 
 3.x only adds. A client written against 3.0.0 keeps working if it follows these:
 
-- **`ReadingsList`, `ReadingsRefs` and `Services[].readings` hold scripture readings only.**
-  Every item of `readings` has an `index` into `ReadingsRefs`, so the client loop above stays
-  right in every 3.x.
+- **`ReadingsList`, `ReadingsRefs` and `Services[].readings` hold only lectionary
+  readings**, each of one `kind`. Today's kinds are `old_testament`, `acts`, `epistle` and
+  `gospel`; `kind` may grow (below), so skip a kind you do not know. A psalm, a Մեսեդի, an
+  Alleluia verse or a hymn is never an entry, even when it is said whole. Every item of
+  `readings` has an `index` into `ReadingsRefs`, so the client loop above stays right in
+  every 3.x.
 - **New kinds of item come in new keys beside them**: psalms, hymns, prayers, rubrics, and
-  a service's full order, never inside these three lists.
+  a service's full order, never inside these three lists. The names `Psalms` (top level),
+  and `psalms` and `order` (in a group) are reserved for them. An item in a new key may have
+  no Bible reference (a refrain, a hymn text that is not scripture).
 - **A group may have no readings, and new groups may appear** on a day, in the day's order,
   between the ones served today (a morning office with only psalms and hymns; a day with no
   readings may then have groups). Find a group by its `id`, never by its position, and do
   not read an empty `Services` as "no services".
-- **Ids and enum values only grow**: service and part ids, `kind`, and `basis`. Treat an
+- **Ids and enum values only grow**: service and part ids, `kind`, `basis`, and
+  `ReadingsRefs`' `mid_verse`, `alignment[].numbering` and `alignment[].fit`. Treat an
   unknown id as a named service you have no mapping for, and an unknown value as unknown.
 - **Skip keys you do not know**, at every level.
+- **`Version`** (top level) is the package version that served the response, in semver.
 
 **An id translates the book's own word.** Each `service` or `part` id is the
 English for the term the Տօնացոյց prints. It is not a term borrowed from another
@@ -227,6 +238,26 @@ read **once**, after all three:
 We searched every «ժամ» in Volume I. None assigns a reading to one of the three
 hours inside Ճաշու. That is why `midday` is one service and not three.
 
+### Is `midday` the Sixth Hour?
+
+No. In English, "midday" prayer usually means the Sixth Hour (Sext). Our "Midday Office"
+renders Ճաշու ժամ: the Third, Sixth and Ninth Hours said together, with the day's readings
+read once after all three. The print never gives a reading to one of the three hours on
+its own. It splits them only on Great Thursday (p475.086–088) and Great Friday
+(p478.033–036), and neither split hour has readings of its own. So there is one `midday`
+id, and no `third_hour`, `sixth_hour` or `ninth_hour`. Its `hour` is `null` except where
+the print times the gathering: 6 on Great Thursday.
+
+What Ճաշու reads depends on the day. On a day with a Liturgy, its readings are the
+Liturgy's: they stand under «Ճաշու ժամամուտ», the Liturgy's entrance hymn. On the Lenten
+fast weekdays, and the Friday of the Catechumens fast, Ճաշու reads the Book alone, with no
+Gospel: the three Ողորմեա, the Book and the requiem (p466.088, the first Monday and Tuesday
+of Lent; Jonah on the Catechumens Friday, p463.090–p464.002). Monday to Thursday of the
+Catechumens fast have no readings at all, «զի ընթերցմունք ոչ գոն», "for there are no
+readings" (p463.081–083), so no `midday` is served on them. The print says outright that
+no Liturgy is offered only on Great Monday to Wednesday («ոչ պատարագ մատուցանելոյ»,
+p473.094–p474.001); on the other fast weekdays that is our reading of what it prints.
+
 ### An hour number gives the time a service starts, and Ճաշու itself moves
 
 When the book prints an hour, it says when people gather. Ճաշու is not tied to
@@ -234,12 +265,17 @@ one hour:
 
 > p475.086 «Իսկ ՚ի վեցերորդ ժամուն ժողովեսցին յեկեղեցին … եւ ասասցեն զմնացեալ ողորմեայսն»
 > "At the sixth hour let them gather in the church … and say the remaining Ողորմեա."
-> (Great Thursday. The third hour went to the penitents' rite, p474.087. So the
-> Midday readings that follow are read at the sixth hour.)
+> (Great Thursday. The Midday readings that follow are read at the sixth hour. The print
+> says only "the remaining Ողորմեա"; that the others were said earlier, around the
+> penitents' rite at the third hour, p474.087, is our reading, not printed.)
 
 > p550.022 «Իսկ յինն ժամուն … Եւ ժողովեսցին յեկեղեցին … եւ ասիցեն զճաշուն»
 > "At the ninth hour … let them gather in the church … and say the Midday office."
 > (Jan 5, a fasting eve)
+
+We serve Jan 5's readings as the Ճրագալոյց's Liturgy, `lamplighting` at hour 9
+([below](#the-pre-feast-office-is-a-service-and-it-rarely-has-readings)), not as `midday`,
+so no day serves `midday` at hour 9.
 
 So the hour and the service are separate facts, and the schema keeps them in
 separate fields. `hour` is filled only where the book prints one, about fifteen
@@ -335,7 +371,7 @@ Midday office.
 
 ## Readings the book says are "the morning's"
 
-In ten places the book does not print a service's readings again. It says the
+In twelve places the book does not print a service's readings again. It says the
 Liturgy or the evening office reads the morning's, or (Feb 14) the morning reads the
 evening's:
 
@@ -351,12 +387,15 @@ evening's:
 | p516.066 | Transfiguration day 3, Liturgy | «Սաղմոս, Գիրք եւ Աւետարան առաւօտեանն է» |
 | p523.044 | Assumption, Liturgy | «Սաղմոս եւ գիրք առաւօտեանն է» (its own Gospel, Luke 2:1-7, follows) |
 | p524.010 | Assumption, evening | «Գիրք առաւօտեանն է» |
+| p536.006 | Varag (third Sunday after the Exaltation), Liturgy | «Սաղ. գիրք եւ աւետարան առաւօտեանքն են» "Psalm, book and gospel are the morning's" |
+| p539.078 | Discovery of the Cross (seventh Sunday after the Exaltation), Liturgy | «Սաղմոս, գիրք, եւ աւետարան առաւօտեանքն են» |
 
 Each reading the book points back to appears **again** in `Services`, as a reading of the
 second service with the first reading's `index`. It is **not** listed again in
 `ReadingsList` or `ReadingsRefs`, which stay one entry per reading. Without the repeats, the
-Annunciation's and Etchmiadzin's Liturgies would have no readings. The p487.006 repeat is
-not paired where the Annunciation falls on Palm Sunday or a great day
+Liturgies of the Annunciation, Etchmiadzin, the second and third days of the Transfiguration
+(p516.041, p516.066), Varag and the Discovery of the Cross would have no readings. The
+p487.006 repeat is not paired where the Annunciation falls on Palm Sunday or a great day
 ([IR-16](inferred-rules.md#ir-16), [above](#ir-16-on-the-five-days)).
 
 So the contiguity test reads: where a day's readings come from one printed day, each
@@ -384,7 +423,7 @@ part, so a part row cites both. `rule` says what sets the service:
 |---|---|---|
 | `rubric` | 1,472 | a service word or a stated gathering in the print |
 | `items` | 54 | morning-office items before the reading, with no service word (below) |
-| `reread` | 42 | one of the ten rubrics above that read a service's readings again; one row per reading (`repeat_of`) |
+| `reread` | 50 | one of the twelve rubrics above that read a service's readings again; one row per reading (`repeat_of`) |
 | `default` | 12 | nothing printed: the Liturgy's readings (below) |
 
 `note` says why where a row needs it, and names each inferred rule the row's service or

@@ -293,12 +293,12 @@ p471.014-015	John 11.1-54	p470.089	morning			p471.003		rubric
 p471.022	Proverbs 14.27-35	p470.089	midday			p471.018		rubric		
 p471.024	1 Thessalonians 4.12-17	p470.089	midday			p471.018		rubric	p471.012	
 p471.026-027	John 11.55-12.11	p470.089	midday			p471.018		rubric		
-p471.058-059	Song of Solomon 2.8-6.11	p471.039	morning	blessing_of_the_fields		p471.053	p471.068	rubric		inferred rule IR-15: the part
+p471.058-059	Song of Solomon 2.8-6.11	p471.039	morning	blessing_of_the_fields		p471.053	p471.068	rubric		inferred rule IR-15: the part; inferred rule IR-20: the reading, served as the Ճաշոց's excerpts, not the service
 p471.062-063	Isaiah 62.11-12	p471.039	morning	blessing_of_the_fields		p471.053	p471.068	rubric		inferred rule IR-15: the part
 p471.063-064	Ephesians 1.3-10	p471.039	morning	blessing_of_the_fields		p471.053	p471.068	rubric		inferred rule IR-15: the part
 p471.066-067	Mark 10.46-11.11	p471.039	morning	blessing_of_the_fields		p471.053	p471.068	rubric		inferred rule IR-15: the part
 p471.076-077	John 11.1-46	p471.039	morning	requiem		p471.053	p471.074	rubric		
-p471.086-087	Song of Solomon 1.1-2.3	p471.039	midday			p471.082		rubric		
+p471.086-087	Song of Solomon 1.1-2.3	p471.039	midday			p471.082		rubric		inferred rule IR-20: the reading, served as the Ճաշոց's excerpts, not the service
 p471.088	Zechariah 9.9-15	p471.039	midday			p471.082		rubric		
 p471.089-090	Philippians 4.4-7	p471.039	midday			p471.082		rubric		
 p472.001-002	Matthew 20.29-21.17	p471.039	midday			p471.082		rubric		
@@ -1225,6 +1225,10 @@ p535.081	Proverbs 3.18-26	p535.075	morning			p535.078		rubric
 p535.082-083	Isaiah 65.22-25	p535.075	morning			p535.078		rubric		
 p535.084-085	Galatians 6.14-18	p535.075	morning			p535.078		rubric		
 p535.086-087	Matthew 24.30-36	p535.075	morning			p535.078		rubric		
+p536.006	Proverbs 3.18-26	p535.075	midday			p536.006		reread	p535.081	«Սաղ. գիրք եւ աւետարան առաւօտեանքն են»
+p536.006	Isaiah 65.22-25	p535.075	midday			p536.006		reread	p535.082-083	«Սաղ. գիրք եւ աւետարան առաւօտեանքն են»
+p536.006	Galatians 6.14-18	p535.075	midday			p536.006		reread	p535.084-085	«Սաղ. գիրք եւ աւետարան առաւօտեանքն են»
+p536.006	Matthew 24.30-36	p535.075	midday			p536.006		reread	p535.086-087	«Սաղ. գիրք եւ աւետարան առաւօտեանքն են»
 p536.016-017	Proverbs 13.1-7	p536.012	midday			p536.015		rubric		
 p536.018-019	Micah 7.18-20	p536.012	midday			p536.015		rubric		
 p536.020-021	Hebrews 12.1-7	p536.012	midday			p536.015		rubric		
@@ -1317,6 +1321,10 @@ p539.065-066	Wisdom 14.1-8	p539.060	morning			p539.062		rubric
 p539.067-068	Isaiah 33.22-34.1	p539.060	morning			p539.062		rubric		
 p539.068-069	1 Corinthians 1.18-24	p539.060	morning			p539.062		rubric		
 p539.071-072	Matthew 24.27-36	p539.060	morning			p539.062		rubric		
+p539.078	Wisdom 14.1-8	p539.060	midday			p539.078		reread	p539.065-066	«Սաղմոս, գիրք, եւ աւետարան առաւօտեանքն են»
+p539.078	Isaiah 33.22-34.1	p539.060	midday			p539.078		reread	p539.067-068	«Սաղմոս, գիրք, եւ աւետարան առաւօտեանքն են»
+p539.078	1 Corinthians 1.18-24	p539.060	midday			p539.078		reread	p539.068-069	«Սաղմոս, գիրք, եւ աւետարան առաւօտեանքն են»
+p539.078	Matthew 24.27-36	p539.060	midday			p539.078		reread	p539.071-072	«Սաղմոս, գիրք, եւ աւետարան առաւօտեանքն են»
 p540.001	Proverbs 3.1-6	p539.083	midday			p539.086		rubric		
 p540.002-003	Jeremiah 17.7-8	p539.083	midday			p539.086		rubric		
 p540.004-005	2 Timothy 2.3-10	p539.083	midday			p539.086		rubric		

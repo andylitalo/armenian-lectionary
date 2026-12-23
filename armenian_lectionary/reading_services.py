@@ -1,8 +1,9 @@
 """Which service of the day each reading is read in, as the printed Տօնացոյց says (#80).
 
 The Տօնացոյց (Jerusalem, 1915) prints a day's readings under its offices: the morning
-office, the Liturgy (Ճաշու), the evening office, and rites of their own (the Blessing of
-Water, the Washing of Feet, the Ճրագալոյց). Inside a service it names parts with readings
+office, the Midday office (Ճաշու: the third, sixth and ninth hours said together, then the
+day's readings, the Liturgy's on a day with a Liturgy), the evening office, and rites of
+their own (the Blessing of Water, the Washing of Feet, the Ճրագալոյց). Inside a service it names parts with readings
 of their own (a procession, the Andastan, a requiem, the Eastertide dismissal), and for some
 gatherings the hour. ``ReadingServices.entries`` gives each reading a day serves that
 ``service``, ``part`` and ``hour``, and lists again, in the book's place, a reading the book

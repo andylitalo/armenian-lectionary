@@ -40,18 +40,20 @@ book's own.
 | IR-10 | The Presentation on a Sunday after the Nativity or the Second Sunday of Lent keeps the Sunday's readings | adopted 2026-12-13, **provisional**; limited to the Sundays 2026-12-15; the Sunday's morning Gospel dropped 2026-12-16; kept provisional for both Sundays 2026-12-22, with Etchmiadzin 2016 against it; open in `unresolved-conflicts.md` §1–§2 |
 | IR-11 | The Annunciation on Lazarus Saturday keeps the Saturday's Midday readings after the feast's | adopted 2026-12-13; limited to Lazarus Saturday 2026-12-15; kept by default 2026-12-22; open in `unresolved-conflicts.md` §5 |
 | IR-12 | A great feast on a fast weekday is read alone, unless the print says to read the day's Book too | adopted 2026-12-16, Monday to Friday (a Saturday is never a fast weekday in the print's structure); changes no reading; the response does not name it yet (issue #81); kept 2026-12-22, its basis restated; evidence in `unresolved-conflicts.md` §13 |
-| IR-13 | A reading after the morning office's items, with no service word before it, is read at the morning office | adopted 2026-12-21 (all 54 rows, `basis` `items`); changes no reading; not served until #80's API change |
-| IR-14 | A Liturgy's readings after the morning office's items, with no «Ճաշու» or «Առաւօտու» after them, are read at the Midday office | adopted 2026-12-21; changes no reading; in the data since #112 (`basis` `default`), not served until #80's API change |
+| IR-13 | A reading after the morning office's items, with no service word before it, is read at the morning office | adopted 2026-12-21 (all 54 rows, `basis` `items`); changes no reading; served in `Services` since #113 (`basis: "items"`) |
+| IR-14 | A Liturgy's readings after the morning office's items, with no «Ճաշու» or «Առաւօտու» after them, are read at the Midday office | adopted 2026-12-21; changes no reading; in the data since #112, served in `Services` since #113 (`basis: "default"`) |
 | IR-15 | The Andastan holds the readings between the last psalm and «տեառնագրեսցեն զանդաստանն» | adopted 2026-12-21; changes no reading; in the data since #112, where the part has no `basis` of its own |
 | IR-16 | On Palm Sunday, Great Thursday to Saturday and Easter, the Annunciation is read once, at the start of the day's first office, and its Midday is not kept | adopted 2026-12-22; changes no reading, only the service; the feast's place before the day's order is printed (p487.009–036); its office is inferred |
 | IR-17 | Palm Sunday's John 12.44–50 is read at the Opening of the Doors, after the print's John 12.12–23 is read again there | adopted 2026-12-22; changes no reading, only the service; from the Ճաշոց; no calendar checked |
 | IR-18 | A feast of the Mother of God on a Saturday, or December 9 on a Monday, Tuesday or Thursday, is read alone | adopted 2026-12-22; changes no reading (521 days in 1924–2532); Constantinople 2021-12-09 reviewed 2026-12-23: an uncited contrary entry, kept because IR-18 rests on the print's structure and Antelias reads the feast alone that day |
 | IR-19 | The Conception (December 9) on a Wednesday is read alone, without the Wednesday's pair | adopted 2026-12-23; drops the Wednesday's two readings (88 days in 1924–2532); served from 3.0.0 as `inferred-rule` |
+| IR-20 | Palm Sunday's two Song of Songs readings are served as the Ճաշոց's excerpts, not as the printed spans | adopted 2026-12-22; changes the served pieces, not which readings are read (Song 1.1-2.3 and 2.8-6.11 stay `printed`); from the Ճաշոց alone; for the Midday reading against a plain printed span |
 
 IR-9 is held by the psalm-of-the-day work. Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
 IR-13 to IR-17 concern which service a reading is listed under, not which readings are read
-(see [Service labels](#service-labels-80)).
+(see [Service labels](#service-labels-80)). [IR-20](#ir-20) decides which verses of a printed
+reading are served, and not its service.
 
 
 ## Reading order: the order of the offices
@@ -851,13 +853,15 @@ The register [`reading-services.tsv`](reading-services.tsv) gives each printed r
 `service` it is read in, and the `part` of that service where the book names one with
 readings of its own (`tonatsooyts-reading-services.md`). Most rows rest on a service word
 or a stated gathering in the print (`rule` `rubric`, 1,472 rows) or on a rubric that reads
-a service's readings again (`reread`, 42). IR-13 and IR-14 are the other two values of
+a service's readings again (`reread`, 50). IR-13 and IR-14 are the other two values of
 `rule`. IR-15 and IR-16 are readings of the book that no other column marks. IR-17 gives a
 service to a reading that no printed row gives the day. None of the five changes which
 readings a day serves. Every register row whose service or part rests on one of the five
 names it in its `note`, «inferred rule IR-n: …», with what the rule decides for the row
 (`services.inferred_rules`): 54 rows IR-13, 12 IR-14, 72 IR-15, 14 IR-16 and 1 IR-17.
 IR-17's `inferred` entry has no register row of its own; its note is on the door row.
+The two Palm Sunday Song of Songs rows (p471.058-059, p471.086-087) also name IR-20
+(`services.IR20_CENTOS`), which decides the reading's verses and not its service.
 `tests/test_reading_services.py` checks each row names its rules and no others, and that
 each rule named has an entry here and is adopted. The note is not served.
 
@@ -867,8 +871,10 @@ service word is `basis: "rubric"` although its part rests on IR-15.
 
 Each entry gives the register rows it governs, and the days and reading entries the
 pairing in `dev/print_pass/services.py` gives them over 1924–2532 and 2001–2027 (one entry
-for each place a reading is read, re-readings included). Nothing in the engine reads the
-data yet; #80's API change will serve it.
+for each place a reading is read, re-readings included). The engine serves the data as
+`Services` (since #113), where `basis` is `items` for IR-13, `default` for IR-14, and
+`inferred` where IR-16 moves a reading and for IR-17's reading; IR-15 has no `basis` of
+its own (above).
 
 <a id="ir-13"></a>
 
@@ -1302,6 +1308,8 @@ the canon rather than read, and an uncited rubric is not counted either way.
 **Status.** Adopted by the maintainer, 2026-12-22. Kept as adopted on 2026-12-23, with
 Constantinople 2021-12-09 recorded against it.
 
+<a id="ir-19"></a>
+
 ### IR-19. The Conception on a Wednesday is read alone
 
 **Rule.** When the Conception of the Holy Mother of God (December 9) falls on a Wednesday,
@@ -1356,3 +1364,78 @@ on December 9 (next 2037); a second witness to the Ճաշոց's practice; a read
 Ճաշոց's page image that changes p770.049–051.
 
 **Status.** Adopted by the maintainer, 2026-12-23.
+
+---
+
+## Readings served as the Ճաշոց's excerpts
+
+<a id="ir-20"></a>
+
+### IR-20. Palm Sunday's two Song of Songs readings are served as the Ճաշոց's excerpts
+
+**Rule.** On Palm Sunday the two Song of Songs readings are served as the pieces the Ճաշոց
+(Jerusalem, 1967) reads, not as the spans the Տօնացոյց prints:
+
+| Office | The print | Served (`ReadingsList`, `citation`, `ranges`) |
+|---|---|---|
+| morning (Andastan) | «Երգ երգոց. Բ. 8. Ձայն եղբօրորդւոյ իմոյ. վ. Զ. 11. անդ տաց զստինս իմ քեզ», then «Այս ՚ի յԵրգ երգոցէն աստուստ և անտուստ է ժողովեալ», "this is gathered from here and there in the Song of Songs" (p471.058–061) | `Song of Solomon 2.8-16, Song of Solomon 4.16, Song of Solomon 6.8-11` |
+| Midday | «Երգ երգոց. Ա. 1. Համբուրեսցէ զիս. վ. Բ. 3. ՚ի կոկորդի իմում» (p471.085–087), with no such note | `Song of Solomon 1.1-4, Song of Solomon 1.6, Song of Solomon 1.9-11, Song of Solomon 1.2, Song of Solomon 5.10, Song of Solomon 2.3` |
+
+`printed` keeps the print's span on both (`Song of Solomon 2.8-6.11`, `Song of Solomon
+1.1-2.3`), and `mid_verse` flags the pieces that start or end inside a verse.
+
+**Why it is not printed.** The print names no pieces. For the morning reading it says the
+reading is gathered, and gives only its first and last words. For the Midday reading it
+gives a plain span, incipit and explicit, with no mark that anything inside it is left out.
+
+**What the Ճաշոց gives.** Each reading is printed whole under one heading, with no inner
+numbers: the morning's on Ճաշոց PDF p167.013-054 (printed p.161), closed by the same note
+as the print's; the Midday's on Ճաշոց PDF p170.024-055 (printed p.164). Both were checked on
+the page image. The pieces, mapped by their words onto the 1895 Grabar Bible, are in
+[`../verification/chashots.md`](../verification/chashots.md) §1a; the bases served are in
+[`print-alignment.tsv`](print-alignment.tsv) (rows p471.058-059 and p471.086-087, `check`
+`decided`). The Ճաշոց is cited here by line id only.
+
+**Basis.** The Ճաշոց's cento, approved by the maintainer on 2026-12-22. Against the
+register's three conditions:
+
+1. Neither reading's pieces are printed (above).
+2. For the morning reading the book's own note points to a selection, and the Ճաշոց's
+   pieces lie inside the printed bounds and end on the print's explicit. For the Midday
+   reading the book points the other way: it prints a span with no note, and the Ճաշոց's
+   reading leaves out what the span covers of 1:5, 1:6 (all but a phrase), 1:7–8, 1:11b and
+   1:12–2:2, echoes 1:2b out of order, and reads a phrase of 5:10, which lies outside the
+   printed bounds.
+3. The only outside precedent is the Ճաշոց. sacredtradition.am serves both as continuous
+   spans (`Song of Solomon 1.2-2.3`; `2.8-6.12`, with 4.16 and 6.9-11 apart). The seven
+   Օրացոյց editions compared print the Midday reading as `Song 1.1-2.3`
+   ([`../verification/oratsoyts.md`](../verification/oratsoyts.md)). A calendar cites a
+   reading by its bounds, so it neither confirms nor overturns the pieces.
+
+So the morning reading's excerpts clarify a print that says it is excerpted, and the
+Midday reading rests on the Ճաշոց alone. This is the one place where the engine serves the
+Ճաշոց's verses where the print states a plain span. It is adopted because the incipit and
+explicit are the print's, so the reading the print names is still the one read.
+
+**What the rule decides.** The verses served inside each printed reading. It does not add
+or drop a reading, and it does not change a reading's service (both are `basis:
+"rubric"`). The source's separate Song 4.16 and 6.9-11 are not served on Palm Sunday, but
+that rests on the print: the printed span 2.8-6.11 holds both, so serving them apart would
+read them twice (`print-serve.tsv`, rule `piece`, maintainer, 2026-12-22).
+
+**Applies to.** Every Palm Sunday: 609 days in 1924–2532 and 27 in 2001–2027, two readings
+each. No other day serves either printed span.
+
+**Applied.** [`print-alignment.tsv`](print-alignment.tsv), rows p471.058-059 (`Song of
+Solomon 2.8-6.11`) and p471.086-087 (`Song of Solomon 1.1-2.3`), whose `grabar` lists are
+the pieces and whose notes name this rule; projected into `data/print_alignment.json` by
+`python -m dev.print_pass.align_project`. The [`reading-services.tsv`](reading-services.tsv)
+rows for the two readings name it in their note (`services.IR20_CENTOS`). The response does
+not name the rule (issue #81).
+
+**Would confirm or overturn.** A Ճաշոց or Տօնացոյց of another edition that prints the Midday
+reading with inner numbers or a "gathered" note, or as a continuous reading; an Օրացոյց or
+service book that prints the pieces; a reading of the Ճաշոց's page images that changes
+Ճաշոց PDF p167.013-054 or p170.024-055.
+
+**Status.** Adopted by the maintainer, 2026-12-22.

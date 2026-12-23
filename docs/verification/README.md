@@ -36,6 +36,10 @@ changed, with the reason.
 
 Rules not printed in the Տօնացոյց, which the engine follows on the maintainer's decision,
 are in [`../sources/inferred-rules.md`](../sources/inferred-rules.md).
+The print's citations the engine serves in place of the source's are in
+[`../sources/print-serve.tsv`](../sources/print-serve.tsv), and the 1895 base and the KJV and
+Nor Ejmiatsin ranges of every served reading in
+[`../sources/print-alignment.tsv`](../sources/print-alignment.tsv).
 
 The publishers' calendars are not committed. The registers quote their citations only. The
 maintainer keeps the PDFs, the extracted text and a copy of each edition's errata in

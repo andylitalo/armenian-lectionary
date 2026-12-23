@@ -667,8 +667,8 @@ def _drop_cache_contradicted(out, leapov=None, nonleap_only=None):
         # generator in the first place.
         raise SystemExit(
             f"{ref_dir} is missing: the cycle build validates every entry against ground "
-            "truth and cannot produce a shippable artifact without it. Run "
-            "`python dev/bulk_fetch.py` first (see README).")
+            "truth and cannot produce a shippable artifact without it (the cache is the "
+            "maintainer's; it is not re-fetched).")
     common_years = collections.defaultdict(list)
     leap_years = collections.defaultdict(list)
     for y in range(2001, 2027):

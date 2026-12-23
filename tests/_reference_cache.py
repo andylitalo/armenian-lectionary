@@ -5,7 +5,8 @@ The engine's exhaustive accuracy tests validate against ``dev/reference_data/`` 
 git-ignored (large, and the third-party source data is not redistributed; see
 README), so a fresh checkout does not have it. Decorate those test *classes* with
 ``@requires_reference_cache`` so they SKIP (rather than fail their coverage floors)
-when the cache is absent; rebuild it with ``python dev/bulk_fetch.py``.
+when the cache is absent. The cache is the maintainer's and is not rebuilt: nothing here
+fetches sacredtradition.am.
 
 The source's *Armenian* is a second, separate cache (``dev/reference_data_hy/``) with its
 own guard, ``@requires_reference_cache_hy``. It is a distinct witness, not a subset:
@@ -37,8 +38,8 @@ HAS_REFERENCE_CACHE_HY = _has_cache(REF_DIR_HY)
 
 requires_reference_cache = unittest.skipUnless(
     HAS_REFERENCE_CACHE,
-    "dev/reference_data/ ground-truth cache absent; run `python dev/bulk_fetch.py` "
-    "to enable the accuracy-lock tests.")
+    "dev/reference_data/ ground-truth cache absent (the maintainer's; link it to enable "
+    "the accuracy-lock tests).")
 
 requires_reference_cache_hy = unittest.skipUnless(
     HAS_REFERENCE_CACHE_HY,

@@ -107,7 +107,7 @@ DECIDED = {
 
 # Readings the source serves apart that the print reads inside another of the day's, as
 # excerpts of a cento: (line, the source's citation) -> why. Not served, so each is read once.
-_MORNING_CENTO = ("the morning cento «Բ. 8 … վ. Զ. 11» (p471.058-061), which the day serves "
+_MORNING_CENTO = ("the morning cento «Բ. 8 … վ. Զ. 11» (p471.058-061), which the day cites "
                   "as 2.8-6.11")
 PIECES = {
     ("p471.058-059", "Song of Solomon 4.16"):
@@ -168,16 +168,18 @@ NOTES = {
     "p480.060-065": _DANIEL_NOTE,
     "p550.066-067": _DANIEL_NOTE,
     "p471.058-059": "a cento («Այս ՚ի յԵրգ երգոցէն աստուստ և անտուստ է ժողովեալ», "
-                    "p471.060-061), served at the print's outer bounds. The Ճաշոց reads it "
-                    "under one heading, with no inner numbers (Ճաշոց PDF p167.013-054): 2:8; "
-                    "2:9a; 2:10b-13a; 2:13b-14a; 2:14b; 2:15; 2:16; 4:16b; 6:8b; 6:9; 6:10; "
-                    "6:11a. It ends inside 6:11, after 6:10's words, not at 7:12. The source's "
-                    "4.16 and 6.9-11 are pieces of it, not served apart",
+                    "p471.060-061), cited at the print's outer bounds and served as the "
+                    "Ճաշոց's excerpts (inferred rule IR-20, print-alignment.tsv). The Ճաշոց "
+                    "reads it under one heading, with no inner numbers (Ճաշոց PDF "
+                    "p167.013-054): 2:8; 2:9a; 2:10b-13a; 2:13b-14a; 2:14b; 2:15; 2:16; 4:16b; "
+                    "6:8b; 6:9; 6:10; 6:11a. It ends inside 6:11, after 6:10's words, not at "
+                    "7:12. The source's 4.16 and 6.9-11 are pieces of it, not served apart",
     "p471.086-087": "a cento: the Ճաշոց reads it under one heading, with no inner numbers "
                     "(Ճաշոց PDF p170.024-055): 1:1-4; a phrase from the middle of 1:6; 1:9; "
                     "1:10 and 1:11's first clause; an echo of 1:2b; 5:10a, its words "
-                    "reversed, outside the print's bounds; 2:3. Served at the print's outer "
-                    "bounds",
+                    "reversed, outside the print's bounds; 2:3. Cited at the print's outer "
+                    "bounds and served as the Ճաշոց's excerpts (inferred rule IR-20, "
+                    "print-alignment.tsv)",
     "p486.073-074": "the Ճաշոց reads 1:1-11, ending at 1:11's first clause (Ճաշոց PDF "
                     "p300.037-076)",
     "p543.020-021": "the Ճաշոց reads 1:1-11, ending at 1:11's first clause (Ճաշոց PDF "
