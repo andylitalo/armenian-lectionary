@@ -84,20 +84,32 @@ lists are identical. On 2020-04-07 they differ in layout only (note 3).
   Antelias entry; re-examined against the print and kept, 2026-12-13
   (inferred-rules.md).
 
+### Read later (2026-12-21 and 2026-12-22)
+
+The maintainer's other editions were read for the open questions: Antelias 2024, and
+Etchmiadzin 2013–2019 and 2022–2024 (Etchmiadzin 2021 is not to hand). What they showed:
+
+| Date | Source | What it prints | Bears on |
+|---|---|---|---|
+| 2016-07-16 to 2016-08-06 | Etchmiadzin | the saints the engine serves on every day: Athanasius and Cyril on July 23, the Theologian alone on July 30, no repeat of St. Peter | IR-1 (a), confirmed |
+| 2024-01-18, 2024-08-01 | Antelias; Etchmiadzin | Anton alone on January 18; Tryphon on August 1 | IR-1 (b), confirmed |
+| 2016-02-14 | Etchmiadzin | the eve's Book and Gospel at the morning office; the feast's four alone at Midday; at the night office a Gospel it calls the Temple's | IR-10, against; `unresolved-conflicts.md` §1, §12 |
+| 2019-04-07 | Etchmiadzin | the Sunday's Gospel, Luke 21.5–38, at the night office; the Annunciation's Book and Gospel at the morning office; the feast's seven alone at Midday | IR-5, against its Midday half |
+| 2024-02-14 | Antelias | the Lenten Wednesday's Exodus 1.1–2.10 and Joel 1.14–20, then the feast's four | `unresolved-conflicts.md` §4 |
+| 2013-02-14, 2024-02-14 | Etchmiadzin | the feast's four alone (2018-02-14 uncited) | §4, IR-12 |
+| September 8, November 21, December 9 in every edition | Etchmiadzin | `unresolved-conflicts.md` §13 (by day type) and §10 (its reading of the rubric) | IR-12, IR-18 |
+
 ### Calendars still wanted
 
 | Year | Dates | Confirms |
 |---|---|---|
 | 2008 | Jan 13 | IR-4, octave on the Barekendan Sunday (the only year since 1924) |
-| 2019, or 1957, 1946, 1935 | Apr 7 | IR-5, Annunciation on the Sixth Sunday of Lent |
-| 2016, or 1932 | Jan 16; Jul 23 to Aug 4 | IR-1, pair ԷԶ, and its fill order |
-| 2024 | Jan 18; Aug 1 | IR-1, pair ԻԺ |
 | 1996 | Jan 27; Aug 3 | IR-1, pair ՂՁ (no other year before 2080) |
 | 2021 (Etchmiadzin), or 2010, 1999 | Feb 14 | IR-7 |
-| 2016 or 2027 | Feb 14 | IR-10, provisional (`unresolved-conflicts.md` §1) |
-| 2001 | Apr 7 | IR-11, provisional (`unresolved-conflicts.md` §5) |
-| 2001, 2007, 2024 (Antelias and Etchmiadzin) | Feb 14 | Antelias's practice on a weekday (`unresolved-conflicts.md` §3–4) |
-| 2021, 2022, 2023 (Etchmiadzin) | the dates above | the Antelias results, from the Mother See |
+| 2027 (Antelias) | Feb 14 | IR-10, provisional (`unresolved-conflicts.md` §1) |
+| 2001 | Apr 7 | IR-11 (`unresolved-conflicts.md` §5) |
+| 2028 (Sep 8), 2033 (Dec 9) | Fridays | the Friday pair, kept and open (`unresolved-conflicts.md` §8) |
+| 2021 (Etchmiadzin) | the dates above | the Antelias results, from the Mother See |
 
 ### A second reading of the print
 
@@ -257,16 +269,16 @@ Church's practice, not two derivations.
 | Question | Verdict | Ground |
 |---|---|---|
 | 2021-08-06, IR-3 | **Resolved**: 2 Timothy 3.1–7, John 6.64–72. The Companion agrees since its correction of 2026-12-18 | Antelias 2021, Vemkar 2021, sacredtradition.am pattern |
-| IR-1 (a), 2016 | **Resolved in practice**: no repeat of Peter; all eight days from July 23 to August 4 as the rule lays them. The Companion agrees since its revision of 2026-12-18 (as read on 2026-12-19), which answered our notes and is not evidence | sacredtradition.am 2016 and Vemkar 2016. The print as printed repeats |
-| IR-1 (b), 2024-01-18 name | **Not resolved**: sacredtradition.am names Anton alone; Vemkar names Tryphon too. Readings are the same either way | needs the 2024 Օրացոյց |
+| IR-1 (a), 2016 | **Resolved**: no repeat of Peter; all eight days from July 23 to August 4 as the rule lays them. The Companion agrees since its revision of 2026-12-18 (as read on 2026-12-19), which answered our notes and is not evidence | Etchmiadzin 2016, sacredtradition.am 2016 and Vemkar 2016. The print as printed repeats |
+| IR-1 (b), 2024-01-18 name | **Resolved**: Anton alone, as sacredtradition.am names him; Vemkar and the Companion name Tryphon too. Readings are the same either way | Etchmiadzin 2024 and Antelias 2024 |
 | IR-1, 1996 / 2080 type, 2048, 2488 | Rest on the rule | 1996 Օրացոյց would show the first |
-| IR-5, 2019-04-07 content | **Resolved**: morning Gospel and the Sunday's three readings are kept beside the Annunciation's seven (re-examined against the print and kept, 2026-12-13) | Vemkar 2019 and the Companion keep all four; sacredtradition.am 2019 keeps the morning Gospel and drops the Midday three; Antelias 2021-02-14 by analogy |
-| IR-5 order | Open, low weight: Vemkar and the Companion put the feast first; the site puts the Sunday first | the 2019 Օրացոյց |
+| IR-5, 2019-04-07 content | **Kept as served** (2026-12-13, again 2026-12-22): morning Gospel and the Sunday's three readings beside the Annunciation's seven | Vemkar 2019 and the Companion keep all four; sacredtradition.am 2019 keeps the morning Gospel and drops the Midday three; Etchmiadzin 2019 reads the Gospel at the night office and drops the Midday three; Antelias 2021-02-14 by analogy |
+| IR-5 order | Settled as the order of the offices, the feast first at Midday (2026-12-22): Vemkar and the Companion put the feast first; the site puts the Sunday first; Etchmiadzin 2019 reads the Sunday's Gospel first, at the night office | `unresolved-conflicts.md`, "Order" |
 | IR-4, 2008-01-13 | Both sets in every witness (site, Companion); none is a dated calendar | needs the 2008 Օրացոյց |
 | John 21.1–14 | Print, Companion, Etchmiadzin rubric shape agree | — |
 | Presentation eve | **Resolved** from both Sees | Antelias 2023, Etchmiadzin 2026 |
 | December 5 on a Saturday | **Resolved** (IR-2, built 2026-12-09): the Օրացոյց and the print's name order give Nicholas's readings, and the engine serves them (`dev/source_corrections.apply_nicholas_joined_saturday`). The Companion agrees since its correction of 2026-12-18 (2026-12-05: Nicholas first; Ezekiel 3.16–19, 2 Timothy 3.10–15, John 10.11–16; as read on 2026-12-19), which holds the same Etchmiadzin scan | Etchmiadzin 2026 scan; 2020 by report |
 
 The Companion's notes say its author used the printed calendars for 2013–2026, though the
-author has none for 2016. The entries for 2019-04-07 and 2024-01-18, where held, would close
-two rows above without a search.
+author has none for 2016. The Etchmiadzin entries for 2019-04-07 and the 2024 entries for
+January 18 are now read (above).
