@@ -2,9 +2,10 @@
 ranges a consumer fetches it by in the KJV's and Nor Ejmiatsin's numbering.
 
 ``docs/sources/print-alignment.tsv`` is written by ``python -m dev.print_pass.align
---draft`` and reviewed by hand. Nothing at runtime reads it yet. CI needs no witness text:
-the register's own invariants, its coverage (on the engine sweep ``test_print_serve``
-already pays for) and its bounds (``tests/data/*_verse_counts.json``) need none. Where the
+--draft`` and reviewed by hand; the engine serves its projection
+(``tests/test_alignment.py``). CI needs no witness text: the register's own invariants, its
+coverage (on the engine sweep ``test_print_serve`` already pays for) and its bounds
+(``tests/data/*_verse_counts.json``) need none. Where the
 witnesses and grabar-ocr's book text are to hand, the draft is re-built and must reproduce
 the register byte for byte.
 """
@@ -17,7 +18,7 @@ from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from armenian_lectionary import engine  # noqa: E402
-from armenian_lectionary.print_citations import served_readings  # noqa: E402
+from armenian_lectionary.print_citations import printed_readings  # noqa: E402
 from dev.print_pass import align, align_plus as plus, align_witness as wit, text  # noqa: E402
 from dev.print_pass.align_map import KJV, NE  # noqa: E402
 from dev.print_pass.serve import source_citation  # noqa: E402
@@ -451,7 +452,7 @@ class TestCoverage(unittest.TestCase):
         missing = set()
         for readings, ids in _source_days():
             # The days hold served (NKJV) heads; the substitutions read the source's.
-            for c in served_readings([source_citation(r) for r in readings], ids):
+            for c in printed_readings([source_citation(r) for r in readings], ids):
                 for ref in align.sub_references(c):
                     if align.entry_for(ents, ref["label"], ids) is None:
                         missing.add(ref["label"])

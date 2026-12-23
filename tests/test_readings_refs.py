@@ -20,7 +20,7 @@ from armenian_lectionary import engine  # noqa: E402
 COMPOSITES = {"Song of Solomon 4.9-15, Song of Solomon 9.6",
               "Song of Solomon 8.14, Song of Solomon 9.1-6"}
 SPAN = ("book", "start_chapter", "start_verse", "end_chapter", "end_verse")
-KEYS = (*SPAN, "citation", "kind", "ranges")
+KEYS = (*SPAN, "citation", "printed", "kind", "ranges", "mid_verse", "alignment")
 
 
 class TestParseCitationRef(unittest.TestCase):
@@ -136,8 +136,12 @@ class TestReadingsRefsCorpus(unittest.TestCase):
                     self.assertEqual(tuple(r), KEYS, d)
                     self.assertIn(r["kind"], {"old_testament", "acts", "epistle", "gospel"})
                     self.assertEqual({k: r[k] for k in SPAN}, r["ranges"][0], d)
-                    self.assertEqual(len(r["ranges"]), 2 if r["citation"] in COMPOSITES else 1,
-                                     d)
+                    # The print's composites name two ranges; a reading whose 1895 base is
+                    # a list (a cento, Malachi 4's order) names each of its pieces.
+                    self.assertEqual(len(r["ranges"]), len(r["citation"].split(", ")), d)
+                    if r["printed"] == r["citation"]:
+                        self.assertEqual(len(r["ranges"]),
+                                         2 if r["citation"] in COMPOSITES else 1, d)
                 for g in result["Services"]:
                     if g["id"] is None:
                         no_service |= {readings_list[x["index"]] for x in g["readings"]}
@@ -153,7 +157,12 @@ class TestReadingsRefsLanguageIndependence(unittest.TestCase):
     def test_book_stays_english_under_hy(self):
         en = compute_armenian_lectionary(self.DATE, language="en")
         hy = compute_armenian_lectionary(self.DATE, language="hy")
-        self.assertEqual(en["ReadingsRefs"], hy["ReadingsRefs"])
+        # All but ``alignment``, which is in the language's Bible's numbering.
+        self.assertEqual([{k: v for k, v in r.items() if k != "alignment"}
+                          for r in en["ReadingsRefs"]],
+                         [{k: v for k, v in r.items() if k != "alignment"}
+                          for r in hy["ReadingsRefs"]])
+        self.assertNotEqual(en["ReadingsRefs"], hy["ReadingsRefs"])
         self.assertTrue(any("Աւետարան" in r for r in hy["ReadingsList"]))
         self.assertTrue(any(ref["book"] == "John" for ref in hy["ReadingsRefs"]))
 

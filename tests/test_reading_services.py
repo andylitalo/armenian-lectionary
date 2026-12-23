@@ -509,7 +509,8 @@ class TestTheServicesShape(unittest.TestCase):
             refs = engine._readings_refs(list(readings))
             self.assertEqual([ref["citation"] for ref in refs], list(readings), ids)
             for ref in refs:
-                self.assertEqual(list(ref), [*SPAN, "citation", "kind", "ranges"], ids)
+                self.assertEqual(list(ref), [*SPAN, "citation", "printed", "kind", "ranges",
+                                             "mid_verse", "alignment"], ids)
                 self.assertEqual({k: ref[k] for k in SPAN}, ref["ranges"][0], ids)
                 self.assertEqual(len(ref["ranges"]), 2 if ref["citation"] in COMPOSITES else 1,
                                  ids)
@@ -1076,7 +1077,11 @@ class TestTheEngineServesThem(unittest.TestCase):
                          ("morning", "Առաւօտեան ժամ"))
         self.assertEqual(unnamed(en["Services"]), unnamed(hy["Services"]))
         self.assertNotEqual(en["Services"], hy["Services"])
-        self.assertEqual(en["ReadingsRefs"], hy["ReadingsRefs"])
+        # ReadingsRefs' ``alignment`` alone follows the language (KJV / Nor Ejmiatsin).
+        self.assertEqual([{k: v for k, v in x.items() if k != "alignment"}
+                          for x in en["ReadingsRefs"]],
+                         [{k: v for k, v in x.items() if k != "alignment"}
+                          for x in hy["ReadingsRefs"]])
 
     def test_without_the_data_every_reading_is_in_one_last_group(self):
         saved = engine._READING_SERVICES

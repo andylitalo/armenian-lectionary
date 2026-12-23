@@ -81,6 +81,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from typing import NamedTuple
 
+from armenian_lectionary.alignment import label
 from armenian_lectionary.book_names import served_citation
 
 from . import __main__ as cli
@@ -162,14 +163,6 @@ def citation(cell: str) -> str:
 
 
 # --------------------------------------------------------------------------- sub-references
-
-def label(ref: dict) -> str:
-    b, c1, v1, c2, v2 = (ref["book"], ref["start_chapter"], ref["start_verse"],
-                         ref["end_chapter"], ref["end_verse"])
-    if (c1, v1) == (c2, v2):
-        return f"{b} {c1}.{v1}"
-    return f"{b} {c1}.{v1}-{v2}" if c1 == c2 else f"{b} {c1}.{v1}-{c2}.{v2}"
-
 
 def sub_references(citation: str) -> list[dict]:
     """The ranges of a served citation's ``ReadingsRefs`` entry, each with its register
@@ -592,7 +585,7 @@ def _one_year_changes(args) -> list[tuple]:
     d = datetime.date(year, 1, 1)
     while d.year == year:
         r = compute_armenian_lectionary(d)
-        for c in r["ReadingsList"]:
+        for c in (x["printed"] for x in r["ReadingsRefs"]):
             for ref in sub_references(c):
                 e = entry_for(ents, ref["label"], r["ObservanceIds"])
                 if e is None:
