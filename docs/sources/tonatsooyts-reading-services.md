@@ -407,13 +407,58 @@ Liturgies of the Annunciation, Etchmiadzin, the second and third days of the Tra
 p487.006 repeat is not paired where the Annunciation falls on Palm Sunday or a great day
 ([IR-16](inferred-rules.md#ir-16), [above](#ir-16-on-the-five-days)).
 
+<a id="the-assumptions-nine-days"></a>**The Assumption's nine days (printed, p524.087–093).**
+After the feast (p523.001) and its second and third days (p524.030, p524.060), the print
+says: «Եւ այսպէս երիցս անգամ կրկնեա զերիս պատկերս՝ որ լինի ինն օր» (p524.087–089),
+"and so repeat the three patterns three times, which makes nine days". Then it says which
+items are repeated: «Առաւօտու երգ, սաղմոս, աւետարան, ճաշու ժամամուտ, շարական, գիրք եւ
+աւետարան այնք են, որք ՚ի վերոյ դրեցան» (p524.090–093), "the morning song, psalm and
+Gospel, and the Midday's entrance, hymn, Book and Gospel are the ones set above". The
+evenings get hymns only (p525.001–006). So the fourth and seventh days, which repeat the
+feast's day, read:
+
+- the feast's morning Gospel, Luke 1:26-38, at the `morning` office, with no part;
+- the feast's Midday Book, which is the morning's three (p523.044: Song 4:9-15 with the
+  addition, Isaiah 7:10-16, Galatians 3:29-4:7), and its Gospel, Luke 2:1-7, at the
+  `midday`, once each.
+
+We follow the rubric as printed. It names, for the morning, the song, the psalm and the
+Gospel, and no Book and no Andastan. So the feast's morning Book and the blessing of the
+fields (p523.019–029) are not read on these days, and nor is the requiem's John 11:1-46.
+The rubric does not repeat the blessing of grapes either, nor the evening at the tenth
+hour, which reads the morning's Book again (p524.010) with Luke 1:39-56 and a second
+Andastan. Every reading has basis `rubric`, and none is read twice. One point rests on the
+list being complete: the rubric names no Book for the morning, so none is served there. We
+read the list as complete because days 2 and 3 print no morning Book either (p524.030–039,
+p524.060–067). Adding the feast's Book to the morning would need an inferred rule, and
+none is adopted. The pairing still gives these days the feast's printed day, because they
+serve five of its readings. So `dev/print_pass/services.nine_days` (`NINE_DAYS`) drops that
+day's extras and places the five readings by the rubric. It is the print, not an inferred
+rule.
+
+It applies on 1,218 days in 1924–2532 (609 of each) and 54 in 2001–2027. `ReadingsList` is
+the same five readings in the same order. `Services` lists 6 fewer entries a day (7,308 in
+all), because the three Books are no longer read in the morning, nor again in the
+evening. The fifth and eighth days repeat the second day, and the sixth and ninth the
+third. Those printed days give only a morning Gospel and a Midday, so they need nothing
+here. The calendars to hand agree. Antelias prints an abridged form of the rubric, with no
+Book and no hymn, in each year to hand, 2020–2025 («Մինչեւ ցիններորդ օրն այսպէս երիցս անգամ
+կրկնեա զառաւօտու երգսն, զՍաղմոսն, զԱւետարանսն եւ զՃաշու ժամամուտսն», Անթիլիաս 2022,
+l. 4746–4750), and Etchmiadzin prints the rubric's first sentence («Այսպէս կրկնեա երիցս
+զերիս պատկերս», Էջմիածին 2025, l. 4188–4189). Antelias 2022 lists these four readings under
+«Ճշ. ընթ.» on both days (l. 4754–4765, l. 4791–4796), with evening hymns only. Etchmiadzin
+2025 lists them on the seventh day, with an evening of hymns only (l. 4234–4247), and gives
+no readings on the fourth (l. 4190–4207). sacredtradition.am serves the same readings,
+without the Song addition, and gives no services.
+
 So the contiguity test reads: where a day's readings come from one printed day, each
 service's readings are together and in the book's order. A day that reads two printed days
 (a fixed feast on a movable one) lists each day's readings in turn, and its services follow
 the order above. `tests/test_reading_services.py` pins the days whose `Services` reach a reading
-before one `ReadingsList` lists earlier (Easter week, the Ascension, the Assumption's
-fourth and seventh days, and the Annunciation in Easter week), and the days where a part
-recurs inside a service.
+before one `ReadingsList` lists earlier (Easter week, the Ascension, and the Annunciation in
+Easter week), and the days where a part recurs inside a service. The Assumption's fourth and
+seventh days are no longer among the first: the nine-day rubric reads their readings in list
+order (`TestTheAssumptionsNineDays`).
 
 A reading the book **prints** twice in one day, where the source serves it once, appears
 again the same way: Easter's Mark 16:2-8 (midday), Acts 1:1-8 and John 20:1-18

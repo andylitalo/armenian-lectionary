@@ -2641,7 +2641,7 @@
     "service": "morning"
    },
    {
-    "basis": "reread",
+    "basis": "rubric",
     "hour": null,
     "part": null,
     "service": "midday"
@@ -4262,7 +4262,7 @@
     "service": "morning"
    },
    {
-    "basis": "reread",
+    "basis": "rubric",
     "hour": null,
     "part": null,
     "service": "midday"
@@ -5667,9 +5667,7 @@
    },
    {
     "any": [
-     "assumption_of_the_holy",
-     "fourth_day_of_assumption",
-     "seventh_day_of_assumption"
+     "assumption_of_the_holy"
     ],
     "basis": "rubric",
     "hour": null,
@@ -10011,7 +10009,7 @@
     "service": "morning"
    },
    {
-    "basis": "reread",
+    "basis": "rubric",
     "hour": null,
     "part": null,
     "service": "midday"
@@ -11565,45 +11563,6 @@
   },
   {
    "any": [
-    "fourth_day_of_assumption",
-    "seventh_day_of_assumption"
-   ],
-   "after": null,
-   "basis": "rubric",
-   "citation": "Song of Solomon 4.9-15, Song of Solomon 9.6",
-   "hour": null,
-   "line": "p523.019-020",
-   "part": "blessing_of_the_fields",
-   "service": "morning"
-  },
-  {
-   "any": [
-    "fourth_day_of_assumption",
-    "seventh_day_of_assumption"
-   ],
-   "after": null,
-   "basis": "rubric",
-   "citation": "Isaiah 7.10-16",
-   "hour": null,
-   "line": "p523.022-023",
-   "part": "blessing_of_the_fields",
-   "service": "morning"
-  },
-  {
-   "any": [
-    "fourth_day_of_assumption",
-    "seventh_day_of_assumption"
-   ],
-   "after": null,
-   "basis": "rubric",
-   "citation": "Galatians 3.29-4.7",
-   "hour": null,
-   "line": "p523.024-025",
-   "part": "blessing_of_the_fields",
-   "service": "morning"
-  },
-  {
-   "any": [
     "assumption_of_the_holy"
    ],
    "after": [
@@ -11668,23 +11627,6 @@
   },
   {
    "any": [
-    "fourth_day_of_assumption",
-    "seventh_day_of_assumption"
-   ],
-   "after": [
-    "Luke 2.1-7",
-    0
-   ],
-   "basis": "reread",
-   "citation": "Song of Solomon 4.9-15, Song of Solomon 9.6",
-   "hour": 10,
-   "line": "p524.010",
-   "of": "p523.019-020",
-   "part": null,
-   "service": "evening"
-  },
-  {
-   "any": [
     "assumption_of_the_holy"
    ],
    "after": [
@@ -11701,44 +11643,10 @@
   },
   {
    "any": [
-    "fourth_day_of_assumption",
-    "seventh_day_of_assumption"
-   ],
-   "after": [
-    "Luke 2.1-7",
-    0
-   ],
-   "basis": "reread",
-   "citation": "Isaiah 7.10-16",
-   "hour": 10,
-   "line": "p524.010",
-   "of": "p523.022-023",
-   "part": null,
-   "service": "evening"
-  },
-  {
-   "any": [
     "assumption_of_the_holy"
    ],
    "after": [
     "John 15.1-8",
-    0
-   ],
-   "basis": "reread",
-   "citation": "Galatians 3.29-4.7",
-   "hour": 10,
-   "line": "p524.010",
-   "of": "p523.024-025",
-   "part": null,
-   "service": "evening"
-  },
-  {
-   "any": [
-    "fourth_day_of_assumption",
-    "seventh_day_of_assumption"
-   ],
-   "after": [
-    "Luke 2.1-7",
     0
    ],
    "basis": "reread",

@@ -58,7 +58,10 @@ reading in ``DECLINED`` gets no service. Inferred rule IR-16 (``ir16``) then rea
 Annunciation once on the five days of p487.009-017: its Midday re-read rows dropped, and its
 readings in the day's first office (basis ``inferred`` where that moves them); and, by the
 print (``fifty_days``, p487.037-038), drops the Annunciation's Midday re-read rows in the
-Fifty Days. Inferred rule IR-17 (``ir17``) puts Palm Sunday's John 12.44-50, which the
+Fifty Days. By the print, too (``nine_days``, p524.087-093), the Assumption's fourth and
+seventh days read the feast's morning Gospel at the morning office and its Midday's Book and
+Gospel at the Midday, once each, with none of the feast's other services. Inferred rule
+IR-17 (``ir17``) puts Palm Sunday's John 12.44-50, which the
 print does not give the day, at the Opening of the Doors (basis ``inferred``).
 ``service_catalog.json`` is the projection of ``docs/sources/service-catalog.tsv``.
 """
@@ -333,6 +336,55 @@ def fifty_days(ids, paired: list, extras: list) -> tuple[list, list]:
         extras = [x for x in extras
                   if not (x[0].reread and x[0].line == IR16_MIDDAY_RUBRIC)]
     return paired, extras
+
+
+# Printed, not an inferred rule: the Assumption's nine days repeat its first three days'
+# patterns three times, «Եւ այսպէս երիցս անգամ կրկնեա զերիս պատկերս՝ որ լինի ինն օր»
+# (p524.087-089), and say which of their items are "the ones set above": «Առաւօտու երգ,
+# սաղմոս, աւետարան, ճաշու ժամամուտ, շարական, գիրք եւ աւետարան այնք են, որք ՚ի վերոյ
+# դրեցան» (p524.090-093), "the morning song, psalm and Gospel, the Midday's entrance, hymn,
+# Book and Gospel". The evenings have hymns only (p525.001-006). So the fourth and seventh
+# days, which repeat the feast's day (p523.001), read its morning Gospel, Luke 1.26-38, at the
+# morning office with no part, and its Midday's Book (the morning's three, p523.044) and
+# Gospel, Luke 2.1-7, at the Midday, once. The rubric's morning names no Book and no
+# Andastan, so the feast's morning Book and blessing of the fields (p523.019-029) are not
+# read, nor its requiem, its blessing of grapes or its evening at the tenth hour
+# (p524.007-018, whose Book is the morning's again, p524.010). That the list is complete
+# (no Book in the morning) is how we read it: days 2 and 3 print no morning Book either
+# (docs/sources/tonatsooyts-reading-services.md#the-assumptions-nine-days). The pairing
+# gives these days the feast's printed day, so this drops its extras and places the
+# readings by the rubric.
+# Days 5 and 8, and 6 and 9, pair with the second and third days (p524.030, p524.060), which
+# print only a morning Gospel and a Midday, so they need nothing here.
+NINE_DAYS = frozenset({"fourth_day_of_assumption", "seventh_day_of_assumption"})
+NINE_DAYS_FEAST_DAY = "p523.001"
+NINE_DAYS_RUBRIC = "p524.087-093"
+# The feast's printed lines these days read, by the rubric's service: the morning Gospel,
+# and the Midday's Book (read as the morning's, p523.044) and Gospel.
+NINE_DAYS_SERVICE = {"p523.026-027": "morning",
+                     "p523.019-020": "midday", "p523.022-023": "midday",
+                     "p523.024-025": "midday", "p523.045-047": "midday"}
+
+
+def nine_days(ids, paired: list, extras: list) -> tuple[list, list]:
+    """``(paired, extras)`` with the nine-day rubric (p524.087-093) applied to the
+    Assumption's fourth and seventh days: the feast's morning Gospel at the morning office
+    and its Midday's Book and Gospel at the Midday, each read once, with no part; unchanged
+    on any other day."""
+    if not set(ids) & NINE_DAYS:
+        return paired, extras
+    extras = [x for x in extras if x[0].day != NINE_DAYS_FEAST_DAY]
+    out = []
+    for r in paired:
+        if r is not None and r.day == NINE_DAYS_FEAST_DAY:
+            line = r.repeat_of if r.reread else r.line
+            if line not in NINE_DAYS_SERVICE:
+                raise ValueError(f"the nine-day rubric ({NINE_DAYS_RUBRIC}) does not repeat "
+                                 f"{line} on {sorted(ids)}")
+            r = replace(r, line=line, service=NINE_DAYS_SERVICE[line], part="", hour=None,
+                        reread=False, repeat_of="", rule="rubric")
+        out.append(r)
+    return out, extras
 
 # Inferred rule IR-17 (docs/sources/inferred-rules.md#ir-17): Palm Sunday serves John
 # 12.44-50, which the print reads only on the Wednesday after Second Palm Sunday (p499.056).
@@ -873,7 +925,8 @@ def paired_days(days: dict, register: Register | None = None) -> dict:
     own = owners(days, register)
     out = {}
     for (readings, ids) in days:
-        paired, extras = fifty_days(ids, *ir16(ids, *register.pair_day(readings, ids, own)))
+        paired, extras = nine_days(ids, *fifty_days(
+            ids, *ir16(ids, *register.pair_day(readings, ids, own))))
         paired = ir17(ids, readings, paired, register)
         out[(readings, ids)] = _entries(readings, paired, extras)
     found = declined(out, days)
