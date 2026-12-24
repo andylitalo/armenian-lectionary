@@ -28,7 +28,7 @@ import functools
 import json
 import os
 
-from armenian_lectionary.engine import (_OBSERVANCE_SEP, _catalog_text,
+from armenian_lectionary.engine import (_GORDIUS_CANON, _OBSERVANCE_SEP, _catalog_text,
                                         calculate_gregorian_easter)
 
 # cache reading string -> source (Tōnats'oyts First Vol p.464-465) reading string.
@@ -107,6 +107,47 @@ def apply_reading_order(date_iso, readings):
     if fixed is not None and sorted(fixed) == sorted(readings):
         return list(fixed)
     return readings
+
+
+# --------------------------------------------------------------------------- #
+# Easter Monday to Thursday, in the order of the offices
+#
+# Each of the four days opens with a morning Gospel, «Առաւօտու» (on the Wednesday the
+# morning items, IR-13), and reads it again at Midday after the day's Acts (and, from the
+# Wednesday, James), then reads the evening Gospel (First Volume p484.083-p485.084):
+#
+#   Easter+1  Luke 24.1-12    (p484.089-092)     Easter+3  Luke 24.36-40   (p485.042-044)
+#   Easter+2  Luke 24.13-35   (p485.020-023)     Easter+4  Matthew 5.1-12  (p485.064-067)
+#
+# sacredtradition.am lists the Midday's Acts first and the Gospel after them, on every
+# cached year. The engine lists a day's readings in the order of the offices (inferred-
+# rules.md, "Reading order"), so the morning Gospel is moved to just before the day's first
+# Acts reading: to the head of the day's list, or after the Annunciation's seven when the
+# feast falls on one of these days (the canon's Fifty Days clause, "read the day's Gospel
+# after the Annunciation's Book and Gospel", p487.028-041). The same set, reordered; applied
+# on read, so the table is built in this order and the oracle tests compare against it.
+# --------------------------------------------------------------------------- #
+EASTER_WEEK_MORNING_GOSPELS = {
+    1: "Luke 24.1-12", 2: "Luke 24.13-35", 3: "Luke 24.36-40", 4: "Matthew 5.1-12",
+}
+_ACTS_HEAD = "Acts of the Apostles "
+
+
+def apply_easter_week_order(date_iso, readings):
+    """``readings`` with Easter Monday to Thursday's morning Gospel moved to just before
+    the day's first Acts reading (the morning office before the Midday's). Returns
+    ``readings`` unchanged on any other day, or where the Gospel already comes first."""
+    if not date_iso:
+        return readings
+    d = datetime.date.fromisoformat(date_iso)
+    gospel = EASTER_WEEK_MORNING_GOSPELS.get((d - calculate_gregorian_easter(d.year)).days)
+    if gospel is None or gospel not in readings:
+        return readings
+    acts = next((i for i, r in enumerate(readings) if r.startswith(_ACTS_HEAD)), None)
+    if acts is None or readings.index(gospel) < acts:
+        return readings
+    rest = [r for r in readings if r != gospel]
+    return rest[:acts] + [gospel] + rest[acts:]
 
 
 # --------------------------------------------------------------------------- #
@@ -547,7 +588,29 @@ INFERRED_RULE_ADDITIONS = {
                    (("St. Paul's Epistle to the Colossians 2.8-15", "Isaiah 61.10-62.9"),
                     ("Luke 2.21", "Isaiah 61.10-62.9")),
                    ()),
+    # IR-23 and IR-24 (adopted 2026-12-23) are added at the end of this dict, below.
 }
+
+# IR-23: the First Sunday after the octave on the Barekendan of the Catechumens reads both
+# Middays, the First Sunday's first. The source has the First Sunday's morning Gospel and
+# the Barekendan's three; the First Sunday's Midday three go before the Barekendan's Isaiah.
+_FIRST_SUNDAY_MIDDAY = ("Isaiah 54.1-13", "St. Paul's First Epistle to Timothy 1.1-11",
+                        "John 2.1-11")
+for _iso in ("2002-01-20", "2005-01-16", "2013-01-20", "2016-01-17"):
+    INFERRED_RULE_ADDITIONS[_iso] = (
+        "IR-23", tuple((r, "Isaiah 61.10-62.9") for r in _FIRST_SUNDAY_MIDDAY), ())
+
+# IR-24: Sts. Gordius, Polyeuctus and Grigoris, named after Cyricus and Julitta or Vahan of
+# Goghtn, are read after that canon: their four (p461.084-093) after the source's list, on
+# every cached day that names them (engine._GORDIUS_CANON).
+for _iso in ("2001-01-22", "2002-07-29", "2003-01-21", "2004-01-22", "2005-07-28",
+             "2006-01-23", "2007-01-22", "2008-07-28", "2009-01-22", "2010-08-02",
+             "2011-01-24", "2012-01-23", "2013-07-29", "2014-01-21", "2015-01-22",
+             "2016-07-28", "2017-01-23", "2018-07-30", "2019-01-21", "2020-01-21",
+             "2021-08-02", "2022-01-24", "2023-01-23", "2024-07-29", "2025-01-21",
+             "2026-01-22"):
+    INFERRED_RULE_ADDITIONS[_iso] = ("IR-24", (), _GORDIUS_CANON)
+del _iso
 
 
 def apply_inferred_rule_additions(date_iso, readings):
@@ -1234,7 +1297,8 @@ def apply_source_corrections(day, rewrites=None):
     """Apply the on-read source corrections to a cached reference-day dict, in place.
 
     Single home for the corrections every reference_data reader must apply identically:
-    the Easter-Sunday reading-order fix, the Malachi book-name typo fold, the completion of
+    the Easter-Sunday reading-order fix, Easter Monday to Thursday in the order of the
+    offices, the Malachi book-name typo fold, the completion of
     the eve of the Presentation where the source cut it short, Great Saturday's pre-feast
     Gospel, the Saturday of Easter week's evening Gospel, the Bun Barekendan's
     Myrrhbearers' Gospel, the citations corrected to
@@ -1247,6 +1311,7 @@ def apply_source_corrections(day, rewrites=None):
     Pass a dict as ``rewrites`` to learn which ``DAY_REWRITES`` fired: it is updated with
     ``apply_day_rewrites``'s result."""
     day["readings"] = apply_reading_order(day.get("date", ""), day.get("readings", []))
+    day["readings"] = apply_easter_week_order(day.get("date", ""), day.get("readings", []))
     day["readings"] = apply_book_name_fixes(day.get("readings", []))
     day["readings"] = apply_presentation_eve_completion(
         day.get("date", ""), day.get("readings", []))

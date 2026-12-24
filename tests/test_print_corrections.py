@@ -846,35 +846,220 @@ class TestAnnunciationOnLazarusSaturday(unittest.TestCase):
 
 class TestInferredRuleDaysSayWhichRule(unittest.TestCase):
     """A day that rests on an adopted inferred rule is labelled ``inferred-rule`` and its
-    Note names the rule and the register. Counts are over 2001-2532."""
+    Note names the rule and the register. Counts are over 2001-2532. The tiers label IR-1,
+    IR-3, IR-4 (January 13), IR-5, IR-7, IR-10, IR-11 and IR-19; the joined-day post-pass
+    (engine._serve_joined_days) labels IR-4 (January 11), IR-23 and IR-24."""
 
     # IR-1 has sixteen days in all; five fall in the months this scan visits (the summer).
     EXPECTED = {"IR-1": 5, "IR-3": 156, "IR-4": 7, "IR-5": 20, "IR-7": 26, "IR-10": 50,
                 "IR-11": 22, "IR-19": 76}
+    # The post-pass's: IR-4 on January 11 in type Ա (2285, 2353, 2437, 2505), IR-23 on the
+    # First Sunday after the octave on the Barekendan of the Catechumens, IR-24 on every day
+    # that names Gordius after another canon (January, July, August).
+    EXPECTED_JOINED = {"IR-4": 4, "IR-23": 110, "IR-24": 532}
 
-    def test_counts_and_notes(self):
+    def _count(self, compute, keep):
         import re
         counts = {}
         d, end = datetime.date(2001, 1, 1), datetime.date(2532, 12, 31)
-        # Only the days these rules can reach: Jan 13, Feb 14, Apr 7, Dec 9 and the summer.
         while d <= end:
-            if (d.month, d.day) in ((1, 13), (2, 14), (4, 7), (12, 9)) or d.month in (7, 8):
-                res = engine._compute_lectionary(d)
+            if keep(d):
+                res = compute(d)
                 if res.get("Confidence") == "inferred-rule":
                     self.assertIn("docs/sources/inferred-rules.md", res["Note"], d)
                     rule = re.search(r"inferred rule (IR-\d+)", res["Note"]).group(1)
                     counts[rule] = counts.get(rule, 0) + 1
             d += datetime.timedelta(days=1)
-        self.assertEqual(counts, self.EXPECTED)
+        return counts
+
+    def test_counts_and_notes(self):
+        # Only the days these rules can reach: Jan 13, Feb 14, Apr 7, Dec 9 and the summer.
+        self.assertEqual(self._count(
+            engine._compute_lectionary,
+            lambda d: (d.month, d.day) in ((1, 13), (2, 14), (4, 7), (12, 9))
+            or d.month in (7, 8)), self.EXPECTED)
+
+    def test_the_joined_days_counts_and_notes(self):
+        # The served day less the tier's: what the post-pass labels, in its windows (below).
+        def joined(d):
+            res = engine.compute_armenian_lectionary(d)
+            tier = engine._compute_lectionary(d)
+            return res if res.get("Note") != tier.get("Note") else {}
+        self.assertEqual(self._count(joined, _in_joined_day_windows), self.EXPECTED_JOINED)
 
     def test_no_other_day_in_the_served_range_is_so_labelled(self):
         got = [d.isoformat() for d in _days()
-               if engine._compute_lectionary(d).get("Confidence") == "inferred-rule"]
-        self.assertEqual(got, ["2001-04-07", "2008-01-13", "2009-12-09", "2010-02-14",
-                               "2010-08-06", "2015-08-05", "2015-08-07", "2015-12-09",
-                               "2016-02-14", "2019-04-07", "2020-12-09", "2021-02-14",
-                               "2021-08-06", "2026-08-05", "2026-08-07", "2026-12-09",
-                               "2027-02-14"])
+               if engine.compute_armenian_lectionary(d).get("Confidence") == "inferred-rule"]
+        self.assertEqual(got, [
+            "2001-01-22", "2001-04-07", "2002-01-20", "2002-07-29", "2003-01-21",
+            "2004-01-22", "2005-01-16", "2005-07-28", "2006-01-23", "2007-01-22",
+            "2008-01-13", "2008-07-28", "2009-01-22", "2009-12-09", "2010-02-14",
+            "2010-08-02", "2010-08-06", "2011-01-24", "2012-01-23", "2013-01-20",
+            "2013-07-29", "2014-01-21", "2015-01-22", "2015-08-05", "2015-08-07",
+            "2015-12-09", "2016-01-17", "2016-02-14", "2016-07-28", "2017-01-23",
+            "2018-07-30", "2019-01-21", "2019-04-07", "2020-01-21", "2020-12-09",
+            "2021-02-14", "2021-08-02", "2021-08-06", "2022-01-24", "2023-01-23",
+            "2024-07-29", "2025-01-21", "2026-01-22", "2026-08-05", "2026-08-07",
+            "2026-12-09", "2027-01-17", "2027-02-14", "2027-07-29"])
+
+
+# Where the joined days of engine._serve_joined_days fall: January 11 (IR-4), January 14-20
+# (IR-23), January 21-24 and July 26 to August 2 (IR-24). Windows with a margin.
+_JOINED_DAY_WINDOWS = ((1, 10, 31), (7, 20, 31), (8, 1, 10))
+
+
+def _in_joined_day_windows(d):
+    return any(m == d.month and a <= d.day <= b for m, a, b in _JOINED_DAY_WINDOWS)
+
+
+def _rule_days(predicate, first=1924, last=2532):
+    """The served days of ``first``-``last`` in the joined-day windows whose ObservanceIds
+    meet ``predicate``."""
+    out = []
+    for y in range(first, last + 1):
+        for m, a, b in _JOINED_DAY_WINDOWS:
+            for day in range(a, b + 1):
+                res = engine.compute_armenian_lectionary(datetime.date(y, m, day))
+                if predicate(res["ObservanceIds"]):
+                    out.append(res)
+    return out
+
+
+class TestTheSixthDayOnTheBarekendanReadsBothSets(unittest.TestCase):
+    """Inferred rule IR-4 (iii), widened on 2026-12-23 to January 11 in type Ա: section Ա
+    names the Barekendan of the Catechumens and the sixth day of the octave on the Sunday
+    (p557.008-010) and gives no order of readings. The sixth day's three (p459.020-031),
+    then the Barekendan's three (p462.038-049), as on January 13 in type Գ."""
+
+    SIXTH = ["John 1.29-34", "1 Thessalonians 4.12-17", "John 11.1-46"]
+    BAREKENDAN = ["Isaiah 61.10-62.9", "2 Timothy 2.15-26", "John 6.15-21"]
+
+    def test_the_four_days(self):
+        for y in (2285, 2353, 2437, 2505):
+            res = engine.compute_armenian_lectionary(datetime.date(y, 1, 11))
+            self.assertEqual(res["ReadingsList"], self.SIXTH + self.BAREKENDAN, y)
+            self.assertEqual((res["Source"], res["Confidence"]),
+                             ("generative-composite", "inferred-rule"), y)
+            self.assertIn("inferred rule IR-4", res["Note"])
+            self.assertEqual([(g["id"], [r["index"] for r in g["readings"]])
+                              for g in res["Services"]],
+                             [("morning", [0]), ("midday", [1, 2, 3, 4, 5])], y)
+
+    def test_every_other_january_11_is_the_sixth_day_alone(self):
+        for y in range(1924, 2533):
+            res = engine.compute_armenian_lectionary(datetime.date(y, 1, 11))
+            if y in (2285, 2353, 2437, 2505):
+                continue
+            self.assertEqual(res["ReadingsList"][:3], self.SIXTH, y)
+            self.assertNotEqual(res.get("Confidence"), "inferred-rule", y)
+
+
+class TestTheFirstSundayOnTheBarekendanReadsBothMiddays(unittest.TestCase):
+    """Inferred rule IR-23 (adopted 2026-12-23). In types Դ to Ժ the First Sunday after the
+    octave (p459.077-090) falls on the Barekendan Sunday of the Catechumens (p462.038-049);
+    the print gives both propers and no rule. The First Sunday's morning Gospel and Midday,
+    then the Barekendan's Midday."""
+
+    FIRST = ["Luke 4.14-30", "Isaiah 54.1-13", "1 Timothy 1.1-11", "John 2.1-11"]
+    BAREKENDAN = ["Isaiah 61.10-62.9", "2 Timothy 2.15-26", "John 6.15-21"]
+    IDS = ["first_sunday_after_nativity", "eve_of_fast_of_catechumens"]
+
+    def test_every_such_day(self):
+        days = _rule_days(lambda ids: ids == self.IDS)
+        self.assertEqual(len(days), 126)
+        self.assertEqual([r["Date"] for r in days if "2001" <= r["Date"][:4] <= "2027"],
+                         ["2002-01-20", "2005-01-16", "2013-01-20", "2016-01-17",
+                          "2027-01-17"])
+        for res in days:
+            self.assertEqual(res["ReadingsList"], self.FIRST + self.BAREKENDAN, res["Date"])
+            self.assertEqual((res["Source"], res["Confidence"]),
+                             ("generative-composite", "inferred-rule"), res["Date"])
+            self.assertIn("inferred rule IR-23", res["Note"])
+            self.assertEqual([(g["id"], [r["index"] for r in g["readings"]])
+                              for g in res["Services"]],
+                             [("morning", [0]), ("midday", [1, 2, 3, 4, 5, 6])])
+
+    def test_the_first_sunday_alone_is_unchanged(self):
+        res = _served("2026-01-18")
+        self.assertEqual(res["ReadingsList"], self.FIRST)
+        self.assertEqual(res["Source"], "validated-table")
+
+    def test_the_additions_are_registered_against_the_source(self):
+        added = source_corrections.INFERRED_RULE_ADDITIONS
+        self.assertEqual(sorted(i for i, v in added.items() if v[0] == "IR-23"),
+                         ["2002-01-20", "2005-01-16", "2013-01-20", "2016-01-17"])
+
+    @requires_reference_cache
+    def test_the_source_has_the_mix(self):
+        for iso in ("2002-01-20", "2005-01-16", "2013-01-20", "2016-01-17"):
+            source = _raw_source(iso)["readings"]
+            self.assertEqual(_as_served(source), ["Luke 4.14-30"] + self.BAREKENDAN, iso)
+            self.assertEqual(_served(iso)["ReadingsList"], _as_served(
+                source_corrections.apply_inferred_rule_additions(iso, source), iso), iso)
+
+
+class TestGordiusIsReadAfterTheFirstCanon(unittest.TestCase):
+    """Inferred rule IR-24 (adopted 2026-12-23). Sts. Gordius, Polyeuctus and Grigoris are
+    always named after another canon (Cyricus and Julitta, or Vahan of Goghtn), and their
+    canon is a Midday alone (p461.084-093). The first-named canon's readings, then their
+    four; on the days that name Vahan as well, Vahan's set is not added."""
+
+    GORDIUS = ["Wisdom 2.23-3.8", "Isaiah 16.9-12", "2 Corinthians 5.1-5", "Luke 21.12-19"]
+    CYRICUS = ["Proverbs 14.1-6", "Zechariah 8.4-5", "Isaiah 60.8-9", "Hebrews 2.14-18",
+               "Luke 9.44-48"]
+    VAHAN = ["Proverbs 7.1-7", "Ezekiel 12.17-19", "Romans 8.12-27", "Luke 9.23-27"]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.days = _rule_days(lambda ids: engine._GORDIUS in ids)
+
+    def test_every_day_that_names_them(self):
+        heads = {}
+        for res in self.days:
+            ids = res["ObservanceIds"]
+            self.assertNotEqual(ids[0], engine._GORDIUS, res["Date"])
+            head = self.CYRICUS if ids[0] == "cyricus_and_his_mother" else self.VAHAN
+            self.assertEqual(ids[0] in ("cyricus_and_his_mother", "vahan_of_goghtn"), True)
+            self.assertEqual(res["ReadingsList"], head + self.GORDIUS, res["Date"])
+            self.assertEqual((res["Source"], res["Confidence"]),
+                             ("generative-composite", "inferred-rule"), res["Date"])
+            self.assertIn("inferred rule IR-24", res["Note"])
+            # All at Midday, by the print's rubrics, and Isaiah 16.9-12 aligned.
+            self.assertEqual([(g["id"], [r["index"] for r in g["readings"]])
+                              for g in res["Services"]],
+                             [("midday", list(range(len(head) + 4)))], res["Date"])
+            self.assertTrue(all(r["alignment"] for r in res["ReadingsRefs"]), res["Date"])
+            heads[ids[0]] = heads.get(ids[0], 0) + 1
+        self.assertEqual(heads, {"cyricus_and_his_mother": 556, "vahan_of_goghtn": 53})
+        self.assertEqual(sum(1 for r in self.days if "2001" <= r["Date"][:4] <= "2027"), 27)
+
+    def test_the_three_canon_days_do_not_add_vahans_set(self):
+        three = [r for r in self.days if len(r["ObservanceIds"]) == 3]
+        self.assertEqual(len(three), 22)
+        for res in three:
+            self.assertEqual(res["ReadingsList"], self.CYRICUS + self.GORDIUS, res["Date"])
+
+    def test_isaiah_16_is_served_on_their_days_only(self):
+        for res in self.days:
+            self.assertIn("Isaiah 16.9-12", res["ReadingsList"])
+        self.assertNotIn("Isaiah 16.9-12", _served("2026-01-21")["ReadingsList"])
+
+    def test_the_additions_are_registered_against_the_source(self):
+        added = source_corrections.INFERRED_RULE_ADDITIONS
+        cached = sorted(r["Date"] for r in self.days if "2001" <= r["Date"][:4] <= "2026")
+        self.assertEqual(sorted(i for i, v in added.items() if v[0] == "IR-24"), cached)
+        self.assertEqual(len(cached), 26)
+
+    @requires_reference_cache
+    def test_the_source_has_the_first_canon_alone(self):
+        for res in self.days:
+            iso = res["Date"]
+            if not "2001" <= iso[:4] <= "2026":
+                continue
+            source = _raw_source(iso)["readings"]
+            self.assertFalse(set(_as_served(source)) & set(self.GORDIUS), iso)
+            self.assertEqual(res["ReadingsList"], _as_served(
+                source_corrections.apply_inferred_rule_additions(iso, source), iso), iso)
 
 
 class TestPackedDaysAreNamedByTheYearsSecondVolumeRow(unittest.TestCase):
@@ -899,9 +1084,11 @@ class TestPackedDaysAreNamedByTheYearsSecondVolumeRow(unittest.TestCase):
     def test_the_readings_are_the_head_canons_and_the_tier_is_unchanged(self):
         for iso, head in (("2009-01-26", "Proverbs 7.1-7"), ("2015-01-22", "Proverbs 14.1-6"),
                           ("2018-07-28", "Proverbs 11.2-11")):
-            res = _served(iso)
-            self.assertEqual(res["Source"], "validated-table", iso)
-            self.assertEqual(res["ReadingsList"][0], head, iso)
+            # The tier's answer, before the overlays. On 2015-01-22 the served day also
+            # reads Gordius's four after Cyricus's five (IR-24, TestGordiusIsRead...).
+            tier = engine._compute_lectionary(datetime.date.fromisoformat(iso))
+            self.assertEqual(tier["Source"], "validated-table", iso)
+            self.assertEqual(_served(iso)["ReadingsList"][0], head, iso)
 
     def test_2024_01_18_is_anton_alone(self):
         # Inferred rule IR-1 (b): Tryphon keeps his own day, August 1.

@@ -18,7 +18,7 @@ from the Second Volume branch while this work was under way).
 | 1a | Is the second canon of an «A, — և B» day kept, or only named? | Resolved by the print | Both are kept; the office takes hymns from each. |
 | 1b | Whose Midday readings on such a day? | **Not resolvable** | The book is silent. Recommend the first-named, in the print's own order. |
 | 2a | January 12–13 inside the Fast of the Catechumens (types Ա, Բ) | Resolved by the print | The octave day's readings (p464.003–008). |
-| 2b | The octave day on the Barekendan Sunday itself (January 13 type Գ; January 11 type Ա) | Resolved by analogy | The octave day's readings only. Departs from the site's 2008. |
+| 2b | The octave day on the Barekendan Sunday itself (January 13 type Գ; January 11 type Ա) | Resolved by analogy | The octave day's readings only. Departs from the site's 2008. **Superseded** by inferred rule IR-4 (iii), both sets whole: January 13 from 2026-12-09, January 11 from 2026-12-23. |
 | 3a | A borrowed Sunday already read that year (leap, Easter April 7) | Resolved by the print | Read it again (p519.041–043; the section's leap note leaves the Sunday alone). |
 | 3b | Winter Wednesdays and Fridays in a borrowed week (2011-02-02) | Resolved by the print | Counted by the weekday's own ordinal; the validated table is right. |
 | 3c | Summer Wednesday/Friday of the borrowed week when January read the Second | **Not resolvable** | The book names Sundays only. Recommend the Third, as the site, best-guess. |
@@ -184,6 +184,8 @@ sacredtradition.am. One cached year of the type, 2008: the octave's night and mo
 Difference. Engine now (January 13, type Գ): the octave's five readings and the Barekendan Sunday's three (a superset). Site 2008: octave's three Gospels and the Barekendan's three. Plan: the octave day's five readings only, as the engine already serves January 11 in type Ա. Against the site, the plan keeps Colossians 2.8-15 and Luke 2.21 and drops Isaiah 61.10-62.9, 2 Timothy 2.15-26 and John 6.15-21.
 
 Status: planned, not built.
+
+**Superseded.** The maintainer adopted candidate (iii), both sets whole with the octave day's first, as inferred rule IR-4 (`inferred-rules.md`): for January 13 in type Գ on 2026-12-09, and for January 11 in type Ա on 2026-12-23 (the sixth day's three, then the Barekendan's three; 2285, 2353, 2437, 2505). Plan (c) below is not built for either day. January 12 at Easter−70 (type Բ) does not occur in 1924–2532.
 
 For the maintainer. Resolved by analogy, not by a printed sentence, and it departs from sacredtradition's only year of the type (2008, in the served range). Confirm before building: (c) octave day's readings only (recommended); (b) follow 2008; (a) keep the superset as best-guess. What to build if (c): in the Nativity-octave tier let the octave day own Easter−70 when January 13 (or 11, 12) falls there, dropping the Barekendan's three readings and keeping its name; branch verify/presentation-eve plan B.
 

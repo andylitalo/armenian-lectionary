@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from dev.audit_duplicate_commemorations import findings                # noqa: E402
 from armenian_lectionary.engine import (                               # noqa: E402
     REFERENCE_MAX_YEAR as MAX_YEAR, REFERENCE_MIN_YEAR as MIN_YEAR, _OBSERVANCE_SEP, _canons_with_own_day, compute_armenian_lectionary,
+    _compute_lectionary,
 )
 from tests._catalog_expectations import text                           # noqa: E402
 
@@ -205,18 +206,21 @@ class TestUnpackingMatchesTheSource(unittest.TestCase):
         That was true of the old artifact and was patched by a one-pair override in the
         engine; second_volume_cycles.json now stores every canon the line names (p571.055-
         057 here), so the name comes from the data and the override is gone. The readings
-        stay Vahan's (docs section 7, "the day's readings are the
-        head canon's"). Gordius/Polyeuctus/Grigoris are served on no other day of 2027.
+        are Vahan's (docs section 7, "the day's readings are the head canon's"), then, by
+        inferred rule IR-24, Gordius's four after them. Gordius/Polyeuctus/Grigoris are
+        served on no other day of 2027.
         """
         served = self._day("2027-07-29")
         self.assertEqual(
             text("vahan_of_goghtn") + _OBSERVANCE_SEP + text("gordius_polyeuctus_and_grigoris"),
             served["Liturgical Day"])
         self.assertEqual(
-            ["Proverbs 7.1-7", "Ezekiel 12.17-19",
-             "Romans 8.12-27", "Luke 9.23-27"],
+            ["Proverbs 7.1-7", "Ezekiel 12.17-19", "Romans 8.12-27", "Luke 9.23-27",
+             "Wisdom 2.23-3.8", "Isaiah 16.9-12", "2 Corinthians 5.1-5", "Luke 21.12-19"],
             served["ReadingsList"])
-        self.assertEqual("second-volume-cycle", served["Source"])
+        self.assertEqual("generative-composite", served["Source"])
+        self.assertEqual("second-volume-cycle",
+                         _compute_lectionary(datetime.date(2027, 7, 29))["Source"])
 
     def test_the_year_scan_overshoots_the_supported_range_at_both_ends(self):
         """The scan window is Heesnak to Heesnak, so it leaves the range at both edges.
@@ -245,16 +249,18 @@ class TestUnpackingMatchesTheSource(unittest.TestCase):
         Tryphon left, Vahan's on the day Eugenia left -- is what makes this a name change
         rather than a day changing hands. 2008-07-28 names Gordius after Vahan because
         the print does (section Ա p558.056-058, read a day later by Բ, p561.002-006) and
-        sacredtradition.am does too; the readings are still Vahan's.
+        sacredtradition.am does too; the readings are still Vahan's, then, by inferred rule
+        IR-24, Gordius's four after them.
         """
         anton = ["Proverbs 21.15-24", "Isaiah 19.19-21",
                  "Hebrews 11.32-40", "Matthew 10.37-42"]
         vahan = ["Proverbs 7.1-7", "Ezekiel 12.17-19",
                  "Romans 8.12-27", "Luke 9.23-27"]
+        gordius = ["Wisdom 2.23-3.8", "Isaiah 16.9-12", "2 Corinthians 5.1-5", "Luke 21.12-19"]
         vahan_day = (text("vahan_of_goghtn") + _OBSERVANCE_SEP
                      + text("gordius_polyeuctus_and_grigoris"))
         for iso, name, propers in (("2002-01-17", text("hermit_st_anton"), anton),
-                                   ("2008-07-28", vahan_day, vahan)):
+                                   ("2008-07-28", vahan_day, vahan + gordius)):
             with self.subTest(iso):
                 served = self._day(iso)
                 self.assertEqual(name, served["Liturgical Day"])

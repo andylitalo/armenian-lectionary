@@ -61,13 +61,9 @@ IR15_PARTS = {
 # and the days that print a single reading. In review, 105 of the 1,588 rows still passed
 # with their citations deleted from their own days. A per-day guard needs each row's own
 # days, which this register does not state.
-_GORDIUS = ("Sts. Gordius, Polyeuctus and Grigoris: every day that names them serves the "
-            "other commemoration's readings, so their proper is never served (#103)")
+# Sts. Gordius, Polyeuctus and Grigoris (p461.086-093) left this list in 3.0.0: their
+# proper is read after the first-named canon's, by inferred rule IR-24.
 NOT_SERVED_ON_ITS_DAY = {
-    "p461.086-087": _GORDIUS,
-    "p461.088-089": _GORDIUS,
-    "p461.090-091": _GORDIUS,
-    "p461.092-093": _GORDIUS,
     "p475.027": "Jonah 2.3-10, the Prayer of Jonah said in the Great Thursday penitents' "
                 "order: not a reading the engine serves (serve.UNREGISTERED)",
 }
@@ -508,21 +504,14 @@ MIXED_HOURS = set()
 MERGED_DATES = set()
 
 # Kinds of day whose Services meet a reading (its first place in Services) before a reading
-# ReadingsList lists earlier. A reading the source serves once and the book prints in an
-# earlier service as well is placed at the earlier service (Easter week, the Ascension's
-# Andastan); and the Annunciation in Easter week. The Assumption's 4th and 7th days are not
-# among them since they follow the nine-day rubric (p524.087-093, services.nine_days).
+# ReadingsList lists earlier: the recorded re-reads. A reading the source serves once and
+# the book reads in an earlier service as well is placed at the earlier service: the
+# Ascension's Acts 1.1-14 at the morning office (Easter+39). Every other day lists its
+# readings in the order they are first read (TestReadingsListIsInTheOfficesOrder): since
+# 3.0.0 Easter Monday to Thursday list the morning Gospel first
+# (dev/source_corrections.apply_easter_week_order), and the Assumption's 4th and 7th days
+# follow the nine-day rubric (p524.087-093, services.nine_days).
 OUT_OF_LIST_ORDER = {
-    ("second_day_of_easter", "remembrance_of_the_dead"),
-    ("second_day_of_easter", "annunciation_to_the_virgin", "remembrance_of_the_dead"),
-    ("second_day_of_easter", "remembrance_of_the_dead",
-     "remembrance_of_the_armenian_genocide"),
-    ("third_day_of_easter",), ("third_day_of_easter", "annunciation_to_the_virgin"),
-    ("third_day_of_easter", "remembrance_of_the_armenian_genocide"),
-    ("fourth_day_of_easter",), ("fourth_day_of_easter", "annunciation_to_the_virgin"),
-    ("fourth_day_of_easter", "remembrance_of_the_armenian_genocide"),
-    ("fifth_day_of_easter",), ("fifth_day_of_easter", "annunciation_to_the_virgin"),
-    ("fifth_day_of_easter", "remembrance_of_the_armenian_genocide"),
     ("fortieth_day_of_eastertide", "ascension_of_our_lord"),
 }
 
@@ -766,6 +755,47 @@ class TestInferredRule16(unittest.TestCase):
                          for x in g["readings"])
         self.assertEqual(found, IR16_DATES)
         self.assertEqual((dropped, moved), (21, 21))
+
+
+class TestReadingsListIsInTheOfficesOrder(unittest.TestCase):
+    """``ReadingsList`` lists a day's readings in the order of the offices (inferred-rules.md,
+    "Reading order"): the order ``Services`` first reads them in. Stated here for the days
+    whose readings all come from one printed day, and for Easter Monday to Thursday, whose
+    morning Gospel the source lists after the Midday's Acts (p484.083-p485.084)."""
+
+    def test_a_single_printed_days_readings_are_listed_as_they_are_read(self):
+        register = services.Register()
+        wrong = set()
+        for (readings, ids), sv in _served_services().items():
+            paired, _ = register.pair_day(readings, ids)
+            if len({r.day for r in paired if r}) != 1 or ids in OUT_OF_LIST_ORDER:
+                continue
+            first = list(dict.fromkeys(r["index"] for r in _readings(sv)))
+            if first != list(range(len(readings))):
+                wrong.add(ids)
+        self.assertEqual(wrong, set())
+
+    def test_easter_monday_to_thursday_list_the_morning_gospel_first(self):
+        gospels = {1: "Luke 24.1-12", 2: "Luke 24.13-35", 3: "Luke 24.36-40",
+                   4: "Matthew 5.1-12"}
+        days = 0
+        for year in range(services.FIRST_YEAR, services.LAST_YEAR + 1):
+            easter = engine.calculate_gregorian_easter(year)
+            for offset, gospel in gospels.items():
+                res = engine.compute_armenian_lectionary(
+                    easter + datetime.timedelta(days=offset))
+                readings, sv = res["ReadingsList"], res["Services"]
+                morning = [g for g in sv if g["id"] == "morning"][0]["readings"]
+                # The morning office's last reading is the day's Gospel (after the
+                # Annunciation's seven, when the feast falls on the day), and it is listed
+                # before the Midday's first reading, the Acts.
+                self.assertEqual(readings[morning[-1]["index"]], gospel, res["Date"])
+                self.assertTrue(readings[morning[-1]["index"] + 1].startswith("Acts "),
+                                res["Date"])
+                first = list(dict.fromkeys(r["index"] for r in _readings(sv)))
+                self.assertEqual(first, list(range(len(readings))), res["Date"])
+                days += 1
+        self.assertEqual(days, 2436)
 
 
 # Inferred rule IR-17 (docs/sources/inferred-rules.md#ir-17; services.ir17) in 1924-2532:

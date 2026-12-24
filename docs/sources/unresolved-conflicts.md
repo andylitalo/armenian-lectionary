@@ -14,7 +14,10 @@ The governing stance (maintainer, 2026-12-13):
 So where a fixed feast falls on a Sunday, or the Annunciation on Lazarus Saturday, and the
 print does not explicitly drop the day's readings, the engine keeps them beside the feast's
 under an inferred rule ([`inferred-rules.md`](inferred-rules.md): IR-4, IR-5, IR-7 and
-IR-11 adopted, IR-10 provisional), and the question is recorded here. The maintainer
+IR-11 adopted, IR-10 provisional), and the question is recorded here. Two joined days are
+read whole the same way since 2026-12-23: the First Sunday after the octave on the
+Barekendan of the Catechumens (IR-23), and Sts. Gordius, Polyeuctus and Grigoris beside the
+canon named before them (IR-24). The maintainer
 reviewed these rules again on 2026-12-21 and 2026-12-22 and kept all of them as served:
 IR-10 stays provisional (§1), and IR-11 is kept by default (§5). The Sunday's morning
 Gospel beside the Presentation is not read (§12, decided 2026-12-22). On a fast weekday,
@@ -79,7 +82,8 @@ or the inferred rule that holds the evidence.
 | 4 | Presentation on the Second Sunday of Lent, IR-10 (17; 2016, 2027) | the feast, the Sunday's Midday three | ✗ the feast alone (2016) | — | ✗ (2016) the feast alone at Midday | ✗ (2016, 2027) adds Luke 4.42–5.11 at the morning service | §1, §12, IR-10 |
 | 5 | Presentation on a Sunday after the Nativity, IR-10 (41; none) | the feast, the Sunday's three | — | — | — | — | §2, IR-10 |
 | 6 | Annunciation on Lazarus Saturday, IR-11 (24; 2001) | the morning set, the feast, Prov 14.27–35 and John 11.55–12.11 | ✗ drops Prov 14.27–35 and John 11.55–12.11 | — | — | ✓ | §5, IR-11 |
-| 7 | Nativity octave on the Barekendan of the Catechumens, IR-4 (7; 2008) | the octave's three Gospels, Col 2.8–15, Luke 2.21, the Sunday's three | ✗ lacks Col 2.8–15 and Luke 2.21 | — | — | ✓ | IR-4 |
+| 7 | Nativity octave on the Barekendan of the Catechumens, IR-4 (11: January 13 in type Գ, 7, 2008; January 11 in type Ա, 4, none, since 2026-12-23) | January 13: the octave's three Gospels, Col 2.8–15, Luke 2.21, the Sunday's three. January 11: the sixth day's three (John 1.29–34, 1 Thess 4.12–17, John 11.1–46), the Sunday's three | ✗ lacks Col 2.8–15 and Luke 2.21 (2008) | — | — | ✓ (2008) | IR-4 |
+| 7a | The First Sunday after the octave on the Barekendan of the Catechumens, IR-23 (126; 2002, 2005, 2013, 2016, 2027; since 2026-12-23). The print gives two propers and no rule (p459.077–090, p462.038–049) | the First Sunday's morning Gospel Luke 4.14–30, its Midday three (Isa 54.1–13, 1 Tim 1.1–11, John 2.1–11), then the Barekendan's three | ✗ drops the First Sunday's Midday three (2002, 2005, 2013, 2016) | — | split: ✗ (2016) the Barekendan's three at Midday; ✗ (2013) the First Sunday's three, the Barekendan named after | — | IR-23 |
 | | **B. A great feast on a fast weekday** | | | | | | |
 | 8 | Presentation on a Wednesday or Friday before Lent (78; 2001, 2007, 2020) | the feast alone | ✓ | ✗ (2020) adds the day's pair, listed first | ✓ (2020) | ✓ "fast lifted" | §3, IR-12 |
 | 9 | Presentation on a weekday of Lent (151; 6 years) | the feast alone | ✓ | ✗ (2024) adds the day's two, listed first | ✓ (2013, 2024; 2018 uncited) | ✓ | §4, IR-12 |
@@ -93,10 +97,12 @@ or the inferred rule that holds the evidence.
 | 15 | Joined day "A, — and B": the first-named canon's readings, IR-2 (5 crowded days) | the first-named canon | ✓ (about 120 days) | ✗ 2020–2022 read the second canon's Gospel; ✓ 2023, 2025 | ✓ (2025) | — | IR-2 |
 | 16 | A Sunday's morning Gospel beside the Presentation: the Bun Barekendan's Matt 6.22–7.27 (IR-7; 24; 2010, 2021) and the Second Sunday of Lent's Luke 4.42–5.11 (IR-10; 17; 2016, 2027). **Decided 2026-12-22: not read.** Vemkar splits: it keeps the Gospel in 2021 (one unlabelled list) and has the feast alone in 2016 | not read: the canon's morning office reads the evening's Book and Gospel in that slot (p463.051–053), and so does the Ճաշոց's (Ճաշոց PDF p62.062) | ✓ omits it (the feast alone; 2010, 2016, 2021) | ✓ (2021) the morning office reads the eve's Book and Gospel | ✓ (2016) the same | ✗ keeps it at the morning service (2021, 2016, 2027) | §12, IR-7, IR-10 |
 | 17 | September 8 on a Sunday, the Fourth Sunday after the Assumption (86; 2002, 2013, 2019, 2024) | the feast's four, then the Sunday's three, by the rubric | ✓ (all four) | ✓ (2024), the Sunday's three listed first | ✗ the feast alone after the rubric (2013, 2019); ✓ (2024), the feast's readings at the morning office and the Sunday's three after the rubric | not checked | §10 |
-| 18 | Sts. Gordius, Polyeuctus and Grigoris: their canon's Isaiah 16.9–12 (p461.084–093, the reading at p461.088–089) (609; every year) | not served: the saints are always kept with another canon named first (Cyricus and Julitta, or Vahan of Goghtn), the day reads the first-named canon's set (IR-2), and no other canon has Isaiah 16.9–12, so it is served on no day. Pending issue #103 (3.0.1) | ✓ the first-named canon's set (Cyricus with Gordius, 23 days; Vahan with Gordius, 3) | — | — | — | #103, IR-2 |
+| 18 | Sts. Gordius, Polyeuctus and Grigoris, always named after another canon (Cyricus and Julitta, or Vahan of Goghtn), IR-24 (609; every year; since 2026-12-23). Their canon (p461.084–093) has the one citation the print gives that nothing else reads, Isaiah 16.9–12 (p461.088–089) | the first-named canon's readings, then theirs whole at Midday: Wisdom 2.23–3.8, Isaiah 16.9–12, 2 Cor 5.1–5, Luke 21.12–19. On the days that name Vahan as well, Vahan's set is not added | ✗ the first-named canon's set (Cyricus with Gordius, 23 days; Vahan with Gordius, 3) | ✗ 2020, 2022, 2024: the first canon's books and Luke 21.12–19, Gordius's Gospel; 2021, 2023, 2025: the first canon's set | — | ✗ (2026) the first canon's set | IR-24, IR-2 |
 
 **Constantinople 2021**, the one Constantinople edition read for these questions
 (2026-12-23), by row:
+- Row 18: ✗. It reads the first canon's books and Gordius's Gospel, Luke 21.12–19, as
+  Antelias 2020, 2022 and 2024 do (IR-24).
 - Row 2: ✗. On 2021-02-14 it cites the feast's four alone at Midday, with none of the
   Sunday's three. Reviewed 2026-12-23: kept as served (keep-by-default; the 2021 calendars split, Antelias for, Constantinople against) (IR-7).
 - Row 13: ✓. On 2021-09-08 it reads the feast at the morning office and, after the canon's
