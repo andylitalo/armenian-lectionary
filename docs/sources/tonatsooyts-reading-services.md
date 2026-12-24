@@ -441,14 +441,15 @@ the same five readings in the same order. `Services` lists 6 fewer entries a day
 all), because the three Books are no longer read in the morning, nor again in the
 evening. The fifth and eighth days repeat the second day, and the sixth and ninth the
 third. Those printed days give only a morning Gospel and a Midday, so they need nothing
-here. The calendars to hand agree. Antelias prints the rubric in each year to hand,
-2020–2025 («Մինչեւ ցիններորդ օրն այսպէս երիցս անգամ կրկնեա զառաւօտու երգսն, զՍաղմոսն,
-զԱւետարանսն եւ զՃաշու ժամամուտսն», Անթիլիաս 2022, l. 4746–4750), and Etchmiadzin prints it
-too («Այսպէս կրկնեա երիցս զերիս պատկերս», Էջմիածին
-2025, l. 4188–4189). On the fourth and seventh days both list these four readings under «Ճշ.
-ընթ.» and give the evening hymns only (Անթիլիաս 2022, l. 4754–4767; Էջմիածին 2025,
-l. 4234–4243). sacredtradition.am serves the same readings, without the Song addition, and
-gives no services.
+here. The calendars to hand agree. Antelias prints an abridged form of the rubric, with no
+Book and no hymn, in each year to hand, 2020–2025 («Մինչեւ ցիններորդ օրն այսպէս երիցս անգամ
+կրկնեա զառաւօտու երգսն, զՍաղմոսն, զԱւետարանսն եւ զՃաշու ժամամուտսն», Անթիլիաս 2022,
+l. 4746–4750), and Etchmiadzin prints the rubric's first sentence («Այսպէս կրկնեա երիցս
+զերիս պատկերս», Էջմիածին 2025, l. 4188–4189). Antelias 2022 lists these four readings under
+«Ճշ. ընթ.» on both days (l. 4754–4765, l. 4791–4796), with evening hymns only. Etchmiadzin
+2025 lists them on the seventh day, with an evening of hymns only (l. 4234–4247), and gives
+no readings on the fourth (l. 4190–4207). sacredtradition.am serves the same readings,
+without the Song addition, and gives no services.
 
 So the contiguity test reads: where a day's readings come from one printed day, each
 service's readings are together and in the book's order. A day that reads two printed days
