@@ -238,7 +238,7 @@ the Bibles divide the verses otherwise, and renumbers only a clear misprint (a �
 in Pentecost week; Job 21 «վ. 24»): decided 2026-12-11, revising 2026-12-10's "Option B".
 For the Holy Forefathers the engine serves sacredtradition.am's readings. The print's Genesis
 4.1–50.26 is the outer bounds of excerpts it marks as excerpted, and the Ճաշոց prints them.
-Its 1 Samuel «ԺԶ. 13» is a misprint for 25.1 (§1). The twelve excerpts are served as twelve
+Its 1 Samuel «ԺԶ. 13» is read as a misprint for 25.1 (inferred, not seen: §1). The twelve excerpts are served as twelve
 entries, each with `printed` the excerpt: inferred rule IR-21
 ([`inferred-rules.md`](../sources/inferred-rules.md#ir-21)). Every printed citation, and how it
 matches the served one, is in [`docs/sources/print-citations.tsv`](../sources/print-citations.tsv),

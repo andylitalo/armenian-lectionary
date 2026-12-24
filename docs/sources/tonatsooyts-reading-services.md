@@ -624,6 +624,7 @@ new parameter, under the forward-compatibility rules above; none changes what 3.
 | One chapter per item | a reading may cross a chapter; the client splits it by its own Bible's verse counts | a new key with per-chapter pieces |
 | RSV numbering (Catena's Bible) | `alignment` under `en` is the KJV's | a new parameter or a new `numbering` value, never a change to `en` |
 | A date-level "is this a fast day" | `is_fast` marks an observance, not the date | a new key (the `Calendar` of PR #16) |
+| The service and part ids and names without sweeping dates | in the wheel (`data/service_catalog.json`) and the repository (`service-catalog.tsv`), not in the hosted API | a new endpoint |
 
 ## Where this differs from Companion
 

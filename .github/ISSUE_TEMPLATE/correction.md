@@ -10,6 +10,8 @@ another reading". -->
 
 **Date and language** (e.g. 2026-04-05, `en`):
 
+**Version** (the response's `Version`, or `armenian_lectionary.__version__`):
+
 **What the engine serves** (the reading, service or name):
 
 **What it should serve, and why:**

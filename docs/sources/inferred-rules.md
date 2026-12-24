@@ -1484,14 +1484,16 @@ reading is excerpted, but names no excerpt. For 1 Samuel it gives one run, 15:34
 2. For Genesis the book's own note says the reading is excerpted, and the Ճաշոց's pieces lie
    inside the printed bounds: they open on the print's incipit (4:1) and close on its
    explicit (50:26). For 1 Samuel the book's evidence is in the errata: the feast names
-   Samuel, not David, among the forefathers (p517.084–091), and its readings give the death
-   of each forefather it names but Enoch and Melchizedek, whose deaths Scripture does not
-   record.
-3. The Ճաշոց prints the pieces, and sacredtradition.am serves the same twelve. The Antelias
-   Օրացոյց (2020–2023, 2025) prints the print's bounds, Genesis 4.1-50.26 and 1 Samuel
-   15.34-16.13 ([`../verification/oratsoyts.md`](../verification/oratsoyts.md) §3). A
-   calendar cites a reading by its bounds, so for Genesis it neither confirms nor overturns
-   the pieces; for 1 Samuel it keeps the print's «ԺԶ. 13».
+   Samuel, not David, among the forefathers (p517.084–091); its readings follow the list in
+   order, and each gives the death of those it names; and on other Old Testament saints'
+   days the print reads the saint's death.
+3. The Ճաշոց prints the pieces; sacredtradition.am serves the same twelve, and Vemkar
+   (2019-08-08) reads the same 1 Samuel. **Against:** the Antelias Օրացոյց (2020–2023, 2025)
+   prints the print's bounds, Genesis 4.1-50.26 and 1 Samuel 15.34-16.13
+   ([`../verification/oratsoyts.md`](../verification/oratsoyts.md) §3), and the Companion
+   prints 1 Samuel 15.34-16.13 (errata §1). A calendar cites a reading by its bounds, so for
+   Genesis it neither confirms nor overturns the pieces; for 1 Samuel both keep the print's
+   «ԺԶ. 13».
 
 So the Genesis pieces clarify a print that says the reading is excerpted, as IR-20's
 morning reading does, and the 1 Samuel pieces rest on a misprint inferred from the print's
