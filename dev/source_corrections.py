@@ -146,6 +146,40 @@ def apply_presentation_eve_completion(date_iso, readings):
 
 
 # --------------------------------------------------------------------------- #
+# Great Saturday's pre-feast Gospel
+#
+# After the Ճրագալոյց Liturgy of Great Saturday (its Epistle 1 Corinthians 15.1-11 and its
+# Gospel Matthew 28.1-20, p480.076-081) the print opens the pre-feast office: «Իսկ զկնի
+# արձակման պատարագին՝ սկսանիցին նախատօնակ առնել անպատճառ», "after the dismissal of the
+# Liturgy let them begin the pre-feast without fail" (First Volume p480.084-086). They go
+# to the altar with the cross and the Gospel, and after «Որթիւ» read «Աւետարան Մատթ. ԻԸ.
+# 16. Իսկ մետասան աշակերտքն. վ. 20. ՚ի կատարած աշխարհի» (p480.089-094): Matthew
+# 28.16-20, the office's only reading. Easter's canon follows (p483.001). The Ճաշոց
+# (Jerusalem, 1967) reads the same Gospel in the same office (Ճաշոց PDF p272.062-086).
+#
+# sacredtradition.am ends the day at the Liturgy's Matthew 28.1-20 on all 26 cached Great
+# Saturdays (2001-2026, the Annunciation's two included), so the table never had the
+# reading. It is appended on read, after the Liturgy's Gospel, the print's order; the two
+# overlapping Gospels are both kept, as printed. Applied only where the readings END with
+# the Liturgy's Epistle and Gospel and lack 28.16-20: that is Great Saturday's shape alone
+# in the cache, and a corrected upstream record passes through untouched.
+# --------------------------------------------------------------------------- #
+GREAT_SATURDAY_LITURGY = (
+    "St. Paul's First Epistle to the Corinthians 15.1-11", "Matthew 28.1-20",
+)
+GREAT_SATURDAY_PREFEAST_GOSPEL = "Matthew 28.16-20"
+
+
+def apply_great_saturday_prefeast(readings):
+    """Append Great Saturday's pre-feast Gospel (p480.092-093) where the source ends the
+    day at the Ճրագալոյց Liturgy. Returns ``readings`` unchanged for any other shape."""
+    if (tuple(readings[-2:]) != GREAT_SATURDAY_LITURGY
+            or GREAT_SATURDAY_PREFEAST_GOSPEL in readings):
+        return readings
+    return list(readings) + [GREAT_SATURDAY_PREFEAST_GOSPEL]
+
+
+# --------------------------------------------------------------------------- #
 # A citation the source prints wrongly, corrected to the print
 #
 # Each entry is one reading of one canon that sacredtradition.am cites differently from
@@ -1118,7 +1152,8 @@ def apply_source_corrections(day, rewrites=None):
 
     Single home for the corrections every reference_data reader must apply identically:
     the Easter-Sunday reading-order fix, the Malachi book-name typo fold, the completion of
-    the eve of the Presentation where the source cut it short, the citations corrected to
+    the eve of the Presentation where the source cut it short, Great Saturday's pre-feast
+    Gospel, the citations corrected to
     the print (CITATION_CORRECTIONS), the December 5 joined day, September 2's Apostles
     James and Simon, the reviewed
     ground-truth names, and the Cyrillic-homoglyph fold on the English feast text. Returns
@@ -1131,6 +1166,7 @@ def apply_source_corrections(day, rewrites=None):
     day["readings"] = apply_book_name_fixes(day.get("readings", []))
     day["readings"] = apply_presentation_eve_completion(
         day.get("date", ""), day.get("readings", []))
+    day["readings"] = apply_great_saturday_prefeast(day.get("readings", []))
     day["readings"] = apply_citation_corrections(day.get("readings", []))
     day["feast"] = normalize_position_label(
         normalize_confusables(apply_ground_truth(day.get("feast", ""))),

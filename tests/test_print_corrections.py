@@ -238,6 +238,59 @@ class TestEtchmiadzinReadsMatthew24AtTheEvening(unittest.TestCase):
             self.assertEqual(reference_day(iso)["readings"], self.CANON, iso)
 
 
+class TestGreatSaturdayReadsThePreFeastGospel(unittest.TestCase):
+    """First Volume p480.084-093: after the Ճրագալոյց Liturgy of Great Saturday («Իսկ զկնի
+    արձակման պատարագին՝ սկսանիցին նախատօնակ առնել անպատճառ») the pre-feast office reads
+    «Աւետարան Մատթ. ԻԸ. 16 … վ. 20», Matthew 28.16-20, its only reading. The Ճաշոց reads
+    the same (Ճաշոց PDF p272.062-086). The site ends the day at the Liturgy's Matthew 28.1-20;
+    the Gospel is added on read, last (decided 2026-12-23)."""
+
+    LITURGY = list(source_corrections.GREAT_SATURDAY_LITURGY)
+    GOSPEL = source_corrections.GREAT_SATURDAY_PREFEAST_GOSPEL
+
+    def _day(self, year):
+        return engine.calculate_gregorian_easter(year) - datetime.timedelta(days=1)
+
+    def test_every_great_saturday_reads_it_last_in_the_pre_feast_office(self):
+        years = list(range(engine.REFERENCE_MIN_YEAR, engine.REFERENCE_MAX_YEAR + 1))
+        years += [1924, 1939, 2100, 2285, 2532]
+        for year in years:
+            d = self._day(year)
+            r = engine.compute_armenian_lectionary(d)
+            self.assertIn("great_saturday", r["ObservanceIds"], d)
+            self.assertEqual(r["Source"], "validated-table", d)
+            self.assertEqual(r["ReadingsList"][-3:], _as_served(self.LITURGY + [self.GOSPEL]),
+                             d)
+            self.assertEqual(r["ReadingsList"].count(self.GOSPEL), 1, d)
+            self.assertEqual(r["Services"][-1]["id"], "prefeast", d)
+            self.assertEqual([x["index"] for x in r["Services"][-1]["readings"]],
+                             [len(r["ReadingsList"]) - 1], d)
+
+    def test_the_source_is_completed_only_in_great_saturdays_shape(self):
+        fix = source_corrections.apply_great_saturday_prefeast
+        site = ["Matthew 27.62-66"] + self.LITURGY
+        self.assertEqual(fix(site), site + [self.GOSPEL])
+        self.assertEqual(fix(site + [self.GOSPEL]), site + [self.GOSPEL])
+        self.assertEqual(fix(self.LITURGY[::-1]), self.LITURGY[::-1])
+        self.assertEqual(fix(["Matthew 28.1-20"]), ["Matthew 28.1-20"])
+        self.assertEqual(fix([]), [])
+
+    @requires_reference_cache
+    def test_the_source_lacks_it_on_every_great_saturday_and_nowhere_else_is_touched(self):
+        fired = []
+        for name in sorted(os.listdir(REF_DIR)):
+            iso = name[:-len(".json")]
+            raw = _raw_source(iso)["readings"]
+            read = reference_day(iso)["readings"]
+            if self.GOSPEL in read and self.GOSPEL not in raw:
+                self.assertEqual(read, raw + [self.GOSPEL], iso)
+                fired.append(iso)
+        # Stops before REFERENCE_MAX_YEAR: sacredtradition.am publishes nothing for 2027.
+        self.assertEqual(fired, [self._day(y).isoformat()
+                                 for y in range(engine.REFERENCE_MIN_YEAR,
+                                                engine.REFERENCE_MAX_YEAR)])
+
+
 class TestAnnunciationInEastertideKeepsTheDaysBooks(unittest.TestCase):
     """Canon of the Annunciation, First Volume p487.037-038: in the Fifty Days the Midday
     Books "are of the Resurrection". The three table keys that lacked them are withheld

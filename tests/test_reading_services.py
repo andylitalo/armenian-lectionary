@@ -47,6 +47,24 @@ IR15_PARTS = {
     "p504.016-017", "p504.019-020", "p504.022",
     "p515.058-059", "p515.061",
 }
+# Printed readings no day serves on their own day (TestEveryServedReading): line -> why. A
+# row is served on its own day where a served day reads it with more than half of the
+# distinct readings its printed day prints. A citation served only on another observance's
+# day does not count: Great Saturday's Matthew 28.16-20 (p480.092-093) was served only on
+# the Ascension (p503.046-047) until it was added on read.
+_GORDIUS = ("Sts. Gordius, Polyeuctus and Grigoris: every day that names them serves the "
+            "other commemoration's readings, so their proper is never served (#103)")
+NOT_SERVED_ON_ITS_DAY = {
+    "p461.086-087": _GORDIUS,
+    "p461.088-089": _GORDIUS,
+    "p461.090-091": _GORDIUS,
+    "p461.092-093": _GORDIUS,
+    "p466.045-046": "the Bun Barekendan's Matthew 27.57-61, the Myrrhbearers' Gospel the "
+                    "print cites on that Sunday; served on Great Friday only, not yet on its "
+                    "own day (#85)",
+    "p475.027": "Jonah 2.3-10, the Prayer of Jonah said in the Great Thursday penitents' "
+                "order: not a reading the engine serves (serve.UNREGISTERED)",
+}
 
 
 def _printed_lines() -> set[str]:
@@ -298,6 +316,23 @@ class TestEveryServedReading(unittest.TestCase):
         self.assertEqual(declined, set(services.DECLINED))
         self.assertLessEqual(days, NULL_DAYS_CAP)
 
+    def test_every_printed_reading_is_served_on_its_own_day(self):
+        # A printed reading the source never gave its day has no served counterpart, so
+        # nothing in the pairing can add it; this catches it, and NOT_SERVED_ON_ITS_DAY
+        # names each one left, with why. Twice-printed canons (Stephen's at p458.063 and
+        # p548.048) count: their day reads every reading of both printings.
+        register = services.Register()
+        served = [set(readings) for readings, _ in _days()]
+        missing = set()
+        for row in register.rows:
+            block = [b for b in register.blocks[row.day] if not b.reread]
+            need = len({frozenset(register.stands[b.index]) for b in block}) // 2 + 1
+            if not any(register.stands[row.index] & s
+                       and sum(1 for b in block if register.stands[b.index] & s) >= need
+                       for s in served):
+                missing.add(row.line)
+        self.assertEqual(sorted(missing), sorted(NOT_SERVED_ON_ITS_DAY))
+
     def test_a_days_services_are_contiguous(self):
         # Where all of a day's readings come from one printed day, each service's readings
         # are together and in the book's order. A day that reads two printed days (a fixed
@@ -345,6 +380,16 @@ class TestEveryServedReading(unittest.TestCase):
         self.assertEqual(jan5[("Daniel 3.1-90", False)]["service"],
                          "lamplighting")
         self.assertEqual(jan5[("Luke 2.8-14", False)]["service"], "prefeast")
+        # Great Saturday's pre-feast office after the Ճրագալոյց Liturgy (p480.084-093),
+        # alone and with the Annunciation.
+        for ids in (("great_saturday", "eve_of_the_resurrection"),
+                    ("great_saturday", "eve_of_the_resurrection",
+                     "annunciation_to_the_virgin")):
+            gsat = day(*ids)
+            self.assertEqual(gsat[("Matthew 28.1-20", False)]["service"], "lamplighting")
+            self.assertEqual(gsat[("Matthew 28.16-20", False)],
+                             {"service": "prefeast", "part": None, "hour": None,
+                              "basis": "rubric"})
         # Easter's evening requiem (p484.065).
         easter = day("resurrection_of_our_lord")
         self.assertEqual(easter[("John 5.24-30", False)],
@@ -914,7 +959,9 @@ class TestTheAnnunciationFollowsItsCanon(unittest.TestCase):
         # sixth (p475.086).
         self.assertEqual(orders[-3],
                          ["morning", "absolution_of_penitents", "midday", "washing_of_feet"])
-        self.assertEqual(orders[-1], ["night", "morning", "lamplighting"])
+        # Great Saturday: the Ճրագալոյց, then the pre-feast office after its Liturgy
+        # (p480.084-093).
+        self.assertEqual(orders[-1], ["night", "morning", "lamplighting", "prefeast"])
         # Palm Sunday's night vigil (p471.041) holds the feast alone (IR-16).
         self.assertEqual(orders[-7], ["night", "morning", "midday", "evening"])
         # Easter's vigil (p483.003) holds the feast; its own readings are the register's
@@ -1088,6 +1135,37 @@ class TestTheEngineServesThem(unittest.TestCase):
                 (group,) = [g for g in r["Services"] if k in
                             [x["index"] for x in g["readings"]]]
                 self.assertEqual((group["id"], group["hour"]), ("lamplighting", 9))
+
+    def test_great_saturdays_pre_feast_gospel(self):
+        # After the Ճրագալոյց Liturgy's Matthew 28.1-20 the print opens the pre-feast office
+        # and reads Matthew 28.16-20, its only reading (p480.084-093): the day's last
+        # reading, in a last group of its own. The source lacks it; it is added on read
+        # (dev/source_corrections.apply_great_saturday_prefeast). 2007-04-07 is the
+        # Annunciation on Great Saturday, whose seven come first (IR-16).
+        for day, n in ((datetime.date(2026, 4, 4), 16), (datetime.date(2007, 4, 7), 23)):
+            for lang in ("en", "hy"):
+                with self.subTest(day=day, language=lang):
+                    r = self.result(day, lang)
+                    self.assertEqual(r["Source"], "validated-table")
+                    self.assertEqual(len(r["ReadingsList"]), n)
+                    refs = r["ReadingsRefs"]
+                    self.assertEqual([x["citation"] for x in refs[-2:]],
+                                     ["Matthew 28.1-20", "Matthew 28.16-20"])
+                    self.assertEqual(refs[-1]["kind"], "gospel")
+                    self.assertEqual(refs[-1]["printed"], "Matthew 28.16-20")
+                    # The register's day-independent entry (p480.092-093): the KJV lacks
+                    # a plus the 1895 has in 28:18, Nor Ejmiatsin has it.
+                    self.assertEqual([(a["numbering"], a["fit"]) for a in refs[-1]["alignment"]],
+                                     [("kjv", "partial")] if lang == "en" else [("ne", "exact")])
+                    self.assertEqual(
+                        r["ReadingsList"][-1],
+                        "Matthew 28.16-20" if lang == "en"
+                        else "Աւետարան ըստ Մատթէոսի 28.16-20")
+                    shape = self.shape(r["Services"])
+                    self.assertEqual([s for s, _, _ in shape][-2:],
+                                     ["lamplighting", "prefeast"])
+                    self.assertEqual(shape[-1], ("prefeast", None, [(n - 1, None, "rubric")]))
+                    self.assertIn(n - 2, [k for k, _, _ in shape[-2][2]])
 
     def test_names_are_in_the_language_and_nothing_else_is(self):
         def unnamed(services_):

@@ -20,6 +20,7 @@ silently.
 | December 5, Nicholas joined with Gregory | Gregory's canon | Nicholas's canon, Nicholas named first | the Second Volume names Nicholas first (p559.070 and others); IR-2; Etchmiadzin 2026 | `apply_nicholas_joined_saturday`, 2026-12-09 |
 | September 2, the Apostles James and Simon | Thomas's canon | the Tuesday of St. James's fast (from 2.2.1) | the Second Volume's rubric (p567.068-071 and four more); Antelias 2023 | `apply_james_and_simon_readings`, 2026-12-10 |
 | February 13 on the Ghevondians' day (2007, 2012, 2023) | the eve's first reading only | all six of the eve's readings | the canon of the Presentation (p462.056-082) | `apply_presentation_eve_completion` |
+| Great Saturday (all 26 cached, 2001-2026) | ends at the Liturgy's Matthew 28.1-20 | Matthew 28.16-20 as well, last, in the pre-feast office (from 3.0.0) | after the Ճրագալոյց Liturgy the print opens the pre-feast office, «սկսանիցին նախատօնակ առնել անպատճառ», and reads «Աւետարան Մատթ. ԻԸ. 16 … վ. 20» (p480.084-093), its only reading; the Ճաշոց reads the same Gospel in the same office (Ճաշոց PDF p272.062-086). Both Gospels are kept, as printed | `apply_great_saturday_prefeast`, 2026-12-23 |
 | The pre-Lent cohort (Atom, Sukias, Ghevond) | four spans one verse off | the print's spans | First Volume pp. 464-465 | `COHORT_CORRECTIONS` |
 | "Malach" | a misspelt book name | Malachi | | `BOOK_NAME_FIXES` |
 
