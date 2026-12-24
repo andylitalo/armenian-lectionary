@@ -1,0 +1,3412 @@
+[
+ {
+  "id": "feb13-validated-unchanged",
+  "title": "February 13 at the six offsets already validated and left unchanged",
+  "kind": "confirmed",
+  "coordinate": "February 13 = Easter−46, −47, −50, −51, −58, −66",
+  "days_2001_2532": 118,
+  "example_dates": [
+   "2002-02-13",
+   "2003-02-13",
+   "2004-02-13"
+  ],
+  "years_in_served_range": [
+   "2002",
+   "2003",
+   "2004",
+   "2009",
+   "2010",
+   "2013",
+   "2014",
+   "2015",
+   "2018",
+   "2021",
+   "2024",
+   "2025",
+   "2026"
+  ],
+  "year_types": "Easter Mar 31, Apr 1, 4, 5, 12, 20 (types Ժ, Ի, Ծ, Կ, Ն, Վ)",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2002-02-13",
+    "2003-02-13",
+    "2004-02-13",
+    "2009-02-13",
+    "2010-02-13",
+    "2013-02-13",
+    "2014-02-13",
+    "2015-02-13",
+    "2018-02-13",
+    "2021-02-13",
+    "2024-02-13",
+    "2025-02-13",
+    "2026-02-13"
+   ],
+   "name": "Third day of Great Lent",
+   "readings": [
+    "Exodus 1.1-2.10",
+    "Joel 1.14-20",
+    "Leviticus 12.6-8",
+    "Proverbs 8.22-34",
+    "Ezekiel 44.1-2",
+    "Malach 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29",
+    "Luke 2.22-40"
+   ],
+   "note": "The cache carries the day's own readings followed by all six eve readings at each of these offsets, consistently across its years (e.g. 2003, 2014, 2025 at Easter−66)."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Fourth day of the Fast of the Catechumens — Remembrance of the Prophet Jonah",
+   "readings": [
+    "Jonah 1.1-4.11",
+    "Leviticus 12.6-8",
+    "Proverbs 8.22-34",
+    "Ezekiel 44.1-2",
+    "Malachi 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29",
+    "Luke 2.22-40"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Fourth day of the Fast of the Catechumens — Remembrance of the Prophet Jonah",
+   "readings": [
+    "Jonah 1.1-4.11",
+    "Leviticus 12.6-8",
+    "Proverbs 8.22-34",
+    "Ezekiel 44.1-2",
+    "Malachi 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29",
+    "Luke 2.22-40"
+   ]
+  },
+  "difference": "No difference: sacredtradition, the old engine and the new engine serve the same readings (the day's own, then the six eve readings). The print supports all three.",
+  "evidence": [
+   {
+    "role": "the canon fixes the feast to February 14 and opens it on the evening of the 13th",
+    "page": 462,
+    "line_ids": [
+     "p462.052",
+     "p462.053",
+     "p462.054",
+     "p462.055",
+     "p462.056"
+    ],
+    "grabar": [
+     "Իսկ զտօն Քառասնօրեայ Գալստեանն",
+     "քրիստոսի ՚ի տաճարն աստ եդաք,",
+     "որ ասի Տեառնընդառաջ, եւ կատարի",
+     "միշտ ՚ի փետրուարի 14. զոր պարտիս",
+     "այսպէս առնել։ Ի փետրուարի 13 աւուր."
+    ],
+    "english": "Now the feast of the Forty-day Coming of Christ into the temple we have set here, which is called Tearnendaraj [Տեառնընդառաջ, the Presentation of the Lord], and it is always kept on February 14; which you must do thus. On the 13th day of February,",
+    "image_checked": true
+   },
+   {
+    "role": "the canon's readings for the eve (evening of February 13)",
+    "page": 462,
+    "line_ids": [
+     "p462.071",
+     "p462.072",
+     "p462.073",
+     "p462.074",
+     "p462.075",
+     "p462.076",
+     "p462.077",
+     "p462.078",
+     "p462.079",
+     "p462.080",
+     "p462.081",
+     "p462.082"
+    ],
+    "grabar": [
+     "նեցէք զտէր։ Գիրք, Ղեւտացւոց. ԺԲ. 6.",
+     "Եւ ասէ տէր ցմովսէս. վ. 8. եւ սրբեսցի։",
+     "Առակ. Ը. 22. Տէր ստացաւ զիս. վ. 24.",
+     "որ զճանապարհս իմ պահիցէ։ Մարգարէ",
+     "Եզեկ. ԽԴ. 1. Եւ դարձոյց. վ. 2. եւ",
+     "եղիցի փակեալ։ Մարգարէ Մաղաք. Գ. 1.",
+     "Այսպէս ասէ տէր. վ. 4. և որպէս յամսն",
+     "յառաջինս։ Առաքեալն Գաղա. Գ. 24. Ապա",
+     "օրէնքն դաստիարակք. վ. 29. ըստ աւե-",
+     "տեացն ժառանգք։ Ալէ. Օրհնեալ որ գալոց։",
+     "Աւետարան Ղուկ։ Բ. 22. Եւ իբրեւ լը-",
+     "ցան. վ. 40. էին 'ի վերայ նորա։ Քարոզ,"
+    ],
+    "english": "[…bless] the Lord. Book [Գիրք], Leviticus 12:6, 'And the Lord said to Moses', to v. 8, 'and she shall be clean'. Proverbs 8:22, 'The Lord acquired me', to v. 24 [sic], 'who shall keep my ways'. Prophet, Ezekiel 44:1, 'And he turned', to v. 2, 'and it shall be shut'. Prophet, Malachi 3:1, 'Thus says the Lord', to v. 4, 'and as in the former years'. The Apostle, Galatians 3:24, 'So the law was a tutor', to v. 29, 'heirs according to the promise'. Alleluia: 'Blessed is he who is to come'. Gospel, Luke 2:22, 'And when [the days] were fulfilled', to v. 40, 'were upon him'. Proclamation [Քարոզ],",
+    "image_checked": true,
+    "reading_note": "p462.073 prints 'վ. 24'; the explicit it quotes ('որ զճանապարհս իմ պահիցէ') is Proverbs 8:34 in sense (8:32-34), so 24 is a print typo for 34 (already in grabar-ocr corpus/TYPOS.md). p462.080 opened in this pass; the rest earlier."
+   },
+   {
+    "role": "the rubric that decides how February 13 is composed when it is a fast day",
+    "page": 463,
+    "line_ids": [
+     "p463.001",
+     "p463.002",
+     "p463.003",
+     "p463.004",
+     "p463.005",
+     "p463.006",
+     "p463.007",
+     "p463.008",
+     "p463.009"
+    ],
+    "grabar": [
+     "Իսկ եթէ 'ի յառաջաւորի պահոցն հան-",
+     "դիպի, եւ կամ թէ ՚ի մեծի պահոցն, 'ի",
+     "փետրուարի 13 ին, ՚ի Ճաշու ժամուն՝",
+     "զերիս Ողորմեայսն ըստ կարգի աւուրն",
+     "ասասցեն. եւ զաւուր Գիրքն ընթեռնու-",
+     "ցուն. ասասցեն զՀոգւոցն, եւ արձակես-",
+     "ցին. թողլով զԽոնարհեցոն եւ զԱպրե-",
+     "ցոն։ Ապա յերեկոյին Խոնարհեցո եւ Ապ-",
+     "րեցո եւ այլն ըստ վերոյգրեալ խրատուն։"
+    ],
+    "english": "But if it falls in the Fast of the Catechumens [յառաջաւորի պահոցն], or else in the Great Fast, on the 13th of February, at the Midday hour [Ճաշու ժամուն] let them say the three 'Have mercy' [Ողորմեայսն] according to the order of the day, and let them read the day's Books [զաւուր Գիրքն]; let them say the 'For the souls' [Հոգւոցն] and be dismissed, leaving out the 'Bow down' [Խոնարհեցո] and the 'Save' [Ապրեցո]. Then in the evening 'Bow down' and 'Save' and the rest according to the instruction written above.",
+    "image_checked": true
+   },
+   {
+    "role": "the Friday of that fast is the memorial of Jonah, with one reading",
+    "page": 463,
+    "line_ids": [
+     "p463.086",
+     "p463.092",
+     "p464.001"
+    ],
+    "grabar": [
+     "Ուրբաթ օրն յիշատակ է Յովնանու",
+     "Յովնան. Ա. 1. Եւ եղեւ բան տեառն առ",
+     "յովնան, վ. Դ. 11. եւ անասուն բազում։"
+    ],
+    "english": "Friday is the memorial of Jonah the prophet. […] Jonah 1:1, 'And the word of the Lord came to Jonah', to 4:11, 'and much cattle'.",
+    "image_checked": true,
+    "reading_note": "p463.087-091 (hymns and psalm) omitted between the first and second line."
+   },
+   {
+    "role": "Second Volume identity line: type Վ, the memorial of Jonah kept on Thursday the 13th because Friday is the Presentation",
+    "page": 622,
+    "line_ids": [
+     "p622.060",
+     "p622.061",
+     "p622.062"
+    ],
+    "grabar": [
+     "13. Եշ. ԴԿ. Յիշատակ Յովնանու մար-",
+     "գարէին։",
+     "14. Ուր. ԱՁ. Պահոց. Տեառնընդառաջ։"
+    ],
+    "english": "13. Thursday. Tone ԴԿ. Memorial of Jonah the prophet. / 14. Friday. Tone ԱՁ. Fast [Պահոց]. Tearnendaraj.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume identity line: types Ժ, Ի, Ծ, Կ, Ն: February 14",
+    "page": 578,
+    "line_ids": [
+     "p578.003",
+     "p580.025",
+     "p586.064",
+     "p588.050",
+     "p603.071"
+    ],
+    "grabar": [
+     "14. Եշ. ԲԿ. Տեառնընդառաջ։ Տես ըստ",
+     "14. Դշ. ԲՁ. Տեառնընդառաջ։ Տես ըստ",
+     "14. Կիր. ԴԿ. Բուն բարեկենդան։ -",
+     "14. Շբ. Տեառնընդառաջ։",
+     "14. Շբ. Տեառնընդառաջ։"
+    ],
+    "english": "14. Thursday. ԲԿ. Tearnendaraj. See according to […] / 14. Wednesday. ԲՁ. Tearnendaraj. See according to […] / 14. Sunday. ԴԿ. Great Barekendan. — / 14. Saturday. Tearnendaraj. / 14. Saturday. Tearnendaraj.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "The canon puts the eve office on the evening of the 13th unconditionally and, where the day has Books of its own, has them read at Midday first (p463.001-009). The validated entries are exactly that. At Easter−66 the Second Volume itself names Jonah on Thursday the 13th. Before and after are the same.",
+  "status": "confirmed, no change",
+  "decision_needed": null,
+  "confidence": "high"
+ },
+ {
+  "id": "feb13-atom-sukias",
+  "title": "February 13 on the Atomians' Monday with the Sukiasians added (Easter−62)",
+  "kind": "needs-decision",
+  "coordinate": "February 13 = Easter−62",
+  "days_2001_2532": 21,
+  "example_dates": [
+   "2006-02-13",
+   "2017-02-13",
+   "2090-02-13"
+  ],
+  "years_in_served_range": [
+   "2006",
+   "2017"
+  ],
+  "year_types": "Easter Apr 16 (type Պ)",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2006-02-13",
+    "2017-02-13"
+   ],
+   "name": "Saints Atom and his soldiers, and Saints Sukiasians the Martyrs",
+   "readings": [
+    "Wisdom 6.11-20",
+    "Isaiah 18.7-19.7",
+    "St. Paul's Second Epistle to the Corinthians 4.10-5.5",
+    "John 16.1-4",
+    "Leviticus 12.6-8",
+    "Proverbs 8.22-34",
+    "Ezekiel 44.1-2",
+    "Malach 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29",
+    "Luke 2.22-40"
+   ],
+   "note": "Cache years 2006 and 2017 agree with each other: the Atomians' four readings, then the six eve readings. The name carries both the Atomians and the Sukiasians."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Sts. Atom and His Soldiers — Holy Sukiasian Martyrs",
+   "readings": [
+    "Wisdom 6.11-20",
+    "Isaiah 18.7-19.7",
+    "St. Paul's Second Epistle to the Corinthians 4.10-5.5",
+    "John 16.1-4",
+    "Leviticus 12.6-8",
+    "Proverbs 8.22-34",
+    "Ezekiel 44.1-2",
+    "Malachi 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29",
+    "Luke 2.22-40"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Sts. Atom and His Soldiers — Holy Sukiasian Martyrs",
+   "readings": [
+    "Wisdom 6.11-20",
+    "Isaiah 18.7-19.7",
+    "St. Paul's Second Epistle to the Corinthians 4.10-5.5",
+    "John 16.1-4",
+    "Leviticus 12.6-8",
+    "Proverbs 8.22-34",
+    "Ezekiel 44.1-2",
+    "Malachi 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29",
+    "Luke 2.22-40"
+   ]
+  },
+  "difference": "No difference between sacredtradition and the engine (before and after identical). The print names both commemorations on the day but does not say whose proper is read; all three read the Atomians'.",
+  "evidence": [
+   {
+    "role": "Second Volume identity line: type Պ",
+    "page": 613,
+    "line_ids": [
+     "p613.004",
+     "p613.005"
+    ],
+    "grabar": [
+     "13. Բշ. Ատովմեանց. - և Սուքիասանց։",
+     "14. Գշ. Տեառնընդառաջ։"
+    ],
+    "english": "13. Monday. Of the Atomians, — and of the Sukiasians. / 14. Tuesday. Tearnendaraj.",
+    "image_checked": true
+   },
+   {
+    "role": "the canon's readings for the eve (evening of February 13)",
+    "page": 462,
+    "line_ids": [
+     "p462.071",
+     "p462.072",
+     "p462.073",
+     "p462.074",
+     "p462.075",
+     "p462.076",
+     "p462.077",
+     "p462.078",
+     "p462.079",
+     "p462.080",
+     "p462.081",
+     "p462.082"
+    ],
+    "grabar": [
+     "նեցէք զտէր։ Գիրք, Ղեւտացւոց. ԺԲ. 6.",
+     "Եւ ասէ տէր ցմովսէս. վ. 8. եւ սրբեսցի։",
+     "Առակ. Ը. 22. Տէր ստացաւ զիս. վ. 24.",
+     "որ զճանապարհս իմ պահիցէ։ Մարգարէ",
+     "Եզեկ. ԽԴ. 1. Եւ դարձոյց. վ. 2. եւ",
+     "եղիցի փակեալ։ Մարգարէ Մաղաք. Գ. 1.",
+     "Այսպէս ասէ տէր. վ. 4. և որպէս յամսն",
+     "յառաջինս։ Առաքեալն Գաղա. Գ. 24. Ապա",
+     "օրէնքն դաստիարակք. վ. 29. ըստ աւե-",
+     "տեացն ժառանգք։ Ալէ. Օրհնեալ որ գալոց։",
+     "Աւետարան Ղուկ։ Բ. 22. Եւ իբրեւ լը-",
+     "ցան. վ. 40. էին 'ի վերայ նորա։ Քարոզ,"
+    ],
+    "english": "[…bless] the Lord. Book [Գիրք], Leviticus 12:6, 'And the Lord said to Moses', to v. 8, 'and she shall be clean'. Proverbs 8:22, 'The Lord acquired me', to v. 24 [sic], 'who shall keep my ways'. Prophet, Ezekiel 44:1, 'And he turned', to v. 2, 'and it shall be shut'. Prophet, Malachi 3:1, 'Thus says the Lord', to v. 4, 'and as in the former years'. The Apostle, Galatians 3:24, 'So the law was a tutor', to v. 29, 'heirs according to the promise'. Alleluia: 'Blessed is he who is to come'. Gospel, Luke 2:22, 'And when [the days] were fulfilled', to v. 40, 'were upon him'. Proclamation [Քարոզ],",
+    "image_checked": true,
+    "reading_note": "p462.073 prints 'վ. 24'; the explicit it quotes ('որ զճանապարհս իմ պահիցէ') is Proverbs 8:34 in sense (8:32-34), so 24 is a print typo for 34 (already in grabar-ocr corpus/TYPOS.md). p462.080 opened in this pass; the rest earlier."
+   },
+   {
+    "role": "the Atomians' proper as printed (first and last readings shown)",
+    "page": 464,
+    "line_ids": [
+     "p464.051",
+     "p464.052",
+     "p464.058",
+     "p464.059"
+    ],
+    "grabar": [
+     "Իմաս. Զ. 12. Արդ՝ ցանկացարուք. վ.",
+     "21. տանի յարքայութիւն. Մարգարէ",
+     "Յովհ. ԺԶ. 1. Զայս խօսեցայ ընդ ձեզ.",
+     "վ. 5. քանզի ընդ ձեզ էի։"
+    ],
+    "english": "Wisdom 6:12, 'Now therefore desire', to v. 21, 'leads to a kingdom'. Prophet […] John 16:1, 'These things I have spoken to you', to v. 5, 'because I was with you'.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "The Sukiasians' own day is Tuesday (Easter−61), which in type Պ is February 14, so the Second Volume moves them back onto the Atomians' Monday. Neither volume prints which canon's readings are read on a doubled day. The validated entry follows the source site.",
+  "status": "needs maintainer decision (no change built)",
+  "decision_needed": "On a day the Second Volume gives to two commemorations ('X, — and Y'), whose proper is read? Options: (a) the first-named (what the engine and sacredtradition do); (b) both. Recommendation: (a), keep as is; it also governs plan A.",
+  "confidence": "medium: a rubric or current practice for doubled days would settle it"
+ },
+ {
+  "id": "feb13-ghevond-monday-truncated-eve",
+  "title": "February 13 on the Ghevondians' Monday: the eve block cut to one reading (Easter−55) — VALIDATED ENTRY CHANGED",
+  "kind": "corrected",
+  "coordinate": "February 13 = Easter−55 (validated key PrLE 02-13:-55)",
+  "days_2001_2532": 19,
+  "example_dates": [
+   "2012-02-13",
+   "2023-02-13",
+   "2034-02-13"
+  ],
+  "years_in_served_range": [
+   "2012",
+   "2023"
+  ],
+  "year_types": "Easter Apr 9 (type Ճ), common years; leap years with Easter Apr 8",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2012-02-13",
+    "2023-02-13",
+    "2007-02-13"
+   ],
+   "name": "Saints Ghevond the Priest and His Companions",
+   "readings": [
+    "Wisdom 5.15-22",
+    "Isaiah 35.1-2",
+    "Isaiah 61.6-7",
+    "St. Peter's First Epistle General 1.3-9",
+    "Luke 12.4-10",
+    "Leviticus 12.6-8"
+   ],
+   "readings_by_date": {
+    "2007-02-13": [
+     "Wisdom 5.15-22",
+     "Isaiah 35.1-2",
+     "Isaiah 61.6-7",
+     "St. Peter's First Epistle General 1.3-9",
+     "Luke 12.4-10",
+     "Leviticus 12.6-8"
+    ],
+    "2012-02-13": [
+     "Wisdom 5.15-22",
+     "Isaiah 35.1-2",
+     "Isaiah 61.6-7",
+     "St. Peter's First Epistle General 1.3-9",
+     "Luke 12.4-10",
+     "Leviticus 12.6-8"
+    ],
+    "2023-02-13": [
+     "Wisdom 5.15-22",
+     "Isaiah 35.1-2",
+     "Isaiah 61.6-7",
+     "St. Peter's First Epistle General 1.3-9",
+     "Luke 12.4-10",
+     "Leviticus 12.6-8"
+    ]
+   },
+   "note": "2012 and 2023 (Easter−55) and 2007 (Easter−54, the Ghevondians' own Tuesday) carry the identical record: the Ghevondians' five readings and then only 'Leviticus 12.6-8'. On the other 23 cached February 13ths the site prints all six eve readings after the day's own (e.g. 2006: Atomians' four + six; 2003: Jonah + six). So the site is inconsistent with itself: one record, reused on the three Ghevondian years, stops after the first eve reading."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Sts. Ghevond the Priest and His Companions",
+   "readings": [
+    "Wisdom 5.15-22",
+    "Isaiah 35.1-2",
+    "Isaiah 61.6-7",
+    "St. Peter's First Epistle General 1.3-9",
+    "Luke 12.4-10",
+    "Leviticus 12.6-8"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Sts. Ghevond the Priest and His Companions",
+   "readings": [
+    "Wisdom 5.15-22",
+    "Isaiah 35.1-2",
+    "Isaiah 61.6-7",
+    "St. Peter's First Epistle General 1.3-9",
+    "Luke 12.4-10",
+    "Leviticus 12.6-8",
+    "Proverbs 8.22-34",
+    "Ezekiel 44.1-2",
+    "Malachi 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29",
+    "Luke 2.22-40"
+   ]
+  },
+  "difference": "sacredtradition and the old engine: Wisdom 5.15-22; Isaiah 35.1-2; Isaiah 61.6-7; 1 Peter 1.3-9; Luke 12.4-10; Leviticus 12.6-8 (six readings; the eve has no Prophets, no Apostle, no Gospel). New engine: the same five Ghevondian readings, then all six eve readings (adds Proverbs 8.22-34; Ezekiel 44.1-2; Malachi 3.1-4; Galatians 3.24-29; Luke 2.22-40). Nothing dropped or reordered. The print supports the new engine: it prescribes the six-reading eve for every February 13 and has no shortened form.",
+  "evidence": [
+   {
+    "role": "the canon fixes the feast to February 14 and opens it on the evening of the 13th",
+    "page": 462,
+    "line_ids": [
+     "p462.052",
+     "p462.053",
+     "p462.054",
+     "p462.055",
+     "p462.056"
+    ],
+    "grabar": [
+     "Իսկ զտօն Քառասնօրեայ Գալստեանն",
+     "քրիստոսի ՚ի տաճարն աստ եդաք,",
+     "որ ասի Տեառնընդառաջ, եւ կատարի",
+     "միշտ ՚ի փետրուարի 14. զոր պարտիս",
+     "այսպէս առնել։ Ի փետրուարի 13 աւուր."
+    ],
+    "english": "Now the feast of the Forty-day Coming of Christ into the temple we have set here, which is called Tearnendaraj [Տեառնընդառաջ, the Presentation of the Lord], and it is always kept on February 14; which you must do thus. On the 13th day of February,",
+    "image_checked": true
+   },
+   {
+    "role": "the canon's readings for the eve (evening of February 13)",
+    "page": 462,
+    "line_ids": [
+     "p462.071",
+     "p462.072",
+     "p462.073",
+     "p462.074",
+     "p462.075",
+     "p462.076",
+     "p462.077",
+     "p462.078",
+     "p462.079",
+     "p462.080",
+     "p462.081",
+     "p462.082"
+    ],
+    "grabar": [
+     "նեցէք զտէր։ Գիրք, Ղեւտացւոց. ԺԲ. 6.",
+     "Եւ ասէ տէր ցմովսէս. վ. 8. եւ սրբեսցի։",
+     "Առակ. Ը. 22. Տէր ստացաւ զիս. վ. 24.",
+     "որ զճանապարհս իմ պահիցէ։ Մարգարէ",
+     "Եզեկ. ԽԴ. 1. Եւ դարձոյց. վ. 2. եւ",
+     "եղիցի փակեալ։ Մարգարէ Մաղաք. Գ. 1.",
+     "Այսպէս ասէ տէր. վ. 4. և որպէս յամսն",
+     "յառաջինս։ Առաքեալն Գաղա. Գ. 24. Ապա",
+     "օրէնքն դաստիարակք. վ. 29. ըստ աւե-",
+     "տեացն ժառանգք։ Ալէ. Օրհնեալ որ գալոց։",
+     "Աւետարան Ղուկ։ Բ. 22. Եւ իբրեւ լը-",
+     "ցան. վ. 40. էին 'ի վերայ նորա։ Քարոզ,"
+    ],
+    "english": "[…bless] the Lord. Book [Գիրք], Leviticus 12:6, 'And the Lord said to Moses', to v. 8, 'and she shall be clean'. Proverbs 8:22, 'The Lord acquired me', to v. 24 [sic], 'who shall keep my ways'. Prophet, Ezekiel 44:1, 'And he turned', to v. 2, 'and it shall be shut'. Prophet, Malachi 3:1, 'Thus says the Lord', to v. 4, 'and as in the former years'. The Apostle, Galatians 3:24, 'So the law was a tutor', to v. 29, 'heirs according to the promise'. Alleluia: 'Blessed is he who is to come'. Gospel, Luke 2:22, 'And when [the days] were fulfilled', to v. 40, 'were upon him'. Proclamation [Քարոզ],",
+    "image_checked": true,
+    "reading_note": "p462.073 prints 'վ. 24'; the explicit it quotes ('որ զճանապարհս իմ պահիցէ') is Proverbs 8:34 in sense (8:32-34), so 24 is a print typo for 34 (already in grabar-ocr corpus/TYPOS.md). p462.080 opened in this pass; the rest earlier."
+   },
+   {
+    "role": "the rubric that decides how February 13 is composed when it is a fast day",
+    "page": 463,
+    "line_ids": [
+     "p463.001",
+     "p463.002",
+     "p463.003",
+     "p463.004",
+     "p463.005",
+     "p463.006",
+     "p463.007",
+     "p463.008",
+     "p463.009"
+    ],
+    "grabar": [
+     "Իսկ եթէ 'ի յառաջաւորի պահոցն հան-",
+     "դիպի, եւ կամ թէ ՚ի մեծի պահոցն, 'ի",
+     "փետրուարի 13 ին, ՚ի Ճաշու ժամուն՝",
+     "զերիս Ողորմեայսն ըստ կարգի աւուրն",
+     "ասասցեն. եւ զաւուր Գիրքն ընթեռնու-",
+     "ցուն. ասասցեն զՀոգւոցն, եւ արձակես-",
+     "ցին. թողլով զԽոնարհեցոն եւ զԱպրե-",
+     "ցոն։ Ապա յերեկոյին Խոնարհեցո եւ Ապ-",
+     "րեցո եւ այլն ըստ վերոյգրեալ խրատուն։"
+    ],
+    "english": "But if it falls in the Fast of the Catechumens [յառաջաւորի պահոցն], or else in the Great Fast, on the 13th of February, at the Midday hour [Ճաշու ժամուն] let them say the three 'Have mercy' [Ողորմեայսն] according to the order of the day, and let them read the day's Books [զաւուր Գիրքն]; let them say the 'For the souls' [Հոգւոցն] and be dismissed, leaving out the 'Bow down' [Խոնարհեցո] and the 'Save' [Ապրեցո]. Then in the evening 'Bow down' and 'Save' and the rest according to the instruction written above.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume identity line: type Ճ: the Ghevondians moved from Tuesday to Monday the 13th",
+    "page": 597,
+    "line_ids": [
+     "p597.049",
+     "p597.050"
+    ],
+    "grabar": [
+     "13. Բշ. Ղեւոնդեանց։",
+     "14. Գշ. Տեառնընդառաջ։"
+    ],
+    "english": "13. Monday. Of the Ghevondians. / 14. Tuesday. Tearnendaraj.",
+    "image_checked": true
+   },
+   {
+    "role": "the Ghevondians' proper, first reading (shows the day's own Books are untouched)",
+    "page": 465,
+    "line_ids": [
+     "p465.048",
+     "p465.049",
+     "p465.050"
+    ],
+    "grabar": [
+     "Սաղ. Քահանայք քո։ Առակ. Իմաս. Ե.",
+     "16. Բայց արդարք. վ. 23. ողողեսցեն",
+     "անխնայ։ Մարգարէ Եսայ. ԼԵ. 1. Ուրախ"
+    ],
+    "english": "Psalm: 'Your priests'. Proverbs [Առակ.]: Wisdom 5:16, 'But the righteous', to v. 23, 'shall overflow without mercy'. Prophet, Isaiah 35:1, 'Rejoice' […]",
+    "image_checked": true,
+    "reading_note": "p465.049: the first transcription variant reads 'ողոդեսցեն'; the image shows 'ողողեսցեն'."
+   }
+  ],
+  "reasoning": "1. The canon keeps the Presentation 'always on February 14' and sets its eve office on the evening of the 13th with six readings (p462.052-056, .071-082). 2. Its only provision for the day it meets is that the day's Books are read at Midday and the eve office follows in the evening (p463.001-009); it prints no abbreviated eve. 3. The Second Volume names the Ghevondians on Monday the 13th in type Ճ and changes nothing else (p597.049). 4. A lone Leviticus 12.6-8, with no Gospel, is not an office the book describes, and the site itself prints the full six on every other February 13. 5. So the site's record is treated as cut short. It is completed on read (dev/source_corrections.py, PRESENTATION_EVE_TRUNCATED, applied only when the readings end with Leviticus 12.6-8 and carry none of the other five) and the table rebuilt. Inferred, not printed: that the truncation is an upstream data defect and not a deliberate local practice.",
+  "status": "built on this branch (310d974)",
+  "decision_needed": "Follow the print (six eve readings on the Ghevondians' day) or sacredtradition (Leviticus 12.6-8 only)? This is the one validated-table entry this branch changes. Recommendation: the print. To revert: drop the three dates from PRESENTATION_EVE_TRUNCATED and rerun dev/build_table.py.",
+  "confidence": "medium-high: the canon is unambiguous; what would raise it is confirmation that the site's three-year truncation is a data defect (e.g. the Armenian-language page for those dates, or a parish Ճաշոց for 2023-02-13)"
+ },
+ {
+  "id": "feb13-ghevond-tuesday",
+  "title": "February 13 on the Ghevondians' own Tuesday (Easter−54)",
+  "kind": "promoted",
+  "coordinate": "February 13 = Easter−54",
+  "days_2001_2532": 16,
+  "example_dates": [
+   "2007-02-13",
+   "2080-02-13",
+   "2091-02-13"
+  ],
+  "years_in_served_range": [
+   "2007"
+  ],
+  "year_types": "Easter Apr 8 (type Ղ), common years; leap years with Easter Apr 7",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2007-02-13"
+   ],
+   "name": "Saints Ghevond the Priest and His Companions",
+   "readings": [
+    "Wisdom 5.15-22",
+    "Isaiah 35.1-2",
+    "Isaiah 61.6-7",
+    "St. Peter's First Epistle General 1.3-9",
+    "Luke 12.4-10",
+    "Leviticus 12.6-8"
+   ],
+   "note": "One cached year (2007). It carries the same truncated record as 2012 and 2023: the Ghevondians' five readings then only 'Leviticus 12.6-8'."
+  },
+  "engine_before": {
+   "source": "generative-composite",
+   "confidence": "best-guess",
+   "name": "Sts. Ghevond the Priest and His Companions",
+   "readings": [
+    "Wisdom 5.15-22",
+    "Isaiah 35.1-2",
+    "Isaiah 61.6-7",
+    "St. Peter's First Epistle General 1.3-9",
+    "Luke 12.4-10",
+    "Leviticus 12.6-8",
+    "Proverbs 8.22-34",
+    "Ezekiel 44.1-2",
+    "Malachi 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29",
+    "Luke 2.22-40"
+   ]
+  },
+  "engine_after": {
+   "source": "first-volume-composite",
+   "confidence": "source-derived",
+   "name": "Sts. Ghevond the Priest and His Companions",
+   "readings": [
+    "Wisdom 5.15-22",
+    "Isaiah 35.1-2",
+    "Isaiah 61.6-7",
+    "St. Peter's First Epistle General 1.3-9",
+    "Luke 12.4-10",
+    "Leviticus 12.6-8",
+    "Proverbs 8.22-34",
+    "Ezekiel 44.1-2",
+    "Malachi 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29",
+    "Luke 2.22-40"
+   ]
+  },
+  "difference": "sacredtradition (2007): five Ghevondian readings + Leviticus 12.6-8 only. Engine before and after: the five + all six eve readings (same readings; Source changes from generative-composite/best-guess to first-volume-composite/source-derived). The engine already differed from the site here before this branch; the print supports the engine.",
+  "evidence": [
+   {
+    "role": "the canon's readings for the eve (evening of February 13)",
+    "page": 462,
+    "line_ids": [
+     "p462.071",
+     "p462.072",
+     "p462.073",
+     "p462.074",
+     "p462.075",
+     "p462.076",
+     "p462.077",
+     "p462.078",
+     "p462.079",
+     "p462.080",
+     "p462.081",
+     "p462.082"
+    ],
+    "grabar": [
+     "նեցէք զտէր։ Գիրք, Ղեւտացւոց. ԺԲ. 6.",
+     "Եւ ասէ տէր ցմովսէս. վ. 8. եւ սրբեսցի։",
+     "Առակ. Ը. 22. Տէր ստացաւ զիս. վ. 24.",
+     "որ զճանապարհս իմ պահիցէ։ Մարգարէ",
+     "Եզեկ. ԽԴ. 1. Եւ դարձոյց. վ. 2. եւ",
+     "եղիցի փակեալ։ Մարգարէ Մաղաք. Գ. 1.",
+     "Այսպէս ասէ տէր. վ. 4. և որպէս յամսն",
+     "յառաջինս։ Առաքեալն Գաղա. Գ. 24. Ապա",
+     "օրէնքն դաստիարակք. վ. 29. ըստ աւե-",
+     "տեացն ժառանգք։ Ալէ. Օրհնեալ որ գալոց։",
+     "Աւետարան Ղուկ։ Բ. 22. Եւ իբրեւ լը-",
+     "ցան. վ. 40. էին 'ի վերայ նորա։ Քարոզ,"
+    ],
+    "english": "[…bless] the Lord. Book [Գիրք], Leviticus 12:6, 'And the Lord said to Moses', to v. 8, 'and she shall be clean'. Proverbs 8:22, 'The Lord acquired me', to v. 24 [sic], 'who shall keep my ways'. Prophet, Ezekiel 44:1, 'And he turned', to v. 2, 'and it shall be shut'. Prophet, Malachi 3:1, 'Thus says the Lord', to v. 4, 'and as in the former years'. The Apostle, Galatians 3:24, 'So the law was a tutor', to v. 29, 'heirs according to the promise'. Alleluia: 'Blessed is he who is to come'. Gospel, Luke 2:22, 'And when [the days] were fulfilled', to v. 40, 'were upon him'. Proclamation [Քարոզ],",
+    "image_checked": true,
+    "reading_note": "p462.073 prints 'վ. 24'; the explicit it quotes ('որ զճանապարհս իմ պահիցէ') is Proverbs 8:34 in sense (8:32-34), so 24 is a print typo for 34 (already in grabar-ocr corpus/TYPOS.md). p462.080 opened in this pass; the rest earlier."
+   },
+   {
+    "role": "the rubric that decides how February 13 is composed when it is a fast day",
+    "page": 463,
+    "line_ids": [
+     "p463.001",
+     "p463.002",
+     "p463.003",
+     "p463.004",
+     "p463.005",
+     "p463.006",
+     "p463.007",
+     "p463.008",
+     "p463.009"
+    ],
+    "grabar": [
+     "Իսկ եթէ 'ի յառաջաւորի պահոցն հան-",
+     "դիպի, եւ կամ թէ ՚ի մեծի պահոցն, 'ի",
+     "փետրուարի 13 ին, ՚ի Ճաշու ժամուն՝",
+     "զերիս Ողորմեայսն ըստ կարգի աւուրն",
+     "ասասցեն. եւ զաւուր Գիրքն ընթեռնու-",
+     "ցուն. ասասցեն զՀոգւոցն, եւ արձակես-",
+     "ցին. թողլով զԽոնարհեցոն եւ զԱպրե-",
+     "ցոն։ Ապա յերեկոյին Խոնարհեցո եւ Ապ-",
+     "րեցո եւ այլն ըստ վերոյգրեալ խրատուն։"
+    ],
+    "english": "But if it falls in the Fast of the Catechumens [յառաջաւորի պահոցն], or else in the Great Fast, on the 13th of February, at the Midday hour [Ճաշու ժամուն] let them say the three 'Have mercy' [Ողորմեայսն] according to the order of the day, and let them read the day's Books [զաւուր Գիրքն]; let them say the 'For the souls' [Հոգւոցն] and be dismissed, leaving out the 'Bow down' [Խոնարհեցո] and the 'Save' [Ապրեցո]. Then in the evening 'Bow down' and 'Save' and the rest according to the instruction written above.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume identity line: type Ղ",
+    "page": 595,
+    "line_ids": [
+     "p595.032"
+    ],
+    "grabar": [
+     "14. Դշ. Տեառնընդառաջ։"
+    ],
+    "english": "14. Wednesday. Tearnendaraj.",
+    "image_checked": true
+   },
+   {
+    "role": "the Ghevondians' proper, first reading",
+    "page": 465,
+    "line_ids": [
+     "p465.048",
+     "p465.049",
+     "p465.050"
+    ],
+    "grabar": [
+     "Սաղ. Քահանայք քո։ Առակ. Իմաս. Ե.",
+     "16. Բայց արդարք. վ. 23. ողողեսցեն",
+     "անխնայ։ Մարգարէ Եսայ. ԼԵ. 1. Ուրախ"
+    ],
+    "english": "Psalm: 'Your priests'. Proverbs: Wisdom 5:16, 'But the righteous', to v. 23, 'shall overflow without mercy'. Prophet, Isaiah 35:1, 'Rejoice' […]",
+    "image_checked": true,
+    "reading_note": "p465.049 image reads 'ողողեսցեն'."
+   }
+  ],
+  "reasoning": "Same argument as the Easter−55 case: the canon knows no one-reading eve. This offset was never in the validated table (seen once), so no validated entry is involved; the cache comparison for 2007 is made against the source as completed on read.",
+  "status": "built on this branch (310d974)",
+  "decision_needed": "Same question as the Easter−55 case; one decision covers both.",
+  "confidence": "medium-high, as for Easter−55"
+ },
+ {
+  "id": "feb13-promoted-rule",
+  "title": "February 13 at the 26 other offsets: best guess promoted to source-derived",
+  "kind": "promoted",
+  "coordinate": "February 13 = Easter−37 … −70, except the offsets in the other February 13 cases",
+  "days_2001_2532": 353,
+  "example_dates": [
+   "2001-02-13",
+   "2005-02-13",
+   "2008-02-13"
+  ],
+  "years_in_served_range": [
+   "2001",
+   "2005",
+   "2008",
+   "2011",
+   "2016",
+   "2019",
+   "2020",
+   "2022",
+   "2027"
+  ],
+  "year_types": "All year types Ա–Ւ not listed separately; Easter−38 (type Բ) has no year in 2001–2532",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2001-02-13",
+    "2005-02-13",
+    "2008-02-13",
+    "2011-02-13",
+    "2016-02-13",
+    "2019-02-13",
+    "2020-02-13",
+    "2022-02-13"
+   ],
+   "name": "Saints Sukiasians the Martyrs",
+   "readings": [
+    "Proverbs 22.1-12",
+    "Isaiah 56.6-7",
+    "St. Paul's Epistle to the Hebrews 11.32-40",
+    "Luke 12.4-9",
+    "Leviticus 12.6-8",
+    "Proverbs 8.22-34",
+    "Ezekiel 44.1-2",
+    "Malach 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29",
+    "Luke 2.22-40"
+   ],
+   "note": "The cached years at these offsets all carry the day's own readings followed by the six eve readings; the engine matches each exactly except 2001, where the site numbers the Sukiasians' Gospel Luke 12.4-9 and the print (and engine) 12.4-8 — see the versification case."
+  },
+  "engine_before": {
+   "source": "generative-composite",
+   "confidence": "best-guess",
+   "name": "Holy Sukiasian Martyrs",
+   "readings": [
+    "Proverbs 22.1-12",
+    "Isaiah 56.6-7",
+    "St. Paul's Epistle to the Hebrews 11.32-40",
+    "Luke 12.4-8",
+    "Leviticus 12.6-8",
+    "Proverbs 8.22-34",
+    "Ezekiel 44.1-2",
+    "Malachi 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29",
+    "Luke 2.22-40"
+   ]
+  },
+  "engine_after": {
+   "source": "first-volume-composite",
+   "confidence": "source-derived",
+   "name": "Holy Sukiasian Martyrs",
+   "readings": [
+    "Proverbs 22.1-12",
+    "Isaiah 56.6-7",
+    "St. Paul's Epistle to the Hebrews 11.32-40",
+    "Luke 12.4-8",
+    "Leviticus 12.6-8",
+    "Proverbs 8.22-34",
+    "Ezekiel 44.1-2",
+    "Malachi 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29",
+    "Luke 2.22-40"
+   ]
+  },
+  "difference": "Readings unchanged between old and new engine on all of these days; only Source/Confidence change (generative-composite/best-guess → first-volume-composite/source-derived) and the Note. The print supports the composition.",
+  "evidence": [
+   {
+    "role": "the canon fixes the feast to February 14 and opens it on the evening of the 13th",
+    "page": 462,
+    "line_ids": [
+     "p462.052",
+     "p462.053",
+     "p462.054",
+     "p462.055",
+     "p462.056"
+    ],
+    "grabar": [
+     "Իսկ զտօն Քառասնօրեայ Գալստեանն",
+     "քրիստոսի ՚ի տաճարն աստ եդաք,",
+     "որ ասի Տեառնընդառաջ, եւ կատարի",
+     "միշտ ՚ի փետրուարի 14. զոր պարտիս",
+     "այսպէս առնել։ Ի փետրուարի 13 աւուր."
+    ],
+    "english": "Now the feast of the Forty-day Coming of Christ into the temple we have set here, which is called Tearnendaraj [Տեառնընդառաջ, the Presentation of the Lord], and it is always kept on February 14; which you must do thus. On the 13th day of February,",
+    "image_checked": true
+   },
+   {
+    "role": "the canon's readings for the eve (evening of February 13)",
+    "page": 462,
+    "line_ids": [
+     "p462.071",
+     "p462.072",
+     "p462.073",
+     "p462.074",
+     "p462.075",
+     "p462.076",
+     "p462.077",
+     "p462.078",
+     "p462.079",
+     "p462.080",
+     "p462.081",
+     "p462.082"
+    ],
+    "grabar": [
+     "նեցէք զտէր։ Գիրք, Ղեւտացւոց. ԺԲ. 6.",
+     "Եւ ասէ տէր ցմովսէս. վ. 8. եւ սրբեսցի։",
+     "Առակ. Ը. 22. Տէր ստացաւ զիս. վ. 24.",
+     "որ զճանապարհս իմ պահիցէ։ Մարգարէ",
+     "Եզեկ. ԽԴ. 1. Եւ դարձոյց. վ. 2. եւ",
+     "եղիցի փակեալ։ Մարգարէ Մաղաք. Գ. 1.",
+     "Այսպէս ասէ տէր. վ. 4. և որպէս յամսն",
+     "յառաջինս։ Առաքեալն Գաղա. Գ. 24. Ապա",
+     "օրէնքն դաստիարակք. վ. 29. ըստ աւե-",
+     "տեացն ժառանգք։ Ալէ. Օրհնեալ որ գալոց։",
+     "Աւետարան Ղուկ։ Բ. 22. Եւ իբրեւ լը-",
+     "ցան. վ. 40. էին 'ի վերայ նորա։ Քարոզ,"
+    ],
+    "english": "[…bless] the Lord. Book [Գիրք], Leviticus 12:6, 'And the Lord said to Moses', to v. 8, 'and she shall be clean'. Proverbs 8:22, 'The Lord acquired me', to v. 24 [sic], 'who shall keep my ways'. Prophet, Ezekiel 44:1, 'And he turned', to v. 2, 'and it shall be shut'. Prophet, Malachi 3:1, 'Thus says the Lord', to v. 4, 'and as in the former years'. The Apostle, Galatians 3:24, 'So the law was a tutor', to v. 29, 'heirs according to the promise'. Alleluia: 'Blessed is he who is to come'. Gospel, Luke 2:22, 'And when [the days] were fulfilled', to v. 40, 'were upon him'. Proclamation [Քարոզ],",
+    "image_checked": true,
+    "reading_note": "p462.073 prints 'վ. 24'; the explicit it quotes ('որ զճանապարհս իմ պահիցէ') is Proverbs 8:34 in sense (8:32-34), so 24 is a print typo for 34 (already in grabar-ocr corpus/TYPOS.md). p462.080 opened in this pass; the rest earlier."
+   },
+   {
+    "role": "the rubric that decides how February 13 is composed when it is a fast day",
+    "page": 463,
+    "line_ids": [
+     "p463.001",
+     "p463.002",
+     "p463.003",
+     "p463.004",
+     "p463.005",
+     "p463.006",
+     "p463.007",
+     "p463.008",
+     "p463.009"
+    ],
+    "grabar": [
+     "Իսկ եթէ 'ի յառաջաւորի պահոցն հան-",
+     "դիպի, եւ կամ թէ ՚ի մեծի պահոցն, 'ի",
+     "փետրուարի 13 ին, ՚ի Ճաշու ժամուն՝",
+     "զերիս Ողորմեայսն ըստ կարգի աւուրն",
+     "ասասցեն. եւ զաւուր Գիրքն ընթեռնու-",
+     "ցուն. ասասցեն զՀոգւոցն, եւ արձակես-",
+     "ցին. թողլով զԽոնարհեցոն եւ զԱպրե-",
+     "ցոն։ Ապա յերեկոյին Խոնարհեցո եւ Ապ-",
+     "րեցո եւ այլն ըստ վերոյգրեալ խրատուն։"
+    ],
+    "english": "But if it falls in the Fast of the Catechumens [յառաջաւորի պահոցն], or else in the Great Fast, on the 13th of February, at the Midday hour [Ճաշու ժամուն] let them say the three 'Have mercy' [Ողորմեայսն] according to the order of the day, and let them read the day's Books [զաւուր Գիրքն]; let them say the 'For the souls' [Հոգւոցն] and be dismissed, leaving out the 'Bow down' [Խոնարհեցո] and the 'Save' [Ապրեցո]. Then in the evening 'Bow down' and 'Save' and the rest according to the instruction written above.",
+    "image_checked": true
+   },
+   {
+    "role": "the Fast of the Catechumens has no feasts and no readings",
+    "page": 463,
+    "line_ids": [
+     "p463.076",
+     "p463.077"
+    ],
+    "grabar": [
+     "Եւ ապա պահք Առաջաւորին,",
+     "եւ տօնք ոչ գոն։"
+    ],
+    "english": "And then the Fast of the Catechumens [պահք Առաջաւորին], and there are no feasts.",
+    "image_checked": true
+   },
+   {
+    "role": "…and its Midday office has no readings",
+    "page": 463,
+    "line_ids": [
+     "p463.081",
+     "p463.082",
+     "p463.083"
+    ],
+    "grabar": [
+     "գի պահոց։ Ի Ճաշու զերեք Ողորմեայսն",
+     "միայն ասա, ապա Հոգւոց, եւ ոչ զայլ",
+     "ինչ, զի ընթերցմունք ոչ գոն։ Իսկ յԵ-"
+    ],
+    "english": "[…the order] of the fast. At Midday [Ճաշու] say only the three 'Have mercy', then 'For the souls', and nothing else, for there are no readings [ընթերցմունք ոչ գոն]. But in the ev[ening…",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume identity line: February 14 (and 13 where printed) in types Ա, Բ, Գ, Զ, Է, Թ, Լ, Խ",
+    "page": 557,
+    "line_ids": [
+     "p557.038",
+     "p560.048",
+     "p562.028",
+     "p569.007",
+     "p571.022",
+     "p575.076",
+     "p582.039",
+     "p584.038",
+     "p584.039"
+    ],
+    "grabar": [
+     "14. Շբ. ԳՁ. պահոց. Տեառնընդառաջ։",
+     "14. Ուր. ԲԿ. Պահոց։ Տեառնընդառաջ։",
+     "14. Եշ. ԲՁ. Պահոց։ Տեառնընդառաջ։",
+     "14. Բշ. ԴԿ. Պահոց։ Տեառնընդառաջ։",
+     "14. Կիր. ԴՁ. Երկրորդ մեծի պահոց։",
+     "14. Ուր. ԳՁ. Տեառնընդառաջ։",
+     "14. Գշ. ԱԿ. Տեառնընդառաջ։",
+     "13. Կիր. ԴԿ. Բուն բարեկենդան։",
+     "14. Բշ. ԱՁ. Տեառնընդառաջ։ Տես ըստ"
+    ],
+    "english": "14. Saturday. ԳՁ. fast. Tearnendaraj. / 14. Friday. ԲԿ. Fast. Tearnendaraj. / 14. Thursday. ԲՁ. Fast. Tearnendaraj. / 14. Monday. ԴԿ. Fast. Tearnendaraj. / 14. Sunday. ԴՁ. Second [Sunday] of the Great Fast. / 14. Friday. ԳՁ. Tearnendaraj. / 14. Tuesday. ԱԿ. Tearnendaraj. / 13. Sunday. ԴԿ. Great Barekendan. / 14. Monday. ԱՁ. Tearnendaraj. See according to […]",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume identity line: types Հ, Մ, Յ, Շ, Չ, Ջ, Ռ, Ս",
+    "page": 591,
+    "line_ids": [
+     "p591.009",
+     "p599.044",
+     "p602.001",
+     "p606.023",
+     "p610.055",
+     "p615.030",
+     "p615.032",
+     "p617.051",
+     "p619.062"
+    ],
+    "grabar": [
+     "14. Ուր. Տեառնընդառաջ։",
+     "14. Բշ. Տեառնընդառաջ։",
+     "14. Կիր. Տեառնընդառաջ։",
+     "14. Ուր. Տեառնընդառաջ։",
+     "14. Դշ. Տեառնընդառաջ։",
+     "13. Կիր. ԲՁ. Համբ. բձ. Սքանչելի կա-",
+     "14. Բշ. ԲԿ. Տեառնընդառաջ։",
+     "14. Կիր. Տեառնընդառաջ։",
+     "14. Շբ. Տեառնընդառաջ։"
+    ],
+    "english": "14. Friday. Tearnendaraj. / 14. Monday. Tearnendaraj. / 14. Sunday. Tearnendaraj. / 14. Friday. Tearnendaraj. / 14. Wednesday. Tearnendaraj. / 13. Sunday. ԲՁ. Evening hymn [Համբ.] ԲՁ 'The wondrous wo[men]' / 14. Monday. ԲԿ. Tearnendaraj. / 14. Sunday. Tearnendaraj. / 14. Saturday. Tearnendaraj.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume identity line: types Տ, Ր, Ց, Ւ (February 13 inside or on the eve of the Fast of the Catechumens)",
+    "page": 625,
+    "line_ids": [
+     "p625.011",
+     "p628.008",
+     "p630.067",
+     "p630.070",
+     "p633.037",
+     "p633.038",
+     "p633.039",
+     "p633.040"
+    ],
+    "grabar": [
+     "14. Եշ. ԴԿ. Պահոց. Տեառնընդառաջ։",
+     "14. Դշ. ԴՁ. Պահոց. Տեառնընդառաջ։",
+     "13. Բշ. ԳՁ. Պահք Առաջաւորաց։ Հարց",
+     "14. Գշ. ԳԿ. Պահոց. Տեառնընդառաջ։",
+     "13. Կիր. ԲԿ. Հինգերորդ։ Համբ. բկ.",
+     "Ըղյարութիւն Քրիստոսի։ Բարե-",
+     "կենդան Առաջաւորաց։",
+     "14. Բշ. ԳՁ. Պահոց. Տեառնընդառաջ։"
+    ],
+    "english": "14. Thursday. ԴԿ. Fast. Tearnendaraj. / 14. Wednesday. ԴՁ. Fast. Tearnendaraj. / 13. Monday. ԳՁ. Fast of the Catechumens. Fathers' hymn [Հարց] / 14. Tuesday. ԳԿ. Fast. Tearnendaraj. / 13. Sunday. ԲԿ. Fifth. Evening hymn ԲԿ / 'The resurrection of Christ'. Bare- / kendan of the Catechumens. / 14. Monday. ԳՁ. Fast. Tearnendaraj.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume identity line: types Դ and Ե (weekday misprinted on both, see the print-typo cases)",
+    "page": 564,
+    "line_ids": [
+     "p564.033",
+     "p566.069"
+    ],
+    "grabar": [
+     "14. Եշ. ԱԿ. Տեառնընդառաջ։ Տես ըստ",
+     "14. Դշ. ԱՁ. Տեառնընդառաջ։ Տես ըստ"
+    ],
+    "english": "14. Thursday [sic, for Wednesday]. ԱԿ. Tearnendaraj. See according to […] / 14. Wednesday [sic, for Tuesday]. ԱՁ. Tearnendaraj. See according to […]",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "The engine composed these days as base ++ eve block and labelled the result a best guess because the cache saw each offset at most once. The canon states that composition directly (p463.001-009 for fast days; the eve office itself is unconditional), so the rule is the book's. In every one of these year types the Second Volume prints nothing on February 13 that differs from the First Volume's movable day (checked on the lines quoted; where it prints only February 14, the 13th follows the First Volume by the preface rule). The days are therefore source-derived. They are not called validated, which in this engine means cross-year agreement with the cache. Not opened on images in this pass: the First Volume propers of each base day (pp.464-466 and the Lenten weekdays); those readings come from the validated movable-day entries and were not changed.",
+  "status": "built on this branch (310d974)",
+  "decision_needed": "Accept the new Source value 'first-volume-composite' (Confidence 'source-derived') for these days? Consumers switching on Source must add it. Recommendation: yes.",
+  "confidence": "high for the composition; medium for each base day's own readings, which rest on the existing validated entries"
+ },
+ {
+  "id": "feb13-thaddeus-withheld",
+  "title": "February 13 with Easter on April 25: Thaddeus and Sandukht, then the eve (Easter−71)",
+  "kind": "served-from-withheld",
+  "coordinate": "February 13 = Easter−71",
+  "days_2001_2532": 5,
+  "example_dates": [
+   "2038-02-13",
+   "2190-02-13",
+   "2258-02-13"
+  ],
+  "years_in_served_range": [],
+  "year_types": "Easter Apr 25, common years (type Փ)",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "No cached year has Easter on April 25 (the nearest is 2011, Easter April 24, where February 13 is the Barekendan Sunday)."
+  },
+  "engine_before": {
+   "source": "algorithmic-estimate",
+   "confidence": null,
+   "name": "Feast (day not yet in validated table)",
+   "readings": []
+  },
+  "engine_after": {
+   "source": "first-volume-composite",
+   "confidence": "source-derived",
+   "name": "Sts. Thaddeus Apostle of Armenia and Sandoukht the Virgin",
+   "readings": [
+    "Wisdom 1.1-7",
+    "Jeremiah 16.16-21",
+    "St. Paul's First Epistle to the Corinthians 12.28-13.10",
+    "Luke 9.1-6",
+    "Leviticus 12.6-8",
+    "Proverbs 8.22-34",
+    "Ezekiel 44.1-2",
+    "Malachi 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29",
+    "Luke 2.22-40"
+   ]
+  },
+  "difference": "Old engine: withheld (algorithmic-estimate, no readings). New engine: Wisdom 1.1-7; Jeremiah 16.16-21; 1 Corinthians 12.28-13.10; Luke 9.1-6 (Thaddeus and Sandukht), then the six eve readings. sacredtradition has no such year.",
+  "evidence": [
+   {
+    "role": "Second Volume identity line: type Փ, February 13 and 14",
+    "page": 636,
+    "line_ids": [
+     "p636.015",
+     "p636.016",
+     "p636.017",
+     "p636.018",
+     "p636.019"
+    ],
+    "grabar": [
+     "13. Շբ. ԲՁ. Թադէոսի առաքելոյն եւ",
+     "Սանդխտոյ կուսին։",
+     "14. Կիր. ԲԿ. Հինգերորդ։ Տեառնընդա-",
+     "ռաջ։ Բարեկենդան Առաջաւորաց",
+     "պահոցն։"
+    ],
+    "english": "13. Saturday. ԲՁ. Of Thaddeus the apostle and of Sandukht the virgin. / 14. Sunday. ԲԿ. Fifth. Tearnendaraj. Barekendan of the Fast of the Catechumens.",
+    "image_checked": true
+   },
+   {
+    "role": "the canon of Thaddeus and Sandukht: heading",
+    "page": 517,
+    "line_ids": [
+     "p517.016",
+     "p517.017"
+    ],
+    "grabar": [
+     "Շաբաթ. աձ. Սրբոցն՝ Թադէոսի առա-",
+     "քելոյն մերոյ, եւ Սանդխտոյ կուսին։"
+    ],
+    "english": "Saturday. [tone] ԱՁ. Of the saints: Thaddeus our apostle, and Sandukht the virgin.",
+    "image_checked": true
+   },
+   {
+    "role": "the canon of Thaddeus and Sandukht: readings",
+    "page": 517,
+    "line_ids": [
+     "p517.026",
+     "p517.027",
+     "p517.028",
+     "p517.029",
+     "p517.030",
+     "p517.031",
+     "p517.032",
+     "p517.033",
+     "p517.034"
+    ],
+    "grabar": [
+     "Ընդ ամենայն երկիր։ Առակ. Իմաս. Ա.",
+     "1. Սիրեցէք զարդարութիւն. վ. 7. ելից",
+     "զտիեզերս։ Մարգարէ Երեմ. ԺԶ. 16.",
+     "Այսպէս ասէ տէր. վ. 21. իմ տէր է։",
+     "Առաքեալն ա. Կորն. ԺԲ. 28. Եւ զորս",
+     "եդ աստուած. վ. ԺԳ. 10. խափանեսցի։",
+     "Ալէ. Ընդ ամենայն երկիր։ Աւետարան",
+     "Ղուկ. Թ. 1. Եւ կոչեալ զերկոտասան.",
+     "վ. 6. ամենայն տեղիս։ Յերեկոյին՝ Լոյս"
+    ],
+    "english": "'Into all the earth'. Proverbs: Wisdom 1:1, 'Love righteousness', to v. 7, 'filled the world'. Prophet, Jeremiah 16:16, 'Thus says the Lord', to v. 21, 'my [name] is Lord'. The Apostle, 1 Corinthians 12:28, 'And those whom God has set', to 13:10, 'shall be done away'. Alleluia: 'Into all the earth'. Gospel, Luke 9:1, 'And calling the twelve', to v. 6, 'everywhere'. In the evening: 'Light' […]",
+    "image_checked": true
+   },
+   {
+    "role": "the canon's readings for the eve (evening of February 13)",
+    "page": 462,
+    "line_ids": [
+     "p462.071",
+     "p462.072",
+     "p462.073",
+     "p462.074",
+     "p462.075",
+     "p462.076",
+     "p462.077",
+     "p462.078",
+     "p462.079",
+     "p462.080",
+     "p462.081",
+     "p462.082"
+    ],
+    "grabar": [
+     "նեցէք զտէր։ Գիրք, Ղեւտացւոց. ԺԲ. 6.",
+     "Եւ ասէ տէր ցմովսէս. վ. 8. եւ սրբեսցի։",
+     "Առակ. Ը. 22. Տէր ստացաւ զիս. վ. 24.",
+     "որ զճանապարհս իմ պահիցէ։ Մարգարէ",
+     "Եզեկ. ԽԴ. 1. Եւ դարձոյց. վ. 2. եւ",
+     "եղիցի փակեալ։ Մարգարէ Մաղաք. Գ. 1.",
+     "Այսպէս ասէ տէր. վ. 4. և որպէս յամսն",
+     "յառաջինս։ Առաքեալն Գաղա. Գ. 24. Ապա",
+     "օրէնքն դաստիարակք. վ. 29. ըստ աւե-",
+     "տեացն ժառանգք։ Ալէ. Օրհնեալ որ գալոց։",
+     "Աւետարան Ղուկ։ Բ. 22. Եւ իբրեւ լը-",
+     "ցան. վ. 40. էին 'ի վերայ նորա։ Քարոզ,"
+    ],
+    "english": "[…bless] the Lord. Book [Գիրք], Leviticus 12:6, 'And the Lord said to Moses', to v. 8, 'and she shall be clean'. Proverbs 8:22, 'The Lord acquired me', to v. 24 [sic], 'who shall keep my ways'. Prophet, Ezekiel 44:1, 'And he turned', to v. 2, 'and it shall be shut'. Prophet, Malachi 3:1, 'Thus says the Lord', to v. 4, 'and as in the former years'. The Apostle, Galatians 3:24, 'So the law was a tutor', to v. 29, 'heirs according to the promise'. Alleluia: 'Blessed is he who is to come'. Gospel, Luke 2:22, 'And when [the days] were fulfilled', to v. 40, 'were upon him'. Proclamation [Քարոզ],",
+    "image_checked": true,
+    "reading_note": "p462.073 prints 'վ. 24'; the explicit it quotes ('որ զճանապարհս իմ պահիցէ') is Proverbs 8:34 in sense (8:32-34), so 24 is a print typo for 34 (already in grabar-ocr corpus/TYPOS.md). p462.080 opened in this pass; the rest earlier."
+   },
+   {
+    "role": "the rubric that decides how February 13 is composed when it is a fast day",
+    "page": 463,
+    "line_ids": [
+     "p463.001",
+     "p463.002",
+     "p463.003",
+     "p463.004",
+     "p463.005",
+     "p463.006",
+     "p463.007",
+     "p463.008",
+     "p463.009"
+    ],
+    "grabar": [
+     "Իսկ եթէ 'ի յառաջաւորի պահոցն հան-",
+     "դիպի, եւ կամ թէ ՚ի մեծի պահոցն, 'ի",
+     "փետրուարի 13 ին, ՚ի Ճաշու ժամուն՝",
+     "զերիս Ողորմեայսն ըստ կարգի աւուրն",
+     "ասասցեն. եւ զաւուր Գիրքն ընթեռնու-",
+     "ցուն. ասասցեն զՀոգւոցն, եւ արձակես-",
+     "ցին. թողլով զԽոնարհեցոն եւ զԱպրե-",
+     "ցոն։ Ապա յերեկոյին Խոնարհեցո եւ Ապ-",
+     "րեցո եւ այլն ըստ վերոյգրեալ խրատուն։"
+    ],
+    "english": "But if it falls in the Fast of the Catechumens [յառաջաւորի պահոցն], or else in the Great Fast, on the 13th of February, at the Midday hour [Ճաշու ժամուն] let them say the three 'Have mercy' [Ողորմեայսն] according to the order of the day, and let them read the day's Books [զաւուր Գիրքն]; let them say the 'For the souls' [Հոգւոցն] and be dismissed, leaving out the 'Bow down' [Խոնարհեցո] and the 'Save' [Ապրեցո]. Then in the evening 'Bow down' and 'Save' and the rest according to the instruction written above.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "With Easter on April 25, February 13 is the Saturday before the Barekendan of the Catechumens. The engine had no movable-day entry for it and withheld the day. The Second Volume names the day (Thaddeus and Sandukht); their canon is in the First Volume (p517) and equals the engine's existing saint_readings entry 'thaddeus_apostle_of'. The eve office follows as on every February 13.",
+  "status": "built on this branch (310d974)",
+  "decision_needed": null,
+  "confidence": "high: identity and proper both read on the images; no oracle year exists"
+ },
+ {
+  "id": "feb14-presentation",
+  "title": "February 14, the Presentation, on every movable day it meets",
+  "kind": "confirmed",
+  "coordinate": "February 14 = Easter−36 … −70",
+  "days_2001_2532": 532,
+  "example_dates": [
+   "2001-02-14",
+   "2002-02-14",
+   "2003-02-14"
+  ],
+  "years_in_served_range": [
+   "2001",
+   "2002",
+   "2003",
+   "2004",
+   "2005",
+   "2006",
+   "2007",
+   "2008",
+   "2009",
+   "2010",
+   "2011",
+   "2012",
+   "2013",
+   "2014",
+   "2015",
+   "2016",
+   "2017",
+   "2018",
+   "2019",
+   "2020",
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025",
+   "2026",
+   "2027"
+  ],
+  "year_types": "all (Easter Mar 22 – Apr 25, leap and common)",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2001-02-14",
+    "2002-02-14",
+    "2003-02-14",
+    "2004-02-14",
+    "2005-02-14",
+    "2006-02-14",
+    "2007-02-14",
+    "2008-02-14",
+    "2009-02-14",
+    "2010-02-14",
+    "2011-02-14",
+    "2012-02-14",
+    "2013-02-14",
+    "2014-02-14",
+    "2015-02-14",
+    "2016-02-14",
+    "2017-02-14",
+    "2018-02-14",
+    "2019-02-14",
+    "2020-02-14",
+    "2021-02-14",
+    "2022-02-14",
+    "2023-02-14",
+    "2024-02-14",
+    "2025-02-14",
+    "2026-02-14"
+   ],
+   "name": "Fast day — PRESENTATION OF OUR LORD TO THE TEMPLE",
+   "readings": [
+    "Matthew 5.17-20",
+    "Mark 13.32-37",
+    "Luke 12.49-59",
+    "John 1.1-17",
+    "Leviticus 12.6-8",
+    "Proverbs 8.22-34",
+    "Ezekiel 44.1-2",
+    "Malach 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29",
+    "Luke 2.22-40",
+    "Isaiah 24.21-25.8",
+    "Acts of the Apostles 7.47-50",
+    "St. Paul's Epistle to the Galatians 4.1-7",
+    "Luke 2.41-52"
+   ],
+   "note": "All 26 cached years carry the same 14 readings in the same order (4 vigil Gospels, the 6 eve readings, 4 Midday readings), whatever the movable day (e.g. 2010 on the eve of Great Lent, 2003 on the Friday of the Fast of the Catechumens)."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "PRESENTATION OF OUR LORD TO THE TEMPLE",
+   "readings": [
+    "Matthew 5.17-20",
+    "Mark 13.32-37",
+    "Luke 12.49-59",
+    "John 1.1-17",
+    "Leviticus 12.6-8",
+    "Proverbs 8.22-34",
+    "Ezekiel 44.1-2",
+    "Malachi 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29",
+    "Luke 2.22-40",
+    "Isaiah 24.21-25.8",
+    "Acts of the Apostles 7.47-50",
+    "St. Paul's Epistle to the Galatians 4.1-7",
+    "Luke 2.41-52"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "PRESENTATION OF OUR LORD TO THE TEMPLE",
+   "readings": [
+    "Matthew 5.17-20",
+    "Mark 13.32-37",
+    "Luke 12.49-59",
+    "John 1.1-17",
+    "Leviticus 12.6-8",
+    "Proverbs 8.22-34",
+    "Ezekiel 44.1-2",
+    "Malachi 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29",
+    "Luke 2.22-40",
+    "Isaiah 24.21-25.8",
+    "Acts of the Apostles 7.47-50",
+    "St. Paul's Epistle to the Galatians 4.1-7",
+    "Luke 2.41-52"
+   ]
+  },
+  "difference": "No difference between sacredtradition, the validated table and the canon; before and after identical. Not served by anyone: the Myrrhbearers' Gospel the canon adds when February 14 is a Sunday.",
+  "evidence": [
+   {
+    "role": "the canon fixes the feast to February 14 and opens it on the evening of the 13th",
+    "page": 462,
+    "line_ids": [
+     "p462.052",
+     "p462.053",
+     "p462.054",
+     "p462.055",
+     "p462.056"
+    ],
+    "grabar": [
+     "Իսկ զտօն Քառասնօրեայ Գալստեանն",
+     "քրիստոսի ՚ի տաճարն աստ եդաք,",
+     "որ ասի Տեառնընդառաջ, եւ կատարի",
+     "միշտ ՚ի փետրուարի 14. զոր պարտիս",
+     "այսպէս առնել։ Ի փետրուարի 13 աւուր."
+    ],
+    "english": "Now the feast of the Forty-day Coming of Christ into the temple we have set here, which is called Tearnendaraj [Տեառնընդառաջ, the Presentation of the Lord], and it is always kept on February 14; which you must do thus. On the 13th day of February,",
+    "image_checked": true
+   },
+   {
+    "role": "night office: four Gospels to the four quarters",
+    "page": 463,
+    "line_ids": [
+     "p463.024",
+     "p463.025",
+     "p463.030",
+     "p463.031",
+     "p463.034",
+     "p463.035",
+     "p463.040",
+     "p463.041"
+    ],
+    "grabar": [
+     "Զկնի՝ Որթիւ։ Աւետարան Մատթ. Ե. 17.",
+     "Մի՛ համարիք եթէ. վ. 20. յարքայու-",
+     "տարան Մարկ. ԺԳ. 32. Այլ վասն աւ-",
+     "ուրն. վ. 37. կացէք։",
+     "հոգ։ Զկնի՝ Որթիւ։ Աւետարան Ղուկ.",
+     "ԺԲ. 49։ Հուր եկի արկանել. վ. 59.",
+     "տարան Յովհ. Ա. 1. Ի սկզբանէ էր բա-",
+     "նըն, վ. 17. քրիստոսի եղեն։"
+    ],
+    "english": "After it, 'Through the vine' [Որթիւ]. Gospel, Matthew 5:17, 'Do not think that', to v. 20, 'into the king[dom of heaven]'. […] Gospel, Mark 13:32, 'But concerning that day', to v. 37, 'watch'. […] After it, 'Through the vine'. Gospel, Luke 12:49, 'I came to cast fire', to v. 59 […] Gospel, John 1:1, 'In the beginning was the Word', to v. 17, 'came through [Jesus] Christ'.",
+    "image_checked": true,
+    "reading_note": "Explicit lines p463.026 and p463.036 not quoted."
+   },
+   {
+    "role": "on a Sunday, the Myrrhbearers' Gospel",
+    "page": 463,
+    "line_ids": [
+     "p463.045",
+     "p463.046",
+     "p463.047"
+    ],
+    "grabar": [
+     "ցըն իւր սարօքն։ Եւ եթէ ՚ի կիւրակէի",
+     "հանդիպի, Իւղաբերից աւետարան կար-",
+     "դա։ Երգ, Արեգակն արդարութեան։"
+    ],
+    "english": "[…] with its series. And if it falls on a Sunday, read the Gospel of the Myrrhbearers [Իւղաբերից]. Song: 'Sun of righteousness'.",
+    "image_checked": true
+   },
+   {
+    "role": "the eve readings are read again in the morning",
+    "page": 463,
+    "line_ids": [
+     "p463.051",
+     "p463.052",
+     "p463.053"
+    ],
+    "grabar": [
+     "Օրհնեցէք զտէր յօրհնութիւն նոր։ Եւ ըն-",
+     "թեռնուցուն զերեկոյեան գիրքն եւ զաւե-",
+     "տարանն, եւ ասասցեն զԱրարչական"
+    ],
+    "english": "'Bless the Lord with a new blessing'. And let them read the evening Book and the Gospel [զերեկոյեան գիրքն եւ զաւետարանն], and say the 'Creative' […]",
+    "image_checked": true
+   },
+   {
+    "role": "Midday readings",
+    "page": 463,
+    "line_ids": [
+     "p463.059",
+     "p463.060",
+     "p463.061",
+     "p463.062",
+     "p463.063",
+     "p463.064",
+     "p463.065",
+     "p463.066",
+     "p463.067"
+    ],
+    "grabar": [
+     "իւրում։ փոխ, Ի տէր յուսացայ։ Մարգարէ",
+     "Եսայ. ԻԴ. 21. Եւ եղիցի յաւուր յայնմիկ.",
+     "վ. ԻԵ. 8. զի բերան տեառն խօսեցաւ։",
+     "Գործք. Ե. 47. Նաեւ սողոմոն. վ. 50. արար",
+     "զայս ամենայն։ Առաքեալն Գաղ. Դ. 1.",
+     "Զայս ասեմ. վ. 7. եւ ժառանգ աստու-",
+     "ծոյ։ Ալէ. Արդ արձակեա։ Աւետարան",
+     "Ղուկ. Բ. 41. Եւ երթային ծնողքն նորա։",
+     "վ. 52. եւ 'ի մարդկանէ։ Սրբասացու-"
+    ],
+    "english": "[…] Prophet, Isaiah 24:21, 'And it shall be in that day', to 25:8, 'for the mouth of the Lord has spoken'. Acts 5 [sic]:47, 'But Solomon', to v. 50, 'made all these things'. The Apostle, Galatians 4:1, 'This I say', to v. 7, 'and an heir of God'. Alleluia: 'Now dismiss'. Gospel, Luke 2:41, 'And his parents went', to v. 52, 'and with men'.",
+    "image_checked": true,
+    "reading_note": "p463.062 prints chapter Ե (5); the incipit is Acts 7:47, so Ե is a print typo for Է."
+   }
+  ],
+  "reasoning": "The canon gives the feast its whole office on February 14 whatever the day, repeats the eve's readings in the morning and adds four Midday readings; it prints no reading of the displaced movable day. The 14 served readings are exactly these. Whether a reading is added on Sunday: the canon says to read the Myrrhbearers' Gospel, a night-office Gospel the engine does not model on any Sunday.",
+  "status": "confirmed, no change",
+  "decision_needed": "When February 14 is a Sunday (76 years in 2001–2532: Easter−42, −49, −56, −63, −70), should the engine add the Myrrhbearers' Gospel? The engine models no Sunday night-office Gospel anywhere; recommendation: leave out, consistently.",
+  "confidence": "high"
+ },
+ {
+  "id": "jan13-friday-before-barekendan",
+  "title": "January 13 on the Friday before the Barekendan of the Catechumens (Easter−72)",
+  "kind": "corrected",
+  "coordinate": "January 13 = Easter−72",
+  "days_2001_2532": 15,
+  "example_dates": [
+   "2062-01-13",
+   "2073-01-13",
+   "2119-01-13"
+  ],
+  "years_in_served_range": [],
+  "year_types": "Easter Mar 26 common / Mar 25 leap (type Ե January)",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "No cached year has January 13 at Easter−72. Nearest: 2008 (Easter−70) and 2016, 2005 (Easter−74 and beyond), which carry the octave proper."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Friday Fast",
+   "readings": [
+    "St. Paul's First Epistle to Timothy 4.1-12",
+    "John 2.23-3.12"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Eighth day of Nativity — Feast of the Naming of Our Lord Jesus Christ",
+   "readings": [
+    "Luke 2.8-14",
+    "Luke 2.15-20",
+    "Luke 3.1-4.13",
+    "St. Paul's Epistle to the Colossians 2.8-15",
+    "Luke 2.21"
+   ]
+  },
+  "difference": "Old engine: 'Friday Fast' with 1 Timothy 4.1-12; John 2.23-3.12 (the Easter-anchored ferial Friday, validated-table key EB/E −72). New engine: Eighth day of Nativity with Luke 2.8-14; 2.15-20; 3.1-4.13; Colossians 2.8-15; Luke 2.21. The print supports the new engine.",
+  "evidence": [
+   {
+    "role": "Second Volume identity line: type Ե",
+    "page": 566,
+    "line_ids": [
+     "p566.058",
+     "p566.059"
+    ],
+    "grabar": [
+     "13. Ուր. Ութերորդ օր Ծննդեան, եւ",
+     "Թլփատութիւն Քրիստոսի։"
+    ],
+    "english": "13. Friday. Eighth day of the Nativity, and the Circumcision of Christ.",
+    "image_checked": true
+   },
+   {
+    "role": "the eighth day's own office and readings",
+    "page": 459,
+    "line_ids": [
+     "p459.044",
+     "p459.045",
+     "p459.048",
+     "p459.049",
+     "p459.050",
+     "p459.053",
+     "p459.054",
+     "p459.055",
+     "p459.059",
+     "p459.060",
+     "p459.063",
+     "p459.064",
+     "p459.065",
+     "p459.066",
+     "p459.067"
+    ],
+    "grabar": [
+     "Ութերորդ աւուրն տօն է՝ Յայտնութեան",
+     "եւ Թլփատութեան տեառն մերոյ յիսուսի",
+     "մոսի ասի՝ Որթիւ. Աւետարան Ղուկ. Բ.",
+     "8. Եւ հովիւքն էին. մինչ գայ յայն տեղին",
+     "զոր ասէ՝ Փառք ՚ի բարձունս Աստուծոյ։",
+     "զմնացորդ աւետարանն կարդասցեն. Բ.",
+     "15. Եւ եղեւ իբրեւ վերացան. վ. 20.",
+     "որպէս պատմեցաւ նոցա։ Եւ զմիւս տունն",
+     "ցտէր իմ։ Աւետարան Ղուկ. Գ. 1. Ի հնգե-",
+     "տասաներորդի. վ. Դ. 13. առ ժամանակ մի։",
+     "տէր։ Առաքեալն Կողոս. Բ. 8. Զգոյշ լե-",
+     "րուք. վ. 15. ՚ի յարութեան իւրում։ Ալէ.",
+     "Ուրախ լեր բերկրեալդ։ Աւետարան Ղուկ.",
+     "Բ. 21. Եւ իբրեւ լցան աւուրք. վ. 21.",
+     "զնա յորովայնի։ Իսկ յերեկոյին համբար-"
+    ],
+    "english": "The eighth day is the feast of the Manifestation and Circumcision of our Lord Jesus Christ. […] Gospel, Luke 2:8, 'And the shepherds were', until it comes to the place where it says 'Glory to God in the highest'. […] let them read the rest of the Gospel, 2:15, 'And it came to pass when [the angels] went up', to v. 20, 'as it was told them'. And the other verse […] Gospel, Luke 3:1, 'In the fifteenth [year]', to 4:13, 'for a time'. […] The Apostle, Colossians 2:8, 'Beware', to v. 15, 'in his resurrection'. Alleluia: 'Rejoice, O joyful one'. Gospel, Luke 2:21, 'And when the days were fulfilled', to v. 21, 'him in the womb'. But in the evening […]",
+    "image_checked": true,
+    "reading_note": "Hymn and psalm lines between the quoted lines are omitted."
+   }
+  ],
+  "reasoning": "The Second Volume names the day the eighth day of the Nativity; the First Volume gives that day a full proper. In the engine the Easter-anchored keys outrank the winter grid, so a ferial Friday learned from other years' Easter−72 claimed the date. coords_for now withholds E and EB whenever it emits the octave key.",
+  "status": "built on this branch (310d974)",
+  "decision_needed": null,
+  "confidence": "high"
+ },
+ {
+  "id": "jan13-in-the-fast",
+  "title": "January 13 inside the Fast of the Catechumens (Easter−68, year letter Ա; Easter−69, Բ)",
+  "kind": "corrected",
+  "coordinate": "January 13 = Easter−68 (and −69, no year in range)",
+  "days_2001_2532": 4,
+  "example_dates": [
+   "2285-01-13",
+   "2353-01-13",
+   "2437-01-13"
+  ],
+  "years_in_served_range": [],
+  "year_types": "Easter Mar 22 common (Ա); Easter Mar 23 common or Mar 22 leap (Բ: 1845, 1913, 2600, 2972 only)",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "No cached year. 2008 (Easter Mar 23, leap) puts January 13 on the Barekendan Sunday, not in the fast."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": "validated",
+   "name": "Second day of the Fast of the Catechumens",
+   "readings": []
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Eighth day of Nativity — Feast of the Naming of Our Lord Jesus Christ",
+   "readings": [
+    "Luke 2.8-14",
+    "Luke 2.15-20",
+    "Luke 3.1-4.13",
+    "St. Paul's Epistle to the Colossians 2.8-15",
+    "Luke 2.21"
+   ]
+  },
+  "difference": "Old engine: 'Second day of the Fast of the Catechumens', no readings, Confidence 'validated' (the aliturgical fast-day entry). New engine: Eighth day of Nativity with its five readings. The print supports the new engine: the Nativity is kept 'with office and Liturgies' on those days though the fast holds.",
+  "evidence": [
+   {
+    "role": "the rubric on the octave of the Nativity reaching into the Fast of the Catechumens",
+    "page": 464,
+    "line_ids": [
+     "p464.003",
+     "p464.004",
+     "p464.005",
+     "p464.006",
+     "p464.007",
+     "p464.008",
+     "p464.009",
+     "p464.010"
+    ],
+    "grabar": [
+     "Դարձեալ և զայս գիտեա. զի յորժամ գիր տարւոյն",
+     "Ա լինիցի, ութօրեակ Ծննդեան Քրիստոսի զերկու օրն",
+     "՚ի պահոցս առնու, եւ թէ Բ լինիցի գիր տարւոյն զմի",
+     "օր առնու ՚ի պահոցս, յորս թէպէտ պաշտամամբ և",
+     "պատարագօք Ծննդեան տօն կատարին. բայց պահք",
+     "են անլուծանելի։ Այլ եւ աստի մինչեւ ՚ի Բուն բա-",
+     "րեկենդանն՝ թէպէտ դնին տօնք որպէս անշարժք,",
+     "սակայն դու զտարեգիրն ՚ի ձեռաց մի թողուր։"
+    ],
+    "english": "Again know this also: that when the letter of the year [գիր տարւոյն] is Ա, the octave of the Nativity of Christ takes two days into this fast, and if the letter of the year is Բ it takes one day into this fast; on which, although they keep the feast of the Nativity with office and Liturgies [պաշտամամբ և պատարագօք], yet the fast is not to be broken. Moreover from here until the Great Barekendan [Բուն բարեկենդանն], although feasts are set down as immovable, yet do not let the taregir [զտարեգիրն, the year-letter calendar] out of your hands.",
+    "image_checked": true,
+    "reading_note": "p464.004: the transcription runs the letter into the verb ('Ալինիցի'); the image shows the letter Ա followed by լինիցի. p464.005 shows Բ. An older note in this repo read the second letter as Ը; the image does not support that."
+   },
+   {
+    "role": "Second Volume identity line: type Ա",
+    "page": 557,
+    "line_ids": [
+     "p557.011",
+     "p557.012",
+     "p557.013",
+     "p557.014"
+    ],
+    "grabar": [
+     "12. Բշ. ԱԿ. պահոց։ Եօթներորդ օր",
+     "Ծննդեան Քրիստոսի։",
+     "13. Գշ. ԲՁ. պահոց։ Ութերորդ օր",
+     "Ծննդեան Քրիստոսի։"
+    ],
+    "english": "12. Monday. ԱԿ. fast. Seventh day of the Nativity of Christ. / 13. Tuesday. ԲՁ. fast. Eighth day of the Nativity of Christ.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume identity line: type Բ",
+    "page": 560,
+    "line_ids": [
+     "p560.029",
+     "p560.030",
+     "p560.031"
+    ],
+    "grabar": [
+     "13. Բշ. ԱԿ. Պահք Առաջաւորին, -",
+     "Տօն Ծննդեան եւ ութօրեայ Թըլ-",
+     "փատութեան Քրիստոսի։"
+    ],
+    "english": "13. Monday. ԱԿ. Fast of the Catechumens, — Feast of the Nativity and of the eighth-day Circumcision of Christ.",
+    "image_checked": true
+   },
+   {
+    "role": "the eighth day's own office and readings",
+    "page": 459,
+    "line_ids": [
+     "p459.044",
+     "p459.045",
+     "p459.048",
+     "p459.049",
+     "p459.050",
+     "p459.053",
+     "p459.054",
+     "p459.055",
+     "p459.059",
+     "p459.060",
+     "p459.063",
+     "p459.064",
+     "p459.065",
+     "p459.066",
+     "p459.067"
+    ],
+    "grabar": [
+     "Ութերորդ աւուրն տօն է՝ Յայտնութեան",
+     "եւ Թլփատութեան տեառն մերոյ յիսուսի",
+     "մոսի ասի՝ Որթիւ. Աւետարան Ղուկ. Բ.",
+     "8. Եւ հովիւքն էին. մինչ գայ յայն տեղին",
+     "զոր ասէ՝ Փառք ՚ի բարձունս Աստուծոյ։",
+     "զմնացորդ աւետարանն կարդասցեն. Բ.",
+     "15. Եւ եղեւ իբրեւ վերացան. վ. 20.",
+     "որպէս պատմեցաւ նոցա։ Եւ զմիւս տունն",
+     "ցտէր իմ։ Աւետարան Ղուկ. Գ. 1. Ի հնգե-",
+     "տասաներորդի. վ. Դ. 13. առ ժամանակ մի։",
+     "տէր։ Առաքեալն Կողոս. Բ. 8. Զգոյշ լե-",
+     "րուք. վ. 15. ՚ի յարութեան իւրում։ Ալէ.",
+     "Ուրախ լեր բերկրեալդ։ Աւետարան Ղուկ.",
+     "Բ. 21. Եւ իբրեւ լցան աւուրք. վ. 21.",
+     "զնա յորովայնի։ Իսկ յերեկոյին համբար-"
+    ],
+    "english": "The eighth day is the feast of the Manifestation and Circumcision of our Lord Jesus Christ. […] Gospel, Luke 2:8, 'And the shepherds were', until it comes to the place where it says 'Glory to God in the highest'. […] let them read the rest of the Gospel, 2:15, 'And it came to pass when [the angels] went up', to v. 20, 'as it was told them'. And the other verse […] Gospel, Luke 3:1, 'In the fifteenth [year]', to 4:13, 'for a time'. […] The Apostle, Colossians 2:8, 'Beware', to v. 15, 'in his resurrection'. Alleluia: 'Rejoice, O joyful one'. Gospel, Luke 2:21, 'And when the days were fulfilled', to v. 21, 'him in the womb'. But in the evening […]",
+    "image_checked": true,
+    "reading_note": "Hymn and psalm lines between the quoted lines are omitted."
+   },
+   {
+    "role": "the Fast of the Catechumens has no feasts and no readings",
+    "page": 463,
+    "line_ids": [
+     "p463.076",
+     "p463.077"
+    ],
+    "grabar": [
+     "Եւ ապա պահք Առաջաւորին,",
+     "եւ տօնք ոչ գոն։"
+    ],
+    "english": "And then the Fast of the Catechumens [պահք Առաջաւորին], and there are no feasts.",
+    "image_checked": true
+   },
+   {
+    "role": "…and its Midday office has no readings",
+    "page": 463,
+    "line_ids": [
+     "p463.081",
+     "p463.082",
+     "p463.083"
+    ],
+    "grabar": [
+     "գի պահոց։ Ի Ճաշու զերեք Ողորմեայսն",
+     "միայն ասա, ապա Հոգւոց, եւ ոչ զայլ",
+     "ինչ, զի ընթերցմունք ոչ գոն։ Իսկ յԵ-"
+    ],
+    "english": "[…the order] of the fast. At Midday [Ճաշու] say only the three 'Have mercy', then 'For the souls', and nothing else, for there are no readings [ընթերցմունք ոչ գոն]. But in the ev[ening…",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "The fast's own days have no readings (p463.083), so the only readings the day can have are the octave's, and the rubric says the Nativity is kept with Liturgies on the one or two days the octave reaches into the fast (letters Բ, Ա). The Second Volume prints both the fast and the octave day on those dates. The engine's fasting mark for the day is a separate matter (the name still needs to show the fast; see decision).",
+  "status": "built on this branch (310d974)",
+  "decision_needed": "The served name is now 'Eighth day of Nativity — Feast of the Naming…' without the fast-day position label on these 4 days. Should the name also carry 'Second day of the Fast of the Catechumens' (the book prints 'պահոց' on the row)? Not built: naming overlays were left alone. Recommendation: yes, as a follow-up.",
+  "confidence": "high for the readings; the name composition is open"
+ },
+ {
+  "id": "jan13-barekendan-sunday",
+  "title": "January 13 on the Barekendan Sunday of the Catechumens (Easter−70)",
+  "kind": "needs-decision",
+  "coordinate": "January 13 = Easter−70",
+  "days_2001_2532": 7,
+  "example_dates": [
+   "2008-01-13",
+   "2160-01-13",
+   "2228-01-13"
+  ],
+  "years_in_served_range": [
+   "2008"
+  ],
+  "year_types": "Easter Mar 24 common / Mar 23 leap (type Գ January)",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2008-01-13"
+   ],
+   "name": "Еighth day of Nativity — Feast of Naming of Our Lord Jesus Christ — Eve of Fast of Catechumens",
+   "readings": [
+    "Luke 2.8-14",
+    "Luke 2.15-20",
+    "Luke 3.1-4.13",
+    "Isaiah 61.10-62.9",
+    "St. Paul's Second Epistle to Timothy 2.15-26",
+    "John 6.15-21"
+   ],
+   "note": "One cached year, 2008: Luke 2.8-14; Luke 2.15-20; Luke 3.1-4.13 (the octave's night and morning Gospels), then Isaiah 61.10-62.9; 2 Timothy 2.15-26; John 6.15-21 (the Barekendan Sunday's Midday). It omits the octave's Midday pair, Colossians 2.8-15 and Luke 2.21."
+  },
+  "engine_before": {
+   "source": "generative-composite",
+   "confidence": "best-guess",
+   "name": "Feast of the Naming of Our Lord Jesus Christ",
+   "readings": [
+    "Luke 2.8-14",
+    "Luke 2.15-20",
+    "Luke 3.1-4.13",
+    "St. Paul's Epistle to the Colossians 2.8-15",
+    "Luke 2.21",
+    "Isaiah 61.10-62.9",
+    "St. Paul's Second Epistle to Timothy 2.15-26",
+    "John 6.15-21"
+   ]
+  },
+  "engine_after": {
+   "source": "generative-composite",
+   "confidence": "best-guess",
+   "name": "Feast of the Naming of Our Lord Jesus Christ",
+   "readings": [
+    "Luke 2.8-14",
+    "Luke 2.15-20",
+    "Luke 3.1-4.13",
+    "St. Paul's Epistle to the Colossians 2.8-15",
+    "Luke 2.21",
+    "Isaiah 61.10-62.9",
+    "St. Paul's Second Epistle to Timothy 2.15-26",
+    "John 6.15-21"
+   ]
+  },
+  "difference": "Engine (before and after, unchanged, generative-composite/best-guess): all five octave readings then the three Barekendan readings — a superset of the site, which drops Colossians 2.8-15 and Luke 2.21. The print names both observances and gives each its own proper but prints no rule for which Midday is read when they coincide.",
+  "evidence": [
+   {
+    "role": "Second Volume identity line: type Գ",
+    "page": 562,
+    "line_ids": [
+     "p562.006",
+     "p562.007",
+     "p562.008"
+    ],
+    "grabar": [
+     "13. Կիր. ԱՁ. Բարեկենդան Առաջաւորի",
+     "պահոց։ Ը. օր Ծննդեան եւ Թըլ-",
+     "փատութիւն Քրիստոսի։"
+    ],
+    "english": "13. Sunday. ԱՁ. Barekendan of the Fast of the Catechumens. Eighth day of the Nativity and Circumcision of Christ.",
+    "image_checked": true
+   },
+   {
+    "role": "the eighth day's own office and readings",
+    "page": 459,
+    "line_ids": [
+     "p459.044",
+     "p459.045",
+     "p459.048",
+     "p459.049",
+     "p459.050",
+     "p459.053",
+     "p459.054",
+     "p459.055",
+     "p459.059",
+     "p459.060",
+     "p459.063",
+     "p459.064",
+     "p459.065",
+     "p459.066",
+     "p459.067"
+    ],
+    "grabar": [
+     "Ութերորդ աւուրն տօն է՝ Յայտնութեան",
+     "եւ Թլփատութեան տեառն մերոյ յիսուսի",
+     "մոսի ասի՝ Որթիւ. Աւետարան Ղուկ. Բ.",
+     "8. Եւ հովիւքն էին. մինչ գայ յայն տեղին",
+     "զոր ասէ՝ Փառք ՚ի բարձունս Աստուծոյ։",
+     "զմնացորդ աւետարանն կարդասցեն. Բ.",
+     "15. Եւ եղեւ իբրեւ վերացան. վ. 20.",
+     "որպէս պատմեցաւ նոցա։ Եւ զմիւս տունն",
+     "ցտէր իմ։ Աւետարան Ղուկ. Գ. 1. Ի հնգե-",
+     "տասաներորդի. վ. Դ. 13. առ ժամանակ մի։",
+     "տէր։ Առաքեալն Կողոս. Բ. 8. Զգոյշ լե-",
+     "րուք. վ. 15. ՚ի յարութեան իւրում։ Ալէ.",
+     "Ուրախ լեր բերկրեալդ։ Աւետարան Ղուկ.",
+     "Բ. 21. Եւ իբրեւ լցան աւուրք. վ. 21.",
+     "զնա յորովայնի։ Իսկ յերեկոյին համբար-"
+    ],
+    "english": "The eighth day is the feast of the Manifestation and Circumcision of our Lord Jesus Christ. […] Gospel, Luke 2:8, 'And the shepherds were', until it comes to the place where it says 'Glory to God in the highest'. […] let them read the rest of the Gospel, 2:15, 'And it came to pass when [the angels] went up', to v. 20, 'as it was told them'. And the other verse […] Gospel, Luke 3:1, 'In the fifteenth [year]', to 4:13, 'for a time'. […] The Apostle, Colossians 2:8, 'Beware', to v. 15, 'in his resurrection'. Alleluia: 'Rejoice, O joyful one'. Gospel, Luke 2:21, 'And when the days were fulfilled', to v. 21, 'him in the womb'. But in the evening […]",
+    "image_checked": true,
+    "reading_note": "Hymn and psalm lines between the quoted lines are omitted."
+   },
+   {
+    "role": "the Barekendan Sunday's Midday readings",
+    "page": 462,
+    "line_ids": [
+     "p462.042",
+     "p462.043",
+     "p462.044",
+     "p462.045",
+     "p462.046",
+     "p462.047",
+     "p462.048"
+    ],
+    "grabar": [
+     "վայելէ։ Մարգարէ Եսայ. ԿԱ. 10. Ցըն-",
+     "ծասցէ անձն իմ ՚ի տէր. վ. ԿԲ. 9. 'ի սը-",
+     "րահս սրբութեանց իմոց։ Առաքեալն բ.",
+     "Տիմ. Բ. 15. Փութասջիր զանձն քո. վ.",
+     "26. 'ի նորա կամս։ Ալէ. Յարութեան 'ի",
+     "ձայնէն։ Աւետարան Յովհ. Զ. 15. Յի-",
+     "սուս իբրեւ գիտաց. վ. 21. յերկիրն յոր"
+    ],
+    "english": "[…] Prophet, Isaiah 61:10, 'My soul shall rejoice in the Lord', to 62:9, 'in the courts of my holiness'. The Apostle, 2 Timothy 2:15, 'Be diligent [to present] yourself', to v. 26, 'to his will'. Alleluia: 'Of the resurrection' […] Gospel, John 6:15, 'Jesus, when he knew', to v. 21, 'the land to which [they were going]'.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "Both propers are printed and both observances are named on the day; the site's selection (octave Gospels + Barekendan Midday) is one plausible reading — one Midday set, the Sunday's — but the book does not state it. The engine therefore keeps the labelled best-guess superset. The same open question applies to Sunday January 11 (type Ա, sixth day) and January 12 (type Բ, seventh day), where the engine serves only the Nativity day's proper with the eve label.",
+  "status": "needs maintainer decision (no change built)",
+  "decision_needed": "Which Midday is read when the octave day falls on the Barekendan Sunday: (a) keep the superset as best-guess; (b) follow sacredtradition 2008 (drop Colossians 2.8-15 and Luke 2.21) and apply the same pattern to Jan 11/12 in types Ա/Բ; (c) octave only. Recommendation: (a) until a rubric is found; (b) if the site is to be followed where the book is silent.",
+  "confidence": "low: only a rubric for a Sunday Barekendan meeting a dominical octave day would settle it"
+ },
+ {
+  "id": "jan13-ordinary",
+  "title": "January 13 everywhere else: the eighth day of the Nativity",
+  "kind": "confirmed",
+  "coordinate": "January 13 = Easter−71 and Easter−73 or earlier",
+  "days_2001_2532": 506,
+  "example_dates": [
+   "2001-01-13",
+   "2002-01-13",
+   "2003-01-13"
+  ],
+  "years_in_served_range": [
+   "2001",
+   "2002",
+   "2003",
+   "2004",
+   "2005",
+   "2006",
+   "2007",
+   "2009",
+   "2010",
+   "2011",
+   "2012",
+   "2013",
+   "2014",
+   "2015",
+   "2016",
+   "2017",
+   "2018",
+   "2019",
+   "2020",
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025",
+   "2026",
+   "2027"
+  ],
+  "year_types": "all other year types",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2001-01-13",
+    "2002-01-13",
+    "2003-01-13",
+    "2004-01-13",
+    "2005-01-13",
+    "2006-01-13",
+    "2007-01-13",
+    "2009-01-13",
+    "2010-01-13",
+    "2011-01-13",
+    "2012-01-13",
+    "2013-01-13",
+    "2014-01-13",
+    "2015-01-13",
+    "2016-01-13",
+    "2017-01-13",
+    "2018-01-13",
+    "2019-01-13",
+    "2020-01-13",
+    "2021-01-13",
+    "2022-01-13",
+    "2023-01-13",
+    "2024-01-13",
+    "2025-01-13",
+    "2026-01-13"
+   ],
+   "name": "Еighth day of Nativity — Feast of Naming of Our Lord Jesus Christ",
+   "readings": [
+    "Luke 2.8-14",
+    "Luke 2.15-20",
+    "Luke 3.1-4.13",
+    "St. Paul's Epistle to the Colossians 2.8-15",
+    "Luke 2.21"
+   ],
+   "note": "Every cached year but 2008 carries the octave proper (five readings), e.g. 2019."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Eighth day of Nativity — Feast of the Naming of Our Lord Jesus Christ",
+   "readings": [
+    "Luke 2.8-14",
+    "Luke 2.15-20",
+    "Luke 3.1-4.13",
+    "St. Paul's Epistle to the Colossians 2.8-15",
+    "Luke 2.21"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Eighth day of Nativity — Feast of the Naming of Our Lord Jesus Christ",
+   "readings": [
+    "Luke 2.8-14",
+    "Luke 2.15-20",
+    "Luke 3.1-4.13",
+    "St. Paul's Epistle to the Colossians 2.8-15",
+    "Luke 2.21"
+   ]
+  },
+  "difference": "No difference; before and after identical.",
+  "evidence": [
+   {
+    "role": "the eighth day's own office and readings",
+    "page": 459,
+    "line_ids": [
+     "p459.044",
+     "p459.045",
+     "p459.048",
+     "p459.049",
+     "p459.050",
+     "p459.053",
+     "p459.054",
+     "p459.055",
+     "p459.059",
+     "p459.060",
+     "p459.063",
+     "p459.064",
+     "p459.065",
+     "p459.066",
+     "p459.067"
+    ],
+    "grabar": [
+     "Ութերորդ աւուրն տօն է՝ Յայտնութեան",
+     "եւ Թլփատութեան տեառն մերոյ յիսուսի",
+     "մոսի ասի՝ Որթիւ. Աւետարան Ղուկ. Բ.",
+     "8. Եւ հովիւքն էին. մինչ գայ յայն տեղին",
+     "զոր ասէ՝ Փառք ՚ի բարձունս Աստուծոյ։",
+     "զմնացորդ աւետարանն կարդասցեն. Բ.",
+     "15. Եւ եղեւ իբրեւ վերացան. վ. 20.",
+     "որպէս պատմեցաւ նոցա։ Եւ զմիւս տունն",
+     "ցտէր իմ։ Աւետարան Ղուկ. Գ. 1. Ի հնգե-",
+     "տասաներորդի. վ. Դ. 13. առ ժամանակ մի։",
+     "տէր։ Առաքեալն Կողոս. Բ. 8. Զգոյշ լե-",
+     "րուք. վ. 15. ՚ի յարութեան իւրում։ Ալէ.",
+     "Ուրախ լեր բերկրեալդ։ Աւետարան Ղուկ.",
+     "Բ. 21. Եւ իբրեւ լցան աւուրք. վ. 21.",
+     "զնա յորովայնի։ Իսկ յերեկոյին համբար-"
+    ],
+    "english": "The eighth day is the feast of the Manifestation and Circumcision of our Lord Jesus Christ. […] Gospel, Luke 2:8, 'And the shepherds were', until it comes to the place where it says 'Glory to God in the highest'. […] let them read the rest of the Gospel, 2:15, 'And it came to pass when [the angels] went up', to v. 20, 'as it was told them'. And the other verse […] Gospel, Luke 3:1, 'In the fifteenth [year]', to 4:13, 'for a time'. […] The Apostle, Colossians 2:8, 'Beware', to v. 15, 'in his resurrection'. Alleluia: 'Rejoice, O joyful one'. Gospel, Luke 2:21, 'And when the days were fulfilled', to v. 21, 'him in the womb'. But in the evening […]",
+    "image_checked": true,
+    "reading_note": "Hymn and psalm lines between the quoted lines are omitted."
+   },
+   {
+    "role": "Second Volume identity line: type Դ (Easter−71, the Saturday before the Barekendan)",
+    "page": 564,
+    "line_ids": [
+     "p564.017",
+     "p564.018"
+    ],
+    "grabar": [
+     "13. Շբ. ԴԿ. Ը. օր Ծննդեան, եւ Թըլ-",
+     "փատութիւն Քրիստոսի։"
+    ],
+    "english": "13. Saturday. ԴԿ. Eighth day of the Nativity, and the Circumcision of Christ.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "The served readings are the printed proper of the eighth day.",
+  "status": "confirmed, no change",
+  "decision_needed": null,
+  "confidence": "high"
+ },
+ {
+  "id": "john-forerunner-transfer-type-a",
+  "title": "Nativity of John the Forerunner moved to the Saturday after the fast, year letters Ա and Բ",
+  "kind": "corrected",
+  "coordinate": "January 17 (Ա) / January 18 (Բ) = Easter−64",
+  "days_2001_2532": 4,
+  "example_dates": [
+   "2285-01-17",
+   "2353-01-17",
+   "2437-01-17"
+  ],
+  "years_in_served_range": [],
+  "year_types": "Easter Mar 22 common (Ա); Բ has no year in range",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "No cached year of type Ա or Բ. 2008 (type Գ pattern) carries John on Saturday January 19."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Sts. Peter the Patriarch, Blaise the Bishop and Absalom the Deacon",
+   "readings": [
+    "Wisdom 5.1-8",
+    "Baruch 3.31-4.4",
+    "St. Paul's Epistle to the Romans 8.28-39",
+    "John 10.11-16"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-composite",
+   "confidence": null,
+   "name": "Feast of the Birth of St. John the Forerunner (Baptist)",
+   "readings": [
+    "Proverbs 8.4-11",
+    "Malachi 4.4-6",
+    "Isaiah 40.3-5",
+    "Acts of the Apostles 13.25-33",
+    "Luke 1.57-80"
+   ]
+  },
+  "difference": "Old engine: 'Sts. Peter the Patriarch, Blaise the Bishop and Absalom the Deacon' (Wisdom 5.1-8; Baruch 3.31-4.4; Romans 8.28-39; John 10.11-16) from the validated table. New engine: Feast of the Birth of St. John the Forerunner (Proverbs 8.4-11; Malachi 4.4-6; Isaiah 40.3-5; Acts 13.25-33; Luke 1.57-80), validated-composite. The print supports the new engine.",
+  "evidence": [
+   {
+    "role": "Second Volume identity line: type Ա",
+    "page": 557,
+    "line_ids": [
+     "p557.021",
+     "p557.022"
+    ],
+    "grabar": [
+     "17. Շբ. ԴՁ. Տօն ծննդեան սրբոյն Յով-",
+     "հաննու Կարապետին։"
+    ],
+    "english": "17. Saturday. ԴՁ. Feast of the birth of saint John the Forerunner.",
+    "image_checked": true
+   },
+   {
+    "role": "Second Volume identity line: type Բ",
+    "page": 560,
+    "line_ids": [
+     "p560.034",
+     "p560.035"
+    ],
+    "grabar": [
+     "18. Շբ. ԴՁ. Սրբոյն Յովհաննու Կա-",
+     "րապետին։"
+    ],
+    "english": "18. Saturday. ԴՁ. Of saint John the Forerunner.",
+    "image_checked": true
+   },
+   {
+    "role": "the Fast of the Catechumens has no feasts and no readings",
+    "page": 463,
+    "line_ids": [
+     "p463.076",
+     "p463.077"
+    ],
+    "grabar": [
+     "Եւ ապա պահք Առաջաւորին,",
+     "եւ տօնք ոչ գոն։"
+    ],
+    "english": "And then the Fast of the Catechumens [պահք Առաջաւորին], and there are no feasts.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "January 14, John's fixed day, falls inside the Fast of the Catechumens in these year types, where 'there are no feasts'; the Second Volume sets him on the Saturday after the fast. The engine already had this transfer (_tier_john_forerunner) and served it in 2008, but in types Ա and Բ a generic Advent-count key in the validated table outranked it. coords_for now withholds the anchored keys on that Saturday. The readings are John's validated proper (key PnJohn), not opened on the First Volume image in this pass.",
+  "status": "built on this branch (310d974)",
+  "decision_needed": null,
+  "confidence": "high for the identity; the proper is the existing validated entry"
+ },
+ {
+  "id": "john-forerunner-transfer-type-g",
+  "title": "Nativity of John the Forerunner on Saturday January 19 (year type Գ)",
+  "kind": "confirmed",
+  "coordinate": "January 19 = Easter−64",
+  "days_2001_2532": 7,
+  "example_dates": [
+   "2008-01-19",
+   "2160-01-19",
+   "2228-01-19"
+  ],
+  "years_in_served_range": [
+   "2008"
+  ],
+  "year_types": "Easter Mar 24 common / Mar 23 leap",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2008-01-19"
+   ],
+   "name": "Feast of the Birth of St. John the Forerunner (Baptist)",
+   "readings": [
+    "Proverbs 8.4-11",
+    "Malachi 4.4-6",
+    "Isaiah 40.3-5",
+    "Acts of the Apostles 13.25-33",
+    "Luke 1.57-80"
+   ],
+   "note": "2008-01-19 carries John the Forerunner with five readings."
+  },
+  "engine_before": {
+   "source": "validated-composite",
+   "confidence": null,
+   "name": "Feast of the Birth of St. John the Forerunner (Baptist)",
+   "readings": [
+    "Proverbs 8.4-11",
+    "Malachi 4.4-6",
+    "Isaiah 40.3-5",
+    "Acts of the Apostles 13.25-33",
+    "Luke 1.57-80"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-composite",
+   "confidence": null,
+   "name": "Feast of the Birth of St. John the Forerunner (Baptist)",
+   "readings": [
+    "Proverbs 8.4-11",
+    "Malachi 4.4-6",
+    "Isaiah 40.3-5",
+    "Acts of the Apostles 13.25-33",
+    "Luke 1.57-80"
+   ]
+  },
+  "difference": "No difference; before and after identical (validated-composite).",
+  "evidence": [
+   {
+    "role": "Second Volume identity line: type Գ",
+    "page": 562,
+    "line_ids": [
+     "p562.011",
+     "p562.012"
+    ],
+    "grabar": [
+     "19. Շբ. ԴՁ. Սրբոյն Յովհաննու Կարա-",
+     "պետին։"
+    ],
+    "english": "19. Saturday. ԴՁ. Of saint John the Forerunner.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "The Second Volume and the cache agree with the engine.",
+  "status": "confirmed, no change",
+  "decision_needed": null,
+  "confidence": "high"
+ },
+ {
+  "id": "planA-theodore-type-eta",
+  "title": "Plan A: St. Theodore displaced by February 14 is dropped (type Ը)",
+  "kind": "planned",
+  "coordinate": "February 14 = Easter−43 (Saturday of St. Theodore); Theodore belongs on the Atomians' Monday, Easter−62",
+  "days_2001_2532": 18,
+  "example_dates": [
+   "2032-02-14",
+   "2043-02-14",
+   "2054-02-14"
+  ],
+  "years_in_served_range": [],
+  "year_types": "Easter Mar 29 common / Mar 28 leap",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "No cached year has Easter on March 29 (common) or March 28 (leap)."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "PRESENTATION OF OUR LORD TO THE TEMPLE",
+   "readings": [
+    "Matthew 5.17-20",
+    "Mark 13.32-37",
+    "Luke 12.49-59",
+    "John 1.1-17",
+    "Leviticus 12.6-8",
+    "Proverbs 8.22-34",
+    "Ezekiel 44.1-2",
+    "Malachi 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29",
+    "Luke 2.22-40",
+    "Isaiah 24.21-25.8",
+    "Acts of the Apostles 7.47-50",
+    "St. Paul's Epistle to the Galatians 4.1-7",
+    "Luke 2.41-52"
+   ]
+  },
+  "engine_after": {
+   "source": "(plan) first-volume-cohort",
+   "confidence": null,
+   "name": "Easter−62: Sts. Atom and His Soldiers — St. Theodore",
+   "readings": []
+  },
+  "difference": "Engine now (unchanged by this branch): February 14 serves the Presentation; St. Theodore appears on no day of the year. The print moves him to the Atomians' Monday in January.",
+  "evidence": [
+   {
+    "role": "Second Volume identity line: type Ը, the January rows",
+    "page": 573,
+    "line_ids": [
+     "p573.047"
+    ],
+    "grabar": [
+     "25. Կիր. Սուրբ Սարգսի։ Հարց դձ. Փա-"
+    ],
+    "english": "25. Sunday. Saint Sargis. Fathers' hymn ԴՁ 'Glo[rifying…]'",
+    "image_checked": true,
+    "reading_note": "The row gives Sargis on Sunday the 25th; in the First Volume order Sargis is the Saturday (the 24th). Not resolved; reported as seen."
+   },
+   {
+    "role": "Second Volume identity line: type Ը, Theodore with the Atomians",
+    "page": 573,
+    "line_ids": [
+     "p573.049",
+     "p573.050"
+    ],
+    "grabar": [
+     "28. Բշ. Ատովմեանց, - և Թէոդորոսի",
+     "զինաւորին։ Եւ զայլսն տես յԱռա-"
+    ],
+    "english": "28 [sic]. Monday. Of the Atomians, — and of Theodore the soldier. And see the rest in the Fir[st volume…]",
+    "image_checked": true,
+    "reading_note": "The image prints 28; the Monday after Sunday the 25th is the 26th, so the numeral is taken as a print typo for 26."
+   },
+   {
+    "role": "Second Volume identity line: type Ը, February 14",
+    "page": 573,
+    "line_ids": [
+     "p573.054"
+    ],
+    "grabar": [
+     "14. Շբ. ԳԿ. Տեառնընդառաջ։"
+    ],
+    "english": "14. Saturday. ԳԿ. Tearnendaraj.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "February 14 is the first Saturday of Lent, St. Theodore's day; the Presentation takes it and the Second Volume keeps Theodore with the Atomians. The engine has no rule for this type (the cache never saw it).",
+  "status": "planned, not built",
+  "decision_needed": "On a day carrying two commemorations, whose proper is read? (Same question as the Atomians–Sukiasians case.) Recommendation: the first-named, as the engine does elsewhere; then build the transfer.",
+  "confidence": "medium: identity read on the image; the date numeral is misprinted and the readings question is open"
+ },
+ {
+  "id": "planA-vardanank-type-dza",
+  "title": "Plan A: Vardanank displaced by February 14 is dropped, and Mark/Pion served on the wrong Monday (type Ձ)",
+  "kind": "planned",
+  "coordinate": "February 14 = Easter−52 (Thursday of Vardanank); Vardanank → Monday Easter−55; Mark/Pion → Monday Easter−62",
+  "days_2001_2532": 15,
+  "example_dates": [
+   "2064-02-14",
+   "2075-02-14",
+   "2132-02-14"
+  ],
+  "years_in_served_range": [],
+  "year_types": "Easter Apr 7 common / Apr 6 leap",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "No cached year has Easter on April 7 (common) or April 6 (leap)."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "Sts. Mark the Bishop, Pionius the Priest, Cyril and Benjamin the Deacons, and Martyrs Abd al-Masih, Ormistan and Sayen",
+   "readings": [
+    "Zechariah 8.1-3",
+    "St. Paul's Epistle to the Romans 8.28-39",
+    "John 15.17-21"
+   ]
+  },
+  "engine_after": {
+   "source": "(plan) first-volume-cohort",
+   "confidence": null,
+   "name": "Easter−55: Vardanank; Easter−62: Sts. Atom — Sts. Mark, Pionius…",
+   "readings": []
+  },
+  "difference": "Engine now: no Vardanank on any day of these 15 years; Monday February 11 (Easter−55) serves Sts. Mark the Bishop, Pionius… from the validated table; Monday February 4 serves the Atomians alone. Print: February 4 Atomians and Mark/Pion; February 11 Vardanank; February 14 Presentation.",
+  "evidence": [
+   {
+    "role": "Second Volume identity line: type Ձ, February",
+    "page": 593,
+    "line_ids": [
+     "p593.010",
+     "p593.011",
+     "p593.012",
+     "p593.013",
+     "p593.014"
+    ],
+    "grabar": [
+     "4. Բշ. Ատոմեանց զօրավարաց. - և",
+     "Մարկոսի եպիսկոպոսին, Պիոնի,",
+     "եւայլն։",
+     "11. Բշ. Վարդանանց զօրավարացն։",
+     "14. Եշ. Տեառնընդառաջ։"
+    ],
+    "english": "4. Monday. Of the Atomian generals, — and of Mark the bishop, Pionius, and the rest. / 11. Monday. Of the Vardanian generals. / 14. Thursday. Tearnendaraj.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "The Presentation takes the Vardanank's Thursday; the Second Volume moves them to the preceding Monday and doubles that Monday's own saints (Mark, Pionius) onto the Atomians' Monday a week earlier. This overrides a validated-table hit (E:−55) in this year type, which is why it is not built without a decision.",
+  "status": "planned, not built",
+  "decision_needed": "Build the type-Ձ transfer (Vardanank's proper on Easter−55, withholding the validated Mark/Pion entry in this year type; Mark/Pion named with the Atomians on Easter−62)? Recommendation: yes; it is the most serious of the three (a major national feast vanishes for 15 years, first in 2064).",
+  "confidence": "high for the identities (all five lines read on the images)"
+ },
+ {
+  "id": "planA-voskians-type-vo",
+  "title": "Plan A: the Voskian priests displaced by February 14 are dropped (type Ո)",
+  "kind": "planned",
+  "coordinate": "February 14 = Easter−59 (Thursday of the Voskians); Voskians → Tuesday Easter−61 with the Sukiasians",
+  "days_2001_2532": 19,
+  "example_dates": [
+   "2036-02-14",
+   "2047-02-14",
+   "2058-02-14"
+  ],
+  "years_in_served_range": [],
+  "year_types": "Easter Apr 14 common / Apr 13 leap",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "No cached year has Easter on April 14 (common) or April 13 (leap)."
+  },
+  "engine_before": {
+   "source": "first-volume-cohort",
+   "confidence": null,
+   "name": "Holy Sukiasian Martyrs",
+   "readings": [
+    "Proverbs 22.1-12",
+    "Isaiah 56.6-7",
+    "St. Paul's Epistle to the Hebrews 11.32-40",
+    "Luke 12.4-8"
+   ]
+  },
+  "engine_after": {
+   "source": "(plan) first-volume-cohort",
+   "confidence": null,
+   "name": "Easter−61: Holy Sukiasian Martyrs — Voskian Priests",
+   "readings": []
+  },
+  "difference": "Engine now: Tuesday February 12 serves the Sukiasians alone; the Voskians appear on no day of these 19 years. Print: February 12 Sukiasians and Voskians.",
+  "evidence": [
+   {
+    "role": "Second Volume identity line: type Ո, February",
+    "page": 608,
+    "line_ids": [
+     "p608.018",
+     "p608.019",
+     "p608.020"
+    ],
+    "grabar": [
+     "12. Գշ. Սուքիասանց. - և Ոսկեանց քա-",
+     "հանայիցն։",
+     "14. Եշ. Տեառնընդառաջ։"
+    ],
+    "english": "12. Tuesday. Of the Sukiasians, — and of the Voskian priests. / 14. Thursday. Tearnendaraj.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "Same mechanism as the other two types.",
+  "status": "planned, not built",
+  "decision_needed": "On a day carrying two commemorations, whose proper is read? (Same question as the Atomians–Sukiasians case.) Recommendation: the first-named, as the engine does elsewhere; then build the transfer.",
+  "confidence": "high for the identity"
+ },
+ {
+  "id": "planC-cycle-table-apr25",
+  "title": "Plan C: second_volume_cycles.json key \"04-25\" is misaligned with the printed calendar",
+  "kind": "planned",
+  "coordinate": "year type Փ (Easter April 25), early February",
+  "days_2001_2532": 0,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "Easter Apr 25",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "No cached year has Easter on April 25."
+  },
+  "engine_before": {
+   "source": "second-volume-cycle (data)",
+   "confidence": "source-derived",
+   "name": "\"02-06\" Maccabees … \"02-11\" Thaddeus",
+   "readings": []
+  },
+  "engine_after": {
+   "source": "(plan)",
+   "confidence": null,
+   "name": "February 6 Sons and Grandsons; 8 Maccabees; 9 Twelve Prophets; 11 Sophia; 13 Thaddeus",
+   "readings": []
+  },
+  "difference": "The shipped cycle data for key \"04-25\" places the Maccabees on \"02-06\" and Thaddeus on \"02-11\"; the print has February 6 Sons and Grandsons of Gregory, 8 Maccabees, 9 Twelve Prophets, 11 Sophia, 13 Thaddeus. Mostly shadowed by the validated table at runtime; the days actually served from it were not enumerated.",
+  "evidence": [
+   {
+    "role": "Second Volume identity line: type Փ, February 6–13",
+    "page": 636,
+    "line_ids": [
+     "p636.001",
+     "p636.002",
+     "p636.006",
+     "p636.009",
+     "p636.013",
+     "p636.015",
+     "p636.016"
+    ],
+    "grabar": [
+     "6. Շբ. ԲԿ. Որդւոց եւ թոռանց Գրի-",
+     "գորի Լուսաւորչին։",
+     "8. Բշ. ԳԿ. Մակաբայեցւոցն՝ Եղիա-",
+     "9. Գշ. ԴՁ. Երկոտասան մարգարէիցն՝",
+     "11. Եշ. ԱՁ. Սոփիայ եւ երից դստե-",
+     "13. Շբ. ԲՁ. Թադէոսի առաքելոյն եւ",
+     "Սանդխտոյ կուսին։"
+    ],
+    "english": "6. Saturday. ԲԿ. Of the sons and grandsons of Gri- / gor the Illuminator. / 8. Monday. ԳԿ. Of the Maccabees: Elea[zar…] / 9. Tuesday. ԴՁ. Of the twelve prophets: / 11. Thursday. ԱՁ. Of Sophia and [her] three daugh[ters] / 13. Saturday. ԲՁ. Of Thaddeus the apostle and / of Sandukht the virgin.",
+    "image_checked": true,
+    "reading_note": "Continuation lines p636.007-008, .010, .014 not quoted."
+   }
+  ],
+  "reasoning": "Found while checking February 13 in type Փ. The data file was not regenerated (the brief forbids rerunning its builder).",
+  "status": "planned, not built",
+  "decision_needed": "Re-derive the 04-25 key from pp.635-636 in a reviewed change? Recommendation: yes, with the other verification branches' findings on the same file.",
+  "confidence": "medium: the print is clear; the runtime effect was not measured"
+ },
+ {
+  "id": "planD-readme-figures",
+  "title": "Plan D: README accuracy table is slightly stale",
+  "kind": "planned",
+  "coordinate": "README.md, Accuracy table",
+  "days_2001_2532": 0,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "n/a",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [],
+   "readings": [],
+   "note": "dev/compare_app.py on this branch: 9,496 days; validated exact 9,274; wrong 0; overall exact 9,422."
+  },
+  "engine_before": {
+   "source": "README",
+   "confidence": null,
+   "name": "9,495 / 9,273 / 9,420",
+   "readings": []
+  },
+  "engine_after": {
+   "source": "(plan)",
+   "confidence": null,
+   "name": "9,496 / 9,274 / 9,422",
+   "readings": []
+  },
+  "difference": "README says 9,495 days / 9,273 validated / 9,420 exact. Not checked whether main was already off by one before this branch.",
+  "evidence": [],
+  "reasoning": "Documentation only.",
+  "status": "planned, not built",
+  "decision_needed": null,
+  "confidence": "high"
+ },
+ {
+  "id": "doc-year-letter-b-not-e",
+  "title": "Older source note read the second year letter as Ը; the print has Բ",
+  "kind": "corrected",
+  "coordinate": "docs/sources/tonatsooyts-nativity-octave.md",
+  "days_2001_2532": 0,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "year letters Ա and Բ",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "Not a readings question."
+  },
+  "engine_before": {
+   "source": "doc",
+   "confidence": null,
+   "name": "Ը",
+   "readings": []
+  },
+  "engine_after": {
+   "source": "doc",
+   "confidence": null,
+   "name": "Բ",
+   "readings": []
+  },
+  "difference": "The note quoted p464.005 with Ը and concluded the rule was blocked on 'Dominical-letter machinery'. The image shows Բ: the letters are the first two taregirs (Easter March 22 and 23), which is why the octave reaches two days / one day into the fast.",
+  "evidence": [
+   {
+    "role": "the rubric on the octave of the Nativity reaching into the Fast of the Catechumens",
+    "page": 464,
+    "line_ids": [
+     "p464.003",
+     "p464.004",
+     "p464.005",
+     "p464.006",
+     "p464.007",
+     "p464.008",
+     "p464.009",
+     "p464.010"
+    ],
+    "grabar": [
+     "Դարձեալ և զայս գիտեա. զի յորժամ գիր տարւոյն",
+     "Ա լինիցի, ութօրեակ Ծննդեան Քրիստոսի զերկու օրն",
+     "՚ի պահոցս առնու, եւ թէ Բ լինիցի գիր տարւոյն զմի",
+     "օր առնու ՚ի պահոցս, յորս թէպէտ պաշտամամբ և",
+     "պատարագօք Ծննդեան տօն կատարին. բայց պահք",
+     "են անլուծանելի։ Այլ եւ աստի մինչեւ ՚ի Բուն բա-",
+     "րեկենդանն՝ թէպէտ դնին տօնք որպէս անշարժք,",
+     "սակայն դու զտարեգիրն ՚ի ձեռաց մի թողուր։"
+    ],
+    "english": "Again know this also: that when the letter of the year [գիր տարւոյն] is Ա, the octave of the Nativity of Christ takes two days into this fast, and if the letter of the year is Բ it takes one day into this fast; on which, although they keep the feast of the Nativity with office and Liturgies [պաշտամամբ և պատարագօք], yet the fast is not to be broken. Moreover from here until the Great Barekendan [Բուն բարեկենդանն], although feasts are set down as immovable, yet do not let the taregir [զտարեգիրն, the year-letter calendar] out of your hands.",
+    "image_checked": true,
+    "reading_note": "p464.004: the transcription runs the letter into the verb ('Ալինիցի'); the image shows the letter Ա followed by լինիցի. p464.005 shows Բ. An older note in this repo read the second letter as Ը; the image does not support that."
+   }
+  ],
+  "reasoning": "Read on the images p464.004 and p464.005.",
+  "status": "built on this branch (310d974)",
+  "decision_needed": null,
+  "confidence": "high"
+ },
+ {
+  "id": "vers-ghevond-wisdom",
+  "title": "Ghevondians: Wisdom 5.15-22 vs printed Wisdom 5:16-23",
+  "kind": "versification",
+  "coordinate": "February 13 at Easter−54/−55 (and the Ghevondians' day generally)",
+  "days_2001_2532": 0,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "n/a",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [],
+   "readings": [
+    "Wisdom 5.15-22"
+   ],
+   "note": "The engine citation is the source site's."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "February 13 at Easter−54/−55 (and the Ghevondians' day generally)",
+   "readings": [
+    "Wisdom 5.15-22"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "February 13 at Easter−54/−55 (and the Ghevondians' day generally)",
+   "readings": [
+    "Wisdom 5.15-22"
+   ]
+  },
+  "difference": "Engine/site 5.15-22; print 5:16-23 with incipit 'Բայց արդարք' and explicit 'ողողեսցեն անխնայ'. One verse offset, same pericope.",
+  "evidence": [
+   {
+    "role": "printed citation with incipit and explicit",
+    "page": 465,
+    "line_ids": [
+     "p465.048",
+     "p465.049",
+     "p465.050"
+    ],
+    "grabar": [
+     "Սաղ. Քահանայք քո։ Առակ. Իմաս. Ե.",
+     "16. Բայց արդարք. վ. 23. ողողեսցեն",
+     "անխնայ։ Մարգարէ Եսայ. ԼԵ. 1. Ուրախ"
+    ],
+    "english": "Psalm: 'Your priests'. Proverbs: Wisdom 5:16, 'But the righteous', to v. 23, 'shall overflow without mercy'. Prophet, Isaiah 35:1, 'Rejoice' […]",
+    "image_checked": true,
+    "reading_note": "p465.049 image reads 'ողողեսցեն' (first transcription variant 'ողոդեսցեն')."
+   }
+  ],
+  "reasoning": "Recorded only; versification differences are out of scope to fix on this branch.",
+  "status": "recorded, not changed",
+  "decision_needed": null,
+  "confidence": "high that the numbers differ; which numbering to serve is out of scope"
+ },
+ {
+  "id": "vers-atom-wisdom",
+  "title": "Atomians: Wisdom 6.11-20 vs printed Wisdom 6:12-21",
+  "kind": "versification",
+  "coordinate": "February 13 at Easter−62 (validated entry)",
+  "days_2001_2532": 0,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "n/a",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [],
+   "readings": [
+    "Wisdom 6.11-20"
+   ],
+   "note": "The engine citation is the source site's."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "February 13 at Easter−62 (validated entry)",
+   "readings": [
+    "Wisdom 6.11-20"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "February 13 at Easter−62 (validated entry)",
+   "readings": [
+    "Wisdom 6.11-20"
+   ]
+  },
+  "difference": "Engine/site 6.11-20; print 6:12-21. One verse offset. (The engine's own first-volume-cohort tier already serves 6.12-21 on the Atomians' ordinary Monday.)",
+  "evidence": [
+   {
+    "role": "printed citation with incipit and explicit",
+    "page": 464,
+    "line_ids": [
+     "p464.051",
+     "p464.052"
+    ],
+    "grabar": [
+     "Իմաս. Զ. 12. Արդ՝ ցանկացարուք. վ.",
+     "21. տանի յարքայութիւն. Մարգարէ"
+    ],
+    "english": "Wisdom 6:12, 'Now therefore desire', to v. 21, 'leads to a kingdom'. Prophet […]",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "Recorded only; versification differences are out of scope to fix on this branch.",
+  "status": "recorded, not changed",
+  "decision_needed": null,
+  "confidence": "high that the numbers differ; which numbering to serve is out of scope"
+ },
+ {
+  "id": "vers-atom-john",
+  "title": "Atomians: John 16.1-4 vs printed John 16:1-5",
+  "kind": "versification",
+  "coordinate": "February 13 at Easter−62 (validated entry)",
+  "days_2001_2532": 0,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "n/a",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [],
+   "readings": [
+    "John 16.1-4"
+   ],
+   "note": "The engine citation is the source site's."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "February 13 at Easter−62 (validated entry)",
+   "readings": [
+    "John 16.1-4"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "February 13 at Easter−62 (validated entry)",
+   "readings": [
+    "John 16.1-4"
+   ]
+  },
+  "difference": "Engine/site end at v.4; print ends at v.5 with explicit 'քանզի ընդ ձեզ էի' (KJV 16:4b).",
+  "evidence": [
+   {
+    "role": "printed citation with incipit and explicit",
+    "page": 464,
+    "line_ids": [
+     "p464.058",
+     "p464.059"
+    ],
+    "grabar": [
+     "Յովհ. ԺԶ. 1. Զայս խօսեցայ ընդ ձեզ.",
+     "վ. 5. քանզի ընդ ձեզ էի։"
+    ],
+    "english": "John 16:1, 'These things I have spoken to you', to v. 5, 'because I was with you'.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "Recorded only; versification differences are out of scope to fix on this branch.",
+  "status": "recorded, not changed",
+  "decision_needed": null,
+  "confidence": "high that the numbers differ; which numbering to serve is out of scope"
+ },
+ {
+  "id": "vers-sukias-luke",
+  "title": "Sukiasians: site Luke 12.4-9 vs printed Luke 12:4-8",
+  "kind": "versification",
+  "coordinate": "February 13 at Easter−61 (2001-02-13)",
+  "days_2001_2532": 0,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "n/a",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [
+    "2001-02-13"
+   ],
+   "readings": [
+    "Proverbs 22.1-12",
+    "Isaiah 56.6-7",
+    "St. Paul's Epistle to the Hebrews 11.32-40",
+    "Luke 12.4-9",
+    "Leviticus 12.6-8",
+    "Proverbs 8.22-34",
+    "Ezekiel 44.1-2",
+    "Malach 3.1-4",
+    "St. Paul's Epistle to the Galatians 3.24-29",
+    "Luke 2.22-40"
+   ],
+   "note": "Site prints Luke 12.4-9."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "February 13 at Easter−61 (2001-02-13)",
+   "readings": [
+    "Luke 12.4-9 (site); engine serves 12.4-8"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "February 13 at Easter−61 (2001-02-13)",
+   "readings": [
+    "Luke 12.4-9 (site); engine serves 12.4-8"
+   ]
+  },
+  "difference": "Site 12.4-9; print 12:4-8 with explicit 'հրեշտակաց աստուծոյ'; the engine's cohort tier already serves 12.4-8, so on 2001-02-13 the engine differs from the site by this one verse.",
+  "evidence": [
+   {
+    "role": "printed citation with incipit and explicit",
+    "page": 464,
+    "line_ids": [
+     "p464.071",
+     "p464.072",
+     "p464.073"
+    ],
+    "grabar": [
+     "լիք են այնոքիկ։ Աւետարան Ղուկ. ԺԲ.",
+     "4. Բայց ձեզ ասեմ. վ. 8. հրեշտակաց",
+     "աստուծոյ։"
+    ],
+    "english": "[…] Gospel, Luke 12:4, 'But I say to you', to v. 8, 'of the angels of God'.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "Recorded only; versification differences are out of scope to fix on this branch.",
+  "status": "recorded, not changed",
+  "decision_needed": null,
+  "confidence": "high that the numbers differ; which numbering to serve is out of scope"
+ },
+ {
+  "id": "vers-ghevond-luke",
+  "title": "Ghevondians: Luke 12.4-10 in the validated entry, not compared to the print",
+  "kind": "versification",
+  "coordinate": "February 13 at Easter−55",
+  "days_2001_2532": 0,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "n/a",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [],
+   "readings": [
+    "Luke 12.4-10"
+   ],
+   "note": "The engine citation is the source site's."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "February 13 at Easter−55",
+   "readings": [
+    "Luke 12.4-10"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "February 13 at Easter−55",
+   "readings": [
+    "Luke 12.4-10"
+   ]
+  },
+  "difference": "The validated Ghevondian entry ends its Gospel at 12.10. The lines quoted are the Sukiasians' Gospel (12:4-8), shown for comparison only; the Ghevondians' own Gospel line on p.465 was not opened.",
+  "evidence": [
+   {
+    "role": "printed citation with incipit and explicit",
+    "page": 464,
+    "line_ids": [
+     "p464.071",
+     "p464.072",
+     "p464.073"
+    ],
+    "grabar": [
+     "լիք են այնոքիկ։ Աւետարան Ղուկ. ԺԲ.",
+     "4. Բայց ձեզ ասեմ. վ. 8. հրեշտակաց",
+     "աստուծոյ։"
+    ],
+    "english": "[…] Gospel, Luke 12:4, 'But I say to you', to v. 8, 'of the angels of God'.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "Recorded only; versification differences are out of scope to fix on this branch.",
+  "status": "recorded, not changed",
+  "decision_needed": null,
+  "confidence": "low: the Ghevondians' Gospel line was not located or opened; opening it on p.465 would settle it"
+ },
+ {
+  "id": "vers-2tim-4",
+  "title": "Friday before the Sunday of Easter−56: 2 Timothy 4.9-22 vs printed 4:8-22",
+  "kind": "versification",
+  "coordinate": "February 13 at Easter−58",
+  "days_2001_2532": 0,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "n/a",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [],
+   "readings": [
+    "St. Paul's Second Epistle to Timothy 4.9-22"
+   ],
+   "note": "The engine citation is the source site's."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "February 13 at Easter−58",
+   "readings": [
+    "St. Paul's Second Epistle to Timothy 4.9-22"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "February 13 at Easter−58",
+   "readings": [
+    "St. Paul's Second Epistle to Timothy 4.9-22"
+   ]
+  },
+  "difference": "Engine/site begin at v.9; the print's numeral is 8 but its incipit 'Փութասջիր գալ' is v.9. Print typo or a one-verse numbering difference.",
+  "evidence": [
+   {
+    "role": "printed citation with incipit and explicit",
+    "page": 465,
+    "line_ids": [
+     "p465.002",
+     "p465.003"
+    ],
+    "grabar": [
+     "մենայն։ Առաքեալն բ. Տիմ. Դ. 8.",
+     "Փութասջիր գալ. վ. 22. ընդ ձեզ ամէն։"
+    ],
+    "english": "[…] The Apostle, 2 Timothy 4:8 [sic], 'Make haste to come', to v. 22, 'with you. Amen'.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "Recorded only; versification differences are out of scope to fix on this branch.",
+  "status": "recorded, not changed",
+  "decision_needed": null,
+  "confidence": "high that the numbers differ; which numbering to serve is out of scope"
+ },
+ {
+  "id": "vers-romans-14",
+  "title": "Great Barekendan: Romans 13.11-14.26 vs printed 13:11-14:25",
+  "kind": "versification",
+  "coordinate": "February 13 at Easter−49",
+  "days_2001_2532": 0,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "n/a",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [],
+   "readings": [
+    "St. Paul's Epistle to the Romans 13.11-14.26"
+   ],
+   "note": "The engine citation is the source site's."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "February 13 at Easter−49",
+   "readings": [
+    "St. Paul's Epistle to the Romans 13.11-14.26"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "February 13 at Easter−49",
+   "readings": [
+    "St. Paul's Epistle to the Romans 13.11-14.26"
+   ]
+  },
+  "difference": "Engine/site end at 14.26; print ends at 14:25 with the doxology 'փառք յաւիտեանս ամէն' (the Armenian places the Romans doxology at the end of chapter 14).",
+  "evidence": [
+   {
+    "role": "printed citation with incipit and explicit",
+    "page": 466,
+    "line_ids": [
+     "p466.063",
+     "p466.064",
+     "p466.065"
+    ],
+    "grabar": [
+     "փոխ, Յայտնի է ՚ի հրէ։ Առաքեալն Հռոմ.",
+     "ԺԳ. 11. Եւ զայս գիտասջիք. վ. ԺԴ.",
+     "25. փառք յաւիտեանս ամէն։ Ալէ. Սաղ."
+    ],
+    "english": "[…] The Apostle, Romans 13:11, 'And know this', to 14:25, 'glory for ever. Amen'. Alleluia. Psalm […]",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "Recorded only; versification differences are out of scope to fix on this branch.",
+  "status": "recorded, not changed",
+  "decision_needed": null,
+  "confidence": "high that the numbers differ; which numbering to serve is out of scope"
+ },
+ {
+  "id": "vers-ezekiel-3-4",
+  "title": "150 Fathers: Ezekiel 3.16-19 vs printed chapter Դ (4)",
+  "kind": "versification",
+  "coordinate": "February 13 at Easter−50 (validated entry)",
+  "days_2001_2532": 0,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "n/a",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [],
+   "readings": [
+    "Ezekiel 3.16-19"
+   ],
+   "note": "The engine citation is the source site's."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "February 13 at Easter−50 (validated entry)",
+   "readings": [
+    "Ezekiel 3.16-19"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "February 13 at Easter−50 (validated entry)",
+   "readings": [
+    "Ezekiel 3.16-19"
+   ]
+  },
+  "difference": "Engine/site chapter 3; the image prints Դ (4). The incipit and explicit are Ezekiel 3:16-19 in sense, so Դ is probably a print typo for Գ; not resolved.",
+  "evidence": [
+   {
+    "role": "printed citation with incipit and explicit",
+    "page": 466,
+    "line_ids": [
+     "p466.001",
+     "p466.002"
+    ],
+    "grabar": [
+     "Եզեկ. Դ. 16. Եւ եղեւ բան տեառն. վ.",
+     "19. ապրեցուսցես։ Առաքեալն բ. Կորն."
+    ],
+    "english": "Ezekiel 4 [Դ]:16, 'And the word of the Lord came', to v. 19, 'you shall save'. The Apostle, 2 Corinthians […]",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "Recorded only; versification differences are out of scope to fix on this branch.",
+  "status": "recorded, not changed",
+  "decision_needed": null,
+  "confidence": "medium: a second printed witness for the chapter numeral would settle it"
+ },
+ {
+  "id": "vers-proverbs-8",
+  "title": "Eve of the Presentation: Proverbs 8.22-34 vs printed \"v. 24\"",
+  "kind": "versification",
+  "coordinate": "February 13, every year",
+  "days_2001_2532": 0,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "n/a",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [],
+   "readings": [
+    "Proverbs 8.22-34"
+   ],
+   "note": "The engine citation is the source site's."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "February 13, every year",
+   "readings": [
+    "Proverbs 8.22-34"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "February 13, every year",
+   "readings": [
+    "Proverbs 8.22-34"
+   ]
+  },
+  "difference": "Engine/site 8.22-34; print 'վ. 24' with an explicit that belongs to v.34. Print typo (in TYPOS.md).",
+  "evidence": [
+   {
+    "role": "printed citation with incipit and explicit",
+    "page": 462,
+    "line_ids": [
+     "p462.073",
+     "p462.074"
+    ],
+    "grabar": [
+     "Առակ. Ը. 22. Տէր ստացաւ զիս. վ. 24.",
+     "որ զճանապարհս իմ պահիցէ։ Մարգարէ"
+    ],
+    "english": "Proverbs 8:22, 'The Lord acquired me', to v. 24 [sic], 'who shall keep my ways'. Prophet",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "Recorded only; versification differences are out of scope to fix on this branch.",
+  "status": "recorded, not changed",
+  "decision_needed": null,
+  "confidence": "high that the numbers differ; which numbering to serve is out of scope"
+ },
+ {
+  "id": "vers-acts-7",
+  "title": "Presentation: Acts 7.47-50 vs printed chapter Ե (5)",
+  "kind": "versification",
+  "coordinate": "February 14, every year",
+  "days_2001_2532": 0,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "n/a",
+  "sacredtradition": {
+   "available": true,
+   "dates_checked": [],
+   "readings": [
+    "Acts of the Apostles 7.47-50"
+   ],
+   "note": "The engine citation is the source site's."
+  },
+  "engine_before": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "February 14, every year",
+   "readings": [
+    "Acts of the Apostles 7.47-50"
+   ]
+  },
+  "engine_after": {
+   "source": "validated-table",
+   "confidence": null,
+   "name": "February 14, every year",
+   "readings": [
+    "Acts of the Apostles 7.47-50"
+   ]
+  },
+  "difference": "Engine/site chapter 7; the image prints Ե. The incipit is Acts 7:47. Print typo for Է.",
+  "evidence": [
+   {
+    "role": "printed citation with incipit and explicit",
+    "page": 463,
+    "line_ids": [
+     "p463.062"
+    ],
+    "grabar": [
+     "Գործք. Ե. 47. Նաեւ սողոմոն. վ. 50. արար"
+    ],
+    "english": "Acts 5 [Ե]:47, 'But Solomon', to v. 50, 'made'",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "Recorded only; versification differences are out of scope to fix on this branch.",
+  "status": "recorded, not changed",
+  "decision_needed": null,
+  "confidence": "high that the numbers differ; which numbering to serve is out of scope"
+ },
+ {
+  "id": "typo-p564-033",
+  "title": "Type Դ: February 14 printed as Thursday (Եշ) for Wednesday",
+  "kind": "print-typo",
+  "coordinate": "p564.033",
+  "days_2001_2532": 0,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "n/a",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "Not a readings question."
+  },
+  "engine_before": {},
+  "engine_after": {},
+  "difference": "Print 'Եշ.'; the calendar requires 'Դշ.'",
+  "evidence": [
+   {
+    "role": "the misprinted line",
+    "page": 564,
+    "line_ids": [
+     "p564.033"
+    ],
+    "grabar": [
+     "14. Եշ. ԱԿ. Տեառնընդառաջ։ Տես ըստ"
+    ],
+    "english": "14. Thursday. ԱԿ. Tearnendaraj. See according to […]",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "In type Դ (Easter March 25) February 14 is a Wednesday; the neighbouring rows of the section count that way.",
+  "status": "recorded",
+  "decision_needed": null,
+  "confidence": "high"
+ },
+ {
+  "id": "typo-p566-069",
+  "title": "Type Ե: February 14 printed as Wednesday (Դշ) for Tuesday",
+  "kind": "print-typo",
+  "coordinate": "p566.069",
+  "days_2001_2532": 0,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "n/a",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "Not a readings question."
+  },
+  "engine_before": {},
+  "engine_after": {},
+  "difference": "Print 'Դշ.' (two of the three correctors wrote Գշ., i.e. corrected the print silently); the calendar requires 'Գշ.'",
+  "evidence": [
+   {
+    "role": "the misprinted line",
+    "page": 566,
+    "line_ids": [
+     "p566.069"
+    ],
+    "grabar": [
+     "14. Դշ. ԱՁ. Տեառնընդառաջ։ Տես ըստ"
+    ],
+    "english": "14. Wednesday. ԱՁ. Tearnendaraj. See according to […]",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "In type Ե (Easter March 26) February 14 is a Tuesday. The image shows Դ.",
+  "status": "recorded",
+  "decision_needed": null,
+  "confidence": "high"
+ },
+ {
+  "id": "typo-p573-049",
+  "title": "Type Ը: the Atomians' Monday printed as the 28th for the 26th",
+  "kind": "print-typo",
+  "coordinate": "p573.049",
+  "days_2001_2532": 0,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "n/a",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "Not a readings question."
+  },
+  "engine_before": {},
+  "engine_after": {},
+  "difference": "Print '28'; Monday is the 26th (Sunday the 25th at p573.047).",
+  "evidence": [
+   {
+    "role": "the misprinted line",
+    "page": 573,
+    "line_ids": [
+     "p573.049"
+    ],
+    "grabar": [
+     "28. Բշ. Ատովմեանց, - և Թէոդորոսի"
+    ],
+    "english": "28. Monday. Of the Atomians, — and of Theodore",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "Used in plan A (type Ը). The weekday and the saint fix the day; the numeral is wrong.",
+  "status": "recorded",
+  "decision_needed": null,
+  "confidence": "high"
+ },
+ {
+  "id": "typo-p463-062",
+  "title": "Presentation Midday: Acts chapter Ե for Է",
+  "kind": "print-typo",
+  "coordinate": "p463.062",
+  "days_2001_2532": 0,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "n/a",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "Not a readings question."
+  },
+  "engine_before": {},
+  "engine_after": {},
+  "difference": "Print 'Ե. 47'; the reading is Acts 7:47-50.",
+  "evidence": [
+   {
+    "role": "the misprinted line",
+    "page": 463,
+    "line_ids": [
+     "p463.062"
+    ],
+    "grabar": [
+     "Գործք. Ե. 47. Նաեւ սողոմոն. վ. 50. արար"
+    ],
+    "english": "Acts 5:47, 'But Solomon', to v. 50, 'made'",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "Incipit 'Նաեւ սողոմոն' is Acts 7:47.",
+  "status": "recorded",
+  "decision_needed": null,
+  "confidence": "high"
+ },
+ {
+  "id": "typo-p462-073",
+  "title": "Eve of the Presentation: Proverbs \"v. 24\" for 34",
+  "kind": "print-typo",
+  "coordinate": "p462.073",
+  "days_2001_2532": 0,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "n/a",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "Not a readings question."
+  },
+  "engine_before": {},
+  "engine_after": {},
+  "difference": "Print 'վ. 24'; the explicit is 8:34.",
+  "evidence": [
+   {
+    "role": "the misprinted line",
+    "page": 462,
+    "line_ids": [
+     "p462.073",
+     "p462.074"
+    ],
+    "grabar": [
+     "Առակ. Ը. 22. Տէր ստացաւ զիս. վ. 24.",
+     "որ զճանապարհս իմ պահիցէ։ Մարգարէ"
+    ],
+    "english": "Proverbs 8:22, 'The Lord acquired me', to v. 24, 'who shall keep my ways'. Prophet",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "Already listed in grabar-ocr corpus/TYPOS.md.",
+  "status": "recorded",
+  "decision_needed": null,
+  "confidence": "high"
+ },
+ {
+  "id": "typo-p465-002",
+  "title": "2 Timothy \"4:8\" where the incipit is 4:9",
+  "kind": "print-typo",
+  "coordinate": "p465.002",
+  "days_2001_2532": 0,
+  "example_dates": [],
+  "years_in_served_range": [],
+  "year_types": "n/a",
+  "sacredtradition": {
+   "available": false,
+   "dates_checked": [],
+   "readings": [],
+   "note": "Not a readings question."
+  },
+  "engine_before": {},
+  "engine_after": {},
+  "difference": "Print '8'; incipit is v.9.",
+  "evidence": [
+   {
+    "role": "the misprinted line",
+    "page": 465,
+    "line_ids": [
+     "p465.002",
+     "p465.003"
+    ],
+    "grabar": [
+     "մենայն։ Առաքեալն բ. Տիմ. Դ. 8.",
+     "Փութասջիր գալ. վ. 22. ընդ ձեզ ամէն։"
+    ],
+    "english": "The Apostle, 2 Timothy 4:8, 'Make haste to come', to v. 22, 'with you. Amen'.",
+    "image_checked": true
+   }
+  ],
+  "reasoning": "May be numbering and not a typo; see the versification case.",
+  "status": "recorded",
+  "decision_needed": null,
+  "confidence": "high"
+ }
+]

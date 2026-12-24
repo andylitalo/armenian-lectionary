@@ -7,12 +7,6 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 ## [Unreleased]
 
 ### Added
-- Add the Armenian Church eight-mode assignment to every result as a structured `"Mode"`
-  object with a canonical Armenian `"Tone"` and matching integer `"Number"` from 1–8,
-  and expose the same record through `calculate_liturgical_mode(date)` for date-only use.
-  Both values are language-independent; tests exercise all 9,495 dates from 2001–2026,
-  include SacredTradition source fixtures across that range, and cover the HTTP/JSON
-  boundary.
 - Add a language-independent `"Calendar"` object to every result with weekday/Sunday,
   Dominical, fast-day and fast-context, saints and broad saint-class, Cross, Marian, and
   memorial facts. The fields provide the minimum deterministic inputs to downstream
@@ -21,6 +15,721 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
   and tests lock the schema and value vocabularies across every date from 2001–2027. A
   development-only dual-extraction audit validates 4,748 dates from 13 hash-locked annual
   Oratsouyts sources and distills all source-positive cases into an offline CI fixture.
+
+### Changed
+- **The Conception (Dec 9) on a Wednesday is read alone**: the feast's four, without the
+  Wednesday's 2 Thessalonians 2.1–16 and Luke 14.25–27 (p546.051–056). Inferred rule
+  IR-19 (`Source: generative-composite`, `Confidence: inferred-rule`), which limits the
+  canon's «Եւ ապա զաւուր գիրքն կարդա» (p546.015–017) on a Wednesday: the Antelias and
+  Etchmiadzin Օրացոյցներ, the Armenian Liturgical Companion and the Ճաշոց read the feast
+  alone. 88 days in 1924–2532 (2009, 2015, 2020, 2026; next 2037). A Friday keeps the pair.
+- **The Fast of the Catechumens is named "… (Arachavorats)"** in English, on its eve and
+  its five days: "First day of the Fast of the Catechumens (Arachavorats)". The ids and
+  the Armenian are unchanged.
+- **The fast is named on the Nativity octave days it reaches** (issue #86). With Easter on
+  March 22 in a common year, January 12 and 13 are both octave days and days of the fast
+  (with Easter on March 23 in a common year, or March 22 in a leap year, January 13 only;
+  p464.003–006), and the Second Volume prints both (p557.011–014): "Second day of the
+  Fast of the Catechumens (Arachavorats) — Eighth day of Nativity — Feast of the Naming of
+  Our Lord Jesus Christ".
+  The readings are the octave's, unchanged. 8 days in 1924–2532, the first 2285-01-12.
+- **The eve of that fast leads on a Nativity octave day**, as the Second Volume prints it
+  («Բարեկենդան Առաջաւորի պահոցն։ Վեցերորդ օր Ծննդեան», p557.008–010; p562.006–008):
+  "Eve of the Fast of the Catechumens (Arachavorats) — Sixth day of Nativity", where the eve
+  was last. Elsewhere the eve stays last. On 11 days in 1924–2532 (January 11 of 2285,
+  2353, 2437 and 2505; January 13 of 2008, 2160, 2228, 2380, 2391, 2475 and 2532) the name
+  and the order of `Observances` and `ObservanceIds` change; the readings do not.
+- Three English names: "Sts. Arethas (Aret) and His Companions, …" (Խարիթեանցն), "… and the
+  Voluntary Poor John and Alexis" (կամաւոր աղքատացն) and "The Twelve Holy Doctors of the
+  Church: …"; and "Holy Virgins Juliana and Basilla" on their own day and the two packed days
+  that begin with them (were "Sts. Virgins …" and "The Holy Virgins …"). The ids are unchanged.
+- The `Note` of the Annunciation on Lazarus Saturday says inferred rule IR-11 is kept by
+  default (decided 2026-12-22), no longer "provisional".
+
+## [2.2.1] — 2026-12-18
+
+Every day of seven official Օրացոյցներ (Antelias 2020–2023, 2025; Etchmiadzin 2020, 2025)
+was compared with the engine, and each disagreement taken back to the Տօնացոյց:
+`docs/verification/`.
+
+### Changed
+- **The Presentation (Feb 14) on a Sunday keeps the Sunday's Midday readings.** On the
+  Second Sunday of Lent: the feast's readings, then Isaiah 33.2–22, Romans 12.1–13.10,
+  Matthew 5.17–48 (2016, 2027). On a Sunday after the Nativity, the Sunday's three after
+  the feast's. The feast's morning office reads its evening Book and Gospel
+  (p463.051–053), and by this rule the Sunday's morning Gospel is not read. Inferred
+  rule IR-10, provisional (`Source: generative-composite`,
+  `Confidence: inferred-rule`); 58 days in 1924–2532. Were the feast's readings alone.
+- The Presentation on a Barekendan Sunday (IR-7) serves the same readings as in 2.2.0;
+  its `Note` now says the Sunday's morning Gospel gives way to the feast's. Whether that
+  Gospel is read is recorded as open, flagged for review: the sources split
+  (`docs/sources/unresolved-conflicts.md` §12).
+- **The Annunciation (Apr 7) on Lazarus Saturday adds the Saturday's Midday readings**,
+  Proverbs 14.27–35 and John 11.55–12.11, after the feast's seven (inferred rule IR-11,
+  provisional; `Source: generative-composite`, `Confidence: inferred-rule`; 2001; 24 days
+  in 1924–2532). Were the Saturday's morning readings and the feast's seven.
+- The open questions, with each source's practice and what would settle them, are in
+  `docs/sources/unresolved-conflicts.md`.
+- **Each source's role is stated.** The README, NOTICE, docs and package description name
+  the Տօնացոյց (Jerusalem, 1915) as the one source of truth. The official Օրացոյցներ
+  (Antelias 2020–2023, 2025; Etchmiadzin 2020, 2025) verify the engine, the Ճաշոց
+  (Jerusalem, 1967) is a second opinion on how to read the print, and sacredtradition.am is
+  where the table started, not a source of truth. A new README table, "Where the engine
+  differs from each source", gives the differences with each source and the reason for
+  each, from the print. The Ճաշոց has its own register, `docs/verification/chashots.md`.
+- **The engine's departures from each source are tabulated case by case**, in
+  `docs/sources/unresolved-conflicts.md` ("Where the engine departs from each source").
+  The Myrrhbearers' Gospel on a Sunday feast is to be served where the print adds it
+  (decided; a later engine change). Inferred rule IR-12, "a great feast on a fast weekday
+  is read alone, unless the print says to read the day's Book too", is adopted for Monday to
+  Friday. It changes no reading: the engine already serves the feast alone wherever the
+  print is silent, and keeps the day's readings where a canon says to. Its 356 days in
+  1924–2532 are not yet labelled `inferred-rule`, and 80 of them, out of the 127 days of
+  the Annunciation on a Lenten weekday, still say `Confidence: source-derived` with a `Note` that the readings
+  are "derived from the printed rubric"; issue #81 redefines those fields.
+- **Five statements in the docs are corrected** after an independent review of the
+  inferred rules. The Antelias Օրացոյց for 2021-02-14 reads the feast's evening Book and
+  Gospel at the morning office, not "the Midday only". The Mother of God's feasts read the
+  day's pair on every Monday to Friday except December 9's saints' days, and alone on a
+  Saturday, not "on every weekday" without exception. The Fast of the
+  Catechumens' Friday has a reading, Jonah. IR-5's sources differ in what they keep, not
+  only in order. And the Second Volume names only the feast on a Sunday after the
+  Nativity. Later review items are in issue #91.
+
+### Fixed
+- **API responses declare `charset=utf-8`.** The `Content-Type` was a bare
+  `application/json`, so clients that fall back to Latin-1 garbled the Armenian text,
+  including `Mode.Tone` in English responses.
+- **Wednesday of Pentecost week reads Galatians 4.1–7, Saturday Luke 4.14–22** (were
+  chapter 3): the print misprints Գ for Դ (p505.022-024, p506.023-025) and
+  sacredtradition.am copies it; the printed words are chapter 4's.
+- **Sts. David and James read Ezekiel 34.23–27**, not 34.20–27: the print's span
+  (p548.040-042, chapter misprinted ԼԳ), as both Օրացոյցներ print it.
+- **The Apostles James and Simon on September 2 read the Tuesday of St. James's fast**
+  (Wisdom 1.1–7; Jeremiah 16.16–21; Acts 1.12–14; Mark 6.6–13), as the Second Volume's
+  rubric says (p567.068-071), not Thomas's canon.
+
+## [2.2.0] — 2026-12-10
+
+The engine was verified against the printed Տօնացոյց (Jerusalem, 1915) for every year type,
+and against official Օրացոյց where the print is silent. How each day is derived, and the
+inferred rules, are in the README and `docs/sources/`.
+
+### Added
+- **Any date from 1924 is served.** `MIN_YEAR` is 1924, the year the Armenian Church
+  adopted the Gregorian calendar; there is no upper limit (`MAX_YEAR` is the last year the
+  date type can compute). `REFERENCE_MIN_YEAR` / `REFERENCE_MAX_YEAR` (2001–2027) name the
+  years checked day by day. The API's `supported_range.max_year` is `null`.
+- **`Confidence: "inferred-rule"`**, with a `Note` naming the rule, on days the print does
+  not state and an adopted rule of `docs/sources/inferred-rules.md` decides (225 days in
+  2001–2532). `"best-guess"` is no longer served on any day from 1924 to 2532.
+- **New `Source` values** `first-volume-composite`, `first-volume-canon`; consumers that
+  switch on `Source` should add them. `generative-continua` is retired.
+
+### Changed
+- **In year types with no year in the 2001–2026 reference calendar, the engine serves the
+  row the Տօնացոյց Second Volume prints for the date**, not the validated table's replayed
+  coordinate (new first tier; `Source: second-volume-cycle`). 618 days in 2032–2532 change,
+  none in 2001–2027: 347 movable-saint days take the printed saint and readings, and 152
+  take printed transfers and joined days (e.g. Easter April 22: the Descent into the Pit on
+  March 24, the Annunciation alone on April 7). No saint is kept twice in one liturgical
+  year (was 199 such days).
+- **Annunciation on the Sixth Sunday of Lent** (e.g. 2019): the Sunday's Gospel, the
+  feast's seven, then the Sunday's three Midday readings (IR-5).
+- **Annunciation on Great Monday to Wednesday** (2004, 2009, 2020) lists its readings in the
+  order of the offices: the day's morning Gospel, the feast's seven, then the day's evening
+  Books and Gospel. Same readings, new order.
+- **November 25, when Gregory the Wonderworker and Nicholas share a Saturday** (2006,
+  2017, 2023), lists Gregory's canon with the Gospel last, as the print has it (Wisdom,
+  Malachi, 1 Peter, John). Same readings, new order.
+- Packed saint-days name the companion the year's Second Volume row names (e.g.
+  2026-01-22 adds Vahan of Goghtn). Names only.
+- **February 13 (eve of the Presentation) is source-derived, and never withheld.** The
+  canon of the Presentation (Tōnatsooyts First Volume p. 462–463) states the day's shape —
+  the day's own readings at the Midday hour, then the six readings of the eve — so the 369
+  days of 2001–2532 formerly served as `generative-composite` / `best-guess` are now
+  `Source: "first-volume-composite"`, `Confidence: "source-derived"`, with the same
+  readings. The 5 years with Easter on April 25 (2038, 2190, 2258, 2326, 2410), formerly
+  `algorithmic-estimate` with no readings, are served: Sts. Thaddeus and Sandukht (Second
+  Volume, year type Փ) followed by the eve. **A new `Source` value** — consumers that
+  switch on `Source` should add it.
+- **The weeks between the Transfiguration and the Fast of the Assumption follow the First
+  Volume's rubric (p.519) instead of a modal table.** The Fourth to Sixth Sundays and their
+  Wednesdays and Fridays are read from the pattern printed after the Theophany octave
+  (pp.459-460). 164 Wednesdays and Fridays of 2001-2532 that were served without readings
+  now have them. The `generative-continua` source is retired: those days are
+  `first-volume-continua`, `source-derived` where read as the rubric names them and
+  `inferred-rule` (IR-3) where the reading moves on because January already read it. No served
+  reading in 2001-2027 changes. `continua_sequence.json` and `dev/build_continua.py` are
+  removed. See `docs/sources/verification-verify-summer.md`.
+
+- The package's author name is corrected to Andy Ylitalo. `docs/sources/`, which quotes
+  the Տօնացոյց corpus, is licensed CC BY-NC 4.0; the code stays Apache-2.0, and the wheel
+  ships no part of `docs/`.
+
+### Fixed
+- **St. Gregory the Theologian reads Acts 20.25–32** (was 2.25–32), as the print and seven
+  official calendars have it.
+- **Saturday of Easter week reads James 2.14–26** (was 2.14–20).
+- **The Annunciation in Easter week and the week after** (Easter+2, +3, +11) reads the
+  day's own Acts, James and Gospel with the feast's seven; `Source` is `first-volume-canon`.
+- **The Presentation (February 14) on a Barekendan Sunday** adds that Sunday's three Midday
+  readings (IR-7; e.g. 2010, 2021, and 2038 for the Barekendan of the Catechumens).
+- **December 5, when St. Nicholas and St. Gregory the Wonderworker share a Saturday**
+  (2009, 2015, 2020, 2026): Nicholas is named first and his readings are read (Ezekiel
+  3.16–19, 2 Timothy 3.10–15, John 10.11–16), as the print and the Etchmiadzin Օրացոյց have
+  it. In years with Easter on April 19 (1981, 1987, 1992, 2071, …; 23 in 1924–2532)
+  the print names Gregory first (p621.024), so those years keep Gregory's name and
+  readings, as on November 25.
+- **Easter April 25 (1943, 2038):** the Sunday of February 28 was served as
+  "(commemoration)"; it is the Seventh Sunday after Nativity.
+- **January 13 is the Eighth day of the Nativity in every year type but one.** On a Friday
+  before the Barekendan of the Catechumens (Easter−72, 15 years in 2001–2532, first 2062)
+  the engine served a ferial "Friday Fast"; on the second day of the Fast of the
+  Catechumens (Easter−68, 4 years, first 2285) it served a day with no readings. The
+  Tōnatsooyts keeps the octave day on both. Only the Barekendan Sunday itself (Easter−70,
+  e.g. 2008) reads both sets, the octave's first (inferred rule IR-4).
+- **The Nativity of John the Forerunner, moved to the Saturday after the Fast of the
+  Catechumens,** is served in the two earliest year types as it already was in the third
+  (2285-01-17 and three more years served "Sts. Peter the Patriarch, Blaise and Absalom").
+- **The eve of the Presentation on the Ghevondians' Monday (Easter−55, 19 years incl. 2012
+  and 2023)** carried only the first of its six readings — a truncated record in the test
+  oracle, learned into the validated table. Completed from the canon, on read
+  (`dev/source_corrections.py`).
+- Years outside the reference range only: Easter April 14 (and leap April 13) no longer
+  begins the Fast of the Assumption a week early; Easter March 22 keeps Thaddeus and the
+  Sons and Grandsons on their Saturdays; Easter March 22 and 24 serve Eugenius, not the
+  Hermits, on the Monday of the sixth week.
+
+## [2.1.0] — 2026-09-05
+
+### Added
+- **`Observances`: the day as a list, with per-observance marks.** Every result now carries
+  `"Observances"`, one dict per component of `"Liturgical Day"`, in served order:
+
+  ```python
+  >>> compute_armenian_lectionary(datetime.date(2026, 4, 3))["Observances"]
+  [{'id': 'great_friday', 'name': 'Great Friday', 'is_fast': True, 'is_comm': False},
+   {'id': 'passion_crucifixion_burial', 'name': 'Remembrance of the Passion, …',
+    'is_fast': False, 'is_comm': True}]
+  ```
+
+  `id` is the stable catalog key (unchanged from `ObservanceIds`, and independent of
+  `language`); `name` is that component's served text in the requested language, so
+  `" — ".join(o["name"] for o in Observances)` reproduces `"Liturgical Day"` and a consumer
+  never has to split the display string. Additive and non-breaking — `"ObservanceIds"` is
+  retained as the id projection of the same list, and no existing field changes. Flows
+  through `/readings` automatically.
+
+  **The marks are per-observance, human-reviewed, and independent of one another:**
+
+  | | `is_comm` | not `is_comm` |
+  |---|---|---|
+  | **`is_fast`** | `third_sunday_of_great_lent` — 6 ids | `wednesday_fast`, `great_friday` — 101 ids |
+  | **not `is_fast`** | `appearance_of_the_holy_cross` — 183 ids | `third_day_of_nativity` — 101 ids |
+
+  `is_fast` says the observance is a fast; `is_comm` says it commemorates a person or an
+  event rather than only locating the day in the calendar. Neither is the other's negation,
+  so neither may be computed from the other. Of the 391 catalogued ids, 107 are fasts, 189
+  are commemorations, 6 are both and 101 are neither. A consumer rendering the day's saints
+  and feasts filters on `is_comm`; filtering on `not is_fast` would put `Fifth day of
+  Eastertide` on the same footing as the Ascension — 101 ids over 2,534 days in range.
+
+  **A new observance attribute will be a new key in the entry, not a new top-level field.**
+  That is why this is one array of dicts rather than one array of ids per attribute: the
+  latter is the same table stored transposed, so every consumer had to re-join the arrays by
+  membership to ask "what is true of *this* observance", and every attribute cost a schema
+  change. It also gave `[]` two meanings — "this day did not resolve" and "no fast" — which
+  a thin install could not tell apart. Date-level facts (weekday, "is this date a fast day")
+  are deliberately **not** here; they belong to a per-date object, not to an observance.
+
+  Like `ObservanceIds`, both marks are **stated** human decisions, not computations from the
+  text — two columns (`is_fast`, `is_comm`) beside `id` in
+  `dev/observance_name_review.tsv`, projected into `observance_catalog.json` as booleans and
+  indexed by `ObservanceCatalog.fast_ids` / `.commemoration_ids` at construction. Shape
+  cannot substitute: `Sixth Sunday of Great Lent: Sunday of the Advent` and `Sixth day of
+  Nativity` have the same shape and opposite answers, and a rename is free to move the
+  punctuation a shape rule would key on.
+
+  Of the 107 fast marks, 55 name the fast in their own text; the other 52 are a reviewer's
+  reading of the season (Great Lent's 41 day/Sunday ids, Holy Week's 6, the 5 `Nth day of
+  Advent` labels). Of the 189 commemoration marks, 167 restate the observance's own name;
+  the other 22 are reviewer judgments — the 13 `Eve of …` notes, the 5 named Lenten Sundays,
+  Mijink, Red Sunday, Green Sunday and Second Palm Sunday. Holy Week's `great_*` ids are
+  fasts and NOT commemorations: what those days commemorate is a separate component beside
+  the day-name. CLAUDE.md, "A day's observances, and the marks on them", records the
+  warrant for each.
+
+  Three limits worth knowing before you key on it:
+
+  - **Resolution is all or nothing**, as `ObservanceIds` has been since 2.0.0: `[]` if any
+    component has no catalog entry. On a thin install (no `observance_catalog.json`) *every*
+    day is `[]`, so check the list is non-empty before reading the marks.
+  - **Neither mark is a claim about the date.** `is_fast` does not answer "is this date a
+    fast day" — the two differ on the 727 days in range naming both a fast and a
+    commemoration — and 5,070 of the 9,861 days carry no `is_comm` component at all, because
+    those days commemorate nobody (Great Monday and Great Wednesday among them).
+  - **`fast_day` is deprecated and never served**, so on Dec 9 in 2005, 2011, 2016 and 2022
+    — the four days in range whose position label is the bare marker and nothing more
+    specific — no component is marked `is_fast` on a day the engine's own tables call a
+    fast. Those four are the only such days in range.
+
+  Locked by `tests/test_observances.py`, `tests/test_observance_catalog.py` and
+  `tests/test_api.py`.
+
+## [2.0.0] — 2026-09-02
+
+### Added
+- **`ObservanceIds`: a key that survives a name correction.** Every result now carries
+  `"ObservanceIds"`, the stable catalog id of each `"Liturgical Day"` component, in the
+  same order, independent of `language`. A day is identified by the whole ordered list —
+  some days name two to four observances at once (a calendar position, a commemoration,
+  an eve note) — and no separator is imposed, so a consumer joins them however it likes.
+
+  This is the field the weekly-fast-split entry below already assumes: `Liturgical Day`
+  is corrected data, not a stable interface, and 1.3.0 demonstrated the cost of treating it
+  as one — 158 of 429 of bahk's stored feast names went unreachable when the engine got
+  more right. An id, once published, keeps meaning the same observance forever (see
+  "Observance ids are stated, not derived" in CLAUDE.md); `ObservanceIds` is what makes
+  that guarantee something a consumer can actually key on instead of reimplementing.
+
+  Resolved from the served English label, before `language="hy"` translation, so the ids
+  are independent of `language` by construction. All or nothing: an unresolvable component
+  yields `[]` rather than a list with a hole in it, since a partial list would silently
+  identify a different day than the one served. Additive and non-breaking — no existing
+  field changes. Locked by `tests/test_observance_ids.py`, including a corpus-wide sweep
+  asserting every day 2001–2027 resolves completely and round-trips back to its own name,
+  and an HTTP/JSON boundary test in both languages.
+
+### Changed (BREAKING — warrants a major bump at release)
+- **The ordinary-time weekly fast says which weekday it is**
+  ([docs §6c](docs/observance-name-corrections.md)). `Fast day` / `Պահք` becomes
+  `Wednesday Fast` / `Չորեքշաբթիի պահք` on 703 days and `Friday Fast` / `Ուրբաթի պահք` on
+  698.
+
+  **This is the weakest-evidenced change in the project and the only one with no source
+  witness of any kind.** Every other correction rests on something sacredtradition.am
+  itself says somewhere — the other language, another year, an eve, a companion feast.
+  Here there is nothing: the source prints the same two words on both weekdays in both
+  languages on all 1,401 days. The warrant is the calendar alone, and it is declared as
+  such rather than presented as a reading of the source.
+
+  Scope is the whole risk, so it is drawn narrowly. The split claims only the terminal
+  Wed/Fri fallthrough. It does **not** touch Holy Week (marked on every one of its days,
+  so the weekday is not the reason — Great Wednesday and Great Friday keep the bare marker
+  via an explicit entry), any named fast (already claimed by its own day-count family), or
+  the 437 days where the source prints the marker *alongside* its own day count
+  (`Second day of the Fast of Prophet Elijah — Fast day`, where the second component is not
+  redundant with the first). `tests/test_language.py::TestWeeklyFastWeekdaySplit` pins each
+  exclusion.
+
+  **108 of those 437 are a declared loose end, not a settled exclusion** — the Assumption
+  octave's Wednesday and Friday and post-Ascension Eastertide's are the weekly fast by the
+  same argument, but reached through stored table text this change does not rewrite. See
+  docs §6c.
+
+  **Consumers should migrate to `ObservanceIds` first.** A consumer keying rows on the
+  display string loses all 1,401, which is what 1.3.0 did to bahk (158 of 429 stored names
+  stranded). The ids `wednesday_fast` / `friday_fast` are stable across this change.
+
+- **The bare `Fast day` / `Պահք` marker is no longer served**
+  ([docs §6e](docs/observance-name-corrections.md)). 437 days lose a component the source
+  prints — `Great Thursday — Fast day — Remembrance of the Last Supper` becomes
+  `Great Thursday — Remembrance of the Last Supper`, `Դ օր Վերափոխման — Պահք` becomes
+  `Դ օր Վերափոխման`.
+
+  The marker is an attribute of the day wearing a name's clothes: on every day that has
+  another name it only restates what the rest already establishes, and whether a day is a
+  fast is a function of the date this engine already computes. The Assumption octave is the
+  proof it is not identity — day 3 (no marker) and day 6 (marker) have **identical**
+  readings, as do day 4 (marker) and day 7 (no marker).
+
+  Where the fast *is* the observance it is still named: the 1,388 days whose whole name was
+  the marker get `Wednesday Fast` / `Friday Fast` from the split above. No day is left
+  nameless — checked across 2001–2027.
+
+  Declared in `observance_ids._DECLINED_FAST_MARKERS_EN` / `_HY`. English ratchets are
+  unchanged (`0 contradictions, 5 omissions, 9491/9496 exact`); `HY_DECLINED_DAYS` moves
+  2 → 20 as an equality pin; `HY_EXACT_FLOOR` is now `exact + DECLINED` and is unmoved at
+  414. `test_no_position_label_is_ever_dropped` still asserts zero and still passes.
+
+### Fixed
+- **`Season` is no longer served over HTTP.** It was never a liturgical fact about the
+  date — it's an internal label for which tier/keyspace resolved the day, set ad hoc per
+  tier with no dedicated test or cross-tier consistency guarantee (e.g. the generative
+  continua tier hardcoded `"Fast of the Assumption"` for its Wed/Fri tail days regardless
+  of whether the date actually fell inside that fast). No consumer was found to depend on
+  it. `app.py`'s `/readings` endpoint now drops the key before returning JSON;
+  `compute_armenian_lectionary()`'s return value is unchanged, so this is not a package
+  (PyPI) breaking change — only the Cloud Run HTTP response shape.
+
+- **A companion saint is no longer commemorated twice in one year**
+  ([docs §7b](docs/observance-name-corrections.md),
+  [source record](docs/sources/tonatsooyts-packed-saint-pools.md)). The Second Volume packs
+  several First Volume canons onto one line when the taregir leaves the saint pool few days,
+  and its preface (Sixth) tells the reader to celebrate the companions it abbreviated away.
+  The engine did that unconditionally. But the same sentence ends "and commemorate their
+  names *by that canon* as they are set down in the First Volume" — and the First Volume
+  sets each canon down **once**, so the licence covers only what the year had no room to lay
+  down separately. On 16 days across 2001–2027 the engine served a companion that already
+  held a day of its own, naming the same canon twice, seven months apart in some years.
+
+  `engine._drop_owned_companions` now asks the book's own question — does this canon head a
+  day of its own in this liturgical year? — against `_canons_with_own_day(ly)`, the year's
+  actual laydown. It is a per-date overlay because the packing is stored against a
+  liturgical coordinate that civil years disagree about, so no artifact edit is right in
+  every year sharing the key. It also subsumes the hand-rolled version of the same test the
+  pre-Lent cohort carried for the Mark/Pionius canon, which is retired here — the cohort
+  packs that canon unconditionally again and the overlay removes it, day for day as before.
+
+  **No reading moves.** The head canon keeps the day, its id and its propers; only a name is
+  dropped. Fidelity improves in both languages: 12 days go from `EXPANSION` to matching the
+  source exactly (2005-07-28 and 2016-07-28 now reproduce its fuller line byte for byte),
+  no day gains an omission or contradiction, and Armenian days matching exactly go 396 → 397
+  with `EXPANSION` 2 → 1. Duplicate commemorations 20 → 4; the four that remain are two
+  different problems, both written up.
+
+- **The Fast of the Holy Cross of Varag is named, and stops being served as the weekly
+  fast** ([docs §6d](docs/observance-name-corrections.md)). The source names this fast on
+  its own eve (`Eve of Fast of the Holy Cross of Varag` / `Բարեկենդան Վարագայ ս. խաչի`) and
+  then heads all five days that eve opens with a bare `Fast day` / `Պահք`. It was the only
+  one of the ten fast eves in `engine._EVE_FAMILIES` whose days the engine left unnamed.
+
+  Two of those five days are a Wednesday and a Friday, so they fell through to the weekly
+  split above and were served as `Wednesday Fast` / `Friday Fast` — days *of a named fast*
+  labelled as the ordinary weekly one. Naming the fast removes 54 days from the split
+  (1,455 → 1,401) and names 81 more that were bare, including the three September
+  commemorations (`Fast day — Sts. Mamas, Philomenos and Simeon the Stylite` and its
+  siblings). The position generator's residue drops from 208 days to 130, all now Holy Week.
+
+  Same §6b disambiguation as Nisibis and Prophet Elijah: the wording is the source's own,
+  carried from the eve onto the days it announces. Ids `cross_varag_day_1`…`_5`.
+- **`_generative_continua` no longer names a calendar-derived component in its own words.**
+  The Fast-of-the-Assumption Wed/Fri continua tier returned a frozen `"Fast day"` instead of
+  asking `engine._position_label` — the defect `build_table.unanimous_feast` prevents for
+  the table, reached from a readings tier where nothing was checking. Harmless while the
+  rule printed the same literal; with the weekday split it made 16 summer Wed/Fri days
+  disagree with the rule *and* suppressed the split on them (the marker matches
+  `_POSITION_COMPONENT_RE`, so it was taken for an already-resolved position).
+  `tests/test_coordinate_index.py`'s table-vs-rule sweep now covers those days.
+
+- **Pentecost+7 and Pentecost+14 no longer share one id.** Both had been served as `Second
+  Sunday of Pentecost` under a single id — the source's own Armenian numbers these Sundays
+  Ա/Բ/Գ… without ever repeating, confirmed stable across all 26 cached years. Pentecost+7
+  now gets its own id, `first_sunday_after_pentecost`, and renders `First Sunday after
+  Pentecost` / `Ա կիւրակէ...` in both languages; Pentecost+14 keeps
+  `second_sunday_after_pentecost`.
+
+- **The Fast of the Prophet Elijah is Monday–Friday, not Monday–Saturday.** It had been
+  served Mon–Sat, but the source only marks Mon–Fri as the fast and states nothing for the
+  Saturday (`Seventh day of Pentecost`, bare, in every sampled year). Narrowed accordingly
+  and the two affected ratchets adjusted; day labels now keep the source's own `Nth day of
+  Pentecost` count alongside the fast name rather than discarding it (`Second day of
+  Pentecost (Fast of the Prophet Elijah)`).
+
+- **A round of naming/punctuation consistency fixes**
+  ([docs §5, §10](docs/observance-name-corrections.md)): the Sixth Sunday of Great Lent's
+  punctuation before "Sunday of the Advent"; St. John the Forerunner's `(the Baptist)` →
+  `(Baptist)`, matching every other component naming him; the Fifth Sunday of Eastertide's
+  missing "of Eastertide"; the Assumption family's missing "the," now stating its full name
+  ("Assumption of the Holy Mother of God") consistently across the fast, octave, and Sunday
+  forms in both languages; St. James the Bishop of Nisibis's capitalization; the restored
+  article in "and the Other Nicholas"; St. Gregory the Illuminator's two Pit feasts recased
+  consistently; the Transfiguration family's Armenian brought in line with the main feast's
+  own heading; and the Discovery of the Relics of St. Grigoris's dropped closing clause
+  ("who reposed at the Monastery of Innaknya"), previously missing from the English
+  entirely. `docs/observance-names-2026.tsv` / `-2027.tsv` regenerated and verified against
+  every fix.
+
+- **8 observance-catalog ids corrected from `after` to `of`**
+  (`second_sunday_after_transfiguration` … `seventh_sunday_after_transfiguration`,
+  `third_sunday_after_assumption`, `fourth_sunday_after_assumption`) — minted before the
+  Transfiguration/Assumption Sunday families' own served text was confirmed to read `of`,
+  not `after` ([docs §5](docs/observance-name-corrections.md#observance-ids-renamed-pre-release)).
+  Renamed to match their sibling Holy Cross family (`second_sunday_of_the_holy_cross`, …),
+  which was minted correctly the first time.
+
+- **109 more observance-catalog ids renamed for consistency with the text they name** (e.g.
+  `sargis` → `sarkis`, `feast_of_all_sts` → `feast_of_all_saints`; full mapping and
+  rationale for each in `dev/build_observance_catalog.py`'s `_RETIRED_IDS`), and
+  `cornelius_the_centurion_simeon_no_title` merged into `cornelius_the_centurion_simeon`
+  (same observance; the source just omits Simeon's title on one spelling). 97 of the 109
+  were already present in the v1.3.0-shipped catalog — that file ships inside the wheel
+  (`artifacts = ["armenian_lectionary/data/*.json"]` in `pyproject.toml`) but was never
+  part of the documented public interface (absent from `__init__.py`'s `__all__`, the
+  README, and the 1.3.0 changelog), so this is a correction rather than a break of anything
+  ever promised; each old id is recorded in `_RETIRED_IDS` regardless, in case anyone has
+  already read one directly out of the bundled JSON. No reading or display text changed
+  except the Cornelius merge. New `tests/test_retired_ids.py` checks every declared
+  redirect resolves to a live id, never targets itself, and never chains through another
+  retired id instead of landing on the current one.
+
+## [1.3.0] — 2026-08-12
+
+### Added
+- **`ReadingsRefs`: structured citations** ([#1](https://github.com/andylitalo/armenian-lectionary/issues/1)).
+  Every result now carries `"ReadingsRefs"`, the same readings as `"ReadingsList"` but as
+  `{"book", "start_chapter", "start_verse", "end_chapter", "end_verse", "citation"}` dicts,
+  one per sub-reference, so a consumer no longer has to parse a citation string like
+  `"Mark 15.42-16.1"` back apart itself. `book` is always the canonical English head,
+  independent of `language`. The one scripture composite in the corpus, the
+  Daniel/Azariah reading (`"Daniel 3.1-23, Azariah. 1-68"`), expands to two dicts sharing
+  that `citation` string as a back-pointer to their shared `ReadingsList` entry; Azariah's
+  bare, chapter-less tail (`"1-68"`) defaults to chapter 1, since it is a single-chapter
+  book. Additive and non-breaking: `ReadingsList`/`Readings` are unchanged, `ReadingsRefs`
+  is `[]` wherever they are. Locked by `tests/test_readings_refs.py`, including a
+  corpus-wide parse over every citation served 2001–2027, and an HTTP/JSON boundary test.
+- Add the Armenian Church eight-mode assignment to every result as a structured `"Mode"`
+  object with a canonical Armenian `"Tone"` and matching integer `"Number"` from 1–8,
+  and expose the same record through `calculate_liturgical_mode(date)` for date-only use.
+  Both values are language-independent; tests exercise all 9,495 dates from 2001–2026,
+  include SacredTradition source fixtures across that range, and cover the HTTP/JSON
+  boundary.
+
+### Fixed
+- **Calendar-position labels were frozen from the wrong year.** The validated table is keyed
+  by liturgical *coordinate*, and many civil years share a key. The commemoration is
+  invariant across them, but the position label the source packs into the same string
+  ("Fourth Sunday after Nativity", "Third day of Advent") counts from an anchor whose
+  distance to that coordinate changes year to year. `dev/build_table.modal_feast` stored
+  the **modal** year's ordinal and the engine served it for every year, so the shipped
+  `"Liturgical Day"` contradicted the source on **41 days** across 2001–2026 — e.g.
+  2011-02-20 read `Fifth Sunday after Nativity` where the source says `Sixth`, and 17 days
+  read `Third Sunday after Transfiguration` for the 4th/5th/6th/7th. Six further days
+  shipped a bare placeholder (`(movable ordinary-time reading)` on 2011-02-04/06/09/11 and
+  2022-02-04) or an invented eve (`Eve of the Presentation of the Lord` on 2011-02-13,
+  where the source says `Fifth Sunday after Nativity — Eve of Fast of Catechumens`).
+
+  Fixed in two halves. `dev/build_table.unanimous_feast` now drops a calendar-derived
+  component unless every year sharing the key states it identically, so the table stops
+  asserting what it cannot reproduce; commemorations are exempt, since the source varies a
+  saint's companion list and dropping on disagreement would leave those days nameless.
+  `engine._position_label` then regenerates the label per date, from families whose
+  counting rules were derived from the ground truth and verified against **every**
+  occurrence in it (`dev/verify_position_labels.py`: 6068 matched, 0 mismatched, 0
+  spurious). Season-heading feasts are suppressed — the Assumption Sunday is
+  `ASSUMPTION OF THE HOLY MOTHER OF GOD`, not `Fourth Sunday after Transfiguration` — and
+  any family without an exact rule emits nothing, since an omitted label is incomplete but
+  a wrong one is wrong.
+
+  Net over the ground truth: contradictions 41 → **0**, days with no Armenian name 6 → **0**,
+  omissions 63 → 15, exact 9373 → **9481** of 9496. **Readings are unchanged** — the
+  0-wrong contract holds with every coverage floor untouched.
+- **Eve notes were dropped where a fast opened on a fixed-date feast.** The same defect one
+  step out: an eve sits at a fixed offset from a *movable* anchor, so when it lands on a
+  fixed civil date the table key is that feast's date and the years sharing it disagree —
+  `unanimous_feast` dropped the eve and the day lost its fast marker. 15 days across
+  2001–2026, every one of them the opening of a fast: `Eve of Fast of Advent` on
+  2004/2010/2021-11-21 (the Presentation of the Theotokos), `Eve of Great Lent` on
+  2010/2021-02-14 (the Presentation of the Lord), `Eve of Fast of Saint James the bishop of
+  Nisibis` on four Dec 9ths, `Eve of Fast of Exaltation of Holy Cross` on four Sep 8ths, and
+  `Eve of Fast of Catechumens` on 2008-01-13 and 2011-02-13.
+
+  `engine._eve_label` regenerates the eve per date and `_apply_eve_label` appends it where
+  the name does not already carry one — the source prints the eve last, so this appends
+  where the position label prepends. All twelve movable families plus the two solar ones
+  (Dec 29, Jan 5) are exact offsets, verified on every occurrence in the ground truth
+  (`dev/verify_eve_labels.py`: 338 matched, 0 mismatched, 0 missing, 0 spurious). The
+  Advent eve is reproduced in both of the source's wordings — it keeps the article in the
+  19 years Heesnak falls nine weeks after Exaltation and drops it in the seven where it
+  falls ten.
+
+  With this the ground-truth match is complete: omissions 15 → **0** and exact 9481 →
+  **9496 of 9496**. The engine now reproduces sacredtradition.am's feast-name string on
+  every day it publishes. Readings again unchanged.
+- **Eighteen errors in the source's own feast text**, registered in
+  `dev/source_corrections._FEAST_TEXT_FIXES` and found by the new
+  `dev/audit_source_anomalies.py`. This became worth doing precisely because the engine now
+  matches the source everywhere: from here on, each of the source's typos is a name the
+  engine serves. Every fix is the source contradicting itself, never an editorial
+  preference:
+  - **factual**, caught by comparing a feast's English name with its own Armenian one —
+    the Council of Ephesus is dated `AD 341` in English and `431 թ.` in Armenian, and
+    Pentecost reads `Fifteenth day of Eastertide` where the Armenian says
+    `յիսներորդ` (fiftieth), which is also what the day is (Easter+49, the day after the
+    source's own `Forty Ninth day of Eastertide`);
+  - **grammatical**, where the Armenian settles the sense — `the poor mans` → `poor men`,
+    `many faithfuls` → `many faithful`, `Gregory of Theologian` → `Gregory the
+    Theologian`, `Saint Patriarchs`/`Saint Virgins` → `Saints …` (both Armenian forms are
+    plural), `Clement the Bishop Rome` → `Bishop of Rome`;
+  - **mechanical** — `Saints Saints Jacoc`, `Saints St. Aret`, a trailing period on
+    `Discovery of the Holy Cross.`, `Begining` → `Beginning`, `Antiosh` → `Antioch`, and
+    `Fast day, Remembrance of the Ten Virgins`, whose fast marker was comma-joined into
+    the commemoration where the source's own Armenian separates it;
+  - **one saint, two spellings** — the Apostle `Phillip`/`Philip`, St. `Nicolas`/`Nicholas`
+    of Myra, `Gregoris`/`Grigoris` of Aghvank, each folded to the source's dominant form.
+
+  Left alone, and listed by the audit script instead, are the strings where nothing
+  established the intended form: `Jacoc`, `Theodoron`, `coming out of Pit`, `Twelve Holy
+  Doctors of Church`, and the source's lowercase `Saints martyrs` / `Saints virgins`.
+- **Seven source self-contradictions registered** in `dev/source_corrections.POSITION_LABEL_FIXES`
+  (a stray trailing period on `the Fast of Nativity.`, two comma-for-period variants of
+  `Great Lent. Sunday of …`, and one wrong ordinal word on 2008-04-07 that its own
+  neighbours pin), plus a case fold for the Theotokos' Presentation, which the source
+  shouts in 19 of 26 years and title-cases in the other 7.
+- **`language="hy"` regressed on ~118 days when display text moved onto the catalog, and
+  nothing caught it.** The old `feast_names_hy.json` keyed **whole composite English
+  strings** to Armenian; the catalog keys **single components**. Wherever the source's
+  Armenian segments differently from its English, the component-wise rejoin dropped the
+  richer Armenian form. English had a 9,496-day accuracy contract and Armenian had none, so
+  the entire suite stayed green. Fixed, and the gap that hid it closed:
+  - **The Fast of St. Gregory the Illuminator lost its name on 135 days.** The source heads
+    the fast's five weekdays (Pentecost+22..+26) `Ա/Բ/Գ/Դ/Ե օր Լուսաւորչի պահոց` in Armenian
+    and writes only `Fast day` in English — the same two words it uses on 2,139 ordinary
+    fast days. One English string, six observances, so reverse text lookup cannot tell them
+    apart and all five collapsed to a bare `Պահք`. English is unchanged (`Fast day` is what
+    the source publishes on every one of these days); the id is resolved from the **date**
+    instead, via `engine._date_scoped_observance_id`, the same shape as the existing
+    `POSITION_LABEL_FIXES_BY_DATE`.
+  - **The Presentation of the Theotokos served a malformed spelling on every Nov 21.**
+    `dev/fetch_translations.py` pairs each English name with the Armenian of one
+    representative day, so a name the source spells three ways ships whichever day was
+    sampled — here `ս.Աստուածածնի`, lowercase and missing the space after the abbreviation
+    dot, the 1-of-7 form. New `dev/audit_hy_variants.py` makes that checkable, and the
+    accuracy test now asserts it: no entry may serve a minority spelling.
+  - **`hy` had one more component than `en` on 131 days.** Six catalog entries embedded the
+    component separator in their own text, because the source's Armenian glues a trailing
+    note (`— Նաւակատիք`, the vigil; `— Կաղանդ. տարեմուտ`, the New Year) onto names whose
+    English has no such piece. A consumer splitting on the separator saw a different shape
+    per language. Internal breaks now use an ASCII `"; "`, and three new invariants hold the
+    line — no entry contains the separator, component counts match across languages, and
+    English is unique across all non-date-scoped ids.
+- **A nineteenth error in the source's own text: `Feast day` on Dec 9 means `Fast day`.**
+  Three independent witnesses — the string appears on no other date in the 9,861-day corpus;
+  it appears Mon/Tue/Wed/Fri and never Thu/Sat, which is the Advent-fast weekday set and
+  cannot be describing a feast that falls on the same date every year; and the source's own
+  Armenian reads `Պահք`. Consolidating display text is what surfaced it, by putting
+  `Feast day → Պահք` and `Fast day → Պահք` side by side in one file. English changes on 16
+  days; Armenian was right all along.
+- **`dev.source_corrections.apply_ground_truth` could fire a short fix inside a longer
+  reviewed name.** The ground truth is keyed by *component* but was applied as a substring
+  replace over the whole feast string; its longest-first ordering protects a short key only
+  when both are *changing* rows, and no-op rows (approved == source) are dropped from the
+  list entirely. So a component a human had reviewed as already correct had no protection.
+  Registering the Dec 9 fix turned that latent hole into a live one — `Feast day` rewrote
+  `Feast day of the Discovery of the Belt of the Holy Mother of God`, a different feast on
+  26 days, into `Fast day of the Discovery …`. Components are now matched exactly first,
+  with the substring chain kept as a fallback for the composites that still need it.
+
+### Added — tooling & tests
+- **`tests/test_feast_name_hy_raw.py` + `dev/hy_discrepancy.py`** — the Armenian
+  counterpart of the raw-name lock below, and the answer to "why did nobody notice". It
+  classifies every difference between the served Armenian and the source's own
+  (`CONTRADICTION` / `OMISSION` / `ORDER`, plus `DOMINANT_FORM` and `INTERNAL_DELIMITER` for
+  the two classes that are deliberate), and ratchets each. Unlike English these are not
+  zero, because the residue is not all engine defect — 7 of the 12 contradictions are
+  companion-list differences of the class `canonical_commem` folds away on the English side,
+  and one is a deliberate correction of a wrong ordinal in the source's own Armenian. The
+  contract is "no NEW divergence". Coverage caveat, stated in the module: the Armenian cache
+  is 433 days, one representative date per distinct English feast string, so it covers the
+  distinct **names** well and per-year calendar behaviour thinly.
+- **`dev/audit_hy_variants.py`** — counts every Armenian witness in the cache and reports
+  any catalog entry not serving the source's most frequent spelling. Asserted by the test
+  above, so it covers every entry rather than pinning individual strings.
+- **`tests/test_feast_name_raw.py`** — locks the **raw** `"Liturgical Day"` string
+  component-wise, the value downstream actually stores. Contradictions must be 0; omissions
+  and exact matches are ratchets. `tests/test_feast.py` compares only the *commemoration
+  component*, which strips the position and eve components from both sides and so compared
+  `"" == ""` on over half the corpus — that blind spot is what hid all of the above.
+- **`tests/test_feast_contract.py`** — source-independent invariants (no placeholder, no
+  empty name, `hy` differs from `en`, no repeated or runaway component, no contaminant
+  characters) across the whole supported 2001–2027 window. Needs no ground-truth cache, so
+  it also covers **2027**, for which sacredtradition.am publishes nothing and no oracle
+  test can exist. It asserts no storage limit: the engine serves whatever name the source
+  states — the longest is 289 characters, a feast enumerating twelve saints — and how to
+  store that belongs to the consumer.
+- **`dev/feast_name_review.tsv` — our own ground truth for the English names.** One row
+  per distinct feast-name component (392), with the approved English spelling, the source's
+  own Armenian beside it as an independent witness, how many days carry it, and the first
+  such date. `dev/reference_data/` answers "does the engine match sacredtradition.am?";
+  this answers "is the name right?", which no cache of that source can. Reviewing it needs
+  no programming: edit the `approved` column in a spreadsheet (GitHub renders the file as a
+  table too) and `tests/test_feast_name_review.py` fails until the decision is applied.
+  14 rows are marked `review` with an open question — `Jacoc`, `Theodoron`, `coming out of
+  Pit`, `Herbivorous Hermits`, `Aret`/Arethas, and others where nothing available
+  established the intended English.
+- **`tests/test_feast_name_review.py`** — holds the engine to those approved names across
+  2001–2027, and requires every component the source publishes to have a review row so a
+  re-fetch cannot add a name that escapes review. Needs no cache for the first check.
+- **`docs/feast-name-corrections.md`** — every correction below, written up with its
+  evidence, and the open questions.
+- **`tests/test_source_text.py`** — locks the quality of the SOURCE's feast text rather
+  than the engine's fidelity to it. Without it, a re-fetch could pull a new typo from the
+  live site into the cache, rebuild it into the shipped artifacts, pass every oracle test
+  (the engine would match the source perfectly) and reach the client. A failure means a
+  string no human has judged yet; judging it either way — a fix in `source_corrections`, or
+  a named clearance in the audit script — makes it quiet again.
+- **`dev/audit_source_anomalies.py`** — nine detectors over the source's own text, the
+  two strongest cross-checking a feast's English name against its Armenian one.
+- **`dev/refresh_artifact_names.py`** — pushes registered text fixes into
+  `saint_schedule.json`'s served labels, text only: ids, ordering and every reading stay
+  byte-identical, so a name fix cannot smuggle in a readings change.
+- **`dev/feast_discrepancy_report.py`** — a classified inventory of every remaining
+  feast-name difference, each shown with the two days either side of ground truth for
+  context. It now reports no contradiction, no omission and no casing variant on any of
+  the 9,496 days with ground truth, so the report itself is no longer committed.
+
+### Changed
+- **English feast names now abbreviate the honorific: `Saints …` → `Sts. …`,
+  `Saint …` → `St. …`.** This is the largest user-visible change in the release —
+  **2,260 days**, roughly a quarter of the corpus — so it is called out on its own rather
+  than left inside the ground-truth work below. It is a **style decision**, not a source
+  correction: unlike the eighteen text fixes, nothing in the source contradicts itself here.
+  The source simply writes the honorific out, and the review approved the abbreviated form
+  for all 106 components that carry one. Consumers that match on stored feast strings
+  (rather than re-fetching them) will see these change. Registry:
+  `dev/feast_name_ground_truth.json`; the reasoning is in `dev/source_corrections`'
+  ground-truth section and `docs/feast-name-corrections.md`.
+- **`compute_armenian_lectionary` now raises `ValueError` outside 2001–2027.** It used to
+  answer for any date, and outside the validated range it fell through to internal
+  absence-markers and returned them as names — `2038-02-28` came back as
+  `"(commemoration)"`, `2038-02-13` as `"Feast (day not yet in validated table)"`. Those are
+  the very strings `tests/test_feast_contract.py` forbids *inside* the range, on the grounds
+  that an internal marker is not a name and a consumer can only discard it.
+  `MIN_YEAR`/`MAX_YEAR` are now public, read `LECTIONARY_MIN_YEAR`/`LECTIONARY_MAX_YEAR`,
+  and `app.py` imports them instead of keeping a second copy of the bound; the endpoint
+  still answers out-of-range requests with its own HTTP 400 rather than letting the
+  exception surface as a 500. `calculate_liturgical_mode` is exempt — pure arithmetic on the
+  paschal cycle, correct for any date. **This is the one behaviour change in the release
+  that can break a caller**: code relying on a `dict` for an out-of-range date now sees an
+  exception. The previous return value was not usable output.
+- **Display-text resolution consolidated into one id-keyed catalog.** Verbose feast/fast
+  text used to be produced and stored in four independent places — the table's raw
+  `"feast"` strings, `saint_schedule.json`'s labels, five hardcoded string-literal
+  families in `engine.py` (position/eve labels), and a flat English→Armenian text map —
+  so a single wording change needed edits in all four. `armenian_lectionary/data/
+  observance_catalog.json` now holds one canonical `id -> {en, hy}` entry (both
+  languages **required**, no nulls) for every distinct commemoration/position/eve
+  component (390 entries), and every storage tier carries an ordered `observance_ids`
+  list alongside its existing text. Resolution moves to one place,
+  `engine._resolve_observance_names`, called once at the `language=` boundary; internal
+  computation is otherwise unchanged and the resolved **English** text is byte-identical
+  to before across the full 2001–2027 corpus (`dev/verify_observance_catalog.py`: 0
+  orphans, 0 missing-`hy` entries).
+
+  Consolidating onto one canonical mapping surfaced four pre-existing bugs that the old
+  scattered/composite-scrape translations had been masking (the last two are written up
+  under **Fixed** above, since both were user-visible):
+  - `saint_schedule.json`'s shipped labels had drifted stale relative to the approved
+    ground truth (a prior spelling fix had never actually been pushed into this
+    artifact) — invisible to `test_feast.py` because its comparison corrected the
+    engine's output before comparing, not the artifact itself.
+  - `language="hy"` served **"Ա" (First) Sunday after Pentecost"** for what should always
+    read **"Բ" (Second)** — English never has a "First Sunday after Pentecost" (the count
+    floors at two), but one scraped composite translation had carried the wrong ordinal
+    into the old flat text map. The catalog resolves this to one correct Armenian string
+    everywhere; locked by a new regression test
+    (`test_language.test_second_sunday_after_pentecost_ordinal`).
+  - the Presentation of the Theotokos was serving a 1-of-7 malformed Armenian spelling on
+    every Nov 21, because two ground-truth rows for the same name (the source shouts it in
+    19 years, title-cases it in 7) minted two catalog entries and the surviving one carried
+    the worse Armenian.
+  - `Feast day` and `Fast day` resolved to the identical Armenian `Պահք`, which is what
+    exposed the source's Dec 9 typo.
+
+  `armenian_lectionary/data/feast_names_hy.json` is no longer read at runtime (kept only
+  as a dev-time input to `dev/build_observance_catalog.py`). No public result-dict field
+  changed — `"Liturgical Day"` still resolves via the existing `language=` kwarg.
 
 ## [1.2.3] — 2026-07-23
 

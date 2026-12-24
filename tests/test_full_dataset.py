@@ -23,16 +23,17 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from dev.analyze import load_all  # noqa: E402
 from dev.source_corrections import apply_cohort_corrections  # noqa: E402
 from armenian_lectionary.engine import compute_armenian_lectionary  # noqa: E402
+from armenian_lectionary.print_citations import served_readings  # noqa: E402
 from tests._reference_cache import requires_reference_cache  # noqa: E402
 
 # Structurally-validated tiers (bound by the 0-wrong contract) vs. the labeled tiers
 # that ship readings but are not cache cross-year validated (tracked separately).
 VALIDATED = {"validated-table", "validated-composite", "first-volume-cohort"}
-# Best-effort tiers: the generative best-guess laydown/continua, and the Second-Volume
-# directory cycle. The cycle tier is build-time checked for cache consistency
-# (dev/build_second_volume_cycles.py drops any entry contradicted by ground truth), so
-# it ships 0 wrong on the cache -- asserted below.
-BEST_EFFORT = {"generative-saint", "generative-continua", "second-volume-cycle"}
+# Best-effort tiers: the generative best-guess laydown, and the Second-Volume
+# directory cycle. The cycle tier is the printed Second Volume laydown
+# (docs/sources/second_volume_laydown.tsv); the print and the cache agree on every cached
+# day it serves, so it ships 0 wrong on the cache -- asserted below.
+BEST_EFFORT = {"generative-saint", "second-volume-cycle"}
 DIRECTORY = {"second-volume-cycle"}
 
 # Raised per chunk as coverage climbs toward 100%. Chunk 4 (length-classed
@@ -51,12 +52,24 @@ DIRECTORY = {"second-volume-cycle"}
 # (Annunciation Easter-offset keyspace AnnE -- the Holy-Week reorder is
 # deterministic in the Easter offset) raises VALIDATED-tier exact 9346 -> 9364 /
 # 9495 = 98.62% (0-wrong frozen) and coverage to ~99.3%.
-COVERAGE_PCT_FLOOR = float(os.environ.get("COVERAGE_PCT_FLOOR", "98.9"))
+# 2026-12: the floor is lowered once, 98.9 -> 98.85. Six cached days of the Annunciation
+# in Eastertide are withheld from the validated table and served by the canon tier
+# (dev/source_corrections.WITHHELD_TABLE_KEYS): 9393 -> 9387 / 9496 = 98.85%. And two
+# February 14ths on the Bun Barekendan Sunday are served by inferred rule IR-7
+# (dev/source_corrections.INFERRED_RULE_ADDITIONS): 9385 / 9496 = 98.83%. And the
+# Presentation on the Second Sunday of Lent (2016-02-14) is served by the provisional
+# inferred rule IR-10: 9384 / 9496 = 98.82%. And the Conception on a Wednesday (2009,
+# 2015, 2020, 2026-12-09) is read alone by inferred rule IR-19, without the day's pair the
+# source adds (dev/source_corrections.INFERRED_RULE_REMOVALS): 9380 / 9496 = 98.78%. And
+# the joined days read whole by inferred rules IR-23 (4 days) and IR-24 (23 validated days),
+# beside the source's list (dev/source_corrections.INFERRED_RULE_ADDITIONS):
+# 9353 / 9496 = 98.49%.
+COVERAGE_PCT_FLOOR = float(os.environ.get("COVERAGE_PCT_FLOOR", "98.49"))
 # Lower bound on processed reference days; guards against silent data loss.
 EXPECTED_TOTAL_DAYS = int(os.environ.get("EXPECTED_TOTAL_DAYS", "9495"))
 # Floor on the fraction of all days that ship ANY readings (validated + best-guess).
-# chunk 15 (generative-continua: Fast-of-Assumption Wed/Fri lectio-continua tail)
-# lifts coverage to ~99.4%.
+# chunk 15 (the after-Vardavar Wed/Fri continua tail, since 2026-12 served by the
+# First-Volume rule in _first_volume_summer_continua) lifts coverage to ~99.4%.
 COVERAGE_ANY_PCT_FLOOR = float(os.environ.get("COVERAGE_ANY_PCT_FLOOR", "99.4"))
 # chunk 16 (Second-Volume directory cycle tier: per-year-type saint resolved from the
 # Tonatsoyts Second Volume, matched by Easter date) adds 16 cache-exact, 0-wrong days
@@ -105,6 +118,9 @@ class TestFullDataset(unittest.TestCase):
                 # Engine serves the source verse-ranges; reconcile the cache oracle with
                 # the reviewed source-vs-cache corrections (scoped to this tier).
                 expected = apply_cohort_corrections(expected)
+            # The cache keeps the source's citations and book heads; the engine serves
+            # the print's citations and the NKJV's heads.
+            expected = served_readings(expected, res["ObservanceIds"])
             match = res["ReadingsList"] == expected
             if src in VALIDATED:
                 if match:

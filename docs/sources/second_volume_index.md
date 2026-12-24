@@ -110,6 +110,11 @@ engine guessed wrong). Saint identity → readings is already a lookup in
 `dev/saint_readings.json`, so a validated cycle saint yields readings directly.
 
 ## Integration into the engine (the `second-volume-cycle` tier)
+> **Superseded 2026-12.** The artifact is now built by `dev/build_cycles_from_laydown.py`
+> from `docs/sources/second_volume_laydown.tsv` (one row per printed day, with line ids);
+> see `docs/sources/verification-verify-second-volume.md`. The paragraph below describes
+> the earlier build.
+
 `dev/build_second_volume_cycles.py` distils the cycles into the committed, offline
 `dev/second_volume_cycles.json` (`easter_md → {"MM-DD": [zone, saint_id]}`): it parses each
 cycle's entries, matches the **first-named (senior)** saint of a group to a

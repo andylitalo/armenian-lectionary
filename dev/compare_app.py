@@ -20,6 +20,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from dev.analyze import load_all  # noqa: E402
+from armenian_lectionary.print_citations import served_readings  # noqa: E402
 from armenian_lectionary.engine import compute_armenian_lectionary  # noqa: E402
 
 VALIDATED = {"validated-table", "validated-composite"}
@@ -40,7 +41,9 @@ def tally(days):
         d = datetime.date.fromisoformat(iso)
         res = compute_armenian_lectionary(d)
         src = res["Source"]
-        truth = list(day["readings"])
+        # The cache keeps the source's citations and book heads; the engine serves the
+        # print's citations and the NKJV's heads.
+        truth = served_readings(day["readings"], res["ObservanceIds"])
         if src == "algorithmic-estimate":
             blank += 1
             blank_by_month[d.month] += 1

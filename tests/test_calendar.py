@@ -8,6 +8,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import armenian_lectionary.engine as L  # noqa: E402
+from tests._catalog_expectations import bare_en  # noqa: E402
 
 
 class TestEaster(unittest.TestCase):
@@ -62,22 +63,21 @@ class TestWinterCoords(unittest.TestCase):
         self.assertEqual(L.winter_coords(datetime.date(2025, 12, 9)), {})
 
 
-class TestReadingClassification(unittest.TestCase):
-    def test_classify(self):
+class TestReadingKind(unittest.TestCase):
+    def test_kind_of_each_served_head(self):
         cases = {
-            "2 Kings 1.1-5": "Old Testament",
-            "Isaiah 1.1": "Old Testament",
-            "Matthew 5.1": "Gospel",
-            "Epistle of Paul to the Romans 1.1; Matthew 1.1": "Epistle",
-            "Acts of the Apostles 2.1": "Epistle",
+            "2 Kings": "old_testament", "Isaiah": "old_testament", "Wisdom": "old_testament",
+            "Azariah": "old_testament", "Matthew": "gospel", "John": "gospel",
+            "1 John": "epistle", "Romans": "epistle", "Hebrews": "epistle",
+            "Acts": "acts",
         }
-        for ref, expected in cases.items():
-            self.assertEqual(L._classify_reading(ref), expected, ref)
+        for book, expected in cases.items():
+            self.assertEqual(L._reading_kind(book), expected, book)
 
-    def test_group_orders_liturgically(self):
-        refs = ["Matthew 5.1", "Isaiah 1.1", "Acts of the Apostles 2.1"]
-        grouped = L._group_readings(refs)
-        self.assertEqual(list(grouped), ["Old Testament", "Epistle", "Gospel"])
+    def test_every_head_the_parser_knows_has_a_kind(self):
+        for book in L._CITATION_BOOKS:
+            self.assertIn(L._reading_kind(book),
+                          {"old_testament", "acts", "epistle", "gospel"}, book)
 
 
 class TestFastOfCatechumensAliturgical(unittest.TestCase):
@@ -93,7 +93,7 @@ class TestFastOfCatechumensAliturgical(unittest.TestCase):
             self.assertEqual(r["Source"], "validated-table", day)
             self.assertEqual(r["Confidence"], "validated", day)
             self.assertIn("aliturgical", r["Note"], day)
-            self.assertIn("Fast of the Catechumens", r["Liturgical Day"], day)
+            self.assertIn(bare_en("catechumens_fast_day_1"), r["Liturgical Day"], day)
 
 
 class TestSummerSundayContinua(unittest.TestCase):
@@ -104,13 +104,13 @@ class TestSummerSundayContinua(unittest.TestCase):
         expected = {
             datetime.date(2008, 7, 20): [
                 "Luke 4.14-30", "Isaiah 54.1-13",
-                "St. Paul's First Epistle to Timothy 1.1-11", "John 2.1-11"],
+                "1 Timothy 1.1-11", "John 2.1-11"],
             datetime.date(2008, 7, 27): [
                 "Isaiah 58.13-59.7",
-                "St. Paul's First Epistle to Timothy 4.12-5.10", "John 3.13-21"],
+                "1 Timothy 4.12-5.10", "John 3.13-21"],
             datetime.date(2008, 8, 3): [
                 "Isaiah 62.1-11",
-                "St. Paul's Second Epistle to Timothy 2.15-19", "John 6.39-47"],
+                "2 Timothy 2.15-19", "John 6.39-47"],
         }
         for d, refs in expected.items():
             r = L.compute_armenian_lectionary(d)

@@ -1,8 +1,10 @@
-"""DEV-ONLY: scrape sacredtradition.am for the Armenian (``hy``) names of every
-feast and Bible book the engine can emit, and build the shipped translation tables.
+"""DEV-ONLY: build the two translation tables -- the Armenian (``hy``) names of every
+feast and Bible book the engine can emit -- from the cached sacredtradition.am pages.
 
-NOT imported by the app at runtime. The runtime stays offline: this tool writes two
-static JSON maps that the engine loads to answer ``language="hy"`` requests.
+NOT imported by the app at runtime. The runtime stays offline. Of the two maps this
+writes, only ``book_names_hy.json`` is loaded by the engine at import, to answer
+``language="hy"`` requests; ``observance_names_hy.json`` is dev-tooling input only (see
+its own PATH comment below) and lives under ``dev/``, not in the shipped package.
 
 How it works
 ------------
@@ -13,25 +15,34 @@ and Armenian reading *i* are the same citation with only the book name translate
 (the ``chapter.verse`` tail is identical across languages). We exploit that to:
 
   1. pick one representative date per distinct English feast string, and per book head;
-  2. fetch each representative date once at ``iL=0``;
+  2. read each representative date's ``iL=0`` page from ``dev/reference_data_hy/``;
   3. pair English<->Armenian by matching the numeric tail, voting the book-head and
      feast-name translations; and
-  4. write ``armenian_lectionary/data/{feast_names_hy,book_names_hy}.json``.
+  4. write ``dev/observance_names_hy.json`` and ``armenian_lectionary/data/book_names_hy.json``.
+
+Offline: this script makes no network request. If a representative date's page is
+missing from ``dev/reference_data_hy/``, it lists the missing pages (with the source URL
+they came from) and stops before writing anything; obtain those pages another way.
+
+A day that a registered rewrite (``source_corrections.DAY_REWRITES``) changed is not paired
+with the source's page where the rewrite changed it: that page still carries what was
+replaced. So a day is never the representative of a name its rewrite changed, nor of a
+book head in readings its rewrite changed: a later day that states the same thing
+unrewritten is picked instead. A day with both rewritten is never picked, so its page is
+not required. A name or head that only rewritten days state gets no vote. Each is printed.
+Nothing is invented for a skipped name: the engine serves that day's Armenian from
+``dev/observance_name_review.tsv``'s ``approved_hy`` for each of its observances.
 
 Usage:
-    python dev/fetch_translations.py            # build both maps (uses hy cache)
-    python dev/fetch_translations.py --force    # re-fetch every hy page
+    python dev/fetch_translations.py            # build both maps from the hy cache
 """
 
 import collections
-import datetime
 import glob
 import json
 import os
 import re
 import sys
-import time
-import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # The engine serves some validated-composite feasts under a canonicalized English name
@@ -44,38 +55,42 @@ except Exception:  # pragma: no cover - dev-only convenience
     def canonical_commem(c):
         return c
 
-    def apply_source_corrections(day):
+    def apply_source_corrections(day, rewrites=None):
         return day
 
 HERE = os.path.dirname(__file__)
 REF_DIR = os.path.join(HERE, "reference_data")
 HY_CACHE_DIR = os.path.join(HERE, "reference_data_hy")
 DATA_DIR = os.path.join(os.path.dirname(HERE), "armenian_lectionary", "data")
-FEAST_MAP_PATH = os.path.join(DATA_DIR, "feast_names_hy.json")
+# dev-tooling input only (never read at runtime -- see engine.py's OBSERVANCE_CATALOG_PATH
+# comment), so it lives under dev/ and is not bundled into the shipped wheel, unlike
+# BOOK_MAP_PATH below.
+OBSERVANCE_MAP_PATH = os.path.join(HERE, "observance_names_hy.json")
 BOOK_MAP_PATH = os.path.join(DATA_DIR, "book_names_hy.json")
 
-# iL=0 -> Classical Armenian (iL=2 is English, iL=1 Russian). Everything else in the
-# query string mirrors dev/fetch_reference.py so we hit the identical calendar page.
+# Where each cached hy page came from. Never requested here: printed only, to name a page
+# the cache lacks. iL=0 -> Classical Armenian (iL=2 is English, iL=1 Russian). Everything
+# else in the query string mirrors dev/fetch_reference.py (the identical calendar page).
 URL = ("https://www.sacredtradition.am/Calendar/nter.php"
        "?NM=0&iM=1103&iA=0&iL=0&ymd={ymd}")
 
-# Must match the engine's join convention (armenian_lectionary.engine._FEAST_SEP) and
+# Must match the engine's join convention (armenian_lectionary.engine._OBSERVANCE_SEP) and
 # dev/fetch_reference.py so feast components split/rejoin identically across languages.
-FEAST_SEP = " — "
+OBSERVANCE_SEP = " — "
 
 # A citation is "<book head> <chapter.verse tail>"; the tail is language-independent.
 _REF_RE = re.compile(r"^(.*?)(\d+\.\d.*)$")
 
 
 def _strip(s: str) -> str:
-    """Collapse the source's <br>-delimited components onto FEAST_SEP (mirrors
+    """Collapse the source's <br>-delimited components onto OBSERVANCE_SEP (mirrors
     dev/fetch_reference.py so the Armenian feast splits into the same components)."""
     import html as _html
     s = re.sub(r"\s*<br\s*/?>\s*", "\x00", s)
     s = re.sub(r"<[^>]+>", "", s)
     s = _html.unescape(s)
     parts = [p.strip() for p in s.split("\x00") if p.strip()]
-    return FEAST_SEP.join(parts)
+    return OBSERVANCE_SEP.join(parts)
 
 
 # --------------------------------------------------------------------------- #
@@ -153,89 +168,136 @@ def _split_ref(ref: str):
     return m.group(1).strip(), m.group(2).strip()
 
 
-def fetch_hy(d: datetime.date, force: bool = False) -> dict:
-    """Return {date, feast, readings:[refs]} for a day at iL=0, using a local cache."""
-    os.makedirs(HY_CACHE_DIR, exist_ok=True)
-    path = os.path.join(HY_CACHE_DIR, d.isoformat() + ".json")
-    if os.path.exists(path) and not force:
-        with open(path, encoding="utf-8") as f:
-            return json.load(f)
+def hy_cache_path(date: str) -> str:
+    return os.path.join(HY_CACHE_DIR, date + ".json")
 
-    req = urllib.request.Request(URL.format(ymd=d.strftime("%Y%m%d")),
-                                 headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        raw = resp.read().decode("utf-8", errors="replace")
 
+def parse_hy_page(date: str, raw: str) -> dict:
+    """The cache record ({date, feast, readings:[refs]}) for one day's iL=0 page HTML.
+    Pure: use it to turn a page obtained some other way into ``<date>.json`` in the
+    cache (``json.dump(..., ensure_ascii=False, indent=2)``)."""
     dname = re.search(r"<div class=dname>(.*?)</div>", raw, re.S)
     refs = [_strip(m) for m in re.findall(r"<b>(.*?)</b>", raw, re.S)]
     refs = [r for r in refs if re.search(r"\d+\.\d", r)]
-    data = {
-        "date": d.isoformat(),
+    return {
+        "date": date,
         "feast": _strip(dname.group(1)) if dname else "",
         "readings": refs,
     }
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, indent=2)
-    return data
+
+
+def load_hy(date: str) -> dict:
+    """Return the cached {date, feast, readings:[refs]} for a day at iL=0."""
+    with open(hy_cache_path(date), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def missing_hy(dates) -> list:
+    """The dates whose iL=0 page is not in ``dev/reference_data_hy/``."""
+    return [d for d in dates if not os.path.exists(hy_cache_path(d))]
 
 
 def _representative_dates():
     """Pick the minimal date set that surfaces every distinct English feast and book
-    head. Returns (dates, feast_date, en_by_date) where en_by_date[date] is the cached
-    English record so we can pair it with the Armenian fetch without re-reading."""
-    feast_date = {}       # english feast string -> earliest date it appears
-    book_date = {}        # english book head    -> a date it appears on
+    head, never from a field a DAY_REWRITES entry changed on that day. Returns (dates,
+    feast_date, en_by_date, rewritten, unpaired):
+      * en_by_date[date] is the cached English record, so we can pair it with the
+        Armenian page without re-reading;
+      * rewritten[date] is ``{rewrite name: [fields]}`` for a picked date whose other
+        field a rewrite changed (that field is not paired);
+      * unpaired[(field, key)] is ``[(date, rewrite names)]`` for a feast or book head
+        that only rewritten days state, so nothing can vote for it."""
+    feast_date = {}       # english feast string -> earliest unrewritten date stating it
+    book_date = {}        # english book head    -> earliest unrewritten date citing it
     en_by_date = {}
+    rewritten = {}
+    seen_rewritten = collections.defaultdict(list)   # (field, key) -> [(date, names)]
     for f in sorted(glob.glob(os.path.join(REF_DIR, "*.json"))):
         with open(f, encoding="utf-8") as fh:
             rec = json.load(fh)
         # Apply the same on-read source corrections as every other cache reader (folds the
         # Cyrillic homoglyphs in the English feast text) so the keys below are already clean.
-        apply_source_corrections(rec)
+        rewrites = {}
+        apply_source_corrections(rec, rewrites)
         date = rec["date"]
+        fields = _rewritten_fields(rewrites)
+        names = sorted(rewrites)
         keep = False
         feast = rec.get("feast", "")
-        if feast and feast not in feast_date:
+        if feast and "feast" in fields:
+            seen_rewritten[("feast", feast)].append((date, names))
+        elif feast and feast not in feast_date:
             feast_date[feast] = date
             keep = True
         for r in rec.get("readings", []):
             sp = _split_ref(r)
-            if sp and sp[0] not in book_date:
+            if not sp:
+                continue
+            if "readings" in fields:
+                seen_rewritten[("readings", sp[0])].append((date, names))
+            elif sp[0] not in book_date:
                 book_date[sp[0]] = date
                 keep = True
         if keep:
             en_by_date[date] = rec
+            if rewrites:
+                rewritten[date] = rewrites
     dates = sorted(set(feast_date.values()) | set(book_date.values()))
-    return dates, feast_date, en_by_date
+    unpaired = {k: v for k, v in seen_rewritten.items()
+                if k[1] not in (feast_date if k[0] == "feast" else book_date)}
+    return dates, feast_date, en_by_date, rewritten, unpaired
 
 
-def build(force: bool = False):
-    dates, feast_date, en_by_date = _representative_dates()
+def _rewritten_fields(rewrites) -> set:
+    return {field for fields in rewrites.values() for field in fields}
+
+
+def build():
+    dates, feast_date, en_by_date, rewritten, unpaired = _representative_dates()
     print(f"{len(feast_date)} distinct feasts, "
-          f"{len(dates)} representative dates to fetch")
+          f"{len(dates)} representative dates to read")
+
+    # A registered rewrite replaced part of these days; the source's page still carries
+    # the replaced part, so that part is not paired (see the module docstring).
+    for date in dates:
+        if date in rewritten:
+            print(f"  {date}: {' and '.join(sorted(_rewritten_fields(rewritten[date])))} "
+                  f"not paired; rewritten by {', '.join(sorted(rewritten[date]))}")
+    for (field, key), seen in sorted(unpaired.items()):
+        where = "; ".join(f"{d} by {', '.join(n)}" for d, n in seen)
+        print(f"  no {'name' if field == 'feast' else 'book'} vote for {key!r}: "
+              f"stated only where a rewrite changed it ({where})")
+
+    missing = missing_hy(dates)
+    if missing:
+        lines = [f"{len(missing)} representative date(s) have no page in {HY_CACHE_DIR}/; "
+                 "nothing written. This script does not fetch. Each page needs the day's "
+                 "feast title (<div class=dname>) and its reading citations (<b>...</b>); "
+                 "parse_hy_page turns a page's HTML into the cache record:"]
+        for date in missing:
+            lines.append(f"    {date}  {URL.format(ymd=date.replace('-', ''))}")
+            lines.append(f"        English: {en_by_date[date].get('feast', '')!r}")
+        sys.exit("\n".join(lines))
 
     feast_votes = collections.defaultdict(collections.Counter)   # en feast -> hy votes
     book_votes = collections.defaultdict(collections.Counter)    # en head  -> hy votes
     misaligned = []
-    fetched = 0
-    for i, date in enumerate(dates, 1):
-        d = datetime.date.fromisoformat(date)
-        path = os.path.join(HY_CACHE_DIR, date + ".json")
-        was_cached = os.path.exists(path) and not force
-        hy = fetch_hy(d, force=force)
+    for date in dates:
+        hy = load_hy(date)
         en = en_by_date[date]
+        fields = _rewritten_fields(rewritten.get(date, {}))
 
         # en records arrive already source-corrected (Cyrillic homoglyphs folded) via
         # _representative_dates, so the English keys match the engine's cleaned output.
-        if en.get("feast") and hy.get("feast"):
+        if en.get("feast") and hy.get("feast") and "feast" not in fields:
             feast_votes[en["feast"]][hy["feast"]] += 1
             # Also vote per component. The engine composes some labels itself
             # (Annunciation collisions, the Genocide-Remembrance note, ...) by joining
-            # FEAST_SEP components, so a per-component map lets those translate even
+            # OBSERVANCE_SEP components, so a per-component map lets those translate even
             # when the exact composite was never scraped as one string. Only pair when
             # both sides split into the same number of components (same structure).
-            en_parts = en["feast"].split(FEAST_SEP)
-            hy_parts = hy["feast"].split(FEAST_SEP)
+            en_parts = en["feast"].split(OBSERVANCE_SEP)
+            hy_parts = hy["feast"].split(OBSERVANCE_SEP)
             if len(en_parts) == len(hy_parts) > 1:
                 for ep, hp in zip(en_parts, hy_parts):
                     feast_votes[ep][hp] += 1
@@ -246,6 +308,8 @@ def build(force: bool = False):
         # Armenian (e.g. 3 John "1.1-14" vs "1.1-15", Judith "15.7" vs "15.8"), so their
         # tails won't match; fall back to positional pairing when both lists have equal
         # length (a strong same-order signal). Voting absorbs any residual noise.
+        if "readings" in fields:
+            continue
         en_split = [(_split_ref(r), r) for r in en["readings"]]
         hy_split = [_split_ref(r) for r in hy["readings"]]
         hy_by_tail = {}
@@ -264,12 +328,6 @@ def build(force: bool = False):
                 misaligned.append((date, raw))
                 continue
             book_votes[head_en][head_hy] += 1
-
-        if not was_cached:
-            fetched += 1
-            time.sleep(0.5)  # be polite to the server
-        if i % 25 == 0 or i == len(dates):
-            print(f"  {i}/{len(dates)} ({fetched} fetched)")
 
     feast_map = {en: to_mashtots_names(votes.most_common(1)[0][0])
                  for en, votes in feast_votes.items()}
@@ -304,7 +362,7 @@ def build(force: bool = False):
     # the maintainer decides fold-vs-allow rather than silently shipping it.
     from dev.source_corrections import unexpected_chars
     dirty = []
-    for name, m in (("feast_names_hy", feast_map), ("book_names_hy", book_map)):
+    for name, m in (("observance_names_hy", feast_map), ("book_names_hy", book_map)):
         for k, v in m.items():
             for label, s in (("key", k), ("value", v)):
                 bad = unexpected_chars(s)
@@ -315,13 +373,13 @@ def build(force: bool = False):
                          + "\n  ".join(dirty[:20]))
 
     os.makedirs(DATA_DIR, exist_ok=True)
-    with open(FEAST_MAP_PATH, "w", encoding="utf-8") as f:
+    with open(OBSERVANCE_MAP_PATH, "w", encoding="utf-8") as f:
         json.dump(feast_map, f, ensure_ascii=False, indent=2, sort_keys=True)
     with open(BOOK_MAP_PATH, "w", encoding="utf-8") as f:
         json.dump(book_map, f, ensure_ascii=False, indent=2, sort_keys=True)
-    print(f"\nWrote {len(feast_map)} feast names -> {FEAST_MAP_PATH}")
+    print(f"\nWrote {len(feast_map)} feast names -> {OBSERVANCE_MAP_PATH}")
     print(f"Wrote {len(book_map)} book names  -> {BOOK_MAP_PATH}")
 
 
 if __name__ == "__main__":
-    build(force="--force" in sys.argv[1:])
+    build()

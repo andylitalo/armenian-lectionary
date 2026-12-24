@@ -11,12 +11,20 @@ import os
 from flask import Flask, jsonify, request
 from flask_limiter import Limiter
 
-from armenian_lectionary import compute_armenian_lectionary, SUPPORTED_LANGUAGES
+from armenian_lectionary import (
+    compute_armenian_lectionary, MAX_YEAR, MIN_YEAR, SUPPORTED_LANGUAGES,
+)
 
-# Supported date range. Readings are validated for 2001-2027 so far; the range
-# is env-overridable so it can widen later without a code change.
-MIN_YEAR = int(os.environ.get("LECTIONARY_MIN_YEAR", "2001"))
-MAX_YEAR = int(os.environ.get("LECTIONARY_MAX_YEAR", "2027"))
+# Supported date range: 1924 (the Armenian Church's adoption of the Gregorian calendar)
+# onward, with no upper limit unless LECTIONARY_MAX_YEAR sets one. Both ends are
+# env-overridable (LECTIONARY_MIN_YEAR / LECTIONARY_MAX_YEAR). Imported from the engine rather than redefined here: the engine enforces
+# the same bound and would raise, so a second copy could only ever drift into a 500.
+# What this endpoint adds is the HTTP shape -- a 400 with the range spelled out.
+# max_year is null when there is no upper limit.
+_SUPPORTED_RANGE = {
+    "min_year": MIN_YEAR,
+    "max_year": None if MAX_YEAR >= datetime.MAXYEAR - 1 else MAX_YEAR,
+}
 
 # Per-client rate limits (abuse protection). Semicolon-separated, env-overridable.
 RATE_LIMITS = [
@@ -36,6 +44,9 @@ RATE_LIMIT_STORAGE_URI = os.environ.get("LECTIONARY_RATELIMIT_STORAGE_URI", "mem
 app = Flask(__name__)
 # Emit Armenian script natively instead of \uXXXX escapes.
 app.json.ensure_ascii = False
+# ...and declare the encoding: clients that ignore JSON's UTF-8 default (browsers showing
+# raw JSON, spreadsheet importers) otherwise decode it as Latin-1 and garble the Armenian.
+app.json.mimetype = "application/json; charset=utf-8"
 
 
 def _client_ip():
@@ -73,7 +84,7 @@ def index():
             "date": "YYYY-MM-DD (optional; defaults to today)",
             "language": "en (default) or hy for Armenian (optional; alias: lang)",
         },
-        "supported_range": {"min_year": MIN_YEAR, "max_year": MAX_YEAR},
+        "supported_range": _SUPPORTED_RANGE,
         "example": "/readings?date=2026-04-05&language=hy"
     })
 
@@ -103,9 +114,9 @@ def readings():
     if not (MIN_YEAR <= target_date.year <= MAX_YEAR):
         return jsonify({
             "error": f"Date {target_date.isoformat()} is outside the supported range.",
-            "supported_range": {"min_year": MIN_YEAR, "max_year": MAX_YEAR},
-            "note": (f"Readings are currently validated for {MIN_YEAR}-{MAX_YEAR}; "
-                     "the range is planned to expand in the future.")
+            "supported_range": _SUPPORTED_RANGE,
+            "note": ("The Armenian Church adopted the Gregorian calendar on "
+                     "1 January 1924; earlier dates are not served.")
         }), 400
 
     language = request.args.get("language", request.args.get("lang", "en"))
@@ -115,7 +126,14 @@ def readings():
             "supported_languages": list(SUPPORTED_LANGUAGES),
         }), 400
 
-    return jsonify(compute_armenian_lectionary(target_date, language=language))
+    result = compute_armenian_lectionary(target_date, language=language)
+    # Season is an internal tier-provenance label ("which resolution mechanism served
+    # this day"), not a liturgical fact about the date, and it isn't derived consistently
+    # across tiers yet -- so it stays in the package-level dict for internal/dev use but
+    # is not served over HTTP. A future effort should investigate deriving a genuinely
+    # date-based, tier-independent season before this could be served again.
+    result.pop("Season", None)
+    return jsonify(result)
 
 
 if __name__ == "__main__":

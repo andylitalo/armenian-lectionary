@@ -1,18 +1,27 @@
 Armenian Lectionary API
-Copyright 2026 Andy Litalo
+Copyright 2026 Andy Ylitalo
 
-This product includes software developed by Andy Litalo.
+This product includes software developed by Andy Ylitalo.
 Licensed under the Apache License, Version 2.0.
 
 The liturgical calendar and scripture readings represented in
 lectionary_data.json are traditional works of the Armenian Church
-(Տօնացոյց / Ճաշոց) and are not claimed as original authorship.
+and are not claimed as original authorship.
 
 Primary source: the Տօնացոյց (Tōnatsooyts), 4th edition, St. James Press
 (Tparan Srbots Hakobeants), Jerusalem, 1915. The readings table was
 distilled and cross-year validated during development, with
 sacredtradition.am (https://www.sacredtradition.am/) used as a
 development test-oracle only; that source is not contacted at runtime and
-its raw cache is not distributed with this repository. Where the two
-disagree, the printed Տօնացոյց is treated as authoritative (see
-dev/source_corrections.py).
+its raw cache is not distributed with this repository. Official
+Օրացոյց editions (Antelias, Etchmiadzin) verify the engine, and the
+Ճաշոց (Jerusalem, 1967) is a second opinion on how to read the print.
+The Vemkar Daily Lectionary (Eastern Diocese) and the Armenian Liturgical
+Companion (ACHRCT, https://companion.achrct.org/) were consulted as second
+witnesses on open questions, and some pages of the Ճաշոց and the Etchmiadzin
+Օրացոյց 2026 were read in the Companion's scans.
+Some English names of commemorations follow the Companion's wording
+(docs/observance-name-corrections.md, section 0).
+Where any source disagrees with the printed Տօնացոյց, the print is
+treated as authoritative (see dev/source_corrections.py and
+docs/verification/).

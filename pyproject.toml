@@ -5,12 +5,12 @@ build-backend = "hatchling.build"
 [project]
 name = "armenian-lectionary"
 dynamic = ["version"]
-description = "Offline Armenian Church (Տօնացոյց / Ճաշոց) lectionary engine: scripture readings for any date, standard library only."
+description = "Offline Armenian Church lectionary engine: scripture readings for any date, from the Տօնացոյց (Jerusalem, 1915), standard library only."
 readme = "README.md"
 requires-python = ">=3.9"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-authors = [{ name = "Andy Litalo", email = "ylitaand@gmail.com" }]
+authors = [{ name = "Andy Ylitalo", email = "ylitaand@gmail.com" }]
 keywords = [
     "armenian",
     "lectionary",
