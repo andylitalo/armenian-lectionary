@@ -96,6 +96,47 @@ the Lord respectively. Year-types that name a different companion beside the Gen
 > the cohort has no reason to lay them; noted here so the section's contents are on record
 > rather than inferred from what the engine happens to generate.
 
+### When the Sunday after the fast is the First Sunday after the octave (p. 464)
+
+The Sunday after the Fast of the Catechumens, Easter−63, has a Midday of its own
+(p464.026–034): Isaiah 63.7–18, 2 Timothy 3.1–12, John 6.22–38. On 11 days in 1924–2532
+that Sunday is also the first Sunday after the Nativity octave, because the Barekendan of
+the Catechumens (Easter−70) fell inside the octave:
+
+| Second Volume type | Day | Years |
+|---|---|---|
+| Ա (January 6 a Tuesday) | January 18 | 2285, 2353, 2437, 2505 |
+| Գ (January 6 a Sunday) | January 20 | 2008, 2160, 2228, 2380, 2391, 2475, 2532 |
+
+Only 2008-01-20 falls in 2001–2027. Type Բ (January 6 a Monday) prints the same row on
+January 19 (p560.036–037), but no year of 1924–2532 is of that type.
+
+These days read the Easter−63 Sunday's proper, not the First Sunday's.
+[IR-23](inferred-rules.md#ir-23) does not apply to them:
+
+- **The office is not the First Sunday's.** The Second Volume gives the day no ordinal, and
+  gives it the Barekendan's Harts, «Փառաւորելով» (type Ա p557.023–025; type Գ
+  p562.013–014). p464.035–038 names that Harts as the Barekendan Sunday's, and «Ծագումն
+  միածնի» as the First Sunday's; p464.040–045 says that in types Ա to Ժ these Sundays'
+  Harts are not fixed and must be read from the type's calendar. IR-23 takes the Second
+  Volume's Harts as the sign of whose morning office the day keeps. By the same reasoning,
+  the office here is not the First Sunday's.
+- **The First Sunday's proper is still read.** In these years the summer borrows it. By
+  p519.041–049, a year that needs a sixth Sunday after the Transfiguration sets the First
+  Sunday after the octave in the fourth's place. So p459.077–090 is read at Easter+119, the
+  Fourth Sunday of the Transfiguration. The engine serves it there in all 11 years (for
+  example 2008-07-20: Luke 4.14–30, Isaiah 54.1–13, 1 Timothy 1.1–11, John 2.1–11).
+- **The name is the engine's count, not the print's.** The engine names the day "First
+  Sunday after Nativity" (`first_sunday_after_nativity`). The print does not. The name
+  comes from the engine's count of the Sundays from the first after January 13. The same
+  count names the Easter−63 Sunday the Second or Third Sunday after Nativity in other years
+  (2013-01-27, 2026-02-01), with the same readings. The Օրացոյցներ count the same way:
+  Etchmiadzin 2013 heads 2013-01-20 the First Sunday after the Nativity and 2013-01-27 the
+  Second.
+- **So no rule may key on that id alone.** These 11 days carry `first_sunday_after_nativity`
+  without the First Sunday's readings. IR-23 also requires `eve_of_fast_of_catechumens`,
+  which these days do not carry.
+
 ---
 
 ## How the engine uses this (`lectionary.py: _prelent_cohort`)

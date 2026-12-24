@@ -17,7 +17,7 @@ changed, with the reason.
 | [`tonatsooyts-errata.md`](tonatsooyts-errata.md) | Every misprint found in the printed Տօնացոյց, with the line, the evidence and what the engine does; the printed numbers its own words disagree with; and transcription readings the line image corrects |
 | [`oratsoyts-errata.md`](oratsoyts-errata.md) | The misprints in each official Օրացոյց, edition by edition, and the spans and practices in which an edition departs from the Տօնացոյց |
 | [`chashots.md`](chashots.md) | Where the Ճաշոց differs from the Տօնացոյց, and the pages not yet read that bear on open questions |
-| [`sacredtradition-discrepancies.md`](sacredtradition-discrepancies.md) | Each kind of difference between sacredtradition.am and the print, and where it is registered |
+| [`sacredtradition-discrepancies.md`](sacredtradition-discrepancies.md) | Each kind of difference between sacredtradition.am and the print, and where it is registered; §7 lists all 45 the sweep of 2026-12-23 found (ST-01 to ST-45), each marked corrected, partly corrected, kept or not served |
 | [`../sources/unresolved-conflicts.md`](../sources/unresolved-conflicts.md) | Where the engine departs from each source, case by case; the questions the print does not settle by itself and on which the other sources disagree |
 
 ## Verifications

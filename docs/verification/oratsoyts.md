@@ -266,25 +266,44 @@ what was printed, in [`oratsoyts-errata.md`](oratsoyts-errata.md):
 
 ### 5.1 Packed saints' days: whose Gospel (IR-2)
 
-On five days where the Second Volume packs two canons («A, — and B»), Antelias 2020–2022
-read the first canon's books and the second canon's Gospel:
+On five pairings where the Second Volume packs two canons («A, — and B»), Antelias
+2020–2022, where the edition has the row, read the first canon's books and the second
+canon's Gospel (2021 and 2022 not on every joined day; see below):
 
-| Day | Antelias 2020–2022 Gospel | Engine (first canon's) |
+| Day | Antelias 2020–2022 Gospel, where the edition has the row | Engine (first canon's) |
 |---|---|---|
 | Anton, — and Tryphon, Barsauma, Onophrius | John 9.39–10.10 (Tryphon's, p461.069) | Matthew 10.37–42 |
 | Cyricus and Julitta, — and Gordius, Polyeuctus, Grigoris | Luke 21.12–19 (Gordius's, p461.092) | Luke 9.44–48 |
 | Vahan of Goghtn, — and Eugenia | Luke 12.32–40 (Eugenia's, p462.011) | Luke 9.23–27 |
-| Hipparchus, — and Severianus | John 16.1–4 (Severianus's, p536.053) | Luke 10.21–24 |
-| Gennaro and Mercurius, — and Jacoc and Themistocles | Luke 12.2–9 (Jacoc's, p535.068) | Luke 21.12–19 |
+| Hipparchus, — and Severianus | John 16.1–4 (Severianus's, p540.044–045) | Luke 10.21–24 |
+| Gennaro and Mercurius, — and Jacoc and Themistocles | Luke 12.2–9 (Jacoc's, p545.028–029) | Luke 21.12–19 |
 
 Antelias 2023 and 2025 read the first canon's Gospel on all five (Cyricus, Vahan and Anton
 are exact; Hipparchus and Gennaro carry the misprints listed in 4.2). Etchmiadzin 2025 reads
 Anton's on January 18. And in 2022 itself Antelias read the first canon's readings only on
 the Atomians' day (February 15), the case IR-2 was confirmed on.
 
-So the published practice changed between the 2022 and 2023 editions, and since 2023 both
-publishers follow IR-2. The engine stays. IR-2's write-up should record the earlier
-Antelias practice as a counter-precedent (decision 5). The 2021 and 2022 editions also
+This section first concluded that the published practice changed between the 2022 and 2023
+editions, and that since 2023 both publishers follow IR-2. **That is wrong (corrected
+2026-12-23).** Two editions outside the seven compared here show the practice continuing:
+- Antelias 2024 reads the first canon's books and the second canon's Gospel again. On
+  2024-07-29 it reads Gordius's Luke 21.12–19 with Cyricus's books, and on 2024-07-30
+  Eugenia's Luke 12.32–40 with Vahan's books.
+- Constantinople 2021 does the same on all six joined days of its year. It says these are
+  the readings the Ճաշոց prints after the Nativity octave.
+
+Not every edition has every row of the table, and two editions are mixed. In 2021 Gordius
+is kept with Vahan, and on that day (2021-08-02) Antelias reads Vahan's set alone; on Anton
+with Tryphon (2021-01-18) it reads Tryphon's Gospel. In 2022 it reads the second canon's
+Gospel on Anton with Tryphon (2022-01-18) and Vahan with Eugenia (2022-01-25), and the
+Atomians' set alone with the Sukiasians (2022-02-15). So the calendars split by edition and
+by day, not by period: Antelias 2023 and 2025 and Etchmiadzin 2025 read the first canon's
+set; Antelias 2020 and 2024, and Constantinople 2021, read the second canon's Gospel; Antelias
+2021 and 2022 do each on different days.
+
+The engine keeps IR-2 (decision 5, kept on 2026-12-23). IR-2's write-up records this
+counter-precedent. Gordius's own set is decided apart (issue #103), and whether every joined
+day should read the second canon's Gospel is issue #136. The 2021 and 2022 editions also
 depart in 5.2; the 2023 edition looks like a revised text.
 
 ### 5.2 A Barekendan Sunday reads the Barekendan's proper, whatever its number
@@ -466,8 +485,10 @@ instead; maintainer 2026-12-21, decision 7).
 3. ~~The Conception on an Advent Wednesday or Friday: the feast's four alone~~, adopted as
    inferred rule IR-8. **Superseded by decision 11.**
 4. **The Song of Songs addition.** Recorded (5.6); handled in 3.0.0 (decision 7).
-5. **IR-2.** Kept. Antelias 2020–2022's practice is recorded in its write-up as a
-   counter-precedent the publisher has since dropped.
+5. **IR-2.** Kept. Antelias 2020–2022's practice (where the edition has the row; 2021 and
+   2022 not on every joined day) is recorded in its write-up as a counter-precedent. It was first described as dropped by the publisher; that was corrected
+   on 2026-12-23, since Antelias 2024 and Constantinople 2021 read the second canon's Gospel
+   (5.1).
 6. ~~The Birth of the Virgin on a Friday after the Assumption: the feast's four alone~~,
    IR-8 extended to September 8. **Superseded by decision 11.**
 7. **How 3.0.0 cites the addition.** Decided: as the engine already serves the Song of

@@ -220,6 +220,24 @@ Catena's `vespers / matins / liturgy`, maps our ids to its own in a separate
 table ([below](#mapping-to-clients)). The API stays in the book's terms, and
 each client's choices stay in its own mapping.
 
+### Readings the print appoints that are not scripture
+
+The print appoints seven readings that are not scripture. 3.0.0 serves none of them. They
+have no Bible reference, so under the rules above they are not entries of `ReadingsList`,
+`ReadingsRefs` or `Services[].readings`. They are candidates for a later key, tracked in
+issue #135, and no API field is added for them now. sacredtradition.am lacks all seven,
+so the engine never served them. Each falls on 609 days in 1924–2532, 27 in 2001–2027.
+
+| | Lines | Day | Where the print reads it | What it is |
+|---|---|---|---|---|
+| a | p478.028–030 | Great Friday | after the morning office's Gospel and the Veneration of the Cross, with its Քարոզ and prayer, and before the third hour (p478.033) | «զԿտակն մեծի ուրբաթու», "the Testament of Great Friday", on the Crucifixion, uncited. At the same point the Ճաշոց prints a homily (Ճաշոց PDF p235.040–p240.019). That the «Կտակ» is this homily is an inference; that it is not scripture is well supported |
+| b | p492.040–041 | Easter+28, the Appearance of the Holy Cross | the morning procession, after Psalm 96 and before Galatians 6.14–18 | «Թուղթ Կիւրղի», the Letter of Cyril of Jerusalem to the Emperor Constantius on the cross seen over Jerusalem, identified by the Ճաշոց's heading (Ճաշոց PDF p380.035). That it is read aloud, and that it falls in the Andastan (IR-15), are inferences |
+| c | p512.020–022 | Easter+86, St. Zechariah the Prophet | Midday, after Zechariah 3.7–4.9 | «Մահ Զաքարեայ», the Death of Zechariah. The print says it is not in the Bible but taken from the Յայսմաւուրք, "see May 15". The Ճաշոց has it at the same place (Ճաշոց PDF p551.020) |
+| d | p512.064–065 | Easter+90, the Twelve Apostles | Midday, after Exodus 15.23–27 | a reading «Մարգարէ Ովսէ», "from Hosea", which the print says is not in the Bible, "see the Ճաշոց" (Ճաշոց PDF p555.085–p556.003). Whether a text outside the Bible is meant is not verified |
+| e | p513.047–049 | Easter+97, the Old Ark | Midday, after 2 Samuel 6.12–19 | a reading «Մարգարէ Երեմ.», "from Jeremiah", likewise not in the Bible, "see the Ճաշոց" (Ճաշոց PDF p565.074–p566.005). Its subject may have a parallel in the Lives of the Prophets; not verified |
+| f | p516.086–089 | Easter+102, St. Isaiah the Prophet | Midday, after Isaiah 6.1–10 | «Մահ Եսայեայ մարգարէի», the Death of Isaiah, from the Յայսմաւուրք, "see July 6" (Ճաշոց PDF p586.049) |
+| g | p548.084–086 | the Sons of Thunder, James and John | the morning office, after the psalm | «Էր ընդ եղբարսն երանելին», the account of St. John's repose (Ճաշոց PDF p796.001–004) |
+
 ## Why `hour` is a separate field
 
 ### Ճաշու is the third, sixth and ninth hours said together, and its readings are read once
@@ -464,6 +482,24 @@ A reading the book **prints** twice in one day, where the source serves it once,
 again the same way: Easter's Mark 16:2-8 (midday), Acts 1:1-8 and John 20:1-18
 (evening); Pentecost's Acts 2:1-21 (midday, evening) and John 14:15-24 (dismissal);
 Ascension's Acts 1:1-14 (morning Andastan).
+
+**"Book" includes the Epistle.** In these rubrics «գիրք», "Book", is read as every reading
+before the Alleluia: the Old Testament readings and the Apostle. So where the book says
+"Psalm, Book and Gospel are the morning's", the second service reads all the morning's
+readings again, the Epistle included. The print does not name the Epistle in these
+rubrics; this is our reading. The print's layout supports it at the Assumption (p523.043–045):
+"Psalm and Book are the morning's", then the Alleluia, then the Liturgy's own Gospel, Luke
+2:1-7. In a Liturgy the Alleluia follows the Epistle, so "Book" there must include
+Galatians 3:29-4:7, or that Liturgy would read no Epistle. Where it matters:
+- the Discovery of the Cross (p539.075–078): its Midday reads again Wisdom 14:1-8, Isaiah
+  33:22-34:1, 1 Corinthians 1:18-24 and Matthew 24:27-36;
+- Varag (p536.005–006): Proverbs 3:18-26, Isaiah 65:22-25, Galatians 6:14-18 and Matthew
+  24:30-36;
+- the Annunciation (p487.005–006).
+
+Elsewhere the print heads only the first Old Testament reading «Գիրք» (for example p542.045,
+p543.020). Read so narrowly, these Liturgies would have no Epistle; hence the reading
+above.
 
 ## The register
 
