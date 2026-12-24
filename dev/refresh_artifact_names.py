@@ -16,9 +16,10 @@ commit. This script touches text only: ids, ordering, support counts and every r
 stay byte-identical, so a name fix cannot smuggle in a readings change.
 
 A ``sequence`` entry's label is resolved ID-FIRST, not text-first, whenever it already
-carries ``observance_ids`` (every entry does, as of this writing). An id never moves
-(CLAUDE.md), so :func:`dev.observance_ids.text_for_id` -- ask the catalog what THIS id is
-called now -- stays correct no matter how many times the observance has been renamed.
+carries ``observance_ids`` (every entry does, as of this writing). A correction never moves
+an id (CLAUDE.md; only a major release renames one, below), so
+:func:`dev.observance_ids.text_for_id` -- ask the catalog what THIS id is called now --
+stays correct no matter how many times the observance has been renamed.
 Matching on the currently stored TEXT, via :func:`dev.source_corrections.apply_ground_truth`,
 only ever recognizes the ORIGINAL source spelling: it is keyed by ``source_en``, so it
 resolves a label correctly the first time it is corrected and then silently no-ops on
@@ -42,6 +43,13 @@ label's id. :func:`_ids_by_stored_text` collects that map before any label moves
 :func:`_alias_key` asks it for whatever the lookup does not know. An alias component found
 in no label is left as it is.
 
+A stored id a major release has since RENAMED (``"renamed to X"`` / ``"merged into X"`` in
+:data:`dev.build_observance_catalog._RETIRED_IDS`) is followed through its redirect, once,
+and the entry is rewritten under the id it became; the redirects never chain, so one hop
+is the current id. That is how a rename reaches this file without regenerating it (which
+``dev/saint_schedule.py`` must never do; see above). Any other id the catalog lacks still
+raises, naming it.
+
 Usage:
     python dev/refresh_artifact_names.py            # report what would change
     python dev/refresh_artifact_names.py --write    # apply
@@ -54,6 +62,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from armenian_lectionary.engine import _OBSERVANCE_SEP                # noqa: E402
+from dev import observance_ids                                        # noqa: E402
+from dev.build_observance_catalog import redirects                    # noqa: E402
 from dev.observance_ids import ids_for_text, text_for_id              # noqa: E402
 from dev.source_corrections import (                                  # noqa: E402
     apply_ground_truth, normalize_confusables,
@@ -67,6 +77,16 @@ def corrected(text):
     Text-anchored fallback only -- see the module docstring for why an entry that already
     has an id is resolved through :func:`_label_for_ids` instead."""
     return normalize_confusables(apply_ground_truth(text))
+
+
+def current_id(sid):
+    """``sid``, or the id it was renamed to if a major release retired it with a redirect.
+
+    One hop: a redirect always lands on a live id (tests/test_retired_ids.py). An id that is
+    neither live nor redirected is returned as it is, for :func:`text_for_id` to raise on."""
+    if sid in observance_ids._catalog():
+        return sid
+    return redirects().get(sid, sid)
 
 
 def _label_for_ids(ids):
@@ -101,7 +121,7 @@ def _alias_key(key, stored):
     for comp in key.split(_OBSERVANCE_SEP):
         fixed = corrected(comp)
         if fixed == comp and comp in stored:
-            fixed = text_for_id(stored[comp])
+            fixed = text_for_id(current_id(stored[comp]))
         out.append(fixed)
     return _OBSERVANCE_SEP.join(out)
 
@@ -115,7 +135,8 @@ def refresh(schedule):
             old_label = entry.get("label", "")
             old_ids = entry.get("observance_ids") or []
             if old_ids:
-                new_label, new_ids = _label_for_ids(old_ids), old_ids
+                new_ids = [current_id(sid) for sid in old_ids]
+                new_label = _label_for_ids(new_ids)
             else:
                 new_label = corrected(old_label)
                 new_ids = ids_for_text(new_label)

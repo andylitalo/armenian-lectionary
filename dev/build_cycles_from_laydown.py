@@ -79,9 +79,9 @@ SID = {
 }
 ANTON = {"PN": "hermits_saints_anton", "Tr": "hermit_saints_anton"}
 ZONE_BY_MONTH = {1: "PN", 2: "PN", 7: "Tr", 8: "Tr", 9: "As", 11: "Ex"}
-# The source prints Abraham and Khoren's line with Theodoron as one observance.
-JOINED = {("abraham_and_khoren_moneyless", "theodoron_the_martyr"):
-          "abraham_and_khoren_moneyless_and_theodoron"}
+# The source prints Abraham and Khoren's line with Theodore (Asdvadzadour) as one observance.
+JOINED = {("abraham_and_khoren_moneyless", "asdvadzadour_the_martyr"):
+          "abraham_and_khoren_moneyless_with_asdvadzadour"}
 
 
 def _feast_record(canons):

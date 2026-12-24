@@ -4,7 +4,8 @@
 Each table is keyed on the stable id of an observance (``observance_catalog.json``), never
 on its name. A name is corrected data: between 1.3.0 and 3.0.0 most of them changed
 ("Saints" became "Sts.", "Vardan" became "Vartan"), and a rule that matched their words
-lost facts without an error. An id does not move.
+lost facts without an error. An id moves only in a major release, which ships its map
+(``renamed_ids.json``), and a test fails on a stale one here.
 
 The tables state facts, not precedence: one day can be Marian, dominical and a memorial at
 once, and which of them governs a service is the caller's decision. The definition of each
@@ -35,7 +36,7 @@ SAINT_CLASSES = {
     "318_fathers_nicea": (),
     "abgar_the_witness_and_king": ("martyr",),
     "abraham_and_khoren_moneyless": (),
-    "abraham_and_khoren_moneyless_and_theodoron": ("martyr",),
+    "abraham_and_khoren_moneyless_with_asdvadzadour": ("martyr",),
     "adrian_and_his_wife": ("martyr",),
     "akepsimas_the_bishop_joseph": ("martyr", "hierarch"),
     "anastasius_the_priest_varus": ("martyr",),
@@ -48,6 +49,7 @@ SAINT_CLASSES = {
     "apostles_thomas_james_simon": ("apostle",),
     "archangels_gabriel_and_michael": (),
     "aret_and_his_companions": ("martyr",),
+    "asdvadzadour_the_martyr": ("martyr",),
     "athenogenes_the_bishop_disciples_martyrs": ("apostle", "martyr", "hierarch"),
     "atom": ("martyr",),
     "basil_gregory_sylvester_ephrem": ("hierarch",),
@@ -62,7 +64,7 @@ SAINT_CLASSES = {
     "cyril_of_jerusalem_cyril_and_anna": ("hierarch",),
     "david_of_dvin_and_martyrs": ("martyr",),
     "david_the_prophet_king": ("apostle", "prophet"),
-    "demetrios_the_martyr_and_basil": ("martyr",),
+    "demetrius_the_martyr_and_basiliscus": ("martyr",),
     "dionysius_the_areopagite_and_apostles": ("apostle",),
     "discovery_of_relics_of_st_grigoris": ("hierarch", "monastic"),
     "elisha_the_prophet": ("prophet",),
@@ -81,7 +83,7 @@ SAINT_CLASSES = {
     "forty_martyrs_of_sebastia": ("martyr",),
     "gayane_and_her_companions": ("virgin",),
     "gennaro_the_bishop_and_mercurius": ("hierarch",),
-    "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles": ("hierarch",),
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles": ("hierarch",),
     "george_the_warrior_adauctus": (),
     "ghevond": ("martyr",),
     "gordius_polyeuctus_and_grigoris": (),
@@ -94,13 +96,13 @@ SAINT_CLASSES = {
     "gregory_the_theologian": ("vartapet",),
     "gregory_the_wonderworker": ("hierarch",),
     "gurias_samonas_and_habibus": ("martyr", "monastic"),
+    "hakovik_and_themistocles": (),
     "hermit_st_anton": ("monastic",),
     "hermit_sts_tryphon_barsauma": ("monastic",),
     "hipparchus_and_companions_with_severianus_and_babylas": ("apostle", "martyr"),
     "hipparchus_and_his_companions": ("martyr",),
     "hripsime_and_her_companions": ("martyr", "virgin", "hripsimian"),
     "isaiah_the_prophet": ("prophet",),
-    "jacoc_and_themistocles": (),
     "james_and_john": ("apostle",),
     "james_of_nisibis_marouke": ("hierarch", "monastic"),
     "jeremiah_the_prophet": ("prophet",),
@@ -112,7 +114,7 @@ SAINT_CLASSES = {
     "longinus_the_centurion_joseph": (),
     "lucian_the_priest_tarachus": ("apostle",),
     "maccabees_eleazar_the_priest": (),
-    "mamas_philomenos_and_simeon": (),
+    "mamas_philectimon_and_simeon": (),
     "mark_the_bishop_pionius": ("martyr", "hierarch"),
     "martyrs_antoninus_theophilus_anicetus": ("martyr",),
     "meletius_bishop_of_antioch": ("martyr", "hierarch"),
@@ -143,9 +145,8 @@ SAINT_CLASSES = {
     "stephen_the_proto_deacon": ("martyr",),
     "sukiasian": ("martyr",),
     "thaddeus_and_sandoukht": ("apostle", "virgin"),
-    "theodore_the_tyron": (),
+    "theodore_the_general": (),
     "theodoret_the_priest_of_antioch": ("martyr",),
-    "theodoron_the_martyr": ("martyr",),
     "theodosius_and_the_children": (),
     "theodotus_of_galatia": ("martyr", "virgin"),
     "theopemptus_the_bishop_of_nicomedia": ("martyr", "hierarch"),
@@ -209,9 +210,9 @@ DOMINICAL_OBSERVANCES = frozenset((
     "eighth_day_of_nativity",
     "eve_of_the_nativity",
     "eve_of_the_resurrection",
-    "feast_of_dedication_of_etchmiadzin",
-    "feast_of_holy_church_for_dedication_of_holy_cross",
+    "feast_of_holy_church_and_forefeast_of_holy_cross",
     "feast_of_naming_of_our_lord",
+    "feast_of_shoghagat_of_etchmiadzin",
     "feast_of_the_holy_church",
     "fifth_day_of_nativity",
     "fifth_day_of_pentecost",

@@ -6,6 +6,41 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 
 ## [Unreleased]
 
+### Changed (BREAKING)
+- **Nine observance ids are renamed and five are merged.** Each kept a word the 3.0.0 name
+  review had rejected from its own name (a "Dedication" the print does not have, the
+  Tyron the print calls the General, a saint the Armenian does not name), so it read as a
+  different observance. A consumer that stored ids must migrate them. The package now
+  ships the old → new map, `armenian_lectionary/data/renamed_ids.json`: every redirect in
+  `dev/build_observance_catalog._RETIRED_IDS` (131), each resolved to the current id in
+  one lookup (`renamed.get(stored_id, stored_id)`); the 3.0.0 ones are listed below. Ids
+  that existed only in 1.3.0 are not in it: 1.3.0 served no ids. Only `ObservanceIds` and `Observances[].id`
+  change, plus the English name on the 435 merged days; readings, `Services` and every
+  other field are unchanged. The maintainer's decision, 2026-12-24.
+- **The id promise.** An id keeps meaning the same observance between major releases; only
+  a major release renames or merges one, and that release ships the map.
+
+#### Renamed ids
+
+| Old id | New id | Days, 1924–2532 (2001–2027) | Why |
+|---|---|--:|---|
+| `feast_of_dedication_of_etchmiadzin` | `feast_of_shoghagat_of_etchmiadzin` | 609 (27) | nothing is dedicated (p520.023–025); also read as `feast_of_holy_etchmiadzin` |
+| `feast_of_holy_church_for_dedication_of_holy_cross` | `feast_of_holy_church_and_forefeast_of_holy_cross` | 609 (27) | Նաւակատիք is the forefeast, not a dedication (p528.038–039) |
+| `theodore_the_tyron` | `theodore_the_general` | 609 (27) | the print and the Armenian say the General (p467.041); `theodore_the_general` meant this observance in 1.3.0, was retired in 2.0.0 and is live again |
+| `jacoc_and_themistocles` | `hakovik_and_themistocles` | 88 (4) | "Jacoc" is not a name (Յակովիկ) |
+| `gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles` | `gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles` | 521 (23) | the same |
+| `mamas_philomenos_and_simeon` | `mamas_philectimon_and_simeon` | 609 (27) | Փիլիկտիմոնի: another saint |
+| `demetrios_the_martyr_and_basil` | `demetrius_the_martyr_and_basiliscus` | 609 (27) | Բասիլիսկոսի (p542.005): another saint |
+| `theodoron_the_martyr` | `asdvadzadour_the_martyr` | 88 (4) | the print and the Armenian name him Աստուածատուր only (p548.010) |
+| `abraham_and_khoren_moneyless_and_theodoron` | `abraham_and_khoren_moneyless_with_asdvadzadour` | 442 (19) | the same, with the `_with_` of the other packed days |
+| `first_day_of_advent` … `fifth_day_of_advent` | merged into `advent_fast_day_1` … `_5` | 88, 85, 88, 86, 88 = 435 (19) | the same observance: the source's Nov 21 wording of the fast's day, over the same Armenian |
+
+On the 435 merged days (Nov 21, the Presentation of the Holy Mother of God, in the Advent
+fast's first five days) the English reads "First day of the Fast of Advent" … "Fifth day
+of the Fast of Advent", as on the fast's other days; the Armenian is unchanged. The 2.0.0
+redirects onto three of these ids now point at the new ids, so `demetrios_the_martyr_and`,
+`feast_of_dedication_of` and `feast_of_holy_church` resolve in one lookup too.
+
 ### Added
 - **`"Calendar"`: facts about the date**, language-independent: `weekday`, `is_sunday`,
   `is_dominical`, `is_fast_day`, `fast_context`, `is_saints_day`, `saint_classes`,

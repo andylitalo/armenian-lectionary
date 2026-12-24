@@ -609,8 +609,7 @@
   {
    "line": "p543.077-078",
    "ids": [
-    "advent_fast_day_4",
-    "fourth_day_of_advent"
+    "advent_fast_day_4"
    ],
    "from": "St. Paul's Epistle to the Colossians 3.16-4.4",
    "to": "St. Paul's Epistle to the Colossians 3.15-4.4"
@@ -679,7 +678,7 @@
    "line": "p548.002",
    "ids": [
     "abraham_and_khoren_moneyless",
-    "abraham_and_khoren_moneyless_and_theodoron"
+    "abraham_and_khoren_moneyless_with_asdvadzadour"
    ],
    "from": "Wisdom 5.15-17",
    "to": "Wisdom 5.16-18"
@@ -687,7 +686,7 @@
   {
    "line": "p548.014-015",
    "ids": [
-    "theodoron_the_martyr"
+    "asdvadzadour_the_martyr"
    ],
    "from": "Isaiah 56.3-7",
    "to": "Isaiah 56.3-8"

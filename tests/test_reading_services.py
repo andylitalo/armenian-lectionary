@@ -482,7 +482,7 @@ class TestEveryServedReading(unittest.TestCase):
         # ObservanceIds name the weekday only by its position label: two readings from
         # that printed day are its Liturgy, not a stray citation.
         for (readings, ids), entries in _paired().items():
-            if ids == ("fifth_day_of_advent", "presentation_of_the_holy_mother"):
+            if ids == ("advent_fast_day_5", "presentation_of_the_holy_mother"):
                 got = {c: v for i, c, v in entries if i is not None}
                 self.assertEqual(got["Colossians 4.5-18"]["service"], "midday")
                 self.assertEqual(got["Luke 12.1-12"]["service"], "midday")

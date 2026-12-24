@@ -750,7 +750,7 @@ _FEAST_CANON_RULES = (
     # St. Theodore the General, as the print names him (p467.041 «Տօն է սրբոյն Թէոդորոսի
     # զօրավարին») and as the source's Armenian does every year. The source's English says
     # "the Tyron" every year but 2016-02-13, where it says "the General": one observance.
-    ("theodore_the_tyron", "St. Theodore the General",
+    ("theodore_the_general", "St. Theodore the General",
      lambda c: "Theodore the Tyron" in c or "Theodore the General" in c),
 )
 

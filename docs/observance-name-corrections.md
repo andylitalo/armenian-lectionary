@@ -139,7 +139,7 @@ it is checked against. The rule:
   our English, the print's name is served (`the Other Cyril`, p468.031; `Basiliscus`,
   p542.005). No Theodore carries another Theodore's epithet or city: the Lenten Saturday's
   is `the General` because its Armenian and the print say so (p467.041); Aug 6's
-  (`adrian_and_his_wife`) and Dec 22's (`theodoron_the_martyr`, Աստուածատուր) have no
+  (`adrian_and_his_wife`) and Dec 22's (`asdvadzadour_the_martyr`, Աստուածատուր) have no
   epithet or city in the Armenian or the print (p527.019–021, p548.010), so they have none
   here either: not the Companion's `of Amasea`, and no longer our `Stratelates` for Aug 6.
 - **Where the print is silent, the official calendars govern.** The 1915 print has no April
@@ -153,7 +153,7 @@ it is checked against. The rule:
   The maintainer decided this on 2026-12-11.
 - **`Նաւակատիք` is not dedication.** Two names rendered it so, and the maintainer decided
   both on 2026-12-18 from the print:
-  - `feast_of_dedication_of_etchmiadzin` (the Saturday before the Assumption) serves `Feast
+  - `feast_of_shoghagat_of_etchmiadzin` (the Saturday before the Assumption) serves `Feast
     of Shoghagat of Holy Etchmiadzin, According to the Vision of St. Gregory the
     Illuminator`, with no `Dedication` (issue #96). The print names it «Տօն է Շողակաթին
     սրբոյ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի մերոյ Լուսաւորչին» (p520.023–025, under the
@@ -165,7 +165,7 @@ it is checked against. The rule:
     (p508.037–040), which is `feast_of_holy_etchmiadzin`, so the two stay distinct. The
     Companion's wording, in our house style, is what is served (`Illuminator` is ours, for
     its `Enlightener`).
-  - `feast_of_holy_church_for_dedication_of_holy_cross` (the Saturday before the
+  - `feast_of_holy_church_and_forefeast_of_holy_cross` (the Saturday before the
     Exaltation) serves `Feast of the Holy Church and Forefeast of the Holy Cross`. The print
     reads «Շաբաթ. Տօն է սրբոյ Եկեղեցւոյ ՚ի Նաւակատիս սրբոյ Խաչին» (p528.038–039): a feast of
     the Holy Church, kept on the Navakatik (the eve, or forefeast) of the Holy Cross. The
@@ -210,8 +210,8 @@ with `a slip in its text corrected` (7), `ours, with the part of …'s wording t
 supports` (4), `name from the official calendars` (1), and `kept ours` (9, unchanged
 names). A note that applies the rule on additions says what it kept and dropped and cites
 the page. Four ids name a whole merged day
-rather than one commemoration (`abraham_and_khoren_moneyless_and_theodoron`,
-`gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles`,
+rather than one commemoration (`abraham_and_khoren_moneyless_with_asdvadzadour`,
+`gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles`,
 `patriarchs_ignatius_the_bishop_and_companions`, and
 `virgins_juliana_and_basilla_with_abraham_and_khoren`, 2024-11-25); they are recomposed by
 hand from their parts' current wording, so 45 + 7 + 4 + 1 + 4 = 61 English names change in
@@ -516,6 +516,42 @@ carves out ("Retiring was only available because the catalog's keys had never be
 ids at this point... After that, an id here keeps meaning the same observance forever").
 Retired under that carve-out, in `build_observance_catalog._RETIRED_IDS`, with the reason —
 the normal declaration path, not a special case.
+
+### Observance ids renamed in 3.0.0
+
+These had shipped, so each rename breaks a consumer that stored the id; 3.0.0 is a major
+release, and it ships the old → new map as `armenian_lectionary/data/renamed_ids.json`
+(every redirect in `_RETIRED_IDS`, the 2.0.0 ones included, each resolved to the current
+id). The maintainer approved them on 2026-12-24. Each id kept words the 3.0.0 name review
+had rejected from its own name, so it read as a different observance than the one it
+serves:
+
+- `feast_of_dedication_of_etchmiadzin` → `feast_of_shoghagat_of_etchmiadzin` and
+  `feast_of_holy_church_for_dedication_of_holy_cross` →
+  `feast_of_holy_church_and_forefeast_of_holy_cross`: nothing is dedicated (*`Նաւակատիք` is
+  not dedication*, above). The first also read as the cathedral's own feast,
+  `feast_of_holy_etchmiadzin`.
+- `theodore_the_tyron` → `theodore_the_general`: the print and the Armenian say the General
+  (p467.041). `theodore_the_general` named this observance in 1.3.0 and was retired in
+  2.0.0 as the source's one-day spelling (2016-02-13); 3.0.0 gives it back.
+- `jacoc_and_themistocles` → `hakovik_and_themistocles`, and the packed day
+  `gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles` →
+  `…_with_hakovik_and_themistocles`: "Jacoc" is not a name (Յակովիկ).
+- `mamas_philomenos_and_simeon` → `mamas_philectimon_and_simeon` (Փիլիկտիմոնի) and
+  `demetrios_the_martyr_and_basil` → `demetrius_the_martyr_and_basiliscus` (Բասիլիսկոսի,
+  p542.005): the old ids named other saints.
+- `theodoron_the_martyr` → `asdvadzadour_the_martyr`, and the packed day
+  `abraham_and_khoren_moneyless_and_theodoron` →
+  `abraham_and_khoren_moneyless_with_asdvadzadour`: the print and the Armenian name him
+  Աստուածատուր only (p548.010), and `theodoron` sat one letter from the three `theodore_*`.
+- `first_day_of_advent` … `fifth_day_of_advent` are **merged** into `advent_fast_day_1` …
+  `_5`. The source writes "Nth day of Advent" for "Nth day of the Fast of Advent" on Nov 21
+  only (the Presentation of the Holy Mother of God in the fast's first five days), over the
+  same Armenian, so two ids named one observance. Those days now serve "Nth day of the Fast
+  of Advent"; the source's wording folds into the fast's rows through the five "Nth day of
+  Advent" rows of `observance_name_review.tsv`, which carry no id.
+
+The CHANGELOG's *Renamed ids* table gives the days each one changes.
 
 ### The Fast of St. Gregory the Illuminator counts its days only in Armenian
 
@@ -1886,8 +1922,8 @@ one by added words (D1), each for the reason in its row.
 | `feast_of_the_conception_of_st_mary` | … Աստուածածնի **յԱննայ** | … Աստուածածնի **յԱննայէ** | p545.082–083 | The ablative ("by Anna"), as the print has it and as our `feast_of_the_birth_of_st_mary` already says. The title «սրբուհւոյ Աստուածածնի» is kept. |
 | `beheading_of_st_john` | Յիշատակ գլխատման սրբոյն Յովհաննու **Մկրտչի** | Յիշատակ գլխատման սրբոյն Յովհաննու **Մկրտչին** | p486.014–015 | The maintainer's decision (2026-12-18): the print's «Մկրտչին». This **supersedes** the fold to «Կարապետին» in §10. |
 | `presentation_of_our_lord` | ՏԵԱՌՆԸՆԴԱՌԱՋ (տօն քառասնօրեայ գալստեանն Քրիստոսի ի Տաճարն) | ՏԵԱՌՆԸՆԴԱՌԱՋ (տօն քառասնօրեայ գալստեանն Քրիստոսի **Աստուծոյ մերոյ** ի Տաճարն) | p462.050–054 | The maintainer's decision (2026-12-18): «ՏԵԱՌՆԸՆԴԱՌԱՋ» is kept and the parenthetical follows the canon heading. |
-| `feast_of_dedication_of_etchmiadzin` | Տօն **Շողակաթի Սուրբ** Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի Լուսաւորչին **— Նաւակատիք** | Տօն **Շողակաթին սրբոյ** Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի **մերոյ** Լուսաւորչին | p520.023–025 | The maintainer's decision (2026-12-20): the print's wording, without the trailing «— Նաւակատիք». That note says the Saturday is the eve of the Assumption; it is not part of the feast's name, and the print does not have it (§0, «`Նաւակատիք` is not dedication»). Served «…; Նաւակատիք» until now. |
-| `feast_of_holy_church_for_dedication_of_holy_cross` | Տօն **Սրբոյ** Եկեղեցւոյ ի **նաւակատիս Սրբոյ** Խաչին **— Նաւակատիք** | Տօն **սրբոյ** Եկեղեցւոյ ի **Նաւակատիս սրբոյ** Խաչին | p528.038–039 | The maintainer's decision (2026-12-20): the name already says the day is the Navakatik (forefeast) of the Holy Cross, as its English, «and Forefeast of the Holy Cross», does; the trailing note repeated it. Case as the print has it. |
+| `feast_of_shoghagat_of_etchmiadzin` | Տօն **Շողակաթի Սուրբ** Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի Լուսաւորչին **— Նաւակատիք** | Տօն **Շողակաթին սրբոյ** Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի **մերոյ** Լուսաւորչին | p520.023–025 | The maintainer's decision (2026-12-20): the print's wording, without the trailing «— Նաւակատիք». That note says the Saturday is the eve of the Assumption; it is not part of the feast's name, and the print does not have it (§0, «`Նաւակատիք` is not dedication»). Served «…; Նաւակատիք» until now. |
+| `feast_of_holy_church_and_forefeast_of_holy_cross` | Տօն **Սրբոյ** Եկեղեցւոյ ի **նաւակատիս Սրբոյ** Խաչին **— Նաւակատիք** | Տօն **սրբոյ** Եկեղեցւոյ ի **Նաւակատիս սրբոյ** Խաչին | p528.038–039 | The maintainer's decision (2026-12-20): the name already says the day is the Navakatik (forefeast) of the Holy Cross, as its English, «and Forefeast of the Holy Cross», does; the trailing note repeated it. Case as the print has it. |
 | `remembrance_of_the_old_ark` | Յիշատակ Տապանակին հնոյ եւ տօն նորոյս սրբոյ Եկեղեցւոյ **— Նաւակատիք** | Յիշատակ Տապանակին հնոյ եւ տօն նորոյս սրբոյ Եկեղեցւոյ | p513.028, p513.030 | The maintainer's decision (2026-12-21): only the trailing note goes; the words are already the print's, but for its formula «Յիշատակ է» and a comma. The print does not have the note: the line images read «Յիշատակ է Տապանակին» (p513.028) straight on to «հնոյ, եւ տօն նորոյս սրբոյ Եկեղեցւոյ» (p513.030); p513.029, «սադուկեցւոց։», is the run-over end of the Gospel citation above it (Matt. 16:12). Served «…; Նաւակատիք» until now. |
 | `eve_of_the_nativity` | Ճրագալոյց Ս. Ծննդեան եւ Աստուածայայտնութեան Տեառն մերոյ Յիսուսի Քրիստոսի **— Նաւակատիք** | Ճրագալոյց Ս. Ծննդեան եւ Աստուածայայտնութեան Տեառն մերոյ Յիսուսի Քրիստոսի | p550.001–002 | The maintainer's decision (2026-12-21): only the trailing note goes. The print heads the canon «Կանոն Ճրագալուցի Ծննդեան Տեառն մերոյ Յիսուսի Քրիստոսի», with no «Նաւակատիք». Our name keeps its «եւ Աստուածայայտնութեան» (D1, §11c): the print's next rubric keeps the vigil «յԱստուածայայտնութեան Ճրագալուցի գիշերին» (p550.003–004), and it is the vigil of a great feast, whose titles keep their modern form (§11b). Served «…; Նաւակատիք» until now. |
 
