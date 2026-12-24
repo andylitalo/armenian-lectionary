@@ -390,7 +390,7 @@ class TestJulianaAloneInPairGhatDza(unittest.TestCase):
         for year in self.YEARS:
             with self.subTest(year=year):
                 self.assertEqual(_day(datetime.date(year, 8, 5))["ObservanceIds"],
-                                 ["abraham_and_khoren_moneyless_and_theodoron"])
+                                 ["abraham_and_khoren_moneyless_with_asdvadzadour"])
 
     def test_a_common_year_of_the_section_keeps_the_printed_row(self):
         """Easter April 7 in a common year (1985, 2075): Aug 5 is Eugenius's, so Nov 25 names

@@ -160,7 +160,7 @@ class TestTheLaydownIsWhatThePrintSays(unittest.TestCase):
     def test_a_cross_referenced_section_reads_the_one_it_points_to(self):
         """Section Յ (Easter April 11) prints no last week before Advent: "the feasts of
         the last week as in letter Մ" (p602.046-052), whose rows are p600.063-073."""
-        self._assert((2066, 11, 15), "abraham_and_khoren_moneyless_and_theodoron")
+        self._assert((2066, 11, 15), "abraham_and_khoren_moneyless_with_asdvadzadour")
         self._assert((2066, 11, 16), "andrew_the_general_and_martyrs")
         self._assert((2066, 11, 18), "adrian_and_his_wife")
 
@@ -178,7 +178,7 @@ class TestTheLaydownIsWhatThePrintSays(unittest.TestCase):
     def test_a_leap_note_replaces_the_sections_row(self):
         # ՂՁ (p593.044-056), leap Easter April 7 (2080): August 5 is Abraham and Khoren
         # with Theodoron, in place of Eugenios.
-        self._assert((2080, 8, 5), "abraham_and_khoren_moneyless_and_theodoron")
+        self._assert((2080, 8, 5), "abraham_and_khoren_moneyless_with_asdvadzadour")
         # ... and the same section in a common year (2075) keeps Eugenios.
         self._assert((2075, 8, 5), "eugenius_macarius_valerius_candidus")
         # ԼԻ (p580.039-050), leap Easter April 1 (2040): July 28 is the Theologian alone.

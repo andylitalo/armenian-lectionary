@@ -29,7 +29,7 @@
   "is_comm": true,
   "is_fast": false
  },
- "abraham_and_khoren_moneyless_and_theodoron": {
+ "abraham_and_khoren_moneyless_with_asdvadzadour": {
   "en": "Sts. Abraham and Khoren, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
   "hy": "Սրբոցն Աբրահամու եւ Խորենայ եւ անարծաթ բժշկացն Կոզմայի եւ Դամիանոսի եւ Աստուածատրոյ վկային",
   "is_comm": true,
@@ -152,6 +152,12 @@
  "ascension_of_our_lord": {
   "en": "ASCENSION OF OUR LORD JESUS CHRIST",
   "hy": "ՀԱՄԲԱՐՁՈՒՄՆ ՔՐԻՍՏՈՍԻ ԱՍՏՈՒԾՈՅ ՄԵՐՈՅ",
+  "is_comm": true,
+  "is_fast": false
+ },
+ "asdvadzadour_the_martyr": {
+  "en": "St. Theodore (Asdvadzadour) the Martyr",
+  "hy": "Սրբոյն Աստուածատրոյ վկային",
   "is_comm": true,
   "is_fast": false
  },
@@ -347,7 +353,7 @@
   "is_comm": true,
   "is_fast": false
  },
- "demetrios_the_martyr_and_basil": {
+ "demetrius_the_martyr_and_basiliscus": {
   "en": "Sts. Demetrius the Martyr and Basiliscus the Priest",
   "hy": "Սրբոցն Դեմետրեայ վկային եւ Բասիլիսկոսի քահանային",
   "is_comm": true,
@@ -575,13 +581,7 @@
   "is_comm": true,
   "is_fast": false
  },
- "feast_of_dedication_of_etchmiadzin": {
-  "en": "Feast of Shoghagat of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator",
-  "hy": "Տօն Շողակաթին սրբոյ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի մերոյ Լուսաւորչին",
-  "is_comm": true,
-  "is_fast": false
- },
- "feast_of_holy_church_for_dedication_of_holy_cross": {
+ "feast_of_holy_church_and_forefeast_of_holy_cross": {
   "en": "Feast of the Holy Church and Forefeast of the Holy Cross",
   "hy": "Տօն սրբոյ Եկեղեցւոյ ի Նաւակատիս սրբոյ Խաչին",
   "is_comm": true,
@@ -596,6 +596,12 @@
  "feast_of_naming_of_our_lord": {
   "en": "Feast of the Naming of Our Lord Jesus Christ",
   "hy": "Տօն Անուանակոչութեան Տեառն մերոյ Յիսուսի Քրիստոսի",
+  "is_comm": true,
+  "is_fast": false
+ },
+ "feast_of_shoghagat_of_etchmiadzin": {
+  "en": "Feast of Shoghagat of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator",
+  "hy": "Տօն Շողակաթին սրբոյ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի մերոյ Լուսաւորչին",
   "is_comm": true,
   "is_fast": false
  },
@@ -650,12 +656,6 @@
  "fifteenth_day_of_great_lent": {
   "en": "Fifteenth day of Great Lent",
   "hy": "ԺԵ օր Մեծի պահոց",
-  "is_comm": false,
-  "is_fast": true
- },
- "fifth_day_of_advent": {
-  "en": "Fifth day of Advent",
-  "hy": "Ե օր Յիսնակի պահոց",
   "is_comm": false,
   "is_fast": true
  },
@@ -736,12 +736,6 @@
   "hy": "Ե կիւրակէ զկնի Պայծառակերպութեան",
   "is_comm": false,
   "is_fast": false
- },
- "first_day_of_advent": {
-  "en": "First day of Advent",
-  "hy": "Ա օր Յիսնակի պահոց",
-  "is_comm": false,
-  "is_fast": true
  },
  "first_day_of_great_lent": {
   "en": "First day of Great Lent",
@@ -845,12 +839,6 @@
   "is_comm": false,
   "is_fast": false
  },
- "fourth_day_of_advent": {
-  "en": "Fourth day of Advent",
-  "hy": "Դ օր Յիսնակի պահոց",
-  "is_comm": false,
-  "is_fast": true
- },
  "fourth_day_of_assumption": {
   "en": "Fourth day of the Assumption of the Holy Mother of God",
   "hy": "Դ օր Աստուածածնի Վերափոխման",
@@ -947,7 +935,7 @@
   "is_comm": true,
   "is_fast": false
  },
- "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles": {
+ "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles": {
   "en": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
   "hy": "Սրբոցն Գենարիոսի եպիսկոպոսին եւ Մերկերիոսի զինաւորին եւ սրբոցն Յակովկայ եւ Իրաւափառայ",
   "is_comm": true,
@@ -1049,6 +1037,12 @@
   "is_comm": true,
   "is_fast": false
  },
+ "hakovik_and_themistocles": {
+  "en": "Sts. Hakovik and Themistocles",
+  "hy": "Սրբոցն Յակովկայ եւ Իրաւափառայ",
+  "is_comm": true,
+  "is_fast": false
+ },
  "hermit_st_anton": {
   "en": "St. Anthony the Hermit",
   "hy": "Սրբոյն Անտոնի ճգնաւորին",
@@ -1142,12 +1136,6 @@
  "isaiah_the_prophet": {
   "en": "St. Isaiah the Prophet",
   "hy": "Սրբոյն Եսայեայ մարգարէին",
-  "is_comm": true,
-  "is_fast": false
- },
- "jacoc_and_themistocles": {
-  "en": "Sts. Hakovik and Themistocles",
-  "hy": "Սրբոցն Յակովկայ եւ Իրաւափառայ",
   "is_comm": true,
   "is_fast": false
  },
@@ -1259,7 +1247,7 @@
   "is_comm": true,
   "is_fast": false
  },
- "mamas_philomenos_and_simeon": {
+ "mamas_philectimon_and_simeon": {
   "en": "Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
   "hy": "Սրբոցն Մամասայ, Փիլիկտիմոնի եւ Սիմէոնի Սիւնակեցոյն",
   "is_comm": true,
@@ -1534,12 +1522,6 @@
   "hy": "Սրբոցն Սարգսի զօրավարին եւ որդւոյ նորա Մարտիրոսին եւ չորեքտասան զինուորացն",
   "is_comm": true,
   "is_fast": false
- },
- "second_day_of_advent": {
-  "en": "Second day of Advent",
-  "hy": "Բ օր Յիսնակի պահոց",
-  "is_comm": false,
-  "is_fast": true
  },
  "second_day_of_assumption": {
   "en": "Second day of the Assumption of the Holy Mother of God",
@@ -1841,7 +1823,7 @@
   "is_comm": true,
   "is_fast": false
  },
- "theodore_the_tyron": {
+ "theodore_the_general": {
   "en": "St. Theodore the General",
   "hy": "Սրբոյն Թէոդորոսի զօրավարին",
   "is_comm": true,
@@ -1850,12 +1832,6 @@
  "theodoret_the_priest_of_antioch": {
   "en": "Sts. Theodoret the Priest of Antioch, Zeno the Soldier, Macarius and Eudoxius, Martyrs of Melitene, and Romulus the Roman Commander",
   "hy": "Սրբոցն Թէոդիտոնի քահանային, Զենոնի զինաւորին, Մակարայ, Եւդոքսեայ եւ Ռամելայ",
-  "is_comm": true,
-  "is_fast": false
- },
- "theodoron_the_martyr": {
-  "en": "St. Theodore (Asdvadzadour) the Martyr",
-  "hy": "Սրբոյն Աստուածատրոյ վկային",
   "is_comm": true,
   "is_fast": false
  },
@@ -1876,12 +1852,6 @@
   "hy": "Սրբոցն Թէոպոմպայ եպիսկոպոսին եւ Թէովնայ վկային եւ չորից զինուորացն Բասոսի, Եւսեբի, Եւտիքի եւ Բասիլիդեայ",
   "is_comm": true,
   "is_fast": false
- },
- "third_day_of_advent": {
-  "en": "Third day of Advent",
-  "hy": "Գ օր Յիսնակի պահոց",
-  "is_comm": false,
-  "is_fast": true
  },
  "third_day_of_assumption": {
   "en": "Third day of the Assumption of the Holy Mother of God",

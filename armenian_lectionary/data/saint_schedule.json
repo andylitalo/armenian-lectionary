@@ -809,7 +809,7 @@
     "anchor": "tail",
     "weekday": "Thu",
     "observance_ids": [
-     "abraham_and_khoren_moneyless_and_theodoron"
+     "abraham_and_khoren_moneyless_with_asdvadzadour"
     ]
    }
   ]
@@ -942,7 +942,7 @@
     "anchor": "head",
     "observance_ids": [
      "fast_day",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ]
    },
    {
@@ -1258,7 +1258,7 @@
     "support_years": 26,
     "anchor": "head",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ]
    },
    {
@@ -1310,7 +1310,7 @@
     "support_years": 7,
     "anchor": "skip",
     "observance_ids": [
-     "abraham_and_khoren_moneyless_and_theodoron"
+     "abraham_and_khoren_moneyless_with_asdvadzadour"
     ]
    }
   ]

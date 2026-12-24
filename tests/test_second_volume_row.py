@@ -49,7 +49,7 @@ FIRST_READING = {
     "eugenius_macarius_valerius_candidus": "Zephaniah 3.19-20",
     "andrew_the_general_and_martyrs": "Proverbs 4.10-27",
     "adrian_and_his_wife": "Lamentations 3.22-56",
-    "abraham_and_khoren_moneyless_and_theodoron": "Wisdom 5.15-17",
+    "abraham_and_khoren_moneyless_with_asdvadzadour": "Wisdom 5.15-17",
 }
 
 
@@ -153,12 +153,12 @@ class TestThePoolSaintsOfSection62(unittest.TestCase):
         (2064, {(1, 24): ("hermit_sts_tryphon_barsauma",)}),
         (2075, {(1, 24): ("hermit_sts_tryphon_barsauma",)}),
         # Easter April 10, common; section Մ, the last week before Advent (p600.063-073).
-        (2039, {(11, 14): ("abraham_and_khoren_moneyless_and_theodoron",),
+        (2039, {(11, 14): ("abraham_and_khoren_moneyless_with_asdvadzadour",),
                 (11, 15): ("andrew_the_general_and_martyrs",),
                 (11, 17): ("adrian_and_his_wife",)}),
         # Easter April 10, leap: January from Յ.
         (2072, {(1, 26): ("eugenia_the_virgin_and_family",),
-                (11, 14): ("abraham_and_khoren_moneyless_and_theodoron",),
+                (11, 14): ("abraham_and_khoren_moneyless_with_asdvadzadour",),
                 (11, 15): ("andrew_the_general_and_martyrs",),
                 (11, 17): ("adrian_and_his_wife",)}),
         # Easter April 11, common; section Յ.
@@ -353,8 +353,8 @@ class TestPrintedTransfersAndJoinedDays(unittest.TestCase):
         # Theodore's Saturday is February 14, the Presentation (p573.054). 2032 is a leap
         # year with Easter March 28, which reads January from Ը.
         for year in (2043, 2032):
-            self._assert(D(year, 1, 26), ("atom", "theodore_the_tyron"), self.ATOM)
-            self.assertEqual(D(year, 1, 26), self._kept_once(year, "theodore_the_tyron"))
+            self._assert(D(year, 1, 26), ("atom", "theodore_the_general"), self.ATOM)
+            self.assertEqual(D(year, 1, 26), self._kept_once(year, "theodore_the_general"))
             # Mark and his companions keep their own Monday, a week on.
             self.assertEqual(D(year, 2, 2), self._kept_once(year, "mark_the_bishop_pionius"))
 

@@ -392,10 +392,10 @@
  "Feast of Dedication of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator": {
   "approved_en": "Feast of Shoghagat of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator",
   "approved_hy": "Տօն Շողակաթին սրբոյ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի մերոյ Լուսաւորչին",
-  "id": "feast_of_dedication_of_etchmiadzin",
+  "id": "feast_of_shoghagat_of_etchmiadzin",
   "is_comm": "x",
   "is_fast": "",
-  "note": "issue #100: Armenian follows the print (p520.021-025), with no trailing «— Նաւակատիք»: a day note, not part of the name; maintainer's decision 2026-12-20; docs §11a; 3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style (Illuminator, ours, for its Enlightener); maintainer's decision 2026-12-18, issue #96: the print names the day «Տօն է Շողակաթին սրբոյ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի մերոյ Լուսաւորչին» (p520.023-025; canon heading «Կանոն սրբոյ Շողակաթին, այսինքն սրբոյ Էջմիածնի», p520.021-022), with no «Նաւակատիք». The trailing «— Նաւակատիք» in the Armenian is not part of the name: both Sees' calendars set it off as a separate day note on all five great-feast eves, and this Saturday is the eve of the Assumption. So there is no \"Dedication\", and the feast's own name, Shoghagat (Շողակաթին), is served. Distinct from feast_of_holy_etchmiadzin, the print's separate Etchmiadzin feast on the 2nd Sunday after Pentecost (p508.037-040). The id keeps its old words; ids never change; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "issue #100: Armenian follows the print (p520.021-025), with no trailing «— Նաւակատիք»: a day note, not part of the name; maintainer's decision 2026-12-20; docs §11a; 3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style (Illuminator, ours, for its Enlightener); maintainer's decision 2026-12-18, issue #96: the print names the day «Տօն է Շողակաթին սրբոյ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի մերոյ Լուսաւորչին» (p520.023-025; canon heading «Կանոն սրբոյ Շողակաթին, այսինքն սրբոյ Էջմիածնի», p520.021-022), with no «Նաւակատիք». The trailing «— Նաւակատիք» in the Armenian is not part of the name: both Sees' calendars set it off as a separate day note on all five great-feast eves, and this Saturday is the eve of the Assumption. So there is no \"Dedication\", and the feast's own name, Shoghagat (Շողակաթին), is served. Distinct from feast_of_holy_etchmiadzin, the print's separate Etchmiadzin feast on the 2nd Sunday after Pentecost (p508.037-040). 3.0.0 renamed the id to match (it said Dedication until then; CHANGELOG, Renamed ids); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Տօն Շողակաթի Սուրբ Էջմիածնի ըստ տեսլեան սրբոյն Գրիգորի Լուսաւորչին — Նաւակատիք",
   "status": "fixed"
  },
@@ -412,10 +412,10 @@
  "Feast of Holy Church in Dedication of Holy Cross": {
   "approved_en": "Feast of the Holy Church and Forefeast of the Holy Cross",
   "approved_hy": "Տօն սրբոյ Եկեղեցւոյ ի Նաւակատիս սրբոյ Խաչին",
-  "id": "feast_of_holy_church_for_dedication_of_holy_cross",
+  "id": "feast_of_holy_church_and_forefeast_of_holy_cross",
   "is_comm": "x",
   "is_fast": "",
-  "note": "issue #100: Armenian follows the print (p528.038-039), with no trailing «— Նաւակատիք»: a day note, not part of the name; maintainer's decision 2026-12-20; docs §11a; 3.0.0: ours, with the part of the ACHRCT Armenian Liturgical Companion (companion.achrct.org)'s wording the Armenian supports, in our house style: maintainer's decision 2026-12-18: the print reads «Շաբաթ. Տօն է սրբոյ Եկեղեցւոյ ՚ի Նաւակատիս սրբոյ Խաչին» (p528.038-039), a feast of the Holy Church on the Navakatik (eve, forefeast) of the Holy Cross. Nothing is dedicated: neither the source's \"in Dedication of Holy Cross\" nor the Companion's \"the Dedication of the Holy Church\" is served; the Companion's \"Forefeast of the Holy Cross\" renders «՚ի Նաւակատիս սրբոյ Խաչին». The id keeps its old words; ids never change; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "issue #100: Armenian follows the print (p528.038-039), with no trailing «— Նաւակատիք»: a day note, not part of the name; maintainer's decision 2026-12-20; docs §11a; 3.0.0: ours, with the part of the ACHRCT Armenian Liturgical Companion (companion.achrct.org)'s wording the Armenian supports, in our house style: maintainer's decision 2026-12-18: the print reads «Շաբաթ. Տօն է սրբոյ Եկեղեցւոյ ՚ի Նաւակատիս սրբոյ Խաչին» (p528.038-039), a feast of the Holy Church on the Navakatik (eve, forefeast) of the Holy Cross. Nothing is dedicated: neither the source's \"in Dedication of Holy Cross\" nor the Companion's \"the Dedication of the Holy Church\" is served; the Companion's \"Forefeast of the Holy Cross\" renders «՚ի Նաւակատիս սրբոյ Խաչին». 3.0.0 renamed the id to match (it said Dedication until then; CHANGELOG, Renamed ids); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Տօն Սրբոյ Եկեղեցւոյ ի նաւակատիս Սրբոյ Խաչին — Նաւակատիք",
   "status": "fixed"
  },
@@ -600,14 +600,14 @@
   "status": "fixed"
  },
  "Fifth day of Advent": {
-  "approved_en": "Fifth day of Advent",
+  "approved_en": "Fifth day of the Fast of Advent",
   "approved_hy": "Ե օր Յիսնակի պահոց",
-  "id": "fifth_day_of_advent",
+  "id": "",
   "is_comm": "",
-  "is_fast": "x",
-  "note": "",
+  "is_fast": "",
+  "note": "no id (merged into advent_fast_day_5 in 3.0.0): the source's English for \"Fifth day of the Fast of Advent\" on Nov 21 only, the Presentation of the Holy Mother of God falling in the Advent fast's first five days. Its Armenian (Ե օր Յիսնակի պահոց) is advent_fast_day_5's, word for word, so this row folds into that one. One observance, not two.",
   "source_hy": "Ե օր Յիսնակի պահոց",
-  "status": "ok"
+  "status": "fixed"
  },
  "Fifth day of Easter": {
   "approved_en": "Fifth day of Easter",
@@ -780,14 +780,14 @@
   "status": "ok"
  },
  "First day of Advent": {
-  "approved_en": "First day of Advent",
+  "approved_en": "First day of the Fast of Advent",
   "approved_hy": "Ա օր Յիսնակի պահոց",
-  "id": "first_day_of_advent",
+  "id": "",
   "is_comm": "",
-  "is_fast": "x",
-  "note": "",
+  "is_fast": "",
+  "note": "no id (merged into advent_fast_day_1 in 3.0.0): the source's English for \"First day of the Fast of Advent\" on Nov 21 only, the Presentation of the Holy Mother of God falling in the Advent fast's first five days. Its Armenian (Ա օր Յիսնակի պահոց) is advent_fast_day_1's, word for word, so this row folds into that one. One observance, not two.",
   "source_hy": "Ա օր Յիսնակի պահոց",
-  "status": "ok"
+  "status": "fixed"
  },
  "First day of Great Lent": {
   "approved_en": "First day of Great Lent",
@@ -1090,14 +1090,14 @@
   "status": "fixed"
  },
  "Fourth day of Advent": {
-  "approved_en": "Fourth day of Advent",
+  "approved_en": "Fourth day of the Fast of Advent",
   "approved_hy": "Դ օր Յիսնակի պահոց",
-  "id": "fourth_day_of_advent",
+  "id": "",
   "is_comm": "",
-  "is_fast": "x",
-  "note": "",
+  "is_fast": "",
+  "note": "no id (merged into advent_fast_day_4 in 3.0.0): the source's English for \"Fourth day of the Fast of Advent\" on Nov 21 only, the Presentation of the Holy Mother of God falling in the Advent fast's first five days. Its Armenian (Դ օր Յիսնակի պահոց) is advent_fast_day_4's, word for word, so this row folds into that one. One observance, not two.",
   "source_hy": "Դ օր Յիսնակի պահոց",
-  "status": "ok"
+  "status": "fixed"
  },
  "Fourth day of Easter": {
   "approved_en": "Fourth day of Easter",
@@ -1825,14 +1825,14 @@
   "id": "",
   "is_comm": "",
   "is_fast": "",
-  "note": "no id (retired theodore_the_general): this English was published on exactly one day out of 9,861 (2016-02-13). Its Armenian (Սրբոյն Թէոդորոսի զօրավարին) and coordinate are those of theodore_the_tyron, which the table serves every year and whose approved_en is also St. Theodore the General (print p467.041). One observance, not two.",
+  "note": "no id: this English was published on exactly one day out of 9,861 (2016-02-13). Its Armenian (Սրբոյն Թէոդորոսի զօրավարին) and coordinate are those of the source's \"Saint Theodore the Tyron\" row, which the table serves every year and whose approved_en is also St. Theodore the General (print p467.041). One observance, not two; its id is theodore_the_general, which this row carried in 1.3.0, was retired in 2.0.0 and given back to the observance in 3.0.0.",
   "source_hy": "Սրբոյն Թէոդորոսի զօրավարին",
   "status": "fixed"
  },
  "Saint Theodore the Tyron": {
   "approved_en": "St. Theodore the General",
   "approved_hy": "Սրբոյն Թէոդորոսի զօրավարին",
-  "id": "theodore_the_tyron",
+  "id": "theodore_the_general",
   "is_comm": "x",
   "is_fast": "",
   "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: matches the Armenian զօրավարին and the print (p467.041 «Տօն է սրբոյն Թէոդորոսի զօրավարին»); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
@@ -1842,7 +1842,7 @@
  "Saint Theodoron the Martyr": {
   "approved_en": "St. Theodore (Asdvadzadour) the Martyr",
   "approved_hy": "Սրբոյն Աստուածատրոյ վկային",
-  "id": "theodoron_the_martyr",
+  "id": "asdvadzadour_the_martyr",
   "is_comm": "x",
   "is_fast": "",
   "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: names him as the Armenian Աստուածատրոյ does, in the catalog's transliteration (the Companion's Asdvadzadoor); not \"of Amasea\": neither the Armenian nor the print (p548.010 «Սրբոյն Աստուածատրոյ վկային») gives a city; previously: hy 'Աստուածատրոյ' is Astvatsatur, 'God-given' -- the Armenian name usually rendered Theodore. 'Theodoron' looks like a half-declined Greek form. Should this be 'Theodore the Martyr', or is Theodoron the intended distinct form?",
@@ -1892,10 +1892,10 @@
  "Saints Abraham and Khoren, Moneyless Physicians Cosmas and Damian, and Theodoron the Martyr": {
   "approved_en": "Sts. Abraham and Khoren, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
   "approved_hy": "Սրբոցն Աբրահամու եւ Խորենայ եւ անարծաթ բժշկացն Կոզմայի եւ Դամիանոսի եւ Աստուածատրոյ վկային",
-  "id": "abraham_and_khoren_moneyless_and_theodoron",
+  "id": "abraham_and_khoren_moneyless_with_asdvadzadour",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: hand-composed from its parts' current wording (abraham_and_khoren_moneyless, theodoron_the_martyr); a later rename of a part does not reach it; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): \"Priests of Armenia\" dropped (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/december/commemoration-of-sts-abraham-and-khoren-kozma-and-damianos); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "3.0.0: hand-composed from its parts' current wording (abraham_and_khoren_moneyless, asdvadzadour_the_martyr); a later rename of a part does not reach it; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): \"Priests of Armenia\" dropped (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/december/commemoration-of-sts-abraham-and-khoren-kozma-and-damianos); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Սրբոցն Աբրահամու եւ Խորենայ եւ անարծաթ բժշկացն Կոզմայի եւ Դամիանոսի եւ Աստուածատրոյ վկային",
   "status": "fixed"
  },
@@ -2112,7 +2112,7 @@
  "Saints Demetrios the Martyr and Basil the Priest": {
   "approved_en": "Sts. Demetrius the Martyr and Basiliscus the Priest",
   "approved_hy": "Սրբոցն Դեմետրեայ վկային եւ Բասիլիսկոսի քահանային",
-  "id": "demetrios_the_martyr_and_basil",
+  "id": "demetrius_the_martyr_and_basiliscus",
   "is_comm": "x",
   "is_fast": "",
   "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: the priest is Basiliscus, as the Armenian and the print (p542.005 «Բասիլիսկոսի քահանային») have him, not Basil; Demetrius named as the Armenian names him (Դեմետրեայ վկային); added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): the Companion's \"of Thessaloniki\" dropped: the page has this Demetrius \"born in Persia\" and a hermit by Nisibis and the Euphrates, not the Thessaloniki martyr (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/november/commemoration-of-st-martyr-demetrios-and-the-priest-st-basilikos); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
@@ -2242,10 +2242,10 @@
  "Saints Gennaro the Bishop and Mercurius the Warrior, and Saints Saints Jacoc and Themistocles": {
   "approved_en": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
   "approved_hy": "Սրբոցն Գենարիոսի եպիսկոպոսին եւ Մերկերիոսի զինաւորին եւ սրբոցն Յակովկայ եւ Իրաւափառայ",
-  "id": "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles",
+  "id": "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: hand-composed from its parts' current wording (gennaro_the_bishop_and_mercurius, jacoc_and_themistocles); a later rename of a part does not reach it; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): Gennaro the Bishop of Benevento kept (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/november/commemoration-of-bishop-st-genarius-soldier-st-merkerius); \"Scythian\", \"the Martyr of Persia\" and \"the Martyr of Lycia\" dropped, no Armenian Church source found for them; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
+  "note": "3.0.0: hand-composed from its parts' current wording (gennaro_the_bishop_and_mercurius, hakovik_and_themistocles); a later rename of a part does not reach it; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): Gennaro the Bishop of Benevento kept (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/november/commemoration-of-bishop-st-genarius-soldier-st-merkerius); \"Scythian\", \"the Martyr of Persia\" and \"the Martyr of Lycia\" dropped, no Armenian Church source found for them; previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
   "source_hy": "Սրբոցն Գենարիոսի եպիսկոպոսին եւ Մերկերիոսի զինաւորին եւ սրբոցն Յակովկայ եւ Իրաւափառայ",
   "status": "fixed"
  },
@@ -2332,7 +2332,7 @@
  "Saints Jacoc and Themistocles": {
   "approved_en": "Sts. Hakovik and Themistocles",
   "approved_hy": "Սրբոցն Յակովկայ եւ Իրաւափառայ",
-  "id": "jacoc_and_themistocles",
+  "id": "hakovik_and_themistocles",
   "is_comm": "x",
   "is_fast": "",
   "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: Hakovik renders Յակովիկ in the catalog's transliteration (the Companion's Hakoveek), where \"Jacoc\" was not a name; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): the Companion's \"the Martyr of Persia\" and \"the Martyr of Lycia\" dropped, no Armenian Church source found for either (the Georgian diocese has no page for this day); previously: 'Jacoc' is not an English name. hy 'Յակովկայ' is the genitive of Յակովիկ (a diminutive of Jacob/James), so this is plausibly 'Jacob' -- but 'Jacovk' or 'Hakovik' would transliterate the Armenian more closely. Which?",
@@ -2422,7 +2422,7 @@
  "Saints Mamas, Philomenos and Simeon the Stylite": {
   "approved_en": "Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
   "approved_hy": "Սրբոցն Մամասայ, Փիլիկտիմոնի եւ Սիմէոնի Սիւնակեցոյն",
-  "id": "mamas_philomenos_and_simeon",
+  "id": "mamas_philectimon_and_simeon",
   "is_comm": "x",
   "is_fast": "",
   "note": "3.0.0: wording adopted from the ACHRCT Armenian Liturgical Companion (companion.achrct.org), in our house style: Philectimon matches Փիլիկտիմոնի; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): Mamas of Gangra kept, \"born in the town Gangra\"; the Companion's \"the Hermit\" for Mamas and \"of Lycaonia\" for Philectimon dropped, the page has neither (Philectimon \"a grain trader\") (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/september/commemoration-of-sts-mamas-piliktimon-and-simeon-stylite); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it",
@@ -2850,14 +2850,14 @@
   "status": "fixed"
  },
  "Second day of Advent": {
-  "approved_en": "Second day of Advent",
+  "approved_en": "Second day of the Fast of Advent",
   "approved_hy": "Բ օր Յիսնակի պահոց",
-  "id": "second_day_of_advent",
+  "id": "",
   "is_comm": "",
-  "is_fast": "x",
-  "note": "",
+  "is_fast": "",
+  "note": "no id (merged into advent_fast_day_2 in 3.0.0): the source's English for \"Second day of the Fast of Advent\" on Nov 21 only, the Presentation of the Holy Mother of God falling in the Advent fast's first five days. Its Armenian (Բ օր Յիսնակի պահոց) is advent_fast_day_2's, word for word, so this row folds into that one. One observance, not two.",
   "source_hy": "Բ օր Յիսնակի պահոց",
-  "status": "ok"
+  "status": "fixed"
  },
  "Second day of Easter": {
   "approved_en": "Second day of Easter",
@@ -3425,7 +3425,7 @@
   "id": "virgins_juliana_and_basilla_with_abraham_and_khoren",
   "is_comm": "x",
   "is_fast": "",
-  "note": "3.0.0: hand-composed from its parts' current wording (abraham_and_khoren_moneyless_and_theodoron); a later rename of a part does not reach it; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): \"Priests of Armenia\" dropped (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/december/commemoration-of-sts-abraham-and-khoren-kozma-and-damianos); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it | decided 2026-12-23 (maintainer): one wording on every day, 'Holy Virgins Juliana and Basilla', as 'Holy Virgins Indes and Domna' (Սրբոց կուսանացն, the same Armenian head on all three rows).",
+  "note": "3.0.0: hand-composed from its parts' current wording (abraham_and_khoren_moneyless_with_asdvadzadour); a later rename of a part does not reach it; added titles and places, rule of 2026-12-19 (an English addition the Armenian name lacks stays only where an Armenian Church source supports it): \"Priests of Armenia\" dropped (https://armenianchurch.ge/en/kalendar-prazdnikov/description-2/december/commemoration-of-sts-abraham-and-khoren-kozma-and-damianos); previously: reviewed correction: this row IS the registration -- build_ground_truth.py freezes approved_en and apply_ground_truth serves it | decided 2026-12-23 (maintainer): one wording on every day, 'Holy Virgins Juliana and Basilla', as 'Holy Virgins Indes and Domna' (Սրբոց կուսանացն, the same Armenian head on all three rows).",
   "source_hy": "Սրբոց կուսանացն Յուլիանեայ եւ Վասիլուհւոյ, նաեւ սրբոցն Աբրահամու եւ Խորենայ եւ անարծաթ բժշկացն Կոզմայի եւ Դամիանոսի եւ Աստուածատրոյ վկային",
   "status": "fixed"
  },
@@ -3540,14 +3540,14 @@
   "status": "fixed"
  },
  "Third day of Advent": {
-  "approved_en": "Third day of Advent",
+  "approved_en": "Third day of the Fast of Advent",
   "approved_hy": "Գ օր Յիսնակի պահոց",
-  "id": "third_day_of_advent",
+  "id": "",
   "is_comm": "",
-  "is_fast": "x",
-  "note": "",
+  "is_fast": "",
+  "note": "no id (merged into advent_fast_day_3 in 3.0.0): the source's English for \"Third day of the Fast of Advent\" on Nov 21 only, the Presentation of the Holy Mother of God falling in the Advent fast's first five days. Its Armenian (Գ օր Յիսնակի պահոց) is advent_fast_day_3's, word for word, so this row folds into that one. One observance, not two.",
   "source_hy": "Գ օր Յիսնակի պահոց",
-  "status": "ok"
+  "status": "fixed"
  },
  "Third day of Easter": {
   "approved_en": "Third day of Easter",

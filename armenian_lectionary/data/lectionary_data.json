@@ -1912,7 +1912,7 @@
     "feast": "Sixth day of Great Lent — St. Theodore the General",
     "observance_ids": [
      "sixth_day_of_great_lent",
-     "theodore_the_tyron"
+     "theodore_the_general"
     ],
     "readings": [
      "Wisdom 8.19-9.5",
@@ -2094,7 +2094,7 @@
     "feast": "Sixth day of Great Lent — St. Theodore the General",
     "observance_ids": [
      "sixth_day_of_great_lent",
-     "theodore_the_tyron"
+     "theodore_the_general"
     ],
     "readings": [
      "Wisdom 8.19-9.5",
@@ -2221,7 +2221,7 @@
     "feast": "Sixth day of Great Lent — St. Theodore the General",
     "observance_ids": [
      "sixth_day_of_great_lent",
-     "theodore_the_tyron"
+     "theodore_the_general"
     ],
     "readings": [
      "Wisdom 8.19-9.5",
@@ -6501,7 +6501,7 @@
     "feast": "Sixth day of Great Lent — St. Theodore the General",
     "observance_ids": [
      "sixth_day_of_great_lent",
-     "theodore_the_tyron"
+     "theodore_the_general"
     ],
     "readings": [
      "Wisdom 8.19-9.5",
@@ -6783,7 +6783,7 @@
     "feast": "Sixth day of Great Lent — St. Theodore the General",
     "observance_ids": [
      "sixth_day_of_great_lent",
-     "theodore_the_tyron"
+     "theodore_the_general"
     ],
     "readings": [
      "Wisdom 8.19-9.5",
@@ -9235,7 +9235,7 @@
     "feast": "Sixth day of Great Lent — St. Theodore the General",
     "observance_ids": [
      "sixth_day_of_great_lent",
-     "theodore_the_tyron"
+     "theodore_the_general"
     ],
     "readings": [
      "Wisdom 8.19-9.5",
@@ -18230,7 +18230,7 @@
     "feast": "Sixth day of Great Lent — St. Theodore the General",
     "observance_ids": [
      "sixth_day_of_great_lent",
-     "theodore_the_tyron"
+     "theodore_the_general"
     ],
     "readings": [
      "Wisdom 8.19-9.5",
@@ -22119,7 +22119,7 @@
    "48:2:Mon": {
     "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
+     "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
     ],
     "readings": [
      "Isaiah 35.4-8",
@@ -22239,7 +22239,7 @@
    "52:5:Tue": {
     "feast": "St. Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
-     "theodoron_the_martyr"
+     "asdvadzadour_the_martyr"
     ],
     "readings": [
      "Proverbs 10.1-6",
@@ -22391,7 +22391,7 @@
    "49:2:Mon": {
     "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
+     "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
     ],
     "readings": [
      "Isaiah 35.4-8",
@@ -23179,7 +23179,7 @@
    "51:2:Mon": {
     "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
+     "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
     ],
     "readings": [
      "Isaiah 35.4-8",
@@ -23371,7 +23371,7 @@
    "47:2:Mon": {
     "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
+     "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
     ],
     "readings": [
      "Isaiah 35.4-8",
@@ -23382,7 +23382,7 @@
    "51:5:Mon": {
     "feast": "Sts. Abraham and Khoren, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
-     "abraham_and_khoren_moneyless_and_theodoron"
+     "abraham_and_khoren_moneyless_with_asdvadzadour"
     ],
     "readings": [
      "Wisdom 5.15-17",
@@ -23406,7 +23406,7 @@
    "52:2:Tue": {
     "feast": "Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "jacoc_and_themistocles"
+     "hakovik_and_themistocles"
     ],
     "readings": [
      "Proverbs 12.9-17",
@@ -23506,7 +23506,7 @@
    "46:2:Mon": {
     "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
+     "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
     ],
     "readings": [
      "Isaiah 35.4-8",
@@ -23661,7 +23661,7 @@
    "50:2:Mon": {
     "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
+     "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
     ],
     "readings": [
      "Isaiah 35.4-8",
@@ -24096,7 +24096,7 @@
    "48:4:Mon": {
     "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
+     "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
     ],
     "readings": [
      "Isaiah 35.4-8",
@@ -24216,7 +24216,7 @@
    "52:2:Tue": {
     "feast": "St. Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
-     "theodoron_the_martyr"
+     "asdvadzadour_the_martyr"
     ],
     "readings": [
      "Proverbs 10.1-6",
@@ -24368,7 +24368,7 @@
    "49:4:Mon": {
     "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
+     "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
     ],
     "readings": [
      "Isaiah 35.4-8",
@@ -25156,7 +25156,7 @@
    "51:5:Mon": {
     "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
+     "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
     ],
     "readings": [
      "Isaiah 35.4-8",
@@ -25348,7 +25348,7 @@
    "47:4:Mon": {
     "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
+     "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
     ],
     "readings": [
      "Isaiah 35.4-8",
@@ -25359,7 +25359,7 @@
    "51:2:Mon": {
     "feast": "Sts. Abraham and Khoren, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
-     "abraham_and_khoren_moneyless_and_theodoron"
+     "abraham_and_khoren_moneyless_with_asdvadzadour"
     ],
     "readings": [
      "Wisdom 5.15-17",
@@ -25383,7 +25383,7 @@
    "52:5:Tue": {
     "feast": "Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "jacoc_and_themistocles"
+     "hakovik_and_themistocles"
     ],
     "readings": [
      "Proverbs 12.9-17",
@@ -25483,7 +25483,7 @@
    "46:4:Mon": {
     "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
+     "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
     ],
     "readings": [
      "Isaiah 35.4-8",
@@ -25638,7 +25638,7 @@
    "50:5:Mon": {
     "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
+     "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
     ],
     "readings": [
      "Isaiah 35.4-8",
@@ -25797,7 +25797,7 @@
    "2:Mon": {
     "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
+     "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
     ],
     "readings": [
      "Isaiah 35.4-8",
@@ -34449,7 +34449,7 @@
    "abraham_and_khoren:09-06": {
     "feast": "Sts. Abraham and Khoren, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
-     "abraham_and_khoren_moneyless_and_theodoron"
+     "abraham_and_khoren_moneyless_with_asdvadzadour"
     ],
     "readings": [
      "Wisdom 5.15-17",
@@ -35147,7 +35147,7 @@
    "abraham_and_khoren:09-07": {
     "feast": "Sts. Abraham and Khoren, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
-     "abraham_and_khoren_moneyless_and_theodoron"
+     "abraham_and_khoren_moneyless_with_asdvadzadour"
     ],
     "readings": [
      "Wisdom 5.15-17",
@@ -35500,7 +35500,7 @@
    "3:abraham_and_khoren": {
     "feast": "Sts. Abraham and Khoren, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
-     "abraham_and_khoren_moneyless_and_theodoron"
+     "abraham_and_khoren_moneyless_with_asdvadzadour"
     ],
     "readings": [
      "Wisdom 5.15-17",
@@ -36695,7 +36695,7 @@
    "Thu:09-06": {
     "feast": "Sts. Abraham and Khoren, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
-     "abraham_and_khoren_moneyless_and_theodoron"
+     "abraham_and_khoren_moneyless_with_asdvadzadour"
     ],
     "readings": [
      "Wisdom 5.15-17",
@@ -37456,7 +37456,7 @@
    "Thu:09-07": {
     "feast": "Sts. Abraham and Khoren, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
-     "abraham_and_khoren_moneyless_and_theodoron"
+     "abraham_and_khoren_moneyless_with_asdvadzadour"
     ],
     "readings": [
      "Wisdom 5.15-17",
@@ -37757,7 +37757,7 @@
    "28:3:Thu": {
     "feast": "Sts. Abraham and Khoren, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
-     "abraham_and_khoren_moneyless_and_theodoron"
+     "abraham_and_khoren_moneyless_with_asdvadzadour"
     ],
     "readings": [
      "Wisdom 5.15-17",
@@ -38096,7 +38096,7 @@
    "28:0:Thu": {
     "feast": "Sts. Abraham and Khoren, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
-     "abraham_and_khoren_moneyless_and_theodoron"
+     "abraham_and_khoren_moneyless_with_asdvadzadour"
     ],
     "readings": [
      "Wisdom 5.15-17",
@@ -38464,7 +38464,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -38522,7 +38522,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -38818,7 +38818,7 @@
    "meletius_bishop_of:11-14": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -39062,7 +39062,7 @@
    "demetrios_the_martyr:11-09": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -39228,7 +39228,7 @@
    "meletius_bishop_of:11-13": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -39290,7 +39290,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -39336,7 +39336,7 @@
    "demetrios_the_martyr:11-08": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -40121,7 +40121,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -40194,7 +40194,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -40351,7 +40351,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -40375,7 +40375,7 @@
    "meletius_bishop_of:11-11": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -40423,7 +40423,7 @@
    "meletius_bishop_of:11-10": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -41043,7 +41043,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -41237,7 +41237,7 @@
    "meletius_bishop_of:11-12": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -41454,7 +41454,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -41490,7 +41490,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -42093,7 +42093,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -42152,7 +42152,7 @@
    "1:meletius_bishop_of": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -42226,7 +42226,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -42935,7 +42935,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -42983,7 +42983,7 @@
    "3:meletius_bishop_of": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -43280,7 +43280,7 @@
    "6:meletius_bishop_of": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -43817,7 +43817,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -43853,7 +43853,7 @@
    "0:demetrios_the_martyr": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -43964,7 +43964,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -44183,7 +44183,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -44630,7 +44630,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -44688,7 +44688,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -44984,7 +44984,7 @@
    "Tue:11-14": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -45135,7 +45135,7 @@
    "Thu:11-17": {
     "feast": "Sts. Abraham and Khoren, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
-     "abraham_and_khoren_moneyless_and_theodoron"
+     "abraham_and_khoren_moneyless_with_asdvadzadour"
     ],
     "readings": [
      "Wisdom 5.15-17",
@@ -45240,7 +45240,7 @@
    "Tue:11-09": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -45406,7 +45406,7 @@
    "Tue:11-13": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -45468,7 +45468,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -45514,7 +45514,7 @@
    "Tue:11-08": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -46299,7 +46299,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -46372,7 +46372,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -46529,7 +46529,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -46553,7 +46553,7 @@
    "Tue:11-11": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -46601,7 +46601,7 @@
    "Tue:11-10": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -47256,7 +47256,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -47450,7 +47450,7 @@
    "Tue:11-12": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -47703,7 +47703,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -47903,7 +47903,7 @@
    "62:8:Tue": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -48033,7 +48033,7 @@
    "69:8:Tue": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -48303,7 +48303,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -48581,7 +48581,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -48781,7 +48781,7 @@
    "62:0:Tue": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -48911,7 +48911,7 @@
    "69:1:Tue": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -49181,7 +49181,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -49527,7 +49527,7 @@
    "3:Thu": {
     "feast": "Sts. Abraham and Khoren, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
-     "abraham_and_khoren_moneyless_and_theodoron"
+     "abraham_and_khoren_moneyless_with_asdvadzadour"
     ],
     "readings": [
      "Wisdom 5.15-17",
@@ -49731,7 +49731,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -49861,7 +49861,7 @@
    "8:Tue": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -50391,7 +50391,7 @@
    "-1": {
     "feast": "Feast of Shoghagat of Holy Etchmiadzin, According to the Vision of St. Gregory the Illuminator",
     "observance_ids": [
-     "feast_of_dedication_of_etchmiadzin"
+     "feast_of_shoghagat_of_etchmiadzin"
     ],
     "readings": [
      "Proverbs 3.19-26",
@@ -50720,7 +50720,7 @@
     "feast": "First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite",
     "observance_ids": [
      "cross_varag_fast_day_1",
-     "mamas_philomenos_and_simeon"
+     "mamas_philectimon_and_simeon"
     ],
     "readings": [
      "Proverbs 8.9-11",
@@ -50989,7 +50989,7 @@
    "-1": {
     "feast": "Feast of the Holy Church and Forefeast of the Holy Cross",
     "observance_ids": [
-     "feast_of_holy_church_for_dedication_of_holy_cross"
+     "feast_of_holy_church_and_forefeast_of_holy_cross"
     ],
     "readings": [
      "Proverbs 3.9-17",
@@ -51022,7 +51022,7 @@
    "58": {
     "feast": "Sts. Demetrius the Martyr and Basiliscus the Priest",
     "observance_ids": [
-     "demetrios_the_martyr_and_basil"
+     "demetrius_the_martyr_and_basiliscus"
     ],
     "readings": [
      "Proverbs 15.33-16.7",
@@ -51901,7 +51901,7 @@
    "48:15": {
     "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
+     "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
     ],
     "readings": [
      "Isaiah 35.4-8",
@@ -52080,7 +52080,7 @@
    "52:37": {
     "feast": "St. Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
-     "theodoron_the_martyr"
+     "asdvadzadour_the_martyr"
     ],
     "readings": [
      "Proverbs 10.1-6",
@@ -52349,7 +52349,7 @@
    "49:15": {
     "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
+     "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
     ],
     "readings": [
      "Isaiah 35.4-8",
@@ -53678,7 +53678,7 @@
    "51:15": {
     "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
+     "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
     ],
     "readings": [
      "Isaiah 35.4-8",
@@ -53972,7 +53972,7 @@
    "47:15": {
     "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
+     "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
     ],
     "readings": [
      "Isaiah 35.4-8",
@@ -53983,7 +53983,7 @@
    "51:36": {
     "feast": "Sts. Abraham and Khoren, and the Moneyless Physicians Cosmas and Damian, and Theodore (Asdvadzadour) the Martyr",
     "observance_ids": [
-     "abraham_and_khoren_moneyless_and_theodoron"
+     "abraham_and_khoren_moneyless_with_asdvadzadour"
     ],
     "readings": [
      "Wisdom 5.15-17",
@@ -54007,7 +54007,7 @@
    "52:16": {
     "feast": "Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "jacoc_and_themistocles"
+     "hakovik_and_themistocles"
     ],
     "readings": [
      "Proverbs 12.9-17",
@@ -54178,7 +54178,7 @@
    "46:15": {
     "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
+     "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
     ],
     "readings": [
      "Isaiah 35.4-8",
@@ -54511,7 +54511,7 @@
    "50:15": {
     "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
+     "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
     ],
     "readings": [
      "Isaiah 35.4-8",
@@ -54773,7 +54773,7 @@
    "15": {
     "feast": "Sts. Gennaro the Bishop of Benevento and Mercurius the Soldier, and Sts. Hakovik and Themistocles",
     "observance_ids": [
-     "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles"
+     "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
     ],
     "readings": [
      "Isaiah 35.4-8",
