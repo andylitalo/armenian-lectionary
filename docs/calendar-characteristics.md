@@ -91,14 +91,16 @@ The same outline divides the saints' dismissal prayer between "Apostles, Martyrs
 
 ## 4. Authorities, and how far they were checked
 
-1. **The Տօնացոյց (Jerusalem, 1915)** governs, as everywhere in this library. It is also the
-   answer to how an Օրացոյց is composed: its Second Volume lays out a calendar for each year
+For these characteristics the published Etchmiadzin Օրացոյց is the definition (Fr. Mesrop
+Ash, 2026-12-24). The readings keep their own order of authorities.
+
+1. **The Տօնացոյց (Jerusalem, 1915)** is the manual from which an Օրացոյց is composed: its Second Volume lays out a calendar for each year
    type, set by Easter's date, and its First Volume gives each canon's rubrics
    ([`sources/second_volume_index.md`](sources/second_volume_index.md)). The `Calendar`
    tables have **not** been traced to it line by line.
 2. **Inferred rule IR-25** decides where a fast stands or is lifted. Its table gives the
    practice of Etchmiadzin, Antelias, Constantinople and the Companion, which differ.
-3. **Thirteen Etchmiadzin Օրացոյցներ** (2013–2020, 2022–2026) are the check:
+3. **Thirteen Etchmiadzin Օրացոյցներ** (2013–2020, 2022–2026) are the reference checked:
    [`../reports/oratsouyts_coverage.md`](../reports/oratsouyts_coverage.md),
    [`../reports/oratsouyts_reconciliation.md`](../reports/oratsouyts_reconciliation.md).
 
@@ -131,8 +133,6 @@ One response serves one practice: a variant per See would be a new key or parame
   (`illuminator`).
 - **Is the class list itself right?** Whether it should follow the common canons of the
   Շարակնոց, and whether forefathers, councils, angels or holy women need classes of their own.
-- **Is a Lenten Sunday a fast day?** This library's `is_fast` mark reads the Lenten fast as
-  unbroken; `is_fast_day` says no for the Sunday itself.
 
 ## 6. A complete set (draft)
 
