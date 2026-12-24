@@ -471,7 +471,12 @@ days). The Bun Barekendan's own morning-office Gospel (Matthew 6.22–7.27) is n
 the Sunday's morning Gospel would fill. The Antelias Օրացոյց for 2021-02-14 reads the
 evening's Book and Gospel there and has no Matthew 6.22–7.27; the Armenian Liturgical
 Companion keeps it at the morning service, its author's inference. The Barekendan of the
-Catechumens prints a Midday set only (p462.038–049). The two
+Catechumens prints a Midday set only (p462.038–049). The Bun Barekendan's Myrrhbearers'
+Gospel, Matthew 27.57–61 (p466.045–047), is read from 3.0.0, after the feast's four night
+Gospels. Both rubrics are printed: the canon's Sunday clause adds a Myrrhbearers' Gospel
+there (p463.045–047), and the Bun Barekendan cites this one. That the clause means the
+Sunday's cited Gospel is our reading of the two together, and the Companion cites Matthew
+27.57–61 on 2021-02-14 (`unresolved-conflicts.md` §11). The two
 cached days leave the validated tier, and what the engine adds to the source on them is
 registered in `dev/source_corrections.INFERRED_RULE_ADDITIONS`. Citations are the
 engine's own for those Sundays (Romans 13.11–14.26 in its numbering).
@@ -605,8 +610,8 @@ moves their saints to other days.
 **Not printed.** The canon gives the Midday to the feast (p463.056–068). Its only clause
 that keeps the day's Book is for February 13 (p463.001–009). On a Sunday it adds the
 Myrrhbearers' Gospel at the night office (p463.045–047; on a Lenten Sunday that is the
-burial Gospel, Matthew 27.57–61, p466.045–048), which the engine does not serve on any
-Sunday (`unresolved-conflicts.md` §11); it says nothing of the Sunday's own
+burial Gospel, Matthew 27.57–61, p466.045–048), which the engine serves only on the Bun
+Barekendan, where the print cites it (from 3.0.0; `unresolved-conflicts.md` §11); it says nothing of the Sunday's own
 morning-office or Midday readings. For the Second Sunday of Lent the Second Volume names
 both on the day (p571.022–024).
 
@@ -939,8 +944,8 @@ register rows with `rule` `items` and `rubric` naming the items' line, each with
 | The Birth of the Virgin (p527.062) | 4 |
 | The Theophany's Ճրագալոյց (p550.001) | 1 |
 
-53 rows are served (the Bun Barekendan's Matthew 27.57–61, p466.045–046, is not): 10,336
-days and 32,260 entries in 1924–2532; 457 days and 1,429 entries in 2001–2027.
+All 54 rows are served (the Bun Barekendan's Matthew 27.57–61, p466.045–046, from 3.0.0):
+10,945 days and 32,869 entries in 1924–2532; 484 days and 1,456 entries in 2001–2027.
 
 **Would confirm or overturn.** A reading of «ահ.» or «Հարց» as the night office's rather
 than the morning's would make the rows after a vigil `night`. The Ճաշոց's headings, once

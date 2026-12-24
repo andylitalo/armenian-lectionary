@@ -139,8 +139,9 @@ all 532 years; the cache agrees on all 26. The canon gives the feast its full of
 whatever day it meets and prints no reading of the displaced day. The engine serves the
 14 alone on every weekday; on a Sunday it keeps the Sunday's readings with the feast's
 (inferred rules IR-7 and IR-10, below). The Sunday
-Myrrhbearers' Gospel is a Matins Gospel of a kind the engine does not model on any Sunday
-(`unresolved-conflicts.md`).
+Myrrhbearers' Gospel is a Matins Gospel the engine serves only where the print cites it:
+from 3.0.0, on the Bun Barekendan (Matthew 27.57–61, p466.045–047), after the feast's four
+night Gospels (`unresolved-conflicts.md` §11).
 
 **On a day with readings of its own (checked 2026-12-11; decided 2026-12-13 and
 2026-12-15).** The print gives the feast the Midday and never says in so many words that

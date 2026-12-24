@@ -1452,10 +1452,6 @@ _ANN_DAY_EVENING_KEPT = frozenset({-6, -5, -4})
 # Forerunner's three Books and Acts (p486.018-026).
 _ANN_DAY_MORNING_BOOKS = {6: 4}
 
-# The day's own evening Gospel where the print has one the validated slot lacks: the
-# Saturday of Easter week, "in the evening ... Gospel John 21.1-14" (p486.041-046).
-_ANN_DAY_EVENING_GOSPEL = {6: ("John 21.1-14",)}
-
 # Offsets where the movable day's Midday readings are read AFTER the proper instead of
 # giving way to it. Not printed: the canon has no sentence for a Lenten Sunday's readings
 # (it gives the Sunday a hymn, p486.088-089). Inferred rule IR-5, adopted 2026-12-09.
@@ -2341,9 +2337,7 @@ def _annunciation_composite(d, tables=None):
         # Gospel (p487.031-036), which is the order the slot already has. Nothing is taken
         # from Apr 6: the eve is hymns, a proclamation and a prayer (p486.059-064).
         books = _ANN_DAY_MORNING_BOOKS.get(e_off, 0)
-        evening = [r for r in _ANN_DAY_EVENING_GOSPEL.get(e_off, ())
-                   if r not in day and r not in proper]
-        return day[:books] + proper + day[books:] + evening
+        return day[:books] + proper + day[books:]
     # Palm Sunday, Great Thursday/Friday/Saturday, Easter (p487.009-017): the proper
     # "before the Blessing", "and then begin the day's own order".
     return proper + day                                 # proper -> day
@@ -2714,18 +2708,29 @@ def _first_volume_summer_continua(d):
 # only (p462.038-049).
 # --------------------------------------------------------------------------- #
 
-# How many readings at the head of the Bun Barekendan Sunday's slot are its morning
-# Gospel (Matthew 6.22-7.27), which the feast displaces; its Midday Prophet, Apostle and
-# Gospel follow.
-_BUN_BAREKENDAN_MORNING_LEN = 1
+# The Bun Barekendan Sunday's slot opens with its morning office: the Myrrhbearers'
+# Gospel (Matthew 27.57-61, p466.044-047) and the morning Gospel (Matthew 6.22-7.27,
+# p466.054-056), which the feast displaces; its Midday Prophet, Apostle and Gospel follow.
+# The Myrrhbearers' Gospel stays: the Presentation's canon itself reads one on a Sunday,
+# "if it falls on a Sunday, read the Gospel of the Myrrhbearers" (p463.045-047), after the
+# «Հարց» and before its morning office reads the evening's Book and Gospel (p463.049-053).
+# The Bun Barekendan cites its own; that the clause means that one is our reading of the
+# two rubrics together (the Companion cites it on 2021-02-14). So it is read after the
+# feast's four night Gospels (p463.024-041).
+_BUN_BAREKENDAN_MYRRHBEARERS_LEN = 1
+_BUN_BAREKENDAN_MORNING_LEN = 2
+_PRESENTATION_NIGHT_LEN = 4
 
 
-def _presentation_composite(feast_readings, day):
+def _presentation_composite(feast_readings, day, myrrhbearers=()):
     """The feast's readings, then ``day``, the day's Midday readings (the callers leave
     out a morning Gospel: the feast's morning office reads its own evening Book and Gospel,
-    p463.051-053). A day's reading that repeats one of the feast's is read once, as the
-    feast's (no covered day has one today)."""
+    p463.051-053). ``myrrhbearers``, the Sunday's Myrrhbearers' Gospel, is read after the
+    feast's night Gospels (p463.045-047). A day's reading that repeats one of the feast's is
+    read once, as the feast's (no covered day has one today)."""
     own = list(feast_readings)
+    own[_PRESENTATION_NIGHT_LEN:_PRESENTATION_NIGHT_LEN] = [
+        r for r in myrrhbearers if r not in own]
     return own + [r for r in day if r not in own]
 
 
@@ -2739,8 +2744,10 @@ def _presentation_on_barekendan(d, tables=None):
     if tables is None:
         tables = _TABLES
     e_off = (d - calculate_gregorian_easter(d.year)).days
+    myrrhbearers = []
     if e_off == -49:
         slot = _movable_slot_readings(d, tables) or []
+        myrrhbearers = slot[:_BUN_BAREKENDAN_MYRRHBEARERS_LEN]
         sunday = slot[_BUN_BAREKENDAN_MORNING_LEN:]
     elif e_off == -70:
         sunday = _eve_of_fast_readings(tables)
@@ -2749,7 +2756,7 @@ def _presentation_on_barekendan(d, tables=None):
     feast = tables.get("C", {}).get("02-14")
     if not feast or len(sunday) != 3:
         return None
-    return feast["feast"], _presentation_composite(feast["readings"], sunday)
+    return feast["feast"], _presentation_composite(feast["readings"], sunday, myrrhbearers)
 
 
 # The Presentation of the Lord (Feb 14) on another Sunday with readings of its own --

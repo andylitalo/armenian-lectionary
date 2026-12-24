@@ -68,9 +68,6 @@ NOT_SERVED_ON_ITS_DAY = {
     "p461.088-089": _GORDIUS,
     "p461.090-091": _GORDIUS,
     "p461.092-093": _GORDIUS,
-    "p466.045-046": "the Bun Barekendan's Matthew 27.57-61, the Myrrhbearers' Gospel the "
-                    "print cites on that Sunday; served on Great Friday only, not yet on its "
-                    "own day (#85)",
     "p475.027": "Jonah 2.3-10, the Prayer of Jonah said in the Great Thursday penitents' "
                 "order: not a reading the engine serves (serve.UNREGISTERED)",
 }
@@ -399,6 +396,20 @@ class TestEveryServedReading(unittest.TestCase):
             self.assertEqual(gsat[("Matthew 28.16-20", False)],
                              {"service": "prefeast", "part": None, "hour": None,
                               "basis": "rubric"})
+        # The Saturday of Easter week's evening: John 21.1-14, then the dismissal's John
+        # 21.15-25, the Midday's again (p486.041-053).
+        esat = day("seventh_day_of_easter", "beheading_of_st_john")
+        self.assertEqual(esat[("John 21.15-25", False)]["service"], "midday")
+        self.assertEqual(esat[("John 21.1-14", False)],
+                         {"service": "evening", "part": None, "hour": None,
+                          "basis": "rubric"})
+        self.assertEqual(esat[("John 21.15-25", True)]["part"], "dismissal")
+        # The Bun Barekendan's Myrrhbearers' Gospel, after the Blessing (p466.044-047;
+        # IR-13), alone and with the Presentation (IR-7).
+        for ids in (("eve_of_great_lent",), ("presentation_of_our_lord", "eve_of_great_lent")):
+            self.assertEqual(day(*ids)[("Matthew 27.57-61", False)],
+                             {"service": "morning", "part": None, "hour": None,
+                              "basis": "items"})
         # Easter's evening requiem (p484.065).
         easter = day("resurrection_of_our_lord")
         self.assertEqual(easter[("John 5.24-30", False)],
@@ -531,8 +542,9 @@ RECURRING_PARTS = {
 # Midday (4 re-reads each, p536.006, p539.078) are 4,872 of them: 609 days each.
 REPEATS = 48650
 # Days in 1924-2532 with a reading whose basis is our reading of the book, not a rubric:
-# ratchets, which may only go down (457 and 117 days in 2001-2027).
-ITEMS_DAYS_CAP = 10336
+# ratchets, which may only go down (484 and 117 days in 2001-2027). The one rise: 3.0.0
+# serves the Bun Barekendan's Matthew 27.57-61 (p466.045-046), an IR-13 row (+609 days).
+ITEMS_DAYS_CAP = 10945
 DEFAULT_DAYS_CAP = 2612
 
 
@@ -1175,6 +1187,66 @@ class TestTheEngineServesThem(unittest.TestCase):
                                      ["lamplighting", "prefeast"])
                     self.assertEqual(shape[-1], ("prefeast", None, [(n - 1, None, "rubric")]))
                     self.assertIn(n - 2, [k for k, _, _ in shape[-2][2]])
+
+    def test_the_saturday_of_easter_weeks_evening_gospel(self):
+        # The evening reads John 21.1-14 after its first psalm, then at the dismissal the
+        # Midday's John 21.15-25 again (p486.041-053). The source lacks the first; it is
+        # added on read (dev/source_corrections.apply_easter_saturday_evening). 2018-04-07
+        # is the Annunciation on that Saturday, whose seven come after the Beheading's
+        # four Books (p487.028-031).
+        for day, n in ((datetime.date(2026, 4, 11), 9), (datetime.date(2027, 4, 3), 9),
+                       (datetime.date(2018, 4, 7), 16)):
+            for lang in ("en", "hy"):
+                with self.subTest(day=day, language=lang):
+                    r = self.result(day, lang)
+                    self.assertEqual(len(r["ReadingsList"]), n)
+                    refs = r["ReadingsRefs"]
+                    self.assertEqual([x["citation"] for x in refs[-2:]],
+                                     ["John 21.15-25", "John 21.1-14"])
+                    self.assertEqual(refs[-1]["printed"], "John 21.1-14")
+                    self.assertEqual(
+                        r["ReadingsList"][-1],
+                        "John 21.1-14" if lang == "en"
+                        else "Աւետարան ըստ Յովհաննէսի 21.1-14")
+                    shape = self.shape(r["Services"])
+                    self.assertEqual([s for s, _, _ in shape][-2:], ["midday", "evening"])
+                    self.assertEqual(shape[-1], ("evening", None, [
+                        (n - 1, None, "rubric"), (n - 2, "dismissal", "rubric")]))
+                    self.assertEqual(shape[-2][2][-1], (n - 2, None, "rubric"))
+
+    def test_the_bun_barekendans_myrrhbearers_gospel(self):
+        # After the Blessing the print cites the Myrrhbearers' Gospel, Matthew 27.57-61
+        # (p466.044-047), then the morning Gospel (p466.054-056): both at the morning
+        # office, the first by IR-13. The source lacks it; it is put first on read
+        # (dev/source_corrections.apply_bun_barekendan_myrrhbearers). On the Presentation
+        # (IR-7, 2021-02-14) it follows the feast's four night Gospels, where the canon's
+        # Sunday clause reads one (p463.045-047).
+        for day, at, n in ((datetime.date(2026, 2, 15), 0, 5),
+                           (datetime.date(2027, 2, 7), 0, 5),
+                           (datetime.date(2021, 2, 14), 4, 18)):
+            for lang in ("en", "hy"):
+                with self.subTest(day=day, language=lang):
+                    r = self.result(day, lang)
+                    self.assertEqual(len(r["ReadingsList"]), n)
+                    refs = r["ReadingsRefs"]
+                    self.assertEqual(refs[at]["citation"], "Matthew 27.57-61")
+                    self.assertEqual(refs[at]["kind"], "gospel")
+                    self.assertEqual(
+                        r["ReadingsList"][at],
+                        "Matthew 27.57-61" if lang == "en"
+                        else "Աւետարան ըստ Մատթէոսի 27.57-61")
+                    shape = self.shape(r["Services"])
+                    morning = [g for g in shape if g[0] == "morning"]
+                    self.assertEqual(len(morning), 1)
+                    self.assertEqual(morning[0][2][0], (at, None, "items"))
+                    if at == 0:
+                        self.assertEqual(shape[0], ("morning", None, [
+                            (0, None, "items"), (1, None, "rubric")]))
+                        self.assertEqual(refs[1]["citation"], "Matthew 6.22-7.27")
+                    else:
+                        self.assertEqual(shape[0][0], "night")
+                        self.assertNotIn("Matthew 6.22-7.27",
+                                         [x["citation"] for x in refs])
 
     def test_names_are_in_the_language_and_nothing_else_is(self):
         def unnamed(services_):

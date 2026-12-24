@@ -5225,18 +5225,18 @@
   "John 21.1-14": [
    {
     "any": [
-     "seventh_day_of_easter"
+     "sixth_day_of_easter"
     ],
     "basis": "rubric",
     "hour": null,
     "part": null,
-    "service": "evening"
+    "service": "morning"
    },
    {
     "basis": "rubric",
     "hour": null,
     "part": null,
-    "service": "morning"
+    "service": "evening"
    }
   ],
   "John 21.15-22": [
@@ -8659,10 +8659,19 @@
   ],
   "Matthew 27.57-61": [
    {
+    "any": [
+     "passion_crucifixion_burial"
+    ],
     "basis": "rubric",
     "hour": 10,
     "part": null,
     "service": "burial"
+   },
+   {
+    "basis": "items",
+    "hour": null,
+    "part": null,
+    "service": "morning"
    }
   ],
   "Matthew 27.57-66": [
@@ -10839,25 +10848,6 @@
    ],
    "after": [
     "John 21.1-14",
-    0
-   ],
-   "basis": "rubric",
-   "citation": "John 21.15-25",
-   "hour": null,
-   "line": "p486.051-052",
-   "part": "dismissal",
-   "service": "evening"
-  },
-  {
-   "all": [
-    "beheading_of_st_john",
-    "seventh_day_of_easter"
-   ],
-   "none": [
-    "annunciation_to_the_virgin"
-   ],
-   "after": [
-    "John 21.15-25",
     0
    ],
    "basis": "rubric",

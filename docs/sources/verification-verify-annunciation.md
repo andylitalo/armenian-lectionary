@@ -297,7 +297,7 @@ canon tier.
 | 1 | −8, Lazarus Saturday | 22 | Proverbs 14.27–35 and John 11.55–12.11 no longer served | rule (`_annunciation_composite`, `_ANN_DAY_MORNING_LEN`) | p487.017–028; p487.005–006; p471.007–029 |
 | 2 | −14, Sixth Sunday of Lent | 20 | Isaiah 66.1–24, Colossians 2.8–3.17 and Matthew 22.34–23.39 no longer served | same | p487.005–006; p470.044–056 |
 | 3 | +1, +4, +5, +8 | 69 | Gospels borrowed from the day before no longer served (11, 1, 1 and 5 of them) | rule | p486.059–064 (the eve has no reading); p487.028–041 |
-| 4 | +6, Saturday of Easter week | 17 | Matthew 5.1–12 no longer served; John 21.1–14 kept as the day's own evening Gospel; the Beheading's Books now precede the proper | rule (`_ANN_DAY_MORNING_BOOKS`, `_ANN_DAY_EVENING_GOSPEL`) | p487.028–031; p486.041–046 |
+| 4 | +6, Saturday of Easter week | 17 | Matthew 5.1–12 no longer served; John 21.1–14 kept as the day's own evening Gospel (from 3.0.0 the validated entry has it, so the rule no longer adds it); the Beheading's Books now precede the proper | rule (`_ANN_DAY_MORNING_BOOKS`) | p487.028–031; p486.041–046 |
 | 5 | all positions the canon settles | 349 | `Source` `generative-composite` → `first-volume-canon`, `Confidence` `best-guess` → `source-derived`, new `Note` | tier (`_tier_annunciation`) | the whole canon |
 
 Readings changed on 128 days (rows 1–4); 241 of the 349 changed tier only.
@@ -346,9 +346,13 @@ Out of scope to fix; recorded. The engine's citation is sacredtradition.am's.
   (p486.036–037, image checked; the "6" is slightly damaged). The next day begins James 3.1
   (p487.063), so 2.21–26 would otherwise never be read. This is the validated Easter+6
   entry, outside this class.
-- **Engine against print, Saturday of Easter week**: the validated Easter+6 entry has no
-  John 21.1–14, which the print gives as that day's evening Gospel (p486.041–046). The
-  Annunciation rule adds it for April 7; the plain Saturday is outside this class.
+- **Engine against print, Saturday of Easter week** (resolved in 3.0.0): the validated
+  Easter+6 entry had no John 21.1–14, which the print gives as that day's evening Gospel
+  (p486.041–046), and the Annunciation rule added it for April 7 only. It is now added
+  when the cache is read (`dev/source_corrections.apply_easter_saturday_evening`), so every
+  Saturday of Easter week serves it, after John 21.15–25 in `ReadingsList` and before the
+  dismissal's John 21.15–25 in `Services`' evening; the Annunciation rule's own addition was
+  dropped (`docs/verification/sacredtradition-discrepancies.md` §1).
 - **The Presentation's Saturday transfer** (p557.038–044), described above.
 
 ## Not verified
