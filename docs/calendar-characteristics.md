@@ -1,8 +1,7 @@
 # Calendar characteristics: what they mean, and what a complete set would hold
 
 **Status: draft, for review by Fr. Mesrop Ash.** The definitions describe what the engine
-serves today. The parts marked *open* are liturgical questions that no source read so far
-settles.
+serves today. The parts marked *open* are liturgical questions still to be decided.
 
 `Calendar` gives facts about the **date**. `Observances` gives marks on each **observance**
 of the day. If a fact would change when one of the day's observances is taken away, it
@@ -75,7 +74,8 @@ each saint**, and some are known to be wrong or missing (§5).
 
 What the classes are for: the choice of texts in the offices. M. Findikyan's *Order of the
 Morning Office* (St. Nersess Armenian Seminary, 2010) gives the proclamation after the Morning
-Song by class:
+Song by class (the Ժամագիրք's own rubrics are in
+[`sources/calendar-witnesses.md`](sources/calendar-witnesses.md) §3, and govern where they differ):
 
 | Day | Proclamation |
 |---|---|
@@ -86,8 +86,9 @@ Song by class:
 | Martyrs | Զճգնութիւն |
 | Lent and abstinence | Փառաւորեսցուք զամենակալն Աստուած |
 
-The same outline divides the saints' dismissal prayer between "Apostles, Martyrs" (Որ
-ընտրեցեր) and "Martyrs" (Պսակիչ սրբոց).
+The saints' prayer divides the same way in the Ժամագիրք: Որ ընտրեցեր for apostles, prophets,
+hierarchs and vartapets (p. 232), Պսակիչ սրբոց for martyrs, hermits and virgins (p. 234). The
+outline's "Apostles, Martyrs" for the first is not what the book prints.
 
 ## 4. Authorities, and how far they were checked
 
@@ -120,8 +121,12 @@ One response serves one practice: a variant per See would be a new key or parame
 
 ## 5. Open questions
 
-- **Which weekdays are dominical?** No source read states the class. The present list is the
-  feasts of the Lord, the Cross, the Church and the Mother of God, with their octaves.
+- **Which weekdays are dominical?** The Mother See's Ժամագիրք (2016, pp. 5–6) names them
+  ([`sources/calendar-witnesses.md`](sources/calendar-witnesses.md) §3). The present list differs
+  in two places: it leaves out the Last Supper (Great Thursday), which the book names, and it
+  includes Monday to Friday after Pentecost, which the book counts as Elijah's fast. The
+  weekdays of Eastertide, the Nativity octave and eve, and the days after the Transfiguration
+  are not named there.
 - **Does `illuminator` extend to St. Gregory's family?** Until decided, the feast of his sons
   and grandsons is a saints' day with no class. The Օրացոյց gives that day the hierarchs'
   entrance hymn, «Զհայրապետականն».
@@ -131,8 +136,10 @@ One response serves one practice: a variant per See would be a new key or parame
   seem to need: the Maccabees, Theodore, Gordius (whose Armenian title says վկայից), Sophia
   and her daughters, George (`martyr`); the councils (`hierarch`); the Discovery of Gregory's relics
   (`illuminator`).
-- **Is the class list itself right?** Whether it should follow the common canons of the
-  Շարակնոց, and whether forefathers, councils, angels or holy women need classes of their own.
+- **Is the class list itself right?** The Ժամագիրք (pp. 359–361) prints propers for archangels,
+  prophets, apostles, forefathers, St. Gregory, hierarchs and vartapets as one class, hermits,
+  virgins, kings and martyrs. Archangels, forefathers and kings have no class here. The
+  Շարակնոց has canons for some of these only (the same document, §4).
 
 ## 6. A complete set (draft)
 
