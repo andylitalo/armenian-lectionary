@@ -510,7 +510,8 @@ MERGED_DATES = set()
 # Kinds of day whose Services meet a reading (its first place in Services) before a reading
 # ReadingsList lists earlier. A reading the source serves once and the book prints in an
 # earlier service as well is placed at the earlier service (Easter week, the Ascension's
-# Andastan, the Assumption's 4th and 7th days); and the Annunciation in Easter week.
+# Andastan); and the Annunciation in Easter week. The Assumption's 4th and 7th days are not
+# among them since they follow the nine-day rubric (p524.087-093, services.nine_days).
 OUT_OF_LIST_ORDER = {
     ("second_day_of_easter", "remembrance_of_the_dead"),
     ("second_day_of_easter", "annunciation_to_the_virgin", "remembrance_of_the_dead"),
@@ -523,7 +524,6 @@ OUT_OF_LIST_ORDER = {
     ("fifth_day_of_easter",), ("fifth_day_of_easter", "annunciation_to_the_virgin"),
     ("fifth_day_of_easter", "remembrance_of_the_armenian_genocide"),
     ("fortieth_day_of_eastertide", "ascension_of_our_lord"),
-    ("fourth_day_of_assumption",), ("seventh_day_of_assumption",),
 }
 
 # Kinds of day where a service's readings leave a part and come back to it (F7 of the schema
@@ -537,10 +537,11 @@ RECURRING_PARTS = {
 }
 
 # Register repeats in 1924-2532: Services readings beyond one per reading, summed over days
-# (2,163 in 2001-2027). The Annunciation's Midday (7 re-reads) is not among them on the 91
-# days of IR-16 nor on the 267 Fifty Days days (p487.037-038). Varag's and the Discovery's
-# Midday (4 re-reads each, p536.006, p539.078) are 4,872 of them: 609 days each.
-REPEATS = 48650
+# (1,839 in 2001-2027). The Annunciation's Midday (7 re-reads) is not among them on the 91
+# days of IR-16 nor on the 267 Fifty Days days (p487.037-038), and the Assumption's 4th and
+# 7th days read none (1,218 days, p524.087-093). Varag's and the Discovery's Midday (4
+# re-reads each, p536.006, p539.078) are 4,872 of them: 609 days each.
+REPEATS = 41342
 # Days in 1924-2532 with a reading whose basis is our reading of the book, not a rubric:
 # ratchets, which may only go down (484 and 117 days in 2001-2027). The one rise: 3.0.0
 # serves the Bun Barekendan's Matthew 27.57-61 (p466.045-046), an IR-13 row (+609 days).
@@ -863,6 +864,67 @@ class TestTheFiftyDaysMiddayIsTheResurrections(unittest.TestCase):
             midday = next((g for g in r["Services"] if g["id"] == "midday"), None)
             self.assertNotIn("reread", {x["basis"] for x in midday["readings"]}, year)
         self.assertEqual(found, FIFTY_DAYS_DATES_2001_2027)
+
+
+# The Assumption's fourth and seventh days (printed, p524.087-093; services.nine_days): 609
+# of each in 1924-2532, so 1,218 days, 54 in 2001-2027. Each serves five readings: the
+# feast's morning Gospel, then its Midday's Book (the morning's three, p523.044) and Gospel.
+NINE_DAYS_DAYS = 1218
+NINE_DAYS_SHAPE = [("morning", None, [(0, None, "rubric")]),
+                   ("midday", None, [(k, None, "rubric") for k in range(1, 5)])]
+NINE_DAYS_READINGS = ["Luke 1.26-38", "Song of Solomon 4.9-15, Song of Solomon 9.6",
+                      "Isaiah 7.10-16", "Galatians 3.29-4.7", "Luke 2.1-7"]
+
+
+class TestTheAssumptionsNineDays(unittest.TestCase):
+    """p524.087-093: «Առաւօտու երգ, սաղմոս, աւետարան, ճաշու ժամամուտ, շարական, գիրք եւ
+    աւետարան այնք են, որք ՚ի վերոյ դրեցան». The fourth and seventh days repeat the feast's
+    morning Gospel and its Midday's Book and Gospel, once each; not its Andastan, nor its
+    evening at the tenth hour (p524.007-018), and the evenings have hymns only
+    (p525.001-006)."""
+
+    @staticmethod
+    def shape(services_):
+        return [(g["id"], g["hour"],
+                 [(r["index"], r["part"] and r["part"]["id"], r["basis"])
+                  for r in g["readings"]]) for g in services_]
+
+    def test_the_counts_in_1924_to_2532(self):
+        register, days = services.Register(), 0
+        for (readings, ids), (n, _) in _days().items():
+            if not set(ids) & services.NINE_DAYS:
+                continue
+            self.assertEqual(len(ids), 1, ids)
+            # Without the rubric the pairing gives them the feast's printed day, with its
+            # morning Andastan and its evening re-read as extras.
+            paired, extras = register.pair_day(readings, ids)
+            self.assertEqual({r.day for r in paired}, {services.NINE_DAYS_FEAST_DAY}, ids)
+            self.assertEqual(len(extras), 6, ids)
+            self.assertEqual(self.shape(_served_services()[(readings, ids)]),
+                             NINE_DAYS_SHAPE, ids)
+            days += n
+        self.assertEqual(days, NINE_DAYS_DAYS)
+
+    def test_the_days_in_2026_and_2027(self):
+        for day, sid in ((datetime.date(2026, 8, 19), "fourth_day_of_assumption"),
+                         (datetime.date(2026, 8, 22), "seventh_day_of_assumption"),
+                         (datetime.date(2027, 8, 18), "fourth_day_of_assumption"),
+                         (datetime.date(2027, 8, 21), "seventh_day_of_assumption")):
+            for language in ("en", "hy"):
+                with self.subTest(day=day, language=language):
+                    r = engine.compute_armenian_lectionary(day, language=language)
+                    self.assertEqual(r["ObservanceIds"], [sid])
+                    if language == "en":
+                        self.assertEqual(r["ReadingsList"], NINE_DAYS_READINGS)
+                    self.assertEqual(self.shape(r["Services"]), NINE_DAYS_SHAPE)
+
+    def test_the_feast_keeps_its_services(self):
+        r = engine.compute_armenian_lectionary(datetime.date(2026, 8, 16))
+        self.assertEqual(r["ObservanceIds"], ["assumption_of_the_holy"])
+        self.assertEqual([g["id"] for g in r["Services"]],
+                         ["morning", "midday", "blessing_of_grapes", "evening"])
+        self.assertEqual(sum(x["basis"] == "reread" for g in r["Services"]
+                             for x in g["readings"]), 6)
 
 
 class TestTheAnnunciationFollowsItsCanon(unittest.TestCase):
