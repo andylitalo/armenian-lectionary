@@ -364,6 +364,13 @@ def ir17(ids, readings, paired: list, register: Register) -> list:
 # It decides the reading, not its service; the rows' notes name it.
 IR20_CENTOS = frozenset({"p471.058-059", "p471.086-087"})
 
+# Inferred rule IR-21 (docs/sources/inferred-rules.md#ir-21): the Holy Forefathers' Genesis
+# «Դ. 1 … վ. Ծ. 26», which the print marks as excerpted without naming the pieces
+# (p518.008-010), and 1 Samuel «ԺԵ. 34 … վ. ԺԶ. 13», read as 15:34-35 and 25:1 (p518.016-017,
+# tonatsooyts-errata.md section 1), are served as the Ճաշոց's excerpts, one entry each. It
+# decides the reading, not its service; the rows' notes name it.
+IR21_EXCERPTS = frozenset({"p518.008-009", "p518.016-017"})
+
 
 # The Andastan rows whose part the print itself places, so IR-15 decides nothing there: the
 # New Sunday evening's «ելցեն խաչիւ եւ աւետարանաւ յանդաստան», then Psalm 4 and the
@@ -386,8 +393,8 @@ def _either(names: list[str]) -> str:
 
 def inferred_rules(row: dict, part_by_ir15: bool = False) -> list[tuple[str, str]]:
     """The inferred rules (``docs/sources/inferred-rules.md``) a register row's service or
-    part rests on, each with what it decides for the row, and IR-20, which decides the
-    reading itself (its excerpts), not its service. The row's note names them.
+    part rests on, each with what it decides for the row, and IR-20 and IR-21, which decide
+    the reading itself (its excerpts), not its service. The row's note names them.
     ``part_by_ir15``: the row is a reading of a part (a procession, a requiem) that the
     draft's ``andastan`` event leaves in that part (``Assigned.part_by_ir15``)."""
     out = []
@@ -412,6 +419,9 @@ def inferred_rules(row: dict, part_by_ir15: bool = False) -> list[tuple[str, str
                              "and part"))
     if row["line"] in IR20_CENTOS and not reread:
         out.append(("IR-20", "the reading, served as the Ճաշոց's excerpts, not the service"))
+    if row["line"] in IR21_EXCERPTS and not reread:
+        out.append(("IR-21", "the reading, served as the Ճաշոց's excerpts, one entry each, not "
+                             "the service"))
     return out
 
 

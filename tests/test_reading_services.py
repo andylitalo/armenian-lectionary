@@ -100,8 +100,9 @@ class TestTheRegister(unittest.TestCase):
         # (default), IR-15 (an Andastan the print does not place, and the procession
         # requiem readings before it, IR15_PARTS), IR-16 (the
         # Annunciation's seven and their Midday re-read), IR-17 (Palm Sunday's door
-        # Gospel, after which John 12.44-50 is read) and IR-20 (Palm Sunday's two Song
-        # centos, served as the Ճաշոց's excerpts: the reading, not the service).
+        # Gospel, after which John 12.44-50 is read), IR-20 (Palm Sunday's two Song
+        # centos, served as the Ճաշոց's excerpts: the reading, not the service) and IR-21
+        # (the Holy Forefathers' Genesis and 1 Samuel, served as the Ճաշոց's excerpts).
         named = Counter()
         for r in self.rows:
             want = ((["IR-13"] if r["rule"] == "items" else [])
@@ -114,12 +115,14 @@ class TestTheRegister(unittest.TestCase):
                     + (["IR-17"] if r["line"] == services.IR17_DOOR_GOSPEL
                        and r["rule"] != "reread" else [])
                     + (["IR-20"] if r["line"] in services.IR20_CENTOS
+                       and r["rule"] != "reread" else [])
+                    + (["IR-21"] if r["line"] in services.IR21_EXCERPTS
                        and r["rule"] != "reread" else []))
             self.assertEqual(re.findall(r"inferred rule (IR-\d+): ", r["note"]), want, r)
             self.assertEqual(len(re.findall(r"IR-\d+", r["note"])), len(want), r)
             named.update(want)
         self.assertEqual(named, {"IR-13": 54, "IR-14": 12, "IR-15": 72, "IR-16": 14,
-                                 "IR-17": 1, "IR-20": 2})
+                                 "IR-17": 1, "IR-20": 2, "IR-21": 2})
         # The five Andastan rows the print places are rows of the register.
         self.assertLessEqual(services.ANDASTAN_PRINTED,
                              {r["line"] for r in self.rows
@@ -146,7 +149,7 @@ class TestTheRegister(unittest.TestCase):
         with open(INFERRED_RULES, encoding="utf-8") as f:
             doc = f.read()
         named = {ir for r in self.rows for ir in re.findall(r"IR-(\d+)", r["note"])}
-        self.assertEqual(named, {"13", "14", "15", "16", "17", "20"})
+        self.assertEqual(named, {"13", "14", "15", "16", "17", "20", "21"})
         for n in named:
             anchor = f'<a id="ir-{n}"></a>'
             self.assertEqual(doc.count(anchor), 1, n)
@@ -1114,6 +1117,29 @@ class TestTheEngineServesThem(unittest.TestCase):
                               for k in range(len(r["ReadingsList"]))]}])
         finally:
             engine._READING_SERVICES = saved
+
+    def test_the_reserved_names_are_served_nowhere(self):
+        # Reserved for psalms and the service's order (README, forward compatibility;
+        # tonatsooyts-reading-services.md): ``Psalms`` at the top level, ``psalms`` and
+        # ``order`` in a group, and ``rule`` and ``lines`` on a reading (#81). No response
+        # may use one of them, at any level, for anything else.
+        reserved = {"Psalms", "psalms", "order", "rule", "lines"}
+
+        def keys(value):
+            if isinstance(value, dict):
+                for k, v in value.items():
+                    yield k
+                    yield from keys(v)
+            elif isinstance(value, list):
+                for v in value:
+                    yield from keys(v)
+        for year in (2026, 2027):
+            day = datetime.date(year, 1, 1)
+            while day.year == year:
+                for language in ("en", "hy"):
+                    used = reserved & set(keys(self.result(day, language)))
+                    self.assertEqual(used, set(), (day, language))
+                day += datetime.timedelta(days=1)
 
     def test_a_day_with_no_readings_has_no_services(self):
         for year in range(2026, 2028):
