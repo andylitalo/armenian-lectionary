@@ -52,6 +52,15 @@ IR15_PARTS = {
 # distinct readings its printed day prints. A citation served only on another observance's
 # day does not count: Great Saturday's Matthew 28.16-20 (p480.092-093) was served only on
 # the Ascension (p503.046-047) until it was added on read.
+#
+# The guard's limit: it catches a reading missing from every day that reads its printed
+# day, not a reading served on the wrong day. Any served day that reads the same readings
+# satisfies it, so a row whose printed day matches another day passes even when its own day
+# lacks it: common propers (six of the Presentation of the Virgin's seven, p543.020-031,
+# are the Annunciation's, p486.073-083), saints' commons, the two-reading Advent weekdays,
+# and the days that print a single reading. In review, 105 of the 1,588 rows still passed
+# with their citations deleted from their own days. A per-day guard needs each row's own
+# days, which this register does not state.
 _GORDIUS = ("Sts. Gordius, Polyeuctus and Grigoris: every day that names them serves the "
             "other commemoration's readings, so their proper is never served (#103)")
 NOT_SERVED_ON_ITS_DAY = {
