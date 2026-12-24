@@ -766,7 +766,8 @@ the ratchet when you mark one, never raise it.
   rules. In 1924–2532 it differs from `any(o["is_fast"])` only on Great Lent's Sundays (five a
   year), whose observance is a fast while the day is not.
 - **`Calendar` is `None` on a day that did not resolve**, never a dict of `False`.
-- `saint_classes` and weekday `is_dominical` are provisional: `docs/calendar-characteristics.md`.
+- `is_dominical` follows the Ժամագիրք's list (`docs/sources/calendar-witnesses.md` §3).
+  `saint_classes`, and `is_dominical` on weekdays that list does not name, are provisional: `docs/calendar-characteristics.md`.
 - The audit against thirteen Etchmiadzin Օրացոյցներ is `python -m dev.oratsouyts.pipeline
   --source-dir <dir>`. It checks only what an edition states, never what it omits. After a
   change to the served facts, rerun it and review the diff of `reports/oratsouyts_*.md` and

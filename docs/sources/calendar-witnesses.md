@@ -30,8 +30,8 @@ Mother See was found, so the identification rests on the books themselves.
 
 **2021 is missing.** No PDF was found. The site's web calendar for 2021 gives 77 dates; the
 engine agrees with 76. The other is December 11, where it has Menas, Hermogenes and Grabos and
-the engine has Nicholas of Smyrna (Menas on the 13th). That page is not an official edition,
-so this settles nothing: it is a day to look up when the 2021 edition is found.
+the engine has Nicholas of Smyrna (Menas on the 13th). Etchmiadzin's own reading
+schedule for 2021 (§5) prints Nicholas on the 11th and Menas on the 13th, as the engine does.
 
 ## 2. How they were processed, and how that was checked
 
@@ -68,14 +68,13 @@ know whether the day is dominical (տէրունի), of the saints (սրբոց) o
 | Saints | John the Baptist, Joachim and Anna, Stephen, the apostles, prophets, hierarchs and other saints |
 | Fasts | The Catechumens, Great Lent and Elijah's; the five days before the feasts of St. Gregory, the Transfiguration, the Assumption, the Exaltation, Varag, Յիսնակ, St. James and the Nativity; Wednesdays and Fridays |
 
-**Against the engine:**
+**Against the engine.** `is_dominical` follows this list (Fr. Mesrop Ash, 2026-12-24):
 
-- **The Last Supper (Great Thursday)** is dominical in the book and `is_dominical: false` in the
-  engine. *Not changed: awaiting a decision.*
-- **Monday to Friday after Pentecost** are `is_dominical: true` in the engine. The book names
-  Pentecost, and counts Elijah's fast, which is those five days, among the fasts.
+- **The Last Supper (Great Thursday)** is dominical.
+- **Monday to Friday after Pentecost** are not: the book names Pentecost, and counts Elijah's
+  fast, which is those five days, among the fasts.
 - **Not named either way:** the weekdays of Eastertide, the octave of the Nativity and its eve,
-  the days after the Transfiguration. The engine makes them dominical. Eastertide and the
+  the Saturday after Pentecost, the days after the Transfiguration. The engine makes them dominical. Eastertide and the
   Nativity octave are neither fasts nor saints' days, so of the three kinds dominical is what is
   left; that is an inference, not something the book states.
 
@@ -127,8 +126,35 @@ confirmed by eye, so a heading the recognition garbled could still be missing.
 | Source | Where | Use |
 |---|---|---|
 | Ճաշոց, Vagharshapat 1872 | [scan](http://greenstone.flib.sci.am/gsdl/collect/haygirq/book/chashoc_girq_1872.pdf) | Etchmiadzin's own printed lectionary; title page checked |
-| Ճաշոց, Jerusalem 1873, two volumes | [I](http://greenstone.flib.sci.am/gsdl/collect/haygirq/book/Chashoc_girq_hator_arajin_1873.pdf), [II](http://greenstone.flib.sci.am/gsdl/collect/haygirq/book/Chashoc_gir_hator_erkrord_1873.pdf) | the Jerusalem lectionary; title page of II checked |
-| Ձայնագրեալ Շարական, Vagharshapat 1875 | [British Library EAP180/1/3/170](https://eap.bl.uk/archive-file/EAP180-1-3-170) | the notated hymnal of Etchmiadzin |
+| Ճաշոց, Jerusalem 1873, two volumes | [I](http://greenstone.flib.sci.am/gsdl/collect/haygirq/book/Chashoc_girq_hator_arajin_1873.pdf), [II](http://greenstone.flib.sci.am/gsdl/collect/haygirq/book/Chashoc_gir_hator_erkrord_1873.pdf) | the Jerusalem lectionary; title pages checked |
+| Yearly reading schedules (Ճաշու ընթերցումներ), 2017–2026 | ter-hambardzum.net, addresses in the source package | see below |
+| Ձայնագրեալ Շարական, Vagharshapat 1875 | [British Library EAP180/1/3/170](https://eap.bl.uk/archive-file/EAP180-1-3-170) | the notated hymnal of Etchmiadzin; title page checked |
+
+**The yearly reading schedules.** ter-hambardzum.net has no Օրացոյց outside our thirteen (its
+media library and calendar posts were searched on 2026-12-24; the Internet Archive was offline,
+so removed files were not looked for). It does have a second yearly booklet, for every year from
+2017 to 2026 **including 2021**: each day's tone, observance, fast and Liturgy readings.
+Most name their compiler, Deacon Artur Hakobyan (Արթուր սրկ. Յակոբեան). The 2018–2022 booklets carry the
+Mother See's name, and those of 2018–2025 say they follow the **1872 Vagharshapat Ճաշոց**. They
+are a separate publication, not the Օրացոյց, so 2021's own Օրացոյց is still missing.
+
+Read by a script and compared with the engine (not yet with the engine's readings):
+
+| Year | Days read | Tone differs | Fast marking differs |
+|---|---:|---:|---|
+| 2018–2021, 2023–2025 | all 2,557 | 0 | Lazarus Saturday, each year |
+| 2022 | all 365 | 2 (August 31, October 31; the official 2022 Օրացոյց has the engine's tone on both) | Lazarus Saturday; December 9 |
+| 2026 | 357 of 365 | 0 | three days, below |
+| 2017 | not compared (another layout) | | |
+
+- **2021:** of 121 saints' titles the engine serves, 117 match by name and the other 4 differ
+  only in spelling, or in a line break.
+- **Lazarus Saturday:** the engine calls it a fast (Fr. Mesrop Ash, 2026-12-18). The booklets of
+  2018–2025 print no «Պահք» there; the one for 2026 does.
+- **December 9, 2022 (the Conception, a Friday):** the booklet prints «Պահք», the official 2022
+  Օրացոյց does not. The engine follows the Օրացոյց (IR-25).
+- **2026:** «Պահք» is printed on Palm Sunday and not on the Fridays May 15 and 22, against both
+  the official 2026 Օրացոյց and the engine.
 
 Not found by web search: the 1914 Jerusalem Շարակնոց, the 1915 Տօնացոյց, the 1967 Ճաշոց. The
 catalogues of the Pan-Armenian Digital Library (arar.sci.am) and the National Library of Armenia

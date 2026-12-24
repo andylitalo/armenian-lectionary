@@ -204,7 +204,11 @@ MEMORIALS = frozenset((
 ))
 
 # Dominical days that are neither a Sunday, a feast above, nor one of Easter's fifty days.
-# PROVISIONAL: no source the audit reads states this class for a weekday.
+# The feasts are those the Mother See's Ժամագիրք (Etchmiadzin, 2016, pp. 5-6) names as
+# տէրունի. Monday to Friday after Pentecost are left out: it counts them as the Fast of
+# Elijah. PROVISIONAL for the days it does not name: the octave and eve of the Nativity, the
+# Saturday after Pentecost, the days after the Transfiguration, and Eastertide's weekdays
+# (docs/sources/calendar-witnesses.md, section 3).
 DOMINICAL_OBSERVANCES = frozenset((
     "ascension_of_our_lord",
     "eighth_day_of_nativity",
@@ -215,9 +219,8 @@ DOMINICAL_OBSERVANCES = frozenset((
     "feast_of_shoghagat_of_etchmiadzin",
     "feast_of_the_holy_church",
     "fifth_day_of_nativity",
-    "fifth_day_of_pentecost",
     "fourth_day_of_nativity",
-    "fourth_day_of_pentecost",
+    "last_supper",
     "nativity_and_theophany",
     "passion_crucifixion_burial",
     "pentecost",
@@ -225,14 +228,11 @@ DOMINICAL_OBSERVANCES = frozenset((
     "remembrance_of_the_old_ark",
     "resurrection_of_our_lord",
     "second_day_of_nativity",
-    "second_day_of_pentecost",
     "second_day_of_transfiguration",
     "seventh_day_of_nativity",
     "seventh_day_of_pentecost",
     "sixth_day_of_nativity",
-    "sixth_day_of_pentecost",
     "third_day_of_nativity",
-    "third_day_of_pentecost",
     "third_day_of_transfiguration",
     "transfiguration_of_our_lord",
 ))

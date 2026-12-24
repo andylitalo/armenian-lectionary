@@ -64,7 +64,7 @@ OTHER_COMMEMORATIONS = {
     "eve_of_fast_of_nativity", "eve_of_fast_of_nisibis", "eve_of_fast_of_prophet_elijah",
     "eve_of_fast_of_transfiguration", "eve_of_great_lent", "feast_of_holy_etchmiadzin",
     "fifth_sunday_of_great_lent", "fourth_sunday_of_great_lent", "fourth_sunday_red_sunday",
-    "last_supper", "lazarus", "octave_of_easter_new", "palm_sunday",
+    "lazarus", "octave_of_easter_new", "palm_sunday",
     "remembrance_of_the_armenian_genocide", "second_sunday_of_great_lent",
     "seventh_sunday_of_eastertide", "sixth_sunday_of_great_lent", "ten_virgins",
     "third_sunday_of_eastertide", "third_sunday_of_great_lent",
@@ -202,6 +202,19 @@ class TestCalendarAttributes(unittest.TestCase):
 
         self.assertFalse(attributes["is_cross_feast"])
         self.assertTrue(attributes["is_dominical"])
+
+    def test_the_last_supper_is_dominical_and_elijahs_fast_is_not(self):
+        """The Mother See's Ժամագիրք (2016, pp. 5-6) names the Last Supper among the dominical
+        days and counts Elijah's fast, Monday to Friday after Pentecost, among the fasts."""
+        for year in range(engine.REFERENCE_MIN_YEAR, engine.REFERENCE_MAX_YEAR + 1):
+            easter = engine.calculate_gregorian_easter(year)
+            day = lambda n: compute_armenian_lectionary(
+                easter + datetime.timedelta(days=n))["Calendar"]
+            self.assertTrue(day(-3)["is_dominical"], year)
+            self.assertTrue(day(49)["is_dominical"], year)
+            for n in range(50, 55):
+                self.assertFalse(day(n)["is_dominical"], (year, n))
+                self.assertEqual(day(n)["fast_context"], "fast_of_prophet_elijah")
 
     def test_memorial_can_overlap_a_feast_family(self):
         attributes = compute_armenian_lectionary(

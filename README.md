@@ -730,7 +730,8 @@ Liturgy). It does **not** select a hymn, a Trisagion, a litany or any other prop
   `monastic`, `virgin`, `illuminator`, `hripsimian`. `[]` on a saints' day means no class is
   established: use the general saints' branch. **Provisional**: the classes follow the titles
   and are not yet reviewed saint by saint.
-- **`is_dominical`** is certain on Sundays and **provisional** on weekdays.
+- **`is_dominical`** follows the days the Mother See's Ժամագիրք (2016) names. It is
+  **provisional** on the weekdays that book does not name, such as those of Eastertide.
 - **`is_memorial`** is the remembrance of the dead (with Vardanants), not every title that
   says "Remembrance".
 

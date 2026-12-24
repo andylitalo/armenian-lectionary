@@ -17,7 +17,7 @@ service is decided by that service's own rules, not here.
 |---|---|---|---|---|
 | `weekday` | `Monday` … `Sunday` | The civil weekday of the date | arithmetic | certain |
 | `is_sunday` | bool | The date is a Sunday | arithmetic | certain |
-| `is_dominical` | bool | A Lord's day or feast (տէրունի): every Sunday, Easter's fifty days, the feasts of the Cross and of the Mother of God, and the feasts of the Lord and the Church in `calendar_facts.DOMINICAL_OBSERVANCES` | ids and Easter's date | Sundays certain; **weekdays provisional** (*open*, §5) |
+| `is_dominical` | bool | A Lord's day or feast (տէրունի): every Sunday, Easter's fifty days, the feasts of the Cross and of the Mother of God, and the feasts of the Lord and the Church in `calendar_facts.DOMINICAL_OBSERVANCES` | ids and Easter's date | the days the Ժամագիրք names; **provisional** on weekdays it does not (*open*, §5) |
 | `is_fast_day` | bool | The Church calendar keeps the date as a fast day. Not a statement about anyone's practice, nor about how penitential an office is | the fast windows, and the weekly fast where [IR-25](sources/inferred-rules.md#ir-25) marks it | matches every fast the audited Օրացոյցներ print |
 | `fast_context` | `null` or one of §2 | The fast the date belongs to | the same | the same |
 | `is_saints_day` | bool | At least one observance commemorates saints, the angels or a council of the Fathers | ids | titles corroborated on 1,476 of 1,554 days (§4) |
@@ -112,7 +112,7 @@ fail when the engine states a fact the edition does not mention. Over the 4,748 
 |---|---:|---:|---:|
 | `is_fast_day` | 1,884 | 1,870 | 14 (Lazarus Saturday 13, February 14, 2013) |
 | `is_saints_day` | 1,554 | 1,476 | 78 (councils, Elijah, Jonah, the Beheading of John: wordings the parser does not match) |
-| `is_dominical` | 1,713 | 678, all Sundays | **1,035, every weekday** |
+| `is_dominical` | 1,661 | 678, all Sundays | **983, every weekday** |
 | `is_cross_feast`, `is_marian_feast`, `is_memorial` | all | all | 0 |
 
 The fast windows were set with these same editions in view, so their agreement confirms the
@@ -122,11 +122,11 @@ One response serves one practice: a variant per See would be a new key or parame
 ## 5. Open questions
 
 - **Which weekdays are dominical?** The Mother See's Ժամագիրք (2016, pp. 5–6) names them
-  ([`sources/calendar-witnesses.md`](sources/calendar-witnesses.md) §3). The present list differs
-  in two places: it leaves out the Last Supper (Great Thursday), which the book names, and it
-  includes Monday to Friday after Pentecost, which the book counts as Elijah's fast. The
-  weekdays of Eastertide, the Nativity octave and eve, and the days after the Transfiguration
-  are not named there.
+  ([`sources/calendar-witnesses.md`](sources/calendar-witnesses.md) §3), and the table follows it
+  (Fr. Mesrop Ash, 2026-12-24): the Last Supper is dominical, and Monday to Friday after
+  Pentecost, Elijah's fast, are not. *Still open* are the days it does not name, which the
+  engine makes dominical: the weekdays of Eastertide, the Nativity's octave and eve, the
+  Saturday after Pentecost, and the days after the Transfiguration.
 - **Does `illuminator` extend to St. Gregory's family?** Until decided, the feast of his sons
   and grandsons is a saints' day with no class. The Օրացոյց gives that day the hierarchs'
   entrance hymn, «Զհայրապետականն».
