@@ -152,7 +152,7 @@ class TestTable(unittest.TestCase):
         self.assertEqual([i for i in GREAT_FEASTS if f"`{i}`" not in doc], [])
 
     def test_a_joined_id_without_its_canons_fails(self):
-        for i in ("gregory_and_nicholas_wonderworkers",          # class S, «եւ» on Nov 25
+        for i in ("gregory_and_nicholas_wonderworkers",          # class H, «եւ» on Nov 25
                   "abraham_and_khoren_moneyless_with_asdvadzadour",   # class S, no mark
                   "hipparchus_and_companions_with_severianus_and_babylas"):   # class C
             with self.subTest(i):

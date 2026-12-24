@@ -68,6 +68,12 @@ redirects onto three of these ids now point at the new ids, so `demetrios_the_ma
   Voluntary Poor John and Alexis" (կամաւոր աղքատացն) and "The Twelve Holy Doctors of the
   Church: …"; and "Holy Virgins Juliana and Basilla" on their own day and the two packed days
   that begin with them (were "Sts. Virgins …" and "The Holy Virgins …"). The ids are unchanged.
+- **The Armenian name of `gregory_and_nicholas_wonderworkers` names Gregory first**, as the
+  print does on both days the id is served, November 25 (p568.018–021) and section Ս's
+  December 5 (p621.024–027): «Սրբոցն Գրիգորի եւ Նիկողայոսի սքանչելագործ հայրապետացն …»
+  (was «Սրբոցն Նիկողայոսի եւ Գրիգորի …»). Its English and readings already put Gregory
+  first. 108 days in 1924–2532 (3 in 2001–2027); the id, the English and the readings are
+  unchanged.
 - The `Note` of the Annunciation on Lazarus Saturday says inferred rule IR-11 is kept by
   default (decided 2026-12-22), no longer "provisional".
 

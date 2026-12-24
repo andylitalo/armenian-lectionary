@@ -2271,11 +2271,11 @@
  },
  "Saints Gregory and Nicholas the Wonderworkers, and other Nicholas the Bishop and Myron the Bishop": {
   "approved_en": "Sts. Gregory and Nicholas the Wonderworkers, and the Other Nicholas the Bishop and Myron the Bishop",
-  "approved_hy": "Սրբոցն Նիկողայոսի եւ Գրիգորի սքանչելագործ հայրապետացն եւ միւս Նիկողայոսի հայրապետին եւ Միւռոնայ եպիսկոպոսին",
+  "approved_hy": "Սրբոցն Գրիգորի եւ Նիկողայոսի սքանչելագործ հայրապետացն եւ միւս Նիկողայոսի հայրապետին եւ Միւռոնայ եպիսկոպոսին",
   "id": "gregory_and_nicholas_wonderworkers",
   "is_comm": "x",
   "is_fast": "",
-  "note": "reviewed correction: hy \"միւս Նիկողայոսի\" is \"the other Nicholas\" -- the English capitalized \"Other\" but dropped the article the Armenian states. See docs/observance-name-corrections.md. | closed 2026-12-23: the article is served ('the Other Nicholas').",
+  "note": "reviewed correction: hy \"միւս Նիկողայոսի\" is \"the other Nicholas\" -- the English capitalized \"Other\" but dropped the article the Armenian states. See docs/observance-name-corrections.md. | closed 2026-12-23: the article is served ('the Other Nicholas'). | 2026-12-24 (maintainer, 3.0.0): approved_hy names Gregory first, as the print does on both days this id is served: November 25 (p568.018-021) and section Ս's December 5 (p621.024-027), which read alike. The site's Nicholas-first order is that of the other December 5 rows (p575.024), served as two ids (IR-5's note on December 5). See docs/observance-name-corrections.md §11a.",
   "source_hy": "Սրբոցն Նիկողայոսի եւ Գրիգորի սքանչելագործ հայրապետացն եւ միւս Նիկողայոսի հայրապետին եւ Միւռոնայ եպիսկոպոսին",
   "status": "fixed"
  },
