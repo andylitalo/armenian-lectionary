@@ -1092,8 +1092,13 @@ weekly fast. They claim and emit nothing, which is what they are for.
 inside the Fast of St. James the bishop of Nisibis, so the entry only ever claimed a Friday
 Dec 9 (Heesnak+19), and there it left the day with no fast mark at all. Such a Friday is now
 the weekly Friday fast, `Friday Fast — Feast of the Conception of the Holy Mother of God by
-Anna`, as the Birth of the Virgin on a Friday already was; the Antelias Օրացոյց prints
-«Պահք» before the feast on 2022-12-09. 88 days in 1924–2532: 2005, 2011, 2016 and 2022 in
+Anna`, as the Birth of the Virgin on a Friday already was. The evidence on the day is
+split, and IR-25 ([inferred-rules.md](sources/inferred-rules.md)) records it: Antelias
+prints «Պահք» before the feast on 2022-12-09 (as on the Friday 2023-09-08, «Ուր. ԱՁ.
+Պահք։ Տօն Ծննդեան»); Etchmiadzin prints the feast with no fast on 2016-12-09 and
+2022-12-09 («† Ուր. ԳՁ. Յղութիւն Ս. Աստուածածնի»), and on its Friday September 8ths,
+2017 and 2023; the Companion marks 2022-12-09 "fast lifted"
+([unresolved-conflicts.md §8](sources/unresolved-conflicts.md)). 88 days in 1924–2532: 2005, 2011, 2016 and 2022 in
 range. The source's bare marker on those days is folded to `Friday Fast`
 (`source_corrections.weekly_fast_label`), as on the post-Ascension days, so they are no
 longer declines: `DECLINED` in `dev/verify_position_labels.py` is 234 (182 for the marker),

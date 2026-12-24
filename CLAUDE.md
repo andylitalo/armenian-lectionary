@@ -629,7 +629,10 @@ days in 1924–2532, 54 in 2001–2027). Since 3.0.0 both kinds serve the weekly
 - **Dec 9 on a Friday** (Heesnak+19, 88 days in 1924–2532) falls through to `Friday Fast`,
   as the Birth of the Virgin on a Friday already did: `Friday Fast — Feast of the Conception
   …`. A Monday, Tuesday or Wednesday Dec 9 always falls inside the Fast of St. James the
-  bishop of Nisibis, so the Dec-9 family that used to claim the day is gone.
+  bishop of Nisibis, so the Dec-9 family that used to claim the day is gone. The calendars
+  are split on the day: Antelias prints «Պահք» before the feast (2022-12-09), Etchmiadzin
+  prints none (2016-12-09, 2022-12-09) and the Companion marks 2022-12-09 "fast lifted";
+  IR-25 (inferred-rules.md) and `unresolved-conflicts.md` §8 hold the evidence.
 - **Easter+45 and +47** carry `wednesday_fast` / `friday_fast` after the Eastertide day
   count (`engine._WEEKLY_FAST_BESIDE`): `Forty Sixth day of Eastertide — Wednesday Fast`.
   The print says only that the fasts begin on the Friday after the Ascension, «Ուրբաթ.

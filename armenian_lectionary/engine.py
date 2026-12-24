@@ -2012,7 +2012,11 @@ _POSITION_FAMILIES = (
     # bishop of Nisibis (Heesnak+22..+24), claimed above. A Friday Dec 9 (Heesnak+19) is the
     # weekly Friday fast, and falls through to it below, as the Birth of the Virgin on a
     # Friday after the Assumption already does: "Friday Fast -- Feast of the Conception ...".
-    # The Antelias Օրացոյց prints the fast first on that day (2022-12-09).
+    # The calendars are split on it: Antelias prints «Պահք» before the feast (2022-12-09, as
+    # on the Friday 2023-09-08); Etchmiadzin prints the feast with no fast (2016-12-09,
+    # 2022-12-09, and the Fridays 2017-09-08, 2023-09-08); the Companion marks 2022-12-09
+    # "fast lifted" (docs/sources/unresolved-conflicts.md section 8). It follows the weekly
+    # fast's rule, as IR-25 (docs/sources/inferred-rules.md) states it.
     # Holy Week's own Wed/Fri keep the bare marker rather than the weekday split below.
     # Great Wednesday and Great Friday are not the weekly fast -- they are inside Holy
     # Week, which the source marks on every one of its days, Sunday through Saturday. The
