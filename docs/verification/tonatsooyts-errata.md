@@ -287,6 +287,12 @@ line here except p486.036 as the image has it (`dev/print_pass/text.py`, `IMAGE_
 | p610.038 | «ՁՈ» | ՉՈ |
 | p517.012 | the year letter Զ (one reading) | Չ (two readings, and the image, with some doubt) |
 
+Not yet checked against the image: p509.025, the explicit of Nune and Mane's Song of Songs
+reading, «Ը. 14 … վ. 24». The book-wide run's first reading has «անապական», the registers
+«անտխեղծ» (`print-serve.tsv`, §4, `chashots.md`), and the other two readers split
+(«անտխեղծ», «անեղծ»). The span and the served reading are the same either way (noted
+2026-12-23; to be read on the image in grabar-ocr's review).
+
 One reading went the other way: p618.042 «՚ի Զ տարեգիրն» was taken for a misreading of Ջ,
 and the image reads Զ. The laydown cites section Զ (`verification-verify-second-volume.md`
 §8).
