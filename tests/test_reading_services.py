@@ -99,10 +99,6 @@ NOT_SERVED_ON_ITS_DAY.update({
 # with his printed day. A new entry or a changed count goes here only on a decision, never
 # to make the build pass.
 _IR2 = "inferred rule IR-2 (docs/sources/inferred-rules.md#ir-2)"
-_SECOND_VOLUME_SATURDAY = (
-    "a feast on a Saturday of Lent is read alone, and the Second Volume moves the "
-    "Saturday's saint (p557.038-044, p628.021-025; inferred rule IR-12, its Scope, "
-    "docs/sources/inferred-rules.md#ir-12)")
 _IR12_PRESENTATION = ("the Presentation on a weekday of Lent is read alone (p463.010): "
                       "inferred rule IR-12 (docs/sources/inferred-rules.md#ir-12); "
                       "unresolved-conflicts.md section 4")
@@ -142,22 +138,27 @@ WHOLE_DAY_REPLACED = {
     "p467.028": (22, {"p463.010": 22}, DECIDED, "Fourth day of Lent: " + _IR12_PRESENTATION),
     "p467.032": (23, {"p463.010": 23}, DECIDED, "Fifth day of Lent: " + _IR12_PRESENTATION),
     "p467.041": (42, {"p463.010": 21, "p464.046": 21}, DECIDED,
-                 "St. Theodore the General's Saturday, the sixth day of Lent: on 21 dates "
-                 "the Presentation falls on it and " + _SECOND_VOLUME_SATURDAY + "; on "
-                 "the same 21 years he is laid down on a Monday after the Atomians, whose "
-                 "set is read by " + _IR2),
+                 "St. Theodore the General's Saturday, the sixth day of Lent. In section Ը "
+                 "(Easter March 29) the Presentation takes it (p573.054) and is read alone "
+                 "(inferred rule IR-12, its Scope, docs/sources/inferred-rules.md#ir-12); "
+                 "the Second Volume lays Theodore on the Atomians' Monday, named second "
+                 "(p573.049-050, printed «28» for the 26th; second_volume_laydown.tsv row "
+                 "Ը 01-26), where the Atomians' set is read, by " + _IR2 + ". 21 dates "
+                 "each"),
     "p467.075": (11, {"p463.010": 11}, DECIDED, "Eighth day of Lent: " + _IR12_PRESENTATION),
     "p467.084": (18, {"p463.010": 18}, DECIDED, "Ninth day of Lent: " + _IR12_PRESENTATION),
     "p468.001": (14, {"p463.010": 14}, DECIDED, "Tenth day of Lent: " + _IR12_PRESENTATION),
     "p468.010": (7, {"p463.010": 7}, DECIDED, "Eleventh day of Lent: " + _IR12_PRESENTATION),
     "p468.091": (36, {"p468.030": 20, "p470.020": 16}, DECIDED,
                  "St. John the Patriarch of Jerusalem's Saturday, the twentieth day of "
-                 "Lent. On 16 dates the Annunciation takes the thirty-fourth day, Gregory "
-                 "the Illuminator's descent into the pit (p470.020) is laid down on the "
-                 "twentieth, and John beside Cyril of Jerusalem on the thirteenth; on 4 the "
-                 "Presentation takes the thirteenth and Cyril is laid down beside John on "
-                 "the twentieth: " + _SECOND_VOLUME_SATURDAY + ". On those 20 Cyril, named "
-                 "first, is read (p468.030), by " + _IR2),
+                 "Lent. In section Ր (Easter April 22) the Annunciation takes Gregory the "
+                 "Illuminator's Saturday (p628.024-025), the Second Volume lays Gregory's "
+                 "descent into the pit on John's (p628.021-022, read there, p470.020) and "
+                 "joins John to Cyril of Jerusalem the week before, named second "
+                 "(p628.017-020, printed «7» for the 17th): 16 dates. In section Ա (Easter "
+                 "March 22) the Presentation takes Cyril's Saturday (p557.038) and the "
+                 "Second Volume joins John to Cyril on John's, named second (p557.039-044): "
+                 "4 dates. On those 20 Cyril's set is read (p468.030), by " + _IR2),
     "p470.001": (6, {"p486.055": 6}, DECIDED, "31st day of Lent: " + _IR12_ANNUNCIATION),
     "p470.006": (7, {"p486.055": 7}, DECIDED, "32nd day of Lent: " + _IR12_ANNUNCIATION),
     "p470.012": (4, {"p486.055": 4}, DECIDED, "33rd day of Lent: " + _IR12_ANNUNCIATION),
@@ -185,14 +186,29 @@ WHOLE_DAY_REPLACED = {
                  "The Fifth Sunday of Advent, when it is the last Sunday before the "
                  "Nativity fast: «Իսկ ՚ի կիւրակէին» (p549.025); " + _BAREKENDAN),
 }
-# Printed days the whole-day check covers (own_days.anchors): those whose own kinds of day
-# share an id that no other printed day's anchor is. The rest (numbered Sundays, the
-# numbered Wednesday and Friday fasts, the Holy Cross's and Holy Church's octave days,
-# saints read in several joined forms) are left to the row check: 83 of the 368 governed
-# days, 27 whose own kinds share no id and 56 whose anchor another day shares (accepted for
-# 3.0.0). A change here means the check covers more or fewer days: say why. Merging the
-# first week of Advent's duplicate ids (#142) anchored its five days, p543.053-081.
-ANCHORED_DAYS = 285
+# Printed days the whole-day check does not cover (own_days.anchors), a limit accepted for
+# 3.0.0: 83 of the 368 governed days in 1924-2532. The row check still covers their partial
+# misses; a whole replacement of one of them is not seen. A change to either list means the
+# check covers other days than it did: say why. (Merging the first week of Advent's
+# duplicate ids, #142, anchored its five days, p543.053-081.)
+# Their own kinds of day share no id (numbered Sundays, the Nativity-fast days, saints read
+# alone and in joined forms under one id): 27.
+NO_COMMON_ID = (
+    "p459.077", "p460.012", "p460.031", "p461.071", "p462.050", "p464.026", "p465.021",
+    "p517.037", "p524.030", "p524.060", "p525.053", "p527.042", "p535.036", "p540.016",
+    "p544.023", "p545.007", "p545.054", "p546.037", "p547.010", "p547.090", "p549.025",
+    "p549.035", "p549.042", "p549.047", "p549.053", "p549.059", "p549.080")
+# Their anchor is another printed day's anchor too (the numbered Wednesday and Friday
+# fasts, the Holy Cross's and the Holy Church's octave days): 56.
+SHARED_ANCHOR = (
+    "p459.091", "p460.005", "p460.020", "p460.026", "p460.040", "p460.046", "p464.074",
+    "p464.093", "p465.058", "p465.081", "p507.047", "p507.094", "p509.031", "p509.055",
+    "p511.029", "p511.047", "p512.027", "p512.047", "p516.072", "p517.001", "p517.077",
+    "p518.023", "p519.017", "p519.035", "p525.028", "p525.047", "p526.036", "p526.059",
+    "p527.030", "p533.051", "p533.071", "p534.001", "p534.021", "p534.041", "p534.060",
+    "p536.037", "p536.055", "p537.021", "p537.040", "p538.014", "p538.033", "p539.007",
+    "p539.028", "p540.028", "p540.046", "p541.010", "p541.032", "p542.015", "p542.035",
+    "p544.049", "p544.069", "p545.030", "p547.039", "p547.059", "p549.013", "p549.019")
 # Printed days no kind of day governs (own_days.unserved "ungoverned"): printed day ->
 # (how it is served, status, why). "twin <day>" is a governed day printing the same rows in
 # the same services and parts, read in full by its own kind of day (own_days.twins);
@@ -205,8 +221,8 @@ UNGOVERNED = {
                  "The Twelve Doctors' Saturday prints the four of Athanasius and Cyril "
                  "(p461.071)"),
     "p544.001": ("twin p535.036", DECIDED,
-                 "Gregory the Wonderworker's Saturday prints the four of the hierarchs' "
-                 "Thursday (p535.036)"),
+                 "Gregory the Wonderworker's Saturday prints the four of the Thursday of "
+                 "the hierarchs Barlaam, Anthimus and Irenaeus (p535.036)"),
     "p548.048": ("twin p458.063", DECIDED,
                  "St. Stephen's second feast prints the Midday pair of January 7 "
                  "(p458.063)"),
@@ -515,10 +531,15 @@ class TestEveryServedReading(unittest.TestCase):
         self.assertEqual(got, want, "printed days replaced whole on some of their own "
                          "dates:\n" + detail)
 
-    def test_the_whole_day_check_covers_the_days_it_did(self):
+    def test_the_whole_day_check_leaves_out_only_the_days_listed(self):
         register = services.Register()
         own, _ = own_days.own_kinds(own_days.pairings(_days(), register), register)
-        self.assertEqual(len(own_days.anchors(own, _days())), ANCHORED_DAYS)
+        anchored = own_days.anchors(own, _days())
+        none = [d for d, keys in own.items()
+                if not set.intersection(*(set(k[1]) for k in keys))]
+        shared = [d for d in own if d not in anchored and d not in none]
+        self.assertEqual(sorted(none, key=services._ordinal), list(NO_COMMON_ID))
+        self.assertEqual(sorted(shared, key=services._ordinal), list(SHARED_ANCHOR))
 
     def test_the_listed_rows_say_why(self):
         for k, (n, how, status, why) in NOT_SERVED_ON_ITS_DAY.items():

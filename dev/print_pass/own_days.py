@@ -43,7 +43,9 @@ does, through each printed day's *anchor*:
   kinds share no id (the numbered Sundays, the Nativity-fast days, saints read in several
   joined forms), or whose anchor another day shares, is not covered: 83 of the 368 governed
   printed days in 1924-2532 (27 and 56), a limit accepted for 3.0.0. Their partial misses
-  are covered, by ``unserved``; a whole replacement of one of them is not.
+  are covered, by ``unserved``; a whole replacement of one of them is not. Nor is a day
+  replaced on dates that carry only a joined id naming it second (Hipparchus's id with
+  Severianus's, say): no relation from a joined id to its canons is recorded to read.
 """
 from __future__ import annotations
 
