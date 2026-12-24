@@ -89,8 +89,9 @@ def text_for_id(sid):
     :func:`ids_for_text`.
 
     A correction never moves an id (CLAUDE.md: "the id is the only thing about it a rename
-    cannot move"; only a major release renames one, through _RETIRED_IDS), so once a caller already knows the id, this is the only lookup that stays
-    correct no matter how many times the observance has been renamed since. Matching on
+    cannot move"; only a major release renames one, through _RETIRED_IDS), so once a
+    caller already knows the id, this is the only lookup that stays correct no matter how
+    many times the observance has been renamed since. Matching on
     stored TEXT instead only ever recognizes the text's own original form -- fine the
     first time a component is corrected, silently wrong the second time, because the
     stored text is then neither the source spelling nor necessarily the current one.

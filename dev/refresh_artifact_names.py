@@ -17,8 +17,9 @@ stay byte-identical, so a name fix cannot smuggle in a readings change.
 
 A ``sequence`` entry's label is resolved ID-FIRST, not text-first, whenever it already
 carries ``observance_ids`` (every entry does, as of this writing). A correction never moves
-an id (CLAUDE.md; only a major release renames one, below), so :func:`dev.observance_ids.text_for_id` -- ask the catalog what THIS id is
-called now -- stays correct no matter how many times the observance has been renamed.
+an id (CLAUDE.md; only a major release renames one, below), so
+:func:`dev.observance_ids.text_for_id` -- ask the catalog what THIS id is called now --
+stays correct no matter how many times the observance has been renamed.
 Matching on the currently stored TEXT, via :func:`dev.source_corrections.apply_ground_truth`,
 only ever recognizes the ORIGINAL source spelling: it is keyed by ``source_en``, so it
 resolves a label correctly the first time it is corrected and then silently no-ops on

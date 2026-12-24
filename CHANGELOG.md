@@ -11,9 +11,10 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
   review had rejected from its own name (a "Dedication" the print does not have, the
   Tyron the print calls the General, a saint the Armenian does not name), so it read as a
   different observance. A consumer that stored ids must migrate them. The package now
-  ships the old → new map, `armenian_lectionary/data/renamed_ids.json`: all 131 ids renamed
-  or merged in 2.0.0 and 3.0.0, each resolved to the current id in one lookup
-  (`renamed.get(stored_id, stored_id)`). Only `ObservanceIds` and `Observances[].id`
+  ships the old → new map, `armenian_lectionary/data/renamed_ids.json`: every redirect in
+  `dev/build_observance_catalog._RETIRED_IDS` (131), each resolved to the current id in
+  one lookup (`renamed.get(stored_id, stored_id)`); the 3.0.0 ones are listed below. Ids
+  that existed only in 1.3.0 are not in it: 1.3.0 served no ids. Only `ObservanceIds` and `Observances[].id`
   change, plus the English name on the 435 merged days; readings, `Services` and every
   other field are unchanged. The maintainer's decision, 2026-12-24.
 - **The id promise.** An id keeps meaning the same observance between major releases; only

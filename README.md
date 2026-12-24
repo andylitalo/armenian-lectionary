@@ -620,8 +620,10 @@ ordered list it already is internally, one entry per component:
 - **`id`** is the stable catalog key, independent of `language` — what a consumer should
   persist instead of the display string. An id keeps meaning the same observance between
   major releases. Only a major release renames or merges one, and that release ships the
-  old → new map, `armenian_lectionary/data/renamed_ids.json` (every rename so far, each
-  resolved to the current id; the CHANGELOG lists them):
+  old → new map, `armenian_lectionary/data/renamed_ids.json`: every redirect in
+  `dev/build_observance_catalog._RETIRED_IDS`, each resolved to the current id (the
+  CHANGELOG lists the 3.0.0 ones; ids that existed only in 1.3.0 are not covered, since
+  1.3.0 served no ids):
 
   ```python
   import json

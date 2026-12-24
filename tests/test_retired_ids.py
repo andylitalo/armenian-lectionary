@@ -1,9 +1,9 @@
-"""``_RETIRED_IDS``' "renamed to X" / "merged into X" reasons are prose, not a machine
-contract: nothing parses them, so a typo'd or stale redirect would sit undetected unless
-some OTHER code path still references the retired id -- which then raises loudly through
-``dev.observance_ids``' catalog lookup, but only for a redirect something still exercises.
-A redirect that simply names the WRONG id (real, but not the one the observance actually
-became) raises nothing anywhere; it is only ever caught by reading the table.
+"""``_RETIRED_IDS``' "renamed to X" / "merged into X" reasons are prose with one parsed
+prefix: ``build_observance_catalog.redirects()`` reads the id after it, and the build ships
+the result. Nothing checks the id itself, so a typo'd or stale redirect would ship as
+written unless these tests catch it. A redirect that names the WRONG id (real, but not the
+one the observance actually became) raises nothing anywhere; it is only ever caught by
+reading the table.
 
 The redirects are also SHIPPED, as ``armenian_lectionary/data/renamed_ids.json``, the
 old -> new map a consumer that stored ids migrates with; the second class below holds it
@@ -120,6 +120,26 @@ class TestTheShippedMapIsTheRedirects(unittest.TestCase):
         named in 1.3.0. Reviving an id fails the build unless it leaves _RETIRED_IDS."""
         self.assertNotIn("theodore_the_general", build._RETIRED_IDS)
         self.assertEqual(self.catalog["theodore_the_general"]["en"], "St. Theodore the General")
+
+
+class TestTheBuildRefusesARetiredIdComingBack(unittest.TestCase):
+    """The revival guard in ``audit()``: a retired id back in the catalog points a
+    consumer's stored key at whatever took its place. ``theodore_the_tyron`` was retired in
+    3.0.0, so restoring it beside ``theodore_the_general`` must be refused."""
+
+    def test_restoring_theodore_the_tyron_is_a_finding(self):
+        with open(build.CATALOG_PATH, encoding="utf-8") as fh:
+            catalog = json.load(fh)
+        catalog["theodore_the_tyron"] = dict(catalog["theodore_the_general"])
+        findings = build.audit(catalog, build.load_ground_truth())
+        revived = [f for f in findings if "retired id(s) are in use again" in f]
+        self.assertEqual(len(revived), 1, findings)
+        self.assertIn("theodore_the_tyron", revived[0])
+
+    def test_the_built_catalog_has_no_finding(self):
+        with open(build.CATALOG_PATH, encoding="utf-8") as fh:
+            catalog = json.load(fh)
+        self.assertEqual(build.audit(catalog, build.load_ground_truth()), [])
 
 
 if __name__ == "__main__":

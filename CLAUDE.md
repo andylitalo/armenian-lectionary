@@ -1066,11 +1066,11 @@ too.
 matches sacredtradition.am on every day, covered label or not (0 contradictions, hard
 requirement). Coverage instead measures how many of the position/eve labels the engine
 can currently produce would pick up a *future* TSV rename with no `engine.py` edit.
-Currently **202 of 210** (run `python3 -c "import json; print(len(json.load(open(
+Currently **200 of 210** (run `python3 -c "import json; print(len(json.load(open(
 'armenian_lectionary/data/observance_readings_index.json'))))"` for the live entry count,
 which is larger — a label can hold both a readings entry and a coordinate entry).
 
-The remaining **8** have neither a stable reading nor a stable coordinate to key on. The
+The remaining **10** have neither a stable reading nor a stable coordinate to key on. The
 day-count families the readings index used to miss (Great Lent, the Nativity, Catechumens
 and Assumption fasts, Eastertide) are all covered now: their ordinal is arithmetic in the
 offset, so one label sits on exactly one coordinate. What is left is the labels where that
@@ -1078,19 +1078,22 @@ is not true either:
 
 - `"Fast day"` — not one observance to begin with; it labels ~1,513 unrelated days, and so
   sits on as many coordinates.
-- `First`–`Sixth Sunday after Nativity` and `Second Sunday after Pentecost` —
-  `_position_label`'s own docstring flags their counting rule as "not exact on every
-  occurrence": the season's length depends on the movable Easter date, so the same ordinal
-  falls at different offsets in different years. Neither the same ordinal mapping to the
-  same reading, nor one ordinal to one coordinate.
+- `Wednesday Fast` and `Friday Fast` — the same shape: each is one label on every weekly
+  fast day of the year, hundreds of coordinates.
+- `First`–`Sixth Sunday after Nativity` — `_position_label`'s own docstring flags their
+  counting rule as "not exact on every occurrence": the season's length depends on the
+  movable Easter date, so the same ordinal falls at different offsets in different years.
+  Neither the same ordinal mapping to the same reading, nor one ordinal to one coordinate.
+- `Eve of the Fast of Advent` — it falls on Exaltation+63 or +70 (the eve is the Sunday
+  before Heesnak, which moves against the Exaltation), so it has two coordinates, and its
+  readings are three different sets in 2001–2027.
 
 These are not rescuable by refining either key: the text is not a stable function of the
 readings *or* of the calendar coordinate, so there is no signal left to hash. **They no
 longer need to be.** `engine._POSITION_IDS` and the eve families' declared ids are exactly
 the hand-maintained table this note used to scope, and a declared id outranks both
 inferences (`_resolve_generated_id`), so every position and eve label is renameable through
-the TSV whether or not the index covers it. Ten position labels — these seven plus the two
-weekly fasts and the bare marker — were never in the index at all and are now reached.
+the TSV whether or not the index covers it, these ten included.
 
 Index coverage still matters for what it measures: the index is per-*occurrence* evidence
 produced independently of the rule, which is why it is consulted first for anything a
