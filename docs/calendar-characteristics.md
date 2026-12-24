@@ -126,8 +126,8 @@ One response serves one practice: a variant per See would be a new key or parame
 - **Titles that mislead.** Taken from the title's words, not the saint: `apostle` for Phocas
   and Irenaeus ("follower of the Apostles"), for Epiphanius and Babylas and for Severianus
   ("disciples"); `hierarch` for the Holy Forefathers ("patriarchs"). Without the class they
-  seem to need: the Maccabees, Theodore the Tyron, Sahak and Hamazasp, Sophia and her
-  daughters, George (`martyr`); the councils (`hierarch`); the Discovery of Gregory's relics
+  seem to need: the Maccabees, Theodore, Gordius (whose Armenian title says վկայից), Sophia
+  and her daughters, George (`martyr`); the councils (`hierarch`); the Discovery of Gregory's relics
   (`illuminator`).
 - **Is the class list itself right?** Whether it should follow the common canons of the
   Շարակնոց, and whether forefathers, councils, angels or holy women need classes of their own.

@@ -2,6 +2,7 @@
 
 import datetime
 import os
+import re
 import sys
 import unittest
 
@@ -262,6 +263,13 @@ class TestCalendarAttributes(unittest.TestCase):
         for sid in ("gregory_the_illuminator_descent",
                     "gregory_the_illuminator_coming_out_of_pit"):
             self.assertEqual(calendar_facts.SAINT_CLASSES[sid], ("illuminator",))
+
+    def test_an_approved_title_that_says_martyrs_has_the_class(self):
+        titled = [i for i in calendar_facts.SAINT_CLASSES
+                  if re.search(r"\bmartyrs?\b", engine._OBSERVANCE_CATALOG[i]["en"], re.I)]
+        self.assertIn("saintly_princes_sahak_and_hamazasp", titled)
+        for i in titled:
+            self.assertIn("martyr", calendar_facts.SAINT_CLASSES[i], i)
 
     def test_eastertide_is_dominical_on_the_eve_of_the_annunciation(self):
         """April 6 is served by a tier with its own ``Season`` label; the fifty days are
