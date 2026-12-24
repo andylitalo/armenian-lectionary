@@ -8,7 +8,8 @@ names the ids. ``armenian_lectionary/data/reading_services.json`` and
 
 ``TestTheRegister`` needs nothing. ``TestTheRegisterIsTheDraft`` needs grabar-ocr's
 ``book.bookwide.txt`` and skips without it. ``TestEveryServedReading`` sweeps the engine over
-1924-2532 once (about 60 s of CPU, spread over the machine's cores), and
+1924-2532 once (about 60 s of CPU, spread over the machine's cores) and checks every printed
+reading on each of its own printed day's kinds of day (``dev/print_pass/own_days.py``), and
 ``TestTheServicesShape`` reuses that sweep. ``TestTheEngineServesThem`` checks ``Services``
 on single days.
 """
@@ -28,7 +29,7 @@ from armenian_lectionary import engine  # noqa: E402
 from armenian_lectionary.reading_services import (  # noqa: E402
     READING_SERVICES_PATH, SERVICE_CATALOG_PATH, ReadingServices, load_catalog)
 from dev.print_pass import __main__ as cli  # noqa: E402
-from dev.print_pass import services, text  # noqa: E402
+from dev.print_pass import own_days, services, text  # noqa: E402
 
 # Readings a day serves with no service: services.DECLINED's and nothing else, on at most
 # this many days of 1924-2532: none since IR-17 reads Palm Sunday's John 12.44-50 at the
@@ -47,26 +48,43 @@ IR15_PARTS = {
     "p504.016-017", "p504.019-020", "p504.022",
     "p515.058-059", "p515.061",
 }
-# Printed readings no day serves on their own day (TestEveryServedReading): line -> why. A
-# row is served on its own day where a served day reads it with more than half of the
-# distinct readings its printed day prints. A citation served only on another observance's
-# day does not count: Great Saturday's Matthew 28.16-20 (p480.092-093) was served only on
-# the Ascension (p503.046-047) until it was added on read.
-#
-# The guard's limit: it catches a reading missing from every day that reads its printed
-# day, not a reading served on the wrong day. Any served day that reads the same readings
-# satisfies it, so a row whose printed day matches another day passes even when its own day
-# lacks it: common propers (six of the Presentation of the Virgin's seven, p543.020-031,
-# are the Annunciation's, p486.073-083), saints' commons, the two-reading Advent weekdays,
-# and the days that print a single reading. In review, 105 of the 1,588 rows still passed
-# with their citations deleted from their own days. A per-day guard needs each row's own
-# days, which this register does not state.
-# Sts. Gordius, Polyeuctus and Grigoris (p461.086-093) left this list in 3.0.0: their
-# proper is read after the first-named canon's, by inferred rule IR-24.
+# Register rows not served on some of their own kinds of day (TestEveryServedReading,
+# dev/print_pass/own_days.py): row (its line; a re-read row, "<rubric line> of <line read
+# again>") -> (dates in 1924-2532 on which it is not served, how: "not served", or
+# "dropped" where pair_day places it and a rule then drops it, status, why). Each kind of
+# day is checked against every row of the printed days it reads; another date that reads
+# the row does not count. John 21.1-14 (p486.045) was served on the 20 Easter+6 days that
+# fall on April 7 and on none of the other 589, and a guard over all days together passed
+# it. A printed day no kind of day pairs with (it prints the same rows as another day) is
+# checked through its twin. A status is DECIDED (an inferred rule or a print rubric) or
+# KNOWN_OPEN (with its issue). A new gap goes here only on a decision, never to make the
+# build pass.
+DECIDED, KNOWN_OPEN = "decided", "known, open"
+_IR16_REREAD = ("the Annunciation's seven read again at Midday («Սաղմոս եւ Գիրք եւ Աւետարան՝ "
+                "առաւօտեանն է», p487.006), not read where Apr 7 falls on Palm Sunday, Great "
+                "Thursday to Saturday or Easter (91 dates; inferred rule IR-16, "
+                "services.IR16_MIDDAY_DROPPED) or in the Fifty Days (267 dates; the print, "
+                "«Իսկ ՚ի ճաշուն եւ յերեկոյին ... յարութեան են», p487.037-038, "
+                "services.FIFTY_DAYS)")
 NOT_SERVED_ON_ITS_DAY = {
-    "p475.027": "Jonah 2.3-10, the Prayer of Jonah said in the Great Thursday penitents' "
-                "order: not a reading the engine serves (serve.UNREGISTERED)",
+    "p466.054-055": (24, "not served", DECIDED,
+                     "Matthew 6.22-7.27, the Bun Barekendan's morning Gospel, not read when "
+                     "the Presentation falls on it: the canon's morning office reads the "
+                     "evening's Book and Gospel (p463.051-053). Inferred rule IR-7; "
+                     "unresolved-conflicts.md section 12, decided 2026-12-22"),
+    "p467.064-065": (17, "not served", DECIDED,
+                     "Luke 4.42-5.11, the Second Sunday of Lent's morning Gospel, not read "
+                     "when the Presentation falls on it, as p466.054-055. Inferred rule "
+                     "IR-10; unresolved-conflicts.md sections 1 and 12, decided 2026-12-22"),
+    "p475.027": (609, "not served", DECIDED,
+                 "Jonah 2.3-10, the Prayer of Jonah said in the Great Thursday penitents' "
+                 "order: a canticle, not a reading the engine serves (serve.UNREGISTERED; "
+                 "docs/sources/tonatsooyts-reading-services.md#forward-compatibility)"),
 }
+NOT_SERVED_ON_ITS_DAY.update({
+    f"p487.006 of {line}": (358, "dropped", DECIDED, _IR16_REREAD)
+    for line in ("p486.073-074", "p486.075-076", "p486.077-078", "p486.079",
+                 "p486.080-081", "p486.082-083", "p486.085")})
 
 
 def _printed_lines() -> set[str]:
@@ -318,22 +336,37 @@ class TestEveryServedReading(unittest.TestCase):
         self.assertEqual(declined, set(services.DECLINED))
         self.assertLessEqual(days, NULL_DAYS_CAP)
 
-    def test_every_printed_reading_is_served_on_its_own_day(self):
-        # A printed reading the source never gave its day has no served counterpart, so
-        # nothing in the pairing can add it; this catches it, and NOT_SERVED_ON_ITS_DAY
-        # names each one left, with why. Twice-printed canons (Stephen's at p458.063 and
-        # p548.048) count: their day reads every reading of both printings.
+    def test_every_printed_reading_is_served_on_each_of_its_own_kinds_of_day(self):
+        # Every row on every kind of day that is its printed day's own (own_days.unserved).
+        # A printed day no kind pairs with must have a twin read in full, and a kind that
+        # only borrows a printed day's Liturgy must read its own day's twin there.
+        found = own_days.unserved(_days())
+        got = {k: (n, how) for k, (n, how, _) in found["rows"].items()}
+        want = {k: v[:2] for k, v in NOT_SERVED_ON_ITS_DAY.items()}
+        detail = "\n".join(
+            f"  {k}: found {found['rows'].get(k)} (dates, how, first date); listed "
+            f"{want.get(k)}" for k in sorted(set(got) | set(want)) if got.get(k) != want.get(k))
+        self.assertEqual(got, want, "rows not served on some of their own kinds of day:\n"
+                         + detail)
+        self.assertEqual(found["ungoverned"], [])
+        self.assertEqual(found["borrowers"], [])
+
+    def test_the_listed_rows_say_why(self):
+        for k, (n, how, status, why) in NOT_SERVED_ON_ITS_DAY.items():
+            self.assertIn(status, (DECIDED, KNOWN_OPEN), k)
+            self.assertIn(how, ("not served", "dropped"), k)
+            self.assertTrue(why, k)
+            if status == KNOWN_OPEN:
+                self.assertRegex(why, r"#\d+", f"{k}: an open gap names its issue")
+
+    def test_the_guard_pairs_each_day_as_the_projection_does(self):
+        # own_days.pairings applies services.paired_days's rules itself, to see each row
+        # before and after them. A rule added there and not here fails this.
         register = services.Register()
-        served = [set(readings) for readings, _ in _days()]
-        missing = set()
-        for row in register.rows:
-            block = [b for b in register.blocks[row.day] if not b.reread]
-            need = len({frozenset(register.stands[b.index]) for b in block}) // 2 + 1
-            if not any(register.stands[row.index] & s
-                       and sum(1 for b in block if register.stands[b.index] & s) >= need
-                       for s in served):
-                missing.add(row.line)
-        self.assertEqual(sorted(missing), sorted(NOT_SERVED_ON_ITS_DAY))
+        pairs = own_days.pairings(_days(), register)
+        wrong = [ids for (readings, ids), (_, _, paired, extras) in pairs.items()
+                 if services._entries(readings, paired, extras) != _paired()[(readings, ids)]]
+        self.assertEqual(wrong, [])
 
     def test_a_days_services_are_contiguous(self):
         # Where all of a day's readings come from one printed day, each service's readings
