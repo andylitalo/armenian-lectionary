@@ -54,7 +54,7 @@ book's own.
 | IR-24 | On a day that names Sts. Gordius, Polyeuctus and Grigoris after another canon, both sets are read whole at Midday, the first-named canon's first | adopted 2026-12-23; adds their four (609 days in 1924–2532); for Gordius only, IR-2 stays for the other joined days; served from 3.0.0 as `inferred-rule` |
 | IR-25 | Where the weekly fast is marked: a named fast or Lent stands through any feast (printed); the festal seasons lift the weekly fast (marked again from Easter+45); on an ordinary Wednesday or Friday the Presentation, the Birth and Conception of the Mother of God and the Exaltation's Wednesday and Friday lift it; nothing else does | adopted 2026-12-24 (option a′); the print gives no decision on a feast on an ordinary Wed/Fri, and Etchmiadzin is followed; changes names and `is_fast` marks, no reading |
 
-IR-9 is held by the psalm-of-the-day work; IR-22 is reserved for the Nativity fast's numbered days. Questions the print does not settle and the
+IR-9 is held by the psalm-of-the-day work. Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
 IR-13 to IR-17 concern which service a reading is listed under, not which readings are read
 (see [Service labels](#service-labels-80)). [IR-20](#ir-20) and [IR-21](#ir-21) decide which
@@ -304,8 +304,8 @@ Atomians' readings. 165 days rest on it.
 both days (Wisdom 6.12–21; Isaiah 18.7–19.7; 2 Corinthians 4.10–5.5; John 16.1–5). The rule
 is confirmed on the days checked.
 **Counter-precedent (2026-12-10).** On five pairings of packed canons Antelias 2020–2022,
-where the edition has the row, read the first canon's books and the *second* canon's Gospel: Anton with Tryphon, Barsauma and
-Onophrius; Cyricus and Julitta with Gordius, Polyeuctus and Grigoris; Vahan of Goghtn with
+where the edition has the row, read the first canon's books and the *second* canon's
+Gospel: Anton with Tryphon, Barsauma and Onophrius; Cyricus and Julitta with Gordius, Polyeuctus and Grigoris; Vahan of Goghtn with
 Eugenia; Hipparchus with Severianus; Gennaro and Mercurius with Jacoc and Themistocles
 (`docs/verification/oratsoyts.md` §5.1). Antelias 2023 and 2025 read the first canon's
 Gospel on the same days, and so does Etchmiadzin 2025 (Anton).
@@ -326,16 +326,17 @@ dropped the earlier practice, so that it did not weigh against the rule. That is
 So the calendars split by edition and by day, not by period. For the second canon's
 Gospel: Antelias 2020 and 2024, Antelias 2021 and 2022 on some days, and Constantinople
 2021. For the first canon's set only: Antelias 2023 and 2025, Antelias 2021 and 2022 on
-other days, Etchmiadzin 2025, sacredtradition.am and the Armenian Liturgical Companion. The counter-precedent stands as evidence against the rule.
-The rule is kept, on the maintainer's decision of 2026-12-23. Gordius's own set, which the
-rule leaves unread in every year, is decided apart (issue #103). Whether every joined day
+other days, Etchmiadzin 2025, sacredtradition.am and the Armenian Liturgical Companion. The
+counter-precedent stands as evidence against the rule. The rule is kept, on the
+maintainer's decision of 2026-12-23. Gordius's own set, which the rule left unread in every
+year, is read beside the first canon's from 3.0.0 by [IR-24](#ir-24) (issue #103). Whether every joined day
 should read the second canon's Gospel is an open question for after 3.0.0 (issue #136), with
 its evidence and scope: about 3,670 days in 1924–2532 and 161 in 2001–2027, over 22
 combinations of canons ([`unresolved-conflicts.md`](unresolved-conflicts.md) row 15).
 
 **Status.** Adopted by the maintainer, 2026-12-09; kept 2026-12-10 after the
-counter-precedent above, and again 2026-12-23 after its correction. An Etchmiadzin Օրացոյց for either day would back it from the
-Mother See as well.
+counter-precedent above, and again 2026-12-23 after its correction. An Etchmiadzin Օրացոյց
+for either day would back it from the Mother See as well.
 IR-1 (b) leans on this rule: dropping a companion's name changes no reading only if the
 first-named canon's are the ones read.
 
@@ -1769,7 +1770,10 @@ the octave, p519.044–049; it is now read on January 14 as well).
   rule keeps both (maintainer, 2026-12-23).
 
 **Applies to.** 126 days in 1924–2532, in types Դ to Ժ; 110 in 2001–2532; 5 in 2001–2027:
-2002-01-20, 2005-01-16, 2013-01-20, 2016-01-17 and 2027-01-17.
+2002-01-20, 2005-01-16, 2013-01-20, 2016-01-17 and 2027-01-17. Not to the 11 days in types
+Ա and Գ where the First Sunday after the octave is Easter−63 (2008-01-20 the only one in
+2001–2027): they read that Sunday's own Midday, and the First Sunday's proper is read at
+Easter+119 ([`tonatsooyts-prelent-cohort.md`](tonatsooyts-prelent-cohort.md#when-the-sunday-after-the-fast-is-the-first-sunday-after-the-octave-p-464)).
 
 **Applied.** `engine._first_sunday_on_barekendan`, in `engine._serve_joined_days`, on a day
 whose `ObservanceIds` hold `first_sunday_after_nativity` and `eve_of_fast_of_catechumens`;

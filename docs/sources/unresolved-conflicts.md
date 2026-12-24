@@ -414,8 +414,8 @@ it where the print cites it:
 - from 3.0.0, on the Bun Barekendan, Matthew 27.57–61 (p466.045–047), #85's first step. It
   is first in `ReadingsList`, before the morning Gospel Matthew 6.22–7.27, in `morning` with
   basis `items` (IR-13: it follows the Blessing, «Ահ. դկ.», p466.044). The site lacks it on
-  all 24 cached Bun Barekendans, so it is added when the cache is read
-  (`dev/source_corrections.apply_bun_barekendan_myrrhbearers`). When the Presentation falls
+  all 26 cached Bun Barekendans; on the 24 that are not the Presentation it is added when
+  the cache is read (`dev/source_corrections.apply_bun_barekendan_myrrhbearers`). When the Presentation falls
   on the Bun Barekendan (IR-7; 24 days in 1924–2532, 2010 and 2021 in the cache), it is read
   after the feast's four night Gospels and «Հարց», at the morning office by IR-13: the
   canon's own Sunday clause adds a Myrrhbearers' Gospel there (p463.044–047), and Matthew
@@ -462,8 +462,8 @@ served).** A second uncited Gospel on the same day, apart from the Myrrhbearers'
   «Նշանեցաւ» and «Աւետարան Խաչելութեան», "the Gospel of the Crucifixion", then a song and
   the Hogwots. The «զի» clause after them gives the reason for the song and the Hogwots: in
   the great fast the Hangstean hymn and «Աստուած անեղ» are not said (p466.039–043). It
-  does not say that the Gospel replaces anything. No citation is given. The word occurs in the print only here and in the
-  Great Friday rubric (p478.039).
+  does not say that the Gospel replaces anything. No citation is given. The word occurs in
+  the print only here and in the Great Friday rubric (p478.039).
 - **Scope: an inference beyond the Bun Barekendan.** The print names it on the Bun
   Barekendan alone, and no rubric of the later Sundays restates it. It may belong to every
   Sunday of Lent, through «Ի մեծ պահոց կիւրակէսն» (p466.047) and «Պահոց կիւրակէից կարգն այս
@@ -476,8 +476,8 @@ served).** A second uncited Gospel on the same day, apart from the Myrrhbearers'
   - Etchmiadzin 2023 also names it, uncited, on the Second to Sixth Sundays of Lent.
   - Constantinople 2021 says to read it, uncited, on every Sunday until Palm Sunday.
   - None cites a passage.
-- **sacredtradition.am** lacks it on all 26 cached Bun Barekendans (2001–2026: 24 plain, and 2010
-  and 2021, when the Presentation falls on the day).
+- **sacredtradition.am** lacks it on all 26 cached Bun Barekendans (2001–2026: 24 plain,
+  and 2010 and 2021, when the Presentation falls on the day).
 - **Served.** Nothing, because no source to hand cites the passage. That is 609 Bun
   Barekendans in 1924–2532 (27 in 2001–2027), and the Second to Sixth Sundays of Lent if the
   inference holds.

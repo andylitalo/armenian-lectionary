@@ -302,8 +302,8 @@ set; Antelias 2020 and 2024, and Constantinople 2021, read the second canon's Go
 2021 and 2022 do each on different days.
 
 The engine keeps IR-2 (decision 5, kept on 2026-12-23). IR-2's write-up records this
-counter-precedent. Gordius's own set is decided apart (issue #103), and whether every joined
-day should read the second canon's Gospel is issue #136. The 2021 and 2022 editions also
+counter-precedent. Gordius's own set is read beside the first canon's from 3.0.0 (IR-24,
+issue #103), and whether every joined day should read the second canon's Gospel is issue #136. The 2021 and 2022 editions also
 depart in 5.2; the 2023 edition looks like a revised text.
 
 ### 5.2 A Barekendan Sunday reads the Barekendan's proper, whatever its number
