@@ -20,11 +20,13 @@ Karekin II (Garegin II) and the Mother Cathedral of Holy Etchmiadzin.
 | 2026 | Title pages; imprint, ISBN 978-9939-59-353-1 and copyright | **no public copy found** |
 
 [ter-hambardzum.net](https://ter-hambardzum.net/) is an Armenian priest's site, not the
-publisher's. It shows that our copies are the ones in public circulation, unaltered since. No
-copy on a site of the Mother See was found, so the identification rests on the books themselves.
+publisher's. The match shows that our copies are the ones in public circulation, not that they are
+the publisher's original files: by their metadata, 2014–2017 were re-saved in July 2017 and 2020 in
+March 2020. The project's own copies came in a zip shared privately. No copy on a site of the
+Mother See was found, so the identification rests on the books themselves.
 
-**2026.** That site's separate web calendar for 2026 gives dates for 77 feasts; all 77 agree
-with the PDF.
+**2026.** The private zip is this file's only known origin. That site's separate web calendar for
+2026 dates 77 feasts; each was read against the PDF, and all 77 agree.
 
 **2021 is missing.** No PDF was found. The site's web calendar for 2021 gives 77 dates; the
 engine agrees with 76. The other is December 11, where it has Menas, Hermogenes and Grabos and
@@ -128,4 +130,6 @@ confirmed by eye, so a heading the recognition garbled could still be missing.
 | Ճաշոց, Jerusalem 1873, two volumes | [I](http://greenstone.flib.sci.am/gsdl/collect/haygirq/book/Chashoc_girq_hator_arajin_1873.pdf), [II](http://greenstone.flib.sci.am/gsdl/collect/haygirq/book/Chashoc_gir_hator_erkrord_1873.pdf) | the Jerusalem lectionary; title page of II checked |
 | Ձայնագրեալ Շարական, Vagharshapat 1875 | [British Library EAP180/1/3/170](https://eap.bl.uk/archive-file/EAP180-1-3-170) | the notated hymnal of Etchmiadzin |
 
-Not found online: the 1914 Jerusalem Շարակնոց, the 1915 Տօնացոյց, the 1967 Ճաշոց.
+Not found by web search: the 1914 Jerusalem Շարակնոց, the 1915 Տօնացոյց, the 1967 Ճաշոց. The
+catalogues of the Pan-Armenian Digital Library (arar.sci.am) and the National Library of Armenia
+refused automated searches, so they still need to be searched by hand.
