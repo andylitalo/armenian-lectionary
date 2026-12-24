@@ -1833,7 +1833,7 @@ The rule adds 609, and IR-23 and IR-4's January 11 add 130 more.
   rest of the set too, as the book prints it.
 
 **Why Gordius only.** Every other canon named second on a joined day is read on a day it
-heads, in some years (`NOT_SERVED_ON_ITS_DAY` in `tests/test_reading_services.py` finds no
+heads, in some years (the own-day guard in `tests/test_reading_services.py`, `test_every_printed_reading_is_served_on_each_of_its_own_kinds_of_day`, through its `ungoverned` list, finds no
 other printed proper unserved); Gordius's heads no day in any year. IR-2 stays as adopted
 for the other joined days. Whether the second canon's Gospel belongs on
 all of them (Antelias 2020, 2022, 2024 and Constantinople 2021 read it; about 3,670 days)

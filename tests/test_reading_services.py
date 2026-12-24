@@ -55,10 +55,10 @@ IR15_PARTS = {
 # day is checked against every row of the printed days it reads; another date that reads
 # the row does not count. John 21.1-14 (p486.045) was served on the 20 Easter+6 days that
 # fall on April 7 and on none of the other 589, and a guard over all days together passed
-# it. With each row's citations deleted from its own kinds of day in turn, this fails on
-# every row but p475.027, which no day serves (the guard it replaced: 84 rows passed).
-# A status is DECIDED (an inferred rule or a print rubric) or KNOWN_OPEN (with its
-# issue). A new gap goes here only on a decision, never to make the build pass.
+# it. A printed day no kind of day pairs with (it prints the same rows as another day) is
+# checked through its twin. A status is DECIDED (an inferred rule or a print rubric) or
+# KNOWN_OPEN (with its issue). A new gap goes here only on a decision, never to make the
+# build pass.
 DECIDED, KNOWN_OPEN = "decided", "known, open"
 _IR16_REREAD = ("the Annunciation's seven read again at Midday («Սաղմոս եւ Գիրք եւ Աւետարան՝ "
                 "առաւօտեանն է», p487.006), not read where Apr 7 falls on Palm Sunday, Great "
@@ -79,7 +79,7 @@ NOT_SERVED_ON_ITS_DAY = {
     "p475.027": (609, "not served", DECIDED,
                  "Jonah 2.3-10, the Prayer of Jonah said in the Great Thursday penitents' "
                  "order: a canticle, not a reading the engine serves (serve.UNREGISTERED; "
-                 "tonatsooyts-reading-services.md, what Services holds)"),
+                 "docs/sources/tonatsooyts-reading-services.md#forward-compatibility)"),
 }
 NOT_SERVED_ON_ITS_DAY.update({
     f"p487.006 of {line}": (358, "dropped", DECIDED, _IR16_REREAD)
