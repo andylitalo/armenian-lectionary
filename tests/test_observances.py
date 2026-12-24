@@ -304,7 +304,8 @@ class TestObservancesOverTheCorpus(unittest.TestCase):
     # `_POSITION_OVERLAY_DROPS`, so `_apply_position_label` returns before it can reach the
     # name, and it therefore never enters `Observances` no matter how the row is marked.
     #
-    # It leaves no day without a fast mark: where nothing more specific claims a day the
+    # It leaves no day without a fast mark, except the Assumption octave's Wed/Fri (§6e),
+    # which are left unmarked on purpose: where nothing more specific claims a day the
     # source marks, the weekly split does, including Dec 9 on a Friday and the Wednesday and
     # Friday after the Ascension (Easter+45, +47), where the weekly fast is served beside the
     # Eastertide day count since 3.0.0 (CLAUDE.md, "The `fast_day` hole"). The id stays

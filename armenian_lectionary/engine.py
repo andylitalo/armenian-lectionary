@@ -3164,6 +3164,13 @@ _KS_SEASON.update({ks: "After the Exaltation of the Cross"
 
 
 def _easter_season(offset: int) -> str:
+    # Before the Barekendan of the Catechumens (Easter-70) the winter days are still
+    # counted after the Nativity: the print numbers the Sundays from the first after
+    # January 13 (p459.077) up to that Barekendan (p591.005, p593.005, p608.016), and
+    # Pre-Lent begins with it. An Easter key below -70 only ever lands after the octave
+    # (January 19 to February 9 in 1924-2532), where the winter grid says the same.
+    if offset < -70:
+        return "Season after Nativity"
     if offset <= -64:
         return "Pre-Lent"
     if -63 <= offset <= -50:
@@ -4189,8 +4196,9 @@ def _fast_over_octave(stored, d) -> bool:
 
 
 def _counted_otherwise(stored, position) -> bool:
-    """True where the stored position component ``stored`` and ``d``'s regenerated label
-    ``position`` are the same family -- one template -- with different ordinals.
+    """True where the stored position component ``stored`` and the label the rule
+    regenerates for the date, ``position``, are the same family -- one template -- with
+    different ordinals.
 
     An ordinal is a count over the civil year (the n-th Sunday after the octave, the n-th
     day of a fast), and a stored component is a value every cached year sharing a table key
@@ -4234,7 +4242,8 @@ def _apply_position_label(label: str, d: datetime.date, readings=None) -> str:
 # «Ուրբաթ. սկիզբն պահոց» (p498.005). The Wednesday and Friday after it (Easter+45 and +47)
 # are therefore weekly fasts as well as the 46th and 48th days of Eastertide. The print
 # heads them with their weekdays only (p499.045, p499.086), so that they keep the weekly
-# fast is read from p498.005, not printed on the day; sacredtradition.am marks both "Fast
+# fast is read from p498.005, not printed on the day: inferred rule IR-25
+# (docs/sources/inferred-rules.md). sacredtradition.am marks both "Fast
 # day" in every cached year, and so do the Օրացոյցներ read (Etchmiadzin 2020 and 2025,
 # Antelias 2020-2025). The Eastertide day count claims the position slot, so the fast is
 # served after it, as the Օրացոյց prints it: "Forty Sixth day of Eastertide -- Wednesday

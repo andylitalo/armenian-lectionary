@@ -634,7 +634,8 @@ days in 1924–2532, 54 in 2001–2027). Since 3.0.0 both kinds serve the weekly
   count (`engine._WEEKLY_FAST_BESIDE`): `Forty Sixth day of Eastertide — Wednesday Fast`.
   The print says only that the fasts begin on the Friday after the Ascension, «Ուրբաթ.
   սկիզբն պահոց» (p498.005), and heads the two days with their weekdays (p499.045,
-  p499.086), so the mark there is an inference from p498.005. sacredtradition.am marks both
+  p499.086), so the mark there is inferred from p498.005: IR-25 (inferred-rules.md).
+  sacredtradition.am marks both
   days in every cached year, and so do the Օրացոյց editions read (Etchmiadzin 2020 and 2025,
   Antelias 2020–2025).
 - **The Assumption octave's fourth and sixth days stay unmarked**, though they can be a

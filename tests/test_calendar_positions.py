@@ -6,7 +6,8 @@ year, so no oracle test can see them. Each is stated here over 1924-2532 against
 - The Barekendan of the Catechumens (Easter-70) and the two Sundays after it are numbered
   from the first Sunday after January 13 (p459.077; Second Volume p591.005, p593.005,
   p608.016).
-- April 6 keeps the movable day's season (p486.057-064).
+- April 6 keeps the movable day's season (p486.057-064), and Pre-Lent begins with the
+  Barekendan of the Catechumens.
 - The weekly fast is served on the Wednesday and Friday after the Ascension and on a Friday
   December 9, and not on the Assumption octave's Wednesday and Friday.
 - November 25 in pair ՂՁ names Juliana alone (inferred rule IR-1).
@@ -25,6 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from armenian_lectionary import engine                                  # noqa: E402
 from armenian_lectionary.engine import (                                # noqa: E402
     calculate_gregorian_easter, compute_armenian_lectionary)
+from armenian_lectionary.observance_name import ObservanceName          # noqa: E402
 
 FROM, TO = 1924, 2532
 ORDINALS = ("First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh")
@@ -102,6 +104,28 @@ class TestTheAfterOctaveWeekdaysAreReadByTheirOrdinal(unittest.TestCase):
                 self.assertEqual(len(found), 1, sorted(found))
 
 
+class TestPreLentBeginsWithTheBarekendan(unittest.TestCase):
+    """The Sundays after the Nativity run to the Barekendan of the Catechumens (Easter-70;
+    p459.077, p591.005), and Pre-Lent begins with it. A day before it looked up by an
+    Easter key (a Friday at -72 with no ordinal row, a Saturday at -71) has the Season after
+    Nativity, as its neighbours on the winter grid do; until 3.0.0 it read Pre-Lent."""
+
+    def test_no_day_before_easter_minus_70_is_pre_lent(self):
+        for year in range(FROM, TO + 1):
+            easter = calculate_gregorian_easter(year)
+            for offset in (-72, -71):
+                d = easter + datetime.timedelta(days=offset)
+                with self.subTest(date=d):
+                    self.assertNotEqual(_day(d)["Season"], "Pre-Lent")
+
+    def test_the_boundary(self):
+        for iso, season in (("1954-02-05", "Season after Nativity"),   # Fri -72, EB
+                            ("2001-02-03", "Season after Nativity"),   # Sat -71
+                            ("2001-02-04", "Pre-Lent")):               # Sun -70
+            with self.subTest(date=iso):
+                self.assertEqual(_day(datetime.date.fromisoformat(iso))["Season"], season)
+
+
 class TestTheSundaysAfterTheOctaveAreCountedFromIt(unittest.TestCase):
     """Every Sunday from January 14 to Easter-56 that carries a "Sunday after Nativity"
     label carries the count of Sundays from the first after January 13.
@@ -155,6 +179,55 @@ class TestTheSundaysAfterTheOctaveAreCountedFromIt(unittest.TestCase):
                 with self.subTest(date=d):
                     self.assertEqual(family, [f"{ORDINALS[n - 1].lower()}_sunday_after_nativity"])
         self.assertEqual(checked, 2849)
+
+
+class TestWhereTheCountOutranksTheStoredOrdinal(unittest.TestCase):
+    """``engine._counted_otherwise`` lets the count win over a stored ordinal of its own
+    family. In 1924-2532 that is so on exactly the 177 Sundays-after-Nativity at Easter-70,
+    -63 and -56 in sections Հ, Ձ and Ո (Easter April 6, 7 and 14; April 5 and 13 in a leap
+    year). A table rebuild that made it fire on any other day
+    would change a served name with nothing else failing, so where it fires is pinned."""
+
+    @classmethod
+    def setUpClass(cls):
+        hits = []
+        for d in _days(datetime.date(FROM, 1, 1), datetime.date(TO, 12, 31)):
+            _ks, _key, entry = engine._lookup(d)
+            if not (entry and entry.get("feast")):
+                continue
+            stored = ObservanceName.parse(
+                entry["feast"], drop=engine._POSITION_OVERLAY_DROPS).find(
+                    engine._is_position_component)
+            if stored is None:
+                continue
+            position = engine._position_label(d)
+            if position is not None and engine._counted_otherwise(stored, position):
+                hits.append((d, stored, position))
+        cls.hits = hits
+
+    def test_it_fires_on_the_177_days_only(self):
+        self.assertEqual(len(self.hits), 177)
+        offsets = collections.Counter(
+            (d - calculate_gregorian_easter(d.year)).days for d, _s, _p in self.hits)
+        self.assertEqual(offsets, {-70: 59, -63: 59, -56: 59})
+        self.assertEqual(collections.Counter((s, p) for _d, s, p in self.hits), {
+            ("Third Sunday after Nativity", "Second Sunday after Nativity"): 37,
+            ("Fourth Sunday after Nativity", "Third Sunday after Nativity"): 59,
+            ("Fifth Sunday after Nativity", "Fourth Sunday after Nativity"): 59,
+            ("Sixth Sunday after Nativity", "Fifth Sunday after Nativity"): 22,
+        })
+        self.assertEqual(sorted({str(calculate_gregorian_easter(d.year))[5:]
+                                 for d, _s, _p in self.hits}),
+                         ["04-05", "04-06", "04-07", "04-13", "04-14"])
+
+    def test_the_serving_path_asks_it_there(self):
+        """The sweep reads the stored component as the overlay does: each hit is served
+        under the counted id."""
+        for d, _stored, position in self.hits[::20]:
+            with self.subTest(date=d):
+                self.assertEqual(_day(d)["ObservanceIds"][0],
+                                 engine._POSITION_IDS["{ord} Sunday after Nativity"][
+                                     ORDINALS.index(position.split()[0]) + 1])
 
 
 class TestAprilSixthKeepsTheMovableDaysSeason(unittest.TestCase):

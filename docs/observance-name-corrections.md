@@ -955,7 +955,8 @@ post-Ascension Wednesday and Friday (Easter+45, +47) now serve the weekly fast b
 day count, `Forty Sixth day of Eastertide — Wednesday Fast`, by
 `engine._WEEKLY_FAST_BESIDE`: the print says the fasts begin on the Friday after the
 Ascension, «Ուրբաթ. սկիզբն պահոց» (p498.005), and heads the two days with their weekdays
-(p499.045, p499.086); it does not say "fast" on them, so this is an inference from p498.005,
+(p499.045, p499.086); it does not say "fast" on them, so this is inferred from p498.005, IR-25
+([inferred-rules.md](sources/inferred-rules.md)),
 which the source (every cached year) and the Օրացոյց editions read (Etchmiadzin 2020 and
 2025, Antelias 2020–2025, «Պահք» on both) agree with. 1,218 days in 1924–2532, 54 in
 2001–2027. The Assumption octave's fourth and sixth days stay unmarked: the print lays the
