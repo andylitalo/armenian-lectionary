@@ -358,8 +358,8 @@ when.
 
 ### The pre-feast office is a service, and it rarely has readings
 
-«Նախատօնակ» ("pre-feast") is an office of its own. The book names it 23 times,
-usually as «Յերեկոյին նախատօնակ արա» ("in the evening hold the pre-feast",
+«Նախատօնակ» ("pre-feast") is an office of its own. The book names it 22 times, in
+21 rubrics, usually as «Յերեկոյին նախատօնակ արա» ("in the evening hold the pre-feast",
 e.g. p506.074), with no readings. The print gives it readings only twice. Both
 times it starts after the Ճրագալոյց Liturgy ends:
 
@@ -370,10 +370,11 @@ times it starts after the Ճրագալոյց Liturgy ends:
 > p550.084 «Եւ զկնի արձակման պատարագին սկսանիցին նախատօնակ առնել»
 > (Jan 5, then Luke 2:8-14)
 
-So those two Gospels are `prefeast`, not `lamplighting`. January 5's Luke 2.8-14 is
-served so. Great Saturday's Matthew 28.16-20 (p480.084–093) is not yet served on the day
-(the same citation is served on the Ascension); a 3.0.0 data change is to serve it. The
-Ճրագալոյց's own Liturgy is still `lamplighting`, even though it opens with «Ճաշու
+So those two Gospels are `prefeast`, not `lamplighting`, and both are served, last in
+the day. January 5's Luke 2.8-14 comes from the source. The source ends Great Saturday
+at the Liturgy's Matthew 28.1-20, so its Matthew 28.16-20 (p480.084–093) is added when
+the cache is read (from 3.0.0, `dev/source_corrections.apply_great_saturday_prefeast`).
+The Ճրագալոյց's own Liturgy is still `lamplighting`, even though it opens with «Ճաշու
 ժամամուտ» (p480.070). Inside a Ճրագալոյց that phrase opens the Liturgy; it does not start a
 Midday office.
 
