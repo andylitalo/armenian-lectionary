@@ -28,7 +28,8 @@ import functools
 import json
 import os
 
-from armenian_lectionary.engine import _OBSERVANCE_SEP, _catalog_text
+from armenian_lectionary.engine import (_OBSERVANCE_SEP, _catalog_text,
+                                        calculate_gregorian_easter)
 
 # cache reading string -> source (Tōnats'oyts First Vol p.464-465) reading string.
 # Applied ONLY on first-volume-cohort days (scoped by the shipping tier, not by text).
@@ -177,6 +178,81 @@ def apply_great_saturday_prefeast(readings):
             or GREAT_SATURDAY_PREFEAST_GOSPEL in readings):
         return readings
     return list(readings) + [GREAT_SATURDAY_PREFEAST_GOSPEL]
+
+
+def _easter_offset(date_iso):
+    """Days from the (Gregorian) Easter of ``date_iso``'s year, or None without a date."""
+    if not date_iso:
+        return None
+    d = datetime.date.fromisoformat(date_iso)
+    return (d - calculate_gregorian_easter(d.year)).days
+
+
+# --------------------------------------------------------------------------- #
+# The Saturday of Easter week: its evening Gospel
+#
+# The Saturday of Easter week (Easter+6) reads John 21.15-25 at Midday (p486.039-040). Its
+# evening then reads two Gospels: after the first psalm, «Աւետարան Յովհ. ԻԱ. 1. Յետ
+# այսորիկ. վ. 14. յարուցեալ ՚ի մեռելոց» (First Volume p486.041-046), John 21.1-14; and at
+# the dismissal «Արձակման սաղ. Ձ. … Աւետարան Յովհ. ԻԱ. 15. … վ. 25» (p486.050-053), the
+# Midday's John 21.15-25 again.
+#
+# sacredtradition.am ends the day at John 21.15-25 on the 25 plain cached Saturdays
+# (2001-2026 but 2018), so the table never had John 21.1-14. It is appended on read, after
+# John 21.15-25: the readings are listed in the order of the offices, and the dismissal's
+# John 21.15-25 is the Midday's read again, which adds no entry. Applied only at Easter+6
+# where the readings END with John 21.15-25 and lack John 21.1-14. The source's one
+# Annunciation Saturday (2018-04-07) already has John 21.1-14, so it passes through
+# untouched, as would a corrected upstream record.
+# --------------------------------------------------------------------------- #
+EASTER_SATURDAY_OFFSET = 6
+EASTER_SATURDAY_DISMISSAL_GOSPEL = "John 21.15-25"
+EASTER_SATURDAY_EVENING_GOSPEL = "John 21.1-14"
+
+
+def apply_easter_saturday_evening(date_iso, readings):
+    """Append the Saturday of Easter week's evening Gospel (p486.044-046) where the source
+    ends the day at John 21.15-25. Returns ``readings`` unchanged for any other date or
+    shape."""
+    if (_easter_offset(date_iso) != EASTER_SATURDAY_OFFSET or not readings
+            or readings[-1] != EASTER_SATURDAY_DISMISSAL_GOSPEL
+            or EASTER_SATURDAY_EVENING_GOSPEL in readings):
+        return readings
+    return list(readings) + [EASTER_SATURDAY_EVENING_GOSPEL]
+
+
+# --------------------------------------------------------------------------- #
+# The Bun Barekendan's Myrrhbearers' Gospel
+#
+# On the Bun Barekendan (Easter-49), after the night office and the Blessing «Ահ. դկ.
+# Բանն որ ընդ հօր», the print cites the Myrrhbearers' Gospel: «Իւղաբերից աւետարան Մատթ.
+# ԻԷ. 57. Եւ իբրեւ երեկոյ եղեւ. վ. 61. հանդէպ գերեզմանին» (First Volume p466.044-047),
+# Matthew 27.57-61. The morning Gospel Matthew 6.22-7.27 follows (p466.054-056), then the
+# Midday's three (p466.059-069). It is the only Myrrhbearers' Gospel the print cites
+# outside Easter; on the Sundays of Lent it says only "the burial" (p466.047-048), uncited,
+# and those are not served (#85). Its service is the morning's, by inferred rule IR-13
+# (the readings after the morning office's items, here «ահ.»); docs/sources/
+# reading-services.tsv has the row.
+#
+# sacredtradition.am starts the day at Matthew 6.22-7.27 on all 24 cached Bun Barekendans
+# that are not February 14 (2001-2026 but 2010 and 2021, where it serves the Presentation
+# alone). The Gospel is put first on read, the print's order. Applied only at Easter-49
+# where the readings START with Matthew 6.22-7.27 and lack Matthew 27.57-61.
+# --------------------------------------------------------------------------- #
+BUN_BAREKENDAN_OFFSET = -49
+BUN_BAREKENDAN_MORNING_GOSPEL = "Matthew 6.22-7.27"
+BUN_BAREKENDAN_MYRRHBEARERS_GOSPEL = "Matthew 27.57-61"
+
+
+def apply_bun_barekendan_myrrhbearers(date_iso, readings):
+    """Put the Bun Barekendan's Myrrhbearers' Gospel (p466.045-047) first where the source
+    starts the day at the morning Gospel. Returns ``readings`` unchanged for any other date
+    or shape."""
+    if (_easter_offset(date_iso) != BUN_BAREKENDAN_OFFSET or not readings
+            or readings[0] != BUN_BAREKENDAN_MORNING_GOSPEL
+            or BUN_BAREKENDAN_MYRRHBEARERS_GOSPEL in readings):
+        return readings
+    return [BUN_BAREKENDAN_MYRRHBEARERS_GOSPEL] + list(readings)
 
 
 # --------------------------------------------------------------------------- #
@@ -414,7 +490,12 @@ def apply_james_and_simon_readings(day):
 #
 #   IR-7  the Presentation (Feb 14) on the Bun Barekendan Sunday: the Sunday's three
 #         Midday readings after the feast's. Antelias Օրացոյց 2021-02-14. Its morning
-#         Gospel is not read (p463.051-053; maintainer, 2026-12-16).
+#         Gospel is not read (p463.051-053; maintainer, 2026-12-16). Its Myrrhbearers'
+#         Gospel, Matthew 27.57-61, is read after the feast's night Gospels (from 3.0.0):
+#         the canon's Sunday clause adds one there (p463.045-047) and the Sunday cites
+#         this one (p466.045-047); reading the two rubrics together is ours. It is not
+#         part of IR-7, and is listed here because the source has the feast alone on
+#         both days.
 #   IR-5  the Annunciation (Apr 7) on the Sixth Sunday of Great Lent: the Sunday's three
 #         Midday readings after the Annunciation's seven.
 #
@@ -441,12 +522,12 @@ INFERRED_RULE_ADDITIONS = {
                     "St. Paul's Epistle to the Colossians 2.8-3.17",
                     "Matthew 22.34-23.39")),
     "2010-02-14": ("IR-7",
-                   (),
+                   (("Matthew 27.57-61", "Leviticus 12.6-8"),),
                    ("Isaiah 58.1-14",
                     "St. Paul's Epistle to the Romans 13.11-14.26",
                     "Matthew 6.1-21")),
     "2021-02-14": ("IR-7",
-                   (),
+                   (("Matthew 27.57-61", "Leviticus 12.6-8"),),
                    ("Isaiah 58.1-14",
                     "St. Paul's Epistle to the Romans 13.11-14.26",
                     "Matthew 6.1-21")),
@@ -1153,7 +1234,8 @@ def apply_source_corrections(day, rewrites=None):
     Single home for the corrections every reference_data reader must apply identically:
     the Easter-Sunday reading-order fix, the Malachi book-name typo fold, the completion of
     the eve of the Presentation where the source cut it short, Great Saturday's pre-feast
-    Gospel, the citations corrected to
+    Gospel, the Saturday of Easter week's evening Gospel, the Bun Barekendan's
+    Myrrhbearers' Gospel, the citations corrected to
     the print (CITATION_CORRECTIONS), the December 5 joined day, September 2's Apostles
     James and Simon, the reviewed
     ground-truth names, and the Cyrillic-homoglyph fold on the English feast text. Returns
@@ -1167,6 +1249,9 @@ def apply_source_corrections(day, rewrites=None):
     day["readings"] = apply_presentation_eve_completion(
         day.get("date", ""), day.get("readings", []))
     day["readings"] = apply_great_saturday_prefeast(day.get("readings", []))
+    day["readings"] = apply_easter_saturday_evening(day.get("date", ""), day.get("readings", []))
+    day["readings"] = apply_bun_barekendan_myrrhbearers(
+        day.get("date", ""), day.get("readings", []))
     day["readings"] = apply_citation_corrections(day.get("readings", []))
     day["feast"] = normalize_position_label(
         normalize_confusables(apply_ground_truth(day.get("feast", ""))),

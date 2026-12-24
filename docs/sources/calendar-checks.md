@@ -17,7 +17,7 @@ recorded. "Site" is sacredtradition.am; "print" is the Տօնացոյց (Jerusal
 | 2020-02-01 | Antelias; Etchmiadzin | Առ 8.33–36; Ովս 10.12; Ամս 5.10–14; **Գրծ 20.25–32**; Յհ 10.11–16 | Decision 10, Theologian | Acts 20, as the print. Site and engine have 2.25–32 |
 | 2021-07-31, 2022-01-29, 2023-01-28 | Antelias | same, Գրծ 20.25–32 | Decision 10 | same |
 | 2025-02-01 | Antelias; Etchmiadzin | same, Գրծ 20.25–32 | Decision 10 | same |
-| 2020-04-18, 2021-04-10, 2022-04-23, 2023-04-15, 2025-04-26 | Antelias (all five); Etchmiadzin (2020, 2025) | Գրծ 5.12–33; **Յկ 2.14–26**; Յհ 21.15–25 | Decisions 8, 9, Saturday of Easter week | James to verse 26, as the print. John 21.1–14 is not in the list; see note 1 |
+| 2020-04-18, 2021-04-10, 2022-04-23, 2023-04-15, 2025-04-26 | Antelias (all five); Etchmiadzin (2020, 2025) | Գրծ 5.12–33; **Յկ 2.14–26**; Յհ 21.15–25 | Decisions 8, 9, Saturday of Easter week | James to verse 26, as the print. John 21.1–14 is not in the list; see note 1 (served from 3.0.0) |
 | 2021-04-07 | Antelias | **Գրծ 3.22–4.12; Յկ 1.1–12**; Ղկ 24.36–40; «Գիրք եւ Աւետարան աւետման» Երգ 1.1–11; Առ 11.30–12.4; Ես 52.7–10; Զք 2.10–13; Մղ 3.1–2; Բ Կր 6.16–7.1; Ղկ 1.26–38 | Decision 7, Annunciation in Eastertide | The day's Acts and James are read, as the print. Site and engine omit them |
 | 2021-08-06 | Antelias | **Բ Տմ 3.1–7; Յհ 6.64–72** | Decision 6, IR-3 | The Third (next unread), as the site and the engine |
 | 2022-02-15 | Antelias | Իմստ 6.12–21; Ես 18.7–19.7; Բ Կր 4.10–5.5; Յհ 16.1–5. Named «Սրբոց Ատովմեանց զօրավարացն: Եւ սրբոց Սուքիասեանց վկայիցն» | Decision 5, IR-2 | The first-named canon's readings only |
@@ -32,7 +32,10 @@ recorded. "Site" is sacredtradition.am; "print" is the Տօնացոյց (Jerusal
 1. **John 21.1–14.** Neither Օրացոյց cites it. Both list John 21.15–25 as the Midday
    Gospel. The Etchmiadzin rubric for the evening has two Gospels without citations
    («Աւտրն.» after the first psalm and again after the dismissal psalm), which fits the
-   print's two evening Gospels but does not name them. Not settled by these entries. Both
+   print's two evening Gospels but does not name them. Not settled by these entries; the
+   print is explicit (p486.041–046), and from 3.0.0 the engine serves John 21.1–14 in the
+   evening of every Saturday of Easter week, before the dismissal's John 21.15–25
+   (`dev/source_corrections.apply_easter_saturday_evening`). Both
    Օրացոյց also list none of the Forerunner's readings (Proverbs 8.4–11 to Mark 6.14–29),
    which the site and the engine serve on this day.
 2. **Presentation eve, 2023-02-13.** Antelias gives the eve a Gospel, Luke 2.22–40, and its
@@ -77,7 +80,8 @@ lists are identical. On 2020-04-07 they differ in layout only (note 3).
 - **Saturday of Easter week.** The print puts the Forerunner's five readings in the morning
   office (p486.018–029), Acts 5.12–33, James 2.14–26 and John 21.15–25 at Midday
   (p486.030–040), and John 21.1–14 then John 21.15–25 in the evening (p486.041–052). Both
-  Օրացոյց list the Midday only, and agree with it. Nothing is wrong with the engine serving
+  Օրացոյց list the Midday only, and agree with it. The site had no John 21.1–14 but on
+  2018-04-07; from 3.0.0 the engine serves it on every Saturday of Easter week. Nothing is wrong with the engine serving
   the morning readings; they are not Midday readings.
 - **The Presentation on the Bun Barekendan Sunday.** The print has no sentence on the
   Sunday's Midday (p586.064–066, p463.045–047). Adopted as inferred rule IR-7 on the
@@ -204,7 +208,7 @@ has John 6.63–71 (its Armenian 6.64–72).
 | 2022-04-07, 2025-04-07 | The Annunciation's seven only ("fast lifted") | Annunciation on a Lenten weekday | As the engine (the feast alone) |
 | 2001-04-07 | Morning: the Saturday's three; then the Annunciation's seven; then Prov 14.27–35; John 11.55–12.11. As read on 2026-12-21 the page groups them by service (Liturgy first, then Morning) and adds a night Gospel, John 5.19–30 | Annunciation on Lazarus Saturday | IR-11: the engine serves the same readings, the Saturday's morning three first; the page's Liturgy-first grouping is a display order, and its Liturgy, like the engine, has Prov 14.27–35 and John 11.55–12.11 after the seven. The engine does not serve John 5.19–30: the print gives Lazarus Saturday no night Gospel, and the night after it is Palm Sunday's vigil (p471.026–042) |
 | 2027-02-14 | Morning: Luke 4.42–5.11 (in English "Luke 4:41–5:11" as read on 2026-12-21, beside «Դ. 42 - Ե. 11»). Liturgy: the feast's four, then Isa 33.2–22; Rom 12.1–13.10; Matt 5.17–48 | Presentation on the Second Sunday of Lent | IR-10: the engine serves the feast's readings and the Sunday's three, but not Luke 4.42–5.11 (the feast's morning office has its own Book and Gospel, p463.051–053) |
-| 2021-02-14 | Morning service: Matt 6.22–7.27; also the burial Gospel Matt 27.57–61 | Presentation on the Bun Barekendan | IR-7: the engine serves neither (Matt 6.22–7.27 gives way to the feast's morning Book and Gospel, p463.051–053, as Antelias 2021 reads; Matt 27.57–61 is not served on any Sunday) |
+| 2021-02-14 | Morning service: Matt 6.22–7.27; also the burial Gospel Matt 27.57–61 | Presentation on the Bun Barekendan | IR-7: the engine does not serve Matt 6.22–7.27 (it gives way to the feast's morning Book and Gospel, p463.051–053, as Antelias 2021 reads). From 3.0.0 it serves Matt 27.57–61, after the feast's night Gospels, at the morning office by IR-13: the canon's Sunday clause (p463.045–047) and the Bun Barekendan's citation (p466.045–047), read together (our reading of the two rubrics) |
 | 2023-04-07 | The Annunciation's seven at Midday, with Great Friday's offices | Annunciation on Great Friday | — |
 | 2020-02-13, 2022-02-13, 2025-02-13 | Evening: the same six readings as 2023-02-13 | Presentation eve | As the print, on a Thursday, a Sunday and a Thursday |
 
@@ -293,7 +297,7 @@ Church's practice, not two derivations.
 | IR-5, 2019-04-07 content | **Kept as served** (2026-12-13, again 2026-12-22): morning Gospel and the Sunday's three readings beside the Annunciation's seven | Vemkar 2019 and the Companion keep all four; sacredtradition.am 2019 keeps the morning Gospel and drops the Midday three; Etchmiadzin 2019 reads the Gospel at the night office and drops the Midday three; Antelias 2021-02-14 by analogy |
 | IR-5 order | Settled as the order of the offices, the feast first at Midday (2026-12-22): Vemkar and the Companion put the feast first; the site puts the Sunday first; Etchmiadzin 2019 reads the Sunday's Gospel first, at the night office | `unresolved-conflicts.md`, "Order" |
 | IR-4, 2008-01-13 | Both sets in every witness (site, Companion); none is a dated calendar | needs the 2008 Օրացոյց |
-| John 21.1–14 | Print, Companion, Etchmiadzin rubric shape agree | — |
+| John 21.1–14 | **Resolved**: served in the evening of every Saturday of Easter week from 3.0.0. Print, Companion, Etchmiadzin rubric shape agree | — |
 | Presentation eve | **Resolved** from both Sees | Antelias 2023, Etchmiadzin 2026 |
 | December 5 on a Saturday | **Resolved** (IR-2, built 2026-12-09): the Օրացոյց and the print's name order give Nicholas's readings, and the engine serves them (`dev/source_corrections.apply_nicholas_joined_saturday`). The Companion agrees since its correction of 2026-12-18 (2026-12-05: Nicholas first; Ezekiel 3.16–19, 2 Timothy 3.10–15, John 10.11–16; as read on 2026-12-19), which holds the same Etchmiadzin scan | Etchmiadzin 2026 scan; 2020 by report |
 

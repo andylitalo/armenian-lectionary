@@ -291,6 +291,130 @@ class TestGreatSaturdayReadsThePreFeastGospel(unittest.TestCase):
                                                 engine.REFERENCE_MAX_YEAR)])
 
 
+class TestSaturdayOfEasterWeekReadsItsEveningGospel(unittest.TestCase):
+    """First Volume p486.041-053: the evening of the Saturday of Easter week reads, after
+    its first psalm, «Աւետարան Յովհ. ԻԱ. 1. Յետ այսորիկ. վ. 14», John 21.1-14, and at the
+    dismissal the Midday's John 21.15-25 again. The site ends the day at John 21.15-25 but on
+    2018-04-07; the Gospel is added on read, last (decided 2026-12-23)."""
+
+    DISMISSAL = source_corrections.EASTER_SATURDAY_DISMISSAL_GOSPEL
+    GOSPEL = source_corrections.EASTER_SATURDAY_EVENING_GOSPEL
+
+    def _day(self, year):
+        return engine.calculate_gregorian_easter(year) + datetime.timedelta(days=6)
+
+    def test_every_saturday_of_easter_week_reads_it_in_the_evening(self):
+        # 1934 and 2018 are April 7 (the Annunciation); 2285 a year type with no cached year.
+        years = list(range(engine.REFERENCE_MIN_YEAR, engine.REFERENCE_MAX_YEAR + 1))
+        years += [1924, 1934, 2100, 2285, 2532]
+        for year in years:
+            d = self._day(year)
+            r = engine.compute_armenian_lectionary(d)
+            refs = [x["citation"] for x in r["ReadingsRefs"]]
+            self.assertEqual(refs[-2:], [self.DISMISSAL, self.GOSPEL], d)
+            self.assertEqual(refs.count(self.GOSPEL), 1, d)
+            evening = r["Services"][-1]
+            self.assertEqual(evening["id"], "evening", d)
+            self.assertEqual([(x["index"], (x["part"] or {}).get("id"), x["basis"])
+                              for x in evening["readings"]],
+                             [(len(refs) - 1, None, "rubric"),
+                              (len(refs) - 2, "dismissal", "rubric")], d)
+
+    def test_the_source_is_completed_only_in_that_days_shape(self):
+        fix = source_corrections.apply_easter_saturday_evening
+        site = ["Acts of the Apostles 5.12-33", "St. James General Epistle 2.14-20",
+                self.DISMISSAL]
+        saturday = self._day(2026).isoformat()
+        self.assertEqual(fix(saturday, site), site + [self.GOSPEL])
+        self.assertEqual(fix(saturday, site + [self.GOSPEL]), site + [self.GOSPEL])
+        self.assertEqual(fix(saturday, [self.GOSPEL] + site), [self.GOSPEL] + site)
+        self.assertEqual(fix(saturday, site[:-1]), site[:-1])
+        self.assertEqual(fix(saturday, []), [])
+        for other in ("2026-04-10", "2026-04-12", "2026-07-11", ""):
+            self.assertEqual(fix(other, site), site, other)
+
+    @requires_reference_cache
+    def test_the_source_lacks_it_on_every_plain_saturday_and_nowhere_else_is_touched(self):
+        fired = []
+        for name in sorted(os.listdir(REF_DIR)):
+            iso = name[:-len(".json")]
+            raw = _raw_source(iso)["readings"]
+            read = reference_day(iso)["readings"]
+            if read.count(self.GOSPEL) != raw.count(self.GOSPEL):
+                self.assertEqual(read[-1], self.GOSPEL, iso)
+                self.assertEqual(len(read), len(raw) + 1, iso)
+                fired.append(iso)
+        # Every cached Saturday of Easter week but 2018-04-07, where the site has it; none
+        # in 2027, which sacredtradition.am does not publish.
+        self.assertEqual(fired, [self._day(y).isoformat()
+                                 for y in range(engine.REFERENCE_MIN_YEAR,
+                                                engine.REFERENCE_MAX_YEAR) if y != 2018])
+        self.assertIn(self.GOSPEL, _raw_source("2018-04-07")["readings"])
+
+
+class TestBunBarekendanReadsTheMyrrhbearersGospel(unittest.TestCase):
+    """First Volume p466.044-047: on the Bun Barekendan, after the Blessing «Ահ. դկ.», the
+    print cites «Իւղաբերից աւետարան Մատթ. ԻԷ. 57 … վ. 61», Matthew 27.57-61, then the
+    morning Gospel Matthew 6.22-7.27 (p466.054-056). Its service is the morning's by
+    inferred rule IR-13. The site starts the day at Matthew 6.22-7.27; the Gospel is put
+    first on read (decided 2026-12-23, #85's cited case). The Presentation on that Sunday
+    (IR-7) is TestPresentationOnABarekendanSunday."""
+
+    GOSPEL = source_corrections.BUN_BAREKENDAN_MYRRHBEARERS_GOSPEL
+    MORNING = source_corrections.BUN_BAREKENDAN_MORNING_GOSPEL
+
+    def _day(self, year):
+        return engine.calculate_gregorian_easter(year) - datetime.timedelta(days=49)
+
+    def test_every_bun_barekendan_reads_it_first_at_the_morning_office(self):
+        # 1972 and 2056 are February 13, the eve of the Presentation after the day's own.
+        years = list(range(engine.REFERENCE_MIN_YEAR, engine.REFERENCE_MAX_YEAR + 1))
+        years += [1924, 1972, 2056, 2100, 2285, 2532]
+        for year in years:
+            d = self._day(year)
+            if (d.month, d.day) == (2, 14):
+                continue
+            r = engine.compute_armenian_lectionary(d)
+            refs = [x["citation"] for x in r["ReadingsRefs"]]
+            self.assertEqual(refs[:2], [self.GOSPEL, self.MORNING], d)
+            self.assertEqual(refs.count(self.GOSPEL), 1, d)
+            self.assertEqual(r["ReadingsRefs"][0]["kind"], "gospel", d)
+            morning = r["Services"][0]
+            self.assertEqual(morning["id"], "morning", d)
+            self.assertEqual([(x["index"], x["basis"]) for x in morning["readings"]],
+                             [(0, "items"), (1, "rubric")], d)
+
+    def test_the_source_is_completed_only_in_that_days_shape(self):
+        fix = source_corrections.apply_bun_barekendan_myrrhbearers
+        site = [self.MORNING, "Isaiah 58.1-14",
+                "St. Paul's Epistle to the Romans 13.11-14.26", "Matthew 6.1-21"]
+        sunday = self._day(2026).isoformat()
+        self.assertEqual(fix(sunday, site), [self.GOSPEL] + site)
+        self.assertEqual(fix(sunday, [self.GOSPEL] + site), [self.GOSPEL] + site)
+        self.assertEqual(fix(sunday, site[1:]), site[1:])
+        self.assertEqual(fix(sunday, []), [])
+        for other in ("2026-02-08", "2026-02-22", "2026-04-02", ""):
+            self.assertEqual(fix(other, site), site, other)
+
+    @requires_reference_cache
+    def test_the_source_lacks_it_on_every_cached_bun_barekendan_and_nowhere_else(self):
+        fired = []
+        for name in sorted(os.listdir(REF_DIR)):
+            iso = name[:-len(".json")]
+            raw = _raw_source(iso)["readings"]
+            read = reference_day(iso)["readings"]
+            if read.count(self.GOSPEL) != raw.count(self.GOSPEL):
+                self.assertEqual(read[:2], [self.GOSPEL, self.MORNING], iso)
+                self.assertEqual(len(read), len(raw) + 1, iso)
+                fired.append(iso)
+        # Every cached Bun Barekendan but the Presentation's 2010 and 2021, where the site
+        # has the feast alone (IR-7 adds the Sunday's readings to those two).
+        self.assertEqual(fired, [self._day(y).isoformat()
+                                 for y in range(engine.REFERENCE_MIN_YEAR,
+                                                engine.REFERENCE_MAX_YEAR)
+                                 if y not in (2010, 2021)])
+
+
 class TestAnnunciationInEastertideKeepsTheDaysBooks(unittest.TestCase):
     """Canon of the Annunciation, First Volume p487.037-038: in the Fifty Days the Midday
     Books "are of the Resurrection". The three table keys that lacked them are withheld
@@ -467,27 +591,52 @@ class TestPresentationOnABarekendanSunday(unittest.TestCase):
     Matthew 6.22-7.27, is not read: the canon's morning office reads the feast's evening
     Book and Gospel (p463.051-053), by this rule the Sunday's gives way, and Antelias has
     no Matthew 6.22-7.27 (maintainer, 2026-12-16, reversing 2026-12-15). The Barekendan
-    of the Catechumens prints a Midday set only (p462.038-049)."""
+    of the Catechumens prints a Midday set only (p462.038-049).
+
+    From 3.0.0 the Bun Barekendan's Myrrhbearers' Gospel, Matthew 27.57-61 (p466.045-047), is
+    read after the feast's four night Gospels: the canon's Sunday clause adds one there
+    (p463.045-047), and this is the one the print cites for the Sunday."""
 
     BUN = ["Isaiah 58.1-14", "St. Paul's Epistle to the Romans 13.11-14.26",
            "Matthew 6.1-21"]
+    MYRRHBEARERS = source_corrections.BUN_BAREKENDAN_MYRRHBEARERS_GOSPEL
     CATECHUMENS = ["Isaiah 61.10-62.9", "St. Paul's Second Epistle to Timothy 2.15-26",
                    "John 6.15-21"]
     YEARS = _feb14_by_offset()
 
-    def _check(self, year, sunday):
+    def _feast(self, myrrhbearers):
+        night = FEAST_OF_THE_PRESENTATION[:4]
+        return night + ([self.MYRRHBEARERS] if myrrhbearers else []) + \
+            FEAST_OF_THE_PRESENTATION[4:]
+
+    def _check(self, year, sunday, myrrhbearers=False):
         res = engine._compute_lectionary(datetime.date(year, 2, 14))
-        self.assertEqual(res["ReadingsList"], FEAST_OF_THE_PRESENTATION + sunday, year)
+        self.assertEqual(res["ReadingsList"], self._feast(myrrhbearers) + sunday, year)
         self.assertEqual((res["Source"], res["Confidence"]),
                          ("generative-composite", "inferred-rule"), year)
         self.assertIn("IR-7", res["Note"])
         self.assertIn("docs/sources/inferred-rules.md", res["Note"])
+        # Every IR-7 day carries the one Note, which names the Bun Barekendan's
+        # Myrrhbearers' Gospel and says its placement is our reading.
+        self.assertIn("Matthew 27.57-61", res["Note"])
+        self.assertIn("our reading of the two rubrics", res["Note"])
+
+    def test_the_engine_and_the_correction_name_the_same_gospel(self):
+        self.assertEqual(engine._BUN_BAREKENDAN_MYRRHBEARERS, self.MYRRHBEARERS)
+
+    def test_a_slot_without_the_myrrhbearers_gospel_fails_loudly(self):
+        d = datetime.date(2021, 2, 14)
+        tables = json.loads(json.dumps(engine._TABLES))
+        entry = engine._movable_slot_entry(d, tables)
+        entry["readings"].remove(source_corrections.BUN_BAREKENDAN_MYRRHBEARERS_GOSPEL)
+        with self.assertRaisesRegex(ValueError, "Myrrhbearers"):
+            engine._presentation_on_barekendan(d, tables)
 
     def test_the_bun_barekendan_sunday(self):
         self.assertEqual(self.YEARS[-49][:2], [2010, 2021])
         self.assertEqual(len(self.YEARS[-49]), 21)
         for y in self.YEARS[-49]:
-            self._check(y, self.BUN)
+            self._check(y, self.BUN, myrrhbearers=True)
 
     def test_2021_drops_the_sundays_morning_gospel(self):
         self.assertNotIn("Matthew 6.22-7.27", _served("2021-02-14")["ReadingsList"])
@@ -499,10 +648,11 @@ class TestPresentationOnABarekendanSunday(unittest.TestCase):
             self._check(y, self.CATECHUMENS)
 
     def test_the_sundays_three_are_the_engines_own_citations_for_that_sunday(self):
-        # The Bun Barekendan in a year the feast does not meet it: its morning Gospel,
-        # then the three. And the Barekendan of the Catechumens' own three.
+        # The Bun Barekendan in a year the feast does not meet it: its Myrrhbearers' and
+        # morning Gospels, then the three. And the Barekendan of the Catechumens' own three.
         self.assertEqual(_served("2022-02-27")["ReadingsList"],
-                         _as_served(["Matthew 6.22-7.27"] + self.BUN, "2022-02-27"))
+                         _as_served([self.MYRRHBEARERS, "Matthew 6.22-7.27"] + self.BUN,
+                                    "2022-02-27"))
         self.assertEqual(_served("2022-02-06")["ReadingsList"], _as_served(self.CATECHUMENS))
 
     def test_the_name_is_the_days_as_before(self):
@@ -526,7 +676,8 @@ class TestPresentationOnABarekendanSunday(unittest.TestCase):
     def test_the_additions_are_registered_against_the_source(self):
         added = source_corrections.INFERRED_RULE_ADDITIONS
         for iso in ("2010-02-14", "2021-02-14"):
-            self.assertEqual(added[iso], ("IR-7", (), tuple(self.BUN)))
+            self.assertEqual(added[iso], ("IR-7", ((self.MYRRHBEARERS, "Leviticus 12.6-8"),),
+                                          tuple(self.BUN)))
             self.assertEqual(
                 _as_served(source_corrections.apply_inferred_rule_additions(
                     iso, FEAST_OF_THE_PRESENTATION), iso),

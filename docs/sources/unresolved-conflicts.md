@@ -89,7 +89,7 @@ or the inferred rule that holds the evidence.
 | 13 | September 8 on another weekday of the Holy Cross fast (350; 16 years) | the feast, then the day's pair, by the same rubric | ✓ (all 15 cached years) | ✓ (2020–2022, 2025), the day's pair listed first | ✗ the feast alone (2014, 2015, 2016, 2020, 2022, 2025); in 2014–2016 and 2020 the canon's rubric introduces the feast's four (§10) | not checked | §10 |
 | 13a | November 21 on a weekday of Advent's first week (435; 19 years) | the feast, then the day's pair, by the canon's «ըստ աւուր պատշաճին» (p543.038–041) | ✓ (all 19) | ✓ (2022–2025), the day's pair listed first | ✗ the feast alone (2013, 2014, 2016, 2019, 2022, 2023; 2017 and 2018 uncited); ✓ (2024, 2025) the feast's readings at the morning office, the day's at Midday | not checked | §13 |
 | | **C. Other departures** | | | | | | |
-| 14 | The Myrrhbearers' Gospel when a feast falls on a Sunday (the print adds it: p457.028–029, p463.045–047, p550.019–021; cited as Matt 27.57–61 on the Bun Barekendan, p466.045–047, and "the burial only" on the Sundays of Lent, p466.047–048) | only at Easter, where the print cites it (John 20.1–18, p483.010–012, `morning`, and read again at the evening office); not where it is added uncited, nor yet the Bun Barekendan's cited Matthew 27.57–61. Decided 2026-12-16 that it should be served where the print adds it; the engine change is a later PR (#85) | ✓ omits it outside Easter; at Easter it lists John 20.1–18 | ✗ has it (2021-02-14, "the burial only") | ✗ names it on a Sunday January 5 (2020, 2025), uncited | ✗ lists it (2021-02-14, Matt 27.57–61, under "also appointed") | §11 |
+| 14 | The Myrrhbearers' Gospel when a feast falls on a Sunday (the print adds it: p457.028–029, p463.045–047, p550.019–021; cited as Matt 27.57–61 on the Bun Barekendan, p466.045–047, and "the burial only" on the Sundays of Lent, p466.047–048) | where the print cites it: at Easter (John 20.1–18, p483.010–012, `morning`, and read again at the evening office), and from 3.0.0 on the Bun Barekendan, Matthew 27.57–61 (p466.045–047, `morning` by IR-13; 609; every year), after the feast's night Gospels when the Presentation falls on it (24; 2010, 2021); not where it is added uncited (the Sunday feasts, the Sundays of Lent, Palm Sunday, the Sundays of the Fifty Days). Decided 2026-12-16 that it should be served where the print adds it; the uncited cases are #85, still open | ✗ lacks Matthew 27.57–61 on every cached Bun Barekendan; elsewhere ✓ omits it outside Easter, and at Easter lists John 20.1–18 | ✓ (2021-02-14, "the burial only", uncited) | ✗ names it on a Sunday January 5 (2020, 2025), uncited | ✓ lists it (2021-02-14, Matt 27.57–61, under "also appointed") | §11 |
 | 15 | Joined day "A, — and B": the first-named canon's readings, IR-2 (5 crowded days) | the first-named canon | ✓ (about 120 days) | ✗ 2020–2022 read the second canon's Gospel; ✓ 2023, 2025 | ✓ (2025) | — | IR-2 |
 | 16 | A Sunday's morning Gospel beside the Presentation: the Bun Barekendan's Matt 6.22–7.27 (IR-7; 24; 2010, 2021) and the Second Sunday of Lent's Luke 4.42–5.11 (IR-10; 17; 2016, 2027). **Decided 2026-12-22: not read.** Vemkar splits: it keeps the Gospel in 2021 (one unlabelled list) and has the feast alone in 2016 | not read: the canon's morning office reads the evening's Book and Gospel in that slot (p463.051–053), and so does the Ճաշոց's (Ճաշոց PDF p62.062) | ✓ omits it (the feast alone; 2010, 2016, 2021) | ✓ (2021) the morning office reads the eve's Book and Gospel | ✓ (2016) the same | ✗ keeps it at the morning service (2021, 2016, 2027) | §12, IR-7, IR-10 |
 | 17 | September 8 on a Sunday, the Fourth Sunday after the Assumption (86; 2002, 2013, 2019, 2024) | the feast's four, then the Sunday's three, by the rubric | ✓ (all four) | ✓ (2024), the Sunday's three listed first | ✗ the feast alone after the rubric (2013, 2019); ✓ (2024), the feast's readings at the morning office and the Sunday's three after the rubric | not checked | §10 |
@@ -101,7 +101,9 @@ or the inferred rule that holds the evidence.
   Sunday's three. Reviewed 2026-12-23: kept as served (keep-by-default; the 2021 calendars split, Antelias for, Constantinople against) (IR-7).
 - Row 13: ✓. On 2021-09-08 it reads the feast at the morning office and, after the canon's
   rubric, the day's pair at Midday (2 Corinthians 9.1–9, Mark 8.22–26).
-- Row 14: it names the burial portion of the Myrrhbearers' Gospel on 2021-02-14, uncited.
+- Row 14: ✓ on the reading, ✗ on the office (night; the engine has morning by IR-13). It
+  names the burial portion of the Myrrhbearers' Gospel on 2021-02-14, uncited, at the night
+  office; the engine serves Matthew 27.57–61 there, at the morning office.
 - Row 16: ✓. Its morning office on 2021-02-14 reads the previous evening's Book and Gospel.
 - Not a row: on 2021-11-21, a Sunday, it reads the feast at the morning office and, after
   the canon's rubric, the Sunday's three at Midday (Isaiah 29.11–20, Philippians 4.8–24,
@@ -124,8 +126,9 @@ behind IR-12 (§13). What «զաւուր գիրքն» covers (§9) is settled: t
 
 February 14 at Easter−42; 17 days in 1924–2532, 2 in 2001–2027 (2016, 2027).
 
-- **Print.** The canon's only Sunday clause adds the Myrrhbearers' Gospel at the night
-  office: «Եւ եթէ ՚ի կիւրակէի հանդիպի, Իւղաբերից աւետարան կարդա» (p463.045–047); on a
+- **Print.** The canon's only Sunday clause adds the Myrrhbearers' Gospel after «Հարց», at
+  the morning office by IR-13 (Constantinople 2021 reads it at night): «Եւ եթէ ՚ի կիւրակէի
+  հանդիպի, Իւղաբերից աւետարան կարդա» (p463.045–047); on a
   Lenten Sunday that is the burial Gospel alone (p466.045–048), which the engine does not
   serve (§11). It gives the Midday to the feast (p463.056–068) and is silent on the
   Sunday's own morning-office and Midday readings. The Second Volume names both on the
@@ -391,15 +394,27 @@ the print's rubric, the Ճաշոց, Antelias and Constantinople does not change 
 ## 11. The Myrrhbearers' Gospel on a Sunday feast
 
 **Decided 2026-12-16: the engine should serve it where the print adds it**, as the
-Տօնացոյց, the Antelias Օրացոյց and the Armenian Liturgical Companion do. The engine change
-is a later PR (#85). Until then the engine serves it only at Easter, where the print cites it:
-John 20.1–18, "the last section" (p483.010–012), first in `ReadingsList`, in `Services`'
-`morning` with basis `items` (the evening office reads it, index 0, again, basis `rubric`).
-It is not served where the print adds it without a citation
-(the Sunday feasts, the Sundays of Lent, Palm Sunday, the Sundays of the Fifty Days), nor yet
-the one other cited passage, the Bun Barekendan's Matthew 27.57–61 (p466.045–047), which is
-#85's first step. The ordinary Sundays, where the print names no Myrrhbearers' Gospel at
-all, are #128.
+Տօնացոյց, the Antelias Օրացոյց and the Armenian Liturgical Companion do. The engine serves
+it where the print cites it:
+
+- at Easter, John 20.1–18, "the last section" (p483.010–012), first in `ReadingsList`, in
+  `Services`' `morning` with basis `items` (the evening office reads it, index 0, again,
+  basis `rubric`);
+- from 3.0.0, on the Bun Barekendan, Matthew 27.57–61 (p466.045–047), #85's first step. It
+  is first in `ReadingsList`, before the morning Gospel Matthew 6.22–7.27, in `morning` with
+  basis `items` (IR-13: it follows the Blessing, «Ահ. դկ.», p466.044). The site lacks it on
+  all 24 cached Bun Barekendans, so it is added when the cache is read
+  (`dev/source_corrections.apply_bun_barekendan_myrrhbearers`). When the Presentation falls
+  on the Bun Barekendan (IR-7; 24 days in 1924–2532, 2010 and 2021 in the cache), it is read
+  after the feast's four night Gospels and «Հարց», at the morning office by IR-13: the
+  canon's own Sunday clause adds a Myrrhbearers' Gospel there (p463.044–047), and Matthew
+  27.57–61 is the one the print cites for this Sunday; that the clause means it is our
+  reading of the two rubrics. Constantinople 2021 reads it at the night office. The Companion cites Matthew 27.57–61 on 2021-02-14, and Antelias and
+  Constantinople name the burial portion, uncited.
+
+It is not served where the print adds it without a citation (the Sunday feasts, the Sundays
+of Lent, Palm Sunday, the Sundays of the Fifty Days); those are #85, which stays open. The
+ordinary Sundays, where the print names no Myrrhbearers' Gospel at all, are #128.
 
 - **Print.** The Myrrhbearers' Gospel is added, with no citation, when the Nativity
   (p457.028–029), the Presentation (p463.045–047) or the Eve of the Theophany
@@ -435,14 +450,15 @@ all, are #128.
 as Antelias 2021 does (below). The question was whether a Sunday's morning-office
 Gospel is read beside the Presentation: the Bun Barekendan's, Matthew 6.22–7.27 (IR-7),
 and the Second Sunday of Lent's, Luke 4.42–5.11 (IR-10). The canon's Sunday clause adds
-the Myrrhbearers' Gospel at the night office (p463.045–047) and names no Sunday Gospel,
+the Myrrhbearers' Gospel after «Հարց», at the morning office by IR-13 (p463.045–047;
+Constantinople 2021 reads it at night), and names no Sunday Gospel,
 and its morning office has a Book and Gospel of its own: «Եւ ընթեռնուցուն զերեկոյեան
 գիրքն եւ զաւետարանն», "and they read the evening's Book and Gospel" (p463.051–053). The
 Antelias Օրացոյց for 2021-02-14 follows that: at the morning office it reads the
 evening's Book and Gospel, with no Matthew 6.22–7.27, and at Midday the feast's four and
 the Sunday's three. The Armenian Liturgical Companion keeps Matthew 6.22–7.27 at the
 morning service on 2021-02-14 (with the burial Gospel, Matthew 27.57–61, which the engine
-does not serve, §11), and Luke 4.42–5.11 on 2016-02-14 and 2027-02-14. Vemkar's post for
+serves from 3.0.0, §11), and Luke 4.42–5.11 on 2016-02-14 and 2027-02-14. Vemkar's post for
 2021-02-14 lists, without service headings, the feast's fourteen readings, then Matthew
 6.22–7.27, then the Sunday's three; its post for 2016-02-14 has the feast alone, under
 night office, morning office and Liturgy, with none of the Second Sunday's readings. So

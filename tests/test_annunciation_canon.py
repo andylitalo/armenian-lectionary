@@ -131,12 +131,14 @@ class TestTheCanonPerPosition(unittest.TestCase):
     def test_easter_saturday_reads_the_beheading_books_first(self):
         # "Do likewise" (p487.028) keeps the day's Books before the proper; only its
         # Gospel moves after (p487.029-031). The day's own evening Gospel (p486.041-046)
-        # closes the day.
+        # closes the day: the day's slot holds it since 3.0.0
+        # (dev/source_corrections.apply_easter_saturday_evening), so it is read once.
         for off, y, res in self._composite_years([6]):
             day = _day(y)
             self.assertEqual(day[4], "Mark 6.14-29")
-            self.assertEqual(res["ReadingsList"],
-                             day[:4] + PROPER + day[4:] + ["John 21.1-14"], str(y))
+            self.assertEqual(day[-2:], ["John 21.15-25", "John 21.1-14"])
+            self.assertEqual(res["ReadingsList"], day[:4] + PROPER + day[4:], str(y))
+            self.assertEqual(res["ReadingsList"].count("John 21.1-14"), 1, str(y))
 
     def test_easter_monday_does_not_repeat_easter_sundays_gospels(self):
         for off, y, res in self._composite_years([1]):
