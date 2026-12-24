@@ -21,8 +21,8 @@ from typing import Iterable
 
 # Broad classes of saint, in the order they are served.
 SAINT_CLASS_ORDER = (
-    "apostle", "prophet", "martyr", "hierarch", "vartapet", "monastic", "virgin",
-    "illuminator", "hripsimian",
+    "archangel", "apostle", "prophet", "forefather", "martyr", "hierarch", "vartapet",
+    "monastic", "virgin", "king", "illuminator", "hripsimian",
 )
 
 # Every observance that makes its day a saints' day, with the classes its canon carries.
@@ -30,11 +30,15 @@ SAINT_CLASS_ORDER = (
 #
 # PROVISIONAL. The classes restate what the observance's English title says, as this table
 # was seeded from title patterns; they are not yet a liturgical review of each canon.
+# ``archangel``, ``forefather`` and ``king`` follow the Ժամագիրք (Etchmiadzin, 2016), which
+# gives each its own Midday Alleluia (pp. 359-361). The kings are the four its litany names
+# (p. 491): Abgar, Constantine, Tiridates and Theodosius. David has a proper of his own there,
+# with James, and is not one of them.
 SAINT_CLASSES = {
     "150_fathers_constantinople": (),
     "200_fathers_ephesus": (),
     "318_fathers_nicea": (),
-    "abgar_the_witness_and_king": ("martyr",),
+    "abgar_the_witness_and_king": ("martyr", "king"),
     "abraham_and_khoren_moneyless": (),
     "abraham_and_khoren_moneyless_with_asdvadzadour": ("martyr",),
     "adrian_and_his_wife": ("martyr",),
@@ -47,7 +51,7 @@ SAINT_CLASSES = {
     "apostles_james_and_simon": ("apostle",),
     "apostles_thaddeus_and_bartholomew": ("apostle",),
     "apostles_thomas_james_simon": ("apostle",),
-    "archangels_gabriel_and_michael": (),
+    "archangels_gabriel_and_michael": ("archangel",),
     "aret_and_his_companions": ("martyr",),
     "asdvadzadour_the_martyr": ("martyr",),
     "athenogenes_the_bishop_disciples_martyrs": ("apostle", "martyr", "hierarch"),
@@ -57,7 +61,7 @@ SAINT_CLASSES = {
     "callistratus_and_his_companions": ("martyr",),
     "children_of_bethlehem": ("martyr",),
     "clement_and_pancratius": ("hierarch",),
-    "constantine_and_helen": (),
+    "constantine_and_helen": ("king",),
     "cornelius_the_centurion_simeon": ("martyr", "hierarch"),
     "cyprian_martyrs_and_virgins": ("martyr", "hierarch", "virgin"),
     "cyricus_and_his_mother": ("martyr",),
@@ -79,7 +83,7 @@ SAINT_CLASSES = {
     "feast_of_all_saints": (),
     "feast_of_st_gregory_relics": (),
     "feast_of_the_birth_of_st_john_the_forerunner": (),
-    "forefathers_adam_abel_seth": ("hierarch",),
+    "forefathers_adam_abel_seth": ("forefather",),
     "forty_martyrs_of_sebastia": ("martyr",),
     "gayane_and_her_companions": ("virgin",),
     "gennaro_the_bishop_and_mercurius": ("hierarch",),
@@ -147,10 +151,10 @@ SAINT_CLASSES = {
     "thaddeus_and_sandoukht": ("apostle", "virgin"),
     "theodore_the_general": (),
     "theodoret_the_priest_of_antioch": ("martyr",),
-    "theodosius_and_the_children": (),
+    "theodosius_and_the_children": ("king",),
     "theodotus_of_galatia": ("martyr", "virgin"),
     "theopemptus_the_bishop_of_nicomedia": ("martyr", "hierarch"),
-    "tiridates_trdat_the_king": (),
+    "tiridates_trdat_the_king": ("king",),
     "translators_mesrop_yeghishe_moses": ("vartapet",),
     "translators_sahak_and_mesrop": ("vartapet",),
     "twelve_apostles_and_paul": ("apostle",),

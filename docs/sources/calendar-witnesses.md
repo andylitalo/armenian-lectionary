@@ -94,7 +94,9 @@ The Trisagion (pp. 213–214) does **not** change with class: every feast of the
 **The classes it prints together (pp. 359–361, the Midday Alleluias).** Archangels; John the
 Forerunner, and his beheading; all the prophets; all the apostles; David and James; the
 forefathers (Նախահարցն); Gregory the Illuminator; hierarchs and vartapets, as one; hermits;
-virgins; kings; and martyrs.
+virgins; kings; and martyrs. The engine's `archangel`, `forefather` and `king` classes come from
+here (Fr. Mesrop Ash, 2026-12-24). Which saints are kings is taken from the litany on p. 491,
+which names Abgar, Constantine, Tiridates and Theodosius.
 
 ## 4. The Շարակնոց: canons by class
 

@@ -58,13 +58,16 @@ observance is a fast".
 
 | Value | Who |
 |---|---|
+| `archangel` | Gabriel, Michael and all the heavenly hosts (հրեշտակապետ) |
 | `apostle` | The Twelve, the Seventy-Two, the evangelists and other disciples |
 | `prophet` | The prophets |
+| `forefather` | The Holy Forefathers, Adam to Gideon (նախահարք) |
 | `martyr` | Those put to death for the faith |
 | `hierarch` | Bishops, patriarchs and catholicoi (հայրապետ) |
 | `vartapet` | Teachers of the Church (վարդապետ), the Holy Translators among them |
 | `monastic` | Hermits and monks (ճգնաւոր, միայնակեաց) |
 | `virgin` | Virgin saints (կոյս) |
+| `king` | Abgar, Constantine, Tiridates and Theodosius (թագաւոր), as the Ժամագիրք's litany names them (p. 491). David has his own proper there and is a `prophet` |
 | `illuminator` | St. Gregory the Illuminator himself |
 | `hripsimian` | St. Hripsime and her companions |
 
@@ -132,13 +135,14 @@ One response serves one practice: a variant per See would be a new key or parame
   entrance hymn, «Զհայրապետականն».
 - **Titles that mislead.** Taken from the title's words, not the saint: `apostle` for Phocas
   and Irenaeus ("follower of the Apostles"), for Epiphanius and Babylas and for Severianus
-  ("disciples"); `hierarch` for the Holy Forefathers ("patriarchs"). Without the class they
+  ("disciples"). Without the class they
   seem to need: the Maccabees, Theodore, Gordius (whose Armenian title says վկայից), Sophia
   and her daughters, George (`martyr`); the councils (`hierarch`); the Discovery of Gregory's relics
   (`illuminator`).
 - **Is the class list itself right?** The Ժամագիրք (pp. 359–361) prints propers for archangels,
   prophets, apostles, forefathers, St. Gregory, hierarchs and vartapets as one class, hermits,
-  virgins, kings and martyrs. Archangels, forefathers and kings have no class here. The
+  virgins, kings and martyrs. The list here has them all (Fr. Mesrop Ash, 2026-12-24); it
+  keeps hierarchs and vartapets apart, and John the Forerunner has no class of his own. The
   Շարակնոց has canons for some of these only (the same document, §4).
 
 ## 6. A complete set (draft)

@@ -76,7 +76,10 @@
     {
       "date": "2013-01-19",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -712,7 +715,10 @@
       "expected": {
         "fast_context": "fast_of_saint_gregory",
         "is_fast_day": true,
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -787,7 +793,10 @@
     {
       "date": "2013-06-22",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -948,7 +957,10 @@
     {
       "date": "2013-07-18",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "forefather"
+        ]
       }
     },
     {
@@ -1666,7 +1678,10 @@
     {
       "date": "2013-11-09",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "archangel"
+        ]
       }
     },
     {
@@ -1944,7 +1959,8 @@
       "expected": {
         "is_saints_day": true,
         "saint_classes": [
-          "martyr"
+          "martyr",
+          "king"
         ]
       }
     },
@@ -2085,7 +2101,10 @@
     {
       "date": "2014-01-20",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -2855,7 +2874,10 @@
       "expected": {
         "fast_context": "fast_of_saint_gregory",
         "is_fast_day": true,
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -2930,7 +2952,10 @@
     {
       "date": "2014-07-12",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -3091,7 +3116,10 @@
     {
       "date": "2014-08-07",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "forefather"
+        ]
       }
     },
     {
@@ -3663,7 +3691,10 @@
     {
       "date": "2014-11-08",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "archangel"
+        ]
       }
     },
     {
@@ -3941,7 +3972,8 @@
       "expected": {
         "is_saints_day": true,
         "saint_classes": [
-          "martyr"
+          "martyr",
+          "king"
         ]
       }
     },
@@ -4081,7 +4113,10 @@
     {
       "date": "2015-01-20",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -4747,7 +4782,10 @@
       "expected": {
         "fast_context": "fast_of_saint_gregory",
         "is_fast_day": true,
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -4822,7 +4860,10 @@
     {
       "date": "2015-06-27",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -4983,7 +5024,10 @@
     {
       "date": "2015-07-23",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "forefather"
+        ]
       }
     },
     {
@@ -5648,7 +5692,10 @@
     {
       "date": "2015-11-07",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "archangel"
+        ]
       }
     },
     {
@@ -5923,7 +5970,8 @@
       "expected": {
         "is_saints_day": true,
         "saint_classes": [
-          "martyr"
+          "martyr",
+          "king"
         ]
       }
     },
@@ -6691,7 +6739,10 @@
       "expected": {
         "fast_context": "fast_of_saint_gregory",
         "is_fast_day": true,
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -6766,7 +6817,10 @@
     {
       "date": "2016-06-18",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -6927,7 +6981,10 @@
     {
       "date": "2016-07-14",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "forefather"
+        ]
       }
     },
     {
@@ -6999,7 +7056,10 @@
     {
       "date": "2016-07-26",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -7637,7 +7697,10 @@
     {
       "date": "2016-11-05",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "archangel"
+        ]
       }
     },
     {
@@ -7831,7 +7894,8 @@
       "expected": {
         "is_saints_day": true,
         "saint_classes": [
-          "martyr"
+          "martyr",
+          "king"
         ]
       }
     },
@@ -8072,7 +8136,10 @@
     {
       "date": "2017-01-19",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -8820,7 +8887,10 @@
       "expected": {
         "fast_context": "fast_of_saint_gregory",
         "is_fast_day": true,
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -8895,7 +8965,10 @@
     {
       "date": "2017-07-08",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -9056,7 +9129,10 @@
     {
       "date": "2017-08-03",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "forefather"
+        ]
       }
     },
     {
@@ -9670,7 +9746,10 @@
     {
       "date": "2017-11-11",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "archangel"
+        ]
       }
     },
     {
@@ -9820,7 +9899,8 @@
       "expected": {
         "is_saints_day": true,
         "saint_classes": [
-          "martyr"
+          "martyr",
+          "king"
         ]
       }
     },
@@ -10073,7 +10153,10 @@
     {
       "date": "2018-01-20",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -10725,7 +10808,10 @@
       "expected": {
         "fast_context": "fast_of_saint_gregory",
         "is_fast_day": true,
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -10800,7 +10886,10 @@
     {
       "date": "2018-06-23",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -10961,7 +11050,10 @@
     {
       "date": "2018-07-19",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "forefather"
+        ]
       }
     },
     {
@@ -11668,7 +11760,10 @@
     {
       "date": "2018-11-10",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "archangel"
+        ]
       }
     },
     {
@@ -11818,7 +11913,8 @@
       "expected": {
         "is_saints_day": true,
         "saint_classes": [
-          "martyr"
+          "martyr",
+          "king"
         ]
       }
     },
@@ -12085,7 +12181,10 @@
     {
       "date": "2019-01-19",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -12873,7 +12972,10 @@
       "expected": {
         "fast_context": "fast_of_saint_gregory",
         "is_fast_day": true,
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -12948,7 +13050,10 @@
     {
       "date": "2019-07-13",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -13109,7 +13214,10 @@
     {
       "date": "2019-08-08",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "forefather"
+        ]
       }
     },
     {
@@ -13686,7 +13794,10 @@
     {
       "date": "2019-11-09",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "archangel"
+        ]
       }
     },
     {
@@ -13964,7 +14075,8 @@
       "expected": {
         "is_saints_day": true,
         "saint_classes": [
-          "martyr"
+          "martyr",
+          "king"
         ]
       }
     },
@@ -14105,7 +14217,10 @@
     {
       "date": "2020-01-20",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -14836,7 +14951,10 @@
       "expected": {
         "fast_context": "fast_of_saint_gregory",
         "is_fast_day": true,
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -14911,7 +15029,10 @@
     {
       "date": "2020-07-04",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -15072,7 +15193,10 @@
     {
       "date": "2020-07-30",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "forefather"
+        ]
       }
     },
     {
@@ -15685,7 +15809,10 @@
     {
       "date": "2020-11-07",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "archangel"
+        ]
       }
     },
     {
@@ -15960,7 +16087,8 @@
       "expected": {
         "is_saints_day": true,
         "saint_classes": [
-          "martyr"
+          "martyr",
+          "king"
         ]
       }
     },
@@ -16106,7 +16234,10 @@
     {
       "date": "2022-01-20",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -16854,7 +16985,10 @@
       "expected": {
         "fast_context": "fast_of_saint_gregory",
         "is_fast_day": true,
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -16929,7 +17063,10 @@
     {
       "date": "2022-07-09",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -17090,7 +17227,10 @@
     {
       "date": "2022-08-04",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "forefather"
+        ]
       }
     },
     {
@@ -17662,7 +17802,10 @@
     {
       "date": "2022-11-05",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "archangel"
+        ]
       }
     },
     {
@@ -17856,7 +17999,8 @@
       "expected": {
         "is_saints_day": true,
         "saint_classes": [
-          "martyr"
+          "martyr",
+          "king"
         ]
       }
     },
@@ -18097,7 +18241,10 @@
     {
       "date": "2023-01-19",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -18803,7 +18950,10 @@
       "expected": {
         "fast_context": "fast_of_saint_gregory",
         "is_fast_day": true,
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -18878,7 +19028,10 @@
     {
       "date": "2023-07-01",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -19039,7 +19192,10 @@
     {
       "date": "2023-07-27",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "forefather"
+        ]
       }
     },
     {
@@ -19694,7 +19850,10 @@
     {
       "date": "2023-11-11",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "archangel"
+        ]
       }
     },
     {
@@ -19844,7 +20003,8 @@
       "expected": {
         "is_saints_day": true,
         "saint_classes": [
-          "martyr"
+          "martyr",
+          "king"
         ]
       }
     },
@@ -20097,7 +20257,10 @@
     {
       "date": "2024-01-20",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -20749,7 +20912,10 @@
       "expected": {
         "fast_context": "fast_of_saint_gregory",
         "is_fast_day": true,
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -20824,7 +20990,10 @@
     {
       "date": "2024-06-22",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -20985,7 +21154,10 @@
     {
       "date": "2024-07-18",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "forefather"
+        ]
       }
     },
     {
@@ -21703,7 +21875,10 @@
     {
       "date": "2024-11-09",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "archangel"
+        ]
       }
     },
     {
@@ -21981,7 +22156,8 @@
       "expected": {
         "is_saints_day": true,
         "saint_classes": [
-          "martyr"
+          "martyr",
+          "king"
         ]
       }
     },
@@ -22122,7 +22298,10 @@
     {
       "date": "2025-01-20",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -22901,7 +23080,10 @@
       "expected": {
         "fast_context": "fast_of_saint_gregory",
         "is_fast_day": true,
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -22976,7 +23158,10 @@
     {
       "date": "2025-07-12",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -23137,7 +23322,10 @@
     {
       "date": "2025-08-07",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "forefather"
+        ]
       }
     },
     {
@@ -23709,7 +23897,10 @@
     {
       "date": "2025-11-08",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "archangel"
+        ]
       }
     },
     {
@@ -23987,7 +24178,8 @@
       "expected": {
         "is_saints_day": true,
         "saint_classes": [
-          "martyr"
+          "martyr",
+          "king"
         ]
       }
     },
@@ -24127,7 +24319,10 @@
     {
       "date": "2026-01-20",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -24802,7 +24997,10 @@
       "expected": {
         "fast_context": "fast_of_saint_gregory",
         "is_fast_day": true,
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -24877,7 +25075,10 @@
     {
       "date": "2026-06-27",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "king"
+        ]
       }
     },
     {
@@ -25038,7 +25239,10 @@
     {
       "date": "2026-07-23",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "forefather"
+        ]
       }
     },
     {
@@ -25703,7 +25907,10 @@
     {
       "date": "2026-11-07",
       "expected": {
-        "is_saints_day": true
+        "is_saints_day": true,
+        "saint_classes": [
+          "archangel"
+        ]
       }
     },
     {
@@ -25978,7 +26185,8 @@
       "expected": {
         "is_saints_day": true,
         "saint_classes": [
-          "martyr"
+          "martyr",
+          "king"
         ]
       }
     },

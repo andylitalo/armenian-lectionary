@@ -44,13 +44,16 @@ FAST_CONTEXTS = {
 }
 
 SAINT_CLASSES = {
+    "archangel",
     "apostle",
     "prophet",
+    "forefather",
     "martyr",
     "hierarch",
     "vartapet",
     "monastic",
     "virgin",
+    "king",
     "illuminator",
     "hripsimian",
 }
@@ -253,6 +256,19 @@ class TestCalendarAttributes(unittest.TestCase):
         self.assertIn("vartapet", translators["saint_classes"])
         self.assertTrue(doctors["is_saints_day"])
         self.assertIn("vartapet", doctors["saint_classes"])
+
+    def test_the_classes_the_zhamagirk_adds(self):
+        """Ժամագիրք (Etchmiadzin, 2016): pp. 359-361 give archangels, forefathers and kings
+        propers of their own; the litany on p. 491 names these four kings and no others."""
+        def having(name):
+            return {i for i, c in calendar_facts.SAINT_CLASSES.items() if name in c}
+
+        self.assertEqual(having("archangel"), {"archangels_gabriel_and_michael"})
+        self.assertEqual(having("forefather"), {"forefathers_adam_abel_seth"})
+        self.assertEqual(having("king"), {
+            "abgar_the_witness_and_king", "constantine_and_helen",
+            "theodosius_and_the_children", "tiridates_trdat_the_king"})
+        self.assertNotIn("hierarch", calendar_facts.SAINT_CLASSES["forefathers_adam_abel_seth"])
 
     def test_a_feast_lifts_the_weekly_fast_but_not_a_named_one(self):
         """IR-25: the Exaltation's Wednesday and the Assumption octave are not fast days;

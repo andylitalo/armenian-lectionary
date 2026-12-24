@@ -726,8 +726,9 @@ Liturgy). It does **not** select a hymn, a Trisagion, a litany or any other prop
   `prophet_elijah`, `saint_gregory`, `transfiguration`, `assumption`, `holy_cross`,
   `varaga_cross`, `advent`, `saint_james`, `nativity`). A Sunday in Great Lent has
   `fast_context: "great_lent"` and `is_fast_day: false`.
-- **`saint_classes`** holds any of `apostle`, `prophet`, `martyr`, `hierarch`, `vartapet`,
-  `monastic`, `virgin`, `illuminator`, `hripsimian`. `[]` on a saints' day means no class is
+- **`saint_classes`** holds any of `archangel`, `apostle`, `prophet`, `forefather`,
+  `martyr`, `hierarch`, `vartapet`, `monastic`, `virgin`, `king`, `illuminator`,
+  `hripsimian`. `[]` on a saints' day means no class is
   established: use the general saints' branch. **Provisional**: the classes follow the titles
   and are not yet reviewed saint by saint.
 - **`is_dominical`** follows the days the Mother See's Ժամագիրք (2016) names. It is

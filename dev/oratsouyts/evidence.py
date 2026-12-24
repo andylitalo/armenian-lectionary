@@ -197,8 +197,10 @@ _SAINT_SIGNAL_RE = _compile(
 # Cross, Theotokos, Nativity, Church, Trinity, and Resurrection.  Only reviewed
 # unambiguous title forms are accepted here.
 _SAINT_CLASS_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
+    ("archangel", _compile(r"հ\s*ր\s*ե\s*շ\s*տ\s*ա\s*կ\s*ա\s*պ\s*ե\s*տ")),
     ("apostle", _compile(r"առաքեալ|աւետարանիչ|աշակերտ")),
     ("prophet", _compile(r"մարգարէ")),
+    ("forefather", _compile(r"ն\s*ա\s*խ\s*ա\s*հ\s*ա\s*ր\s*ց|ն\s*ա\s*խ\s*ա\s*հ\s*ա\s*յ\s*ր")),
     (
         "martyr",
         _compile(
@@ -232,6 +234,7 @@ _SAINT_CLASS_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
         ),
     ),
     ("virgin", _compile(r"(?:^|\W)կոյս|կուս(?:ին|անաց)")),
+    ("king", _compile(r"թ\s*ա\s*գ\s*ա\s*ւ\s*ո\s*ր")),
     ("illuminator", _compile(r"Լուսաւորիչ")),
     (
         "hripsimian",
