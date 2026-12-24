@@ -10,6 +10,8 @@ names the ids. ``armenian_lectionary/data/reading_services.json`` and
 ``book.bookwide.txt`` and skips without it. ``TestEveryServedReading`` sweeps the engine over
 1924-2532 once (about 60 s of CPU, spread over the machine's cores) and checks every printed
 reading on each of its own printed day's kinds of day (``dev/print_pass/own_days.py``), and
+each printed day on every date that carries its anchor id (a day replaced whole by another
+day's proper is listed in ``WHOLE_DAY_REPLACED`` with its rule), and
 ``TestTheServicesShape`` reuses that sweep. ``TestTheEngineServesThem`` checks ``Services``
 on single days.
 """
@@ -29,7 +31,7 @@ from armenian_lectionary import engine  # noqa: E402
 from armenian_lectionary.reading_services import (  # noqa: E402
     READING_SERVICES_PATH, SERVICE_CATALOG_PATH, ReadingServices, load_catalog)
 from dev.print_pass import __main__ as cli  # noqa: E402
-from dev.print_pass import own_days, services, text  # noqa: E402
+from dev.print_pass import names, own_days, services, text  # noqa: E402
 
 # Readings a day serves with no service: services.DECLINED's and nothing else, on at most
 # this many days of 1924-2532: none since IR-17 reads Palm Sunday's John 12.44-50 at the
@@ -85,6 +87,195 @@ NOT_SERVED_ON_ITS_DAY.update({
     f"p487.006 of {line}": (358, "dropped", DECIDED, _IR16_REREAD)
     for line in ("p486.073-074", "p486.075-076", "p486.077-078", "p486.079",
                  "p486.080-081", "p486.082-083", "p486.085")})
+
+# Printed days replaced whole on some of their own dates (TestEveryServedReading,
+# own_days.displaced): printed day -> (dates in 1924-2532 that carry its anchor and read
+# none of its rows, {what is read there instead: its printed days joined by "+", dates},
+# status, why). A day's anchor is the observance id all its own kinds of day carry that
+# is on the fewest dates (own_days.anchors), so no id is written here, and why names the
+# precedence rule that replaces the day and where it is documented. Andrew the General and
+# his companions (p527.007) were replaced on 26 Mondays by Eugenius's set (IR-2), and the
+# guard of each row on its own kinds of day could not see it: no kind on those dates pairs
+# with his printed day. A new entry or a changed count goes here only on a decision, never
+# to make the build pass.
+_IR2 = "inferred rule IR-2 (docs/sources/inferred-rules.md#ir-2)"
+_IR12_PRESENTATION = ("the Presentation on a weekday of Lent is read alone (p463.010): "
+                      "inferred rule IR-12 (docs/sources/inferred-rules.md#ir-12); "
+                      "unresolved-conflicts.md section 4")
+_IR12_ANNUNCIATION = ("the Annunciation on a weekday of Lent is read alone (p486.055): "
+                      "inferred rule IR-12 (docs/sources/inferred-rules.md#ir-12); "
+                      "unresolved-conflicts.md section 6")
+_BAREKENDAN = ("a Barekendan Sunday, or the last Sunday before a fast, reads that day's own "
+               "proper, whatever its number (docs/verification/oratsoyts.md section 5.2)")
+WHOLE_DAY_REPLACED = {
+    "p461.048": (22, {"p461.032+p461.084": 22}, DECIDED,
+                 "Vahan of Goghtn, named after Cyricus and Julitta on the three-canon day "
+                 "(p588.039-042): Cyricus's set, then Gordius's (inferred rule IR-24, the "
+                 "three-canon days: Vahan's set not added, maintainer 2026-12-23), by "
+                 + _IR2),
+    "p461.060": (396, {"p461.003": 396}, DECIDED,
+                 "Tryphon, Barsauma and Onophrius, named after Anthony: " + _IR2),
+    "p462.001": (489, {"p461.048": 489}, DECIDED,
+                 "Eugenia and her family, named after Vahan of Goghtn: " + _IR2),
+    "p462.014": (189, {"p461.071": 189}, DECIDED,
+                 "Gregory the Theologian, named after Athanasius and Cyril: " + _IR2),
+    "p462.028": (26, {"p462.001": 26}, DECIDED,
+                 "Eugenius, Macarius, Valerius and Candidus, named after Eugenia: " + _IR2),
+    "p464.011": (21, {"p464.046": 21}, DECIDED,
+                 "Sargis, named after the Atomians: " + _IR2),
+    "p464.046": (25, {"p464.011": 25}, DECIDED,
+                 "The Atomians, named after Sargis: " + _IR2),
+    "p464.060": (44, {"p464.046": 21, "p462.050+p464.046": 23}, DECIDED,
+                 "The Sukiasians, named after the Atomians: " + _IR2 + "; on 23 of them, "
+                 "February 13, the Presentation's eve is read too (p462.050)"),
+    "p464.081": (22, {"p464.060": 22}, DECIDED,
+                 "The Voskians, named after the Sukiasians: " + _IR2),
+    "p465.030": (61, {"p464.046": 61}, DECIDED,
+                 "Mark the Bishop and Pionius, named after the Atomians: " + _IR2),
+    "p466.081": (22, {"p463.010": 22}, DECIDED, "First day of Lent: " + _IR12_PRESENTATION),
+    "p467.004": (16, {"p463.010": 16}, DECIDED, "Second day of Lent: " + _IR12_PRESENTATION),
+    "p467.009": (18, {"p463.010": 18}, DECIDED, "Third day of Lent: " + _IR12_PRESENTATION),
+    "p467.028": (22, {"p463.010": 22}, DECIDED, "Fourth day of Lent: " + _IR12_PRESENTATION),
+    "p467.032": (23, {"p463.010": 23}, DECIDED, "Fifth day of Lent: " + _IR12_PRESENTATION),
+    "p467.041": (42, {"p463.010": 21, "p464.046": 21}, DECIDED,
+                 "St. Theodore the General's Saturday, the sixth day of Lent. In section Ը "
+                 "(Easter March 29) the Presentation takes it (p573.054) and is read alone "
+                 "(inferred rule IR-12, its Scope, docs/sources/inferred-rules.md#ir-12); "
+                 "the Second Volume lays Theodore on the Atomians' Monday, named second "
+                 "(p573.049-050, printed «28» for the 26th; second_volume_laydown.tsv row "
+                 "Ը 01-26), where the Atomians' set is read, by " + _IR2 + ". 21 dates "
+                 "each"),
+    "p467.075": (11, {"p463.010": 11}, DECIDED, "Eighth day of Lent: " + _IR12_PRESENTATION),
+    "p467.084": (18, {"p463.010": 18}, DECIDED, "Ninth day of Lent: " + _IR12_PRESENTATION),
+    "p468.001": (14, {"p463.010": 14}, DECIDED, "Tenth day of Lent: " + _IR12_PRESENTATION),
+    "p468.010": (7, {"p463.010": 7}, DECIDED, "Eleventh day of Lent: " + _IR12_PRESENTATION),
+    "p468.091": (36, {"p468.030": 20, "p470.020": 16}, DECIDED,
+                 "St. John the Patriarch of Jerusalem's Saturday, the twentieth day of "
+                 "Lent. In section Ր (Easter April 22) the Annunciation takes Gregory the "
+                 "Illuminator's Saturday (p628.024-025), the Second Volume lays Gregory's "
+                 "descent into the pit on John's (p628.021-022, read there, p470.020) and "
+                 "joins John to Cyril of Jerusalem the week before, named second "
+                 "(p628.017-020, printed «7» for the 17th): 16 dates. In section Ա (Easter "
+                 "March 22) the Presentation takes Cyril's Saturday (p557.038) and the "
+                 "Second Volume joins John to Cyril on John's, named second (p557.039-044): "
+                 "4 dates. On those 20 Cyril's set is read (p468.030), by " + _IR2),
+    "p470.001": (6, {"p486.055": 6}, DECIDED, "31st day of Lent: " + _IR12_ANNUNCIATION),
+    "p470.006": (7, {"p486.055": 7}, DECIDED, "32nd day of Lent: " + _IR12_ANNUNCIATION),
+    "p470.012": (4, {"p486.055": 4}, DECIDED, "33rd day of Lent: " + _IR12_ANNUNCIATION),
+    "p470.057": (20, {"p486.055": 20}, DECIDED, "36th day of Lent: " + _IR12_ANNUNCIATION),
+    "p470.062": (23, {"p486.055": 23}, DECIDED, "37th day of Lent: " + _IR12_ANNUNCIATION),
+    "p470.066": (18, {"p486.055": 18}, DECIDED, "38th day of Lent: " + _IR12_ANNUNCIATION),
+    "p470.073": (22, {"p486.055": 22}, DECIDED, "39th day of Lent: " + _IR12_ANNUNCIATION),
+    "p470.079": (27, {"p486.055": 27}, DECIDED, "40th day of Lent: " + _IR12_ANNUNCIATION),
+    "p518.050": (157, {"p519.065": 157}, DECIDED,
+                 "The Third Sunday after the Transfiguration, when it is the Barekendan of "
+                 "the Assumption fast: «Կիւրակէին՝ որ է բարեկենդան» (p519.065); "
+                 + _BAREKENDAN),
+    "p526.090": (436, {"p527.053": 350, "p527.053+p527.062": 86}, DECIDED,
+                 "The Fourth Sunday after the Assumption, when it is the Barekendan of the "
+                 "Holy Cross fast (rubric p526.079-089: the Barekendan's proper, p527.053; "
+                 "with the Birth of the Virgin, p527.062, on 86); " + _BAREKENDAN),
+    "p527.007": (26, {"p462.028": 26}, DECIDED,
+                 "Andrew the General and his companions, named after Eugenius and his "
+                 "companions: " + _IR2),
+    "p546.051": (88, {"p545.082": 88}, DECIDED,
+                 "The third day of St. James of Nisibis's fast, a Wednesday, when it is "
+                 "December 9: the Conception is read alone, inferred rule IR-19 "
+                 "(docs/sources/inferred-rules.md#ir-19)"),
+    "p547.081": (259, {"p549.025": 259}, DECIDED,
+                 "The Fifth Sunday of Advent, when it is the last Sunday before the "
+                 "Nativity fast: «Իսկ ՚ի կիւրակէին» (p549.025); " + _BAREKENDAN),
+    # Days replaced under a joined id that names them after another canon (the canons
+    # column of docs/sources/print-observance-names.tsv). sacredtradition-discrepancies.md
+    # ST-08 records five of them, the site reading the first-named canon's set as we do;
+    # ST-21 the December 5 rows that name Nicholas first, where his own set is read. The
+    # Juliana-with-Abraham row (p563.055-059) is in neither.
+    "p540.034": (435, {"p540.016": 435}, DECIDED,
+                 "Severianus of Sebastia and Babylas, named after Hipparchus and his "
+                 "companions on the Second Volume's joined row «Հիպերիքեանց, - և "
+                 "Սեւերիանոսի» (p559.036-037 and its fellows): " + _IR2),
+    "p545.019": (521, {"p545.007": 521}, DECIDED,
+                 "Hakovik and Themistocles, named after Gennaro and Mercurius («Գենարիոսի "
+                 "... - և Յակովկայ», p568.035-037 and its fellows): " + _IR2),
+    "p545.060": (108, {"p535.036": 108}, DECIDED,
+                 "St. Nicholas of Myra, named after Gregory the Wonderworker on November 25 "
+                 "and on December 5 in section Ս («Գրիգորի եւ Նիկողայոսի», p568.018-021, "
+                 "p621.024-027): Gregory's set (p544.001), read through its twin p535.036, "
+                 "by " + _IR2 + " and its note «IR-2 applied to December 5»"),
+    "p547.026": (86, {"p547.010": 86}, DECIDED,
+                 "Theopemptus, Theonas and the four soldiers, named after Ignatius, Addai and "
+                 "Maruthas («- և Թէոպոմպայ», p637.044-049): " + _IR2),
+    "p547.045": (86, {"p544.023": 86}, DECIDED,
+                 "Indes, Domna and Clericus, named after Juliana and Basilla («Յուլիանեայ "
+                 "եւ Վասիլուհւոյ. - և Ինդոսի», p572.076-078): " + _IR2),
+    "p547.090": (79, {"p544.023": 79}, DECIDED,
+                 "Abraham and Khoren with Cosmas and Damian, named after Juliana and Basilla "
+                 "on the three-canon row «Յուլիանեայ ... - և Աբրահամու ... - և "
+                 "Աստուածատրոյ» (p563.055-059): " + _IR2),
+    "p548.010": (521, {"p547.090": 442, "p544.023": 79}, DECIDED,
+                 "St. Asdvadzadour (Theodore) the Martyr, named after Abraham and Khoren "
+                 "(«- և Աստուածատրոյ», p565.044-046 and its fellows: 442) and third on the "
+                 "row after Juliana and Basilla (p563.055-059: 79): " + _IR2),
+}
+# Printed days the whole-day check does not cover (own_days.uncovered), a limit accepted
+# for 3.0.0: 78 of the 368 governed days in 1924-2532. The row check still covers their
+# partial misses; a whole replacement of one of them is not seen. A change to either list
+# means the check covers other days than it did: say why. (Merging the first week of
+# Advent's duplicate ids, #142, anchored its five days, p543.053-081; the joined ids'
+# canons anchored the five read alone and joined, p540.016, p544.023, p545.007, p547.010
+# and p547.090.)
+# Their own kinds of day share no id (numbered Sundays, the Nativity-fast days, days read
+# under several saints' or fasts' ids): 22.
+NO_COMMON_ID = (
+    "p459.077", "p460.012", "p460.031", "p461.071", "p462.050", "p464.026", "p465.021",
+    "p517.037", "p524.030", "p524.060", "p525.053", "p527.042", "p535.036", "p545.054",
+    "p546.037", "p549.025", "p549.035", "p549.042", "p549.047", "p549.053", "p549.059",
+    "p549.080")
+# Their anchor is another printed day's anchor too (the numbered Wednesday and Friday
+# fasts, the Holy Cross's and the Holy Church's octave days): 56.
+SHARED_ANCHOR = (
+    "p459.091", "p460.005", "p460.020", "p460.026", "p460.040", "p460.046", "p464.074",
+    "p464.093", "p465.058", "p465.081", "p507.047", "p507.094", "p509.031", "p509.055",
+    "p511.029", "p511.047", "p512.027", "p512.047", "p516.072", "p517.001", "p517.077",
+    "p518.023", "p519.017", "p519.035", "p525.028", "p525.047", "p526.036", "p526.059",
+    "p527.030", "p533.051", "p533.071", "p534.001", "p534.021", "p534.041", "p534.060",
+    "p536.037", "p536.055", "p537.021", "p537.040", "p538.014", "p538.033", "p539.007",
+    "p539.028", "p540.028", "p540.046", "p541.010", "p541.032", "p542.015", "p542.035",
+    "p544.049", "p544.069", "p545.030", "p547.039", "p547.059", "p549.013", "p549.019")
+# Printed days no kind of day governs (own_days.unserved "ungoverned"): printed day ->
+# (how it is served, status, why). "twin <day>" is a governed day printing the same rows in
+# the same services and parts, read in full by its own kind of day (own_days.twins);
+# "not served" is a day nothing reads.
+UNGOVERNED = {
+    "p525.034": ("twin p506.012", DECIDED,
+                 "St. Jeremiah's Thursday prints the seventh day of Pentecost's four "
+                 "Midday readings (p506.012)"),
+    "p539.034": ("twin p461.071", DECIDED,
+                 "The Twelve Doctors' Saturday prints the four of Athanasius and Cyril "
+                 "(p461.071)"),
+    "p544.001": ("twin p535.036", DECIDED,
+                 "Gregory the Wonderworker's Saturday prints the four of the Thursday of "
+                 "the hierarchs Barlaam, Anthimus and Irenaeus (p535.036)"),
+    "p548.048": ("twin p458.063", DECIDED,
+                 "St. Stephen's second feast prints the Midday pair of January 7 "
+                 "(p458.063)"),
+}
+# Printed days some kind of day only borrows from (own_days.unserved "borrowers"):
+# printed day -> (how each borrowing kind is served, status, why). "twin <day>": it reads
+# its own printed day's twin there; "nine days": services.nine_days reads it by the print;
+# "not served": neither.
+BORROWERS = {
+    "p458.063": ("twin p548.048", DECIDED,
+                 "St. Stephen's day reads January 7's Liturgy pair, which is his own second "
+                 "feast's (p548.048)"),
+    "p506.012": ("twin p525.034", DECIDED,
+                 "St. Jeremiah's day reads the seventh day of Pentecost's Midday, which is "
+                 "his own Thursday's (p525.034)"),
+    "p523.001": ("nine days", DECIDED,
+                 "The Assumption's fourth and seventh days read its first day's by the "
+                 "rubric p524.087-093 (services.nine_days; docs/verification/chashots.md, "
+                 "the Assumption row)"),
+}
 
 
 def _printed_lines() -> set[str]:
@@ -348,8 +539,62 @@ class TestEveryServedReading(unittest.TestCase):
             f"{want.get(k)}" for k in sorted(set(got) | set(want)) if got.get(k) != want.get(k))
         self.assertEqual(got, want, "rows not served on some of their own kinds of day:\n"
                          + detail)
-        self.assertEqual(found["ungoverned"], [])
-        self.assertEqual(found["borrowers"], [])
+        self.assertEqual(found["ungoverned"], {k: v[0] for k, v in UNGOVERNED.items()})
+        self.assertEqual(found["borrowers"], {k: v[0] for k, v in BORROWERS.items()})
+
+    def test_no_printed_day_is_replaced_whole_but_those_listed(self):
+        # Each printed day on every date that carries its anchor (own_days.displaced): a
+        # date that reads none of its rows must be listed, with its rule, and nothing else.
+        found = own_days.displaced(_days())
+        got = {k: (sum(v["instead"].values()), v["instead"]) for k, v in found.items()}
+        want = {k: v[:2] for k, v in WHOLE_DAY_REPLACED.items()}
+        names = engine._OBSERVANCE_CATALOG
+
+        def said(k):
+            v = found.get(k)
+            if v is None:
+                return "not replaced"
+            anchors = ", ".join(f"{i} ({names.get(i, {}).get('en')})" for i in v["anchors"])
+            return (f"{sum(v['instead'].values())} of {sum(v['instead'].values()) + v['own']} "
+                    f"dates carrying {anchors}, first {v['first']}, read instead "
+                    f"{v['instead']}")
+        detail = "\n".join(f"  {k}: found {said(k)}; listed {want.get(k)}"
+                           for k in sorted(set(got) | set(want), key=services._ordinal)
+                           if got.get(k) != want.get(k))
+        self.assertEqual(got, want, "printed days replaced whole on some of their own "
+                         "dates:\n" + detail)
+
+    def test_the_whole_day_check_leaves_out_only_the_days_listed(self):
+        register = services.Register()
+        own, _ = own_days.own_kinds(own_days.pairings(_days(), register), register)
+        left = own_days.uncovered(own, _days())
+        self.assertEqual(left["no common id"], list(NO_COMMON_ID))
+        self.assertEqual(left["shared"], list(SHARED_ANCHOR))
+
+    def test_a_joined_id_lists_its_canons_first_named_first(self):
+        # names.canons: each canon a printed day of the register, two at least, and the
+        # first the one the joined id's own kinds of day read (IR-2: the first-named
+        # canon's readings), itself or through its twin; no other canon is read there.
+        register = services.Register()
+        pairs = own_days.pairings(_days(), register)
+        twin = {d: how.split()[1] for d, how in own_days.unserved(_days())["ungoverned"].items()
+                if how.startswith("twin ")}
+        canons = names.canons()
+        own, _ = own_days.own_kinds(pairs, register)
+        self.assertEqual(len(canons), 7)
+        for joined, days in canons.items():
+            with self.subTest(joined):
+                self.assertGreaterEqual(len(days), 2)
+                # Every canon after the first gives the joined id an id to carry, so the
+                # guard sees it replaced (the first is read: Gregory's, p544.001, has no
+                # kind of day of its own and gives none).
+                for day in days[1:]:
+                    self.assertTrue(own_days.canon_ids(own, day, canons), day)
+                self.assertLessEqual(set(days), set(register.blocks))
+                read = {register.rows[i].day for key, p in pairs.items() if joined in key[1]
+                        for i in own_days._placed(p)[1]}
+                self.assertIn(twin.get(days[0], days[0]), read)
+                self.assertFalse(read & set(days[1:]))
 
     def test_the_listed_rows_say_why(self):
         for k, (n, how, status, why) in NOT_SERVED_ON_ITS_DAY.items():
@@ -358,6 +603,21 @@ class TestEveryServedReading(unittest.TestCase):
             self.assertTrue(why, k)
             if status == KNOWN_OPEN:
                 self.assertRegex(why, r"#\d+", f"{k}: an open gap names its issue")
+
+    def test_the_listed_days_say_why(self):
+        listed = [(k, status, why) for k, (_, _, status, why) in WHOLE_DAY_REPLACED.items()]
+        listed += [(k, status, why) for table in (UNGOVERNED, BORROWERS)
+                   for k, (_, status, why) in table.items()]
+        for k, status, why in listed:
+            self.assertRegex(k, r"^p\d{3}\.\d{3}$", k)
+            self.assertIn(status, (DECIDED, KNOWN_OPEN), k)
+            self.assertTrue(why, k)
+            if status == KNOWN_OPEN:
+                self.assertRegex(why, r"#\d+", f"{k}: an open gap names its issue")
+        for k, (n, instead, _, _) in WHOLE_DAY_REPLACED.items():
+            self.assertEqual(n, sum(instead.values()), k)
+        for k, (how, _, _) in list(UNGOVERNED.items()) + list(BORROWERS.items()):
+            self.assertRegex(how, r"^((twin p\d{3}\.\d{3}|nine days|not served)(/|$))+$", k)
 
     def test_the_guard_pairs_each_day_as_the_projection_does(self):
         # own_days.pairings applies services.paired_days's rules itself, to see each row

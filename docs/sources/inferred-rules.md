@@ -812,7 +812,7 @@ Wednesday or Friday outside the fast-free seasons, or a weekday of Lent (Holy We
 included), of the Holy Cross fast or of Advent's first week. A Saturday never has one in the print: its own readings are a saint's or a feast's, with a
 Liturgy, even inside a fast (p467.041–059, p470.024–026; the week after Pentecost is "five
 days" of fast, p504.040–043). A feast on a Saturday meets a saint, not a fast day, and the Second
-Volume moves the saint (p557.038–044; p628.021–025). Lazarus Saturday and Great Saturday
+Volume moves the saint (p557.038–044; p628.021–025). When the Presentation takes St. Theodore the General's Saturday (p467.041), the Second Volume lays him on the Atomians' Monday, named second (p573.049–054); when it takes Cyril of Jerusalem's, or the Annunciation takes Gregory the Illuminator's, the Second Volume joins St. John the Patriarch of Jerusalem (p468.091) to Cyril, named second (p557.038–044, p628.017–025). By IR-2 neither saint's readings are read there (`WHOLE_DAY_REPLACED` in `tests/test_reading_services.py`). Lazarus Saturday and Great Saturday
 are governed by the Annunciation's canon (p487.009–028), with IR-11 for Lazarus Saturday's Midday. This rests on the structure of the
 services, not on the fasting: the print speaks of "the Saturdays of this fast"
 (p467.042–046), and all seven Օրացոյց editions number the Saturdays of Lent as days of
