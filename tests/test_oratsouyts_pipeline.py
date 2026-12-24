@@ -29,10 +29,9 @@ class TestOratsouytsPipeline(unittest.TestCase):
         reconciliations = load_runtime_reconciliation_allowlist(
             RUNTIME_RECONCILIATION_PATH
         )
-        self.assertEqual(
-            [(row["date"], row["field"]) for row in reconciliations],
-            [("2018-07-28", "saint_classes")],
-        )
+        # Empty since main serves ``gregory_the_theologian`` on 2018-07-28, the one
+        # difference it used to permit.
+        self.assertEqual(reconciliations, [])
 
     def test_source_discovery_rejects_missing_extra_and_renamed_years(self):
         manifest = {

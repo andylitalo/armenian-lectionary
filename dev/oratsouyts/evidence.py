@@ -567,29 +567,18 @@ def explicit_positive_mismatches(
     """Compare source-positive facts with a runtime ``Calendar`` response.
 
     Unknown source fields are intentionally ignored.  This avoids interpreting a
-    source omission as a contradiction.
+    source omission as a contradiction. The evidence fields and the served ``Calendar``
+    keys have the same names.
     """
 
-    key_map = {
-        "weekday": "Weekday",
-        "is_sunday": "Is Sunday",
-        "is_dominical": "Is Dominical",
-        "is_fast_day": "Is Fast Day",
-        "fast_context": "Fast Context",
-        "is_saints_day": "Is Saints Day",
-        "saint_classes": "Saint Classes",
-        "is_cross_feast": "Is Cross Feast",
-        "is_marian_feast": "Is Marian Feast",
-        "is_memorial": "Is Memorial",
-    }
     mismatches: List[Dict[str, object]] = []
     facts = evidence["facts"]
-    for source_key, runtime_key in key_map.items():
-        source_value = facts[source_key]["value"]
+    for field, fact in facts.items():
+        source_value = fact["value"]
         if source_value is None:
             continue
-        runtime_value = runtime_calendar.get(runtime_key)
-        if source_key == "saint_classes":
+        runtime_value = runtime_calendar.get(field)
+        if field == "saint_classes":
             missing = sorted(set(source_value) - set(runtime_value or []))
             if not missing:
                 continue
@@ -600,11 +589,11 @@ def explicit_positive_mismatches(
             detail = {}
         mismatches.append(
             {
-                "field": source_key,
+                "field": field,
                 "source_value": source_value,
                 "runtime_value": runtime_value,
-                "source_basis": facts[source_key]["basis"],
-                "source_evidence": facts[source_key]["evidence"],
+                "source_basis": fact["basis"],
+                "source_evidence": fact["evidence"],
                 **detail,
             }
         )

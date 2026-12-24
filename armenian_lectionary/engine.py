@@ -30,6 +30,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 from . import alignment as _alignment
+from . import calendar_facts as _calendar_facts
 from .book_names import served_citation, served_head, source_citation
 from .observance_catalog import ObservanceCatalog
 from .observance_name import OBSERVANCE_SEP, ObservanceName
@@ -3942,124 +3943,20 @@ def _serve_book_names(result: dict) -> dict:
 # Public API
 # --------------------------------------------------------------------------- #
 
-# ``Calendar`` response metadata is intentionally a small set of routing facts, not a
-# service-proper selector.  Values are canonical, language-independent identifiers so a
-# consumer does not have to re-classify the translated ``Liturgical Day`` string.
-_SAINT_SIGNAL_RE = re.compile(
-    r"(?:\b(?:saints?|saintly|apostles?|prophets?|martyrs?|martyred|patriarchs?|"
-    r"bishops?|catholicos|evangelists?|holy fathers|holy virgins|holy archangels|"
-    r"holy disciples|holy translators|holy doctors?|children of bethlehem)\b|"
-    r"\bst\.(?=\s|$))",
-    re.IGNORECASE,
-)
-
+# ``Calendar``: facts about the DATE, beside the per-observance marks of ``Observances``. A
+# small set of routing facts, not a selector of service propers. The observance tables are
+# in calendar_facts.py, keyed on ids; what follows is the date arithmetic.
 _WEEKDAY_NAMES = (
     "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
 )
-
-_CROSS_FEAST_PHRASES = (
-    "appearance of the holy cross",
-    "exaltation of the holy cross",
-    "feast of the holy cross",
-    "discovery of the holy cross",
-)
-
-_MARIAN_FEAST_PHRASES = (
-    "annunciation to the virgin mary",
-    "birth of holy virgin mary",
-    "conception of the holy virgin mary",
-    "presentation of the holy mother of god",
-    "discovery of st. mary's box",
-    "discovery of the box of the holy mother of god",
-    "discovery of the belt of the holy mother of god",
-)
-
-_SAINT_CLASS_PATTERNS = (
-    ("apostle", re.compile(
-        r"\b(?:apostles?|evangelists?|holy disciples|disciples?)\b", re.I)),
-    ("prophet", re.compile(r"\bprophets?\b", re.I)),
-    ("martyr", re.compile(
-        r"\b(?:martyrs?|martyred|witness|hripsime|sargis the warrior|atom and his "
-        r"soldiers|sukiasians|voskians|ghevond the priest|callistratus|cyricus|"
-        r"eugeni(?:os|us))\b", re.I)),
-    ("hierarch", re.compile(
-        r"\b(?:patriarchs?|bishops?|catholicos|john chrysostom|"
-        r"athanasius and cyril)\b", re.I)),
-    ("vartapet", re.compile(
-        r"\b(?:doctors? of (?:the )?church|theologian|holy translators|"
-        r"john of vorotan|gregory of tatev)\b", re.I)),
-    ("monastic", re.compile(r"\b(?:hermits?|monks?|holy fathers of egypt)\b", re.I)),
-    ("virgin", re.compile(r"\b(?:virgins?|hripsime|sandoukht|gayiane)\b", re.I)),
-    ("illuminator", re.compile(r"\bgregory the illuminator\b", re.I)),
-    ("hripsimian", re.compile(r"\bhripsime\b", re.I)),
-)
-
-
-def _calendar_components(liturgical_day: str) -> tuple:
-    """Canonical English observance components, stripped of display punctuation."""
-    return tuple(
-        component.strip().strip(". ").casefold()
-        for component in liturgical_day.split(_OBSERVANCE_SEP)
-        if component.strip()
-    )
-
-
-def _is_cross_feast(components: tuple) -> bool:
-    # "Sunday after the Holy Cross" and a fast/eve *named for* the Cross describe
-    # calendar position, not a Cross feast.  Require an explicit feast identity.
-    return any(
-        any(phrase in component for phrase in _CROSS_FEAST_PHRASES)
-        for component in components
-    )
-
-
-def _is_marian_feast(components: tuple) -> bool:
-    for component in components:
-        if any(phrase in component for phrase in _MARIAN_FEAST_PHRASES):
-            return True
-        # The Assumption itself and its nine-day observance retain Marian identity.
-        # Later Sundays merely positioned "after Assumption" do not.
-        if component.startswith("assumption of "):
-            return True
-        if re.match(
-                r"^(?:second|third|fourth|fifth|sixth|seventh|ninth) day of "
-                r"(?:the )?assumption\b", component):
-            return True
-        if re.match(r"^second sunday after (?:the )?assumption\b", component):
-            return True
-    return False
-
-
-def _saint_text(components: tuple) -> str:
-    """Return only components that can carry a saints' commemoration.
-
-    This excludes fast eves and Marian feast identities: both can contain words such
-    as ``Saint`` or ``Virgin`` without making the date a saints-day branch.
-    """
-    parts = []
-    for component in components:
-        if component.startswith("eve of fast"):
-            continue
-        if any(phrase in component for phrase in _MARIAN_FEAST_PHRASES):
-            continue
-        if component.startswith("feast of dedication of holy etchmiadzin"):
-            continue
-        if component.startswith("remembrance of the ten virgins"):
-            continue
-        if (_SAINT_SIGNAL_RE.search(component)
-                or component.startswith("commemoration of ") and " fathers " in component
-                or component.startswith("feast of all saints")
-                or component.startswith("beheading of st. john")):
-            parts.append(component)
-    return _OBSERVANCE_SEP.join(parts)
 
 
 def _date_fast_context(target_date: datetime.date):
     """Return a calendar-math fast window, independently of display-title rank.
 
     Fixed or movable feasts can replace the English display title without erasing
-    the underlying fast.  These windows are corroborated by every available annual
-    Oratsouyts; Varaga Cross and St James are the two contexts not previously exposed.
+    the underlying fast. The windows agree with every fast day the thirteen audited
+    Etchmiadzin Oratsouyts editions print (reports/oratsouyts_coverage.md).
     """
     easter = calculate_gregorian_easter(target_date.year)
     e_off = (target_date - easter).days
@@ -4097,26 +3994,21 @@ def _date_fast_context(target_date: datetime.date):
     return None
 
 
-def _is_fast_day(target_date: datetime.date, liturgical_day: str,
-                 date_context) -> bool:
-    """Whether the calendar designates this date itself as a fast day."""
+def _is_fast_day(target_date: datetime.date, ids: list, date_context) -> bool:
+    """Whether the date itself is a fast day.
+
+    Inside a fast window every day but Sunday is one, whatever feast falls on it (IR-25,
+    tier 1). Outside, the weekly fast is one where the engine serves it, so the feasts and
+    seasons that lift it (tiers 2 and 3) are decided once, by the position rules.
+    """
     if date_context is not None:
-        # Great Lent includes Saturdays but none of its Sundays.  Other named
-        # windows are five weekdays; the Nativity span can contain a Sunday.
         return target_date.weekday() != 6
-    label = liturgical_day.casefold()
-    if "fast day" in label or re.search(r"\bday of (?:the )?fast\b", label):
-        return True
-    if "begining of the fast" in label or "beginning of the fast" in label:
-        return True
-    if (target_date.weekday() in (2, 4)
-            and label == "(movable ordinary-time reading)"):
-        return True
-    return False
+    return any(i in _calendar_facts.WEEKLY_FASTS for i in ids)
 
 
-def _fast_context(date_context, is_fast_day: bool) -> str:
-    """Return a canonical fast context without turning every context into a fast day."""
+def _fast_context(date_context, is_fast_day: bool) -> Optional[str]:
+    """The fast the date belongs to. Great Lent holds its Sundays, which are not fast days;
+    a Sunday inside the Fast of the Nativity has no context."""
     if date_context in ("great_lent", "holy_week"):
         return date_context
     if not is_fast_day:
@@ -4124,70 +4016,38 @@ def _fast_context(date_context, is_fast_day: bool) -> str:
     return date_context or "weekly_fast"
 
 
-def _is_dominical(target_date: datetime.date, liturgical_day: str, season: str,
-                   is_cross_feast: bool, is_marian_feast: bool) -> bool:
-    """Whether the date carries Sunday/Dominical identity.
+def _calendar(target_date: datetime.date, observances: list) -> Optional[dict]:
+    """The ``Calendar`` of a date whose served ``Observances`` are ``observances``.
 
-    Multiple identities may be true on a collision day; this function reports facts
-    and deliberately does not encode an office-specific precedence rule.
+    ``None`` when the day did not resolve (``Observances`` is ``[]``, as on a thin
+    checkout with no catalog): every fact but the weekday rests on the ids, and ``False``
+    would claim something the engine does not know.
     """
-    if target_date.weekday() == 6 or is_cross_feast or is_marian_feast:
-        return True
-    label = liturgical_day.casefold()
-    if season in ("Easter", "Eastertide (Hinank)"):
-        return True
-    return any(
-        phrase in label
-        for phrase in (
-            "our lord", "resurrection", "pentecost", "ascension",
-            "transfiguration", "nativity", "theophany", "feast of holy church",
-            "feast of the holy church", "feast of the new holy church",
-            "dedication of holy etchmiadzin",
-        )
-    ) and not any(
-        phrase in label for phrase in (
-            "fast of nativity", "fast of the nativity",
-            "fast of transfiguration", "fast of the transfiguration",
-        )
-    )
-
-
-def _calendar_attributes(target_date: datetime.date, liturgical_day: str,
-                         season: str) -> dict:
-    """Build the language-independent calendar facts in the public response."""
-    components = _calendar_components(liturgical_day)
-    cross = _is_cross_feast(components)
-    marian = _is_marian_feast(components)
-    saint_text = _saint_text(components)
-    genocide_martyrs = (
-        (target_date.month, target_date.day) == (4, 24)
-        and target_date.year >= 2016
-    )
-    is_saints_day = bool(saint_text) or genocide_martyrs
-    saint_classes = [
-        name for name, pattern in _SAINT_CLASS_PATTERNS
-        if is_saints_day and pattern.search(saint_text)
-    ]
-    if genocide_martyrs and "martyr" not in saint_classes:
-        saint_classes.append("martyr")
+    if not observances:
+        return None
+    ids = [o["id"] for o in observances]
+    cross = any(i in _calendar_facts.CROSS_FEASTS for i in ids)
+    marian = any(i in _calendar_facts.MARIAN_FEASTS for i in ids)
+    classes = _calendar_facts.saint_classes(ids, target_date)
     date_context = _date_fast_context(target_date)
-    fast_day = _is_fast_day(target_date, liturgical_day, date_context)
+    fast_day = _is_fast_day(target_date, ids, date_context)
+    sunday = target_date.weekday() == 6
+    easter_offset = (target_date - calculate_gregorian_easter(target_date.year)).days
     return {
-        "Weekday": _WEEKDAY_NAMES[target_date.weekday()],
-        "Is Sunday": target_date.weekday() == 6,
-        "Is Dominical": _is_dominical(
-            target_date, liturgical_day, season, cross, marian),
-        "Is Fast Day": fast_day,
-        "Fast Context": _fast_context(date_context, fast_day),
-        "Is Saints Day": is_saints_day,
-        "Saint Classes": saint_classes,
-        "Is Cross Feast": cross,
-        "Is Marian Feast": marian,
-        "Is Memorial": (
-            "remembrance of the dead" in liturgical_day.casefold()
-            or "saints vardan the general" in liturgical_day.casefold()
-        ),
+        "weekday": _WEEKDAY_NAMES[target_date.weekday()],
+        "is_sunday": sunday,
+        "is_dominical": (
+            sunday or cross or marian or 0 <= easter_offset <= 49
+            or any(i in _calendar_facts.DOMINICAL_OBSERVANCES for i in ids)),
+        "is_fast_day": fast_day,
+        "fast_context": _fast_context(date_context, fast_day),
+        "is_saints_day": classes is not None,
+        "saint_classes": classes or [],
+        "is_cross_feast": cross,
+        "is_marian_feast": marian,
+        "is_memorial": any(i in _calendar_facts.MEMORIALS for i in ids),
     }
+
 
 # The Remembrance of the Armenian Genocide (1915) is a fixed CIVIL-date
 # The Remembrance of the Holy Martyrs of the Armenian Genocide is a fixed CIVIL-date
@@ -4955,10 +4815,14 @@ def compute_armenian_lectionary(target_date: datetime.date,
                    in the calendar (see "Commemorations are marked per observance id")
 
     Neither is the other's negation: they are both true on a named Lenten Sunday and both
-    false on an ordinal-day label. Nor are they claims about the DATE -- ``is_fast`` says nothing
-    about whether today is a fast day, which needs the feast/fast precedence rules this
-    engine does not implement, and which 701 days in range answer differently from any
-    single component. **A new observance attribute is a new key here, never a new field.**
+    false on an ordinal-day label. Nor are they claims about the DATE: whether today is a fast
+    day is ``Calendar["is_fast_day"]``. **A new observance attribute is a new key here, never a new field.**
+
+    ``Calendar`` holds the facts of the DATE, language-independent: ``weekday``,
+    ``is_sunday``, ``is_dominical``, ``is_fast_day``, ``fast_context``, ``is_saints_day``,
+    ``saint_classes``, ``is_cross_feast``, ``is_marian_feast`` and ``is_memorial``. They are
+    independent, and several may be true at once. It is ``None`` when ``Observances`` is
+    ``[]``. Each key is defined in ``docs/calendar-characteristics.md``.
 
     ``ObservanceIds`` is the id projection of ``Observances`` -- the same ids, in the same
     order, kept as its own field because it is the published 2.0.0 key.
@@ -4999,8 +4863,6 @@ def compute_armenian_lectionary(target_date: datetime.date,
             target_date),
         target_date, readings)
     result["Mode"] = calculate_liturgical_mode(target_date)
-    result["Calendar"] = _calendar_attributes(
-        target_date, result["Liturgical Day"], result["Season"])
     # Keyed here to keep the response's key order; built below, from the print's citations.
     result["ReadingsRefs"] = []
     result["Services"] = []
@@ -5009,6 +4871,7 @@ def compute_armenian_lectionary(target_date: datetime.date,
     # language (see tests.test_observance_ids.TestObservanceIdsAreLanguageIndependent).
     result["Observances"] = _observances(result["Liturgical Day"])
     result["ObservanceIds"] = _ids_of(result["Observances"])
+    result["Calendar"] = _calendar(target_date, result["Observances"])
     # A joined day's second proper, by an inferred rule (IR-4, IR-23, IR-24): keyed on the
     # ids, and read by every register after it.
     _serve_joined_days(result)

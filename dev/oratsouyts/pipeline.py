@@ -52,15 +52,17 @@ _SOURCE_FIELD_ORDER = (
     "is_marian_feast",
     "is_memorial",
 )
-_RUNTIME_FIELD_KEYS = {
-    "is_fast_day": "Is Fast Day",
-    "fast_context": "Fast Context",
-    "is_saints_day": "Is Saints Day",
-    "saint_classes": "Saint Classes",
-    "is_cross_feast": "Is Cross Feast",
-    "is_marian_feast": "Is Marian Feast",
-    "is_memorial": "Is Memorial",
-}
+# The fields the CI fixture records and an allowlist entry may name. They have the served
+# ``Calendar`` keys' own names.
+_FIXTURE_FIELDS = (
+    "is_fast_day",
+    "fast_context",
+    "is_saints_day",
+    "saint_classes",
+    "is_cross_feast",
+    "is_marian_feast",
+    "is_memorial",
+)
 
 
 class PipelineError(RuntimeError):
@@ -141,7 +143,7 @@ def load_runtime_reconciliation_allowlist(
             rationale = str(row["rationale"])
         except (KeyError, TypeError, ValueError) as exc:
             raise PipelineError("Invalid reconciliation allowlist row: %r" % row) from exc
-        if field not in _RUNTIME_FIELD_KEYS or not rationale.strip():
+        if field not in _FIXTURE_FIELDS or not rationale.strip():
             raise PipelineError("Invalid reconciliation field/rationale: %r" % row)
         entries.append(
             {
@@ -259,28 +261,28 @@ def _expectations_fixture(
     cases: List[Dict[str, object]] = []
     for evidence in evidence_records:
         expected = {
-            runtime_key: evidence["facts"][source_key]["value"]
-            for source_key, runtime_key in _RUNTIME_FIELD_KEYS.items()
-            if evidence["facts"][source_key]["value"] is not None
+            field: evidence["facts"][field]["value"]
+            for field in _FIXTURE_FIELDS
+            if evidence["facts"][field]["value"] is not None
         }
         if expected:
             cases.append({"date": evidence["date"], "expected": expected})
     reconciled = [
         {
             "date": mismatch["date"],
-            "field": _RUNTIME_FIELD_KEYS[mismatch["field"]],
+            "field": mismatch["field"],
             "source_value": mismatch["source_value"],
             "runtime_value": mismatch["runtime_value"],
         }
         for mismatch in reviewed_reconciliations
-        if mismatch["field"] in _RUNTIME_FIELD_KEYS
+        if mismatch["field"] in _FIXTURE_FIELDS
     ]
     return {
         "schema_version": SCHEMA_VERSION,
         "source_manifest_sha256": source_manifest_sha256,
         "reconciliation_allowlist_sha256": reconciliation_allowlist_sha256,
         "comparison_semantics": {
-            "Saint Classes": "source list must be a subset of runtime list",
+            "saint_classes": "source list must be a subset of runtime list",
             "other_fields": "exact equality",
         },
         "cases": cases,
@@ -648,19 +650,19 @@ def _reconciliation_markdown(audit: Mapping[str, object]) -> str:
             "- Define the non-Sunday Dominical occurrence taxonomy; never substitute the dagger.",
             "- Consider whether the national memorial attached to Vardanants also needs "
             "a narrower subtype; its explicit marker is already retained in public "
-            "`Is Memorial`.",
+            "`is_memorial`.",
             "- Add reviewed canonical identity mappings where a saint class is biographical "
             "rather than explicit in the annual title.",
             "- Expand the Armenian descriptor patterns for declined or extraction-spaced "
-            "forms such as `առաքելոցն` and `միայնակեցւոյն`; the runtime currently derives "
-            "those classes from the canonical English identity, but the independent source "
+            "forms such as `առաքելոցն` and `միայնակեցւոյն`; the runtime states those classes "
+            "per observance id (`armenian_lectionary/calendar_facts.py`), but the source "
             "evidence parser does not yet corroborate them.",
             "- Decide whether `illuminator` names only Saint Gregory himself or also his "
-            "family and descendants. The current English-title matcher classifies the July "
-            "25 sons-and-grandsons commemoration because its possessive title contains "
-            "`Gregory the Illuminator`.",
-            "- Reconcile annual omissions of fast markers around Assumption and Cross "
-            "post-feasts before treating those omissions as negative assertions.",
+            "family and descendants. Until decided, his sons and grandsons (July 25, 2026) "
+            "are a saints' day with no class.",
+            "- Fast markers these editions omit around the Assumption and Cross post-feasts "
+            "are decided by inferred rule IR-25 (`docs/sources/inferred-rules.md`): the "
+            "weekly fast is lifted there. The audit still compares positive facts only.",
             "",
         ]
     )

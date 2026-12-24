@@ -68,7 +68,7 @@ These are positive source assertions that differ even though the current English
 
 | Runtime identity | Field | Source variants |
 |---|---|---|
-| Holy Fathers Saints Athanasius and Cyril of Alexandria | `saint_classes` | `['hierarch']` in 2013, 2014, 2016, 2017, 2019, 2020, 2022, 2023, 2024, 2025; `['hierarch', 'vartapet']` in 2018 |
+| — | — | — |
 
 ## April 24 editorial change point
 
@@ -96,19 +96,17 @@ This comparison is directional: it reports when the source explicitly says a fac
 
 | Field | Mismatched source records |
 |---|---:|
-| `saint_classes` | 1 |
 
 Representative records (the complete list is in `.work/oratsouyts/reconciliation.json`):
 
 | Date | Field | Source | Runtime | Calendar clause |
 |---|---|---|---|---|
-| 2018-07-28 | `saint_classes` | `['hierarch', 'vartapet']` | `['hierarch']` | Սրբոց հայրապետացն Աթանասի եւ Կիւրղի եւ Գրիգորի Աստուածաբանին: |
 
 ## Review decisions still required
 
 - Define the non-Sunday Dominical occurrence taxonomy; never substitute the dagger.
-- Consider whether the national memorial attached to Vardanants also needs a narrower subtype; its explicit marker is already retained in public `Is Memorial`.
+- Consider whether the national memorial attached to Vardanants also needs a narrower subtype; its explicit marker is already retained in public `is_memorial`.
 - Add reviewed canonical identity mappings where a saint class is biographical rather than explicit in the annual title.
-- Expand the Armenian descriptor patterns for declined or extraction-spaced forms such as `առաքելոցն` and `միայնակեցւոյն`; the runtime currently derives those classes from the canonical English identity, but the independent source evidence parser does not yet corroborate them.
-- Decide whether `illuminator` names only Saint Gregory himself or also his family and descendants. The current English-title matcher classifies the July 25 sons-and-grandsons commemoration because its possessive title contains `Gregory the Illuminator`.
-- Reconcile annual omissions of fast markers around Assumption and Cross post-feasts before treating those omissions as negative assertions.
+- Expand the Armenian descriptor patterns for declined or extraction-spaced forms such as `առաքելոցն` and `միայնակեցւոյն`; the runtime states those classes per observance id (`armenian_lectionary/calendar_facts.py`), but the source evidence parser does not yet corroborate them.
+- Decide whether `illuminator` names only Saint Gregory himself or also his family and descendants. Until decided, his sons and grandsons (July 25, 2026) are a saints' day with no class.
+- Fast markers these editions omit around the Assumption and Cross post-feasts are decided by inferred rule IR-25 (`docs/sources/inferred-rules.md`): the weekly fast is lifted there. The audit still compares positive facts only.

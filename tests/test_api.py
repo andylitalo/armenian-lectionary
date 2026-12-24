@@ -38,16 +38,16 @@ class TestReadingsAPI(unittest.TestCase):
 
     def test_calendar_object_survives_json_boundary_in_both_languages(self):
         expected = {
-            "Weekday": "Monday",
-            "Is Sunday": False,
-            "Is Dominical": True,
-            "Is Fast Day": False,
-            "Fast Context": None,
-            "Is Saints Day": False,
-            "Saint Classes": [],
-            "Is Cross Feast": False,
-            "Is Marian Feast": True,
-            "Is Memorial": True,
+            "weekday": "Monday",
+            "is_sunday": False,
+            "is_dominical": True,
+            "is_fast_day": False,
+            "fast_context": None,
+            "is_saints_day": False,
+            "saint_classes": [],
+            "is_cross_feast": False,
+            "is_marian_feast": True,
+            "is_memorial": True,
         }
         for language in ("en", "hy"):
             with self.subTest(language=language):
