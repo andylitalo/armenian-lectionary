@@ -36,7 +36,7 @@ does, through each printed day's *anchor*:
   Saturday, p467.041, is always the sixth day of Lent). An id that is the anchor of two
   printed days anchors neither: the numbered Wednesday and Friday fasts, and the Holy
   Cross's and the Holy Church's octave days, are not checked this way (``anchors``).
-- A joined id, one that packs canons the First Volume gives apart (Hipparchus's with
+- A joined id, one id for canons the First Volume gives apart (Hipparchus's with
   Severianus's, read as Hipparchus's by IR-2), carries the ids of each of its canons
   (``components``), read from the ``canons`` column of
   ``docs/sources/print-observance-names.tsv`` (``names.canons``): the ids its canon's own
@@ -193,10 +193,15 @@ def components(own: dict, canons: dict | None = None) -> dict[str, set]:
     out: dict[str, set] = defaultdict(set)
     for joined, days in canons.items():
         for day in days:
-            plain = [set(k[1]) for k in own.get(day, []) if not set(k[1]) & set(canons)]
-            if plain:
-                out[joined] |= set.intersection(*plain)
+            out[joined] |= canon_ids(own, day, canons)
     return dict(out)
+
+
+def canon_ids(own: dict, day: str, canons: dict) -> set:
+    """The ids a canon's printed day gives a joined id: those all its own kinds of day share
+    that carry no joined id (``canons``' keys)."""
+    plain = [set(k[1]) for k in own.get(day, []) if not set(k[1]) & set(canons)]
+    return set.intersection(*plain) if plain else set()
 
 
 def _carried(ids, comp: dict) -> set:

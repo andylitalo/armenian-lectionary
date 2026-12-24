@@ -4,10 +4,12 @@
 ``dev/observance_name_review.tsv``: the Armenian name we serve (``approved_hy``), the print's
 wording of the same observance (``print_hy``) and the lines it stands on, a class saying how
 the two differ, and, on a row this check corrected because sacredtradition.am slipped and the
-print governs, the name served before (``was_hy``). On a joined id, one that packs canons the
-First Volume gives apart (a Second Volume row's «A, - և B»), ``canons`` lists the First Volume
-printed day of each canon (the register's ``day``, its heading line), in the print's order,
-joined by ``; ``; it is empty on every other id. ``dev/print_pass/own_days.py`` reads it, so
+print governs, the name served before (``was_hy``). On a joined id, one id for canons the First
+Volume gives apart, each with readings of its own (most often a Second Volume row's «A, - և B»;
+November 25's «Գրիգորի եւ Նիկողայոսի», p568.018, joins them with «եւ»), ``canons`` lists the
+First Volume printed day of each canon (the register's ``day``, its heading line), in the
+print's order, joined by ``; ``; it is empty on every other id. Every row that marks a join
+must list them (``needs_canons``). ``dev/print_pass/own_days.py`` reads it, so
 that a date carrying a joined id counts for each of its canons. The table is curated by hand;
 this module checks it.
 
@@ -226,6 +228,21 @@ def read_table(path: str = TABLE) -> list[dict]:
 
 
 _CANON = re.compile(r"^p\d{3}\.\d{3}$")
+# The print's mark of a join, in the Second Volume's rows: «A, - և B».
+_JOIN = re.compile(r"-\s*[եէ]?և|-\s*եւ")
+# Joined ids whose class (S) and wording do not say so: the First Volume heading names
+# Asdvadzadour with Abraham and Khoren in one sentence (p527.037-040), though each has his
+# own readings (p547.090, p548.010); November 25 joins Gregory and Nicholas with «եւ»
+# (p568.018), each with his own (p544.001, p545.060).
+JOINED_WITHOUT_A_MARK = frozenset({"abraham_and_khoren_moneyless_with_asdvadzadour",
+                                   "gregory_and_nicholas_wonderworkers"})
+
+
+def needs_canons(row: dict) -> bool:
+    """A row whose id is joined: a composite (class C), one whose print wording carries the
+    print's «- և», or one of ``JOINED_WITHOUT_A_MARK``."""
+    return (row["class"] == "C" or bool(_JOIN.search(row["print_hy"]))
+            or row["id"] in JOINED_WITHOUT_A_MARK)
 
 
 def canons(rows: list[dict] | None = None) -> dict[str, list[str]]:
@@ -280,8 +297,10 @@ def problems(rows: list[dict], served: dict[str, str], book: Book | None = None)
         if packed and (len(packed) < 2 or len(set(packed)) < len(packed)
                        or not all(_CANON.match(c) for c in packed)):
             out.append(f"{i}: canons must name two printed days at least, once each")
-        if cls == "C" and not packed:
-            out.append(f"{i}: a composite (class C) lists its canons")
+        if needs_canons(r) and not packed:
+            out.append(f"{i}: a joined id lists its canons")
+        if packed and not needs_canons(r):
+            out.append(f"{i}: canons on an id that is not joined")
         if book is not None:
             try:
                 if not found_in_print(book, r):

@@ -186,8 +186,10 @@ WHOLE_DAY_REPLACED = {
                  "The Fifth Sunday of Advent, when it is the last Sunday before the "
                  "Nativity fast: «Իսկ ՚ի կիւրակէին» (p549.025); " + _BAREKENDAN),
     # Days replaced under a joined id that names them after another canon (the canons
-    # column of docs/sources/print-observance-names.tsv; sacredtradition-discrepancies.md
-    # ST-08 lists the joined days).
+    # column of docs/sources/print-observance-names.tsv). sacredtradition-discrepancies.md
+    # ST-08 records five of them, the site reading the first-named canon's set as we do;
+    # ST-21 the December 5 rows that name Nicholas first, where his own set is read. The
+    # Juliana-with-Abraham row (p563.055-059) is in neither.
     "p540.034": (435, {"p540.016": 435}, DECIDED,
                  "Severianus of Sebastia and Babylas, named after Hipparchus and his "
                  "companions on the Second Volume's joined row «Հիպերիքեանց, - և "
@@ -578,10 +580,16 @@ class TestEveryServedReading(unittest.TestCase):
         twin = {d: how.split()[1] for d, how in own_days.unserved(_days())["ungoverned"].items()
                 if how.startswith("twin ")}
         canons = names.canons()
+        own, _ = own_days.own_kinds(pairs, register)
         self.assertEqual(len(canons), 7)
         for joined, days in canons.items():
             with self.subTest(joined):
                 self.assertGreaterEqual(len(days), 2)
+                # Every canon after the first gives the joined id an id to carry, so the
+                # guard sees it replaced (the first is read: Gregory's, p544.001, has no
+                # kind of day of its own and gives none).
+                for day in days[1:]:
+                    self.assertTrue(own_days.canon_ids(own, day, canons), day)
                 self.assertLessEqual(set(days), set(register.blocks))
                 read = {register.rows[i].day for key, p in pairs.items() if joined in key[1]
                         for i in own_days._placed(p)[1]}
