@@ -24,6 +24,7 @@ with no install step.
 | `armenian_lectionary/observance_name.py` | `ObservanceName` — the ordered components of a day's name, and the **only** place the ` — ` component separator is spelled at runtime. Owns the encoding (split/join, drop sets, placement, immutability); holds no domain opinion, so predicates like `engine._is_position_component` are passed in. See "A day's name is a list, not a string" below. |
 | `armenian_lectionary/data/lectionary_data.json` | Embedded, cross-year-validated readings table (shipped; loaded once at import). |
 | `armenian_lectionary/data/{second_volume_cycles,saint_readings,saint_schedule,continua_sequence}.json` | Shipped source-derived saint & continua data feeding the `second-volume-cycle` and `generative-continua` tiers (Tōnats'oyts Second Volume laydown + Fast-of-Assumption continua). Loaded at import; each degrades to `{}` if absent. |
+| `armenian_lectionary/data/renamed_ids.json` | `{old id: current id}` for every id a release renamed or merged: the `"renamed to"` / `"merged into"` redirects of `dev/build_observance_catalog._RETIRED_IDS`, written by that build, each resolving in one lookup. Shipped for consumers migrating stored ids; nothing at runtime reads it. |
 | `armenian_lectionary/data/observance_catalog.json` | Shipped `id -> {en, hy, is_fast, is_comm}` catalog for every liturgical-observance display-text component (commemoration/position/eve). The runtime resolution point for `language="hy"` feast/fast text (`engine._resolve_observance_names`), and the public `"Observances"` field (`engine._observances`) — each entry's `id`, `name` and marks, with `"ObservanceIds"` its id projection. A **projection** of the `id`, `is_fast` and `is_comm` columns of `dev/observance_name_review.tsv` — see "Observance ids are stated, not derived" and "A day's observances, and the marks on them" below. Loaded at import; degrades to `{}` if absent (→ English fallback). |
 | `armenian_lectionary/data/observance_readings_index.json` | Shipped `readings-hash -> id` index, for the subset of the catalog whose observance is fully determined by its offset from a movable anchor (a dedicated fast weekday, an eve — never a day sharing its table key with a rotating saint). Lets English position/eve text resolve through the catalog too, the same way Armenian already does — see "A rename is a TSV edit, not an `engine.py` edit" below. Built by `dev/build_observance_catalog.py`; loaded at import, degrades to `{}` if absent (→ literal template text). |
 | `armenian_lectionary/data/book_names_hy.json` | Shipped English→Armenian map for Bible book heads, for `language="hy"` readings. Scraped once from sacredtradition.am; now rebuilt offline from the git-ignored `dev/reference_data_hy/` cache by `dev/fetch_translations.py`; loaded at import, degrades to `{}` if absent (→ English fallback). |
@@ -252,7 +253,7 @@ specifically — `status = generated` marks the latter.
 
 `observance_catalog.json` is the `id -> {en, hy}` table the engine resolves Armenian
 through, and its keys are meant to be what a consumer stores instead of display text.
-That only works if an id never moves. bahk keyed `Feast` on the name, and 1.3.0's
+That only works if an id does not move under them. bahk keyed `Feast` on the name, and 1.3.0's
 corrections made 158 of its 429 stored names unreachable, stranding curated icons and
 generated contexts behind them with nothing raised; an id that shifted when its text was
 corrected would reproduce that exactly, only harder to notice.
@@ -270,8 +271,16 @@ paper over ids being derived from the text they were supposed to outlive.
 
 Working rules:
 
-- **Never change an id.** Renaming one is a breaking change for every consumer that
-  persisted it, with no way for them to detect it.
+- **Never change an id outside a major release.** Renaming one is a breaking change for
+  every consumer that persisted it, with no way for them to detect it. A major release may
+  rename or merge ids the maintainer approves (3.0.0 did 14, CHANGELOG "Renamed ids"): edit
+  the TSV's `id` cell (never the JSON), declare the old id in `_RETIRED_IDS` as
+  `"renamed to X"` / `"merged into X"`, repoint every redirect that targeted the old id so
+  none chains, update the hand-kept inputs that name it (grep the tree), and rebuild. The
+  build writes the redirects to `armenian_lectionary/data/renamed_ids.json`, the map the
+  release ships (`tests/test_retired_ids.py` holds it to `_RETIRED_IDS`), and
+  `dev/refresh_artifact_names.py --write` follows a redirect once to move the ids
+  `saint_schedule.json` stores, which is never regenerated.
 - **A genuinely new observance needs an id**, and `build_observance_catalog.py --mint`
   assigns one, writing it back to the TSV. The build refuses to write until every served
   component has one.
@@ -293,7 +302,8 @@ Working rules:
   purpose and an id missing by accident are otherwise indistinguishable, and the accident
   leaves a served observance unaddressable.
 - **Retiring an id is declared**, in `_RETIRED_IDS` with the reason, or the build fails
-  naming it. Reviving one fails too.
+  naming it. Reviving one fails too, unless it leaves `_RETIRED_IDS` because the same
+  observance comes back (`theodore_the_general` in 3.0.0).
 - **One observance is one CANON, not one printed line.** The Tōnats'oyts sets each saint's
   feast out as its own canon (First Volume pp.460–462, 464–465) and the Second Volume packs
   several onto one line when the taregir leaves few days for them, naming only the first
@@ -539,7 +549,7 @@ ignored.
 
 #### What is marked, and on whose authority
 
-107 ids. The artifact is the authority — `python3 -c "import json; c =
+102 ids. The artifact is the authority — `python3 -c "import json; c =
 json.load(open('armenian_lectionary/data/observance_catalog.json')); print(sorted(k for k, v
 in c.items() if v['is_fast']))"` — but the shape of it, and the warrant, is this:
 
@@ -552,13 +562,12 @@ in c.items() if v['is_fast']))"` — but the shape of it, and the warrant, is th
 | `fast_day` | 1 | same, but **never served** — see "The `fast_day` hole (closed in 3.0.0)" below |
 | Great Lent, per day and per Sunday | 40 | **a reading of the season.** Neither the name nor the source carries a fast word. |
 | Holy Week (`great_monday` … `great_saturday`) | 6 | same |
-| the `Nth day of Advent` position labels | 5 | same |
 | Lazarus Saturday (`lazarus`) | 1 | **the maintainer's decision** (2026-12-18): the day belongs to Holy Week's fast. Also `is_comm`. |
 
 That split is the thing to keep in view, and it is checkable rather than editorial: **55 of
-the 107 ids have the word "Fast" in their own `approved_en`; the other 52 do not.** The
+the 102 ids have the word "Fast" in their own `approved_en`; the other 47 do not.** The
 first 55 are mechanical — the observance names itself a fast, and marking it restates the
-name. The other 52 are the reviewer's inference from the season the observance sits in, and
+name. The other 47 are the reviewer's inference from the season the observance sits in, and
 the source's own English states no fast marker on any of those days (one, `lazarus`, is the
 maintainer's). They are the ones to
 re-examine if the marking is ever disputed:
@@ -579,21 +588,17 @@ re-examine if the marking is ever disputed:
   `lazarus` is served on Easter−8 only (the table's `-8` keys), so marking the observance
   marks exactly that day. The Etchmiadzin Օրացոյց prints «Պահք» on every Holy Week day and
   not on Lazarus Saturday; that is recorded (docs §5) and not followed.
-- **The `Nth day of Advent` labels are marked, and this is the narrowest call of the
-  three.** They are not the Advent *season*'s day count. In the whole supported range they
-  fire on Nov 21 and nowhere else — four occurrences for `first_day_of_advent`, three for
-  `second_`, four each for `third_`/`fourth_`/`fifth_` — on the years when the Presentation
-  of the Holy Mother of God to the Temple lands inside the Advent fast's first five days
-  and displaces the `Nth day of the Fast of Advent` label the day would otherwise carry.
-  The mark is right for every occurrence in range and is **not** guaranteed outside it: the
-  id says "Advent", not "Fast of Advent", so if `LECTIONARY_MAX_YEAR` moves and one of
-  these ever fires outside an Advent fast window, the mark becomes wrong. Nothing currently
-  fails if that happens.
+- **The `Nth day of Advent` labels are no longer a call to make.** Until 3.0.0 they were
+  five marked ids (`first_day_of_advent` … `fifth_day_of_advent`) whose mark rested on the
+  season alone, and was not guaranteed outside the supported range. They were the source's
+  Nov 21 wording of the Advent fast's first five days, over the same Armenian, so 3.0.0
+  merged them into `advent_fast_day_1` … `_5`, whose names say "Fast". The source's
+  wording folds into those rows through the five id-less "Nth day of Advent" rows of the TSV.
 - **The ten `eve_of_fast_of_*` ids and `eve_of_great_lent` are deliberately unmarked.** A
   *Barekendan* is the feast evening before a fast begins, not itself a fast day.
 
 The TSV's `note` column carries name corrections, not fast decisions, so the warrant for
-each of the 52 is recorded here rather than beside the row.
+each of the 47 is recorded here rather than beside the row.
 
 #### What `is_fast` answers, and what it does not
 
@@ -665,10 +670,10 @@ orthogonal, and all four quadrants are populated:
 
 | | `is_comm` | not `is_comm` |
 |---|---|---|
-| **`is_fast`** | `third_sunday_of_great_lent` (Sunday of the Prodigal Son), `twenty_fourth_day_of_great_lent` (Mijink), `lazarus` — 7 ids | `wednesday_fast`, `great_friday`, `nativity_fast_day_1` — 100 ids |
+| **`is_fast`** | `third_sunday_of_great_lent` (Sunday of the Prodigal Son), `twenty_fourth_day_of_great_lent` (Mijink), `lazarus` — 7 ids | `wednesday_fast`, `great_friday`, `nativity_fast_day_1` — 95 ids |
 | **not `is_fast`** | `appearance_of_the_holy_cross`, `eve_of_the_nativity` — 182 ids | `third_day_of_nativity`, `fifth_day_of_eastertide` — 101 ids |
 
-189 ids are marked, 107 are fasts, 7 are both, 101 are neither. So neither set is the
+189 ids are marked, 102 are fasts, 7 are both, 101 are neither. So neither set is the
 other's complement and neither may be computed from the other —
 `tests/test_observances.py` pins one date per quadrant plus the two set relations,
 and `tests/test_observance_catalog.py` pins that `replacing` one flag leaves the other.

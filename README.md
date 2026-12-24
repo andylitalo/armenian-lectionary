@@ -618,8 +618,18 @@ ordered list it already is internally, one entry per component:
 ```
 
 - **`id`** is the stable catalog key, independent of `language` — what a consumer should
-  persist instead of the display string. Once published, an id keeps meaning the same
-  observance forever.
+  persist instead of the display string. An id keeps meaning the same observance between
+  major releases. Only a major release renames or merges one, and that release ships the
+  old → new map, `armenian_lectionary/data/renamed_ids.json` (every rename so far, each
+  resolved to the current id; the CHANGELOG lists them):
+
+  ```python
+  import json
+  from importlib.resources import files
+
+  renamed = json.loads(files("armenian_lectionary").joinpath("data/renamed_ids.json").read_text())
+  current = renamed.get(stored_id, stored_id)
+  ```
 - **`name`** is that component's served text in the requested `language`, so
   `" — ".join(o["name"] for o in r["Observances"])` reproduces `"Liturgical Day"`. A
   consumer never has to split the display string.
@@ -815,7 +825,7 @@ Scales to zero (~$0/month at < 1000 req/day). A custom domain is attached via
 | `armenian_lectionary/alignment.py` | The 1895 bases served in `ReadingsList` and `citation`, `mid_verse`, and the KJV and Nor Ejmiatsin ranges in `alignment`. |
 | `armenian_lectionary/reading_services.py` | Which service and part each reading is read in (`Services`). |
 | `armenian_lectionary/book_names.py` | The NKJV's English book heads, applied at output. |
-| `armenian_lectionary/data/` | The shipped data, all in the wheel: `lectionary_data.json` (the validated table), `second_volume_cycles.json`, `saint_readings.json` and `saint_schedule.json` (the Second Volume's saints), `observance_catalog.json` and `observance_readings_index.json`, `book_names_hy.json`, and the projections of the registers in `docs/sources/`: `print_citations.json`, `print_alignment.json`, `reading_services.json`, `service_catalog.json`. |
+| `armenian_lectionary/data/` | The shipped data, all in the wheel: `lectionary_data.json` (the validated table), `second_volume_cycles.json`, `saint_readings.json` and `saint_schedule.json` (the Second Volume's saints), `observance_catalog.json` and `observance_readings_index.json`, `renamed_ids.json` (the old → new id map), `book_names_hy.json`, and the projections of the registers in `docs/sources/`: `print_citations.json`, `print_alignment.json`, `reading_services.json`, `service_catalog.json`. |
 | `app.py` | Flask app (`/readings`, `/health`, `/`); imports the package. |
 | `Dockerfile` | Container image for Cloud Run (`pip install .` + gunicorn). |
 | `dev/` | **Dev-only** tooling: table and catalog builds, audits, the source-correction registries. Not used at runtime; not shipped in the package. |

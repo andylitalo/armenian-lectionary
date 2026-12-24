@@ -122,9 +122,11 @@ OPEN_QUESTIONS = {}
 #   * a GLUED or ONE-OFF variant the table's unanimity rule overrides -- no date emits it
 #     and no table entry stores it, so an id here could never be matched by a consumer.
 #
-# Three of these carried an id in 1.3.0 and are retired by name in
-# build_observance_catalog._RETIRED_IDS. The reason is stated in both places on purpose: a
-# reviewer reading the TSV never opens that file.
+# Two of these carried an id in 1.3.0 and are retired by name in
+# build_observance_catalog._RETIRED_IDS (a third, theodore_the_general, was retired there in
+# 2.0.0 and given back to its observance in 3.0.0), as are the five Advent rows 3.0.0
+# merged. The reason is stated in both places on purpose: a reviewer reading the TSV never
+# opens that file.
 # Why a row carries no id. A packed day is the common case: the Tonats'oyts sets each
 # saint's feast out as its own canon (First Volume pp.460-462, 464-465) and the Second
 # Volume packs several onto one line when the taregir leaves few days for them, naming only
@@ -142,12 +144,28 @@ NO_ID_REASONS = {
         "are their own rows with their own ids (fast_day, remembrance_of_the_ten), so the "
         "day resolves component-wise to the pair.",
     "Saint Theodore the General":
-        "no id (retired theodore_the_general): this English was published on exactly one "
-        "day out of 9,861 (2016-02-13). Its Armenian (Սրբոյն Թէոդորոսի զօրավարին) and "
-        "coordinate are those of theodore_the_tyron, which the table serves every year and "
+        "no id: this English was published on exactly one day out of 9,861 (2016-02-13). "
+        "Its Armenian (Սրբոյն Թէոդորոսի զօրավարին) and coordinate are those of the "
+        "source's \"Saint Theodore the Tyron\" row, which the table serves every year and "
         "whose approved_en is also St. Theodore the General (print p467.041). One "
-        "observance, not two.",
+        "observance, not two; its id is theodore_the_general, which this row carried in "
+        "1.3.0, was retired in 2.0.0 and given back to the observance in 3.0.0.",
 }
+# The Advent fast's first five weekdays under the source's Nov 21 wording. On the
+# Presentation of the Holy Mother of God the source's English drops "the Fast of" and writes
+# "Nth day of Advent"; its Armenian is advent_fast_day_N's, word for word. These rows carried
+# ids of their own (first_day_of_advent ... fifth_day_of_advent) until 3.0.0 merged them.
+NO_ID_REASONS.update({
+    f"{word} day of Advent":
+        f"no id (merged into advent_fast_day_{n} in 3.0.0): the source's English for "
+        f"\"{word} day of the Fast of Advent\" on Nov 21 only, the Presentation of the Holy "
+        f"Mother of God falling in the Advent fast's first five days. Its Armenian "
+        f"({hy} օր Յիսնակի պահոց) is advent_fast_day_{n}'s, word for word, so this row "
+        f"folds into that one. One observance, not two."
+    for n, (word, hy) in enumerate(
+        zip(("First", "Second", "Third", "Fourth", "Fifth"), ("Ա", "Բ", "Գ", "Դ", "Ե")),
+        start=1)
+})
 NO_ID_REASONS.update({src: _PACKED_DAY for src in (
     "Saint Sargis the Warrior and his son Martiros and his Fourteen Soldiers, and Saints "
     "Atom and his soldiers",

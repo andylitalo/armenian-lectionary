@@ -88,8 +88,8 @@ def text_for_id(sid):
     """The catalog's current English text for ``sid`` -- the inverse of
     :func:`ids_for_text`.
 
-    An id never moves (CLAUDE.md: "the id is the only thing about it a rename cannot
-    move"), so once a caller already knows the id, this is the only lookup that stays
+    A correction never moves an id (CLAUDE.md: "the id is the only thing about it a rename
+    cannot move"; only a major release renames one, through _RETIRED_IDS), so once a caller already knows the id, this is the only lookup that stays
     correct no matter how many times the observance has been renamed since. Matching on
     stored TEXT instead only ever recognizes the text's own original form -- fine the
     first time a component is corrected, silently wrong the second time, because the
@@ -256,7 +256,7 @@ _RECURRING_OBSERVANCES = {
         "(September) while the year is cut at Heesnak (November). When Heesnak falls late "
         "the pre-Advent Sunday lands inside the previous window too. 364 days apart, and "
         "the source prints it on both",
-    "abraham_and_khoren_moneyless_and_theodoron":
+    "abraham_and_khoren_moneyless_with_asdvadzadour":
         "boundary artifact, same shape: this canon's slot moved from late December to "
         "mid-November between two consecutive laydowns, and the Heesnak cut moved later "
         "still. 329 days apart, and the source prints it on both",

@@ -1791,10 +1791,6 @@ _POSITION_IDS = {
         5: 'fifth_sunday_after_nativity', 6: 'sixth_sunday_after_nativity',
         7: 'seventh_sunday_after_nativity',
     },
-    '{ord} day of Advent': {
-        1: 'first_day_of_advent', 2: 'second_day_of_advent', 3: 'third_day_of_advent',
-        4: 'fourth_day_of_advent', 5: 'fifth_day_of_advent',
-    },
     '{ord} day of the Fast of Advent': {
         1: 'advent_fast_day_1', 2: 'advent_fast_day_2', 3: 'advent_fast_day_3',
         4: 'advent_fast_day_4', 5: 'advent_fast_day_5',
@@ -1939,8 +1935,10 @@ _POSITION_FAMILIES = (
     ("TH", (8, 54), _SUN, "sundays", -1, "{ord} Sunday after Nativity"),
     # On the Presentation of the Theotokos (Nov 21) the source drops "the Fast of" and
     # writes plainly "Nth day of Advent" -- the same count, a different wording, on that
-    # civil date only (19 occurrences, no counter-example).
-    ("HE", (1, 5), _MON_TO_FRI, "days", 0, "{ord} day of Advent", (11, 21)),
+    # civil date only (19 occurrences, no counter-example), over the same Armenian. It is
+    # served as the fast's day like every other: the source's wording folds into the
+    # fast's own rows (dev/observance_name_review.tsv), and the ids first_day_of_advent ...
+    # fifth_day_of_advent it had until 3.0.0 are merged into advent_fast_day_1 ... _5.
     ("HE", (1, 5), _MON_TO_FRI, "days", 0, "{ord} day of the Fast of Advent"),
     ("HE", (7, 49), _SUN, "sundays", 0, "{ord} Sunday of Advent"),
     # -- Transfiguration / Assumption / Exaltation (latest anchor first) --------

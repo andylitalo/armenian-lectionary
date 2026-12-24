@@ -35,10 +35,13 @@ Rows with an empty ``id`` are deliberately not observances:
   * "Fast day - Remembrance of the Ten Virgins" -- a whole DAY. A registered correction
     split the source's comma-joined text into two components; both halves are their own
     rows with their own ids, and the day resolves component-wise to the pair.
-  * three minority source spellings the table's unanimity rule overrides, which nothing
+  * minority source spellings the table's unanimity rule overrides, which nothing
     reaches: no date serves them and no table entry stores them. An id nothing can produce
     is one no consumer can ever match. (Text the table stores DOES keep an id even where a
     higher-precedence tier shadows it at runtime -- the artifacts still have to resolve.)
+  * a second spelling of an observance that has a row of its own, whose approved_en
+    folds it into that row: "Saint Theodore the General" (one day, 2016-02-13), and the
+    five "Nth day of Advent" the source writes on Nov 21 for the Advent fast's days.
 
 Deliberately excluded: _PLACEHOLDER_LABELS ("(commemoration)", "(movable ordinary-time
 reading)") and the "{season} (day not yet in validated table)" fallback -- internal
@@ -80,6 +83,7 @@ CATALOG_PATH = os.path.join(REPO_ROOT, "armenian_lectionary", "data",
                             "observance_catalog.json")
 READINGS_INDEX_PATH = os.path.join(REPO_ROOT, "armenian_lectionary", "data",
                                    "observance_readings_index.json")
+RENAMED_IDS_PATH = os.path.join(REPO_ROOT, "armenian_lectionary", "data", "renamed_ids.json")
 
 # _OBSERVANCE_SEP is the ENGINE's component join, and a catalog entry is ONE component. Any
 # entry whose own text contains it is a category error, and it shows: the source's Armenian
@@ -100,7 +104,13 @@ _NON_WORD = re.compile(r"[^a-z0-9]+")
 # Ids that were in the catalog file but are deliberately gone, each with the reason. An id
 # may only be retired by being named here; otherwise its disappearance is a build failure.
 #
-# These three were minted for approved source text that reaches NOTHING -- not a served
+# A reason that reads "renamed to X" or "merged into X" is a REDIRECT, and the build ships
+# every redirect as armenian_lectionary/data/renamed_ids.json (redirects(), below), the
+# old -> new map a consumer that stored ids migrates with. X must be a live id: a redirect
+# never chains through another retired id (tests/test_retired_ids.py), so when a target is
+# renamed in its turn, the redirects onto it are repointed at the new id.
+#
+# These two were minted for approved source text that reaches NOTHING -- not a served
 # name, and not a stored one either. The catalog was built by sweeping every reviewed
 # source string, which includes the minority spellings the table's unanimity rule overrides
 # in favour of the form the other years agree on, so an id could be minted for a variant
@@ -111,16 +121,20 @@ _NON_WORD = re.compile(r"[^a-z0-9]+")
 # to two Atom/Cyricus variants). The artifacts have to resolve, so the id has to exist.
 #
 # Retiring was only available because the catalog's keys had never been served as ids at
-# this point -- ObservanceIds did not exist yet. After that, an id here keeps meaning the
-# same observance forever, and this table stops being a place to add to.
+# this point -- ObservanceIds did not exist yet. Since then an id keeps meaning the same
+# observance between major releases; only a major release renames or retires one, here,
+# and ships the map.
+#
+# A third, theodore_the_general, was retired here from 2.0.0 to 2.2.1 ("published once, on
+# 2016-02-13; every other year at that coordinate says Theodore the TYRON, which is what the
+# table serves -- a source one-off, not an observance"). 3.0.0 gives it back: it is the SAME
+# observance (St. Theodore the General, Սրբոյն Թէոդորոսի զօրավարին, in the v1.3.0 catalog
+# as now), and theodore_the_tyron, the id that carried it in 2.x, redirects to it below.
 _RETIRED_IDS = {
     "eugenius_macarius_valerius_candidus_2":
         "a glued variant no date emits and the table does not store",
     "sargis_the_warrior_and":
         "a glued variant no date emits and the table does not store",
-    "theodore_the_general":
-        "published once, on 2016-02-13; every other year at that coordinate says Theodore "
-        "the TYRON, which is what the table serves -- a source one-off, not an observance",
     # Ids minted for a PACKED DAY, not an observance. The Tonats'oyts squeezes the
     # post-Theophany saint pool into a gap whose length varies with the taregir, so one
     # line can carry several First Volume canons; the old build minted an id per distinct
@@ -199,7 +213,7 @@ _RETIRED_IDS = {
     "cyprian_the_bishop_the": "renamed to cyprian_martyrs_and_virgins",
     "cyril_of_jerusalem_cyril": "renamed to cyril_of_jerusalem_cyril_and_anna",
     "david_of_dvin_and": "renamed to david_of_dvin_and_martyrs",
-    "demetrios_the_martyr_and": "renamed to demetrios_the_martyr_and_basil",
+    "demetrios_the_martyr_and": "renamed to demetrius_the_martyr_and_basiliscus",
     "dionysius_the_areopagite_and": "renamed to dionysius_the_areopagite_and_apostles",
     "discovery_of_relics_of": "renamed to discovery_of_relics_of_st_grigoris",
     "discovery_of_the_holy": "renamed to discovery_of_the_holy_cross",
@@ -207,9 +221,9 @@ _RETIRED_IDS = {
     "exaltation_of_the_holy": "renamed to exaltation_of_the_holy_cross",
     "fathers_sts_athanasius_and": "renamed to fathers_athanasius_and_cyril",
     "feast_of_all_sts": "renamed to feast_of_all_saints",
-    "feast_of_dedication_of": "renamed to feast_of_dedication_of_etchmiadzin",
+    "feast_of_dedication_of": "renamed to feast_of_shoghagat_of_etchmiadzin",
     "feast_of_discovery_of": "renamed to feast_of_st_gregory_relics",
-    "feast_of_holy_church": "renamed to feast_of_holy_church_for_dedication_of_holy_cross",
+    "feast_of_holy_church": "renamed to feast_of_holy_church_and_forefeast_of_holy_cross",
     "feast_of_naming_of": "renamed to feast_of_naming_of_our_lord",
     "feast_of_the_birth": "renamed to feast_of_the_birth_of_st_mary",
     "feast_of_the_conception": "renamed to feast_of_the_conception_of_st_mary",
@@ -290,7 +304,50 @@ _RETIRED_IDS = {
         "no longer served: the 1915 Tonats'oyts ends the Forty Days at Easter-9 and does not "
         "number Lazarus Saturday (p470.090-p471.002, p610.059); see "
         "engine._UNSERVED_POSITION_LABELS and docs/observance-name-corrections.md section 5",
+    # Renamed in 3.0.0, and SHIPPED before it (all are in the v2.0.0-v2.2.1 catalogs), so
+    # each is a breaking change for a consumer that stored it: the CHANGELOG's "Renamed ids"
+    # table, and renamed_ids.json. Each id kept words the 3.0.0 name review had rejected
+    # from its name (a "Dedication" the print does not have, a Tyron the print calls the
+    # General, a saint the Armenian does not name), so it read as another observance than
+    # the one it serves. The maintainer's decision, 2026-12-24.
+    "feast_of_dedication_of_etchmiadzin": "renamed to feast_of_shoghagat_of_etchmiadzin",
+    "feast_of_holy_church_for_dedication_of_holy_cross":
+        "renamed to feast_of_holy_church_and_forefeast_of_holy_cross",
+    "theodore_the_tyron": "renamed to theodore_the_general",
+    "jacoc_and_themistocles": "renamed to hakovik_and_themistocles",
+    "gennaro_the_bishop_and_mercurius_with_jacoc_and_themistocles":
+        "renamed to gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+    "mamas_philomenos_and_simeon": "renamed to mamas_philectimon_and_simeon",
+    "demetrios_the_martyr_and_basil": "renamed to demetrius_the_martyr_and_basiliscus",
+    "theodoron_the_martyr": "renamed to asdvadzadour_the_martyr",
+    "abraham_and_khoren_moneyless_and_theodoron":
+        "renamed to abraham_and_khoren_moneyless_with_asdvadzadour",
+    # Merged in 3.0.0, same release, same decision. The source writes "Nth day of Advent"
+    # for "Nth day of the Fast of Advent" on Nov 21 only, and its Armenian for the two is
+    # one string, so the two ids named one observance. The days are served under the fast's
+    # ids, and the source's Nov 21 wording folds into them (the five "Nth day of Advent"
+    # rows of observance_name_review.tsv).
+    "first_day_of_advent": "merged into advent_fast_day_1",
+    "second_day_of_advent": "merged into advent_fast_day_2",
+    "third_day_of_advent": "merged into advent_fast_day_3",
+    "fourth_day_of_advent": "merged into advent_fast_day_4",
+    "fifth_day_of_advent": "merged into advent_fast_day_5",
 }
+
+
+# The redirect grammar of a _RETIRED_IDS reason: "renamed to X" or "merged into X", the id
+# first. Anything else is a retirement with no successor.
+_REDIRECT = re.compile(r"^(?:renamed to|merged into) ([a-z0-9_]+)\b")
+
+
+def redirects():
+    """``{retired id: the live id it became}``, from every redirect in ``_RETIRED_IDS``.
+
+    This is what the build writes to ``renamed_ids.json``. It is already resolved: a
+    redirect never chains (tests/test_retired_ids.py), so one lookup reaches the current id.
+    """
+    return {old: m.group(1) for old, reason in sorted(_RETIRED_IDS.items())
+            if (m := _REDIRECT.match(reason))}
 
 
 # A "{ord} day of ..." label's first 4 words are almost always the same four filler
@@ -768,9 +825,11 @@ def audit(catalog, ground_truth):
             findings.append(
                 f"{len(dropped)} published id(s) would be dropped: "
                 + ", ".join(dropped[:5])
-                + "\n  A shipped id must keep meaning the same observance forever; a "
-                  "consumer keying stored data on it cannot notice it vanished. Restore "
-                  "the row's id, or retire it explicitly in _RETIRED_IDS with the reason.")
+                + "\n  A shipped id keeps meaning the same observance until a major "
+                  "release retires it; a consumer keying stored data on it cannot notice "
+                  "it vanished. Restore the row's id, or retire it explicitly in "
+                  "_RETIRED_IDS with the reason (\"renamed to X\" puts it in the shipped "
+                  "renamed_ids.json).")
         revived = sorted(set(catalog) & set(_RETIRED_IDS))
         if revived:
             findings.append(
@@ -868,6 +927,12 @@ def main():
         json.dump(catalog, fh, ensure_ascii=False, indent=1, sort_keys=True)
         fh.write("\n")
     print(f"wrote {len(catalog)} observances to {CATALOG_PATH}")
+
+    renamed = redirects()
+    with open(RENAMED_IDS_PATH, "w", encoding="utf-8") as fh:
+        json.dump(renamed, fh, ensure_ascii=False, indent=1, sort_keys=True)
+        fh.write("\n")
+    print(f"wrote {len(renamed)} old -> new id(s) to {RENAMED_IDS_PATH}")
 
     readings_index = build_readings_index(ground_truth)
     with open(READINGS_INDEX_PATH, "w", encoding="utf-8") as fh:

@@ -773,7 +773,7 @@
   "1 Timothy 3.14-16": [
    {
     "any": [
-     "feast_of_holy_church_for_dedication_of_holy_cross",
+     "feast_of_holy_church_and_forefeast_of_holy_cross",
      "thirty_ninth_day_of_great_lent"
     ],
     "basis": "rubric",
@@ -4229,7 +4229,7 @@
   "Isaiah 66.12-16": [
    {
     "any": [
-     "feast_of_holy_church_for_dedication_of_holy_cross"
+     "feast_of_holy_church_and_forefeast_of_holy_cross"
     ],
     "basis": "rubric",
     "hour": null,
@@ -8256,7 +8256,7 @@
   "Matthew 16.13-19": [
    {
     "any": [
-     "feast_of_dedication_of_etchmiadzin",
+     "feast_of_shoghagat_of_etchmiadzin",
      "feast_of_the_holy_church"
     ],
     "basis": "rubric",
@@ -9495,7 +9495,7 @@
   "Proverbs 3.9-17": [
    {
     "any": [
-     "feast_of_holy_church_for_dedication_of_holy_cross"
+     "feast_of_holy_church_and_forefeast_of_holy_cross"
     ],
     "basis": "rubric",
     "hour": null,

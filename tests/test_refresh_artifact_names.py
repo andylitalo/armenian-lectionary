@@ -116,6 +116,26 @@ class TestASecondCorrectionResolvesById(_SyntheticCatalog):
             refresh_mod.refresh(schedule)
         self.assertIn("retired_id", str(ctx.exception))
 
+    def test_a_renamed_id_follows_its_redirect_once(self):
+        """A major release renames ids (3.0.0: theodore_the_tyron -> theodore_the_general).
+        saint_schedule.json is never regenerated, so the stored id moves through the
+        redirect in build_observance_catalog._RETIRED_IDS, and the entry is rewritten under
+        the id it became."""
+        self._use_catalog({"theodore_the_general": "St. Theodore the General",
+                           "fast_day": "Fast day"})
+        schedule = {"PN": {"sequence": [
+            {"id": "t", "label": f"Fast day{_OBSERVANCE_SEP}St. Theodore the General",
+             "observance_ids": ["fast_day", "theodore_the_tyron"]},
+        ]}}
+
+        changes = refresh_mod.refresh(schedule)
+
+        entry = schedule["PN"]["sequence"][0]
+        self.assertEqual(entry["observance_ids"], ["fast_day", "theodore_the_general"])
+        self.assertEqual(entry["label"], f"Fast day{_OBSERVANCE_SEP}St. Theodore the General")
+        self.assertEqual(changes, [(["fast_day", "theodore_the_tyron"],
+                                    ["fast_day", "theodore_the_general"])])
+
     def test_an_id_less_entry_falls_back_to_text(self):
         """A brand-new entry this script has never touched has no id yet to anchor on;
         text is the only route, and it must still resolve once the text is a known one."""
