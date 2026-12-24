@@ -41,7 +41,9 @@ does, through each printed day's *anchor*:
   such printed day, what is read there instead and on how many dates.
 - The anchor follows the census of the full sweep (step 5, 2026-12-23). A day whose own
   kinds share no id (the numbered Sundays, the Nativity-fast days, saints read in several
-  joined forms) is not covered: its partial misses are, by ``unserved``.
+  joined forms), or whose anchor another day shares, is not covered: 83 of the 368 governed
+  printed days in 1924-2532 (27 and 56), a limit accepted for 3.0.0. Their partial misses
+  are covered, by ``unserved``; a whole replacement of one of them is not.
 """
 from __future__ import annotations
 

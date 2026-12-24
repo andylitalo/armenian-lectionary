@@ -188,10 +188,11 @@ WHOLE_DAY_REPLACED = {
 # Printed days the whole-day check covers (own_days.anchors): those whose own kinds of day
 # share an id that no other printed day's anchor is. The rest (numbered Sundays, the
 # numbered Wednesday and Friday fasts, the Holy Cross's and Holy Church's octave days,
-# saints read in several joined forms) are left to the row check. A change here means the
-# check covers more or fewer days: say why. (Merging the first week of Advent's duplicate
-# ids, #142, anchors its five days, p543.053-081: 285.)
-ANCHORED_DAYS = 280
+# saints read in several joined forms) are left to the row check: 83 of the 368 governed
+# days, 27 whose own kinds share no id and 56 whose anchor another day shares (accepted for
+# 3.0.0). A change here means the check covers more or fewer days: say why. Merging the
+# first week of Advent's duplicate ids (#142) anchored its five days, p543.053-081.
+ANCHORED_DAYS = 285
 # Printed days no kind of day governs (own_days.unserved "ungoverned"): printed day ->
 # (how it is served, status, why). "twin <day>" is a governed day printing the same rows in
 # the same services and parts, read in full by its own kind of day (own_days.twins);
