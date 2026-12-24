@@ -47,18 +47,25 @@ edition, 2026-12-23):
 
 | Edition | Tone | Printed days | Exact | Within engine | Other order | Disagree |
 |---|---|---:|---:|---:|---:|---:|
-| Antelias 2020 | 366/366 | 362 | 251 | 46 | 4 | 61 |
-| Antelias 2021 | 365/365 | 359 | 247 | 43 | 3 | 66 |
-| Antelias 2022 | 365/365 | 361 | 245 | 46 | 2 | 68 |
-| Antelias 2023 | 364/365 | 360 | 249 | 48 | 2 | 61 |
-| Antelias 2025 | 364/365 | 361 | 252 | 45 | 4 | 60 |
-| Etchmiadzin 2020 | 366/366 | 121 | 75 | 32 | 3 | 11 |
-| Etchmiadzin 2025 | 365/365 | 129 | 79 | 34 | 3 | 13 |
-| **All seven** | | **2,053** | **1,398** | **294** | **21** | **340** |
+| Antelias 2020 | 366/366 | 362 | 251 | 43 | 8 | 60 |
+| Antelias 2021 | 365/365 | 359 | 246 | 41 | 6 | 66 |
+| Antelias 2022 | 365/365 | 361 | 245 | 43 | 6 | 67 |
+| Antelias 2023 | 364/365 | 360 | 248 | 45 | 6 | 61 |
+| Antelias 2025 | 364/365 | 361 | 251 | 43 | 7 | 60 |
+| Etchmiadzin 2020 | 366/366 | 121 | 75 | 31 | 4 | 11 |
+| Etchmiadzin 2025 | 365/365 | 129 | 79 | 32 | 5 | 13 |
+| **All seven** | | **2,053** | **1,395** | **278** | **42** | **338** |
 
 "Other order" days have the same readings, listed in another order: Lazarus Saturday in every
-edition, the Friday after Easter in every Antelias year, and in some editions Great Friday,
-Easter, the Annunciation, September 8 and November 21. Since 3.0.0 the tool compares each calendar
+edition, the Friday after Easter in every Antelias year, Easter Monday to Thursday wherever
+an edition prints them with readings (since 3.0.0: the calendars print the Liturgy's Acts and
+then the day's Gospel, and the engine lists that Gospel first, at the morning office where the
+print first reads it), and in some editions Great Friday, Easter, the Annunciation, September 8
+and November 21. Since 3.0.0 inferred rule IR-24 serves the Gordius day (Cyricus and Julitta,
+or Vahan of Goghtn, with Gordius) whole: it moved from exact to within in the three Antelias
+editions that read the first canon alone (2021, 2023, 2025), and from disagree to within in
+Antelias 2020 and 2022, which read Gordius's Gospel after the first canon's books. Neither
+Etchmiadzin edition prints the day's readings. Since 3.0.0 the tool compares each calendar
 with the engine's `ranges`, which are the 1895 base, not `printed`
 ([`../../README.md`](../../README.md#versification-the-1895-base-the-print-and-the-alignment)),
 so a calendar that prints the Տօնացոյց's number disagrees on a day whose base differs from

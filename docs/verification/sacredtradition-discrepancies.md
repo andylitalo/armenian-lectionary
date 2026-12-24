@@ -33,6 +33,12 @@ Great Monday to Wednesday (2004, 2009, 2020, listed in the order of the offices 
 canon lays the day out, p487.017-028), and Gregory's canon on November 25 (the Gospel last,
 as the canon prints it, p544.006-013). Registered in `READING_ORDER_FIXES`.
 
+Easter Monday to Thursday (all 104 cached, 2001-2026; from 3.0.0): the site lists the
+Midday's Acts (and James) first and the day's morning Gospel after them. The print opens
+each day with that Gospel at the morning office and reads it again at Midday after the Acts
+(p484.083-p485.084), so the engine lists it first, or after the Annunciation's seven when the
+feast falls on the day. Registered as a rule, not by date: `apply_easter_week_order`.
+
 ## 3. Days a rule of the engine serves instead of the site
 
 | Days | What differs | Registered |
@@ -42,6 +48,8 @@ as the canon prints it, p544.006-013). Registered in `READING_ORDER_FIXES`.
 | The Presentation on the Second Sunday of Lent (2016) | the engine adds the Sunday's three Midday readings after the feast's, by IR-10 (provisional) | `INFERRED_RULE_ADDITIONS` |
 | The Annunciation on the Sixth Sunday of Lent (2019) | the engine adds the Sunday's readings, by IR-5 | `INFERRED_RULE_ADDITIONS` |
 | The Annunciation on Lazarus Saturday (2001) | the engine adds the Saturday's Midday, Proverbs 14.27-35 and John 11.55-12.11, after the feast's seven, by IR-11 (adopted, kept by default 2026-12-22) | `INFERRED_RULE_ADDITIONS` |
+| The First Sunday after the octave on the Barekendan of the Catechumens (2002, 2005, 2013, 2016) | the site reads the First Sunday's morning Gospel and the Barekendan's Midday; the engine adds the First Sunday's Midday, Isaiah 54.1-13, 1 Timothy 1.1-11 and John 2.1-11, before the Barekendan's, by IR-23 (from 3.0.0) | `INFERRED_RULE_ADDITIONS` |
+| Sts. Gordius, Polyeuctus and Grigoris, named after Cyricus and Julitta or Vahan of Goghtn (all 26 cached, 2001-2026) | the site reads the first-named canon's set; the engine adds their four, Wisdom 2.23-3.8, Isaiah 16.9-12, 2 Corinthians 5.1-5 and Luke 21.12-19 (p461.084-093), after it, by IR-24 (from 3.0.0) | `INFERRED_RULE_ADDITIONS` |
 | The Conception on a Wednesday (2009, 2015, 2020, 2026) | the engine reads the feast's four alone, without the Wednesday's 2 Thessalonians 2.1-17 (the site's numbering; the print's is 2.1–16) and Luke 14.25-27, by IR-19 | `INFERRED_RULE_REMOVALS` |
 
 IR-10 also covers the Presentation on a Sunday after the Nativity, which does not fall in

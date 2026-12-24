@@ -405,8 +405,13 @@ in a docstring, a `Source` value or a report.
 
 A day the engine serves by an adopted inferred rule says so in the response:
 `Confidence: "inferred-rule"`, with a `Note` that names the rule id and
-`docs/sources/inferred-rules.md` (IR-3, IR-4, IR-5, IR-7, IR-10, IR-11, IR-19; counted by
-`tests/test_print_corrections.py`). IR-12 is the stated exception: it changes no reading,
+`docs/sources/inferred-rules.md` (IR-3, IR-4, IR-5, IR-7, IR-10, IR-11, IR-19, IR-23, IR-24;
+counted by `tests/test_print_corrections.py`). Most are set by a tier of the ladder. A joined
+day whose second proper a rule adds (IR-4 on January 11, IR-23, IR-24) is set after it, by
+`engine._serve_joined_days`, a post-pass in `compute_armenian_lectionary` keyed on the day's
+`ObservanceIds` (after the overlays, before `_serve_print_citations`): so
+`_compute_lectionary` does not show those days as `inferred-rule`, and a test or dev script
+that rebuilds the served list from it runs the post-pass too. IR-12 is the stated exception: it changes no reading,
 and its days keep their `Source` and `Confidence` until issue #81 redefines those fields. Where such a rule adds readings to a day the source
 publishes, the addition is listed in `dev/source_corrections.INFERRED_RULE_ADDITIONS` (what
 is read before the source's list and what after); where one reads fewer than the source

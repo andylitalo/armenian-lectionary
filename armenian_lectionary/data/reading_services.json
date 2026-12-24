@@ -3329,6 +3329,14 @@
     "service": "midday"
    }
   ],
+  "Isaiah 16.9-12": [
+   {
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "midday"
+   }
+  ],
   "Isaiah 17.7-14": [
    {
     "basis": "rubric",
@@ -6520,7 +6528,7 @@
     "basis": "rubric",
     "hour": null,
     "part": null,
-    "service": "midday"
+    "service": "morning"
    },
    {
     "basis": "rubric",
@@ -6546,7 +6554,7 @@
     "basis": "rubric",
     "hour": null,
     "part": null,
-    "service": "midday"
+    "service": "morning"
    },
    {
     "basis": "rubric",
@@ -6558,18 +6566,18 @@
   "Luke 24.36-40": [
    {
     "any": [
-     "fourth_day_of_easter"
+     "fifth_day_of_easter"
     ],
     "basis": "rubric",
     "hour": null,
     "part": null,
-    "service": "midday"
+    "service": "evening"
    },
    {
-    "basis": "rubric",
+    "basis": "items",
     "hour": null,
     "part": null,
-    "service": "evening"
+    "service": "morning"
    }
   ],
   "Luke 24.41-53": [
@@ -8771,6 +8779,15 @@
     "service": "evening"
    },
    {
+    "any": [
+     "fifth_day_of_easter"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "part": null,
+    "service": "morning"
+   },
+   {
     "basis": "rubric",
     "hour": null,
     "part": null,
@@ -10632,31 +10649,15 @@
     "second_day_of_easter"
    ],
    "after": [
-    "Luke 1.26-38",
+    "Acts 2.22-41",
     0
    ],
    "basis": "rubric",
    "citation": "Luke 24.1-12",
    "hour": null,
-   "line": "p484.091",
+   "line": "p485.009-010",
    "part": null,
-   "service": "morning"
-  },
-  {
-   "all": [
-    "remembrance_of_the_dead",
-    "second_day_of_easter"
-   ],
-   "none": [
-    "annunciation_to_the_virgin"
-   ],
-   "after": null,
-   "basis": "rubric",
-   "citation": "Luke 24.1-12",
-   "hour": null,
-   "line": "p484.091",
-   "part": null,
-   "service": "morning"
+   "service": "midday"
   },
   {
    "any": [
@@ -10678,30 +10679,15 @@
     "third_day_of_easter"
    ],
    "after": [
-    "Luke 1.26-38",
+    "Acts 2.42-3.21",
     0
    ],
    "basis": "rubric",
    "citation": "Luke 24.13-35",
    "hour": null,
-   "line": "p485.023",
+   "line": "p485.029-030",
    "part": null,
-   "service": "morning"
-  },
-  {
-   "all": [
-    "third_day_of_easter"
-   ],
-   "none": [
-    "annunciation_to_the_virgin"
-   ],
-   "after": null,
-   "basis": "rubric",
-   "citation": "Luke 24.13-35",
-   "hour": null,
-   "line": "p485.023",
-   "part": null,
-   "service": "morning"
+   "service": "midday"
   },
   {
    "any": [
@@ -10723,30 +10709,15 @@
     "fourth_day_of_easter"
    ],
    "after": [
-    "Luke 1.26-38",
+    "James 1.1-12",
     0
    ],
-   "basis": "items",
+   "basis": "rubric",
    "citation": "Luke 24.36-40",
    "hour": null,
-   "line": "p485.043-044",
+   "line": "p485.052-053",
    "part": null,
-   "service": "morning"
-  },
-  {
-   "all": [
-    "fourth_day_of_easter"
-   ],
-   "none": [
-    "annunciation_to_the_virgin"
-   ],
-   "after": null,
-   "basis": "items",
-   "citation": "Luke 24.36-40",
-   "hour": null,
-   "line": "p485.043-044",
-   "part": null,
-   "service": "morning"
+   "service": "midday"
   },
   {
    "any": [
@@ -10768,30 +10739,15 @@
     "fifth_day_of_easter"
    ],
    "after": [
-    "Luke 1.26-38",
+    "James 1.13-27",
     0
    ],
    "basis": "rubric",
    "citation": "Matthew 5.1-12",
    "hour": null,
-   "line": "p485.066-067",
+   "line": "p485.075-076",
    "part": null,
-   "service": "morning"
-  },
-  {
-   "all": [
-    "fifth_day_of_easter"
-   ],
-   "none": [
-    "annunciation_to_the_virgin"
-   ],
-   "after": null,
-   "basis": "rubric",
-   "citation": "Matthew 5.1-12",
-   "hour": null,
-   "line": "p485.066-067",
-   "part": null,
-   "service": "morning"
+   "service": "midday"
   },
   {
    "any": [

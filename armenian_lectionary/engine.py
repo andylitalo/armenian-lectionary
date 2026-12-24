@@ -4525,6 +4525,113 @@ def _is_octave_day_component(part) -> bool:
             or _OBSERVANCE_CATALOG.id_of(part) in _FAST_OVER_OCTAVE[1])
 
 
+# --------------------------------------------------------------------------- #
+# Joined days whose second proper an inferred rule adds
+#
+# Three kinds of day name two printed propers, and the tier that serves the day stores one.
+# The print names both and gives no order of readings, so whether the second is read is an
+# inferred rule, and each of these reads it (docs/sources/inferred-rules.md):
+#
+#   IR-4 (iii)  the sixth day of the Nativity octave (Jan 11) on the Barekendan Sunday of
+#               the Catechumens, type Ա (section Ա, p557.008-010): the octave day's three,
+#               then the Barekendan's three (p462.038-049). January 13 in type Գ, the same
+#               rule, is served by _tier_nativity_octave.
+#   IR-23       the First Sunday after the octave on that Barekendan (types Դ to Ժ): the
+#               First Sunday's morning Gospel and Midday (p459.077-090), then the
+#               Barekendan's Midday.
+#   IR-24       Sts. Gordius, Polyeuctus and Grigoris, always named after another canon
+#               («- և», never first): the first-named canon's readings, then their canon's
+#               four (p461.084-093).
+#
+# A post-pass, not a tier: each rule picks its day by its ObservanceIds, which are settled
+# only after the overlays (_drop_owned_companions, the Second Volume row), so it reaches
+# the day whichever tier served it. It runs after ObservanceIds and before
+# _serve_print_citations, so every register after it (print citations, Services, the
+# alignment) sees the whole list. It only adds readings: each rule returns None on a day
+# that already has them. The day is served Source "generative-composite", Confidence
+# "inferred-rule", with a Note naming the rule.
+# --------------------------------------------------------------------------- #
+
+_BAREKENDAN_OF_CATECHUMENS = "eve_of_fast_of_catechumens"
+_GORDIUS = "gordius_polyeuctus_and_grigoris"
+
+# Their canon, Midday only (First Volume p461.084-093), in the source's book heads as the
+# tables hold them. No table holds it: the source never serves it.
+_GORDIUS_CANON = (
+    "Wisdom 2.23-3.8", "Isaiah 16.9-12",
+    "St. Paul's Second Epistle to the Corinthians 5.1-5", "Luke 21.12-19",
+)
+
+
+def _first_sunday_after_octave_readings(tables) -> list:
+    """The First Sunday after the Nativity octave's proper (PnSun '1'): its morning
+    Gospel, Luke 4.14-30, then its Midday three (p459.077-090)."""
+    entry = tables.get("PnSun", {}).get("1")
+    return list(entry["readings"]) if entry else []
+
+
+def _joined_with(first: list, then) -> list:
+    """``first``, then the readings of ``then`` it lacks, in their order."""
+    return list(first) + [r for r in then if r not in first]
+
+
+def _sixth_day_on_barekendan(ids, readings, tables):
+    """IR-4 (iii) on January 11 in type Ա: the sixth day's three, then the Barekendan's
+    three. None on any other day, or where the Barekendan's are already read."""
+    if set(ids) != {_BAREKENDAN_OF_CATECHUMENS, "sixth_day_of_nativity"}:
+        return None
+    eve = _eve_of_fast_readings(tables)
+    if not eve or set(eve) <= set(readings):
+        return None
+    return _joined_with(readings, eve)
+
+
+def _first_sunday_on_barekendan(ids, readings, tables):
+    """IR-23: the First Sunday's proper (its morning Gospel and Midday), then the
+    Barekendan's Midday. None on any other day, or where the First Sunday's are read."""
+    if not {"first_sunday_after_nativity", _BAREKENDAN_OF_CATECHUMENS} <= set(ids):
+        return None
+    first = _first_sunday_after_octave_readings(tables)
+    if not first or set(first) <= set(readings):
+        return None
+    return _joined_with(first, readings)
+
+
+def _gordius_after_the_first_canon(ids, readings, tables):
+    """IR-24: the first-named canon's readings, then Gordius's four. None where Gordius is
+    not named, or named first (no day in 1924-2532), or where his four are read."""
+    if _GORDIUS not in ids[1:] or set(_GORDIUS_CANON) <= set(readings):
+        return None
+    return _joined_with(readings, _GORDIUS_CANON)
+
+
+def _serve_joined_days(result: dict, tables=None) -> dict:
+    """Add, in place, the second proper an inferred rule reads on a joined day (IR-4 on
+    January 11, IR-23, IR-24; see the section note). The day is then served
+    ``generative-composite`` and ``inferred-rule``, with the rule's Note."""
+    if tables is None:
+        tables = _TABLES
+    ids = result.get("ObservanceIds") or []
+    readings = result.get("ReadingsList") or []
+    for rule, note in _JOINED_DAY_RULES:
+        joined = rule(ids, readings, tables)
+        if joined is not None:
+            served = {"ReadingsList": joined, "Source": "generative-composite",
+                      "Confidence": "inferred-rule", "Note": note}
+            # Confidence and Note in their usual place, after Source, as the tiers set them.
+            ordered = {}
+            for key, value in result.items():
+                if key in ("Confidence", "Note"):
+                    continue
+                ordered[key] = served.get(key, value)
+                if key == "Source":
+                    ordered["Confidence"], ordered["Note"] = served["Confidence"], note
+            result.clear()
+            result.update(ordered)
+            break
+    return result
+
+
 def compute_armenian_lectionary(target_date: datetime.date,
                                 language: str = "en") -> dict:
     """Return the liturgical day and readings for ``target_date``.
@@ -4651,6 +4758,9 @@ def compute_armenian_lectionary(target_date: datetime.date,
     # language (see tests.test_observance_ids.TestObservanceIdsAreLanguageIndependent).
     result["Observances"] = _observances(result["Liturgical Day"])
     result["ObservanceIds"] = _ids_of(result["Observances"])
+    # A joined day's second proper, by an inferred rule (IR-4, IR-23, IR-24): keyed on the
+    # ids, and read by every register after it.
+    _serve_joined_days(result)
     _serve_print_citations(result)
     # The print's citations (NKJV heads): what every register behind Services is keyed on.
     printed = [served_citation(r) for r in result.get("ReadingsList", [])]
@@ -4860,6 +4970,38 @@ _NOTE_NATIVITY_OCTAVE = (
     "both on the day and gives no order of readings; both sets are read whole, the "
     "octave day's first and then the Barekendan's. Not cross-year validated. Filter on "
     "Source/Confidence if you need only validated readings.")
+
+# The joined days of _serve_joined_days, a post-pass after the ladder, not a tier.
+_NOTE_SIXTH_DAY_ON_BAREKENDAN = (
+    "Readings by inferred rule IR-4 (docs/sources/inferred-rules.md). In this "
+    "extreme-early-Easter year the sixth day of the Nativity octave (Jan 11) falls on the "
+    "Barekendan Sunday of the Fast of the Catechumens (Easter-70). The Tōnats'oyts names "
+    "both on the day and gives no order of readings; both sets are read whole, the "
+    "octave day's first and then the Barekendan's. Not cross-year validated. Filter on "
+    "Source/Confidence if you need only validated readings.")
+
+_NOTE_FIRST_SUNDAY_ON_BAREKENDAN = (
+    "Readings by inferred rule IR-23 (docs/sources/inferred-rules.md). The First Sunday "
+    "after the octave of the Nativity falls on the Barekendan Sunday of the Fast of the "
+    "Catechumens. The Tōnats'oyts prints both propers and does not say which Midday is "
+    "read; both are read whole, the First Sunday's (with its morning Gospel) first and "
+    "then the Barekendan's. Not cross-year validated. Filter on Source/Confidence if you "
+    "need only validated readings.")
+
+_NOTE_GORDIUS = (
+    "Readings by inferred rule IR-24 (docs/sources/inferred-rules.md). Sts. Gordius, "
+    "Polyeuctus and Grigoris are always kept with a canon named before them, and the "
+    "Tōnats'oyts does not say whose readings such a day takes; both sets are read whole "
+    "at Midday, the first-named canon's first and then theirs (First Volume "
+    "p461.084-093). Not cross-year validated. Filter on Source/Confidence if you need "
+    "only validated readings.")
+
+# In order; the first that applies serves the day (no day in 1924-2532 meets two).
+_JOINED_DAY_RULES = (
+    (_sixth_day_on_barekendan, _NOTE_SIXTH_DAY_ON_BAREKENDAN),
+    (_first_sunday_on_barekendan, _NOTE_FIRST_SUNDAY_ON_BAREKENDAN),
+    (_gordius_after_the_first_canon, _NOTE_GORDIUS),
+)
 
 _NOTE_FALLBACK = (
     "This day falls in the winter ferial zone whose ordered saint/fast tracks are not "

@@ -115,11 +115,14 @@ class TestServedOutput(unittest.TestCase):
         end = datetime.date(engine.REFERENCE_MAX_YEAR, 12, 31)
         while d <= end:
             en = engine.compute_armenian_lectionary(d, language="en")
-            # The source's list in its own heads, with the print's citations where it
-            # numbers a reading otherwise (print_citations.py), which come first, then
-            # each at its 1895 base (alignment.py), still in the source's heads.
-            source = engine._PRINT_CITATIONS.apply(
-                engine._compute_lectionary(d)["ReadingsList"], en["ObservanceIds"])
+            # The source's list in its own heads, with a joined day's second proper
+            # (engine._serve_joined_days: IR-4 on January 11, IR-23, IR-24), with the
+            # print's citations where it numbers a reading otherwise (print_citations.py),
+            # which come first, then each at its 1895 base (alignment.py), still in the
+            # source's heads.
+            base = dict(engine._compute_lectionary(d), ObservanceIds=en["ObservanceIds"])
+            engine._serve_joined_days(base)
+            source = engine._PRINT_CITATIONS.apply(base["ReadingsList"], en["ObservanceIds"])
             day = {"ReadingsList": source, "ObservanceIds": en["ObservanceIds"]}
             engine._serve_print_alignment(day, [served_citation(r) for r in source])
             source = day["ReadingsList"]

@@ -32,7 +32,7 @@ book's own.
 | IR-1 | In a leap year no pooled saint is kept twice and none is omitted | adopted 2026-12-09; kept 2026-12-19; confirmed by Etchmiadzin 2016 (a) and by Etchmiadzin and Antelias 2024 (b), 2026-12-22 |
 | IR-2 | On a day printed "A, — and B" the first-named canon's readings are read | adopted 2026-12-09, confirmed by the Antelias Օրացոյց |
 | IR-3 | In the borrowed summer week, a Wednesday or Friday already read in January gives way to the next unread one | adopted 2026-12-09 |
-| IR-4 | The Nativity octave day on the Barekendan Sunday of the Catechumens | adopted 2026-12-09; the 2008 Օրացոյց is still wanted; reviewed again and kept 2026-12-22 |
+| IR-4 | The Nativity octave day on the Barekendan Sunday of the Catechumens | adopted 2026-12-09; the 2008 Օրացոյց is still wanted; reviewed again and kept 2026-12-22; widened 2026-12-23 to the sixth day, January 11 in type Ա (4 days; verify-decisions Q2b's plan (c) superseded) |
 | IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel and its Midday readings | adopted 2026-12-09; re-examined against the print and kept 2026-12-13; kept 2026-12-22, though Etchmiadzin 2019 drops the Sunday's Midday three |
 | IR-6 | The Great Paschal table's two cells for 1956 and 2040 are corrected by its pattern | adopted 2026-12-09 |
 | IR-7 | The Presentation on a Barekendan Sunday reads the feast's Midday and then the Sunday's | adopted 2026-12-09, on the Antelias Օրացոյց; extended the same day to the Barekendan of the Catechumens; re-examined against the print and kept 2026-12-13; the Bun Barekendan's morning Gospel kept 2026-12-15 and dropped 2026-12-16, decided not read 2026-12-22 (`unresolved-conflicts.md` §12); the Bun Barekendan case kept 2026-12-22, Antelias 2021 printing what the engine serves; the extension unchanged; Constantinople 2021 reads the feast alone at Midday, reviewed 2026-12-23: kept as served (keep-by-default; the 2021 calendars split, Antelias for, Constantinople against) |
@@ -49,9 +49,11 @@ book's own.
 | IR-19 | The Conception (December 9) on a Wednesday is read alone, without the Wednesday's pair | adopted 2026-12-23; drops the Wednesday's two readings (88 days in 1924–2532); served from 3.0.0 as `inferred-rule` |
 | IR-20 | Palm Sunday's two Song of Songs readings are served as the Ճաշոց's excerpts, not as the printed spans | adopted 2026-12-22; changes the served pieces, not which readings are read (Song 1.1-2.3 and 2.8-6.11 stay `printed`); from the Ճաշոց alone; for the Midday reading against a plain printed span |
 | IR-21 | The Holy Forefathers' Genesis and 1 Samuel readings are served as the Ճաշոց's excerpts, one entry each | adopted 2026-12-23, registering the decisions of 2026-12-11 (Genesis) and 2026-12-18 (1 Samuel); twelve entries, each with `printed` its excerpt, not the print's span; changes nothing served |
+| IR-23 | When the First Sunday after the octave falls on the Barekendan of the Catechumens, both Middays are read, the First Sunday's first | adopted 2026-12-23; adds the First Sunday's Midday three (126 days in 1924–2532); served from 3.0.0 as `inferred-rule` |
+| IR-24 | On a day that names Sts. Gordius, Polyeuctus and Grigoris after another canon, both sets are read whole at Midday, the first-named canon's first | adopted 2026-12-23; adds their four (609 days in 1924–2532); for Gordius only, IR-2 stays for the other joined days; served from 3.0.0 as `inferred-rule` |
 | IR-25 | Where the weekly fast is marked: a named fast or Lent stands through any feast (printed); the festal seasons lift the weekly fast (marked again from Easter+45); on an ordinary Wednesday or Friday the Presentation, the Birth and Conception of the Mother of God and the Exaltation's Wednesday and Friday lift it; nothing else does | adopted 2026-12-24 (option a′); the print gives no decision on a feast on an ordinary Wed/Fri, and Etchmiadzin is followed; changes names and `is_fast` marks, no reading |
 
-IR-9 is held by the psalm-of-the-day work. Questions the print does not settle and the
+IR-9 is held by the psalm-of-the-day work; IR-22 is reserved for the Nativity fast's numbered days. Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
 IR-13 to IR-17 concern which service a reading is listed under, not which readings are read
 (see [Service labels](#service-labels-80)). [IR-20](#ir-20) and [IR-21](#ir-21) decide which
@@ -81,6 +83,17 @@ evening), as the print lays the day out. It never changes which readings are rea
 - The same convention gives IR-5's order (morning Gospel, the feast, the Sunday's Midday).
   It also gives the Presentation eve's order (the day's Midday, then the eve's six) and the
   Saturday of Easter week's (morning Books, the proper, the day's Gospels).
+- It holds on single days too. Easter Monday to Thursday each open with a morning Gospel and
+  read it again at Midday after the day's Acts (and, from the Wednesday, James), then the
+  evening Gospel (p484.083–p485.084). sacredtradition.am lists the Acts first; since 3.0.0
+  the engine lists the morning Gospel first, on all 2,436 such days in 1924–2532 (108 in
+  2001–2027), with the Annunciation's seven before it when the feast falls on one of them
+  (p487.028–041). Same readings, reordered on read
+  (`dev/source_corrections.apply_easter_week_order`). On every day whose readings come from
+  one printed day, `ReadingsList` is now in the order the readings are first read in
+  `Services`, except the Ascension (Easter+39), where the print reads one of the day's
+  readings again in an earlier office (`tests/test_reading_services.py`,
+  `TestReadingsListIsInTheOfficesOrder`).
 - The Antelias Օրացոյց groups a joined day by observance, the primary heading first. That
   is a layout, not a different order of service. sacredtradition.am lists the movable day
   first in Holy Week and on Lazarus Saturday, and the feast first on September 8, November
@@ -259,14 +272,14 @@ Tryphon. A note to its author is held until the author answers the follow-up of
 
 ## Lately decided
 
-IR-2 to IR-7, IR-10, IR-11 and IR-19 are adopted and built (IR-10 provisionally);
+IR-2 to IR-7, IR-10, IR-11, IR-19, IR-23 and IR-24 are adopted and built (IR-10 provisionally);
 IR-8 was withdrawn; IR-12 is adopted and changes no reading (its days are not yet labelled
 `inferred-rule`: issue #81). The rules that read a day's own readings beside a feast (IR-4,
 IR-5, IR-7, IR-10, IR-11) were reviewed again by the maintainer on 2026-12-21 and
-2026-12-22, and all are kept as served: IR-10 provisionally, IR-11 by default. A day the engine serves by IR-3, IR-4, IR-5, IR-7, IR-10, IR-11 or
-IR-19 carries `Confidence: "inferred-rule"` and a `Note` that names the rule and this file
-(`tests/test_print_corrections.py` counts them: 156, 7, 20, 26, 50, 22 and 76 days in
-2001–2532).
+2026-12-22, and all are kept as served: IR-10 provisionally, IR-11 by default. A day the engine serves by IR-3, IR-4, IR-5, IR-7, IR-10, IR-11,
+IR-19, IR-23 or IR-24 carries `Confidence: "inferred-rule"` and a `Note` that names the rule
+and this file (`tests/test_print_corrections.py` counts them: 156, 11, 20, 26, 50, 22, 76,
+110 and 532 days in 2001–2532).
 Each is an open question from the verification of
 2026-12; the write-ups and line images are in the review report
 (`church/docs/lectionary-verification/report/`).
@@ -317,8 +330,9 @@ again. The same logic as IR-1.
 
 ### IR-4. The Nativity octave day on the Barekendan Sunday of the Catechumens
 
-**Not printed.** Section Գ names both on January 13 (p562.006–008) and gives no order of
-readings.
+**Not printed.** Section Գ names both on January 13 (p562.006–008), and section Ա names
+both on January 11, the sixth day of the octave: «11. Կիր. ԱՁ. Բարեկենդան Առաջաւորի
+պահոցն։ Վեցերորդ օր Ծննդեան Քրիստոսի։» (p557.008–010). Neither gives an order of readings.
 **Two candidates.** (i) By analogy with a dominical day on another Sunday, the octave
 day's five readings alone. (ii) What sacredtradition.am serves on 2008-01-13: the octave's
 three Gospels and the Barekendan's three readings.
@@ -333,12 +347,27 @@ the feast's first, which is what the engine serves now as a best guess.
 (iii) on 2008-01-13: Colossians 2.8–15, Luke 2.21, then Isaiah 61.10–62.9, 2 Timothy
 2.15–26, John 6.15–21. Its author's inference, not a calendar.
 **Would confirm.** The Օրացոյց for 2008-01-13.
+**Widened to January 11 in type Ա (2026-12-23).** Until 3.0.0 the rule was built for
+January 13 only, and January 11 in type Ա served the sixth day's three alone (John 1.29–34,
+1 Thessalonians 4.12–17, John 11.1–46), from the validated table, which stores the sixth day
+of every year. So the two sections the print sets out alike were served differently: on
+those four days the Barekendan's Isaiah 61.10–62.9 and 2 Timothy 2.15–26 were read on no
+day of the year. The maintainer decided to read both sets there too, the sixth day's first.
+This supersedes the plan (c) of `verification-verify-decisions.md` Q2b (the octave day's
+readings alone, "as the engine already serves January 11 in type Ա"). That plan was never
+built for January 13, and January 11 now follows the adopted rule too. The calendars have no year of type
+Ա to hand (the next is 2285).
 **Status.** Adopted by the maintainer, 2026-12-09, as candidate (iii): both sets whole, the
 octave's first. No dated calendar yet stands behind it; the 2008 Օրացոյց is still wanted.
-Reviewed again and kept unchanged by the maintainer, 2026-12-22.
-**Applied.** `engine._nativity_octave_composite`: Luke 2.8–14, Luke 2.15–20, Luke 3.1–4.13,
-Colossians 2.8–15, Luke 2.21, then Isaiah 61.10–62.9, 2 Timothy 2.15–26, John 6.15–21.
-Seven days in 2001–2532 (January 13 at Easter−70), labelled `inferred-rule`.
+Reviewed again and kept unchanged by the maintainer, 2026-12-22. Widened to January 11 in
+type Ա by the maintainer, 2026-12-23.
+**Applied.** January 13 (type Գ, Easter−70): `engine._nativity_octave_composite`: Luke
+2.8–14, Luke 2.15–20, Luke 3.1–4.13, Colossians 2.8–15, Luke 2.21, then Isaiah 61.10–62.9,
+2 Timothy 2.15–26, John 6.15–21; seven days in 2001–2532. January 11 (type Ա, Easter−70):
+`engine._sixth_day_on_barekendan`, a post-pass of `engine._serve_joined_days`: John
+1.29–34, 1 Thessalonians 4.12–17, John 11.1–46, then the Barekendan's three; four days in
+1924–2532 (2285, 2353, 2437, 2505), none in 2001–2027. All eleven are served
+`generative-composite`, labelled `inferred-rule`.
 
 ### IR-5. The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel
 
@@ -1554,6 +1583,158 @@ span, as IR-20 does, would change the shape and not the verses.
 
 **Status.** Adopted by the maintainer, 2026-12-23, registering the serving decided on
 2026-12-11 (Genesis) and 2026-12-18 (1 Samuel).
+
+---
+
+## Joined days read whole, decided 2026-12-23
+
+Two kinds of day name two printed propers, and until 3.0.0 the engine served the source's
+choice of one. Both are now read whole, under the keep-by-default stance of IR-4, IR-5,
+IR-7, IR-10 and IR-11 (`unresolved-conflicts.md`, the opening note). Both are applied by
+`engine._serve_joined_days`, a post-pass that runs after the day's `ObservanceIds` are
+settled and before the print's citations are served, so the rule reaches the day whichever
+tier served it. The days are served `Source: generative-composite`, `Confidence:
+inferred-rule`, with a `Note` naming the rule. Where the source has the day, what the rule
+adds is registered in `dev/source_corrections.INFERRED_RULE_ADDITIONS`.
+
+<a id="ir-23"></a>
+### IR-23. The First Sunday after the octave on the Barekendan of the Catechumens reads both Middays
+
+**Rule.** When the First Sunday after the octave of the Nativity falls on the Barekendan
+Sunday of the Fast of the Catechumens, the day reads the First Sunday's proper (its morning
+Gospel and its Midday) and then the Barekendan's Midday: Luke 4.14–30 at the morning office;
+at Midday Isaiah 54.1–13, 1 Timothy 1.1–11, John 2.1–11, then Isaiah 61.10–62.9,
+2 Timothy 2.15–26, John 6.15–21.
+
+**What is printed.**
+- The First Sunday after the octave (p459.077–090): the Harts «Ծագումն միածնի»; at morning
+  Luke 4.14–30; at Midday Isaiah 54.1–13, 1 Timothy 1.1–11, John 2.1–11.
+- The Barekendan Sunday of the Catechumens (p462.038–049): its own Harts «Փառաւորելով» and
+  a Midday only, Isaiah 61.10–62.9, 2 Timothy 2.15–26, John 6.15–21.
+- In types Դ to Ժ the Second Volume names this Sunday the Barekendan and gives it the First
+  Sunday's Harts, «Ծագումն միածնի» (p564.019–020, p566.061–062, p568.077–078,
+  p571.013–015, p573.045–046, p575.068–069, p577.065–066). p464.035–045 says that in types
+  Ա to Ժ these Sundays' Harts are not fixed.
+- No sentence says which Midday is read, or whether the First Sunday's morning office keeps
+  its Gospel. The Ճաշոց repeats the Barekendan's rubric with no such clause (Ճաշոց PDF
+  p57.080).
+
+**What is inferred.** That both Middays are read, and the First Sunday's first. The Second
+Volume's Harts make the morning office the First Sunday's, Gospel included, and the day
+keeps its readings where the print does not drop them. The First Sunday's set comes first
+because its office opens the day, as the octave day's does under IR-4. Until 3.0.0 the
+engine served the source's mix, the First Sunday's morning Gospel and the Barekendan's
+Midday, so the First Sunday's Midday was read on no day of the year in 125 of the 126
+years (in 1940 it is read on July 21, Easter+119, where the summer borrows the Sundays after
+the octave, p519.044–049; it is now read on January 14 as well).
+
+**Precedent outside the book.** The sources split:
+- **For the First Sunday's Midday:** Etchmiadzin 2013-01-20 heads the day as the First
+  Sunday after the Nativity, reads that Sunday's Midday three (Isaiah 54 to verse 14), and
+  names the Barekendan after the Midday.
+- **For the Barekendan's Midday:** Etchmiadzin 2016-01-17 has the same layout with the
+  Barekendan's three at Midday, and sacredtradition.am serves the First Sunday's morning
+  Gospel and the Barekendan's three on all four cached days (2002, 2005, 2013, 2016).
+- No source to hand reads both. So the split is between two halves of one day, and the
+  rule keeps both (maintainer, 2026-12-23).
+
+**Applies to.** 126 days in 1924–2532, in types Դ to Ժ; 110 in 2001–2532; 5 in 2001–2027:
+2002-01-20, 2005-01-16, 2013-01-20, 2016-01-17 and 2027-01-17.
+
+**Applied.** `engine._first_sunday_on_barekendan`, in `engine._serve_joined_days`, on a day
+whose `ObservanceIds` hold `first_sunday_after_nativity` and `eve_of_fast_of_catechumens`;
+the First Sunday's set is the table's (`PnSun` key `1`). The three readings the source
+lacks on the four cached days are registered in
+`dev/source_corrections.INFERRED_RULE_ADDITIONS`. Pinned by
+`tests/test_print_corrections.py` (`TestTheFirstSundayOnTheBarekendanReadsBothMiddays`,
+`TestInferredRuleDaysSayWhichRule`). Recorded in `unresolved-conflicts.md` (departures,
+row 7a).
+
+**Would confirm or overturn.** An Օրացոյց for 2002, 2005 or 2027-01-17; another Etchmiadzin
+or Antelias year of types Դ to Ժ; a Ճաշոց or typikon clause for the day.
+
+**Status.** Adopted by the maintainer, 2026-12-23.
+
+<a id="ir-24"></a>
+### IR-24. Sts. Gordius, Polyeuctus and Grigoris are read beside the canon named before them
+
+**Rule.** On a day that names Sts. Gordius, Polyeuctus and Grigoris after another canon,
+both sets are read whole at Midday: the first-named canon's readings, then theirs, Wisdom
+2.23–3.8, Isaiah 16.9–12, 2 Corinthians 5.1–5, Luke 21.12–19.
+
+**What is printed.**
+- Their canon, «Ապա սրբոց վկայիցն՝ Գորդիոսի, Պօղիքտոսի, եւ Գրիգորիսի», is a Midday
+  alone, with no hymns of its own: Psalm 115, then Wisdom 2.23–3.8 (p461.086–087), Isaiah
+  16.9–12 (p461.088–089), 2 Corinthians 5.1–5 (p461.090–091), Luke 21.12–19
+  (p461.092–093). Isaiah 16.9–12 is printed nowhere else in the book.
+- The Second Volume names them in 33 rows (p558.057–p638.025), always second, after «- և»: after Cyricus and
+  Julitta, or after Vahan of Goghtn. One row names three canons, Cyricus and Julitta, Vahan
+  of Goghtn, and Gordius (p588.039–042), and the ԾԽ leap note keeps Gordius with Vahan
+  (p584.064–065). They never head a day.
+- The print never says whose readings a joined day takes. IR-2, the first-named canon's,
+  is itself inferred.
+
+**What is inferred.** That their readings are read, after the first-named canon's. Under
+IR-2 alone their proper is read on no day of any year: until 3.0.0 it was the one printed
+proper the engine never served (`tests/test_reading_services.py`,
+`NOT_SERVED_ON_ITS_DAY`), and Isaiah 16.9–12 the one printed citation served on no day. The
+maintainer said that their readings must be served somewhere (2026-12-19), and chose, of
+three options, (c) both sets whole, over (a) the first canon's alone and (b) the second canon's
+Gospel in place of the first's (2026-12-23).
+
+**Two Gospels at Midday are not new.** Before this rule, 751 day-instances in 1924–2532
+already read two Gospels at Midday: Great Thursday on every year, as printed (609, the
+Annunciation's 24 among them), and the days IR-4, IR-5, IR-7, IR-10 and IR-11 join (142).
+The rule adds 609, and IR-23 and IR-4's January 11 add 130 more.
+
+**Precedent outside the book.** No source to hand reads both sets.
+- **The second canon's Gospel:** the Antelias Օրացոյց for 2020, 2022 and 2024 and
+  Constantinople 2021 read the first canon's books and Gordius's Gospel, Luke 21.12–19.
+  That is option (b), the fallback had (c) proved awkward.
+- **The first canon's alone (IR-2):** sacredtradition.am on all 26 cached days (2001–2026),
+  the Antelias Օրացոյց for 2021, 2023 and 2025, and the Companion (2026-01-22).
+- The Ճաշոց prints their proper as an entry of its own, with no rubric on whose readings a
+  joined day takes (printed p.47, PDF p.53).
+- So the calendars that read anything of theirs read their Gospel, and the rule keeps the
+  rest of the set too, as the book prints it.
+
+**Why Gordius only.** Every other canon named second on a joined day is read on a day it
+heads, in some years (`NOT_SERVED_ON_ITS_DAY` in `tests/test_reading_services.py` finds no
+other printed proper unserved); Gordius's heads no day in any year. IR-2 stays as adopted
+for the other joined days. Whether the second canon's Gospel belongs on
+all of them (Antelias 2020, 2022, 2024 and Constantinople 2021 read it; about 3,670 days)
+is a wider question, tracked in its own GitHub issue.
+
+**The three-canon days.** On the 22 days that name Vahan of Goghtn between them (the row
+p588.039–042, and the cached years whose source names him), Vahan's set is not added
+(maintainer, 2026-12-23): the day reads Cyricus's five, then Gordius's four.
+
+**Applies to.** Every day that names them: 609 days in 1924–2532, 532 in 2001–2532, 27 in
+2001–2027. On 556 days they follow Cyricus and Julitta (the day reads 9 readings, not 5),
+and on 53 Vahan of Goghtn (8, not 4).
+
+**Applied.** `engine._gordius_after_the_first_canon`, in `engine._serve_joined_days`, on a
+day whose `ObservanceIds` hold `gordius_polyeuctus_and_grigoris` after the first; their four
+are `engine._GORDIUS_CANON` (no table holds them, since the source never serves them). The
+four the source lacks on the 26 cached days are registered in
+`dev/source_corrections.INFERRED_RULE_ADDITIONS`. `Services` gives all nine (or eight) to
+the Midday, by the print's rubric; Isaiah 16.9–12 has its row in `print-alignment.tsv`
+(p461.088–089). Pinned by `tests/test_print_corrections.py` (`TestGordiusIsReadAfterTheFirstCanon`,
+`TestInferredRuleDaysSayWhichRule`). Recorded in `unresolved-conflicts.md` (departures, row
+18).
+
+On 135 of the 609 days the post-pass changes what the tier served: those days were served
+by the Second Volume cycle, `Source: second-volume-cycle` with `Confidence: source-derived`
+(IR-2's label), and they now carry IR-24's `generative-composite`, `inferred-rule` and Note.
+The other 474 came from the validated table.
+
+**Would confirm or overturn.** An Օրացոյց or service book that prints both sets on such a
+day; Etchmiadzin's practice on one; a Ճաշոց or typikon rubric for joined days; a later
+decision on the wider IR-2 question.
+
+**Status.** Adopted by the maintainer, 2026-12-23.
+
+---
 
 ## Fast marks decided 2026-12-24
 
