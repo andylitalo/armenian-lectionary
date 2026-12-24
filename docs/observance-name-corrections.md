@@ -1881,7 +1881,10 @@ The comparison is committed as
 [`docs/sources/print-observance-names.tsv`](sources/print-observance-names.tsv): one row per
 id, with the print's wording, the line ids it stands on (grabar-ocr's book-wide text, first
 column), a class saying how the two differ, and, where this check changed our name, the name served
-before (`was_hy`).
+before (`was_hy`). On a joined id, one that packs canons the First Volume gives apart (a Second
+Volume row's «A, - և B»), `canons` lists each canon's First Volume printed day, in the print's
+order (seven ids; empty on the rest). The whole-day guard (`dev/print_pass/own_days.py`) reads it,
+so that a date carrying a joined id counts for each of its canons.
 `python -m dev.print_pass.names` reports it and `--check` keeps it consistent
 (`tests/test_print_observance_names.py`).
 

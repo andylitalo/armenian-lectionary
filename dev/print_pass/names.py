@@ -4,8 +4,12 @@
 ``dev/observance_name_review.tsv``: the Armenian name we serve (``approved_hy``), the print's
 wording of the same observance (``print_hy``) and the lines it stands on, a class saying how
 the two differ, and, on a row this check corrected because sacredtradition.am slipped and the
-print governs, the name served before (``was_hy``). The table is curated by hand; this module
-checks it.
+print governs, the name served before (``was_hy``). On a joined id, one that packs canons the
+First Volume gives apart (a Second Volume row's «A, - և B»), ``canons`` lists the First Volume
+printed day of each canon (the register's ``day``, its heading line), in the print's order,
+joined by ``; ``; it is empty on every other id. ``dev/print_pass/own_days.py`` reads it, so
+that a date carrying a joined id counts for each of its canons. The table is curated by hand;
+this module checks it.
 
     python -m dev.print_pass.names [--bookwide PATH] [--check]
 
@@ -29,7 +33,7 @@ from . import text
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TABLE = os.path.join(REPO, "docs", "sources", "print-observance-names.tsv")
 REVIEW = os.path.join(REPO, "dev", "observance_name_review.tsv")
-COLUMNS = ("id", "class", "approved_hy", "print_hy", "lines", "was_hy", "note")
+COLUMNS = ("id", "class", "approved_hy", "print_hy", "lines", "was_hy", "note", "canons")
 
 # How the served name differs from the print's wording. S, O and H are computed by
 # ``classify``; the rest are a reviewer's reading and cannot be computed.
@@ -221,6 +225,15 @@ def read_table(path: str = TABLE) -> list[dict]:
         return list(csv.DictReader(f, delimiter="\t"))
 
 
+_CANON = re.compile(r"^p\d{3}\.\d{3}$")
+
+
+def canons(rows: list[dict] | None = None) -> dict[str, list[str]]:
+    """``{joined id: [the First Volume printed day of each canon it packs, in order]}``."""
+    rows = read_table() if rows is None else rows
+    return {r["id"]: line_ids(r["canons"]) for r in rows if r.get("canons")}
+
+
 def render(rows: list[dict]) -> str:
     lines = ["\t".join(COLUMNS)]
     lines += ["\t".join(r.get(c, "") for c in COLUMNS) for r in rows]
@@ -263,6 +276,12 @@ def problems(rows: list[dict], served: dict[str, str], book: Book | None = None)
             out.append(f"{i}: stated {cls}, but the names are the same")
         if r["was_hy"] and r["was_hy"] == r["approved_hy"]:
             out.append(f"{i}: was_hy repeats approved_hy")
+        packed = line_ids(r.get("canons", ""))
+        if packed and (len(packed) < 2 or len(set(packed)) < len(packed)
+                       or not all(_CANON.match(c) for c in packed)):
+            out.append(f"{i}: canons must name two printed days at least, once each")
+        if cls == "C" and not packed:
+            out.append(f"{i}: a composite (class C) lists its canons")
         if book is not None:
             try:
                 if not found_in_print(book, r):

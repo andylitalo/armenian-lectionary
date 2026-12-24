@@ -31,7 +31,7 @@ from armenian_lectionary import engine  # noqa: E402
 from armenian_lectionary.reading_services import (  # noqa: E402
     READING_SERVICES_PATH, SERVICE_CATALOG_PATH, ReadingServices, load_catalog)
 from dev.print_pass import __main__ as cli  # noqa: E402
-from dev.print_pass import own_days, services, text  # noqa: E402
+from dev.print_pass import names, own_days, services, text  # noqa: E402
 
 # Readings a day serves with no service: services.DECLINED's and nothing else, on at most
 # this many days of 1924-2532: none since IR-17 reads Palm Sunday's John 12.44-50 at the
@@ -185,19 +185,50 @@ WHOLE_DAY_REPLACED = {
     "p547.081": (259, {"p549.025": 259}, DECIDED,
                  "The Fifth Sunday of Advent, when it is the last Sunday before the "
                  "Nativity fast: «Իսկ ՚ի կիւրակէին» (p549.025); " + _BAREKENDAN),
+    # Days replaced under a joined id that names them after another canon (the canons
+    # column of docs/sources/print-observance-names.tsv; sacredtradition-discrepancies.md
+    # ST-08 lists the joined days).
+    "p540.034": (435, {"p540.016": 435}, DECIDED,
+                 "Severianus of Sebastia and Babylas, named after Hipparchus and his "
+                 "companions on the Second Volume's joined row «Հիպերիքեանց, - և "
+                 "Սեւերիանոսի» (p559.036-037 and its fellows): " + _IR2),
+    "p545.019": (521, {"p545.007": 521}, DECIDED,
+                 "Hakovik and Themistocles, named after Gennaro and Mercurius («Գենարիոսի "
+                 "... - և Յակովկայ», p568.035-037 and its fellows): " + _IR2),
+    "p545.060": (108, {"p535.036": 108}, DECIDED,
+                 "St. Nicholas of Myra, named after Gregory the Wonderworker on November 25 "
+                 "and on December 5 in section Ս («Գրիգորի եւ Նիկողայոսի», p568.018-021, "
+                 "p621.024-027): Gregory's set (p544.001), read through its twin p535.036, "
+                 "by " + _IR2 + " and its note «IR-2 applied to December 5»"),
+    "p547.026": (86, {"p547.010": 86}, DECIDED,
+                 "Theopemptus, Theonas and the four soldiers, named after Ignatius, Addai and "
+                 "Maruthas («- և Թէոպոմպայ», p637.044-049): " + _IR2),
+    "p547.045": (86, {"p544.023": 86}, DECIDED,
+                 "Indes, Domna and Clericus, named after Juliana and Basilla («Յուլիանեայ "
+                 "եւ Վասիլուհւոյ. - և Ինդոսի», p572.076-078): " + _IR2),
+    "p547.090": (79, {"p544.023": 79}, DECIDED,
+                 "Abraham and Khoren with Cosmas and Damian, named after Juliana and Basilla "
+                 "on the three-canon row «Յուլիանեայ ... - և Աբրահամու ... - և "
+                 "Աստուածատրոյ» (p563.055-059): " + _IR2),
+    "p548.010": (521, {"p547.090": 442, "p544.023": 79}, DECIDED,
+                 "St. Asdvadzadour (Theodore) the Martyr, named after Abraham and Khoren "
+                 "(«- և Աստուածատրոյ», p565.044-046 and its fellows: 442) and third on the "
+                 "row after Juliana and Basilla (p563.055-059: 79): " + _IR2),
 }
-# Printed days the whole-day check does not cover (own_days.anchors), a limit accepted for
-# 3.0.0: 83 of the 368 governed days in 1924-2532. The row check still covers their partial
-# misses; a whole replacement of one of them is not seen. A change to either list means the
-# check covers other days than it did: say why. (Merging the first week of Advent's
-# duplicate ids, #142, anchored its five days, p543.053-081.)
-# Their own kinds of day share no id (numbered Sundays, the Nativity-fast days, saints read
-# alone and in joined forms under one id): 27.
+# Printed days the whole-day check does not cover (own_days.uncovered), a limit accepted
+# for 3.0.0: 78 of the 368 governed days in 1924-2532. The row check still covers their
+# partial misses; a whole replacement of one of them is not seen. A change to either list
+# means the check covers other days than it did: say why. (Merging the first week of
+# Advent's duplicate ids, #142, anchored its five days, p543.053-081; the joined ids'
+# canons anchored the five read alone and joined, p540.016, p544.023, p545.007, p547.010
+# and p547.090.)
+# Their own kinds of day share no id (numbered Sundays, the Nativity-fast days, days read
+# under several saints' or fasts' ids): 22.
 NO_COMMON_ID = (
     "p459.077", "p460.012", "p460.031", "p461.071", "p462.050", "p464.026", "p465.021",
-    "p517.037", "p524.030", "p524.060", "p525.053", "p527.042", "p535.036", "p540.016",
-    "p544.023", "p545.007", "p545.054", "p546.037", "p547.010", "p547.090", "p549.025",
-    "p549.035", "p549.042", "p549.047", "p549.053", "p549.059", "p549.080")
+    "p517.037", "p524.030", "p524.060", "p525.053", "p527.042", "p535.036", "p545.054",
+    "p546.037", "p549.025", "p549.035", "p549.042", "p549.047", "p549.053", "p549.059",
+    "p549.080")
 # Their anchor is another printed day's anchor too (the numbered Wednesday and Friday
 # fasts, the Holy Cross's and the Holy Church's octave days): 56.
 SHARED_ANCHOR = (
@@ -534,12 +565,28 @@ class TestEveryServedReading(unittest.TestCase):
     def test_the_whole_day_check_leaves_out_only_the_days_listed(self):
         register = services.Register()
         own, _ = own_days.own_kinds(own_days.pairings(_days(), register), register)
-        anchored = own_days.anchors(own, _days())
-        none = [d for d, keys in own.items()
-                if not set.intersection(*(set(k[1]) for k in keys))]
-        shared = [d for d in own if d not in anchored and d not in none]
-        self.assertEqual(sorted(none, key=services._ordinal), list(NO_COMMON_ID))
-        self.assertEqual(sorted(shared, key=services._ordinal), list(SHARED_ANCHOR))
+        left = own_days.uncovered(own, _days())
+        self.assertEqual(left["no common id"], list(NO_COMMON_ID))
+        self.assertEqual(left["shared"], list(SHARED_ANCHOR))
+
+    def test_a_joined_id_lists_its_canons_first_named_first(self):
+        # names.canons: each canon a printed day of the register, two at least, and the
+        # first the one the joined id's own kinds of day read (IR-2: the first-named
+        # canon's readings), itself or through its twin; no other canon is read there.
+        register = services.Register()
+        pairs = own_days.pairings(_days(), register)
+        twin = {d: how.split()[1] for d, how in own_days.unserved(_days())["ungoverned"].items()
+                if how.startswith("twin ")}
+        canons = names.canons()
+        self.assertEqual(len(canons), 7)
+        for joined, days in canons.items():
+            with self.subTest(joined):
+                self.assertGreaterEqual(len(days), 2)
+                self.assertLessEqual(set(days), set(register.blocks))
+                read = {register.rows[i].day for key, p in pairs.items() if joined in key[1]
+                        for i in own_days._placed(p)[1]}
+                self.assertIn(twin.get(days[0], days[0]), read)
+                self.assertFalse(read & set(days[1:]))
 
     def test_the_listed_rows_say_why(self):
         for k, (n, how, status, why) in NOT_SERVED_ON_ITS_DAY.items():

@@ -36,22 +36,25 @@ does, through each printed day's *anchor*:
   Saturday, p467.041, is always the sixth day of Lent). An id that is the anchor of two
   printed days anchors neither: the numbered Wednesday and Friday fasts, and the Holy
   Cross's and the Holy Church's octave days, are not checked this way (``anchors``).
+- A joined id, one that packs canons the First Volume gives apart (Hipparchus's with
+  Severianus's, read as Hipparchus's by IR-2), carries the ids of each of its canons
+  (``components``), read from the ``canons`` column of
+  ``docs/sources/print-observance-names.tsv`` (``names.canons``): the ids its canon's own
+  kinds of day share when they carry no joined id.
 - Every date that carries a printed day's anchor and is not one of its own kinds' dates is
   a date on which another day's proper replaces it whole. ``displaced`` names, for each
   such printed day, what is read there instead and on how many dates.
 - The anchor follows the census of the full sweep (step 5, 2026-12-23). A day whose own
   kinds share no id (the numbered Sundays, the Nativity-fast days, saints read in several
-  joined forms), or whose anchor another day shares, is not covered: 83 of the 368 governed
-  printed days in 1924-2532 (27 and 56), a limit accepted for 3.0.0. Their partial misses
-  are covered, by ``unserved``; a whole replacement of one of them is not. Nor is a day
-  replaced on dates that carry only a joined id naming it second (Hipparchus's id with
-  Severianus's, say): no relation from a joined id to its canons is recorded to read.
+  joined forms), or whose anchor another day shares, is not covered (``uncovered``), a
+  limit accepted for 3.0.0. Their partial misses are covered, by ``unserved``; a whole
+  replacement of one of them is not.
 """
 from __future__ import annotations
 
 from collections import Counter, defaultdict
 
-from . import services
+from . import names, services
 
 
 def row_key(row: services.Row) -> str:
@@ -182,17 +185,42 @@ def unserved(days, register: services.Register | None = None) -> dict:
                           for day in sorted(borrowed, key=order)}}
 
 
-def anchors(own: dict, days) -> dict[str, set]:
+def components(own: dict, canons: dict | None = None) -> dict[str, set]:
+    """``{joined id: the ids it carries for its canons}``. A canon's ids are those all its
+    printed day's own kinds of day share that carry no joined id (none, where every such
+    kind carries one, or the canon's day has no kind of its own)."""
+    canons = names.canons() if canons is None else canons
+    out: dict[str, set] = defaultdict(set)
+    for joined, days in canons.items():
+        for day in days:
+            plain = [set(k[1]) for k in own.get(day, []) if not set(k[1]) & set(canons)]
+            if plain:
+                out[joined] |= set.intersection(*plain)
+    return dict(out)
+
+
+def _carried(ids, comp: dict) -> set:
+    """A kind of day's ids, with those its joined ids carry."""
+    return set(ids).union(*(comp.get(i, ()) for i in ids))
+
+
+def _common(own: dict, comp: dict) -> dict[str, set]:
+    return {day: set.intersection(*(_carried(k[1], comp) for k in keys))
+            for day, keys in own.items()}
+
+
+def anchors(own: dict, days, comp: dict | None = None) -> dict[str, set]:
     """``{printed day: its anchor ids}``, for each printed day some id anchors: the ids
-    every one of its own kinds of day carries that are on the fewest dates, less any id
-    that is also another printed day's anchor."""
+    every one of its own kinds of day carries (``comp``: with those its joined ids carry,
+    ``components``) that are on the fewest dates, less any id that is also another printed
+    day's anchor."""
+    comp = components(own) if comp is None else comp
     count: Counter = Counter()
     for (_, ids), (n, _) in days.items():
-        for i in set(ids):
+        for i in _carried(ids, comp):
             count[i] += n
     least = {}
-    for day, keys in own.items():
-        common = set.intersection(*(set(k[1]) for k in keys))
+    for day, common in _common(own, comp).items():
         if common:
             low = min(count[i] for i in common)
             least[day] = {i for i in common if count[i] == low}
@@ -201,27 +229,42 @@ def anchors(own: dict, days) -> dict[str, set]:
     return {day: ids for day, ids in out.items() if ids}
 
 
+def uncovered(own: dict, days, comp: dict | None = None) -> dict[str, list]:
+    """The printed days ``anchors`` leaves out: ``{"no common id": [...], "shared": [...]}``,
+    those whose own kinds of day carry no id in common, and those whose anchor is another
+    printed day's too."""
+    comp = components(own) if comp is None else comp
+    anchored = anchors(own, days, comp)
+    none = [day for day, common in _common(own, comp).items() if not common]
+    shared = [day for day in own if day not in anchored and day not in none]
+    order = services._ordinal
+    return {"no common id": sorted(none, key=order), "shared": sorted(shared, key=order)}
+
+
 def displaced(days, register: services.Register | None = None) -> dict:
     """The printed days replaced whole on some of their own dates: ``{printed day:
     {"anchors": [...], "instead": {what is read: dates}, "first": first date, "own":
     dates its own kinds cover}}``.
 
     ``days`` is ``services.served_days``'s. A printed day is replaced on a kind of day that
-    carries one of its anchors and is not one of its own kinds. What is read there is the
+    carries one of its anchors, itself or through a joined id, and is not one of its own
+    kinds. What is read there is the
     printed days that kind's readings are paired with, after ``pairings``'s rules, joined
     by ``+`` (``nothing`` if none). A kind that still places one of the day's rows is
     marked ``partly``: the day is then neither read whole nor replaced whole."""
     register = register or services.Register()
     pairs = pairings(days, register)
     own, _ = own_kinds(pairs, register)
+    comp = components(own)
     out = {}
-    for day, ids in sorted(anchors(own, days).items(), key=lambda x: services._ordinal(x[0])):
+    for day, ids in sorted(anchors(own, days, comp).items(),
+                           key=lambda x: services._ordinal(x[0])):
         mine = set(own[day])
         rows = {r.index for r in register.blocks[day]}
         instead: Counter = Counter()
         first = "9999"
         for key, (n, iso) in days.items():
-            if key in mine or not ids & set(key[1]):
+            if key in mine or not ids & _carried(key[1], comp):
                 continue
             after = _placed(pairs[key])[1]
             read = sorted({register.rows[i].day for i in after}, key=services._ordinal)
