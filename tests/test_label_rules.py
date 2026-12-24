@@ -59,25 +59,31 @@ from tests._reference_cache import requires_reference_cache               # noqa
 # equality so extending the cache reports its true number instead of failing on arithmetic.
 # Lowered by 26 again, for the same reason, when the Great Lent day count stopped at the
 # Fortieth day (issue #82): "Forty First day of Great Lent" on Lazarus Saturday is a
-# declared decline, served on no day.
-POSITION_MATCHED_FLOOR = int(os.environ.get("POSITION_MATCHED_FLOOR", "6242"))
+# declared decline, served on no day. Lowered by 62 in 3.0.0 by inferred rule IR-25: a
+# feast lifts the weekly fast on an ordinary Wednesday or Friday, so the rule no longer
+# names the weekly fast on the Exaltation's Wednesday and Friday (52 days), Feb 14 (3),
+# Sept 8 (3) or a Friday Dec 9 (4), and the source's bare marker there is a declared
+# decline (docs section 6e).
+POSITION_MATCHED_FLOOR = int(os.environ.get("POSITION_MATCHED_FLOOR", "6180"))
 
 # Source position labels that reach the SERVED name, from the rule or from the table.
 # Monotonic UP, same reasoning. Excludes the declared declines counted separately -- which
 # is why the 26 "Seventh day of Pentecost" days move out of this count too, the same
 # reason and the same day POSITION_MATCHED_FLOOR moved for. Lowered by 26 again with it for
-# Lazarus Saturday (issue #82). Raised by 4 in 3.0.0: the four cached Friday Dec 9ths
-# serve "Friday Fast", where the bare marker was declined.
-POSITION_SERVED_FLOOR = int(os.environ.get("POSITION_SERVED_FLOOR", "6190"))
+# Lazarus Saturday (issue #82). Lowered by 58 in 3.0.0 with POSITION_MATCHED_FLOOR (IR-25;
+# the four Friday Dec 9ths were already declines).
+POSITION_SERVED_FLOOR = int(os.environ.get("POSITION_SERVED_FLOOR", "6128"))
 
 # Source position labels the engine declines on purpose, so a decline cannot spread or
 # vanish unnoticed: it is excluded from LOST and from the residue by construction, and
 # nothing else here would see it change. An EQUALITY, like HY_DECLINED_DAYS. 2001-2026:
-#   182  the bare "Fast day" marker (docs section 6e); 186 -> 182 in 3.0.0, when the four
-#        cached Friday Dec 9ths (2005, 2011, 2016, 2022) began to serve "Friday Fast"
+#   244  the bare "Fast day" marker (docs section 6e); 186 -> 244 in 3.0.0 by IR-25, which
+#        lifts the weekly fast on the Exaltation's Wednesday and Friday (52 days), Feb 14
+#        (2001, 2007, 2020) and Sept 8 (2006, 2017, 2023) on a Wednesday or Friday; the
+#        four Friday Dec 9ths were declines already
 #    26  "Seventh day of Pentecost", served by the table, not the rule (section 6b)
 #    26  "Forty First day of Great Lent", served on no day (section 5, issue #82)
-POSITION_DECLINED_DAYS = int(os.environ.get("POSITION_DECLINED_DAYS", "234"))
+POSITION_DECLINED_DAYS = int(os.environ.get("POSITION_DECLINED_DAYS", "296"))
 
 # Eve components, matched by the rule and served end-to-end. Both currently 338/338 --
 # every eve family is implemented, so these two numbers are the same one.

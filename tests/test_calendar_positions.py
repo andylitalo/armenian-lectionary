@@ -8,15 +8,18 @@ year, so no oracle test can see them. Each is stated here over 1924-2532 against
   p608.016).
 - April 6 keeps the movable day's season (p486.057-064), and Pre-Lent begins with the
   Barekendan of the Catechumens.
-- The weekly fast is served on the Wednesday and Friday after the Ascension and on a Friday
-  December 9, and not on the Assumption octave's Wednesday and Friday.
+- The weekly fast, by inferred rule IR-25: served on the Wednesday and Friday after the
+  Ascension, not on the Assumption octave's, and lifted by five feasts on an ordinary
+  Wednesday or Friday.
 - November 25 in pair ՂՁ names Juliana alone (inferred rule IR-1).
 
-Self-contained: no reference cache.
+Self-contained but for one partition test, which needs the reference cache.
 """
 
 import collections
 import datetime
+import glob
+import json
 import os
 import sys
 import unittest
@@ -27,6 +30,9 @@ from armenian_lectionary import engine                                  # noqa: 
 from armenian_lectionary.engine import (                                # noqa: E402
     calculate_gregorian_easter, compute_armenian_lectionary)
 from armenian_lectionary.observance_name import ObservanceName          # noqa: E402
+from armenian_lectionary.engine import _OBSERVANCE_SEP                  # noqa: E402
+from dev.analyze import REF_DIR                                         # noqa: E402
+from tests._reference_cache import requires_reference_cache             # noqa: E402
 
 FROM, TO = 1924, 2532
 ORDINALS = ("First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh")
@@ -248,16 +254,26 @@ class TestAprilSixthKeepsTheMovableDaysSeason(unittest.TestCase):
                 self.assertEqual(_day(datetime.date(year, 4, 7))["Season"], "Annunciation")
 
 
-class TestTheWeeklyFastAfterTheAscension(unittest.TestCase):
-    """The weekly fasts begin again on the Friday after the Ascension (p498.005); its
-    Wednesday and Friday (Easter+45, +47) keep them beside the Eastertide day count. A
-    Friday December 9 is the weekly Friday fast. The Assumption octave names no fast
-    (p524.087-089), so its Wednesday and Friday carry none."""
+class TestInferredRule25TheWeeklyFast(unittest.TestCase):
+    """Inferred rule IR-25 (docs/sources/inferred-rules.md), tier by tier.
+
+    1. Inside Great Lent, Holy Week or a named fast week the fast stands, even for a feast
+       of the Lord (p464.003-008, p504.040-043, p463.073-075).
+    2. The festal seasons lift the weekly fast: the Fifty Days to the Friday after the
+       Ascension, the Nativity octave, the Assumption octave (p498.005, p524.087-089).
+       The weekly fasts begin again on that Friday, so Easter+45 and +47 keep them beside
+       the Eastertide day count.
+    3. On an ordinary Wednesday or Friday, the Presentation (Feb 14), the Birth (Sept 8) and
+       the Conception (Dec 9) of the Mother of God, and the Exaltation's Feast of the Holy
+       Church and Feast of the Holy Cross lift it. The print gives no decision; the engine
+       follows Etchmiadzin. The readings do not change.
+    4. Nothing else lifts it: a saint's day, a Barekendan.
+    """
 
     def _fast_ids(self, d):
         return [o["id"] for o in _day(d)["Observances"] if o["is_fast"]]
 
-    def test_easter_plus_45_and_47(self):
+    def test_tier_2_easter_plus_45_and_47_keep_the_weekly_fast(self):
         for year in (1924, 2026, 2027, 2532):
             easter = calculate_gregorian_easter(year)
             for offset, sid, count in ((45, "wednesday_fast", "forty_sixth_day_of_eastertide"),
@@ -268,19 +284,88 @@ class TestTheWeeklyFastAfterTheAscension(unittest.TestCase):
                     self.assertEqual(res["ObservanceIds"], [count, sid])
                     self.assertEqual(self._fast_ids(d), [sid])
 
-    def test_a_friday_december_ninth(self):
-        for year in (2005, 2011, 2016, 2022):
-            d = datetime.date(year, 12, 9)
-            with self.subTest(date=d):
-                self.assertEqual(_day(d)["ObservanceIds"],
-                                 ["friday_fast", "feast_of_the_conception_of_st_mary"])
-
-    def test_not_the_assumption_octave(self):
+    def test_tier_2_not_the_assumption_octave(self):
         for d in (datetime.date(2020, 8, 19), datetime.date(2020, 8, 21),
                   datetime.date(2026, 8, 19), datetime.date(2026, 8, 21)):
             with self.subTest(date=d):
-                self.assertEqual(d.weekday() in (2, 4), True)
+                self.assertIn(d.weekday(), (2, 4))
                 self.assertEqual(self._fast_ids(d), [])
+
+    def test_tier_3_and_tier_1_over_the_range(self):
+        """Each feast on a Wednesday or Friday in 1924-2532: no fast outside the named
+        fasts and Lent, the named fast's own day inside them."""
+        lifted, kept = collections.Counter(), collections.Counter()
+        for year in range(FROM, TO + 1):
+            exaltation = engine.sunday_closest_to(year, 9, 14)
+            for name, d in (("Feb 14", datetime.date(year, 2, 14)),
+                            ("Sept 8", datetime.date(year, 9, 8)),
+                            ("Dec 9", datetime.date(year, 12, 9)),
+                            ("Holy Church", exaltation + datetime.timedelta(days=3)),
+                            ("Holy Cross", exaltation + datetime.timedelta(days=5))):
+                if d.weekday() not in (2, 4):
+                    continue
+                fasts = self._fast_ids(d)
+                with self.subTest(date=d):
+                    self.assertFalse({"wednesday_fast", "friday_fast"} & set(fasts))
+                (kept if fasts else lifted)[name] += 1
+        self.assertEqual(lifted, {"Feb 14": 78, "Sept 8": 85, "Dec 9": 88,
+                                  "Holy Church": 609, "Holy Cross": 609})
+        self.assertEqual(kept, {"Feb 14": 93, "Sept 8": 86, "Dec 9": 88})
+
+    def test_tier_1_the_fast_stands(self):
+        for iso, fast in (("2014-02-14", "catechumens_fast_day_5"),
+                          ("2024-02-14", "third_day_of_great_lent"),
+                          ("2021-09-08", "holy_cross_fast_day_3"),
+                          ("2020-12-09", "james_nisibis_fast_day_3")):
+            with self.subTest(date=iso):
+                self.assertIn(fast, self._fast_ids(datetime.date.fromisoformat(iso)))
+
+    def test_tier_3_examples(self):
+        for iso, ids in (("2020-02-14", ["presentation_of_our_lord"]),
+                         ("2023-09-08", ["feast_of_the_birth_of_st_mary"]),
+                         ("2022-12-09", ["feast_of_the_conception_of_st_mary"]),
+                         ("2026-09-16", ["feast_of_the_holy_church"]),
+                         ("2026-09-18", ["feast_of_the_holy_cross"])):
+            with self.subTest(date=iso):
+                self.assertEqual(_day(datetime.date.fromisoformat(iso))["ObservanceIds"], ids)
+
+    def test_tier_4_a_barekendan_keeps_the_weekly_fast(self):
+        """The Eve of the Fast of Nativity on a Friday (Antelias 2023-12-29: «Պահք»)."""
+        self.assertEqual(_day(datetime.date(2023, 12, 29))["ObservanceIds"],
+                         ["friday_fast", "eve_of_fast_of_nativity"])
+
+
+@requires_reference_cache
+class TestNoMarkedFastDayGoesUnaccounted(unittest.TestCase):
+    """Every cached day on which sacredtradition.am prints the bare fast marker ("Fast
+    day", or its "Feast day" typo) serves a fast observance, or is one IR-25 or an earlier
+    decision leaves unmarked: the Assumption octave's fourth and sixth days (tier 2), a
+    lifting feast (tier 3), or Palm Sunday (not marked, a feast of the Lord; CLAUDE.md).
+    This is what closes the old `fast_day` hole: no marked day falls between the rules."""
+
+    def test_the_partition(self):
+        unmarked = collections.Counter()
+        for path in sorted(glob.glob(os.path.join(REF_DIR, "*.json"))):
+            with open(path, encoding="utf-8") as f:
+                raw = json.load(f)
+            parts = [p.strip() for p in (raw.get("feast") or "").split(_OBSERVANCE_SEP)]
+            if not {"Fast day", "Feast day"} & set(parts):
+                continue
+            d = datetime.date.fromisoformat(raw["date"])
+            observances = _day(d)["Observances"]
+            if any(o["is_fast"] for o in observances):
+                continue
+            ids = [o["id"] for o in observances]
+            if engine._weekly_fast_lifted(d):
+                unmarked["IR-25 tier 3"] += 1
+            elif ids in (["fourth_day_of_assumption"], ["sixth_day_of_assumption"]):
+                unmarked["Assumption octave"] += 1
+            elif ids == ["palm_sunday"]:
+                unmarked["Palm Sunday"] += 1
+            else:
+                unmarked[str(d)] += 1
+        self.assertEqual(unmarked, {"IR-25 tier 3": 62, "Assumption octave": 52,
+                                    "Palm Sunday": 26})
 
 
 class TestJulianaAloneInPairGhatDza(unittest.TestCase):

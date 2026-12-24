@@ -29717,9 +29717,9 @@
     ]
    },
    "69:2": {
-    "feast": "Friday Fast — Feast of the Holy Cross",
+    "feast": "Fast day — Feast of the Holy Cross",
     "observance_ids": [
-     "friday_fast",
+     "fast_day",
      "feast_of_the_holy_cross"
     ],
     "readings": [
@@ -29749,9 +29749,9 @@
     ]
    },
    "62:1": {
-    "feast": "Wednesday Fast — Feast of the Holy Church",
+    "feast": "Fast day — Feast of the Holy Church",
     "observance_ids": [
-     "wednesday_fast",
+     "fast_day",
      "feast_of_the_holy_church"
     ],
     "readings": [
@@ -29831,9 +29831,9 @@
     ]
    },
    "62:2": {
-    "feast": "Friday Fast — Feast of the Holy Cross",
+    "feast": "Fast day — Feast of the Holy Cross",
     "observance_ids": [
-     "friday_fast",
+     "fast_day",
      "feast_of_the_holy_cross"
     ],
     "readings": [
@@ -29943,9 +29943,9 @@
     ]
    },
    "69:1": {
-    "feast": "Wednesday Fast — Feast of the Holy Church",
+    "feast": "Fast day — Feast of the Holy Church",
     "observance_ids": [
-     "wednesday_fast",
+     "fast_day",
      "feast_of_the_holy_church"
     ],
     "readings": [
@@ -30209,9 +30209,9 @@
     ]
    },
    "2": {
-    "feast": "Friday Fast — Feast of the Holy Cross",
+    "feast": "Fast day — Feast of the Holy Cross",
     "observance_ids": [
-     "friday_fast",
+     "fast_day",
      "feast_of_the_holy_cross"
     ],
     "readings": [
@@ -30241,9 +30241,9 @@
     ]
    },
    "1": {
-    "feast": "Wednesday Fast — Feast of the Holy Church",
+    "feast": "Fast day — Feast of the Holy Church",
     "observance_ids": [
-     "wednesday_fast",
+     "fast_day",
      "feast_of_the_holy_church"
     ],
     "readings": [
@@ -50915,9 +50915,9 @@
     ]
    },
    "5": {
-    "feast": "Friday Fast — Feast of the Holy Cross",
+    "feast": "Fast day — Feast of the Holy Cross",
     "observance_ids": [
-     "friday_fast",
+     "fast_day",
      "feast_of_the_holy_cross"
     ],
     "readings": [
@@ -51032,9 +51032,9 @@
     ]
    },
    "3": {
-    "feast": "Wednesday Fast — Feast of the Holy Church",
+    "feast": "Fast day — Feast of the Holy Church",
     "observance_ids": [
-     "wednesday_fast",
+     "fast_day",
      "feast_of_the_holy_church"
     ],
     "readings": [

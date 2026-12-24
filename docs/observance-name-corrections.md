@@ -950,19 +950,26 @@ those days the position slot is already held by the source's own day count in st
 text — rewriting that is a different operation with a different blast radius, and it is
 recorded under the open questions rather than done quietly.
 
-**Settled in 3.0.0, two ways** (full sweep, 2026-12-23; maintainer's decision D4). The
-post-Ascension Wednesday and Friday (Easter+45, +47) now serve the weekly fast beside their
-day count, `Forty Sixth day of Eastertide — Wednesday Fast`, by
-`engine._WEEKLY_FAST_BESIDE`: the print says the fasts begin on the Friday after the
-Ascension, «Ուրբաթ. սկիզբն պահոց» (p498.005), and heads the two days with their weekdays
-(p499.045, p499.086); it does not say "fast" on them, so this is inferred from p498.005, IR-25
-([inferred-rules.md](sources/inferred-rules.md)),
-which the source (every cached year) and the Օրացոյց editions read (Etchmiadzin 2020 and
-2025, Antelias 2020–2025, «Պահք» on both) agree with. 1,218 days in 1924–2532, 54 in
-2001–2027. The Assumption octave's fourth and sixth days stay unmarked: the print lays the
-nine days out as one festal cycle of three, repeated (p524.087–089), names no fast in them,
-and returns to the penitential Wednesday and Friday only after them (p525.028, p525.047); no
-Օրացոյց read marks them. So the source's marker there stays a declined component.
+**Settled in 3.0.0 by inferred rule IR-25** ([inferred-rules.md](sources/inferred-rules.md#ir-25);
+maintainer's decision of 2026-12-24, option a′). It orders how a fast is marked: a named
+fast or Lent stands through any feast (printed); the festal seasons lift the weekly fast;
+five feasts lift it on an ordinary Wednesday or Friday; nothing else does. For these 108:
+
+- **The post-Ascension Wednesday and Friday (Easter+45, +47)** serve the weekly fast beside
+  their day count, `Forty Sixth day of Eastertide — Wednesday Fast`
+  (`engine._WEEKLY_FAST_BESIDE`). The print says the fasts begin on the Friday after the
+  Ascension, «Ուրբաթ. սկիզբն պահոց» (p498.005), and heads the two days with their weekdays
+  (p499.045, p499.086); it does not say "fast" on them, so the mark is inferred from
+  p498.005. The source (every cached year), Etchmiadzin (2014–2020, 2022–2025), Antelias
+  (2020–2025) and Constantinople 2021 all mark both days «Պահք». 1,218 days in 1924–2532,
+  54 in 2001–2027.
+- **The Assumption octave's fourth and sixth days stay unmarked** (IR-25 tier 2). The print
+  lays the nine days out as one festal cycle of three, repeated (p524.087–089), names no
+  fast in them, and returns to the penitential Wednesday and Friday only after them
+  (p525.028, p525.047); Etchmiadzin (2014–2020, 2022–2025) and the Companion (2025-08-20,
+  08-22) mark no fast. **Against:** Antelias marks both days «Պահք» from 2022 (all eight in
+  2022–2025; not in 2020 or 2021), Constantinople marks them in 2021, and sacredtradition.am
+  marks them every year. So the source's marker there stays a declined component.
 
 **One tier was naming a calendar-derived component in its own words.** `_generative_continua`
 (the Fast-of-the-Assumption Wed/Fri continua tail) returned a frozen `"Fast day"` rather
@@ -1090,20 +1097,20 @@ weekly fast. They claim and emit nothing, which is what they are for.
 
 **The Dec 9 entry is gone since 3.0.0.** A Monday, Tuesday or Wednesday Dec 9 always falls
 inside the Fast of St. James the bishop of Nisibis, so the entry only ever claimed a Friday
-Dec 9 (Heesnak+19), and there it left the day with no fast mark at all. Such a Friday is now
-the weekly Friday fast, `Friday Fast — Feast of the Conception of the Holy Mother of God by
-Anna`, as the Birth of the Virgin on a Friday already was. The evidence on the day is
-split, and IR-25 ([inferred-rules.md](sources/inferred-rules.md)) records it: Antelias
-prints «Պահք» before the feast on 2022-12-09 (as on the Friday 2023-09-08, «Ուր. ԱՁ.
-Պահք։ Տօն Ծննդեան»); Etchmiadzin prints the feast with no fast on 2016-12-09 and
-2022-12-09 («† Ուր. ԳՁ. Յղութիւն Ս. Աստուածածնի»), and on its Friday September 8ths,
-2017 and 2023; the Companion marks 2022-12-09 "fast lifted"
-([unresolved-conflicts.md §8](sources/unresolved-conflicts.md)). 88 days in 1924–2532: 2005, 2011, 2016 and 2022 in
-range. The source's bare marker on those days is folded to `Friday Fast`
-(`source_corrections.weekly_fast_label`), as on the post-Ascension days, so they are no
-longer declines: `DECLINED` in `dev/verify_position_labels.py` is 234 (182 for the marker),
-`HY_DECLINED_DAYS` 20 (2001-05-30, 2001-06-01 and 2005-12-09 left the Armenian declines).
-The Holy Week entry stays.
+Dec 9 (Heesnak+19), where it emitted nothing. Such a Friday now reaches the weekly split,
+and the Conception lifts the weekly fast there (IR-25 tier 3), so the day is still the
+feast alone (88 days in 1924–2532: 2005, 2011, 2016 and 2022 in range), now by a stated
+rule. The same tier lifts it on the Exaltation's Wednesday and Friday (the Feast of the Holy
+Church, the Feast of the Holy Cross; 1,218 days, 54 in range), on February 14 on an ordinary
+Wednesday or Friday (78; 2001, 2007, 2020) and on a Friday September 8 (85; 2006, 2017,
+2023). The print gives no decision on those days; the engine follows Etchmiadzin, which
+prints no fast on them (2016-12-09 and 2022-12-09 «† Ուր. … Յղութիւն Ս. Աստուածածնի»; the
+Fridays 2017-09-08 and 2023-09-08; 2020-02-14; the Exaltation's days in every edition read),
+as the Companion does. Antelias (2022-12-09, 2023-09-08, 2020-02-14, the Exaltation's days
+but 2021-09-15), Constantinople 2021 and sacredtradition.am keep it. The source's bare
+marker on those days is a declared decline: `DECLINED` in `dev/verify_position_labels.py`
+is 296 (244 for the marker; 186 before 3.0.0), `HY_DECLINED_DAYS` 26. The Holy Week entry
+stays.
 
 **Registration, and what happened to the ratchets.** Declared in
 `observance_ids._DECLINED_FAST_MARKERS_EN` / `_HY`, and every tool that counts a difference
@@ -2014,9 +2021,10 @@ the marker predicts nothing about the propers. Where the fast *is* the observanc
 split names it; everywhere else the day already had a name and the marker only restated it.
 
 This also closes the 108 as a side effect: they no longer share a string with the seasonal
-instances, because neither carries one. (3.0.0 took the 108 further: the post-Ascension half
+instances, because neither carries one. (3.0.0 took the 108 further, by IR-25: the post-Ascension half
 serves the weekly fast beside the day count, the Assumption octave half stays unmarked; see
-§6e. The "5 on Dec 9" are Fridays outside the Nisibis fast and serve `Friday Fast` too.) What was a loose end needing a rewrite of stored
+§6e. The "5 on Dec 9" are Fridays outside the Nisibis fast, where the Conception lifts the
+weekly fast.) What was a loose end needing a rewrite of stored
 table text turned out not to need the rewrite at all — the component simply is not served.
 
 Nothing replaces it in the payload, and nothing needs to: whether a day is a fast is a

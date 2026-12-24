@@ -304,12 +304,12 @@ class TestObservancesOverTheCorpus(unittest.TestCase):
     # `_POSITION_OVERLAY_DROPS`, so `_apply_position_label` returns before it can reach the
     # name, and it therefore never enters `Observances` no matter how the row is marked.
     #
-    # It leaves no day without a fast mark, except the Assumption octave's Wed/Fri (§6e),
-    # which are left unmarked on purpose: where nothing more specific claims a day the
-    # source marks, the weekly split does, including Dec 9 on a Friday and the Wednesday and
-    # Friday after the Ascension (Easter+45, +47), where the weekly fast is served beside the
-    # Eastertide day count since 3.0.0 (CLAUDE.md, "The `fast_day` hole"). The id stays
-    # marked and unserved; this exemption records that.
+    # No marked day falls between the rules: every day the source marks either serves a fast
+    # observance (the weekly split, a named fast, the season) or is left unmarked by a stated
+    # rule -- inferred rule IR-25 (a festal octave, or a feast on an ordinary Wed/Fri) or
+    # Palm Sunday's own decision. tests/test_calendar_positions.py's
+    # TestNoMarkedFastDayGoesUnaccounted holds that partition. The id stays marked and
+    # unserved; this exemption records that.
     _SHADOWED_IN_RANGE = {"fast_day"}
 
     def test_every_marked_fast_id_is_served_except_the_shadowed_one(self):
@@ -320,9 +320,9 @@ class TestObservancesOverTheCorpus(unittest.TestCase):
                          f"{engine.REFERENCE_MAX_YEAR}: {sorted(never_seen)}")
 
     def test_fast_day_itself_is_shadowed_by_a_more_specific_label_in_range(self):
-        """Documents the one exception above. The days it used to leave unmarked now serve
-        `friday_fast` / `wednesday_fast`; `fast_day` is never to be made reachable, and
-        retiring it outright is a change of its own."""
+        """Documents the one exception above. `fast_day` is never to be made reachable;
+        retiring the id outright (the table still stores the source's marker, declined at
+        serving) is a change of its own."""
         self.assertNotIn("fast_day", self._marked("is_fast"))
 
     def test_every_marked_commemoration_id_is_served(self):

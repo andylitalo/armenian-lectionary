@@ -2009,14 +2009,9 @@ _POSITION_FAMILIES = (
     # The source prints it "Feast day", its own typo for "Fast day" (folded in
     # source_corrections.POSITION_LABEL_FIXES; docs/observance-name-corrections.md section
     # 1). A Monday, Tuesday or Wednesday Dec 9 always falls inside the Fast of St. James the
-    # bishop of Nisibis (Heesnak+22..+24), claimed above. A Friday Dec 9 (Heesnak+19) is the
-    # weekly Friday fast, and falls through to it below, as the Birth of the Virgin on a
-    # Friday after the Assumption already does: "Friday Fast -- Feast of the Conception ...".
-    # The calendars are split on it: Antelias prints «Պահք» before the feast (2022-12-09, as
-    # on the Friday 2023-09-08); Etchmiadzin prints the feast with no fast (2016-12-09,
-    # 2022-12-09, and the Fridays 2017-09-08, 2023-09-08); the Companion marks 2022-12-09
-    # "fast lifted" (docs/sources/unresolved-conflicts.md section 8). It follows the weekly
-    # fast's rule, as IR-25 (docs/sources/inferred-rules.md) states it.
+    # bishop of Nisibis (Heesnak+22..+24), claimed above. A Friday Dec 9 (Heesnak+19) reaches
+    # the weekly split below, and the feast lifts the weekly fast there (IR-25,
+    # :func:`_weekly_fast_lifted`).
     # Holy Week's own Wed/Fri keep the bare marker rather than the weekday split below.
     # Great Wednesday and Great Friday are not the weekly fast -- they are inside Holy
     # Week, which the source marks on every one of its days, Sunday through Saturday. The
@@ -2087,6 +2082,8 @@ def _position_id_label_and_coordinate(d: datetime.date):
         if (lo is not None and offset < lo) or (hi is not None and offset > hi):
             continue
         by_ordinal = _POSITION_IDS.get(template, {})
+        if template in _WEEKLY_FAST_TEMPLATES and _weekly_fast_lifted(d):
+            return None, None, None
         if counter is None:                  # fixed label, no ordinal to compute
             return by_ordinal.get(None), template, (akey, offset)
         raw = offset if counter == "days" else _count_sundays_after(anchor, d)
@@ -2096,6 +2093,31 @@ def _position_id_label_and_coordinate(d: datetime.date):
         return (by_ordinal.get(n), template.format(ord=_ORDINAL_WORDS[n - 1]),
                 (akey, offset))
     return None, None, None
+
+
+# The weekly fast lifted by a feast (inferred rule IR-25, docs/sources/inferred-rules.md)
+#
+# The print gives no decision on a great feast that falls on an ordinary Wednesday or
+# Friday, outside Great Lent, Holy Week and the named fast weeks (where the fast stands, even
+# for a feast of the Lord: «պահք են անլուծանելի», p464.003-008, p504.040-043; p463.073-075).
+# The engine follows Etchmiadzin, whose Օրացոյց lifts the weekly fast on every such day it
+# prints (2013-2025), as the Companion does: the Presentation of the Lord (Feb 14), the Birth
+# of the Holy Mother of God (Sept 8), her Conception (Dec 9), and the Exaltation's Feast of
+# the Holy Church (its Wednesday) and Feast of the Holy Cross (its Friday). Antelias,
+# Constantinople 2021 and sacredtradition.am keep the fast. The day's readings do not change;
+# only the weekly fast is not served. A saint's day never lifts a fast.
+_WEEKLY_FAST_TEMPLATES = ("Wednesday Fast", "Friday Fast")
+_WEEKLY_FAST_LIFTING_DATES = ((2, 14), (9, 8), (12, 9))
+_WEEKLY_FAST_LIFTING_EXALTATION_DAYS = (3, 5)     # its Wednesday and Friday
+
+
+def _weekly_fast_lifted(d: datetime.date) -> bool:
+    """True on a weekly-fast Wednesday or Friday that a feast lifts (IR-25). Asked only
+    where the weekly split would fire, so only outside every season and named fast."""
+    if (d.month, d.day) in _WEEKLY_FAST_LIFTING_DATES:
+        return True
+    return ((d - sunday_closest_to(d.year, 9, 14)).days
+            in _WEEKLY_FAST_LIFTING_EXALTATION_DAYS)
 
 
 def _position_label(d: datetime.date):
@@ -4240,24 +4262,24 @@ def _apply_position_label(label: str, d: datetime.date, readings=None) -> str:
     return name.insert_after_head(beside, _is_position_component).render()
 
 
-# The weekly fast beside another position label
+# The weekly fast beside another position label (IR-25 tier 2, docs/sources/inferred-rules.md)
 #
 # The weekly Wednesday and Friday fasts begin again on the Friday after the Ascension:
 # «Ուրբաթ. սկիզբն պահոց» (p498.005). The Wednesday and Friday after it (Easter+45 and +47)
 # are therefore weekly fasts as well as the 46th and 48th days of Eastertide. The print
 # heads them with their weekdays only (p499.045, p499.086), so that they keep the weekly
-# fast is read from p498.005, not printed on the day: inferred rule IR-25
-# (docs/sources/inferred-rules.md). sacredtradition.am marks both "Fast
-# day" in every cached year, and so do the Օրացոյցներ read (Etchmiadzin 2020 and 2025,
-# Antelias 2020-2025). The Eastertide day count claims the position slot, so the fast is
-# served after it, as the Օրացոյց prints it: "Forty Sixth day of Eastertide -- Wednesday
-# Fast". It is the same observance as every other weekly fast (``wednesday_fast``,
-# ``friday_fast``), not a new one.
+# fast is read from p498.005, not printed on the day. sacredtradition.am marks both "Fast
+# day" in every cached year, and so do the Օրացոյցներ read (Etchmiadzin 2014-2020 and
+# 2022-2025, Antelias 2020-2025, Constantinople 2021). The Eastertide day count claims the
+# position slot, so the fast is served after it, as the Օրացոյց prints it: "Forty Sixth day
+# of Eastertide -- Wednesday Fast". It is the same observance as every other weekly fast
+# (``wednesday_fast``, ``friday_fast``), not a new one.
 #
 # Not on the Assumption's octave, whose fourth and sixth days can be a Wednesday and a
 # Friday: the print lays the nine days out as one festal cycle of three, repeated, with no
-# fast (p524.087-089), the penitential Wednesday and Friday return only after them
-# (p525.028, p525.047), and no Օրացոյց read marks those two days.
+# fast (p524.087-089), and the penitential Wednesday and Friday return only after them
+# (p525.028, p525.047). Etchmiadzin and the Companion mark no fast there; Antelias (from
+# 2022), Constantinople 2021 and sacredtradition.am do, and are not followed.
 _WEEKLY_FAST_BESIDE = {45: "Wednesday Fast", 47: "Friday Fast"}
 
 

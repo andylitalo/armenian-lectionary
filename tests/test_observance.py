@@ -290,7 +290,7 @@ class TestDecemberNinthFastMarker(unittest.TestCase):
     "Պահք". See docs/observance-name-corrections.md section 1.
 
     This pins both halves of the fix together: the engine's labels for the day (the
-    weekly Friday fast on a Friday, a day of the Nisibis fast on Mon-Wed) and the
+    feast alone on a Friday, by IR-25; a day of the Nisibis fast on Mon-Wed) and the
     source-side folds that keep the raw-name comparison honest. Editing one without the
     other reopens the contradiction.
     Self-contained -- no reference cache.
@@ -299,22 +299,20 @@ class TestDecemberNinthFastMarker(unittest.TestCase):
     _CONCEPTION = text("feast_of_the_conception_of_st_mary")
 
     def test_marker_is_fast_on_advent_fast_weekdays(self):
-        """Dec 9 OUTSIDE the Nisibis window: the weekly Friday fast, then the feast, and
-        never the "Feast day" typo.
+        """Dec 9 OUTSIDE the Nisibis window: the feast alone, and never the "Feast day" typo.
 
         Mon/Tue/Wed Dec 9ths always fall INSIDE the Fast of St. James the bishop of
         Nisibis (Heesnak+22..+24) across every supported year -- see
         test_marker_is_superseded_inside_the_nisibis_fast below -- so only Friday Dec 9ths
-        (Heesnak+19) fall outside it. Since 3.0.0 such a Friday is the weekly Friday fast,
-        served first as on the Birth of the Virgin on a Friday after the Assumption
-        (CLAUDE.md, "The `fast_day` hole"); the source's bare marker is folded to the same
-        label (source_corrections.weekly_fast_label), so the raw-name comparison holds.
+        (Heesnak+19) fall outside it. There the feast lifts the weekly Friday fast
+        (inferred rule IR-25, docs/sources/inferred-rules.md), so the day is the feast
+        alone; the source's bare marker is a declared decline (docs section 6e).
         """
         for year in (2005, 2011, 2016, 2022):
             with self.subTest(year=year):
                 label = compute_armenian_lectionary(
                     datetime.date(year, 12, 9))["Liturgical Day"]
-                self.assertEqual(label, f"{text('friday_fast')} — {self._CONCEPTION}")
+                self.assertEqual(label, self._CONCEPTION)
                 self.assertNotIn("Feast day", label)
 
     def test_marker_is_superseded_inside_the_nisibis_fast(self):

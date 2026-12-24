@@ -601,3 +601,34 @@ on September 8, November 21 and December 9 on a Saturday (88, 88 and 85 days), a
 December 9 on a Monday, Tuesday or Thursday (86, 88 and 86): 521 days. Under IR-19 it
 serves the Conception alone on a Wednesday (88 days), where the canon's rubric would keep
 the day's pair.
+
+## 14. Which days are marked a fast (IR-25)
+
+How a fast is marked is decided by inferred rule IR-25, adopted 2026-12-24
+([`inferred-rules.md`](inferred-rules.md#ir-25), with the table of every class and source).
+It changes names and `is_fast` marks, no reading. Three disagreements are recorded there and
+summarised here.
+
+- **A feast on an ordinary Wednesday or Friday** (tier 3: February 14, September 8,
+  December 9, and the Exaltation's Wednesday and Friday). The print provides no decision.
+  **Served: the weekly fast lifted, as Etchmiadzin prints it** (every edition read) and as
+  the Companion marks it. Antelias (but for 2021-09-15), Constantinople 2021 and
+  sacredtradition.am keep the fast.
+- **The Assumption octave's Wednesday and Friday** (tier 2). **Served: no fast**, by the
+  print's festal layout (p524.087–089, p525.028, p525.047), with Etchmiadzin and the
+  Companion (2025-08-20, 08-22). Antelias marks the fast from 2022 (not in 2020 or 2021),
+  Constantinople in 2021, and sacredtradition.am every year.
+- **A feast inside a named fast or Lent** (tier 1). The print keeps the fast
+  («անլուծանելի», p464.003–008, p504.040–043; p463.073–075), and so does every calendar
+  read. **Served: the fast stands.** The Companion lifts it on its "Feast of the Lord" days
+  even here (2025-02-14, 04-07, 09-08, 11-21, 12-09, and 2026-12-09, where the row it cites
+  and the Etchmiadzin Օրացոյց it links both print «Պահք»). Not followed: the print is clear.
+
+**Would settle it.** For tier 3, a rubric or ruling on a great feast on an ordinary
+Wednesday or Friday, or Etchmiadzin editions that keep the fast on one; for tier 2, an
+Etchmiadzin edition marking the Assumption octave's Wednesday or Friday.
+
+One record pulls against tier 3 and is left as it is: on a Friday September 8 or December
+9 the engine reads the feast and then the Friday's pair (§8, kept and open, 2026-12-22),
+the readings of a fast day on a day it no longer marks a fast. Etchmiadzin, which lifts the
+fast, reads the feast alone there.
