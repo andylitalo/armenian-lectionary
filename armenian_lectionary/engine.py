@@ -1103,6 +1103,9 @@ _SECOND_VOLUME_FEAST_CANONS = {
     "gregory_the_illuminator_descent": ("table", "E", -15),         # p470.020-042
     "annunciation_to_the_virgin": ("annunciation",),                # p486.055-p487.041
     "gregory_and_nicholas_wonderworkers": ("table", "AdvSatL", "48:0:Sat"),  # p544.001-013
+    # Juliana alone, on November 25 in pair ՂՁ (inferred rule IR-1): her companions are
+    # kept on August 5 by the ՂՁ note (p593.046-056). Her own readings, as on her day alone.
+    "virgins_juliana_and_basilla": ("table", "AdvSat", "1:Mon"),           # p544.023-034
 }
 
 
@@ -1485,7 +1488,7 @@ def _movable_slot_entry(d, tables=None, with_band=True):
         e_off = cs.get("E")
         if e_off is not None and WINDOWS["E"][0] <= e_off <= WINDOWS["E"][1]:
             cs["EB"] = f"{_easter_band(d.year)}:{e_off}"
-    for ks in PRECEDENCE:
+    for ks in _precedence_for(cs):
         if (ks in ("C", "CF", "AnnE") or ks in _REPLACE_KS or ks not in cs
                 or not _easter_keys_apply(ks, d)):
             continue
@@ -2001,17 +2004,14 @@ _POSITION_FAMILIES = (
     # A Wed/Fri no season above has claimed is simply a fast day. Verified exact on every
     # such day in the ground truth (1553/1553). Counter ``None`` = a fixed label, no ordinal.
     #
-    # The Conception of the Theotokos (Dec 9) carries the marker on Mon/Tue/Wed/Fri -- the
-    # Advent-fast weekdays, two more than the ordinary Wed/Fri below -- and none at all on
-    # Thu/Sat (16 of 16 either way; Sunday is an Advent Sunday, claimed above).
-    #
-    # The source prints that marker as "Feast day", which is its own typo for "Fast day":
-    # the string appears on no other date in the 9,861-day English corpus, its weekday set
-    # is the fast schedule rather than anything about the feast (a feast marker would show
-    # on Thu/Sat too -- it is the same feast every year), and the source's own Armenian
-    # reads "Պահք". Folded in source_corrections.POSITION_LABEL_FIXES; see
-    # docs/observance-name-corrections.md section 1.
-    ("E", (_ANY, _ANY), (0, 1, 2, 4), None, 0, "Fast day", (12, 9)),
+    # The Conception of the Theotokos (Dec 9) carries the source's marker on Mon/Tue/Wed/Fri
+    # and none on Thu/Sat (16 of 16 either way; Sunday is an Advent Sunday, claimed above).
+    # The source prints it "Feast day", its own typo for "Fast day" (folded in
+    # source_corrections.POSITION_LABEL_FIXES; docs/observance-name-corrections.md section
+    # 1). A Monday, Tuesday or Wednesday Dec 9 always falls inside the Fast of St. James the
+    # bishop of Nisibis (Heesnak+22..+24), claimed above. A Friday Dec 9 (Heesnak+19) reaches
+    # the weekly split below, and the feast lifts the weekly fast there (IR-25,
+    # :func:`_weekly_fast_lifted`).
     # Holy Week's own Wed/Fri keep the bare marker rather than the weekday split below.
     # Great Wednesday and Great Friday are not the weekly fast -- they are inside Holy
     # Week, which the source marks on every one of its days, Sunday through Saturday. The
@@ -2082,6 +2082,8 @@ def _position_id_label_and_coordinate(d: datetime.date):
         if (lo is not None and offset < lo) or (hi is not None and offset > hi):
             continue
         by_ordinal = _POSITION_IDS.get(template, {})
+        if template in _WEEKLY_FAST_TEMPLATES and _weekly_fast_lifted(d):
+            return None, None, None
         if counter is None:                  # fixed label, no ordinal to compute
             return by_ordinal.get(None), template, (akey, offset)
         raw = offset if counter == "days" else _count_sundays_after(anchor, d)
@@ -2091,6 +2093,31 @@ def _position_id_label_and_coordinate(d: datetime.date):
         return (by_ordinal.get(n), template.format(ord=_ORDINAL_WORDS[n - 1]),
                 (akey, offset))
     return None, None, None
+
+
+# The weekly fast lifted by a feast (inferred rule IR-25, docs/sources/inferred-rules.md)
+#
+# The print gives no decision on a great feast that falls on an ordinary Wednesday or
+# Friday, outside Great Lent, Holy Week and the named fast weeks (where the fast stands, even
+# for a feast of the Lord: «պահք են անլուծանելի», p464.003-008, p504.040-043; p463.073-075).
+# The engine follows Etchmiadzin, whose Օրացոյց lifts the weekly fast on every such day it
+# prints (2013-2025), as the Companion does: the Presentation of the Lord (Feb 14), the Birth
+# of the Holy Mother of God (Sept 8), her Conception (Dec 9), and the Exaltation's Feast of
+# the Holy Church (its Wednesday) and Feast of the Holy Cross (its Friday). Antelias,
+# Constantinople 2021 and sacredtradition.am keep the fast. The day's readings do not change;
+# only the weekly fast is not served. A saint's day never lifts a fast.
+_WEEKLY_FAST_TEMPLATES = ("Wednesday Fast", "Friday Fast")
+_WEEKLY_FAST_LIFTING_DATES = ((2, 14), (9, 8), (12, 9))
+_WEEKLY_FAST_LIFTING_EXALTATION_DAYS = (3, 5)     # its Wednesday and Friday
+
+
+def _weekly_fast_lifted(d: datetime.date) -> bool:
+    """True on a weekly-fast Wednesday or Friday that a feast lifts (IR-25). Asked only
+    where the weekly split would fire, so only outside every season and named fast."""
+    if (d.month, d.day) in _WEEKLY_FAST_LIFTING_DATES:
+        return True
+    return ((d - sunday_closest_to(d.year, 9, 14)).days
+            in _WEEKLY_FAST_LIFTING_EXALTATION_DAYS)
 
 
 def _position_label(d: datetime.date):
@@ -3163,6 +3190,13 @@ _KS_SEASON.update({ks: "After the Exaltation of the Cross"
 
 
 def _easter_season(offset: int) -> str:
+    # Before the Barekendan of the Catechumens (Easter-70) the winter days are still
+    # counted after the Nativity: the print numbers the Sundays from the first after
+    # January 13 (p459.077) up to that Barekendan (p591.005, p593.005, p608.016), and
+    # Pre-Lent begins with it. An Easter key below -70 only ever lands after the octave
+    # (January 19 to February 9 in 1924-2532), where the winter grid says the same.
+    if offset < -70:
+        return "Season after Nativity"
     if offset <= -64:
         return "Pre-Lent"
     if -63 <= offset <= -50:
@@ -3184,6 +3218,11 @@ def season_for(keyspace: str, key) -> str:
     if keyspace == "E":
         return _easter_season(key)
     if keyspace == "EB":                        # "band:offset" -> Easter season
+        return _easter_season(int(str(key).split(":")[1]))
+    if keyspace == "AnnE" and str(key).startswith("04-06:"):
+        # The eve (April 6) has an AnnE coordinate only so its readings can ship validated;
+        # the day is the movable day's, with a նախատօնակ and no reading in its evening, "on
+        # whatever day it falls" (p486.057-064). Its season is the movable day's.
         return _easter_season(int(str(key).split(":")[1]))
     if keyspace in ("HEB", "HEpB"):
         return "Advent (Heesnak)"
@@ -3241,11 +3280,35 @@ def _easter_keys_apply(keyspace, d) -> bool:
     return not (a["TR"] < d < a["SUMMER_EVE"] - datetime.timedelta(days=1))
 
 
+# A Wednesday or Friday after the Nativity octave is read by its own ordinal
+#
+# The after-octave pattern counts its Wednesdays and Fridays by their own ordinal: «Առաջին
+# ուրբաթ», «Երկրորդ ուրբաթ» (p460.005, p460.026), the n-th Friday after the octave reading
+# the n-th Friday's set. The forward Wednesday/Friday key (PnFerF, emitted only on a
+# Wednesday or Friday from January 14 to the eve of the Fast of the Catechumens) carries
+# that ordinal. The Easter-band key (EB) does not: it is shared by year types whose
+# windows open on different weekdays. In section Լ (Easter April 2, or April 1 in a leap
+# year) the octave ends on a Friday, so Friday January 20 is the FIRST Friday (section Լ,
+# p582.017-036), while in the other years of its band Easter-72 is the second; EB 2:-72
+# served the Second Friday's set there, and the First Friday was read on no day. So on
+# these days the ordinal key is consulted first. It changes 16 days in 1924-2532 and none
+# in the reference cache's years.
+_PRECEDENCE_AFTER_OCTAVE_WEEKDAY = (
+    [ks for ks in PRECEDENCE[:PRECEDENCE.index("EB")]] + ["PnFerF"]
+    + [ks for ks in PRECEDENCE[PRECEDENCE.index("EB"):] if ks != "PnFerF"])
+
+
+def _precedence_for(cs) -> list:
+    """The keyspace order for a date with coordinates ``cs``: :data:`PRECEDENCE`, with the
+    after-octave Wednesday/Friday ordinal ahead of the Easter keys where it applies."""
+    return _PRECEDENCE_AFTER_OCTAVE_WEEKDAY if "PnFerF" in cs else PRECEDENCE
+
+
 def _lookup(d: datetime.date, tables=None):
     if tables is None:
         tables = _TABLES
     cs = coords_for(d)
-    for ks in PRECEDENCE:
+    for ks in _precedence_for(cs):
         if ks not in tables:
             continue
         if ks == "C":
@@ -3919,10 +3982,10 @@ _PLACEHOLDER_LABELS = ("(commemoration)", "(movable ordinary-time reading)")
 # does not already determine -- whether a day is a fast is a function of the date, which
 # this engine computes, not a fact only the source knew.
 #
-# The families that emit it are kept rather than deleted: they claim their days (Holy
-# Week's own Wed/Fri, Dec 9's Advent-fast weekdays) so those days do NOT fall through to
-# the weekly split below, which would label them the ordinary weekly fast. They claim and
-# emit nothing, which is exactly what they are for.
+# The family that emits it is kept rather than deleted: it claims Holy Week's own
+# Wed/Fri so those days do NOT fall through to the weekly split below, which would label
+# them the ordinary weekly fast. It claims and emits nothing, which is exactly what it is
+# for.
 #
 # Declared in dev/source_corrections.DECLINED_SOURCE_EN / _HY; see docs section 6e.
 _BARE_FAST_MARKERS = ("Fast day", "Feast day")
@@ -4158,7 +4221,89 @@ def _fast_over_octave(stored, d) -> bool:
                  or _OBSERVANCE_CATALOG.id_of(stored) in octave_ids))
 
 
+def _counted_otherwise(stored, position) -> bool:
+    """True where the stored position component ``stored`` and the label the rule
+    regenerates for the date, ``position``, are the same family -- one template -- with
+    different ordinals.
+
+    An ordinal is a count over the civil year (the n-th Sunday after the octave, the n-th
+    day of a fast), and a stored component is a value every cached year sharing a table key
+    agreed on. Where the two name the same family and differ only in the number, the key is
+    shared by year types whose counts differ, and the count is what the print numbers.
+    The case today: the Barekendan of the Catechumens (Easter-70) and the two Sundays after
+    it, keyed on an Easter band that holds years whose first Sunday after the octave falls
+    a week apart. The print numbers that Sunday Second in sections Հ (p591.005) and Ձ
+    (p593.005) and Third in Ո (p608.016), counting from the first Sunday after January 13
+    (p459.077); the bands' cached years stored Third and Fourth. 177 days in 1924-2532,
+    none in 2001-2027.
+    """
+    if stored == position:
+        return False
+    for template in _POSITION_IDS:
+        if "{ord}" not in template:
+            continue
+        forms = {template.format(ord=w) for w in _ORDINAL_WORDS}
+        if position in forms:
+            return stored in forms
+    return False
+
+
 def _apply_position_label(label: str, d: datetime.date, readings=None) -> str:
+    """Head ``label`` with ``d``'s regenerated calendar-position label (see
+    :func:`_apply_position_head`), and after it the weekly fast on a day whose position
+    family is another (see :data:`_WEEKLY_FAST_BESIDE`)."""
+    named = _apply_position_head(label, d, readings)
+    beside = _weekly_fast_beside(d)
+    if beside is None:
+        return named
+    name = ObservanceName.parse(named, drop=())
+    if beside in name.parts:
+        return name.render()
+    return name.insert_after_head(beside, _is_position_component).render()
+
+
+# The weekly fast beside another position label (IR-25 tier 2, docs/sources/inferred-rules.md)
+#
+# The weekly Wednesday and Friday fasts begin again on the Friday after the Ascension:
+# «Ուրբաթ. սկիզբն պահոց» (p498.005). The Wednesday and Friday after it (Easter+45 and +47)
+# are therefore weekly fasts as well as the 46th and 48th days of Eastertide. The print
+# heads them with their weekdays only (p499.045, p499.086), so that they keep the weekly
+# fast is read from p498.005, not printed on the day. sacredtradition.am marks both "Fast
+# day" in every cached year, and so do the Օրացոյցներ read (Etchmiadzin 2014-2020 and
+# 2022-2025, Antelias 2020-2025, Constantinople 2021). The Eastertide day count claims the
+# position slot, so the fast is served after it, as the Օրացոյց prints it: "Forty Sixth day
+# of Eastertide -- Wednesday Fast". It is the same observance as every other weekly fast
+# (``wednesday_fast``, ``friday_fast``), not a new one.
+#
+# Not on the Assumption's octave, whose fourth and sixth days can be a Wednesday and a
+# Friday: the print lays the nine days out as one festal cycle of three, repeated, with no
+# fast (p524.087-089), and the penitential Wednesday and Friday return only after them
+# (p525.028, p525.047). Etchmiadzin and the Companion mark no fast there; Antelias (from
+# 2022), Constantinople 2021 and sacredtradition.am do, and are not followed.
+_WEEKLY_FAST_BESIDE = {45: "Wednesday Fast", 47: "Friday Fast"}
+
+
+def _weekly_fast_beside(d: datetime.date):
+    """The weekly-fast label ``d`` carries beside its own position label, or ``None``."""
+    literal = _WEEKLY_FAST_BESIDE.get((d - calculate_gregorian_easter(d.year)).days)
+    if literal is None:
+        return None
+    return _catalog_text(_POSITION_IDS[literal][None], literal)
+
+
+def weekly_fast_label(d: datetime.date):
+    """``d``'s weekly-fast label ("Wednesday Fast" / "Friday Fast", as the template has
+    it), or ``None``: its position label where that is the weekly split, else the one
+    :func:`_weekly_fast_beside` adds. Public because ``dev/source_corrections`` folds the
+    source's bare "Fast day" to it on exactly these days, and a second copy of the rule
+    would drift."""
+    position = _position_label(d)
+    if position in _WEEKLY_FAST_BESIDE.values():
+        return position
+    return _WEEKLY_FAST_BESIDE.get((d - calculate_gregorian_easter(d.year)).days)
+
+
+def _apply_position_head(label: str, d: datetime.date, readings=None) -> str:
     """Head ``label`` with ``d``'s regenerated calendar-position label.
 
     The table stores only the components that are invariant for a liturgical coordinate
@@ -4190,7 +4335,9 @@ def _apply_position_label(label: str, d: datetime.date, readings=None) -> str:
     :func:`_resolve_generated_text`), so on the one occasion the two authorities visibly
     disagree -- a stored, cross-year-validated component that is not what the rule would
     print -- the stored value wins and no rename is applied, which is exactly the
-    behaviour before the coordinate route existed.
+    behaviour before the coordinate route existed. The one exception is a stored component
+    of the rule's own family with another ordinal (:func:`_counted_otherwise`): there the
+    two name the same series, and the count is the civil year's.
 
     It never fires in the supported range: the table and the rule agree on all 6,312 days
     that have both (``tests/test_coordinate_index.py``). It is here for the moment that
@@ -4234,6 +4381,13 @@ def _apply_position_label(label: str, d: datetime.date, readings=None) -> str:
         fast = position if readings is None else _resolve_generated_text(
             position, readings, "position", coordinate, declared)
         return name.with_head(fast).render()
+    if stored is not None and _counted_otherwise(stored, position):
+        # The same observance family with another number: the count is the civil year's,
+        # the stored ordinal a value shared with years that count otherwise (see
+        # _counted_otherwise). The rule's label, and its declared id, replace it.
+        recount = position if readings is None else _resolve_generated_text(
+            position, readings, "position", coordinate, declared)
+        return name.replace(lambda p: p == stored, recount).render()
     if stored is not None:
         # Only a catalogued RENAME (resolution produced something other than the rule's
         # own literal) may touch a stored component. Comparing against ``stored`` instead

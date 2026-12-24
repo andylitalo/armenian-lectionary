@@ -14,7 +14,8 @@ No network is used at runtime. The readings are produced by a calendar
 The data may still contain errors, and places where it departs from the print. The
 discrepancies already known are recorded chiefly in
 [`docs/sources/unresolved-conflicts.md`](docs/sources/unresolved-conflicts.md), the
-[inferred-rules register](docs/sources/inferred-rules.md),
+[inferred-rules register](docs/sources/inferred-rules.md) (how a fast day is marked:
+[IR-25](docs/sources/inferred-rules.md#ir-25)),
 [`docs/sources/print-serve.tsv`](docs/sources/print-serve.tsv) and
 [`docs/verification/`](docs/verification/README.md). If you find another, or read the
 print otherwise, see
@@ -136,7 +137,7 @@ drawn from the book's own logic and from published precedent, adopted by the mai
 written up in [`docs/sources/inferred-rules.md`](docs/sources/inferred-rules.md) with its
 basis and what would confirm or overturn it. A day served by IR-3, IR-4, IR-5, IR-7, IR-10,
 IR-11 or IR-19 carries `Confidence: "inferred-rule"` and a `Note` naming the rule, and so
-does a day of IR-1 served from the Second Volume's printed row (17 days in 1924–2532; its
+does a day of IR-1 served from the Second Volume's printed row (24 days in 1924–2532; its
 other days keep their tier's label). The other rules are not named in `Confidence`: IR-0 and
 IR-6 correct the Paschal table every day rests on; IR-2's days are served `source-derived`
 (for example 2022-02-15 and 2023-02-06); IR-12's and IR-18's, which change no reading, keep
@@ -163,6 +164,7 @@ issue #81.
 | IR-19 | The Conception (December 9) on a Wednesday is read alone, without the Wednesday's pair | the Ճաշոց's Conception rubric; Antelias 2020, Etchmiadzin 2015 and 2020; the Companion 2020, 2026. Against: sacredtradition.am |
 | IR-20 | Palm Sunday's two Song of Songs readings are served as the Ճաշոց's excerpts, not the printed spans (Song 2.8-6.11, which the print marks as gathered; Song 1.1-2.3, a plain printed span). `printed` keeps the print's span | The Ճաշոց alone |
 | IR-21 | The Holy Forefathers' Genesis (4.1-50.26, which the print marks as excerpted) and 1 Samuel (15.34-16.13, its end read as a misprint for 25.1) are served as the Ճաշոց's twelve excerpts, one entry each, with `printed` the excerpt. Changes nothing served | The Ճաշոց; sacredtradition.am serves the same twelve, and Vemkar (2019) reads the same 1 Samuel. Against: the Antelias calendars (2020–2023, 2025) and the Companion print 1 Samuel 15.34-16.13, the print's bounds |
+| IR-25 | Where the weekly fast is marked (`is_fast`): a named fast or Lent stands through any feast, as printed; the festal seasons lift the weekly fast, which returns on Easter+45 and +47; on an ordinary Wednesday or Friday the Presentation, the Birth and Conception of the Mother of God and the Exaltation's Wednesday and Friday lift it. The print gives no decision on those five, so Etchmiadzin is followed. Changes names and marks, no reading | Etchmiadzin 2013–2025; the Companion outside the named fasts. Against: Antelias, Constantinople 2021 and sacredtradition.am keep the weekly fast on the five feasts; Antelias 2022–2025, Constantinople 2021 and sacredtradition.am mark the Assumption octave's Wednesday and Friday |
 
 Questions the print leaves open and the sources answer differently are listed, with what
 would settle each, in
@@ -657,8 +659,8 @@ commemorations; the other 101 are bare position labels, carried on 2,534 days.
 ```
 
 Both marks are **per-observance, not per-date**. `is_fast` does not answer "is this date a
-fast day": the two differ on the 701 days in range where some of the day's observances
-are fasts and some are not (on 674 of them one of the others is a commemoration), and
+fast day": the two differ on the 695 days in range where some of the day's observances
+are fasts and some are not (on 614 of them one of the others is a commemoration), and
 deciding the date needs feast/fast precedence rules this engine does not
 implement. Likewise **5,070 of the 9,861 days in range carry no `is_comm` component at
 all** — the weekly Wed/Fri fast alone is 1,334 — because those days commemorate nobody, so
@@ -666,10 +668,12 @@ an empty result there is a normal answer, not an error. A Holy Week day-name is 
 not a commemoration for the same reason: what the day commemorates is a separate component
 beside it (`Great Friday — Remembrance of the Passion, …`).
 
-One known gap: the deprecated `fast_day` id is never served, so on Dec 9 in 2005, 2011,
-2016 and 2022 — the four days in range whose position label is the bare fast marker with
-nothing more specific — no component is marked `is_fast` on a day the engine's own tables
-call a fast. See CLAUDE.md, "A day's observances, and the marks on them".
+Which days are marked a fast follows inferred rule
+[IR-25](docs/sources/inferred-rules.md#ir-25): a named fast or Lent stands through any feast;
+the festal seasons lift the weekly fast (it returns on the Wednesday and Friday after the
+Ascension, `Forty Sixth day of Eastertide — Wednesday Fast`); and five feasts lift it on an
+ordinary Wednesday or Friday (the Presentation, the Birth and Conception of the Mother of God,
+the Exaltation's Wednesday and Friday). The deprecated `fast_day` id is never served.
 
 An unparseable date returns HTTP 400. `GET /` returns usage JSON, and
 `GET /health` returns `{"status": "ok"}` for liveness checks.

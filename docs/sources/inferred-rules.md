@@ -49,12 +49,14 @@ book's own.
 | IR-19 | The Conception (December 9) on a Wednesday is read alone, without the Wednesday's pair | adopted 2026-12-23; drops the Wednesday's two readings (88 days in 1924–2532); served from 3.0.0 as `inferred-rule` |
 | IR-20 | Palm Sunday's two Song of Songs readings are served as the Ճաշոց's excerpts, not as the printed spans | adopted 2026-12-22; changes the served pieces, not which readings are read (Song 1.1-2.3 and 2.8-6.11 stay `printed`); from the Ճաշոց alone; for the Midday reading against a plain printed span |
 | IR-21 | The Holy Forefathers' Genesis and 1 Samuel readings are served as the Ճաշոց's excerpts, one entry each | adopted 2026-12-23, registering the decisions of 2026-12-11 (Genesis) and 2026-12-18 (1 Samuel); twelve entries, each with `printed` its excerpt, not the print's span; changes nothing served |
+| IR-25 | Where the weekly fast is marked: a named fast or Lent stands through any feast (printed); the festal seasons lift the weekly fast (marked again from Easter+45); on an ordinary Wednesday or Friday the Presentation, the Birth and Conception of the Mother of God and the Exaltation's Wednesday and Friday lift it; nothing else does | adopted 2026-12-24 (option a′); the print gives no decision on a feast on an ordinary Wed/Fri, and Etchmiadzin is followed; changes names and `is_fast` marks, no reading |
 
 IR-9 is held by the psalm-of-the-day work. Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
 IR-13 to IR-17 concern which service a reading is listed under, not which readings are read
 (see [Service labels](#service-labels-80)). [IR-20](#ir-20) and [IR-21](#ir-21) decide which
-verses of a printed reading are served, and not its service.
+verses of a printed reading are served, and not its service. [IR-25](#ir-25) decides where
+the weekly fast is marked, and changes no reading.
 
 
 ## Reading order: the order of the offices
@@ -168,11 +170,20 @@ onward of the second, with the printed notes applied). Five pairs break the rule
 them has a printed note that does not cover the saint in question. The rows are in the
 laydown with `parity = leap`.
 
+The ՂՁ note itself leaves one repeat. It keeps Abraham, Khoren and Astvatsatur on August 5,
+«որք ՚ի ստորև եդեալ են ընդ Յուլիանեայ կուսին» ("who are set below with Juliana the virgin",
+p593.053–054), but the November 25 row it points to still names them with Juliana
+(p594.041–044). The note moves them; it does not say to keep them twice. So from 3.0.0 the
+November row stands for Juliana alone, as (b) drops a companion that has its own day (full
+sweep, 2026-12-23; maintainer's decision D6). It was found after the comparison of the 35
+pairs, which read January and February against the summer only.
+
 | Pair | Easter | Years 2001–2532 | As printed | By the rule | Part |
 |---|---|---|---|---|---|
 | ԷԶ | March 27 | 2016, 2168, 2236, … (6) | Peter on Jan 16 (p571.010–012) and again Jul 23 (p569.032–034) | Jul 23 Athanasius and Cyril; Jul 30 the Theologian alone | (a) |
 | ԻԺ | March 31 | 2024, 2176, 2244, … (6) | Tryphon with Anton on Jan 18 (p580.013–015) and again Aug 1 (p578.039–040) | Jan 18 Anton alone | (b) |
 | ՂՁ | April 7 | 2080, 2148, 2216, … (6) | the Theologian with Athanasius and Cyril on Jan 27 (p595.024–026) and again Aug 3 (p593.041); the ՂՁ note covers Eugenius only | Jan 27 Athanasius and Cyril alone | (b) |
+| ՂՁ | April 7 | 2080, 2148, 2216, … (6) | Abraham, Khoren and Astvatsatur on Aug 5, where the ՂՁ note puts them (p593.046–056), and again with Juliana on Nov 25 (p594.041–044) | Nov 25 Juliana and Basilla alone | (b), on the November row |
 | ՀԿ | April 5 | 2048, 2268, 2336, 2420 (4) | Eugenia with Vahan on Jan 23 (p591.001–002) and again Aug 3 (p589.016–018); Athanasius and Cyril on Jan 25 (p591.003–004) and again Aug 1 (p589.010–012) | Jan 23 Vahan alone; Aug 1 the Theologian alone | (b), (a) |
 | ԿԾ | April 4 | 2488 (1) | Vahan and Gordius with Cyricus on Jan 22 (p588.039–042) and again Aug 2 (p587.022–024); Athanasius and Cyril not kept | Jan 22 Cyricus alone; Jul 31 Athanasius and Cyril with the Theologian | (b), (c) |
 
@@ -196,7 +207,11 @@ Anton alone, as the rule and both Sees' calendars do (2024, 2176 and 2244 checke
 - readings: August 1 in 2048, 2268, 2336 and 2420 (the Theologian's proper in
   place of Athanasius and Cyril's), and July 31, 2488 (Athanasius and Cyril's in place of
   the Theologian's);
-- names only: January 27 in the ՂՁ years, January 23 in the ՀԿ years, January 22, 2488.
+- names only: January 27 in the ՂՁ years, January 23 in the ՀԿ years, January 22, 2488;
+  and, from 3.0.0, November 25 in the ՂՁ years (1996, 2080, 2148, 2216, 2368, 2452, 2520;
+  `virgins_juliana_and_basilla` in place of `virgins_juliana_and_basilla_with_abraham_and_khoren`).
+  The readings were already Juliana's; the day is now served from the laydown row, as
+  `second-volume-cycle` with `Confidence: inferred-rule`, where it was `validated-table`.
 
 **An alternative the Օրացոյց could decide.** In four printed notes (ԹԸ, ԺԹ, ԼԻ, ԾԽ) the
 leap summer comes out identical, day for day, to the *first* letter's own summer. By that
@@ -206,8 +221,8 @@ Eugenia, 2 Tryphon, 4 Eugenius. sacredtradition.am does not do this in 2016: it 
 smaller change in (a), and the rule follows it. The saints kept are the same either way;
 six days differ in which saint falls on which day.
 
-**Would confirm or overturn.** An Օրացոյց for 1996, January 27 and August 3 (pair ՂՁ, the
-only past year of that pair). No calendar yet printed can show ՀԿ or ԿԾ; the first is
+**Would confirm or overturn.** An Օրացոյց for 1996, January 27, August 3, August 5 and
+November 25 (pair ՂՁ, the only past year of that pair). No calendar yet printed can show ՀԿ or ԿԾ; the first is
 2048.
 
 **A second reading of the print (2026-12-09).** The Armenian Liturgical Companion
@@ -1539,3 +1554,114 @@ span, as IR-20 does, would change the shape and not the verses.
 
 **Status.** Adopted by the maintainer, 2026-12-23, registering the serving decided on
 2026-12-11 (Genesis) and 2026-12-18 (1 Samuel).
+
+## Fast marks decided 2026-12-24
+
+<a id="ir-25"></a>
+
+### IR-25. Where the weekly fast is marked, and where a feast lifts it
+
+**Status.** Adopted by the maintainer, 2026-12-24 (option a′). Served from 3.0.0. It changes
+a day's name and the `is_fast` marks of its `Observances`, never its readings or its
+`Services`.
+
+**Rule.** The weekly Wednesday and Friday fast, and every other fast, is marked by this
+order, the first tier that applies deciding:
+
+1. **Inside Great Lent, Holy Week or a named fast week the fast stands**, even for a feast
+   of the Lord or of the Mother of God that falls in it.
+2. **The festal seasons lift the weekly fast**: the Fifty Days, up to the Friday after the
+   Ascension, where the fasts begin again (so the weekly fast is marked on Easter+45 and
+   +47); the Nativity octave; the Assumption octave.
+3. **On an ordinary Wednesday or Friday, five feasts lift it**: the Presentation of the
+   Lord (February 14), the Birth of the Holy Mother of God (September 8), her Conception
+   (December 9), and the Exaltation's Feast of the Holy Church (its Wednesday) and Feast of
+   the Holy Cross (its Friday). The day's readings do not change.
+4. **Nothing else lifts it.** A saint's day never lifts a fast, nor does a Barekendan.
+
+**Why it is not printed.** Tier 1 is printed; the rest is not. The print says the fasts
+stand through a feast that falls in them: the Nativity octave days that fall in the Fast
+of the Catechumens are kept with the feast's worship, «բայց պահք են անլուծանելի», "but the
+fasts are indissoluble" (p464.003–008); so are the five days of the Fast of Elijah after
+Pentecost, though Nerses the Gracious made them a feast of the Holy Spirit (p504.040–043);
+and when the Presentation falls in a fast, those who would make merry are to be content
+with fruit (p463.073–075). It gives the seasons their shape: the fasts begin on the Friday
+after the Ascension, «Ուրբաթ. սկիզբն պահոց» (p498.005), the Wednesday and Friday after it
+headed by their weekdays alone (p499.045, p499.086); the Assumption's nine days are three
+festal patterns repeated (p524.087–089), with the penitential Wednesday and Friday only after
+them (p525.028, p525.047). But **the print provides no decision** on a great feast on an
+ordinary Wednesday or Friday, and the calendars split on it. **We follow Etchmiadzin**,
+whose Օրացոյց lifts the weekly fast on every such day it prints, 2013–2025.
+
+**The hierarchy.**
+
+| Tier | What it decides | Basis | Sources |
+|---|---|---|---|
+| 1 | Inside Great Lent, Holy Week or a named fast week the fast stands, even for a dominical or Marian feast | printed: p464.003–008, p504.040–043, p463.073–075 | Etchmiadzin, Antelias, Constantinople 2021 and sacredtradition.am all mark these days. The Companion lifts the fast on its "Feast of the Lord" days even here; not followed |
+| 2 | The festal seasons lift the weekly fast: the Fifty Days to the Friday after the Ascension, the Nativity octave, the Assumption octave | the print's shape of the seasons (p498.005; p524.087–089, p525.028, p525.047); inferred | Etchmiadzin and the Companion throughout. Against, for the Assumption octave: Antelias 2022–2025, Constantinople 2021 and sacredtradition.am mark its Wednesday and Friday |
+| 3 | On an ordinary Wednesday or Friday, the Presentation, the Birth and the Conception of the Mother of God, and the Exaltation's Wednesday and Friday lift it | no decision in the print; Etchmiadzin followed | Etchmiadzin and the Companion lift it. Against: Antelias (but for 2021-09-15), Constantinople 2021 and sacredtradition.am keep it |
+| 4 | Nothing else lifts it: a saint's day, a Barekendan | inferred; the Second Volume lays no saint on an ordinary Wednesday or Friday (none in 1924–2532), so a saint meets a fast only inside a fast week, where tier 1 holds | every calendar read; the Companion keeps the fast on a saint's day in St. James's week (2025-12-11); Antelias marks the Eve of the Fast of Nativity on a Friday (2023-12-29) |
+
+**The classes, source by source.** ✓ the weekly or named fast is marked; ✗ it is not; —
+not read, or the day does not occur in the editions to hand (Etchmiadzin 2013–2020 and
+2022–2025, Antelias 2020–2025, Constantinople 2021; sacredtradition.am's cache, 2001–2026).
+Dates are the days read.
+
+| Class (days in 1924–2532) | Print | Etchmiadzin | Antelias | Constantinople 2021 | sacredtradition.am | Companion | Engine (3.0.0) |
+|---|---|---|---|---|---|---|---|
+| Easter+45, +47 (1,218) | the fasts begin at +40 (p498.005) | ✓ 2014–2020, 2022–2025 | ✓ 2020–2025 | ✓ | ✓ every cached year | — | ✓ tier 2 |
+| Assumption octave, days 4 and 6 on a Wed/Fri | no fast (p524.087–089) | ✗ 2014–2020, 2022–2025 | ✗ 2020, 2021; ✓ 2022–2025 | ✓ (08-18, 08-20) | ✓ every cached year | ✗ 2025-08-20, 08-22 | ✗ tier 2 |
+| Nativity octave Wed/Fri, and January 5 on a Wed/Fri | the feast's octave | ✗ | ✗ | ✗ | ✗ (no marker) | ✗ 2024-01-05, 01-10, 01-12 | ✗ tier 2 |
+| The Exaltation's Wednesday and Friday (1,218) | no decision | ✗ 2013–2020, 2022–2025 | ✓ 2020–2025, but ✗ 2021-09-15 | ✓ | ✓ every cached year | ✗ 2025-09-17, 09-19 | ✗ tier 3 |
+| February 14 on an ordinary Wed/Fri (78) | no decision | ✗ 2020 | ✓ 2020 | — | ✓ 2001, 2007, 2020 | ✗ 2020 | ✗ tier 3 |
+| September 8 on a Friday (85) | no decision | ✗ 2017, 2023 | ✓ 2023 | — | ✓ 2006, 2017, 2023 | ✗ 2023 ("fast lifted", read 2026-12-15) | ✗ tier 3 |
+| December 9 on a Friday (88) | no decision | ✗ 2016, 2022 | ✓ 2022 | — | ✓ 2005, 2011, 2016, 2022 | ✗ 2022 ("Feast of the Lord · Fast lifted", pasted by the maintainer 2026-12-24) | ✗ tier 3 |
+| February 14 on a Wed/Fri of the Fast of the Catechumens or Lent (93) | the fast stands (p463.073–075) | ✓ 2014, 2018, 2024, 2025 | ✓ 2024, 2025 | — | ✓ | ✗ 2025-02-14 | ✓ tier 1 |
+| April 7 in Lent | the fast stands | ✓ 2014, 2017, 2022, 2025 | ✓ 2022, 2025 | — | ✓ | ✗ 2025-04-07 | ✓ tier 1 |
+| September 8 in the Holy Cross fast (86 on a Wed/Fri) | the fast stands | ✓ 2014–2016, 2020, 2022, 2025 | ✓ 2020–2022, 2025 | ✓ (09-08) | ✓ | ✗ 2025-09-08 | ✓ tier 1 |
+| November 21 in Advent's first week | the fast stands | ✓ 2014, 2016, 2017, 2022–2025 | ✓ 2022–2025 | — | ✓ | ✗ 2025-11-21 | ✓ tier 1 |
+| December 9 in St. James's fast (88 on a Wed) | the fast stands | ✓ 2014, 2015, 2019, 2020, 2024, 2025 | ✓ 2020, 2024, 2025 | — | ✓ | ✗ 2025-12-09, 2026-12-09 | ✓ tier 1 |
+| A saint's day in a fast week | the saint does not lift it | — | — | — | — | ✓ 2025-12-11 | ✓ tier 4 |
+| The Eve of the Fast of Nativity on a Wed/Fri (171) | a Barekendan | — | ✓ 2023-12-29 | — | ✓ | — | ✓ tier 4 |
+
+**The Companion.** Read one page at a time on 2026-12-24 (each page carries a "Feast of
+the Lord" tag, a "Fast lifted" tag, and a fortnight strip with a dot under each fast day):
+2020-02-14; 2024-01-05, 01-10, 01-12; 2025-02-14, 04-07, 08-20, 08-22, 09-08, 09-17, 09-19,
+11-21, 12-09, 12-11; 2026-12-09. Two more pages: 2022-12-09 ("Feast of the Lord · Fast
+lifted"), pasted by the maintainer on 2026-12-24, and 2023-09-08 ("fast lifted"), read on
+2026-12-15 ([`unresolved-conflicts.md`](unresolved-conflicts.md) §8).
+It lifts the fast on every "Feast of the Lord" day read, a class in which it counts the
+three Marian feasts: outside the named fasts that agrees with Etchmiadzin (tiers 2 and 3)
+and its saint's day keeps the dot (tier 4); inside a named fast or Lent it lifts the fast
+too (2025-02-14, 04-07, 09-08, 11-21, 12-09 and 2026-12-09), against the rows it cites
+(2025-02-14's own row reads «Պահոց. Տեառնընդառաջ», and 2026-12-09's «Դշ. ԱՁ. Պահք»), against
+the print's «անլուծանելի», and against the Օրացոյց 2026 the Companion links, which prints
+«Պահք» on 2026-12-09 (its scan viewer, "Oratsooyts 2026, p. 182", shown by the maintainer in
+a screenshot on 2026-12-24; that edition is not among the Օրացոյցներ in hand). There the
+engine follows the print and the Etchmiadzin editions in hand, which keep the fast inside
+the named fasts. On 2025-09-17 it shows the "Feast of the Lord"
+tag without "Fast lifted", but no fast dot.
+
+<!-- Companion evidence beyond the pages above: add here, by class and date. -->
+
+**Applied.** `engine._WEEKLY_FAST_BESIDE` (tier 2: the weekly fast after the day count on
+Easter+45 and +47) and `engine._weekly_fast_lifted` (tier 3: asked where the weekly split
+would fire, so only outside every season and named fast). Tier 1 is the order of
+`engine._POSITION_FAMILIES`, where every named fast precedes the weekly split; tier 2's
+octaves are position families of their own, with no fast. `dev/source_corrections.
+weekly_fast_label` folds the source's bare marker to the weekly fast only where the engine
+serves it, so the source's marker on a tier-2 or tier-3 day is a declared decline
+([`../observance-name-corrections.md`](../observance-name-corrections.md) §6e). Pinned by
+`tests/test_calendar_positions.py` (`TestInferredRule25TheWeeklyFast`, and
+`TestNoMarkedFastDayGoesUnaccounted` over the reference cache).
+
+**Days.** Against main before this PR (3927d72), in 1924–2532: the weekly fast added beside the day count on
+Easter+45 and +47, 1,218 days (54 in 2001–2027); lifted on the Exaltation's Wednesday and
+Friday, 1,218 (54), on February 14, 78 (3: 2001, 2007, 2020), and on a Friday September 8,
+85 (3: 2006, 2017, 2023); a Friday December 9 (88; 4: 2005, 2011, 2016, 2022) stays
+unmarked, by tier 3, as it was. No reading and no service changes.
+
+**Would confirm or overturn.** A Տօնացոյց rubric, or a Mother See ruling, on a great feast
+on an ordinary Wednesday or Friday; Etchmiadzin editions keeping the weekly fast on such a
+day; for tier 2's Assumption octave, Etchmiadzin marking its Wednesday or Friday, as Antelias
+has since 2022.

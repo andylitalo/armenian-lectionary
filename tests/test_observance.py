@@ -282,36 +282,33 @@ class TestObservanceSpelling(unittest.TestCase):
 
 
 class TestDecemberNinthFastMarker(unittest.TestCase):
-    """The Conception of the Theotokos (Dec 9) carries a FAST marker, not a feast one.
+    """The Conception of the Theotokos (Dec 9): the source's "Feast day" is a FAST marker.
 
     The source prints "Feast day" there, which is its own typo for "Fast day" -- the marker
     tracks the Advent-fast weekday set (present Mon/Tue/Wed/Fri, absent Thu/Sat) rather than
     the feast, which is the same feast every year; and the source's own Armenian reads
     "Պահք". See docs/observance-name-corrections.md section 1.
 
-    This pins both halves of the fix together: the engine template
-    (``_POSITION_FAMILIES``'s Dec-9 entry) and the source-side fold that keeps the raw-name
-    comparison honest. Editing one without the other reopens the contradiction.
+    This pins both halves of the fix together: the engine's labels for the day (the
+    feast alone on a Friday, by IR-25; a day of the Nisibis fast on Mon-Wed) and the
+    source-side folds that keep the raw-name comparison honest. Editing one without the
+    other reopens the contradiction.
     Self-contained -- no reference cache.
     """
 
     _CONCEPTION = text("feast_of_the_conception_of_st_mary")
 
-    def test_marker_is_fast_on_advent_fast_weekdays(self):
+    def test_friday_outside_the_nisibis_fast_is_the_feast_alone(self):
         """Dec 9 OUTSIDE the Nisibis window: the feast alone, and never the "Feast day" typo.
 
         Mon/Tue/Wed Dec 9ths always fall INSIDE the Fast of St. James the bishop of
         Nisibis (Heesnak+22..+24) across every supported year -- see
         test_marker_is_superseded_inside_the_nisibis_fast below -- so only Friday Dec 9ths
-        (Heesnak+19) reach the Dec 9 family here.
-
-        That family still exists and still matches: it claims the day so a Wed/Fri Dec 9
-        cannot fall through to the weekly split and be called the ordinary weekly fast. It
-        just emits nothing, because the bare marker is a declared decline (docs section 6e).
-        So what this now asserts is that the day is served as the feast alone -- and, as
-        before, that the source's "Feast day" typo reaches no name in either form.
+        (Heesnak+19) fall outside it. There the feast lifts the weekly Friday fast
+        (inferred rule IR-25, docs/sources/inferred-rules.md), so the day is the feast
+        alone; the source's bare marker is a declared decline (docs section 6e).
         """
-        for year in (2016, 2022):
+        for year in (2005, 2011, 2016, 2022):
             with self.subTest(year=year):
                 label = compute_armenian_lectionary(
                     datetime.date(year, 12, 9))["Liturgical Day"]

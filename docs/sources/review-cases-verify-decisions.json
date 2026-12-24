@@ -1427,7 +1427,7 @@
     "John 6.48-54"
    ]
   },
-  "difference": "No change. The validated table and the pre-Lent branch's position rule ('a borrowed Wednesday/Friday must be at least the fourth of its kind since the octave') already do this. This case supplies the printed ground, which that branch left open.",
+  "difference": "No change in 2001-2026, where the validated table and the pre-Lent branch's position rule ('a borrowed Wednesday/Friday must be at least the fourth of its kind since the octave') already do this. This case supplies the printed ground, which that branch left open. Corrected by the full sweep (2026-12-23): in section Լ (no cached year) Friday January 20 is the first Friday after the octave and the engine served the Second Friday's set on 16 days in 1924-2532 (none in 2001-2027); from 3.0.0 the Wednesday/Friday ordinal key outranks the Easter keys there.",
   "evidence": [
    {
     "role": "the pattern's Sundays, Wednesdays and Fridays are three series the year-letter places",
@@ -1521,7 +1521,7 @@
    }
   ],
   "reasoning": "1. The First Volume gives the interval three Sundays, three Wednesdays and three Fridays and names them as three series (p459.074-075), each heading an ordinal of the weekday: 'First Wednesday', 'Third Friday' (p459.091-p460.046). Where the book means a weekday of a numbered week it writes 'the Friday of the third week' (p574.001). 2. The Second Volume numbers the Sundays in each section and gives the Wednesdays and Fridays no number, only a Harts'. So the Wednesday's reading is found by its own count. 3. A Friday before the first Sunday can only be 'First Friday'; no other reading exists for it. 4. Hence on 2 February 2011, the third Wednesday after the octave, 'Third Wednesday' is read although the week is a borrowed one; and the fourth Friday, having no pattern reading left, takes the borrowed week's Friday, which is what 'those set below see after Vardavar' (p633.009-011) provides. This is not a 'next unread' rule; it is the count the headings state. Inferred, not printed in a sentence: that the headings count weekdays and not weeks. The contrast in point 1 and the 166 agreeing days support it.",
-  "status": "confirmed; no change. verify/prelent may cite this for its winter position rule.",
+  "status": "confirmed; corrected for section Լ in 3.0.0. verify/prelent may cite this for its winter position rule.",
   "decision_needed": null,
   "confidence": "high"
  },

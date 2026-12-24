@@ -13,7 +13,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2027-01-12	Tue	Immovable Feast	validated-table	1	seventh_day_of_nativity	Seventh day of Nativity	Է օր Ս. Ծննդեան
 2027-01-13	Wed	Feast of the Naming of the Lord	validated-table	2	eighth_day_of_nativity — feast_of_naming_of_our_lord	Eighth day of Nativity — Feast of the Naming of Our Lord Jesus Christ	Ը օր Ս. Ծննդեան — Տօն Անուանակոչութեան Տեառն մերոյ Յիսուսի Քրիստոսի
 2027-01-14	Thu	Season after Nativity	validated-table	1	feast_of_the_birth_of_st_john_the_forerunner	Feast of the Birth of St. John the Forerunner (Baptist)	Տօն Ծննդեան սրբոյն Յովհաննու Կարապետին
-2027-01-15	Fri	Pre-Lent	validated-table	1	friday_fast	Friday Fast	Պահք Ուրբաթու
+2027-01-15	Fri	Season after Nativity	validated-table	1	friday_fast	Friday Fast	Պահք Ուրբաթու
 2027-01-16	Sat	Season after Nativity	validated-table	1	peter_the_patriarch_blaise	Sts. Peter the Patriarch, Blaise the Bishop of Sebastia and Absalom the Deacon	Սրբոցն Պետրոսի հայրապետին, Վլասայ եպիսկոպոսին եւ Աբիսողոմայ սարկաւագին
 2027-01-17	Sun	Pre-Lent	validated-table	2	first_sunday_after_nativity — eve_of_fast_of_catechumens	First Sunday after Nativity — Eve of the Fast of the Catechumens (Arachavorats)	Ա կիւրակէ զկնի Ս. Ծննդեան — Բարեկենդան Առաջաւորաց պահոց
 2027-01-18	Mon	Pre-Lent	validated-table	1	catechumens_fast_day_1	First day of the Fast of the Catechumens (Arachavorats)	Ա օր Առաջաւորաց պահոց
@@ -130,9 +130,9 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2027-05-09	Sun	Eastertide (Hinank)	validated-table	1	seventh_sunday_of_eastertide	Seventh Sunday of Eastertide (Second Palm Sunday)	Է կիւրակէ. Երկրորդ ծաղկազարդ
 2027-05-10	Mon	Eastertide (Hinank)	validated-table	1	forty_fourth_day_of_eastertide	Forty Fourth day of Eastertide	ԽԴ օր Յինանց
 2027-05-11	Tue	Eastertide (Hinank)	validated-table	1	forty_fifth_day_of_eastertide	Forty Fifth day of Eastertide	ԽԵ օր Յինանց
-2027-05-12	Wed	Eastertide (Hinank)	validated-table	1	forty_sixth_day_of_eastertide	Forty Sixth day of Eastertide	ԽԶ օր Յինանց
+2027-05-12	Wed	Eastertide (Hinank)	validated-table	2	forty_sixth_day_of_eastertide — wednesday_fast	Forty Sixth day of Eastertide — Wednesday Fast	ԽԶ օր Յինանց — Պահք Չորեքշաբաթւոյ
 2027-05-13	Thu	Eastertide (Hinank)	validated-table	1	forty_seventh_day_of_eastertide	Forty Seventh day of Eastertide	ԽԷ օր Յինանց
-2027-05-14	Fri	Eastertide (Hinank)	validated-table	1	forty_eighth_day_of_eastertide	Forty Eighth day of Eastertide	ԽԸ օր Յինանց
+2027-05-14	Fri	Eastertide (Hinank)	validated-table	2	forty_eighth_day_of_eastertide — friday_fast	Forty Eighth day of Eastertide — Friday Fast	ԽԸ օր Յինանց — Պահք Ուրբաթու
 2027-05-15	Sat	Eastertide (Hinank)	validated-table	1	forty_ninth_day_of_eastertide	Forty Ninth day of Eastertide	ԽԹ օր Յինանց
 2027-05-16	Sun	Eastertide (Hinank)	validated-table	2	pentecost — eve_of_fast_of_prophet_elijah	PENTECOST (Fiftieth day of Eastertide) — Eve of the Fast of the Prophet Elijah	ՀՈԳԵԳԱԼՈՒՍՏ (Պենտեկոստէ` յիսներորդ օր ի Զատկէն) — Բարեկենդան Եղիական պահոց
 2027-05-17	Mon	After Pentecost	validated-table	1	second_day_of_pentecost	Second day of Pentecost (Fast of the Prophet Elijah)	Բ օր Հոգեգալստեան (Եղիական պահոց)
@@ -256,9 +256,9 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2027-09-12	Sun	Exaltation of the Cross Cycle	validated-table	1	exaltation_of_the_holy_cross	EXALTATION OF THE HOLY CROSS	ԽԱՉՎԵՐԱՑ
 2027-09-13	Mon	After the Exaltation of the Cross	validated-table	2	feast_of_the_holy_cross — remembrance_of_the_dead	Feast of the Holy Cross — Remembrance of the Dead	Տօն է Ս. Խաչի — Յիշատակ մեռելոց
 2027-09-14	Tue	After the Exaltation of the Cross	validated-table	1	feast_of_the_holy_church	Feast of the Holy Church	Տօն է Ս. Եկեղեցւոյ
-2027-09-15	Wed	After the Exaltation of the Cross	validated-table	2	wednesday_fast — feast_of_the_holy_church	Wednesday Fast — Feast of the Holy Church	Պահք Չորեքշաբաթւոյ — Տօն է Ս. Եկեղեցւոյ
+2027-09-15	Wed	After the Exaltation of the Cross	validated-table	1	feast_of_the_holy_church	Feast of the Holy Church	Տօն է Ս. Եկեղեցւոյ
 2027-09-16	Thu	After the Exaltation of the Cross	validated-table	1	feast_of_the_holy_church	Feast of the Holy Church	Տօն է Ս. Եկեղեցւոյ
-2027-09-17	Fri	After the Exaltation of the Cross	validated-table	2	friday_fast — feast_of_the_holy_cross	Friday Fast — Feast of the Holy Cross	Պահք Ուրբաթու — Տօն է Ս. Խաչի
+2027-09-17	Fri	After the Exaltation of the Cross	validated-table	1	feast_of_the_holy_cross	Feast of the Holy Cross	Տօն է Ս. Խաչի
 2027-09-18	Sat	After the Exaltation of the Cross	validated-table	1	feast_of_the_holy_cross	Feast of the Holy Cross	Տօն է Ս. Խաչի
 2027-09-19	Sun	After the Exaltation of the Cross	validated-table	2	second_sunday_of_the_holy_cross — eve_of_fast_of_holy_cross_of_varag	Second Sunday of the Holy Cross — Eve of the Fast of the Holy Cross of Varag	Բ կիւրակէ զկնի Ս. Խաչին — Բարեկենդան Վարագայ ս. խաչի
 2027-09-20	Mon	After the Exaltation of the Cross	validated-table	2	cross_varag_fast_day_1 — mamas_philomenos_and_simeon	First day of the Fast of the Holy Cross of Varag — Sts. Mamas of Gangra, Philectimon and Simeon the Stylite	Ա օր Վարագայ Ս. Խաչի պահոց — Սրբոցն Մամասայ, Փիլիկտիմոնի եւ Սիմէոնի Սիւնակեցոյն

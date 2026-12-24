@@ -955,17 +955,19 @@ _WEEKLY_FAST_LABELS_HY = {
 
 
 def weekly_fast_label(date_iso):
-    """The weekday-specific label for an ordinary-time weekly fast day, else ``None``.
+    """The weekday-specific label for a weekly fast day, else ``None``: an ordinary-time
+    Wednesday or Friday, and the Wednesday and Friday after the Ascension, where the weekly
+    fast is served beside the Eastertide day count.
 
-    Asks ``engine._position_label`` what the day is rather than re-deriving it, so the
+    Asks ``engine.weekly_fast_label`` what the day is rather than re-deriving it, so the
     registry cannot drift from the behaviour it registers: if the engine ever stops
-    splitting a day, this stops folding it on the same commit.
+    serving the weekly fast on a day, this stops folding it on the same commit.
     """
     if not date_iso:
         return None
-    from armenian_lectionary.engine import _position_label
+    from armenian_lectionary.engine import weekly_fast_label as engine_weekly_fast_label
 
-    label = _position_label(datetime.date.fromisoformat(date_iso))
+    label = engine_weekly_fast_label(datetime.date.fromisoformat(date_iso))
     return label if label in _WEEKLY_FAST_LABELS else None
 
 
