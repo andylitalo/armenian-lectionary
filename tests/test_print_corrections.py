@@ -616,6 +616,21 @@ class TestPresentationOnABarekendanSunday(unittest.TestCase):
                          ("generative-composite", "inferred-rule"), year)
         self.assertIn("IR-7", res["Note"])
         self.assertIn("docs/sources/inferred-rules.md", res["Note"])
+        # Every IR-7 day carries the one Note, which names the Bun Barekendan's
+        # Myrrhbearers' Gospel and says its placement is our reading.
+        self.assertIn("Matthew 27.57-61", res["Note"])
+        self.assertIn("our reading of the two rubrics", res["Note"])
+
+    def test_the_engine_and_the_correction_name_the_same_gospel(self):
+        self.assertEqual(engine._BUN_BAREKENDAN_MYRRHBEARERS, self.MYRRHBEARERS)
+
+    def test_a_slot_without_the_myrrhbearers_gospel_fails_loudly(self):
+        d = datetime.date(2021, 2, 14)
+        tables = json.loads(json.dumps(engine._TABLES))
+        entry = engine._movable_slot_entry(d, tables)
+        entry["readings"].remove(source_corrections.BUN_BAREKENDAN_MYRRHBEARERS_GOSPEL)
+        with self.assertRaisesRegex(ValueError, "Myrrhbearers"):
+            engine._presentation_on_barekendan(d, tables)
 
     def test_the_bun_barekendan_sunday(self):
         self.assertEqual(self.YEARS[-49][:2], [2010, 2021])

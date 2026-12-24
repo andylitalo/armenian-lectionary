@@ -440,9 +440,9 @@ the Sunday's (maintainer, 2026-12-16).
 
 **Not printed.** The Second Volume names both on the day and sends the reader to the
 First ("14. Sunday. Bun Barekendan. — Presentation. See in order in the First Volume",
-p586.064–066). The Presentation canon's only sentence for a Sunday adds a Gospel at the
-night office: "and if it falls on a Sunday, read the Gospel of the Myrrhbearers"
-(p463.045–047). Neither canon says what becomes of the Sunday's Midday (p466.059–069).
+p586.064–066). The Presentation canon's only sentence for a Sunday adds a Gospel after
+«Հարց», at the morning office by IR-13: "and if it falls on a Sunday, read the Gospel of
+the Myrrhbearers" (p463.045–047; Constantinople 2021 reads it at night). Neither canon says what becomes of the Sunday's Midday (p466.059–069).
 
 **Precedent.** The Antelias Օրացոյց for 2021-02-14 lists the feast's four and then, under
 «Գիրք եւ Աւետարան Բարեկենդանի», the Sunday's three. At the morning office it reads
@@ -473,8 +473,10 @@ evening's Book and Gospel there and has no Matthew 6.22–7.27; the Armenian Lit
 Companion keeps it at the morning service, its author's inference. The Barekendan of the
 Catechumens prints a Midday set only (p462.038–049). The Bun Barekendan's Myrrhbearers'
 Gospel, Matthew 27.57–61 (p466.045–047), is read from 3.0.0, after the feast's four night
-Gospels. Both rubrics are printed: the canon's Sunday clause adds a Myrrhbearers' Gospel
-there (p463.045–047), and the Bun Barekendan cites this one. That the clause means the
+Gospels and «Հարց», at the morning office by IR-13 (Constantinople 2021 reads it at
+night). Both rubrics are printed: the canon's Sunday clause adds a Myrrhbearers' Gospel
+after «Հարց» (p463.044–047), and the Bun Barekendan cites this one, after «Ահ.»
+(p466.044–047). That the clause means the
 Sunday's cited Gospel is our reading of the two together, and the Companion cites Matthew
 27.57–61 on 2021-02-14 (`unresolved-conflicts.md` §11). The two
 cached days leave the validated tier, and what the engine adds to the source on them is
@@ -513,7 +515,8 @@ canon is clear enough to drop the Sunday's readings. The evidence, both ways:
   feast alone when February 14 is any other Sunday (Easter−42, −56, −63); IR-10 now keeps
   those Sundays' readings too.
 - *For keeping them.* The canon is silent on the Sunday's own Midday readings: the
-  Sunday clause adds the Myrrhbearers' Gospel at the night office, and the Midday it
+  Sunday clause adds the Myrrhbearers' Gospel after «Հարց» (at the morning office by
+  IR-13), and the Midday it
   prints never says the
   Sunday's give way. The Bun Barekendan's order (p466.016–074) and the Second Volume
   (p586.064–066, p636.017–019) name both and say nothing either way. The only calendar to
@@ -609,7 +612,8 @@ moves their saints to other days.
 
 **Not printed.** The canon gives the Midday to the feast (p463.056–068). Its only clause
 that keeps the day's Book is for February 13 (p463.001–009). On a Sunday it adds the
-Myrrhbearers' Gospel at the night office (p463.045–047; on a Lenten Sunday that is the
+Myrrhbearers' Gospel after «Հարց», at the morning office by IR-13 (p463.045–047;
+Constantinople 2021 reads it at night; on a Lenten Sunday that is the
 burial Gospel, Matthew 27.57–61, p466.045–048), which the engine serves only on the Bun
 Barekendan, where the print cites it (from 3.0.0; `unresolved-conflicts.md` §11); it says nothing of the Sunday's own
 morning-office or Midday readings. For the Second Sunday of Lent the Second Volume names
@@ -950,6 +954,13 @@ All 54 rows are served (the Bun Barekendan's Matthew 27.57–61, p466.045–046,
 **Would confirm or overturn.** A reading of «ահ.» or «Հարց» as the night office's rather
 than the morning's would make the rows after a vigil `night`. The Ճաշոց's headings, once
 it is read, as a cross-check.
+
+**Against it: Constantinople 2021-02-14** (the Presentation on the Bun Barekendan). It
+reads the burial portion of the Myrrhbearers' Gospel, uncited, at the night office, with
+the feast's four Gospels: a reading of «Հարց» (p463.044–047) and «Ահ.» (p466.044–047) as
+the night office's, which would make the Bun Barekendan's Matthew 27.57–61 (p466.045–046)
+`night`. Recorded as contrary evidence; the row stays `morning` (review of #139,
+2026-12-24).
 
 **Status.** Adopted by the maintainer, 2026-12-21: the rule's scope, all 54 rows. It is in
 `reading_services.json` since #112, as `basis: "items"`; the API serves it from #113.

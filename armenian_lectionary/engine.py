@@ -2694,9 +2694,9 @@ def _first_volume_summer_continua(d):
 #              Volume, section Փ: the Fifth Sunday, the Presentation and the Barekendan
 #              are all named on the day (p636.017-019).
 #
-# The Presentation's canon has one sentence for a Sunday, and it adds a Gospel at the
-# night office: "if it falls on a Sunday, read the Gospel of the Myrrhbearers"
-# (p463.045-047). Neither canon says what becomes of the Sunday's own readings. NOT
+# The Presentation's canon has one sentence for a Sunday, and it adds a Gospel after
+# «Հարց», at the morning office by inferred rule IR-13: "if it falls on a Sunday, read the
+# Gospel of the Myrrhbearers" (p463.045-047; Constantinople 2021 reads it at night). Neither canon says what becomes of the Sunday's own readings. NOT
 # PRINTED: by inferred rule IR-7 (docs/sources/inferred-rules.md; adopted 2026-12-09 on
 # the Antelias Օրացոյց for 2021-02-14, and extended to the Barekendan of the Catechumens
 # by analogy with it and with IR-4) the feast's readings are read as on any February 14
@@ -2709,15 +2709,17 @@ def _first_volume_summer_continua(d):
 # --------------------------------------------------------------------------- #
 
 # The Bun Barekendan Sunday's slot opens with its morning office: the Myrrhbearers'
-# Gospel (Matthew 27.57-61, p466.044-047) and the morning Gospel (Matthew 6.22-7.27,
-# p466.054-056), which the feast displaces; its Midday Prophet, Apostle and Gospel follow.
-# The Myrrhbearers' Gospel stays: the Presentation's canon itself reads one on a Sunday,
-# "if it falls on a Sunday, read the Gospel of the Myrrhbearers" (p463.045-047), after the
-# «Հարց» and before its morning office reads the evening's Book and Gospel (p463.049-053).
-# The Bun Barekendan cites its own; that the clause means that one is our reading of the
-# two rubrics together (the Companion cites it on 2021-02-14). So it is read after the
-# feast's four night Gospels (p463.024-041).
-_BUN_BAREKENDAN_MYRRHBEARERS_LEN = 1
+# Gospel (Matthew 27.57-61, after «Ահ.», p466.044-047; morning by IR-13) and the morning
+# Gospel (Matthew 6.22-7.27, p466.054-056), which the feast displaces; its Midday Prophet,
+# Apostle and Gospel follow. The Myrrhbearers' Gospel stays: the Presentation's canon itself
+# reads one on a Sunday, "if it falls on a Sunday, read the Gospel of the Myrrhbearers"
+# (p463.045-047), after «Հարց» (morning by IR-13; Constantinople 2021 reads it at night)
+# and before its morning office reads the evening's Book and Gospel (p463.049-053). The
+# Bun Barekendan cites its own; that the clause means that one is our reading of the two
+# rubrics together (the Companion cites it on 2021-02-14). So it is read after the feast's
+# four night Gospels (p463.024-041). dev/source_corrections puts it in the slot
+# (BUN_BAREKENDAN_MYRRHBEARERS_GOSPEL; tests hold the two names equal).
+_BUN_BAREKENDAN_MYRRHBEARERS = "Matthew 27.57-61"
 _BUN_BAREKENDAN_MORNING_LEN = 2
 _PRESENTATION_NIGHT_LEN = 4
 
@@ -2747,7 +2749,12 @@ def _presentation_on_barekendan(d, tables=None):
     myrrhbearers = []
     if e_off == -49:
         slot = _movable_slot_readings(d, tables) or []
-        myrrhbearers = slot[:_BUN_BAREKENDAN_MYRRHBEARERS_LEN]
+        if slot and slot[0] != _BUN_BAREKENDAN_MYRRHBEARERS:
+            raise ValueError(
+                f"{d}: the Bun Barekendan's slot does not open with its Myrrhbearers' "
+                f"Gospel {_BUN_BAREKENDAN_MYRRHBEARERS!r} (dev/source_corrections."
+                f"apply_bun_barekendan_myrrhbearers): {slot!r}")
+        myrrhbearers = slot[:1]
         sunday = slot[_BUN_BAREKENDAN_MORNING_LEN:]
     elif e_off == -70:
         sunday = _eve_of_fast_readings(tables)
@@ -2764,9 +2771,10 @@ def _presentation_on_barekendan(d, tables=None):
 #
 # The canon gives the feast its full office and the Midday its four readings
 # (p463.056-068); its only sentence that keeps the day's Book is for February 13
-# (p463.001-009), and on a Sunday it adds the Myrrhbearers' Gospel at the night office
-# (p463.045-047; on a Lenten Sunday the burial Gospel, p466.045-048), which the engine
-# does not serve on any Sunday. It never says the day's own readings are dropped, and the
+# (p463.001-009), and on a Sunday it adds the Myrrhbearers' Gospel after «Հարց», at the
+# morning office by IR-13 (p463.045-047; on a Lenten Sunday the burial Gospel,
+# p466.045-048), which the engine serves only on the Bun Barekendan, where the print
+# cites it. It never says the day's own readings are dropped, and the
 # maintainer keeps them where the print does not explicitly drop them: the feast's
 # readings, then the day's Midday. A Sunday's morning-office Gospel (the Second Sunday of
 # Lent's, Luke 4.42-5.11, p467.062-066) is NOT read: the canon's morning office reads the
@@ -4634,9 +4642,11 @@ _NOTE_PRESENTATION_ON_BAREKENDAN = (
     "the day and does not say what becomes of the Sunday's Midday readings; the feast's "
     "readings are read, then the Barekendan Sunday's three Midday readings. The canon's "
     "morning office reads the feast's evening Book and Gospel (p463.051-053); by this "
-    "rule the Sunday's morning Gospel, where it has one, is not read. Not "
-    "cross-year validated. Filter on Source/Confidence if you need only validated "
-    "readings.")
+    "rule the Sunday's morning Gospel, where it has one, is not read. On the Bun "
+    "Barekendan the Sunday's Myrrhbearers' Gospel, Matthew 27.57-61, is read after the "
+    "feast's night Gospels (p463.045-047, p466.045-047; our reading of the two "
+    "rubrics). Not cross-year validated. Filter on Source/Confidence if you need only "
+    "validated readings.")
 
 _NOTE_CONCEPTION_ON_WEDNESDAY = (
     "Readings by inferred rule IR-19 (docs/sources/inferred-rules.md). The Conception of "

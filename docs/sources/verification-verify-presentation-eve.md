@@ -131,7 +131,8 @@ read the Atomians'.
 - Midday, p463.059–067: Isa ԻԴ 21–ԻԵ 8; Acts «Ե. 47 … վ. 50» (image .062 prints Ե; the
   incipit «Նաեւ սողոմոն» is Acts 7:47 — print typo for Է); Gal Դ 1–7; Luke Բ 41–52.
 - p463.045–047: «եթէ ՚ի կիւրակէի հանդիպի, Իւղաբերից աւետարան կարդա» — on a Sunday, read the
-  Myrrhbearers' Gospel (at the night office).
+  Myrrhbearers' Gospel (after «Հարց», at the morning office by IR-13; Constantinople 2021
+  reads it at night).
 - p463.073–075: in the fast, those who wish to feast may, with fruit only.
 
 The validated table holds the same 14 readings (4 + 6 + 4) for every offset −36 … −70,
