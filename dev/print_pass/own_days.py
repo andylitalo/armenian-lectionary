@@ -28,11 +28,24 @@ of the other 589, and a check over all served days together could not see it.
 
 This checks rows on the dates their printed day is paired with. It does not see a whole
 printed day replaced by another's on some of its dates (the precedence rules: IR-2, IR-12,
-the Barekendan Sundays), since no kind of day on those dates pairs with it.
+the Barekendan Sundays), since no kind of day on those dates pairs with it. ``displaced``
+does, through each printed day's *anchor*:
+
+- A printed day's anchor is the observance id every one of its own kinds of day carries
+  that is on the fewest dates of all such ids (several where they tie: St. Theodore's
+  Saturday, p467.041, is always the sixth day of Lent). An id that is the anchor of two
+  printed days anchors neither: the numbered Wednesday and Friday fasts, and the Holy
+  Cross's and the Holy Church's octave days, are not checked this way (``anchors``).
+- Every date that carries a printed day's anchor and is not one of its own kinds' dates is
+  a date on which another day's proper replaces it whole. ``displaced`` names, for each
+  such printed day, what is read there instead and on how many dates.
+- The anchor follows the census of the full sweep (step 5, 2026-12-23). A day whose own
+  kinds share no id (the numbered Sundays, the Nativity-fast days, saints read in several
+  joined forms) is not covered: its partial misses are, by ``unserved``.
 """
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 from . import services
 
@@ -115,15 +128,17 @@ def twins(pairs: dict, register: services.Register, governed) -> dict[str, tuple
 
 
 def unserved(days, register: services.Register | None = None) -> dict:
-    """What the check finds: ``{"rows": {...}, "ungoverned": [...], "borrowers": [...]}``.
+    """What the check finds: ``{"rows": {...}, "ungoverned": {...}, "borrowers": {...}}``.
 
     ``days`` is ``services.served_days``'s ``{(readings, ids): [dates, first date]}``.
     ``rows``: ``{row key: (dates, how, first)}`` for each register row not served on some
     of its own kinds of day: the dates those kinds cover, ``how`` it misses them (``not
-    served``, or ``dropped`` by a rule) and the first such date. ``ungoverned``: the
-    printed days no kind of day governs and that have no twin. ``borrowers``: the
-    ``(printed day, ids)`` of each borrowing kind of day that reads no twin of its own
-    printed day, and that ``services.nine_days`` does not cover."""
+    served``, or ``dropped`` by a rule) and the first such date. ``ungoverned``: ``{printed
+    day: how}`` for each printed day no kind of day governs, ``how`` being ``twin <its
+    twin>`` or ``not served``. ``borrowers``: ``{printed day: how}`` for each printed day
+    some kind of day only borrows from, ``how`` being, for each borrowing kind, ``twin <its
+    own printed day>`` where it reads its own day's twin there, ``nine days`` where
+    ``services.nine_days`` covers it, or ``not served`` (joined by ``/``)."""
     register = register or services.Register()
     pairs = pairings(days, register)
     own, borrowers = own_kinds(pairs, register)
@@ -143,18 +158,73 @@ def unserved(days, register: services.Register | None = None) -> dict:
                 e[2] = min(e[2], days[key][1])
 
     runs = defaultdict(list)                # a governed day's runs that twin another day
-    for other, run in twin.values():
-        runs[other].append(run)
-    loose = []
+    for day, (other, run) in twin.items():
+        runs[other].append((day, run))
+    borrowed: dict[str, set] = defaultdict(set)
     for day, keys in borrowers.items():
         for key in keys:
             if set(key[1]) & services.NINE_DAYS:
+                borrowed[day].add("nine days")
                 continue
             after = _placed(pairs[key])[1]
-            if not any(run <= after for run in runs[day]):
-                loose.append((day, key[1]))
+            mine = sorted(d for d, run in runs[day] if run <= after)
+            borrowed[day].add(f"twin {mine[0]}" if mine else "not served")
+    order = services._ordinal
     return {"rows": {k: (n, "/".join(sorted(how)), first)
                      for k, (n, how, first) in rows.items()},
-            "ungoverned": sorted(set(register.blocks) - set(governed) - set(twin),
-                                 key=services._ordinal),
-            "borrowers": sorted(loose)}
+            "ungoverned": {day: f"twin {twin[day][0]}" if day in twin else "not served"
+                           for day in sorted(set(register.blocks) - set(governed), key=order)},
+            "borrowers": {day: "/".join(sorted(borrowed[day]))
+                          for day in sorted(borrowed, key=order)}}
+
+
+def anchors(own: dict, days) -> dict[str, set]:
+    """``{printed day: its anchor ids}``, for each printed day some id anchors: the ids
+    every one of its own kinds of day carries that are on the fewest dates, less any id
+    that is also another printed day's anchor."""
+    count: Counter = Counter()
+    for (_, ids), (n, _) in days.items():
+        for i in set(ids):
+            count[i] += n
+    least = {}
+    for day, keys in own.items():
+        common = set.intersection(*(set(k[1]) for k in keys))
+        if common:
+            low = min(count[i] for i in common)
+            least[day] = {i for i in common if count[i] == low}
+    held = Counter(i for ids in least.values() for i in ids)
+    out = {day: {i for i in ids if held[i] == 1} for day, ids in least.items()}
+    return {day: ids for day, ids in out.items() if ids}
+
+
+def displaced(days, register: services.Register | None = None) -> dict:
+    """The printed days replaced whole on some of their own dates: ``{printed day:
+    {"anchors": [...], "instead": {what is read: dates}, "first": first date, "own":
+    dates its own kinds cover}}``.
+
+    ``days`` is ``services.served_days``'s. A printed day is replaced on a kind of day that
+    carries one of its anchors and is not one of its own kinds. What is read there is the
+    printed days that kind's readings are paired with, after ``pairings``'s rules, joined
+    by ``+`` (``nothing`` if none). A kind that still places one of the day's rows is
+    marked ``partly``: the day is then neither read whole nor replaced whole."""
+    register = register or services.Register()
+    pairs = pairings(days, register)
+    own, _ = own_kinds(pairs, register)
+    out = {}
+    for day, ids in sorted(anchors(own, days).items(), key=lambda x: services._ordinal(x[0])):
+        mine = set(own[day])
+        rows = {r.index for r in register.blocks[day]}
+        instead: Counter = Counter()
+        first = "9999"
+        for key, (n, iso) in days.items():
+            if key in mine or not ids & set(key[1]):
+                continue
+            after = _placed(pairs[key])[1]
+            read = sorted({register.rows[i].day for i in after}, key=services._ordinal)
+            what = "+".join(read) or "nothing"
+            instead[what + (" (partly)" if after & rows else "")] += n
+            first = min(first, iso)
+        if instead:
+            out[day] = {"anchors": sorted(ids), "instead": dict(instead), "first": first,
+                        "own": sum(days[k][0] for k in mine)}
+    return out
