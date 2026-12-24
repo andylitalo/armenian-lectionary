@@ -622,7 +622,8 @@ summarised here.
   («անլուծանելի», p464.003–008, p504.040–043; p463.073–075), and so does every calendar
   read. **Served: the fast stands.** The Companion lifts it on its "Feast of the Lord" days
   even here (2025-02-14, 04-07, 09-08, 11-21, 12-09, and 2026-12-09, where the row it cites
-  and the Etchmiadzin Օրացոյց it links both print «Պահք»). Not followed: the print is clear.
+  and the Օրացոյց 2026 the Companion links both print «Պահք»; that page, its scan viewer's
+  "Oratsooyts 2026, p. 182", was shown by the maintainer in a screenshot on 2026-12-24). Not followed: the print is clear.
 
 **Would settle it.** For tier 3, a rubric or ruling on a great feast on an ordinary
 Wednesday or Friday, or Etchmiadzin editions that keep the fast on one; for tier 2, an

@@ -1612,10 +1612,10 @@ Dates are the days read.
 | Easter+45, +47 (1,218) | the fasts begin at +40 (p498.005) | ✓ 2014–2020, 2022–2025 | ✓ 2020–2025 | ✓ | ✓ every cached year | — | ✓ tier 2 |
 | Assumption octave, days 4 and 6 on a Wed/Fri | no fast (p524.087–089) | ✗ 2014–2020, 2022–2025 | ✗ 2020, 2021; ✓ 2022–2025 | ✓ (08-18, 08-20) | ✓ every cached year | ✗ 2025-08-20, 08-22 | ✗ tier 2 |
 | Nativity octave Wed/Fri, and January 5 on a Wed/Fri | the feast's octave | ✗ | ✗ | ✗ | ✗ (no marker) | ✗ 2024-01-05, 01-10, 01-12 | ✗ tier 2 |
-| The Exaltation's Wednesday and Friday (1,218) | no decision | ✗ 2013–2017, 2019, 2020, 2022–2025 | ✓ 2020–2025, but ✗ 2021-09-15 | ✓ | ✓ every cached year | ✗ 2025-09-17, 09-19 | ✗ tier 3 |
+| The Exaltation's Wednesday and Friday (1,218) | no decision | ✗ 2013–2020, 2022–2025 | ✓ 2020–2025, but ✗ 2021-09-15 | ✓ | ✓ every cached year | ✗ 2025-09-17, 09-19 | ✗ tier 3 |
 | February 14 on an ordinary Wed/Fri (78) | no decision | ✗ 2020 | ✓ 2020 | — | ✓ 2001, 2007, 2020 | ✗ 2020 | ✗ tier 3 |
-| September 8 on a Friday (85) | no decision | ✗ 2017, 2023 | ✓ 2023 | — | ✓ 2006, 2017, 2023 | ✗ 2023 ("fast lifted") | ✗ tier 3 |
-| December 9 on a Friday (88) | no decision | ✗ 2016, 2022 | ✓ 2022 | — | ✓ 2005, 2011, 2016, 2022 | ✗ 2022 ("fast lifted") | ✗ tier 3 |
+| September 8 on a Friday (85) | no decision | ✗ 2017, 2023 | ✓ 2023 | — | ✓ 2006, 2017, 2023 | ✗ 2023 ("fast lifted", read 2026-12-15) | ✗ tier 3 |
+| December 9 on a Friday (88) | no decision | ✗ 2016, 2022 | ✓ 2022 | — | ✓ 2005, 2011, 2016, 2022 | ✗ 2022 ("Feast of the Lord · Fast lifted", pasted by the maintainer 2026-12-24) | ✗ tier 3 |
 | February 14 on a Wed/Fri of the Fast of the Catechumens or Lent (93) | the fast stands (p463.073–075) | ✓ 2014, 2018, 2024, 2025 | ✓ 2024, 2025 | — | ✓ | ✗ 2025-02-14 | ✓ tier 1 |
 | April 7 in Lent | the fast stands | ✓ 2014, 2017, 2022, 2025 | ✓ 2022, 2025 | — | ✓ | ✗ 2025-04-07 | ✓ tier 1 |
 | September 8 in the Holy Cross fast (86 on a Wed/Fri) | the fast stands | ✓ 2014–2016, 2020, 2022, 2025 | ✓ 2020–2022, 2025 | ✓ (09-08) | ✓ | ✗ 2025-09-08 | ✓ tier 1 |
@@ -1625,14 +1625,21 @@ Dates are the days read.
 | The Eve of the Fast of Nativity on a Wed/Fri (171) | a Barekendan | — | ✓ 2023-12-29 | — | ✓ | — | ✓ tier 4 |
 
 **The Companion.** Read one page at a time on 2026-12-24 (each page carries a "Feast of
-the Lord" tag, a "Fast lifted" tag, and a fortnight strip with a dot under each fast day).
+the Lord" tag, a "Fast lifted" tag, and a fortnight strip with a dot under each fast day):
+2020-02-14; 2024-01-05, 01-10, 01-12; 2025-02-14, 04-07, 08-20, 08-22, 09-08, 09-17, 09-19,
+11-21, 12-09, 12-11; 2026-12-09. Two more pages: 2022-12-09 ("Feast of the Lord · Fast
+lifted"), pasted by the maintainer on 2026-12-24, and 2023-09-08 ("fast lifted"), read on
+2026-12-15 ([`unresolved-conflicts.md`](unresolved-conflicts.md) §8).
 It lifts the fast on every "Feast of the Lord" day read, a class in which it counts the
 three Marian feasts: outside the named fasts that agrees with Etchmiadzin (tiers 2 and 3)
 and its saint's day keeps the dot (tier 4); inside a named fast or Lent it lifts the fast
 too (2025-02-14, 04-07, 09-08, 11-21, 12-09 and 2026-12-09), against the rows it cites
 (2025-02-14's own row reads «Պահոց. Տեառնընդառաջ», and 2026-12-09's «Դշ. ԱՁ. Պահք»), against
-the print's «անլուծանելի» and against Etchmiadzin, which prints «Պահք» on 2026-12-09. There
-the engine follows the print and Etchmiadzin. On 2025-09-17 it shows the "Feast of the Lord"
+the print's «անլուծանելի», and against the Օրացոյց 2026 the Companion links, which prints
+«Պահք» on 2026-12-09 (its scan viewer, "Oratsooyts 2026, p. 182", shown by the maintainer in
+a screenshot on 2026-12-24; that edition is not among the Օրացոյցներ in hand). There the
+engine follows the print and the Etchmiadzin editions in hand, which keep the fast inside
+the named fasts. On 2025-09-17 it shows the "Feast of the Lord"
 tag without "Fast lifted", but no fast dot.
 
 <!-- Companion evidence beyond the pages above: add here, by class and date. -->
@@ -1648,7 +1655,7 @@ serves it, so the source's marker on a tier-2 or tier-3 day is a declared declin
 `tests/test_calendar_positions.py` (`TestInferredRule25TheWeeklyFast`, and
 `TestNoMarkedFastDayGoesUnaccounted` over the reference cache).
 
-**Days.** Against 2.2.1, in 1924–2532: the weekly fast added beside the day count on
+**Days.** Against main before this PR (3927d72), in 1924–2532: the weekly fast added beside the day count on
 Easter+45 and +47, 1,218 days (54 in 2001–2027); lifted on the Exaltation's Wednesday and
 Friday, 1,218 (54), on February 14, 78 (3: 2001, 2007, 2020), and on a Friday September 8,
 85 (3: 2006, 2017, 2023); a Friday December 9 (88; 4: 2005, 2011, 2016, 2022) stays

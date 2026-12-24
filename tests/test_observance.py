@@ -282,7 +282,7 @@ class TestObservanceSpelling(unittest.TestCase):
 
 
 class TestDecemberNinthFastMarker(unittest.TestCase):
-    """The Conception of the Theotokos (Dec 9) carries a FAST marker, not a feast one.
+    """The Conception of the Theotokos (Dec 9): the source's "Feast day" is a FAST marker.
 
     The source prints "Feast day" there, which is its own typo for "Fast day" -- the marker
     tracks the Advent-fast weekday set (present Mon/Tue/Wed/Fri, absent Thu/Sat) rather than
@@ -298,7 +298,7 @@ class TestDecemberNinthFastMarker(unittest.TestCase):
 
     _CONCEPTION = text("feast_of_the_conception_of_st_mary")
 
-    def test_marker_is_fast_on_advent_fast_weekdays(self):
+    def test_friday_outside_the_nisibis_fast_is_the_feast_alone(self):
         """Dec 9 OUTSIDE the Nisibis window: the feast alone, and never the "Feast day" typo.
 
         Mon/Tue/Wed Dec 9ths always fall INSIDE the Fast of St. James the bishop of

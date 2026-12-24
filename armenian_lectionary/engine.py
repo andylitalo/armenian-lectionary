@@ -3982,10 +3982,10 @@ _PLACEHOLDER_LABELS = ("(commemoration)", "(movable ordinary-time reading)")
 # does not already determine -- whether a day is a fast is a function of the date, which
 # this engine computes, not a fact only the source knew.
 #
-# The families that emit it are kept rather than deleted: they claim their days (Holy
-# Week's own Wed/Fri, Dec 9's Advent-fast weekdays) so those days do NOT fall through to
-# the weekly split below, which would label them the ordinary weekly fast. They claim and
-# emit nothing, which is exactly what they are for.
+# The family that emits it is kept rather than deleted: it claims Holy Week's own
+# Wed/Fri so those days do NOT fall through to the weekly split below, which would label
+# them the ordinary weekly fast. It claims and emits nothing, which is exactly what it is
+# for.
 #
 # Declared in dev/source_corrections.DECLINED_SOURCE_EN / _HY; see docs section 6e.
 _BARE_FAST_MARKERS = ("Fast day", "Feast day")

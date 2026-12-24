@@ -1090,10 +1090,9 @@ day already has a name — which is exactly the 437.
 component. `_apply_position_label` keeps an `or label` fallback for a case that does not
 occur, so the invariant cannot be violated even if the data changes.
 
-**The families that emit it are kept.** `("E", (-6, -1), (2, 4), …, "Fast day")` and the
-Dec 9 entry still match — they claim Holy Week's own Wed/Fri and Dec 9's Advent-fast
-weekdays so those days do **not** fall through to §6c's split and get called the ordinary
-weekly fast. They claim and emit nothing, which is what they are for.
+**The family that emits it is kept.** `("E", (-6, -1), (2, 4), …, "Fast day")` still
+matches — it claims Holy Week's own Wed/Fri so those days do **not** fall through to §6c's
+split and get called the ordinary weekly fast. It claims and emits nothing, which is what it is for.
 
 **The Dec 9 entry is gone since 3.0.0.** A Monday, Tuesday or Wednesday Dec 9 always falls
 inside the Fast of St. James the bishop of Nisibis, so the entry only ever claimed a Friday
