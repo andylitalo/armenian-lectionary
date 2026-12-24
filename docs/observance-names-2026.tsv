@@ -21,7 +21,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2026-01-20	Tue	Season after Nativity	validated-table	1	theodosius_and_the_children	Sts. Theodosius and the Children of Ephesus	Սրբոցն Թէոդոսի թագաւորին եւ մանկանցն Եփեսոսի
 2026-01-21	Wed	Season after Nativity	validated-table	1	wednesday_fast	Wednesday Fast	Պահք Չորեքշաբաթւոյ
 2026-01-22	Thu	Season after Nativity	validated-table	3	cyricus_and_his_mother — vahan_of_goghtn — gordius_polyeuctus_and_grigoris	Sts. Cyricus and His Mother Julitta — St. Vahan of Goghtn — Sts. Gordius of Caesarea, Polyeuctus of Melitene and Grigoris	Սրբոցն Կիրակոսի եւ մօրն Յուղիտայի — Սրբոյն Վահանայ Գողթնացւոյն — Սրբոց վկայիցն Գորդիոսի, Պօղիքտոսի եւ Գրիգորիսի
-2026-01-23	Fri	Pre-Lent	validated-table	1	friday_fast	Friday Fast	Պահք Ուրբաթու
+2026-01-23	Fri	Season after Nativity	validated-table	1	friday_fast	Friday Fast	Պահք Ուրբաթու
 2026-01-24	Sat	Season after Nativity	validated-table	1	150_fathers_constantinople	Commemoration of the 150 Fathers of the Holy Council of Constantinople (AD 381)	Կոստանդնուպոլսոյ ս. ժողովոյն հարիւր յիսուն հայրապետացն (381 թ.)
 2026-01-25	Sun	Pre-Lent	validated-table	2	second_sunday_after_nativity — eve_of_fast_of_catechumens	Second Sunday after Nativity — Eve of the Fast of the Catechumens (Arachavorats)	Բ կիւրակէ զկնի Ս. Ծննդեան — Բարեկենդան Առաջաւորաց պահոց
 2026-01-26	Mon	Pre-Lent	validated-table	1	catechumens_fast_day_1	First day of the Fast of the Catechumens (Arachavorats)	Ա օր Առաջաւորաց պահոց
@@ -94,7 +94,7 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2026-04-03	Fri	Holy Week	validated-table	2	great_friday — passion_crucifixion_burial	Great Friday — Remembrance of the Passion, Crucifixion, and Burial of Our Lord Jesus Christ	Աւագ ուրբաթ — Յիշատակ չարչարանաց, խաչելութեան եւ թաղման Տեառն մերոյ Յիսուսի Քրիստոսի
 2026-04-04	Sat	Holy Week	validated-table	2	great_saturday — eve_of_the_resurrection	Great Saturday — Eve of the Resurrection of Our Lord Jesus Christ	Աւագ շաբաթ — Ճրագալոյց Զատկի
 2026-04-05	Sun	Easter	validated-table	1	resurrection_of_our_lord	RESURRECTION OF OUR LORD JESUS CHRIST (Easter Sunday)	ՅԱՐՈՒԹԻՒՆ ՏԵԱՌՆ ՄԵՐՈՅ ՅԻՍՈՒՍԻ ՔՐԻՍՏՈՍԻ (Զատիկ)
-2026-04-06	Mon	Annunciation	validated-table	2	second_day_of_easter — remembrance_of_the_dead	Second day of Easter — Remembrance of the Dead	Բ օր Զատկի — Յիշատակ մեռելոց
+2026-04-06	Mon	Eastertide (Hinank)	validated-table	2	second_day_of_easter — remembrance_of_the_dead	Second day of Easter — Remembrance of the Dead	Բ օր Զատկի — Յիշատակ մեռելոց
 2026-04-07	Tue	Annunciation	first-volume-canon	2	third_day_of_easter — annunciation_to_the_virgin	Third day of Easter — Feast of the Annunciation to the Holy Mother of God	Գ օր Զատկի — Աւետումն սրբուհւոյ Աստուածածնի
 2026-04-08	Wed	Eastertide (Hinank)	validated-table	1	fourth_day_of_easter	Fourth day of Easter	Դ օր Զատկի
 2026-04-09	Thu	Eastertide (Hinank)	validated-table	1	fifth_day_of_easter	Fifth day of Easter	Ե օր Զատկի
@@ -138,9 +138,9 @@ date	weekday	season	source	observances	observance_ids	en	hy
 2026-05-17	Sun	Eastertide (Hinank)	validated-table	1	seventh_sunday_of_eastertide	Seventh Sunday of Eastertide (Second Palm Sunday)	Է կիւրակէ. Երկրորդ ծաղկազարդ
 2026-05-18	Mon	Eastertide (Hinank)	validated-table	1	forty_fourth_day_of_eastertide	Forty Fourth day of Eastertide	ԽԴ օր Յինանց
 2026-05-19	Tue	Eastertide (Hinank)	validated-table	1	forty_fifth_day_of_eastertide	Forty Fifth day of Eastertide	ԽԵ օր Յինանց
-2026-05-20	Wed	Eastertide (Hinank)	validated-table	1	forty_sixth_day_of_eastertide	Forty Sixth day of Eastertide	ԽԶ օր Յինանց
+2026-05-20	Wed	Eastertide (Hinank)	validated-table	2	forty_sixth_day_of_eastertide — wednesday_fast	Forty Sixth day of Eastertide — Wednesday Fast	ԽԶ օր Յինանց — Պահք Չորեքշաբաթւոյ
 2026-05-21	Thu	Eastertide (Hinank)	validated-table	1	forty_seventh_day_of_eastertide	Forty Seventh day of Eastertide	ԽԷ օր Յինանց
-2026-05-22	Fri	Eastertide (Hinank)	validated-table	1	forty_eighth_day_of_eastertide	Forty Eighth day of Eastertide	ԽԸ օր Յինանց
+2026-05-22	Fri	Eastertide (Hinank)	validated-table	2	forty_eighth_day_of_eastertide — friday_fast	Forty Eighth day of Eastertide — Friday Fast	ԽԸ օր Յինանց — Պահք Ուրբաթու
 2026-05-23	Sat	Eastertide (Hinank)	validated-table	1	forty_ninth_day_of_eastertide	Forty Ninth day of Eastertide	ԽԹ օր Յինանց
 2026-05-24	Sun	Eastertide (Hinank)	validated-table	2	pentecost — eve_of_fast_of_prophet_elijah	PENTECOST (Fiftieth day of Eastertide) — Eve of the Fast of the Prophet Elijah	ՀՈԳԵԳԱԼՈՒՍՏ (Պենտեկոստէ` յիսներորդ օր ի Զատկէն) — Բարեկենդան Եղիական պահոց
 2026-05-25	Mon	After Pentecost	validated-table	1	second_day_of_pentecost	Second day of Pentecost (Fast of the Prophet Elijah)	Բ օր Հոգեգալստեան (Եղիական պահոց)

@@ -246,6 +246,7 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ձ	04-07	both	08-06	Tue	andrew_the_general_and_martyrs	p593.057 p593.058	printed	
 Ձ	04-07	both	08-08	Thu	adrian_and_his_wife	p593.059 p593.060 p593.061	printed	
 Ձ	04-07	both	08-10	Sat	200_fathers_ephesus	p593.062 p593.063	printed	
+Ձ	04-07	leap	11-25	Mon	virgins_juliana_and_basilla		not printed: inferred rule IR-1	pair ՂՁ: the ՂՁ note keeps Abraham, Khoren and Astvatsatur on August 5, «որք ՚ի ստորև եդեալ են ընդ Յուլիանեայ կուսին» (p593.046-056), so the companion mention printed with Juliana here (p594.041-044) is dropped, as the ՉՈ note un-joins a January pair (p610.034-051). See docs/sources/inferred-rules.md
 Ղ	04-08	both	01-16	Tue	peter_the_patriarch_blaise	p595.009 p595.010	printed	
 Ղ	04-08	both	01-18	Thu	hermit_st_anton+hermit_sts_tryphon_barsauma	p595.011 p595.012 p595.013	printed	
 Ղ	04-08	both	01-20	Sat	theodosius_and_the_children	p595.014 p595.015	printed	

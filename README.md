@@ -657,8 +657,8 @@ commemorations; the other 101 are bare position labels, carried on 2,534 days.
 ```
 
 Both marks are **per-observance, not per-date**. `is_fast` does not answer "is this date a
-fast day": the two differ on the 701 days in range where some of the day's observances
-are fasts and some are not (on 674 of them one of the others is a commemoration), and
+fast day": the two differ on the 759 days in range where some of the day's observances
+are fasts and some are not (on 678 of them one of the others is a commemoration), and
 deciding the date needs feast/fast precedence rules this engine does not
 implement. Likewise **5,070 of the 9,861 days in range carry no `is_comm` component at
 all** — the weekly Wed/Fri fast alone is 1,334 — because those days commemorate nobody, so
@@ -666,10 +666,11 @@ an empty result there is a normal answer, not an error. A Holy Week day-name is 
 not a commemoration for the same reason: what the day commemorates is a separate component
 beside it (`Great Friday — Remembrance of the Passion, …`).
 
-One known gap: the deprecated `fast_day` id is never served, so on Dec 9 in 2005, 2011,
-2016 and 2022 — the four days in range whose position label is the bare fast marker with
-nothing more specific — no component is marked `is_fast` on a day the engine's own tables
-call a fast. See CLAUDE.md, "A day's observances, and the marks on them".
+The deprecated `fast_day` id is never served. Where the source prints its bare fast
+marker on a Wednesday or Friday that nothing more specific names, the weekly fast is served
+instead: on a Friday Dec 9 (`Friday Fast — Feast of the Conception …`) and, beside the day
+count, on the Wednesday and Friday after the Ascension (`Forty Sixth day of Eastertide —
+Wednesday Fast`). See CLAUDE.md, "The `fast_day` hole".
 
 An unparseable date returns HTTP 400. `GET /` returns usage JSON, and
 `GET /health` returns `{"status": "ok"}` for liveness checks.

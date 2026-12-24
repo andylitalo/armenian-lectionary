@@ -225,9 +225,11 @@ Reasoning. 1. The First Volume gives the interval three Sundays, three Wednesday
 
 sacredtradition.am. Every pattern Sunday, Wednesday and Friday of January in 2001-2026 was compared: 166 days, 0 exceptions to 'the n-th Wednesday (Friday, Sunday) after the octave reads the pattern's n-th'. A Friday that falls before the first Sunday reads 'First Friday' (2011-01-14). In 2011 the third Wednesday is February 2, in the borrowed week of Cyprian, and reads 'Third Wednesday' (shown here); the fourth Friday, February 4, reads the borrowed week's own Friday (1 Corinthians 5.9-6.10, Matthew 18.23-35).
 
-Difference. No change. The validated table and the pre-Lent branch's position rule ('a borrowed Wednesday/Friday must be at least the fourth of its kind since the octave') already do this. This case supplies the printed ground, which that branch left open.
+Difference. No change in 2001–2026, where the validated table and the pre-Lent branch's position rule ('a borrowed Wednesday/Friday must be at least the fourth of its kind since the octave') already do this. This case supplies the printed ground, which that branch left open.
 
-Status: confirmed; no change. verify/prelent may cite this for its winter position rule..
+**Corrected (full sweep, 2026-12-23).** "No change" held for the 166 cached days, not for every year to 2532: no year of section Լ (Easter April 2, or April 1 in a leap year) is cached. There the octave ends on a Friday, so Friday January 20 is the *first* Friday after it (section Լ, p582.017–036) and reads 1 Timothy 4.1–12 and John 2.23–3.12 (p460.005–011). The engine served the Second Friday's set (2 Timothy 2.3–14, John 5.31–47) on those 16 days (1956, 1961, 2040, 2051, 2108, 2113, 2192, 2260, 2265, 2271, 2328, 2333, 2412, 2417, 2423, 2496), because the Easter-band key it looked up first is shared with years in which Easter−72 is the second Friday; the First Friday was read on no day of those years. From 3.0.0 the Wednesday/Friday ordinal key outranks the Easter keys from January 14 to the eve of the Fast of the Catechumens, and every Wednesday and Friday of 1924–2532 reads the pattern's n-th as this case states. None of the 16 falls in 2001–2027.
+
+Status: confirmed; corrected for section Լ in 3.0.0. verify/prelent may cite this for its winter position rule.
 
 Confidence: high.
 

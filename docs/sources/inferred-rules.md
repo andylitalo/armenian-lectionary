@@ -168,11 +168,20 @@ onward of the second, with the printed notes applied). Five pairs break the rule
 them has a printed note that does not cover the saint in question. The rows are in the
 laydown with `parity = leap`.
 
+The ՂՁ note itself leaves one repeat. It keeps Abraham, Khoren and Astvatsatur on August 5,
+«որք ՚ի ստորև եդեալ են ընդ Յուլիանեայ կուսին» ("who are set below with Juliana the virgin",
+p593.053–054), but the November 25 row it points to still names them with Juliana
+(p594.041–044). The note moves them; it does not say to keep them twice. So from 3.0.0 the
+November row stands for Juliana alone, as (b) drops a companion that has its own day (full
+sweep, 2026-12-23; maintainer's decision D6). It was found after the comparison of the 35
+pairs, which read January and February against the summer only.
+
 | Pair | Easter | Years 2001–2532 | As printed | By the rule | Part |
 |---|---|---|---|---|---|
 | ԷԶ | March 27 | 2016, 2168, 2236, … (6) | Peter on Jan 16 (p571.010–012) and again Jul 23 (p569.032–034) | Jul 23 Athanasius and Cyril; Jul 30 the Theologian alone | (a) |
 | ԻԺ | March 31 | 2024, 2176, 2244, … (6) | Tryphon with Anton on Jan 18 (p580.013–015) and again Aug 1 (p578.039–040) | Jan 18 Anton alone | (b) |
 | ՂՁ | April 7 | 2080, 2148, 2216, … (6) | the Theologian with Athanasius and Cyril on Jan 27 (p595.024–026) and again Aug 3 (p593.041); the ՂՁ note covers Eugenius only | Jan 27 Athanasius and Cyril alone | (b) |
+| ՂՁ | April 7 | 2080, 2148, 2216, … (6) | Abraham, Khoren and Astvatsatur on Aug 5, where the ՂՁ note puts them (p593.046–056), and again with Juliana on Nov 25 (p594.041–044) | Nov 25 Juliana and Basilla alone | (b), on the November row |
 | ՀԿ | April 5 | 2048, 2268, 2336, 2420 (4) | Eugenia with Vahan on Jan 23 (p591.001–002) and again Aug 3 (p589.016–018); Athanasius and Cyril on Jan 25 (p591.003–004) and again Aug 1 (p589.010–012) | Jan 23 Vahan alone; Aug 1 the Theologian alone | (b), (a) |
 | ԿԾ | April 4 | 2488 (1) | Vahan and Gordius with Cyricus on Jan 22 (p588.039–042) and again Aug 2 (p587.022–024); Athanasius and Cyril not kept | Jan 22 Cyricus alone; Jul 31 Athanasius and Cyril with the Theologian | (b), (c) |
 
@@ -196,7 +205,11 @@ Anton alone, as the rule and both Sees' calendars do (2024, 2176 and 2244 checke
 - readings: August 1 in 2048, 2268, 2336 and 2420 (the Theologian's proper in
   place of Athanasius and Cyril's), and July 31, 2488 (Athanasius and Cyril's in place of
   the Theologian's);
-- names only: January 27 in the ՂՁ years, January 23 in the ՀԿ years, January 22, 2488.
+- names only: January 27 in the ՂՁ years, January 23 in the ՀԿ years, January 22, 2488;
+  and, from 3.0.0, November 25 in the ՂՁ years (1996, 2080, 2148, 2216, 2368, 2452, 2520;
+  `virgins_juliana_and_basilla` in place of `virgins_juliana_and_basilla_with_abraham_and_khoren`).
+  The readings were already Juliana's; the day is now served from the laydown row, as
+  `second-volume-cycle` with `Confidence: inferred-rule`, where it was `validated-table`.
 
 **An alternative the Օրացոյց could decide.** In four printed notes (ԹԸ, ԺԹ, ԼԻ, ԾԽ) the
 leap summer comes out identical, day for day, to the *first* letter's own summer. By that
@@ -206,8 +219,8 @@ Eugenia, 2 Tryphon, 4 Eugenius. sacredtradition.am does not do this in 2016: it 
 smaller change in (a), and the rule follows it. The saints kept are the same either way;
 six days differ in which saint falls on which day.
 
-**Would confirm or overturn.** An Օրացոյց for 1996, January 27 and August 3 (pair ՂՁ, the
-only past year of that pair). No calendar yet printed can show ՀԿ or ԿԾ; the first is
+**Would confirm or overturn.** An Օրացոյց for 1996, January 27, August 3, August 5 and
+November 25 (pair ՂՁ, the only past year of that pair). No calendar yet printed can show ՀԿ or ԿԾ; the first is
 2048.
 
 **A second reading of the print (2026-12-09).** The Armenian Liturgical Companion

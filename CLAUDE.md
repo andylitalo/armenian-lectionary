@@ -595,7 +595,7 @@ each of the 52 is recorded here rather than beside the row.
 It is a *per-observance* tag, not a per-date one. It answers **"is this named observance a
 fast"**, and nothing more. It does not answer "is this date a fast day". Those are different
 questions whenever some of a day's observances are fasts and some are not, which is so on
-701 of the 9,861 days in range (on 674 of them one of the others is a commemoration):
+759 of the 9,861 days in range (on 678 of them one of the others is a commemoration):
 `Wednesday Fast — Feast of the Holy Church`, `Sixth day of Great Lent — St. Theodore the
 Tyron`, `Great Thursday — Remembrance of the Last Supper`. On those days a fast
 and a commemoration are both true, of different components.
@@ -604,7 +604,7 @@ So `any(o["is_fast"] for o in Observances)` is not "today is a fast". Deciding w
 *date* is a fast needs the precedence rules for a feast and a fast colliding on one day,
 which this engine does not implement — consumers that need it (bahk does) have their own,
 and PR #16's `Calendar` object is where such a date-level fact would belong. Split over the
-supported range: 3,351 days where every observance is a fast, 701 where some are, 5,809
+supported range: 3,351 days where every observance is a fast, 759 where some are, 5,751
 where none is.
 
 **And `not is_fast` is not "a commemoration"** — that was the design error this field's
@@ -619,18 +619,33 @@ and `_POSITION_OVERLAY_DROPS`, so `_apply_position_label` returns before it can 
 served name; it never enters `Observances`, so its mark can never reach a caller. Its row is
 marked `is_fast`, and the mark goes nowhere.
 
-That is not cosmetic. On the four days in range where the source's position label is the bare
-marker and nothing more specific claims the day — **Dec 9 in 2005, 2011, 2016 and 2022, each a
-Friday falling outside the Nisibis fast window** — the day serves `Feast of the Conception of
-the Holy Virgin Mary by Anna` with no `is_fast` component, while the engine's own tables call
-it a fast. Those are the only four; a sweep comparing `engine._position_label(d)` against the
-day's marks across `MIN_YEAR`–`MAX_YEAR` finds no others (and finds 154 in the opposite
-direction, where the mark is right and the bare position label alone is not — Holy Week,
-`beginning_of_the_fast`, the Advent labels).
+It used to leave days with no fast mark, where the source prints the bare marker and the
+engine's own tables say "Fast day" but no served component is `is_fast`. A sweep of
+`engine._position_label(d)` found four in 2001–2027, Dec 9 in 2005, 2011, 2016 and 2022, and
+called them the only ones; it could not see the stored table text, and the full sweep of
+2026-12 found more: the Wednesday and Friday after the Ascension (Easter+45 and +47; 1,218
+days in 1924–2532, 54 in 2001–2027). Since 3.0.0 both kinds serve the weekly fast's own id:
 
-The fix is to serve `friday_fast` on those days rather than dropping the marker, which retires
-`fast_day` properly instead of leaving it marked-but-invisible. Until then
-`tests/test_observances.py` pins the id as never served, so the hole cannot widen unnoticed.
+- **Dec 9 on a Friday** (Heesnak+19, 88 days in 1924–2532) falls through to `Friday Fast`,
+  as the Birth of the Virgin on a Friday already did: `Friday Fast — Feast of the Conception
+  …`. A Monday, Tuesday or Wednesday Dec 9 always falls inside the Fast of St. James the
+  bishop of Nisibis, so the Dec-9 family that used to claim the day is gone.
+- **Easter+45 and +47** carry `wednesday_fast` / `friday_fast` after the Eastertide day
+  count (`engine._WEEKLY_FAST_BESIDE`): `Forty Sixth day of Eastertide — Wednesday Fast`.
+  The print says only that the fasts begin on the Friday after the Ascension, «Ուրբաթ.
+  սկիզբն պահոց» (p498.005), and heads the two days with their weekdays (p499.045,
+  p499.086), so the mark there is an inference from p498.005. sacredtradition.am marks both
+  days in every cached year, and so do the Օրացոյց editions read (Etchmiadzin 2020 and 2025,
+  Antelias 2020–2025).
+- **The Assumption octave's fourth and sixth days stay unmarked**, though they can be a
+  Wednesday and a Friday and the source marks them: the print lays the nine days out as one
+  festal cycle of three, repeated (p524.087–089), names no fast in them, and returns to the
+  penitential Wednesday and Friday after them (p525.028, p525.047); no Օրացոյց read marks
+  those two days.
+
+`source_corrections.weekly_fast_label` folds the source's bare marker to the same label on
+the same days (it asks `engine.weekly_fast_label`), so the oracle tests compare like with
+like. `fast_day` itself is still never served, and `tests/test_observances.py` pins it so.
 
 ### Commemorations are marked per observance id
 
@@ -952,7 +967,7 @@ Three more collisions, each real and each handled:
   |---|---|---|
   | `_assert_routes_agree` | `build_readings_index` | a rebuild would write an index whose two routes name different observances — the build fails and writes nothing |
   | `tests/test_coordinate_index.py` | CI | a change parts the table from the rule, or leaves a covered label-day unresolvable, anywhere in `MIN_YEAR`–`MAX_YEAR` |
-  | the coordinate guard | `_apply_position_label` / `_apply_eve_label` | at request time, a stored position/eve component disagrees with the rule — the stored value wins and no rename is applied |
+  | the coordinate guard | `_apply_position_label` / `_apply_eve_label` | at request time, a stored position/eve component disagrees with the rule — the stored value wins and no rename is applied, unless it is the rule's own family with another ordinal: then the count wins (`engine._counted_otherwise`; the Barekendan of the Catechumens in sections Հ, Ձ, Ո, 177 days in 1924–2532, none in 2001–2027) |
 
   The third exists because the first two are bounded by the supported range and the range
   is **env-overridable by design**: the deploy runbook below widens it with a one-line

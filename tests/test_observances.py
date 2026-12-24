@@ -304,14 +304,11 @@ class TestObservancesOverTheCorpus(unittest.TestCase):
     # `_POSITION_OVERLAY_DROPS`, so `_apply_position_label` returns before it can reach the
     # name, and it therefore never enters `Observances` no matter how the row is marked.
     #
-    # On most of those days that is harmless -- a more specific label claims the day (the
-    # Wed/Fri split, or a named fast's own day count) and carries the fast mark itself. On
-    # FOUR it is not: Dec 9 in 2005, 2011, 2016 and 2022, each a Friday falling outside the
-    # Nisibis fast window, serve "Feast of the Conception of the Holy Virgin Mary by Anna"
-    # with no `is_fast` component while the engine's own tables call the day a fast. The
-    # fix is to serve `friday_fast` there rather than dropping the marker, retiring
-    # `fast_day` properly; this exemption records the hole until then, so it cannot widen
-    # unnoticed.
+    # It leaves no day without a fast mark: where nothing more specific claims a day the
+    # source marks, the weekly split does, including Dec 9 on a Friday and the Wednesday and
+    # Friday after the Ascension (Easter+45, +47), where the weekly fast is served beside the
+    # Eastertide day count since 3.0.0 (CLAUDE.md, "The `fast_day` hole"). The id stays
+    # marked and unserved; this exemption records that.
     _SHADOWED_IN_RANGE = {"fast_day"}
 
     def test_every_marked_fast_id_is_served_except_the_shadowed_one(self):
@@ -322,10 +319,9 @@ class TestObservancesOverTheCorpus(unittest.TestCase):
                          f"{engine.REFERENCE_MAX_YEAR}: {sorted(never_seen)}")
 
     def test_fast_day_itself_is_shadowed_by_a_more_specific_label_in_range(self):
-        """Documents the one exception above. When the Dec-9 hole is closed by serving
-        `friday_fast` there, `fast_day` should be retired outright rather than made
-        reachable -- either way this starts failing, so the exemption gets revisited
-        instead of silently going stale."""
+        """Documents the one exception above. The days it used to leave unmarked now serve
+        `friday_fast` / `wednesday_fast`; `fast_day` is never to be made reachable, and
+        retiring it outright is a change of its own."""
         self.assertNotIn("fast_day", self._marked("is_fast"))
 
     def test_every_marked_commemoration_id_is_served(self):

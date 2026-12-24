@@ -66,16 +66,18 @@ POSITION_MATCHED_FLOOR = int(os.environ.get("POSITION_MATCHED_FLOOR", "6242"))
 # Monotonic UP, same reasoning. Excludes the declared declines counted separately -- which
 # is why the 26 "Seventh day of Pentecost" days move out of this count too, the same
 # reason and the same day POSITION_MATCHED_FLOOR moved for. Lowered by 26 again with it for
-# Lazarus Saturday (issue #82).
-POSITION_SERVED_FLOOR = int(os.environ.get("POSITION_SERVED_FLOOR", "6186"))
+# Lazarus Saturday (issue #82). Raised by 4 in 3.0.0: the four cached Friday Dec 9ths
+# serve "Friday Fast", where the bare marker was declined.
+POSITION_SERVED_FLOOR = int(os.environ.get("POSITION_SERVED_FLOOR", "6190"))
 
 # Source position labels the engine declines on purpose, so a decline cannot spread or
 # vanish unnoticed: it is excluded from LOST and from the residue by construction, and
 # nothing else here would see it change. An EQUALITY, like HY_DECLINED_DAYS. 2001-2026:
-#   186  the bare "Fast day" marker (docs section 6e)
+#   182  the bare "Fast day" marker (docs section 6e); 186 -> 182 in 3.0.0, when the four
+#        cached Friday Dec 9ths (2005, 2011, 2016, 2022) began to serve "Friday Fast"
 #    26  "Seventh day of Pentecost", served by the table, not the rule (section 6b)
 #    26  "Forty First day of Great Lent", served on no day (section 5, issue #82)
-POSITION_DECLINED_DAYS = int(os.environ.get("POSITION_DECLINED_DAYS", "238"))
+POSITION_DECLINED_DAYS = int(os.environ.get("POSITION_DECLINED_DAYS", "234"))
 
 # Eve components, matched by the rule and served end-to-end. Both currently 338/338 --
 # every eve family is implemented, so these two numbers are the same one.
