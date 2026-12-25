@@ -300,6 +300,22 @@ redirects onto three of these ids now point at the new ids, so `demetrios_the_ma
   named as a source; sacredtradition.am's gaps (`docs/verification/sacredtradition-discrepancies.md`
   §7); Constantinople 2021, Etchmiadzin 2013–2019 and Antelias 1967 read (#104–#106, #110,
   #114–#116, #120, #125, #131, #133, #138).
+- **Seventeen official Օրացոյցներ compared with the engine, day by day** (#117): Antelias
+  2020–2025, Etchmiadzin 2013–2016, 2019, 2020 and 2022–2025, Constantinople 2021. Each
+  difference is classed in `docs/verification/oratsoyts-classes.tsv` and laid out edition by
+  edition in `oratsoyts-cross-edition.md`. Of the 757 disagreeing citations none is the
+  engine's error: 48 copy a Տօնացոյց misprint, 162 are calendar misprints, 187 the
+  publisher's own reading, 26 questions the print does not settle, 333 the same reading in
+  another numbering, 1 a rubric. The open questions are `unresolved-conflicts.md` §15–§20.
+- **Joined saints' days keep IR-2**, the first canon's readings, following the Mother See
+  (#136). Reading the second canon's Gospel instead would change 2,989 days (130); if it is
+  ever adopted it is a change of readings, not of the response's shape.
+- IR-12's basis is restated (outside precedent and the Second Volume's move of Jonah off
+  February 14, p622.060–062, not a printed sentence), and the Antelias tally corrected
+  (#91). `docs/sources/scan-pages.md` records that a line id's page is the scan page, four
+  ahead of the printed number, but for two leaves bound out of order (#89).
+- Luke 8.40-47 (p541.036) is recorded as a misprint for 8.40-48, on the Ճաշոց's evidence;
+  the served reading was already 8.40-48 (#150).
 
 ### Fixed
 - **Great Saturday reads its pre-feast Gospel, Matthew 28.16–20** (p480.084–093), last, in a
@@ -330,6 +346,11 @@ redirects onto three of these ids now point at the new ids, so `demetrios_the_ma
   `docs/sources/non-scripture-readings.tsv` into `non_scripture_readings.json` (#135).
 - Guards that every printed reading is served on each of its own kinds of day, and that a
   printed day replaced whole on some of its dates is listed with its reason (#143, #144).
+- `dev/verify_oratsoyts.py` reads every edition, accepts a PDF and stops on a text extracted
+  out of order; `dev/oratsoyts_pdf.py` extracts one; `dev/oratsoyts_cross_edition.py`
+  writes the cross-edition table (#116, #117).
+- The release workflow refuses a tag that is not `v` + `__version__`, so a mistyped tag
+  publishes nothing (#149).
 - `tests/test_observance_year_tables.py` regenerates the 2026 and 2027 name tables (#108);
   `dev/fetch_translations.py` runs offline (#93); `dev/audit_shadowed_tiers.py` probes to
   2532 (#87).

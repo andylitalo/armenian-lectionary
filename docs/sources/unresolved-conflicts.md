@@ -28,11 +28,12 @@ God is read alone (IR-18, adopted 2026-12-22), and so is the Conception on a Wed
 (IR-19, adopted 2026-12-23). A Saturday is not a fast weekday in the print's structure (§13).
 
 The two stances pull against each other, and the maintainer recorded this as a real
-conflict of interpretation (2026-12-22). Keep-by-default governs the Sundays and Lazarus
-Saturday: there the print is silent and the day's readings are kept. IR-12 governs the
-fast weekdays: there the print is just as silent and the day's readings are not kept. No
-sentence of the print separates the two cases. What separates them is the print's
-structure and the outside precedent (§13, and IR-12 in `inferred-rules.md`).
+conflict of interpretation (2026-12-22). Keep-by-default applies to the Sundays and
+Lazarus Saturday only: there the print is silent and the day's readings are kept. IR-12
+governs the fast weekdays: there the print is just as silent and the day's readings are not
+kept. No sentence of the print separates the two cases, and the canons' wording does not
+either. What separates them is the outside precedent and the Second Volume's move of
+Jonah off February 14 (p622.060–062; §13, and IR-12 in `inferred-rules.md`).
 
 **Order.** The readings are listed in the order of the offices. Since 3.0.0 the response
 gives each reading its service (`Services`). So where the feast's readings and the day's are
@@ -50,7 +51,9 @@ which readings are read. sacredtradition.am lists the feast first on September 8
 21 and December 9 (45 of 45 cached weekdays in fasts), and the movable day first in Holy
 Week and on Lazarus Saturday.
 
-**Sources.** Line ids (`p463.045`) are the grabar-ocr book-wide run's. Calendars are cited
+**Sources.** Line ids (`p463.045`) are the grabar-ocr book-wide run's. Their page is the
+scan page of the 1915 Jerusalem printing, not the printed page number
+([`scan-pages.md`](scan-pages.md)). Calendars are cited
 by edition and date (`resources/oratsoyts/`): Antelias 2020–2025, Etchmiadzin 2013–2020
 and 2022–2025, and Constantinople 2021 (read for these questions 2026-12-23; the note below
 the table). Their text is not quoted. An Etchmiadzin entry marked "uncited" names the
@@ -94,7 +97,7 @@ or the inferred rule that holds the evidence.
 | 13a | November 21 on a weekday of Advent's first week (435; 19 years) | the feast, then the day's pair, by the canon's «ըստ աւուր պատշաճին» (p543.038–041) | ✓ (all 19) | ✓ (2022–2025), the day's pair listed first | ✗ the feast alone (2013, 2014, 2016, 2019, 2022, 2023; 2017 and 2018 uncited); ✓ (2024, 2025) the feast's readings at the morning office, the day's at Midday | not checked | §13 |
 | | **C. Other departures** | | | | | | |
 | 14 | The Myrrhbearers' Gospel when a feast falls on a Sunday (the print adds it: p457.028–029, p463.045–047, p550.019–021; cited as Matt 27.57–61 on the Bun Barekendan, p466.045–047, and "the burial only" on the Sundays of Lent, p466.047–048) | where the print cites it: at Easter (John 20.1–18, p483.010–012, `morning`, and read again at the evening office), and from 3.0.0 on the Bun Barekendan, Matthew 27.57–61 (p466.045–047, `morning` by IR-13; 609; every year), after the feast's night Gospels when the Presentation falls on it (24; 2010, 2021); not where it is added uncited (the Sunday feasts, the Sundays of Lent, Palm Sunday, the Sundays of the Fifty Days). Decided 2026-12-16 that it should be served where the print adds it; the uncited cases are #85, still open | ✗ lacks Matthew 27.57–61 on every cached Bun Barekendan; elsewhere ✓ omits it outside Easter, and at Easter lists John 20.1–18 | ✓ (2021-02-14, "the burial only", uncited) | ✗ names it on a Sunday January 5 (2020, 2025), uncited | ✓ lists it (2021-02-14, Matt 27.57–61, under "also appointed") | §11 |
-| 15 | Joined day "A, — and B": the first-named canon's readings, IR-2 (5 crowded days) | the first-named canon | ✓ (about 120 days) | ✗ 2020 and 2024 read the second canon's Gospel, and 2021 and 2022 on some days (corrected 2026-12-23: the practice was not dropped); ✓ 2023, 2025, and 2022-02-15 | ✓ (2025) | ✓ (2026-01-22, a three-canon day: Cyricus's five readings only, read for #103; IR-24) | IR-2, #136 |
+| 15 | Joined day "A, — and B": the first-named canon's readings, IR-2. Reading the second canon's Gospel instead (#136's option (b)) would change 2,989 days, 130 in 2001–2027, over 18 combinations of canons. **Decided 2026-12-25: IR-2 kept, with the Mother See** | the first-named canon | ✓ (about 120 days) | ✗ 2020 and 2024 read the second canon's Gospel (2024 on 2 of its 5 joined days), and 2021 and 2022 on some days (corrected 2026-12-23: the practice was not dropped); ✓ 2023, 2025, and 2022-02-15 | ✓ (2014-01-18, 2015-08-01, 2020-01-18, 2020-12-05 with Nicholas's set, 2025-01-18); ✗ 2015-12-05, the second canon's whole set (the December 5 case of IR-2) | ✓ (2026-01-22, a three-canon day: Cyricus's five readings only, read for #103; IR-24) | IR-2, #136 |
 | 16 | A Sunday's morning Gospel beside the Presentation: the Bun Barekendan's Matt 6.22–7.27 (IR-7; 24; 2010, 2021) and the Second Sunday of Lent's Luke 4.42–5.11 (IR-10; 17; 2016, 2027). **Decided 2026-12-22: not read.** Vemkar splits: it keeps the Gospel in 2021 (one unlabelled list) and has the feast alone in 2016 | not read: the canon's morning office reads the evening's Book and Gospel in that slot (p463.051–053), and so does the Ճաշոց's (Ճաշոց PDF p62.062) | ✓ omits it (the feast alone; 2010, 2016, 2021) | ✓ (2021) the morning office reads the eve's Book and Gospel | ✓ (2016) the same | ✗ keeps it at the morning service (2021, 2016, 2027) | §12, IR-7, IR-10 |
 | 17 | September 8 on a Sunday, the Fourth Sunday after the Assumption (86; 2002, 2013, 2019, 2024) | the feast's four, then the Sunday's three, by the rubric | ✓ (all four) | ✓ (2024), the Sunday's three listed first | ✗ the feast alone after the rubric (2013, 2019); ✓ (2024), the feast's readings at the morning office and the Sunday's three after the rubric | not checked | §10 |
 | 18 | Sts. Gordius, Polyeuctus and Grigoris, always named after another canon (Cyricus and Julitta, or Vahan of Goghtn), IR-24 (609; every year; since 2026-12-23). Their canon (p461.084–093) has the one citation the print gives that nothing else reads, Isaiah 16.9–12 (p461.088–089) | the first-named canon's readings, then theirs whole at Midday: Wisdom 2.23–3.8, Isaiah 16.9–12, 2 Cor 5.1–5, Luke 21.12–19. On the days that name Vahan as well, Vahan's set is not added | ✗ the first-named canon's set (Cyricus with Gordius, 23 days; Vahan with Gordius, 3) | ✗ 2020, 2022, 2024: the first canon's books and Luke 21.12–19, Gordius's Gospel; 2021, 2023, 2025: the first canon's set | — | ✗ (2026) the first canon's set | IR-24, IR-2 |
@@ -113,8 +116,11 @@ or the inferred rule that holds the evidence.
   read the uncited Gospel of the Crucifixion at the night office on every Sunday until Palm
   Sunday (§11).
 - Row 15: ✗. On all six joined days of 2021 it reads the first canon's books and the second
-  canon's Gospel, and says these are the readings the Ճաշոց prints after the Nativity octave
-  (IR-2; issue #136).
+  canon's Gospel (IR-2; issue #136). On two of them, 08-02 (after the Octave) and 11-18 (on
+  the day before the great feasts), it notes where in the Ճաշոց the readings are found; the
+  other four (01-18, 11-29, 12-06, 12-20) have no note. The same note stands on days that
+  are not joined (07-31, 08-03 and 11-15, among others), so it is a locator, not a rubric
+  for joined days.
 - Row 16: ✓. Its morning office on 2021-02-14 reads the previous evening's Book and Gospel.
 - Not a row: on 2021-11-21, a Sunday, it reads the feast at the morning office and, after
   the canon's rubric, the Sunday's three at Midday (Isaiah 29.11–20, Philippians 4.8–24,
@@ -129,7 +135,9 @@ or the inferred rule that holds the evidence.
 
 The open question that is not a row: the survey of every great feast on a fast weekday
 behind IR-12 (§13). What «զաւուր գիրքն» covers (§9) is settled: the Book and the Gospel
-(2026-12-22).
+(2026-12-22). §15–§20 hold the questions that comparing the engine with seventeen
+Օրացոյց editions left open (`../verification/oratsoyts.md` §8.9, issue #117). None of
+them changes what is served.
 
 ---
 
@@ -532,12 +540,16 @@ are governed by the Annunciation's canon (p487.009–028), with IR-11 for Lazaru
 services, not on the fasting: the print speaks of "the Saturdays of this fast"
 (p467.042–046), and all seven Օրացոյց editions number the Saturdays of Lent as days of
 Lent.
-Also outside the survey are three kinds of day. First, the weekdays of the Fast of the
-Catechumens. Only the Friday has a reading, Jonah 1.1–4.11 (p463.086–p464.002), and when
-February 14 is that Friday the Second Volume moves Jonah to the 13th: «13. Եշ. …
-Յիշատակ Յովնանու մարգարէին», then «14. Ուր. … Պահոց. Տեառնընդառաջ» (p622.060–062). The
-print moves the fast reading off the day rather than reading it with the feast
-(2025-02-14: both calendars print the feast alone, and Jonah on the 13th). Second, the
+The Friday of the Fast of the Catechumens is surveyed in a row of its own. Only that Friday
+of the fast has a reading, Jonah 1.1–4.11 (p463.086–p464.002), and when February 14 is
+that Friday (27 days in 1924–2532) the Second Volume moves Jonah to the 13th: «13. Եշ. …
+Յիշատակ Յովնանու մարգարէին» (p622.060–061), then «14. Ուր. … Պահոց. Տեառնընդառաջ»
+(p622.062). The print moves the fast reading off the day rather than reading it with the
+feast. So the print settles that day itself, and it is the nearest printed case IR-12
+rests on. Keep-by-default applies to the Sundays and Lazarus Saturday only (IR-5, IR-7,
+IR-10, IR-11); it does not reach any day in this section.
+Outside the survey are three kinds of day. First, the Monday to Thursday of the Fast of
+the Catechumens, which have no reading. Second, the
 Monday, Tuesday and Thursday of St. James of Nisibis's fast, which are saints' days («…
 բայց տօնք լինին», p546.022–023; Monday p546.024–036, Tuesday p546.037–050, Thursday
 p546.057–067; 2025-12-09, a Tuesday: both calendars print the feast alone; IR-18). Third,
@@ -568,6 +580,7 @@ and is not counted.
 
 | Day type | Antelias | Etchmiadzin |
 |---|---|---|
+| Presentation on the Friday of the Fast of the Catechumens (Jonah moved to the 13th, p622.060–062) | feast alone: 2025 | feast alone: 2014, 2025 |
 | Presentation on a Wednesday or Friday before Lent | pair, the day's first: 2020 | feast alone: 2020 |
 | Presentation on a weekday of Lent | pair, the day's first: 2024 | feast alone: 2013, 2024; uncited: 2018 |
 | Annunciation on a weekday of Lent | pair, the day's first: 2022, 2025 | feast alone: 2014, 2025; uncited: 2017, 2022 |
@@ -576,19 +589,22 @@ and is not counted.
 | Presentation of the Virgin on a weekday of Advent's first week | pair, the day's first: 2022, 2023, 2024, 2025 | feast alone: 2013, 2014, 2016, 2019, 2022, 2023; pair: 2024, 2025 (the feast's readings in the morning office, the day's at the Liturgy); uncited: 2017, 2018 |
 | Conception on a Wednesday of St. James's fast | feast alone: 2020 | feast alone: 2015, 2020 |
 | Conception on a Friday of Advent | feast alone: 2022 | feast alone: 2016, 2022 |
-| **Where the print is silent** (first three rows) | **pair 4, feast alone 0** | **pair 0, feast alone 5** (8 with the uncited) |
+| **Where the print is silent, or moves the day's reading** (first four rows) | **pair 4, feast alone 1** | **pair 0, feast alone 7** (10 with the uncited) |
 | **Where the print keeps the day's** (the other rows) | **pair 8, feast alone 3** | **pair 2, feast alone 17** |
 
 Constantinople 2021, the one edition of that See read (2026-12-23), has one day of this
 table: 2021-09-08, the Birth of the Virgin on a weekday of the Holy Cross fast, where it
 reads the pair, the feast at the morning office and the day's pair at Midday.
 
-Beside the tally, not in it: Antelias 2025-02-14, the Friday of the Fast of the
-Catechumens, prints the feast alone. That is the Friday whose Jonah the Second Volume moves
-to the 13th (p622.060–062), so it is not a fast weekday with readings of its own.
+The Friday of the Fast of the Catechumens is in the tally: Antelias 2025-02-14 and
+Etchmiadzin 2014-02-14 and 2025-02-14 print the feast's four alone, and each prints Jonah
+on the 13th (Antelias cites it, Jonah 1.1–4.11; Etchmiadzin names the Book of Jonah,
+uncited). So Antelias's tally on the first four rows is pair 4 (the print silent),
+feast alone 1 (the Second Volume moving Jonah).
 
 Antelias keeps the pair on every weekday of the Holy Cross fast and of Advent's first week
-(8 of 8), and on every day where the print is silent (4 of 4). It prints the feast alone on
+(8 of 8), and on every day where the print is silent (4 of 4); where the Second Volume
+moves Jonah off the feast's day it reads the feast alone (1 of 1). It prints the feast alone on
 a Wednesday of St. James's fast (2020-12-09) and on the running Fridays (2022-12-09,
 2023-09-08). Etchmiadzin prints the feast alone on every day of these types where it cites
 readings, except November 21 in 2024 and 2025. On those two days it reads the feast's
@@ -674,3 +690,180 @@ One record pulls against tier 3 and is left as it is: on a Friday September 8 or
 9 the engine reads the feast and then the Friday's pair (§8, kept and open, 2026-12-22),
 the readings of a fast day on a day it no longer marks a fast. Etchmiadzin, which lifts the
 fast, reads the feast alone there.
+
+## 15. The Nativity fast's numbered days on January 1
+
+The Fast of the Nativity and Theophany (December 30 to January 4). The four numbered sets
+are read on 2,088 days in 1924–2532, 94 in 2001–2027. **Served: the sets in order on the
+fast's days that are not a Friday, Saturday or Sunday, by inferred rule IR-22 (adopted
+2026-12-23).**
+
+- **Print.** After "and no feasts occur" (p549.033–034) come four days headed by ordinal
+  only, «Յառաջնում աւուր», "on the first day", to the fourth (p549.035–058), then the
+  Friday's own set (p549.059–064). The print does not say on which dates the numbered days
+  fall (IR-22).
+- **Sources.** Of the numbered days, Etchmiadzin cites only January 1's, and its editions
+  do not agree with each other (`../verification/oratsoyts.md` §8.7):
+  - as the engine: 2013 (a Tuesday, the second set), 2014, 2020 and 2025 (Wednesdays, the
+    third), 2015 (a Thursday, the third);
+  - 2016 (a Friday): the third day's set (p549.047–052), where the print gives the Friday
+    its own (p549.059–064);
+  - 2019 (a Tuesday): the first day's set (p549.035–041), where 2013, with the same
+    weekdays, has the second.
+  Antelias 2020–2025 place the sets as the engine does on every day checked (IR-22); on
+  Friday 2021-01-01 Antelias and Constantinople 2021 read the Friday's set, and Antelias
+  2024 reads the first to fourth sets on January 1–4. sacredtradition.am serves the same
+  on every cached year.
+- **Engine.** 2016-01-01: Hebrews 13.10–16, Luke 21.34–38 (the Friday's). 2019-01-01:
+  Hebrews 10.1–18, Luke 20.9–18 (the second set).
+- **Open.** Etchmiadzin 2016 fits the mapping IR-22 sets aside, "the first day" as the
+  fast's first calendar day (2015-12-30, so January 1 is the third), but it then reads a
+  numbered set on a Friday that has its own. 2019 fits neither mapping. Both are classed as
+  the calendar's misprints (`../verification/oratsoyts-classes.tsv`). Two entries that
+  disagree with Etchmiadzin's own 2013 do not show another count.
+- **Would settle it.** An Etchmiadzin edition that cites every day of the fast; a rubric
+  outside pp.453–551 that dates the numbered days.
+
+## 16. The Genocide martyrs on April 24
+
+The Holy Martyrs of the Armenian Genocide (canonized 2015), named on April 24 every year:
+609 days in 1924–2532, 27 in 2001–2027. April 24 always falls on Great Saturday, Easter or
+a day of the Fifty Days. **Served: the day's own readings, with the martyrs named.**
+
+- **Print.** The 1915 book predates the canonization and gives the martyrs no proper. The
+  day reads what its place in Eastertide gives it: when April 24 is the Fifth day of
+  Easter, for example, that day's set (p485.062–075).
+- **Sources** (summarised; checked 2026-12-25 with `dev/verify_oratsoyts.py`). Every edition
+  that cites readings on April 24 cites the day's own, in whole or in part, except
+  Etchmiadzin 2015: Antelias 2020–2025, Etchmiadzin 2013, 2014, 2016, 2019 and 2022–2025,
+  and Constantinople 2021. Etchmiadzin 2020 cites none. Etchmiadzin 2015-04-24, the
+  Twentieth day of Eastertide, cites Acts 4.13–31, James 1.13–27 and Matthew 5.1–12: the
+  Fifth day of Easter's set (p485.062–075), which fell on April 24 in 2014. The 2013–2015
+  text carries other days' readings from year to year as well (`../verification/oratsoyts.md`
+  §8.2, §8.8). It is classed as the calendar's misprint, not a proper for the martyrs.
+- **Engine.** The day's readings: on 2015-04-24 the Twentieth day of Eastertide's six; on
+  2025-04-24, the Fifth day of Easter, the set Etchmiadzin 2015 cites.
+- **Open.** Whether the martyrs have readings of their own. The print cannot say, and no
+  calendar to hand cites a proper for them.
+- **Would settle it.** A Mother See calendar or rubric that sets out a proper for April 24.
+
+## 17. The Annunciation in the Fifty Days
+
+April 7 at Easter+1 … +16; 267 days in 1924–2532, 12 in 2001–2027 (2002, 2005, 2008,
+2010, 2013, 2015, 2016, 2018, 2021, 2024, 2026, 2027). **Served, by the print: the
+feast's seven at the morning office with the day's morning Gospel, then the day's Midday
+and evening readings.**
+
+- **Print.** «Իսկ ՚ի ճաշուն եւ յերեկոյին՝ սաղմոսք եւ գիրք եւ աւետարանք յարութեան են»
+  (p487.037–038): at Midday and in the evening "the psalms, Books and Gospels are the
+  Resurrection's". The feast's readings stay in the morning office, and the day's Gospel
+  is read after them (p487.028–031). This is printed, not an inferred rule: the feast's
+  Midday re-reading of the morning (p487.005–006) is not served on these days
+  (`dev/print_pass/services.py`, `FIFTY_DAYS`).
+- **Sources** (`../verification/oratsoyts.md` §8.8; issue #117). Each edition's readings
+  are within the engine's; they differ on where the feast's readings are read.
+  - Etchmiadzin 2013 (2013-04-07, New Sunday) cites the feast's Epistle and Gospel at
+    Midday. Etchmiadzin 2015 (the Third day of Easter) and 2016 (the Twelfth day of
+    Eastertide) cite the feast's seven at Midday.
+  - Antelias 2021 (the Fourth day of Easter) and 2024 (New Sunday) cite the day's three and
+    then the feast's seven at the Liturgy.
+  - Etchmiadzin 2024 (New Sunday) cites the day's readings, as the print gives them.
+  - Constantinople 2021 (2021-04-07) reads the feast's seven at the morning office and the
+    day's at Midday, as the engine does.
+  - The Ճաշոց's Annunciation canon repeats the Fifty Days clause word for word (§5).
+- **Engine.** 2021-04-07: the feast's seven and Luke 24.36–40 at the morning office; Acts
+  3.22–4.12, James 1.1–12 and Luke 24.36–40 again at Midday; Luke 24.13–35 in the evening,
+  and Luke 24.36–40 read again at the evening dismissal.
+- **Open.** The office, not the readings. Etchmiadzin 2013, 2015 and 2016 read the feast's
+  at Midday, which the print gives to the Resurrection. Antelias reads both sets there.
+  The print is clear, and the engine follows it.
+- **Would settle it.** Later editions with April 7 in the Fifty Days (2026, 2027).
+
+## 18. The Sundays after the Transfiguration in a year of four or five
+
+**Served: the print's rubric.**
+
+- **Print.** After the Third Sunday after the Transfiguration (p518.050), the rubric
+  (p519.041–049) gives the later Sundays the Sundays after the Nativity octave, by how many
+  the year has. With four Sundays, the fourth reads the Second Sunday after the octave
+  (p460.012). With five, the fourth and fifth read the Second and Third (p460.031). With
+  six, the fourth to sixth read the First (p459.077–090), Second and Third.
+- **Sources** (`../verification/oratsoyts.md` §8.4). Etchmiadzin 2013 (07-28, 08-04), 2015
+  (08-02) and 2016 (07-24, 07-31) read the six-Sunday arrangement in years of four or five:
+  on the fourth, the First Sunday after the Nativity octave's Isaiah 54.1–13, 1 Timothy
+  1.1–11, John 2.1–11 (p459.077–090), then the Second's. Etchmiadzin 2014 and 2019–2025,
+  every Antelias edition and Constantinople 2021 follow the print where they print these
+  Sundays (Antelias and Etchmiadzin 2024 on 07-28 and 08-04, Constantinople on 08-01).
+- **Engine.** 2013-07-28: Isaiah 58.13–59.7, 1 Timothy 4.12–5.10, John 3.13–21 (the Second
+  Sunday after the octave's, p460.012). 2013-08-04: Isaiah 62.1–11, 2 Timothy 2.15–19, John
+  6.39–47 (the Third's, p460.031).
+- **Open.** Only as a record. The rubric is clear, and the engine serves it. Etchmiadzin's
+  2013–2016 text departs from it; its editions from 2019 do not (2017 and 2018 cite no
+  readings). Classed as the publisher's own reading.
+- **Would reopen it.** A later edition, or a rubric of the Mother See, that reads the
+  six-Sunday arrangement in a shorter year.
+
+## 19. Etchmiadzin's Barekendan Sundays
+
+A Sunday that is both a numbered Sunday and the Barekendan of a fast, or the last Sunday
+before the Nativity fast. **Served: the Barekendan's own proper, as the print heads it.**
+
+- **Print.** In a three-week year "the Fourth Sunday becomes the Barekendan" of the Holy
+  Cross fast (p526.079–089), and the Barekendan has its own proper (p527.053–061); the
+  Fourth Sunday's proper (p526.090–p527.006) belongs to the added week of a four-week year.
+  Before the Nativity fast, a Sunday among the great feasts reads its own proper, «Իսկ ՚ի
+  կիւրակէին» (p549.025–032), and the Second Volume's row gives the Fifth Sunday of Advent
+  that proper's hymn «Նախայաւիտեան» (p588.014–015). The Fifth Sunday's own proper is
+  p547.081–089. The Barekendan of the Catechumens has its own proper (p462.038–049).
+- **Sources** (`../verification/oratsoyts.md` §5.2, §8.5). Some editions read the numbered
+  Sunday's readings with the Barekendan's hymns:
+  - the Holy Cross fast: the Fourth Sunday's in Etchmiadzin 2014 (09-07) and 2015 (09-06),
+    and in Antelias 2021 (09-05) and 2022 (09-04). Etchmiadzin 2016, 2020, 2022 (09-04),
+    2023 and 2025, Antelias 2020, 2023 and 2025, and Constantinople 2021 (09-05, with
+    «Եսյ. 14.1-11» for Isaiah 13.1–11) read the Barekendan's;
+  - the Nativity fast: the Fifth Sunday of Advent's in Etchmiadzin 2022 (12-25) and 2023
+    (12-24), and in Antelias 2021 (12-26) and 2022 (12-25). Antelias 2020, 2023 and 2025,
+    Constantinople 2021 (12-26) and Etchmiadzin's other editions that cite the day read the
+    pre-fast proper;
+  - the Fast of the Catechumens: Etchmiadzin 2015 reads the Second Sunday after the
+    Nativity's (p460.012) on its Barekendan, 01-25, and the next two Sundays run on (02-01
+    the Third Sunday's, 02-08 the Sunday after St. Sargis's, p464.026);
+  - the Assumption fast: Antelias 2022 reads the Third Sunday after the Transfiguration's
+    (p518.050) on its Barekendan, 08-07 (§5.2).
+  Two more entries are slips, not this pattern: Etchmiadzin 2014-02-09 and Antelias
+  2024-12-22 (§8.5).
+- **Engine.** 2014-09-07: Isaiah 13.1–11, 2 Corinthians 7.4–16, Mark 7.31–37. 2022-12-25:
+  Isaiah 41.4–14, Hebrews 7.11–25, Luke 19.12–28. 2015-01-25: Isaiah 61.10–62.9, 2 Timothy
+  2.15–26, John 6.15–21.
+- **Open.** Whether these editions read the print's rubric otherwise, or only set the
+  Sunday's readings without it. Each publisher reads the Barekendan's proper in its other
+  years, and the print heads the proper by the Barekendan. Classed as the publisher's own
+  reading; no change.
+- **Would settle it.** A rubric that gives a numbered Sunday's readings to a Barekendan;
+  later editions.
+
+## 20. Constantinople 2021's rubric-only Middays
+
+2021-07-12 and 07-13 (the second and third days of the Transfiguration), 2021-09-26 (the
+Holy Cross of Varag) and 2021-10-24 (the Discovery of the Cross). **Served: the morning
+office's readings, read again at Midday as the print's rubrics give (on 07-12 and 07-13 the
+morning placement is inferred rule IR-13).**
+
+- **Print.** Each canon says the Midday's Book and Gospel are the morning's: «Գիրք եւ
+  Աւետարան առաւօտեանն է» (p516.040–041), and the same at p516.065–066, p536.005–006 and
+  p539.077–078. The register has these as `reread` rows (`reading-services.tsv`). The
+  Midday re-read is printed on all four days. On 09-26 and 10-24 the print also names
+  the morning office before the readings («Առաւօտու երգ», p535.078, p539.062). On 07-12 and
+  07-13 it does not: the morning placement rests on inferred rule IR-13 (register rows
+  p516.028–035 and p516.054–060, "inferred rule IR-13: the service").
+- **Constantinople 2021** (checked 2026-12-25). On each day it cites the four readings, the
+  same as the engine's, at the morning office, as the engine places them, and at Midday it
+  prints the same rubric with no citation. `dev/verify_oratsoyts.py` compares a day's
+  Liturgy citations only, so it reported these as rubric-only days and compared nothing
+  (`../verification/oratsoyts.md` §8.8).
+- **Engine.** The same four readings at the morning office and at Midday: for example,
+  2021-09-26, Proverbs 3.18–26, Isaiah 65.22–25, Galatians 6.14–18, Matthew 24.30–36.
+- **Open.** Nothing about the readings: the edition, the print and the engine agree. The
+  entry is kept because the cross-edition count shows these four days as uncompared.
+- **Would settle it.** A checker that reads the morning office's citations would count
+  them.

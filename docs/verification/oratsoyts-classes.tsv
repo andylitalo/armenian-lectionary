@@ -1,0 +1,213 @@
+calendar	engine	days	class	lines	note	ref
+# One row per difference between an Օրացոյց and the engine, read by dev/oratsoyts_cross_edition.py. calendar = the calendar's citation (as the checker reads it); engine = the engine's printed citation it overlaps, empty if none; days = edition:MM-DD the row is limited to, empty for every day; lines = the print's lines where they decide (else taken from print-citations.tsv).
+Isaiah 1.2-15	Isaiah 1.1-15		practice		the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11)	print-serve.tsv
+1 Corinthians 12.5-11	1 Corinthians 12.4-11		tonatsooyts-misprint		the print's «ԺԲ. 5»	tonatsooyts-errata.md §1
+Isaiah 54.1-14	Isaiah 54.1-13	A20:01-19 A21:01-17 A22:01-16 A23:01-15 A24:01-14 A25:01-19 E13:01-20 E14:01-19 E15:01-18	practice		Antelias's span every year, and Etchmiadzin's to 2015	#72 §4.1
+Luke 8.49-57	Luke 8.48-57		practice		begins at the incipit «նա խօսէր» (8:49); the print's start is kept (decided 2026-12-21)	print-serve.tsv
+Luke 8.49-56	Luke 8.48-57		practice		as Luke 8.49-57, and ending at 8:56 (Etchmiadzin from 2016)	print-serve.tsv
+1 Kings 7.40-51	1 Kings 7.38-40		practice		follows the print's opening words (7:40), not its number, which stands	#72 §4.1
+Song of Solomon 8.14-24	Song of Solomon 8.14, Song of Solomon 9.1-6		numbering		the print's «Ը. 14 … վ. 24»: the Armenian addition after 8:14, served as chapter 9	#72 §5.6, decision 7
+Song of Solomon 8.14			numbering		the Assumption's addition cited by its place after 8:14, served as 9.6	#72 §5.6, decision 7
+Song of Solomon 8.6			numbering		the addition's sixth verse, served as 9.6	#72 §5.6
+Job 38.1-39.36	Job 38.1-39.35		tonatsooyts-misprint		the print's «ԼԹ. 36»	tonatsooyts-errata.md §1
+Genesis 4.1-50.26	Genesis 4.1-8		numbering		the print's own citation «Դ. 1 վ. Ծ. 26» for the Holy Forefathers' excerpts, which the engine serves one by one	IR-21
+1 Samuel 15.34-16.13	1 Samuel 15.34-35		tonatsooyts-misprint		the print's «ԺԶ. 13»	tonatsooyts-errata.md §1
+Obadiah 1.20-21	Obadiah 1.21		numbering		the print's number; the 1895 base is 1:21	#72 §3
+Romans 8.31-10.4	Romans 9.30-10.4		practice		Etchmiadzin's span every year	#72 §4.1
+Isaiah 22.15-24	Isaiah 22.15-25		practice		Etchmiadzin's span every year from 2016	
+Isaiah 22.20-24	Isaiah 22.20-25		practice		Etchmiadzin's span every year from 2016	
+1 Thessalonians 4.13-18	1 Thessalonians 4.12-17		numbering		the KJV's numbering of the print's verses	#72 §3
+1 Thessalonians 4.12-18	1 Thessalonians 4.12-17		tonatsooyts-misprint		the print's «վ. 18»	tonatsooyts-errata.md §1
+Job 16.1-17	Job 16.1-17.16		practice		Antelias's span every year	#72 §4.1
+Mark 16.1-8	Mark 16.2-8		practice		Antelias's span every year	#72 §4.1
+Mark 1.12-34	Mark 1.21-34		practice		Antelias's span every year	#72 §4.1
+John 7.14-24	John 7.14-23		practice		Antelias's span every year	#72 §4.1
+1 Corinthians 1.1-8	1 Corinthians 1.1-9		practice		Antelias's span every year	#72 §4.1
+1 Corinthians 1.1-8		A21:07-15	oratsoyts-misprint		the Wednesday's readings on St. Isaiah's day	#72 errata
+Matthew 17.21-18.4		A21:07-15	oratsoyts-misprint		the Wednesday's readings on St. Isaiah's day	#72 errata
+Mark 4.35-41	Mark 4.35-40		numbering		the 1895 numbering	#72 §3
+Luke 4.14-24	Luke 4.14-23		practice		Antelias's span every year	#72 §4.1
+Isaiah 63.7-19	Isaiah 63.7-18		practice		Antelias's span every year	#72 §4.1
+Luke 12.4-9	Luke 12.4-8		numbering		the Sukiasians' Gospel by another verse division	#72 §3
+Acts 7.46-50	Acts 7.47-50		practice		Antelias's span every year	#72 §4.1
+Jeremiah 15.16-20	Jeremiah 15.19-20		practice		Antelias's span every year	#72 §4.1
+1 Corinthians 15.20-23	1 Corinthians 15.20-33		oratsoyts-misprint		a slip: Antelias 2020 prints 15.20-33	#72 §4.1
+Mark 10.28-33	Mark 10.28-34		tonatsooyts-misprint		the print's «վ. 33»	tonatsooyts-errata.md §1
+1 Corinthians 6.15-7.11	1 Corinthians 6.18-7.11	A20:08-02 A21:07-25 A23:07-30 A24:07-21	practice		Antelias's span every year	#72 §4.1
+1 Corinthians 6.15-7.11		A22:08-07	practice		the Third Sunday after the Transfiguration's readings on the Barekendan of the Assumption	#72 §5.2
+Romans 13.11-14.26	Romans 13.11-14.25		numbering		Nor Ejmiatsin's numbering of the print's verses: in the 1895 Bible 14:25 ends «…ամէն», the print's «վ. 25»	
+Luke 13.25-14.32	Luke 14.25-15.32		oratsoyts-misprint		chapters slipped by one (Etchmiadzin from 2022)	#72 §4.1
+Isaiah 51.15-52	Isaiah 51.15-52.3		oratsoyts-misprint		the explicit's verse dropped	#72 §4.1
+Hebrews 11.32-42	Hebrews 11.32-40		oratsoyts-misprint		the chapter has 40 verses	#72 §4.1
+Isaiah 13.2-11	Isaiah 13.1-11		practice		begins at the incipit's words, after the heading verse; the engine keeps the print's number with it, as for Isaiah 1.1-15 (Antelias from 2023)	#72 §3
+Colossians 2.8-3.7	Colossians 2.8-3.17		oratsoyts-misprint		«3.7» for 3.17 (Etchmiadzin 2013-2015)	
+Luke 1.26-28	Luke 1.26-38		oratsoyts-misprint		«28» for 38 (Etchmiadzin 2013-2015)	
+Luke 1.26-28		E14:04-27 E15:04-12	oratsoyts-misprint		New Sunday carries 2013's Annunciation readings (2013-04-07 was New Sunday on April 7)	
+2 Corinthians 6.16-7.1		E14:04-27 E15:04-12	oratsoyts-misprint		New Sunday carries 2013's Annunciation readings	
+Luke 11.20-32	Luke 11.29-32		oratsoyts-misprint		«20» for 29 (Etchmiadzin 2013-2015)	
+Matthew 16.3-19	Matthew 16.13-19		oratsoyts-misprint		«3» for 13 (Etchmiadzin 2013-2015)	
+Luke 14.1-14	Luke 14.1-11		oratsoyts-misprint		a slip	#72 §4.1
+Isaiah 63.7-9	Isaiah 63.7-18		oratsoyts-misprint		«9» for 18	
+John 6.22-32	John 6.22-38		oratsoyts-misprint		«32» for 38	#72 §4.1
+2 Timothy 3.10-16	2 Timothy 3.10-15	C21:06-21	tonatsooyts-misprint		the print's «վ. 16»	tonatsooyts-errata.md §1
+2 Timothy 3.10-16	2 Timothy 3.10-15	C21:12-11	oratsoyts-misprint		the June 21 slip carried to another day, where the print has 3.10-15	
+John 16.1-5	John 16.1-4		oratsoyts-misprint		the Atomians' explicit (16:5, p464.058) on John 16.1-4	
+1 Corinthians 11.1-11	1 Corinthians 11.1-16		oratsoyts-misprint		a slip	#72 §4.1
+Luke 11.12-21.19	Luke 21.12-19		oratsoyts-misprint		a slip	#72 §4.1
+Isaiah 62.1-12	Isaiah 62.1-11		oratsoyts-misprint		a slip	#72 §4.1
+Mark 6.7-13	Mark 6.6-13		practice		begins after the print's number; 6.6 stands	#72 decision 9
+Hebrews 10.1-8	Hebrews 10.1-18		oratsoyts-misprint		«8» for 18	
+2 Corinthians 10.18	2 Corinthians 10.18-11.10		oratsoyts-misprint		the explicit dropped	
+Luke 22.24-50	Luke 22.24-30		oratsoyts-misprint		«50» for 30	
+Isaiah 37.14	Isaiah 37.14-38		oratsoyts-misprint		the explicit dropped	
+Isaiah 63.7	Isaiah 63.7-18		oratsoyts-misprint		the explicit dropped	
+James 2.14-21	James 2.14-26		oratsoyts-misprint		«21» for 26	
+John 14.25	John 14.25-31		oratsoyts-misprint		the explicit dropped	
+Wisdom 9.9-10.3	Wisdom 9.9-10.2		oratsoyts-misprint		«3» for 2	
+Luke 10.21-23	Luke 10.21-24		tonatsooyts-misprint		the print's «վ. 23»	tonatsooyts-errata.md §1
+Hebrews 12.17-27	Hebrews 12.18-27		tonatsooyts-misprint		the print's «ԺԲ. 17»	tonatsooyts-errata.md §1
+Job 6.13-7.13	Job 6.2-7.13		tonatsooyts-misprint		the print's «Զ. 13»	tonatsooyts-errata.md §1
+2 Corinthians 6.1-18	2 Corinthians 6.1-7.1		tonatsooyts-misprint		the print's «վ. 18»	tonatsooyts-errata.md §1
+Matthew 22.34-24.39	Matthew 22.34-23.39		oratsoyts-misprint		«24» for 23 (the print: ԻԳ. 39)	
+Job 21.1-24	Job 21.1-34		tonatsooyts-misprint		the print's «վ. 24»	tonatsooyts-errata.md §1
+Matthew 20.29-21.47	Matthew 20.29-21.17		tonatsooyts-misprint		the print's «վ. 47»	tonatsooyts-errata.md §1
+1 Corinthians 1.1-6	1 Corinthians 1.1-9		tonatsooyts-misprint		the print's «վ. 6», words to 1:7 or 1:8; served 1.1-9 (decided 2026-12-21)	tonatsooyts-errata.md §4
+1 Corinthians 15.20-32	1 Corinthians 15.20-33		tonatsooyts-misprint		the print's «վ. 32»	tonatsooyts-errata.md §1
+2 Corinthians 1.1-12	2 Corinthians 1.1-11		tonatsooyts-misprint		the print's «վ. 12»	tonatsooyts-errata.md §1
+2 Corinthians 8.1-16	2 Corinthians 8.16-24		oratsoyts-misprint		8.1-16 for the print's 8.16-24 (p528.016)	
+2 Corinthians 9.1-10	2 Corinthians 9.10-10.6		oratsoyts-misprint		9.1-10 for the print's 9.10-10.6	
+Romans 8.10-26	Romans 8.18-26		tonatsooyts-misprint		the print's «Ը. 10»	tonatsooyts-errata.md §1
+Luke 8.40-47	Luke 8.40-48		tonatsooyts-misprint		the print's «վ. 47»; its words close 8:48	tonatsooyts-errata.md §1
+Wisdom 9.12-10.2	Wisdom 9.13-10.2		tonatsooyts-misprint		the print's «Թ. 12»	tonatsooyts-errata.md §1
+Luke 11.43-54	Luke 11.49-54		oratsoyts-misprint		«43» for 49	
+John 9.39-10.10		A20:01-18 A21:01-18 A22:01-18 C21:01-18	question		Anton with Tryphon: the second canon's Gospel (Tryphon's, p461.069) with the first canon's books	#72 §5.1, IR-2, #136
+John 9.39-10.10		A21:01-13	oratsoyts-misprint		the hermits' readings after the day's own	#72 errata
+Isaiah 19.19-21		A21:01-13	oratsoyts-misprint		the hermits' readings after the day's own	#72 errata
+Hebrews 11.32-40		A21:01-13	oratsoyts-misprint		the hermits' readings after the day's own	#72 errata
+4		A21:01-13	oratsoyts-misprint		a stray «4»	#72 errata
+John 9.39-10.10		E24:12-15	oratsoyts-misprint		the Saturday's readings (James of Nisibis, p546.074-087) printed on the Fourth Sunday of Advent, the Saturday left with none	
+Wisdom 7.12-20		E24:12-15	oratsoyts-misprint		the Saturday's readings (James of Nisibis, p546.074-087) printed on the Fourth Sunday of Advent, the Saturday left with none	
+Isaiah 44.1-5		E24:12-15	oratsoyts-misprint		the Saturday's readings (James of Nisibis, p546.074-087) printed on the Fourth Sunday of Advent, the Saturday left with none	
+Hebrews 13.17-21		E24:12-15	oratsoyts-misprint		the Saturday's readings (James of Nisibis, p546.074-087) printed on the Fourth Sunday of Advent, the Saturday left with none	
+Ezekiel 3.16-19			practice		St. Nicholas's canon (p545.060-071) on the joined Saturday before Advent, which the print sets out with its own readings (p544.001-013)	#72 §5.3
+2 Timothy 3.10-15			practice		St. Nicholas's canon (p545.060-071) on the joined Saturday before Advent, which the print sets out with its own readings (p544.001-013)	#72 §5.3
+1 Timothy 1.1-11		A25:02-23	oratsoyts-misprint		«Ա.Տմ» for Titus	#72 errata
+1 Timothy 1.1-11		E13:07-28 E15:08-02 E16:07-24	practice		the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049)	
+1 Timothy 1.1-11		E15:01-24	oratsoyts-misprint		the previous Sunday's readings on the Saturday	
+Isaiah 54.1-14		E15:01-24	oratsoyts-misprint		the previous Sunday's readings on the Saturday	
+John 2.1-11		E15:01-24	oratsoyts-misprint		the previous Sunday's readings on the Saturday	
+Isaiah 54.1-13		E13:07-28 E15:08-02 E16:07-24	practice		the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049)	
+John 2.1-11		E13:07-28 E16:07-24	practice		the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049)	
+John 1.1-11		E15:08-02	oratsoyts-misprint		the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049)	
+Isaiah 58.13-59.7		E13:08-04 E16:07-31	practice		the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049)	
+1 Timothy 4.12-5.10		E13:08-04 E16:07-31	practice		the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049)	
+John 3.13-21		E13:08-04 E16:07-31	practice		the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049)	
+Isaiah 58.13-59.7		E15:01-25	practice		the Barekendan of the Catechumens' fast reads the Second Sunday after the Nativity's (p460.012), not its own proper (p462.038-049), with the Barekendan's hymns	#72 §5.2 pattern
+1 Timothy 4.12-5.10		E15:01-25	practice		the Barekendan of the Catechumens' fast reads the Second Sunday after the Nativity's (p460.012), not its own proper (p462.038-049), with the Barekendan's hymns	#72 §5.2 pattern
+John 3.13-21		E15:01-25	practice		the Barekendan of the Catechumens' fast reads the Second Sunday after the Nativity's (p460.012), not its own proper (p462.038-049), with the Barekendan's hymns	#72 §5.2 pattern
+Isaiah 62.1-11		E15:02-01	practice		the Sundays run on from the Barekendan: the Third Sunday's	#72 §5.2 pattern
+2 Timothy 2.15-19		E15:02-01	practice		the Sundays run on from the Barekendan: the Third Sunday's	#72 §5.2 pattern
+John 6.39-47		E15:02-01	practice		the Sundays run on from the Barekendan: the Third Sunday's	#72 §5.2 pattern
+Isaiah 63.7-9		E15:02-08	practice		the Sundays run on from the Barekendan: the Sunday after St. Sargis's (p464.026)	#72 §5.2 pattern
+2 Timothy 3.1-12		E15:02-08	practice		the Sundays run on from the Barekendan: the Sunday after St. Sargis's (p464.026)	#72 §5.2 pattern
+John 6.22-38		E15:02-08	practice		the Sundays run on from the Barekendan: the Sunday after St. Sargis's (p464.026)	#72 §5.2 pattern
+Isaiah 63.7-9		E14:02-09	oratsoyts-misprint		the Barekendan of the Catechumens prints the following Sunday's readings (p464.026), printed again on 02-16	
+2 Timothy 3.1-12		E14:02-09	oratsoyts-misprint		the Barekendan of the Catechumens prints the following Sunday's readings (p464.026), printed again on 02-16	
+John 6.22-38		E14:02-09	oratsoyts-misprint		the Barekendan of the Catechumens prints the following Sunday's readings (p464.026), printed again on 02-16	
+1 Timothy 2.3-14			oratsoyts-misprint		«Ա.Տմ» for 2 Timothy	#72 §4.2
+2 Timothy 4.12-5.10			oratsoyts-misprint		«Բ.Տմ» for 1 Timothy	#72 §4.2
+1 Timothy 2.20-26			oratsoyts-misprint		«Ա.Տմ» for 2 Timothy	#72 §4.2
+1 Timothy 2.15-19			oratsoyts-misprint		«Ա.Տմ» for 2 Timothy	#72 §4.2
+1 Timothy 3.1-12			oratsoyts-misprint		«Ա.Տմ» for 2 Timothy	#72 §4.2
+Isaiah 10.12-19			practice		the Fourth Sunday's readings on the Barekendan of the Holy Cross fast (p526.079-089)	#72 §5.2
+2 Corinthians 2.12-3.3			practice		the Fourth Sunday's readings on the Barekendan of the Holy Cross fast (p526.079-089)	#72 §5.2
+Mark 6.30-44			practice		the Fourth Sunday's readings on the Barekendan of the Holy Cross fast (p526.079-089)	#72 §5.2
+Isaiah 40.18-31			practice		the Fifth Sunday of Advent's readings on the last Sunday before the Nativity fast (p549.025-032)	#72 §5.2
+Hebrews 4.16-5.10			practice		the Fifth Sunday of Advent's readings on the last Sunday before the Nativity fast (p549.025-032)	#72 §5.2
+Luke 18.9-14			practice		the Fifth Sunday of Advent's readings on the last Sunday before the Nativity fast (p549.025-032)	#72 §5.2
+Isaiah 5.1-10			practice		the Sundays run on from the Barekendan: the Third Sunday's	#72 §5.2
+Matthew 19.3-12			practice		the Sundays run on from the Barekendan: the Third Sunday's	#72 §5.2
+Isaiah 41.4-14		A24:12-22	oratsoyts-misprint		the pre-fast proper (p549.025-032) on the Fifth Sunday of Advent, printed again on its own day, 12-29	
+Hebrews 7.11-25		A24:12-22	oratsoyts-misprint		the pre-fast proper (p549.025-032) on the Fifth Sunday of Advent, printed again on its own day, 12-29	
+Luke 19.12-28		A24:12-22	oratsoyts-misprint		the pre-fast proper (p549.025-032) on the Fifth Sunday of Advent, printed again on its own day, 12-29	
+Luke 12.32-40			question		Vahan with Eugenia: the second canon's Gospel (Eugenia's, p462.011) with the first canon's books	#72 §5.1, IR-2, #136
+Luke 12.2-9			question		Gennaro with Jacoc: the second canon's Gospel (Jacoc's, p545.028) with the first canon's books	#72 §5.1, IR-2, #136
+John 16.1-4			question		Hipparchus with Severianus: the second canon's Gospel (Severianus's, p540.044) with the first canon's books	#72 §5.1, IR-2, #136
+Matthew 10.16-22		C21:11-18	question		Abraham and Khoren, and Cosmas and Damian, and Astvatsatur: the last canon's Gospel (Astvatsatur's, p548.018) with the first canon's books	IR-2, #136
+John 15.17-25		C21:11-29	question		Juliana and Basilla, and Indes and Domna: the second canon's Gospel (Indes's, p547.057) with the first canon's books	IR-2, #136
+Matthew 10.26-33		C21:12-20	question		Ignatius, Addai and Maruthas, and Theopemptus: the second canon's Gospel (Theopemptus's, p547.037) with the first canon's books	IR-2, #136
+John 10.21-24			oratsoyts-misprint		«Յհ» for Luke (Hipparchus's Gospel, Luke 10.21-24)	#72 errata
+Luke 12.12-19			oratsoyts-misprint		«12.12-19» for Gennaro's Luke 21.12-19	#72 errata
+Acts 4.13-31		A25:04-23	oratsoyts-misprint		the next day's readings	#72 errata
+James 1.13-27		A25:04-23	oratsoyts-misprint		the next day's readings	#72 errata
+Matthew 5.1-12		A25:04-23	oratsoyts-misprint		the next day's readings	#72 errata
+Acts 4.13-31		E14:04-25	oratsoyts-misprint		the previous day's readings repeated	
+James 1.13-27		E14:04-25	oratsoyts-misprint		the previous day's readings repeated	
+Acts 4.13-31		E15:04-24	oratsoyts-misprint		the Fifth day of Easter's readings (p485.062-075), April 24's in 2014, carried to April 24, 2015 (the Genocide martyrs' day), where the engine reads the day's	
+James 1.13-27		E15:04-24	oratsoyts-misprint		the Fifth day of Easter's readings (p485.062-075), April 24's in 2014, carried to April 24, 2015 (the Genocide martyrs' day), where the engine reads the day's	
+Matthew 5.1-12		E15:04-24	oratsoyts-misprint		the Fifth day of Easter's readings (p485.062-075), April 24's in 2014, carried to April 24, 2015 (the Genocide martyrs' day), where the engine reads the day's	
+1 Corinthians 11.25-30			oratsoyts-misprint		«11» for 1 (the print: 1 Cor 1.25-30, p517.043)	
+Isaiah 19.8-19			oratsoyts-misprint		«19» for 9 (the print: Isaiah 9.8-19, p525.085)	
+Matthew 1.35-45			oratsoyts-misprint		«Մտ» for Mark	#72 §4.2
+?Ա. Յհ Կր 2.7-11			oratsoyts-misprint		a garbled book: 1 John 2.7-11	#72 errata
+2 Thessalonians 5.1-11			oratsoyts-misprint		«Բ.Թս» for 1 Thessalonians	#72 §4.2
+Proverbs 4.5-7			oratsoyts-misprint		Proverbs 8.4-11 (p460.064) and Malachi 4.5-7 (p460.066) run together	
+2 Timothy 4.9-22		A20:02-14	question		the Friday's two readings before the Presentation's	#72 §5.4
+John 7.14-23		A20:02-14	question		the Friday's two readings before the Presentation's	#72 §5.4
+Jeremiah 3.22-56			oratsoyts-misprint		«Եր» for Lamentations	#72 §4.2
+Luke 14.12-24			oratsoyts-misprint		the Third Sunday of Advent's Gospel on the Conception	#72 §4.2
+Mark 19.3-12			oratsoyts-misprint		«Մր» for Matthew	#72 §4.2
+Mark 4.26-24			oratsoyts-misprint		a slip	#72 errata
+?(Բ.Կր 9.1-9			oratsoyts-misprint		a broken citation	#72 errata
+Ezekiel 37.1-14		A22:04-07	question		the Lenten day's two readings before the Annunciation's	#72 §5.4
+1 Timothy 3.14-16		A22:04-07	question		the Lenten day's two readings before the Annunciation's	#72 §5.4
+Daniel 7.2-27		A25:04-07	question		the Lenten day's two readings before the Annunciation's	#72 §5.4
+1 Corinthians 12.1-7		A25:04-07	question		the Lenten day's two readings before the Annunciation's	#72 §5.4
+Hebrews 2.1-10			oratsoyts-misprint		the Wednesday's readings on the Friday	#72 errata
+Luke 17.11-19			oratsoyts-misprint		the Wednesday's readings on the Friday	#72 errata
+John 5.31-47			oratsoyts-misprint		the second Friday's readings on the first	#72 errata
+Exodus 1.1-2.10		A24:02-14	question		the Presentation on a Lenten Wednesday: the day's pair printed with the feast's four	unresolved-conflicts.md §4
+Joel 1.14-20		A24:02-14	question		the Presentation on a Lenten Wednesday: the day's pair printed with the feast's four	unresolved-conflicts.md §4
+1 Peter 2.9-15			tonatsooyts-misprint		the print's «ա. Պետրոս» for 2 Peter	tonatsooyts-errata.md §1
+?Կ. 11.33-12.12			oratsoyts-misprint		a garbled book	
+?Ա. Հհ. 5.9-12			oratsoyts-misprint		a garbled book	
+?Հհ. 1.1-17			oratsoyts-misprint		a garbled book	
+?Ս. 3.14-4.18			oratsoyts-misprint		a garbled book	
+Genesis 6.9-9.17		E14:04-16	oratsoyts-misprint		Great Tuesday's readings (p474.031) repeated on Great Wednesday after its own morning Gospel	
+Proverbs 9.1-10.6		E14:04-16	oratsoyts-misprint		Great Tuesday's readings (p474.031) repeated on Great Wednesday after its own morning Gospel	
+Isaiah 40.9-17		E14:04-16	oratsoyts-misprint		Great Tuesday's readings (p474.031) repeated on Great Wednesday after its own morning Gospel	
+Matthew 24.1-26.2		E14:04-16	oratsoyts-misprint		Great Tuesday's readings (p474.031) repeated on Great Wednesday after its own morning Gospel	
+1 Thessalonians 4.12-17		E15:01-10	oratsoyts-misprint		the next day's readings (the Sixth and Seventh days of the Nativity, p459.020-040)	
+John 11.1-46		E15:01-10	oratsoyts-misprint		the next day's readings (the Sixth and Seventh days of the Nativity, p459.020-040)	
+Romans 1.1-7		E15:01-11	oratsoyts-misprint		the next day's readings (the Sixth and Seventh days of the Nativity, p459.020-040)	
+Luke 2.1-7		E15:01-11	oratsoyts-misprint		the next day's readings (the Sixth and Seventh days of the Nativity, p459.020-040)	
+Acts 22.30-23.11		E15:05-23	oratsoyts-misprint		another day's readings (p498.037)	
+1 John 5.1-12		E15:05-23	oratsoyts-misprint		another day's readings	
+John 11.55-12.11		E15:05-23	oratsoyts-misprint		another day's readings	
+Isaiah 19.1-11		E15:10-12	oratsoyts-misprint		the Fifth Sunday after the Holy Cross's readings (p537.062-068) printed under the Monday, the Sunday left with none	
+Galatians 2.1-10		E15:10-12	oratsoyts-misprint		the Fifth Sunday after the Holy Cross's readings (p537.062-068) printed under the Monday, the Sunday left with none	
+Mark 12.35-44		E15:10-12	oratsoyts-misprint		the Fifth Sunday after the Holy Cross's readings (p537.062-068) printed under the Monday, the Sunday left with none	
+Wisdom 10.9-12		E15:12-05	question		December 5 joined to the Saturday before Advent: the second canon's set (p544.001-013); the print names Nicholas first there, and Etchmiadzin 2020 and 2026 read his canon, as the engine (IR-2)	IR-2, #136
+Malachi 2.5-7		E15:12-05	question		December 5 joined to the Saturday before Advent: the second canon's set (p544.001-013); the print names Nicholas first there, and Etchmiadzin 2020 and 2026 read his canon, as the engine (IR-2)	IR-2, #136
+1 Peter 5.1-7		E15:12-05	question		December 5 joined to the Saturday before Advent: the second canon's set (p544.001-013); the print names Nicholas first there, and Etchmiadzin 2020 and 2026 read his canon, as the engine (IR-2)	IR-2, #136
+Hebrews 12.5-17		E16:01-01	oratsoyts-misprint		the third day of the Nativity fast's readings on its Friday, which has its own (p549.059-064)	
+Luke 20.41-21.4		E16:01-01	oratsoyts-misprint		the third day of the Nativity fast's readings on its Friday, which has its own (p549.059-064)	
+Hebrews 7.20-8.13		E19:01-01	oratsoyts-misprint		the first day of the Nativity fast's readings on its second day (Etchmiadzin 2013 has the second day's in the same week)	
+Luke 20.1-8		E19:01-01	oratsoyts-misprint		the first day of the Nativity fast's readings on its second day (Etchmiadzin 2013 has the second day's in the same week)	
+Malachi 5.4-6			oratsoyts-misprint		«5» for chapter 4	
+Matthew 11.25-30		E23:05-14	oratsoyts-misprint		another day's Gospel	
+Wisdom 6.12-21		C21:02-02	oratsoyts-misprint		the Atomians' books (the day before) with the Sukiasians' Gospel	
+Isaiah 18.7-19.7		C21:02-02	oratsoyts-misprint		the Atomians' books (the day before) with the Sukiasians' Gospel	
+2 Corinthians 4.10-5.5		C21:02-02	oratsoyts-misprint		the Atomians' books (the day before) with the Sukiasians' Gospel	
+1 Corinthians 12.8-27		C21:03-22	oratsoyts-misprint		the next day's epistle (p470.064), printed again on 03-23	
+1 Corinthians 13.18-25			tonatsooyts-misprint		the print's «ԺԳ. 18» for 14:18	tonatsooyts-errata.md §1
+Mark 2.23-3			oratsoyts-misprint		a broken citation («2.23-3:5»)	
+5		C21:08-10	oratsoyts-misprint		a broken citation («2.23-3:5»)	
+Isaiah 14.1-11			oratsoyts-misprint		«14» for 13 (the print: ԺԳ, p527.055)	
+Մտ 19			oratsoyts-misprint		«Մտ 19։13-26», a colon for a point	#72 errata
+13-26			oratsoyts-misprint		«Մտ 19։13-26», a colon for a point	#72 errata
+Յհ 3			oratsoyts-misprint		a broken citation	#72 errata
+22-36			oratsoyts-misprint		a broken citation	#72 errata
+36			oratsoyts-misprint		a broken citation: «ՂԿ. 24.-36» for the Midday Gospel Luke 24.36-40 (p485.052-053)	
+Առակ. 2-11			oratsoyts-misprint		«Առակ. 2-11»: the chapter dropped	
+Սղմ. 87 լման ասել			rubric		Psalm 87 said whole: a rubric, not a Liturgy reading	
