@@ -32,14 +32,14 @@ are days, each counted once for every class it shows:
 | Edition | Misprints | Copies a Տօնացոյց misprint | Publisher's reading | Question |
 |---|---:|---:|---:|---:|
 | Etchmiadzin 2013 | 12 | 1 | 5 | 0 |
-| Etchmiadzin 2014 | 14 | 1 | 4 | 0 |
-| Etchmiadzin 2015 | 17 | 1 | 10 | 1 |
+| Etchmiadzin 2014 | 13 | 1 | 4 | 0 |
+| Etchmiadzin 2015 | 16 | 1 | 9 | 1 |
 | Etchmiadzin 2016 | 5 | 2 | 6 | 0 |
 | Etchmiadzin 2019 | 3 | 1 | 4 | 0 |
-| Etchmiadzin 2022 | 2 | 0 | 7 | 0 |
-| Etchmiadzin 2023 | 2 | 0 | 7 | 0 |
-| Etchmiadzin 2024 | 2 | 0 | 6 | 0 |
-| Antelias 2024 | 7 | 5 | 15 | 2 |
+| Etchmiadzin 2022 | 2 | 0 | 6 | 0 |
+| Etchmiadzin 2023 | 1 | 0 | 6 | 0 |
+| Etchmiadzin 2024 | 2 | 0 | 5 | 0 |
+| Antelias 2024 | 7 | 5 | 16 | 2 |
 | Constantinople 2021 | 12 | 17 | 2 | 5 |
 
 Antelias 2024 also misprints two tones (2024-05-01 ԳԿ for ԴԿ; Saturday 2024-11-23 ԳՁ for ԳԿ),
@@ -442,7 +442,7 @@ with what each edition prints on the day, is in
 
 ## Etchmiadzin 2013
 
-12 days with a misprint; 1 that copy a Տօնացոյց misprint; 5 of the publisher's own reading; 0 open questions. 8 citations print the Տօնացոյց's number where the engine serves the 1895 base (not listed; `oratsoyts-cross-edition.md`, `numbering`).
+Days: 12 with a misprint; 1 that copy a Տօնացոյց misprint; 5 of the publisher's own reading; 0 with a question the print does not settle; 9 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
 
 ### Misprints
 
@@ -479,7 +479,7 @@ with what each edition prints on the day, is in
 
 ## Etchmiadzin 2014
 
-14 days with a misprint; 1 that copy a Տօնացոյց misprint; 4 of the publisher's own reading; 0 open questions. 10 citations print the Տօնացոյց's number where the engine serves the 1895 base (not listed; `oratsoyts-cross-edition.md`, `numbering`).
+Days: 13 with a misprint; 1 that copy a Տօնացոյց misprint; 4 of the publisher's own reading; 0 with a question the print does not settle; 11 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
 
 ### Misprints
 
@@ -517,7 +517,7 @@ with what each edition prints on the day, is in
 
 ## Etchmiadzin 2015
 
-17 days with a misprint; 1 that copy a Տօնացոյց misprint; 10 of the publisher's own reading; 1 open questions. 7 citations print the Տօնացոյց's number where the engine serves the 1895 base (not listed; `oratsoyts-cross-edition.md`, `numbering`).
+Days: 16 with a misprint; 1 that copy a Տօնացոյց misprint; 9 of the publisher's own reading; 1 with a question the print does not settle; 8 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
 
 ### Misprints
 
@@ -531,6 +531,7 @@ with what each edition prints on the day, is in
 | 2015-04-07 | «Ղկ. 1.26-28» | Luke 1.26-38 | «28» for 38 (Etchmiadzin 2013-2015) |
 | 2015-04-12 | «Բ. Կր. 6.16-7.1» | — | New Sunday carries 2013's Annunciation readings |
 | 2015-04-12 | «Ղկ. 1.26-28» | — | New Sunday carries 2013's Annunciation readings (2013-04-07 was New Sunday on April 7) |
+| 2015-04-24 | «Գրծ. 4.13-31»; «Յկ. 1.13-27»; «Մտ. 5.1-12» | — | the Fifth day of Easter's readings (p485.062-075), April 24's in 2014, carried to April 24, 2015 (the Genocide martyrs' day), where the engine reads the day's |
 | 2015-05-23 | «Գրծ. 22.30-23.11» | — | another day's readings (p498.037) |
 | 2015-05-23 | «Ա. Յհ. 5.1-12»; «Յհ. 11.55-12.11» | — | another day's readings |
 | 2015-07-19 | «Ա. Կր. 11.25-30» | — | «11» for 1 (the print: 1 Cor 1.25-30, p517.043) |
@@ -556,7 +557,6 @@ with what each edition prints on the day, is in
 | 2015-02-01 | «Ես. 62.1-11»; «Բ Տմ. 2.15-19»; «Յհ. 6.39-47» | — | the Sundays run on from the Barekendan: the Third Sunday's (#72 §5.2 pattern) |
 | 2015-02-08 | «Ես. 63.7-9»; «Բ. Տմ. 3.1-12»; «Յհ. 6.22-38» | — | the Sundays run on from the Barekendan: the Sunday after St. Sargis's (p464.026) (#72 §5.2 pattern) |
 | 2015-04-02 | «Գ. Թգ. 7.40-51» | 1 Kings 7.38-40 | follows the print's opening words (7:40), not its number, which stands (#72 §4.1) |
-| 2015-04-24 | «Գրծ. 4.13-31»; «Յկ. 1.13-27»; «Մտ. 5.1-12» | — | the Genocide martyrs (canonized 2015), whom the print predates: Acts 4.13-31, James 1.13-27, Matthew 5.1-12, as Antelias prints on April 24, 2025; the engine reads the day's |
 | 2015-06-14 | «Ես. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
 | 2015-08-02 | «Ես. 54.1-13»; «Ա. Տմ. 1.1-11» | — | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) |
 | 2015-09-06 | «Ես. 10.12-19»; «Բ. Կր. 2.12-3.3»; «Մր. 6.30-44» | — | the Fourth Sunday's readings on the Barekendan of the Holy Cross fast (p526.079-089) (#72 §5.2) |
@@ -570,7 +570,7 @@ with what each edition prints on the day, is in
 
 ## Etchmiadzin 2016
 
-5 days with a misprint; 2 that copy a Տօնացոյց misprint; 6 of the publisher's own reading; 0 open questions. 7 citations print the Տօնացոյց's number where the engine serves the 1895 base (not listed; `oratsoyts-cross-edition.md`, `numbering`).
+Days: 5 with a misprint; 2 that copy a Տօնացոյց misprint; 6 of the publisher's own reading; 0 with a question the print does not settle; 9 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
 
 ### Misprints
 
@@ -602,7 +602,7 @@ with what each edition prints on the day, is in
 
 ## Etchmiadzin 2019
 
-3 days with a misprint; 1 that copy a Տօնացոյց misprint; 4 of the publisher's own reading; 0 open questions. 4 citations print the Տօնացոյց's number where the engine serves the 1895 base (not listed; `oratsoyts-cross-edition.md`, `numbering`).
+Days: 3 with a misprint; 1 that copy a Տօնացոյց misprint; 4 of the publisher's own reading; 0 with a question the print does not settle; 5 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
 
 ### Misprints
 
@@ -610,7 +610,7 @@ with what each edition prints on the day, is in
 |---|---|---|---|
 | 2019-01-01 | «Եբր. 7.20-8.13»; «Ղկ. 20.1-8» | — | the first day of the Nativity fast's readings on its second day (Etchmiadzin 2013 has the second day's in the same week) |
 | 2019-02-17 | «Յհ. 6.22-32» | John 6.22-38 | «32» for 38 (#72 §4.1) |
-| 2019-04-24 | «36» | — | «ՂԿ. 24.-36»: the first verse dropped (Luke 24.13-35) |
+| 2019-04-24 | «36» | — | a broken citation: «ՂԿ. 24.-36» for the Midday Gospel Luke 24.36-40 (p485.052-053) |
 
 ### A Տօնացոյց misprint the calendar copies (the engine corrects it)
 
@@ -629,7 +629,7 @@ with what each edition prints on the day, is in
 
 ## Etchmiadzin 2022
 
-2 days with a misprint; 0 that copy a Տօնացոյց misprint; 7 of the publisher's own reading; 0 open questions. 4 citations print the Տօնացոյց's number where the engine serves the 1895 base (not listed; `oratsoyts-cross-edition.md`, `numbering`).
+Days: 2 with a misprint; 0 that copy a Տօնացոյց misprint; 6 of the publisher's own reading; 0 with a question the print does not settle; 6 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
 
 ### Misprints
 
@@ -642,7 +642,6 @@ with what each edition prints on the day, is in
 
 | Day | Printed | Ours | Note |
 |---|---|---|---|
-| 2022-02-27 | «Հռոմ. 13.11-14.26» | Romans 13.11-14.25 | Etchmiadzin's span from 2022, with the doxology the Armenian Bible sets at 14:24-26 |
 | 2022-06-16 | «Ես. 22.20-24» | Isaiah 22.20-25 | Etchmiadzin's span every year from 2016 |
 | 2022-06-26 | «Ես. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
 | 2022-07-10 | «Հռոմ. 8.31-10.4» | Romans 9.30-10.4 | Etchmiadzin's span every year (#72 §4.1) |
@@ -652,7 +651,7 @@ with what each edition prints on the day, is in
 
 ## Etchmiadzin 2023
 
-2 days with a misprint; 0 that copy a Տօնացոյց misprint; 7 of the publisher's own reading; 0 open questions. 4 citations print the Տօնացոյց's number where the engine serves the 1895 base (not listed; `oratsoyts-cross-edition.md`, `numbering`).
+Days: 1 with a misprint; 0 that copy a Տօնացոյց misprint; 6 of the publisher's own reading; 0 with a question the print does not settle; 5 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
 
 ### Misprints
 
@@ -665,7 +664,6 @@ with what each edition prints on the day, is in
 
 | Day | Printed | Ours | Note |
 |---|---|---|---|
-| 2023-02-19 | «Հռոմ. 13.11-14.26» | Romans 13.11-14.25 | Etchmiadzin's span from 2022, with the doxology the Armenian Bible sets at 14:24-26 |
 | 2023-06-08 | «Ես. 22.20-24» | Isaiah 22.20-25 | Etchmiadzin's span every year from 2016 |
 | 2023-06-18 | «Ես. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
 | 2023-07-02 | «Հռոմ. 8.31-10.4» | Romans 9.30-10.4 | Etchmiadzin's span every year (#72 §4.1) |
@@ -675,7 +673,7 @@ with what each edition prints on the day, is in
 
 ## Etchmiadzin 2024
 
-2 days with a misprint; 0 that copy a Տօնացոյց misprint; 6 of the publisher's own reading; 0 open questions. 4 citations print the Տօնացոյց's number where the engine serves the 1895 base (not listed; `oratsoyts-cross-edition.md`, `numbering`).
+Days: 2 with a misprint; 0 that copy a Տօնացոյց misprint; 5 of the publisher's own reading; 0 with a question the print does not settle; 5 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
 
 ### Misprints
 
@@ -688,7 +686,6 @@ with what each edition prints on the day, is in
 
 | Day | Printed | Ours | Note |
 |---|---|---|---|
-| 2024-02-11 | «Հռոմ. 13.11-14.26» | Romans 13.11-14.25 | Etchmiadzin's span from 2022, with the doxology the Armenian Bible sets at 14:24-26 |
 | 2024-05-30 | «Ես. 22.20-24» | Isaiah 22.20-25 | Etchmiadzin's span every year from 2016 |
 | 2024-06-09 | «Ես. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
 | 2024-06-23 | «Հռոմ. 8.31-10.4» | Romans 9.30-10.4 | Etchmiadzin's span every year (#72 §4.1) |
@@ -697,7 +694,7 @@ with what each edition prints on the day, is in
 
 ## Antelias 2024
 
-7 days with a misprint; 5 that copy a Տօնացոյց misprint; 15 of the publisher's own reading; 2 open questions. 28 citations print the Տօնացոյց's number where the engine serves the 1895 base (not listed; `oratsoyts-cross-edition.md`, `numbering`).
+Days: 7 with a misprint; 5 that copy a Տօնացոյց misprint; 16 of the publisher's own reading; 2 with a question the print does not settle; 33 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
 
 ### Misprints
 
@@ -736,6 +733,7 @@ with what each edition prints on the day, is in
 | 2024-06-09 | «Ես 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
 | 2024-07-10 | «Ա.Կր 1.1-8» | 1 Corinthians 1.1-9 | Antelias's span every year (#72 §4.1) |
 | 2024-07-21 | «Ա.Կր 6.15-7.11» | 1 Corinthians 6.18-7.11 | Antelias's span every year (#72 §4.1) |
+| 2024-09-08 | «Ես 13.2-11» | Isaiah 13.1-11 | begins at the incipit's words, after the heading verse; the engine keeps the print's number with it, as for Isaiah 1.1-15 (Antelias from 2023) (#72 §3) |
 | 2024-10-20 | «Ղկ 4.14-24» | Luke 4.14-23 | Antelias's span every year (#72 §4.1) |
 | 2024-11-10 | «Ղկ 8.49-57» | Luke 8.48-57 | begins at the incipit «նա խօսէր» (8:49); the print's start is kept (decided 2026-12-21) (print-serve.tsv) |
 | 2024-11-23 | «Եզ 3.16-19»; «Բ.Տմ 3.10-15» | — | St. Nicholas's canon (p545.060-071) on the joined Saturday before Advent, which the print sets out with its own readings (p544.001-013) (#72 §5.3) |
@@ -750,7 +748,7 @@ with what each edition prints on the day, is in
 
 ## Constantinople 2021
 
-12 days with a misprint; 17 that copy a Տօնացոյց misprint; 2 of the publisher's own reading; 5 open questions. 28 citations print the Տօնացոյց's number where the engine serves the 1895 base (not listed; `oratsoyts-cross-edition.md`, `numbering`).
+Days: 12 with a misprint; 17 that copy a Տօնացոյց misprint; 2 of the publisher's own reading; 5 with a question the print does not settle; 29 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
 
 ### Misprints
 
@@ -781,7 +779,7 @@ with what each edition prints on the day, is in
 | 2021-03-26 | «Յոբ 21.1-24» | Job 21.1-34 | the print's «վ. 24» (tonatsooyts-errata.md §1) |
 | 2021-03-28 | «Մտթ. 20.29-21.47» | Matthew 20.29-21.17 | the print's «վ. 47» (tonatsooyts-errata.md §1) |
 | 2021-06-21 | «Բ. Տմթ. 3.10-16» | 2 Timothy 3.10-15 | the print's «վ. 16» (tonatsooyts-errata.md §1) |
-| 2021-07-14 | «Ա. Կրն. 1.1-6» | 1 Corinthians 1.1-9 | the print's «վ. 6», words to 1:8 or 1:9 (tonatsooyts-errata.md §4) |
+| 2021-07-14 | «Ա. Կրն. 1.1-6» | 1 Corinthians 1.1-9 | the print's «վ. 6», words to 1:7 or 1:8; served 1.1-9 (decided 2026-12-21) (tonatsooyts-errata.md §4) |
 | 2021-07-22 | «Ա. Թգ. 15.34-16.13» | 1 Samuel 15.34-35 | the print's «ԺԶ. 13» (tonatsooyts-errata.md §1) |
 | 2021-08-09 | «Ա. Կրն. 13.18-25» | — | the print's «ԺԳ. 18» for 14:18 (tonatsooyts-errata.md §1) |
 | 2021-08-11 | «Ա. Կրն. 15.20-32» | 1 Corinthians 15.20-33 | the print's «վ. 32» (tonatsooyts-errata.md §1) |

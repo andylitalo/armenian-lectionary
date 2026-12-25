@@ -319,8 +319,17 @@ def read_edition(path: Path) -> str:
     if path.suffix.lower() != ".pdf":
         return path.read_text(encoding="utf-8")
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from oratsoyts_pdf import extract  # noqa: E402  (needs PyMuPDF)
+    try:
+        from oratsoyts_pdf import extract  # noqa: E402  (needs PyMuPDF)
+    except ModuleNotFoundError as e:
+        raise NeedsPyMuPDF(
+            f"{path.name}: reading a PDF needs PyMuPDF ({e}); install it (pip install "
+            "pymupdf), or pass the .txt dev/oratsoyts_pdf.py writes") from e
     return extract(path)
+
+
+class NeedsPyMuPDF(RuntimeError):
+    """A PDF was passed and PyMuPDF is not installed."""
 
 
 def key(ref: dict) -> tuple:
@@ -379,7 +388,10 @@ def main() -> None:
                     help="calendar year (default: the first 4-digit year in the file)")
     ap.add_argument("--json", type=Path, help="write the full comparison here")
     args = ap.parse_args()
-    raw = read_edition(args.text)
+    try:
+        raw = read_edition(args.text)
+    except NeedsPyMuPDF as e:
+        sys.exit(str(e))
     year = args.year or int(re.search(r"\b(19|20)\d\d\b", raw).group())
     try:
         days = parse(raw, year)

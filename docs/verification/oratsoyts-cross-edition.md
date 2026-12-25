@@ -8,8 +8,8 @@ the findings are in [`oratsoyts.md`](oratsoyts.md), and each edition's misprints
 A row is one citation a calendar prints that is not among the engine's readings that
 day, counted once across years and editions. **Print** is the Տօնացոյց's line for the
 reading (`docs/sources/print-citations.tsv`), **Ours** what the engine serves: the
-overlapping citation, or the day's Midday readings where none overlaps (for the first
-day listed). Each edition's column gives the dates (MM-DD) it prints the row's
+overlapping citation, or the day's Midday readings where none overlaps (on the row's
+first day). Each edition's column gives the dates (MM-DD) it prints the row's
 citation; `=` that it prints the same day (by its first observance) and agrees with
 the engine there; `≠` that it prints the day otherwise; `·` that it prints no readings
 for it. Editions: A20, A21, A22, A23, A24, A25, E13, E14, E15, E16, E19, E20, E22, E23, E24, E25, C21 (A Antelias, E Etchmiadzin, C Constantinople;
@@ -32,21 +32,45 @@ Classes:
 | A20 |  | 3 | 10 | 14 | 5 | 38 |  | 70 |
 | A21 |  | 4 | 18 | 20 | 2 | 39 |  | 83 |
 | A22 |  | 4 | 9 | 24 | 6 | 37 |  | 80 |
-| A23 |  | 4 | 9 | 17 |  | 39 |  | 69 |
-| A24 |  | 5 | 9 | 16 | 3 | 38 |  | 71 |
-| A25 |  | 4 | 11 | 14 | 2 | 39 |  | 70 |
+| A23 |  | 4 | 9 | 18 |  | 38 |  | 69 |
+| A24 |  | 5 | 9 | 17 | 3 | 37 |  | 71 |
+| A25 |  | 4 | 11 | 15 | 2 | 38 |  | 70 |
 | E13 |  | 1 | 13 | 9 |  | 10 |  | 33 |
 | E14 |  | 1 | 20 | 6 |  | 12 |  | 39 |
-| E15 |  | 1 | 24 | 21 | 3 | 9 |  | 58 |
+| E15 |  | 1 | 27 | 18 | 3 | 9 |  | 58 |
 | E16 |  | 2 | 6 | 10 |  | 9 |  | 27 |
 | E19 |  | 1 | 4 | 4 |  | 5 |  | 14 |
 | E20 |  | 1 | 1 | 4 |  | 5 |  | 11 |
-| E22 |  |  | 2 | 9 |  | 5 |  | 16 |
-| E23 |  |  | 2 | 9 |  | 4 |  | 15 |
-| E24 |  |  | 5 | 6 |  | 4 |  | 15 |
-| E25 |  |  | 1 | 6 |  | 5 |  | 12 |
+| E22 |  |  | 2 | 8 |  | 6 |  | 16 |
+| E23 |  |  | 2 | 8 |  | 5 |  | 15 |
+| E24 |  |  | 5 | 5 |  | 5 |  | 15 |
+| E25 |  |  | 1 | 5 |  | 6 |  | 12 |
 | C21 |  | 17 | 15 | 2 | 5 | 34 | 1 | 74 |
-| **All** | **0** | **48** | **159** | **191** | **26** | **332** | **1** | **757** |
+| **All** | **0** | **48** | **162** | **187** | **26** | **333** | **1** | **757** |
+
+## Days by edition and class
+
+A day counts once in each class its citations show (a day can show two).
+
+| Edition | our-error | tonatsooyts-misprint | oratsoyts-misprint | practice | question | numbering | rubric | Disagreeing days |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| A20 |  | 3 | 8 | 14 | 4 | 34 |  | 59 |
+| A21 |  | 4 | 12 | 15 | 2 | 35 |  | 64 |
+| A22 |  | 4 | 8 | 17 | 5 | 33 |  | 64 |
+| A23 |  | 4 | 8 | 17 |  | 34 |  | 59 |
+| A24 |  | 5 | 7 | 16 | 2 | 33 |  | 58 |
+| A25 |  | 4 | 9 | 14 | 1 | 34 |  | 58 |
+| E13 |  | 1 | 12 | 5 |  | 9 |  | 26 |
+| E14 |  | 1 | 13 | 4 |  | 11 |  | 27 |
+| E15 |  | 1 | 16 | 9 | 1 | 8 |  | 33 |
+| E16 |  | 2 | 5 | 6 |  | 9 |  | 22 |
+| E19 |  | 1 | 3 | 4 |  | 5 |  | 13 |
+| E20 |  | 1 | 1 | 4 |  | 5 |  | 11 |
+| E22 |  |  | 2 | 6 |  | 6 |  | 14 |
+| E23 |  |  | 1 | 6 |  | 5 |  | 12 |
+| E24 |  |  | 2 | 5 |  | 5 |  | 12 |
+| E25 |  |  | 1 | 5 |  | 6 |  | 12 |
+| C21 |  | 17 | 12 | 2 | 5 | 29 | 1 | 60 |
 
 ## tonatsooyts-misprint (20)
 
@@ -56,7 +80,7 @@ Classes:
 | 1 Samuel 15.34-16.13 | p518.016-017 | 1 Samuel 15.34-35 | the print's «ԺԶ. 13» (tonatsooyts-errata.md §1) | 07-30 | 07-22 | 08-04 | 07-27 | 07-18 | 08-07 | · | · | · | · | · | · | · | · | · | · | 07-22 |
 | Job 38.1-39.36 | p469.036-037 | Job 38.1-39.35 | the print's «ԼԹ. 36» (tonatsooyts-errata.md §1) | 03-17 | 03-09 | 03-22 | 03-14 | 03-05 | 03-25 | · | · | · | · | · | · | · | · | · | · | 03-09 |
 | Mark 10.28-33 | p535.053 | Mark 10.28-34 | the print's «վ. 33» (tonatsooyts-errata.md §1) | = | 09-24 | 09-23 | 09-29 | 09-27 | 09-26 | · | · | · | · | · | · | · | · | · | · | = |
-| 1 Corinthians 1.1-6 | p516.074-075 | 1 Corinthians 1.1-9 | the print's «վ. 6», words to 1:8 or 1:9 (tonatsooyts-errata.md §4) | = | = | = | = | = | = | · | · | · | · | · | · | · | · | · | · | 07-14 |
+| 1 Corinthians 1.1-6 | p516.074-075 | 1 Corinthians 1.1-9 | the print's «վ. 6», words to 1:7 or 1:8; served 1.1-9 (decided 2026-12-21) (tonatsooyts-errata.md §4) | = | = | = | = | = | = | · | · | · | · | · | · | · | · | · | · | 07-14 |
 | 1 Corinthians 13.18-25 | p519.082-083 | the day's: 1 Corinthians 14.18-25; Mark 2.13-20 | the print's «ԺԳ. 18» for 14:18 (tonatsooyts-errata.md §1) | = | = | = | = | = | = | · | · | · | · | · | · | · | · | · | · | 08-09 |
 | 1 Corinthians 15.20-32 | p520.003-004 | 1 Corinthians 15.20-33 | the print's «վ. 32» (tonatsooyts-errata.md §1) | = | ≠ | ≠ | ≠ | ≠ | ≠ | · | · | · | · | · | · | · | · | · | · | 08-11 |
 | 1 Peter 2.9-15 | p461.066-067 | the day's: Isaiah 41.15-20; 2 Peter 2.9-15; John 9.39-10.10 | the print's «ա. Պետրոս» for 2 Peter (tonatsooyts-errata.md §1) | · | · | · | · | 08-01 | · | · | · | · | · | · | · | · | · | · | · | · |
@@ -73,7 +97,7 @@ Classes:
 | Romans 8.10-26 | p536.050-051 | Romans 8.18-26 | the print's «Ը. 10» (tonatsooyts-errata.md §1) | = | = | = | = | = | = | · | · | · | · | · | · | · | · | · | · | 09-30 |
 | Wisdom 9.12-10.2 | p542.045-046 | Wisdom 9.13-10.2 | the print's «Թ. 12» (tonatsooyts-errata.md §1) | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | 11-13 |
 
-## oratsoyts-misprint (114)
+## oratsoyts-misprint (117)
 
 | Calendar | Print | Ours | Note | A20 | A21 | A22 | A23 | A24 | A25 | E13 | E14 | E15 | E16 | E19 | E20 | E22 | E23 | E24 | E25 | C21 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -110,7 +134,7 @@ Classes:
 | 1 John 5.1-12 | p498.040-041 | the day's: Acts 28.17-32; Jude 1.17-25; John 13.31-14.13 | another day's readings | = | = | = | = | = | = | = | = | 05-23 | = | = | = | = | = | = | = | = |
 | 1 Thessalonians 4.12-17 | p459.026-027, p471.012, p471.024 | the day's: Hebrews 12.18-27; Luke 1.39-56 | the next day's readings (the Sixth and Seventh days of the Nativity, p459.020-040) | = | = | = | = | = | = | · | · | 01-10 | = | · | · | · | · | · | · | ≠ |
 | 1 Timothy 1.1-11 | p459.086-087 | the day's: Isaiah 63.18-64.12; Titus 1.1-11; John 7.37-52 | «Ա.Տմ» for Titus (#72 errata) | = | = | = | = | = | 02-23 | = | = | ≠ | = | = | = | = | = | = | = | = |
-| 1 Timothy 1.1-11 | p459.086-087 | the day's: Isaiah 63.18-64.12; Titus 1.1-11; John 7.37-52 | the previous Sunday's readings on the Saturday | = | = | = | = | = | = | = | = | 01-24 | = | = | = | = | = | = | = | = |
+| 1 Timothy 1.1-11 | p459.086-087 | the day's: Ezekiel 3.16-19; 2 Corinthians 6.1-14; Matthew 12.22-32 | the previous Sunday's readings on the Saturday | = | = | = | = | = | = | = | = | 01-24 | = | = | = | = | = | = | = | = |
 | 1 Timothy 2.15-19 |  | the day's: Isaiah 62.1-11; 2 Timothy 2.15-19; John 6.39-47 | «Ա.Տմ» for 2 Timothy (#72 §4.2) | = | ≠ | ≠ | = | ≠ | 02-02 | = | = | ≠ | = | = | = | = | = | = | = | = |
 | 1 Timothy 3.1-12 |  | the day's: Isaiah 63.7-18; 2 Timothy 3.1-12; John 6.22-38 | «Ա.Տմ» for 2 Timothy (#72 §4.2) | = | · | ≠ | = | · | 02-16 | · | ≠ | · | · | ≠ | = | = | = | · | = | · |
 | 2 Corinthians 10.18 | p534.089-090 | 2 Corinthians 10.18-11.10 | the explicit dropped | = | = | = | = | = | = | 09-22 | = | = | = | = | = | = | = | = | = | = |
@@ -120,7 +144,7 @@ Classes:
 | 2 Timothy 3.1-12 | p464.031 | the day's: Isaiah 61.10-62.9; 2 Timothy 2.15-26; John 6.15-21 | the Barekendan of the Catechumens prints the following Sunday's readings (p464.026), printed again on 02-16 | ≠ | = | = | ≠ | = | = | · | 02-09 | ≠ | · | = | ≠ | = | = | = | = | = |
 | 2 Timothy 3.10-16 | p511.010-011 | 2 Timothy 3.10-15 | the June 21 slip carried to another day, where the print has 3.10-15 | = | = | = | = | = | = | = | = | ≠ | = | = | = | = | · | = | = | 12-11 |
 | 22-36 |  | the day's: 1 Timothy 5.17-6.5; John 3.22-36 | a broken citation (#72 errata) | = | 08-04 | = | = | = | = | · | · | · | · | · | · | · | · | · | · | = |
-| 36 |  | the day's: Acts 3.22-4.12; James 1.1-12; Luke 24.36-40 | «ՂԿ. 24.-36»: the first verse dropped (Luke 24.13-35) | = | = | = | = | = | ≠ | · | · | · | · | 04-24 | · | · | · | · | · | = |
+| 36 |  | the day's: Acts 3.22-4.12; James 1.1-12; Luke 24.36-40 | a broken citation: «ՂԿ. 24.-36» for the Midday Gospel Luke 24.36-40 (p485.052-053) | = | = | = | = | = | ≠ | · | · | · | · | 04-24 | · | · | · | · | · | = |
 | 4 |  | the day's: Colossians 2.8-15; Luke 2.21 | a stray «4» (#72 errata) | = | 01-13 | = | = | = | = | = | = | = | · | = | = | = | = | = | = | = |
 | 5 |  | the day's: 1 Corinthians 14.26-40; Mark 2.23-3.5 | a broken citation («2.23-3:5») | = | = | = | = | = | = | · | · | · | · | · | · | · | · | · | · | 08-10 |
 | ?(Բ.Կր 9.1-9 |  | the day's: 2 Corinthians 9.1-9; Mark 8.22-26 | a broken citation (#72 errata) | = | 09-08 | = | = | = | = | · | · | · | · | · | · | · | · | · | · | ≠ |
@@ -130,7 +154,8 @@ Classes:
 | ?Ս. 3.14-4.18 |  | the day's: Exodus 25.10-14; Joshua 3.14-4.18; 1 Samuel 6.18-7.2; 2 Samuel 6.12-19; Hebrews 9.1-10; Matthew 5.17-20 | a garbled book | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | 07-26 | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ |
 | Acts 22.30-23.11 | p498.037-038 | the day's: Acts 28.17-32; Jude 1.17-25; John 13.31-14.13 | another day's readings (p498.037) | = | = | = | = | = | = | = | = | 05-23 | = | = | = | = | = | = | = | = |
 | Acts 4.13-31 | p485.069-070 | the day's: Acts 3.22-4.12; James 1.1-12; Luke 24.36-40 | the next day's readings (#72 errata) | = | = | = | = | = | 04-23 | · | ≠ | ≠ | · | ≠ | · | · | · | · | · | = |
-| Acts 4.13-31 | p485.069-070 | the day's: Acts 3.22-4.12; James 1.1-12; Luke 24.36-40 | the previous day's readings repeated | = | = | = | = | = | = | · | 04-25 | ≠ | · | ≠ | · | · | · | · | · | = |
+| Acts 4.13-31 | p485.069-070 | the day's: Acts 4.32-5.11; James 2.1-13; John 21.1-14 | the previous day's readings repeated | = | = | = | = | = | = | · | 04-25 | ≠ | · | ≠ | · | · | · | · | · | = |
+| Acts 4.13-31 | p485.069-070 | the day's: Acts 11.27-12.24; 1 Peter 4.1-11; John 4.43-54 | the Fifth day of Easter's readings (p485.062-075), April 24's in 2014, carried to April 24, 2015 (the Genocide martyrs' day), where the engine reads the day's | = | = | = | = | = | = | · | ≠ | 04-24 | · | ≠ | · | · | · | · | · | = |
 | Galatians 2.1-10 | p537.067-068 | the day's: Jeremiah 33.14-22; Isaiah 18.7; Hebrews 10.32-36; Luke 10.21-24 | the Fifth Sunday after the Holy Cross's readings (p537.062-068) printed under the Monday, the Sunday left with none | = | = | = | = | = | = | · | · | 10-12 | ≠ | · | · | · | · | · | · | = |
 | Genesis 6.9-9.17 | p474.031-032 | the day's: Mark 14.1-11; Genesis 18.1-19.30; Proverbs 1.10-19; Zechariah 11.11-14; Matthew 26.3-16 | Great Tuesday's readings (p474.031) repeated on Great Wednesday after its own morning Gospel | = | = | = | = | = | = | · | 04-16 | · | · | · | · | · | · | · | · | = |
 | Hebrews 10.1-8 | p549.043-044 | Hebrews 10.1-18 | «8» for 18 | = | = | = | · | = | = | 01-01 | = | = | ≠ | ≠ | = | = | · | · | = | = |
@@ -153,18 +178,19 @@ Classes:
 | Isaiah 63.7 | p464.029-030 | Isaiah 63.7-18 | the explicit dropped | ≠ | = | ≠ | ≠ | = | = | ≠ | = | ≠ | 01-24 | = | = | = | = | = | = | = |
 | Isaiah 63.7-9 |  | the day's: Isaiah 61.10-62.9; 2 Timothy 2.15-26; John 6.15-21 | the Barekendan of the Catechumens prints the following Sunday's readings (p464.026), printed again on 02-16 | ≠ | = | = | ≠ | = | = | · | 02-09 | ≠ | · | = | ≠ | = | = | = | = | = |
 | James 1.13-27 | p485.072-073 | the day's: Acts 3.22-4.12; James 1.1-12; Luke 24.36-40 | the next day's readings (#72 errata) | = | = | = | = | = | 04-23 | · | ≠ | ≠ | · | ≠ | · | · | · | · | · | = |
-| James 1.13-27 | p485.072-073 | the day's: Acts 3.22-4.12; James 1.1-12; Luke 24.36-40 | the previous day's readings repeated | = | = | = | = | = | = | · | 04-25 | ≠ | · | ≠ | · | · | · | · | · | = |
+| James 1.13-27 | p485.072-073 | the day's: Acts 4.32-5.11; James 2.1-13; John 21.1-14 | the previous day's readings repeated | = | = | = | = | = | = | · | 04-25 | ≠ | · | ≠ | · | · | · | · | · | = |
+| James 1.13-27 | p485.072-073 | the day's: Acts 11.27-12.24; 1 Peter 4.1-11; John 4.43-54 | the Fifth day of Easter's readings (p485.062-075), April 24's in 2014, carried to April 24, 2015 (the Genocide martyrs' day), where the engine reads the day's | = | = | = | = | = | = | · | ≠ | 04-24 | · | ≠ | · | · | · | · | · | = |
 | James 2.14-21 | p486.036-037 | James 2.14-26 | «21» for 26 | = | = | = | = | = | = | = | = | = | 04-02 | = | = | = | = | = | = | = |
 | Jeremiah 3.22-56 |  | the day's: Proverbs 12.9-17; Lamentations 3.22-56; Romans 5.1-5; Luke 12.2-9 | «Եր» for Lamentations (#72 §4.2) | 12-01 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | John 1.1-11 |  | the day's: Isaiah 58.13-59.7; 1 Timothy 4.12-5.10; John 3.13-21 | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) | = | = | · | = | = | · | ≠ | · | 08-02 | ≠ | · | = | · | = | · | · | = |
 | John 11.1-46 | p459.029-030, p471.076-077, p483.062-063, p494.076-077, p523.034-035 | the day's: Hebrews 12.18-27; Luke 1.39-56 | the next day's readings (the Sixth and Seventh days of the Nativity, p459.020-040) | = | = | = | = | = | = | · | · | 01-10 | = | · | · | · | · | · | · | ≠ |
 | John 11.55-12.11 | p471.026-027, p498.043 | the day's: Acts 28.17-32; Jude 1.17-25; John 13.31-14.13 | another day's readings | = | = | = | = | = | = | = | = | 05-23 | = | = | = | = | = | = | = | = |
 | John 14.25 | p497.050-051, p526.076-077 | John 14.25-31 | the explicit dropped | = | = | = | = | = | = | = | = | = | 09-03 | = | = | = | = | = | = | = |
-| John 2.1-11 | p459.089-090, p488.086-087 | the day's: Isaiah 58.13-59.7; 1 Timothy 4.12-5.10; John 3.13-21 | the previous Sunday's readings on the Saturday | = | = | = | = | = | = | = | = | 01-24 | = | = | = | = | = | = | = | = |
+| John 2.1-11 | p459.089-090, p488.086-087 | the day's: Ezekiel 3.16-19; 2 Corinthians 6.1-14; Matthew 12.22-32 | the previous Sunday's readings on the Saturday | = | = | = | = | = | = | = | = | 01-24 | = | = | = | = | = | = | = | = |
 | John 5.31-47 | p460.029-030, p491.024 | the day's: 1 Timothy 4.1-12; John 2.23-3.12 | the second Friday's readings on the first (#72 errata) | = | = | = | 01-20 | = | = | · | · | · | · | · | · | · | · | · | · | = |
 | John 6.22-38 | p464.033-034, p491.078 | the day's: Isaiah 61.10-62.9; 2 Timothy 2.15-26; John 6.15-21 | the Barekendan of the Catechumens prints the following Sunday's readings (p464.026), printed again on 02-16 | ≠ | = | = | ≠ | = | = | · | 02-09 | ≠ | · | = | ≠ | = | = | = | = | = |
-| John 9.39-10.10 | p461.069-070, p469.013-014, p494.014-015, p546.086-087 | the day's: Proverbs 21.15-24; Isaiah 19.19-21; Hebrews 11.32-40; Matthew 10.37-42 | the hermits' readings after the day's own (#72 errata) | = | 01-13 | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = |
-| John 9.39-10.10 | p461.069-070, p469.013-014, p494.014-015, p546.086-087 | the day's: Proverbs 21.15-24; Isaiah 19.19-21; Hebrews 11.32-40; Matthew 10.37-42 | the Saturday's readings (James of Nisibis, p546.074-087) printed on the Fourth Sunday of Advent, the Saturday left with none | = | = | = | = | = | = | = | = | = | = | = | = | = | = | 12-15 | = | = |
+| John 9.39-10.10 | p461.069-070, p469.013-014, p494.014-015, p546.086-087 | the day's: Colossians 2.8-15; Luke 2.21 | the hermits' readings after the day's own (#72 errata) | = | 01-13 | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = |
+| John 9.39-10.10 | p461.069-070, p469.013-014, p494.014-015, p546.086-087 | the day's: Isaiah 38.1-8; Hebrews 1.1-14; Luke 17.1-10 | the Saturday's readings (James of Nisibis, p546.074-087) printed on the Fourth Sunday of Advent, the Saturday left with none | = | = | = | = | = | = | = | = | = | = | = | = | = | = | 12-15 | = | = |
 | Luke 11.12-21.19 | p461.092-093, p509.054, p535.013-014, p545.017 | Luke 21.12-19 | a slip (#72 §4.1) | 11-30 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | Luke 11.43-54 | p543.079-080 | Luke 11.49-54 | «43» for 49 | = | = | = | = | = | = | = | · | · | · | = | · | · | · | = | · | 11-25 |
 | Luke 14.12-24 | p545.080-081 | the day's: Song of Solomon 6.3-8; Malachi 3.1-2; Galatians 3.24-29; Luke 1.39-56 | the Third Sunday of Advent's Gospel on the Conception (#72 §4.2) | 12-09 | = | = | = | = | = | · | · | = | · | · | = | · | · | · | · | = |
@@ -184,6 +210,7 @@ Classes:
 | Matthew 22.34-24.39 | p470.055 | Matthew 22.34-23.39 | «24» for 23 (the print: ԻԳ. 39) | = | = | = | = | = | = | ≠ | ≠ | ≠ | = | = | = | = | = | = | = | 03-21 |
 | Matthew 24.1-26.2 | p474.045-046, p500.029 | the day's: Mark 14.1-11; Genesis 18.1-19.30; Proverbs 1.10-19; Zechariah 11.11-14; Matthew 26.3-16 | Great Tuesday's readings (p474.031) repeated on Great Wednesday after its own morning Gospel | = | = | = | = | = | = | · | 04-16 | · | · | · | · | · | · | · | · | = |
 | Matthew 5.1-12 | p464.091-092, p485.066-067, p485.075-076, p485.083-084, p486.008-009, p526.020-021, p536.035, p546.067 | the day's: Acts 3.22-4.12; James 1.1-12; Luke 24.36-40 | the next day's readings (#72 errata) | = | = | = | = | = | 04-23 | · | · | ≠ | · | ≠ | · | · | · | · | · | = |
+| Matthew 5.1-12 | p464.091-092, p485.066-067, p485.075-076, p485.083-084, p486.008-009, p526.020-021, p536.035, p546.067 | the day's: Acts 11.27-12.24; 1 Peter 4.1-11; John 4.43-54 | the Fifth day of Easter's readings (p485.062-075), April 24's in 2014, carried to April 24, 2015 (the Genocide martyrs' day), where the engine reads the day's | = | = | = | = | = | ≠ | · | · | 04-24 | · | ≠ | · | · | · | · | · | = |
 | Proverbs 9.1-10.6 | p474.033-034 | the day's: Mark 14.1-11; Genesis 18.1-19.30; Proverbs 1.10-19; Zechariah 11.11-14; Matthew 26.3-16 | Great Tuesday's readings (p474.031) repeated on Great Wednesday after its own morning Gospel | = | = | = | = | = | = | · | 04-16 | · | · | · | · | · | · | · | · | = |
 | Romans 1.1-7 | p459.039-040 | the day's: 1 Thessalonians 4.12-17; John 11.1-46 | the next day's readings (the Sixth and Seventh days of the Nativity, p459.020-040) | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | · | = | 01-11 | · | · | = | · | · | · | = | ≠ |
 | Wisdom 6.12-21 | p464.051-052 | the day's: Proverbs 22.1-12; Isaiah 56.6-7; Hebrews 11.32-40; Luke 12.4-8 | the Atomians' books (the day before) with the Sukiasians' Gospel | ≠ | ≠ | · | ≠ | ≠ | ≠ | · | · | · | · | · | · | · | · | · | · | 02-02 |
@@ -192,7 +219,7 @@ Classes:
 | Առակ. 2-11 |  | the day's: Proverbs 11.2-11; Isaiah 61.3-7; Hebrews 13.7-9; John 16.33-17.8 | «Առակ. 2-11»: the chapter dropped | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | 01-23 |
 | Յհ 3 |  | the day's: 1 Timothy 5.17-6.5; John 3.22-36 | a broken citation (#72 errata) | = | 08-04 | = | = | = | = | · | · | · | · | · | · | · | · | · | · | = |
 
-## practice (49)
+## practice (46)
 
 | Calendar | Print | Ours | Note | A20 | A21 | A22 | A23 | A24 | A25 | E13 | E14 | E15 | E16 | E19 | E20 | E22 | E23 | E24 | E25 | C21 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -222,29 +249,26 @@ Classes:
 | Isaiah 40.18-31 | p547.083-084 | the day's: Isaiah 41.4-14; Hebrews 7.11-25; Luke 19.12-28 | the Fifth Sunday of Advent's readings on the last Sunday before the Nativity fast (p549.025-032) (#72 §5.2) | = | 12-26 | 12-25 | = | ≠ | = | = | = | = | = | = | = | 12-25 | 12-24 | = | = | = |
 | Luke 18.9-14 | p547.088 | the day's: Isaiah 41.4-14; Hebrews 7.11-25; Luke 19.12-28 | the Fifth Sunday of Advent's readings on the last Sunday before the Nativity fast (p549.025-032) (#72 §5.2) | = | 12-26 | 12-25 | = | ≠ | = | = | = | = | = | = | = | 12-25 | 12-24 | = | = | = |
 | Mark 6.30-44 | p492.074-075, p527.005-006 | the day's: Isaiah 13.1-11; 2 Corinthians 7.4-16; Mark 7.31-37 | the Fourth Sunday's readings on the Barekendan of the Holy Cross fast (p526.079-089) (#72 §5.2) | = | 09-05 | 09-04 | = | ≠ | ≠ | ≠ | 09-07 | 09-06 | = | ≠ | = | = | = | = | = | ≠ |
-| Romans 13.11-14.26 | p466.064-065 | Romans 13.11-14.25 | Etchmiadzin's span from 2022, with the doxology the Armenian Bible sets at 14:24-26 | = | · | = | = | = | = | = | = | = | = | = | = | 02-27 | 02-19 | 02-11 | 03-02 | · |
-| 1 Timothy 1.1-11 | p459.086-087 | the day's: Isaiah 63.18-64.12; Titus 1.1-11; John 7.37-52 | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) | = | = | = | = | = | = | 07-28 | = | 08-02 | 07-24 | = | = | = | = | = | = | = |
+| 1 Timothy 1.1-11 | p459.086-087 | the day's: Isaiah 58.13-59.7; 1 Timothy 4.12-5.10; John 3.13-21 | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) | = | = | = | = | = | = | 07-28 | = | 08-02 | 07-24 | = | = | = | = | = | = | = |
+| Isaiah 13.2-11 | p527.055-056 | Isaiah 13.1-11 | begins at the incipit's words, after the heading verse; the engine keeps the print's number with it, as for Isaiah 1.1-15 (Antelias from 2023) (#72 §3) | = | ≠ | ≠ | 09-10 | 09-08 | 09-07 | ≠ | ≠ | ≠ | = | ≠ | = | = | = | = | = | ≠ |
 | Isaiah 54.1-13 | p459.085 | the day's: Isaiah 58.13-59.7; 1 Timothy 4.12-5.10; John 3.13-21 | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) | = | = | · | = | = | · | 07-28 | · | 08-02 | 07-24 | · | = | · | = | · | · | = |
 | 1 Timothy 4.12-5.10 | p460.016-017 | the day's: Isaiah 62.1-11; 2 Timothy 2.15-19; John 6.39-47 | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) | ≠ | = | ≠ | ≠ | = | = | 08-04 | = | = | 07-31 | = | = | = | = | = | = | = |
 | Isaiah 58.13-59.7 | p460.013-015 | the day's: Isaiah 62.1-11; 2 Timothy 2.15-19; John 6.39-47 | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) | ≠ | = | ≠ | ≠ | = | = | 08-04 | = | = | 07-31 | = | = | = | = | = | = | = |
 | John 2.1-11 | p459.089-090, p488.086-087 | the day's: Isaiah 58.13-59.7; 1 Timothy 4.12-5.10; John 3.13-21 | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) | = | = | = | = | = | = | 07-28 | = | ≠ | 07-24 | = | = | = | = | = | = | = |
 | John 3.13-21 | p460.018-019, p489.070, p531.048-049, p532.025-026 | the day's: Isaiah 62.1-11; 2 Timothy 2.15-19; John 6.39-47 | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) | ≠ | = | ≠ | ≠ | = | = | 08-04 | = | = | 07-31 | = | = | = | = | = | = | = |
 | 1 Corinthians 6.15-7.11 |  | the day's: Isaiah 7.1-9; 1 Corinthians 13.11-14.5; Mark 2.1-12 | the Third Sunday after the Transfiguration's readings on the Barekendan of the Assumption (#72 §5.2) | ≠ | ≠ | 08-07 | ≠ | ≠ | = | = | = | = | = | = | = | = | = | = | = | = |
-| 1 Timothy 4.12-5.10 | p460.016-017 | the day's: Isaiah 62.1-11; 2 Timothy 2.15-19; John 6.39-47 | the Barekendan of the Catechumens' fast reads the Second Sunday after the Nativity's (p460.012), not its own proper (p462.038-049), with the Barekendan's hymns (#72 §5.2 pattern) | ≠ | = | ≠ | ≠ | = | = | ≠ | = | 01-25 | ≠ | = | = | = | = | = | = | = |
+| 1 Timothy 4.12-5.10 | p460.016-017 | the day's: Isaiah 61.10-62.9; 2 Timothy 2.15-26; John 6.15-21 | the Barekendan of the Catechumens' fast reads the Second Sunday after the Nativity's (p460.012), not its own proper (p462.038-049), with the Barekendan's hymns (#72 §5.2 pattern) | ≠ | = | ≠ | ≠ | = | = | ≠ | = | 01-25 | ≠ | = | = | = | = | = | = | = |
 | 2 Timothy 2.15-19 | p460.034-035 | the day's: Isaiah 63.7-18; 2 Timothy 3.1-12; John 6.22-38 | the Sundays run on from the Barekendan: the Third Sunday's (#72 §5.2 pattern) | = | ≠ | ≠ | = | ≠ | ≠ | = | = | 02-01 | = | = | = | = | = | = | = | = |
-| 2 Timothy 3.1-12 | p464.031 | the day's: Isaiah 61.10-62.9; 2 Timothy 2.15-26; John 6.15-21 | the Sundays run on from the Barekendan: the Sunday after St. Sargis's (p464.026) (#72 §5.2 pattern) | ≠ | = | = | ≠ | = | = | · | ≠ | 02-08 | · | = | ≠ | = | = | = | = | = |
-| Acts 4.13-31 | p485.069-070 | the day's: Acts 3.22-4.12; James 1.1-12; Luke 24.36-40 | the Genocide martyrs (canonized 2015), whom the print predates: Acts 4.13-31, James 1.13-27, Matthew 5.1-12, as Antelias prints on April 24, 2025; the engine reads the day's | = | = | = | = | = | = | · | ≠ | 04-24 | · | ≠ | · | · | · | · | · | = |
+| 2 Timothy 3.1-12 | p464.031 | the day's: Isaiah 63.18-64.12; Titus 1.1-11; John 7.37-52 | the Sundays run on from the Barekendan: the Sunday after St. Sargis's (p464.026) (#72 §5.2 pattern) | ≠ | = | = | ≠ | = | = | · | ≠ | 02-08 | · | = | ≠ | = | = | = | = | = |
 | Isaiah 5.1-10 | p518.053 | the day's: Isaiah 7.1-9; 1 Corinthians 13.11-14.5; Mark 2.1-12 | the Sundays run on from the Barekendan: the Third Sunday's (#72 §5.2) | ≠ | ≠ | 08-07 | ≠ | ≠ | = | = | = | = | = | = | = | = | = | = | = | = |
-| Isaiah 58.13-59.7 | p460.013-015 | the day's: Isaiah 62.1-11; 2 Timothy 2.15-19; John 6.39-47 | the Barekendan of the Catechumens' fast reads the Second Sunday after the Nativity's (p460.012), not its own proper (p462.038-049), with the Barekendan's hymns (#72 §5.2 pattern) | ≠ | = | ≠ | ≠ | = | = | ≠ | = | 01-25 | ≠ | = | = | = | = | = | = | = |
+| Isaiah 58.13-59.7 | p460.013-015 | the day's: Isaiah 61.10-62.9; 2 Timothy 2.15-26; John 6.15-21 | the Barekendan of the Catechumens' fast reads the Second Sunday after the Nativity's (p460.012), not its own proper (p462.038-049), with the Barekendan's hymns (#72 §5.2 pattern) | ≠ | = | ≠ | ≠ | = | = | ≠ | = | 01-25 | ≠ | = | = | = | = | = | = | = |
 | Isaiah 62.1-11 | p460.032-033 | the day's: Isaiah 63.7-18; 2 Timothy 3.1-12; John 6.22-38 | the Sundays run on from the Barekendan: the Third Sunday's (#72 §5.2 pattern) | = | ≠ | ≠ | = | ≠ | ≠ | = | = | 02-01 | = | = | = | = | = | = | = | = |
-| Isaiah 63.7-9 |  | the day's: Isaiah 61.10-62.9; 2 Timothy 2.15-26; John 6.15-21 | the Sundays run on from the Barekendan: the Sunday after St. Sargis's (p464.026) (#72 §5.2 pattern) | ≠ | = | = | ≠ | = | = | · | ≠ | 02-08 | · | = | ≠ | = | = | = | = | = |
-| James 1.13-27 | p485.072-073 | the day's: Acts 3.22-4.12; James 1.1-12; Luke 24.36-40 | the Genocide martyrs (canonized 2015), whom the print predates: Acts 4.13-31, James 1.13-27, Matthew 5.1-12, as Antelias prints on April 24, 2025; the engine reads the day's | = | = | = | = | = | = | · | ≠ | 04-24 | · | ≠ | · | · | · | · | · | = |
-| John 3.13-21 | p460.018-019, p489.070, p531.048-049, p532.025-026 | the day's: Isaiah 62.1-11; 2 Timothy 2.15-19; John 6.39-47 | the Barekendan of the Catechumens' fast reads the Second Sunday after the Nativity's (p460.012), not its own proper (p462.038-049), with the Barekendan's hymns (#72 §5.2 pattern) | ≠ | = | ≠ | ≠ | = | = | ≠ | = | 01-25 | ≠ | = | = | = | = | = | = | = |
-| John 6.22-38 | p464.033-034, p491.078 | the day's: Isaiah 61.10-62.9; 2 Timothy 2.15-26; John 6.15-21 | the Sundays run on from the Barekendan: the Sunday after St. Sargis's (p464.026) (#72 §5.2 pattern) | ≠ | = | = | ≠ | = | = | · | ≠ | 02-08 | · | = | ≠ | = | = | = | = | = |
+| Isaiah 63.7-9 |  | the day's: Isaiah 63.18-64.12; Titus 1.1-11; John 7.37-52 | the Sundays run on from the Barekendan: the Sunday after St. Sargis's (p464.026) (#72 §5.2 pattern) | ≠ | = | = | ≠ | = | = | · | ≠ | 02-08 | · | = | ≠ | = | = | = | = | = |
+| John 3.13-21 | p460.018-019, p489.070, p531.048-049, p532.025-026 | the day's: Isaiah 61.10-62.9; 2 Timothy 2.15-26; John 6.15-21 | the Barekendan of the Catechumens' fast reads the Second Sunday after the Nativity's (p460.012), not its own proper (p462.038-049), with the Barekendan's hymns (#72 §5.2 pattern) | ≠ | = | ≠ | ≠ | = | = | ≠ | = | 01-25 | ≠ | = | = | = | = | = | = | = |
+| John 6.22-38 | p464.033-034, p491.078 | the day's: Isaiah 63.18-64.12; Titus 1.1-11; John 7.37-52 | the Sundays run on from the Barekendan: the Sunday after St. Sargis's (p464.026) (#72 §5.2 pattern) | ≠ | = | = | ≠ | = | = | · | ≠ | 02-08 | · | = | ≠ | = | = | = | = | = |
 | John 6.39-47 | p460.037-038 | the day's: Isaiah 63.7-18; 2 Timothy 3.1-12; John 6.22-38 | the Sundays run on from the Barekendan: the Third Sunday's (#72 §5.2 pattern) | = | ≠ | ≠ | = | ≠ | ≠ | = | = | 02-01 | = | = | = | = | = | = | = | = |
 | Mark 6.7-13 | p492.011-012 | Mark 6.6-13 | begins after the print's number; 6.6 stands (#72 decision 9) | · | · | · | 09-02 | · | · | · | · | · | · | · | · | · | = | · | · | · |
 | Matthew 19.3-12 | p518.057-058 | the day's: Isaiah 7.1-9; 1 Corinthians 13.11-14.5; Mark 2.1-12 | the Sundays run on from the Barekendan: the Third Sunday's (#72 §5.2) | ≠ | ≠ | 08-07 | ≠ | ≠ | = | = | = | = | = | = | = | = | = | = | = | = |
-| Matthew 5.1-12 | p464.091-092, p485.066-067, p485.075-076, p485.083-084, p486.008-009, p526.020-021, p536.035, p546.067 | the day's: Acts 3.22-4.12; James 1.1-12; Luke 24.36-40 | the Genocide martyrs (canonized 2015), whom the print predates: Acts 4.13-31, James 1.13-27, Matthew 5.1-12, as Antelias prints on April 24, 2025; the engine reads the day's | = | = | = | = | = | ≠ | · | · | 04-24 | · | ≠ | · | · | · | · | · | = |
 
 ## question (18)
 
@@ -304,7 +328,7 @@ Classes:
 | Mark 4.35-41 | p526.001 | Mark 4.35-40 | the 1895 numbering (#72 §3) | 08-30 | 08-29 | 08-28 | 08-27 | 09-01 | 08-31 | ≠ | ≠ | ≠ | = | = | = | = | = | = | = | ≠ |
 | Mark 6.7-13 | p492.011-012 | Mark 6.7-13 |  | 05-08 | 04-30 | 05-13 | 05-05 | 04-26 | 05-16 | · | · | · | · | · | · | · | · | · | · | = |
 | Luke 12.4-9 | p542.091-092 | Luke 12.4-8 | the Sukiasians' Gospel by another verse division (#72 §3) | 02-11 | 02-02 | · | 02-07 | 01-30 | 02-18 | · | · | · | · | · | · | · | · | · | · | ≠ |
-| Isaiah 13.2-11 | p527.055-056 | Isaiah 13.1-11 | begins at the incipit's words, after the heading verse; Antelias from 2023 (#72 §3) | = | ≠ | ≠ | 09-10 | 09-08 | 09-07 | ≠ | ≠ | ≠ | = | ≠ | = | = | = | = | = | ≠ |
+| Romans 13.11-14.26 | p466.064-065 | Romans 13.11-14.25 | Nor Ejmiatsin's numbering of the print's verses: in the 1895 Bible 14:25 ends «…ամէն», the print's «վ. 25» | = | · | = | = | = | = | = | = | = | = | = | = | 02-27 | 02-19 | 02-11 | 03-02 | · |
 | 2 Timothy 4.8-22 | p465.002-003 | 2 Timothy 4.8-22 |  | = | 02-05 | = | = | = | = | · | · | · | · | · | · | · | · | · | · | 02-05 |
 | Song of Solomon 8.6 |  | the day's: Song of Solomon 4.9-15, Song of Solomon 9.6; Isaiah 7.10-16; Galatians 3.29-4.7; Luke 2.1-7 | the addition's sixth verse, served as 9.6 (#72 §5.6) | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | 08-14 08-20 | = | = | = | = | = | = | = |
 | Isaiah 48.17-21 | p527.013 | Isaiah 48.17-21 |  | = | = | = | = | = | = | · | · | · | · | · | · | · | · | · | · | 11-15 |

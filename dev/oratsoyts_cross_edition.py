@@ -136,15 +136,24 @@ def items_of(day: dict, e: dict) -> list[dict]:
 
 
 def gather(paths: list[Path]) -> tuple[list[str], dict, dict]:
-    """(edition codes, groups, per-edition day status by observance id)."""
+    """(edition codes, groups, per-edition day status by observance id). An edition that
+    prints no readings (Etchmiadzin 2017 and 2018) is left out, with a note on stderr."""
     codes, groups, status = [], {}, {}
     for path in paths:
         code, _ = edition_of(path)
-        codes.append(code)
-        raw = v.read_edition(path)
         year = int(re.search(r"\b(19|20)\d\d\b", path.stem).group())
+        try:
+            days = v.parse(v.read_edition(path), year)
+        except v.NeedsPyMuPDF as e:
+            sys.exit(str(e))
+        except ValueError as e:      # no Jan 1 found, or the days out of order
+            sys.exit(f"{path}: {e}")
+        if all(d["readings"] is None for d in days):
+            print(f"{path}: no day prints readings; left out", file=sys.stderr)
+            continue
+        codes.append(code)
         st = status.setdefault(code, collections.defaultdict(list))
-        for day in v.parse(raw, year):
+        for day in days:
             if day["readings"] is None:
                 continue
             e = compute_armenian_lectionary(day["date"])
@@ -155,14 +164,18 @@ def gather(paths: list[Path]) -> tuple[list[str], dict, dict]:
             for i in items:
                 g = groups.setdefault((i["cal"], i["engine"]), {
                     "cal": i["cal"], "engine": i["engine"], "base": i["base"], "days": [],
-                    "oids": set(), "ours": None})
+                    "oids": set(), "ours": {}})
                 g["days"].append(ed_day)
                 g["oids"].add(oid)
-                if g["ours"] is None:
-                    mid = [s for s in e.get("Services") or [] if s["id"] == "midday"]
-                    idx = [x["index"] for s in mid for x in s["readings"]] or range(len(e["ReadingsRefs"]))
-                    g["ours"] = "; ".join(e["ReadingsRefs"][j]["printed"] for j in idx)
+                g["ours"][ed_day] = midday(e)
     return codes, groups, status
+
+
+def midday(e: dict) -> str:
+    """The engine's Midday readings for a day (all its readings if no service is given)."""
+    mid = [s for s in e.get("Services") or [] if s["id"] == "midday"]
+    idx = [x["index"] for s in mid for x in s["readings"]] or range(len(e["ReadingsRefs"]))
+    return "; ".join(e["ReadingsRefs"][j]["printed"] for j in idx)
 
 
 def cell(g: dict, code: str, status: dict) -> str:
@@ -184,6 +197,7 @@ def build(paths: list[Path]) -> tuple[str, list[str]]:
     codes, groups, status = gather(paths)
     rows, unclassified = [], []
     tally = collections.defaultdict(collections.Counter)
+    day_tally = collections.defaultdict(lambda: collections.defaultdict(set))
     for g in groups.values():
         # One table row per (group, class row), so a citation classed by day splits cleanly.
         by_class = collections.defaultdict(list)
@@ -193,6 +207,7 @@ def build(paths: list[Path]) -> tuple[str, list[str]]:
             if not g["base"] and r is None:
                 unclassified.append(f"{d} {g['cal']!r} (engine {g['engine']!r})")
             tally[d.split(":")[0]][c or "unclassified"] += 1
+            day_tally[d.split(":")[0]][c or "unclassified"].add(d)
             by_class[(c, r["note"] if r else "", r["lines"] if r else "",
                       r["ref"] if r else "")].append(d)
         for (c, note, extra, ref), days in by_class.items():
@@ -213,8 +228,8 @@ def build(paths: list[Path]) -> tuple[str, list[str]]:
         "A row is one citation a calendar prints that is not among the engine's readings that",
         "day, counted once across years and editions. **Print** is the Տօնացոյց's line for the",
         "reading (`docs/sources/print-citations.tsv`), **Ours** what the engine serves: the",
-        "overlapping citation, or the day's Midday readings where none overlaps (for the first",
-        "day listed). Each edition's column gives the dates (MM-DD) it prints the row's",
+        "overlapping citation, or the day's Midday readings where none overlaps (on the row's",
+        "first day). Each edition's column gives the dates (MM-DD) it prints the row's",
         "citation; `=` that it prints the same day (by its first observance) and agrees with",
         "the engine there; `≠` that it prints the day otherwise; `·` that it prints no readings",
         "for it. Editions: " + ", ".join(codes) + " (A Antelias, E Etchmiadzin, C Constantinople;",
@@ -236,6 +251,14 @@ def build(paths: list[Path]) -> tuple[str, list[str]]:
         tot.update(t)
     out.append("| **All** | " + " | ".join(f"**{tot[c]}**" for c in CLASSES)
                + f" | **{sum(tot.values())}** |")
+    out += ["", "## Days by edition and class", "",
+            "A day counts once in each class its citations show (a day can show two).", "",
+            "| Edition | " + " | ".join(CLASSES) + " | Disagreeing days |",
+            "|---|" + "---:|" * (len(CLASSES) + 1)]
+    for code in codes:
+        t = day_tally[code]
+        out.append(f"| {code} | " + " | ".join(str(len(t[c])) if t[c] else "" for c in CLASSES)
+                   + f" | {len(set().union(*t.values())) if t else 0} |")
     for c in order:
         part = [r for r in rows if r[0] == c]
         if not part:
@@ -244,7 +267,7 @@ def build(paths: list[Path]) -> tuple[str, list[str]]:
                 "| Calendar | Print | Ours | Note | " + " | ".join(codes) + " |",
                 "|---|---|---|---|" + "---|" * len(codes)]
         for _, g, sub, pl, note, ref in part:
-            ours = g["engine"] or f"the day's: {g['ours']}"
+            ours = g["engine"] or f"the day's: {g['ours'][sub['days'][0]]}"
             note = note + (f" ({ref})" if ref else "")
             out.append(f"| {g['cal']} | {pl} | {ours} | {note} | "
                        + " | ".join(cell(sub, code, status) for code in codes) + " |")

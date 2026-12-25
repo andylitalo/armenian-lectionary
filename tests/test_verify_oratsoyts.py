@@ -4,10 +4,15 @@ record (`dev/oratsoyts_cross_edition.py`, `docs/verification/oratsoyts-classes.t
 The publishers' text is not committed, so every calendar here is synthetic: day headers
 and citations written for the test, in the calendars' format. Needs no cache.
 """
+import builtins
 import datetime
 import os
 import sys
+import tempfile
+import types
 import unittest
+from pathlib import Path
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -59,10 +64,59 @@ class TestParse(unittest.TestCase):
         with self.assertRaises(v.OutOfOrder):
             v.parse(calendar(numbers=numbers), YEAR)
 
+    def test_the_limit_is_five_misnumbered_days(self):
+        def misnumbered(n):
+            numbers = list(range(1, 15))
+            for k in range(n):
+                numbers[2 + 2 * k] = 30     # a day number no early-January day has
+            return calendar(numbers=numbers)
+        self.assertEqual(v.MAX_MISNUMBERED, 5)
+        days = v.parse(misnumbered(5), YEAR)
+        self.assertEqual(sum(bool(d["problems"]) for d in days), 5)
+        with self.assertRaises(v.OutOfOrder):
+            v.parse(misnumbered(6), YEAR)
+
     def test_rubrics_alone_leave_nothing_to_compare(self):
         days = v.parse(calendar(readings="Ճշ. ընթ. (Առաւօտեանն է)։"), YEAR)
         self.assertIsNone(days[0]["readings"])
         self.assertEqual(days[0]["rubrics"], ["Առաւօտեանն է"])
+
+
+class TestReadEdition(unittest.TestCase):
+    def setUp(self):
+        self._saved = sys.modules.get("oratsoyts_pdf", ...)
+
+    def tearDown(self):
+        if self._saved is ...:
+            sys.modules.pop("oratsoyts_pdf", None)
+        else:
+            sys.modules["oratsoyts_pdf"] = self._saved
+
+    def test_a_pdf_goes_through_the_extractor(self):
+        fake = types.ModuleType("oratsoyts_pdf")
+        fake.extract = lambda path: f"text of {path.name}"
+        sys.modules["oratsoyts_pdf"] = fake
+        self.assertEqual(v.read_edition(Path("2025.pdf")), "text of 2025.pdf")
+
+    def test_a_pdf_without_pymupdf_says_what_to_do(self):
+        sys.modules.pop("oratsoyts_pdf", None)
+        real_import = builtins.__import__
+
+        def no_fitz(name, *args, **kwargs):
+            if name == "fitz":
+                raise ModuleNotFoundError("No module named 'fitz'", name="fitz")
+            return real_import(name, *args, **kwargs)
+        with mock.patch("builtins.__import__", no_fitz):
+            with self.assertRaises(v.NeedsPyMuPDF) as cm:
+                v.read_edition(Path("2025.pdf"))
+        self.assertIn("PyMuPDF", str(cm.exception))
+        self.assertIn("2025.pdf", str(cm.exception))
+
+    def test_a_text_is_read_as_it_is(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "2025.txt"
+            path.write_text("Օրացոյց", encoding="utf-8")
+            self.assertEqual(v.read_edition(path), "Օրացոյց")
 
 
 class TestParseCitations(unittest.TestCase):
