@@ -36,6 +36,27 @@ class TestReadingsAPI(unittest.TestCase):
                 self.assertEqual(mode, expected)
                 self.assertIs(type(mode["Number"]), int)
 
+    def test_calendar_object_survives_json_boundary_in_both_languages(self):
+        expected = {
+            "weekday": "Monday",
+            "is_sunday": False,
+            "is_dominical": True,
+            "is_fast_day": False,
+            "fast_context": None,
+            "is_saints_day": False,
+            "saint_classes": [],
+            "is_cross_feast": False,
+            "is_marian_feast": True,
+            "is_memorial": True,
+        }
+        for language in ("en", "hy"):
+            with self.subTest(language=language):
+                response = self.client.get(
+                    "/readings?date=2026-08-17&language=" + language
+                )
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.get_json()["Calendar"], expected)
+
     def test_observance_ids_survive_json_boundary_and_do_not_vary_by_language(self):
         expected = [
             "eleventh_sunday_of_the_holy_cross", "presentation_of_the_holy_mother",

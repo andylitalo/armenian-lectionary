@@ -41,6 +41,17 @@ of the Fast of Advent", as on the fast's other days; the Armenian is unchanged. 
 redirects onto three of these ids now point at the new ids, so `demetrios_the_martyr_and`,
 `feast_of_dedication_of` and `feast_of_holy_church` resolve in one lookup too.
 
+### Added
+- **`"Calendar"`: facts about the date**, language-independent: `weekday`, `is_sunday`,
+  `is_dominical`, `is_fast_day`, `fast_context`, `is_saints_day`, `saint_classes`,
+  `is_cross_feast`, `is_marian_feast`, `is_memorial`. They are the inputs to a service's
+  decision tree and select no propers; several may be true on one day. `is_fast_day` follows
+  inferred rule IR-25, and `is_dominical` the days the Mother See's Ժամագիրք (2016) names.
+  `saint_classes`, and `is_dominical` on the weekdays that book does not name, are provisional.
+  Every key is defined in `docs/calendar-characteristics.md`, with a draft of the complete set.
+- A development-only audit of `Calendar` against thirteen Etchmiadzin Օրացոյցներ (4,748 days;
+  2013–2020, 2022–2026), distilled into an offline CI fixture of 3,515 days.
+
 ### Changed
 - **The Conception (Dec 9) on a Wednesday is read alone**: the feast's four, without the
   Wednesday's 2 Thessalonians 2.1–16 and Luke 14.25–27 (p546.051–056). Inferred rule

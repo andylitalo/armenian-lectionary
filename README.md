@@ -280,6 +280,18 @@ curl "https://lectionary.andylitalo.com/readings?date=2026-06-01"
     "Tone": "ԱԿ",
     "Number": 2
   },
+  "Calendar": {
+    "weekday": "Monday",
+    "is_sunday": false,
+    "is_dominical": false,
+    "is_fast_day": false,
+    "fast_context": null,
+    "is_saints_day": true,
+    "saint_classes": ["martyr", "virgin", "hripsimian"],
+    "is_cross_feast": false,
+    "is_marian_feast": false,
+    "is_memorial": false
+  },
   "ReadingsList": ["Proverbs 31.29-31", "Isaiah 61.10-62.3",
                    "Romans 15.30-16.2", "Matthew 10.26-33"],
   "ReadingsRefs": [
@@ -679,9 +691,8 @@ commemorations; the other 101 are bare position labels, carried on 2,534 days.
 
 Both marks are **per-observance, not per-date**. `is_fast` does not answer "is this date a
 fast day": the two differ on the 695 days in range where some of the day's observances
-are fasts and some are not (on 614 of them one of the others is a commemoration), and
-deciding the date needs feast/fast precedence rules this engine does not
-implement. Likewise **5,070 of the 9,861 days in range carry no `is_comm` component at
+are fasts and some are not (on 614 of them one of the others is a commemoration). For the
+date, read [`Calendar.is_fast_day`](#calendar-facts-about-the-date). Likewise **5,070 of the 9,861 days in range carry no `is_comm` component at
 all** — the weekly Wed/Fri fast alone is 1,334 — because those days commemorate nobody, so
 an empty result there is a normal answer, not an error. A Holy Week day-name is a fast and
 not a commemoration for the same reason: what the day commemorates is a separate component
@@ -693,6 +704,55 @@ the festal seasons lift the weekly fast (it returns on the Wednesday and Friday 
 Ascension, `Forty Sixth day of Eastertide — Wednesday Fast`); and five feasts lift it on an
 ordinary Wednesday or Friday (the Presentation, the Birth and Conception of the Mother of God,
 the Exaltation's Wednesday and Friday). The deprecated `fast_day` id is never served.
+
+### Calendar: facts about the date
+
+`"Calendar"` gives the facts of the **date**, beside the per-observance marks above. They are
+what a client needs to enter the decision tree of a service (the daily offices, the Divine
+Liturgy). It does **not** select a hymn, a Trisagion, a litany or any other proper.
+
+```python
+>>> compute_armenian_lectionary(datetime.date(2026, 6, 1))["Calendar"]
+{'weekday': 'Monday', 'is_sunday': False, 'is_dominical': False, 'is_fast_day': False,
+ 'fast_context': None, 'is_saints_day': True,
+ 'saint_classes': ['martyr', 'virgin', 'hripsimian'],
+ 'is_cross_feast': False, 'is_marian_feast': False, 'is_memorial': False}
+```
+
+- **`is_fast_day`** says the calendar keeps the date as a fast day: every day but Sunday
+  inside a named fast, Great Lent or Holy Week, and the weekly fast where
+  [IR-25](docs/sources/inferred-rules.md#ir-25) marks it. **`fast_context`** names the fast:
+  `null`, `weekly_fast`, `great_lent`, `holy_week`, or `fast_of_…` (`catechumens`,
+  `prophet_elijah`, `saint_gregory`, `transfiguration`, `assumption`, `holy_cross`,
+  `varaga_cross`, `advent`, `saint_james`, `nativity`). A Sunday in Great Lent has
+  `fast_context: "great_lent"` and `is_fast_day: false`.
+- **`saint_classes`** holds any of `archangel`, `apostle`, `prophet`, `forefather`,
+  `martyr`, `hierarch`, `vartapet`, `monastic`, `virgin`, `king`, `illuminator`,
+  `hripsimian`. `[]` on a saints' day means no class is
+  established: use the general saints' branch. **Provisional**: the classes follow the titles
+  and are not yet reviewed saint by saint.
+- **`is_dominical`** follows the days the Mother See's Ժամագիրք (2016) names. It is
+  **provisional** on the weekdays that book does not name, such as those of Eastertide.
+- **`is_memorial`** is the remembrance of the dead (with Vardanants), not every title that
+  says "Remembrance".
+
+The facts are independent, not a priority list: several can be true on one day, and the client
+decides which governs. The values are the same in `en` and `hy`. A later release may add
+keys, so skip the ones you do not know. `Calendar` is `null` when `Observances` is `[]`.
+Every key is defined, with its authority, in
+[`docs/calendar-characteristics.md`](docs/calendar-characteristics.md).
+
+The development-only corpus audit can be regenerated when the reviewed PDFs are present:
+
+```bash
+python -m dev.oratsouyts.pipeline --source-dir "/path/to/calendars"
+```
+
+The exact 13-source inventory is locked by full hashes in
+`dev/oratsouyts/source_manifest.json`. The command compares independent Poppler layout and
+raw-order extractions, rejects incomplete or shifted date runs, regenerates the coverage
+and reconciliation reports, and updates a compact source-positive CI fixture. Verbose
+page evidence stays under ignored `.work/oratsouyts/`; none is imported by the library.
 
 An unparseable date returns HTTP 400. `GET /` returns usage JSON, and
 `GET /health` returns `{"status": "ok"}` for liveness checks.
@@ -823,6 +883,7 @@ Scales to zero (~$0/month at < 1000 req/day). A custom domain is attached via
 | `armenian_lectionary/engine.py` | Offline engine: calendar coordinates, the tier ladder and table lookup, and the response. Public entry: `compute_armenian_lectionary`. |
 | `armenian_lectionary/cli.py` | `armenian-lectionary` console entry point. |
 | `armenian_lectionary/observance_catalog.py`, `observance_name.py` | The observance catalog (ids, names, marks) and a day's name as an ordered list of observances. |
+| `armenian_lectionary/calendar_facts.py` | The observance ids behind the date-level facts of `Calendar`. |
 | `armenian_lectionary/print_citations.py` | The print's citations served in place of the source's (`printed`). |
 | `armenian_lectionary/alignment.py` | The 1895 bases served in `ReadingsList` and `citation`, `mid_verse`, and the KJV and Nor Ejmiatsin ranges in `alignment`. |
 | `armenian_lectionary/reading_services.py` | Which service and part each reading is read in (`Services`). |

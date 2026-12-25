@@ -22,6 +22,7 @@ with no install step.
 | `armenian_lectionary/cli.py` | `armenian-lectionary` console entry point (`main()`). |
 | `armenian_lectionary/observance_catalog.py` | `ObservanceCatalog` — `id -> {en, hy, is_fast}` plus the reverse indexes (`id_of`, `names_for`, `text_of`) and the `fast_ids` set, all built in its constructor so they cannot go stale, and `own_day_cache`, the engine's per-liturgical-year own-day scan held per instance. `engine._OBSERVANCE_CATALOG` is one of these. Reads dict-like (`[]`, `.get`, `.items()`, `in`); never written in place. |
 | `armenian_lectionary/observance_name.py` | `ObservanceName` — the ordered components of a day's name, and the **only** place the ` — ` component separator is spelled at runtime. Owns the encoding (split/join, drop sets, placement, immutability); holds no domain opinion, so predicates like `engine._is_position_component` are passed in. See "A day's name is a list, not a string" below. |
+| `armenian_lectionary/calendar_facts.py` | The observance-id tables behind `Calendar` (`SAINT_CLASSES`, `CROSS_FEASTS`, `MARIAN_FEASTS`, `MEMORIALS`, `DOMINICAL_OBSERVANCES`, `WEEKLY_FASTS`). The date arithmetic is in `engine.py`. |
 | `armenian_lectionary/data/lectionary_data.json` | Embedded, cross-year-validated readings table (shipped; loaded once at import). |
 | `armenian_lectionary/data/{second_volume_cycles,saint_readings,saint_schedule,continua_sequence}.json` | Shipped source-derived saint & continua data feeding the `second-volume-cycle` and `generative-continua` tiers (Tōnats'oyts Second Volume laydown + Fast-of-Assumption continua). Loaded at import; each degrades to `{}` if absent. |
 | `armenian_lectionary/data/renamed_ids.json` | `{old id: current id}` for every id a release renamed or merged: the `"renamed to"` / `"merged into"` redirects of `dev/build_observance_catalog._RETIRED_IDS`, written by that build, each resolving in one lookup. Shipped for consumers migrating stored ids; nothing at runtime reads it. |
@@ -513,8 +514,8 @@ Working rules:
 
 - **A new observance attribute is a new key in the entry, never a new top-level field.**
   If it answers a question about one canon, it goes here; if it is a fact about the *date*,
-  it belongs in the `Calendar` object of PR #16 instead (weekday, `Is Sunday`,
-  `Is Fast Day`, fast context). The test is whether the fact would change if you deleted
+  it belongs in the `Calendar` object instead (`weekday`, `is_sunday`, `is_fast_day`,
+  `fast_context`; see "Date-level facts are in `Calendar`" below). The test is whether the fact would change if you deleted
   one of the day's observances.
 - **Never collapse independent marks into one `kind` enum.** `is_fast` and `is_comm`
   overlap on 7 ids; an enum would re-impose the false exclusivity that made "the
@@ -612,8 +613,8 @@ and a commemoration are both true, of different components.
 
 So `any(o["is_fast"] for o in Observances)` is not "today is a fast". Deciding whether the
 *date* is a fast needs the precedence rules for a feast and a fast colliding on one day,
-which this engine does not implement — consumers that need it (bahk does) have their own,
-and PR #16's `Calendar` object is where such a date-level fact would belong. Split over the
+which `Calendar.is_fast_day` applies (IR-25; see "Date-level facts are in `Calendar`" below);
+some consumers (bahk) still have their own. Split over the
 supported range: 3,351 days where every observance is a fast, 695 where some are, 5,815
 where none is.
 
@@ -750,6 +751,28 @@ nothing on them — but it must handle that as a normal case, not an error. Dist
 That 5,070 is ratcheted by `tests/test_observances.py`, not pinned as an equality: marking a
 further observance lowers it, and a *new* blank day means an observance lost its mark. Lower
 the ratchet when you mark one, never raise it.
+
+### Date-level facts are in `Calendar`
+
+`engine._calendar` builds `"Calendar"` from the date and the served `Observances` ids.
+
+- **Key every table on ids, never on names.** The tables are in
+  `armenian_lectionary/calendar_facts.py`. Its first version matched English titles, and
+  main's renames silently changed the facts of 2,894 days.
+- **A new commemoration must be classified**, or added to `OTHER_COMMEMORATIONS` in
+  `tests/test_calendar_attributes.py`; that test fails until it is.
+- **`is_fast_day` does not restate IR-25.** Outside a fast window it asks which weekly-fast id
+  the engine serves, so where the weekly fast is lifted is decided once, in the position
+  rules. In 1924–2532 it differs from `any(o["is_fast"])` only on Great Lent's Sundays (five a
+  year), whose observance is a fast while the day is not.
+- **`Calendar` is `None` on a day that did not resolve**, never a dict of `False`.
+- `is_dominical` follows the Ժամագիրք's list (`docs/sources/calendar-witnesses.md` §3).
+  `saint_classes`, and `is_dominical` on weekdays that list does not name, are provisional: `docs/calendar-characteristics.md`.
+- The audit against thirteen Etchmiadzin Օրացոյցներ is `python -m dev.oratsouyts.pipeline
+  --source-dir <dir>`. It checks only what an edition states, never what it omits. After a
+  change to the served facts, rerun it and review the diff of `reports/oratsouyts_*.md` and
+  the fixture; an accepted difference goes in
+  `dev/oratsouyts/runtime_reconciliation_allowlist.json`, with its reason.
 
 ### A day's name is a list, not a string
 

@@ -30,6 +30,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 from . import alignment as _alignment
+from . import calendar_facts as _calendar_facts
 from .book_names import served_citation, served_head, source_citation
 from .observance_catalog import ObservanceCatalog
 from .observance_name import OBSERVANCE_SEP, ObservanceName
@@ -3843,8 +3844,9 @@ def _localize(result: dict, language: str) -> dict:
 
     Only the *scraped* values are localized -- the feast (``Liturgical Day``) and the
     book names inside ``ReadingsList``. Provenance/metadata fields
-    (``Season``, ``Source``, ``Confidence``, ``Note``) stay in English; they are engine
-    annotations, not source data, and have no scraped Armenian form. ``ReadingsRefs``
+    (``Season``, ``Source``, ``Confidence``, ``Note``) and the canonical identifiers in
+    ``Calendar`` stay in English; they are engine annotations, not source data, and have
+    no scraped Armenian form. ``ReadingsRefs``
     is structured data -- its ``book``, ``citation``, ``printed`` and ``kind`` stay English
     regardless of ``language``; only its ``alignment`` (built with the response's
     ``language`` by :func:`_readings_refs`) varies. In ``Services`` only the service and part
@@ -3939,6 +3941,113 @@ def _serve_book_names(result: dict) -> dict:
 # Public API
 # --------------------------------------------------------------------------- #
 
+# ``Calendar``: facts about the DATE, beside the per-observance marks of ``Observances``. A
+# small set of routing facts, not a selector of service propers. The observance tables are
+# in calendar_facts.py, keyed on ids; what follows is the date arithmetic.
+_WEEKDAY_NAMES = (
+    "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
+)
+
+
+def _date_fast_context(target_date: datetime.date):
+    """Return a calendar-math fast window, independently of display-title rank.
+
+    Fixed or movable feasts can replace the English display title without erasing
+    the underlying fast. The windows agree with every fast day the thirteen audited
+    Etchmiadzin Oratsouyts editions print (reports/oratsouyts_coverage.md).
+    """
+    easter = calculate_gregorian_easter(target_date.year)
+    e_off = (target_date - easter).days
+    if -48 <= e_off <= -8:
+        return "great_lent"
+    if -7 <= e_off <= -1:
+        return "holy_week"
+    if -69 <= e_off <= -65:
+        return "fast_of_catechumens"
+    if 50 <= e_off <= 54:
+        return "fast_of_prophet_elijah"
+    if 71 <= e_off <= 75:
+        return "fast_of_saint_gregory"
+    if 92 <= e_off <= 96:
+        return "fast_of_transfiguration"
+
+    a = anchors(target_date.year)
+    if a["AS"] - datetime.timedelta(days=6) <= target_date <= (
+            a["AS"] - datetime.timedelta(days=2)):
+        return "fast_of_assumption"
+    if a["EX"] - datetime.timedelta(days=6) <= target_date <= (
+            a["EX"] - datetime.timedelta(days=2)):
+        return "fast_of_holy_cross"
+    if a["EX"] + datetime.timedelta(days=8) <= target_date <= (
+            a["EX"] + datetime.timedelta(days=12)):
+        return "fast_of_varaga_cross"
+    if a["HE"] < target_date <= a["HE"] + datetime.timedelta(days=5):
+        return "fast_of_advent"
+    if a["HE"] + datetime.timedelta(days=22) <= target_date <= (
+            a["HE"] + datetime.timedelta(days=26)):
+        return "fast_of_saint_james"
+    if ((target_date.month == 12 and target_date.day >= 30)
+            or (target_date.month == 1 and target_date.day <= 4)):
+        return "fast_of_nativity"
+    return None
+
+
+def _is_fast_day(target_date: datetime.date, ids: list, date_context) -> bool:
+    """Whether the date itself is a fast day.
+
+    Inside a fast window every day but Sunday is one, whatever feast falls on it (IR-25,
+    tier 1). Outside, the weekly fast is one where the engine serves it, so the feasts and
+    seasons that lift it (tiers 2 and 3) are decided once, by the position rules.
+    """
+    if date_context is not None:
+        return target_date.weekday() != 6
+    return any(i in _calendar_facts.WEEKLY_FASTS for i in ids)
+
+
+def _fast_context(date_context, is_fast_day: bool) -> Optional[str]:
+    """The fast the date belongs to. Great Lent holds its Sundays, which are not fast days;
+    a Sunday inside the Fast of the Nativity has no context."""
+    if date_context in ("great_lent", "holy_week"):
+        return date_context
+    if not is_fast_day:
+        return None
+    return date_context or "weekly_fast"
+
+
+def _calendar(target_date: datetime.date, observances: list) -> Optional[dict]:
+    """The ``Calendar`` of a date whose served ``Observances`` are ``observances``.
+
+    ``None`` when the day did not resolve (``Observances`` is ``[]``, as on a thin
+    checkout with no catalog): every fact but the weekday rests on the ids, and ``False``
+    would claim something the engine does not know.
+    """
+    if not observances:
+        return None
+    ids = [o["id"] for o in observances]
+    cross = any(i in _calendar_facts.CROSS_FEASTS for i in ids)
+    marian = any(i in _calendar_facts.MARIAN_FEASTS for i in ids)
+    classes = _calendar_facts.saint_classes(ids, target_date)
+    date_context = _date_fast_context(target_date)
+    fast_day = _is_fast_day(target_date, ids, date_context)
+    sunday = target_date.weekday() == 6
+    easter_offset = (target_date - calculate_gregorian_easter(target_date.year)).days
+    return {
+        "weekday": _WEEKDAY_NAMES[target_date.weekday()],
+        "is_sunday": sunday,
+        "is_dominical": (
+            sunday or cross or marian or 0 <= easter_offset <= 49
+            or any(i in _calendar_facts.DOMINICAL_OBSERVANCES for i in ids)),
+        "is_fast_day": fast_day,
+        "fast_context": _fast_context(date_context, fast_day),
+        "is_saints_day": classes is not None,
+        "saint_classes": classes or [],
+        "is_cross_feast": cross,
+        "is_marian_feast": marian,
+        "is_memorial": any(i in _calendar_facts.MEMORIALS for i in ids),
+    }
+
+
+# The Remembrance of the Armenian Genocide (1915) is a fixed CIVIL-date
 # The Remembrance of the Holy Martyrs of the Armenian Genocide is a fixed CIVIL-date
 # commemoration kept on April 24. The cross-year-validated table keys days by their
 # *liturgical* (Easter-offset) coordinate, so a genocide note baked into one key's
@@ -4650,8 +4759,8 @@ def compute_armenian_lectionary(target_date: datetime.date,
     or ``"hy"`` for Classical Armenian. In ``"hy"`` the feast (``Liturgical Day``) and
     the book names in ``ReadingsList`` come from sacredtradition.am
     (scraped offline into ``data/{feast,book}_names_hy.json``); any name with no known
-    Armenian form is left in English. Provenance fields stay English (see
-    :func:`_localize`).
+    Armenian form is left in English. Provenance fields and the canonical ``Calendar``
+    routing attributes stay English (see :func:`_localize`).
 
     ``ReadingsRefs`` gives every reading in ``ReadingsList`` as a structured
     ``{"book", "start_chapter", "start_verse", "end_chapter", "end_verse", "citation",
@@ -4704,10 +4813,14 @@ def compute_armenian_lectionary(target_date: datetime.date,
                    in the calendar (see "Commemorations are marked per observance id")
 
     Neither is the other's negation: they are both true on a named Lenten Sunday and both
-    false on an ordinal-day label. Nor are they claims about the DATE -- ``is_fast`` says nothing
-    about whether today is a fast day, which needs the feast/fast precedence rules this
-    engine does not implement, and which 701 days in range answer differently from any
-    single component. **A new observance attribute is a new key here, never a new field.**
+    false on an ordinal-day label. Nor are they claims about the DATE: whether today is a fast
+    day is ``Calendar["is_fast_day"]``. **A new observance attribute is a new key here, never a new field.**
+
+    ``Calendar`` holds the facts of the DATE, language-independent: ``weekday``,
+    ``is_sunday``, ``is_dominical``, ``is_fast_day``, ``fast_context``, ``is_saints_day``,
+    ``saint_classes``, ``is_cross_feast``, ``is_marian_feast`` and ``is_memorial``. They are
+    independent, and several may be true at once. It is ``None`` when ``Observances`` is
+    ``[]``. Each key is defined in ``docs/calendar-characteristics.md``.
 
     ``ObservanceIds`` is the id projection of ``Observances`` -- the same ids, in the same
     order, kept as its own field because it is the published 2.0.0 key.
@@ -4756,6 +4869,7 @@ def compute_armenian_lectionary(target_date: datetime.date,
     # language (see tests.test_observance_ids.TestObservanceIdsAreLanguageIndependent).
     result["Observances"] = _observances(result["Liturgical Day"])
     result["ObservanceIds"] = _ids_of(result["Observances"])
+    result["Calendar"] = _calendar(target_date, result["Observances"])
     # A joined day's second proper, by an inferred rule (IR-4, IR-23, IR-24): keyed on the
     # ids, and read by every register after it.
     _serve_joined_days(result)
