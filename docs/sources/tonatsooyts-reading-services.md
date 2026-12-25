@@ -203,8 +203,10 @@ it. Both come with #81 and its approved follow-up.
   may have no Bible reference (a refrain, a hymn text that is not scripture).
   `Calendar` (top level) is reserved for facts about the date (whether it is a fast day
   and which fast; more may follow): one object with snake_case keys. A fact about one
-  observance comes as a new key in its `Observances` entry, never in `Calendar`. No
-  response uses a reserved name today (`tests/test_reading_services.py`,
+  observance comes as a new key in its `Observances` entry, never in `Calendar`.
+  `NonScriptureReadings` (top level) and `non_scripture_readings` (in a group) are
+  reserved for the readings the print appoints that are not scripture (#135). No response
+  uses a reserved name today (`tests/test_reading_services.py`,
   `test_the_reserved_names_are_served_nowhere`).
 - **A group may have no readings, and new groups may appear** on a day, in the day's order,
   between the ones served today (a morning office with only psalms and hymns; a day with no
