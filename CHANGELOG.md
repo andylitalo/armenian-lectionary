@@ -301,7 +301,7 @@ redirects onto three of these ids now point at the new ids, so `demetrios_the_ma
   §7); Constantinople 2021, Etchmiadzin 2013–2019 and Antelias 1967 read (#104–#106, #110,
   #114–#116, #120, #125, #131, #133, #138).
 - **Seventeen official Օրացոյցներ compared with the engine, day by day** (#117): Antelias
-  2020–2025, Etchmiadzin 2013–2016 and 2019–2025, Constantinople 2021. Each difference is
+  2020–2025, Etchmiadzin 2013–2016, 2019, 2020 and 2022–2025, Constantinople 2021. Each difference is
   classed in `docs/verification/oratsoyts-classes.tsv` and laid out edition by edition in
   `oratsoyts-cross-edition.md`. Of the 757 disagreeing citations none is the engine's
   error: 48 copy a Տօնացոյց misprint, 162 are calendar misprints, 187 the publisher's own
@@ -310,8 +310,8 @@ redirects onto three of these ids now point at the new ids, so `demetrios_the_ma
 - **Joined saints' days keep IR-2**, the first canon's readings, following the Mother See
   (#136). Reading the second canon's Gospel instead would change 2,989 days (130); if it is
   ever adopted it is a change of readings, not of the response's shape.
-- IR-12's basis is restated (outside precedent and the print's lean, p622.060–062, not a
-  printed sentence), and the Antelias tally corrected (#91). `docs/sources/scan-pages.md`
+- IR-12's basis is restated (outside precedent and the Second Volume's move of Jonah off
+  February 14, p622.060–062, not a printed sentence), and the Antelias tally corrected (#91). `docs/sources/scan-pages.md`
   records that a line id's page is the scan page, four ahead of the printed number, but for
   two leaves bound out of order (#89).
 - Luke 8.40-47 (p541.036) is recorded as a misprint for 8.40-48, on the Ճաշոց's evidence;
