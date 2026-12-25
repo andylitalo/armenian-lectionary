@@ -521,8 +521,8 @@ evidence and a mapping to clients' service names are in
 #### `NonScriptureReadings`: the readings that are not scripture
 
 The print appoints seven readings that are not scripture (#135): the «Կտակ» of Great
-Friday, probably a homily; the Letter of Cyril on the Appearance of the Holy Cross; the
-Deaths of Zechariah and of Isaiah from the Յայսմաւուրք; two prophet readings the print
+Friday, probably a homily; the Letter of St. Cyril of Jerusalem on the Appearance of the
+Holy Cross; the Deaths of Zechariah and of Isaiah from the Յայսմաւուրք; two prophet readings the print
 says are not in the Bible, "from Hosea" and "from Jeremiah"; and the repose of St. John on
 the Sons of Thunder. They are never entries of `ReadingsList`, `ReadingsRefs` or
 `Services[].readings`. The engine serves each by reference only, never its text, in two
@@ -538,7 +538,7 @@ Both are `[]` on most days; each reading falls on one day a year (609 days in 19
    "non_scripture_readings": [{"index": 0, "after": 0, "part": null, "basis": "rubric"}]}
 ],
 "NonScriptureReadings": [
-  {"id": "death_of_zechariah", "name": "Death of Zechariah",
+  {"id": "death_of_zechariah", "name": "Death of the Prophet Zechariah",
    "source": {"work": "yaysmavurk", "date": "05-15"}}
 ]
 ```
@@ -547,7 +547,7 @@ Both are `[]` on most days; each reading falls on one day a year (609 days in 19
 |---|---|
 | `NonScriptureReadings[].id` | `testament_of_great_friday`, `letter_of_cyril_to_constantius`, `death_of_zechariah`, `hosea_oak_of_shiloh`, `jeremiah_hides_the_ark`, `death_of_isaiah` or `repose_of_john_the_evangelist`; ids never change |
 | `NonScriptureReadings[].name` | in `language`: the print's own words under `hy` (`Մահ Զաքարեայ`), their English under `en`. The two prophet readings keep the print's labels, `From Hosea` and `From Jeremiah` |
-| `NonScriptureReadings[].source` | `{work, date}`: `work` is `yaysmavurk` (the Յայսմաւուրք) or `chashots` (the Ճաշոց) and may grow; `date` is the Յայսմաւուրք's day (`"05-15"`), `null` for the Ճաշոց. The print names the work only for the Deaths and the two prophet readings; for the «Կտակ», the Letter of Cyril and the repose of St. John, `chashots` says the Ճաշոց prints the text at that point (for the «Կտակ», an identification by position only) |
+| `NonScriptureReadings[].source` | `{work, date}`: `work` is `yaysmavurk` (the Յայսմաւուրք) or `chashots` (the Ճաշոց) and may grow; `date` is the Յայսմաւուրք's day (`"05-15"`), `null` for the Ճաշոց. The print names the work only for the Deaths and the two prophet readings; for the «Կտակ», the Letter of St. Cyril of Jerusalem and the repose of St. John, `chashots` says the Ճաշոց prints the text at that point (for the «Կտակ», an identification by position only) |
 | `non_scripture_readings[].index` | the item's place in `NonScriptureReadings` |
 | `non_scripture_readings[].after` | the **position in the group's `readings` list** after which it is read, `null` before the first; never an index into `ReadingsRefs` (an index can occur twice in one group) |
 | `non_scripture_readings[].part`, `.basis` | as on a reading |
@@ -561,8 +561,8 @@ for s in reading["Services"]:
 - **`after` is a convenience** for placing the item among the group's scripture readings,
   not the authority on order. A later 3.x will add a group's `order` (reserved above),
   listing every item of every kind in the printed sequence, and that is what to follow once
-  it is served. On Easter+28 the print gives Psalm 96, then the Letter of Cyril, then
-  Galatians 6.14 (p492.039–042): once psalms are served, only `order` can say which of the
+  it is served. On Easter+28 the print gives Psalm 96, then the Letter of St. Cyril of
+  Jerusalem, then Galatians 6.14 (p492.039–042): once psalms are served, only `order` can say which of the
   two items that are not readings comes first. The Sons of Thunder is the same case
   (p548.084–086).
 - **The Sons of Thunder's `Services` is `morning`, then `midday`.** The morning has

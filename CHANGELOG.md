@@ -152,8 +152,8 @@ bahk pins `armenian-lectionary>=2.1.0,<2.2.0`, so it takes 2.2.0, 2.2.1 and 3.0.
 - **`NonScriptureReadings`, and `non_scripture_readings` in each `Services` group** (#135):
   the seven readings the print appoints that are not scripture, by reference only, never
   their text. They are the «Կտակ» of Great Friday (identified by position with the
-  Ճաշոց's homily of Jacob of Serug), the Letter of Cyril (Easter+28), the Deaths of
-  Zechariah (Easter+86) and Isaiah (Easter+102) from the Յայսմաւուրք, "From Hosea"
+  Ճաշոց's homily of Jacob of Serug), the Letter of St. Cyril of Jerusalem (Easter+28),
+  the Deaths of Zechariah (Easter+86) and Isaiah (Easter+102) from the Յայսմաւուրք, "From Hosea"
   (Easter+90) and "From Jeremiah" (Easter+97), which the print says are not in the Bible,
   and the repose of St. John (the Sons of Thunder). Each falls on 609 days (27). An item is
   `{id, name, source: {work, date}}`: `name` follows `language`, the Armenian being the

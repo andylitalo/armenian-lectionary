@@ -248,7 +248,7 @@ release before this one served them. Each falls on 609 days in 1924–2532 and 2
      {"index": 0, "after": 0, "part": null, "basis": "rubric"}]}
 ],
 "NonScriptureReadings": [
-  {"id": "death_of_zechariah", "name": "Death of Zechariah",
+  {"id": "death_of_zechariah", "name": "Death of the Prophet Zechariah",
    "source": {"work": "yaysmavurk", "date": "05-15"}}
 ]
 ```
@@ -268,8 +268,8 @@ release before this one served them. Each falls on 609 days in 1924–2532 and 2
 is not the authority on order. A later 3.x will add a group's `order` (reserved above),
 which lists every item of every kind, psalms included, in the printed sequence, and that is
 what a client should follow once it is served. `after` cannot do that job: on Easter+28 the
-print gives Psalm 96, then the Letter of Cyril, then Galatians 6.14 (p492.039–042), and once
-psalms are served only `order` can say which of the two items that are not readings comes
+print gives Psalm 96, then the Letter of St. Cyril of Jerusalem, then Galatians 6.14
+(p492.039–042), and once psalms are served only `order` can say which of the two items that are not readings comes
 first. The Sons of Thunder is the same case (the psalm «Դա՛րձ անձն իմ», then the reading,
 p548.078–086).
 
@@ -287,12 +287,12 @@ on every kind of day).
 | | id | Lines | Day | Service, part; place | `name` (en / hy) | `source` |
 |---|---|---|---|---|---|---|
 | a | `testament_of_great_friday` | p478.028–030 | Great Friday | morning, after John 18.28–19.16, the only reading there (`after: 0`) | Testament of Great Friday / Կտակ մեծի ուրբաթու | `chashots` |
-| b | `letter_of_cyril_to_constantius` | p492.040–041 | Easter+28, the Appearance of the Holy Cross | morning, `blessing_of_the_fields`; before Galatians 6.14–18, first in the group (`after: null`) | Letter of Cyril / Թուղթ Կիւրղի | `chashots` |
-| c | `death_of_zechariah` | p512.020–022 | Easter+86, St. Zechariah the Prophet | Midday, after Zechariah 3.7–4.9 (`after: 0`) | Death of Zechariah / Մահ Զաքարեայ | `yaysmavurk`, `05-15` |
+| b | `letter_of_cyril_to_constantius` | p492.040–041 | Easter+28, the Appearance of the Holy Cross | morning, `blessing_of_the_fields`; before Galatians 6.14–18, first in the group (`after: null`) | Letter of St. Cyril of Jerusalem / Թուղթ Կիւրղի | `chashots` |
+| c | `death_of_zechariah` | p512.020–022 | Easter+86, St. Zechariah the Prophet | Midday, after Zechariah 3.7–4.9 (`after: 0`) | Death of the Prophet Zechariah / Մահ Զաքարեայ | `yaysmavurk`, `05-15` |
 | d | `hosea_oak_of_shiloh` | p512.064–065 | Easter+90, the Twelve Apostles | Midday, after Exodus 15.23–27 (`after: 1`) | From Hosea / Մարգարէ Ովսէ | `chashots` |
 | e | `jeremiah_hides_the_ark` | p513.047–049 | Easter+97, the Old Ark | Midday, after 2 Samuel 6.12–19 (`after: 3`) | From Jeremiah / Մարգարէ Երեմիա | `chashots` |
-| f | `death_of_isaiah` | p516.087–089 | Easter+102, St. Isaiah the Prophet | Midday, after Isaiah 6.1–10 (`after: 0`) | Death of Isaiah the Prophet / Մահ Եսայեայ մարգարէի | `yaysmavurk`, `07-06` |
-| g | `repose_of_john_the_evangelist` | p548.084–086 | the Sons of Thunder, James and John | morning (`basis: "items"`, IR-13), a group of its own (`after: null`) | The Blessed One Was with the Brethren / Էր ընդ եղբարսն երանելին | `chashots` |
+| f | `death_of_isaiah` | p516.087–089 | Easter+102, St. Isaiah the Prophet | Midday, after Isaiah 6.1–10 (`after: 0`) | Death of the Prophet Isaiah / Մահ Եսայեայ մարգարէի | `yaysmavurk`, `07-06` |
+| g | `repose_of_john_the_evangelist` | p548.084–086 | the Sons of Thunder, James and John | morning (`basis: "items"`, IR-13), a group of its own (`after: null`) | Repose of St. John the Evangelist / Էր ընդ եղբարսն երանելին | `chashots` |
 
 The evidence, reading by reading. Ճաշոց places are line ids of the Jerusalem 1967 Ճաշոց's
 machine draft ("Ճաշոց PDF"); its text is not quoted here.
@@ -332,9 +332,10 @@ machine draft ("Ճաշոց PDF"); its text is not quoted here.
   the Isaiah citation). The Ճաշոց has it at the same place (Ճաշոց PDF p586.049–067).
 - **g.** «Եւ ապա սկսանիցին ընթեռնուլ. Էր ընդ եղբարսն երանելին», "and then let them begin
   to read: The blessed one was with the brethren", after the morning psalm «Դա՛րձ անձն իմ»
-  (p548.078–084) and before the Արարչական. The print gives no title, only the first words,
-  which serve as its `name`; the Ճաշոց heads it the repose of John the Apostle and
-  Evangelist (Ճաշոց PDF p796.001–p798.069). The day's morning has items («ահ.», «Մեծ.»,
+  (p548.078–084) and before the Արարչական. The print gives no title, only the first words:
+  the Armenian `name` is those words, and the English one ("Repose of St. John the
+  Evangelist") says what the reading is, as the Ճաշոց heads it (Ճաշոց PDF
+  p796.001–p798.069). The day's morning has items («ահ.», «Մեծ.»,
   «Մկք.», p548.075–077) and no service word, so its service is the morning by
   [IR-13](inferred-rules.md#ir-13).
 
