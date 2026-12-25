@@ -5,6 +5,14 @@ Dev-only. The publication's text is NOT committed (it is the publisher's
 copyright); pass the path of your local copy:
 
     python dev/verify_oratsoyts.py ~/church/resources/oratsoyts/<publisher>/<year>.txt
+    python dev/verify_oratsoyts.py ~/church/resources/oratsoyts/<publisher>/<year>.pdf
+
+Given a PDF it extracts the text itself, with ``dev/oratsoyts_pdf.py`` (which
+needs PyMuPDF). A text copied out of the PDF in another way, or extracted before
+that script read a landscape sheet as two pages, can run a sheet's right page
+before its left, so that days come out of order; when the day numbers the
+edition prints disagree with the sequence on more than a few days, the tool
+stops and says so rather than compare misdated days.
 
 What a printed Օրացոյց lets us check, per new-calendar day:
 
@@ -21,7 +29,7 @@ What a printed Օրացոյց lets us check, per new-calendar day:
 Only the new-calendar (Gregorian) year is read: parsing stops after Dec 31, so
 the old-calendar section some editions append (``Ըստ հին տոմարի``) is skipped.
 Extract the text with ``dev/oratsoyts_pdf.py``, which converts ArmSCII-8 text
-and reads a sheet of two pages as two pages.
+and reads a sheet of two pages as two pages, or pass the PDF itself.
 """
 from __future__ import annotations
 
@@ -146,6 +154,9 @@ def clean(text: str) -> str:
     text = re.sub("(?<=\\d)[\u00ad\u2013\u2014]\\s*(?=\\d)", "-", text)
     text = re.sub("\u00ad ?", "", text)                 # soft hyphens (+ the space the copy adds)
     text = text.replace("\x00", " ")             # Constantinople 2021 extracts a space as NUL
+    # Etchmiadzin 2013's fonts map ArmSCII-8's բ (0xB5) to the Greek mu; a text
+    # copied out of the PDF has "Շμ." for "Շբ." (oratsoyts_pdf.py converts it).
+    text = text.replace("\u03bc", "բ")
     text = re.sub(r"(?<=[^\W\d_])-\n(?=[^\W\d_])", "", text)  # words hyphenated at line end
     return _JUNK.sub("", text)
 
@@ -172,6 +183,7 @@ def _year_start(heads: list[re.Match], year: int) -> int:
 # Each repair is recorded on the reading ("repaired"), never silent.
 _PRINT_REPAIRS = [
     (re.compile(r"\b(\d+)\.(\d+)\.(\d+)-(\d+)\b"), r"\1.\2-\3.\4"),  # 20.29.21-17
+    (re.compile(r"\b(\d+)\.(\d+)-(\d+)-(\d+)\b"), r"\1.\2-\3.\4"),  # 9.10-10-6
     (re.compile(r"\b(\d+)\.(\d+)\.(\d+)\b(?![-.]\d)"), r"\1.\2-\3"),  # 8.3.13
     (re.compile(r"\b(\d+)-(\d+)-(\d+)\b"), r"\1.\2-\3"),                  # 9-11-15
 ]
@@ -183,30 +195,57 @@ def _repair(part: str) -> str:
     return part
 
 
+def _book_after_label(abbr: str) -> tuple[str | None, str]:
+    """The book an abbreviation names, and any label printed before it:
+    ``զկնի լուացման Յվհ.`` -> (John, "զկնի լուացման"), ``Աւտրն.՝ Ղկս.`` -> (Luke,
+    "Աւտրն.՝"). (None, "") if no tail of the words is a known book."""
+    words = abbr.split()
+    for k in range(len(words)):
+        if book := book_of(" ".join(words[k:])):
+            return book, " ".join(words[:k])
+    return None, ""
+
+
 def parse_citations(group: str) -> list[dict]:
     """``Առակ. 11.2-11: Ես. 4.2-6: 61.6-7`` -> one dict per reading. A part with
     no book continues the previous one's; a part that does not parse is kept
-    with ``error`` set, so it surfaces as a disagreement rather than vanishing."""
+    with ``error`` set, so it surfaces as a disagreement rather than vanishing.
+    A part with no digit is a rubric, not a citation («Կարգ Ոտնլուայի», «որք
+    գտանին ի ճաշոցի …», «Առաւօտեանն է»): it is kept with ``rubric`` set, and
+    not compared. Words printed before a citation's book or after its verses
+    are such rubrics too, and are dropped from the citation (``label``)."""
     group = re.sub(r"\s+", " ", group)
     group = re.sub(r"[^:։,()]*\.-\s*", "", group)   # "Նախատօնակի Աւետարան.- Ղկ 2.22-40"
     group = re.sub(r"(?<=\d)\s*([-.])\s*(?=\d)", r"\1", group)   # "4.2- 6" -> "4.2-6"
     group = re.sub(r"(?<=\d) եւ (?=\d)", ":", group)              # "4.9-15 եւ 8.14"
     group = re.sub(r"(?<=\d) (?=%s)" % _BOOK_AHEAD, ":", group)     # a colon the print dropped
+    group = re.sub(r"(?<=\d) (?=\d+\.\d)", ":", group)            # "1.1-10 38.1-13"
     out, book = [], None
     for part in (p.strip() for p in re.split(r"[:։,]", group)):
         if not part:
             continue
-        fixed = _repair(part)
+        if not re.search(r"\d", part):
+            out.append({"raw": part, "rubric": True})
+            continue
+        label = []
+        if tail := re.match(r"^(.*\d)\.?\s+([^\d]*[^\W\d_][^\d]*)$", part):  # "12.4-9 որք …"
+            label.append(tail.group(2))
+        core = (tail.group(1) if tail else part).rstrip(".")
+        fixed = _repair(core)
         c = _CIT.match(fixed)
         if not c:
             out.append({"raw": part, "error": "unparsed"})
             continue
         abbr, sc, sv, ec, ev = c.groups()
         if abbr:
-            book = book_of(abbr) or f"?{abbr}"
+            named, before = _book_after_label(abbr)
+            book = named or f"?{abbr}"
+            if before:
+                label.insert(0, before)
         out.append({"raw": part, "book": book, "sc": int(sc), "sv": int(sv),
                     "ec": int(ec or sc), "ev": int(ev or sv),
-                    **({"repaired": fixed} if fixed != part else {})})
+                    **({"repaired": fixed} if fixed != core else {}),
+                    **({"label": " ".join(label)} if label else {})})
     return out
 
 
@@ -224,7 +263,19 @@ def _liturgy_groups(body: str) -> list[str]:
     return out
 
 
+# More days than this whose printed number is not the sequence's date mean the
+# text is out of order (a sheet read right page first), not that the edition
+# misprints a number; a misprinted weekday or number is a day or two a year.
+MAX_MISNUMBERED = 5
+
+
+class OutOfOrder(ValueError):
+    """The edition's printed day numbers disagree with the sequence's dates."""
+
+
 def parse(text: str, year: int) -> list[dict]:
+    """One dict per day of ``year``, dated by sequence from Jan 1. Raises
+    ``OutOfOrder`` when more than ``MAX_MISNUMBERED`` days print another number."""
     text = clean(text)
     heads = list(_DAY.finditer(text))
     heads = heads[_year_start(heads, year):]
@@ -243,14 +294,42 @@ def parse(text: str, year: int) -> list[dict]:
             problems.append(f"printed day {num}")
         groups = (_liturgy_groups(body) or _GROUP.findall(body)
                   or (_INLINE.findall(body) if inline else []))
-        readings = [x for g in groups for x in parse_citations(g)] if groups else None
+        parts = [x for g in groups for x in parse_citations(g)]
+        rubrics = [x["raw"] for x in parts if x.get("rubric")]
+        readings = [x for x in parts if not x.get("rubric")] or None   # rubrics alone: nothing to compare
         head = re.sub(r"\s+", " ", body)
         cut = _RUBRIC.search(head)
         days.append({"date": date, "tone": t1 + t2, "great": bool(m.group(2)),
                      "name": head[: cut.start() if cut else 200].strip(" :"), "text": head.strip(),
-                     "readings": readings, "problems": problems})
+                     "readings": readings, "rubrics": rubrics, "problems": problems})
         date += datetime.timedelta(days=1)
+    misnumbered = [str(d["date"]) for d in days
+                   if any(p.startswith("printed day") for p in d["problems"])]
+    if len(misnumbered) > MAX_MISNUMBERED:
+        raise OutOfOrder(
+            f"{len(misnumbered)} days print another day's number (first {misnumbered[0]}): "
+            "the text is out of order. Extract it again with dev/oratsoyts_pdf.py, "
+            "or pass the PDF")
     return days
+
+
+def read_edition(path: Path) -> str:
+    """The edition's text: a ``.txt`` as it is, a ``.pdf`` through
+    ``dev/oratsoyts_pdf.py`` (PyMuPDF)."""
+    if path.suffix.lower() != ".pdf":
+        return path.read_text(encoding="utf-8")
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        from oratsoyts_pdf import extract  # noqa: E402  (needs PyMuPDF)
+    except ModuleNotFoundError as e:
+        raise NeedsPyMuPDF(
+            f"{path.name}: reading a PDF needs PyMuPDF ({e}); install it (pip install "
+            "pymupdf), or pass the .txt dev/oratsoyts_pdf.py writes") from e
+    return extract(path)
+
+
+class NeedsPyMuPDF(RuntimeError):
+    """A PDF was passed and PyMuPDF is not installed."""
 
 
 def key(ref: dict) -> tuple:
@@ -265,7 +344,7 @@ def _overlaps(a: tuple, b: tuple) -> bool:
 def compare(days: list[dict]) -> dict:
     out = {"days": len(days), "parse_problems": [], "tone_mismatch": [],
            "readings_checked": 0, "readings_exact": [], "readings_subset": [],
-           "readings_reordered": [], "print_repairs": [],
+           "readings_reordered": [], "print_repairs": [], "rubrics": [], "labels": [],
            "readings_mismatch": [], "names": []}
     for d in days:
         e = compute_armenian_lectionary(d["date"], language="hy")
@@ -274,8 +353,10 @@ def compare(days: list[dict]) -> dict:
         if e["Mode"]["Tone"] != d["tone"]:
             out["tone_mismatch"].append((str(d["date"]), d["tone"], e["Mode"]["Tone"]))
         out["names"].append((str(d["date"]), d["name"], e["Liturgical Day"]))
+        out["rubrics"] += [(str(d["date"]), r) for r in d["rubrics"]]
         if d["readings"] is None:
             continue
+        out["labels"] += [(str(d["date"]), r["raw"], r["label"]) for r in d["readings"] if "label" in r]
         out["readings_checked"] += 1
         out["print_repairs"] += [(str(d["date"]), r["raw"], r["repaired"])
                                  for r in d["readings"] if "repaired" in r]
@@ -302,14 +383,20 @@ def compare(days: list[dict]) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("text", type=Path)
+    ap.add_argument("text", type=Path, help="the edition's .txt, or its .pdf")
     ap.add_argument("--year", type=int, default=None,
                     help="calendar year (default: the first 4-digit year in the file)")
     ap.add_argument("--json", type=Path, help="write the full comparison here")
     args = ap.parse_args()
-    raw = args.text.read_text(encoding="utf-8")
+    try:
+        raw = read_edition(args.text)
+    except NeedsPyMuPDF as e:
+        sys.exit(str(e))
     year = args.year or int(re.search(r"\b(19|20)\d\d\b", raw).group())
-    days = parse(raw, year)
+    try:
+        days = parse(raw, year)
+    except ValueError as e:      # no Jan 1 found, or the days out of order
+        sys.exit(f"{args.text.name}: {e}")
     res = compare(days)
     n = res["readings_checked"]
     print(f"{args.text.name}: {res['days']} days parsed for {year}")
@@ -323,8 +410,14 @@ def main() -> None:
     print(f"    disagreeing readings: {kinds.count('boundary')} same passage with a different "
           f"first/last verse, {kinds.count('no counterpart')} with no counterpart in the engine")
     print(f"  print typos repaired before comparing: {len(res['print_repairs'])}")
+    print(f"  rubrics among the citations, not compared: {len(res['rubrics'])}; "
+          f"labels dropped from a citation: {len(res['labels'])}")
     for date, raw, fixed in res["print_repairs"]:
         print(f"  TYPO  {date} {raw!r} read as {fixed!r}")
+    for date, raw in res["rubrics"]:
+        print(f"  RUBRIC {date} {raw!r}")
+    for date, raw, label in res["labels"]:
+        print(f"  LABEL {date} {raw!r} less {label!r}")
     for p in res["parse_problems"]:
         print("  PARSE", *p)
     for t in res["tone_mismatch"]:

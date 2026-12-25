@@ -16,6 +16,7 @@ changed, with the reason.
 |---|---|
 | [`tonatsooyts-errata.md`](tonatsooyts-errata.md) | Every misprint found in the printed Տօնացոյց, with the line, the evidence and what the engine does; the printed numbers its own words disagree with; and transcription readings the line image corrects |
 | [`oratsoyts-errata.md`](oratsoyts-errata.md) | The misprints in each official Օրացոյց, edition by edition, and the spans and practices in which an edition departs from the Տօնացոյց |
+| [`oratsoyts-classes.tsv`](oratsoyts-classes.tsv), [`oratsoyts-cross-edition.md`](oratsoyts-cross-edition.md) | The class of every difference between an Օրացոյց and the engine, one row per difference, and the table generated from it (`dev/oratsoyts_cross_edition.py`): the print's line, the engine's reading and what each edition prints |
 | [`chashots.md`](chashots.md) | Where the Ճաշոց differs from the Տօնացոյց, and the pages not yet read that bear on open questions |
 | [`sacredtradition-discrepancies.md`](sacredtradition-discrepancies.md) | Each kind of difference between sacredtradition.am and the print, and where it is registered; §7 lists all 45 the sweep of 2026-12-23 found (ST-01 to ST-45), each marked corrected, partly corrected, kept or not served |
 | [`../sources/unresolved-conflicts.md`](../sources/unresolved-conflicts.md) | Where the engine departs from each source, case by case; the questions the print does not settle by itself and on which the other sources disagree |
@@ -24,7 +25,7 @@ changed, with the reason.
 
 | File | Checked against | Scope |
 |---|---|---|
-| [`oratsoyts.md`](oratsoyts.md) | Antelias 2020–2023, 2025; Etchmiadzin 2020, 2025 | Every day of seven editions, each disagreement taken back to the Տօնացոյց |
+| [`oratsoyts.md`](oratsoyts.md) | Antelias 2020–2025; Etchmiadzin 2013–2016, 2019, 2020, 2022–2025; Constantinople 2021 | Every day of seventeen editions, each disagreement taken back to the Տօնացոյց |
 | [`../sources/calendar-checks.md`](../sources/calendar-checks.md) | Antelias and Etchmiadzin, chosen days | The Օրացոյց entries behind 2.2.0's decisions and IR-2, IR-3, IR-7 |
 | [`../sources/verification-verify-annunciation.md`](../sources/verification-verify-annunciation.md) | The Տօնացոյց | The Annunciation (April 7) and its eve |
 | [`../sources/verification-verify-prelent.md`](../sources/verification-verify-prelent.md) | The Տօնացոյց | The pre-Lent weeks served from the First Volume |

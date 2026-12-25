@@ -14,7 +14,7 @@ grabar-ocr run, 2026-12-22, not checked by a person) are cited as "Ճաշոց PD
 page and line of the Ճաշոց, never a Տօնացոյց id. That run is private until the edition's
 licensing is settled, so its text is not quoted here: only its line ids and verse numbers.
 
-## 1. Read so far (2026-12-11 to 2026-12-22)
+## 1. Read so far (2026-12-11 to 2026-12-25)
 
 | Canon | Ճաշոց | The Տօնացոյց | Agrees? | The engine |
 |---|---|---|---|---|
@@ -27,6 +27,7 @@ licensing is settled, so its text is not quoted here: only its line ids and vers
 | The feast of Holy Etchmiadzin, the evening | At the evening, at the tenth hour, the morning's Book read again, then Matthew 24.27-35 (Ճաշոց PDF p522.077-p523.025, printed 96–97) | «Յերեկոյին ՚ի տասն ժամուն … Աւետարան Մատթ. ԻԴ. 27. Զի որպէս փայլակն. վ. 36. բանք իմ մի անցցեն» (p508.073-081): «36» is a misprint for 35 (`tonatsooyts-errata.md` §1) | Yes | Matthew 24.27-35 at the evening, in place of sacredtradition.am's Matthew 14.27-36, which neither book reads on the feast (`dev/source_corrections.CITATION_CORRECTIONS`, 2026-12-22) |
 | Tuesday of the Twelve Prophets, Obadiah | Headed 1:21, then the formula and the words of 1:21 only (Ճաշոց PDF p606.061-065, printed 180; image) | «Ա. 20. Այսպէս ասէ տէր եւ ելցեն … վ. 21» (p518.091-092): the formula, then 1:21 | Yes, on the words; the print numbers the formula 20 (`tonatsooyts-errata.md` §4) | Obadiah 1.21, as served (`print-serve.tsv`, decided 2026-12-22) |
 | Theophany, Exodus | Exodus 15.22-27, to the end of 15:27 (Ճաշոց PDF p12.027-053, printed 6) | «ԺԵ. 22 … վ. 26. եւ փորձեաց զնա» (p458.010-011): the words end 15:25, the number says 26 | The print's end is unclear twice over; the Ճաշոց settles it at 27 (`tonatsooyts-errata.md` §4) | Exodus 15.22-27, as served (`print-serve.tsv`, decided 2026-12-22) |
+| The Friday before the Ninth Sunday of the Holy Cross, the Gospel | Headed 8:40, read to the end of 8:48 (Ճաշոց PDF p730.002-036, printed 304; image) | «Ղուկ. Ը. 40. Եւ իբրեւ դարձաւ. վ. 47. ՚ի խաղաղութիւն» (p541.036-037): the words end 8:48, the number says 47 | Yes, on the words; «47» is a misprint for 48 (`tonatsooyts-errata.md` §1) | Luke 8.40-48, as served |
 | Palm Sunday, the Opening of the Doors | After the same door dialogue and hymn, John 12.44-50 at the bema; the rubric adds that the Տօնացոյցs put another Gospel there by mistake (Ճաշոց PDF p176.079-p177.070) | «Աւետարան Յովհ. ԺԲ. 12. Ի վաղիւ անդր. վ. 23 … Զայս աւետարանս ՚ի բեմն կարդա» (p473.070-074): John 12.12-23, the procession's Gospel, read again | **No**: another Gospel at the same place | Both: the print's John 12.12-23 again, then John 12.44-50, which sacredtradition.am serves on the day, at the Opening of the Doors (`../sources/inferred-rules.md`, IR-17, adopted 2026-12-22) |
 
 The Wednesday difference was the only one found to 2026-12-18; §1a adds a second, and
@@ -48,7 +49,8 @@ The Etchmiadzin, Obadiah and Exodus rows were read in the machine draft of the w
 image. None of them is a difference. In each the Ճաշոց settles what the engine serves
 where the print or the source is in doubt: Etchmiadzin's evening Gospel, which
 sacredtradition.am gives as Matthew 14.27-36, and the two readings `print-serve.tsv` held
-until then (decided by the maintainer, 2026-12-22).
+until then (decided by the maintainer, 2026-12-22). The Luke 8.40 row was read in the
+maintainer's scan (2026-12-21), then in the same draft and on its page image (2026-12-25).
 
 The Palm Sunday row was read in the same run. There the print's rubric is clear, so the
 engine keeps John 12.12-23 at the door. John 12.44-50, which the print gives the day nowhere

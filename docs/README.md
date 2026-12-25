@@ -22,6 +22,7 @@ that governs it.
 | [`sources/tonatsooyts-prelent-cohort.md`](sources/tonatsooyts-prelent-cohort.md) | Տօնացոյց, pp. 464–465 | The pre-Lent martyr cohort (Sargis · Atom · Sukias · Voskian · Ghevond) and its propers, plus the Mark/Pionius canon a week later — source for the `first-volume-cohort` tier and for when that canon is packed onto the Generals' day. |
 | [`sources/tonatsooyts-packed-saint-pools.md`](sources/tonatsooyts-packed-saint-pools.md) | Տօնացոյց, pp. 461–462, 526, 556, 574 | When one printed line carries several canons **and when it must not**: preface Sixth's abbreviation warrant and the clause that conditions it, the variable gap that causes packing (p. 526, stated of the autumn interval), and the book unpacking a pair by hand (p. 574). The rule behind `engine._drop_owned_companions`. |
 | [`sources/great_paschal_cycle_index.md`](sources/great_paschal_cycle_index.md) | Տօնացոյց, p. 637 (printed page number; p. 641 of the scanned PDF) | The 532-year year-letter table: Taregir decoded as a **Julian** Easter-date code (closed form in `dev/paschal_index.py`, validated 171/171). Why it is not a Gregorian year-key, and how a Julian source transfers to the Gregorian engine via Easter-offset. |
+| [`sources/scan-pages.md`](sources/scan-pages.md) | Տօնացոյց, scan pp. 453–643 (page images) | Where a line id's page, the scanned PDF's, and the number printed on the page diverge in the 1915 Jerusalem printing: printed = scan − 4 on every numbered page, the 27 pages that print no number, and the two leaves scanned out of order. Other printings number pages differently (#89). |
 | [`sources/inferred-rules.md`](sources/inferred-rules.md) | Տօնացոյց, where it states no rule | Every rule the engine follows that the print does not print (IR-0 to IR-25; IR-8 withdrawn, IR-9 held): the rule, why it is not printed, its basis in the book and outside it, where it is applied, what would overturn it, and its status. |
 | [`sources/unresolved-conflicts.md`](sources/unresolved-conflicts.md) | Տօնացոյց, the Օրացոյցներ, the Ճաշոց, the Companion, sacredtradition.am | The questions the print leaves open and the sources answer differently, each with the print's text, every source's practice, what is served and what would settle it; and the engine's departures from each source, case by case. |
 | [`sources/calendar-checks.md`](sources/calendar-checks.md) | the official Օրացոյցներ | The targeted calendar checks behind 2.2.0's decisions and several inferred rules. |
@@ -39,7 +40,10 @@ that governs it.
 The four print-pass registers in `sources/`, column by column. Each is written by its tool
 (the table above), and the tool's `--check` fails if the register or its projection is
 stale. A line id (`p518.016`) is the page and line of the grabar-ocr book-wide run of the
-Տօնացոյց; `p518.008-009` spans two lines.
+Տօնացոյց; `p518.008-009` spans two lines. The page is the scanned PDF's page of the 1915
+Jerusalem printing, not the number printed on the page (printed = scan − 4, but for two
+leaves bound out of order), and other printings from the same plates number pages
+differently (#89): the table is in [`sources/scan-pages.md`](sources/scan-pages.md).
 
 **[`print-citations.tsv`](sources/print-citations.tsv)**: one row per printed citation and
 the served citation matched to it, and one per served citation printed nowhere.
@@ -65,7 +69,7 @@ serves a citation other than the one printed there.
 | `date` | the first date in 1924–2532 that serves it |
 | `from` | the source's citation, in the source's book heads |
 | `to` | what is served from 3.0.0 as `printed`; empty for a `piece` |
-| `rule` | `print` (the print's citation, the default), `misprint` (errata §1: the citation as meant), `decided` (a maintainer's decision), `hold` (the source's citation, kept while a source is read), `excerpt` (the print gives the outer bounds of excerpts, the Holy Forefathers: IR-21), `piece` (a reading the source serves apart that the print reads inside another of the day's; not served). `no-end` (the print gives the first verse only) is defined, and no row has it now |
+| `rule` | `print` (the print's citation, the default), `misprint` (errata §1: the citation as meant), `decided` (a maintainer's decision), `excerpt` (the print gives the outer bounds of excerpts, the Holy Forefathers: IR-21), `piece` (a reading the source serves apart that the print reads inside another of the day's; not served). `hold` (the source's citation, kept while a source is read) and `no-end` (the print gives the first verse only) are defined, and no row has either now |
 | `partial` | where the print starts or ends inside a verse (the whole verse is served) |
 | `note` | the evidence and the decision |
 

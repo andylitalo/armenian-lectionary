@@ -175,6 +175,7 @@ MISPRINTS = {
     "p538.051": ("St. Paul's Epistle to the Ephesians 3.7-13", "St. Paul's Epistle to the Ephesians 4.7-13"),
     "p540.038": ("Proverbs 15.27-22", "Proverbs 15.27-32"),  # errata p540.039
     "p540.083": ("St. Paul's Epistle to the Ephesians 4.1-10", "St. Paul's Epistle to the Ephesians 3.1-10"),
+    "p541.036": ("Luke 8.40-47", "Luke 8.40-48"),  # errata p541.037
     "p542.033": ("Matthew 19.27-23", "Matthew 19.27-29"),  # errata p542.034
     "p542.045": ("Wisdom 9.12-10.2", "Wisdom 9.13-10.2"),  # errata p542.046
     "p542.051": ("John 1.35-31", "John 1.35-51"),  # errata p542.052
