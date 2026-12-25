@@ -7,24 +7,399 @@
 > image. The Ճաշոց is private: this file names its lines and quotes at most a few words.
 > Verse numbers are the 1895 Grabar Bible's (arak29), mapped by the words.
 >
-> **Status:** proposed 2026-12-25, for the maintainer to approve before any code. Nothing
-> here is built. It builds on issue #88's decisions and on its comment of 2026-12-22 (a
-> top-level `Psalms` list, an ordered key per service, psalm rows in
-> `reading-services.tsv`).
+> **Status:** proposed 2026-12-25, for the maintainer to approve before any code; revised
+> the same day to compare four API designs. Nothing here is built. It builds on issue #88's
+> decisions and on its comment of 2026-12-22 (a top-level `Psalms` list, an ordered key per
+> service, psalm rows in `reading-services.tsv`).
 
 Issue #88 records what is decided: IR-9 is adopted; psalms are a layer of their own, keyed by
 the day and the hour; one list item per sung psalm; a new hour or a Մեսեդի is a new item, not
 a new field. The 1915 Տօնացոյց governs; the Ճաշոց only clarifies where the print is silent
-or unclear (#88 decision 1). This note settles what #88 left open, with a recommendation for
-each, and ends with numbered decisions.
+or unclear (#88 decision 1). This note settles what #88 left open. It starts with the API
+shape, compared four ways, and ends with three decisions for the maintainer; the rest are
+defaults, listed there.
+
+## The API shape: four designs
+
+A psalm usually comes right before a reading, so the first question is where the API puts
+it. Four designs follow, each shown on the same four days, then side by side.
+**Recommendation: D**, the hybrid. A is this note's first proposal and #88's comment. B and C
+came from the maintainer's review, and D from an independent review of the first draft.
+
+All four serve the same psalm entries (§1c): `ReadingsRefs`' keys plus `kind`, `extent` and
+`cue`. They differ in where the entries go and in how a service points at them.
+
+### The four days
+
+| Day | Print | Sung and read, in printed order |
+|---|---|---|
+| An ordinary Sunday: 2026-10-18, the Sixth Sunday of the Holy Cross | p538.057–066 | Midday: Ps 64:2, Isaiah, Galatians, the Alleluia, Luke |
+| Eastertide: 2026-04-19, the Third Sunday of Eastertide | p489.043–059 | Midday: Ps 43, 44 and 45 whole, Acts, Ps 64:2, 1 Peter, the Alleluia, John. Evening: Matthew, the Մեսեդի 79:18, a hymn, Mark (the dismissal) |
+| A Lenten weekday: 2026-02-18, the Wednesday of the first week | p467.016–023 | Midday: the Մեսեդի 37:22, Exodus, Joel, Ps 50 whole |
+| Great Friday: 2026-04-03 | p477.013–p479.059 | The night: three psalms before each of its first five Gospels and Ps 117 up to v. 19 before the sixth (p477.013–071). The morning: Ps 108 whole before John (p477.092–095). The Crucifixion: eight psalms said whole, each before its readings. The Burial: the Մեսեդի 68:22, Jeremiah, Isaiah, Ps 21 whole, hymns, Ps 15:10, Wisdom, Zechariah, 1 Peter, the Alleluia, Matthew (p479.031–058) |
+
+3.1.0 serves neither the Alleluia nor the hymns. The JSON shows the Eastertide day's Midday
+and evening, and Great Friday's Burial. Every reading item is 3.0.0's, with `part: null` and
+`basis: "rubric"` unless shown; `name` and `hour` are left out.
+
+The psalm entries, one list per day in the day's printed order. In A, B and D the list is the
+top-level `Psalms`; C puts the same entries in `ReadingsRefs`.
+
+| Day | Index | `citation` | `printed` | `kind` | `extent` | `cue` |
+|---|---:|---|---|---|---|---|
+| Sunday | 0 | Psalms 64.2 | Psalms 64.2 | psalm | verse | Ճաշու սաղ. ԿԴ. Քեզ վայել է |
+| Eastertide | 0 | Psalms 43.1-27 | Psalms 43.2 | psalm | whole | Ճաշու սաղ. ԽԴ. Աստուած ականջօք. Բղխեաց սիրտ իմ. Աստուած մեր ապաւէն |
+| | 1 | Psalms 44.1-18 | Psalms 44.2 | psalm | whole | the same |
+| | 2 | Psalms 45.1-12 | Psalms 45.2 | psalm | whole | the same |
+| | 3 | Psalms 64.2 | Psalms 64.2 | psalm | verse | Սաղ. ԿԴ. Քեզ վայել է |
+| | 4 | Psalms 79.18 | Psalms 79.18 | mesedi | verse | Մեսե. Եղիցի ձեռն քո. Որ հովուեսդ |
+| Lenten weekday | 0 | Psalms 37.22 | Psalms 37.22 | mesedi | verse | Ճաշու Մեսե. ԼԷ. Մի՛ թողուր զիս տէր աստուած իմ |
+| | 1 | Psalms 50.1-21 | Psalms 50.3 | psalm | whole | Սաղ. Ծ. Ողորմեա ինձ աստուած. զփոխն լման ասա |
+| Great Friday | 0–24 | the night's 16 (0–15), the morning's Ps 108 (16), the Crucifixion's eight (17–24) | | | | |
+| | 25 | Psalms 68.22 | Psalms 68.22 | mesedi | verse | Մեսեդի՝ Ետուն ՚ի կերակուր. փոխ, Եղիցին սեղանք նոցա |
+| | 26 | Psalms 21.1-32 | Psalms 21.19 | psalm | whole | Սաղ. ԻԱ. լման ասա. Բաժանեցին. փոխ, Աստուած աստուած իմ |
+| | 27 | Psalms 15.10 | Psalms 15.10 | psalm | verse | Սաղ. ԺԵ. կց. Զի ոչ թողցես զանձն իմ ՚ի դժոխս. փոխ, Պահեա զիս աստուած իմ |
+
+In 3.0.0 the Eastertide day's Midday reads `ReadingsRefs` 5–7 (Acts, 1 Peter, John) and its
+evening 8 and 9 (Matthew; Mark at the dismissal). Great Friday's Burial reads 27–32.
+
+### A. A top-level `Psalms` list and an `order` per group
+
+The first draft's design. A group with a psalm gains `order`, its sequence of readings and
+psalms. A psalm item carries `for`, the readings it goes with.
+
+```json
+{
+ "2026-10-18 midday": {
+  "readings": [{"index": 0, "part": null, "basis": "rubric"},
+               {"index": 1, "part": null, "basis": "rubric"},
+               {"index": 2, "part": null, "basis": "rubric"}],
+  "order": [{"psalm": 0, "part": null, "basis": "rubric", "for": [0, 1]},
+            {"reading": 0}, {"reading": 1}, {"reading": 2}]},
+ "2026-04-19 midday": {
+  "readings": [{"index": 5, "part": null, "basis": "rubric"},
+               {"index": 6, "part": null, "basis": "rubric"},
+               {"index": 7, "part": null, "basis": "rubric"}],
+  "order": [{"psalm": 0, "part": null, "basis": "rubric", "for": [0]},
+            {"psalm": 1, "part": null, "basis": "rubric", "for": [0]},
+            {"psalm": 2, "part": null, "basis": "rubric", "for": [0]},
+            {"reading": 0},
+            {"psalm": 3, "part": null, "basis": "rubric", "for": [1]},
+            {"reading": 1}, {"reading": 2}]},
+ "2026-04-19 evening": {
+  "readings": [{"index": 8, "part": null, "basis": "rubric"},
+               {"index": 9, "part": {"id": "dismissal", "name": "Dismissal"}, "basis": "rubric"}],
+  "order": [{"reading": 0},
+            {"psalm": 4, "part": null, "basis": "rubric", "for": [1]},
+            {"reading": 1}]},
+ "2026-02-18 midday": {
+  "readings": [{"index": 0, "part": null, "basis": "rubric"},
+               {"index": 1, "part": null, "basis": "rubric"}],
+  "order": [{"psalm": 0, "part": null, "basis": "rubric", "for": [0, 1]},
+            {"reading": 0}, {"reading": 1},
+            {"psalm": 1, "part": null, "basis": "rubric", "for": []}]},
+ "2026-04-03 burial": {
+  "readings": [{"index": 27, "part": null, "basis": "rubric"},
+               {"index": 28, "part": null, "basis": "rubric"},
+               {"index": 29, "part": null, "basis": "rubric"},
+               {"index": 30, "part": null, "basis": "rubric"},
+               {"index": 31, "part": null, "basis": "rubric"},
+               {"index": 32, "part": null, "basis": "rubric"}],
+  "order": [{"psalm": 25, "part": null, "basis": "rubric", "for": [0, 1]},
+            {"reading": 0}, {"reading": 1},
+            {"psalm": 26, "part": null, "basis": "rubric", "for": []},
+            {"psalm": 27, "part": null, "basis": "rubric", "for": [2, 3, 4]},
+            {"reading": 2}, {"reading": 3}, {"reading": 4}, {"reading": 5}]}
+}
+```
+
+- **Walk in printed order:** loop over `order` where a group has it, and over `readings`
+  where it does not. Every client needs both paths.
+- **A psalm with no reading after it:** the last item of `order`, with `for: []`.
+- **Re-reads:** a psalm read again is an `order` item with `basis: "reread"` and the same
+  `Psalms` index.
+- **Later kinds:** a new item kind in `order` (`hymn`, `alleluia`), told apart by which key
+  the item has.
+- **`for` is flawed.** It runs to "the next psalm, Մեսեդի or Alleluia", so it depends on
+  parsing items 3.1.0 does not serve. The first draft also gave a Մեսեդի followed by a hymn
+  `for: []`, though a hymn is not one of the boundaries (p489.055–057). And saying a Sunday's
+  psalm is "for" Isaiah and Galatians is an interpretation, not what the print says.
+- **Names:** `Psalms` and `order` (in a group), both reserved.
+
+### B. On the reading's occurrence: `readings[].psalms`
+
+Each item of `Services[].readings` gains `psalms`: the psalms sung before that reading, at
+that occurrence, in order. A psalm that precedes no reading goes in the group's own `psalms`.
+Each psalm item is an index into a top-level `Psalms`, with the occurrence's `part` and
+`basis`.
+
+```json
+{
+ "2026-10-18 midday": {
+  "readings": [{"index": 0, "part": null, "basis": "rubric",
+                "psalms": [{"psalm": 0, "part": null, "basis": "rubric"}]},
+               {"index": 1, "part": null, "basis": "rubric"},
+               {"index": 2, "part": null, "basis": "rubric"}]},
+ "2026-04-19 midday": {
+  "readings": [{"index": 5, "part": null, "basis": "rubric",
+                "psalms": [{"psalm": 0, "part": null, "basis": "rubric"},
+                           {"psalm": 1, "part": null, "basis": "rubric"},
+                           {"psalm": 2, "part": null, "basis": "rubric"}]},
+               {"index": 6, "part": null, "basis": "rubric",
+                "psalms": [{"psalm": 3, "part": null, "basis": "rubric"}]},
+               {"index": 7, "part": null, "basis": "rubric"}]},
+ "2026-04-19 evening": {
+  "readings": [{"index": 8, "part": null, "basis": "rubric"},
+               {"index": 9, "part": {"id": "dismissal", "name": "Dismissal"}, "basis": "rubric",
+                "psalms": [{"psalm": 4, "part": null, "basis": "rubric"}]}]},
+ "2026-02-18 midday": {
+  "readings": [{"index": 0, "part": null, "basis": "rubric",
+                "psalms": [{"psalm": 0, "part": null, "basis": "rubric"}]},
+               {"index": 1, "part": null, "basis": "rubric"}],
+  "psalms": [{"psalm": 1, "part": null, "basis": "rubric"}]},
+ "2026-04-03 burial": {
+  "readings": [{"index": 27, "part": null, "basis": "rubric",
+                "psalms": [{"psalm": 25, "part": null, "basis": "rubric"}]},
+               {"index": 28, "part": null, "basis": "rubric"},
+               {"index": 29, "part": null, "basis": "rubric",
+                "psalms": [{"psalm": 26, "part": null, "basis": "rubric"},
+                           {"psalm": 27, "part": null, "basis": "rubric"}]},
+               {"index": 30, "part": null, "basis": "rubric"},
+               {"index": 31, "part": null, "basis": "rubric"},
+               {"index": 32, "part": null, "basis": "rubric"}]}
+}
+```
+
+- **Why the occurrence and not the `ReadingsRefs` entry.** `ReadingsRefs` has one entry per
+  reading, and a reading can be read again in another service with another psalm before it.
+  On Easter Monday 2026-04-06, Luke 24.1-12 (`ReadingsRefs[0]`) is read in the morning, again
+  at the Midday after Acts, and again as the evening's dismissal Gospel (`Services`: morning
+  `[0]`, midday `[1, 0]`, evening `[2, 0]`). At the evening the dismissal psalm «Արձակման
+  սաղ. ՃԽԷ. Գովեա երուսաղէմ» comes before it, with the Մեսեդի «Աթոռ քո աստուած» before that
+  (p485.013–018). At the Midday only the Alleluia does (p485.008). A `psalms` key on
+  `ReadingsRefs[0]` would be wrong for two of its three occurrences.
+- **Indexes, not inline objects.** A psalm read again is then the same entry, as a reading
+  read again is the same `ReadingsRefs` entry. The Discovery of the Cross's Midday sings the
+  morning's psalm again («Սաղմոս, գիրք, եւ աւետարան առաւօտեանքն են», p539.077–078). A client
+  that wants only the day's psalms reads one list. Inline objects would copy an entry at each
+  occurrence, and that client would have to gather and deduplicate them.
+- **Walk in printed order:** the 3.0.0 loop, with an inner loop over a reading's `psalms`
+  before it and one over the group's `psalms` after the last reading.
+- **A psalm with no reading after it:** the group's `psalms`. It needs no `after` key: such a
+  psalm always comes after the group's last reading.
+- **The cost.** Position is all B states, so the Burial's Ps 21 sits on Wisdom though hymns
+  come between them (p479.040–050). And once hymns or non-scripture readings are served, a
+  list per kind on one reading cannot say in which order they come. On Easter+28 the print
+  gives Ps 96, then the Letter of Cyril (not scripture, #135), then Galatians 6.14
+  (p492.039–042). The Sons of Thunder (p548.084–086) is the same case. B would then need
+  `order` as well.
+- **Names:** `Psalms` and `psalms` in a group are reserved. **`psalms` on a reading item is
+  not:** 3.0.0 reserves `psalms` "in a `Services` group" and only `rule` and `lines` on a
+  reading. B needs 3.0.0's README and services doc to reserve `psalms` on a reading before
+  release. The reserved-names test already bars `psalms` at every depth.
+
+### C. In the lists of readings
+
+Psalms become entries of `ReadingsList` and `ReadingsRefs`, placed just before their reading,
+with `kind` `psalm` or `mesedi`, and `Services[].readings` points at them like readings.
+
+```json
+{
+ "2026-10-18": {
+  "ReadingsList": ["Psalms 64.2", "Isaiah 20.2-21.6", "Galatians 4.3-18", "Luke 4.14-23"],
+  "ReadingsRefs": [{"citation": "Psalms 64.2", "kind": "psalm", "extent": "verse"},
+                   {"citation": "Isaiah 20.2-21.6", "kind": "old_testament"},
+                   {"citation": "Galatians 4.3-18", "kind": "epistle"},
+                   {"citation": "Luke 4.14-23", "kind": "gospel"}],
+  "midday": [{"index": 0}, {"index": 1}, {"index": 2}, {"index": 3}]},
+ "2026-04-19": {
+  "ReadingsList": ["… the morning's five, 0-4 …", "Psalms 43.1-27", "Psalms 44.1-18",
+                   "Psalms 45.1-12", "Acts 9.23-31", "Psalms 64.2", "1 Peter 2.1-10",
+                   "John 2.23-3.12", "Matthew 8.18-9.8", "Psalms 79.18", "Mark 3.6-12"],
+  "midday": [{"index": 5}, {"index": 6}, {"index": 7}, {"index": 8}, {"index": 9},
+             {"index": 10}, {"index": 11}],
+  "evening": [{"index": 12}, {"index": 13}, {"index": 14, "part": "dismissal"}]},
+ "2026-02-18": {
+  "ReadingsList": ["Psalms 37.22", "Exodus 1.1-2.10", "Joel 1.14-20", "Psalms 50.1-21"],
+  "midday": [{"index": 0}, {"index": 1}, {"index": 2}, {"index": 3}]},
+ "2026-04-03": {
+  "ReadingsList": ["… 52 entries: the night, the morning and the Crucifixion …",
+                   "Psalms 68.22", "Jeremiah 11.18-12.8", "Isaiah 52.13-53.12",
+                   "Psalms 21.1-32", "Psalms 15.10", "Wisdom 2.1-22",
+                   "Zechariah 12.8-14", "1 Peter 3.17-20", "Matthew 27.57-61"],
+  "burial": [{"index": 52}, {"index": 53}, {"index": 54}, {"index": 55}, {"index": 56},
+             {"index": 57}, {"index": 58}, {"index": 59}, {"index": 60}]}
+}
+```
+
+(The `ReadingsRefs` entries are trimmed to `citation`, `kind` and `extent`, and the reading
+items to `index`, and the Eastertide indexes assume no psalm in the morning.) Great
+Friday's `ReadingsList` grows from 33 entries to 61, and every index after the night's first
+psalm moves.
+
+- **Walk in printed order:** the 3.0.0 loop unchanged, but every client must look at `kind`
+  to tell a psalm from a reading. `ReadingsList` is a list of strings with no `kind`, so
+  there a sung `Psalms 64.2` looks like a reading.
+- **A psalm with no reading after it, and re-reads:** an entry like any other, and a
+  re-read index.
+- **It breaks 3.0.0's promise.** 3.0.0 says the three lists "hold only lectionary readings",
+  that a psalm or Մեսեդի "is never an entry", and that new kinds of item come in new keys.
+  Clients' loops and bahk rely on it. bahk persists one `Reading` row per `ReadingsRefs`
+  entry, keyed on its span, with order from position, and with no `kind` filter. Under C,
+  every psalm would become a `Reading` row whose text bahk fetches as a reading, and the
+  positions of the day's real readings would shift. So C needs 4.0.0.
+- **The cost of changing the promise before 3.0.0 is released:**
+  - rewrite the forward-compatibility rules in the README and the services doc, and drop
+    the reservations and their test;
+  - add `psalm` and `mesedi` to `kind` now, and tell every client to filter on `kind` in
+    every loop from 3.0.0 on;
+  - either let `ReadingsList` carry psalms with no way to mark them, or keep it to
+    readings and break "one `ReadingsRefs` entry per `ReadingsList` entry";
+  - make the oracle tests strip psalms before comparing `ReadingsList` with the source;
+  - change bahk's 3.0.0 upgrade to filter on `kind` before it persists anything.
+
+  3.0.0 would then promise a shape whose psalm data only comes in 3.1.0.
+- **Names:** none new, but `ReadingsRefs` gains `extent` and `cue`, which mean nothing on a
+  reading.
+
+### D. The hybrid: a list per kind, and `order` on every group
+
+Every kind of item has three parts:
+
+- a top-level list of the day's content: `ReadingsRefs`, `Psalms` and, with #135,
+  the non-scripture readings;
+- a list per group of its occurrences, each with an `index` into that content, plus `part`
+  and `basis`: `readings`, `psalms`, and a group list for the non-scripture readings;
+- a place in the group's `order`.
+
+A psalm item also has `before`: the position in this group's `readings` of the next reading
+the print gives after it, or `null` if none follows. This replaces `for`. `order` is on every
+group from 3.1.0, a group with no psalm included. Its items are `{"list", "position"}`, and
+they point into the sibling lists by name.
+
+```json
+{
+ "2026-10-18 midday": {
+  "readings": [{"index": 0, "part": null, "basis": "rubric"},
+               {"index": 1, "part": null, "basis": "rubric"},
+               {"index": 2, "part": null, "basis": "rubric"}],
+  "psalms": [{"index": 0, "before": 0, "part": null, "basis": "rubric"}],
+  "order": [{"list": "psalms", "position": 0},
+            {"list": "readings", "position": 0},
+            {"list": "readings", "position": 1},
+            {"list": "readings", "position": 2}]},
+ "2026-04-19 midday": {
+  "readings": [{"index": 5, "part": null, "basis": "rubric"},
+               {"index": 6, "part": null, "basis": "rubric"},
+               {"index": 7, "part": null, "basis": "rubric"}],
+  "psalms": [{"index": 0, "before": 0, "part": null, "basis": "rubric"},
+             {"index": 1, "before": 0, "part": null, "basis": "rubric"},
+             {"index": 2, "before": 0, "part": null, "basis": "rubric"},
+             {"index": 3, "before": 1, "part": null, "basis": "rubric"}],
+  "order": [{"list": "psalms", "position": 0},
+            {"list": "psalms", "position": 1},
+            {"list": "psalms", "position": 2},
+            {"list": "readings", "position": 0},
+            {"list": "psalms", "position": 3},
+            {"list": "readings", "position": 1},
+            {"list": "readings", "position": 2}]},
+ "2026-04-19 evening": {
+  "readings": [{"index": 8, "part": null, "basis": "rubric"},
+               {"index": 9, "part": {"id": "dismissal", "name": "Dismissal"}, "basis": "rubric"}],
+  "psalms": [{"index": 4, "before": 1, "part": null, "basis": "rubric"}],
+  "order": [{"list": "readings", "position": 0},
+            {"list": "psalms", "position": 0},
+            {"list": "readings", "position": 1}]},
+ "2026-02-18 midday": {
+  "readings": [{"index": 0, "part": null, "basis": "rubric"},
+               {"index": 1, "part": null, "basis": "rubric"}],
+  "psalms": [{"index": 0, "before": 0, "part": null, "basis": "rubric"},
+             {"index": 1, "before": null, "part": null, "basis": "rubric"}],
+  "order": [{"list": "psalms", "position": 0},
+            {"list": "readings", "position": 0},
+            {"list": "readings", "position": 1},
+            {"list": "psalms", "position": 1}]},
+ "2026-04-03 burial": {
+  "readings": [{"index": 27, "part": null, "basis": "rubric"},
+               {"index": 28, "part": null, "basis": "rubric"},
+               {"index": 29, "part": null, "basis": "rubric"},
+               {"index": 30, "part": null, "basis": "rubric"},
+               {"index": 31, "part": null, "basis": "rubric"},
+               {"index": 32, "part": null, "basis": "rubric"}],
+  "psalms": [{"index": 25, "before": 0, "part": null, "basis": "rubric"},
+             {"index": 26, "before": 2, "part": null, "basis": "rubric"},
+             {"index": 27, "before": 2, "part": null, "basis": "rubric"}],
+  "order": [{"list": "psalms", "position": 0},
+            {"list": "readings", "position": 0},
+            {"list": "readings", "position": 1},
+            {"list": "psalms", "position": 1},
+            {"list": "psalms", "position": 2},
+            {"list": "readings", "position": 2},
+            {"list": "readings", "position": 3},
+            {"list": "readings", "position": 4},
+            {"list": "readings", "position": 5}]}
+}
+```
+
+- **Walk in printed order:** one loop over `order`, `item = s[o["list"]][o["position"]]`,
+  then `ReadingsRefs[item["index"]]` or `Psalms[item["index"]]`. An unknown `list` is
+  skipped. Since every group has `order`, no client needs a second path.
+- **"The psalm before this reading"**, the maintainer's question, without walking `order`:
+  the items of `psalms` whose `before` is the reading's position. `before` is positional. It
+  says what comes next, not what the psalm goes with, and it needs no parsing of items 3.1.0
+  does not serve.
+- **A psalm with no reading after it:** `before: null`, and its place in `order`.
+- **Re-reads:** an occurrence lives in its group, as in B, so the Easter Monday Gospel's
+  three occurrences each have their own psalms. A psalm read again has the same `Psalms`
+  index and `basis: "reread"`.
+- **Later kinds:** a new top-level list, a new group list, and their items in `order`. The
+  Letter of Cyril on Easter+28 then sits between Ps 96 and Galatians in `order`, the one
+  thing a list per kind cannot say. The Alleluia, hymns and groups with no readings fit the
+  same way.
+- **Names:** `Psalms`, and `psalms` and `order` in a group, all reserved. `before`, `list` and
+  `position` are keys of new items, which need no reservation. 3.0.0 needs no change.
+
+### Side by side
+
+| | A | B | C | D |
+|---|---|---|---|---|
+| Walk in printed order | `order` where present, else `readings` | `readings`, with each item's `psalms`, then the group's | `readings`, filtering on `kind` | `order`, always |
+| Psalm before reading *k* | `order`, or `for` | `readings[k].psalms` | the entry before *k* | `psalms` with `before == k` |
+| A psalm after the last reading | last in `order`, `for: []` | the group's `psalms` | an entry | `before: null`, last in `order` |
+| Re-reads | per group | per occurrence | an index read again | per group |
+| Psalms and other kinds in one order | yes, by which key is present | no | yes, but in the readings' lists | yes, by `list` |
+| bahk | unchanged; one more loop to show psalms | unchanged; an inner loop | **breaks**: psalms become `Reading` rows | unchanged; one loop over `order` |
+| A 3.0.0 change before release | none | reserve `psalms` on a reading | rewrite the promise, or 4.0.0 | none |
+
+### Recommendation: D
+
+D puts the psalm before its reading, as the print does, and every client walks a service in
+one loop with no fallback. `before` answers "what is sung before this reading" without
+parsing anything 3.1.0 does not serve. It is the only design that keeps one order across
+kinds that come later, which Easter+28 needs. It uses only the names 3.0.0 reserves, so 3.0.0
+ships as it is. B costs a 3.0.0 wording change and later needs `order` anyway, A's `for` is
+flawed, and C breaks bahk.
+
+I found no flaw in D, but three points need stating:
+
+- **`before` restates `order`.** It is kept so a client can find the psalm before a reading
+  without walking `order`. The guards hold the two equal (§6).
+- **The non-scripture names are #135's choice.** The review's `non_scripture_readings` and
+  `NonScriptureReadings` are not among 3.0.0's reserved names, and #135 is open on what the
+  key should be. They are additive whenever they come, since a client skips keys it does not
+  know. D's claim that 3.0.0 needs no change holds for the psalms.
+- **`order` on every group** adds one item per reading to every group, a group with no
+  psalm included. That is the price of having no fallback path.
 
 ## What was sampled
 
 **The print** (`book.bookwide.txt`): the Lenten Midday cues (p466.081–p470.080), the Easter
-Sunday and Easter week Midday cues (p484.019–p485.090), every Eastertide Midday cue
-(p485.004–p494.070), the Great Friday night and Crucifixion (p477.005–040, p478.030–093),
-Holy Monday (p473.077–p474.012), Theophany's Blessing of Water (p458.001–012) and the
-Nativity fast (p549.030–045). The line images of p489.044 and p489.047 were read.
+Sunday and Easter week cues (p484.019–p485.090), every Eastertide Midday cue
+(p485.004–p494.070), Easter+28 (p492.036–046), Great Friday's night, morning, Crucifixion and
+Burial (p477.004–096, p478.030–093, p479.001–062), Holy Monday (p473.077–p474.012),
+Theophany's Blessing of Water (p458.001–012), the Sixth and Seventh Sundays of the Holy Cross
+(p538.055–066, p539.058–082), the Sons of Thunder (p548.080–090) and the Nativity fast
+(p549.030–045). The line images of p489.044 and p489.047 were read.
 
 **The Ճաշոց:**
 
@@ -94,28 +469,16 @@ does. Its numbers are estimates, marked as such below; the build must produce th
    Ps 75 «Ուխտս դիք» before the Apostle (p470.048–052). The prototype found 58 such later
    Midday cues. The old branch served only the first psalm before the first reading.
 
-## 1. The item shape
+## 1. The item shape (design D)
 
-### 1a. Where psalms go: a top-level `Psalms` list and a per-service `order`
+### 1a. Where psalms go
 
-**Recommendation:** what #88's comment chose. A top-level `Psalms` list holds one entry per
-psalm item of the day, shaped like `ReadingsRefs`. Each `Services` group gains `order`, the
-service's sequence of readings and psalms. `Services[].psalms` is not used; it stays
-reserved.
-
-- `Psalms` beside `ReadingsRefs`: an entry says what is sung, as a `ReadingsRefs` entry says
-  what is read. Like `ReadingsRefs`, it does not say where.
-- `order` beside `readings`: it says where. It is the key that the forward-compatibility rules
-  reserve for "a service's full order"
-  ([services doc](tonatsooyts-reading-services.md#forward-compatibility)). Hymns, the
-  Alleluia and rubrics later join it as new item kinds. The psalm items arrive first.
-- **Not `Services[].psalms`.** A `psalms` list with a `before` position (proposed in the
-  3.0.0 release review) cannot place an item that precedes no reading. Two examples
-  are the Eastertide evening Մեսեդի between the first Gospel and the dismissal
-  (p489.053–059) and the Lenten psalm after the readings. `order` places both. Serving both
-  keys would be two mechanisms for one fact.
-- **`readings` is unchanged.** The client loop over `s["readings"]` stays right, and a client
-  that wants no psalms never reads `order`.
+As recommended above: a top-level `Psalms` list of the day's psalm entries, and on every
+`Services` group a `psalms` list of its psalm occurrences and an `order` over its sibling
+lists. `readings` is unchanged, so the 3.0.0 client loop stays right, and a client that
+wants no psalms never reads the new keys. This departs from #88's comment of 2026-12-22 in
+two ways: `order` points into sibling lists rather than holding the psalms itself, and `for`
+gives way to `before`.
 
 ```json
 "Psalms": [
@@ -132,55 +495,40 @@ reserved.
 "Services": [
   {"id": "midday", "name": "Midday Office", "hour": null,
    "readings": ["…unchanged: Acts 9.23-31, 1 Peter 2.1-10, John 2.23-3.12…"],
-   "order": [{"psalm": 0, "part": null, "basis": "rubric", "for": [0]},
-             {"psalm": 1, "part": null, "basis": "rubric", "for": [0]},
-             {"psalm": 2, "part": null, "basis": "rubric", "for": [0]},
-             {"reading": 0},
-             {"psalm": 3, "part": null, "basis": "rubric", "for": [1]},
-             {"reading": 1},
-             {"reading": 2}]}]
+   "psalms": [{"index": 0, "before": 0, "part": null, "basis": "rubric"},
+              {"index": 1, "before": 0, "part": null, "basis": "rubric"},
+              {"index": 2, "before": 0, "part": null, "basis": "rubric"},
+              {"index": 3, "before": 1, "part": null, "basis": "rubric"}],
+   "order": [{"list": "psalms", "position": 0}, {"list": "psalms", "position": 1},
+             {"list": "psalms", "position": 2}, {"list": "readings", "position": 0},
+             {"list": "psalms", "position": 3}, {"list": "readings", "position": 1},
+             {"list": "readings", "position": 2}]}]
 ```
 
-(The Third Sunday of Eastertide, 2026-04-19, p489.043–052, trimmed. The Gospel has no psalm:
-the Alleluia before it, p489.049–050, is not served in 3.1.0, but it still ends the second
-psalm's `for`. Easter is 2026-04-05, and the course starts at Easter's Midday, so the 14th
-day after it starts at Ps 3·14+1 = 43.)
+(The Third Sunday of Eastertide, 2026-04-19, p489.043–052, trimmed. Easter is 2026-04-05,
+and the course starts at Easter's Midday, so the 14th day after it starts at
+Ps 3·14+1 = 43.)
 
-### 1b. The `order` items
+### 1b. The group's items
 
 | Item | Keys | Meaning |
 |---|---|---|
-| a reading | `reading` | Its position in this group's `readings`, not an index into `ReadingsRefs`, since one index can occur twice in a group (Palm Sunday evening's John 12.12-23). |
-| a psalm | `psalm`, `part`, `basis`, `for` | `psalm` is an index into `Psalms`. `part` and `basis` mean what they mean on a reading: the named section, and what sets the service (`rubric`, `items`, `default`, `reread`, `inferred`). `for` lists the positions in `readings` the psalm goes with. |
+| a psalm occurrence, in `psalms` | `index`, `before`, `part`, `basis` | `index` points into `Psalms`. `before` is the position in this group's `readings` of the next reading the print gives after the psalm, or `null` if none follows. `part` and `basis` mean what they mean on a reading: the named section, and what sets the service (`rubric`, `items`, `default`, `reread`, `inferred`). |
+| an `order` item | `list`, `position` | `list` names a sibling list of the group (`readings`, `psalms`, later others), and `position` is a position in it. |
 
-**Every position of `readings` appears in `order` exactly once, in `readings`' order.** An
-`order` item has exactly one of `reading` or `psalm`. Later kinds come as a new key on an item
-(`hymn`, `alleluia`, `rubric`), and a client skips an item whose kind it does not know.
-`order` is present on every group that has a psalm. On a group without one it is left out,
-so a group with no psalm item is served exactly as in 3.0.0.
+- `psalms` and `order` are on every group from 3.1.0, a group with no psalm included (its
+  `psalms` is `[]`, and its `order` lists its readings). No client needs a fallback.
+- `order` lists every position of every sibling list exactly once, each list in its own
+  order. A client skips an item whose `list` it does not know.
+- `position` in `order` is a position in the sibling list, not an index into `ReadingsRefs`
+  or `Psalms`, since one index can occur twice in a group (Palm Sunday evening's John
+  12.12-23).
+- `before` is positional: it names what comes next, and makes no claim about which readings
+  a psalm goes with. Items that are not served (the Alleluia, hymns) do not move it, so the
+  Eastertide evening Մեսեդի has `before` the dismissal Gospel though a hymn comes between
+  (p489.055–057).
 
-**Recommendation:** name the key `order`, which is reserved already (and tested as served
-nowhere). A group that has psalms always has `order`; one that has none leaves it out, so
-reading `readings` alone stays complete.
-
-### 1c. Which readings a psalm is `for`
-
-**Recommendation:** a psalm is `for` the readings after it, in its service, up to the next
-psalm, Մեսեդի or Alleluia the print gives in that service, or up to the service's end. Three
-cases follow:
-
-- An ordinary Midday: the psalm is `for` the Old Testament readings and the Apostle. It is not
-  for the Gospel, which has the Alleluia.
-- Eastertide: each of the three course psalms is `for` Acts, and Ps 64 is `for` the Catholic
-  Epistle (p489.044–050). The evening dismissal psalm is `for` the dismissal Gospel.
-- A psalm with no reading after it before the next boundary has `for: []`. Examples are the
-  Lenten Wednesday and Friday psalm after the readings, and a Մեսեդի followed by a hymn.
-
-The Alleluia is not served in 3.1.0, but the build still reads it as a boundary, so `for`
-stays right when the Alleluia is served later. The rule is the print's own sequence, so it is
-not an inferred rule.
-
-### 1d. A `Psalms` entry
+### 1c. A `Psalms` entry
 
 The keys are `ReadingsRefs`' keys, with the same meaning and the same language rules, plus
 three new ones:
@@ -192,7 +540,7 @@ three new ones:
 | `mid_verse` | As in `ReadingsRefs`: `start`, `end` or `inner` where the sung text starts or ends inside a verse (115:15-16 is `end`). |
 | `alignment` | As in `ReadingsRefs`: the KJV's ranges under `en`, Nor Ejmiatsin's under `hy`, each with its own `fit`. A psalm the Septuagint splits or joins (LXX 9, 113, 114–115, 146–147) gets two ranges. |
 | `kind` | `psalm` or `mesedi`. Values may grow (`alleluia` later). |
-| `extent` | `verse` or `whole`. Values may grow. |
+| `extent` | `verse`, `part` or `whole` ([§2](#2-the-extent-of-a-sung-psalm)). Values may grow. |
 | `cue` | The print's cue as printed, in Armenian in both languages: number, incipits, `կց.` and `փոխ.`. The three psalms of one Eastertide cue share it. |
 
 - **One entry per printed psalm item, not per citation.** As with `ReadingsRefs`, the index is
@@ -219,7 +567,9 @@ three new ones:
    printed text for that cue (at that day, or at the same cue elsewhere in the Ճաշոց), mapped
    to 1895 verses with `mid_verse` flags: «Պատուական է» is 115:15-16, `end`; «Տէր որպէս
    զինու» is 5:13, `start`.
-3. **Where the Ճաշոց prints no text for the cue, or prints another psalm** (Dec 10: the print
+3. **A psalm the print bounds** («մինչեւ ցայն տեղին թէ՝ Բացէք ինձ զդրունս», Great Friday
+   night's Ps 117 up to v. 19, p477.068–070): that span, `extent: "part"`.
+4. **Where the Ճաշոց prints no text for the cue, or prints another psalm** (Dec 10: the print
    has Ps 5, the Ճաշոց Ps 149, #88's J1): the verse the incipit begins, #88's decision 3.
    Decision 1 keeps the print's psalm, so the Ճաշոց cannot give its extent.
 
@@ -236,9 +586,9 @@ sung text) and the whole psalm everywhere (which would serve 27 verses where one
 
 ## 3. Cues naming several psalms
 
-**Recommendation:** each psalm is its own `Psalms` entry and its own `order` item, in the
-cue's order. Each has `extent: "whole"` and the same `for` (Acts). No group key is needed:
-the shared `cue` and their adjacency in `order` show they are one cue.
+**Recommendation:** each psalm is its own `Psalms` entry and its own item in the group's
+`psalms`, in the cue's order. Each has `extent: "whole"` and the same `before` (Acts). No
+group key is needed: the shared `cue` and their adjacency in `order` show they are one cue.
 
 What is sung is set by the print (finding 1): three whole psalms, the psalter in course from
 Easter's Midday to Pentecost. The Ճաշոց prints only the first psalm's opening verse and the
@@ -256,8 +606,8 @@ other extent.
 
 ## 4. The Lenten Մեսեդի
 
-**Recommendation:** `kind: "mesedi"`, `extent: "verse"`, an `order` item before the Midday
-readings, `for` them. «Դարձո զիս տէր» (p466.084 and p468.060, p469.030, p469.086,
+**Recommendation:** `kind: "mesedi"`, `extent: "verse"`, an item of the Midday's `psalms`
+with `before` its first reading. «Դարձո զիս տէր» (p466.084 and p468.060, p469.030, p469.086,
 p470.058) resolves to **50:11** (finding 3), set by hand in the register: the words decide,
 and the note gives the Ճաշոց lines. The refrain, 50:3, is in `cue`.
 
@@ -269,7 +619,7 @@ The print governs either way, and on its Mondays it reads «Ծ. Դարձո զի�
 
 The Lenten psalm **after** the readings («Սաղ. Ծ. Ողորմեա ինձ աստուած. զփոխն լման ասա»,
 p467.021–023, and «Սաղ. Խ. … զփոխս լման ասա», p467.039–040; #88's decision 8) is
-`kind: "psalm"`, `extent: "whole"`, with `for: []`, the last item of the Midday's `order`.
+`kind: "psalm"`, `extent: "whole"`, with `before: null`, the last item of the Midday's `order`.
 "Say the psalm through" reads «փոխ» as in the course rubric (finding 1). The Ճաշոց prints the
 same rubric with the psalm's opening verse (Ճաշոց PDF p90.022, p93.051–053).
 
@@ -322,7 +672,7 @@ printed line in a service, and `pair_day` pairs every kind of day with its print
 - **Replace:** the bridge and the hour walker (by the register), the `ObservanceIds`-and-weekday
   unanimity keying (by the 3.0.0 projection's key), the KJV mapping from arak29's English
   column (by `align_witness`'s witnesses and `align`'s cell format), `armenian_lectionary/psalms.py`
-  and `GET /psalms` (by `Psalms` and `order` in the one response), and `hour: "jashoo"` (by
+  and `GET /psalms` (by `Psalms` and the groups' `psalms` and `order` in the one response), and `hour: "jashoo"` (by
   the service ids).
 - **The branch stays as it is** until 3.1.0's build merges, for reference. Its worktree is
   kept, as instructed. Whether to delete the branch afterwards is the maintainer's call.
@@ -333,7 +683,7 @@ printed line in a service, and `pair_day` pairs every kind of day with its print
 |---|---|
 | `docs/sources/psalm-cues.tsv` (new) | One row per (printed cue line, psalm): the cue as printed, kind, printed number, incipit, the verse by the words, extent, the Ճաշոց line its sung text comes from, the refrain's verse, the served range, and `kjv` / `kjv_fit` / `ne` / `ne_fit` in `print-alignment.tsv`'s cell format, plus `check` and `note`. Written by `python -m dev.print_pass.psalms --draft`; reviewed by hand; `check` confirmed or decided is kept on a redraft. |
 | `docs/sources/reading-services.tsv` | Gains psalm rows by printed line, beside the reading rows, so a psalm's service, part, hour and rubric come from the same rules (#88's comment). A new `item` column (`psalm`; empty for a reading) keeps them apart: `pair_day` pairs readings only, then takes the psalm rows of the printed days it chose. |
-| `armenian_lectionary/data/reading_services.json` | The projection's entries gain psalm entries in book order: the cue row, service, part, basis and `for`. The key is unchanged (served citations and `ObservanceIds`). |
+| `armenian_lectionary/data/reading_services.json` | The projection's entries gain psalm entries in book order: the cue row, service, part, basis and `before`. The key is unchanged (served citations and `ObservanceIds`). |
 | `armenian_lectionary/data/psalm_cues.json` (new) | The cue rows the runtime serves: ranges, `printed`, `mid_verse`, alignment per language, kind, extent and cue. |
 
 #88's decision 4 still holds: the psalm comes from the paired printed day and its own printed
@@ -362,12 +712,15 @@ inferred.
   every kind of day its printed day owns, the check that caught John 21.1-14 on 20 of 609
   days. The `displaced` check covers psalm rows too.
 - **The shape.** On every day of 1924–2532, in both languages:
-  - `order` lists each position of `readings` exactly once and in order;
-  - each `psalm` index is valid;
-  - each `for` names positions after the psalm in that group;
+  - every group has `readings`, `psalms` and `order`;
+  - `order` holds every position of every sibling list exactly once, each list in its own
+    order;
+  - each `before` equals the position of the next `readings` item after the psalm in
+    `order`, or is `null` if none follows;
+  - each `index` in `psalms` is valid;
   - `Psalms` holds no reading;
-  - every `Psalms` entry is reached from some `order`;
-  - `psalms` stays served nowhere;
+  - every `Psalms` entry is reached from some group's `psalms`;
+  - `psalms` and `order` are served only on groups, and `Psalms` only at the top level;
   - the `cue` is the same in both languages, and the `alignment` numbering follows the
     language.
 - **Structure checks**, each a cheap catch for a wrong hour:
@@ -416,50 +769,55 @@ table, and the build PR reports it.
 1. This note: approval of the decisions below.
 2. The register and build PR: `dev/print_pass/psalms.py`, `psalm-cues.tsv`, the psalm rows in
    `reading-services.tsv`, IR-9's entry, the guards. No served change.
-3. The serving PR: `Psalms` and `order` in `compute_armenian_lectionary`, the README, the
+3. The serving PR: `Psalms`, and `psalms` and `order` on every group, in `compute_armenian_lectionary`, the README, the
    CHANGELOG, the services doc's "Not served yet" table, and the reserved-names test.
 4. The 3.1.0 release, on the maintainer's explicit OK.
 
 ## Decisions for the maintainer
 
-1. **Where psalms go.** (a) A top-level `Psalms` list plus an `order` key per service; (b) a
-   `psalms` list per service with a `before` position; (c) both. **Recommend (a)**, as #88's
-   comment chose: only `order` can place an item that precedes no reading.
-2. **The key's name.** (a) `order`; (b) `sequence`. **Recommend (a)**: it is already reserved
-   and tested as served nowhere. It is present only on groups that have a psalm.
-3. **`for`.** A psalm is for the readings after it, in its service, up to the next psalm,
-   Մեսեդի or Alleluia printed there (`[]` if none). **Recommend yes.**
-4. **A `Psalms` entry.** `ReadingsRefs`' keys plus `kind` (`psalm`, `mesedi`), `extent`
-   (`verse`, `whole`) and `cue`. `printed` is the verse the incipit begins. One entry per
-   printed item, and a reread points at the same entry. The refrain stays in `cue`. No
-   `source` key. **Recommend yes.**
-5. **Extent.** Whole where the print says «լման ասա», and for the Eastertide course. Otherwise
-   the Ճաշոց's printed sung verse, mapped to 1895 verses with `mid_verse`; failing that, the
-   verse the incipit begins. Recorded as a sourcing convention, not an inferred rule.
-   **Recommend yes.**
-6. **Eastertide.** Three whole psalms, three items, each for Acts, by the course rubric
-   (p484.023–027). P10 and the new P11 (p489.044, ԽԴ for ԽԳ) are read by the words and the
-   course, and C4 is closed. **Recommend yes.**
-7. **The Lenten Մեսեդի.** «Դարձո զիս տէր» = Ps 50:11 (set by hand, from Ճաշոց PDF
-   p88.021–024), `kind: "mesedi"`, `extent: "verse"`. The Lenten Wednesday and Friday psalm
-   after the readings is `whole`, with `for: []`. **Recommend yes.**
-8. **Luke 1.76** («Սաղ. Դու մանուկ մարգարէ», p460.063): a `Psalms` entry of the book Luke,
-   `kind: "psalm"`, since the Ճաշոց prints Luke 1:76 there (Ճաշոց PDF p43.040–042).
-   **Recommend yes.**
-9. **Scope.** 3.1.0 serves every psalm and Մեսեդի cue inside a service the register already
-   gives that day, in every service (Holy Week and the great feasts' rites included), plus IR-9,
-   the reread rubrics and the carry-forward rubric (p486.043–044). The Alleluia, items in
-   services without readings that day, tone-set and alternative Մեսեդի, canticle Մեսեդի,
-   refrains and hymns come later. Option (b) is the Midday only for 3.1.0. **Recommend the
-   full scope**: it is one parser and one register, and the cost is in review.
-10. **The build.** Rewrite on `dev/print_pass`, carrying over the cue parser and the reviewed
-    decisions. Use `psalm-cues.tsv` with alignment columns, psalm rows in
-    `reading-services.tsv` with an `item` column, psalm entries in the `reading_services.json`
-    projection, and `psalm_cues.json`. Drop `psalms.py` and `GET /psalms`. Keep the old branch
-    unchanged until the build merges. **Recommend yes.**
-11. **IR-9.** Carry it over as adopted, add its entry in the build PR restated on 3.0.0's ids,
-    and apply it as a post-pairing pass with `basis: "inferred"`. **Recommend yes.**
-12. **Guards.** The ones in § Guards and tests: reproduce, every cue accounted for, the
-    own-day guard and `displaced` for psalm rows, the shape invariants, the structure checks
-    (Sundays, the course, the Lenten cycle, IR-9), the pins, and the alignment bounds.
-    **Recommend yes.**
+1. **The placement scheme.** (A) a top-level `Psalms` and an `order` with `for`; (B)
+   `readings[].psalms` on each occurrence; (C) psalms inside the lists of readings; (D) a
+   list per kind, a group `psalms`, and `order` on every group. **Recommend D**: one walk
+   with no fallback, one order across kinds, and only names 3.0.0 reserves. B needs 3.0.0
+   to reserve `psalms` on a reading, and C needs 4.0.0.
+2. **Positional `before` instead of `for`.** A psalm names the position of the next reading
+   after it in its group, or `null`. **Recommend yes**: `for` depended on items 3.1.0 does not
+   serve, contradicted itself on a Մեսեդի followed by a hymn, and was an interpretation.
+3. **`order` on every group from 3.1.0**, with `psalms` beside it (`[]` where a group has no
+   psalm), and the non-scripture readings of #135 joining it under the key #135 settles.
+   **Recommend yes**: a client then never needs a fallback path, and Easter+28 (p492.039–042)
+   has an order no list per kind can state.
+
+### Defaults I will follow unless told otherwise
+
+- **Scope (§5):** every printed psalm and Մեսեդի cue inside a service the register already
+  gives that day, in every service (Holy Week and the great feasts' rites included), plus
+  IR-9, the reread rubrics and the carry-forward rubric (p486.043–044). Later: the Alleluia,
+  items in services without readings that day, tone-set, alternative and canticle Մեսեդի,
+  refrains and hymns.
+- **Extent (§2):** whole where the print says «լման ասա», and for the Eastertide course; the
+  printed span where the print bounds a psalm; otherwise the Ճաշոց's printed sung verse,
+  mapped to 1895 verses with `mid_verse`; failing that, the verse the incipit begins.
+  Recorded as a sourcing convention, not an inferred rule.
+- **A `Psalms` entry (§1c):** `ReadingsRefs`' keys plus `kind` (`psalm`, `mesedi`), `extent`
+  (`verse`, `part`, `whole`) and `cue`. `printed` is the verse the incipit begins. One entry
+  per printed item, and a reread points at the same entry. The refrain stays in `cue`. No
+  `source` key.
+- **Eastertide (§3):** three whole psalms, three items, each `before` Acts, by the course
+  rubric (p484.023–027). P10 and the new P11 (p489.044, ԽԴ for ԽԳ) are read by the words and
+  the course, and C4 is closed.
+- **The Lenten Մեսեդի (§4):** «Դարձո զիս տէր» = Ps 50:11 (set by hand, from Ճաշոց PDF
+  p88.021–024), `kind: "mesedi"`, `extent: "verse"`. The Lenten Wednesday and Friday psalm
+  after the readings is `whole`, with `before: null`.
+- **Luke 1.76** («Սաղ. Դու մանուկ մարգարէ», p460.063): a `Psalms` entry of the book Luke,
+  `kind: "psalm"`, since the Ճաշոց prints Luke 1:76 there (Ճաշոց PDF p43.040–042).
+- **The build (§6):** a rewrite on `dev/print_pass`, carrying over the cue parser and the
+  reviewed decisions; `psalm-cues.tsv` with alignment columns; psalm rows in
+  `reading-services.tsv` with an `item` column; psalm entries in the `reading_services.json`
+  projection; `psalm_cues.json`. `psalms.py` and `GET /psalms` are dropped, and the old
+  branch stays unchanged until the build merges.
+- **IR-9:** carried over as adopted, its entry added in the build PR restated on 3.0.0's ids,
+  and applied as a post-pairing pass with `basis: "inferred"`.
+- **Guards (§6):** reproduce, every cue accounted for, the own-day guard and `displaced` for
+  psalm rows, the shape invariants (`order` and `before` among them), the structure checks
+  (Sundays, the course, the Lenten cycle, IR-9), the pins, and the alignment bounds.
