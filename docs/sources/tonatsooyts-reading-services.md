@@ -200,9 +200,15 @@ it. Both come with #81 and its approved follow-up.
   rubrics, and a service's full order, never inside these three lists. The names `Psalms`
   (top level), and `psalms` and `order` (in a group) are reserved for them; `Psalms` will
   hold the psalmody whatever its book, a canticle from Luke included. An item in a new key
-  may have no Bible reference (a refrain, a hymn text that is not scripture). No response
+  may have no Bible reference (a refrain, a hymn text that is not scripture).
+  `NonScriptureReadings` (top level) and `non_scripture_readings` (in a group) are
+  reserved for the readings the print appoints that are not scripture (#135). No response
   uses a reserved name today (`tests/test_reading_services.py`,
   `test_the_reserved_names_are_served_nowhere`).
+- **Facts about the date come in `Calendar`** (top level, reserved): whether the day is a
+  fast day and which fast, and more later, as an object with snake_case keys (`null` when
+  the day's observances are not identified). A fact about one observance comes as a new
+  key in its `Observances` entry, never in `Calendar`.
 - **A group may have no readings, and new groups may appear** on a day, in the day's order,
   between the ones served today (a morning office with only psalms and hymns; a day with no
   readings may then have groups). Find a group by its `id`, never by its position, and do
@@ -224,8 +230,8 @@ each client's choices stay in its own mapping.
 
 The print appoints seven readings that are not scripture. 3.0.0 serves none of them. They
 have no Bible reference, so under the rules above they are not entries of `ReadingsList`,
-`ReadingsRefs` or `Services[].readings`. They are candidates for a later key, tracked in
-issue #135, and no API field is added for them now. sacredtradition.am lacks all seven,
+`ReadingsRefs` or `Services[].readings`. `NonScriptureReadings` and
+`non_scripture_readings` are reserved for them (issue #135). sacredtradition.am lacks all seven,
 so the engine never served them. Each falls on 609 days in 1924–2532, 27 in 2001–2027.
 
 | | Lines | Day | Where the print reads it | What it is |
@@ -705,7 +711,7 @@ new parameter, under the forward-compatibility rules above; none changes what 3.
 | A psalm in every service | not served (issue #88) | `Psalms`, and `psalms` in a group (reserved) |
 | One chapter per item | a reading may cross a chapter; the client splits it by its own Bible's verse counts | a new key with per-chapter pieces |
 | RSV numbering (Catena's Bible) | `alignment` under `en` is the KJV's | a new parameter or a new `numbering` value, never a change to `en` |
-| A date-level "is this a fast day" | `is_fast` marks an observance, not the date | a new key (the `Calendar` of PR #16) |
+| A date-level "is this a fast day" | `is_fast` marks an observance, not the date | `Calendar` (reserved, top level) |
 | The service and part ids and names without sweeping dates | in the wheel (`data/service_catalog.json`) and the repository (`service-catalog.tsv`), not in the hosted API | a new endpoint |
 
 ## Where this differs from Companion

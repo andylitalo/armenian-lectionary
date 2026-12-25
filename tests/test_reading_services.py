@@ -1665,9 +1665,12 @@ class TestTheEngineServesThem(unittest.TestCase):
     def test_the_reserved_names_are_served_nowhere(self):
         # Reserved for psalms and the service's order (README, forward compatibility;
         # tonatsooyts-reading-services.md): ``Psalms`` at the top level, ``psalms`` and
-        # ``order`` in a group, and ``rule`` and ``lines`` on a reading (#81). No response
-        # may use one of them, at any level, for anything else.
-        reserved = {"Psalms", "psalms", "order", "rule", "lines"}
+        # ``order`` in a group, ``rule`` and ``lines`` on a reading (#81), and ``Calendar``
+        # at the top level for facts about the date, and ``NonScriptureReadings`` /
+        # ``non_scripture_readings`` for the readings that are not scripture (#135). No
+        # response may use one of them, at any level, for anything else.
+        reserved = {"Psalms", "psalms", "order", "rule", "lines", "Calendar",
+                    "NonScriptureReadings", "non_scripture_readings"}
 
         def keys(value):
             if isinstance(value, dict):
