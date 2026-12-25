@@ -1,11 +1,18 @@
-# Verification: every day of seven printed Օրացոյցներ
+# Verification: every day of seventeen printed Օրացոյցներ
 
-Every day the engine serves in seven official calendars was compared with the calendar's
+Every day the engine serves in seventeen official calendars was compared with the calendar's
 own entry. Each disagreement was then taken back to the Տօնացոյց (Jerusalem, 1915): verse
 numbers to the print's incipit and explicit, and everything else to the book's rubrics and
 the Second Volume's rows. The maintainer's decisions of 2026-12-10 and 2026-12-11 are in
 section 6. Two changed the engine; a third (decision 3) was withdrawn by decision 11. Each
 edition's misprints are listed in [`oratsoyts-errata.md`](oratsoyts-errata.md).
+
+Sections 2 to 6 were written for the first seven editions (issue #72). Section 8 adds the
+other ten editions to hand (issue #117): Etchmiadzin 2013–2016, 2019 and 2022–2024, Antelias
+2024 and Constantinople 2021. Every difference in all seventeen, with its class, the print's
+line and what each edition prints, is in
+[`oratsoyts-cross-edition.md`](oratsoyts-cross-edition.md), generated from the class record
+[`oratsoyts-classes.tsv`](oratsoyts-classes.tsv).
 
 `calendar-checks.md` holds the targeted Օրացոյց checks behind 2.2.0's decisions and IR-2,
 IR-3 and IR-7. This file covers every day of every edition.
@@ -14,11 +21,12 @@ IR-3 and IR-7. This file covers every day of every edition.
 
 | Edition | Days with readings | Text |
 |---|---:|---|
-| Antelias 2020, 2021, 2022, 2023, 2025 | 359–362 a year | Extracted from the publisher's PDFs. The fonts are ArmSCII-8, converted per span (a run of one font) |
-| Etchmiadzin («Պաշտօնական Օրացոյց») 2020, 2025 | 121, 129 | Extracted from the publisher's PDFs (Unicode) |
+| Antelias 2020–2025 | 359–362 a year | Extracted from the publisher's PDFs. The fonts are ArmSCII-8, converted per span (a run of one font) |
+| Etchmiadzin («Պաշտօնական Օրացոյց») 2013–2016, 2019, 2020, 2022–2025 | 118–134 a year | Extracted from the publisher's PDFs (Unicode; 2013's ArmSCII-8 բ comes out as the Greek μ, which the checker reads as բ) |
+| Constantinople (the Patriarchate's Օրացոյց) 2021 | 356 | Extracted from the publisher's PDF |
 
-Etchmiadzin prints readings on Liturgy days only. Antelias prints them almost every day.
-Both list the Liturgy's readings («Ճշ. ընթ.») and not those of the other offices, so a day
+Etchmiadzin prints readings on Liturgy days only. Antelias and Constantinople print them
+almost every day. All three list the Liturgy's readings («Ճշ. ընթ.») and not those of the other offices, so a day
 **agrees** when every printed reading is among the engine's. The engine also serves the
 vigil, morning and evening readings.
 
@@ -27,8 +35,23 @@ the maintainer's copies:
 
 ```bash
 python dev/oratsoyts_pdf.py <dir>/*.pdf          # needs PyMuPDF; writes <name>.txt
-python dev/verify_oratsoyts.py <dir>/2025.txt    # --json for the full report
+python dev/verify_oratsoyts.py <dir>/2025.txt    # --json for the full report; a .pdf also works
+D=<dir>    # the maintainer's resources/oratsoyts, one folder per publisher
+python dev/oratsoyts_cross_edition.py $D/Անթիլիաս/20{20,21,22,23,24,25}.txt \
+    $D/Էջմիածին/20{13,14,15,16,19,20,22,23,24,25}.txt $D/Կոստանդնուպոլիս/2021.txt --write
 ```
+
+The last writes [`oratsoyts-cross-edition.md`](oratsoyts-cross-edition.md) from exactly these
+seventeen editions; it leaves out, with a note, an edition that prints no readings
+(Etchmiadzin 2017 and 2018), and stops with a message on a text it cannot date.
+
+A text extracted before `oratsoyts_pdf.py` halved the landscape sheets runs a sheet's right
+page before its left. The checker then finds the printed day numbers out of step with the
+dates and stops, naming the fix (more than five misnumbered days; a real misprint is a day
+or two a year). The maintainer's Etchmiadzin 2018 and 2019 and Constantinople 2021 texts
+were such extractions, and were extracted again on 2026-12-25; the table is the same from
+them as from the fresh extractions the check was first run on. (The Etchmiadzin 2013 text
+also predates the halving, and gives the same results as a fresh extraction.)
 
 `dev/verify_oratsoyts.py` parses each day's header (date, weekday, tone), collects the
 `Ճշ. ընթ.` groups and maps the abbreviations to the engine's book names. (A day with no
@@ -37,24 +60,45 @@ such as Etchmiadzin 2013–2016, has the citations it prints after the hymns rea
 it repairs three kinds of slip in a citation's range punctuation (`8.3.13` read as
 `8.3-13`) and reports each repair; it also, without reporting, joins a range the print
 splits with a space (`4.2- 6`), restores a colon the print drops between two citations,
-and strips an office label set before a citation. Every day of all seven editions parses:
-no day is skipped.
+and strips an office label set before a citation, or the words of a rubric after one
+(«… որք գտանին ի ճաշոցի»). A part with no number is a rubric («Առաւօտեանն է»): it is
+reported and not compared, and a day whose list holds only rubrics (Constantinople 2021, four
+days) has nothing to compare. Every day of all seventeen editions parses; the only parse
+problems are four weekdays the editions misprint (Etchmiadzin 2013-11-18 and 2014-11-17
+«Դշ» for a Monday, 2016-08-02 «Բշ» for a Tuesday, 2016-10-27 «Գշ» for a Thursday).
 
 ## 2. Results
 
 On the current data (3.0.0 before its release; `python dev/verify_oratsoyts.py` on each
-edition, 2026-12-23):
+edition, 2026-12-25):
 
 | Edition | Tone | Printed days | Exact | Within engine | Other order | Disagree |
 |---|---|---:|---:|---:|---:|---:|
-| Antelias 2020 | 366/366 | 362 | 251 | 43 | 8 | 60 |
-| Antelias 2021 | 365/365 | 359 | 246 | 41 | 6 | 66 |
-| Antelias 2022 | 365/365 | 361 | 245 | 43 | 6 | 67 |
-| Antelias 2023 | 364/365 | 360 | 248 | 45 | 6 | 61 |
-| Antelias 2025 | 364/365 | 361 | 251 | 43 | 7 | 60 |
+| Antelias 2020 | 366/366 | 362 | 251 | 43 | 9 | 59 |
+| Antelias 2021 | 365/365 | 359 | 246 | 41 | 8 | 64 |
+| Antelias 2022 | 365/365 | 361 | 245 | 43 | 9 | 64 |
+| Antelias 2023 | 364/365 | 360 | 249 | 45 | 7 | 59 |
+| Antelias 2025 | 364/365 | 361 | 252 | 43 | 8 | 58 |
 | Etchmiadzin 2020 | 366/366 | 121 | 75 | 31 | 4 | 11 |
-| Etchmiadzin 2025 | 365/365 | 129 | 79 | 32 | 5 | 13 |
-| **All seven** | | **2,053** | **1,395** | **278** | **42** | **338** |
+| Etchmiadzin 2025 | 365/365 | 129 | 79 | 33 | 5 | 12 |
+| **The first seven** | | **2,053** | **1,397** | **279** | **50** | **327** |
+| Antelias 2024 | 364/366 | 362 | 253 | 42 | 9 | 58 |
+| Etchmiadzin 2013 | 365/365 | 124 | 65 | 31 | 2 | 26 |
+| Etchmiadzin 2014 | 365/365 | 134 | 68 | 36 | 3 | 27 |
+| Etchmiadzin 2015 | 365/365 | 122 | 55 | 32 | 2 | 33 |
+| Etchmiadzin 2016 | 366/366 | 129 | 63 | 41 | 3 | 22 |
+| Etchmiadzin 2019 | 365/365 | 118 | 72 | 30 | 3 | 13 |
+| Etchmiadzin 2022 | 365/365 | 124 | 74 | 32 | 4 | 14 |
+| Etchmiadzin 2023 | 365/365 | 125 | 74 | 35 | 4 | 12 |
+| Etchmiadzin 2024 | 366/366 | 122 | 73 | 34 | 3 | 12 |
+| Constantinople 2021 | 365/365 | 356 | 212 | 77 | 7 | 60 |
+| **All seventeen** | | **3,769** | **2,406** | **669** | **90** | **604** |
+
+The first seven's counts moved slightly from those #72 recorded (338 disagreeing days), as
+the checker now leaves out a rubric printed among the citations and repairs «9.10-10-6».
+Of the 604 disagreeing
+days, 209 differ only because the calendar prints the Տօնացոյց's number where the engine
+serves the 1895 base (above, and `numbering` in the cross-edition table).
 
 "Other order" days have the same readings, listed in another order: Lazarus Saturday in every
 edition, the Friday after Easter in every Antelias year, Easter Monday to Thursday wherever
@@ -548,9 +592,231 @@ Annunciation and the Presentation on weekdays.
   every office, so an extra engine reading is not a disagreement by itself. The question
   behind decisions 3 and 11 was found by reading the feast-in-a-fast days one by one, and
   decision 6 only because the same day also differed on a span. Every day whose engine `Source` is a composite has since been
-  read against both calendars. A full check of extras needs the engine to say which office
-  each reading belongs to.
-- **Years and year types.** Seven calendars, five years, 2020–2025. The year types they do
-  not cover are still checked against the print only.
+  read against both calendars. `Services` now says which office each reading belongs to,
+  so the Midday ones can be compared with the calendars (next bullet).
+- **Years and year types.** Seventeen calendars, eleven years (2013–2016, 2019–2025). The
+  year types they do not cover are still checked against the print only. Of the
+  maintainer's other editions, Etchmiadzin 2017 and 2018 cite no readings (all 365 days
+  of each parse, with tones, and none has a citation), Antelias 1967 cites none on the
+  pages read, and Constantinople 1829 and 1836 are not compared.
+- **Readings the engine serves at Midday that no calendar prints.** There are 198 groups
+  of them across the seventeen editions, and they are not classed. A sample was followed,
+  and every group in it is already decided: by IR-5, the keep-readings rule (the virgins
+  Nune and Mane's Song of Songs 3.1-4, kept beside the chapter-9 addition, decision 7),
+  IR-24, the Barekendan pattern (5.2, 8.5), or Great Week, whose days have no Midday
+  Liturgy to print. Most groups printed in one edition only (single fast days of the
+  Holy Cross and Advent fasts, for example) were not followed.
 - **Etchmiadzin's weekdays.** It prints no readings on days without a Liturgy, so Antelias
   is the only calendar for most weekdays.
+
+## 8. The ten further editions (#117)
+
+Etchmiadzin 2013, 2014, 2015, 2016, 2019, 2022, 2023 and 2024, Antelias 2024 and
+Constantinople 2021 were compared as the first seven were (section 1), and every difference
+was taken back to the print. Each is classed, with the first seven's, in
+[`oratsoyts-classes.tsv`](oratsoyts-classes.tsv), one row per difference;
+`dev/oratsoyts_cross_edition.py` applies it to every edition and writes
+[`oratsoyts-cross-edition.md`](oratsoyts-cross-edition.md), which gives for each difference
+the print's line, the engine's reading, and what each of the seventeen editions prints. The
+tool exits 1 on a difference with no row, so the record covers every item. Each edition's
+list is in [`oratsoyts-errata.md`](oratsoyts-errata.md).
+
+The classes: the engine's error; a Տօնացոյց misprint the calendar copies (the engine serves
+the registered correction); a misprint in the calendar; the publisher's own reading (a span
+it prints every year, or a departure from the print's rubric); a question the print does
+not settle; and, not a disagreement, the same reading in another numbering.
+
+**No difference is the engine's.** In every row the print decides for the engine's reading,
+or does not decide (8.5, 8.7), or the engine follows a decision already recorded. Nothing
+here changes what is served.
+
+### 8.1 By edition
+
+Days, each counted once for every class its citations show (a day can show two), from
+the generated table's "Days by edition and class":
+
+| Edition | Calendar misprint | Copies a Տօնացոյց misprint | Publisher's reading | Question | Another numbering | Disagreeing days |
+|---|---:|---:|---:|---:|---:|---:|
+| Etchmiadzin 2013 | 12 | 1 | 5 | 0 | 9 | 26 |
+| Etchmiadzin 2014 | 13 | 1 | 4 | 0 | 11 | 27 |
+| Etchmiadzin 2015 | 16 | 1 | 9 | 1 | 8 | 33 |
+| Etchmiadzin 2016 | 5 | 2 | 6 | 0 | 9 | 22 |
+| Etchmiadzin 2019 | 3 | 1 | 4 | 0 | 5 | 13 |
+| Etchmiadzin 2022 | 2 | 0 | 6 | 0 | 6 | 14 |
+| Etchmiadzin 2023 | 1 | 0 | 6 | 0 | 5 | 12 |
+| Etchmiadzin 2024 | 2 | 0 | 5 | 0 | 5 | 12 |
+| Antelias 2024 | 7 | 5 | 16 | 2 | 33 | 58 |
+| Constantinople 2021 | 12 | 17 | 2 | 5 | 29 | 60 |
+
+Constantinople 2021 also prints one rubric among its citations («Սղմ. 87 լման ասել», Psalm
+87 said whole). Tones agree on every day but two of Antelias 2024: 2024-05-01, ԳԿ for ԴԿ
+(the Monday's tone again; Etchmiadzin 2024 has ԴԿ), and Saturday 2024-11-23, ԳՁ for ԳԿ, the
+Friday's tone repeated as in Antelias 2023 and 2025 (4.2).
+
+### 8.2 Which editions share a text
+
+- **Etchmiadzin 2013–2015 are one text.** The same slips recur in all three: Colossians
+  «2.8-3.7» for 3.17, Luke «1.26-28» for 1.38, Luke «11.20-32» for 11.29, Matthew
+  «16.3-19» for 16.13, Isaiah «19.8-19» for 9.8-19 (p525.085), «Ա. Կր. 11.25-30» for 1
+  Cor 1.25-30 (p517.043), and Antelias's Isaiah 54.1-14. Etchmiadzin 2014 and 2015 print 2013's
+  Annunciation readings on New Sunday (2014-04-27, 2015-04-12): 2013's New Sunday was April 7.
+- **Etchmiadzin 2016 was revised**, and 2019–2025 continue it: the slips above are gone,
+  and new spans appear that every later edition keeps (Isaiah 22.15-24 and 22.20-24 for the
+  print's «վ. 25», p540.067, p507.076; Luke 8.49-56; Romans 8.31-10.4). Romans
+  13.11-14.26 (Nor Ejmiatsin's numbering of the print's verses: in the 1895 Bible 14:25
+  ends «…ամէն», the print's «վ. 25», p466.064) and Luke 13.25-14.32 come in with 2022.
+- **Antelias 2024 is the 2020–2025 text**: the same spans and the same misprints, year by
+  year (`oratsoyts-errata.md`).
+- **Constantinople 2021 cites the print's own numbers**, its misprints included (8.3).
+- Isaiah 1.2-15, for the print's «Ա. 1» (p509.080), is printed by every edition that has the
+  day, all three publishers: the calendars begin at the incipit's words; the engine keeps
+  the print's number, heading verse and all (decided 2026-12-11).
+- 1 Cor 12.5-11, the print's misprint «ԺԲ. 5» (p537.057), is copied by every Antelias
+  edition, Etchmiadzin 2013–2020 and Constantinople 2021; Etchmiadzin 2022–2025 print 12.4-11,
+  as the engine serves.
+
+### 8.3 Constantinople 2021 copies the Տօնացոյց's misprints
+
+Seventeen of Constantinople 2021's citations are the print's numbers where
+`tonatsooyts-errata.md` registers a misprint and the engine serves the correction:
+Hebrews 12.17-27 (p459.015), 1 Thess 4.12-18 (p459.026), Job 6.13-7.13 (p467.036),
+2 Cor 6.1-18 (p468.054), Job 38.1-39.36 (p469.036), Job 21.1-24 (p470.084), Matthew
+20.29-21.47 (p472.001), 2 Tim 3.10-16 (p511.010), 1 Cor 1.1-6 (p516.074), 1 Sam
+15.34-16.13 (p518.016), «1 Cor 13.18-25» for 14.18 (p519.082), 1 Cor 15.20-32 (p520.004),
+2 Cor 1.1-12 (p525.088), Romans 8.10-26 (p536.050), 1 Cor 12.5-11 (p537.057), Luke 8.40-47
+(p541.036) and Wisdom 9.12-10.2 (p542.045). The edition was set from the 1915 book, or from
+a calendar that was. It is no evidence against the corrections: each was made because the
+print's own words, or the Bible, contradict its number. The last registered is Luke
+8.40-47 (#150: the words close 8:48, and the Ճաշոց reads to 8:48); Constantinople's «47»
+repeats the print's numeral and adds nothing against it.
+
+Antelias copies five of the print's misprints (1 Cor 12.5-11, 1 Sam 15.34-16.13, Job
+38.1-39.36, Mark 10.28-33, p535.053, and «Ա. Պտ 2.9-15» for 2 Peter, p461.066, in 2024);
+Etchmiadzin two (1 Cor 12.5-11 to 2020; Luke 10.21-23, p537.090, in 2016).
+
+### 8.4 The Sundays after the Transfiguration (Etchmiadzin 2013, 2015, 2016)
+
+The print gives the Sundays after the Transfiguration's octave by how many the year has
+(p519.041–049): with four, the fourth reads the second's; with five, the fourth and fifth
+read the second's and third's; with six, the fourth, fifth and sixth read the first's,
+second's and third's. Etchmiadzin 2013 (07-28, 08-04), 2015 (08-02) and 2016 (07-24, 07-31)
+read the six-Sunday arrangement in years of four or five: Isaiah 54.1-13, 1 Tim 1.1-11,
+John 2.1-11, then Isaiah 58.13-59.7, 1 Tim 4.12-5.10, John 3.13-21. Etchmiadzin 2014 and
+2019–2025, every Antelias edition and Constantinople 2021 follow the print where they print
+these Sundays (Antelias and Etchmiadzin 2024 on 07-28 and 08-04, Constantinople on 08-01),
+as the engine does. A departure from a clear rubric, given up after 2016; no change. (Etchmiadzin 2015's
+08-02 also has «Յհ. 1.1-11» for John 2.1-11.)
+
+### 8.5 Barekendan Sundays (section 5.2, in Etchmiadzin too)
+
+Section 5.2's pattern, a numbered Sunday's readings on a Barekendan with the Barekendan's
+hymns, is Etchmiadzin's as well, in some editions:
+- the Holy Cross fast: the Fourth Sunday's readings (p526.090–p527.006) in Etchmiadzin 2014
+  (09-07) and 2015 (09-06); Etchmiadzin 2020 and 2025 read the Barekendan's (5.2);
+- the Nativity fast: the Fifth Sunday of Advent's (p547.081–089) in Etchmiadzin 2022
+  (12-25) and 2023 (12-24);
+- the Catechumens' fast: Etchmiadzin 2015 reads the Second Sunday after the Nativity's
+  (p460.012) on its Barekendan, 01-25, not the Barekendan's own proper (p462.038–049:
+  Isaiah 61.10-62.9; 2 Tim 2.15-26; John 6.15-21), and the next two Sundays run on (02-01
+  the Third Sunday's, 02-08 the Sunday after St. Sargis's, p464.026).
+
+Two more are slips, not the pattern: Etchmiadzin 2014 prints on its Barekendan (02-09) the
+following Sunday's readings, printed again on that Sunday (02-16); Antelias 2024 prints the
+pre-fast proper (p549.025–032) on the Fifth Sunday of Advent (12-22) as well as on its own
+day (12-29). The engine follows the print, as before; no change.
+
+### 8.6 Joined saints' days (IR-2, issue #136)
+
+Every day in the ten editions whose name joins two canons, «A, — and B», and that prints
+readings:
+
+| Day | Edition | Readings printed | Engine |
+|---|---|---|---|
+| Anton, — and Tryphon, Barsauma, Onophrius (01-18) | Etchmiadzin 2014 | Anton's four (Proverbs 21.15-24; Isaiah 19.19-21; Hebrews 11.32-40; Matthew 10.37-42) | the same |
+| | Constantinople 2021 | Anton's books, Tryphon's Gospel John 9.39-10.10 (p461.069) | Anton's four |
+| Athanasius and Cyril, — and Gregory the Theologian (08-01) | Etchmiadzin 2015 | the first canon's four (Proverbs 11.2-11; Isaiah 61.3-7; Hebrews 13.7-9; John 16.33-17.8) | the same |
+| Nicholas, — and Gregory the Wonderworker, Nicholas and Myron (12-05, a Saturday) | Etchmiadzin 2015 | the second canon's whole set (Wisdom 10.9-12; Malachi 2.5-7; 1 Peter 5.1-7; John 10.11-16; p544.001–013) | Nicholas's three (Ezekiel 3.16-19; 2 Tim 3.10-15; John 10.11-16; p545.060–071) |
+| Cyricus and Julitta, — and Gordius (07-29) | Antelias 2024 | Cyricus's books, Gordius's Gospel Luke 21.12-19 (p461.092) | both sets (IR-24) |
+| Vahan of Goghtn, — and Eugenia (07-30) | Antelias 2024 | Vahan's books, Eugenia's Gospel Luke 12.32-40 (p462.011) | Vahan's four |
+| Vahan of Goghtn, — and Gordius (08-02) | Constantinople 2021 | Vahan's books, Gordius's Gospel Luke 21.12-19 | both sets (IR-24) |
+| Hipparchus, — and Severianus (10-29) | Antelias 2024 | Hipparchus's four, his Gospel cited «Յհ 10.21-24» for Luke | Hipparchus's four |
+| Abraham and Khoren, — and Cosmas and Damian, and Astvatsatur (11-18) | Constantinople 2021 | the first canon's books, Astvatsatur's Gospel Matthew 10.16-22 (p548.018) | the first canon's four |
+| Juliana and Basilla, — and Abraham and Khoren, and Cosmas and Damian (11-25) | Antelias 2024 | Juliana's four (Song 8.14 with the addition; Hosea 14.6-8; 2 Cor 6.16-7.1; Luke 8.1-3) | the same |
+| Juliana and Basilla, — and Indes and Domna (11-29) | Constantinople 2021 | Juliana's books, Indes's Gospel John 15.17-25 (p547.057) | Juliana's four |
+| Gennaro and Mercurius, — and Jacoc and Themistocles (12-02, 12-06) | Antelias 2024 | Gennaro's books, «Ղկ 12.12-19» (Gennaro's Luke 21.12-19 misprinted, as in 2023 and 2025; or Jacoc's Luke 12.2-9) | Gennaro's three |
+| | Constantinople 2021 | Gennaro's books, Jacoc's Gospel Luke 12.2-9 (p545.028) | Gennaro's three |
+| Ignatius, Addai and Maruthas, — and Theopemptus (12-20) | Constantinople 2021 | the first canon's books, Theopemptus's Gospel Matthew 10.26-33 (p547.037) | the first canon's four |
+
+So, for #136:
+- **Constantinople 2021 reads the last-named canon's Gospel with the first canon's books
+  on every joined day of its year** (six), with no exception.
+- **Antelias 2024 does so on two of four** (Cyricus, Vahan), reads the first canon's set on
+  one (Hipparchus), and is ambiguous on the fourth (Gennaro).
+- **Etchmiadzin never reads the second canon's Gospel.** On January 18 it reads Anton's
+  set (2014, as 2020 and 2025, 5.1), on August 1, 2015 the first canon's. Its one departure
+  is the other way: on December 5, 2015 it reads the second canon's whole set, the joined
+  Saturday's, where its 2020 edition (and its 2026 one, IR-2's write-up) reads Nicholas's,
+  as the engine does. The print names Nicholas first in every section with a December 5
+  Saturday but Ս (p559.070, p575.024, p590.016, p605.021). A question the print does not
+  settle (which canon a joined day reads); Etchmiadzin's own editions disagree.
+
+IR-2 is kept as adopted; this is evidence for #136, not a decision.
+
+### 8.7 The first days of the Nativity fast
+
+The print gives the fast its first, second, third and fourth days' readings and the
+Friday's (p549.033–064). The engine counts the days from the first weekday of the fast, after
+the last Sunday of Advent and any saints' day the Second Volume keeps there (Monday,
+December 29, 2014 was James and John's; Monday and Tuesday, December 28 and 29, 2015, Peter
+and Paul's and James and John's). Where January 1
+falls in the fast, Etchmiadzin prints its Liturgy:
+
+| January 1 | The fast's day | Engine | Etchmiadzin | Antelias, Constantinople |
+|---|---|---|---|---|
+| 2013, a Tuesday | second | second | 2013: second | — |
+| 2014, 2020, 2025, a Wednesday | third | third | third | Antelias 2020, 2025: third |
+| 2015, a Thursday | third | third | 2015: third | — |
+| 2016, a Friday | the Friday | Friday's | 2016: the third day's | Antelias 2021, Constantinople 2021 (a Friday too): Friday's |
+| 2019, a Tuesday | second | second | 2019: the first day's | — |
+| 2024, a Monday | first | first | (no readings) | Antelias 2024: first, then second, third, fourth |
+
+Etchmiadzin 2013 and 2019 disagree with each other in the same week, and 2016 reads the third
+day's on the Friday the print gives its own; both are classed as the calendar's misprints.
+No change.
+
+### 8.8 Days the print predates or leaves to the calendar
+
+- **The Genocide martyrs, April 24** (canonized 2015). Etchmiadzin 2015 prints Acts 4.13-31,
+  James 1.13-27 and Matthew 5.1-12: the Fifth day of Easter's readings (p485.062–075),
+  which fell on April 24 in 2014, and which the 2013–2015 text carried to 2015's April 24
+  (8.2). No other edition reads them for the martyrs. Antelias 2025's April 24 is itself
+  the Fifth day of Easter, and Antelias 2020 and 2024 and Etchmiadzin 2019 print the day's
+  Eastertide readings, as the engine serves. Classed as the calendar's misprint (another
+  day's readings); no change.
+- **The Annunciation in the Fifty Days.** The print reads the resurrection's books and
+  Gospels at Midday and in the evening (p487.037–038), and the engine serves the feast's
+  readings and the day's. The editions print one or the other or both, and each is within
+  the engine's: Etchmiadzin 2013 (New Sunday), 2015 (Easter Tuesday) and 2016 (the twelfth
+  day) the feast's, Etchmiadzin 2024 (New Sunday) the day's, Antelias 2024 both. Not a
+  disagreement.
+- **The Presentation on a Lenten Wednesday** (Antelias 2024-02-14): the day's pair with the
+  feast's four, already recorded (`../sources/unresolved-conflicts.md` §4).
+- **Constantinople 2021's four rubric-only days** (07-12, 07-13, 09-26, 10-24), which say
+  the day's book and Gospel are the morning's: nothing to compare.
+- **IR-16.** No new edition is precedent for it (in 2023, April 7 is Great Friday).
+
+### 8.9 Decisions
+
+None. No difference is the engine's error, and no print misprint the engine follows turned
+up. This check does not edit `../sources/unresolved-conflicts.md` or IR-2's write-up; these
+questions go to them in a later change:
+- which canon a joined saints' day reads (8.6; IR-2, issue #136);
+- how the first days of the Nativity fast are counted (8.7; Etchmiadzin 2016 and 2019);
+- the Annunciation in the Fifty Days (8.8; the editions split between the feast's
+  readings, the day's and both);
+- Etchmiadzin 2013–2016's Sundays after the Transfiguration (8.4) and its Barekendan
+  Sundays (8.5), practice that departs from the print's rubric;
+- Constantinople 2021's rubric-only days (8.8).
+
+Issue #117's other items: Exodus 15.22 is settled by the Ճաշոց; Obadiah 1.20 (p518.091) is
+settled (the print's number, read as the 1895 base 1:21); issue #103 is closed by IR-24.
