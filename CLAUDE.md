@@ -1195,9 +1195,10 @@ twine check dist/*
 Releases are automated: pushing a `v*` tag runs `.github/workflows/release.yml`,
 which builds and publishes via **PyPI Trusted Publishing (OIDC)** — no stored
 tokens. `__version__` in `armenian_lectionary/__init__.py` is the single source of
-truth for the version; bump it and tag to match (e.g. `v1.0.0`). One-time setup:
-register this repo as a Trusted Publisher on PyPI for the `armenian-lectionary`
-project.
+truth for the version; bump it and tag to match (e.g. `v1.0.0`). The build job
+refuses a tag that is not `v` + `__version__`, so a mistyped tag publishes nothing.
+One-time setup: register this repo as a Trusted Publisher on PyPI for the
+`armenian-lectionary` project.
 
 ## Conventions
 
