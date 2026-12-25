@@ -553,16 +553,14 @@ reading is the one decided in
 [errata §4](docs/verification/tonatsooyts-errata.md#4-a-printed-number-its-own-words-disagree-with).
 85 printed citations differ from sacredtradition.am's; they are listed with their printed
 lines in [`docs/sources/print-serve.tsv`](docs/sources/print-serve.tsv). Where the print
-does not cite the reading, it is the source's citation. Two cases depart from this. One is
-the Holy Forefathers, where the print cites one Genesis reading at its outer bounds
+does not cite the reading, it is the source's citation. One case departs from this: the
+Holy Forefathers, where the print cites one Genesis reading at its outer bounds
 (4.1-50.26, marked as excerpted) and one 1 Samuel reading (15.34-16.13, its end read as a
 misprint for 25.1, an inference: errata §1). There the engine serves the Ճաշոց's excerpts
 as twelve entries, and `printed` is each excerpt (`Genesis 4.1-8`, …, `1 Samuel 25.1`), not
-the print's span (inferred rule [IR-21](docs/sources/inferred-rules.md#ir-21)). The other is
-the one `hold` row of `print-serve.tsv`, which keeps the source's Luke 8.40-48 where the
-print cites «… վ. 47» (p541.036-037), whose words close 8:48, until its numbering is
-decided. The print follows the Armenian Bible of its day, which is not the KJV's numbering
-and not any one modern edition's.
+the print's span (inferred rule [IR-21](docs/sources/inferred-rules.md#ir-21)). The print
+follows the Armenian Bible of its day, which is not the KJV's numbering and not any one
+modern edition's.
 
 **`mid_verse`: verses the reading starts or ends inside.** A citation names whole verses,
 so a reading that starts or ends mid-verse is flagged instead: `"start"` (it begins inside

@@ -128,6 +128,7 @@ A misprint is not:
 | p538.051 | Ephesians «Գ. 7» | Դ (4) | «Այլ իւրաքանչիւր … քրիստոսի» is 4:7-13; 3:7 opens «Որոյ եղէ ես» | Ephesians 4.7-13 |
 | p540.039 | Proverbs 15.27 «… վ. 22» | 32 | the explicit «ստանայ զհանճար» is 15:32; the same reading is printed «ԺԵ. 27 … վ. 32» at p538.078 | Proverbs 15.27-32 (the print opens inside 15:27) |
 | p540.083 | Ephesians «Դ. 1» | Գ (3) | «Վասն այսորիկ ես պօղոս» is 3:1 | Ephesians 3.1-10 |
+| p541.037 | Luke 8.40 «… վ. 47. ՚ի խաղաղութիւն» | 48 | the explicit «երթ ՚ի խաղաղութիւն» closes 8:48, «Քաջալերեաց, դուստր», and no witness numbers it 47: the 1895 text, shavigh.am's Grabar, Nor Ejmiatsin and the KJV number 8:40-48 alike. The Ճաշոց heads the reading «Ը. 40» and reads it to the same words (Ճաշոց PDF p730.002-036, image). The print's next reading opens one low too, «Ը. 48. նա խօսէր» (p541.080), the words of 8:49; that start is served as printed (`print-serve.tsv`) | Luke 8.40-48 |
 | p542.034 | Matthew 19.27 «… վ. 23» | 29 | the explicit «ժառանգեսցէ» is 19:29; the reading would end before it starts | Matthew 19.27-29 |
 | p542.046 | Wisdom «Թ. 12» | 13 | «Զի ո՞վ է մարդ» is 9:13 (9:12 opens «եւ եղիցին ընդունելի»), and the print gives it as «Թ. 13» at five other lines (p505.051, p525.058, p538.045, p544.080, p548.063) | Wisdom 9.13-10.2 |
 | p542.052 | John 1.35 «… վ. 31» | 51 | the explicit «որդւոյ մարդոյ» is 1:51; the reading would end before it starts | John 1.35-51 |
