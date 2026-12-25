@@ -1188,7 +1188,7 @@ bundled under `armenian_lectionary/data/`). Build and check locally:
 ```bash
 pip install build twine
 python -m build                       # -> dist/*.whl, dist/*.tar.gz
-python -m zipfile -l dist/*.whl       # confirm every data/*.json is bundled (eleven)
+python -m zipfile -l dist/*.whl       # confirm every data/*.json is bundled (twelve)
 twine check dist/*
 ```
 
