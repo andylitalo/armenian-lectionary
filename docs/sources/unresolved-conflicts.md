@@ -33,7 +33,7 @@ Lazarus Saturday only: there the print is silent and the day's readings are kept
 governs the fast weekdays: there the print is just as silent and the day's readings are not
 kept. No sentence of the print separates the two cases, and the canons' wording does not
 either. What separates them is the outside precedent and the Second Volume's move of
-Jonah off February 14 (p622.060 → p622.062; §13, and IR-12 in `inferred-rules.md`).
+Jonah off February 14 (p622.060–062; §13, and IR-12 in `inferred-rules.md`).
 
 **Order.** The readings are listed in the order of the offices. Since 3.0.0 the response
 gives each reading its service (`Services`). So where the feast's readings and the day's are
@@ -51,7 +51,9 @@ which readings are read. sacredtradition.am lists the feast first on September 8
 21 and December 9 (45 of 45 cached weekdays in fasts), and the movable day first in Holy
 Week and on Lazarus Saturday.
 
-**Sources.** Line ids (`p463.045`) are the grabar-ocr book-wide run's. Calendars are cited
+**Sources.** Line ids (`p463.045`) are the grabar-ocr book-wide run's. Their page is the
+scan page of the 1915 Jerusalem printing, not the printed page number
+([`scan-pages.md`](scan-pages.md)). Calendars are cited
 by edition and date (`resources/oratsoyts/`): Antelias 2020–2025, Etchmiadzin 2013–2020
 and 2022–2025, and Constantinople 2021 (read for these questions 2026-12-23; the note below
 the table). Their text is not quoted. An Etchmiadzin entry marked "uncited" names the
@@ -536,7 +538,7 @@ Lent.
 The Friday of the Fast of the Catechumens is surveyed in a row of its own. Only that Friday
 of the fast has a reading, Jonah 1.1–4.11 (p463.086–p464.002), and when February 14 is
 that Friday (27 days in 1924–2532) the Second Volume moves Jonah to the 13th: «13. Եշ. …
-Յիշատակ Յովնանու մարգարէին» (p622.060), then «14. Ուր. … Պահոց. Տեառնընդառաջ»
+Յիշատակ Յովնանու մարգարէին» (p622.060–061), then «14. Ուր. … Պահոց. Տեառնընդառաջ»
 (p622.062). The print moves the fast reading off the day rather than reading it with the
 feast. So the print settles that day itself, and it is the nearest printed case IR-12
 rests on. Keep-by-default applies to the Sundays and Lazarus Saturday only (IR-5, IR-7,
@@ -573,7 +575,7 @@ and is not counted.
 
 | Day type | Antelias | Etchmiadzin |
 |---|---|---|
-| Presentation on the Friday of the Fast of the Catechumens (Jonah moved to the 13th, p622.060 → p622.062) | feast alone: 2025 | feast alone: 2014, 2025 |
+| Presentation on the Friday of the Fast of the Catechumens (Jonah moved to the 13th, p622.060–062) | feast alone: 2025 | feast alone: 2014, 2025 |
 | Presentation on a Wednesday or Friday before Lent | pair, the day's first: 2020 | feast alone: 2020 |
 | Presentation on a weekday of Lent | pair, the day's first: 2024 | feast alone: 2013, 2024; uncited: 2018 |
 | Annunciation on a weekday of Lent | pair, the day's first: 2022, 2025 | feast alone: 2014, 2025; uncited: 2017, 2022 |

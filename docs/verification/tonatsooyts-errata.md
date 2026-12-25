@@ -4,7 +4,8 @@ Every misprint found so far in the Տօնացոյց (Jerusalem, 1915), the book 
 Each was read on the line image; one, 1 Samuel at p518.017, is inferred from the print's
 own evidence rather than seen (below the table in §1). Line ids (`p548.041`) are those of the grabar-ocr book-wide
 run. Their page is the scan page of the 1915 Jerusalem printing, four more than the number
-printed on the page ([`scan-pages.md`](../sources/scan-pages.md)).
+printed on the page except on two leaves bound out of order
+([`scan-pages.md`](../sources/scan-pages.md)).
 
 The grabar-ocr transcription keeps what the page prints, misprints included, so a consumer
 corrects a misprint deliberately or not at all. This file collects every misprint
