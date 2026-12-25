@@ -151,6 +151,15 @@ class TestTable(unittest.TestCase):
                 self.assertTrue(r["print_hy"] and r["lines"])
         self.assertEqual([i for i in GREAT_FEASTS if f"`{i}`" not in doc], [])
 
+    def test_a_joined_id_without_its_canons_fails(self):
+        for i in ("gregory_and_nicholas_wonderworkers",          # class S, «եւ» on Nov 25
+                  "abraham_and_khoren_moneyless_with_asdvadzadour",   # class S, no mark
+                  "hipparchus_and_companions_with_severianus_and_babylas"):   # class C
+            with self.subTest(i):
+                rows = [dict(r, canons="") if r["id"] == i else r for r in self.rows]
+                self.assertIn(f"{i}: a joined id lists its canons",
+                              names.problems(rows, names.served_names()))
+
     def test_line_ids_are_well_formed(self):
         for r in self.rows:
             for part in names.line_ids(r["lines"]):

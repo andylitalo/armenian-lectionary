@@ -28,13 +28,33 @@ of the other 589, and a check over all served days together could not see it.
 
 This checks rows on the dates their printed day is paired with. It does not see a whole
 printed day replaced by another's on some of its dates (the precedence rules: IR-2, IR-12,
-the Barekendan Sundays), since no kind of day on those dates pairs with it.
+the Barekendan Sundays), since no kind of day on those dates pairs with it. ``displaced``
+does, through each printed day's *anchor*:
+
+- A printed day's anchor is the observance id every one of its own kinds of day carries
+  that is on the fewest dates of all such ids (several where they tie: St. Theodore's
+  Saturday, p467.041, is always the sixth day of Lent). An id that is the anchor of two
+  printed days anchors neither: the numbered Wednesday and Friday fasts, and the Holy
+  Cross's and the Holy Church's octave days, are not checked this way (``anchors``).
+- A joined id, one id for canons the First Volume gives apart (Hipparchus's with
+  Severianus's, read as Hipparchus's by IR-2), carries the ids of each of its canons
+  (``components``), read from the ``canons`` column of
+  ``docs/sources/print-observance-names.tsv`` (``names.canons``): the ids its canon's own
+  kinds of day share when they carry no joined id.
+- Every date that carries a printed day's anchor and is not one of its own kinds' dates is
+  a date on which another day's proper replaces it whole. ``displaced`` names, for each
+  such printed day, what is read there instead and on how many dates.
+- The anchor follows the census of the full sweep (step 5, 2026-12-23). A day whose own
+  kinds share no id (the numbered Sundays, the Nativity-fast days, saints read in several
+  joined forms), or whose anchor another day shares, is not covered (``uncovered``), a
+  limit accepted for 3.0.0. Their partial misses are covered, by ``unserved``; a whole
+  replacement of one of them is not.
 """
 from __future__ import annotations
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 
-from . import services
+from . import names, services
 
 
 def row_key(row: services.Row) -> str:
@@ -115,15 +135,17 @@ def twins(pairs: dict, register: services.Register, governed) -> dict[str, tuple
 
 
 def unserved(days, register: services.Register | None = None) -> dict:
-    """What the check finds: ``{"rows": {...}, "ungoverned": [...], "borrowers": [...]}``.
+    """What the check finds: ``{"rows": {...}, "ungoverned": {...}, "borrowers": {...}}``.
 
     ``days`` is ``services.served_days``'s ``{(readings, ids): [dates, first date]}``.
     ``rows``: ``{row key: (dates, how, first)}`` for each register row not served on some
     of its own kinds of day: the dates those kinds cover, ``how`` it misses them (``not
-    served``, or ``dropped`` by a rule) and the first such date. ``ungoverned``: the
-    printed days no kind of day governs and that have no twin. ``borrowers``: the
-    ``(printed day, ids)`` of each borrowing kind of day that reads no twin of its own
-    printed day, and that ``services.nine_days`` does not cover."""
+    served``, or ``dropped`` by a rule) and the first such date. ``ungoverned``: ``{printed
+    day: how}`` for each printed day no kind of day governs, ``how`` being ``twin <its
+    twin>`` or ``not served``. ``borrowers``: ``{printed day: how}`` for each printed day
+    some kind of day only borrows from, ``how`` being, for each borrowing kind, ``twin <its
+    own printed day>`` where it reads its own day's twin there, ``nine days`` where
+    ``services.nine_days`` covers it, or ``not served`` (joined by ``/``)."""
     register = register or services.Register()
     pairs = pairings(days, register)
     own, borrowers = own_kinds(pairs, register)
@@ -143,18 +165,118 @@ def unserved(days, register: services.Register | None = None) -> dict:
                 e[2] = min(e[2], days[key][1])
 
     runs = defaultdict(list)                # a governed day's runs that twin another day
-    for other, run in twin.values():
-        runs[other].append(run)
-    loose = []
+    for day, (other, run) in twin.items():
+        runs[other].append((day, run))
+    borrowed: dict[str, set] = defaultdict(set)
     for day, keys in borrowers.items():
         for key in keys:
             if set(key[1]) & services.NINE_DAYS:
+                borrowed[day].add("nine days")
                 continue
             after = _placed(pairs[key])[1]
-            if not any(run <= after for run in runs[day]):
-                loose.append((day, key[1]))
+            mine = sorted(d for d, run in runs[day] if run <= after)
+            borrowed[day].add(f"twin {mine[0]}" if mine else "not served")
+    order = services._ordinal
     return {"rows": {k: (n, "/".join(sorted(how)), first)
                      for k, (n, how, first) in rows.items()},
-            "ungoverned": sorted(set(register.blocks) - set(governed) - set(twin),
-                                 key=services._ordinal),
-            "borrowers": sorted(loose)}
+            "ungoverned": {day: f"twin {twin[day][0]}" if day in twin else "not served"
+                           for day in sorted(set(register.blocks) - set(governed), key=order)},
+            "borrowers": {day: "/".join(sorted(borrowed[day]))
+                          for day in sorted(borrowed, key=order)}}
+
+
+def components(own: dict, canons: dict | None = None) -> dict[str, set]:
+    """``{joined id: the ids it carries for its canons}``. A canon's ids are those all its
+    printed day's own kinds of day share that carry no joined id (none, where every such
+    kind carries one, or the canon's day has no kind of its own)."""
+    canons = names.canons() if canons is None else canons
+    out: dict[str, set] = defaultdict(set)
+    for joined, days in canons.items():
+        for day in days:
+            out[joined] |= canon_ids(own, day, canons)
+    return dict(out)
+
+
+def canon_ids(own: dict, day: str, canons: dict) -> set:
+    """The ids a canon's printed day gives a joined id: those all its own kinds of day share
+    that carry no joined id (``canons``' keys)."""
+    plain = [set(k[1]) for k in own.get(day, []) if not set(k[1]) & set(canons)]
+    return set.intersection(*plain) if plain else set()
+
+
+def _carried(ids, comp: dict) -> set:
+    """A kind of day's ids, with those its joined ids carry."""
+    return set(ids).union(*(comp.get(i, ()) for i in ids))
+
+
+def _common(own: dict, comp: dict) -> dict[str, set]:
+    return {day: set.intersection(*(_carried(k[1], comp) for k in keys))
+            for day, keys in own.items()}
+
+
+def anchors(own: dict, days, comp: dict | None = None) -> dict[str, set]:
+    """``{printed day: its anchor ids}``, for each printed day some id anchors: the ids
+    every one of its own kinds of day carries (``comp``: with those its joined ids carry,
+    ``components``) that are on the fewest dates, less any id that is also another printed
+    day's anchor."""
+    comp = components(own) if comp is None else comp
+    count: Counter = Counter()
+    for (_, ids), (n, _) in days.items():
+        for i in _carried(ids, comp):
+            count[i] += n
+    least = {}
+    for day, common in _common(own, comp).items():
+        if common:
+            low = min(count[i] for i in common)
+            least[day] = {i for i in common if count[i] == low}
+    held = Counter(i for ids in least.values() for i in ids)
+    out = {day: {i for i in ids if held[i] == 1} for day, ids in least.items()}
+    return {day: ids for day, ids in out.items() if ids}
+
+
+def uncovered(own: dict, days, comp: dict | None = None) -> dict[str, list]:
+    """The printed days ``anchors`` leaves out: ``{"no common id": [...], "shared": [...]}``,
+    those whose own kinds of day carry no id in common, and those whose anchor is another
+    printed day's too."""
+    comp = components(own) if comp is None else comp
+    anchored = anchors(own, days, comp)
+    none = [day for day, common in _common(own, comp).items() if not common]
+    shared = [day for day in own if day not in anchored and day not in none]
+    order = services._ordinal
+    return {"no common id": sorted(none, key=order), "shared": sorted(shared, key=order)}
+
+
+def displaced(days, register: services.Register | None = None) -> dict:
+    """The printed days replaced whole on some of their own dates: ``{printed day:
+    {"anchors": [...], "instead": {what is read: dates}, "first": first date, "own":
+    dates its own kinds cover}}``.
+
+    ``days`` is ``services.served_days``'s. A printed day is replaced on a kind of day that
+    carries one of its anchors, itself or through a joined id, and is not one of its own
+    kinds. What is read there is the
+    printed days that kind's readings are paired with, after ``pairings``'s rules, joined
+    by ``+`` (``nothing`` if none). A kind that still places one of the day's rows is
+    marked ``partly``: the day is then neither read whole nor replaced whole."""
+    register = register or services.Register()
+    pairs = pairings(days, register)
+    own, _ = own_kinds(pairs, register)
+    comp = components(own)
+    out = {}
+    for day, ids in sorted(anchors(own, days, comp).items(),
+                           key=lambda x: services._ordinal(x[0])):
+        mine = set(own[day])
+        rows = {r.index for r in register.blocks[day]}
+        instead: Counter = Counter()
+        first = "9999"
+        for key, (n, iso) in days.items():
+            if key in mine or not ids & _carried(key[1], comp):
+                continue
+            after = _placed(pairs[key])[1]
+            read = sorted({register.rows[i].day for i in after}, key=services._ordinal)
+            what = "+".join(read) or "nothing"
+            instead[what + (" (partly)" if after & rows else "")] += n
+            first = min(first, iso)
+        if instead:
+            out[day] = {"anchors": sorted(ids), "instead": dict(instead), "first": first,
+                        "own": sum(days[k][0] for k in mine)}
+    return out
