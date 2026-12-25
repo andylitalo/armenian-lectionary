@@ -205,6 +205,10 @@ it. Both come with #81 and its approved follow-up.
   ([below](#readings-the-print-appoints-that-are-not-scripture)). No response
   uses a reserved name today (`tests/test_reading_services.py`,
   `test_the_reserved_names_are_served_nowhere`).
+- **Facts about the date come in `Calendar`** (top level, reserved): whether the day is a
+  fast day and which fast, and more later, as an object with snake_case keys (`null` when
+  the day's observances are not identified). A fact about one observance comes as a new
+  key in its `Observances` entry, never in `Calendar`.
 - **A group may have no readings, and new groups may appear** on a day, in the day's order,
   between the ones served today (a morning office with only psalms and hymns; a day with no
   readings may then have groups). One does today: the Sons of Thunder's morning, which reads
@@ -254,7 +258,7 @@ release before this one served them. Each falls on 609 days in 1924–2532 and 2
 | top level | `NonScriptureReadings` | list | The day's readings that are not scripture, in the order they are placed; `[]` on most days. |
 | item | `id` | string | From the catalog below. Ids never change. |
 | item | `name` | string | In `language`. The Armenian is the print's own words; the English translates them. |
-| item | `source` | `{work, date}` | Where the text is: `work` is `yaysmavurk` (the Յայսմաւուրք) or `chashots` (the Ճաշոց); `date` is the Յայսմաւուրք's day, `MM-DD`, and `null` for the Ճաշոց. `work` may grow. |
+| item | `source` | `{work, date}` | Where the text is: `work` is `yaysmavurk` (the Յայսմաւուրք) or `chashots` (the Ճաշոց); `date` is the Յայսմաւուրք's day, `MM-DD`, and `null` for the Ճաշոց. `work` may grow. The print names the work only for c–f (below); for a, b and g, `chashots` says the Ճաշոց prints the text at that point (for a, an identification by position only). |
 | group | `non_scripture_readings` | list | The places the service reads one; `[]` in most groups. |
 | place | `index` | integer | The item's place in `NonScriptureReadings`. |
 | place | `after` | integer or `null` | The **position in the group's `readings` list** after which it is read; `null` before the first. Never an index into `ReadingsRefs`: an index can occur twice in one group (Palm Sunday's evening). |
@@ -809,7 +813,7 @@ new parameter, under the forward-compatibility rules above; none changes what 3.
 | A psalm in every service | not served (issue #88) | `Psalms`, and `psalms` in a group (reserved) |
 | One chapter per item | a reading may cross a chapter; the client splits it by its own Bible's verse counts | a new key with per-chapter pieces |
 | RSV numbering (Catena's Bible) | `alignment` under `en` is the KJV's | a new parameter or a new `numbering` value, never a change to `en` |
-| A date-level "is this a fast day" | `is_fast` marks an observance, not the date | a new key (the `Calendar` of PR #16) |
+| A date-level "is this a fast day" | `is_fast` marks an observance, not the date | `Calendar` (reserved, top level) |
 | The service and part ids and names without sweeping dates | in the wheel (`data/service_catalog.json`) and the repository (`service-catalog.tsv`), not in the hosted API | a new endpoint |
 
 ## Where this differs from Companion

@@ -6,19 +6,222 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 
 ## [Unreleased]
 
+## [3.0.0] — YYYY-MM-DD
+
+The engine serves the printed Տօնացոյց (Jerusalem, 1915): its citations, each reading's
+service, and the readings, names and fast marks that a full sweep of Volume I against the
+print corrected. Each citation is served at the range of the 1895 Grabar Bible that the
+print's words give, and `ReadingsRefs[].alignment` gives the ranges to fetch the text by,
+in the KJV's numbering (`en`) or Nor Ejmiatsin's (`hy`). English book heads follow the NKJV.
+Nine observance ids are renamed and five merged, and the package ships the map.
+
+Day counts are for 1924–2532, with 2001–2027 in parentheses, from a day-by-day comparison of
+2.2.1 with this release in both languages.
+
+### Upgrading from 2.x
+
+Every item here can break a consumer. What to do:
+
+- **`Readings` is removed.** Use `ReadingsRefs[i]["kind"]` (`old_testament`, `acts`,
+  `epistle`, `gospel`) with `ReadingsList[i]`. Acts has its own `kind`; it was in the old
+  "Epistle" group. There is no "Other". `kind` is English in both languages.
+- **English book heads are the NKJV's**: `Acts`, `Romans`, `1 Corinthians` … `Jude`, 21 heads
+  (`armenian_lectionary/book_names.py`). They change in `ReadingsList` and in
+  `ReadingsRefs[].book` and `citation`, and `ReadingsRefs` carries them under `language="hy"`
+  too; the Armenian `ReadingsList` is unchanged. 205,922 days (9,128) served a long head in
+  2.2.1. Re-key anything matched or stored by book string, or map both forms.
+- **Citations are the print's, at their 1895 base.** Beyond the book rename, the
+  `ReadingsList` strings and `ReadingsRefs[].citation` change on 49,660 days (2,201), or on
+  49,069 (2,175) without Great Friday's double spaces made single (see Fixed). The Armenian
+  `ReadingsList` changes on 49,069 (2,175). The `ReadingsRefs` spans and `ranges` change with
+  them. They are in the 1895 Bible's numbering, not the KJV's: some run past a KJV
+  chapter end (John 6.39-72, Luke 8.22-57, Joel 3.9-22, Daniel 3.1-90). **Fetch text by
+  `ReadingsRefs[].alignment`, not by the span.** `ReadingsRefs[].printed` keeps the print's
+  own citation.
+- **`ReadingsRefs` has one entry per `ReadingsList` entry.** The Daniel/Azariah composite of
+  January 5 and Great Saturday (1,218 days (54)) is now one reading, `Daniel 3.1-90`, one
+  range; no reading has an `Azariah` head. Its English alignment is `DAN 3:1-23` plus
+  `S3Y 1:1-68`.
+- **A citation may name several ranges** (`Malachi 4.5-6, Malachi 4.4`, the Lamentations and
+  Song centos): they are in `ranges`, and the entry's top-level span is `ranges[0]` only.
+  8,535 days (378) have such an entry. Read `ranges`, or fetch by `alignment`.
+- **The Song of Songs has a chapter 9**, the Armenian addition after 8:14, which no English
+  Bible has: 3,654 days (162). Its alignment ranges say `numbering: "grabar"`. Do not fetch
+  them from a KJV or NKJV source.
+- **Readings are added, dropped and reordered on some days**, so positions shift. A client
+  that persists readings by position must re-sync those days. In 2001–2027, 112 days serve
+  more readings, 31 fewer, and 104 the same readings in another order (2,546, 697 and 2,346
+  in 1924–2532). See Changed and Fixed below.
+- **Nine observance ids are renamed and five merged** (table below). Migrate stored ids with
+  the shipped map, `armenian_lectionary/data/renamed_ids.json`:
+
+  ```python
+  import importlib.resources, json
+  renamed = json.loads(importlib.resources.files("armenian_lectionary")
+                       .joinpath("data/renamed_ids.json").read_text(encoding="utf-8"))
+  current_id = renamed.get(stored_id, stored_id)
+  ```
+
+  4,619 days (204) served one of the old ids.
+- **`forty_first_day_of_great_lent` is retired, with no successor**, and is not in
+  `renamed_ids.json`: Lazarus Saturday is served as `["lazarus", …]`, 609 days (27). Drop a
+  stored copy; `lazarus` is already beside it (2.2.1 served both on every one of those days),
+  so mapping it to `lazarus` would give `lazarus` twice.
+- **Fast marks moved.** `lazarus` is now `is_fast` as well as `is_comm`. The weekly fast is
+  no longer served on 1,381 days (60) and is served on 1,218 more (54) (inferred rule IR-25,
+  below). On 8 days (0) the Fast of the Catechumens is named on a Nativity octave day. A
+  client that cached which days are fasts must recompute.
+- **Ids change on days with no rename**: the Sundays after the Nativity are renumbered on
+  177 days (0); 11 days (1) put the eve of the Fast of the Catechumens first; 7 days (0) name
+  Juliana and Basilla alone. Key on the day's `ObservanceIds` as served, never on a cached list.
+- **Display names change.** 76 catalog entries change their English name and 18 their
+  Armenian name. `Liturgical Day` changes on 42,662 days (1,886) in English and 13,776 (601)
+  in Armenian. Key on ids, not names.
+- **`Source`, `Confidence` and `Note`** change on 834, 834 and 888 days (36, 36, 39), and
+  `Season` on 799 (51). The days that IR-19, IR-23, IR-24 and IR-4 (January 11) now serve
+  say `Source: "generative-composite"`, `Confidence: "inferred-rule"`: 88 + 126 + 609 + 4 =
+  827 days (4 + 5 + 27 + 0 = 36), each with a `Note` naming its rule.
+- **New keys** (`Services`, `NonScriptureReadings`, `Version`, and `ReadingsRefs`' `kind`,
+  `ranges`, `printed`, `mid_verse`, `alignment`). A client that rejects unknown keys must
+  accept them. The forward-compatibility rules are in the README: skip keys you do not
+  know, expect enum values to grow, and find a `Services` group by its `id`, not its
+  position. The names `Psalms`, `psalms`, `order`, `rule`, `lines` and `Calendar` are
+  reserved for later 3.x additions.
+
+### For bahk
+
+bahk pins `armenian-lectionary>=2.1.0,<2.2.0`, so it takes 2.2.0, 2.2.1 and 3.0.0 at once.
+
+- **Observance ids:** the nine renames need a data migration in the same deploy as the pin
+  bump, [surp-hovhannes/bahk#631](https://github.com/surp-hovhannes/bahk/issues/631).
+  The five merged Advent ids are `is_fast` only, so no `Feast` row holds them.
+- **`Reading` rows are keyed on `(day, book, span)`, and that key changes on 208,914 days
+  (9,261)**: the NKJV heads on most of them, and new spans on 43,678 days (1,936).
+  `persist_readings` gets or creates, so the old rows of a re-synced day stay unless removed.
+- **Fetch text by `alignment`, in the language of the text.** `alignment` follows the
+  response's `language`: `en` gives KJV ranges, `hy` gives Nor Ejmiatsin ranges
+  (`numbering: "ne"`). bahk persists spans from an `en` call, and its Armenian text,
+  `fetch_armenian` (`hub/services/reading_text_service.py:176`), reads the NE corpus by that
+  span. So Armenian text needs the `hy` response's `alignment`, and English text the `en`
+  one's.
+  - Daniel 3.1-90 (Jan 5, Great Saturday) runs past the KJV's Daniel 3:30. Its English
+    alignment is `DAN 3:1-23` + `S3Y 1:1-68`; in NE it is `DAN 3:1-90`.
+  - The Song's chapter 9 is `numbering: "grabar"` in both languages. It is in no English
+    Bible and not in NE either, so neither API.Bible nor the NE corpus has it.
+  - `hub/constants.py` maps `Azariah` to `S3Y`; that head is no longer served.
+- **`readings_from_refs`** gets one entry per reading now. To keep storing a cento or
+  Malachi 4.5-6 + 4.4 as several rows, iterate `ref["ranges"]`.
+- **`Readings`** is gone: anything that reads it moves to `ReadingsRefs[].kind`.
+- **`lazarus` is now a fast too**, so `is_commemoration_and_not_a_fast("lazarus")` turns
+  False.
+- **Tests that use the retired `theodore_the_tyron`** (now `theodore_the_general`, #631):
+  `hub/tests/test_fast_designation_repair.py:35` and `:81`, and
+  `hub/tests/test_feast_admin_observance_id.py:60`. The assertion at line 35,
+  `is_commemoration_and_not_a_fast("theodore_the_tyron")`, turns False on upgrade, because
+  the id is no longer in the catalog.
+- **`MIN_YEAR` / `MAX_YEAR` are 1924 / 9998 since 2.2.0** (were 2001 / 2027), so every
+  `MIN_YEAR`–`MAX_YEAR` loop now runs over about 2.8 million days. The known ones on bahk
+  main (11d3c04):
+  - `hub/services/feast_service._dates_by_name`;
+  - `hub/services/feast_rename.py` (two sweeps);
+  - `hub/management/commands/audit_feast_duplicates.py`;
+  - `hub/management/commands/warm_passage_texts.py:68-69`. It defaults to
+    `LECTIONARY_MIN_YEAR` / `LECTIONARY_MAX_YEAR`, and `settings.LECTIONARY_MAX_YEAR` is not
+    defined, so the engine's `MAX_YEAR` is used;
+  - `scripts/build_feast_name_map.py:89-90`;
+  - `icons/management/commands/evaluate_icon_taxonomy.py:18`;
+  - `hub/tests/test_lectionary_service.py:76-77`, which would sweep all of those days in CI.
+
+  Use `REFERENCE_MIN_YEAR` / `REFERENCE_MAX_YEAR` (2001–2027), or set `LECTIONARY_MAX_YEAR`.
+- `hub/data/feast_name_map.json` is to be regenerated with the pin bump
+  (`hub/services/feast_rename.py` says so); 76 English and 18 Armenian catalog names change.
+
+### Added
+- **`Services`: the service of the day each reading is read in**, from the print's rubrics
+  (#80, #83, #112, #113): `[{id, name, hour, readings: [{index, part, basis}]}]`, one group
+  per service in the day's order; `index` points into `ReadingsList` and `ReadingsRefs`, and
+  a reading read again is its index again. `part` is `{id, name}` or `null`; `basis` is
+  `rubric`, `reread`, `items`, `default` or `inferred`. Names follow `language`; ids are
+  append-only (`service_catalog.json`). No reading of 1924–2532 is in the last, unassigned
+  group. The labels the print does not state are inferred rules IR-13 to IR-17: IR-16 reads
+  the Annunciation's readings once, at the start of the first office, on Palm Sunday and
+  Great Thursday to Easter; IR-17 reads Palm Sunday's John 12.44-50 at the Opening of the
+  Doors (#119). The Varag and Discovery Sundays read the morning's readings again at
+  Midday (#130). The Assumption's fourth and seventh days follow its nine-day rubric
+  (p524.087–093; #137).
+- **`NonScriptureReadings`, and `non_scripture_readings` in each `Services` group** (#135):
+  the seven readings the print appoints that are not scripture, by reference only, never
+  their text. They are the «Կտակ» of Great Friday (identified by position with the
+  Ճաշոց's homily of Jacob of Serug), the Letter of Cyril (Easter+28), the Deaths of
+  Zechariah (Easter+86) and Isaiah (Easter+102) from the Յայսմաւուրք, "From Hosea"
+  (Easter+90) and "From Jeremiah" (Easter+97), which the print says are not in the Bible,
+  and the repose of St. John (the Sons of Thunder). Each falls on 609 days (27). An item is
+  `{id, name, source: {work, date}}`: `name` follows `language`, the Armenian being the
+  print's own words; `work` is `yaysmavurk` or `chashots`, `date` the Յայսմաւուրք's day
+  (`MM-DD`) or `null`. A group's places are `{index, after, part, basis}`, `index` pointing
+  into `NonScriptureReadings`, `after` a position in the group's `readings` (`null` before
+  the first); a later group `order` will be the authority on order. Both lists are `[]` on
+  most days. The Sons of Thunder's morning is a group with `readings: []`, the only one.
+- **`ReadingsRefs[]`: `kind`, `ranges`, `printed`, `mid_verse` and `alignment`** (#113,
+  #123). `mid_verse` lists `start`, `end` or `inner` where a reading starts or ends inside a
+  verse. `alignment` is a list of `{usfm, start_chapter, start_verse, end_chapter,
+  end_verse, numbering, fit}`; `numbering` is `kjv` (`en`), `ne` (`hy`) or `grabar`, and
+  `fit` is `exact`, `partial` (the target lacks some of the words the print reads) or
+  `approximate`. `alignment` is the only `ReadingsRefs` key that depends on `language`.
+- **`Version`** in every response (library, CLI and API): the package version that served
+  it (#127).
+- **`armenian_lectionary/data/renamed_ids.json`**, the old → current map of every renamed or
+  merged id (131 entries, from 2.0.0 and 3.0.0) (#142).
+- **The id promise.** An id keeps meaning the same observance between major releases; only a
+  major release renames or merges one, and that release ships the map.
+- `import armenian_lectionary` works on Python 3.9 again, as `requires-python = ">=3.9"`
+  says; CI tests 3.9 and 3.13 (#127).
+
 ### Changed (BREAKING)
-- **Nine observance ids are renamed and five are merged.** Each kept a word the 3.0.0 name
-  review had rejected from its own name (a "Dedication" the print does not have, the
+- **`Readings` is removed** (#113). See Upgrading.
+- **English book heads follow the NKJV** (#77, #99): 21 heads, in `ReadingsList` and
+  `ReadingsRefs` (in both languages for `ReadingsRefs`). Wisdom, Baruch, Judith and
+  2 Maccabees keep their names. Shipped data keeps the source's heads; the rename is applied
+  at output.
+- **Citations are the printed Տօնացոյց's** (#78; #98, #105, #109, #121–#124). Where the print
+  numbers a reading otherwise than sacredtradition.am, its citation is served: 87
+  substitutions (`docs/sources/print-serve.tsv`). A number is changed only for a clear
+  misprint (`docs/verification/tonatsooyts-errata.md` §1). Each citation is then served at
+  its 1895 Grabar base, where the print's words lie in that Bible: 30 citations change, on
+  19,995 days (886), among them John 16.1-5 → 16.1-4, Romans 16.17-27 → 16.17-26, Matthew
+  27.36-50 → 27.35-50 and Isaiah 45.16-26 → 45.17-25 (all 30 in `print-alignment.tsv`).
+  `printed` keeps the print's citation.
+- **January 5 and Great Saturday read Daniel 3.1-90**, as the print cites it in rubric prose
+  (p550.065-068, p480.058-066), for `Daniel 3.1-23, Azariah. 1-68` (#124).
+- **The Song of Songs is served as printed** (#79, #111): the Armenian addition after 8:14 as
+  chapter 9 (`Song of Solomon 4.9-15, Song of Solomon 9.6` on the Assumption and its fourth
+  and seventh days; `Song of Solomon 8.14, Song of Solomon 9.1-6` on the days of the virgins);
+  Palm Sunday's two centos at their printed bounds, served as their 1895 pieces, without the
+  separate 4.16 and 6.9-11, which the morning cento holds (609 days (27) serve two fewer
+  readings). Palm Sunday's excerpts are inferred rule IR-20.
+- **Lazarus Saturday is "Remembrance of the Raising of Lazarus"** (#82, #102), without "Forty
+  First day of Great Lent": the print ends the Forty Days on the Friday before. The id
+  `forty_first_day_of_great_lent` is retired, and `lazarus` is marked `is_fast`. 609 days
+  (27).
+- **Where the weekly fast is marked: inferred rule IR-25** (#140). Inside Lent, Holy Week or a
+  named fast week the fast stands. The festal seasons lift the weekly fast, and it returns
+  on the Wednesday and Friday after the Ascension ("Forty Sixth day of Eastertide —
+  Wednesday Fast", "Forty Eighth day of Eastertide — Friday Fast"; 1,218 days (54) gain
+  `wednesday_fast` / `friday_fast`). On an ordinary Wednesday or Friday the Exaltation's
+  Feast of the Holy Church and Feast of the Holy Cross (1,218 (54)), the Presentation on
+  February 14 (78 (3)) and the Birth of the Mother of God on a Friday September 8 (85 (3))
+  lift it, as Etchmiadzin prints; the print gives no decision. A Friday December 9 was
+  already unmarked. No reading changes.
+- **The Sundays after the Nativity are counted as the print counts them** (#140), from the
+  first Sunday after January 13: the Barekendan of the Catechumens is the Second Sunday in
+  sections Հ and Ձ and the Third in Ո, and the two Sundays after it follow. 177 days (0):
+  `third_` → `second_sunday_after_nativity` 37, `fourth_` → `third_` 59, `fifth_` →
+  `fourth_` 59, `sixth_` → `fifth_` 22. Readings unchanged.
+- **Nine observance ids are renamed and five are merged** (#142). Each kept a word the 3.0.0
+  name review had rejected from its own name (a "Dedication" the print does not have, the
   Tyron the print calls the General, a saint the Armenian does not name), so it read as a
-  different observance. A consumer that stored ids must migrate them. The package now
-  ships the old → new map, `armenian_lectionary/data/renamed_ids.json`: every redirect in
-  `dev/build_observance_catalog._RETIRED_IDS` (131), each resolved to the current id in
-  one lookup (`renamed.get(stored_id, stored_id)`); the 3.0.0 ones are listed below. Ids
-  that existed only in 1.3.0 are not in it: 1.3.0 served no ids. Only `ObservanceIds` and `Observances[].id`
-  change, plus the English name on the 435 merged days; readings, `Services` and every
-  other field are unchanged. The maintainer's decision, 2026-12-24.
-- **The id promise.** An id keeps meaning the same observance between major releases; only
-  a major release renames or merges one, and that release ships the map.
+  different observance. Only `ObservanceIds` and `Observances[].id` change, plus the English
+  name on the 435 merged days. The maintainer's decision, 2026-12-24.
 
 #### Renamed ids
 
@@ -42,40 +245,87 @@ redirects onto three of these ids now point at the new ids, so `demetrios_the_ma
 `feast_of_dedication_of` and `feast_of_holy_church` resolve in one lookup too.
 
 ### Changed
-- **The Conception (Dec 9) on a Wednesday is read alone**: the feast's four, without the
-  Wednesday's 2 Thessalonians 2.1–16 and Luke 14.25–27 (p546.051–056). Inferred rule
-  IR-19 (`Source: generative-composite`, `Confidence: inferred-rule`), which limits the
-  canon's «Եւ ապա զաւուր գիրքն կարդա» (p546.015–017) on a Wednesday: the Antelias and
-  Etchmiadzin Օրացոյցներ, the Armenian Liturgical Companion and the Ճաշոց read the feast
-  alone. 88 days in 1924–2532 (2009, 2015, 2020, 2026; next 2037). A Friday keeps the pair.
-- **The Fast of the Catechumens is named "… (Arachavorats)"** in English, on its eve and
-  its five days: "First day of the Fast of the Catechumens (Arachavorats)". The ids and
-  the Armenian are unchanged.
-- **The fast is named on the Nativity octave days it reaches** (issue #86). With Easter on
-  March 22 in a common year, January 12 and 13 are both octave days and days of the fast
-  (with Easter on March 23 in a common year, or March 22 in a leap year, January 13 only;
-  p464.003–006), and the Second Volume prints both (p557.011–014): "Second day of the
-  Fast of the Catechumens (Arachavorats) — Eighth day of Nativity — Feast of the Naming of
-  Our Lord Jesus Christ".
-  The readings are the octave's, unchanged. 8 days in 1924–2532, the first 2285-01-12.
-- **The eve of that fast leads on a Nativity octave day**, as the Second Volume prints it
-  («Բարեկենդան Առաջաւորի պահոցն։ Վեցերորդ օր Ծննդեան», p557.008–010; p562.006–008):
-  "Eve of the Fast of the Catechumens (Arachavorats) — Sixth day of Nativity", where the eve
-  was last. Elsewhere the eve stays last. On 11 days in 1924–2532 (January 11 of 2285,
-  2353, 2437 and 2505; January 13 of 2008, 2160, 2228, 2380, 2391, 2475 and 2532) the name
-  and the order of `Observances` and `ObservanceIds` change; the readings do not.
-- Three English names: "Sts. Arethas (Aret) and His Companions, …" (Խարիթեանցն), "… and the
-  Voluntary Poor John and Alexis" (կամաւոր աղքատացն) and "The Twelve Holy Doctors of the
-  Church: …"; and "Holy Virgins Juliana and Basilla" on their own day and the two packed days
-  that begin with them (were "Sts. Virgins …" and "The Holy Virgins …"). The ids are unchanged.
-- **The Armenian name of `gregory_and_nicholas_wonderworkers` names Gregory first**, as the
-  print does on both days the id is served, November 25 (p568.018–021) and section Ս's
-  December 5 (p621.024–027): «Սրբոցն Գրիգորի եւ Նիկողայոսի սքանչելագործ հայրապետացն …»
-  (was «Սրբոցն Նիկողայոսի եւ Գրիգորի …»). Its English and readings already put Gregory
-  first. 108 days in 1924–2532 (3 in 2001–2027); the id, the English and the readings are
-  unchanged.
+- **Saint and feast names** (English, #71): the ACHRCT Armenian Liturgical Companion's
+  wording is served where it is clearer or more correct, as far as the Armenian and the
+  print support it, for example "Sts. Atom the General and His Soldiers" and "Sts. James the
+  Apostle and John the Evangelist, the Sons of Thunder". April 24 is "Remembrance of the
+  Holy Martyrs of the Armenian Genocide", with the official Օրացոյցներ's Armenian name.
+  Also: "… Fast of the Catechumens (Arachavorats)" on the fast's eve and five days (#126);
+  "Sts. Arethas (Aret) and His Companions, …" (#126, #132), "… and the Voluntary Poor John
+  and Alexis", "The Twelve Holy Doctors of the Church: …" and "Holy Virgins Juliana and
+  Basilla". The mapping is the `approved_en` column of `dev/observance_name_review.tsv`; the
+  rules are in `docs/observance-name-corrections.md` §0.
+- **Armenian names follow the print** (#100, #101, #107): Lucian, Eugraphus, Adrian, Pelagia,
+  Theodita, the patriarchs with John of Jerusalem, the Twelve Doctors, the 318 Fathers, the
+  Conception, the Beheading, the Presentation, Matthias and Silvanus; Shoghagat, the Holy
+  Church's Saturday, the Old Ark and the Nativity eve no longer end in «; Նաւակատիք». The
+  name of `gregory_and_nicholas_wonderworkers` names Gregory first (p568.018–021,
+  p621.024–027; 108 days (3)) (#145). Ids are unchanged. See
+  `docs/observance-name-corrections.md` §11.
+- **The Fast of the Catechumens is named on the Nativity octave days it reaches** (#86,
+  #126): January 12 and 13 with Easter on March 22 in a common year, as the Second Volume
+  prints both (p557.011–014). 8 days (0), the first 2285-01-12. Readings unchanged.
+- **The eve of that fast leads on a Nativity octave day** (#126), as the Second Volume
+  prints it (p557.008–010, p562.006–008): "Eve of the Fast of the Catechumens (Arachavorats)
+  — Sixth day of Nativity". 11 days (1, 2008-01-13); elsewhere the eve stays last.
+- **The Conception (Dec 9) on a Wednesday is read alone** (inferred rule IR-19, #126): the
+  feast's four, without the Wednesday's 2 Thessalonians 2.1–16 and Luke 14.25–27, as the
+  Antelias and Etchmiadzin Օրացոյցներ, the Companion and the Ճաշոց read it. 88 days (4:
+  2009, 2015, 2020, 2026). A Friday keeps the pair.
+- **Joined days are read whole** (#141). January 11 on the Barekendan Sunday of the
+  Catechumens serves the sixth day's readings, then the Barekendan's (IR-4, widened; 4 days
+  (0)). The First Sunday after the octave on that Barekendan serves both Middays, the First
+  Sunday's first (new IR-23; 126 days (5)). Sts. Gordius, Polyeuctus and Grigoris are read
+  after the first-named canon, with their own four, Isaiah 16.9-12 among them (new IR-24;
+  609 days (27)).
+- **Easter Monday to Thursday list the day's morning Gospel first**, in the order of the
+  offices (p484.083–p485.084; #141). On 2,346 days (104) only the order changes. On the other
+  90 (4), April 7 falls on that day (e.g. 1926-04-07), and the Annunciation's Song of Songs
+  reading also takes the print's numbers, 1.2-11 → 1.1-11.
+- **November 25 in pair ՂՁ names Juliana and Basilla alone** (IR-1; #140): 7 days (0), 1996,
+  2080, …, 2520.
 - The `Note` of the Annunciation on Lazarus Saturday says inferred rule IR-11 is kept by
-  default (decided 2026-12-22), no longer "provisional".
+  default, no longer "provisional".
+- **Docs.** New inferred rules IR-13 to IR-25 in `docs/sources/inferred-rules.md` (IR-22 and
+  IR-21 change nothing served); the services schema and print evidence
+  (`docs/sources/tonatsooyts-reading-services.md`); the Տօնացոյց errata register's citation
+  misprints; a sources-agreement table, a corrections path and issue template; the Companion
+  named as a source; sacredtradition.am's gaps (`docs/verification/sacredtradition-discrepancies.md`
+  §7); Constantinople 2021, Etchmiadzin 2013–2019 and Antelias 1967 read (#104–#106, #110,
+  #114–#116, #120, #125, #131, #133, #138).
+
+### Fixed
+- **Great Saturday reads its pre-feast Gospel, Matthew 28.16–20** (p480.084–093), last, in a
+  new `prefeast` service (#134). 609 days (27).
+- **The Saturday of Easter week reads John 21.1-14** in the evening, before the dismissal's
+  John 21.15-25 (p486.041–053), every year; it was served on April 7 only (#139). 589 days
+  (26) gain it.
+- **The Bun Barekendan reads the Myrrhbearers' Gospel, Matthew 27.57-61, first**, at the
+  morning office (p466.044–047), and after the feast's night Gospels when the Presentation
+  falls on it (p463.045–047) (#139). 609 days (27). The other Myrrhbearers' Gospels are
+  #85.
+- **The feast of Holy Etchmiadzin reads Matthew 24.27-35** at the evening office, as the
+  print (p508.073-081) and the Ճաշոց have it, for Matthew 14.27-36 (#118). 609 days (27).
+- **Section Լ years (Easter April 2, or April 1 in a leap year): Friday January 20 reads the
+  First Friday after the octave**, 1 Timothy 4.1-12 and John 2.23-3.12 (p460.005-011), not the
+  Second (#140). 16 days (0).
+- **`Season`** (#140): Pre-Lent begins at the Barekendan of the Catechumens (Easter−70), so
+  the days before it are "Season after Nativity" (633 days (33)); April 6 takes the movable
+  day's Season, not "Annunciation" (166 (18)).
+- Great Friday's `Hebrews 9.11-28` and `1 Peter 3.17-20` are served with single spaces (#109).
+
+### Added — tooling & tests
+- `dev/print_pass/`: the print pass. It extracts every citation of the printed Տօնացոյց
+  (`docs/sources/print-citations.tsv`), drafts the serve register (`print-serve.tsv`), the
+  services register (`reading-services.tsv`) and the alignment register
+  (`print-alignment.tsv`), and projects them into the shipped JSON. Each has a `--check`.
+  `dev/print_pass/non_scripture.py` projects the reviewed catalog
+  `docs/sources/non-scripture-readings.tsv` into `non_scripture_readings.json` (#135).
+- Guards that every printed reading is served on each of its own kinds of day, and that a
+  printed day replaced whole on some of its dates is listed with its reason (#143, #144).
+- `tests/test_observance_year_tables.py` regenerates the 2026 and 2027 name tables (#108);
+  `dev/fetch_translations.py` runs offline (#93); `dev/audit_shadowed_tiers.py` probes to
+  2532 (#87).
 
 ## [2.2.1] — 2026-12-18
 

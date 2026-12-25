@@ -388,8 +388,8 @@ for s in reading["Services"]:
 | `readings` | the places the service reads a reading, in order |
 | `readings[].index` | the reading's place in `ReadingsList` and `ReadingsRefs` |
 | `readings[].part` | `{id, name}` or `null`: `procession`, `blessing_of_the_fields` (Անդաստան), `requiem`, `dismissal` or `opening_of_the_doors` (Դռնբացէք, Palm Sunday's evening), where the book prints readings inside one |
-| `non_scripture_readings` | the places the service reads a reading that is not scripture (below); `[]` in most groups |
 | `readings[].basis` | what sets the service: `rubric` (a service word or a stated gathering in the print), `reread` (a rubric that reads another service's readings again), or `items` and `default`, which are **our reading of the book, not a printed rubric** ([IR-13](docs/sources/inferred-rules.md#ir-13), [IR-14](docs/sources/inferred-rules.md#ir-14)): `items` where morning-office items, and no service word, come before a day's first readings (`morning`), `default` where a Liturgy's readings follow them with no rubric (`midday`); `inferred` where an inferred rule moves a reading out of the service its own row gives it ([IR-16](docs/sources/inferred-rules.md#ir-16), below) or gives a service to a reading no printed row gives the day ([IR-17](docs/sources/inferred-rules.md#ir-17), below). `null` in the last group |
+| `non_scripture_readings` | the places the service reads a reading that is not scripture (below); `[]` in most groups |
 
 - **One group per service, in the order the day first reaches it.** A service the day
   comes back to would be merged into its first group (no day does today). Where the
@@ -469,6 +469,10 @@ for s in reading["Services"]:
   (a refrain, a hymn text that is not scripture). No response uses a reserved name today
   (`tests/test_reading_services.py`). The first such keys are `NonScriptureReadings` and a
   group's `non_scripture_readings` ([below](#nonscripturereadings-the-readings-that-are-not-scripture)).
+- **Facts about the date come in `Calendar`** (top level, reserved): whether the day is a
+  fast day and which fast, and more later, as an object with snake_case keys (`null` when
+  the day's observances are not identified). A fact about one observance comes as a new
+  key in its `Observances` entry, never in `Calendar`.
 - **A group may have no readings, and new groups may appear** on a day, between today's.
   One does today: the Sons of Thunder's morning, which reads only a reading that is not
   scripture (below). Find a group by its `id`, never by its position, and do not read an
@@ -543,7 +547,7 @@ Both are `[]` on most days; each reading falls on one day a year (609 days in 19
 |---|---|
 | `NonScriptureReadings[].id` | `testament_of_great_friday`, `letter_of_cyril_to_constantius`, `death_of_zechariah`, `hosea_oak_of_shiloh`, `jeremiah_hides_the_ark`, `death_of_isaiah` or `repose_of_john_the_evangelist`; ids never change |
 | `NonScriptureReadings[].name` | in `language`: the print's own words under `hy` (`Մահ Զաքարեայ`), their English under `en`. The two prophet readings keep the print's labels, `From Hosea` and `From Jeremiah` |
-| `NonScriptureReadings[].source` | `{work, date}`: `work` is `yaysmavurk` (the Յայսմաւուրք) or `chashots` (the Ճաշոց) and may grow; `date` is the Յայսմաւուրք's day (`"05-15"`), `null` for the Ճաշոց |
+| `NonScriptureReadings[].source` | `{work, date}`: `work` is `yaysmavurk` (the Յայսմաւուրք) or `chashots` (the Ճաշոց) and may grow; `date` is the Յայսմաւուրք's day (`"05-15"`), `null` for the Ճաշոց. The print names the work only for the Deaths and the two prophet readings; for the «Կտակ», the Letter of Cyril and the repose of St. John, `chashots` says the Ճաշոց prints the text at that point (for the «Կտակ», an identification by position only) |
 | `non_scripture_readings[].index` | the item's place in `NonScriptureReadings` |
 | `non_scripture_readings[].after` | the **position in the group's `readings` list** after which it is read, `null` before the first; never an index into `ReadingsRefs` (an index can occur twice in one group) |
 | `non_scripture_readings[].part`, `.basis` | as on a reading |
