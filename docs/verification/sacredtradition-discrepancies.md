@@ -162,7 +162,7 @@ differences.
 | ST-37 | The end verse one off (list below) | as listed | one verse longer or shorter (p460.044-050, p469.016-028, p470.001-005, p499.032-033, p500.021-022, p507.063-081, p540.067, p541.076-080, p542.039, p543.005, p543.077, p534.011-012, p519.029-030, p535.023, p544.027-030, p538.078, p540.038, p539.011, p541.003, p546.063-064, p545.046-047, p546.053-054, p548.014-015, p526.001, p526.049-050) | **corrected in 3.0.0** | `print-serve.tsv`; §5 |
 | ST-38 | The KJV's verse numbers for the same words (list below) | the KJV's numbers | the print's (p494.028-066, p515.029, p515.053-059, p528.030-037) | **corrected in 3.0.0**: the print's numbers in `printed`, the KJV's ranges in `alignment` | `print-serve.tsv`, `print-alignment.tsv`; §5 |
 | ST-39 | The site's span kept (list below) | as listed | as listed (p464.051-059, p507.026, p507.032, p510.046-047, p527.028-029, p468.075-080, p465.002, p498.049) | **kept**: the site's span is the 1895 base and is served; `printed` has the print's number | `print-alignment.tsv` |
-| ST-40 | Decided or held where the site and the engine agree (list below) | as listed | as listed (p458.010-011, p516.074-075, p541.036-037, p511.041-042) | **partly corrected**: three decided or held as the site has them (kept); Easter+81's Isaiah is corrected, served 61.6-10 | `print-serve.tsv` (`decided`, `hold`); `tonatsooyts-errata.md` §4 |
+| ST-40 | Decided, or a misprint read as meant, where the site and the engine agree (list below) | as listed | as listed (p458.010-011, p516.074-075, p541.036-037, p511.041-042) | **partly corrected**: three decided, or read as meant, as the site has them (kept); Easter+81's Isaiah is corrected, served 61.6-10 | `print-serve.tsv` (`decided`); `tonatsooyts-errata.md` §1, §4 |
 
 ST-34, the heading verse missing:
 - Proverbs 1.2-9: Great Monday, Easter+85, Eustratius, January 5;
@@ -210,10 +210,10 @@ ST-39, the site's span kept, with the print's number in `printed`:
 - 2 Timothy 4.9-22 for «Դ. 8»: Easter−58, a Zohrab division;
 - Mark 10.32-45 for 10.33-45: Easter+41; the site is right by the witnesses.
 
-ST-40, decided or held where the site and the engine agree, and one corrected:
+ST-40, decided or read as meant where the site and the engine agree, and one corrected:
 - Exodus 15.22-27 for «26»: the Theophany, Blessing of Water (decided);
 - 1 Corinthians 1.1-9 for «6»: Wednesday after Vardavar (decided);
-- Luke 8.40-48 for «47»: Friday of the eighth week (held);
+- Luke 8.40-48 for «47»: Friday of the eighth week (a misprint for 48, errata §1);
 - Easter+81: the site's Isaiah 61.6-9 stops before the first clause of 61:10, where the
   print's words end; the engine serves 61.6-10.
 
