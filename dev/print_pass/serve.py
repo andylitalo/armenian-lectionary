@@ -59,7 +59,7 @@ _ADDITION_NOTE = ("the 1895 Grabar numbers this a second 8:1-6 after 8:14; serve
 
 # The maintainer's holds: the source's citation stays until the question is settled. Keyed
 # on the line, or on (line, the source's citation) where only one of a line's readings waits.
-HOLDS: dict[str, str] = {}
+HOLDS: dict[str | tuple[str, str], str] = {}
 
 # Decisions other than the print's number: line -> (citation served, why).
 DECIDED = {
