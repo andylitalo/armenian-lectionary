@@ -5,7 +5,7 @@
 
 ``docs/sources/non-scripture-readings.tsv`` is the catalog, reviewed by hand: one row per
 reading, with its ``id``, its name (``en``, ``hy``: the print's own words), its ``source``
-(``work``: ``yaysmavurk`` or ``chashots``; ``date``: the Յայսմաւուրք's day, ``MM-DD``), the
+(``work``: ``haysmavurk`` or ``chashots``; ``date``: the Յայսմաւուրք's day, ``MM-DD``), the
 observance ``ids`` (``|``-joined; any one of them picks out its day), the ``service``,
 ``part`` and ``basis`` of its place, and ``after``: the printed citation of the reading of
 that service it comes after, empty for before them all. ``lines`` (the Տօնացոյց),
@@ -33,7 +33,7 @@ CATALOG = os.path.join(cli.REPO, "docs", "sources", "non-scripture-readings.tsv"
 JSON = os.path.join(cli.REPO, "armenian_lectionary", "data", "non_scripture_readings.json")
 COLUMNS = ("id", "en", "hy", "work", "date", "ids", "service", "part", "basis", "after",
            "lines", "rubric", "chashots", "kind", "note")
-WORKS = ("yaysmavurk", "chashots")
+WORKS = ("haysmavurk", "chashots")
 
 
 def read(path: str = CATALOG) -> list[dict]:

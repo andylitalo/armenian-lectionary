@@ -157,7 +157,7 @@ bahk pins `armenian-lectionary>=2.1.0,<2.2.0`, so it takes 2.2.0, 2.2.1 and 3.0.
   (Easter+90) and "From Jeremiah" (Easter+97), which the print says are not in the Bible,
   and the repose of St. John (the Sons of Thunder). Each falls on 609 days (27). An item is
   `{id, name, source: {work, date}}`: `name` follows `language`, the Armenian being the
-  print's own words; `work` is `yaysmavurk` or `chashots`, `date` the Յայսմաւուրք's day
+  print's own words; `work` is `haysmavurk` or `chashots`, `date` the Յայսմաւուրք's day
   (`MM-DD`) or `null`. A group's places are `{index, after, part, basis}`, `index` pointing
   into `NonScriptureReadings`, `after` a position in the group's `readings` (`null` before
   the first); a later group `order` will be the authority on order. Both lists are `[]` on

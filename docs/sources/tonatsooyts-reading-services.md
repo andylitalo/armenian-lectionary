@@ -249,7 +249,7 @@ release before this one served them. Each falls on 609 days in 1924–2532 and 2
 ],
 "NonScriptureReadings": [
   {"id": "death_of_zechariah", "name": "Death of the Prophet Zechariah",
-   "source": {"work": "yaysmavurk", "date": "05-15"}}
+   "source": {"work": "haysmavurk", "date": "05-15"}}
 ]
 ```
 
@@ -258,7 +258,7 @@ release before this one served them. Each falls on 609 days in 1924–2532 and 2
 | top level | `NonScriptureReadings` | list | The day's readings that are not scripture, in the order they are placed; `[]` on most days. |
 | item | `id` | string | From the catalog below. Ids never change. |
 | item | `name` | string | In `language`. The Armenian is the print's own words; the English translates them. |
-| item | `source` | `{work, date}` | Where the text is: `work` is `yaysmavurk` (the Յայսմաւուրք) or `chashots` (the Ճաշոց); `date` is the Յայսմաւուրք's day, `MM-DD`, and `null` for the Ճաշոց. `work` may grow. The print names the work only for c–f (below); for a, b and g, `chashots` says the Ճաշոց prints the text at that point (for a, an identification by position only). |
+| item | `source` | `{work, date}` | Where the text is: `work` is `haysmavurk` (the Յայսմաւուրք) or `chashots` (the Ճաշոց); `date` is the Յայսմաւուրք's day, `MM-DD`, and `null` for the Ճաշոց. `work` may grow. The print names the work only for c–f (below); for a, b and g, `chashots` says the Ճաշոց prints the text at that point (for a, an identification by position only). |
 | group | `non_scripture_readings` | list | The places the service reads one; `[]` in most groups. |
 | place | `index` | integer | The item's place in `NonScriptureReadings`. |
 | place | `after` | integer or `null` | The **position in the group's `readings` list** after which it is read; `null` before the first. Never an index into `ReadingsRefs`: an index can occur twice in one group (Palm Sunday's evening). |
@@ -288,10 +288,10 @@ on every kind of day).
 |---|---|---|---|---|---|---|
 | a | `testament_of_great_friday` | p478.028–030 | Great Friday | morning, after John 18.28–19.16, the only reading there (`after: 0`) | Testament of Great Friday / Կտակ մեծի ուրբաթու | `chashots` |
 | b | `letter_of_cyril_to_constantius` | p492.040–041 | Easter+28, the Appearance of the Holy Cross | morning, `blessing_of_the_fields`; before Galatians 6.14–18, first in the group (`after: null`) | Letter of St. Cyril of Jerusalem / Թուղթ Կիւրղի | `chashots` |
-| c | `death_of_zechariah` | p512.020–022 | Easter+86, St. Zechariah the Prophet | Midday, after Zechariah 3.7–4.9 (`after: 0`) | Death of the Prophet Zechariah / Մահ Զաքարեայ | `yaysmavurk`, `05-15` |
+| c | `death_of_zechariah` | p512.020–022 | Easter+86, St. Zechariah the Prophet | Midday, after Zechariah 3.7–4.9 (`after: 0`) | Death of the Prophet Zechariah / Մահ Զաքարեայ | `haysmavurk`, `05-15` |
 | d | `hosea_oak_of_shiloh` | p512.064–065 | Easter+90, the Twelve Apostles | Midday, after Exodus 15.23–27 (`after: 1`) | From Hosea / Մարգարէ Ովսէ | `chashots` |
 | e | `jeremiah_hides_the_ark` | p513.047–049 | Easter+97, the Old Ark | Midday, after 2 Samuel 6.12–19 (`after: 3`) | From Jeremiah / Մարգարէ Երեմիա | `chashots` |
-| f | `death_of_isaiah` | p516.087–089 | Easter+102, St. Isaiah the Prophet | Midday, after Isaiah 6.1–10 (`after: 0`) | Death of the Prophet Isaiah / Մահ Եսայեայ մարգարէի | `yaysmavurk`, `07-06` |
+| f | `death_of_isaiah` | p516.087–089 | Easter+102, St. Isaiah the Prophet | Midday, after Isaiah 6.1–10 (`after: 0`) | Death of the Prophet Isaiah / Մահ Եսայեայ մարգարէի | `haysmavurk`, `07-06` |
 | g | `repose_of_john_the_evangelist` | p548.084–086 | the Sons of Thunder, James and John | morning (`basis: "items"`, IR-13), a group of its own (`after: null`) | Repose of St. John the Evangelist / Էր ընդ եղբարսն երանելին | `chashots` |
 
 The evidence, reading by reading. Ճաշոց places are line ids of the Jerusalem 1967 Ճաշոց's

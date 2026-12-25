@@ -110,7 +110,7 @@ scripture:
 | Column | Meaning |
 |---|---|
 | `id`, `en`, `hy` | the id and the names served (`hy`: the print's own words) |
-| `work`, `date` | the served `source`: `yaysmavurk` or `chashots`, and the Յայսմաւուրք's day (`MM-DD`), empty for the Ճաշոց |
+| `work`, `date` | the served `source`: `haysmavurk` or `chashots`, and the Յայսմաւուրք's day (`MM-DD`), empty for the Ճաշոց |
 | `ids` | the observance ids that pick out its day, `\|`-joined |
 | `service`, `part`, `basis` | where it is read, as on a `Services` reading |
 | `after` | the printed citation of the service's reading it follows; empty for before them all (served as a position in the group's `readings`) |

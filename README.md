@@ -539,15 +539,15 @@ Both are `[]` on most days; each reading falls on one day a year (609 days in 19
 ],
 "NonScriptureReadings": [
   {"id": "death_of_zechariah", "name": "Death of the Prophet Zechariah",
-   "source": {"work": "yaysmavurk", "date": "05-15"}}
+   "source": {"work": "haysmavurk", "date": "05-15"}}
 ]
 ```
 
 | Key | Value |
 |---|---|
 | `NonScriptureReadings[].id` | `testament_of_great_friday`, `letter_of_cyril_to_constantius`, `death_of_zechariah`, `hosea_oak_of_shiloh`, `jeremiah_hides_the_ark`, `death_of_isaiah` or `repose_of_john_the_evangelist`; ids never change |
-| `NonScriptureReadings[].name` | in `language`: the print's own words under `hy` (`Մահ Զաքարեայ`), their English under `en`. The two prophet readings keep the print's labels, `From Hosea` and `From Jeremiah` |
-| `NonScriptureReadings[].source` | `{work, date}`: `work` is `yaysmavurk` (the Յայսմաւուրք) or `chashots` (the Ճաշոց) and may grow; `date` is the Յայսմաւուրք's day (`"05-15"`), `null` for the Ճաշոց. The print names the work only for the Deaths and the two prophet readings; for the «Կտակ», the Letter of St. Cyril of Jerusalem and the repose of St. John, `chashots` says the Ճաշոց prints the text at that point (for the «Կտակ», an identification by position only) |
+| `NonScriptureReadings[].name` | in `language`. Under `hy`, the print's own words (`Մահ Զաքարեայ`). Under `en`, their English, with "St." for a saint and "the Prophet X" for a prophet (`Death of the Prophet Zechariah`, `Letter of St. Cyril of Jerusalem`); the two prophet readings keep the print's labels, `From Hosea` and `From Jeremiah`. The print gives the repose of St. John only by its first words, so its English says what it is, `Repose of St. John the Evangelist` |
+| `NonScriptureReadings[].source` | `{work, date}`: `work` is `haysmavurk` (the Յայսմաւուրք) or `chashots` (the Ճաշոց) and may grow; `date` is the Յայսմաւուրք's day (`"05-15"`), `null` for the Ճաշոց. The print names the work only for the Deaths and the two prophet readings; for the «Կտակ», the Letter of St. Cyril of Jerusalem and the repose of St. John, `chashots` says the Ճաշոց prints the text at that point (for the «Կտակ», an identification by position only) |
 | `non_scripture_readings[].index` | the item's place in `NonScriptureReadings` |
 | `non_scripture_readings[].after` | the **position in the group's `readings` list** after which it is read, `null` before the first; never an index into `ReadingsRefs` (an index can occur twice in one group) |
 | `non_scripture_readings[].part`, `.basis` | as on a reading |

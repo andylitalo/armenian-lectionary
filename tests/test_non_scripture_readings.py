@@ -103,7 +103,7 @@ class TestTheCatalog(unittest.TestCase):
                     self.assertIn(sid, observances)
                 self.assertIn(r["work"], non_scripture.WORKS)
                 # A date for the Յայսմաւուրք only, MM-DD.
-                if r["work"] == "yaysmavurk":
+                if r["work"] == "haysmavurk":
                     self.assertRegex(r["date"], r"^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$")
                 else:
                     self.assertEqual(r["date"], "")
