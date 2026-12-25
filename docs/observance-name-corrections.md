@@ -1891,9 +1891,9 @@ so that a date carrying a joined id counts for each of its canons.
 
 | Class | n | |
 |---|--:|---|
-| S | 49 | the same, but for punctuation, case and «եւ» |
+| S | 48 | the same, but for punctuation, case and «եւ» |
 | O | 40 | close spelling, confirmed by hand (ո/օ, ե/է, the print's ը, an inflection, a transliteration); the computed class passes real slips too, so it cannot catch one left here |
-| H | 48 | the print's conventions only: «Սրբոցն», «Տօն է», «եւ այլն», our «(325 թ.)» |
+| H | 49 | the print's conventions only: «Սրբոցն», «Տօն է», «եւ այլն», our «(325 թ.)» |
 | D1 | 17 | our name adds words |
 | D2 | 21 | our name changes words, numbers or order |
 | C | 5 | an engine composite of canons the print gives apart |
@@ -1930,6 +1930,7 @@ one by added words (D1), each for the reason in its row.
 | `feast_of_holy_church_and_forefeast_of_holy_cross` | Տօն **Սրբոյ** Եկեղեցւոյ ի **նաւակատիս Սրբոյ** Խաչին **— Նաւակատիք** | Տօն **սրբոյ** Եկեղեցւոյ ի **Նաւակատիս սրբոյ** Խաչին | p528.038–039 | The maintainer's decision (2026-12-20): the name already says the day is the Navakatik (forefeast) of the Holy Cross, as its English, «and Forefeast of the Holy Cross», does; the trailing note repeated it. Case as the print has it. |
 | `remembrance_of_the_old_ark` | Յիշատակ Տապանակին հնոյ եւ տօն նորոյս սրբոյ Եկեղեցւոյ **— Նաւակատիք** | Յիշատակ Տապանակին հնոյ եւ տօն նորոյս սրբոյ Եկեղեցւոյ | p513.028, p513.030 | The maintainer's decision (2026-12-21): only the trailing note goes; the words are already the print's, but for its formula «Յիշատակ է» and a comma. The print does not have the note: the line images read «Յիշատակ է Տապանակին» (p513.028) straight on to «հնոյ, եւ տօն նորոյս սրբոյ Եկեղեցւոյ» (p513.030); p513.029, «սադուկեցւոց։», is the run-over end of the Gospel citation above it (Matt. 16:12). Served «…; Նաւակատիք» until now. |
 | `eve_of_the_nativity` | Ճրագալոյց Ս. Ծննդեան եւ Աստուածայայտնութեան Տեառն մերոյ Յիսուսի Քրիստոսի **— Նաւակատիք** | Ճրագալոյց Ս. Ծննդեան եւ Աստուածայայտնութեան Տեառն մերոյ Յիսուսի Քրիստոսի | p550.001–002 | The maintainer's decision (2026-12-21): only the trailing note goes. The print heads the canon «Կանոն Ճրագալուցի Ծննդեան Տեառն մերոյ Յիսուսի Քրիստոսի», with no «Նաւակատիք». Our name keeps its «եւ Աստուածայայտնութեան» (D1, §11c): the print's next rubric keeps the vigil «յԱստուածայայտնութեան Ճրագալուցի գիշերին» (p550.003–004), and it is the vigil of a great feast, whose titles keep their modern form (§11b). Served «…; Նաւակատիք» until now. |
+| `gregory_and_nicholas_wonderworkers` | Սրբոցն **Նիկողայոսի** եւ **Գրիգորի** սքանչելագործ հայրապետացն եւ միւս Նիկողայոսի հայրապետին եւ Միւռոնայ եպիսկոպոսին | Սրբոցն **Գրիգորի** եւ **Նիկողայոսի** սքանչելագործ հայրապետացն եւ միւս Նիկողայոսի հայրապետին եւ Միւռոնայ եպիսկոպոսին | p568.018–021, p621.024–027 | The maintainer's decision (2026-12-24): Gregory first, as the print names this joined day on both days it is served, November 25 and section Ս's December 5, word for word alike («Գրիգորի եւ Նիկողայոսի սքանչելագործ հայրապետացն»); so do its English and its readings (Gregory's, by IR-2). The site's order is that of the other sections' December 5 (p575.024), which is served as two ids, `nicholas_wonderworker_the_bishop` and `gregory_the_wonderworker` (IR-5's note "IR-2 applied to December 5", [inferred rules](sources/inferred-rules.md)). Only the order changes. |
 
 Not changed, though named in the issue: `200_fathers_ephesus`. The Second Volume's rows
 write «երկերիւր», but the First Volume's canon heading has our «երկու հարիւր» (p519.050–052).
