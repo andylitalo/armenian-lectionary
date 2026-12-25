@@ -346,6 +346,7 @@ class TestCommittedTable(unittest.TestCase):
         for line, printed, served in [("p512.051", "Matthew 14.43-52", "Matthew 13.43-52"),
                                       ("p516.055", "2 Kings 19.11-16", "1 Kings 19.11-16"),
                                       ("p499.063", "Mark 12.17-34", "Mark 12.18-34"),
+                                      ("p541.036", "Luke 8.40-47", "Luke 8.40-48"),
                                       ("p520.003",
                                        "St. Paul's First Epistle to the Corinthians 15.20-32",
                                        "1 Corinthians 15.20-33")]:

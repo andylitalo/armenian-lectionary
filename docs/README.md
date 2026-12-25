@@ -65,7 +65,7 @@ serves a citation other than the one printed there.
 | `date` | the first date in 1924–2532 that serves it |
 | `from` | the source's citation, in the source's book heads |
 | `to` | what is served from 3.0.0 as `printed`; empty for a `piece` |
-| `rule` | `print` (the print's citation, the default), `misprint` (errata §1: the citation as meant), `decided` (a maintainer's decision), `hold` (the source's citation, kept while a source is read), `excerpt` (the print gives the outer bounds of excerpts, the Holy Forefathers: IR-21), `piece` (a reading the source serves apart that the print reads inside another of the day's; not served). `no-end` (the print gives the first verse only) is defined, and no row has it now |
+| `rule` | `print` (the print's citation, the default), `misprint` (errata §1: the citation as meant), `decided` (a maintainer's decision), `excerpt` (the print gives the outer bounds of excerpts, the Holy Forefathers: IR-21), `piece` (a reading the source serves apart that the print reads inside another of the day's; not served). `hold` (the source's citation, kept while a source is read) and `no-end` (the print gives the first verse only) are defined, and no row has either now |
 | `partial` | where the print starts or ends inside a verse (the whole verse is served) |
 | `note` | the evidence and the decision |
 
