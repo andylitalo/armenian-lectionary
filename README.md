@@ -142,7 +142,7 @@ other days keep their tier's label). The other rules are not named in `Confidenc
 IR-6 correct the Paschal table every day rests on; IR-2's days are served `source-derived`
 (for example 2022-02-15 and 2023-02-06); IR-12's, IR-18's, IR-22's and IR-25's, which change no reading, keep
 their `Source` and `Confidence`; IR-13 to IR-17 show only in
-`Services[].readings[].basis` (`items`, `default`, `inferred`), and IR-15, which sets a
+`Services[].items[].basis` (`items`, `default`, `inferred`), and IR-15, which sets a
 part's bounds, not even there; IR-20 shows as a `citation` that differs from `printed`; and
 IR-21 shows nowhere, its excerpts being the entries themselves. Labelling every rule is
 issue #81.
@@ -305,12 +305,11 @@ curl "https://lectionary.andylitalo.com/readings?date=2026-06-01"
   ],
   "Services": [
     {"id": "midday", "name": "Midday Office", "hour": null,
-     "readings": [
-       {"index": 0, "part": null, "basis": "rubric"},
-       {"index": 1, "part": null, "basis": "rubric"},
-       {"index": 2, "part": null, "basis": "rubric"},
-       {"index": 3, "part": null, "basis": "rubric"}],
-     "non_scripture_readings": []}
+     "items": [
+       {"kind": "reading", "index": 0, "part": null, "basis": "rubric"},
+       {"kind": "reading", "index": 1, "part": null, "basis": "rubric"},
+       {"kind": "reading", "index": 2, "part": null, "basis": "rubric"},
+       {"kind": "reading", "index": 3, "part": null, "basis": "rubric"}]}
   ],
   "NonScriptureReadings": [],
   "Observances": [
@@ -370,26 +369,36 @@ Solomon 5.10, Song of Solomon 2.3"`, with `printed` the print's span. The source
 4.16 and 6.9-11 lie inside the printed span 2.8-6.11, so they are not served apart (they
 would be read twice).
 
-#### `Services`: which service each reading is read in
+#### `Services`: what is read in each service
 
-`Services` (since 3.0.0) says, from the printed Տօնացոյց's rubrics, which service of the
-day each reading is read in. It points at the readings by index; it does not copy them:
+`Services` (since 3.0.0) lists the day's services, from the printed Տօնացոյց's rubrics,
+and in each one what is read in it, in printed order: one list per service, `items`. An
+item points into a top-level list by index, and its `kind` says which list; it does not
+copy the reading:
 
 ```python
 for s in reading["Services"]:
-    for r in s["readings"]:
-        ref = reading["ReadingsRefs"][r["index"]]
+    for it in s["items"]:
+        if it["kind"] == "reading":
+            ref = reading["ReadingsRefs"][it["index"]]
+        elif it["kind"] == "non_scripture":
+            item = reading["NonScriptureReadings"][it["index"]]
+        # any other kind: skip it (forward compatibility, below)
 ```
+
+`items` holds only what the print says is read in that service. What belongs to the day
+as a whole is elsewhere: its observances in `Observances`, and later facts about the date
+in `Calendar`.
 
 | Key | Value |
 |---|---|
 | `id`, `name` | the service: `night`, `morning`, `midday` (Ճաշու ժամ, the third, sixth and ninth hours said together, then the day's readings: the Liturgy's on a day with a Liturgy, the Book alone on the Lenten fast weekdays and the Friday of the Catechumens fast, none on that fast's Monday to Thursday (p463.081); not the Sixth Hour alone, [one id](docs/sources/tonatsooyts-reading-services.md#is-midday-the-sixth-hour)), `evening`, `lamplighting` (Ճրագալոյց), `prefeast`, or one of seven rites (`absolution_of_penitents`, `washing_of_feet`, `crucifixion`, `burial`, `elevation_of_the_cross`, `blessing_of_water`, `blessing_of_grapes`); `null` in the last group (below) |
 | `hour` | the hour the book gathers the service at (counted from sunrise: 9 is about 3 pm), or `null` where it prints none |
-| `readings` | the places the service reads a reading, in order |
-| `readings[].index` | the reading's place in `ReadingsList` and `ReadingsRefs` |
-| `readings[].part` | `{id, name}` or `null`: `procession`, `blessing_of_the_fields` (Անդաստան), `requiem`, `dismissal` or `opening_of_the_doors` (Դռնբացէք, Palm Sunday's evening), where the book prints readings inside one |
-| `readings[].basis` | what sets the service: `rubric` (a service word or a stated gathering in the print), `reread` (a rubric that reads another service's readings again), or `items` and `default`, which are **our reading of the book, not a printed rubric** ([IR-13](docs/sources/inferred-rules.md#ir-13), [IR-14](docs/sources/inferred-rules.md#ir-14)): `items` where morning-office items, and no service word, come before a day's first readings (`morning`), `default` where a Liturgy's readings follow them with no rubric (`midday`); `inferred` where an inferred rule moves a reading out of the service its own row gives it ([IR-16](docs/sources/inferred-rules.md#ir-16), below) or gives a service to a reading no printed row gives the day ([IR-17](docs/sources/inferred-rules.md#ir-17), below). `null` in the last group |
-| `non_scripture_readings` | the places the service reads a reading that is not scripture (below); `[]` in most groups |
+| `items` | what the service reads, in printed order, `{kind, index, part, basis}` |
+| `items[].kind` | which list `index` points into: `reading` (`ReadingsList` and `ReadingsRefs`) or `non_scripture` (`NonScriptureReadings`, [below](#nonscripturereadings-the-readings-that-are-not-scripture)). `psalm`, into a top-level `Psalms`, is planned for 3.1.0; kinds may grow, so skip one you do not know |
+| `items[].index` | the item's place in that list |
+| `items[].part` | `{id, name}` or `null`: `procession`, `blessing_of_the_fields` (Անդաստան), `requiem`, `dismissal` or `opening_of_the_doors` (Դռնբացէք, Palm Sunday's evening), where the book prints readings inside one |
+| `items[].basis` | what sets the service: `rubric` (a service word or a stated gathering in the print), `reread` (a rubric that reads another service's readings again), or `items` and `default`, which are **our reading of the book, not a printed rubric** ([IR-13](docs/sources/inferred-rules.md#ir-13), [IR-14](docs/sources/inferred-rules.md#ir-14)): `items` where morning-office items, and no service word, come before a day's first readings (`morning`), `default` where a Liturgy's readings follow them with no rubric (`midday`); `inferred` where an inferred rule moves a reading out of the service its own row gives it ([IR-16](docs/sources/inferred-rules.md#ir-16), below) or gives a service to a reading no printed row gives the day ([IR-17](docs/sources/inferred-rules.md#ir-17), below). `null` in the last group |
 
 - **One group per service, in the order the day first reaches it.** A service the day
   comes back to would be merged into its first group (no day does today). Where the
@@ -431,13 +440,13 @@ for s in reading["Services"]:
 - `basis` says what sets the **service** only, and is a string whose values may grow:
   keep a default branch. Where a reading sits inside a part (the Andastan above all) is
   our reading of where the print's part begins and ends
-  ([IR-15](docs/sources/inferred-rules.md#ir-15)). Two sibling keys are reserved on a
-  reading: `rule` (the inferred rule a basis rests on) and `lines` (the print lines that
+  ([IR-15](docs/sources/inferred-rules.md#ir-15)). Two sibling keys are reserved on an
+  item: `rule` (the inferred rule a basis rests on) and `lines` (the print lines that
   set it), coming with #81.
 - **Language.** `name` (of groups and parts) is in `language`, as are `ReadingsList`,
   `Liturgical Day`, `Observances[].name`, `NonScriptureReadings[].name` and
   `ReadingsRefs[].alignment` (KJV/NKJV
-  numbering under `en`, Nor Ejmiatsin's under `hy`). Ids, `index`, `after`, `hour`, `basis` and
+  numbering under `en`, Nor Ejmiatsin's under `hy`). Ids, `kind`, `index`, `hour`, `basis` and
   every other key of `ReadingsRefs` (spans, `citation`, `printed`, `kind`, `mid_verse`) are
   the same in both languages.
   The ids are [`docs/sources/service-catalog.tsv`](docs/sources/service-catalog.tsv)'s.
@@ -453,29 +462,31 @@ for s in reading["Services"]:
 
 3.x only adds. A client written against 3.0.0 keeps working if it follows these:
 
-- `ReadingsList`, `ReadingsRefs` and `Services[].readings` hold **only lectionary
-  readings**, each of one `kind`. Today's kinds are `old_testament` (the Book: Law, prophets,
+- `ReadingsList`, `ReadingsRefs` and the `Services` items of kind `reading` hold **only
+  lectionary readings**, each of one `ReadingsRefs` `kind`. Today's kinds are `old_testament` (the Book: Law, prophets,
   wisdom), `acts`, `epistle` and `gospel`; `kind` may grow (below), so skip a kind you do
   not know. A psalm, a Մեսեդի, an Alleluia verse, a canticle or prayer from scripture, or a
   hymn is never an entry, even when it is said whole or cited by chapter and verse: the
   Prayer of Jonah in the Great Thursday penitents' order (Jonah 2.3-10 in the print's
   numbers, p475.026–028) and the Magnificat («Մեծացուսցէ», Luke 1.46-55), one of the
-  print's evening Մեսեդի (p458.053–054, p528.002), are not entries. Every item of `readings` has an `index` into
-  `ReadingsRefs`.
-- New kinds of item (psalms, canticles, hymns, prayers, rubrics) come in **new keys** beside
-  them, never inside them. The names `Psalms` (top level), and `psalms` and `order` (in a
-  `Services` group) are reserved for them. `Psalms` will hold the psalmody whatever its
-  book, a canticle from Luke included. An item in a new key may have no Bible reference
-  (a refrain, a hymn text that is not scripture). No response uses a reserved name today
-  (`tests/test_reading_services.py`). The first such keys are `NonScriptureReadings` and a
-  group's `non_scripture_readings` ([below](#nonscripturereadings-the-readings-that-are-not-scripture)).
+  print's evening Մեսեդի (p458.053–054, p528.002), are not entries. Every item of kind
+  `reading` has an `index` into `ReadingsRefs`.
+- **New kinds of item** (psalms, canticles, hymns, prayers, rubrics) come as **new `kind`
+  values in `items`**, in their printed place, with their content in a **new top-level
+  list** the item's `index` points into. Never inside `ReadingsList` or `ReadingsRefs`.
+  **Skip an item whose `kind` you do not know.** The first is `non_scripture`, into
+  `NonScriptureReadings` ([below](#nonscripturereadings-the-readings-that-are-not-scripture)).
+  `psalm` is planned for 3.1.0, into a top-level `Psalms`, reserved for it: the psalmody
+  whatever its book, a canticle from Luke included. An entry of a new list may have no
+  Bible reference (a refrain, a hymn text that is not scripture). No response uses a
+  reserved name today (`tests/test_reading_services.py`).
 - **Facts about the date come in `Calendar`** (top level, reserved): whether the day is a
   fast day and which fast, and more later, as an object with snake_case keys (`null` when
   the day's observances are not identified). A fact about one observance comes as a new
   key in its `Observances` entry, never in `Calendar`.
-- **A group may have no readings, and new groups may appear** on a day, between today's.
-  One does today: the Sons of Thunder's morning, which reads only a reading that is not
-  scripture (below). Find a group by its `id`, never by its position, and do not read an
+- **A group may have no item of kind `reading`, and new groups may appear** on a day,
+  between today's. One does today: the Sons of Thunder's morning, which reads only a
+  reading that is not scripture (below). Find a group by its `id`, never by its position, and do not read an
   empty `Services` as "no services".
 - **Ids and enum values only grow** (service and part ids, `kind`, `basis`, and
   `ReadingsRefs`' `mid_verse`, `alignment[].numbering` and `alignment[].fit`): treat an
@@ -490,25 +501,26 @@ A multi-service day, Easter (2026-04-05; `ReadingsList` 0 is John 20.1-18, 1 Act
 ```json
 "Services": [
   {"id": "morning", "name": "Morning Office", "hour": null,
-   "readings": [
-     {"index": 0, "part": null, "basis": "items"},
-     {"index": 1, "part": {"id": "procession", "name": "Procession"}, "basis": "items"},
+   "items": [
+     {"kind": "reading", "index": 0, "part": null, "basis": "items"},
+     {"kind": "reading", "index": 1, "part": {"id": "procession", "name": "Procession"},
+      "basis": "items"},
      …,
-     {"index": 8, "part": {"id": "requiem", "name": "Requiem"}, "basis": "items"}],
-   "non_scripture_readings": []},
+     {"kind": "reading", "index": 8, "part": {"id": "requiem", "name": "Requiem"},
+      "basis": "items"}]},
   {"id": "midday", "name": "Midday Office", "hour": null,
-   "readings": [
-     {"index": 9, "part": null, "basis": "rubric"},
-     {"index": 2, "part": null, "basis": "rubric"}],
-   "non_scripture_readings": []},
+   "items": [
+     {"kind": "reading", "index": 9, "part": null, "basis": "rubric"},
+     {"kind": "reading", "index": 2, "part": null, "basis": "rubric"}]},
   {"id": "evening", "name": "Evening Office", "hour": 10,
-   "readings": [
-     {"index": 1, "part": null, "basis": "rubric"},
-     {"index": 10, "part": null, "basis": "rubric"},
-     {"index": 0, "part": {"id": "procession", "name": "Procession"}, "basis": "rubric"},
+   "items": [
+     {"kind": "reading", "index": 1, "part": null, "basis": "rubric"},
+     {"kind": "reading", "index": 10, "part": null, "basis": "rubric"},
+     {"kind": "reading", "index": 0, "part": {"id": "procession", "name": "Procession"},
+      "basis": "rubric"},
      …,
-     {"index": 13, "part": {"id": "dismissal", "name": "Dismissal"}, "basis": "rubric"}],
-   "non_scripture_readings": []}
+     {"kind": "reading", "index": 13, "part": {"id": "dismissal", "name": "Dismissal"},
+      "basis": "rubric"}]}
 ]
 ```
 
@@ -524,18 +536,19 @@ The print appoints seven readings that are not scripture (#135): the «Կտակ�
 Friday, probably a homily; the Letter of St. Cyril of Jerusalem on the Appearance of the
 Holy Cross; the Deaths of Zechariah and of Isaiah from the Յայսմաւուրք; two prophet readings the print
 says are not in the Bible, "from Hosea" and "from Jeremiah"; and the repose of St. John on
-the Sons of Thunder. They are never entries of `ReadingsList`, `ReadingsRefs` or
-`Services[].readings`. The engine serves each by reference only, never its text, in two
-keys: the day's `NonScriptureReadings`, and each `Services` group's
-`non_scripture_readings`, which points into it as `readings` points into `ReadingsRefs`.
-Both are `[]` on most days; each reading falls on one day a year (609 days in 1924–2532,
-27 in 2001–2027).
+the Sons of Thunder. They are never entries of `ReadingsList` or `ReadingsRefs`. The engine
+serves each by reference only, never its text: the day's `NonScriptureReadings` lists
+them, and an item of kind `non_scripture` in a `Services` group's `items`, at the place
+the print reads it, points into it. `NonScriptureReadings` is `[]` on most days; each
+reading falls on one day a year (609 days in 1924–2532, 27 in 2001–2027).
 
 ```json
 "Services": [
   {"id": "midday", "name": "Midday Office", "hour": null,
-   "readings": [{"index": 0, "part": null, "basis": "rubric"}, …],
-   "non_scripture_readings": [{"index": 0, "after": 0, "part": null, "basis": "rubric"}]}
+   "items": [
+     {"kind": "reading", "index": 0, "part": null, "basis": "rubric"},
+     {"kind": "non_scripture", "index": 0, "part": null, "basis": "rubric"},
+     {"kind": "reading", "index": 1, "part": null, "basis": "rubric"}, …]}
 ],
 "NonScriptureReadings": [
   {"id": "death_of_zechariah", "name": "Death of the Prophet Zechariah",
@@ -548,27 +561,21 @@ Both are `[]` on most days; each reading falls on one day a year (609 days in 19
 | `NonScriptureReadings[].id` | `testament_of_great_friday`, `letter_of_cyril_to_constantius`, `death_of_zechariah`, `hosea_oak_of_shiloh`, `jeremiah_hides_the_ark`, `death_of_isaiah` or `repose_of_john_the_evangelist`; ids never change |
 | `NonScriptureReadings[].name` | in `language`. Under `hy`, the print's own words (`Մահ Զաքարեայ`). Under `en`, their English, with "St." for a saint and "the Prophet X" for a prophet (`Death of the Prophet Zechariah`, `Letter of St. Cyril of Jerusalem`); the two prophet readings keep the print's labels, `From Hosea` and `From Jeremiah`. The print gives the repose of St. John only by its first words, so its English says what it is, `Repose of St. John the Evangelist` |
 | `NonScriptureReadings[].source` | `{work, date}`: `work` is `haysmavurk` (the Յայսմաւուրք) or `chashots` (the Ճաշոց) and may grow; `date` is the Յայսմաւուրք's day (`"05-15"`), `null` for the Ճաշոց. The print names the work only for the Deaths and the two prophet readings; for the «Կտակ», the Letter of St. Cyril of Jerusalem and the repose of St. John, `chashots` says the Ճաշոց prints the text at that point (for the «Կտակ», an identification by position only) |
-| `non_scripture_readings[].index` | the item's place in `NonScriptureReadings` |
-| `non_scripture_readings[].after` | the **position in the group's `readings` list** after which it is read, `null` before the first; never an index into `ReadingsRefs` (an index can occur twice in one group) |
-| `non_scripture_readings[].part`, `.basis` | as on a reading |
 
-```python
-for s in reading["Services"]:
-    for x in s["non_scripture_readings"]:
-        item = reading["NonScriptureReadings"][x["index"]]
-```
+The item is `{kind: "non_scripture", index, part, basis}`: `index` its place in
+`NonScriptureReadings`, `part` and `basis` as on a reading (the loop is under
+[`Services`](#services-what-is-read-in-each-service)).
 
-- **`after` is a convenience** for placing the item among the group's scripture readings,
-  not the authority on order. A later 3.x will add a group's `order` (reserved above),
-  listing every item of every kind in the printed sequence, and that is what to follow once
-  it is served. On Easter+28 the print gives Psalm 96, then the Letter of St. Cyril of
-  Jerusalem, then Galatians 6.14 (p492.039–042): once psalms are served, only `order` can say which of the
-  two items that are not readings comes first. The Sons of Thunder is the same case
-  (p548.084–086).
-- **The Sons of Thunder's `Services` is `morning`, then `midday`.** The morning has
-  `readings: []`: the day prints no morning scripture reading, only the repose of St. John.
-  It is the only group in 1924–2532 with no readings, so find groups by `id`, and do not
-  assume `readings` is never empty.
+- **Its place in `items` is its place in the service.** Zechariah's Death is read after
+  the Midday's first reading (Zechariah 3.7-4.9, p512.017–022), so it is the second item.
+  The order of `items` is the printed order for every kind, so a later kind takes its
+  place among them: on Easter+28 the print gives Psalm 96, then the Letter of St. Cyril of
+  Jerusalem, then Galatians 6.14 (p492.039–042). Today the Letter is the first item, before
+  Galatians; when psalms come, Psalm 96 is an item of kind `psalm` before it.
+- **The Sons of Thunder's `Services` is `morning`, then `midday`.** The morning holds one
+  item, the repose of St. John: the day prints no morning scripture reading. It is the only
+  group in 1924–2532 with no item of kind `reading`, so find groups by `id`, and do not
+  assume a group has one.
 - Where each is read, the print's lines, and which identifications are inferences (the
   «Կտակ» as the Ճաշոց's homily, by position) are in
   [`tonatsooyts-reading-services.md`](docs/sources/tonatsooyts-reading-services.md#readings-the-print-appoints-that-are-not-scripture);
@@ -791,9 +798,10 @@ print(reading["ReadingsRefs"][0])  # {'book': 'John', 'start_chapter': 20, 'star
                                     #  'alignment': [{'usfm': 'JHN', ..., 'numbering': 'kjv',
                                     #                 'fit': 'exact'}]}
 for s in reading["Services"]:      # morning, midday, evening
-    for r in s["readings"]:
-        ref = reading["ReadingsRefs"][r["index"]]
-        print(s["name"], r["part"] and r["part"]["name"], ref["citation"])
+    for it in s["items"]:
+        if it["kind"] == "reading":    # skip a kind you do not know
+            ref = reading["ReadingsRefs"][it["index"]]
+            print(s["name"], it["part"] and it["part"]["name"], ref["citation"])
 print(reading["ObservanceIds"])    # ['resurrection_of_our_lord'] -- stable across renames
 print(reading["Version"])          # '3.0.0', the same as armenian_lectionary.__version__
 
@@ -889,7 +897,7 @@ Scales to zero (~$0/month at < 1000 req/day). A custom domain is attached via
 | `armenian_lectionary/print_citations.py` | The print's citations served in place of the source's (`printed`). |
 | `armenian_lectionary/alignment.py` | The 1895 bases served in `ReadingsList` and `citation`, `mid_verse`, and the KJV and Nor Ejmiatsin ranges in `alignment`. |
 | `armenian_lectionary/reading_services.py` | Which service and part each reading is read in (`Services`). |
-| `armenian_lectionary/non_scripture_readings.py` | The readings the print appoints that are not scripture, and where they are read (`NonScriptureReadings`, `Services[].non_scripture_readings`). |
+| `armenian_lectionary/non_scripture_readings.py` | The readings the print appoints that are not scripture, and where they are read (`NonScriptureReadings`, and their items in `Services[].items`). |
 | `armenian_lectionary/book_names.py` | The NKJV's English book heads, applied at output. |
 | `armenian_lectionary/data/` | The shipped data, all in the wheel: `lectionary_data.json` (the validated table), `second_volume_cycles.json`, `saint_readings.json` and `saint_schedule.json` (the Second Volume's saints), `observance_catalog.json` and `observance_readings_index.json`, `renamed_ids.json` (the old → new id map), `book_names_hy.json`, and the projections of the registers in `docs/sources/`: `print_citations.json`, `print_alignment.json`, `reading_services.json`, `service_catalog.json`, `non_scripture_readings.json`. |
 | `app.py` | Flask app (`/readings`, `/health`, `/`); imports the package. |

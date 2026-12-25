@@ -39,8 +39,7 @@ def unnamed(result: dict) -> dict:
 
     def unparted(places):
         return [{**r, "part": r["part"] and r["part"]["id"]} for r in places]
-    out["Services"] = [{**g, "name": None, "readings": unparted(g["readings"]),
-                        "non_scripture_readings": unparted(g["non_scripture_readings"])}
+    out["Services"] = [{**g, "name": None, "items": unparted(g["items"])}
                        for g in result["Services"]]
     return out
 

@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from armenian_lectionary import compute_armenian_lectionary  # noqa: E402
 from armenian_lectionary import engine  # noqa: E402
+from tests.test_reading_services import readings_of  # noqa: E402
 
 
 # Every served citation that names two ranges: the Song of Songs with its chapter 9 (#79).
@@ -144,7 +145,7 @@ class TestReadingsRefsCorpus(unittest.TestCase):
                                          2 if r["citation"] in COMPOSITES else 1, d)
                 for g in result["Services"]:
                     if g["id"] is None:
-                        no_service |= {readings_list[x["index"]] for x in g["readings"]}
+                        no_service |= {readings_list[x["index"]] for x in readings_of(g)}
             d += one
         # services.DECLINED is empty: every reading has a service (IR-17 gives Palm
         # Sunday's John 12.44-50 the Opening of the Doors).

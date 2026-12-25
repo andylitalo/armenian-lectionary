@@ -30,6 +30,7 @@ from dev import source_corrections  # noqa: E402
 from armenian_lectionary.print_citations import served_readings  # noqa: E402
 from tests._reference_cache import (  # noqa: E402
     REF_DIR, reference_day, requires_reference_cache)
+from tests.test_reading_services import readings_of  # noqa: E402
 
 
 def _days(first=None, last=None):
@@ -206,12 +207,13 @@ class TestEtchmiadzinReadsMatthew24AtTheEvening(unittest.TestCase):
             self.assertNotIn(None, [g["id"] for g in r["Services"]], d)
             evening = next(g for g in r["Services"] if g["id"] == "evening")
             self.assertEqual(evening["hour"], 10, d)
-            self.assertIn({"index": 5, "part": {"id": "blessing_of_the_fields",
-                                                "name": "Blessing of the Fields"},
-                           "basis": "rubric"}, evening["readings"], d)
+            self.assertIn({"kind": "reading", "index": 5,
+                           "part": {"id": "blessing_of_the_fields",
+                                    "name": "Blessing of the Fields"},
+                           "basis": "rubric"}, readings_of(evening), d)
             # Served only there: the morning and Midday read the feast's other readings.
             self.assertEqual([g["id"] for g in r["Services"]
-                              if 5 in {x["index"] for x in g["readings"]}], ["evening"], d)
+                              if 5 in {x["index"] for x in readings_of(g)}], ["evening"], d)
 
     def test_matthew_14_27_36_is_served_on_no_day(self):
         feasts = 0
@@ -263,7 +265,7 @@ class TestGreatSaturdayReadsThePreFeastGospel(unittest.TestCase):
                              d)
             self.assertEqual(r["ReadingsList"].count(self.GOSPEL), 1, d)
             self.assertEqual(r["Services"][-1]["id"], "prefeast", d)
-            self.assertEqual([x["index"] for x in r["Services"][-1]["readings"]],
+            self.assertEqual([x["index"] for x in readings_of(r["Services"][-1])],
                              [len(r["ReadingsList"]) - 1], d)
 
     def test_the_source_is_completed_only_in_great_saturdays_shape(self):
@@ -316,7 +318,7 @@ class TestSaturdayOfEasterWeekReadsItsEveningGospel(unittest.TestCase):
             evening = r["Services"][-1]
             self.assertEqual(evening["id"], "evening", d)
             self.assertEqual([(x["index"], (x["part"] or {}).get("id"), x["basis"])
-                              for x in evening["readings"]],
+                              for x in readings_of(evening)],
                              [(len(refs) - 1, None, "rubric"),
                               (len(refs) - 2, "dismissal", "rubric")], d)
 
@@ -381,7 +383,7 @@ class TestBunBarekendanReadsTheMyrrhbearersGospel(unittest.TestCase):
             self.assertEqual(r["ReadingsRefs"][0]["kind"], "gospel", d)
             morning = r["Services"][0]
             self.assertEqual(morning["id"], "morning", d)
-            self.assertEqual([(x["index"], x["basis"]) for x in morning["readings"]],
+            self.assertEqual([(x["index"], x["basis"]) for x in readings_of(morning)],
                              [(0, "items"), (1, "rubric")], d)
 
     def test_the_source_is_completed_only_in_that_days_shape(self):
@@ -941,7 +943,7 @@ class TestTheSixthDayOnTheBarekendanReadsBothSets(unittest.TestCase):
             self.assertEqual((res["Source"], res["Confidence"]),
                              ("generative-composite", "inferred-rule"), y)
             self.assertIn("inferred rule IR-4", res["Note"])
-            self.assertEqual([(g["id"], [r["index"] for r in g["readings"]])
+            self.assertEqual([(g["id"], [r["index"] for r in readings_of(g)])
                               for g in res["Services"]],
                              [("morning", [0]), ("midday", [1, 2, 3, 4, 5])], y)
 
@@ -975,7 +977,7 @@ class TestTheFirstSundayOnTheBarekendanReadsBothMiddays(unittest.TestCase):
             self.assertEqual((res["Source"], res["Confidence"]),
                              ("generative-composite", "inferred-rule"), res["Date"])
             self.assertIn("inferred rule IR-23", res["Note"])
-            self.assertEqual([(g["id"], [r["index"] for r in g["readings"]])
+            self.assertEqual([(g["id"], [r["index"] for r in readings_of(g)])
                               for g in res["Services"]],
                              [("morning", [0]), ("midday", [1, 2, 3, 4, 5, 6])])
 
@@ -1025,7 +1027,7 @@ class TestGordiusIsReadAfterTheFirstCanon(unittest.TestCase):
                              ("generative-composite", "inferred-rule"), res["Date"])
             self.assertIn("inferred rule IR-24", res["Note"])
             # All at Midday, by the print's rubrics, and Isaiah 16.9-12 aligned.
-            self.assertEqual([(g["id"], [r["index"] for r in g["readings"]])
+            self.assertEqual([(g["id"], [r["index"] for r in readings_of(g)])
                               for g in res["Services"]],
                              [("midday", list(range(len(head) + 4)))], res["Date"])
             self.assertTrue(all(r["alignment"] for r in res["ReadingsRefs"]), res["Date"])
