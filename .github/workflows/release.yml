@@ -37,6 +37,16 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - name: Check the tag matches __version__
+        # Refuses to publish when the pushed tag (e.g. v3.0.0) is not "v" + the
+        # package's __version__, so a mistyped tag never reaches PyPI.
+        run: |
+          version=$(python -c 'import re, pathlib; print(re.search(r"^__version__ = \"([^\"]+)\"", pathlib.Path("armenian_lectionary/__init__.py").read_text(encoding="utf-8"), re.M).group(1))')
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match __version__ $version (expected v$version)"
+            exit 1
+          fi
+          echo "tag $GITHUB_REF_NAME matches __version__ $version"
       - name: Build sdist and wheel
         run: |
           python -m pip install --upgrade build twine
