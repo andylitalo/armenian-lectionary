@@ -858,8 +858,10 @@ does not change. Say what the engine serves (the date, and the reading or name) 
 you think it should serve. The evidence that helps, the strongest first:
 
 - **the Տօնացոյց's page and line**, as the line ids used here (`p518.016`: page 518, line
-  16), or the printed page and the words. The line ids are those of the Jerusalem 1915
-  printing (#89);
+  16), or the printed page and the words. A line id's page is the scanned PDF's page of
+  the Jerusalem 1915 printing, not the number printed on the page (printed = scan − 4
+  there, but for two leaves bound out of order), and other printings from the same plates
+  number pages differently (#89; [`scan-pages.md`](docs/sources/scan-pages.md));
 - **an Օրացոյց**: its publisher (Etchmiadzin, Antelias, Constantinople, …), its year and the
   day's entry;
 - a **Ճաշոց** page, another service book, or a link to a source.
