@@ -41,7 +41,7 @@ jobs:
         # Refuses to publish when the pushed tag (e.g. v3.0.0) is not "v" + the
         # package's __version__, so a mistyped tag never reaches PyPI.
         run: |
-          version=$(python -c 'import re, pathlib; print(re.search(r"^__version__ = \"([^\"]+)\"", pathlib.Path("armenian_lectionary/__init__.py").read_text(encoding="utf-8"), re.M).group(1))')
+          version=$(python -c 'import re, sys, pathlib; m = re.search(r"^__version__\s*=\s*[\x22\x27]([^\x22\x27]+)[\x22\x27]", pathlib.Path("armenian_lectionary/__init__.py").read_text(encoding="utf-8"), re.M); sys.exit("::error::__version__ not found in armenian_lectionary/__init__.py") if not m else print(m.group(1))')
           if [ "$GITHUB_REF_NAME" != "v$version" ]; then
             echo "::error::tag $GITHUB_REF_NAME does not match __version__ $version (expected v$version)"
             exit 1
