@@ -309,8 +309,10 @@ curl "https://lectionary.andylitalo.com/readings?date=2026-06-01"
        {"index": 0, "part": null, "basis": "rubric"},
        {"index": 1, "part": null, "basis": "rubric"},
        {"index": 2, "part": null, "basis": "rubric"},
-       {"index": 3, "part": null, "basis": "rubric"}]}
+       {"index": 3, "part": null, "basis": "rubric"}],
+     "non_scripture_readings": []}
   ],
+  "NonScriptureReadings": [],
   "Observances": [
     {"id": "hripsime_and_her_companions", "name": "Sts. Hripsime and Her Companions",
      "is_fast": false, "is_comm": true}
@@ -386,6 +388,7 @@ for s in reading["Services"]:
 | `readings` | the places the service reads a reading, in order |
 | `readings[].index` | the reading's place in `ReadingsList` and `ReadingsRefs` |
 | `readings[].part` | `{id, name}` or `null`: `procession`, `blessing_of_the_fields` (Անդաստան), `requiem`, `dismissal` or `opening_of_the_doors` (Դռնբացէք, Palm Sunday's evening), where the book prints readings inside one |
+| `non_scripture_readings` | the places the service reads a reading that is not scripture (below); `[]` in most groups |
 | `readings[].basis` | what sets the service: `rubric` (a service word or a stated gathering in the print), `reread` (a rubric that reads another service's readings again), or `items` and `default`, which are **our reading of the book, not a printed rubric** ([IR-13](docs/sources/inferred-rules.md#ir-13), [IR-14](docs/sources/inferred-rules.md#ir-14)): `items` where morning-office items, and no service word, come before a day's first readings (`morning`), `default` where a Liturgy's readings follow them with no rubric (`midday`); `inferred` where an inferred rule moves a reading out of the service its own row gives it ([IR-16](docs/sources/inferred-rules.md#ir-16), below) or gives a service to a reading no printed row gives the day ([IR-17](docs/sources/inferred-rules.md#ir-17), below). `null` in the last group |
 
 - **One group per service, in the order the day first reaches it.** A service the day
@@ -432,8 +435,9 @@ for s in reading["Services"]:
   reading: `rule` (the inferred rule a basis rests on) and `lines` (the print lines that
   set it), coming with #81.
 - **Language.** `name` (of groups and parts) is in `language`, as are `ReadingsList`,
-  `Liturgical Day`, `Observances[].name` and `ReadingsRefs[].alignment` (KJV/NKJV
-  numbering under `en`, Nor Ejmiatsin's under `hy`). Ids, `index`, `hour`, `basis` and
+  `Liturgical Day`, `Observances[].name`, `NonScriptureReadings[].name` and
+  `ReadingsRefs[].alignment` (KJV/NKJV
+  numbering under `en`, Nor Ejmiatsin's under `hy`). Ids, `index`, `after`, `hour`, `basis` and
   every other key of `ReadingsRefs` (spans, `citation`, `printed`, `kind`, `mid_verse`) are
   the same in both languages.
   The ids are [`docs/sources/service-catalog.tsv`](docs/sources/service-catalog.tsv)'s.
@@ -463,14 +467,12 @@ for s in reading["Services"]:
   `Services` group) are reserved for them. `Psalms` will hold the psalmody whatever its
   book, a canticle from Luke included. An item in a new key may have no Bible reference
   (a refrain, a hymn text that is not scripture). No response uses a reserved name today
-  (`tests/test_reading_services.py`). The print also appoints seven readings that are not
-  scripture (a «Կտակ», probably a homily; a letter; two Deaths from the Յայսմաւուրք; two prophet readings "not
-  in the Bible"; the repose of St. John); 3.0.0 does not serve them, and they are
-  candidates for such a key
-  ([the list](docs/sources/tonatsooyts-reading-services.md#readings-the-print-appoints-that-are-not-scripture), #135).
+  (`tests/test_reading_services.py`). The first such keys are `NonScriptureReadings` and a
+  group's `non_scripture_readings` ([below](#nonscripturereadings-the-readings-that-are-not-scripture)).
 - **A group may have no readings, and new groups may appear** on a day, between today's.
-  Find a group by its `id`, never by its position, and do not read an empty `Services` as
-  "no services".
+  One does today: the Sons of Thunder's morning, which reads only a reading that is not
+  scripture (below). Find a group by its `id`, never by its position, and do not read an
+  empty `Services` as "no services".
 - **Ids and enum values only grow** (service and part ids, `kind`, `basis`, and
   `ReadingsRefs`' `mid_verse`, `alignment[].numbering` and `alignment[].fit`): treat an
   unknown one as unknown, not as an error.
@@ -488,18 +490,21 @@ A multi-service day, Easter (2026-04-05; `ReadingsList` 0 is John 20.1-18, 1 Act
      {"index": 0, "part": null, "basis": "items"},
      {"index": 1, "part": {"id": "procession", "name": "Procession"}, "basis": "items"},
      …,
-     {"index": 8, "part": {"id": "requiem", "name": "Requiem"}, "basis": "items"}]},
+     {"index": 8, "part": {"id": "requiem", "name": "Requiem"}, "basis": "items"}],
+   "non_scripture_readings": []},
   {"id": "midday", "name": "Midday Office", "hour": null,
    "readings": [
      {"index": 9, "part": null, "basis": "rubric"},
-     {"index": 2, "part": null, "basis": "rubric"}]},
+     {"index": 2, "part": null, "basis": "rubric"}],
+   "non_scripture_readings": []},
   {"id": "evening", "name": "Evening Office", "hour": 10,
    "readings": [
      {"index": 1, "part": null, "basis": "rubric"},
      {"index": 10, "part": null, "basis": "rubric"},
      {"index": 0, "part": {"id": "procession", "name": "Procession"}, "basis": "rubric"},
      …,
-     {"index": 13, "part": {"id": "dismissal", "name": "Dismissal"}, "basis": "rubric"}]}
+     {"index": 13, "part": {"id": "dismissal", "name": "Dismissal"}, "basis": "rubric"}],
+   "non_scripture_readings": []}
 ]
 ```
 
@@ -508,6 +513,64 @@ behind `Services`, with the printed line of every rubric, is
 [`docs/sources/reading-services.tsv`](docs/sources/reading-services.tsv); the schema, its
 evidence and a mapping to clients' service names are in
 [`docs/sources/tonatsooyts-reading-services.md`](docs/sources/tonatsooyts-reading-services.md).
+
+#### `NonScriptureReadings`: the readings that are not scripture
+
+The print appoints seven readings that are not scripture (#135): the «Կտակ» of Great
+Friday, probably a homily; the Letter of Cyril on the Appearance of the Holy Cross; the
+Deaths of Zechariah and of Isaiah from the Յայսմաւուրք; two prophet readings the print
+says are not in the Bible, "from Hosea" and "from Jeremiah"; and the repose of St. John on
+the Sons of Thunder. They are never entries of `ReadingsList`, `ReadingsRefs` or
+`Services[].readings`. The engine serves each by reference only, never its text, in two
+keys: the day's `NonScriptureReadings`, and each `Services` group's
+`non_scripture_readings`, which points into it as `readings` points into `ReadingsRefs`.
+Both are `[]` on most days; each reading falls on one day a year (609 days in 1924–2532,
+27 in 2001–2027).
+
+```json
+"Services": [
+  {"id": "midday", "name": "Midday Office", "hour": null,
+   "readings": [{"index": 0, "part": null, "basis": "rubric"}, …],
+   "non_scripture_readings": [{"index": 0, "after": 0, "part": null, "basis": "rubric"}]}
+],
+"NonScriptureReadings": [
+  {"id": "death_of_zechariah", "name": "Death of Zechariah",
+   "source": {"work": "yaysmavurk", "date": "05-15"}}
+]
+```
+
+| Key | Value |
+|---|---|
+| `NonScriptureReadings[].id` | `testament_of_great_friday`, `letter_of_cyril_to_constantius`, `death_of_zechariah`, `hosea_oak_of_shiloh`, `jeremiah_hides_the_ark`, `death_of_isaiah` or `repose_of_john_the_evangelist`; ids never change |
+| `NonScriptureReadings[].name` | in `language`: the print's own words under `hy` (`Մահ Զաքարեայ`), their English under `en`. The two prophet readings keep the print's labels, `From Hosea` and `From Jeremiah` |
+| `NonScriptureReadings[].source` | `{work, date}`: `work` is `yaysmavurk` (the Յայսմաւուրք) or `chashots` (the Ճաշոց) and may grow; `date` is the Յայսմաւուրք's day (`"05-15"`), `null` for the Ճաշոց |
+| `non_scripture_readings[].index` | the item's place in `NonScriptureReadings` |
+| `non_scripture_readings[].after` | the **position in the group's `readings` list** after which it is read, `null` before the first; never an index into `ReadingsRefs` (an index can occur twice in one group) |
+| `non_scripture_readings[].part`, `.basis` | as on a reading |
+
+```python
+for s in reading["Services"]:
+    for x in s["non_scripture_readings"]:
+        item = reading["NonScriptureReadings"][x["index"]]
+```
+
+- **`after` is a convenience** for placing the item among the group's scripture readings,
+  not the authority on order. A later 3.x will add a group's `order` (reserved above),
+  listing every item of every kind in the printed sequence, and that is what to follow once
+  it is served. On Easter+28 the print gives Psalm 96, then the Letter of Cyril, then
+  Galatians 6.14 (p492.039–042): once psalms are served, only `order` can say which of the
+  two items that are not readings comes first. The Sons of Thunder is the same case
+  (p548.084–086).
+- **The Sons of Thunder's morning is a new group** with `readings: []`: the day prints no
+  morning scripture reading, only the repose of St. John. A client that finds groups by
+  `id` sees nothing change; one that takes a group by its position, or assumes `readings`
+  is never empty, will.
+- Nothing else changes: without the two keys and that group, every response of 1924–2532
+  is as before, in both languages.
+- Where each is read, the print's lines, and which identifications are inferences (the
+  «Կտակ» as the Ճաշոց's homily, by position) are in
+  [`tonatsooyts-reading-services.md`](docs/sources/tonatsooyts-reading-services.md#readings-the-print-appoints-that-are-not-scripture);
+  the catalog is [`docs/sources/non-scripture-readings.tsv`](docs/sources/non-scripture-readings.tsv).
 
 English book heads are the NKJV's (since 3.0.0): `Acts`, `Romans`, `1 Corinthians`,
 `2 Corinthians`, `Galatians`, `Ephesians`, `Philippians`, `Colossians`,
@@ -824,12 +887,13 @@ Scales to zero (~$0/month at < 1000 req/day). A custom domain is attached via
 | `armenian_lectionary/print_citations.py` | The print's citations served in place of the source's (`printed`). |
 | `armenian_lectionary/alignment.py` | The 1895 bases served in `ReadingsList` and `citation`, `mid_verse`, and the KJV and Nor Ejmiatsin ranges in `alignment`. |
 | `armenian_lectionary/reading_services.py` | Which service and part each reading is read in (`Services`). |
+| `armenian_lectionary/non_scripture_readings.py` | The readings the print appoints that are not scripture, and where they are read (`NonScriptureReadings`, `Services[].non_scripture_readings`). |
 | `armenian_lectionary/book_names.py` | The NKJV's English book heads, applied at output. |
-| `armenian_lectionary/data/` | The shipped data, all in the wheel: `lectionary_data.json` (the validated table), `second_volume_cycles.json`, `saint_readings.json` and `saint_schedule.json` (the Second Volume's saints), `observance_catalog.json` and `observance_readings_index.json`, `renamed_ids.json` (the old → new id map), `book_names_hy.json`, and the projections of the registers in `docs/sources/`: `print_citations.json`, `print_alignment.json`, `reading_services.json`, `service_catalog.json`. |
+| `armenian_lectionary/data/` | The shipped data, all in the wheel: `lectionary_data.json` (the validated table), `second_volume_cycles.json`, `saint_readings.json` and `saint_schedule.json` (the Second Volume's saints), `observance_catalog.json` and `observance_readings_index.json`, `renamed_ids.json` (the old → new id map), `book_names_hy.json`, and the projections of the registers in `docs/sources/`: `print_citations.json`, `print_alignment.json`, `reading_services.json`, `service_catalog.json`, `non_scripture_readings.json`. |
 | `app.py` | Flask app (`/readings`, `/health`, `/`); imports the package. |
 | `Dockerfile` | Container image for Cloud Run (`pip install .` + gunicorn). |
 | `dev/` | **Dev-only** tooling: table and catalog builds, audits, the source-correction registries. Not used at runtime; not shipped in the package. |
-| `dev/print_pass/` | **Dev-only** tooling for the print pass: reads the Տօնացոյց's transcription (kept outside the repository) and writes and checks the registers `print-citations.tsv`, `print-serve.tsv`, `print-alignment.tsv` and `reading-services.tsv`, and their JSON projections. |
+| `dev/print_pass/` | **Dev-only** tooling for the print pass: reads the Տօնացոյց's transcription (kept outside the repository) and writes and checks the registers `print-citations.tsv`, `print-serve.tsv`, `print-alignment.tsv` and `reading-services.tsv`, and their JSON projections, and projects `non-scripture-readings.tsv`. |
 | `docs/sources/` | The registers and the records behind them, with line ids into the print: inferred rules, unresolved conflicts, the print-pass TSVs. |
 | `docs/verification/` | Every discrepancy found between the sources, source by source. |
 | `tests/` | The `unittest` suite. |

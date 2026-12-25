@@ -1,0 +1,76 @@
+"""The readings the printed Տօնացոյց appoints that are not scripture, and where (#135).
+
+The Տօնացոյց (Jerusalem, 1915) appoints seven readings with no Bible reference: a
+«Կտակ» on Great Friday, a letter of Cyril, two Deaths from the Յայսմաւուրք, two prophet
+readings it says are not in the Bible, and the repose of St. John. They are never entries
+of ``ReadingsList``, ``ReadingsRefs`` or ``Services[].readings``, which hold only
+lectionary readings. The engine serves them by reference only, never their text: the
+day's ``NonScriptureReadings`` (``{id, name, source}``) and, in each ``Services`` group,
+``non_scripture_readings`` (``{index, after, part, basis}``), where ``index`` points into
+``NonScriptureReadings`` and ``after`` is the place in the group's ``readings`` after which
+it is read (``None``: before them all).
+
+A placement applies on a day whose ``ObservanceIds`` hold any of its ``any`` ids. It names
+its ``service`` and ``part``, and ``after``: the printed citation (``ReadingsRefs[i]
+["printed"]``) of the reading of that service it comes after, ``None`` for before them
+all. A day that reads a placement's service nowhere gets a new group for it.
+
+The data are the projection of the reviewed catalog
+``docs/sources/non-scripture-readings.tsv`` (``python -m dev.print_pass.non_scripture``).
+The file degrades to empty if absent: no day then serves one.
+"""
+from __future__ import annotations
+
+import json
+import os
+from dataclasses import dataclass
+from typing import Iterable
+
+NON_SCRIPTURE_READINGS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                           "data", "non_scripture_readings.json")
+
+
+@dataclass(frozen=True)
+class Placement:
+    id: str                 # the reading's id, a key of ``NonScriptureReadings.readings``
+    any: frozenset          # observance ids: any one of them picks out the day
+    service: str            # a service id of service_catalog.json
+    part: str | None        # a part id, or None
+    basis: str              # what sets the service, as ``Services[].readings[].basis``
+    after: str | None       # the printed citation it follows in its service; None: first
+
+
+class NonScriptureReadings:
+    """The readings (``id -> {en, hy, source}``) and their placements. Never written in
+    place."""
+
+    def __init__(self, data: dict | None = None):
+        data = data or {}
+        self.readings: dict[str, dict] = data.get("readings", {})
+        self.placements = tuple(
+            Placement(p["id"], frozenset(p["any"]), p["service"], p.get("part"),
+                      p["basis"], p.get("after"))
+            for p in data.get("placements", ()))
+
+    @classmethod
+    def load(cls, path: str = NON_SCRIPTURE_READINGS_PATH) -> "NonScriptureReadings":
+        try:
+            with open(path, encoding="utf-8") as f:
+                return cls(json.load(f))
+        except FileNotFoundError:
+            return cls()
+
+    def __len__(self) -> int:
+        return len(self.placements)
+
+    def for_day(self, observance_ids: Iterable[str]) -> list[Placement]:
+        """The placements a day with these ``ObservanceIds`` reads, in the catalog's
+        order."""
+        ids = set(observance_ids)
+        return [p for p in self.placements if ids & p.any]
+
+    def item(self, sid: str, language: str) -> dict:
+        """``{"id", "name", "source"}``, ``name`` in ``language``."""
+        entry = self.readings[sid]
+        return {"id": sid, "name": entry.get(language) or entry["en"],
+                "source": dict(entry["source"])}

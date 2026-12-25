@@ -34,6 +34,7 @@ from .book_names import served_citation, served_head, source_citation
 from .observance_catalog import ObservanceCatalog
 from .observance_name import OBSERVANCE_SEP, ObservanceName
 from . import print_citations as _print_citations
+from .non_scripture_readings import NonScriptureReadings
 from .reading_services import ReadingServices, groups, load_catalog
 
 DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -3658,6 +3659,12 @@ def _readings_refs(readings_list: list, printed: Optional[list] = None,
 # reading_services.py. Both degrade to empty: every reading then has no service.
 _READING_SERVICES = ReadingServices.load()
 _SERVICE_CATALOG = load_catalog()
+# The readings the print appoints that are not scripture, and where (#135); see
+# non_scripture_readings.py. Degrades to empty: no day then serves one.
+_NON_SCRIPTURE_READINGS = NonScriptureReadings.load()
+# The day's offices in the order the book reads them, for placing a group only a reading
+# that is not scripture opens (the Sons of Thunder's morning, before its Midday).
+_DAY_ORDER = ("night", "morning", "midday", "evening")
 
 
 def _annunciation_service_order(entries) -> Optional[list]:
@@ -3707,9 +3714,12 @@ def _named(kind: str, sid, language: str):
     return {"id": sid, "name": entry.get(language) or entry.get("en") or sid}
 
 
-def _services(readings_list: list, observance_ids: list, language: str) -> list:
-    """``Services``: the day's readings by the service the printed Տօնացոյց's rubrics
-    read them in, as ``[{"id", "name", "hour", "readings"}]``.
+def _services(readings_list: list, observance_ids: list, language: str) -> tuple:
+    """``(Services, NonScriptureReadings)``. ``Services`` is the day's readings by the
+    service the printed Տօնացոյց's rubrics read them in, as ``[{"id", "name", "hour",
+    "readings", "non_scripture_readings"}]``; ``NonScriptureReadings`` the readings it
+    appoints that are not scripture, ``[{"id", "name", "source"}]``, ``name`` in English
+    (:func:`_localize` names them in ``language``).
 
     ``readings_list`` is the served English list (NKJV heads, the print's numbers) whatever
     the response's ``language`` -- the citations ``ReadingsRefs`` carries -- and
@@ -3726,7 +3736,14 @@ def _services(readings_list: list, observance_ids: list, language: str) -> list:
     ``part`` (``{"id", "name"}`` or ``None``) is the named section of the service,
     ``basis`` what sets the service (``rubric``, ``items``, ``default``, ``reread``, or
     ``inferred`` where inferred rule IR-16 moves the reading or IR-17 gives it a service;
-    ``None`` in the last group)."""
+    ``None`` in the last group).
+
+    Each group's ``non_scripture_readings`` (``[]`` on most days) are the readings that
+    are not scripture read in it (:func:`_place_non_scripture`), ``{"index", "after",
+    "part", "basis"}``: ``index`` a place in ``NonScriptureReadings``, ``after`` the place
+    in the group's ``readings`` after which it is read (``None``: before them all). A
+    service only such a reading opens is a group with no ``readings``. Neither changes an
+    index or a list of ``Services`` itself."""
     entries = _READING_SERVICES.entries(readings_list, observance_ids)
     found = groups(entries)
     if "annunciation_to_the_virgin" in observance_ids:
@@ -3744,8 +3761,52 @@ def _services(readings_list: list, observance_ids: list, language: str) -> list:
                                          language),
                           "basis": e.assignment and e.assignment.basis}
                          for e in g.entries],
+            "non_scripture_readings": [],
         })
-    return out
+    return out, _place_non_scripture(out, readings_list, observance_ids, language)
+
+
+def _place_non_scripture(services: list, readings_list: list, observance_ids: list,
+                         language: str) -> list:
+    """Put the day's readings that are not scripture into ``services``, in place, and
+    return ``NonScriptureReadings``: each reading, ``{"id", "name", "source"}``, in the
+    order they are placed (the catalog's), ``name`` in English.
+
+    A placement (:class:`non_scripture_readings.Placement`) goes into its service's group,
+    after the first reading of that group whose printed citation is its ``after``, or before
+    them all. A day with no group for the service gets one, ``readings: []``, in the day's
+    order of offices (``_DAY_ORDER``). One whose ``after`` reading the group does not hold
+    is not placed and not listed: none in 1924-2532
+    (``tests/test_non_scripture_readings.py``)."""
+    listed = []
+    for p in _NON_SCRIPTURE_READINGS.for_day(observance_ids):
+        group = next((g for g in services if g["id"] == p.service), None)
+        after = None
+        if p.after is not None:
+            at = [k for k, r in enumerate(group["readings"] if group else ())
+                  if readings_list[r["index"]] == p.after]
+            if not at:
+                continue
+            after = at[0]
+        if group is None:
+            group = {**_named("services", p.service, language), "hour": None,
+                     "readings": [], "non_scripture_readings": []}
+            services.insert(_new_group_place(services, p.service), group)
+        group["non_scripture_readings"].append({
+            "index": len(listed), "after": after,
+            "part": _named("parts", p.part, language), "basis": p.basis})
+        listed.append(_NON_SCRIPTURE_READINGS.item(p.id, "en"))
+    return listed
+
+
+def _new_group_place(services: list, sid: str) -> int:
+    """Where a new group for service ``sid`` goes: before the first group of an office
+    the day reads later (``_DAY_ORDER``), else before the last, null group, else last."""
+    rank = _DAY_ORDER.index(sid) if sid in _DAY_ORDER else len(_DAY_ORDER)
+    for k, g in enumerate(services):
+        if g["id"] is None or (g["id"] in _DAY_ORDER and _DAY_ORDER.index(g["id"]) > rank):
+            return k
+    return len(services)
 
 
 def _resolve_observance_names(label: str, language: str) -> str:
@@ -3848,8 +3909,10 @@ def _localize(result: dict, language: str) -> dict:
     is structured data -- its ``book``, ``citation``, ``printed`` and ``kind`` stay English
     regardless of ``language``; only its ``alignment`` (built with the response's
     ``language`` by :func:`_readings_refs`) varies. In ``Services`` only the service and part
-    ``name`` are in ``language``, and :func:`_services` sets those. The result always
-    carries a ``Language`` key naming the language its names are in.
+    ``name`` are in ``language``, and :func:`_services` sets those. In
+    ``NonScriptureReadings`` only ``name`` is, set here by id (the print's own words under
+    ``hy``). The result always carries a ``Language`` key naming the language its names
+    are in.
 
     Runs on the SOURCE's book heads, which ``book_names_hy.json`` is keyed on; the NKJV
     rename (:func:`_serve_book_names`) comes after it.
@@ -3868,6 +3931,10 @@ def _localize(result: dict, language: str) -> dict:
         for o in result.get("Observances", ())]
     result["ReadingsList"] = [
         _translate_reading(r, _BOOK_NAMES_HY) for r in result.get("ReadingsList", [])]
+    # Named by id, like the observances: ``id`` and ``source`` do not vary by language.
+    result["NonScriptureReadings"] = [
+        _NON_SCRIPTURE_READINGS.item(x["id"], language)
+        for x in result.get("NonScriptureReadings", ())]
     return result
 
 
@@ -4682,6 +4749,12 @@ def compute_armenian_lectionary(target_date: datetime.date,
     morning's") is its index appearing again; ``ReadingsList`` and ``ReadingsRefs`` list it
     once. See :func:`_services` and ``docs/sources/tonatsooyts-reading-services.md``.
 
+    ``NonScriptureReadings`` lists the readings the print appoints that are not scripture
+    (#135), by reference only, ``[{"id", "name", "source": {"work", "date"}}]``, ``[]`` on
+    most days; each ``Services`` group's ``non_scripture_readings``, ``[{"index", "after",
+    "part", "basis"}]``, says where it reads one (``after``: a position in the group's
+    ``readings``, ``None`` before them all). See :func:`_place_non_scripture`.
+
     English book heads are the NKJV's ("Romans", "1 John", "Acts"), not the source's
     ("St. Paul's Epistle to the Romans"); see ``book_names.py``. The rename is applied
     to the served strings only -- the shipped tables keep the source's wording.
@@ -4751,6 +4824,7 @@ def compute_armenian_lectionary(target_date: datetime.date,
     # Keyed here to keep the response's key order; built below, from the print's citations.
     result["ReadingsRefs"] = []
     result["Services"] = []
+    result["NonScriptureReadings"] = []
     # Resolved from the ENGLISH label, before _localize rewrites it for language="hy" --
     # the catalog's reverse index is keyed on English, and the ids must not vary by
     # language (see tests.test_observance_ids.TestObservanceIdsAreLanguageIndependent).
@@ -4762,7 +4836,8 @@ def compute_armenian_lectionary(target_date: datetime.date,
     _serve_print_citations(result)
     # The print's citations (NKJV heads): what every register behind Services is keyed on.
     printed = [served_citation(r) for r in result.get("ReadingsList", [])]
-    result["Services"] = _services(printed, result["ObservanceIds"], language)
+    result["Services"], result["NonScriptureReadings"] = _services(
+        printed, result["ObservanceIds"], language)
     aligned = _serve_print_alignment(result, printed)
     result["ReadingsRefs"] = _readings_refs(
         [a.citation if a else p for p, a in zip(printed, aligned)], printed, aligned,

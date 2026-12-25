@@ -170,9 +170,9 @@ a rule covers them. Today a day with no readings has
 serves every reading in that last group: the same shape with nothing known.
 
 **What varies with `language`.** The group and part `name`s, and, outside `Services`,
-`ReadingsList`, `Liturgical Day`, `Observances[].name` and `ReadingsRefs[].alignment` (the
-KJV's numbering under `en`, Nor Ejmiatsin's under `hy`; decided 2026-12-21). The ids,
-`index`, `hour`, `basis` and every other key of `ReadingsRefs` (`book`, the spans,
+`ReadingsList`, `Liturgical Day`, `Observances[].name`, `NonScriptureReadings[].name` and
+`ReadingsRefs[].alignment` (the KJV's numbering under `en`, Nor Ejmiatsin's under `hy`;
+decided 2026-12-21). The ids, `index`, `after`, `hour`, `basis`, `source` and every other key of `ReadingsRefs` (`book`, the spans,
 `citation`, `printed`, `kind`, `ranges`, `mid_verse`) are the same in both languages. The
 ids come from a shipped catalog. They never change.
 
@@ -200,12 +200,16 @@ it. Both come with #81 and its approved follow-up.
   rubrics, and a service's full order, never inside these three lists. The names `Psalms`
   (top level), and `psalms` and `order` (in a group) are reserved for them; `Psalms` will
   hold the psalmody whatever its book, a canticle from Luke included. An item in a new key
-  may have no Bible reference (a refrain, a hymn text that is not scripture). No response
+  may have no Bible reference (a refrain, a hymn text that is not scripture). The first
+  such keys are `NonScriptureReadings` and `non_scripture_readings`
+  ([below](#readings-the-print-appoints-that-are-not-scripture)). No response
   uses a reserved name today (`tests/test_reading_services.py`,
   `test_the_reserved_names_are_served_nowhere`).
 - **A group may have no readings, and new groups may appear** on a day, in the day's order,
   between the ones served today (a morning office with only psalms and hymns; a day with no
-  readings may then have groups). Find a group by its `id`, never by its position, and do
+  readings may then have groups). One does today: the Sons of Thunder's morning, which reads
+  only a reading that is not scripture
+  ([below](#readings-the-print-appoints-that-are-not-scripture)). Find a group by its `id`, never by its position, and do
   not read an empty `Services` as "no services".
 - **Ids and enum values only grow**: service and part ids, `kind`, `basis`, and
   `ReadingsRefs`' `mid_verse`, `alignment[].numbering` and `alignment[].fit`. Treat an
@@ -222,21 +226,121 @@ each client's choices stay in its own mapping.
 
 ### Readings the print appoints that are not scripture
 
-The print appoints seven readings that are not scripture. 3.0.0 serves none of them. They
-have no Bible reference, so under the rules above they are not entries of `ReadingsList`,
-`ReadingsRefs` or `Services[].readings`. They are candidates for a later key, tracked in
-issue #135, and no API field is added for them now. sacredtradition.am lacks all seven,
-so the engine never served them. Each falls on 609 days in 1924–2532, 27 in 2001–2027.
+The print appoints seven readings that are not scripture (issue #135). They have no Bible
+reference, so under the rules above they are never entries of `ReadingsList`,
+`ReadingsRefs` or `Services[].readings`. They come in two keys of their own, by reference
+only: the engine never serves their text. sacredtradition.am lacks all seven, and no
+release before this one served them. Each falls on 609 days in 1924–2532 and 27 in
+2001–2027, once a year.
 
-| | Lines | Day | Where the print reads it | What it is |
-|---|---|---|---|---|
-| a | p478.028–030 | Great Friday | after the morning office's Gospel and the Veneration of the Cross, with its Քարոզ and prayer, and before the third hour (p478.033) | «զԿտակն մեծի ուրբաթու», "the Testament of Great Friday", on the Crucifixion, uncited. At the same point the Ճաշոց prints a homily (Ճաշոց PDF p235.040–p240.019). That the «Կտակ» is this homily is an inference; that it is not scripture is well supported |
-| b | p492.040–041 | Easter+28, the Appearance of the Holy Cross | the morning procession, after Psalm 96 and before Galatians 6.14–18 | «Թուղթ Կիւրղի», the Letter of Cyril of Jerusalem to the Emperor Constantius on the cross seen over Jerusalem, identified by the Ճաշոց's heading (Ճաշոց PDF p380.035). That it is read aloud, and that it falls in the Andastan (IR-15), are inferences |
-| c | p512.020–022 | Easter+86, St. Zechariah the Prophet | Midday, after Zechariah 3.7–4.9 | «Մահ Զաքարեայ», the Death of Zechariah. The print says it is not in the Bible but taken from the Յայսմաւուրք, "see May 15". The Ճաշոց has it at the same place (Ճաշոց PDF p551.020) |
-| d | p512.064–065 | Easter+90, the Twelve Apostles | Midday, after Exodus 15.23–27 | a reading «Մարգարէ Ովսէ», "from Hosea", which the print says is not in the Bible, "see the Ճաշոց" (Ճաշոց PDF p555.085–p556.003). Whether a text outside the Bible is meant is not verified |
-| e | p513.047–049 | Easter+97, the Old Ark | Midday, after 2 Samuel 6.12–19 | a reading «Մարգարէ Երեմ.», "from Jeremiah", likewise not in the Bible, "see the Ճաշոց" (Ճաշոց PDF p565.074–p566.005). Its subject may have a parallel in the Lives of the Prophets; not verified |
-| f | p516.086–089 | Easter+102, St. Isaiah the Prophet | Midday, after Isaiah 6.1–10 | «Մահ Եսայեայ մարգարէի», the Death of Isaiah, from the Յայսմաւուրք, "see July 6" (Ճաշոց PDF p586.049) |
-| g | p548.084–086 | the Sons of Thunder, James and John | the morning office, after the psalm | «Էր ընդ եղբարսն երանելին», the account of St. John's repose (Ճաշոց PDF p796.001–004) |
+```json
+"Services": [
+  {"id": "midday", "name": "Midday Office", "hour": null,
+   "readings": [
+     {"index": 0, "part": null, "basis": "rubric"},
+     {"index": 1, "part": null, "basis": "rubric"},
+     {"index": 2, "part": null, "basis": "rubric"}],
+   "non_scripture_readings": [
+     {"index": 0, "after": 0, "part": null, "basis": "rubric"}]}
+],
+"NonScriptureReadings": [
+  {"id": "death_of_zechariah", "name": "Death of Zechariah",
+   "source": {"work": "yaysmavurk", "date": "05-15"}}
+]
+```
+
+| Where | Key | Type | Meaning |
+|---|---|---|---|
+| top level | `NonScriptureReadings` | list | The day's readings that are not scripture, in the order they are placed; `[]` on most days. |
+| item | `id` | string | From the catalog below. Ids never change. |
+| item | `name` | string | In `language`. The Armenian is the print's own words; the English translates them. |
+| item | `source` | `{work, date}` | Where the text is: `work` is `yaysmavurk` (the Յայսմաւուրք) or `chashots` (the Ճաշոց); `date` is the Յայսմաւուրք's day, `MM-DD`, and `null` for the Ճաշոց. `work` may grow. |
+| group | `non_scripture_readings` | list | The places the service reads one; `[]` in most groups. |
+| place | `index` | integer | The item's place in `NonScriptureReadings`. |
+| place | `after` | integer or `null` | The **position in the group's `readings` list** after which it is read; `null` before the first. Never an index into `ReadingsRefs`: an index can occur twice in one group (Palm Sunday's evening). |
+| place | `part`, `basis` | as on a reading | The part of the service, and what sets the service (`rubric`, or `items` by [IR-13](inferred-rules.md#ir-13)). |
+
+**`after` is a convenience** for placing the item among the group's scripture readings. It
+is not the authority on order. A later 3.x will add a group's `order` (reserved above),
+which lists every item of every kind, psalms included, in the printed sequence, and that is
+what a client should follow once it is served. `after` cannot do that job: on Easter+28 the
+print gives Psalm 96, then the Letter of Cyril, then Galatians 6.14 (p492.039–042), and once
+psalms are served only `order` can say which of the two items that are not readings comes
+first. The Sons of Thunder is the same case (the psalm «Դա՛րձ անձն իմ», then the reading,
+p548.078–086).
+
+**The Sons of Thunder's morning is a new group.** That day prints no morning scripture
+reading, so until now its `Services` held only `midday`. Its morning now comes first, with
+`readings: []` and the repose of St. John in `non_scripture_readings`. A client that finds
+a group by its `id`, as the rules above ask, sees nothing change; one that takes a group
+by its position, or assumes `readings` is never empty, will (a soft change). It is the
+only group in 1924–2532 with no readings.
+
+Nothing else moves: every `index` and every list served before is unchanged. Stripping the
+two keys, and the Sons of Thunder's new group, leaves every response of 1924–2532, in both
+languages, as it was (`tests/test_non_scripture_readings.py` checks it on every kind of
+day).
+
+| | id | Lines | Day | Service, part; place | `name` (en / hy) | `source` |
+|---|---|---|---|---|---|---|
+| a | `testament_of_great_friday` | p478.028–030 | Great Friday | morning, after John 18.28–19.16, the only reading there (`after: 0`) | Testament of Great Friday / Կտակ մեծի ուրբաթու | `chashots` |
+| b | `letter_of_cyril_to_constantius` | p492.040–041 | Easter+28, the Appearance of the Holy Cross | morning, `blessing_of_the_fields`; before Galatians 6.14–18, first in the group (`after: null`) | Letter of Cyril / Թուղթ Կիւրղի | `chashots` |
+| c | `death_of_zechariah` | p512.020–022 | Easter+86, St. Zechariah the Prophet | Midday, after Zechariah 3.7–4.9 (`after: 0`) | Death of Zechariah / Մահ Զաքարեայ | `yaysmavurk`, `05-15` |
+| d | `hosea_oak_of_shiloh` | p512.064–065 | Easter+90, the Twelve Apostles | Midday, after Exodus 15.23–27 (`after: 1`) | From Hosea / Մարգարէ Ովսէ | `chashots` |
+| e | `jeremiah_hides_the_ark` | p513.047–049 | Easter+97, the Old Ark | Midday, after 2 Samuel 6.12–19 (`after: 3`) | From Jeremiah / Մարգարէ Երեմիա | `chashots` |
+| f | `death_of_isaiah` | p516.087–089 | Easter+102, St. Isaiah the Prophet | Midday, after Isaiah 6.1–10 (`after: 0`) | Death of Isaiah the Prophet / Մահ Եսայեայ մարգարէի | `yaysmavurk`, `07-06` |
+| g | `repose_of_john_the_evangelist` | p548.084–086 | the Sons of Thunder, James and John | morning (`basis: "items"`, IR-13), a group of its own (`after: null`) | The Blessed One Was with the Brethren / Էր ընդ եղբարսն երանելին | `chashots` |
+
+The evidence, reading by reading. Ճաշոց places are line ids of the Jerusalem 1967 Ճաշոց's
+machine draft ("Ճաշոց PDF"); its text is not quoted here.
+
+- **a.** «Եւ ապա ընթեռնուցուն զԿտակն մեծի ուրբաթու՝ որ յաղագս խաչելութեանն Քրիստոսի»,
+  "and then let them read the Testament of Great Friday, on the Crucifixion of Christ",
+  after the morning office's Gospel and the Veneration of the Cross, with its Քարոզ and
+  prayer (p478.020–028), and before the third hour (p478.033); uncited. At the same point,
+  after «Խաչն կենարար» and before the third hour, the Ճաշոց prints a homily of Jacob of
+  Serug (Ճաշոց PDF p235.040–p240.014). That the «Կտակ» is this homily is **an
+  identification by position**, an inference; that it is not scripture is well supported.
+  Its `source` is the Ճաշոց on that identification.
+- **b.** «Թուղթ Կիւրղի, Թագաւորի աստուածասիրի», the title and first words, after Psalm 96
+  and before Galatians 6.14–18. The Ճաշոց's heading (Ճաշոց PDF p380.035–036) names it the
+  letter of Cyril of Jerusalem to the Emperor Constantius on the cross seen in the sky, and
+  prints it at the same point (to p382.049). That it is read aloud, and that it falls in
+  the Andastan ([IR-15](inferred-rules.md#ir-15): the readings after the last psalm before
+  the signing of the fields, p492.046), are inferences.
+- **c.** «Մահ Զաքարեայ. այս ոչ գոյ ՚ի յԱստուածաշունչն, այլ Յայսմաւուրքէն է եդեալ. տե՛ս ՚ի
+  մայիսի 15», "the Death of Zechariah: this is not in the Bible, but is taken from the
+  Յայսմաւուրք; see May 15". The Ճաշոց has it at the same place (Ճաշոց PDF p551.020–045).
+- **d.** «Մարգարէ Ովսէ. Եւ եկեսցէ տէր. Ոչ գոյ ՚ի յԱստուածաշունչն, տե՛ս ՚ի Ճաշոցն», a
+  reading "from Hosea" which the print says is not in the Bible, "see the Ճաշոց". The
+  Ճաշոց prints it at the same place (Ճաշոց PDF p555.085–p556.003; the machine draft drops
+  a line of it, read from the page image). Its subject, the Lord's coming to earth and the
+  oak at Shiloh divided into twelve, is the sign the Lives of the Prophets gives under
+  Hosea. `name` keeps the print's label; the identification is recorded here only.
+- **e.** «Մարգարէ Երեմ. Մարգարէն երեմիա. վ. մինչեւ ցայսօր. Այս ոչ գոյ ՚ի
+  յԱստուածաշունչն, տես ՚ի Ճաշոցն», "from Jeremiah", likewise not in the Bible. The Ճաշոց
+  prints it at the same place (Ճաշոց PDF p565.074–p566.005). Its subject, Jeremiah hiding
+  the ark in a rock before the Temple fell and sealing it with God's name, unread to this
+  day, is the Lives of the Prophets' under Jeremiah; 2 Maccabees 2.4–8 tells the hiding
+  otherwise. `name` keeps the print's label, its abbreviation «Երեմ.» written out as the
+  reading's first words spell the name; the identification is recorded here only.
+- **f.** «Մահ Եսայեայ մարգարէի. Ոչգոյ ՚ի յԱստուածաշունչն, այլ ՚ի Յայսմաւուրքէն է եդեալ,
+  տես ՚ի յուլիսի 6», "from the Յայսմաւուրք, see July 6" (the print's p516.086 holds only
+  the Isaiah citation). The Ճաշոց has it at the same place (Ճաշոց PDF p586.049–067).
+- **g.** «Եւ ապա սկսանիցին ընթեռնուլ. Էր ընդ եղբարսն երանելին», "and then let them begin
+  to read: The blessed one was with the brethren", after the morning psalm «Դա՛րձ անձն իմ»
+  (p548.078–084) and before the Արարչական. The print gives no title, only the first words,
+  which serve as its `name`; the Ճաշոց heads it the repose of John the Apostle and
+  Evangelist (Ճաշոց PDF p796.001–p798.069). The day's morning has items («ահ.», «Մեծ.»,
+  «Մկք.», p548.075–077) and no service word, so its service is the morning by
+  [IR-13](inferred-rules.md#ir-13).
+
+The catalog is [`non-scripture-readings.tsv`](non-scripture-readings.tsv): one row per
+reading, with the observance ids that pick out its day, its service, part, basis and the
+printed citation it follows, and, not served, its Տօնացոյց lines, the rubric that sets the
+service, its Ճաշոց lines, a `kind` (`homily`, `letter`, `life`, `prophecy`) and the
+evidence. `python -m dev.print_pass.non_scripture` projects it to
+`armenian_lectionary/data/non_scripture_readings.json` (`--check` exits 1 if stale).
 
 ## Why `hour` is a separate field
 

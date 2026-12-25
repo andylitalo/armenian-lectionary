@@ -850,7 +850,7 @@ ANN_WORLD_CHURCH_SUNDAY = 14                # p487.031-036: the Andastan's, then
 @functools.lru_cache(maxsize=None)
 def _served_services():
     """``{(readings, ids): Services}`` for each kind of day in 1924-2532, in English."""
-    return {key: engine._services(list(key[0]), list(key[1]), "en") for key in _days()}
+    return {key: engine._services(list(key[0]), list(key[1]), "en")[0] for key in _days()}
 
 
 def _readings(services_):
@@ -874,7 +874,8 @@ class TestTheServicesShape(unittest.TestCase):
     def test_every_reading_is_covered_and_every_index_is_in_range(self):
         for (readings, ids), sv in _served_services().items():
             for g in sv:
-                self.assertEqual(list(g), ["id", "name", "hour", "readings"], ids)
+                self.assertEqual(list(g), ["id", "name", "hour", "readings",
+                                           "non_scripture_readings"], ids)
             indexes = [r["index"] for r in _readings(sv)]
             self.assertTrue(all(0 <= i < len(readings) for i in indexes), ids)
             self.assertEqual(set(indexes), set(range(len(readings))), ids)
@@ -920,7 +921,11 @@ class TestTheServicesShape(unittest.TestCase):
                 if e.assignment:
                     hours.setdefault(e.assignment.service, set()).add(e.assignment.hour)
             for g in sv:
-                if g["id"]:
+                # A group only a reading that is not scripture opens (the Sons of Thunder's
+                # morning, #135) has no readings, and no hour.
+                if g["id"] and not g["readings"]:
+                    self.assertEqual(g["hour"], None, ids)
+                elif g["id"]:
                     stated = hours[g["id"]] - {None}
                     self.assertLessEqual(len(stated), 1, (ids, g["id"]))
                     self.assertEqual(g["hour"], min(stated) if stated else None, ids)
@@ -1395,7 +1400,8 @@ class TestTheEngineServesThem(unittest.TestCase):
         r = self.result(datetime.date(2026, 6, 1))
         self.assertEqual(r["Services"], [
             {"id": "midday", "name": "Midday Office", "hour": None,
-             "readings": [{"index": k, "part": None, "basis": "rubric"} for k in range(4)]}])
+             "readings": [{"index": k, "part": None, "basis": "rubric"} for k in range(4)],
+             "non_scripture_readings": []}])
 
     def test_varag_and_the_discovery_read_the_mornings_at_midday(self):
         # After «Ճաշու ժամամուտ» (p536.003, p539.075) the print reads the morning's psalm,
@@ -1658,7 +1664,8 @@ class TestTheEngineServesThem(unittest.TestCase):
             self.assertEqual(r["Services"], [
                 {"id": None, "name": None, "hour": None,
                  "readings": [{"index": k, "part": None, "basis": None}
-                              for k in range(len(r["ReadingsList"]))]}])
+                              for k in range(len(r["ReadingsList"]))],
+                 "non_scripture_readings": []}])
         finally:
             engine._READING_SERVICES = saved
 
