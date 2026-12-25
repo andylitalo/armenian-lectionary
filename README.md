@@ -462,17 +462,17 @@ for s in reading["Services"]:
   them, never inside them. The names `Psalms` (top level), and `psalms` and `order` (in a
   `Services` group) are reserved for them. `Psalms` will hold the psalmody whatever its
   book, a canticle from Luke included. An item in a new key may have no Bible reference
-  (a refrain, a hymn text that is not scripture). `Calendar` (top level) is reserved for
-  facts about the date (whether it is a fast day and which fast; more may follow): one
-  object with snake_case keys. A fact about one observance comes as a new key in its
-  `Observances` entry, never in `Calendar`. `NonScriptureReadings` (top level) and
-  `non_scripture_readings` (in a group) are reserved for the readings the print appoints
-  that are not scripture (#135). No response uses a reserved name today
-  (`tests/test_reading_services.py`). The print also appoints seven readings that are not
-  scripture (a «Կտակ», probably a homily; a letter; two Deaths from the Յայսմաւուրք; two prophet readings "not
-  in the Bible"; the repose of St. John); 3.0.0 does not serve them, and they are
-  candidates for such a key
+  (a refrain, a hymn text that is not scripture). The print also appoints seven readings
+  that are not scripture (a «Կտակ», probably a homily; a letter; two Deaths from the
+  Յայսմաւուրք; two prophet readings "not in the Bible"; the repose of St. John); 3.0.0 does
+  not serve them, and `NonScriptureReadings` (top level) and `non_scripture_readings` (in a
+  group) are reserved for them
   ([the list](docs/sources/tonatsooyts-reading-services.md#readings-the-print-appoints-that-are-not-scripture), #135).
+  No response uses a reserved name today (`tests/test_reading_services.py`).
+- **Facts about the date come in `Calendar`** (top level, reserved): whether the day is a
+  fast day and which fast, and more later, as an object with snake_case keys (`null` when
+  the day's observances are not identified). A fact about one observance comes as a new
+  key in its `Observances` entry, never in `Calendar`.
 - **A group may have no readings, and new groups may appear** on a day, between today's.
   Find a group by its `id`, never by its position, and do not read an empty `Services` as
   "no services".
