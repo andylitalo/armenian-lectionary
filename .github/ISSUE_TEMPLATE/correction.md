@@ -17,7 +17,7 @@ another reading". -->
 **What it should serve, and why:**
 
 **Evidence** (as much as you have):
-- Տօնացոյց (Jerusalem, 1915): page and line, or the printed page and the words:
+- Տօնացոյց (Jerusalem, 1915): page and line, or the printed page and the words (a line id's page is the scan page, not the printed number: see `docs/sources/scan-pages.md`):
 - Օրացոյց: publisher, year and the day's entry:
 - Ճաշոց page, another service book, or a link:
 

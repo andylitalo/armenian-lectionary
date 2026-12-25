@@ -259,7 +259,9 @@ OWN_DAY = {
 UNREGISTERED = {
     "p486.036-037": "James 2.14-26, served so: the print's second digit is damaged and its "
                     "incipit «Զինչ օգուտ իցէ» is 2:14 (errata section 5)",
-    "p461.088-089": "Sts. Gordius, Polyeuctus and Grigoris: their proper is never served (#103)",
+    "p461.088-089": "Sts. Gordius, Polyeuctus and Grigoris: #103 is closed, settled by "
+                    "inferred rule IR-24, which reads their proper beside the canon named "
+                    "before them",
     "p471.024": "the same reading as p471.012, read again at the day's other service",
     "p475.027": "the Prayer of Jonah as a canticle of the Great Thursday penitents' order; "
                 "not a reading the engine serves",

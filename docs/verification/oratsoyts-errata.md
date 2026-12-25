@@ -25,6 +25,29 @@ The same lists are kept beside each edition's PDF on the maintainer's machine, a
 Antelias 2023's and 2025's misprints include one tone each (a Saturday printed ԳՁ for ԳԿ);
 `oratsoyts.md` counts the two tones apart from the misprints (§4.2).
 
+The ten editions compared for issue #117 (2026-12-25; `oratsoyts.md` §8) are listed after
+the first seven, by the classes of [`oratsoyts-classes.tsv`](oratsoyts-classes.tsv). Counts
+are days, each counted once for every class it shows:
+
+| Edition | Misprints | Copies a Տօնացոյց misprint | Publisher's reading | Question |
+|---|---:|---:|---:|---:|
+| Etchmiadzin 2013 | 12 | 1 | 5 | 0 |
+| Etchmiadzin 2014 | 13 | 1 | 4 | 0 |
+| Etchmiadzin 2015 | 16 | 1 | 9 | 1 |
+| Etchmiadzin 2016 | 5 | 2 | 6 | 0 |
+| Etchmiadzin 2019 | 3 | 1 | 4 | 0 |
+| Etchmiadzin 2022 | 2 | 0 | 6 | 0 |
+| Etchmiadzin 2023 | 1 | 0 | 6 | 0 |
+| Etchmiadzin 2024 | 2 | 0 | 5 | 0 |
+| Antelias 2024 | 7 | 5 | 16 | 2 |
+| Constantinople 2021 | 12 | 17 | 2 | 5 |
+
+Antelias 2024 also misprints two tones (2024-05-01 ԳԿ for ԴԿ; Saturday 2024-11-23 ԳՁ for ԳԿ),
+and Etchmiadzin four weekdays (2013-11-18 and 2014-11-17 «Դշ» for a Monday, 2016-08-02 «Բշ»
+for a Tuesday, 2016-10-27 «Գշ» for a Thursday). Every difference of all seventeen editions,
+with what each edition prints on the day, is in
+[`oratsoyts-cross-edition.md`](oratsoyts-cross-edition.md).
+
 ## Antelias 2020
 
 16 misprints; 14 spans that differ from the Տօնացոյց every year; 3 practices that differ from its logic.
@@ -416,3 +439,375 @@ Antelias 2023's and 2025's misprints include one tone each (a Saturday printed �
 | Days | What the edition reads | See |
 |---|---|---|
 | 2025-09-08 | The Birth of the Virgin on a Monday of the Holy Cross fast: the feast's four alone, without the day's pair that the canon's Midday rubric keeps (p527.084-086) | oratsoyts.md §5.4 |
+
+## Etchmiadzin 2013
+
+Days: 12 with a misprint; 1 that copy a Տօնացոյց misprint; 5 of the publisher's own reading; 0 with a question the print does not settle; 9 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+
+### Misprints
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2013-01-01 | «Եբ. 10.1-8» | Hebrews 10.1-18 | «8» for 18 |
+| 2013-01-14 | «Առ. 4.5-7» | — | Proverbs 8.4-11 (p460.064) and Malachi 4.5-7 (p460.066) run together |
+| 2013-01-27 | «Ես. 63.7-9» | Isaiah 63.7-18 | «9» for 18 |
+| 2013-03-17 | «Կղ. 2.8-3.7» | Colossians 2.8-3.17 | «3.7» for 3.17 (Etchmiadzin 2013-2015) |
+| 2013-04-07 | «Ղկ. 1.26-28» | Luke 1.26-38 | «28» for 38 (Etchmiadzin 2013-2015) |
+| 2013-04-28 | «Կ. 11.33-12.12» | — | a garbled book |
+| 2013-07-08 | «Ա. Հհ. 5.9-12»; «Հհ. 1.1-17» | — | a garbled book |
+| 2013-07-14 | «Ա. Կր. 11.25-30» | — | «11» for 1 (the print: 1 Cor 1.25-30, p517.043) |
+| 2013-07-20 | «Ղկ. 11.20-32» | Luke 11.29-32 | «20» for 29 (Etchmiadzin 2013-2015) |
+| 2013-08-17 | «Մտ. 16.3-19» | Matthew 16.13-19 | «3» for 13 (Etchmiadzin 2013-2015) |
+| 2013-09-01 | «Ես. 19.8-19» | — | «19» for 9 (the print: Isaiah 9.8-19, p525.085) |
+| 2013-09-22 | «Բ. Կր. 10.18» | 2 Corinthians 10.18-11.10 | the explicit dropped |
+
+### A Տօնացոյց misprint the calendar copies (the engine corrects it)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2013-10-12 | «Ա. Կր. 12.5-11» | 1 Corinthians 12.4-11 | the print's «ԺԲ. 5» (tonatsooyts-errata.md §1) |
+
+### The publisher's own reading (a span every year, or a departure from the print's rubric)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2013-01-20 | «Ես. 54.1-14» | Isaiah 54.1-13 | Antelias's span every year, and Etchmiadzin's to 2015 (#72 §4.1) |
+| 2013-06-09 | «Ես. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
+| 2013-07-28 | «Ես. 54.1-13»; «Ա. Տմ. 1.1-11»; «Յհ. 2.1-11» | — | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) |
+| 2013-08-04 | «Ես. 58.13-59.7»; «Ա. Տմ. 4.12-5.10»; «Յհ. 3.13-21» | — | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) |
+| 2013-11-10 | «Ղկ. 8.49-57» | Luke 8.48-57 | begins at the incipit «նա խօսէր» (8:49); the print's start is kept (decided 2026-12-21) (print-serve.tsv) |
+
+## Etchmiadzin 2014
+
+Days: 13 with a misprint; 1 that copy a Տօնացոյց misprint; 4 of the publisher's own reading; 0 with a question the print does not settle; 11 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+
+### Misprints
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2014-01-14 | «Առ. 4.5-7» | — | Proverbs 8.4-11 (p460.064) and Malachi 4.5-7 (p460.066) run together |
+| 2014-02-08 | «Ղկ. 11.20-32» | Luke 11.29-32 | «20» for 29 (Etchmiadzin 2013-2015) |
+| 2014-02-09 | «Ես. 63.7-9»; «Բ. Տմ. 3.1-12»; «Յհ. 6.22-38» | — | the Barekendan of the Catechumens prints the following Sunday's readings (p464.026), printed again on 02-16 |
+| 2014-02-16 | «Ես. 63.7-9» | Isaiah 63.7-18 | «9» for 18 |
+| 2014-04-06 | «Կղ. 2.8-3.7» | Colossians 2.8-3.17 | «3.7» for 3.17 (Etchmiadzin 2013-2015) |
+| 2014-04-07 | «Ղկ. 1.26-28» | Luke 1.26-38 | «28» for 38 (Etchmiadzin 2013-2015) |
+| 2014-04-16 | «Ծն. 6.9-9.17»; «Առ. 9.1-10.6»; «Ես. 40.9-17»; «Մտ. 24.1-26.2» | — | Great Tuesday's readings (p474.031) repeated on Great Wednesday after its own morning Gospel |
+| 2014-04-25 | «Գրծ 4.13-31»; «Յկ. 1.13-27» | — | the previous day's readings repeated |
+| 2014-04-27 | «Բ. Կր. 6.16-7.1» | — | New Sunday carries 2013's Annunciation readings |
+| 2014-04-27 | «Ղկ. 1.26-28» | — | New Sunday carries 2013's Annunciation readings (2013-04-07 was New Sunday on April 7) |
+| 2014-07-26 | «Ս. 3.14-4.18» | — | a garbled book |
+| 2014-08-03 | «Ա. Կր. 11.25-30» | — | «11» for 1 (the print: 1 Cor 1.25-30, p517.043) |
+| 2014-08-16 | «Մտ. 16.3-19» | Matthew 16.13-19 | «3» for 13 (Etchmiadzin 2013-2015) |
+| 2014-08-31 | «Ես. 19.8-19» | — | «19» for 9 (the print: Isaiah 9.8-19, p525.085) |
+
+### A Տօնացոյց misprint the calendar copies (the engine corrects it)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2014-10-11 | «Ա. Կր. 12.5-11» | 1 Corinthians 12.4-11 | the print's «ԺԲ. 5» (tonatsooyts-errata.md §1) |
+
+### The publisher's own reading (a span every year, or a departure from the print's rubric)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2014-01-19 | «Ես. 54.1-14» | Isaiah 54.1-13 | Antelias's span every year, and Etchmiadzin's to 2015 (#72 §4.1) |
+| 2014-06-29 | «Ես. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
+| 2014-09-07 | «Ես. 10.12-19»; «Բ Կր. 2.12-3.3»; «Մր. 6.30-44» | — | the Fourth Sunday's readings on the Barekendan of the Holy Cross fast (p526.079-089) (#72 §5.2) |
+| 2014-11-09 | «Ղկ. 8.49-57» | Luke 8.48-57 | begins at the incipit «նա խօսէր» (8:49); the print's start is kept (decided 2026-12-21) (print-serve.tsv) |
+
+## Etchmiadzin 2015
+
+Days: 16 with a misprint; 1 that copy a Տօնացոյց misprint; 9 of the publisher's own reading; 1 with a question the print does not settle; 8 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+
+### Misprints
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2015-01-04 | «Ղկ. 22.24-50» | Luke 22.24-30 | «50» for 30 |
+| 2015-01-10 | «Ա Թս. 4.12-17»; «Յհ. 11.1-46» | — | the next day's readings (the Sixth and Seventh days of the Nativity, p459.020-040) |
+| 2015-01-11 | «Հռ. 1.1-7»; «Ղկ. 2.1-7» | — | the next day's readings (the Sixth and Seventh days of the Nativity, p459.020-040) |
+| 2015-01-24 | «Ես. 54.1-14»; «Ա. Տմ. 1.1-11»; «Յհ. 2.1-11» | — | the previous Sunday's readings on the Saturday |
+| 2015-03-22 | «Կղ. 2.8-3.7» | Colossians 2.8-3.17 | «3.7» for 3.17 (Etchmiadzin 2013-2015) |
+| 2015-04-07 | «Ղկ. 1.26-28» | Luke 1.26-38 | «28» for 38 (Etchmiadzin 2013-2015) |
+| 2015-04-12 | «Բ. Կր. 6.16-7.1» | — | New Sunday carries 2013's Annunciation readings |
+| 2015-04-12 | «Ղկ. 1.26-28» | — | New Sunday carries 2013's Annunciation readings (2013-04-07 was New Sunday on April 7) |
+| 2015-04-24 | «Գրծ. 4.13-31»; «Յկ. 1.13-27»; «Մտ. 5.1-12» | — | the Fifth day of Easter's readings (p485.062-075), April 24's in 2014, carried to April 24, 2015 (the Genocide martyrs' day), where the engine reads the day's |
+| 2015-05-23 | «Գրծ. 22.30-23.11» | — | another day's readings (p498.037) |
+| 2015-05-23 | «Ա. Յհ. 5.1-12»; «Յհ. 11.55-12.11» | — | another day's readings |
+| 2015-07-19 | «Ա. Կր. 11.25-30» | — | «11» for 1 (the print: 1 Cor 1.25-30, p517.043) |
+| 2015-07-25 | «Ղկ. 11.20-32» | Luke 11.29-32 | «20» for 29 (Etchmiadzin 2013-2015) |
+| 2015-08-02 | «Յհ. 1.1-11» | — | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) |
+| 2015-08-15 | «Մտ. 16.3-19» | Matthew 16.13-19 | «3» for 13 (Etchmiadzin 2013-2015) |
+| 2015-08-30 | «Ես. 19.8-19» | — | «19» for 9 (the print: Isaiah 9.8-19, p525.085) |
+| 2015-10-12 | «Ես. 19.1-11»; «Գղ. 2.1-10»; «Մր. 12.35-44» | — | the Fifth Sunday after the Holy Cross's readings (p537.062-068) printed under the Monday, the Sunday left with none |
+| 2015-12-06 | «Ես. 37.14» | Isaiah 37.14-38 | the explicit dropped |
+
+### A Տօնացոյց misprint the calendar copies (the engine corrects it)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2015-10-10 | «Ա. Կր. 12.5-11» | 1 Corinthians 12.4-11 | the print's «ԺԲ. 5» (tonatsooyts-errata.md §1) |
+
+### The publisher's own reading (a span every year, or a departure from the print's rubric)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2015-01-18 | «Ես. 54.1-14» | Isaiah 54.1-13 | Antelias's span every year, and Etchmiadzin's to 2015 (#72 §4.1) |
+| 2015-01-25 | «Ես. 58.13-59.7»; «Ա. Տմ. 4.12-5.10»; «Յհ. 3.13-21» | — | the Barekendan of the Catechumens' fast reads the Second Sunday after the Nativity's (p460.012), not its own proper (p462.038-049), with the Barekendan's hymns (#72 §5.2 pattern) |
+| 2015-02-01 | «Ես. 62.1-11»; «Բ Տմ. 2.15-19»; «Յհ. 6.39-47» | — | the Sundays run on from the Barekendan: the Third Sunday's (#72 §5.2 pattern) |
+| 2015-02-08 | «Ես. 63.7-9»; «Բ. Տմ. 3.1-12»; «Յհ. 6.22-38» | — | the Sundays run on from the Barekendan: the Sunday after St. Sargis's (p464.026) (#72 §5.2 pattern) |
+| 2015-04-02 | «Գ. Թգ. 7.40-51» | 1 Kings 7.38-40 | follows the print's opening words (7:40), not its number, which stands (#72 §4.1) |
+| 2015-06-14 | «Ես. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
+| 2015-08-02 | «Ես. 54.1-13»; «Ա. Տմ. 1.1-11» | — | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) |
+| 2015-09-06 | «Ես. 10.12-19»; «Բ. Կր. 2.12-3.3»; «Մր. 6.30-44» | — | the Fourth Sunday's readings on the Barekendan of the Holy Cross fast (p526.079-089) (#72 §5.2) |
+| 2015-11-08 | «Ղկ. 8.49-57» | Luke 8.48-57 | begins at the incipit «նա խօսէր» (8:49); the print's start is kept (decided 2026-12-21) (print-serve.tsv) |
+
+### A question the print does not settle
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2015-12-05 | «Իմս. 10.9-12»; «Մղ. 2.5-7»; «Ա. Պտ. 5.1-7» | — | December 5 joined to the Saturday before Advent: the second canon's set (p544.001-013); the print names Nicholas first there, and Etchmiadzin 2020 and 2026 read his canon, as the engine (IR-2) (IR-2, #136) |
+
+## Etchmiadzin 2016
+
+Days: 5 with a misprint; 2 that copy a Տօնացոյց misprint; 6 of the publisher's own reading; 0 with a question the print does not settle; 9 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+
+### Misprints
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2016-01-01 | «Եբր. 12.5-17»; «Ղկ. 20.41-21.4» | — | the third day of the Nativity fast's readings on its Friday, which has its own (p549.059-064) |
+| 2016-01-24 | «Ես. 63.7» | Isaiah 63.7-18 | the explicit dropped |
+| 2016-04-02 | «Յկ. 2.14-21» | James 2.14-26 | «21» for 26 |
+| 2016-09-03 | «Յհ. 14.25» | John 14.25-31 | the explicit dropped |
+| 2016-10-01 | «Իմս. 9.9-10.3» | Wisdom 9.9-10.2 | «3» for 2 |
+
+### A Տօնացոյց misprint the calendar copies (the engine corrects it)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2016-10-08 | «Ա. Կր. 12.5-11» | 1 Corinthians 12.4-11 | the print's «ԺԲ. 5» (tonatsooyts-errata.md §1) |
+| 2016-10-10 | «Ղկ.10.21-23» | Luke 10.21-24 | the print's «վ. 23» (tonatsooyts-errata.md §1) |
+
+### The publisher's own reading (a span every year, or a departure from the print's rubric)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2016-05-26 | «Ես. 22.20-24» | Isaiah 22.20-25 | Etchmiadzin's span every year from 2016 |
+| 2016-06-19 | «Հռ. 8.31-10.4» | Romans 9.30-10.4 | Etchmiadzin's span every year (#72 §4.1) |
+| 2016-07-24 | «Ես. 54.1-13»; «Ա. Տմ. 1.1-11»; «Յհ. 2.1-11» | — | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) |
+| 2016-07-31 | «Ես.58.13-59.7»; «Ա.Տմ.4.12-5.10»; «Յհ.3.13-21» | — | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) |
+| 2016-10-30 | «Ես. 22.15-24» | Isaiah 22.15-25 | Etchmiadzin's span every year from 2016 |
+| 2016-11-06 | «Ղկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57, and ending at 8:56 (Etchmiadzin from 2016) (print-serve.tsv) |
+
+## Etchmiadzin 2019
+
+Days: 3 with a misprint; 1 that copy a Տօնացոյց misprint; 4 of the publisher's own reading; 0 with a question the print does not settle; 5 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+
+### Misprints
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2019-01-01 | «Եբր. 7.20-8.13»; «Ղկ. 20.1-8» | — | the first day of the Nativity fast's readings on its second day (Etchmiadzin 2013 has the second day's in the same week) |
+| 2019-02-17 | «Յհ. 6.22-32» | John 6.22-38 | «32» for 38 (#72 §4.1) |
+| 2019-04-24 | «36» | — | a broken citation: «ՂԿ. 24.-36» for the Midday Gospel Luke 24.36-40 (p485.052-053) |
+
+### A Տօնացոյց misprint the calendar copies (the engine corrects it)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2019-10-12 | «Ա Կր. 12.5-11» | 1 Corinthians 12.4-11 | the print's «ԺԲ. 5» (tonatsooyts-errata.md §1) |
+
+### The publisher's own reading (a span every year, or a departure from the print's rubric)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2019-06-30 | «Ես. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
+| 2019-07-14 | «Հռ. 8.31-10.4» | Romans 9.30-10.4 | Etchmiadzin's span every year (#72 §4.1) |
+| 2019-11-03 | «Ես. 22.15-24» | Isaiah 22.15-25 | Etchmiadzin's span every year from 2016 |
+| 2019-11-10 | «Ղկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57, and ending at 8:56 (Etchmiadzin from 2016) (print-serve.tsv) |
+
+## Etchmiadzin 2022
+
+Days: 2 with a misprint; 0 that copy a Տօնացոյց misprint; 6 of the publisher's own reading; 0 with a question the print does not settle; 6 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+
+### Misprints
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2022-01-15 | «Մաղաք. 5.4-6» | — | «5» for chapter 4 |
+| 2022-05-22 | «Ղուկ. 13.25-14.32» | Luke 14.25-15.32 | chapters slipped by one (Etchmiadzin from 2022) (#72 §4.1) |
+
+### The publisher's own reading (a span every year, or a departure from the print's rubric)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2022-06-16 | «Ես. 22.20-24» | Isaiah 22.20-25 | Etchmiadzin's span every year from 2016 |
+| 2022-06-26 | «Ես. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
+| 2022-07-10 | «Հռոմ. 8.31-10.4» | Romans 9.30-10.4 | Etchmiadzin's span every year (#72 §4.1) |
+| 2022-10-30 | «Ես. 22.15-24» | Isaiah 22.15-25 | Etchmiadzin's span every year from 2016 |
+| 2022-11-06 | «Ղուկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57, and ending at 8:56 (Etchmiadzin from 2016) (print-serve.tsv) |
+| 2022-12-25 | «Ես. 40.18-31»; «Եբր. 4.16-5.10»; «Ղկ. 18.9-14» | — | the Fifth Sunday of Advent's readings on the last Sunday before the Nativity fast (p549.025-032) (#72 §5.2) |
+
+## Etchmiadzin 2023
+
+Days: 1 with a misprint; 0 that copy a Տօնացոյց misprint; 6 of the publisher's own reading; 0 with a question the print does not settle; 5 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+
+### Misprints
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2023-05-14 | «Ղուկ. 13.25-14.32» | Luke 14.25-15.32 | chapters slipped by one (Etchmiadzin from 2022) (#72 §4.1) |
+| 2023-05-14 | «Մատթ. 11.25-30» | — | another day's Gospel |
+
+### The publisher's own reading (a span every year, or a departure from the print's rubric)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2023-06-08 | «Ես. 22.20-24» | Isaiah 22.20-25 | Etchmiadzin's span every year from 2016 |
+| 2023-06-18 | «Ես. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
+| 2023-07-02 | «Հռոմ. 8.31-10.4» | Romans 9.30-10.4 | Etchmiadzin's span every year (#72 §4.1) |
+| 2023-11-05 | «Ես. 22.15-24» | Isaiah 22.15-25 | Etchmiadzin's span every year from 2016 |
+| 2023-11-12 | «Ղուկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57, and ending at 8:56 (Etchmiadzin from 2016) (print-serve.tsv) |
+| 2023-12-24 | «Ես. 40.18-31»; «Եբր. 4.16-5.10»; «Ղկ. 18.9-14» | — | the Fifth Sunday of Advent's readings on the last Sunday before the Nativity fast (p549.025-032) (#72 §5.2) |
+
+## Etchmiadzin 2024
+
+Days: 2 with a misprint; 0 that copy a Տօնացոյց misprint; 5 of the publisher's own reading; 0 with a question the print does not settle; 5 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+
+### Misprints
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2024-05-05 | «Ղուկ. 13.25-14.32» | Luke 14.25-15.32 | chapters slipped by one (Etchmiadzin from 2022) (#72 §4.1) |
+| 2024-12-15 | «Իմաստ. 7.12-20»; «Ես. 44.1-5»; «Եբր. 13.17-21»; «Յովհ. 9.39-10.10» | — | the Saturday's readings (James of Nisibis, p546.074-087) printed on the Fourth Sunday of Advent, the Saturday left with none |
+
+### The publisher's own reading (a span every year, or a departure from the print's rubric)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2024-05-30 | «Ես. 22.20-24» | Isaiah 22.20-25 | Etchmiadzin's span every year from 2016 |
+| 2024-06-09 | «Ես. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
+| 2024-06-23 | «Հռոմ. 8.31-10.4» | Romans 9.30-10.4 | Etchmiadzin's span every year (#72 §4.1) |
+| 2024-11-03 | «Ես. 22.15-24» | Isaiah 22.15-25 | Etchmiadzin's span every year from 2016 |
+| 2024-11-10 | «Ղուկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57, and ending at 8:56 (Etchmiadzin from 2016) (print-serve.tsv) |
+
+## Antelias 2024
+
+Days: 7 with a misprint; 5 that copy a Տօնացոյց misprint; 16 of the publisher's own reading; 2 with a question the print does not settle; 33 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+
+### Misprints
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2024-01-30 | «Եբր 11.32-42» | Hebrews 11.32-40 | the chapter has 40 verses (#72 §4.1) |
+| 2024-08-14 | «Ա.Կր 15.20-23» | 1 Corinthians 15.20-33 | a slip: Antelias 2020 prints 15.20-33 (#72 §4.1) |
+| 2024-10-29 | «Յհ 10.21-24» | — | «Յհ» for Luke (Hipparchus's Gospel, Luke 10.21-24) (#72 errata) |
+| 2024-12-02 | «Ղկ 12.12-19» | — | «12.12-19» for Gennaro's Luke 21.12-19 (#72 errata) |
+| 2024-12-04 | «Բ.Թս 5.1-11» | — | «Բ.Թս» for 1 Thessalonians (#72 §4.2) |
+| 2024-12-06 | «Ղկ 14.1-14» | Luke 14.1-11 | a slip (#72 §4.1) |
+| 2024-12-22 | «Ես 41.4-14»; «Եբր 7.11-25»; «Ղկ 19.12-28» | — | the pre-fast proper (p549.025-032) on the Fifth Sunday of Advent, printed again on its own day, 12-29 |
+
+### A Տօնացոյց misprint the calendar copies (the engine corrects it)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2024-03-05 | «Յոբ 38.1-39.36» | Job 38.1-39.35 | the print's «ԼԹ. 36» (tonatsooyts-errata.md §1) |
+| 2024-07-18 | «Ա.Թգ 15.34-16.13» | 1 Samuel 15.34-35 | the print's «ԺԶ. 13» (tonatsooyts-errata.md §1) |
+| 2024-08-01 | «Ա. Պտ 2.9-15» | — | the print's «ա. Պետրոս» for 2 Peter (tonatsooyts-errata.md §1) |
+| 2024-09-27 | «Մր 10.28-33» | Mark 10.28-34 | the print's «վ. 33» (tonatsooyts-errata.md §1) |
+| 2024-10-12 | «Ա.Կր 12.5-11» | 1 Corinthians 12.4-11 | the print's «ԺԲ. 5» (tonatsooyts-errata.md §1) |
+
+### The publisher's own reading (a span every year, or a departure from the print's rubric)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2024-01-14 | «Ես 54.1-14» | Isaiah 54.1-13 | Antelias's span every year, and Etchmiadzin's to 2015 (#72 §4.1) |
+| 2024-01-28 | «Ես 63.7-19» | Isaiah 63.7-18 | Antelias's span every year (#72 §4.1) |
+| 2024-02-14 | «Գրծ 7.46-50» | Acts 7.47-50 | Antelias's span every year (#72 §4.1) |
+| 2024-03-08 | «Յոբ 16.1-17» | Job 16.1-17.16 | Antelias's span every year (#72 §4.1) |
+| 2024-03-28 | «Գ.Թգ 7.40-51» | 1 Kings 7.38-40 | follows the print's opening words (7:40), not its number, which stands (#72 §4.1) |
+| 2024-03-31 | «Մր 16.1-8» | Mark 16.2-8 | Antelias's span every year (#72 §4.1) |
+| 2024-04-09 | «Մր 1.12-34» | Mark 1.21-34 | Antelias's span every year (#72 §4.1) |
+| 2024-04-28 | «Յհ 7.14-24» | John 7.14-23 | Antelias's span every year (#72 §4.1) |
+| 2024-06-09 | «Ես 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
+| 2024-07-10 | «Ա.Կր 1.1-8» | 1 Corinthians 1.1-9 | Antelias's span every year (#72 §4.1) |
+| 2024-07-21 | «Ա.Կր 6.15-7.11» | 1 Corinthians 6.18-7.11 | Antelias's span every year (#72 §4.1) |
+| 2024-09-08 | «Ես 13.2-11» | Isaiah 13.1-11 | begins at the incipit's words, after the heading verse; the engine keeps the print's number with it, as for Isaiah 1.1-15 (Antelias from 2023) (#72 §3) |
+| 2024-10-20 | «Ղկ 4.14-24» | Luke 4.14-23 | Antelias's span every year (#72 §4.1) |
+| 2024-11-10 | «Ղկ 8.49-57» | Luke 8.48-57 | begins at the incipit «նա խօսէր» (8:49); the print's start is kept (decided 2026-12-21) (print-serve.tsv) |
+| 2024-11-23 | «Եզ 3.16-19»; «Բ.Տմ 3.10-15» | — | St. Nicholas's canon (p545.060-071) on the joined Saturday before Advent, which the print sets out with its own readings (p544.001-013) (#72 §5.3) |
+| 2024-12-17 | «Եր 15.16-20» | Jeremiah 15.19-20 | Antelias's span every year (#72 §4.1) |
+
+### A question the print does not settle
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2024-02-14 | «Ելք 1.1-2.10»; «Յվլ 1.14-20» | — | the Presentation on a Lenten Wednesday: the day's pair printed with the feast's four (unresolved-conflicts.md §4) |
+| 2024-07-30 | «Ղկ 12.32-40» | — | Vahan with Eugenia: the second canon's Gospel (Eugenia's, p462.011) with the first canon's books (#72 §5.1, IR-2, #136) |
+
+## Constantinople 2021
+
+Days: 12 with a misprint; 17 that copy a Տօնացոյց misprint; 2 of the publisher's own reading; 5 with a question the print does not settle; 29 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+
+### Misprints
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2021-01-23 | «Առակ. 2-11» | — | «Առակ. 2-11»: the chapter dropped |
+| 2021-02-02 | «Իմս. 6.12-21»; «Եսյ. 18.7-19.7»; «Բ. Կրն. 4.10-5.5» | — | the Atomians' books (the day before) with the Sukiasians' Gospel |
+| 2021-03-21 | «Մտթ. 22.34-24.39» | Matthew 22.34-23.39 | «24» for 23 (the print: ԻԳ. 39) |
+| 2021-03-22 | «Ա. Կրն. 12.8-27» | — | the next day's epistle (p470.064), printed again on 03-23 |
+| 2021-08-10 | «Մրկ. 2.23-3»; «5» | — | a broken citation («2.23-3:5») |
+| 2021-09-05 | «Եսյ. 14.1-11» | — | «14» for 13 (the print: ԺԳ, p527.055) |
+| 2021-09-07 | «Բ. Կրն. 8.1-16» | 2 Corinthians 8.16-24 | 8.1-16 for the print's 8.16-24 (p528.016) |
+| 2021-09-09 | «Բ. Կրն. 9.1-10» | 2 Corinthians 9.10-10.6 | 9.1-10 for the print's 9.10-10.6 |
+| 2021-09-30 | «Յվհ. 16.1-5» | John 16.1-4 | the Atomians' explicit (16:5, p464.058) on John 16.1-4 |
+| 2021-10-28 | «Յվհ. 16.1-5» | John 16.1-4 | the Atomians' explicit (16:5, p464.058) on John 16.1-4 |
+| 2021-11-25 | «Ղկս. 11.43-54» | Luke 11.49-54 | «43» for 49 |
+| 2021-12-11 | «Բ. Տիմ. 3.10-16» | 2 Timothy 3.10-15 | the June 21 slip carried to another day, where the print has 3.10-15 |
+
+### A Տօնացոյց misprint the calendar copies (the engine corrects it)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2021-01-10 | «Եբր. 12.17-27» | Hebrews 12.18-27 | the print's «ԺԲ. 17» (tonatsooyts-errata.md §1) |
+| 2021-01-11 | «Ա. Թսղ. 4.12-18» | 1 Thessalonians 4.12-17 | the print's «վ. 18» (tonatsooyts-errata.md §1) |
+| 2021-02-19 | «Յոբ. 6.13-7.13» | Job 6.2-7.13 | the print's «Զ. 13» (tonatsooyts-errata.md §1) |
+| 2021-02-28 | «Բ. Կրն. 6.1-18» | 2 Corinthians 6.1-7.1 | the print's «վ. 18» (tonatsooyts-errata.md §1) |
+| 2021-03-09 | «Յոբ. 38.1-39.36» | Job 38.1-39.35 | the print's «ԼԹ. 36» (tonatsooyts-errata.md §1) |
+| 2021-03-26 | «Յոբ 21.1-24» | Job 21.1-34 | the print's «վ. 24» (tonatsooyts-errata.md §1) |
+| 2021-03-28 | «Մտթ. 20.29-21.47» | Matthew 20.29-21.17 | the print's «վ. 47» (tonatsooyts-errata.md §1) |
+| 2021-06-21 | «Բ. Տմթ. 3.10-16» | 2 Timothy 3.10-15 | the print's «վ. 16» (tonatsooyts-errata.md §1) |
+| 2021-07-14 | «Ա. Կրն. 1.1-6» | 1 Corinthians 1.1-9 | the print's «վ. 6», words to 1:7 or 1:8; served 1.1-9 (decided 2026-12-21) (tonatsooyts-errata.md §4) |
+| 2021-07-22 | «Ա. Թգ. 15.34-16.13» | 1 Samuel 15.34-35 | the print's «ԺԶ. 13» (tonatsooyts-errata.md §1) |
+| 2021-08-09 | «Ա. Կրն. 13.18-25» | — | the print's «ԺԳ. 18» for 14:18 (tonatsooyts-errata.md §1) |
+| 2021-08-11 | «Ա. Կրն. 15.20-32» | 1 Corinthians 15.20-33 | the print's «վ. 32» (tonatsooyts-errata.md §1) |
+| 2021-08-29 | «Բ. Կրն. 1.1-12» | 2 Corinthians 1.1-11 | the print's «վ. 12» (tonatsooyts-errata.md §1) |
+| 2021-09-30 | «Հռմ. 8.10-26» | Romans 8.18-26 | the print's «Ը. 10» (tonatsooyts-errata.md §1) |
+| 2021-10-09 | «Ա. Կրն. 12.5-11» | 1 Corinthians 12.4-11 | the print's «ԺԲ. 5» (tonatsooyts-errata.md §1) |
+| 2021-11-05 | «Ղկս. 8.40-47» | Luke 8.40-48 | the print's «վ. 47»; its words close 8:48 (tonatsooyts-errata.md §1) |
+| 2021-11-13 | «Իմս. 9.12-10.2» | Wisdom 9.13-10.2 | the print's «Թ. 12» (tonatsooyts-errata.md §1) |
+
+### The publisher's own reading (a span every year, or a departure from the print's rubric)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2021-04-01 | «Գ. Թգ. 7.40-51» | 1 Kings 7.38-40 | follows the print's opening words (7:40), not its number, which stands (#72 §4.1) |
+| 2021-06-13 | «Եսյ. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
+
+### A question the print does not settle
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2021-01-18 | «Յվհ. 9.39-10.10» | — | Anton with Tryphon: the second canon's Gospel (Tryphon's, p461.069) with the first canon's books (#72 §5.1, IR-2, #136) |
+| 2021-11-18 | «Մտթ. 10.16-22» | — | Abraham and Khoren, and Cosmas and Damian, and Astvatsatur: the last canon's Gospel (Astvatsatur's, p548.018) with the first canon's books (IR-2, #136) |
+| 2021-11-29 | «Յվհ. 15.17-25» | — | Juliana and Basilla, and Indes and Domna: the second canon's Gospel (Indes's, p547.057) with the first canon's books (IR-2, #136) |
+| 2021-12-06 | «Ղկս. 12.2-9» | — | Gennaro with Jacoc: the second canon's Gospel (Jacoc's, p545.028) with the first canon's books (#72 §5.1, IR-2, #136) |
+| 2021-12-20 | «Մտթ. 10.26-33» | — | Ignatius, Addai and Maruthas, and Theopemptus: the second canon's Gospel (Theopemptus's, p547.037) with the first canon's books (IR-2, #136) |
+
+### Not a reading
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2021-03-26 | «Սղմ. 87 լման ասել» | — | Psalm 87 said whole: a rubric, not a Liturgy reading |
