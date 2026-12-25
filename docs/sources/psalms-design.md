@@ -188,10 +188,10 @@ Each psalm item is an index into a top-level `Psalms`, with the occurrence's `pa
 - **A psalm with no reading after it:** the group's `psalms`. It needs no `after` key: such a
   psalm always comes after the group's last reading.
 - **The cost.** Position is all B states, so the Burial's Ps 21 sits on Wisdom though hymns
-  come between them (p479.040–050). And once hymns or non-scripture readings are served, a
-  list per kind on one reading cannot say in which order they come. On Easter+28 the print
-  gives Ps 96, then the Letter of Cyril (not scripture, #135), then Galatians 6.14
-  (p492.039–042). The Sons of Thunder (p548.084–086) is the same case. B would then need
+  come between them (p479.040–050). And with hymns or non-scripture readings beside the
+  psalms, a list per kind on one reading cannot say in which order they come. On Easter+28
+  the print gives Ps 96, then the Letter of Cyril (not scripture, #135, which PR #155 serves
+  from 3.0.0), then Galatians 6.14 (p492.039–042). The Sons of Thunder (p548.084–086) is the same case. B would then need
   `order` as well.
 - **Names:** `Psalms` and `psalms` in a group are reserved. **`psalms` on a reading item is
   not:** 3.0.0 reserves `psalms` "in a `Services` group" and only `rule` and `lines` on a
@@ -266,10 +266,10 @@ psalm moves.
 
 Every kind of item has three parts:
 
-- a top-level list of the day's content: `ReadingsRefs`, `Psalms` and, with #135,
-  the non-scripture readings;
+- a top-level list of the day's content: `ReadingsRefs`, `Psalms` and
+  `NonScriptureReadings`;
 - a list per group of its occurrences, each with an `index` into that content, plus `part`
-  and `basis`: `readings`, `psalms`, and a group list for the non-scripture readings;
+  and `basis`: `readings`, `psalms` and `non_scripture_readings`;
 - a place in the group's `order`.
 
 A psalm item also has `before`: the position in this group's `readings` of the next reading
@@ -353,11 +353,12 @@ they point into the sibling lists by name.
   three occurrences each have their own psalms. A psalm read again has the same `Psalms`
   index and `basis: "reread"`.
 - **Later kinds:** a new top-level list, a new group list, and their items in `order`. The
-  Letter of Cyril on Easter+28 then sits between Ps 96 and Galatians in `order`, the one
-  thing a list per kind cannot say. The Alleluia, hymns and groups with no readings fit the
+  Letter of Cyril on Easter+28 sits between Ps 96 and Galatians in `order`, the one thing a
+  list per kind cannot say: both are anchored on Galatians. The Alleluia, hymns and groups with no readings fit the
   same way.
-- **Names:** `Psalms`, and `psalms` and `order` in a group, all reserved. `before`, `list` and
-  `position` are keys of new items, which need no reservation. 3.0.0 needs no change.
+- **Names:** `Psalms`, and `psalms` and `order` in a group, all reserved; so are
+  `NonScriptureReadings` and `non_scripture_readings` (#153). `before`, `list` and `position`
+  are keys of new items, which need no reservation. 3.0.0 needs no change.
 
 ### Side by side
 
@@ -384,10 +385,13 @@ I found no flaw in D, but three points need stating:
 
 - **`before` restates `order`.** It is kept so a client can find the psalm before a reading
   without walking `order`. The guards hold the two equal (§6).
-- **The non-scripture names are #135's choice.** The review's `non_scripture_readings` and
-  `NonScriptureReadings` are not among 3.0.0's reserved names, and #135 is open on what the
-  key should be. They are additive whenever they come, since a client skips keys it does not
-  know. D's claim that 3.0.0 needs no change holds for the psalms.
+- **The non-scripture readings are already in this shape.** #153 reserved
+  `NonScriptureReadings` and `non_scripture_readings`, and PR #155 serves them from 3.0.0:
+  top-level `[{id, name, source}]`, and per group `[{index, after, part, basis}]`, with
+  `order` named as the authority on the sequence. Its `after` is the position of the
+  previous reading in the group (`null` before the first), where a psalm's `before` is the
+  next one. The two anchors point opposite ways, but `order` settles the sequence for both,
+  so this costs nothing.
 - **`order` on every group** adds one item per reading to every group, a group with no
   psalm included. That is the price of having no fallback path.
 
@@ -784,7 +788,8 @@ table, and the build PR reports it.
    after it in its group, or `null`. **Recommend yes**: `for` depended on items 3.1.0 does not
    serve, contradicted itself on a Մեսեդի followed by a hymn, and was an interpretation.
 3. **`order` on every group from 3.1.0**, with `psalms` beside it (`[]` where a group has no
-   psalm), and the non-scripture readings of #135 joining it under the key #135 settles.
+   psalm), and the non-scripture readings of #135 (`non_scripture_readings`, PR #155)
+   joining it.
    **Recommend yes**: a client then never needs a fallback path, and Easter+28 (p492.039–042)
    has an order no list per kind can state.
 
