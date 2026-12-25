@@ -30,9 +30,11 @@ Every item here can break a consumer. What to do:
   `ReadingsRefs[].book` and `citation`, and `ReadingsRefs` carries them under `language="hy"`
   too; the Armenian `ReadingsList` is unchanged. 205,922 days (9,128) served a long head in
   2.2.1. Re-key anything matched or stored by book string, or map both forms.
-- **Citations are the print's, at their 1895 base.** `ReadingsList` and `ReadingsRefs`'
-  `citation`, `ranges` and span change beyond the book rename on 49,069 days (2,175), in both
-  languages. They are in the 1895 Bible's numbering, not the KJV's: some run past a KJV
+- **Citations are the print's, at their 1895 base.** Beyond the book rename, the
+  `ReadingsList` strings and `ReadingsRefs[].citation` change on 49,660 days (2,201), or on
+  49,069 (2,175) without Great Friday's double spaces made single (see Fixed). The Armenian
+  `ReadingsList` changes on 49,069 (2,175). The `ReadingsRefs` spans and `ranges` change with
+  them. They are in the 1895 Bible's numbering, not the KJV's: some run past a KJV
   chapter end (John 6.39-72, Luke 8.22-57, Joel 3.9-22, Daniel 3.1-90). **Fetch text by
   `ReadingsRefs[].alignment`, not by the span.** `ReadingsRefs[].printed` keeps the print's
   own citation.
@@ -51,12 +53,20 @@ Every item here can break a consumer. What to do:
   more readings, 31 fewer, and 104 the same readings in another order (2,546, 697 and 2,346
   in 1924–2532). See Changed and Fixed below.
 - **Nine observance ids are renamed and five merged** (table below). Migrate stored ids with
-  the shipped map, `armenian_lectionary/data/renamed_ids.json` (read it with
-  `importlib.resources.files("armenian_lectionary").joinpath("data/renamed_ids.json")`):
-  `renamed.get(stored_id, stored_id)`. 4,619 days (204) served one of the old ids.
+  the shipped map, `armenian_lectionary/data/renamed_ids.json`:
+
+  ```python
+  import importlib.resources, json
+  renamed = json.loads(importlib.resources.files("armenian_lectionary")
+                       .joinpath("data/renamed_ids.json").read_text(encoding="utf-8"))
+  current_id = renamed.get(stored_id, stored_id)
+  ```
+
+  4,619 days (204) served one of the old ids.
 - **`forty_first_day_of_great_lent` is retired, with no successor**, and is not in
-  `renamed_ids.json`: Lazarus Saturday is served as `["lazarus", …]`, 609 days (27). Map a
-  stored copy to `lazarus` or drop it.
+  `renamed_ids.json`: Lazarus Saturday is served as `["lazarus", …]`, 609 days (27). Drop a
+  stored copy; `lazarus` is already beside it (2.2.1 served both on every one of those days),
+  so mapping it to `lazarus` would give `lazarus` twice.
 - **Fast marks moved.** `lazarus` is now `is_fast` as well as `is_comm`. The weekly fast is
   no longer served on 1,381 days (60) and is served on 1,218 more (54) (inferred rule IR-25,
   below). On 8 days (0) the Fast of the Catechumens is named on a Nativity octave day. A
@@ -68,8 +78,9 @@ Every item here can break a consumer. What to do:
   Armenian name. `Liturgical Day` changes on 42,662 days (1,886) in English and 13,776 (601)
   in Armenian. Key on ids, not names.
 - **`Source`, `Confidence` and `Note`** change on 834, 834 and 888 days (36, 36, 39), and
-  `Season` on 799 (51). Days served by IR-19, IR-23 and IR-24 say `Source:
-  "generative-composite"`, `Confidence: "inferred-rule"`; switch on `Note` only for display.
+  `Season` on 799 (51). The days that IR-19, IR-23, IR-24 and IR-4 (January 11) now serve
+  say `Source: "generative-composite"`, `Confidence: "inferred-rule"`: 88 + 126 + 609 + 4 =
+  827 days (4 + 5 + 27 + 0 = 36), each with a `Note` naming its rule.
 - **New keys** (`Services`, `Version`, and `ReadingsRefs`' `kind`, `ranges`, `printed`,
   `mid_verse`, `alignment`). A client that rejects unknown keys must accept them. The
   forward-compatibility rules are in the README: skip keys you do not know, and expect
@@ -85,19 +96,41 @@ bahk pins `armenian-lectionary>=2.1.0,<2.2.0`, so it takes 2.2.0, 2.2.1 and 3.0.
 - **`Reading` rows are keyed on `(day, book, span)`, and that key changes on 208,914 days
   (9,261)**: the NKJV heads on most of them, and new spans on 43,678 days (1,936).
   `persist_readings` gets or creates, so the old rows of a re-synced day stay unless removed.
-- **Fetch text by `alignment`.** Daniel 3.1-90 (Jan 5, Great Saturday) runs past the KJV's
-  Daniel 3:30; its English alignment is `DAN 3:1-23` + `S3Y 1:1-68`. The Song's chapter 9
-  (`numbering: "grabar"`) is in no English Bible, so API.Bible must not be asked for it.
-  `hub/constants.py` maps `Azariah` to `S3Y`; that head is no longer served.
+- **Fetch text by `alignment`, in the language of the text.** `alignment` follows the
+  response's `language`: `en` gives KJV ranges, `hy` gives Nor Ejmiatsin ranges
+  (`numbering: "ne"`). bahk persists spans from an `en` call, and its Armenian text,
+  `fetch_armenian` (`hub/services/reading_text_service.py:176`), reads the NE corpus by that
+  span. So Armenian text needs the `hy` response's `alignment`, and English text the `en`
+  one's.
+  - Daniel 3.1-90 (Jan 5, Great Saturday) runs past the KJV's Daniel 3:30. Its English
+    alignment is `DAN 3:1-23` + `S3Y 1:1-68`; in NE it is `DAN 3:1-90`.
+  - The Song's chapter 9 is `numbering: "grabar"` in both languages. It is in no English
+    Bible and not in NE either, so neither API.Bible nor the NE corpus has it.
+  - `hub/constants.py` maps `Azariah` to `S3Y`; that head is no longer served.
 - **`readings_from_refs`** gets one entry per reading now. To keep storing a cento or
   Malachi 4.5-6 + 4.4 as several rows, iterate `ref["ranges"]`.
 - **`Readings`** is gone: anything that reads it moves to `ReadingsRefs[].kind`.
 - **`lazarus` is now a fast too**, so `is_commemoration_and_not_a_fast("lazarus")` turns
   False.
-- **`MIN_YEAR` / `MAX_YEAR` are 1924 / 9998 since 2.2.0** (were 2001 / 2027).
-  `_dates_by_name`, `feast_rename` and `audit_feast_duplicates` sweep `MIN_YEAR`–`MAX_YEAR`
-  day by day; use `REFERENCE_MIN_YEAR` / `REFERENCE_MAX_YEAR` (2001–2027), or set
-  `LECTIONARY_MAX_YEAR`.
+- **Tests that use the retired `theodore_the_tyron`** (now `theodore_the_general`, #631):
+  `hub/tests/test_fast_designation_repair.py:35` and `:81`, and
+  `hub/tests/test_feast_admin_observance_id.py:60`. The assertion at line 35,
+  `is_commemoration_and_not_a_fast("theodore_the_tyron")`, turns False on upgrade, because
+  the id is no longer in the catalog.
+- **`MIN_YEAR` / `MAX_YEAR` are 1924 / 9998 since 2.2.0** (were 2001 / 2027), so every
+  `MIN_YEAR`–`MAX_YEAR` loop now runs over about 2.8 million days. The known ones on bahk
+  main (11d3c04):
+  - `hub/services/feast_service._dates_by_name`;
+  - `hub/services/feast_rename.py` (two sweeps);
+  - `hub/management/commands/audit_feast_duplicates.py`;
+  - `hub/management/commands/warm_passage_texts.py:68-69`. It defaults to
+    `LECTIONARY_MIN_YEAR` / `LECTIONARY_MAX_YEAR`, and `settings.LECTIONARY_MAX_YEAR` is not
+    defined, so the engine's `MAX_YEAR` is used;
+  - `scripts/build_feast_name_map.py:89-90`;
+  - `icons/management/commands/evaluate_icon_taxonomy.py:18`;
+  - `hub/tests/test_lectionary_service.py:76-77`, which would sweep all of those days in CI.
+
+  Use `REFERENCE_MIN_YEAR` / `REFERENCE_MAX_YEAR` (2001–2027), or set `LECTIONARY_MAX_YEAR`.
 - `hub/data/feast_name_map.json` is to be regenerated with the pin bump
   (`hub/services/feast_rename.py` says so); 76 English and 18 Armenian catalog names change.
 
@@ -231,7 +264,9 @@ redirects onto three of these ids now point at the new ids, so `demetrios_the_ma
   after the first-named canon, with their own four, Isaiah 16.9-12 among them (new IR-24;
   609 days (27)).
 - **Easter Monday to Thursday list the day's morning Gospel first**, in the order of the
-  offices (p484.083–p485.084; #141). Same readings, 2,436 days (108).
+  offices (p484.083–p485.084; #141). On 2,346 days (104) only the order changes. On the other
+  90 (4), April 7 falls on that day (e.g. 1926-04-07), and the Annunciation's Song of Songs
+  reading also takes the print's numbers, 1.2-11 → 1.1-11.
 - **November 25 in pair ՂՁ names Juliana and Basilla alone** (IR-1; #140): 7 days (0), 1996,
   2080, …, 2520.
 - The `Note` of the Annunciation on Lazarus Saturday says inferred rule IR-11 is kept by
