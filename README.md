@@ -151,7 +151,7 @@ issue #81.
 |---|---|---|
 | IR-0, IR-6 | The Paschal table continues by its 532-year pattern; two misprinted cells corrected | The table's own pattern |
 | IR-1 | In a leap year no movable saint is kept twice or left out | Etchmiadzin 2016; Etchmiadzin and Antelias 2024; sacredtradition.am 2016; Vemkar 2016 |
-| IR-2 | On a day printed "A, — and B" the first-named saint's readings are read | Antelias 2022-02-15, 2023 and 2025; Etchmiadzin 2025, 2026. Against: Antelias 2020 and 2024, Antelias 2021 and 2022 on some days, and Constantinople 2021 read the first canon's books with the second canon's Gospel (issue #136) |
+| IR-2 | On a day printed "A, — and B" the first-named saint's readings are read | Antelias 2022-02-15, 2023 and 2025; Etchmiadzin 2014, 2015-08-01, 2020, 2025, 2026. Against: Antelias 2020 and 2024, Antelias 2021 and 2022 on some days, and Constantinople 2021 read the first canon's books with the second canon's Gospel; Etchmiadzin 2015-12-05 reads the second canon's whole set. Kept 2026-12-25, following the Mother See (issue #136) |
 | IR-3 | A borrowed summer week reads the next unread Wednesday or Friday | Antelias 2021; Vemkar 2021 |
 | IR-4 | The Nativity octave on the Barekendan Sunday of the Catechumens: both sets, the octave day's first (January 13 in type Գ; since 3.0.0 also January 11 in type Ա, the sixth day) | the Companion 2008; sacredtradition.am 2008 has both sets but lacks Colossians 2.8–15 and Luke 2.21 (no Օրացոյց yet) |
 | IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's readings | the Companion and Vemkar 2019; sacredtradition.am 2019 and Etchmiadzin 2019 keep the Sunday's Gospel but not its Midday three |

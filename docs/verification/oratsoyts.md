@@ -333,8 +333,9 @@ editions, and that since 2023 both publishers follow IR-2. **That is wrong (corr
 - Antelias 2024 reads the first canon's books and the second canon's Gospel again. On
   2024-07-29 it reads Gordius's Luke 21.12–19 with Cyricus's books, and on 2024-07-30
   Eugenia's Luke 12.32–40 with Vahan's books.
-- Constantinople 2021 does the same on all six joined days of its year. It says these are
-  the readings the Ճաշոց prints after the Nativity octave.
+- Constantinople 2021 does the same on all six joined days of its year. On two of them
+  (08-02, 11-18) it notes where in the Ճաշոց the readings are found, a note it also gives on
+  days that are not joined (07-31, 08-03, 11-15, among others).
 
 Not every edition has every row of the table, and two editions are mixed. In 2021 Gordius
 is kept with Vahan, and on that day (2021-08-02) Antelias reads Vahan's set alone; on Anton
@@ -347,7 +348,7 @@ set; Antelias 2020 and 2024, and Constantinople 2021, read the second canon's Go
 
 The engine keeps IR-2 (decision 5, kept on 2026-12-23). IR-2's write-up records this
 counter-precedent. Gordius's own set is read beside the first canon's from 3.0.0 (IR-24,
-issue #103), and whether every joined day should read the second canon's Gospel is issue #136. The 2021 and 2022 editions also
+issue #103), and whether every joined day should read the second canon's Gospel was issue #136 (decided 2026-12-25: IR-2 kept). The 2021 and 2022 editions also
 depart in 5.2; the 2023 edition looks like a revised text.
 
 ### 5.2 A Barekendan Sunday reads the Barekendan's proper, whatever its number
@@ -696,23 +697,26 @@ Etchmiadzin two (1 Cor 12.5-11 to 2020; Luke 10.21-23, p537.090, in 2016).
 
 ### 8.4 The Sundays after the Transfiguration (Etchmiadzin 2013, 2015, 2016)
 
-The print gives the Sundays after the Transfiguration's octave by how many the year has
-(p519.041–049): with four, the fourth reads the second's; with five, the fourth and fifth
-read the second's and third's; with six, the fourth, fifth and sixth read the first's,
-second's and third's. Etchmiadzin 2013 (07-28, 08-04), 2015 (08-02) and 2016 (07-24, 07-31)
-read the six-Sunday arrangement in years of four or five: Isaiah 54.1-13, 1 Tim 1.1-11,
-John 2.1-11, then Isaiah 58.13-59.7, 1 Tim 4.12-5.10, John 3.13-21. Etchmiadzin 2014 and
-2019–2025, every Antelias edition and Constantinople 2021 follow the print where they print
-these Sundays (Antelias and Etchmiadzin 2024 on 07-28 and 08-04, Constantinople on 08-01),
-as the engine does. A departure from a clear rubric, given up after 2016; no change. (Etchmiadzin 2015's
-08-02 also has «Յհ. 1.1-11» for John 2.1-11.)
+After the Third Sunday after the Transfiguration (p518.050), the print gives the later
+Sundays the Sundays after the Nativity octave, by how many the year has (p519.041–049):
+with four, the fourth reads the Second Sunday after the octave (p460.012); with five, the
+fourth and fifth read the Second and Third (p460.031); with six, the fourth, fifth and
+sixth read the First (p459.077–090), Second and Third. Etchmiadzin 2013 (07-28, 08-04),
+2015 (08-02) and 2016 (07-24, 07-31) read the six-Sunday arrangement in years of four or
+five: Isaiah 54.1-13, 1 Tim 1.1-11, John 2.1-11, then Isaiah 58.13-59.7, 1 Tim 4.12-5.10,
+John 3.13-21. Etchmiadzin 2014 and 2019–2025, every Antelias edition and Constantinople
+2021 follow the print where they print these Sundays (Antelias and Etchmiadzin 2024 on
+07-28 and 08-04, Constantinople on 08-01), as the engine does. A departure from a clear
+rubric, given up after 2016; no change. (Etchmiadzin 2015's 08-02 also has «Յհ. 1.1-11» for
+John 2.1-11.)
 
 ### 8.5 Barekendan Sundays (section 5.2, in Etchmiadzin too)
 
 Section 5.2's pattern, a numbered Sunday's readings on a Barekendan with the Barekendan's
 hymns, is Etchmiadzin's as well, in some editions:
 - the Holy Cross fast: the Fourth Sunday's readings (p526.090–p527.006) in Etchmiadzin 2014
-  (09-07) and 2015 (09-06); Etchmiadzin 2020 and 2025 read the Barekendan's (5.2);
+  (09-07) and 2015 (09-06); Etchmiadzin 2016, 2020, 2022, 2023 and 2025 read the
+  Barekendan's (5.2), and so does Constantinople 2021 (09-05);
 - the Nativity fast: the Fifth Sunday of Advent's (p547.081–089) in Etchmiadzin 2022
   (12-25) and 2023 (12-24);
 - the Catechumens' fast: Etchmiadzin 2015 reads the Second Sunday after the Nativity's
@@ -750,8 +754,8 @@ readings:
 So, for #136:
 - **Constantinople 2021 reads the last-named canon's Gospel with the first canon's books
   on every joined day of its year** (six), with no exception.
-- **Antelias 2024 does so on two of four** (Cyricus, Vahan), reads the first canon's set on
-  one (Hipparchus), and is ambiguous on the fourth (Gennaro).
+- **Antelias 2024 does so on two of five** (Cyricus, Vahan), reads the first canon's set on
+  two (Hipparchus, Juliana), and is ambiguous on the fifth (Gennaro).
 - **Etchmiadzin never reads the second canon's Gospel.** On January 18 it reads Anton's
   set (2014, as 2020 and 2025, 5.1), on August 1, 2015 the first canon's. Its one departure
   is the other way: on December 5, 2015 it reads the second canon's whole set, the joined
@@ -760,7 +764,8 @@ So, for #136:
   Saturday but Ս (p559.070, p575.024, p590.016, p605.021). A question the print does not
   settle (which canon a joined day reads); Etchmiadzin's own editions disagree.
 
-IR-2 is kept as adopted; this is evidence for #136, not a decision.
+IR-2 is kept as adopted. This was the evidence for #136, decided 2026-12-25: IR-2 is
+kept, following the Mother See (IR-2's write-up in `../sources/inferred-rules.md`).
 
 ### 8.7 The first days of the Nativity fast
 
@@ -808,15 +813,19 @@ No change.
 ### 8.9 Decisions
 
 None. No difference is the engine's error, and no print misprint the engine follows turned
-up. This check does not edit `../sources/unresolved-conflicts.md` or IR-2's write-up; these
-questions go to them in a later change:
-- which canon a joined saints' day reads (8.6; IR-2, issue #136);
-- how the first days of the Nativity fast are counted (8.7; Etchmiadzin 2016 and 2019);
+up. The questions this check leaves open are recorded in
+[`unresolved-conflicts.md`](../sources/unresolved-conflicts.md) (UC below):
+- which canon a joined saints' day reads (8.6): decided 2026-12-25, IR-2 kept (issue #136;
+  IR-2's write-up in `../sources/inferred-rules.md`, and UC row 15);
+- how the first days of the Nativity fast are counted (8.7; Etchmiadzin 2016 and 2019):
+  UC §15;
+- the Genocide martyrs' readings on April 24 (8.8): UC §16;
 - the Annunciation in the Fifty Days (8.8; the editions split between the feast's
-  readings, the day's and both);
-- Etchmiadzin 2013–2016's Sundays after the Transfiguration (8.4) and its Barekendan
-  Sundays (8.5), practice that departs from the print's rubric;
-- Constantinople 2021's rubric-only days (8.8).
+  readings, the day's and both): UC §17;
+- Etchmiadzin 2013–2016's Sundays after the Transfiguration (8.4): UC §18;
+- the Barekendan Sundays (8.5, 5.2), practice that departs from the print's rubric: UC §19;
+- Constantinople 2021's rubric-only days (8.8): UC §20. It cites the morning readings the
+  engine serves, and at Midday the print's rubric to read them again.
 
 Issue #117's other items: Exodus 15.22 is settled by the Ճաշոց; Obadiah 1.20 (p518.091) is
 settled (the print's number, read as the 1895 base 1:21); issue #103 is closed by IR-24.
