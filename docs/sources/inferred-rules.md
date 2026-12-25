@@ -41,7 +41,7 @@ on two leaves bound out of order ([`scan-pages.md`](scan-pages.md)).
 | IR-10 | The Presentation on a Sunday after the Nativity or the Second Sunday of Lent keeps the Sunday's readings | adopted 2026-12-13, **provisional**; limited to the Sundays 2026-12-15; the Sunday's morning Gospel dropped 2026-12-16; kept provisional for both Sundays 2026-12-22, with Etchmiadzin 2016 against it; open in `unresolved-conflicts.md` §1–§2 |
 | IR-11 | The Annunciation on Lazarus Saturday keeps the Saturday's Midday readings after the feast's | adopted 2026-12-13; limited to Lazarus Saturday 2026-12-15; kept by default 2026-12-22; open in `unresolved-conflicts.md` §5 |
 | IR-12 | A great feast on a fast weekday is read alone, unless the print says to read the day's Book too | adopted 2026-12-16, Monday to Friday (a Saturday is never a fast weekday in the print's structure); changes no reading; the response does not name it yet (issue #81); kept 2026-12-22, its basis restated; basis restated again 2026-12-25 (#91): outside precedent and the Second Volume's move of Jonah (p622.060–062), not the canons' wording; evidence in `unresolved-conflicts.md` §13 |
-| IR-13 | A reading after the morning office's items, with no service word before it, is read at the morning office | adopted 2026-12-21 (all 54 rows, `basis` `items`); changes no reading; served in `Services` since #113 (`basis: "items"`) |
+| IR-13 | A reading after the morning office's items, with no service word before it, is read at the morning office | adopted 2026-12-21 (all 54 rows, `basis` `office_items`); changes no reading; served in `Services` since #113 (`basis: "office_items"`) |
 | IR-14 | A Liturgy's readings after the morning office's items, with no «Ճաշու» or «Առաւօտու» after them, are read at the Midday office | adopted 2026-12-21; changes no reading; in the data since #112, served in `Services` since #113 (`basis: "default"`) |
 | IR-15 | The Andastan holds the readings between the last psalm and «տեառնագրեսցեն զանդաստանն» | adopted 2026-12-21; changes no reading; in the data since #112, where the part has no `basis` of its own |
 | IR-16 | On Palm Sunday, Great Thursday to Saturday and Easter, the Annunciation is read once, at the start of the day's first office, and its Midday is not kept | adopted 2026-12-22; changes no reading, only the service; the feast's place before the day's order is printed (p487.009–036); its office is inferred |
@@ -1012,7 +1012,7 @@ service word is `basis: "rubric"` although its part rests on IR-15.
 Each entry gives the register rows it governs, and the days and reading entries the
 pairing in `dev/print_pass/services.py` gives them over 1924–2532 and 2001–2027 (one entry
 for each place a reading is read, re-readings included). The engine serves the data as
-`Services` (since #113), where `basis` is `items` for IR-13, `default` for IR-14, and
+`Services` (since #113), where `basis` is `office_items` for IR-13, `default` for IR-14, and
 `inferred` where IR-16 moves a reading and for IR-17's reading; IR-15 has no `basis` of
 its own (above).
 
@@ -1058,7 +1058,7 @@ rubric, until «Առաւօտու երգ» (p477.089).
 (`tonatsooyts-reading-services.md`). That is a cross-check only.
 
 **Applied.** `dev/print_pass/services.py` (`_MORNING_ITEMS`, `_State.reading`): 54
-register rows with `rule` `items` and `rubric` naming the items' line, each with the note
+register rows with `rule` `office_items` and `rubric` naming the items' line, each with the note
 «inferred rule IR-13: the service». By printed day:
 
 | Day | Rows |
@@ -1083,8 +1083,8 @@ PR #155 (for 3.0.0: the print's readings that are not scripture) applies the rul
 more, to a reading that is not a register row: on the Sons of Thunder the repose of St.
 John the Evangelist, «Էր ընդ եղբարսն երանելին» (p548.084–086), follows the morning items
 «ահ.», «Մեծ.» and «Մկք.» (p548.075–077) with no service word, so it is `morning`, with
-`basis: "items"`. The day prints no morning scripture reading, so it opens a morning group
-of its own, whose only item it is.
+`basis: "office_items"`. The day prints no morning scripture reading, so it opens a morning
+group of its own, whose only item it is.
 
 **Would confirm or overturn.** A reading of «ահ.» or «Հարց» as the night office's rather
 than the morning's would make the rows after a vigil `night`. The Ճաշոց's headings, once
@@ -1098,7 +1098,7 @@ the night office's, which would make the Bun Barekendan's Matthew 27.57–61 (p4
 2026-12-24).
 
 **Status.** Adopted by the maintainer, 2026-12-21: the rule's scope, all 54 rows. It is in
-`reading_services.json` since #112, as `basis: "items"`; the API serves it from #113.
+`reading_services.json` since #112, as `basis: "office_items"`; the API serves it from #113.
 
 <a id="ir-14"></a>
 
@@ -1194,7 +1194,7 @@ begins is not printed.
 
 **Applied.** `dev/print_pass/services.py` (`_ANDASTAN`, `_PSALM`, the `andastan` event),
 and the part that `REREADS` gives the evening re-readings at p503.053 and p508.078. 61
-register rows have the part: 53 printed (`rule` 31 `rubric`, 22 `items`) and 8 re-read,
+register rows have the part: 53 printed (`rule` 31 `rubric`, 22 `office_items`) and 8 re-read,
 in 22 places in the book. All 61 are served (Etchmiadzin's evening Matthew 24.27–35,
 p508.079–080, since the source's Matthew 14.27–36 was corrected to it, 2026-12-22):
 10,353 days and 43,239 entries in 1924–2532; 459 days and 1,917 entries in 2001–2027.
