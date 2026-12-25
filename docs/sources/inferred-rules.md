@@ -23,8 +23,9 @@ it, and its status. Data that rests on an inferred rule says so where it lives (
 row's `basis` starts `not printed: inferred rule IR-n`). A rule is `adopted` only on the
 maintainer's decision; until then it is `proposed` and nothing is built on it.
 
-Line ids (`p569.032`) are those of the grabar-ocr book-wide run; page numbers are the
-book's own.
+Line ids (`p569.032`) are those of the grabar-ocr book-wide run. Their page is the scan
+page of the 1915 Jerusalem printing, four more than the number printed on the page except
+on two leaves bound out of order ([`scan-pages.md`](scan-pages.md)).
 
 | Id | Rule | Status |
 |---|---|---|
@@ -39,7 +40,7 @@ book's own.
 | IR-8 | The Conception and the Birth of the Virgin on a Wednesday or Friday of the running Advent or after-Assumption sequence are read without the sequence's pair | **withdrawn** 2026-12-11: the canons' Midday rubric keeps the pair; never reuse the number |
 | IR-10 | The Presentation on a Sunday after the Nativity or the Second Sunday of Lent keeps the Sunday's readings | adopted 2026-12-13, **provisional**; limited to the Sundays 2026-12-15; the Sunday's morning Gospel dropped 2026-12-16; kept provisional for both Sundays 2026-12-22, with Etchmiadzin 2016 against it; open in `unresolved-conflicts.md` §1–§2 |
 | IR-11 | The Annunciation on Lazarus Saturday keeps the Saturday's Midday readings after the feast's | adopted 2026-12-13; limited to Lazarus Saturday 2026-12-15; kept by default 2026-12-22; open in `unresolved-conflicts.md` §5 |
-| IR-12 | A great feast on a fast weekday is read alone, unless the print says to read the day's Book too | adopted 2026-12-16, Monday to Friday (a Saturday is never a fast weekday in the print's structure); changes no reading; the response does not name it yet (issue #81); kept 2026-12-22, its basis restated; evidence in `unresolved-conflicts.md` §13 |
+| IR-12 | A great feast on a fast weekday is read alone, unless the print says to read the day's Book too | adopted 2026-12-16, Monday to Friday (a Saturday is never a fast weekday in the print's structure); changes no reading; the response does not name it yet (issue #81); kept 2026-12-22, its basis restated; basis restated again 2026-12-25 (#91): outside precedent and the Second Volume's move of Jonah (p622.060–062), not the canons' wording; evidence in `unresolved-conflicts.md` §13 |
 | IR-13 | A reading after the morning office's items, with no service word before it, is read at the morning office | adopted 2026-12-21 (all 54 rows, `basis` `items`); changes no reading; served in `Services` since #113 (`basis: "items"`) |
 | IR-14 | A Liturgy's readings after the morning office's items, with no «Ճաշու» or «Առաւօտու» after them, are read at the Midday office | adopted 2026-12-21; changes no reading; in the data since #112, served in `Services` since #113 (`basis: "default"`) |
 | IR-15 | The Andastan holds the readings between the last psalm and «տեառնագրեսցեն զանդաստանն» | adopted 2026-12-21; changes no reading; in the data since #112, where the part has no `basis` of its own |
@@ -800,8 +801,9 @@ in doubt the engine serves more readings, not fewer.
 ### IR-12. A great feast on a fast weekday is read alone, unless the print says to read the day's Book too
 
 **Status.** Adopted by the maintainer, 2026-12-16, in his wording, for Monday to Friday.
-Kept as served on 2026-12-22, with its basis stated below as it is: outside precedent and
-the print's structure, not a printed sentence.
+Kept as served on 2026-12-22. Its basis restated on 2026-12-25 (issue #91, item 1): outside
+precedent and the Second Volume's move of Jonah off February 14 (p622.060–062). It
+rests on no printed sentence, and not on the canons' wording.
 
 **Rule.** When a feast with full readings of its own falls on a fast weekday, the feast's
 readings are read and the day's are not, unless the feast's canon says to read the day's
@@ -820,14 +822,14 @@ Lent. On a
 Saturday the engine already serves the feast alone (February 14 on a Saturday of Lent, 25
 days in 1924–2532; April 7 at Easter−15, 16; November 21, 88). The rule does not reach the
 weekdays of the Fast of the Catechumens (only its Friday has a reading, Jonah, p463.086–p464.002,
-and when February 14 is that Friday the Second Volume moves Jonah to the 13th, p622.060), the Monday,
+and when February 14 is that Friday the Second Volume moves Jonah to the 13th, p622.060–062: the print settles that day itself, and it is the nearest case the rule rests on), the Monday,
 Tuesday and Thursday of St. James of Nisibis's fast (saints' days, p546.022–023; IR-18), or
 Sundays (IR-5, IR-7, IR-10 and the canons govern those). Five feasts with full readings can fall on a fast weekday:
 
 | Feast on a fast weekday | The canon | Under IR-12 |
 |---|---|---|
-| The Presentation of the Lord, on a Wednesday or Friday before Lent or a weekday of Lent | gives the Midday to the feast (p463.056–068); its only clause that keeps the day's Book is for February 13 (p463.001–009) | the rule: the feast alone |
-| The Annunciation, on a weekday of Lent before Holy Week | gives the Midday to the feast, "the Psalm, Book and Gospel are the morning's" (p487.005–006) | the rule: the feast alone |
+| The Presentation of the Lord, on a Wednesday or Friday before Lent or a weekday of Lent | sets out the feast's Midday readings (p463.056–068) and says nothing of the day's; its only clause that keeps the day's Book is for February 13 (p463.001–009) | the rule: the feast alone |
+| The Annunciation, on a weekday of Lent before Holy Week | sets out the feast's Midday, "the Psalm, Book and Gospel are the morning's" (p487.005–006), and says nothing of the day's | the rule: the feast alone |
 | The Annunciation, Great Monday to Great Friday | keeps the day's readings (p487.009–028) | the exception: the canon |
 | The Birth of the Virgin, any weekday | «Եւ ապա զաւուր գիրքն կարդա» at Midday (p527.084–086) | the exception: the feast, then the day's pair |
 | The Presentation of the Virgin, a weekday of Advent's first week | the day's Psalm, Book and Gospel at Midday (p543.038–041) | the exception: the feast, then the day's pair |
@@ -839,31 +841,43 @@ The exception covers every canon that keeps the day's readings: the Birth of the
 the Conception (December 9, p546.015–017; on a Friday, IR-19 reading it alone on a
 Wednesday) and the Annunciation in Holy Week (p487.009–028).
 
-**Not printed.** No sentence of the print states the rule. The two canons it governs give
-the Midday, the hour at which a fast weekday's readings are read (Lent: p466.081–p467.027),
-to the feast, and say nothing of the day's readings. The three canons of the Mother of
-God's feasts put the feast's readings in the morning office and give the Midday to the day.
+**Not printed.** No sentence of the print states the rule. The two canons it governs set
+out the feast's readings at the Midday, the hour at which a fast weekday's readings are read
+(Lent: p466.081–p467.027), and say nothing of the day's readings. Those sentences do not
+give the Midday to the feast alone. IR-5, IR-7 and IR-10 read the same kind of sentence,
+a canon setting out the feast's Midday (p487.005–006, p463.056–068), as never saying that
+a Sunday's readings give way, and keep the Sunday's. Read by themselves, the canons decide
+neither case. The three canons of the Mother of God's feasts put the feast's readings in
+the morning office and give the Midday to the day.
 
-**What it rests on** (restated 2026-12-22). Three things, none of them a rubric:
-- the outside precedent below;
-- the print's structure: where the feast takes the Midday, the fast day's Midday has no
-  place left;
-- the nearest printed analogue. When February 14 is the Friday of the Fast of the
-  Catechumens, the Second Volume moves that Friday's one reading, Jonah, to the 13th: «13.
-  Եշ. ԴԿ. Յիշատակ Յովնանու մարգարէին», then «14. Ուր. ԱՁ. Պահոց. Տեառնընդառաջ»
-  (p622.060–062). The print moves the fast day's reading off the feast's day rather than
-  read it with the feast.
+**What it rests on** (restated 2026-12-25, issue #91). Two things, neither of them a rubric:
+- the outside precedent below. Three of the four sources beside the print read the feast
+  alone on these weekdays: sacredtradition.am, the Companion and Etchmiadzin. Antelias
+  reads the day's pair with it;
+- the print's own nearest case. When February 14 is the Friday of the Fast of the
+  Catechumens, the Second Volume moves that Friday's one reading, Jonah, to Thursday the
+  13th: «13. Եշ. ԴԿ. Յիշատակ Յովնանու մարգարէին» (p622.060–061), then «14. Ուր. ԱՁ. Պահոց.
+  Տեառնընդառաջ» (p622.062). The print moves the fast day's reading off the feast's day
+  rather than read it with the feast. It is one day type (27 days in 1924–2532, among them
+  2014 and 2025), so it shows which way the print leans, not a rule it states for every
+  fast weekday.
+
+The canons' wording is not part of the basis: on a fast weekday they are as silent about
+the day's readings as they are on the Sundays that IR-5, IR-7 and IR-10 keep.
 
 **A conflict of interpretation** (maintainer, 2026-12-22). The keep-by-default stance of
 2026-12-13 points the other way: the day's readings are not dropped on the print's silence
-alone. The two are kept apart by kind of day. Keep-by-default governs the Sundays and
-Lazarus Saturday (IR-5, IR-7, IR-10, IR-11). IR-12 governs the fast weekdays, where the
-outside precedent and the print's structure point to the feast alone.
+alone. The two are kept apart by kind of day. Keep-by-default applies to the Sundays and
+Lazarus Saturday only (IR-5, IR-7, IR-10, IR-11); it does not reach a fast weekday. IR-12
+governs the fast weekdays, where the outside precedent and the Second Volume's move of Jonah
+(p622.060–062) point to the feast alone.
 
 **Precedent for it** (every source, by day type: `unresolved-conflicts.md` §13).
 
-- The print's structure, above: where the feast takes the Midday, the day's Midday has no
-  place.
+- The Second Volume's move of Jonah off February 14, above (p622.060–062). On that
+  Friday the calendars print the feast's four alone: Antelias 2025-02-14, and Etchmiadzin
+  2014-02-14 and 2025-02-14. Each prints Jonah on the 13th (Antelias cites it; Etchmiadzin
+  names the Book of Jonah, uncited).
 - sacredtradition.am serves the feast alone on all 16 cached days the rule governs.
 - The Armenian Liturgical Companion serves the feast alone, marking the day "fast lifted",
   on all 16 such dates in 2001–2027.
@@ -877,9 +891,10 @@ outside precedent and the print's structure point to the feast alone.
 
 - Antelias prints the day's pair, listed first, on all four dated days (2020-02-14,
   2022-04-07, 2024-02-14, 2025-04-07), and on every weekday of the Holy Cross fast and of
-  Advent's first week it prints (8 of 8). Antelias 2025-02-14, the Friday of the Fast of
-  the Catechumens, prints the feast alone; it is not counted, because that Friday's Jonah
-  is moved to the 13th (p622.060–062).
+  Advent's first week it prints (8 of 8). Its one entry for the Friday of the Fast of the
+  Catechumens, 2025-02-14, prints the feast alone, with Jonah on the 13th, as the Second
+  Volume lays the days out (p622.060–062). Counted with the four, Antelias stands
+  at pair 4, feast alone 1 (`unresolved-conflicts.md` §13).
 - In the print, lifting the fast is not a rule about readings. All five feasts are among the
   days kept as a Sunday (p551.007–022), and three of them still keep the day's readings; and
   the print keeps a feast's services while the fasting stands (p464.003–008,
@@ -903,7 +918,8 @@ from a clear rubric, and under the governing principle they cannot override it: 
 (`unresolved-conflicts.md` §13), where on September 8 it reads the rubric as naming the
 feast's own readings (§10 there). On the days the rule governs, the two Օրացոյց publishers
 split (Antelias the pair 4 times, Etchmiadzin the feast alone on 5 cited days),
-so the Օրացոյց does not settle the question.
+so the Օրացոյց does not settle the question. On the Friday whose Jonah the Second Volume
+moves, both read the feast alone (Antelias 2025, Etchmiadzin 2014 and 2025).
 
 **Conclusion.** The feast-alone pattern holds only where the print is silent, and there
 three of the four sources beside the print agree on it against Antelias. That is enough
