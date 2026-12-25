@@ -333,8 +333,9 @@ editions, and that since 2023 both publishers follow IR-2. **That is wrong (corr
 - Antelias 2024 reads the first canon's books and the second canon's Gospel again. On
   2024-07-29 it reads Gordius's Luke 21.12–19 with Cyricus's books, and on 2024-07-30
   Eugenia's Luke 12.32–40 with Vahan's books.
-- Constantinople 2021 does the same on all six joined days of its year. It says these are
-  the readings the Ճաշոց prints after the Nativity octave.
+- Constantinople 2021 does the same on all six joined days of its year. On two of them
+  (08-02, 11-18) it notes where in the Ճաշոց the readings are found, a note it also gives on
+  days that are not joined (07-31, 08-03, 11-15, among others).
 
 Not every edition has every row of the table, and two editions are mixed. In 2021 Gordius
 is kept with Vahan, and on that day (2021-08-02) Antelias reads Vahan's set alone; on Anton
@@ -696,23 +697,26 @@ Etchmiadzin two (1 Cor 12.5-11 to 2020; Luke 10.21-23, p537.090, in 2016).
 
 ### 8.4 The Sundays after the Transfiguration (Etchmiadzin 2013, 2015, 2016)
 
-The print gives the Sundays after the Transfiguration's octave by how many the year has
-(p519.041–049): with four, the fourth reads the second's; with five, the fourth and fifth
-read the second's and third's; with six, the fourth, fifth and sixth read the first's,
-second's and third's. Etchmiadzin 2013 (07-28, 08-04), 2015 (08-02) and 2016 (07-24, 07-31)
-read the six-Sunday arrangement in years of four or five: Isaiah 54.1-13, 1 Tim 1.1-11,
-John 2.1-11, then Isaiah 58.13-59.7, 1 Tim 4.12-5.10, John 3.13-21. Etchmiadzin 2014 and
-2019–2025, every Antelias edition and Constantinople 2021 follow the print where they print
-these Sundays (Antelias and Etchmiadzin 2024 on 07-28 and 08-04, Constantinople on 08-01),
-as the engine does. A departure from a clear rubric, given up after 2016; no change. (Etchmiadzin 2015's
-08-02 also has «Յհ. 1.1-11» for John 2.1-11.)
+After the Third Sunday after the Transfiguration (p518.050), the print gives the later
+Sundays the Sundays after the Nativity octave, by how many the year has (p519.041–049):
+with four, the fourth reads the Second Sunday after the octave (p460.012); with five, the
+fourth and fifth read the Second and Third (p460.031); with six, the fourth, fifth and
+sixth read the First (p459.077–090), Second and Third. Etchmiadzin 2013 (07-28, 08-04),
+2015 (08-02) and 2016 (07-24, 07-31) read the six-Sunday arrangement in years of four or
+five: Isaiah 54.1-13, 1 Tim 1.1-11, John 2.1-11, then Isaiah 58.13-59.7, 1 Tim 4.12-5.10,
+John 3.13-21. Etchmiadzin 2014 and 2019–2025, every Antelias edition and Constantinople
+2021 follow the print where they print these Sundays (Antelias and Etchmiadzin 2024 on
+07-28 and 08-04, Constantinople on 08-01), as the engine does. A departure from a clear
+rubric, given up after 2016; no change. (Etchmiadzin 2015's 08-02 also has «Յհ. 1.1-11» for
+John 2.1-11.)
 
 ### 8.5 Barekendan Sundays (section 5.2, in Etchmiadzin too)
 
 Section 5.2's pattern, a numbered Sunday's readings on a Barekendan with the Barekendan's
 hymns, is Etchmiadzin's as well, in some editions:
 - the Holy Cross fast: the Fourth Sunday's readings (p526.090–p527.006) in Etchmiadzin 2014
-  (09-07) and 2015 (09-06); Etchmiadzin 2020 and 2025 read the Barekendan's (5.2);
+  (09-07) and 2015 (09-06); Etchmiadzin 2016, 2020, 2022, 2023 and 2025 read the
+  Barekendan's (5.2), and so does Constantinople 2021 (09-05);
 - the Nativity fast: the Fifth Sunday of Advent's (p547.081–089) in Etchmiadzin 2022
   (12-25) and 2023 (12-24);
 - the Catechumens' fast: Etchmiadzin 2015 reads the Second Sunday after the Nativity's

@@ -317,8 +317,9 @@ dropped the earlier practice, so that it did not weigh against the rule. That is
 - Antelias 2024 reads the second canon's Gospel again: on 2024-07-29 Cyricus's books and
   Gordius's Luke 21.12–19, and on 2024-07-30 Vahan's books and Eugenia's Luke 12.32–40.
 - Constantinople 2021 reads the first canon's books and the second canon's Gospel on all six
-  joined days of its year, and says the readings are those the Ճաշոց prints after the
-  Nativity octave.
+  joined days of its year. On two of them it notes where in the Ճաշոց the readings are
+  found: 08-02 (after the Octave) and 11-18 (on the day before the great feasts). The other
+  four (01-18, 11-29, 12-06, 12-20) have no such note.
 - Antelias 2021 is mixed. On Anton with Tryphon (2021-01-18) it reads Tryphon's Gospel. On
   Vahan with Gordius (2021-08-02) it reads Vahan's set only.
 - Antelias 2022 is mixed too. On Anton with Tryphon (2022-01-18) and Vahan with Eugenia
@@ -346,11 +347,13 @@ in place of the first's (#136's option (b)). The maintainer kept the first-named
   Gordius's days (IR-24) are left out, and so are the 173 days of Gregory the Wonderworker
   with Nicholas, whose two canons share John 10.11–16. The count replaces #136's first
   estimate (about 3,670 days, 161 in 2001–2027, 22 combinations).
-- **Sources.** The print states no rule either way (above). The Ճաշոց prints each canon as an
-  entry of its own and gives no rule for a joined day ([IR-24](#ir-24)). Before the great
-  Barekendan it sends the reader to «զտարեգիրն և զտօնացուցի խրատն», the Taregir and the
-  Տօնացոյց's instruction (Ճաշոց PDF p66.009–010). Constantinople 2021's note on its joined
-  days says where their readings are found in the Ճաշոց. It is a locator, not a rubric.
+- **Sources.** The print states no rule either way (above). The Ճաշոց prints each canon as
+  an entry of its own and gives no rule for a joined day ([IR-24](#ir-24)). Before the
+  great Barekendan it sends the reader to «զտարեգիրն և զտօնացուցի խրատն», the Taregir and
+  the Տօնացոյց's instruction (Ճաշոց PDF p66.009–010). Constantinople 2021 notes where in
+  the Ճաշոց the readings are found on 2 of its 6 joined days (08-02, 11-18), and the same
+  note stands on days that are not joined (07-31, 08-03 and 11-15, among others). So it is
+  a locator, not a rubric for joined days.
 - **Precedent.** Etchmiadzin reads the first-named canon's set on every joined day it cites
   with readings but one: 2014-01-18, 2020-01-18 and 2025-01-18 (Anton, with Tryphon) and 2015-08-01
   (Athanasius and Cyril, with Gregory the Theologian; `../verification/oratsoyts.md` §8.6).
@@ -367,7 +370,7 @@ in place of the first's (#136's option (b)). The maintainer kept the first-named
   Astvatsatur's (p548.018), Indes's (p547.057) and Theopemptus's (p547.037). The print does
   not say that any of them is read on a joined day.
 - **Later.** Option (b) stays possible. It would change readings, not the response's shape,
-  so under the README's semver it would ship in a minor release.
+  so it would ship in a minor release (the maintainer's decision, 2026-12-25).
 None of this is printed: IR-2 stays an inferred rule. Recorded in
 [`unresolved-conflicts.md`](unresolved-conflicts.md), row 15.
 
@@ -1081,7 +1084,7 @@ more, to a reading that is not a register row: on the Sons of Thunder the repose
 John the Evangelist, «Էր ընդ եղբարսն երանելին» (p548.084–086), follows the morning items
 «ահ.», «Մեծ.» and «Մկք.» (p548.075–077) with no service word, so it is `morning`, with
 `basis: "items"`. The day prints no morning scripture reading, so it opens a morning group
-of its own, with no readings.
+of its own, whose only item it is.
 
 **Would confirm or overturn.** A reading of «ահ.» or «Հարց» as the night office's rather
 than the morning's would make the rows after a vigil `night`. The Ճաշոց's headings, once
@@ -1210,9 +1213,9 @@ evening's procession Gospel (p484.062–063) is not one: the requiem opens at p4
 ends the procession by the print.
 
 PR #155 (for 3.0.0: the print's readings that are not scripture) gives the part to one
-reading that is not a register row: on Easter+28 the Letter of Cyril, «Թուղթ Կիւրղի»
-(p492.040–041), printed after Psalm 96 (p492.039–040), the last psalm before the signing of
-the fields (p492.046), and before Galatians 6.14–18 (p492.042), takes
+reading that is not a register row: on Easter+28 the Letter of St. Cyril of Jerusalem,
+«Թուղթ Կիւրղի» (p492.040–041), printed after Psalm 96 (p492.039–040), the last psalm before
+the signing of the fields (p492.046), and before Galatians 6.14–18 (p492.042), takes
 `blessing_of_the_fields` in the morning office («Առաւօտու երգ», p492.035).
 
 **Would confirm or overturn.** The Ճաշոց's headings for the Andastan, once it is read; a
