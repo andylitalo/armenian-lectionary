@@ -128,7 +128,7 @@
    ],
    "service": "morning",
    "part": null,
-   "basis": "items",
+   "basis": "office_items",
    "after": null
   }
  ]

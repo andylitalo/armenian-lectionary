@@ -43,7 +43,7 @@ class Assignment:
     part: str | None        # a part id, or None
     hour: int | None        # the hour the book gathers the service at, or None
     basis: str | None = None  # what sets the service: "rubric" (a service word or a
-    #                           stated gathering), "items" (morning-office items before
+    #                           stated gathering), "office_items" (morning-office items before
     #                           the reading, no service word), "default" (no rubric: the
     #                           Liturgy's readings), "reread" (a rubric reading it again)
     #                           or "inferred" (an inferred rule moves it from the service

@@ -5,9 +5,9 @@ The Տօնացոյց (Jerusalem, 1915) appoints seven readings with no Bible ref
 readings it says are not in the Bible, and the repose of St. John. They are never entries
 of ``ReadingsList`` or ``ReadingsRefs``, which hold only lectionary readings. The engine
 serves them by reference only, never their text: the day's ``NonScriptureReadings``
-(``{id, name, source}``) and, in a ``Services`` group's ``items``, an item ``{kind:
-"non_scripture", index, part, basis}`` at the place the print reads it, where ``index``
-points into ``NonScriptureReadings``.
+(``{id, name, source}``) and, in a ``Services`` group's ``items``, an item ``{type:
+"non_scripture_reading", index, part, basis}`` at the place the print reads it, where
+``index`` points into ``NonScriptureReadings``.
 
 A placement applies on a day whose ``ObservanceIds`` hold any of its ``any`` ids. It names
 its ``service`` and ``part``, and ``after``: the printed citation (``ReadingsRefs[i]

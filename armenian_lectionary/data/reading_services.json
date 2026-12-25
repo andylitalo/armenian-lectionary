@@ -433,7 +433,7 @@
   ],
   "1 John 5.9-12": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -458,7 +458,7 @@
     "service": "evening"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -782,7 +782,7 @@
     "service": "midday"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "blessing_of_the_fields",
     "service": "morning"
@@ -1171,7 +1171,7 @@
   ],
   "2 Kings 2.9-12": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -1198,7 +1198,7 @@
     "any": [
      "transfiguration_of_our_lord"
     ],
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "blessing_of_the_fields",
     "service": "morning"
@@ -1420,7 +1420,7 @@
   ],
   "Acts 1.1-8": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "procession",
     "service": "morning"
@@ -2144,7 +2144,7 @@
   ],
   "Ecclesiastes 11.9-12.7": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "blessing_of_the_fields",
     "service": "morning"
@@ -2320,7 +2320,7 @@
   ],
   "Exodus 19.16-20": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -2328,7 +2328,7 @@
   ],
   "Exodus 19.9-13": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -2589,7 +2589,7 @@
     "any": [
      "feast_of_the_birth_of_st_mary"
     ],
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -3003,7 +3003,7 @@
     "any": [
      "third_day_of_transfiguration"
     ],
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -3179,7 +3179,7 @@
     "service": "midday"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "blessing_of_the_fields",
     "service": "morning"
@@ -3203,7 +3203,7 @@
   ],
   "Hebrews 9.24-28": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "blessing_of_the_fields",
     "service": "morning"
@@ -3507,7 +3507,7 @@
   ],
   "Isaiah 33.20-22": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "blessing_of_the_fields",
     "service": "morning"
@@ -4114,7 +4114,7 @@
   ],
   "Isaiah 61.9": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -4163,7 +4163,7 @@
     "service": "crucifixion"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "blessing_of_the_fields",
     "service": "morning"
@@ -4237,7 +4237,7 @@
     "service": "midday"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "blessing_of_the_fields",
     "service": "morning"
@@ -4656,7 +4656,7 @@
     "any": [
      "second_day_of_transfiguration"
     ],
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -4781,7 +4781,7 @@
   ],
   "John 10.22-30": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "blessing_of_the_fields",
     "service": "morning"
@@ -4817,7 +4817,7 @@
     "service": "midday"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "requiem",
     "service": "morning"
@@ -5110,7 +5110,7 @@
     "service": "midday"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "blessing_of_the_fields",
     "service": "morning"
@@ -5151,7 +5151,7 @@
   ],
   "John 19.38-42": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "procession",
     "service": "morning"
@@ -5183,7 +5183,7 @@
   ],
   "John 20.1-18": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -5668,7 +5668,7 @@
     "any": [
      "eve_of_the_nativity"
     ],
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -5918,7 +5918,7 @@
     "any": [
      "fourth_sunday_of_great_lent"
     ],
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -6167,7 +6167,7 @@
   ],
   "Luke 18.1-14": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -6242,7 +6242,7 @@
     "any": [
      "seventh_sunday_of_eastertide"
     ],
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "blessing_of_the_fields",
     "service": "morning"
@@ -6285,7 +6285,7 @@
     "service": "morning"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -6344,7 +6344,7 @@
     "service": "prefeast"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -6466,7 +6466,7 @@
     "service": "morning"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -6514,7 +6514,7 @@
   ],
   "Luke 23.50-56": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "procession",
     "service": "morning"
@@ -6574,7 +6574,7 @@
     "service": "evening"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -6582,7 +6582,7 @@
   ],
   "Luke 24.41-53": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "blessing_of_the_fields",
     "service": "morning"
@@ -6658,7 +6658,7 @@
     "any": [
      "second_sunday_of_great_lent"
     ],
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -6716,7 +6716,7 @@
     "any": [
      "third_sunday_of_great_lent"
     ],
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -6925,7 +6925,7 @@
   ],
   "Luke 9.27-36": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -7275,7 +7275,7 @@
     "service": "evening"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -7372,7 +7372,7 @@
   ],
   "Mark 15.42-16.1": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "procession",
     "service": "morning"
@@ -7389,7 +7389,7 @@
     "service": "evening"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "procession",
     "service": "morning"
@@ -7397,7 +7397,7 @@
   ],
   "Mark 16.9-20": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "blessing_of_the_fields",
     "service": "morning"
@@ -7789,7 +7789,7 @@
     "service": "evening"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "blessing_of_the_fields",
     "service": "morning"
@@ -7854,7 +7854,7 @@
     "service": "morning"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -8089,7 +8089,7 @@
   ],
   "Matthew 13.31-35": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "requiem",
     "service": "morning"
@@ -8265,7 +8265,7 @@
     "service": "midday"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "blessing_of_the_fields",
     "service": "morning"
@@ -8672,7 +8672,7 @@
     "service": "burial"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -8680,7 +8680,7 @@
   ],
   "Matthew 27.57-66": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "procession",
     "service": "morning"
@@ -9503,7 +9503,7 @@
     "service": "midday"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "blessing_of_the_fields",
     "service": "morning"
@@ -9520,7 +9520,7 @@
     "service": "midday"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": null,
     "service": "morning"
@@ -9651,7 +9651,7 @@
     "service": "morning"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "blessing_of_the_fields",
     "service": "morning"
@@ -10007,7 +10007,7 @@
   ],
   "Song of Solomon 3.6-4.3": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "blessing_of_the_fields",
     "service": "morning"
@@ -10051,7 +10051,7 @@
   ],
   "Song of Solomon 6.9-8.13": [
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "blessing_of_the_fields",
     "service": "morning"
@@ -10489,7 +10489,7 @@
     "service": "midday"
    },
    {
-    "basis": "items",
+    "basis": "office_items",
     "hour": null,
     "part": "blessing_of_the_fields",
     "service": "morning"
@@ -11020,7 +11020,7 @@
     "Isaiah 63.1-6",
     0
    ],
-   "basis": "items",
+   "basis": "office_items",
    "citation": "Acts 1.1-14",
    "hour": null,
    "line": "p503.024",

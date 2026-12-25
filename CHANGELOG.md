@@ -85,10 +85,13 @@ Every item here can break a consumer. What to do:
   `ranges`, `printed`, `mid_verse`, `alignment`). A client that rejects unknown keys must
   accept them. The forward-compatibility rules are in the README: skip keys you do not
   know, expect enum values to grow, find a `Services` group by its `id`, not its position,
-  and skip an item of `Services[].items` whose `kind` you do not know (later kinds, such as
-  `psalm` in 3.1.0, come as new `kind` values there, with their content in a new top-level
+  and skip an item of `Services[].items` whose `type` you do not know (later types, such as
+  `psalm` in 3.1.0, come as new `type` values there, with their content in a new top-level
   list). The names `Psalms` (top level), `rule` and `lines` (on an item) and `Calendar`
   (top level) are reserved for later 3.x additions.
+- **To read by service**, a 2.x client loops over `Services[].items`: an item of type
+  `reading` indexes `ReadingsRefs`, one of type `non_scripture_reading` indexes
+  `NonScriptureReadings`, and an item of an unknown type is skipped.
 
 ### For bahk
 
@@ -140,11 +143,11 @@ bahk pins `armenian-lectionary>=2.1.0,<2.2.0`, so it takes 2.2.0, 2.2.1 and 3.0.
 
 ### Added
 - **`Services`: what is read in each service of the day**, from the print's rubrics
-  (#80, #83, #112, #113, #135): `[{id, name, hour, items: [{kind, index, part, basis}]}]`,
-  one group per service in the day's order, its `items` in printed order. `kind` says which
+  (#80, #83, #112, #113, #135): `[{id, name, hour, items: [{type, index, part, basis}]}]`,
+  one group per service in the day's order, its `items` in printed order. `type` says which
   list `index` points into: `reading`, `ReadingsList` and `ReadingsRefs` (a reading read
-  again is its index again), or `non_scripture`, `NonScriptureReadings` (below). `part` is `{id, name}` or `null`; `basis` is
-  `rubric`, `reread`, `items`, `default` or `inferred`. Names follow `language`; ids are
+  again is its index again), or `non_scripture_reading`, `NonScriptureReadings` (below). `part` is `{id, name}` or `null`; `basis` is
+  `rubric`, `reread`, `office_items`, `default` or `inferred`. Names follow `language`; ids are
   append-only (`service_catalog.json`). No reading of 1924–2532 is in the last, unassigned
   group. The labels the print does not state are inferred rules IR-13 to IR-17: IR-16 reads
   the Annunciation's readings once, at the start of the first office, on Palm Sunday and
@@ -152,7 +155,7 @@ bahk pins `armenian-lectionary>=2.1.0,<2.2.0`, so it takes 2.2.0, 2.2.1 and 3.0.
   Doors (#119). The Varag and Discovery Sundays read the morning's readings again at
   Midday (#130). The Assumption's fourth and seventh days follow its nine-day rubric
   (p524.087–093; #137).
-- **`NonScriptureReadings`, and items of kind `non_scripture` in `Services`** (#135):
+- **`NonScriptureReadings`, and items of type `non_scripture_reading` in `Services`** (#135):
   the seven readings the print appoints that are not scripture, by reference only, never
   their text. They are the «Կտակ» of Great Friday (identified by position with the
   Ճաշոց's homily of Jacob of Serug), the Letter of St. Cyril of Jerusalem (Easter+28),
@@ -162,7 +165,7 @@ bahk pins `armenian-lectionary>=2.1.0,<2.2.0`, so it takes 2.2.0, 2.2.1 and 3.0.
   `{id, name, source: {work, date}}`: `name` follows `language`, the Armenian being the
   print's own words; `work` is `haysmavurk` or `chashots`, `date` the Յայսմաւուրք's day
   (`MM-DD`) or `null`. Each is read where its item stands in its service's `items`,
-  `{kind: "non_scripture", index, part, basis}`, `index` pointing into
+  `{type: "non_scripture_reading", index, part, basis}`, `index` pointing into
   `NonScriptureReadings`, which is `[]` on most days. The Sons of Thunder's morning is a
   group whose only item is the repose of St. John, the only group with no scripture
   reading.

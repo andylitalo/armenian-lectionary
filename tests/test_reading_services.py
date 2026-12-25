@@ -314,18 +314,18 @@ class TestTheRegister(unittest.TestCase):
             self.assertEqual(kinds.get(r["service"]), "service", r)
             self.assertIn(r["part"], {""} | {k for k, v in kinds.items() if v == "part"}, r)
             self.assertRegex(r["hour"], r"^(|[1-9]|1[0-2])$", r)
-            self.assertIn(r["rule"], {"rubric", "items", "default", "decided", "reread"}, r)
+            self.assertIn(r["rule"], {"rubric", "office_items", "default", "decided", "reread"}, r)
             self.assertEqual(bool(r["rubric"]), r["rule"] != "default", r)
             self.assertEqual(bool(r["part_rubric"]), bool(r["part"]), r)
 
     def test_the_rules_counts(self):
         # The register's basis for each service, as the schema doc states it.
         self.assertEqual(Counter(r["rule"] for r in self.rows),
-                         {"rubric": 1472, "items": 54, "reread": 50, "default": 12})
+                         {"rubric": 1472, "office_items": 54, "reread": 50, "default": 12})
 
     def test_every_row_resting_on_an_inferred_rule_names_it(self):
         # A row whose service or part rests on an inferred rule says so in its note,
-        # «inferred rule IR-n: …», and names nothing else: IR-13 (rule items), IR-14
+        # «inferred rule IR-n: …», and names nothing else: IR-13 (rule office_items), IR-14
         # (default), IR-15 (an Andastan the print does not place, and the procession
         # requiem readings before it, IR15_PARTS), IR-16 (the
         # Annunciation's seven and their Midday re-read), IR-17 (Palm Sunday's door
@@ -334,7 +334,7 @@ class TestTheRegister(unittest.TestCase):
         # (the Holy Forefathers' Genesis and 1 Samuel, served as the Ճաշոց's excerpts).
         named = Counter()
         for r in self.rows:
-            want = ((["IR-13"] if r["rule"] == "items" else [])
+            want = ((["IR-13"] if r["rule"] == "office_items" else [])
                     + (["IR-14"] if r["rule"] == "default" else [])
                     + (["IR-15"] if r["part"] == "blessing_of_the_fields"
                        and r["line"] not in services.ANDASTAN_PRINTED
@@ -455,7 +455,7 @@ class TestTheRegister(unittest.TestCase):
                 self.assertIn(rule["basis"], BASES, c)
         for x in data.extras:
             self.assertIn(x["service"], catalog["services"], x)
-            self.assertIn(x["basis"], {"rubric", "items", "default", "reread"}, x)
+            self.assertIn(x["basis"], {"rubric", "office_items", "default", "reread"}, x)
 
 
 @unittest.skipUnless(os.path.exists(text.bookwide_path()),
@@ -698,7 +698,7 @@ class TestEveryServedReading(unittest.TestCase):
         for ids in (("eve_of_great_lent",), ("presentation_of_our_lord", "eve_of_great_lent")):
             self.assertEqual(day(*ids)[("Matthew 27.57-61", False)],
                              {"service": "morning", "part": None, "hour": None,
-                              "basis": "items"})
+                              "basis": "office_items"})
         # Easter's evening requiem (p484.065).
         easter = day("resurrection_of_our_lord")
         self.assertEqual(easter[("John 5.24-30", False)],
@@ -776,7 +776,7 @@ FROZEN_IDS = {
 }
 # "inferred": a reading an inferred rule moves out of the service its own row gives it
 # (IR-16, services.ir16), or gives a service no printed row gives it (IR-17, services.ir17).
-BASES = {"rubric", "items", "default", "reread", "inferred"}
+BASES = {"rubric", "office_items", "default", "reread", "inferred"}
 SPAN = ("book", "start_chapter", "start_verse", "end_chapter", "end_verse")
 # The citations that name two ranges (ReadingsRefs' "ranges"): the Song of Songs with its
 # chapter 9 (#79). The source's Daniel/Azariah composite is served as Daniel 3.1-90.
@@ -854,8 +854,8 @@ def _served_services():
 
 
 def readings_of(group):
-    """A ``Services`` group's scripture readings, in order: its items of kind ``reading``."""
-    return [x for x in group["items"] if x["kind"] == "reading"]
+    """A ``Services`` group's scripture readings, in order: its items of type ``reading``."""
+    return [x for x in group["items"] if x["type"] == "reading"]
 
 
 def _readings(services_):
@@ -881,8 +881,8 @@ class TestTheServicesShape(unittest.TestCase):
             for g in sv:
                 self.assertEqual(list(g), ["id", "name", "hour", "items"], ids)
                 for x in g["items"]:
-                    self.assertEqual(list(x), ["kind", "index", "part", "basis"], ids)
-                    self.assertIn(x["kind"], {"reading", "non_scripture"}, ids)
+                    self.assertEqual(list(x), ["type", "index", "part", "basis"], ids)
+                    self.assertIn(x["type"], {"reading", "non_scripture_reading"}, ids)
             indexes = [r["index"] for r in _readings(sv)]
             self.assertTrue(all(0 <= i < len(readings) for i in indexes), ids)
             self.assertEqual(set(indexes), set(range(len(readings))), ids)
@@ -965,7 +965,7 @@ class TestTheServicesShape(unittest.TestCase):
             bases = {r["basis"] for g in sv if g["id"] for r in readings_of(g)}
             self.assertLessEqual(bases, BASES, ids)
             n = _days()[(readings, ids)][0]
-            items_days += n * ("items" in bases)
+            items_days += n * ("office_items" in bases)
             default_days += n * ("default" in bases)
         self.assertLessEqual(items_days, ITEMS_DAYS_CAP)
         self.assertLessEqual(default_days, DEFAULT_DAYS_CAP)
@@ -1406,7 +1406,7 @@ class TestTheEngineServesThem(unittest.TestCase):
         r = self.result(datetime.date(2026, 6, 1))
         self.assertEqual(r["Services"], [
             {"id": "midday", "name": "Midday Office", "hour": None,
-             "items": [{"kind": "reading", "index": k, "part": None, "basis": "rubric"}
+             "items": [{"type": "reading", "index": k, "part": None, "basis": "rubric"}
                        for k in range(4)]}])
 
     def test_varag_and_the_discovery_read_the_mornings_at_midday(self):
@@ -1438,8 +1438,9 @@ class TestTheEngineServesThem(unittest.TestCase):
         self.assertEqual(r["ReadingsRefs"][0]["kind"], "gospel")
         P, B, R, D = "procession", "blessing_of_the_fields", "requiem", "dismissal"
         self.assertEqual(self.shape(r["Services"]), [
-            ("morning", None, [(0, None, "items")] + [(k, P, "items") for k in range(1, 7)]
-             + [(7, B, "items"), (8, R, "items")]),
+            ("morning", None, [(0, None, "office_items")]
+             + [(k, P, "office_items") for k in range(1, 7)]
+             + [(7, B, "office_items"), (8, R, "office_items")]),
             ("midday", None, [(9, None, "rubric"), (2, None, "rubric")]),
             ("evening", 10, [(1, None, "rubric"), (10, None, "rubric"), (0, P, "rubric"),
                              (11, R, "rubric"), (12, B, "rubric"), (13, D, "rubric")]),
@@ -1635,10 +1636,10 @@ class TestTheEngineServesThem(unittest.TestCase):
                     shape = self.shape(r["Services"])
                     morning = [g for g in shape if g[0] == "morning"]
                     self.assertEqual(len(morning), 1)
-                    self.assertEqual(morning[0][2][0], (at, None, "items"))
+                    self.assertEqual(morning[0][2][0], (at, None, "office_items"))
                     if at == 0:
                         self.assertEqual(shape[0], ("morning", None, [
-                            (0, None, "items"), (1, None, "rubric")]))
+                            (0, None, "office_items"), (1, None, "rubric")]))
                         self.assertEqual(refs[1]["citation"], "Matthew 6.22-7.27")
                     else:
                         self.assertEqual(shape[0][0], "night")
@@ -1669,14 +1670,14 @@ class TestTheEngineServesThem(unittest.TestCase):
             r = self.result(datetime.date(2026, 4, 5))
             self.assertEqual(r["Services"], [
                 {"id": None, "name": None, "hour": None,
-                 "items": [{"kind": "reading", "index": k, "part": None, "basis": None}
+                 "items": [{"type": "reading", "index": k, "part": None, "basis": None}
                            for k in range(len(r["ReadingsList"]))]}])
         finally:
             engine._READING_SERVICES = saved
 
     def test_the_reserved_names_are_served_nowhere(self):
         # Reserved (README, forward compatibility; tonatsooyts-reading-services.md):
-        # ``Psalms`` at the top level, the list a 3.1.0 item of kind ``psalm`` points
+        # ``Psalms`` at the top level, the list a 3.1.0 item of type ``psalm`` points
         # into; ``rule`` and ``lines`` on an item (#81); and ``Calendar`` at the top level
         # for facts about the date. No response may use one of them, at any level, for
         # anything else.

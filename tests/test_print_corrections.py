@@ -207,7 +207,7 @@ class TestEtchmiadzinReadsMatthew24AtTheEvening(unittest.TestCase):
             self.assertNotIn(None, [g["id"] for g in r["Services"]], d)
             evening = next(g for g in r["Services"] if g["id"] == "evening")
             self.assertEqual(evening["hour"], 10, d)
-            self.assertIn({"kind": "reading", "index": 5,
+            self.assertIn({"type": "reading", "index": 5,
                            "part": {"id": "blessing_of_the_fields",
                                     "name": "Blessing of the Fields"},
                            "basis": "rubric"}, readings_of(evening), d)
@@ -384,7 +384,7 @@ class TestBunBarekendanReadsTheMyrrhbearersGospel(unittest.TestCase):
             morning = r["Services"][0]
             self.assertEqual(morning["id"], "morning", d)
             self.assertEqual([(x["index"], x["basis"]) for x in readings_of(morning)],
-                             [(0, "items"), (1, "rubric")], d)
+                             [(0, "office_items"), (1, "rubric")], d)
 
     def test_the_source_is_completed_only_in_that_days_shape(self):
         fix = source_corrections.apply_bun_barekendan_myrrhbearers

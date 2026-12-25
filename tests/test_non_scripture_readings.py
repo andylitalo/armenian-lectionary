@@ -3,8 +3,8 @@
 ``docs/sources/non-scripture-readings.tsv`` is the catalog, and
 ``armenian_lectionary/data/non_scripture_readings.json`` its projection
 (``python -m dev.print_pass.non_scripture``). The engine serves each by reference: the day's
-``NonScriptureReadings`` and, in a ``Services`` group's ``items``, an item of kind
-``non_scripture`` at the place the print reads it.
+``NonScriptureReadings`` and, in a ``Services`` group's ``items``, an item of type
+``non_scripture_reading`` at the place the print reads it.
 
 ``TestTheCatalog`` needs nothing. ``TestWhereTheyAreRead`` reuses the sweep of every kind of
 day in 1924-2532 that ``tests/test_reading_services.py`` makes (``services.served_days``),
@@ -35,7 +35,7 @@ WHERE = {
     "hosea_oak_of_shiloh": ("midday", None, "rubric", 2),               # after Exodus 15.23-27
     "jeremiah_hides_the_ark": ("midday", None, "rubric", 4),            # after 2 Samuel 6.12-19
     "death_of_isaiah": ("midday", None, "rubric", 1),                   # after Isaiah 6.1-10
-    "repose_of_john_the_evangelist": ("morning", None, "items", 0),     # a morning of its own
+    "repose_of_john_the_evangelist": ("morning", None, "office_items", 0),  # its own morning
 }
 DAYS_1924_2532 = 609    # each reading, once a year
 DAYS_2001_2027 = 27
@@ -52,13 +52,13 @@ DATES = {
 
 
 def placed_in(group):
-    """``[(place in items, item)]`` for a group's items of kind ``non_scripture``."""
-    return [(k, x) for k, x in enumerate(group["items"]) if x["kind"] == "non_scripture"]
+    """``[(place in items, item)]`` for a group's items of type ``non_scripture_reading``."""
+    return [(k, x) for k, x in enumerate(group["items"]) if x["type"] == "non_scripture_reading"]
 
 
 def strip(result):
-    """``result`` without what #135 adds: ``NonScriptureReadings``, the items of kind
-    ``non_scripture``, and a group only those open."""
+    """``result`` without what #135 adds: ``NonScriptureReadings``, the items of type
+    ``non_scripture_reading``, and a group only those open."""
     out = {k: v for k, v in result.items() if k != "NonScriptureReadings"}
     if "Services" in out:
         out["Services"] = [{**g, "items": readings_of(g)}
@@ -124,7 +124,7 @@ class TestTheCatalog(unittest.TestCase):
         with _Without():
             r = engine.compute_armenian_lectionary(DATES["testament_of_great_friday"])
         self.assertEqual(r["NonScriptureReadings"], [])
-        self.assertTrue(all(x["kind"] == "reading" for g in r["Services"]
+        self.assertTrue(all(x["type"] == "reading" for g in r["Services"]
                             for x in g["items"]))
 
 
@@ -162,7 +162,7 @@ class TestWhereTheyAreRead(unittest.TestCase):
                 # first is read before every reading of its group.
                 after = data[sid].after
                 if after is not None:
-                    self.assertEqual(g["items"][k - 1]["kind"], "reading", ids)
+                    self.assertEqual(g["items"][k - 1]["type"], "reading", ids)
                     self.assertEqual(readings[g["items"][k - 1]["index"]], after, ids)
                 else:
                     self.assertEqual(k, 0, ids)
@@ -174,7 +174,7 @@ class TestWhereTheyAreRead(unittest.TestCase):
         for (readings, ids), (sv, listed) in _served().items():
             for k, g in enumerate(sv):
                 if not readings_of(g):
-                    self.assertEqual([x["kind"] for x in g["items"]], ["non_scripture"], ids)
+                    self.assertEqual([x["type"] for x in g["items"]], ["non_scripture_reading"], ids)
                     opened.add(listed[g["items"][0]["index"]]["id"])
                     # The day's morning, before its Midday (p548.073-089).
                     self.assertEqual((g["id"], g["hour"]), ("morning", None), ids)
@@ -210,8 +210,8 @@ class TestTheShape(unittest.TestCase):
                     for g in r["Services"]:
                         self.assertEqual(list(g), ["id", "name", "hour", "items"])
                         for x in g["items"]:
-                            self.assertEqual(list(x), ["kind", "index", "part", "basis"])
-                    self.assertEqual(sum(x["kind"] == "non_scripture" for g in r["Services"]
+                            self.assertEqual(list(x), ["type", "index", "part", "basis"])
+                    self.assertEqual(sum(x["type"] == "non_scripture_reading" for g in r["Services"]
                                          for x in g["items"]), 1)
                     with _Without():
                         self.assertEqual(strip(r), strip(engine.compute_armenian_lectionary(
@@ -235,7 +235,7 @@ class TestTheShape(unittest.TestCase):
     def test_a_day_without_one(self):
         r = engine.compute_armenian_lectionary(datetime.date(2026, 6, 1))
         self.assertEqual(r["NonScriptureReadings"], [])
-        self.assertEqual([x["kind"] for g in r["Services"] for x in g["items"]],
+        self.assertEqual([x["type"] for g in r["Services"] for x in g["items"]],
                          ["reading"] * 4)
 
     def test_it_follows_the_first_place_of_its_reading(self):
@@ -260,7 +260,7 @@ class TestTheShape(unittest.TestCase):
         index = [x["printed"] for x in r["ReadingsRefs"]].index("John 12.12-23")
         evening = next(g for g in r["Services"] if g["id"] == "evening")
         places = [k for k, x in enumerate(evening["items"])
-                  if x["kind"] == "reading" and x["index"] == index]
+                  if x["type"] == "reading" and x["index"] == index]
         self.assertEqual(len(places), 2)
         self.assertEqual([(k, x["index"]) for k, x in placed_in(evening)],
                          [(places[0] + 1, 0), (places[0] + 2, 1)])
