@@ -565,12 +565,10 @@ for s in reading["Services"]:
   Galatians 6.14 (p492.039–042): once psalms are served, only `order` can say which of the
   two items that are not readings comes first. The Sons of Thunder is the same case
   (p548.084–086).
-- **The Sons of Thunder's morning is a new group** with `readings: []`: the day prints no
-  morning scripture reading, only the repose of St. John. A client that finds groups by
-  `id` sees nothing change; one that takes a group by its position, or assumes `readings`
-  is never empty, will.
-- Nothing else changes: without the two keys and that group, every response of 1924–2532
-  is as before, in both languages.
+- **The Sons of Thunder's `Services` is `morning`, then `midday`.** The morning has
+  `readings: []`: the day prints no morning scripture reading, only the repose of St. John.
+  It is the only group in 1924–2532 with no readings, so find groups by `id`, and do not
+  assume `readings` is never empty.
 - Where each is read, the print's lines, and which identifications are inferences (the
   «Կտակ» as the Ճաշոց's homily, by position) are in
   [`tonatsooyts-reading-services.md`](docs/sources/tonatsooyts-reading-services.md#readings-the-print-appoints-that-are-not-scripture);

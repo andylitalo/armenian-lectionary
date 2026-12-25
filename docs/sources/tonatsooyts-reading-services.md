@@ -273,17 +273,16 @@ psalms are served only `order` can say which of the two items that are not readi
 first. The Sons of Thunder is the same case (the psalm «Դա՛րձ անձն իմ», then the reading,
 p548.078–086).
 
-**The Sons of Thunder's morning is a new group.** That day prints no morning scripture
-reading, so until now its `Services` held only `midday`. Its morning now comes first, with
-`readings: []` and the repose of St. John in `non_scripture_readings`. A client that finds
-a group by its `id`, as the rules above ask, sees nothing change; one that takes a group
-by its position, or assumes `readings` is never empty, will (a soft change). It is the
-only group in 1924–2532 with no readings.
+**The Sons of Thunder's morning is a group with no readings.** That day prints no morning
+scripture reading, so its `Services` is `morning`, with `readings: []` and the repose of
+St. John in `non_scripture_readings`, then `midday`. It is the only group in 1924–2532
+with no readings: find a group by its `id`, as the rules above ask, and do not assume
+`readings` is never empty.
 
-Nothing else moves: every `index` and every list served before is unchanged. Stripping the
-two keys, and the Sons of Thunder's new group, leaves every response of 1924–2532, in both
-languages, as it was (`tests/test_non_scripture_readings.py` checks it on every kind of
-day).
+The two keys add to the scripture readings and change none of them: stripping them, and
+the Sons of Thunder's morning group, leaves every response of 1924–2532, in both
+languages, what it would be without them (`tests/test_non_scripture_readings.py` checks it
+on every kind of day).
 
 | | id | Lines | Day | Service, part; place | `name` (en / hy) | `source` |
 |---|---|---|---|---|---|---|
