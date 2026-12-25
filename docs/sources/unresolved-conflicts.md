@@ -28,11 +28,12 @@ God is read alone (IR-18, adopted 2026-12-22), and so is the Conception on a Wed
 (IR-19, adopted 2026-12-23). A Saturday is not a fast weekday in the print's structure (§13).
 
 The two stances pull against each other, and the maintainer recorded this as a real
-conflict of interpretation (2026-12-22). Keep-by-default governs the Sundays and Lazarus
-Saturday: there the print is silent and the day's readings are kept. IR-12 governs the
-fast weekdays: there the print is just as silent and the day's readings are not kept. No
-sentence of the print separates the two cases. What separates them is the print's
-structure and the outside precedent (§13, and IR-12 in `inferred-rules.md`).
+conflict of interpretation (2026-12-22). Keep-by-default applies to the Sundays and
+Lazarus Saturday only: there the print is silent and the day's readings are kept. IR-12
+governs the fast weekdays: there the print is just as silent and the day's readings are not
+kept. No sentence of the print separates the two cases, and the canons' wording does not
+either. What separates them is the outside precedent and the Second Volume's move of
+Jonah off February 14 (p622.060 → p622.062; §13, and IR-12 in `inferred-rules.md`).
 
 **Order.** The readings are listed in the order of the offices. Since 3.0.0 the response
 gives each reading its service (`Services`). So where the feast's readings and the day's are
@@ -532,12 +533,16 @@ are governed by the Annunciation's canon (p487.009–028), with IR-11 for Lazaru
 services, not on the fasting: the print speaks of "the Saturdays of this fast"
 (p467.042–046), and all seven Օրացոյց editions number the Saturdays of Lent as days of
 Lent.
-Also outside the survey are three kinds of day. First, the weekdays of the Fast of the
-Catechumens. Only the Friday has a reading, Jonah 1.1–4.11 (p463.086–p464.002), and when
-February 14 is that Friday the Second Volume moves Jonah to the 13th: «13. Եշ. …
-Յիշատակ Յովնանու մարգարէին», then «14. Ուր. … Պահոց. Տեառնընդառաջ» (p622.060–062). The
-print moves the fast reading off the day rather than reading it with the feast
-(2025-02-14: both calendars print the feast alone, and Jonah on the 13th). Second, the
+The Friday of the Fast of the Catechumens is surveyed in a row of its own. Only that Friday
+of the fast has a reading, Jonah 1.1–4.11 (p463.086–p464.002), and when February 14 is
+that Friday (27 days in 1924–2532) the Second Volume moves Jonah to the 13th: «13. Եշ. …
+Յիշատակ Յովնանու մարգարէին» (p622.060), then «14. Ուր. … Պահոց. Տեառնընդառաջ»
+(p622.062). The print moves the fast reading off the day rather than reading it with the
+feast. So the print settles that day itself, and it is the nearest printed case IR-12
+rests on. Keep-by-default applies to the Sundays and Lazarus Saturday only (IR-5, IR-7,
+IR-10, IR-11); it does not reach any day in this section.
+Outside the survey are three kinds of day. First, the Monday to Thursday of the Fast of
+the Catechumens, which have no reading. Second, the
 Monday, Tuesday and Thursday of St. James of Nisibis's fast, which are saints' days («…
 բայց տօնք լինին», p546.022–023; Monday p546.024–036, Tuesday p546.037–050, Thursday
 p546.057–067; 2025-12-09, a Tuesday: both calendars print the feast alone; IR-18). Third,
@@ -568,6 +573,7 @@ and is not counted.
 
 | Day type | Antelias | Etchmiadzin |
 |---|---|---|
+| Presentation on the Friday of the Fast of the Catechumens (Jonah moved to the 13th, p622.060 → p622.062) | feast alone: 2025 | feast alone: 2014, 2025 |
 | Presentation on a Wednesday or Friday before Lent | pair, the day's first: 2020 | feast alone: 2020 |
 | Presentation on a weekday of Lent | pair, the day's first: 2024 | feast alone: 2013, 2024; uncited: 2018 |
 | Annunciation on a weekday of Lent | pair, the day's first: 2022, 2025 | feast alone: 2014, 2025; uncited: 2017, 2022 |
@@ -576,19 +582,22 @@ and is not counted.
 | Presentation of the Virgin on a weekday of Advent's first week | pair, the day's first: 2022, 2023, 2024, 2025 | feast alone: 2013, 2014, 2016, 2019, 2022, 2023; pair: 2024, 2025 (the feast's readings in the morning office, the day's at the Liturgy); uncited: 2017, 2018 |
 | Conception on a Wednesday of St. James's fast | feast alone: 2020 | feast alone: 2015, 2020 |
 | Conception on a Friday of Advent | feast alone: 2022 | feast alone: 2016, 2022 |
-| **Where the print is silent** (first three rows) | **pair 4, feast alone 0** | **pair 0, feast alone 5** (8 with the uncited) |
+| **Where the print is silent, or moves the day's reading** (first four rows) | **pair 4, feast alone 1** | **pair 0, feast alone 7** (10 with the uncited) |
 | **Where the print keeps the day's** (the other rows) | **pair 8, feast alone 3** | **pair 2, feast alone 17** |
 
 Constantinople 2021, the one edition of that See read (2026-12-23), has one day of this
 table: 2021-09-08, the Birth of the Virgin on a weekday of the Holy Cross fast, where it
 reads the pair, the feast at the morning office and the day's pair at Midday.
 
-Beside the tally, not in it: Antelias 2025-02-14, the Friday of the Fast of the
-Catechumens, prints the feast alone. That is the Friday whose Jonah the Second Volume moves
-to the 13th (p622.060–062), so it is not a fast weekday with readings of its own.
+The Friday of the Fast of the Catechumens is in the tally: Antelias 2025-02-14 and
+Etchmiadzin 2014-02-14 and 2025-02-14 print the feast's four alone, and each prints Jonah
+on the 13th (Antelias cites it, Jonah 1.1–4.11; Etchmiadzin names the Book of Jonah,
+uncited). So Antelias's tally on the first four rows is pair 4 (the print silent),
+feast alone 1 (the Second Volume moving Jonah).
 
 Antelias keeps the pair on every weekday of the Holy Cross fast and of Advent's first week
-(8 of 8), and on every day where the print is silent (4 of 4). It prints the feast alone on
+(8 of 8), and on every day where the print is silent (4 of 4); where the Second Volume
+moves Jonah off the feast's day it reads the feast alone (1 of 1). It prints the feast alone on
 a Wednesday of St. James's fast (2020-12-09) and on the running Fridays (2022-12-09,
 2023-09-08). Etchmiadzin prints the feast alone on every day of these types where it cites
 readings, except November 21 in 2024 and 2025. On those two days it reads the feast's
