@@ -462,7 +462,10 @@ for s in reading["Services"]:
   them, never inside them. The names `Psalms` (top level), and `psalms` and `order` (in a
   `Services` group) are reserved for them. `Psalms` will hold the psalmody whatever its
   book, a canticle from Luke included. An item in a new key may have no Bible reference
-  (a refrain, a hymn text that is not scripture). No response uses a reserved name today
+  (a refrain, a hymn text that is not scripture). `Calendar` (top level) is reserved for
+  facts about the date (whether it is a fast day and which fast; more may follow): one
+  object with snake_case keys. A fact about one observance comes as a new key in its
+  `Observances` entry, never in `Calendar`. No response uses a reserved name today
   (`tests/test_reading_services.py`). The print also appoints seven readings that are not
   scripture (a «Կտակ», probably a homily; a letter; two Deaths from the Յայսմաւուրք; two prophet readings "not
   in the Bible"; the repose of St. John); 3.0.0 does not serve them, and they are

@@ -84,7 +84,8 @@ Every item here can break a consumer. What to do:
 - **New keys** (`Services`, `Version`, and `ReadingsRefs`' `kind`, `ranges`, `printed`,
   `mid_verse`, `alignment`). A client that rejects unknown keys must accept them. The
   forward-compatibility rules are in the README: skip keys you do not know, and expect
-  enum values to grow.
+  enum values to grow. The names `Psalms`, `psalms`, `order`, `rule`, `lines` and
+  `Calendar` are reserved for later 3.x additions.
 
 ### For bahk
 

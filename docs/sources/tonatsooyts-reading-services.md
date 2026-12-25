@@ -200,8 +200,11 @@ it. Both come with #81 and its approved follow-up.
   rubrics, and a service's full order, never inside these three lists. The names `Psalms`
   (top level), and `psalms` and `order` (in a group) are reserved for them; `Psalms` will
   hold the psalmody whatever its book, a canticle from Luke included. An item in a new key
-  may have no Bible reference (a refrain, a hymn text that is not scripture). No response
-  uses a reserved name today (`tests/test_reading_services.py`,
+  may have no Bible reference (a refrain, a hymn text that is not scripture).
+  `Calendar` (top level) is reserved for facts about the date (whether it is a fast day
+  and which fast; more may follow): one object with snake_case keys. A fact about one
+  observance comes as a new key in its `Observances` entry, never in `Calendar`. No
+  response uses a reserved name today (`tests/test_reading_services.py`,
   `test_the_reserved_names_are_served_nowhere`).
 - **A group may have no readings, and new groups may appear** on a day, in the day's order,
   between the ones served today (a morning office with only psalms and hymns; a day with no
@@ -705,7 +708,7 @@ new parameter, under the forward-compatibility rules above; none changes what 3.
 | A psalm in every service | not served (issue #88) | `Psalms`, and `psalms` in a group (reserved) |
 | One chapter per item | a reading may cross a chapter; the client splits it by its own Bible's verse counts | a new key with per-chapter pieces |
 | RSV numbering (Catena's Bible) | `alignment` under `en` is the KJV's | a new parameter or a new `numbering` value, never a change to `en` |
-| A date-level "is this a fast day" | `is_fast` marks an observance, not the date | a new key (the `Calendar` of PR #16) |
+| A date-level "is this a fast day" | `is_fast` marks an observance, not the date | `Calendar` (reserved, top level) |
 | The service and part ids and names without sweeping dates | in the wheel (`data/service_catalog.json`) and the repository (`service-catalog.tsv`), not in the hosted API | a new endpoint |
 
 ## Where this differs from Companion

@@ -513,8 +513,8 @@ Working rules:
 
 - **A new observance attribute is a new key in the entry, never a new top-level field.**
   If it answers a question about one canon, it goes here; if it is a fact about the *date*,
-  it belongs in the `Calendar` object of PR #16 instead (weekday, `Is Sunday`,
-  `Is Fast Day`, fast context). The test is whether the fact would change if you deleted
+  it belongs in the reserved top-level `Calendar` object instead (`weekday`, `is_sunday`,
+  `is_fast_day`, fast context). The test is whether the fact would change if you deleted
   one of the day's observances.
 - **Never collapse independent marks into one `kind` enum.** `is_fast` and `is_comm`
   overlap on 7 ids; an enum would re-impose the false exclusivity that made "the
@@ -613,7 +613,7 @@ and a commemoration are both true, of different components.
 So `any(o["is_fast"] for o in Observances)` is not "today is a fast". Deciding whether the
 *date* is a fast needs the precedence rules for a feast and a fast colliding on one day,
 which this engine does not implement — consumers that need it (bahk does) have their own,
-and PR #16's `Calendar` object is where such a date-level fact would belong. Split over the
+and the reserved top-level `Calendar` object is where such a date-level fact would belong. Split over the
 supported range: 3,351 days where every observance is a fast, 695 where some are, 5,815
 where none is.
 
