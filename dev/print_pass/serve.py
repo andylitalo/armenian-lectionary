@@ -15,7 +15,8 @@ A row's ``rule``:
 - ``print``: the print's citation, in its own numbering. The default.
 - ``misprint``: errata section 1 (``text.MISPRINTS``); the citation as meant.
 - ``decided``: a maintainer's decision other than the print's number (``DECIDED``).
-- ``hold``: waits for a source the maintainer is reading; the source's citation is kept.
+- ``hold``: waits for a source the maintainer is reading; the source's citation is kept (no
+  line does now).
 - ``excerpt``: the print gives the outer bounds of excerpts (the Holy Forefathers).
 - ``no-end``: the print gives the first verse only (no line does now: every printed citation
   has its end).
@@ -58,11 +59,7 @@ _ADDITION_NOTE = ("the 1895 Grabar numbers this a second 8:1-6 after 8:14; serve
 
 # The maintainer's holds: the source's citation stays until the question is settled. Keyed
 # on the line, or on (line, the source's citation) where only one of a line's readings waits.
-HOLDS = {
-    "p541.036-037": "Luke 8.40 «… վ. 47. ՚ի խաղաղութիւն»: the words close 8:48 in every "
-                    "witness, and the Ճաշոց reads to 8:48 too (2026-12-21); whether «47» is "
-                    "a misprint waits for the numbering decision held for the Ճաշոց OCR",
-}
+HOLDS: dict[str | tuple[str, str], str] = {}
 
 # Decisions other than the print's number: line -> (citation served, why).
 DECIDED = {

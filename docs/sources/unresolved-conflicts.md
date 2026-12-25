@@ -409,11 +409,11 @@ the print's rubric, the Ճաշոց, Antelias and Constantinople does not change 
 it where the print cites it:
 
 - at Easter, John 20.1–18, "the last section" (p483.010–012), first in `ReadingsList`, in
-  `Services`' `morning` with basis `items` (the evening office reads it, index 0, again,
+  `Services`' `morning` with basis `office_items` (the evening office reads it, index 0, again,
   basis `rubric`);
 - from 3.0.0, on the Bun Barekendan, Matthew 27.57–61 (p466.045–047), #85's first step. It
   is first in `ReadingsList`, before the morning Gospel Matthew 6.22–7.27, in `morning` with
-  basis `items` (IR-13: it follows the Blessing, «Ահ. դկ.», p466.044). The site lacks it on
+  basis `office_items` (IR-13: it follows the Blessing, «Ահ. դկ.», p466.044). The site lacks it on
   all 26 cached Bun Barekendans; on the 24 that are not the Presentation it is added when
   the cache is read (`dev/source_corrections.apply_bun_barekendan_myrrhbearers`). When the Presentation falls
   on the Bun Barekendan (IR-7; 24 days in 1924–2532, 2010 and 2021 in the cache), it is read

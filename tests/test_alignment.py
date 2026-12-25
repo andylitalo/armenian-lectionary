@@ -19,6 +19,7 @@ from armenian_lectionary.alignment import PrintAlignment  # noqa: E402
 from armenian_lectionary.print_citations import printed_readings  # noqa: E402
 from dev.print_pass import align, align_project  # noqa: E402
 from dev.print_pass.serve import source_citation  # noqa: E402
+from tests.test_reading_services import readings_of  # noqa: E402
 
 SPAN = ("start_chapter", "start_verse", "end_chapter", "end_verse")
 RANGE_KEYS = ("usfm", *SPAN, "numbering", "fit")
@@ -92,7 +93,7 @@ class TestTheResponse(unittest.TestCase):
         self.assertEqual((ref["citation"], ref["printed"]), ("Matthew 27.35-50", "Matthew 27.36-50"))
         self.assertEqual((ref["start_chapter"], ref["start_verse"], ref["end_verse"]), (27, 35, 50))
         self.assertEqual(_ranges(ref), [("MAT", 27, 35, 27, 50, "kjv", "exact")])
-        (group,) = [g for g in got["Services"] if i in [r["index"] for r in g["readings"]]]
+        (group,) = [g for g in got["Services"] if i in [r["index"] for r in readings_of(g)]]
         self.assertEqual(group["id"], "evening")
 
     def test_daniel_is_one_reading_with_two_english_ranges(self):
@@ -141,7 +142,7 @@ class TestTheResponse(unittest.TestCase):
             got = _day(iso)
             n = len(got["ReadingsRefs"])
             self.assertEqual(n, len(got["ReadingsList"]), iso)
-            self.assertEqual({r["index"] for s in got["Services"] for r in s["readings"]},
+            self.assertEqual({r["index"] for s in got["Services"] for r in readings_of(s)},
                              set(range(n)), iso)
 
 

@@ -32,6 +32,7 @@ that governs it.
 | [`sources/print-serve.tsv`](sources/print-serve.tsv) | Տօնացոյց, every printed line whose own day the source serves with another citation | The print's citation served in place of the source's (`from` → `to`), with the rule and the evidence (columns below). Written by `python -m dev.print_pass.serve --draft` from the decisions in `dev/print_pass/serve.py`; `python -m dev.print_pass.serve` projects it into `armenian_lectionary/data/print_citations.json`, which `ReadingsRefs[].printed` serves. `tests/test_print_serve.py` checks it. (#78) |
 | [`sources/print-alignment.tsv`](sources/print-alignment.tsv) | Տօնացոյց, each served reading's words in the 1895 Grabar Bible, the KJV and Nor Ejmiatsin | Each printed reading's 1895 base (served in `ReadingsList` and `ReadingsRefs[].citation`), its mid-verse flags and its ranges in the KJV's and Nor Ejmiatsin's numbering, each with a fit. Drafted by `python -m dev.print_pass.align --draft` and reviewed by hand; `python -m dev.print_pass.align_project` projects it into `armenian_lectionary/data/print_alignment.json`. `tests/test_print_alignment.py` and `tests/test_alignment.py` check it. (#78) |
 | [`sources/reading-services.tsv`](sources/reading-services.tsv), [`sources/service-catalog.tsv`](sources/service-catalog.tsv) | Տօնացոյց, Vol. I, pp. 457–551 (line ids of the grabar-ocr book-wide run) | Every printed reading with the `service`, `part` and `hour` its rubrics give it, the rubric line, its printed day, and the readings a rubric reads again; and the service and part ids with their English and Armenian names. Written by `python -m dev.print_pass.services --draft` from the book text and the decisions in `dev/print_pass/services.py`; `python -m dev.print_pass.services` projects them into `armenian_lectionary/data/reading_services.json` and `service_catalog.json`. `tests/test_reading_services.py` re-drafts the register where the book text is present, and sweeps 1924–2532 for a service on every served reading. (#80) |
+| [`sources/non-scripture-readings.tsv`](sources/non-scripture-readings.tsv) | Տօնացոյց, the seven readings it appoints that are not scripture (line ids of the grabar-ocr book-wide run; the Ճաշոց by line id only) | Each reading's id, names and source, the day and the place in `Services` it is read (`NonScriptureReadings`, and an item of type `non_scripture_reading` in the service's `items`; #135), with the evidence. Projected to `armenian_lectionary/data/non_scripture_readings.json` by `python -m dev.print_pass.non_scripture` |
 | [`sources/second_volume_index.md`](sources/second_volume_index.md) | Տօնացոյց Second Volume, pp. ~555–643 | Per-year-type "Roman cycle" calendars: saint groups (preface §6), the floating-feast list (§7), leap-year rules. Coverage: **42/50** non-validated days (and **22/22** floating saints) are named in the Second Volume. Plus the section→calendar-letter index (`second_volume_index.csv`) and how to verify/label it. |
 
 ### Register columns
@@ -65,7 +66,7 @@ serves a citation other than the one printed there.
 | `date` | the first date in 1924–2532 that serves it |
 | `from` | the source's citation, in the source's book heads |
 | `to` | what is served from 3.0.0 as `printed`; empty for a `piece` |
-| `rule` | `print` (the print's citation, the default), `misprint` (errata §1: the citation as meant), `decided` (a maintainer's decision), `hold` (the source's citation, kept while a source is read), `excerpt` (the print gives the outer bounds of excerpts, the Holy Forefathers: IR-21), `piece` (a reading the source serves apart that the print reads inside another of the day's; not served). `no-end` (the print gives the first verse only) is defined, and no row has it now |
+| `rule` | `print` (the print's citation, the default), `misprint` (errata §1: the citation as meant), `decided` (a maintainer's decision), `excerpt` (the print gives the outer bounds of excerpts, the Holy Forefathers: IR-21), `piece` (a reading the source serves apart that the print reads inside another of the day's; not served). `hold` (the source's citation, kept while a source is read) and `no-end` (the print gives the first verse only) are defined, and no row has either now |
 | `partial` | where the print starts or ends inside a verse (the whole verse is served) |
 | `note` | the evidence and the decision |
 
@@ -94,13 +95,28 @@ and one per reading a rubric reads again.
 | `day` | the line that opens its printed day |
 | `service`, `part`, `hour` | the service id, the part id (empty if none) and the hour, from [`service-catalog.tsv`](sources/service-catalog.tsv) |
 | `rubric`, `part_rubric` | the line that sets the service and hour, and the line that sets the part |
-| `rule` | what sets the service, served as `basis`: `rubric` (a service word or a stated gathering), `items` (morning-office items, no service word: IR-13), `default` (a Liturgy's readings with no rubric: IR-14), `reread` (a rubric that reads another service's readings again) |
+| `rule` | what sets the service, served as `basis`: `rubric` (a service word or a stated gathering), `office_items` (morning-office items, no service word: IR-13), `default` (a Liturgy's readings with no rubric: IR-14), `reread` (a rubric that reads another service's readings again) |
 | `repeat_of` | for a `reread` row, or a reading printed twice in a day: the line of the reading read again |
 | `note` | why, where a row needs it, and «inferred rule IR-n: …» for each inferred rule the row rests on; not served |
 
 [`service-catalog.tsv`](sources/service-catalog.tsv) has one row per id: `id`, `kind`
 (`service` or `part`), `hy` and `en` (the names served), `book` (the print's word) and
 `note`.
+
+[`non-scripture-readings.tsv`](sources/non-scripture-readings.tsv), a catalog reviewed by
+hand rather than a register drafted from the text, has one row per reading that is not
+scripture:
+
+| Column | Meaning |
+|---|---|
+| `id`, `en`, `hy` | the id and the names served (`hy`: the print's own words) |
+| `work`, `date` | the served `source`: `haysmavurk` or `chashots`, and the Յայսմաւուրք's day (`MM-DD`), empty for the Ճաշոց |
+| `ids` | the observance ids that pick out its day, `\|`-joined |
+| `service`, `part`, `basis` | where it is read, as on a `Services` item |
+| `after` | the printed citation of the service's reading it follows; empty for first. Not served: it sets the item's place in the group's `items` |
+| `lines`, `rubric` | the print's lines, and the line that sets the service; not served |
+| `chashots` | the Ճաշոց PDF's lines, by id only; not served |
+| `kind`, `note` | `homily`, `letter`, `life` or `prophecy`, and the evidence; not served |
 
 ### Per-year observance tables
 

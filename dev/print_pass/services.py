@@ -10,7 +10,7 @@
 ``service`` it is read in, the ``part`` of that service where the book names one with
 readings of its own, the ``hour`` the book says the service starts, and the ``rubric`` line
 that sets its service and hour (``part_rubric``: its part). ``rule`` says what sets the
-service: ``rubric``, ``items``, ``default`` or ``reread``. ``day`` is the line that opens
+service: ``rubric``, ``office_items``, ``default`` or ``reread``. ``day`` is the line that opens
 the printed day the reading belongs to. ``note`` says why where a row needs it, and names
 each inferred rule the row's service or part rests on, «inferred rule IR-n: …»
 (``inferred_rules``; ``docs/sources/inferred-rules.md``). It is
@@ -31,7 +31,7 @@ The rules, in the order the text is read (the book's order: ``BOOK_PLACE``):
 - a day's heading (a weekday, an ordinal day or a canon's title at the start of a line, and
   ``DAY_STARTS``) clears the service. A reading after a heading and before any service word
   is ``morning`` if a morning-office item comes first («ահ.», «Հարց», «Մեծ.», «Մկք.»,
-  «Իւղաբերից աւետարան»; rule ``items``), else ``midday`` (rule ``default``). Such an item
+  «Իւղաբերից աւետարան»; rule ``office_items``), else ``midday`` (rule ``default``). Such an item
   after the night or the evening starts the morning. But where the day then prints a Liturgy's Apostle or Alleluia and no
   «Ճաշու» or «Առաւօտու» follows, those readings are ``midday`` (rule ``default``);
 - parts: «՚ի թափօր» opens the ``procession``; Psalm 129 («ՃԻԹ») opens the ``requiem``,
@@ -451,7 +451,7 @@ def inferred_rules(row: dict, part_by_ir15: bool = False) -> list[tuple[str, str
     draft's ``andastan`` event leaves in that part (``Assigned.part_by_ir15``)."""
     out = []
     reread = row["rule"] == "reread"
-    if row["rule"] == "items":
+    if row["rule"] == "office_items":
         out.append(("IR-13", "the service"))
     elif row["rule"] == "default":
         out.append(("IR-14", "the service"))
@@ -531,7 +531,7 @@ class Assigned:
     hour: int | None
     rubric: str         # the line that sets the service and hour ("" for a default)
     day: str
-    basis: str          # rubric, items or default: what sets the service
+    basis: str          # rubric, office_items or default: what sets the service
     part_rubric: str = ""   # the line that sets the part
     # A reading of an open part (a procession, a requiem) printed before the last psalm
     # before the signing of the fields, or with no psalm after the part opens: IR-15 keeps
@@ -565,7 +565,7 @@ class _State:
             a = Assigned(self.service, self.part, self.hour, self.rubric, self.day, "rubric",
                          self.part_line)
         elif self.items:
-            a = Assigned("morning", self.part, None, self.items, self.day, "items",
+            a = Assigned("morning", self.part, None, self.items, self.day, "office_items",
                          self.part_line)
             self.by_items.append(a)
         else:
