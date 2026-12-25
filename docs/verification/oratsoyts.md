@@ -347,7 +347,7 @@ set; Antelias 2020 and 2024, and Constantinople 2021, read the second canon's Go
 
 The engine keeps IR-2 (decision 5, kept on 2026-12-23). IR-2's write-up records this
 counter-precedent. Gordius's own set is read beside the first canon's from 3.0.0 (IR-24,
-issue #103), and whether every joined day should read the second canon's Gospel is issue #136. The 2021 and 2022 editions also
+issue #103), and whether every joined day should read the second canon's Gospel was issue #136 (decided 2026-12-25: IR-2 kept). The 2021 and 2022 editions also
 depart in 5.2; the 2023 edition looks like a revised text.
 
 ### 5.2 A Barekendan Sunday reads the Barekendan's proper, whatever its number
@@ -750,8 +750,8 @@ readings:
 So, for #136:
 - **Constantinople 2021 reads the last-named canon's Gospel with the first canon's books
   on every joined day of its year** (six), with no exception.
-- **Antelias 2024 does so on two of four** (Cyricus, Vahan), reads the first canon's set on
-  one (Hipparchus), and is ambiguous on the fourth (Gennaro).
+- **Antelias 2024 does so on two of five** (Cyricus, Vahan), reads the first canon's set on
+  two (Hipparchus, Juliana), and is ambiguous on the fifth (Gennaro).
 - **Etchmiadzin never reads the second canon's Gospel.** On January 18 it reads Anton's
   set (2014, as 2020 and 2025, 5.1), on August 1, 2015 the first canon's. Its one departure
   is the other way: on December 5, 2015 it reads the second canon's whole set, the joined
@@ -760,7 +760,8 @@ So, for #136:
   Saturday but Ս (p559.070, p575.024, p590.016, p605.021). A question the print does not
   settle (which canon a joined day reads); Etchmiadzin's own editions disagree.
 
-IR-2 is kept as adopted; this is evidence for #136, not a decision.
+IR-2 is kept as adopted. This was the evidence for #136, decided 2026-12-25: IR-2 is
+kept, following the Mother See (IR-2's write-up in `../sources/inferred-rules.md`).
 
 ### 8.7 The first days of the Nativity fast
 
@@ -808,15 +809,19 @@ No change.
 ### 8.9 Decisions
 
 None. No difference is the engine's error, and no print misprint the engine follows turned
-up. This check does not edit `../sources/unresolved-conflicts.md` or IR-2's write-up; these
-questions go to them in a later change:
-- which canon a joined saints' day reads (8.6; IR-2, issue #136);
-- how the first days of the Nativity fast are counted (8.7; Etchmiadzin 2016 and 2019);
+up. The questions this check leaves open are recorded in
+[`unresolved-conflicts.md`](../sources/unresolved-conflicts.md) (UC below):
+- which canon a joined saints' day reads (8.6): decided 2026-12-25, IR-2 kept (issue #136;
+  IR-2's write-up in `../sources/inferred-rules.md`, and UC row 15);
+- how the first days of the Nativity fast are counted (8.7; Etchmiadzin 2016 and 2019):
+  UC §15;
+- the Genocide martyrs' readings on April 24 (8.8): UC §16;
 - the Annunciation in the Fifty Days (8.8; the editions split between the feast's
-  readings, the day's and both);
-- Etchmiadzin 2013–2016's Sundays after the Transfiguration (8.4) and its Barekendan
-  Sundays (8.5), practice that departs from the print's rubric;
-- Constantinople 2021's rubric-only days (8.8).
+  readings, the day's and both): UC §17;
+- Etchmiadzin 2013–2016's Sundays after the Transfiguration (8.4): UC §18;
+- the Barekendan Sundays (8.5, 5.2), practice that departs from the print's rubric: UC §19;
+- Constantinople 2021's rubric-only days (8.8): UC §20. It cites the morning readings the
+  engine serves, and at Midday the print's rubric to read them again.
 
 Issue #117's other items: Exodus 15.22 is settled by the Ճաշոց; Obadiah 1.20 (p518.091) is
 settled (the print's number, read as the 1895 base 1:21); issue #103 is closed by IR-24.
