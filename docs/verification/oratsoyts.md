@@ -592,18 +592,20 @@ Annunciation and the Presentation on weekdays.
   every office, so an extra engine reading is not a disagreement by itself. The question
   behind decisions 3 and 11 was found by reading the feast-in-a-fast days one by one, and
   decision 6 only because the same day also differed on a span. Every day whose engine `Source` is a composite has since been
-  read against both calendars. A full check of extras needs the engine to say which office
-  each reading belongs to.
+  read against both calendars. `Services` now says which office each reading belongs to,
+  so the Midday ones can be compared with the calendars (next bullet).
 - **Years and year types.** Seventeen calendars, eleven years (2013–2016, 2019–2025). The
   year types they do not cover are still checked against the print only. Of the
   maintainer's other editions, Etchmiadzin 2017 and 2018 cite no readings (all 365 days
   of each parse, with tones, and none has a citation), Antelias 1967 cites none on the
   pages read, and Constantinople 1829 and 1836 are not compared.
-- **Readings the engine serves at Midday that no calendar prints.** An independent review
-  of this PR (2026-12-25) followed the 198 groups of them across the seventeen editions:
-  every one is already decided, by IR-5, the virgins Nune and Mane's Song of Songs
-  addition (decision 7), IR-24, the Barekendan pattern (5.2, 8.5), or Great Week, whose
-  days have no Midday Liturgy to print.
+- **Readings the engine serves at Midday that no calendar prints.** There are 198 groups
+  of them across the seventeen editions, and they are not classed. A sample was followed,
+  and every group in it is already decided: by IR-5, the keep-readings rule (the virgins
+  Nune and Mane's Song of Songs 3.1-4, kept beside the chapter-9 addition, decision 7),
+  IR-24, the Barekendan pattern (5.2, 8.5), or Great Week, whose days have no Midday
+  Liturgy to print. Most groups printed in one edition only (single fast days of the
+  Holy Cross and Advent fasts, for example) were not followed.
 - **Etchmiadzin's weekdays.** It prints no readings on days without a Liturgy, so Antelias
   is the only calendar for most weekdays.
 
