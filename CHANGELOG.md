@@ -44,10 +44,12 @@ Every item here can break a consumer. What to do:
   `S3Y 1:1-68`.
 - **A citation may name several ranges** (`Malachi 4.5-6, Malachi 4.4`, the Lamentations and
   Song centos): they are in `ranges`, and the entry's top-level span is `ranges[0]` only.
-  8,535 days (378) have such an entry. Read `ranges`, or fetch by `alignment`.
-- **The Song of Songs has a chapter 9**, the Armenian addition after 8:14, which no English
-  Bible has: 3,654 days (162). Its alignment ranges say `numbering: "grabar"`. Do not fetch
-  them from a KJV or NKJV source.
+  8,535 days (378) have such an entry. `ranges` lists the pieces in the 1895's numbering;
+  fetch text by `alignment` (the KJV's ranges from an `en` response, Nor Ejmiatsin's from
+  `hy`), skipping entries whose `numbering` is `"grabar"`.
+- **The Song of Songs has a chapter 9**, the Armenian addition after 8:14, which neither an
+  English Bible nor Nor Ejmiatsin has: 3,654 days (162). Its alignment ranges say
+  `numbering: "grabar"`. Do not fetch them from any of these sources.
 - **Readings are added, dropped and reordered on some days**, so positions shift. A client
   that persists readings by position must re-sync those days. In 2001–2027, 112 days serve
   more readings, 31 fewer, and 104 the same readings in another order (2,546, 697 and 2,346
@@ -115,7 +117,12 @@ bahk pins `armenian-lectionary>=2.1.0,<2.2.0`, so it takes 2.2.0, 2.2.1 and 3.0.
     Bible and not in NE either, so neither API.Bible nor the NE corpus has it.
   - `hub/constants.py` maps `Azariah` to `S3Y`; that head is no longer served.
 - **`readings_from_refs`** gets one entry per reading now. To keep storing a cento or
-  Malachi 4.5-6 + 4.4 as several rows, iterate `ref["ranges"]`.
+  Malachi 4.5-6 + 4.4 as several rows, iterate `ref["alignment"]`, not `ref["ranges"]`:
+  the KJV's ranges from an `en` response, Nor Ejmiatsin's from an `hy` one. Skip an entry
+  whose `numbering` is `"grabar"` (the Song's chapter 9). bahk fetches text by the stored
+  row, and `ranges` is in the 1895's numbering: rows made from it would fetch the wrong
+  verses (Song 1.1-4 is the KJV's 1:2-5) and add Song of Songs 9 rows that neither
+  API.Bible nor the NE corpus has.
 - **`Readings`** is gone: anything that reads it moves to `ReadingsRefs[].kind`.
 - **`lazarus` is now a fast too**, so `is_commemoration_and_not_a_fast("lazarus")` turns
   False.
@@ -125,8 +132,8 @@ bahk pins `armenian-lectionary>=2.1.0,<2.2.0`, so it takes 2.2.0, 2.2.1 and 3.0.
   `is_commemoration_and_not_a_fast("theodore_the_tyron")`, turns False on upgrade, because
   the id is no longer in the catalog.
 - **`MIN_YEAR` / `MAX_YEAR` are 1924 / 9998 since 2.2.0** (were 2001 / 2027), so every
-  `MIN_YEAR`–`MAX_YEAR` loop now runs over about 2.8 million days. The known ones on bahk
-  main (11d3c04):
+  `MIN_YEAR`–`MAX_YEAR` loop now runs over 2,949,334 days (1924-01-01 to 9998-12-31),
+  about 2.95 million. The known ones on bahk main (11d3c04):
   - `hub/services/feast_service._dates_by_name`;
   - `hub/services/feast_rename.py` (two sweeps);
   - `hub/management/commands/audit_feast_duplicates.py`;
@@ -137,7 +144,12 @@ bahk pins `armenian-lectionary>=2.1.0,<2.2.0`, so it takes 2.2.0, 2.2.1 and 3.0.
   - `icons/management/commands/evaluate_icon_taxonomy.py:18`;
   - `hub/tests/test_lectionary_service.py:76-77`, which would sweep all of those days in CI.
 
-  Use `REFERENCE_MIN_YEAR` / `REFERENCE_MAX_YEAR` (2001–2027), or set `LECTIONARY_MAX_YEAR`.
+  Use `REFERENCE_MIN_YEAR` / `REFERENCE_MAX_YEAR` (2001–2027), or set `LECTIONARY_MAX_YEAR`
+  as an **environment variable** of the process. The engine reads it from `os.environ` once,
+  at import, so it must be set before `armenian_lectionary` is first imported. A Django
+  setting of that name does not reach the engine: set only in settings, it bounds
+  `hub/services/lectionary_service.LECTIONARY_MAX_YEAR` (and so `warm_passage_texts`), and
+  every other loop above, which reads the engine's `MAX_YEAR`, stays unbounded.
 - `hub/data/feast_name_map.json` is to be regenerated with the pin bump
   (`hub/services/feast_rename.py` says so); 76 English and 18 Armenian catalog names change.
 
