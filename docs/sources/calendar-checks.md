@@ -2,7 +2,7 @@
 
 Two records, kept together: the official Օրացոյց entries the maintainer supplied, and a
 second digitization of the printed books with the dated sources it led to. Both are cited
-from `inferred-rules.md`. The full-year comparison of seventeen editions, every day against the
+from `inferred-rules.md`. The full-year comparison of nineteen editions, every day against the
 engine, is in [`../verification/oratsoyts.md`](../verification/oratsoyts.md).
 
 ## Checks against the printed Օրացոյց
@@ -113,6 +113,27 @@ Constantinople 2021, for the same days. What they showed:
 | 1967-11-21 (Tuesday of Advent's first week) | Antelias 1967 | hymns only at Midday, no rubric (the print's canon has none either) | §13: says nothing either way (uncited, not counted) |
 | 1967-12-09 (Saturday) | Antelias 1967 | after the Midday hymn, the canon's rubric «Ապա զաւուր Գիրքն կարդա», uncited. The day is misprinted «Ուր.» (Friday); the 10th is «Կիր.», so the 9th is the Saturday | IR-18: the same uncited rubric as Constantinople 2021-12-09, from a See whose cited entries (2020–2025) read the feast alone on these days, so the rubric looks copied from the canon rather than read; not counted |
 
+### Etchmiadzin 2026 and 2027 (read 2026-12-26)
+
+The Mother See's editions for 2026 and 2027, added by the maintainer on 2026-12-26 and
+compared day by day (`../verification/oratsoyts.md` §9). The days that bear on the open
+questions:
+
+| Date | What it prints | Bears on |
+|---|---|---|
+| 2026-12-09 (Wed) | «Պահք»; the morning office's Book and Gospel, uncited; at the Liturgy the Wednesday's pair alone, 2 Thessalonians 2.1–16 and Luke 14.25–27 (p546.051–056) | IR-19, **against** (`unresolved-conflicts.md` §7): the print's rubric, as the engine read it before 2026-12-23 |
+| 2027-01-01 (Fri) | named the fast's third day, with the Friday's hymn; the third day's set, Hebrews 12.5–17 and Luke 20.41–21.4 (p549.047–052) | IR-22, against; as Etchmiadzin 2016 (`unresolved-conflicts.md` §15) |
+| 2027-01-17 (Sun) | headed the First Sunday after the Nativity; the Barekendan's three alone at Midday | IR-23, against its First-Sunday half; as Etchmiadzin 2016 |
+| 2027-02-14 (Sun) | the burial portion of the Myrrhbearers' Gospel at the night office, uncited; the eve's Book and Gospel at the morning office; the feast's four alone at Midday | IR-10, against its Midday half (as Etchmiadzin 2016); `unresolved-conflicts.md` §12, agrees |
+| 2026-04-07, 2027-04-07 | the Annunciation's Book and Gospel, then the day's Gospel, at the morning office; the feast's seven at the Liturgy | `unresolved-conflicts.md` §17: the feast at Midday, as Etchmiadzin 2013, 2015, 2016 |
+| 2026-09-08 (Tue), 2027-09-08 (Wed) | the feast's four alone at the Liturgy, no rubric | `unresolved-conflicts.md` §10, §13 |
+| 2026-11-21 (Sat), 2027-12-09 (Thu) | the feast alone | IR-18, agrees |
+| 2027-11-21 (Sun) | the Presentation of the Virgin's seven alone at the Liturgy, none of the Sunday's three | the canon's «ըստ աւուր պատշաճին» (p543.038–041), which the engine reads as the Sunday's three, as Constantinople 2021-11-21 |
+| 2026-08-01 (Sat), 2027-07-31 (Sat); 2026-12-05 (Sat) | the first-named canon's four (Athanasius and Cyril, with the Theologian); Nicholas's three | IR-2, agrees |
+| 2026-01-25, 08-09, 09-06, 12-27; 2027-01-17, 08-08, 09-05, 12-26 | the Barekendan's own proper (or the pre-fast proper) on every Barekendan Sunday | `unresolved-conflicts.md` §19, agrees |
+| 2026-04-24, 2027-04-24 | the day's own Eastertide readings, no proper | `unresolved-conflicts.md` §16, agrees |
+| Wednesdays and Fridays of both years | the weekly fast marked on Easter+45 and +47 and inside the named fasts; not in the Nativity or Assumption octave, nor on the Exaltation's Wednesday and Friday | IR-25, agrees |
+
 ### On hand, not yet read
 
 Scans only; none has been read.
@@ -128,7 +149,7 @@ Scans only; none has been read.
 | 2008 | Jan 13 | IR-4, octave on the Barekendan Sunday (the only year since 1924) |
 | 1996 | Jan 27; Aug 3 | IR-1, pair ՂՁ (no other year before 2080) |
 | Etchmiadzin 2021, 2010 or 1999; Constantinople 1926, 1988, 1999 or 2010 | Feb 14 on the Bun Barekendan (1926, 1988, 1999, 2010 and 2021 in 1924–2082; next 2083) | IR-7, kept as served with the 2021 calendars split |
-| 2027 (Antelias) | Feb 14 | IR-10, provisional (`unresolved-conflicts.md` §1) |
+| 2027 (Antelias) | Feb 14 | IR-10, provisional (`unresolved-conflicts.md` §1); Etchmiadzin 2027 is read: the feast alone at Midday |
 | 2001 | Apr 7 | IR-11 (`unresolved-conflicts.md` §5) |
 | 2028 (Sep 8), 2033 (Dec 9) | Fridays | the Friday pair, kept and open (`unresolved-conflicts.md` §8) |
 | 2021 (Etchmiadzin) | the dates above | the Antelias results, from the Mother See |
@@ -259,6 +280,9 @@ The maintainer pointed to the Companion's own evidence views (Jashots scan, Orat
   supplied by the maintainer, and the 2019-04-07 post read in full (2026-12-17).
 
 ### Read from the Etchmiadzin Օրացոյց 2026 (scan pages 41–42, 180)
+
+Read from scans before the whole edition was in hand; it was compared day by day on
+2026-12-26 (above, and `../verification/oratsoyts.md` §9).
 
 | Date | Entry | Bears on |
 |---|---|---|
