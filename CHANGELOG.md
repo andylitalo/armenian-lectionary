@@ -45,10 +45,11 @@ Every item here can break a consumer. What to do:
 - **A citation may name several ranges** (`Malachi 4.5-6, Malachi 4.4`, the Lamentations and
   Song centos): they are in `ranges`, and the entry's top-level span is `ranges[0]` only.
   8,535 days (378) have such an entry. `ranges` lists the pieces in the 1895's numbering;
-  fetch text by `alignment`.
-- **The Song of Songs has a chapter 9**, the Armenian addition after 8:14, which no English
-  Bible has: 3,654 days (162). Its alignment ranges say `numbering: "grabar"`. Do not fetch
-  them from a KJV or NKJV source.
+  fetch text by `alignment` (the KJV's ranges from an `en` response, Nor Ejmiatsin's from
+  `hy`), skipping entries whose `numbering` is `"grabar"`.
+- **The Song of Songs has a chapter 9**, the Armenian addition after 8:14, which neither an
+  English Bible nor Nor Ejmiatsin has: 3,654 days (162). Its alignment ranges say
+  `numbering: "grabar"`. Do not fetch them from any of these sources.
 - **Readings are added, dropped and reordered on some days**, so positions shift. A client
   that persists readings by position must re-sync those days. In 2001–2027, 112 days serve
   more readings, 31 fewer, and 104 the same readings in another order (2,546, 697 and 2,346
@@ -132,8 +133,7 @@ bahk pins `armenian-lectionary>=2.1.0,<2.2.0`, so it takes 2.2.0, 2.2.1 and 3.0.
   the id is no longer in the catalog.
 - **`MIN_YEAR` / `MAX_YEAR` are 1924 / 9998 since 2.2.0** (were 2001 / 2027), so every
   `MIN_YEAR`–`MAX_YEAR` loop now runs over 2,949,334 days (1924-01-01 to 9998-12-31),
-  about 2.95 million. The known ones on bahk
-  main (11d3c04):
+  about 2.95 million. The known ones on bahk main (11d3c04):
   - `hub/services/feast_service._dates_by_name`;
   - `hub/services/feast_rename.py` (two sweeps);
   - `hub/management/commands/audit_feast_duplicates.py`;

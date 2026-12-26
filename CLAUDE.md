@@ -747,11 +747,12 @@ decisions, so the warrant for the 22 is recorded here.
 It answers **"does this named observance commemorate something"** — the mark a consumer
 rendering per-observance devotional content filters on. It does not answer "does this date
 have a commemoration to show" any more than `is_fast` answers "is this date a fast":
-**5,070 of the 9,861 days in range have no `is_comm` component at all**, overwhelmingly the
+**5,070 of the 9,861 days of 2001–2027 have no `is_comm` component at all**, overwhelmingly the
 weekly Wed/Fri fast (1,334 days) and the ordinal-day labels inside Nativity, Eastertide and
 the named fasts. Those days genuinely commemorate nobody, and a consumer is right to show
 nothing on them — but it must handle that as a normal case, not an error. Distribution:
-4,606 days carry one commemoration, 185 carry two, none carries three.
+4,600 days carry one commemoration, 189 carry two, and 2 carry three (2015-01-22 and
+2026-01-22, by IR-24).
 
 That 5,070 is ratcheted by `tests/test_observances.py`, not pinned as an equality: marking a
 further observance lowers it, and a *new* blank day means an observance lost its mark. Lower
