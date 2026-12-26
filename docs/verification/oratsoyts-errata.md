@@ -847,7 +847,7 @@ for 20.29-21.17, as Etchmiadzin 2025.
 
 | Day | Printed | Ours | Note |
 |---|---|---|---|
-| 2026-12-09 | «Բ Թեսաղ. 2.1-16»; «Ղուկ. 14.25-27» | — | the Conception on a Wednesday: the Wednesday of St. James's fast's pair (p546.051-056) at the Liturgy, after the feast's Book and Gospel at the morning office (uncited), as the canon's Midday rubric (p546.015-017) lays them out; the engine reads the feast alone by IR-19 (`oratsoyts.md` §9.4; `unresolved-conflicts.md` §7) |
+| 2026-12-09 | «Բ Թեսաղ. 2.1-16»; «Ղուկ. 14.25-27» | — | the Conception on a Wednesday: the Wednesday of St. James's fast's pair (p546.051-056) at the Liturgy, after a Book and Gospel at the morning office, uncited (by the print the feast's, p546.004-012), as the canon's Midday rubric (p546.015-017) lays them out; the engine reads the feast alone by IR-19 (`oratsoyts.md` §9.4; `unresolved-conflicts.md` §7) |
 
 ## Etchmiadzin 2027
 

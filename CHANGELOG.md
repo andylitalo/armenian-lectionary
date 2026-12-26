@@ -276,9 +276,10 @@ redirects onto three of these ids now point at the new ids, so `demetrios_the_ma
   prints it (p557.008–010, p562.006–008): "Eve of the Fast of the Catechumens (Arachavorats)
   — Sixth day of Nativity". 11 days (1, 2008-01-13); elsewhere the eve stays last.
 - **The Conception (Dec 9) on a Wednesday is read alone** (inferred rule IR-19, #126): the
-  feast's four, without the Wednesday's 2 Thessalonians 2.1–16 and Luke 14.25–27, as the
-  Antelias and Etchmiadzin Օրացոյցներ, the Companion and the Ճաշոց read it. 88 days (4:
-  2009, 2015, 2020, 2026). A Friday keeps the pair.
+  feast's four, without the Wednesday's 2 Thessalonians 2.1–16 and Luke 14.25–27, as
+  Antelias 2020, Etchmiadzin 2015 and 2020, the Companion and the Ճաշոց read it (Etchmiadzin
+  2026 reads the pair; see Docs). 88 days (4: 2009, 2015, 2020, 2026). A Friday keeps the
+  pair.
 - **Joined days are read whole** (#141). January 11 on the Barekendan Sunday of the
   Catechumens serves the sixth day's readings, then the Barekendan's (IR-4, widened; 4 days
   (0)). The First Sunday after the octave on that Barekendan serves both Middays, the First
