@@ -34,7 +34,7 @@ are days, each counted once for every class it shows:
 | Etchmiadzin 2013 | 12 | 1 | 5 | 0 |
 | Etchmiadzin 2014 | 13 | 1 | 4 | 0 |
 | Etchmiadzin 2015 | 16 | 1 | 9 | 1 |
-| Etchmiadzin 2016 | 5 | 2 | 6 | 0 |
+| Etchmiadzin 2016 | 4 | 2 | 7 | 0 |
 | Etchmiadzin 2019 | 3 | 1 | 4 | 0 |
 | Etchmiadzin 2022 | 2 | 0 | 6 | 0 |
 | Etchmiadzin 2023 | 1 | 0 | 6 | 0 |
@@ -42,9 +42,17 @@ are days, each counted once for every class it shows:
 | Antelias 2024 | 7 | 5 | 16 | 2 |
 | Constantinople 2021 | 12 | 17 | 2 | 5 |
 
+Etchmiadzin 2026 and 2027, compared on 2026-12-26 (`oratsoyts.md` §9), are listed last, in
+the same way:
+
+| Edition | Misprints | Copies a Տօնացոյց misprint | Publisher's reading | Question |
+|---|---:|---:|---:|---:|
+| Etchmiadzin 2026 | 1 | 0 | 5 | 1 |
+| Etchmiadzin 2027 | 1 | 0 | 6 | 0 |
+
 Antelias 2024 also misprints two tones (2024-05-01 ԳԿ for ԴԿ; Saturday 2024-11-23 ԳՁ for ԳԿ),
 and Etchmiadzin four weekdays (2013-11-18 and 2014-11-17 «Դշ» for a Monday, 2016-08-02 «Բշ»
-for a Tuesday, 2016-10-27 «Գշ» for a Thursday). Every difference of all seventeen editions,
+for a Tuesday, 2016-10-27 «Գշ» for a Thursday). Every difference of all nineteen editions,
 with what each edition prints on the day, is in
 [`oratsoyts-cross-edition.md`](oratsoyts-cross-edition.md).
 
@@ -570,13 +578,12 @@ Days: 16 with a misprint; 1 that copy a Տօնացոյց misprint; 9 of the publ
 
 ## Etchmiadzin 2016
 
-Days: 5 with a misprint; 2 that copy a Տօնացոյց misprint; 6 of the publisher's own reading; 0 with a question the print does not settle; 9 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+Days: 4 with a misprint; 2 that copy a Տօնացոյց misprint; 7 of the publisher's own reading; 0 with a question the print does not settle; 9 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
 
 ### Misprints
 
 | Day | Printed | Ours | Note |
 |---|---|---|---|
-| 2016-01-01 | «Եբր. 12.5-17»; «Ղկ. 20.41-21.4» | — | the third day of the Nativity fast's readings on its Friday, which has its own (p549.059-064) |
 | 2016-01-24 | «Ես. 63.7» | Isaiah 63.7-18 | the explicit dropped |
 | 2016-04-02 | «Յկ. 2.14-21» | James 2.14-26 | «21» for 26 |
 | 2016-09-03 | «Յհ. 14.25» | John 14.25-31 | the explicit dropped |
@@ -593,6 +600,7 @@ Days: 5 with a misprint; 2 that copy a Տօնացոյց misprint; 6 of the publi
 
 | Day | Printed | Ours | Note |
 |---|---|---|---|
+| 2016-01-01 | «Եբր. 12.5-17»; «Ղկ. 20.41-21.4» | — | the third day of the Nativity fast's readings on its Friday, which has its own (p549.059-064); as Etchmiadzin 2027-01-01, in the same week (classed a misprint until 2026-12-26; `oratsoyts.md` §9.2) |
 | 2016-05-26 | «Ես. 22.20-24» | Isaiah 22.20-25 | Etchmiadzin's span every year from 2016 |
 | 2016-06-19 | «Հռ. 8.31-10.4» | Romans 9.30-10.4 | Etchmiadzin's span every year (#72 §4.1) |
 | 2016-07-24 | «Ես. 54.1-13»; «Ա. Տմ. 1.1-11»; «Յհ. 2.1-11» | — | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) |
@@ -811,3 +819,58 @@ Days: 12 with a misprint; 17 that copy a Տօնացոյց misprint; 2 of the pub
 | Day | Printed | Ours | Note |
 |---|---|---|---|
 | 2021-03-26 | «Սղմ. 87 լման ասել» | — | Psalm 87 said whole: a rubric, not a Liturgy reading |
+
+## Etchmiadzin 2026
+
+Days: 1 with a misprint; 0 that copy a Տօնացոյց misprint; 5 of the publisher's own reading; 1 with a question the print does not settle; 6 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+
+### Misprints
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2026-05-10 | «Ղուկ. 13.25-14.32» | Luke 14.25-15.32 | chapters slipped by one (Etchmiadzin from 2022) (#72 §4.1) |
+
+Punctuation the checker repairs and reports, not counted: 2026-05-17 «Մատթ. 20.29.21-17»
+for 20.29-21.17, as Etchmiadzin 2025.
+
+### The publisher's own reading (a span every year, or a departure from the print's rubric)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2026-06-04 | «Ես. 22.20-24» | Isaiah 22.20-25 | Etchmiadzin's span every year from 2016 |
+| 2026-06-14 | «Ես. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
+| 2026-06-28 | «Հռոմ. 8.31-10.4» | Romans 9.30-10.4 | Etchmiadzin's span every year (#72 §4.1) |
+| 2026-11-01 | «Ես. 22.15-24» | Isaiah 22.15-25 | Etchmiadzin's span every year from 2016 |
+| 2026-11-08 | «Ղուկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57, and ending at 8:56 (Etchmiadzin from 2016) (print-serve.tsv) |
+
+### A question the print does not settle
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2026-12-09 | «Բ Թեսաղ. 2.1-16»; «Ղուկ. 14.25-27» | — | the Conception on a Wednesday: the Wednesday of St. James's fast's pair (p546.051-056) at the Liturgy, after the feast's Book and Gospel at the morning office (uncited), as the canon's Midday rubric (p546.015-017) lays them out; the engine reads the feast alone by IR-19 (`oratsoyts.md` §9.4; `unresolved-conflicts.md` §7) |
+
+## Etchmiadzin 2027
+
+Days: 1 with a misprint; 0 that copy a Տօնացոյց misprint; 6 of the publisher's own reading; 0 with a question the print does not settle; 6 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+
+### Misprints
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2027-05-02 | «Ղուկ. 13.25-14.32» | Luke 14.25-15.32 | chapters slipped by one (Etchmiadzin from 2022) (#72 §4.1) |
+
+Punctuation the checker repairs and reports, not counted: 2027-05-09 «Մատթ. 20.29.21-17»
+for 20.29-21.17; and on 2027-11-21 all seven citations set a space for the chapter's
+point and commas for colons («Երգ. 1 1-11, Առակ. 11 30-12. 4, …, Ղուկ. 1 39-56»), read as
+the Presentation of the Virgin's seven (p543.014–033).
+
+### The publisher's own reading (a span every year, or a departure from the print's rubric)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2027-01-01 | «Եբր. 12.5-17»; «Ղուկ. 20.41-21.4» | — | the third day of the Nativity fast's readings on its Friday, which has its own (p549.059-064), when saints' days take the Monday and Tuesday after the last Sunday of Advent; the day headed with the Friday's «Հրց. Հնգ.» (p549.059); as Etchmiadzin 2016-01-01 (`oratsoyts.md` §9.2; `unresolved-conflicts.md` §15) |
+| 2027-05-27 | «Ես. 22.20-24» | Isaiah 22.20-25 | Etchmiadzin's span every year from 2016 |
+| 2027-06-06 | «Ես. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
+| 2027-06-20 | «Հռոմ. 8.31-10.4» | Romans 9.30-10.4 | Etchmiadzin's span every year (#72 §4.1) |
+| 2027-10-31 | «Ես. 22.15-24» | Isaiah 22.15-25 | Etchmiadzin's span every year from 2016 |
+| 2027-11-07 | «Ղուկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57, and ending at 8:56 (Etchmiadzin from 2016) (print-serve.tsv) |

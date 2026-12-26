@@ -125,6 +125,15 @@ class TestParseCitations(unittest.TestCase):
         self.assertEqual(v.key(r), ("Matthew", 9, 10, 10, 6))
         self.assertEqual(r["repaired"], "Մտ. 9.10-10.6")
 
+    def test_a_space_for_the_chapters_point_is_repaired_and_reported(self):
+        a, b, c = v.parse_citations("Երգ. 1 1-11, Առակ. 11 30-12. 4, Բ Կորնթ. 6 16-7.1")
+        self.assertEqual(v.key(a), ("Song of Solomon", 1, 1, 1, 11))
+        self.assertEqual(a["repaired"], "Երգ. 1.1-11")
+        self.assertEqual(v.key(b), ("Proverbs", 11, 30, 12, 4))
+        self.assertEqual(v.key(c), ("2 Corinthians", 6, 16, 7, 1))
+        (d,) = v.parse_citations("Մաղաք. 3 1")
+        self.assertEqual(v.key(d), ("Malachi", 3, 1, 3, 1))
+
     def test_a_dropped_colon_between_two_citations_of_one_book(self):
         a, b = v.parse_citations("Առ. 1.1-10 38.1-13")
         self.assertEqual(v.key(a), ("Proverbs", 1, 1, 1, 10))
