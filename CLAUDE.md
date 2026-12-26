@@ -608,7 +608,7 @@ each of the 47 is recorded here rather than beside the row.
 It is a *per-observance* tag, not a per-date one. It answers **"is this named observance a
 fast"**, and nothing more. It does not answer "is this date a fast day". Those are different
 questions whenever some of a day's observances are fasts and some are not, which is so on
-695 of the 9,861 days in range (on 614 of them one of the others is a commemoration):
+695 of the 9,861 days of 2001–2027 (on 614 of them one of the others is a commemoration):
 `Wednesday Fast — Eve of Fast of Nativity`, `Sixth day of Great Lent — St. Theodore the
 Tyron`, `Great Thursday — Remembrance of the Last Supper`. On those days a fast
 and a commemoration are both true, of different components.
@@ -617,13 +617,14 @@ So `any(o["is_fast"] for o in Observances)` is not "today is a fast". Deciding w
 *date* is a fast needs the precedence rules for a feast and a fast colliding on one day,
 which this engine does not implement — consumers that need it (bahk does) have their own,
 and the reserved top-level `Calendar` object is where such a date-level fact would belong.
-Split over the supported range: 3,351 days where every observance is a fast, 695 where some are, 5,815
-where none is.
+Split over 2001–2027: 3,351 days where every observance is a fast, 695 where some are, 5,815
+where none is (75,423, 15,803 and 131,208 of the 222,434 days of 1924–2532).
 
 **And `not is_fast` is not "a commemoration"** — that was the design error this field's
-shape now prevents. Of the 389 ids served in range, 283 are not fasts, but only 182 are
-commemorations; the other 101 are bare calendar-position labels (`Third day of Nativity`,
-`Fifth day of Eastertide`), carried on 2,534 days. Read `is_comm`.
+shape now prevents. Of the 384 ids served in 2001–2027 (the same 384 in 1924–2532), 283
+are not fasts, but only 182 are commemorations; the other 101 are bare calendar-position
+labels (`Third day of Nativity`, `Fifth day of Eastertide`), carried on 2,534 of the 9,861
+days of 2001–2027 (57,179 in 1924–2532). Read `is_comm`.
 
 #### The `fast_day` hole (closed in 3.0.0)
 
@@ -676,7 +677,9 @@ orthogonal, and all four quadrants are populated:
 | **`is_fast`** | `third_sunday_of_great_lent` (Sunday of the Prodigal Son), `twenty_fourth_day_of_great_lent` (Mijink), `lazarus` — 7 ids | `wednesday_fast`, `great_friday`, `nativity_fast_day_1` — 95 ids |
 | **not `is_fast`** | `appearance_of_the_holy_cross`, `eve_of_the_nativity` — 182 ids | `third_day_of_nativity`, `fifth_day_of_eastertide` — 101 ids |
 
-189 ids are marked, 102 are fasts, 7 are both, 101 are neither. So neither set is the
+The counts are the catalog's 385 ids: 189 are marked, 102 are fasts, 7 are both, 101 are
+neither. All but `fast_day` (a fast, never served) are served, so 384 are served in 2001–2027
+and in 1924–2532, 94 of them fasts only. So neither set is the
 other's complement and neither may be computed from the other —
 `tests/test_observances.py` pins one date per quadrant plus the two set relations,
 and `tests/test_observance_catalog.py` pins that `replacing` one flag leaves the other.
@@ -691,7 +694,7 @@ prefix it would key on.
 
 #### What is marked, and on whose authority
 
-189 ids, every one of which is served at least once in range (no `fast_day`-style
+189 ids, every one of which is served at least once in 2001–2027 (no `fast_day`-style
 unreachable mark — `tests/test_observances.py` asserts it, with no exemption list).
 The artifact is the authority — `python3 -c "import json; c =
 json.load(open('armenian_lectionary/data/observance_catalog.json')); print(sorted(k for k, v
