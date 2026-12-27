@@ -3982,11 +3982,23 @@ def _serve_book_names(result: dict) -> dict:
 # commemoration kept on April 24. The cross-year-validated table keys days by their
 # *liturgical* (Easter-offset) coordinate, so a genocide note baked into one key's
 # label floats onto whatever civil date that coordinate hits in another year. Re-anchor
-# it to April 24: strip it wherever it was baked, and append it iff the date is Apr 24.
+# it to April 24: strip it wherever it was baked, and append it iff the date is Apr 24 of
+# _GENOCIDE_REMEMBRANCE_FIRST_YEAR or later.
 # Resolved through the catalog by id (``_genocide_remembrance``), like _EMBEDDED_FEAST: the
 # literal is the thin-install fallback, kept equal to the current approved_en.
+#
+# The first year is 2015, for the same reason _FIXED_DATE_OBSERVANCES carries one: the
+# martyrs of 1915 were canonized on April 23, 2015, and the observance is their feast as
+# saints. Serving it on an earlier April 24 claims a commemoration of saints in a year the
+# Church had none. Before 2015 the note is still stripped wherever the table baked it and is
+# not appended, though sacredtradition.am prints "Remembrance of the Armenian Genocide
+# (1915)" on every April 24 it publishes, 2001-2014 included -- a declared decline
+# (dev/observance_ids._FIRST_YEAR_DECLINES; docs/observance-name-corrections.md
+# section 9). Readings are unchanged: the martyrs have no proper (docs/sources/
+# unresolved-conflicts.md section 16).
 _GENOCIDE_REMEMBRANCE_ID = "remembrance_of_the_armenian_genocide"
 _GENOCIDE_REMEMBRANCE = "Remembrance of the Holy Martyrs of the Armenian Genocide"
+_GENOCIDE_REMEMBRANCE_FIRST_YEAR = 2015
 
 
 def _genocide_remembrance():
@@ -3997,11 +4009,12 @@ def _anchor_genocide_remembrance(label: str, d: datetime.date) -> str:
     """Return ``label`` with the Genocide Remembrance note anchored to April 24.
 
     The note is a distinct component; drop it wherever the Easter-keyed table baked it (it
-    floats off April 24 in other years) and re-append it only on April 24. Placeholders
-    are deliberately NOT dropped here -- this runs before the overlays that consume them."""
+    floats off April 24 in other years) and re-append it only on April 24, from
+    ``_GENOCIDE_REMEMBRANCE_FIRST_YEAR``. Placeholders are deliberately NOT dropped here --
+    this runs before the overlays that consume them."""
     remembrance = _genocide_remembrance()
     name = ObservanceName.parse(label).without({remembrance})
-    if (d.month, d.day) == (4, 24):
+    if (d.month, d.day) == (4, 24) and d.year >= _GENOCIDE_REMEMBRANCE_FIRST_YEAR:
         name = name.with_tail(remembrance)
     return name.render()
 

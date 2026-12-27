@@ -766,9 +766,12 @@ fast's days that are not a Friday, Saturday or Sunday, by inferred rule IR-22 (a
 
 ## 16. The Genocide martyrs on April 24
 
-The Holy Martyrs of the Armenian Genocide (canonized 2015), named on April 24 every year:
-609 days in 1924–2532, 27 in 2001–2027. April 24 always falls on Great Saturday, Easter or
-a day of the Fifty Days. **Served: the day's own readings, with the martyrs named.**
+The Holy Martyrs of the Armenian Genocide (canonized April 23, 2015), named on April 24
+from 2015: 518 days in 2015–2532, 13 in 2015–2027. Before 2015 April 24 names no such
+observance (91 days in 1924–2014, 14 in 2001–2014; the maintainer's decision, 2026-12-27,
+`../observance-name-corrections.md` §9). April 24 always falls on Great Saturday, Easter or
+a day of the Fifty Days. **Served: the day's own readings, with the martyrs named from
+2015.**
 
 - **Print.** The 1915 book predates the canonization and gives the martyrs no proper. The
   day reads what its place in Eastertide gives it: when April 24 is the Fifth day of

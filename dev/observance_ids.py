@@ -10,7 +10,8 @@ import functools
 import json
 import os
 
-from armenian_lectionary.engine import _OBSERVANCE_SEP, packed_pool
+from armenian_lectionary.engine import (
+    _GENOCIDE_REMEMBRANCE_FIRST_YEAR, _GENOCIDE_REMEMBRANCE_ID, _OBSERVANCE_SEP, packed_pool)
 
 CATALOG_PATH = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -179,6 +180,40 @@ def is_declined_hy(text):
     """True if the Armenian component is one the engine deliberately does not serve."""
     return (text in _DECLINED_SOURCE_HY or text in _DECLINED_FAST_MARKERS_HY
             or text in _DECLINED_POSITION_LABELS_HY)
+
+
+# Observances the engine serves only from a FIRST YEAR, on a date where the source prints
+# them every year it publishes. Before that year the source's text for them is declined. The
+# date-scoped half of the declines above, and the mirror of the first year
+# _FIXED_DATE_OBSERVANCES carries: there the engine adds nothing before the rite existed,
+# here it serves nothing before the saints were canonized.
+#
+# The Remembrance of the Holy Martyrs of the Armenian Genocide, from 2015: the martyrs of
+# 1915 were canonized on April 23, 2015. sacredtradition.am prints "Remembrance of the
+# Armenian Genocide (1915)" / «Յիշատակ Հայոց ցեղասպանութեան (1915) բիւրաւոր նահատակացն» on
+# every April 24 of 2001-2026, so its 2001-2014 days (14 in English; 11 in the Armenian
+# cache, which samples 2001-2011) are declines. See docs/observance-name-corrections.md
+# section 9.
+#
+# Keyed by id, with the year read from the engine, so the two cannot disagree; matched
+# against the catalog's current text, so the caller passes text ALREADY corrected (the
+# English through canonical_commem, the Armenian through ground_truth_hy_fixes), as this
+# module assumes throughout.
+_FIRST_YEAR_DECLINES = {_GENOCIDE_REMEMBRANCE_ID: _GENOCIDE_REMEMBRANCE_FIRST_YEAR}
+
+
+def declined_ids_on(date):
+    """The ids whose source text is declined on ``date``, because it is before their first
+    year (see ``_FIRST_YEAR_DECLINES``)."""
+    return frozenset(sid for sid, first_year in _FIRST_YEAR_DECLINES.items()
+                     if date.year < first_year)
+
+
+def is_declined_on(text, date, language="en"):
+    """True if ``text``, an already corrected component in ``language``, names an observance
+    the engine does not serve yet on ``date``."""
+    catalog = _catalog()
+    return any(catalog[sid][language] == text for sid in declined_ids_on(date))
 
 
 # The undifferentiated fast marker, in both languages. Declared here for the same reason as
