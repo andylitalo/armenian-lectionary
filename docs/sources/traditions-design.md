@@ -2,11 +2,10 @@
 
 Status: **design, decided in part** (section 9): the maintainer's decisions of 2026-12-27
 are stated as decided; the questions left open are listed apart. Nothing here is built.
-The counts are from the engine at `release/3.0.0` (a7b292f), swept over 1924–2532, and from
-`dev/verify_oratsoyts.py` on the nineteen editions of
-[`../verification/oratsoyts.md`](../verification/oratsoyts.md), with Antelias 2026 given
-apart. They were taken before inferred rule IR-19 is withdrawn in 3.0.0 (another PR,
-`feat/ir19-withdraw-midday-repeat`); where that changes a count, the text says so.
+The counts are from the engine at `release/3.0.0` (fb7d8cd, after IR-19's withdrawal and
+IR-26), swept over 1924–2532, and from `dev/verify_oratsoyts.py` on the twenty editions of
+[`../verification/oratsoyts.md`](../verification/oratsoyts.md) with Antelias 2026. They come
+from dev scripts, not from a register, and are estimates.
 
 ## 1. The problem
 
@@ -19,7 +18,8 @@ another. Nineteen editions differ from the engine on 630 of their 4,024 printed 
 Companion, is to publish what each authority prints as faithfully as we can, add as little
 of our own as we can, and say less where the authority is silent. So a caller names a see
 and gets, in every year whose Օրացոյց we hold, what that Օրացոյց lists for the day, with
-what it changed marked. A caller may later also choose which printing of the books the base
+what it changed marked; and, in a year we do not hold, what the see's held edition of the
+same year type lists. A caller may later also choose which printing of the books the base
 follows. With no see, the response is our convention, as today.
 
 ## 2. The parameters
@@ -66,13 +66,80 @@ numbering a reading is served in: the 1895 base, KJV and Nor Ejmiatsin today, ot
 and modern Armenian texts later) and **calendar reckoning** (the Julian dates a Jerusalem
 value would need).
 
-### A year with no Օրացոյց we hold (decided)
+### A year with no Օրացոյց we hold: projection by year type (decided)
 
-The default is served, and the response tells the client so: the day's `Basis` entry has
-status `not-held` (section 4). A held edition that prints nothing for the day (Etchmiadzin's
-non-Liturgy days, and all of 2017 and 2018 for readings) is `silent` for what it does not
-print, and the default is served there. No see's practice is projected into a year we do not
-hold.
+A year we do not hold is served from the see's held edition of **the same year type**, on
+the ground that two years of one type have the same calendar. The day's `Basis` entry has
+status `projected`, naming the source year and edition. `not-held` remains only for a year
+whose type no held edition of that see covers; there the default is served.
+
+**The key is the year type in the see's own calendar**, not the taregir. The taregir is the
+Julian Easter code of the Great Paschal table (p.637; [`great_paschal_cycle_index.md`](great_paschal_cycle_index.md)).
+Etchmiadzin, Antelias and Constantinople keep the Gregorian calendar, and two years of one
+taregir often have different Gregorian Easters. For them the key is the engine's
+`_year_type(year)`, (Gregorian Easter MM-DD, leap year), which already decides which Second
+Volume rows a year reads. For a Julian see (Jerusalem, reserved) it would be the year type
+of its own calendar, the taregir with leap parity. The key holds for the engine: across every
+year of each held type in 1924–2532 the engine serves the same readings and fast marks on
+every MM-DD as the held year, and the same observance ids except January 1 (the Blessing of
+the Pomegranates, below).
+
+**The source edition.** Where several held editions share a type, the one whose year is
+**nearest** the requested year serves, and the response says which. A tie (two editions
+equally near) goes to the more recent (proposed, section 9); none occurs with what we hold,
+since each shared pair is eleven years apart. Two Etchmiadzin pairs share a type: type 04-20
+is served from 2014 for 1930, 2003 and 2014, and from 2025 for 2025 and the 15 later years;
+type 04-05 from 2015 for 1931, 1942, 1953 and 2015, and from 2026 for 2026 and the 17 later
+years. The pairs drift (compared day by day, by MM-DD; readings as cited, fast marks by the
+detector of section 3):
+
+| Pair (type) | Days printed in both | Same readings | Spans or numbers | Other readings | One prints more | Printed in one only | Fast marks differ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2014 / 2025 (04-20) | 135 | 97 | 15 | 8 | 8 | 7 | 0 |
+| 2015 / 2026 (04-05) | 129 | 78 | 12 | 18 | 13 | 8 | 0 |
+
+So 38 and 51 of the printed days differ, and no fast mark does. Much of it is the 2016
+revision of Etchmiadzin's text (`oratsoyts.md` §8.2): the 2013–2015 text's spans and slips
+(Luke 1.26-28 for 1.26-38, Colossians 2.8-3.7 for 3.17, Isaiah 54.1-14 for 54.1-13, and the
+like) are the "spans or numbers" column, and among the "other readings" are that text's
+misprints (Isaiah «19.8» for 9.8, 1 Cor «11.25» for 1.25) and the Annunciation's readings
+on New Sunday (2014-04-27, 2015-04-12). Among the rest is practice: in the second pair,
+Sundays and Saturdays of January and February, April 24 (the Genocide martyrs, §8.8) and December 9
+on a Wednesday (the feast alone in 2015, the Wednesday's pair in 2026); 2026 prints the
+Eastertide weekday Gospels on 11 days 2015 leaves bare, and 2014 and 2015 add the Song of
+Songs 8:14 on the Assumption's fourth and seventh days. Of the 15 days printed in one edition
+only, 5 are in Holy Week. So one year type
+gives one calendar, but not one practice, and the nearest edition is the better witness to
+the practice of a year near it.
+
+**Projection's limits.**
+
+- **Dated observances stay the engine's.** An observance the engine dates by its first year
+  keeps the engine's rule in a projected year. Today that is the Blessing of the Pomegranates
+  on January 1, from 2015 (`engine._FIXED_DATE_OBSERVANCES`): it is not served before 2015
+  even where the source edition names it, and is served from 2015 where the source edition,
+  Etchmiadzin 2013, predates it. Projected years before 2015: 19 for Etchmiadzin, 15 for
+  Antelias, 3 for Constantinople. The engine dates nothing else; the Genocide martyrs'
+  canonization (2015) is not a first-year rule in the engine (`oratsoyts.md` §8.8).
+- **A calendar misprint is never projected.** It is served as open item 2 decides, in the
+  held year and in every projected one.
+- A projected year is never presented as the see's print for that year: `projected` names the
+  year the readings were printed for.
+
+**Coverage, 1924–2532 (609 years):**
+
+| See | Held editions | Year types | Years covered | Projected | Projected before 2015 | Covered in 2001–2027 | Years `not-held` |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Etchmiadzin | 12 | 10 | 143 | 131 | 19 | 14 | 466 |
+| Antelias | 7 (2020–2026) | 7 | 105 | 98 | 15 | 11 | 504 |
+| Constantinople | 1 (2021) | 1 | 19 | 18 | 3 | 2 | 590 |
+
+Etchmiadzin's sources, by type: 03-27 leap 2016, 03-28 2027, 03-31 2013, 03-31 leap 2024,
+04-05 2015 or 2026, 04-09 2023, 04-12 leap 2020, 04-17 2022, 04-20 2014 or 2025, 04-21
+2019. Type 03-31 has only the 2013–2015 text. Etchmiadzin 2017 and 2018 cite no readings, so their types (04-16,
+04-01) are `not-held` for readings. A held edition that prints nothing for a day
+(Etchmiadzin's non-Liturgy days) is `silent` there, in its own year and in every projected
+one, and the default is served.
 
 ### No see (decided)
 
@@ -81,7 +148,8 @@ rules, marked as today. There is no printed-only mode (section 5).
 
 ## 3. What a see changes (decided)
 
-Under `see`, in a held year, **the day follows everything the see's Օրացոյց lists for it**:
+Under `see`, in a held or projected year, **the day follows everything the see's Օրացոյց
+lists for it**:
 its Liturgy readings, its fast mark, and its observances where they differ in substance.
 Where the calendar is silent, the default stands.
 
@@ -90,14 +158,14 @@ Where the calendar is silent, the default stands.
 An Օրացոյց prints the Liturgy's readings («Ճշ. ընթ.») and nothing else, so it governs the
 `midday` group. Every other office (night, morning, evening, the rites) stays the print's.
 
-| Case | Count (19 editions) | Serve |
+| Case | Count (items: the nineteen editions' classes; drops and days: all twenty) | Serve |
 |---|---:|---|
 | `practice`: the see's own reading | 201 items | the see's reading. Example: Etchmiadzin 2027-01-01 (section 4) |
 | `question`: the print does not settle it | 28 items | the see's reading. Example: the second canon's Gospel on the joined days of Antelias 2020 and 2024 (IR-2, #136) |
 | `numbering`: the same words under another number | 345 items | the engine's citation; not an override |
 | `oratsoyts-misprint`, `tonatsooyts-misprint` | 162 and 48 items | open (section 9): proposed, what is meant, flagged |
-| A reading the see's list leaves out | 290 readings, clear (below) | dropped, by the rule below |
-| A reading the see lists at the Liturgy that the default reads in another office, or the see's other order (mostly Eastertide, where the calendar lists the morning's Gospel among the Liturgy's) | 483 days | the see's list; how the Midday group shows it is open (section 9) |
+| A reading the see's list leaves out | 311 readings, clear (below) | dropped, by the rule below |
+| A reading the see lists at the Liturgy that the default reads in another office, or the see's other order (mostly Eastertide, where the calendar lists the morning's Gospel among the Liturgy's) | 514 days | the see's list; how the Midday group shows it is open (section 9) |
 | An uncited rubric | — | never turned into a citation, and it drops nothing |
 
 **The drop rule.** A reading the default serves at Midday is dropped where it is clear that
@@ -108,20 +176,21 @@ office stays there. In the sweep, a day is not clear where a rubric is printed b
 citations, or where a citation is a misprint with no counterpart among the default's (it may
 stand for the reading in question):
 
+Held editions:
+
 | See | Readings dropped, clear (days) | Not clear: misprint day (days) | Not clear: rubric beside (days) |
 |---|---:|---:|---:|
-| Etchmiadzin (12 editions) | 137 (62) | 48 (23) | 24 (6) |
-| Antelias 2020–2025 | 134 (40) | 44 (37) | 0 |
+| Etchmiadzin (12 editions) | 141 (64) | 48 (23) | 24 (6) |
+| Antelias 2020–2025 | 134 (40) | 46 (38) | 0 |
+| Antelias 2026 | 17 (4) | 8 (6) | 0 |
 | Constantinople 2021 | 19 (8) | 9 (6) | 5 (2) |
-| **All nineteen** | **290 (110)** | **101 (66)** | **29 (8)** |
-| Antelias 2026 | 15 (3) | 8 (6) | 0 |
+| **All twenty** | **311 (116)** | **111 (73)** | **29 (8)** |
 
-Of the about 323 drops the first draft estimated on days without an unresolved misprint,
-290 are clear and 29 sit beside a rubric (the rest of the difference is counting). The 101 on
-misprint days are not dropped unless the misprint is resolved (section 9). The withdrawal of
-IR-19 adds three clear days (Etchmiadzin 2015-12-09 and 2020-12-09 and Antelias 2020-12-09,
-which read the feast alone: two readings each) and removes Etchmiadzin 2026-12-09, which then
-agrees with the default.
+The 111 on misprint days are not dropped unless the misprint is resolved (section 9). Since
+IR-19's withdrawal the default reads the Wednesday's pair on December 9, so Etchmiadzin
+2015-12-09 and 2020-12-09, which read the feast alone, are clear drops, and Etchmiadzin
+2026-12-09 agrees with the default. Over the held and projected years the clear drops are 1,521 for
+Etchmiadzin, 2,285 for Antelias and 361 for Constantinople (the size table below).
 
 ### Fast marks
 
@@ -139,7 +208,9 @@ class, not one by one, so the build checks each:
 
 So `see=etchmiadzin` changes a fast mark on about one day a year. Antelias and
 Constantinople change 8 to 14 a year, where their marks differ from IR-25's tiers 2 and 3
-(IR-25 follows Etchmiadzin).
+(IR-25 follows Etchmiadzin). Over the covered years, held and projected: 163 days for
+Etchmiadzin (its twelve editions with readings as sources), 1,104 for Antelias, 171 for
+Constantinople.
 
 ### Observance names
 
@@ -167,17 +238,28 @@ doc.
 ### Size
 
 Estimated per printed day (misprints taken as meant, numbering equated, drops by the rule
-above):
+above). Antelias 2026's practice is not yet classed, so its additions are undercounted.
 
-| Editions | Printed days | Unchanged | Readings change | Services only | Misprint day, default served |
-|---|---:|---:|---:|---:|---:|
-| Etchmiadzin (12) | 1,503 | 1,167 | 114 | 184 | 38 |
-| Antelias 2020–2025 | 2,165 | 1,698 | 127 | 287 | 53 |
-| Constantinople 2021 | 356 | 325 | 12 | 12 | 7 |
-| **All nineteen** | **4,024** | **3,190** | **253** | **483** | **98** |
-| Antelias 2026 (its practice not yet classed) | 360 | 292 | 7 | 50 | 11 |
+Held years:
 
-Fast marks (above) add their days, mostly outside these printed days for Etchmiadzin.
+| See | Printed days | Unchanged | Readings change | Services only | Misprint day, default served | Fast marks change |
+|---|---:|---:|---:|---:|---:|---:|
+| Etchmiadzin (12) | 1,503 | 1,178 | 115 | 171 | 39 | 13 |
+| Antelias (7) | 2,525 | 1,995 | 132 | 331 | 67 | 73 |
+| Constantinople (1) | 356 | 324 | 11 | 12 | 9 | 9 |
+| **All twenty** | **4,384** | **3,497** | **258** | **514** | **115** | **95** |
+
+Held and projected years together, each year served from its type's nearest held edition:
+
+| See | Years | Printed days | Unchanged | Readings change | Services only | Misprint day, default served | Clear drops | Fast marks change |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Etchmiadzin | 143 | 17,835 | 13,991 | 1,277 | 2,215 | 352 | 1,521 | 163 |
+| Antelias | 105 | 37,841 | 29,951 | 1,886 | 4,968 | 1,036 | 2,285 | 1,104 |
+| Constantinople | 19 | 6,764 | 6,156 | 209 | 228 | 171 | 361 | 171 |
+
+About 9 days a year change readings under `see=etchmiadzin`, 18 under `antelias` and 11
+under `constantinople`. The register stays the held editions' rows: a projected year reads
+them through its type, so projection adds no rows.
 
 ## 4. Provenance in the response
 
@@ -193,9 +275,13 @@ entry. The shape is proposed and open (section 9).
   calendar pages.
 - **`Basis`** (#81, planned for 3.1.0 as an addition) gets one entry of `kind: "calendar"` on
   every day under `see`: `{kind, see, edition, page, status, changes, classes, omitted}`.
-  `status` is `overrides`, `agrees`, `silent` or `not-held`; `changes` lists what the see
-  changed (`readings`, `services`, `fast`, `observances`); `classes` the register classes
-  behind it; `omitted` the default's citations the see drops.
+  `status` is `overrides`, `agrees`, `silent`, `projected` or `not-held`; `changes` lists
+  what the see changed (`readings`, `services`, `fast`, `observances`); `classes` the
+  register classes behind it; `omitted` the default's citations the see drops. `edition` and
+  `page` always name the edition the day was read from: on a `projected` day that is the
+  held edition of the year's type, and the entry adds `year`, the date it printed (so
+  2038-01-01, whose type is 2027's, carries `"status": "projected"`, `"edition":
+  "etchmiadzin-2027"`, `"year": "2027-01-01"`, and `changes` as on the held day).
 - **`Source` / `Note`**: on a day whose readings the see changed, `Source: "oratsoyts"` and
   a `Note` naming the edition and page, so the day does not claim a tier that no longer
   served it.
@@ -231,11 +317,10 @@ leaves no reading at all, and the service rules (IR-13 to IR-17) place readings 
 otherwise have no service.
 
 Saying less is done by marking, per item. #81's `Basis` names the rule on every day it
-governs, and the reserved `rule` key does the same on `Services` items. Today, before IR-19's
-withdrawal, 1,173 days in 1924–2532 carry `Confidence: "inferred-rule"` (49 in 2001–2027;
-IR-19's 88 leave with it), and `Services` marks 33,478 items `office_items` (IR-13), 6,442
-`default` (IR-14) and 1,078 `inferred` (IR-16, IR-17): 15,927 of 222,434 days (7.2%) carry
-some mark. Several rules carry none yet: IR-2 (the joined days), IR-12 (356 days), IR-18
+governs, and the reserved `rule` key does the same on `Services` items. Today 1,085 days in
+1924–2532 carry `Confidence: "inferred-rule"` (45 in 2001–2027), and `Services` marks 33,478
+items `office_items` (IR-13), 6,442 `default` (IR-14) and 3,426 `inferred` (IR-16, IR-17,
+IR-26): 16,272 of 222,434 days (7.3%) carry some mark. Several rules carry none yet: IR-2 (the joined days), IR-12 (356 days), IR-18
 (521), IR-20 and IR-21 (609 each), IR-22 (2,433) and IR-25 (fast marks). #81 closes that gap.
 
 ## 6. Other source books
@@ -311,8 +396,14 @@ collated.
   text, the calendars' wording of names, hymn names, rubrics or notes, and do not
   redistribute frgarabed/calendar's copies. The documentation keeps to brief citations, as
   now. Not legal advice; open in section 9.
-- **Size, estimated.** About 2,000 register rows (253 changed-reading days, 483
-  services-only days and about 90 fast-mark days in the nineteen editions, before names), a
+- **Projection by year type.** The register holds the held editions only. The build maps
+  each see's held editions to `engine._year_type(year)` and ships that map (type → held
+  editions) beside the overrides; at request time a year not held is read from the nearest
+  held edition of its type (a tie to the more recent), its dates re-dated by MM-DD. So projection adds no rows. A misprint row is
+  served as open item 2 decides in every year that reads it; an observance the engine dates
+  (`_FIXED_DATE_OBSERVANCES`) is left to the engine's first-year rule.
+- **Size, estimated.** About 2,000 register rows (258 changed-reading days, 514
+  services-only days and 95 fast-mark days in the twenty editions, before names), a
   projection on the order of 100 KB.
 - **Tests.**
   - With `see` omitted, every day is unchanged (the existing suite, and a full sweep against
@@ -324,6 +415,9 @@ collated.
     or rubric-only day drops nothing.
   - Fast marks and observance ids under `see` equal the register's; a spelling variant
     resolves to the default's id.
+  - A projected year equals its type's source edition on every MM-DD, but for the engine's
+    dated observances (2086-01-01 keeps the Pomegranates, though Etchmiadzin 2013 predates
+    them); `projected` names the source; a type no held edition covers is `not-held`.
   - `not-held` and `silent` days serve the default; every override row has a class and a
     page; the projection is current; `language` changes nothing but names; `ReadingsRefs`
     keeps one entry per `ReadingsList` entry and every `Services` index is valid; HTTP 400 on
@@ -332,7 +426,8 @@ collated.
 ## 8. Phasing (decided)
 
 - **3.1.0, with #81's `Basis`:** `see=etchmiadzin`, for its twelve editions with readings
-  (and 2017–2018 for fast marks), held years only. Bahk (Fast & Pray) wants it: its reviewer
+  (and 2017–2018 for fast marks), held years and the years projected from them (143 of
+  1924–2532). Bahk (Fast & Pray) wants it: its reviewer
   follows Etchmiadzin, and 2026 and 2027 are held.
 - **Then, from the same build:** `antelias` (2020–2026, with 2026 from the 3.0.0 comparison)
   and `constantinople` (2021).
@@ -352,7 +447,16 @@ collated.
 3. **Readings a see omits:** dropped, with no per-drop review, only where that see's
    Օրացոյց for that year clearly drops them: the day cites its readings and the reading is not
    among them. A silent day, or one with only an uncited rubric, drops nothing.
-4. **Years not held:** the default, with `not-held` in the response.
+4. **Years not held: projection by year type.** A year we do not hold is served from the
+   see's held edition of the same year type, marked `projected` with the source year and
+   edition; `not-held` (and the default) only where no held edition has the year's type. The
+   key is the year type in the see's own calendar: for Etchmiadzin, Antelias and
+   Constantinople, `engine._year_type(year)` (Gregorian Easter MM-DD and leap year), **not
+   the taregir**, which is the Julian Easter code; for a Julian see (Jerusalem, reserved),
+   the taregir with leap parity. Where several held editions share a type, the edition
+   whose year is nearest the requested year serves: a year before 2014 takes Etchmiadzin
+   2014 rather than 2025, and a year after 2025 takes 2025. The engine's first-year rules govern dated observances, and a calendar misprint
+   is never projected.
 5. **No printed-only mode.** With no `see`, the default is our convention and its inferred
    rules.
 6. **Phasing:** `see=etchmiadzin` in 3.1.0 with #81, then Antelias and Constantinople from
@@ -365,16 +469,16 @@ collated.
 1. **`books`:** reserve it now and accept it only with a second value (proposed), or leave it
    out of the design until a source is digitized.
 2. **Misprints:** for the see's own slips and copied Տօնացոյց misprints, serve what is meant,
-   flagged `calendar-misprint` (proposed), or as printed. This also decides the 101 drops on
-   misprint days.
-3. **The Midday group's order and placement** on the 483 services-only days: follow the
+   flagged `calendar-misprint` (proposed), or as printed. This also decides the 111 drops on
+   misprint days, and how a misprint day is served in its projected years.
+3. **The Midday group's order and placement** on the 514 services-only days: follow the
    see's list and order, repeating an index already read in an earlier office (proposed), or
    change readings only.
 4. **A rubric beside the citations** (29 drops on 8 days): nothing dropped (as counted), or
    read the rubric case by case. And whether a rubric naming the day's served readings («the
    morning's») becomes a `reread` item.
 5. **Where a see's fast mark goes when none of the day's observances is a fast** (the 48
-   "see marks a fast" days): on the day's first observance, or on PR #16's
+   "see marks a fast" days in the twenty editions): on the day's first observance, or on PR #16's
    `Calendar.is_fast_day` once it lands.
 6. **A calendar observance with no catalog id:** add a catalog row before it is served
    (proposed), or serve nothing for it.
@@ -386,3 +490,5 @@ collated.
    (proposed).
 10. **The Etchmiadzin 2020 Տօնացանկ** from frgarabed/calendar: check it and take its weekday
     readings in, without redistributing it.
+11. **A tie in projection** (a year equally near two held editions of its type): the more
+    recent serves (proposed). None occurs with the editions held today.
