@@ -35,6 +35,7 @@ from .observance_catalog import ObservanceCatalog
 from .observance_name import OBSERVANCE_SEP, ObservanceName
 from . import print_citations as _print_citations
 from .non_scripture_readings import NonScriptureReadings
+from .psalm_cues import PsalmCues
 from .reading_services import ReadingServices, groups, load_catalog
 
 DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -3637,6 +3638,9 @@ _SERVICE_CATALOG = load_catalog()
 # The readings the print appoints that are not scripture, and where (#135); see
 # non_scripture_readings.py. Degrades to empty: no day then serves one.
 _NON_SCRIPTURE_READINGS = NonScriptureReadings.load()
+# The psalms the print has sung in a service (3.1.0, #88); see psalm_cues.py, and
+# reading_services.json's ``psalms`` for where. Degrades to empty: no day then sings one.
+_PSALM_CUES = PsalmCues.load()
 # The day's offices in the order the book reads them, for placing a group only a reading
 # that is not scripture opens (the Sons of Thunder's morning, before its Midday).
 _DAY_ORDER = ("night", "morning", "midday", "evening")
@@ -3769,6 +3773,78 @@ def _place_non_scripture(services: list, readings_list: list, observance_ids: li
                           "part": _named("parts", p.part, language), "basis": p.basis})
         listed.append(_NON_SCRIPTURE_READINGS.item(p.id, "en"))
     return listed
+
+
+def _serve_psalms(services: list, readings_list: list, observance_ids: list,
+                  weekday: int, language: str) -> list:
+    """Put the day's psalms into ``services``' ``items``, in place, and return ``Psalms``:
+    each psalm sung, ``psalm_cues.PsalmCues.item``, in the order the items reach them.
+
+    A placement (:meth:`reading_services.ReadingServices.psalms_for`) is sung before or
+    after one of the day's entries, in its service. ``before``: right before that entry's
+    item, or, where only readings that are not scripture stand between it and the head of
+    the group (and psalms already placed there), before those (Easter+28: Ps 96, then the
+    Letter of St. Cyril, then Galatians, p492.039-042). ``after``: right after it, past the
+    psalms already placed after it. A placement whose entry is not in its service's group
+    is not sung: none in 1924-2532 (``tests/test_psalms.py``). A psalm a rubric has sung
+    again (``basis`` ``reread``) is the same entry, so its item has the same ``index``.
+
+    Then inferred rule IR-9 (``docs/sources/inferred-rules.md``): on a weekday of the
+    Nativity fast whose Midday sings no psalm, the weekday's psalm of the other week-long
+    fasts heads the Midday's items, with ``basis`` ``inferred``. Applied here, by the date's
+    weekday, because a kind of day of the Nativity fast (its readings and ids) is not one
+    weekday. Only ``psalm`` items are added: dropping them gives the ``items`` of 3.0.0."""
+    entries = _READING_SERVICES.entries(readings_list, observance_ids)
+    # Each entry's item: a service's reading items are its entries, in order.
+    by_service: dict = {}
+    for j, e in enumerate(entries):
+        by_service.setdefault(e.assignment.service if e.assignment else None, []).append(j)
+    item_of, group_of = {}, {}
+    for g in services:
+        readings = [it for it in g["items"] if it["type"] == "reading"]
+        for j, it in zip(by_service.get(g["id"], ()), readings):
+            item_of[j], group_of[j] = it, g
+    after_placed: set = set()
+    sung: list = []     # (item, psalm id)
+
+    def psalm_item(psalm_id, part, basis):
+        it = {"type": "psalm", "index": None, "part": _named("parts", part, language),
+              "basis": basis}
+        sung.append((it, psalm_id))
+        return it
+
+    for p in _READING_SERVICES.psalms_for(entries, observance_ids):
+        group = group_of.get(p.entry)
+        if group is None or group["id"] != p.service or p.psalm not in _PSALM_CUES:
+            continue
+        items = group["items"]
+        at = next(k for k, it in enumerate(items) if it is item_of[p.entry])
+        if p.where == "before":
+            b = at
+            while b > 0 and items[b - 1]["type"] == "non_scripture_reading":
+                b -= 1
+            if b < at and all(it["type"] == "psalm" for it in items[:b]):
+                at = b
+        else:
+            at += 1
+            while at < len(items) and id(items[at]) in after_placed:
+                at += 1
+        it = psalm_item(p.psalm, p.part, p.basis)
+        if p.where == "after":
+            after_placed.add(id(it))
+        items.insert(at, it)
+    ir9 = _PSALM_CUES.ir9_psalm(observance_ids, weekday)
+    midday = next((g for g in services if g["id"] == "midday"), None)
+    if ir9 and midday and not any(it["type"] == "psalm" for it in midday["items"]):
+        midday["items"].insert(0, psalm_item(ir9, None, "inferred"))
+    # Index by first appearance in the day's order; a psalm sung again keeps its index.
+    index: dict = {}
+    placed = {id(it): pid for it, pid in sung}
+    for g in services:
+        for it in g["items"]:
+            if id(it) in placed:
+                it["index"] = index.setdefault(placed[id(it)], len(index))
+    return [_PSALM_CUES.item(pid, language) for pid in index]
 
 
 def _new_group_place(services: list, sid: str) -> int:
@@ -4809,6 +4885,7 @@ def compute_armenian_lectionary(target_date: datetime.date,
     result["ReadingsRefs"] = []
     result["Services"] = []
     result["NonScriptureReadings"] = []
+    result["Psalms"] = []
     # Resolved from the ENGLISH label, before _localize rewrites it for language="hy" --
     # the catalog's reverse index is keyed on English, and the ids must not vary by
     # language (see tests.test_observance_ids.TestObservanceIdsAreLanguageIndependent).
@@ -4822,6 +4899,8 @@ def compute_armenian_lectionary(target_date: datetime.date,
     printed = [served_citation(r) for r in result.get("ReadingsList", [])]
     result["Services"], result["NonScriptureReadings"] = _services(
         printed, result["ObservanceIds"], language)
+    result["Psalms"] = _serve_psalms(result["Services"], printed, result["ObservanceIds"],
+                                     target_date.weekday(), language)
     aligned = _serve_print_alignment(result, printed)
     result["ReadingsRefs"] = _readings_refs(
         [a.citation if a else p for p, a in zip(printed, aligned)], printed, aligned,

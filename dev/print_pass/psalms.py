@@ -246,7 +246,23 @@ class Psalter:
         if not inc or len(inc) < 4:
             return set()
         return {p for p, ks in self.of.items()
-                if any(self._starts(k, inc, False) for k in ks[:3])}
+                if any(self._starts(k, inc, False) or self._close_start(k, inc)
+                       for k in ks[:3])}
+
+    def _close_start(self, k, inc: str) -> bool:
+        """True if the verse starts with words each close to the incipit's («Որպէս
+        փափաքի» for «որպէս փափաքէ», «Բղխեաց սիրտ իմ» for «բղխեսցէ սիրտ իմ»); two words
+        at least."""
+        w = inc.split()
+        if len(w) < 2:
+            return False
+        for t in self._texts(k):
+            v = t.split()
+            if len(v) >= len(w) and all(wit.wsim(a, b) >= 0.7 or
+                                        (n == len(w) - 1 and b.startswith(a))
+                                        for n, (a, b) in enumerate(zip(w, v))):
+                return True
+        return False
 
     def whole(self, p: int) -> list:
         return list(self.of[p])
@@ -475,6 +491,79 @@ def _map(keys: list, s_w: int, e_w: int | None, whole: bool = False) -> dict:
     return out
 
 
+# Whole psalms whose verse map strays at an edge (a title or a subscription the map puts in
+# the neighbouring chapter, a witness with verses missing): (psalm, target) -> (cell, fit,
+# why). Read from the chapters' words.
+WHOLE_FIXES = {
+    (9, "ne"): ("PSA 9:1-21", "approximate",
+                "Nor Ejmiatsin, as read here, has no verses for the 1895's 9:22-39"),
+    (10, "ne"): ("PSA 10:1-8", "exact", "Nor Ejmiatsin's 10:1 opens Ps 10 (the map gives "
+                                        "it to Ps 9)"),
+    (147, "kjv"): ("PSA 147:12-20", "exact", "the KJV's 147:11 ends the 1895's Ps 146"),
+    (150, "kjv"): ("PSA 150:1-6", "exact", "the KJV's 150:6 is the 1895's 150:6 without "
+                                           "its subscription"),
+    (150, "ne"): ("PSA 150:1-6", "approximate", "Nor Ejmiatsin's 150:6 ends Ps 150 and opens "
+                                                "Ps 151"),
+}
+
+
+def _map_whole(p: int) -> dict:
+    """``{lang: (cell, fit, why)}`` for psalm ``p`` said whole: every target chapter its
+    verses map to, whole, but where a neighbouring psalm's verses map into the same chapter
+    (the Septuagint's 114 and 115 are the KJV's 116, its 146 and 147 the KJV's 147): there
+    the verses up to (or from) the neighbour's. A psalm's first and last verse (a title, a
+    subscription) choose no chapter."""
+    from . import align_map as am
+    ps = psalter()
+    out = {}
+    for lang, target in (("kjv", am.KJV), ("ne", am.NE)):
+        vc = wit.verse_counts(wit.kjv(BOOK) if lang == "kjv" else wit.ne(BOOK))
+
+        def tgt(k, where):
+            w = 0 if where == "start" else max(0, len(ps.A[k].words) - 1)
+            return am.map_pos(BOOK, target, k, w, where)[0]
+
+        def middle(q):
+            ks = ps.of.get(q, [])
+            return ks[1:-1] if len(ks) > 2 else ks
+
+        def chapters_of(q):
+            """The chapters two or more of ``q``'s middle verses map to (one stray verse,
+            a title or a verse a witness numbers apart, chooses none), else all."""
+            c = Counter(t[0] for k in middle(q) if (t := tgt(k, "start")))
+            two = [ch for ch in c if c[ch] >= 2]
+            return two or list(c)
+
+        others = {t for q in (p - 1, p + 1) for k in middle(q) for where in ("start", "end")
+                  if (t := tgt(k, where)) and t[0] in chapters_of(q)}
+        mine_all = [t for k in ps.of[p] for where in ("start", "end") if (t := tgt(k, where))]
+        chapters = chapters_of(p)
+        spans, why = [], []
+        for ch in chapters:
+            lo, hi = 1, vc.get(ch, 0)
+            taken = sorted(v for c, v in others if c == ch)
+            if taken:
+                mine = sorted(v for c, v in mine_all if c == ch and (c, v) not in others)
+                if not mine:
+                    continue
+                if taken[0] < mine[0]:
+                    lo = max(v for v in taken if v < mine[0]) + 1
+                if taken[-1] > mine[-1]:
+                    hi = min(v for v in taken if v > mine[-1]) - 1
+            spans.append(((ch, lo), (ch, hi)))
+        cell = al.JOIN.join(al.fmt_range(CODE, *a, *b) for a, b in spans)
+        if not cell:
+            why.append(f"no {lang} map")
+        if lang == "ne" and any(k[1] >= wit.DUPLICATE for k in ps.of[p]):
+            why.append("Nor Ejmiatsin, as read here, has no verses for the 1895's second "
+                       f"numbering of Ps {ps.of[p][0][0]}")
+        out[lang] = (cell, ("approximate" if why else "exact") if cell else "", why)
+        if (p, lang) in WHOLE_FIXES:
+            cell, fit, note = WHOLE_FIXES[(p, lang)]
+            out[lang] = (cell, fit, [note] if fit != "exact" else [])
+    return out
+
+
 def _psalm_of(cue: T.Cue, incipit: str, ps: Psalter) -> tuple:
     """``(psalm, verse key, how, note, check)`` for one incipit of ``cue``."""
     n = T.numeral(cue.number) if cue.number else None
@@ -695,7 +784,13 @@ def resolve(cue: T.Cue) -> list[dict]:
 
 def _row(base, n, inc, p, k, extent, keys, s_w, e_w, refrain, chashots_cell, check, note,
          mid=()) -> dict:
-    m = _map(keys, s_w, e_w, whole=extent in ("whole", "part"))
+    m = _map_whole(p) if extent == "whole" else _map(keys, s_w, e_w, whole=extent == "part")
+    if p == 151:
+        # Psalm 151, which the Septuagint adds: the KJV has none, and Nor Ejmiatsin prints
+        # it inside 150:6-7.
+        m = {"kjv": ("", "", ["the KJV has no Psalm 151"]),
+             "ne": (m["ne"][0], "approximate" if m["ne"][0] else "",
+                    ["Nor Ejmiatsin prints Psalm 151 inside 150:6-7"])}
     why = [w for lang in ("kjv", "ne") for w in m[lang][2]]
     if why and check in ("", "auto"):
         check = "review"

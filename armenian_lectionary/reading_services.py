@@ -21,6 +21,10 @@ where a day reads it twice; the rule with neither is the default. ``extras`` are
 readings listed again, each after a reading of the day (``after``: citation and occurrence)
 or before them all; one marked ``last`` only where that reading is the day's last (the
 days of inferred rule IR-26, whose ids are also a day's that reads more after it).
+``psalms`` (3.1.0) are the psalms sung in a service, each a ``psalm_cues.json`` entry
+(``psalm``) sung ``before`` or ``after`` (``where``) one of the day's entries (``at``: its
+citation and its occurrence among the day's entries), picked out by the same conditions
+(:meth:`ReadingServices.psalms_for`).
 
 The ids are the catalog's (``observance_catalog.json``), the service and part ids
 ``service_catalog.json``'s. Both files degrade to empty if absent: every reading then has
@@ -54,6 +58,17 @@ class Assignment:
 
 
 @dataclass(frozen=True)
+class PsalmPlacement:
+    psalm: str              # an entry id of psalm_cues.json
+    service: str
+    part: str | None
+    hour: int | None
+    basis: str              # "rubric", "office_items", "default" or "reread"
+    entry: int              # the place in ``entries`` of the entry it is sung next to
+    where: str              # "before" or "after" it
+
+
+@dataclass(frozen=True)
 class Entry:
     index: int              # the reading's place in the day's list
     citation: str
@@ -82,6 +97,7 @@ class ReadingServices:
         data = data or {}
         self.rules: dict[str, list[dict]] = data.get("rules", {})
         self.extras: list[dict] = data.get("extras", [])
+        self.psalms: list[dict] = data.get("psalms", [])
 
     @classmethod
     def load(cls, path: str = READING_SERVICES_PATH) -> "ReadingServices":
@@ -137,6 +153,28 @@ class ReadingServices:
             result.append(e)
             result.extend(after.get(e.index, ()))
         return result
+
+
+    def psalms_for(self, entries: Sequence[Entry],
+                   observance_ids: Iterable[str]) -> list[PsalmPlacement]:
+        """The psalms sung on a day whose :meth:`entries` are ``entries``, in printed order:
+        each placement whose conditions the day's ids meet and whose ``at`` entry the day
+        has."""
+        ids = set(observance_ids)
+        seen: dict[str, int] = {}
+        place: dict[tuple[str, int], int] = {}
+        for j, e in enumerate(entries):
+            nth = seen.get(e.citation, 0)
+            seen[e.citation] = nth + 1
+            place[(e.citation, nth)] = j
+        out = []
+        for x in self.psalms:
+            key = (x["at"][0], x["at"][1])
+            if key in place and _applies(x, ids):
+                out.append(PsalmPlacement(x["psalm"], x["service"], x.get("part"),
+                                          x.get("hour"), x["basis"], place[key],
+                                          x["where"]))
+        return out
 
 
 @dataclass(frozen=True)
