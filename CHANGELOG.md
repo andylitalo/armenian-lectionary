@@ -321,7 +321,7 @@ redirects onto three of these ids now point at the new ids, so `demetrios_the_ma
   2020–2026, Etchmiadzin 2013–2016, 2019, 2020 and 2022–2027, Constantinople 2021. Each
   difference is classed in `docs/verification/oratsoyts-classes.tsv` and laid out edition by
   edition in `oratsoyts-cross-edition.md`. Of the 840 disagreeing citations none is the
-  engine's error by the print: 52 copy a Տօնացոյց misprint, 174 are calendar misprints, 215
+  engine's error by the print: 52 copy a Տօնացոյց misprint, 177 are calendar misprints, 212
   the publisher's own reading, 26 questions the print does not settle, 372 the same reading
   in another numbering, 1 a rubric. Etchmiadzin 2026-12-09, which reads the Wednesday's
   pair, agrees with the engine since IR-19 was withdrawn; Antelias 2026-12-09 reads the feast

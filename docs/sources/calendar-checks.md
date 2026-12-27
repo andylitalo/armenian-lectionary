@@ -150,7 +150,7 @@ The days that bear on the open questions:
 | 2026-04-07 (Easter Tuesday) | the day's Acts 2.42–3.21 and Luke 24.13–35, then the feast's seven | `unresolved-conflicts.md` §17: as Antelias 2021 and 2024 |
 | 2026-02-15 (Bun Barekendan) | "the burial only" of the Myrrhbearers' Gospel at the night office, uncited | `unresolved-conflicts.md` row 14: as 2021-02-14 |
 | 2026-01-25, 02-15, 06-14, 07-05, 08-09, 09-06, 09-20, 11-15, 12-06; 12-27 | the Barekendan's own proper on every Barekendan Sunday; the pre-fast proper on 12-27 | `unresolved-conflicts.md` §19, agrees |
-| 2026-02-01 (Sun) | the Third Sunday after the octave's readings (p460.031–038) on the Sunday after St. Sargis's, which has its own (p464.026–034) | the publisher's own reading; against Antelias 2021 and 2024 and the print |
+| 2026-02-01 (Sun) | headed with the Sunday after St. Sargis's own hymn, «Անսկիզբն Բանդ» (p464.026), but the Third Sunday after the octave's readings (p460.031–038), not that Sunday's own (p464.026–034) | the calendar's misprint, another day's readings; Antelias 2021-01-31 and 2024-01-28, with the same hymn, read the Sunday's own proper |
 | 2026-04-24 | the Twentieth day of Eastertide's own six | `unresolved-conflicts.md` §16, agrees |
 | Wednesdays and Fridays | «Պահք» on Easter+45 and +47, the Assumption octave's Wednesday and Friday, the Exaltation's Wednesday and Friday, and 12-09; not in the Nativity octave | IR-25: as Antelias 2022–2025; against the engine on the octave and the Exaltation's days (tiers 2 and 3) |
 

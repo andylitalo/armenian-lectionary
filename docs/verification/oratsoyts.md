@@ -1052,9 +1052,9 @@ in [`oratsoyts-cross-edition.md`](oratsoyts-cross-edition.md) (column A26), and 
 
 **No difference is the engine's error by the print.** Every one is either settled by the
 print for the engine or follows a recorded decision. The two closest are the edition's own
-slips or practice: 2026-11-21, where it prints the Advent fast's Tuesday pair before the
-feast on a Saturday (10.1), and 2026-02-01, where it runs the Sundays after the Nativity on
-past the order the print names (10.1). Nothing here changes what is served.
+slips: 2026-11-21, where it prints the Advent fast's Tuesday pair before the feast on a
+Saturday, and 2026-02-01, where it prints the Third Sunday after the octave's readings
+under the Sunday after St. Sargis's own hymn (10.1). Nothing here changes what is served.
 
 ### 10.1 By edition
 
@@ -1063,7 +1063,7 @@ Days, each counted once for every class its citations show, from the generated t
 
 | Edition | Calendar misprint | Copies a Տօնացոյց misprint | Publisher's reading | Question | Another numbering | Disagreeing days |
 |---|---:|---:|---:|---:|---:|---:|
-| Antelias 2026 | 9 | 4 | 10 | 0 | 26 | 46 |
+| Antelias 2026 | 10 | 4 | 9 | 0 | 26 | 46 |
 
 Of the 46, 17 differ only because the calendar prints the Տօնացոյց's number where the
 engine serves the 1895 base. Every day parses, and the tone agrees on all 365. The checker
@@ -1073,39 +1073,40 @@ and notes three rubrics among Great Thursday's and Great Friday's citations (the
 the feet, and the burial service). Neither the extractor nor the checker needed a change.
 
 The differences that are not numbering:
-- **Calendar misprints** (9 days): the explicit's verse dropped (01-04 «Ես 51.15-52»);
+- **Calendar misprints** (10 days): the explicit's verse dropped (01-04 «Ես 51.15-52»);
   «Ա.Տմ» for Titus (02-08, as 2025); a broken citation «Ես 7.10։ 8.10» for Isaiah 8.5-10
   (03-17); 1 Cor 15.20-23 for 15.20-33 (08-12, as 2024); 2 Thess 1.1-13, a verse the
   chapter lacks (10-15); «Յհ» for Hipparchus's Luke 10.21-24 (10-27, as 2024); «Եր» for
-  Lamentations and Luke 12.2-8 for the print's «վ. 9» (12-01); «Բ.Թս» for 1 Thessalonians
+  Lamentations and Luke 12.2-8 for the print's «վ. 9», which Antelias 2020–2022 print
+  (12-01); «Բ.Թս» for 1 Thessalonians
   (12-02, as 2024); and the Advent fast's Tuesday pair, Colossians 1.12-23 and Luke
   11.27-32 (p543.061–067), printed already on 11-17, before the feast's seven on Saturday
   November 21, which has no pair of its own. Antelias 2023-11-21, the fast's Tuesday,
-  prints the same list; Antelias 2020-11-21, a Saturday, the feast alone (IR-18).
+  prints the same list; Antelias 2020-11-21, a Saturday, the feast alone (IR-18). And
+  another day's readings on **2026-02-01**: the edition heads the day with the Sunday after
+  St. Sargis's own hymn, «Անսկիզբն Բանդ» (p464.026), and cites the Third Sunday after the
+  octave's readings (Isaiah 62.1-11, 2 Timothy 2.15-19, John 6.39-47; p460.031–038), not
+  that Sunday's own (p464.026–034). Antelias 2021-01-31 and 2024-01-28, with the same hymn,
+  read the Sunday's own proper (Isaiah 63.7-18, 2 Timothy 3.1-12, John 6.22-38).
 - **Copies a Տօնացոյց misprint** (4 days): 1 Sam 15.34-16.13 (07-23), as every Antelias
   edition; and three it did not copy in 2020–2025, 2 Tim 3.10-16 (06-22, p511.010), Luke
   4.14-23 (07-16, p516.093) and Hosea 13.6-8 for 14.6-8 (11-23, the print's «ԺԳ. 6»,
   p544.029).
-- **The publisher's own reading** (10 days). Spans Antelias prints every year: Isaiah
+- **The publisher's own reading** (9 days). Spans Antelias prints every year: Isaiah
   54.1-14 (01-18), Mark 1.12-34 (04-14), 1 Kings 7.40-51 (04-02). Spans that begin at the
   incipit, after the heading verse the engine keeps: Isaiah 1.2-15 (06-14), Luke 8.49-57
   (11-08), and two new this year, Job 38.2-39.35 (03-10) and Job 16.2-17.16 (03-13). On the
   Twelve Prophets' day (07-28) Hosea 10.12, as the Ճաշոց heads it, Haggai 2.9 and Zechariah
   7.9-10, each cut short of the print's span; and Nahum 2.2-7 (11-03), where the Ճաշոց
-  heads it. And on **2026-02-01** the Third Sunday after the octave's readings (Isaiah
-  62.1-11, 2 Timothy 2.15-19, John 6.39-47; p460.031–038) on the Sunday after St. Sargis's,
-  which has its own (p464.026–034). The print's note on the hymns of these Sundays names
-  them in this order: the First after the Nativity, the Barekendan's, then the Sunday after
-  St. Sargis's (p464.035–038). The edition names the Barekendan the Second Sunday after
-  the Nativity and this one the Third, and reads the Sundays on. Antelias 2021 and 2024,
-  with the same order of Sundays, read the Sunday's own proper.
+  heads it.
 
 ### 10.2 A revised text
 
 Antelias 2020–2025 are one text (section 8.2). 2026 is that text revised: 31 of its
-citations are printed in no earlier Antelias edition. Sixteen of them are now the engine's
-base, nine of those the print's number as well, and others follow the Ճաշոց's headings
-(Hosea 10.12, Nahum 2.2-7, Job 38.2-39.35).
+printed citations (28 distinct) are printed in no earlier Antelias edition. Fifteen of the
+31 are the engine's base exactly, nine of those the print's number as well; others begin at
+the incipit or where the Ճաշոց heads the reading (Job 38.2-39.35, Job 16.2-17.16, Nahum
+2.2-7).
 - **Gone**: yearly spans and slips of 2020–2025, each now printed as the engine serves it
   or nearer to it: 1 Cor 12.5-11 (now 12.4-11), Job 38.1-39.36, Mark 16.1-8 (now 16.2-8),
   Acts 7.46-50, John 7.14-24, Luke 4.14-24, 1 Cor 1.1-8, Jeremiah 15.16-20, 1 Cor
@@ -1119,8 +1120,10 @@ base, nine of those the print's number as well, and others follow the Ճաշոց
   «Յհ 10.21-24» and «Բ.Թս 5.1-11» (as 2024), «Ա.Տմ» for Titus (as 2025), 1 Sam
   15.34-16.13, and «Եր» for Lamentations (as 2020).
 
-The revision does not follow sacredtradition.am: the share of the edition's citations the
-site's cache gives on the same day is 0.922 in 2026, against 0.908–0.919 in 2020–2025.
+The revision is not sacredtradition.am's text. The share of the edition's citations the
+site's cache gives on the same day is 0.922 in 2026, a small rise over 0.908–0.919 in
+2020–2025; of the 28 distinct new citations, the site gives 11 on the same day and not the
+other 17.
 
 ### 10.3 Days within the engine's readings that bear on open questions
 
@@ -1156,11 +1159,11 @@ The calendars print the Liturgy only, so these days count as agreeing:
 | Gordius's Gospel, IR-24 | Luke 21.12-19 after the first canon's books in 2020, 2022, 2024; the first canon's set in 2021, 2023, 2025 | 01-22: Cyricus's five alone | the first canon's set, then Gordius's four | consistent with 2021, 2023, 2025 |
 | A Marian feast on a Saturday, IR-18 | the feast alone (2020-11-21) | 11-21: the feast's seven after the Advent fast's Tuesday pair, a misprint (10.1) | the feast alone | not counted either way; IR-18's tally stays at 15 |
 | December 9 on a Wednesday (§7; IR-19 withdrawn) | the feast's four alone (2020) | the feast's four alone, marked «Պահք» | the feast's four, then the Wednesday's pair | consistent with 2020; departs from the served reading, and from Etchmiadzin 2026 |
-| A great feast on a fast weekday (§13) | the day's pair listed first on every weekday of the Holy Cross fast and of Advent's first week (8 of 8) | 09-08: the day's pair, then the feast's four | the feast's four, then the pair | consistent (9 of 9) |
+| A great feast on a fast weekday (§13) | the day's pair listed first on every weekday of the Holy Cross fast and of Advent's first week (8 of 8, 2020–2025) | 09-08: the day's pair, then the feast's four | the feast's four, then the pair | consistent (9 of 9) |
 | The weekly fast, IR-25 | marked on Easter+45 and +47, on the Exaltation's Wednesday and Friday (but 2021-09-15), and from 2022 on the Assumption octave's; not in the Nativity octave | «Պահք» on 05-20, 05-22, 08-19, 08-21, 09-16, 09-18 and 12-09; 09-08 named the fast's second day; not 01-07 or 01-09 | marked on 05-20, 05-22, 09-08, 12-09; not the octaves or the Exaltation's days (tiers 2 and 3) | consistent with 2022–2025 |
 | The Nativity fast's numbered days, IR-22 (§15) | as the engine on every day checked | as the engine on every day (10.3) | the same | consistent |
 | Barekendan Sundays (8.5, §19) | the numbered Sunday's readings in 2021 and 2022 on some; the Barekendan's proper in 2020, 2023, 2025 | the Barekendan's own proper on 01-25, 02-15, 06-14, 07-05, 08-09, 09-06 (the Fourth Sunday after the Assumption), 09-20, 11-15 and 12-06, and the pre-fast proper on 12-27 | the Barekendan's proper | consistent with 2020, 2023 and 2025; not with 2021 and 2022 |
-| The Sundays after the Nativity (5.2) | the Sunday after St. Sargis's own proper (2021, 2024) | 02-01: the Third Sunday after the octave's | the Sunday's own proper | **not consistent**: a departure from 2021 and 2024 and from the print (10.1) |
+| The Sundays after the Nativity (5.2) | the Sunday after St. Sargis's own proper (2021, 2024) | 02-01: the Sunday's own hymn, with the Third Sunday after the octave's readings, a misprint (10.1) | the Sunday's own proper | **not consistent** in its readings, a slip; its hymn is the Sunday's own, as 2021 and 2024 |
 | April 24 (§16) | the day's own readings | the Twentieth day's own six | the day's own | consistent |
 | The Annunciation in the Fifty Days (§17) | the day's three, then the feast's seven, at the Liturgy (2021, 2024) | the same | the print: the feast at the morning office, the Resurrection's at Midday | consistent with 2021 and 2024 |
 
@@ -1172,8 +1175,8 @@ So:
   joined days, Gordius and the Barekendan Sundays the earlier editions split, and 2026
   takes the side the engine takes (IR-2, the Barekendan's proper) or the side of 2021,
   2023 and 2025 (Gordius, against IR-24's addition).
-- **Not consistent:** 2026-02-01, the Sunday after St. Sargis's, where it departs from
-  2021 and 2024 and from the print; and the spans of 10.2, where it departs from its own
+- **Not consistent:** 2026-02-01, the Sunday after St. Sargis's, whose readings are
+  another Sunday's, a slip (its hymn is the day's own, as 2021 and 2024); and the spans of 10.2, where it departs from its own
   text of 2020–2025, mostly toward the print.
 
 ### 10.5 Decisions

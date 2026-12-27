@@ -54,7 +54,7 @@ Antelias 2026, compared on 2026-12-27 (`oratsoyts.md` §10), is listed after the
 
 | Edition | Misprints | Copies a Տօնացոյց misprint | Publisher's reading | Question |
 |---|---:|---:|---:|---:|
-| Antelias 2026 | 9 | 4 | 10 | 0 |
+| Antelias 2026 | 10 | 4 | 9 | 0 |
 
 Days the calendar prints within the engine's readings have no class and are not listed
 above. Among them are Etchmiadzin 2015-12-09 (a Wednesday) and 2016-12-09 and 2022-12-09
@@ -884,13 +884,14 @@ the Presentation of the Virgin's seven (p543.018–033).
 
 ## Antelias 2026
 
-Days: 9 with a misprint; 4 that copy a Տօնացոյց misprint; 10 of the publisher's own reading; 0 with a question the print does not settle; 26 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+Days: 10 with a misprint; 4 that copy a Տօնացոյց misprint; 9 of the publisher's own reading; 0 with a question the print does not settle; 26 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
 
 ### Misprints
 
 | Day | Printed | Ours | Note |
 |---|---|---|---|
 | 2026-01-04 | «Ես 51.15-52» | Isaiah 51.15-52.3 | the explicit's verse dropped (#72 §4.1) |
+| 2026-02-01 | «Ես 62.1-11»; «Բ.Տմ 2.15-19»; «Յհ 6.39-47» | — | another day's readings: the Third Sunday after the octave's (p460.031-038) on the Sunday after St. Sargis's, whose own hymn «Անսկիզբն Բանդ» the edition prints (p464.026) with the readings of the other Sunday; the day's proper is p464.026-034. Antelias 2021-01-31 and 2024-01-28, with the same hymn, read that proper (Isaiah 63.7-18, 2 Timothy 3.1-12, John 6.22-38) |
 | 2026-02-08 | «Ա.Տմ 1.1-11» | — | «Ա.Տմ» for Titus (#72 errata) |
 | 2026-03-17 | «Ես 7.10»; «8.10» | Isaiah 8.5-10 | «Ես 7.10։ 8.10», a broken citation for the print's «Ը. 5 … վ. 10», Isaiah 8.5-10, which Antelias 2020-2025 print |
 | 2026-08-12 | «Ա.Կր 15.20-23» | 1 Corinthians 15.20-33 | a slip: Antelias 2020 prints 15.20-33 (#72 §4.1) |
@@ -898,7 +899,7 @@ Days: 9 with a misprint; 4 that copy a Տօնացոյց misprint; 10 of the publ
 | 2026-10-27 | «Յհ 10.21-24» | — | «Յհ» for Luke (Hipparchus's Gospel, Luke 10.21-24) (#72 errata) |
 | 2026-11-21 | «Կղ 1.12-23»; «Ղկ 11.27-32» | — | the Advent fast's Tuesday pair (p543.061-067), printed already on 11-17, before the feast's seven on Saturday November 21, which has no pair of its own; Antelias 2023-11-21, the fast's Tuesday, prints the same list, and Antelias 2020-11-21, a Saturday, the feast alone (IR-18) |
 | 2026-12-01 | «Եր 3.22-56» | — | «Եր» for Lamentations (#72 §4.2) |
-| 2026-12-01 | «Ղկ 12.2-8» | Luke 12.2-9 | «8» for the print's «վ. 9» (p545.028-029), which Antelias 2020 prints; the explicit «հրեշտակաց աստուծոյ» closes 12:8 as well as 12:9 |
+| 2026-12-01 | «Ղկ 12.2-8» | Luke 12.2-9 | «8» for the print's «վ. 9» (p545.028-029), which Antelias 2020–2022 print (2023–2025 print «Ղկ 12.12-19»); the explicit «հրեշտակաց աստուծոյ» closes 12:8 as well as 12:9 |
 | 2026-12-02 | «Բ.Թս 5.1-11» | — | «Բ.Թս» for 1 Thessalonians (#72 §4.2) |
 
 Punctuation the checker repairs and reports, not counted: 04-15 «Գրծ 8.3.13», 05-15 «Յհ
@@ -919,7 +920,6 @@ Punctuation the checker repairs and reports, not counted: 04-15 «Գրծ 8.3.13�
 | Day | Printed | Ours | Note |
 |---|---|---|---|
 | 2026-01-18 | «Ես 54.1-14» | Isaiah 54.1-13 | Antelias's span every year, and Etchmiadzin's to 2015 (#72 §4.1) |
-| 2026-02-01 | «Ես 62.1-11»; «Բ.Տմ 2.15-19»; «Յհ 6.39-47» | — | the Third Sunday after the octave's readings (p460.031-038) on the Sunday after St. Sargis's, which has its own (p464.026-034); the print's note on their hymns names the three Sundays in this order, the First after the Nativity, the Barekendan's, then this one (p464.035-038). The edition names the Barekendan the Second Sunday after the Nativity and this one the Third. Antelias 2021 and 2024, with the same order of Sundays, read the Sunday's own (#72 §5.2 pattern) |
 | 2026-03-10 | «Յոբ 38.2-39.35» | Job 38.1-39.35 | begins at the incipit «Ո՞վ է դա» (38:2), after the heading verse, and ends at 39:35, where the print's words end; the engine keeps the print's heading verse (maintainer ruling, print-alignment.tsv). Antelias 2020-2025 print the print's 38.1-39.36 (tonatsooyts-errata.md §1) |
 | 2026-03-13 | «Յոբ 16.2-17.16» | Job 16.1-17.16 | begins at the incipit «Լուայ այդպիսի» (16:2), after the heading verse; the engine keeps the print's heading verse (maintainer ruling, print-alignment.tsv). Antelias 2020-2025 print 16.1-17 |
 | 2026-04-02 | «Գ.Թգ 7.40-51» | 1 Kings 7.38-40 | follows the print's opening words (7:40), not its number, which stands (#72 §4.1) |

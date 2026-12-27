@@ -937,7 +937,7 @@ governs the fast weekdays, where the outside precedent and the Second Volume's m
 
 - Antelias prints the day's pair, listed first, on all four dated days (2020-02-14,
   2022-04-07, 2024-02-14, 2025-04-07), and on every weekday of the Holy Cross fast and of
-  Advent's first week it prints (8 of 8). Its one entry for the Friday of the Fast of the
+  Advent's first week it prints (9 of 9, with 2026-09-08, read 2026-12-27). Its one entry for the Friday of the Fast of the
   Catechumens, 2025-02-14, prints the feast alone, with Jonah on the 13th, as the Second
   Volume lays the days out (p622.060–062). Counted with the four, Antelias stands
   at pair 4, feast alone 1 (`unresolved-conflicts.md` §13).
@@ -954,7 +954,7 @@ governs the fast weekdays, where the outside precedent and the Second Volume's m
 **Where the pattern breaks.** As a rule for every great feast on a fast weekday, without the
 exception, no source holds it. sacredtradition.am keeps the pair on every day of the Mother
 of God's feasts (45 of 45), Antelias on every weekday of the Holy Cross fast and of
-Advent's first week (8 of 8), Etchmiadzin on 2024-11-21 and 2025-11-21 (the feast in the
+Advent's first week (9 of 9, with Antelias 2026-09-08), Etchmiadzin on 2024-11-21 and 2025-11-21 (the feast in the
 morning office, the day's at the Liturgy), and Constantinople on 2021-09-08 (the feast at
 the morning office and, after the canon's rubric, the day's pair at Midday: 2 Corinthians
 9.1–9, Mark 8.22–26). Constantinople 2021, read 2026-12-23, has no day the rule itself

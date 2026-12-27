@@ -35,7 +35,7 @@ Classes:
 | A23 |  | 4 | 9 | 18 |  | 38 |  | 69 |
 | A24 |  | 5 | 9 | 17 | 3 | 37 |  | 71 |
 | A25 |  | 4 | 11 | 15 | 2 | 38 |  | 70 |
-| A26 |  | 4 | 12 | 14 |  | 27 |  | 57 |
+| A26 |  | 4 | 15 | 11 |  | 27 |  | 57 |
 | E13 |  | 1 | 13 | 9 |  | 10 |  | 33 |
 | E14 |  | 1 | 20 | 6 |  | 12 |  | 39 |
 | E15 |  | 1 | 27 | 18 | 3 | 9 |  | 58 |
@@ -49,7 +49,7 @@ Classes:
 | E26 |  |  | 1 | 5 |  | 6 |  | 12 |
 | E27 |  |  | 1 | 7 |  | 6 |  | 14 |
 | C21 |  | 17 | 15 | 2 | 5 | 34 | 1 | 74 |
-| **All** | **0** | **52** | **174** | **215** | **26** | **372** | **1** | **840** |
+| **All** | **0** | **52** | **177** | **212** | **26** | **372** | **1** | **840** |
 
 ## Days by edition and class
 
@@ -63,7 +63,7 @@ A day counts once in each class its citations show (a day can show two).
 | A23 |  | 4 | 8 | 17 |  | 34 |  | 59 |
 | A24 |  | 5 | 7 | 16 | 2 | 33 |  | 58 |
 | A25 |  | 4 | 9 | 14 | 1 | 34 |  | 58 |
-| A26 |  | 4 | 9 | 10 |  | 26 |  | 46 |
+| A26 |  | 4 | 10 | 9 |  | 26 |  | 46 |
 | E13 |  | 1 | 12 | 5 |  | 9 |  | 26 |
 | E14 |  | 1 | 13 | 4 |  | 11 |  | 27 |
 | E15 |  | 1 | 16 | 9 | 1 | 8 |  | 33 |
@@ -105,7 +105,7 @@ A day counts once in each class its citations show (a day can show two).
 | Romans 8.10-26 | p536.050-051 | Romans 8.18-26 | the print's «Ը. 10» (tonatsooyts-errata.md §1) | = | = | = | = | = | = | = | · | · | · | · | · | · | · | · | · | · | · | · | 09-30 |
 | Wisdom 9.12-10.2 | p542.045-046 | Wisdom 9.13-10.2 | the print's «Թ. 12» (tonatsooyts-errata.md §1) | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | 11-13 |
 
-## oratsoyts-misprint (121)
+## oratsoyts-misprint (124)
 
 | Calendar | Print | Ours | Note | A20 | A21 | A22 | A23 | A24 | A25 | A26 | E13 | E14 | E15 | E16 | E19 | E20 | E22 | E23 | E24 | E25 | E26 | E27 | C21 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -151,6 +151,7 @@ A day counts once in each class its citations show (a day can show two).
 | 2 Corinthians 8.1-16 | p528.016 | 2 Corinthians 8.16-24 | 8.1-16 for the print's 8.16-24 (p528.016) | = | = | = | = | = | = | = | · | · | ≠ | · | · | ≠ | · | · | · | · | ≠ | · | 09-07 |
 | 2 Corinthians 9.1-10 | p528.028-029 | 2 Corinthians 9.10-10.6 | 9.1-10 for the print's 9.10-10.6 | = | = | = | = | = | = | = | · | · | · | ≠ | · | · | ≠ | · | · | · | · | · | 09-09 |
 | 2 Thessalonians 1.1-13 | p538.028-029, p545.077-078 | 2 Thessalonians 1.1-12 | the chapter has 12 verses; the print's «վ. 12» (p538.028-029), which Antelias 2020-2025 print | = | = | = | = | = | = | 10-15 | · | · | · | · | · | · | · | · | · | · | · | · | = |
+| 2 Timothy 2.15-19 | p460.034-035 | the day's: Isaiah 63.7-18; 2 Timothy 3.1-12; John 6.22-38 | another day's readings: the Third Sunday after the octave's (p460.031-038) on the Sunday after St. Sargis's, whose own hymn «Անսկիզբն Բանդ» the edition prints (p464.026) with the readings of the other Sunday; the day's proper is p464.026-034. Antelias 2021-01-31 and 2024-01-28, with the same hymn, read that proper (Isaiah 63.7-18, 2 Timothy 3.1-12, John 6.22-38) | = | ≠ | ≠ | = | ≠ | ≠ | 02-01 | = | = | ≠ | = | = | = | = | = | = | = | = | = | = |
 | 2 Timothy 3.1-12 | p464.031 | the day's: Isaiah 61.10-62.9; 2 Timothy 2.15-26; John 6.15-21 | the Barekendan of the Catechumens prints the following Sunday's readings (p464.026), printed again on 02-16 | ≠ | = | = | ≠ | = | = | ≠ | · | 02-09 | ≠ | · | = | ≠ | = | = | = | = | = | · | = |
 | 2 Timothy 3.10-16 | p511.010-011 | 2 Timothy 3.10-15 | the June 21 slip carried to another day, where the print has 3.10-15 | = | = | = | = | = | = | = | = | = | ≠ | = | = | = | = | · | = | = | = | = | 12-11 |
 | 22-36 |  | the day's: 1 Timothy 5.17-6.5; John 3.22-36 | a broken citation (#72 errata) | = | 08-04 | = | = | = | = | = | · | · | · | · | · | · | · | · | · | · | · | · | = |
@@ -184,6 +185,7 @@ A day counts once in each class its citations show (a day can show two).
 | Isaiah 41.4-14 | p549.027-028 | the day's: Isaiah 40.18-31; Hebrews 4.16-5.10; Luke 18.9-14 | the pre-fast proper (p549.025-032) on the Fifth Sunday of Advent, printed again on its own day, 12-29 | = | ≠ | ≠ | = | 12-22 | = | = | = | = | = | = | = | = | ≠ | ≠ | = | = | = | = | = |
 | Isaiah 44.1-5 | p546.082-083 | the day's: Isaiah 38.1-8; Hebrews 1.1-14; Luke 17.1-10 | the Saturday's readings (James of Nisibis, p546.074-087) printed on the Fourth Sunday of Advent, the Saturday left with none | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | 12-15 | = | = | = | = |
 | Isaiah 54.1-14 |  | the day's: Ezekiel 3.16-19; 2 Corinthians 6.1-14; Matthew 12.22-32 | the previous Sunday's readings on the Saturday | = | = | = | = | = | = | = | = | = | 01-24 | = | = | = | = | = | = | = | = | = | = |
+| Isaiah 62.1-11 | p460.032-033 | the day's: Isaiah 63.7-18; 2 Timothy 3.1-12; John 6.22-38 | another day's readings: the Third Sunday after the octave's (p460.031-038) on the Sunday after St. Sargis's, whose own hymn «Անսկիզբն Բանդ» the edition prints (p464.026) with the readings of the other Sunday; the day's proper is p464.026-034. Antelias 2021-01-31 and 2024-01-28, with the same hymn, read that proper (Isaiah 63.7-18, 2 Timothy 3.1-12, John 6.22-38) | = | ≠ | ≠ | = | ≠ | ≠ | 02-01 | = | = | ≠ | = | = | = | = | = | = | = | = | = | = |
 | Isaiah 62.1-12 | p460.032-033 | Isaiah 62.1-11 | a slip (#72 §4.1) | = | ≠ | 01-30 | = | ≠ | ≠ | ≠ | = | = | ≠ | = | = | = | = | = | = | = | = | = | = |
 | Isaiah 63.7 | p464.029-030 | Isaiah 63.7-18 | the explicit dropped | ≠ | = | ≠ | ≠ | = | = | = | ≠ | = | ≠ | 01-24 | = | = | = | = | = | = | = | = | = |
 | Isaiah 63.7-9 |  | the day's: Isaiah 61.10-62.9; 2 Timothy 2.15-26; John 6.15-21 | the Barekendan of the Catechumens prints the following Sunday's readings (p464.026), printed again on 02-16 | ≠ | = | = | ≠ | = | = | ≠ | · | 02-09 | ≠ | · | = | ≠ | = | = | = | = | = | · | = |
@@ -200,12 +202,13 @@ A day counts once in each class its citations show (a day can show two).
 | John 2.1-11 | p459.089-090, p488.086-087 | the day's: Ezekiel 3.16-19; 2 Corinthians 6.1-14; Matthew 12.22-32 | the previous Sunday's readings on the Saturday | = | = | = | = | = | = | = | = | = | 01-24 | = | = | = | = | = | = | = | = | = | = |
 | John 5.31-47 | p460.029-030, p491.024 | the day's: 1 Timothy 4.1-12; John 2.23-3.12 | the second Friday's readings on the first (#72 errata) | = | = | = | 01-20 | = | = | = | · | · | · | · | · | · | · | · | · | · | · | · | = |
 | John 6.22-38 | p464.033-034, p491.078 | the day's: Isaiah 61.10-62.9; 2 Timothy 2.15-26; John 6.15-21 | the Barekendan of the Catechumens prints the following Sunday's readings (p464.026), printed again on 02-16 | ≠ | = | = | ≠ | = | = | ≠ | · | 02-09 | ≠ | · | = | ≠ | = | = | = | = | = | · | = |
+| John 6.39-47 | p460.037-038 | the day's: Isaiah 63.7-18; 2 Timothy 3.1-12; John 6.22-38 | another day's readings: the Third Sunday after the octave's (p460.031-038) on the Sunday after St. Sargis's, whose own hymn «Անսկիզբն Բանդ» the edition prints (p464.026) with the readings of the other Sunday; the day's proper is p464.026-034. Antelias 2021-01-31 and 2024-01-28, with the same hymn, read that proper (Isaiah 63.7-18, 2 Timothy 3.1-12, John 6.22-38) | = | ≠ | ≠ | = | ≠ | ≠ | 02-01 | = | = | ≠ | = | = | = | = | = | = | = | = | = | = |
 | John 9.39-10.10 | p461.069-070, p469.013-014, p494.014-015, p546.086-087 | the day's: Colossians 2.8-15; Luke 2.21 | the hermits' readings after the day's own (#72 errata) | = | 01-13 | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = |
 | John 9.39-10.10 | p461.069-070, p469.013-014, p494.014-015, p546.086-087 | the day's: Isaiah 38.1-8; Hebrews 1.1-14; Luke 17.1-10 | the Saturday's readings (James of Nisibis, p546.074-087) printed on the Fourth Sunday of Advent, the Saturday left with none | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | 12-15 | = | = | = | = |
 | Luke 11.12-21.19 | p461.092-093, p509.054, p535.013-014, p545.017 | Luke 21.12-19 | a slip (#72 §4.1) | 11-30 | · | · | · | · | · | = | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | Luke 11.27-32 | p543.061-067 | the day's: Song of Solomon 1.1-11; Proverbs 11.30-12.4; Isaiah 52.7-10; Zechariah 2.10-13; Malachi 3.1-2; 2 Corinthians 6.16-7.1; Luke 1.39-56 | the Advent fast's Tuesday pair (p543.061-067), printed already on 11-17, before the feast's seven on Saturday November 21, which has no pair of its own; Antelias 2023-11-21, the fast's Tuesday, prints the same list, and Antelias 2020-11-21, a Saturday, the feast alone (IR-18) | = | · | · | · | · | · | 11-21 | · | · | = | · | · | = | · | · | · | · | = | · | · |
 | Luke 11.43-54 | p543.079-080 | Luke 11.49-54 | «43» for 49 | = | = | = | = | = | = | = | = | · | · | · | = | · | · | · | = | · | · | · | 11-25 |
-| Luke 12.2-8 | p535.068-069, p545.028-029 | Luke 12.2-9 | «8» for the print's «վ. 9» (p545.028-029), which Antelias 2020 prints; the explicit «հրեշտակաց աստուծոյ» closes 12:8 as well as 12:9 | ≠ | · | · | · | · | · | 12-01 | · | · | · | · | · | · | · | · | · | · | · | · | · |
+| Luke 12.2-8 | p535.068-069, p545.028-029 | Luke 12.2-9 | «8» for the print's «վ. 9» (p545.028-029), which Antelias 2020–2022 print (2023–2025 print «Ղկ 12.12-19»); the explicit «հրեշտակաց աստուծոյ» closes 12:8 as well as 12:9 | ≠ | · | · | · | · | · | 12-01 | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | Luke 14.12-24 | p545.080-081 | the day's: 2 Thessalonians 2.1-16; Luke 14.25-27 | the Third Sunday of Advent's Gospel on the Conception (#72 §4.2) | 12-09 | = | = | = | = | = | = | · | · | = | · | · | = | · | · | · | · | = | · | = |
 | Luke 17.11-19 | p547.043-044 | the day's: Hebrews 3.12-4.10; Luke 18.1-8 | the Wednesday's readings on the Friday (#72 errata) | = | = | 12-23 | = | = | = | = | · | · | · | · | · | · | · | · | · | · | · | · | = |
 | Luke 19.12-28 | p549.031-032 | the day's: Isaiah 40.18-31; Hebrews 4.16-5.10; Luke 18.9-14 | the pre-fast proper (p549.025-032) on the Fifth Sunday of Advent, printed again on its own day, 12-29 | = | ≠ | ≠ | = | 12-22 | = | = | = | = | = | = | = | = | ≠ | ≠ | = | = | = | = | = |
@@ -231,7 +234,7 @@ A day counts once in each class its citations show (a day can show two).
 | Առակ. 2-11 |  | the day's: Proverbs 11.2-11; Isaiah 61.3-7; Hebrews 13.7-9; John 16.33-17.8 | «Առակ. 2-11»: the chapter dropped | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | 01-23 |
 | Յհ 3 |  | the day's: 1 Timothy 5.17-6.5; John 3.22-36 | a broken citation (#72 errata) | = | 08-04 | = | = | = | = | = | · | · | · | · | · | · | · | · | · | · | · | · | = |
 
-## practice (57)
+## practice (54)
 
 | Calendar | Print | Ours | Note | A20 | A21 | A22 | A23 | A24 | A25 | A26 | E13 | E14 | E15 | E16 | E19 | E20 | E22 | E23 | E24 | E25 | E26 | E27 | C21 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -272,21 +275,18 @@ A day counts once in each class its citations show (a day can show two).
 | Luke 20.41-21.4 | p549.050-051 | the day's: Hebrews 13.10-16; Luke 21.34-38 | the third day of the Nativity fast's readings on its Friday, which has its own (p549.059-064), when saints' days take the Monday and Tuesday after the last Sunday of Advent; the edition heads the day with the Friday's «Հրց. Հնգ.» (p549.059). Printed in 2016 and 2027, the two Friday January 1sts in the Etchmiadzin editions; Antelias and Constantinople 2021 read the Friday's set (unresolved-conflicts.md §15, IR-22) | = | = | = | · | = | = | = | ≠ | = | = | 01-01 | ≠ | = | = | · | · | = | = | 01-01 | = |
 | 1 Corinthians 6.15-7.11 |  | the day's: Isaiah 7.1-9; 1 Corinthians 13.11-14.5; Mark 2.1-12 | the Third Sunday after the Transfiguration's readings on the Barekendan of the Assumption (#72 §5.2) | ≠ | ≠ | 08-07 | ≠ | ≠ | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = |
 | 1 Timothy 4.12-5.10 | p460.016-017 | the day's: Isaiah 61.10-62.9; 2 Timothy 2.15-26; John 6.15-21 | the Barekendan of the Catechumens' fast reads the Second Sunday after the Nativity's (p460.012), not its own proper (p462.038-049), with the Barekendan's hymns (#72 §5.2 pattern) | ≠ | = | ≠ | ≠ | = | = | = | ≠ | = | 01-25 | ≠ | = | = | = | = | = | = | = | = | = |
-| 2 Timothy 2.15-19 | p460.034-035 | the day's: Isaiah 63.7-18; 2 Timothy 3.1-12; John 6.22-38 | the Third Sunday after the octave's readings (p460.031-038) on the Sunday after St. Sargis's, which has its own (p464.026-034); the print's note on their hymns names the three Sundays in this order, the First after the Nativity, the Barekendan's, then this one (p464.035-038). The edition names the Barekendan the Second Sunday after the Nativity and this one the Third. Antelias 2021 and 2024, with the same order of Sundays, read the Sunday's own (#72 §5.2 pattern) | = | ≠ | ≠ | = | ≠ | ≠ | 02-01 | = | = | ≠ | = | = | = | = | = | = | = | = | = | = |
 | 2 Timothy 2.15-19 | p460.034-035 | the day's: Isaiah 63.7-18; 2 Timothy 3.1-12; John 6.22-38 | the Sundays run on from the Barekendan: the Third Sunday's (#72 §5.2 pattern) | = | ≠ | ≠ | = | ≠ | ≠ | ≠ | = | = | 02-01 | = | = | = | = | = | = | = | = | = | = |
 | 2 Timothy 3.1-12 | p464.031 | the day's: Isaiah 63.18-64.12; Titus 1.1-11; John 7.37-52 | the Sundays run on from the Barekendan: the Sunday after St. Sargis's (p464.026) (#72 §5.2 pattern) | ≠ | = | = | ≠ | = | = | ≠ | · | ≠ | 02-08 | · | = | ≠ | = | = | = | = | = | · | = |
 | Haggai 2.9 | p519.007-008 | Haggai 2.7-10 | the Twelve Prophets' Haggai cut to one verse; the print reads «Բ. 7 … վ. 10» (the 1895's 2:6-9), and Antelias 2020-2025 print 2.7-10 | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | 07-28 | · | · | · | · | · | · | · | · | · | · | · | · | ≠ |
 | Hosea 10.12 | p518.083-085 | Hosea 10.11-12 | the Twelve Prophets' Hosea as the Ճաշոց heads and reads it (10:12); the print reads 10.11-12, and so do Antelias 2020-2025 (print-alignment.tsv) | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | 07-28 | · | · | · | · | · | · | · | · | · | · | · | · | ≠ |
 | Isaiah 5.1-10 | p518.053 | the day's: Isaiah 7.1-9; 1 Corinthians 13.11-14.5; Mark 2.1-12 | the Sundays run on from the Barekendan: the Third Sunday's (#72 §5.2) | ≠ | ≠ | 08-07 | ≠ | ≠ | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = |
 | Isaiah 58.13-59.7 | p460.013-015 | the day's: Isaiah 61.10-62.9; 2 Timothy 2.15-26; John 6.15-21 | the Barekendan of the Catechumens' fast reads the Second Sunday after the Nativity's (p460.012), not its own proper (p462.038-049), with the Barekendan's hymns (#72 §5.2 pattern) | ≠ | = | ≠ | ≠ | = | = | = | ≠ | = | 01-25 | ≠ | = | = | = | = | = | = | = | = | = |
-| Isaiah 62.1-11 | p460.032-033 | the day's: Isaiah 63.7-18; 2 Timothy 3.1-12; John 6.22-38 | the Third Sunday after the octave's readings (p460.031-038) on the Sunday after St. Sargis's, which has its own (p464.026-034); the print's note on their hymns names the three Sundays in this order, the First after the Nativity, the Barekendan's, then this one (p464.035-038). The edition names the Barekendan the Second Sunday after the Nativity and this one the Third. Antelias 2021 and 2024, with the same order of Sundays, read the Sunday's own (#72 §5.2 pattern) | = | ≠ | ≠ | = | ≠ | ≠ | 02-01 | = | = | ≠ | = | = | = | = | = | = | = | = | = | = |
 | Isaiah 62.1-11 | p460.032-033 | the day's: Isaiah 63.7-18; 2 Timothy 3.1-12; John 6.22-38 | the Sundays run on from the Barekendan: the Third Sunday's (#72 §5.2 pattern) | = | ≠ | ≠ | = | ≠ | ≠ | ≠ | = | = | 02-01 | = | = | = | = | = | = | = | = | = | = |
 | Isaiah 63.7-9 |  | the day's: Isaiah 63.18-64.12; Titus 1.1-11; John 7.37-52 | the Sundays run on from the Barekendan: the Sunday after St. Sargis's (p464.026) (#72 §5.2 pattern) | ≠ | = | = | ≠ | = | = | ≠ | · | ≠ | 02-08 | · | = | ≠ | = | = | = | = | = | · | = |
 | Job 16.2-17.16 | p469.053-054 | Job 16.1-17.16 | begins at the incipit «Լուայ այդպիսի» (16:2), after the heading verse; the engine keeps the print's heading verse (maintainer ruling, print-alignment.tsv). Antelias 2020-2025 print 16.1-17 | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | 03-13 | · | · | · | · | · | · | · | · | · | · | · | · | = |
 | Job 38.2-39.35 | p469.036-037 | Job 38.1-39.35 | begins at the incipit «Ո՞վ է դա» (38:2), after the heading verse, and ends at 39:35, where the print's words end; the engine keeps the print's heading verse (maintainer ruling, print-alignment.tsv). Antelias 2020-2025 print the print's 38.1-39.36 (tonatsooyts-errata.md §1) | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | 03-10 | · | · | · | · | · | · | · | · | · | · | · | · | ≠ |
 | John 3.13-21 | p460.018-019, p489.070, p531.048-049, p532.025-026 | the day's: Isaiah 61.10-62.9; 2 Timothy 2.15-26; John 6.15-21 | the Barekendan of the Catechumens' fast reads the Second Sunday after the Nativity's (p460.012), not its own proper (p462.038-049), with the Barekendan's hymns (#72 §5.2 pattern) | ≠ | = | ≠ | ≠ | = | = | = | ≠ | = | 01-25 | ≠ | = | = | = | = | = | = | = | = | = |
 | John 6.22-38 | p464.033-034, p491.078 | the day's: Isaiah 63.18-64.12; Titus 1.1-11; John 7.37-52 | the Sundays run on from the Barekendan: the Sunday after St. Sargis's (p464.026) (#72 §5.2 pattern) | ≠ | = | = | ≠ | = | = | ≠ | · | ≠ | 02-08 | · | = | ≠ | = | = | = | = | = | · | = |
-| John 6.39-47 | p460.037-038 | the day's: Isaiah 63.7-18; 2 Timothy 3.1-12; John 6.22-38 | the Third Sunday after the octave's readings (p460.031-038) on the Sunday after St. Sargis's, which has its own (p464.026-034); the print's note on their hymns names the three Sundays in this order, the First after the Nativity, the Barekendan's, then this one (p464.035-038). The edition names the Barekendan the Second Sunday after the Nativity and this one the Third. Antelias 2021 and 2024, with the same order of Sundays, read the Sunday's own (#72 §5.2 pattern) | = | ≠ | ≠ | = | ≠ | ≠ | 02-01 | = | = | ≠ | = | = | = | = | = | = | = | = | = | = |
 | John 6.39-47 | p460.037-038 | the day's: Isaiah 63.7-18; 2 Timothy 3.1-12; John 6.22-38 | the Sundays run on from the Barekendan: the Third Sunday's (#72 §5.2 pattern) | = | ≠ | ≠ | = | ≠ | ≠ | ≠ | = | = | 02-01 | = | = | = | = | = | = | = | = | = | = |
 | Mark 6.7-13 | p492.011-012 | Mark 6.6-13 | begins after the print's number; 6.6 stands (#72 decision 9) | · | · | · | 09-02 | · | · | · | · | · | · | · | · | · | · | = | · | · | · | · | · |
 | Matthew 19.3-12 | p518.057-058 | the day's: Isaiah 7.1-9; 1 Corinthians 13.11-14.5; Mark 2.1-12 | the Sundays run on from the Barekendan: the Third Sunday's (#72 §5.2) | ≠ | ≠ | 08-07 | ≠ | ≠ | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = |

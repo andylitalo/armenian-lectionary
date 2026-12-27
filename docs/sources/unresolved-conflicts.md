@@ -166,8 +166,10 @@ or the inferred rule that holds the evidence.
 - Not a row: on Saturday 2026-11-21 it prints the Advent fast's Tuesday pair (p543.061–067),
   already printed on 11-17, before the feast's seven; classed as the calendar's misprint, so
   not counted for IR-18 (Antelias 2020-11-21, a Saturday, has the feast alone). On
-  2026-02-01 it reads the Third Sunday after the octave's readings where the print gives
-  the Sunday after St. Sargis's its own (p464.026–036), against Antelias 2021 and 2024.
+  2026-02-01, under the Sunday after St. Sargis's own hymn «Անսկիզբն Բանդ», it cites the
+  Third Sunday after the octave's readings where the print gives that Sunday its own
+  (p464.026–034); Antelias 2021 and 2024, with the same hymn, read the Sunday's own. Classed
+  as the calendar's misprint (another day's readings).
 
 The open question that is not a row: the survey of every great feast on a fast weekday
 behind IR-12 (§13). What «զաւուր գիրքն» covers (§9) is settled: the Book and the Gospel
