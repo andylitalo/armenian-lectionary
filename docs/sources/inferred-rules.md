@@ -47,18 +47,19 @@ on two leaves bound out of order ([`scan-pages.md`](scan-pages.md)).
 | IR-16 | On Palm Sunday, Great Thursday to Saturday and Easter, the Annunciation is read once, at the start of the day's first office, and its Midday is not kept | adopted 2026-12-22; changes no reading, only the service; the feast's place before the day's order is printed (p487.009–036); its office is inferred |
 | IR-17 | Palm Sunday's John 12.44–50 is read at the Opening of the Doors, after the print's John 12.12–23 is read again there | adopted 2026-12-22; changes no reading, only the service; from the Ճաշոց; no calendar checked |
 | IR-18 | A feast of the Mother of God on a Saturday, or December 9 on a Monday, Tuesday or Thursday, is read alone | adopted 2026-12-22; changes no reading (521 days in 1924–2532); Constantinople 2021-12-09 reviewed 2026-12-23: an uncited contrary entry, kept because IR-18 rests on the print's structure and Antelias reads the feast alone that day |
-| IR-19 | The Conception (December 9) on a Wednesday is read alone, without the Wednesday's pair | adopted 2026-12-23; drops the Wednesday's two readings (88 days in 1924–2532); served from 3.0.0 as `inferred-rule`; Etchmiadzin 2026-12-09 (read 2026-12-26) reads the pair, against it: for the maintainer |
+| IR-19 | The Conception (December 9) on a Wednesday is read alone, without the Wednesday's pair | adopted 2026-12-23; **withdrawn** 2026-12-27: the maintainer follows the canon's unconditional rubric and Etchmiadzin 2026, which reads the pair; the 88 Wednesdays in 1924–2532 read the pair again, as in 2.2.1; never reuse the number |
 | IR-20 | Palm Sunday's two Song of Songs readings are served as the Ճաշոց's excerpts, not as the printed spans | adopted 2026-12-22; changes the served pieces, not which readings are read (Song 1.1-2.3 and 2.8-6.11 stay `printed`); from the Ճաշոց alone; for the Midday reading against a plain printed span |
 | IR-21 | The Holy Forefathers' Genesis and 1 Samuel readings are served as the Ճաշոց's excerpts, one entry each | adopted 2026-12-23, registering the decisions of 2026-12-11 (Genesis) and 2026-12-18 (1 Samuel); twelve entries, each with `printed` its excerpt, not the print's span; changes nothing served |
 | IR-22 | The Nativity fast's four numbered days are read, in order, on its days that are not a Friday, Saturday or Sunday; a Wednesday December 23 before the first great feast, and a Wednesday, Friday or Sunday December 29 after the last, read the "among the great feasts" sets | adopted 2026-12-23; changes no reading (2,433 days in 1924–2532); Antelias 2020–2025 place the sets the same way |
 | IR-23 | When the First Sunday after the octave falls on the Barekendan of the Catechumens, both Middays are read, the First Sunday's first | adopted 2026-12-23; adds the First Sunday's Midday three (126 days in 1924–2532); served from 3.0.0 as `inferred-rule` |
 | IR-24 | On a day that names Sts. Gordius, Polyeuctus and Grigoris after another canon, both sets are read whole at Midday, the first-named canon's first | adopted 2026-12-23; adds their four (609 days in 1924–2532); for Gordius only, IR-2 stays for the other joined days; served from 3.0.0 as `inferred-rule` |
 | IR-25 | Where the weekly fast is marked: a named fast or Lent stands through any feast (printed); the festal seasons lift the weekly fast (marked again from Easter+45); on an ordinary Wednesday or Friday the Presentation, the Birth and Conception of the Mother of God and the Exaltation's Wednesday and Friday lift it; nothing else does | adopted 2026-12-24 (option a′); the print gives no decision on a feast on an ordinary Wed/Fri, and Etchmiadzin is followed; changes names and `is_fast` marks, no reading |
+| IR-26 | On IR-18's days (a feast of the Mother of God on a Saturday, or December 9 on a Monday, Tuesday or Thursday) the Midday reads the feast's morning readings again | adopted 2026-12-27; changes no reading, only `Services` (521 days in 1924–2532; 2,348 readings read again) |
 
 IR-9 is held by the psalm-of-the-day work. Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
 IR-13 to IR-17 concern which service a reading is listed under, not which readings are read
-(see [Service labels](#service-labels-80)). [IR-20](#ir-20) and [IR-21](#ir-21) decide which
+(see [Service labels](#service-labels-80)), and so does [IR-26](#ir-26). [IR-20](#ir-20) and [IR-21](#ir-21) decide which
 verses of a printed reading are served, and not its service. [IR-22](#ir-22) decides which
 date reads which of the Nativity fast's numbered sets, and changes no reading. [IR-25](#ir-25)
 decides where the weekly fast is marked, and changes no reading.
@@ -276,13 +277,13 @@ Tryphon. A note to its author is held until the author answers the follow-up of
 
 ## Lately decided
 
-IR-2 to IR-7, IR-10, IR-11, IR-19, IR-23 and IR-24 are adopted and built (IR-10 provisionally);
-IR-8 was withdrawn; IR-12 is adopted and changes no reading (its days are not yet labelled
+IR-2 to IR-7, IR-10, IR-11, IR-23 and IR-24 are adopted and built (IR-10 provisionally);
+IR-8 and IR-19 were withdrawn; IR-12 is adopted and changes no reading (its days are not yet labelled
 `inferred-rule`: issue #81). The rules that read a day's own readings beside a feast (IR-4,
 IR-5, IR-7, IR-10, IR-11) were reviewed again by the maintainer on 2026-12-21 and
 2026-12-22, and all are kept as served: IR-10 provisionally, IR-11 by default. A day the engine serves by IR-3, IR-4, IR-5, IR-7, IR-10, IR-11,
-IR-19, IR-23 or IR-24 carries `Confidence: "inferred-rule"` and a `Note` that names the rule
-and this file (`tests/test_print_corrections.py` counts them: 156, 11, 20, 26, 50, 22, 76,
+IR-23 or IR-24 carries `Confidence: "inferred-rule"` and a `Note` that names the rule
+and this file (`tests/test_print_corrections.py` counts them: 156, 11, 20, 26, 50, 22,
 110 and 532 days in 2001–2532).
 Each is an open question from the verification of
 2026-12; the write-ups and line images are in the review report
@@ -692,8 +693,9 @@ source of truth where it differs from the Տօնացոյց: the pair is kept on 
 December 9. The disagreement, with both 2020 calendars and companion.achrct.org, which
 serve the feast alone that day, is recorded as an open question
 (`docs/sources/unresolved-conflicts.md`). On 2026-12-23 the maintainer adopted IR-19 for
-the Wednesday alone: the Conception on a Wednesday is read without the pair. The Friday,
-and the Birth of the Virgin on any weekday, keep it as this withdrawal left them.
+the Wednesday alone: the Conception on a Wednesday is read without the pair. IR-19 was
+withdrawn on 2026-12-27, so the Wednesday, like the Friday and the Birth of the Virgin on
+any weekday, keeps the pair as this withdrawal left it.
 
 ### IR-10. The Presentation on a Sunday after the Nativity or the Second Sunday of Lent keeps the Sunday's readings
 
@@ -877,13 +879,11 @@ Sundays (IR-5, IR-7, IR-10 and the canons govern those). Five feasts with full r
 | The Annunciation, Great Monday to Great Friday | keeps the day's readings (p487.009–028) | the exception: the canon |
 | The Birth of the Virgin, any weekday | «Եւ ապա զաւուր գիրքն կարդա» at Midday (p527.084–086) | the exception: the feast, then the day's pair |
 | The Presentation of the Virgin, a weekday of Advent's first week | the day's Psalm, Book and Gospel at Midday (p543.038–041) | the exception: the feast, then the day's pair |
-| The Conception, a Friday | «Եւ ապա զաւուր գիրքն կարդա» at Midday (p546.015–017) | the exception: the feast, then the day's pair |
-| The Conception, a Wednesday | the same rubric | not the exception: the feast alone, by IR-19 (2026-12-23) |
+| The Conception, a Wednesday or Friday | «Եւ ապա զաւուր գիրքն կարդա» at Midday (p546.015–017) | the exception: the feast, then the day's pair (IR-19, which read the Wednesday alone, withdrawn 2026-12-27) |
 
 The exception covers every canon that keeps the day's readings: the Birth of the Virgin
 (September 8, p527.084–086), the Presentation of the Virgin (November 21, p543.038–041),
-the Conception (December 9, p546.015–017; on a Friday, IR-19 reading it alone on a
-Wednesday) and the Annunciation in Holy Week (p487.009–028).
+the Conception (December 9, p546.015–017; on a Wednesday or Friday) and the Annunciation in Holy Week (p487.009–028).
 
 **Not printed.** No sentence of the print states the rule. The two canons it governs set
 out the feast's readings at the Midday, the hour at which a fast weekday's readings are read
@@ -1003,6 +1003,9 @@ readings a day serves. Every register row whose service or part rests on one of 
 names it in its `note`, «inferred rule IR-n: …», with what the rule decides for the row
 (`services.inferred_rules`): 54 rows IR-13, 12 IR-14, 72 IR-15, 14 IR-16 and 1 IR-17.
 IR-17's `inferred` entry has no register row of its own; its note is on the door row.
+[IR-26](#ir-26), adopted later and written up at the end of this file, also gives a
+service to readings no printed row gives the day: on IR-18's days it reads the feast's
+readings again at Midday. Its 15 notes are on the feast's morning rows.
 The two Palm Sunday Song of Songs rows (p471.058-059, p471.086-087) also name IR-20
 (`services.IR20_CENTOS`), and the Holy Forefathers' Genesis and 1 Samuel rows (p518.008-009,
 p518.016-017) IR-21 (`services.IR21_EXCERPTS`); each decides the reading's verses and not its
@@ -1018,8 +1021,8 @@ Each entry gives the register rows it governs, and the days and reading entries 
 pairing in `dev/print_pass/services.py` gives them over 1924–2532 and 2001–2027 (one entry
 for each place a reading is read, re-readings included). The engine serves the data as
 `Services` (since #113), where `basis` is `office_items` for IR-13, `default` for IR-14, and
-`inferred` where IR-16 moves a reading and for IR-17's reading; IR-15 has no `basis` of
-its own (above).
+`inferred` where IR-16 moves a reading and for IR-17's and IR-26's readings; IR-15 has
+no `basis` of its own (above).
 
 <a id="ir-13"></a>
 
@@ -1450,18 +1453,20 @@ readings are not read on these days.
   keeps the day's Book. The calendars read the feast alone on a Tuesday (Etchmiadzin
   2014-12-09; both 2025-12-09), and the Տօնացոյց's Tuesday of the fast is a saints' day
   (p546.037–050). The rule follows the print's structure and the calendars. (The
-  Ճաշոց's Wednesday is IR-19's: `unresolved-conflicts.md` §7.)
+  Ճաշոց's Wednesday was IR-19's, withdrawn 2026-12-27: `unresolved-conflicts.md` §7. Whether
+  its first letter is Thursday is open: `../verification/chashots.md` §1b.)
 
 **Applied.** The engine's existing service, unchanged: 521 days in 1924–2532. They are
 September 8, November 21 and December 9 on a Saturday (88, 88 and 85 days), and December 9
 on a Monday, Tuesday or Thursday (86, 88 and 86). 22 of them fall in 2001–2026, all
 `validated-composite`. Like IR-12, the response does not name the rule (issue #81). Before
 2026-12-22 this service was described in `../verification/oratsoyts.md` §5.4 and listed
-for review in issue #91, but not registered.
+for review in issue #91, but not registered. Which service reads the feast's readings on
+these days is [IR-26](#ir-26): the morning office, then the Midday again.
 
 **What is left to the rubric.** December 9 on a Friday, and September 8 and November 21 on
-a weekday (`unresolved-conflicts.md` §8, §10, §13). December 9 on a Wednesday is IR-19's
-(§7).
+a weekday (`unresolved-conflicts.md` §8, §10, §13), and December 9 on a Wednesday (§7;
+IR-19, which read it alone, was withdrawn on 2026-12-27).
 
 **Would confirm or overturn.** A calendar that prints the day's readings beside the feast
 on one of these days. None of the 15 cited Antelias and Etchmiadzin entries does;
@@ -1475,7 +1480,7 @@ Constantinople 2021-12-09 recorded against it.
 
 <a id="ir-19"></a>
 
-### IR-19. The Conception on a Wednesday is read alone
+### IR-19. The Conception on a Wednesday is read alone (withdrawn)
 
 **Rule.** When the Conception of the Holy Mother of God (December 9) falls on a Wednesday,
 the feast's four readings are read (Song of Songs 6.3–8, Malachi 3.1–2, Galatians 3.24–29,
@@ -1536,8 +1541,29 @@ on December 9: Etchmiadzin 2026 does (above), and the next such day is 2037; a s
 witness to the Ճաշոց's practice; a reading of the Ճաշոց's page image that changes
 p770.049–051.
 
-**Status.** Adopted by the maintainer, 2026-12-23. Etchmiadzin 2026, against it, is
-recorded for the maintainer's review (2026-12-26); nothing served changes until then.
+**Applied, until its withdrawal.** The **Applied** paragraph above describes the code as it stood from
+2026-12-23 to 2026-12-27; all of it was removed with the rule, and the Wednesday's pair is
+served again.
+
+**Status.** Withdrawn by the maintainer, 2026-12-27 (adopted 2026-12-23). Never reuse the
+number.
+
+**Why it was withdrawn.**
+- The maintainer follows the print's rubric, which is unconditional: «Եւ ապա զաւուր գիրքն
+  կարդա» (p546.015–017) names no weekday. The Mother See's latest edition, Etchmiadzin
+  2026, prints the Wednesday's pair at the Liturgy on 2026-12-09, after the feast at the
+  morning office, as the print lays the day out (`../verification/oratsoyts.md` §9.4).
+- It keeps the day's readings: the Wednesday's 2 Thessalonians 2.1–16 and Luke 14.25–27
+  (p546.051–056), which the print sets out for the day, are read.
+- It makes the Wednesday consistent with the Friday, which keeps the pair by the same
+  rubric (`unresolved-conflicts.md` §8).
+- Etchmiadzin 2015 and 2020, Antelias 2020, the Companion and the Ճաշոց's list read the
+  feast alone. That disagreement is now recorded against the served reading
+  (`unresolved-conflicts.md` §7; `../verification/oratsoyts-errata.md`), not followed.
+
+The engine serves the feast's four, then the pair, `validated-composite`, as it did until
+2026-12-23 and as 2.2.1 does: 88 days in 1924–2532, 4 in 2001–2027 (2009, 2015, 2020,
+2026).
 
 ---
 
@@ -2070,3 +2096,86 @@ unmarked, by tier 3, as it was. No reading and no service changes.
 on an ordinary Wednesday or Friday; Etchmiadzin editions keeping the weekly fast on such a
 day; for tier 2's Assumption octave, Etchmiadzin marking its Wednesday or Friday, as Antelias
 has since 2022.
+
+---
+
+## The Midday on IR-18's days, decided 2026-12-27
+
+<a id="ir-26"></a>
+
+### IR-26. On IR-18's days the Midday reads the feast's readings again
+
+**Rule.** On the days [IR-18](#ir-18) reads a feast of the Mother of God alone, the Midday
+reads the morning's readings again: all of the feast's readings, in the order the morning
+office reads them. The days are the Birth of the Virgin (September 8), the Presentation of
+the Virgin (November 21) and the Conception (December 9) on a Saturday, and the Conception
+on a Monday, Tuesday or Thursday. The readings are those the canon sets in the morning
+office: the Birth's four (p527.071–080), the Presentation's seven (p543.018–033), the
+Conception's four (p546.004–012). "Book" is read as including the Epistle, as the services
+doc reads it (`tonatsooyts-reading-services.md`), so the Epistle is read again too.
+
+**Why it is not printed.** The canons' Midday rubric reads "the day's Book": «Եւ ապա
+զաւուր գիրքն կարդա» (the Birth, p527.084–086; the Conception, p546.015–017), and «Սաղմոս,
+գիրք եւ աւետարան, ըստ աւուր պատշաճին» (the Presentation, p543.038–041). IR-18 decides that
+on these days there is no day's Book: the feast is read alone. The print does not say what
+the Midday reads then, and before this rule the response gave these days a `morning` group
+only.
+
+**Basis in the book.** Where a canon has no day's readings of its own to give the Midday,
+the print reads the morning's again: the Annunciation's Midday is «Սաղմոս եւ Գիրք եւ
+Աւետարան՝ առաւօտեանն է», "the Psalm, Book and Gospel are the morning's" (p487.005–006), and the Varag and Discovery Sundays read the
+morning's readings again at Midday (`reread` rows, #130). The Midday is the Liturgy's hour,
+and the Liturgy has readings.
+
+**Precedent outside the book.**
+- The Ճաշոց states the repeat in the same canons, as the exception to "the day's Book": on
+  a Saturday for the Birth of the Virgin (Ճաշոց PDF p655.071–072) and for the Presentation
+  of the Virgin (p746.082–083), and for the Conception on the days its list names
+  (p770.049–051; read as Thursday, Saturday, Monday and Wednesday, `../verification/chashots.md`
+  §1b, where the first letter is an open question). On those days it reads the morning's
+  Book and Gospel at Midday. Its Wednesday is not followed: the engine reads the Wednesday's
+  pair at Midday (IR-19 withdrawn, `unresolved-conflicts.md` §7).
+- The Օրացոյցներ cite the feast's readings as the Liturgy's, that is the Midday's, on these
+  days: every one of IR-18's 15 cited Antelias and Etchmiadzin entries (IR-18, Precedent),
+  among them Etchmiadzin 2026-11-21 and 2027-12-09 (`calendar-checks.md`).
+- **Tuesday rests on IR-18 and the calendars, not on the Ճաշոց.** The Ճաշոց's Tuesday of St.
+  James of Nisibis's fast has its own proper: Cornelius, Simeon the kinsman of Christ,
+  Polycarp and the martyrs of the East, with Wisdom 1.1, Jeremiah 16.16, Acts 1.12 and
+  Mark 6.6 (Ճաշոց PDF p771.064 onward). It is the same as the Տօնացոյց's (p546.037–050). So
+  by its default rubric the Ճաշոց would read those saints at Midday on a Tuesday. IR-18
+  already declines that, because the Second Volume moves the saints on that day
+  (p561.060). Monday has the same standing in both books, a saints' day with a full proper
+  (p546.024–036; Ճաշոց PDF p770.055 onward), and the Ճաշոց lists it. The text gives no
+  reason for treating Tuesday differently, so the rule treats it as the Monday.
+
+**Applies to.** IR-18's 521 days in 1924–2532: September 8 and November 21 on a Saturday
+(88 and 88), December 9 on a Saturday (85), and December 9 on a Monday, Tuesday or
+Thursday (86, 88 and 86). 2,348 readings are read again. In 2001–2027, 23 days and 104
+readings: September 8 in 2001, 2007, 2012, 2018; November 21 in 2009, 2015, 2020, 2026;
+December 9 in 2006, 2017, 2023 (Saturdays), 2002, 2013, 2019, 2024 (Mondays), 2003, 2008,
+2014, 2025 (Tuesdays) and 2004, 2010, 2021, 2027 (Thursdays).
+
+**Applied.** `dev/print_pass/services.py`: `IR26_FEASTS` and `ir26`, run by
+`after_pairing` (with `ir16`, `fifty_days`, `nine_days` and `ir17`, which
+`dev/print_pass/own_days.py` shares). A kind of day is one of IR-18's when every reading it
+serves is paired with the feast's printed day. The repeats are `Services` items
+`{type: "reading", index: <the morning item's index>, basis: "inferred"}` in a `midday`
+group, so these days go from a `morning` group only to `morning` and `midday`.
+`ReadingsList` and `ReadingsRefs` do not change. In `reading_services.json` they are
+`extras` whose `line` is the canon's Midday rubric (p527.086, p543.040, p546.017) and whose
+`of` is the morning row. The Birth and the Conception share their observance ids with the
+Friday, which reads the day's pair after the feast, so their extras carry `"last": true`:
+they apply only where the reading they follow is the day's last
+(`armenian_lectionary/reading_services.py`). The feast's 15 morning rows in
+`reading-services.tsv` name the rule in their note. Pinned by
+`tests/test_reading_services.py` (`TestInferredRule26`: one day of each of the six kinds,
+the day counts, `ReadingsList` and `ReadingsRefs` unchanged, and no other kind of day
+gaining a Midday by inference).
+
+**Would confirm or overturn.** A calendar that cites the feast's readings at the morning
+office and something else at the Liturgy on one of these days; a Տօնացոյց or Ճաշոց rubric
+for the Midday on a Tuesday December 9; a reading of the Ճաշոց's p770.050 that settles its
+first letter.
+
+**Status.** Adopted by the maintainer, 2026-12-27. It answers the outside review's "27
+feast days of the Mother of God without a Midday group".

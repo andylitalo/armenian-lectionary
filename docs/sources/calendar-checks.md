@@ -121,13 +121,13 @@ questions:
 
 | Date | What it prints | Bears on |
 |---|---|---|
-| 2026-12-09 (Wed) | «Պահք»; the morning office's Book and Gospel, uncited; at the Liturgy the Wednesday's pair alone, 2 Thessalonians 2.1–16 and Luke 14.25–27 (p546.051–056) | IR-19, **against** (`unresolved-conflicts.md` §7): the print's rubric, as the engine read it before 2026-12-23 |
+| 2026-12-09 (Wed) | «Պահք»; the morning office's Book and Gospel, uncited; at the Liturgy the Wednesday's pair alone, 2 Thessalonians 2.1–16 and Luke 14.25–27 (p546.051–056) | the print's rubric, and the engine (`unresolved-conflicts.md` §7). It was against inferred rule IR-19, which the maintainer withdrew on 2026-12-27 on this edition's evidence |
 | 2027-01-01 (Fri) | named the fast's third day, with the Friday's hymn; the third day's set, Hebrews 12.5–17 and Luke 20.41–21.4 (p549.047–052) | IR-22, against; as Etchmiadzin 2016 (`unresolved-conflicts.md` §15) |
 | 2027-01-17 (Sun) | headed the First Sunday after the Nativity; the Barekendan's three alone at Midday | IR-23, against its First-Sunday half; as Etchmiadzin 2016 |
 | 2027-02-14 (Sun) | the burial portion of the Myrrhbearers' Gospel at the night office, uncited; the eve's Book and Gospel at the morning office; the feast's four alone at Midday | IR-10, against its Midday half (as Etchmiadzin 2016); `unresolved-conflicts.md` §12, agrees |
 | 2026-04-07, 2027-04-07 | the Annunciation's Book and Gospel, then the day's Gospel, at the morning office; the feast's seven at the Liturgy | `unresolved-conflicts.md` §17: the feast at Midday, as Etchmiadzin 2013, 2015, 2016 |
 | 2026-09-08 (Tue), 2027-09-08 (Wed) | the feast's four alone at the Liturgy, no rubric | `unresolved-conflicts.md` §10, §13 |
-| 2026-11-21 (Sat), 2027-12-09 (Thu) | the feast alone | IR-18, agrees |
+| 2026-11-21 (Sat), 2027-12-09 (Thu) | the feast alone | IR-18, agrees; IR-26, agrees (the feast's readings cited as the Liturgy's, the Midday's) |
 | 2027-11-21 (Sun) | the Presentation of the Virgin's seven alone at the Liturgy, none of the Sunday's three | the canon's «ըստ աւուր պատշաճին» (p543.038–041), which the engine reads as the Sunday's three, as Constantinople 2021-11-21 |
 | 2026-08-01 (Sat), 2027-07-31 (Sat); 2026-12-05 (Sat) | the first-named canon's four (Athanasius and Cyril, with the Theologian); Nicholas's three | IR-2, agrees |
 | 2026-01-25, 08-09, 09-06, 12-27; 2027-01-17, 08-08, 09-05, 12-26 | the Barekendan's own proper (or the pre-fast proper) on every Barekendan Sunday | `unresolved-conflicts.md` §19, agrees |

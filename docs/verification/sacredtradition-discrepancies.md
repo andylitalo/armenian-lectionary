@@ -51,7 +51,6 @@ feast falls on the day. Registered as a rule, not by date: `apply_easter_week_or
 | The Annunciation on Lazarus Saturday (2001) | the engine adds the Saturday's Midday, Proverbs 14.27-35 and John 11.55-12.11, after the feast's seven, by IR-11 (adopted, kept by default 2026-12-22) | `INFERRED_RULE_ADDITIONS` |
 | The First Sunday after the octave on the Barekendan of the Catechumens (2002, 2005, 2013, 2016) | the site reads the First Sunday's morning Gospel and the Barekendan's Midday; the engine adds the First Sunday's Midday, Isaiah 54.1-13, 1 Timothy 1.1-11 and John 2.1-11, before the Barekendan's, by IR-23 (from 3.0.0) | `INFERRED_RULE_ADDITIONS` |
 | Sts. Gordius, Polyeuctus and Grigoris, named after Cyricus and Julitta or Vahan of Goghtn (all 26 cached, 2001-2026) | the site reads the first-named canon's set; the engine adds their four, Wisdom 2.23-3.8, Isaiah 16.9-12, 2 Corinthians 5.1-5 and Luke 21.12-19 (p461.084-093), after it, by IR-24 (from 3.0.0) | `INFERRED_RULE_ADDITIONS` |
-| The Conception on a Wednesday (2009, 2015, 2020, 2026) | the engine reads the feast's four alone, without the Wednesday's 2 Thessalonians 2.1-17 (the site's numbering; the print's is 2.1–16) and Luke 14.25-27, by IR-19 | `INFERRED_RULE_REMOVALS` |
 
 IR-10 also covers the Presentation on a Sunday after the Nativity, which does not fall in
 2001–2026. The inferred rules are written up in `docs/sources/inferred-rules.md`, and the

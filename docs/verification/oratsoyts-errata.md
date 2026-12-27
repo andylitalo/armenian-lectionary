@@ -47,8 +47,14 @@ the same way:
 
 | Edition | Misprints | Copies a Տօնացոյց misprint | Publisher's reading | Question |
 |---|---:|---:|---:|---:|
-| Etchmiadzin 2026 | 1 | 0 | 5 | 1 |
+| Etchmiadzin 2026 | 1 | 0 | 5 | 0 |
 | Etchmiadzin 2027 | 1 | 0 | 6 | 0 |
+
+Days the calendar prints within the engine's readings have no class and are not listed
+above. Among them are Etchmiadzin 2015-12-09 (a Wednesday) and 2016-12-09 and 2022-12-09
+(Fridays), which print the Conception's four alone, without the day's pair that the canon's
+Midday rubric keeps (p546.015-017): the publisher's practice, as on the first seven's
+2020-12-09 (`oratsoyts.md` §5.4; `unresolved-conflicts.md` §7 and §8).
 
 Antelias 2024 also misprints two tones (2024-05-01 ԳԿ for ԴԿ; Saturday 2024-11-23 ԳՁ for ԳԿ),
 and Etchmiadzin four weekdays (2013-11-18 and 2014-11-17 «Դշ» for a Monday, 2016-08-02 «Բշ»
@@ -121,7 +127,7 @@ with what each edition prints on the day, is in
 |---|---|---|
 | 2020-01-18, 2020-01-21, 2020-01-23, 2020-10-27 | On a packed saints' day, the second canon's Gospel | oratsoyts.md §5.1 (IR-2) |
 | 2020-02-14 | The Presentation on a Friday: the Friday's two readings, then the feast's | oratsoyts.md §5.4 |
-| 2020-12-09 | The Conception on a Wednesday of St. James's fast: the feast's four alone, without the day's pair that the canon's Midday rubric keeps (p546.015-017). Since 2026-12-23 the engine serves it so too, by inferred rule IR-19 | oratsoyts.md §5.4 |
+| 2020-12-09 | The Conception on a Wednesday of St. James's fast: the feast's four alone, without the day's pair that the canon's Midday rubric keeps (p546.015-017). The engine reads the pair after the feast (inferred rule IR-19, which read the feast alone, was withdrawn on 2026-12-27) | oratsoyts.md §5.4 |
 
 ## Antelias 2021
 
@@ -418,7 +424,7 @@ with what each edition prints on the day, is in
 
 | Days | What the edition reads | See |
 |---|---|---|
-| 2020-12-09 | The Conception on a Wednesday of St. James's fast: the feast's four alone, without the day's pair that the canon's Midday rubric keeps (p546.015-017). Since 2026-12-23 the engine serves it so too, by inferred rule IR-19 | oratsoyts.md §5.4 |
+| 2020-12-09 | The Conception on a Wednesday of St. James's fast: the feast's four alone, without the day's pair that the canon's Midday rubric keeps (p546.015-017). The engine reads the pair after the feast (inferred rule IR-19, which read the feast alone, was withdrawn on 2026-12-27) | oratsoyts.md §5.4 |
 
 ## Etchmiadzin 2025
 
@@ -822,7 +828,7 @@ Days: 12 with a misprint; 17 that copy a Տօնացոյց misprint; 2 of the pub
 
 ## Etchmiadzin 2026
 
-Days: 1 with a misprint; 0 that copy a Տօնացոյց misprint; 5 of the publisher's own reading; 1 with a question the print does not settle; 6 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+Days: 1 with a misprint; 0 that copy a Տօնացոյց misprint; 5 of the publisher's own reading; 0 with a question the print does not settle; 6 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
 
 ### Misprints
 
@@ -843,12 +849,6 @@ for 20.29-21.17, as Etchmiadzin 2025.
 | 2026-11-01 | «Ես. 22.15-24» | Isaiah 22.15-25 | Etchmiadzin's span every year from 2016 |
 | 2026-11-08 | «Ղուկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57, and ending at 8:56 (Etchmiadzin from 2016) (print-serve.tsv) |
 
-### A question the print does not settle
-
-| Day | Printed | Ours | Note |
-|---|---|---|---|
-| 2026-12-09 | «Բ Թեսաղ. 2.1-16»; «Ղուկ. 14.25-27» | — | the Conception on a Wednesday: the Wednesday of St. James's fast's pair (p546.051-056) at the Liturgy, after a Book and Gospel at the morning office, uncited (by the print the feast's, p546.004-012), as the canon's Midday rubric (p546.015-017) lays them out; the engine reads the feast alone by IR-19 (`oratsoyts.md` §9.4; `unresolved-conflicts.md` §7) |
-
 ## Etchmiadzin 2027
 
 Days: 1 with a misprint; 0 that copy a Տօնացոյց misprint; 6 of the publisher's own reading; 0 with a question the print does not settle; 6 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
@@ -862,7 +862,7 @@ Days: 1 with a misprint; 0 that copy a Տօնացոյց misprint; 6 of the publi
 Punctuation the checker repairs and reports, not counted: 2027-05-09 «Մատթ. 20.29.21-17»
 for 20.29-21.17; and on 2027-11-21 all seven citations set a space for the chapter's
 point and commas for colons («Երգ. 1 1-11, Առակ. 11 30-12. 4, …, Ղուկ. 1 39-56»), read as
-the Presentation of the Virgin's seven (p543.014–033).
+the Presentation of the Virgin's seven (p543.018–033).
 
 ### The publisher's own reading (a span every year, or a departure from the print's rubric)
 
