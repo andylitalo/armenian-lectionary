@@ -72,7 +72,8 @@ problems are four weekdays the editions misprint (Etchmiadzin 2013-11-18 and 201
 ## 2. Results
 
 On the current data (3.0.0 before its release; `python dev/verify_oratsoyts.py` on each
-edition, 2026-12-25; Etchmiadzin 2026 and 2027, 2026-12-26):
+edition, 2026-12-25; Etchmiadzin 2026 and 2027, 2026-12-26; rerun on all nineteen 2026-12-27,
+after IR-19 was withdrawn):
 
 | Edition | Tone | Printed days | Exact | Within engine | Other order | Disagree |
 |---|---|---:|---:|---:|---:|---:|
@@ -81,27 +82,27 @@ edition, 2026-12-25; Etchmiadzin 2026 and 2027, 2026-12-26):
 | Antelias 2022 | 365/365 | 361 | 245 | 43 | 9 | 64 |
 | Antelias 2023 | 364/365 | 360 | 249 | 45 | 7 | 59 |
 | Antelias 2025 | 364/365 | 361 | 252 | 43 | 8 | 58 |
-| Etchmiadzin 2020 | 366/366 | 121 | 75 | 31 | 4 | 11 |
+| Etchmiadzin 2020 | 366/366 | 121 | 74 | 32 | 4 | 11 |
 | Etchmiadzin 2025 | 365/365 | 129 | 79 | 33 | 5 | 12 |
-| **The first seven** | | **2,053** | **1,397** | **279** | **50** | **327** |
+| **The first seven** | | **2,053** | **1,396** | **280** | **50** | **327** |
 | Antelias 2024 | 364/366 | 362 | 253 | 42 | 9 | 58 |
 | Etchmiadzin 2013 | 365/365 | 124 | 65 | 31 | 2 | 26 |
 | Etchmiadzin 2014 | 365/365 | 134 | 68 | 36 | 3 | 27 |
-| Etchmiadzin 2015 | 365/365 | 122 | 55 | 32 | 2 | 33 |
+| Etchmiadzin 2015 | 365/365 | 122 | 54 | 33 | 2 | 33 |
 | Etchmiadzin 2016 | 366/366 | 129 | 63 | 41 | 3 | 22 |
 | Etchmiadzin 2019 | 365/365 | 118 | 72 | 30 | 3 | 13 |
 | Etchmiadzin 2022 | 365/365 | 124 | 74 | 32 | 4 | 14 |
 | Etchmiadzin 2023 | 365/365 | 125 | 74 | 35 | 4 | 12 |
 | Etchmiadzin 2024 | 366/366 | 122 | 73 | 34 | 3 | 12 |
 | Constantinople 2021 | 365/365 | 356 | 212 | 77 | 7 | 60 |
-| **All seventeen** | | **3,769** | **2,406** | **669** | **90** | **604** |
-| Etchmiadzin 2026 | 365/365 | 128 | 77 | 34 | 4 | 13 |
+| **All seventeen** | | **3,769** | **2,404** | **671** | **90** | **604** |
+| Etchmiadzin 2026 | 365/365 | 128 | 77 | 35 | 4 | 12 |
 | Etchmiadzin 2027 | 365/365 | 127 | 76 | 34 | 4 | 13 |
-| **All nineteen** | | **4,024** | **2,559** | **737** | **98** | **630** |
+| **All nineteen** | | **4,024** | **2,557** | **740** | **98** | **629** |
 
 The first seven's counts moved slightly from those #72 recorded (338 disagreeing days), as
 the checker now leaves out a rubric printed among the citations and repairs «9.10-10-6».
-Of the 630 disagreeing
+Of the 629 disagreeing
 days of all nineteen (604 of the seventeen), 219 (209) differ only because the calendar prints the Տօնացոյց's number where the engine
 serves the 1895 base (above, and `numbering` in the cross-edition table).
 
@@ -395,7 +396,7 @@ on December 5, where the print names him first.)
 | Presentation on a Friday (2025-02-14) | the feast's four | the feast's four | the feast's four |
 | Birth of the Virgin in the Holy Cross fast (2020-09-08, 2021, 2022, 2025) | the fast day's two, then the feast's four | the feast's four (2020, 2025); in 2020 after the canon's rubric, which Etchmiadzin reads as naming the feast's own readings (`../sources/unresolved-conflicts.md` §10) | the feast's four, then the fast day's two |
 | Presentation of the Virgin in Advent (2022, 2023, 2025-11-21) | the fast day's two, then the feast's seven | the feast's readings in the morning, the fast day's at Midday (2025) | the feast's seven, then the fast day's two |
-| **Conception of the Virgin on an Advent Wednesday or Friday (2020-12-09, 2022-12-09)** | the feast's four | the feast's four (2020) | on the Wednesday the feast's four (IR-19, since 2026-12-23); on the Friday the feast's four, then the day's pair (the print's rubric) |
+| **Conception of the Virgin on an Advent Wednesday or Friday (2020-12-09, 2022-12-09)** | the feast's four | the feast's four (2020) | the feast's four, then the day's pair (the print's rubric; on the Wednesday IR-19 read the feast alone from 2026-12-23 until it was withdrawn on 2026-12-27) |
 | **Birth of the Virgin on a Friday after the Assumption (2023-09-08)** | the feast's four | — | the feast's four, then the day's pair (the print's rubric) |
 
 The Annunciation canon puts the feast's readings at Midday («Սաղմոս եւ Գիրք եւ Աւետարան՝
@@ -445,10 +446,12 @@ days in 1924–2532) the engine serves the feast alone. The rubrics are uncondit
 (p527.086, p546.017; the Presentation of the Virgin's «Սաղմոս, գիրք եւ աւետարան, ըստ
 աւուր պատշաճին», p543.038–041); the Second Volume's December 9 rows drop the saints' names
 (p563.076, p561.060), and IR-12's scope excludes these days. It is registered as inferred
-rule IR-18 (adopted 2026-12-22; `../sources/inferred-rules.md`). The Conception on a
-Wednesday is also served alone since 2026-12-23, by inferred rule IR-19: the print does not
-name the case, and both 2020 calendars, Etchmiadzin 2015, the Companion and the Ճաշոց read
-the feast alone (88 days in 1924–2532). On a Sunday the Sunday's three follow the feast's four: December 9 on the Third
+rule IR-18 (adopted 2026-12-22; `../sources/inferred-rules.md`); on those days the Midday
+reads the feast's readings again, by inferred rule IR-26 (adopted 2026-12-27), which changes
+no reading. The Conception on a Wednesday was served alone from 2026-12-23 by inferred rule
+IR-19, after both 2020 calendars, Etchmiadzin 2015, the Companion and the Ճաշոց; IR-19 was
+withdrawn on 2026-12-27 (decision 13), and the Wednesday again reads the feast's four, then
+the Wednesday's pair. On a Sunday the Sunday's three follow the feast's four: December 9 on the Third
 Sunday of Advent (2001, 2007, 2012, 2018) and September 8 on the Barekendan of the Holy
 Cross fast (2002, 2013, 2019, 2024). Inferred rule IR-8, which followed the calendars on
 the running Wednesday and Friday (11 days in 2001–2027, 227 in 2001–2532), was adopted on
@@ -522,7 +525,7 @@ Decided 2026-12-10: recorded now, and served in 3.0.0 under its own name, with t
 numbering and no KJV alignment (decisions 4 and 7) (served as the Song's chapter 9
 instead; maintainer 2026-12-21, decision 7).
 
-## 6. Decisions (2026-12-10; decisions 10 and 11, 2026-12-11)
+## 6. Decisions (2026-12-10; decisions 10 and 11, 2026-12-11; 12, 2026-12-23; 13, 2026-12-27)
 
 1. **Ezekiel 34.20–27 → 34.23–27 for David and James.** The print gives «ԼԳ. 23» with the
    explicit of 34:27; «Այսպէս ասէ տէր» is the print's opening formula for a prophet, not
@@ -586,7 +589,17 @@ instead; maintainer 2026-12-21, decision 7).
     calendars (Antelias and Etchmiadzin 2020, Etchmiadzin 2015), the Companion and the
     Ճաշոց's rubric all read the feast alone; the maintainer judged that agreement to speak
     louder than the print's silence. The Friday keeps the pair (`unresolved-conflicts.md`
-    §8). Served from 3.0.0 (`dev/source_corrections.INFERRED_RULE_REMOVALS`).
+    §8). **Withdrawn by decision 13.**
+13. **IR-19 withdrawn** (2026-12-27), restoring decision 11 on the Wednesday. The
+    maintainer follows the print's unconditional rubric «Եւ ապա զաւուր գիրքն կարդա»
+    (p546.015–017) and the Mother See's latest edition, Etchmiadzin 2026, which prints the
+    Wednesday's pair at the Liturgy on 2026-12-09 (9.4). The day keeps its readings, and the
+    Wednesday reads as the Friday does (`unresolved-conflicts.md` §8). Etchmiadzin 2015 and
+    2020, Antelias 2020, the Companion and the Ճաշոց's list read the feast alone; that
+    disagreement is recorded against the served reading (`unresolved-conflicts.md` §7,
+    `oratsoyts-errata.md`). The engine serves the feast's four, then 2 Thessalonians 2.1–16
+    and Luke 14.25–27 (p546.051–056), `validated-composite`, as 2.2.1 did (88 days in
+    1924–2532).
 
 The rest needs no change: the calendars' departures and misprints (section 4 and
 `oratsoyts-errata.md`), the Barekendan Sundays, the joined Saturday before Advent, and the
@@ -853,9 +866,10 @@ other calendar for it is in hand. Each difference is classed in
 editions in [`oratsoyts-cross-edition.md`](oratsoyts-cross-edition.md) (columns E26 and
 E27), and listed by edition in [`oratsoyts-errata.md`](oratsoyts-errata.md).
 
-**No difference is the engine's error by the print.** One day comes closest: on 2026-12-09
+**No difference is the engine's error by the print.** One day came closest: on 2026-12-09
 the edition reads what the print's rubric reads, and the engine, by inferred rule IR-19,
-does not (9.4). Nothing here changes what is served.
+did not (9.4). The maintainer withdrew IR-19 on 2026-12-27 (decision 13), and the day now
+agrees with the engine.
 
 ### 9.1 By edition
 
@@ -864,7 +878,7 @@ Days, each counted once for every class its citations show, from the generated t
 
 | Edition | Calendar misprint | Copies a Տօնացոյց misprint | Publisher's reading | Question | Another numbering | Disagreeing days |
 |---|---:|---:|---:|---:|---:|---:|
-| Etchmiadzin 2026 | 1 | 0 | 5 | 1 | 6 | 13 |
+| Etchmiadzin 2026 | 1 | 0 | 5 | 0 | 6 | 12 |
 | Etchmiadzin 2027 | 1 | 0 | 6 | 0 | 6 | 13 |
 
 Tones agree on every day of both years, and every day parses. 2027 sets a space for the
@@ -932,7 +946,7 @@ serves more than the edition cites, by the print or by an inferred rule:
 - **2027-11-27, the joined Saturday before Advent** (Gregory the Wonderworker, Nicholas and
   Myron): the print's own set (p544.001–013), as the engine and Etchmiadzin 2025 (5.3).
 
-### 9.4 December 9, 2026: the Wednesday's pair at the Liturgy (IR-19)
+### 9.4 December 9, 2026: the Wednesday's pair at the Liturgy (IR-19, withdrawn)
 
 The Conception on a Wednesday, the third day of St. James of Nisibis's fast. The edition
 marks the day «Պահք», reads the morning office's Book and Gospel uncited (the feast's,
@@ -942,22 +956,25 @@ That is the print's layout to the line: the feast in the morning, and at Midday 
 զաւուր գիրքն կարդա», "and then read the day's Book" (p546.015–017). It is the layout of
 Etchmiadzin 2024-11-21 and 2025-11-21 as well (5.4).
 
-The engine serves the feast's four alone, by inferred rule IR-19 (adopted 2026-12-23), and
-does not read the pair. Until 2026-12-23 it served the feast's four in the morning and the
-pair at Midday, and the day would have counted as within. IR-19 names this as what would
-overturn it: "an Օրացոյց that prints the Wednesday's pair beside the feast on December 9".
+From 2026-12-23 the engine served the feast's four alone, by inferred rule IR-19, and did
+not read the pair. Before that, and again since IR-19 was withdrawn on 2026-12-27 (decision
+13), it serves the feast's four in the morning and the pair at Midday, so the day is within
+the engine's readings. IR-19 named this as what would overturn it: "an Օրացոյց that prints
+the Wednesday's pair beside the feast on December 9".
 Etchmiadzin's own editions now disagree on the day: 2015-12-09 and 2020-12-09 cite the
 feast's four alone; 2026-12-09 cites the pair. Antelias 2020, the Companion (2020, 2026)
 and the Ճաշոց's Conception canon read the feast alone; sacredtradition.am serves both. The
 Companion's entry for 2026-12-09 links this page of the edition (its p. 182, IR-25) and
 lists the feast alone, so it does not follow the page here.
 
-Classed `question` (the rule is the maintainer's, on a case the print does not name) and
-recorded in `../sources/unresolved-conflicts.md` §7 and IR-19's write-up. This is the one
-difference of the nineteen editions that could be the engine's, if the Mother See's 2026
-reading is taken with the print's rubric over the 2015 and 2020 editions: withdrawing IR-19
-would serve the pair again on 88 days in 1924–2532, 4 in 2001–2027 (2009, 2015, 2020,
-2026). Not changed here.
+It was classed `question` while IR-19 stood. The maintainer took the Mother See's 2026
+reading with the print's rubric over the 2015 and 2020 editions and withdrew IR-19, so the
+pair is served again on 88 days in 1924–2532, 4 in 2001–2027 (2009, 2015, 2020, 2026), and
+the day has no class. The editions that print the feast alone on a Wednesday December 9
+(Etchmiadzin 2015 and 2020, Antelias 2020) now depart from the served reading; they are
+within the engine's readings, so the cross-edition table has no row for them, and they are
+recorded as practice in `oratsoyts-errata.md` and in
+`../sources/unresolved-conflicts.md` §7.
 
 ### 9.5 The open questions, against Etchmiadzin's other editions
 
@@ -968,7 +985,7 @@ would serve the pair again on 88 days in 1924–2532, 4 in 2001–2027 (2009, 20
 | Barekendan Sundays (8.5, §19) | the numbered Sunday's readings in 2014, 2015 (Holy Cross) and 2022, 2023 (the Fifth Sunday of Advent); the Barekendan's proper otherwise | the Barekendan's proper on 01-25, 08-09 and 09-06 (the Fourth Sunday after the Assumption), and the pre-fast proper (p549.025–032) on 12-27 | the same on 01-17, 08-08 and 09-05 (the Fourth Sunday), and the pre-fast proper on 12-26, a Fifth Sunday of Advent | the Barekendan's proper | consistent with 2016, 2020 and 2025; on the Fifth Sunday of Advent it departs from 2022 and 2023 and agrees with the print |
 | The Nativity fast's numbered days (8.7, §15) | as the engine in 2013–2015, 2020, 2025; 2016 (a Friday) the third set; 2019 the first | 01-01 (a Thursday): the third set, as the engine | 01-01 (a Friday): the third set, as 2016 | the Friday's set (IR-22) | 2027 consistent with 2016, against the engine and against Antelias and Constantinople 2021 |
 | April 24 (8.8, §16) | the day's own readings in every edition but 2015 (a misprint) | the Twentieth day of Eastertide's Midday three | the Twenty-eighth day's six | the day's own | consistent; no proper for the martyrs |
-| December 9 on a Wednesday, IR-19 (§7) | the feast's four alone (2015, 2020) | the Wednesday's pair at the Liturgy, the feast in the morning | (a Thursday: the feast alone, IR-18) | the feast's four alone | **not consistent**: 2026 against 2015 and 2020, and with the print's rubric (9.4) |
+| December 9 on a Wednesday (§7; IR-19 withdrawn) | the feast's four alone (2015, 2020) | the Wednesday's pair at the Liturgy, the feast in the morning | (a Thursday: the feast alone, IR-18) | the feast's four, then the Wednesday's pair | **not consistent**: 2026 against 2015 and 2020, and with the print's rubric and the engine (9.4) |
 | The Presentation on the Second Sunday of Lent, IR-10 | the feast's four alone at Midday (2016) | — | the same | the feast's four, then the Sunday's three | consistent with 2016, against IR-10 |
 | The First Sunday after the octave on the Barekendan, IR-23 | 2013 the First Sunday's three; 2016 the Barekendan's | — | the Barekendan's | both | consistent with 2016 |
 | The Annunciation in the Fifty Days (§17) | the feast at Midday (2013, 2015, 2016); the day's (2024) | the feast's seven at Midday | the same | the print: the Resurrection's at Midday | consistent with 2013–2016, against the print |
@@ -980,7 +997,7 @@ So, for a reader who would have the engine follow Etchmiadzin:
   first three the engine agrees as well; on the last four it does not, by the print (the
   Fifty Days, the Friday's set) or by an inferred rule (IR-10, IR-23).
 - **Not consistent:** December 9 on a Wednesday (2026 against 2015 and 2020), where 2026
-  agrees with the print's rubric and the engine's IR-19 does not; and the Barekendan
+  agrees with the print's rubric and, since IR-19 was withdrawn, with the engine; and the Barekendan
   Sundays, where the earlier editions themselves split (2014, 2015, 2022 and 2023 read a
   numbered Sunday's readings on some of them) and 2026 and 2027 read the Barekendan's own
   proper, as the print heads it, as 2016, 2020 and 2025, and as the engine.
@@ -989,8 +1006,9 @@ So, for a reader who would have the engine follow Etchmiadzin:
 
 ### 9.6 Decisions
 
-None. The questions are recorded in
-[`unresolved-conflicts.md`](../sources/unresolved-conflicts.md): IR-19's Wednesday (§7, the
-one to decide), the Nativity fast's Friday (§15), the Fifty Days (§17) and the Barekendan
-Sundays (§19); and in the inferred rules' write-ups (IR-10, IR-18, IR-19, IR-22, IR-23,
-IR-25).
+One, after the comparison: IR-19 withdrawn (2026-12-27, decision 13), so December 9 on a
+Wednesday reads the pair as the 2026 edition does. The other questions are recorded in
+[`unresolved-conflicts.md`](../sources/unresolved-conflicts.md): the Wednesday's
+disagreement with the editions that read the feast alone (§7), the Nativity fast's Friday
+(§15), the Fifty Days (§17) and the Barekendan Sundays (§19); and in the inferred rules'
+write-ups (IR-10, IR-18, IR-22, IR-23, IR-25, and IR-19's, kept as withdrawn).

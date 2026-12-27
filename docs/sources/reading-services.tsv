@@ -1149,10 +1149,10 @@ p527.046-047	Mark 6.1-6	p527.042	midday			p527.042		rubric
 p527.055-056	Isaiah 13.1-11	p527.053	midday			p527.054		rubric		
 p527.057-058	2 Corinthians 7.4-16	p527.053	midday			p527.054		rubric		
 p527.060-061	Mark 7.31-37	p527.053	midday			p527.054		rubric		
-p527.073-074	Proverbs 31.29-31	p527.062	morning			p527.068		office_items		inferred rule IR-13: the service
-p527.075	Isaiah 61.9	p527.062	morning			p527.068		office_items		inferred rule IR-13: the service
-p527.076-077	Galatians 3.24-29	p527.062	morning			p527.068		office_items		inferred rule IR-13: the service
-p527.079-080	Matthew 1.1-17	p527.062	morning			p527.068		office_items		inferred rule IR-13: the service
+p527.073-074	Proverbs 31.29-31	p527.062	morning			p527.068		office_items		inferred rule IR-13: the service; inferred rule IR-26: read again at Midday when Sep 8 is a Saturday
+p527.075	Isaiah 61.9	p527.062	morning			p527.068		office_items		inferred rule IR-13: the service; inferred rule IR-26: read again at Midday when Sep 8 is a Saturday
+p527.076-077	Galatians 3.24-29	p527.062	morning			p527.068		office_items		inferred rule IR-13: the service; inferred rule IR-26: read again at Midday when Sep 8 is a Saturday
+p527.079-080	Matthew 1.1-17	p527.062	morning			p527.068		office_items		inferred rule IR-13: the service; inferred rule IR-26: read again at Midday when Sep 8 is a Saturday
 p528.009-010	2 Corinthians 8.1-15	p528.007	midday			p528.008		rubric		
 p528.012	Mark 8.1-9	p528.007	midday			p528.008		rubric		
 p528.016	2 Corinthians 8.16-24	p528.014	midday			p528.015		rubric		
@@ -1402,13 +1402,13 @@ p542.091-092	Luke 12.4-9	p542.073	midday			p542.081		rubric
 p543.003-004	Isaiah 29.11-20	p543.001	midday			p543.002		rubric		
 p543.005-006	Philippians 4.8-24	p543.001	midday			p543.002		rubric		
 p543.008	Luke 11.1-13	p543.001	midday			p543.002		rubric		
-p543.020-021	Song of Solomon 1.1-11	p543.010	morning			p543.016		rubric		
-p543.022-023	Proverbs 11.30-12.4	p543.010	morning			p543.016		rubric		
-p543.024-025	Isaiah 52.7-10	p543.010	morning			p543.016		rubric		
-p543.026-027	Zechariah 2.10-13	p543.010	morning			p543.016		rubric		
-p543.028-029	Malachi 3.1-2	p543.010	morning			p543.016		rubric		
-p543.030-031	2 Corinthians 6.16-7.1	p543.010	morning			p543.016		rubric		
-p543.032-033	Luke 1.39-56	p543.010	morning			p543.016		rubric		
+p543.020-021	Song of Solomon 1.1-11	p543.010	morning			p543.016		rubric		inferred rule IR-26: read again at Midday when Nov 21 is a Saturday
+p543.022-023	Proverbs 11.30-12.4	p543.010	morning			p543.016		rubric		inferred rule IR-26: read again at Midday when Nov 21 is a Saturday
+p543.024-025	Isaiah 52.7-10	p543.010	morning			p543.016		rubric		inferred rule IR-26: read again at Midday when Nov 21 is a Saturday
+p543.026-027	Zechariah 2.10-13	p543.010	morning			p543.016		rubric		inferred rule IR-26: read again at Midday when Nov 21 is a Saturday
+p543.028-029	Malachi 3.1-2	p543.010	morning			p543.016		rubric		inferred rule IR-26: read again at Midday when Nov 21 is a Saturday
+p543.030-031	2 Corinthians 6.16-7.1	p543.010	morning			p543.016		rubric		inferred rule IR-26: read again at Midday when Nov 21 is a Saturday
+p543.032-033	Luke 1.39-56	p543.010	morning			p543.016		rubric		inferred rule IR-26: read again at Midday when Nov 21 is a Saturday
 p543.056-057	Colossians 1.1-11	p543.053	midday			p543.054		rubric		
 p543.059	Luke 11.14-23	p543.053	midday			p543.054		rubric		
 p543.063-064	Colossians 1.12-23	p543.061	midday			p543.062		rubric		
@@ -1470,10 +1470,10 @@ p545.070	John 10.11-16	p545.060	midday			p545.063		rubric
 p545.076	Isaiah 37.14-38	p545.072	midday			p545.074		rubric		
 p545.077-078	2 Thessalonians 1.1-12	p545.072	midday			p545.074		rubric		
 p545.080-081	Luke 14.12-24	p545.072	midday			p545.074		rubric		
-p546.005	Song of Solomon 6.3-8	p545.082	morning			p545.088		rubric		
-p546.006-007	Malachi 3.1-2	p545.082	morning			p545.088		rubric		
-p546.008-009	Galatians 3.24-29	p545.082	morning			p545.088		rubric		
-p546.011-012	Luke 1.39-56	p545.082	morning			p545.088		rubric		
+p546.005	Song of Solomon 6.3-8	p545.082	morning			p545.088		rubric		inferred rule IR-26: read again at Midday when Dec 9 is a Monday, Tuesday, Thursday or Saturday
+p546.006-007	Malachi 3.1-2	p545.082	morning			p545.088		rubric		inferred rule IR-26: read again at Midday when Dec 9 is a Monday, Tuesday, Thursday or Saturday
+p546.008-009	Galatians 3.24-29	p545.082	morning			p545.088		rubric		inferred rule IR-26: read again at Midday when Dec 9 is a Monday, Tuesday, Thursday or Saturday
+p546.011-012	Luke 1.39-56	p545.082	morning			p545.088		rubric		inferred rule IR-26: read again at Midday when Dec 9 is a Monday, Tuesday, Thursday or Saturday
 p546.029-030	Proverbs 15.33-16.7	p546.024	midday			p546.028		rubric		
 p546.031-032	Isaiah 18.7	p546.024	midday			p546.028		rubric		
 p546.033-034	Philippians 1.27-2.4	p546.024	midday			p546.028		rubric		

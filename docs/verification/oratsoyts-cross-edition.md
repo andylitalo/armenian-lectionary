@@ -45,10 +45,10 @@ Classes:
 | E23 |  |  | 2 | 8 |  | 5 |  | 15 |
 | E24 |  |  | 5 | 5 |  | 5 |  | 15 |
 | E25 |  |  | 1 | 5 |  | 6 |  | 12 |
-| E26 |  |  | 1 | 5 | 2 | 6 |  | 14 |
+| E26 |  |  | 1 | 5 |  | 6 |  | 12 |
 | E27 |  |  | 1 | 7 |  | 6 |  | 14 |
 | C21 |  | 17 | 15 | 2 | 5 | 34 | 1 | 74 |
-| **All** | **0** | **48** | **162** | **201** | **28** | **345** | **1** | **785** |
+| **All** | **0** | **48** | **162** | **201** | **26** | **345** | **1** | **783** |
 
 ## Days by edition and class
 
@@ -72,7 +72,7 @@ A day counts once in each class its citations show (a day can show two).
 | E23 |  |  | 1 | 6 |  | 5 |  | 12 |
 | E24 |  |  | 2 | 5 |  | 5 |  | 12 |
 | E25 |  |  | 1 | 5 |  | 6 |  | 12 |
-| E26 |  |  | 1 | 5 | 1 | 6 |  | 13 |
+| E26 |  |  | 1 | 5 |  | 6 |  | 12 |
 | E27 |  |  | 1 | 6 |  | 6 |  | 13 |
 | C21 |  | 17 | 12 | 2 | 5 | 29 | 1 | 60 |
 
@@ -196,7 +196,7 @@ A day counts once in each class its citations show (a day can show two).
 | John 9.39-10.10 | p461.069-070, p469.013-014, p494.014-015, p546.086-087 | the day's: Isaiah 38.1-8; Hebrews 1.1-14; Luke 17.1-10 | the Saturday's readings (James of Nisibis, p546.074-087) printed on the Fourth Sunday of Advent, the Saturday left with none | = | = | = | = | = | = | = | = | = | = | = | = | = | = | 12-15 | = | = | = | = |
 | Luke 11.12-21.19 | p461.092-093, p509.054, p535.013-014, p545.017 | Luke 21.12-19 | a slip (#72 §4.1) | 11-30 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · |
 | Luke 11.43-54 | p543.079-080 | Luke 11.49-54 | «43» for 49 | = | = | = | = | = | = | = | · | · | · | = | · | · | · | = | · | · | · | 11-25 |
-| Luke 14.12-24 | p545.080-081 | the day's: Song of Solomon 6.3-8; Malachi 3.1-2; Galatians 3.24-29; Luke 1.39-56 | the Third Sunday of Advent's Gospel on the Conception (#72 §4.2) | 12-09 | = | = | = | = | = | · | · | = | · | · | = | · | · | · | · | ≠ | · | = |
+| Luke 14.12-24 | p545.080-081 | the day's: 2 Thessalonians 2.1-16; Luke 14.25-27 | the Third Sunday of Advent's Gospel on the Conception (#72 §4.2) | 12-09 | = | = | = | = | = | · | · | = | · | · | = | · | · | · | · | = | · | = |
 | Luke 17.11-19 | p547.043-044 | the day's: Hebrews 3.12-4.10; Luke 18.1-8 | the Wednesday's readings on the Friday (#72 errata) | = | = | 12-23 | = | = | = | · | · | · | · | · | · | · | · | · | · | · | · | = |
 | Luke 19.12-28 | p549.031-032 | the day's: Isaiah 40.18-31; Hebrews 4.16-5.10; Luke 18.9-14 | the pre-fast proper (p549.025-032) on the Fifth Sunday of Advent, printed again on its own day, 12-29 | = | ≠ | ≠ | = | 12-22 | = | = | = | = | = | = | = | ≠ | ≠ | = | = | = | = | = |
 | Luke 2.1-7 | p457.043-044, p459.042-043, p523.045-047, p524.036-037, p524.078-079 | the day's: 1 Thessalonians 4.12-17; John 11.1-46 | the next day's readings (the Sixth and Seventh days of the Nativity, p459.020-040) | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | · | = | 01-11 | · | · | = | · | · | · | = | = | · | ≠ |
@@ -274,7 +274,7 @@ A day counts once in each class its citations show (a day can show two).
 | Mark 6.7-13 | p492.011-012 | Mark 6.6-13 | begins after the print's number; 6.6 stands (#72 decision 9) | · | · | · | 09-02 | · | · | · | · | · | · | · | · | · | = | · | · | · | · | · |
 | Matthew 19.3-12 | p518.057-058 | the day's: Isaiah 7.1-9; 1 Corinthians 13.11-14.5; Mark 2.1-12 | the Sundays run on from the Barekendan: the Third Sunday's (#72 §5.2) | ≠ | ≠ | 08-07 | ≠ | ≠ | = | = | = | = | = | = | = | = | = | = | = | = | = | = |
 
-## question (20)
+## question (18)
 
 | Calendar | Print | Ours | Note | A20 | A21 | A22 | A23 | A24 | A25 | E13 | E14 | E15 | E16 | E19 | E20 | E22 | E23 | E24 | E25 | E26 | E27 | C21 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -285,7 +285,6 @@ A day counts once in each class its citations show (a day can show two).
 | 1 Corinthians 12.1-7 | p470.060-061, p537.035-036 | the day's: Song of Solomon 1.1-11; Proverbs 11.30-12.4; Isaiah 52.7-10; Zechariah 2.10-13; Malachi 3.1-2; 2 Corinthians 6.16-7.1; Luke 1.26-38 | the Lenten day's two readings before the Annunciation's (#72 §5.4) | = | = | = | = | = | 04-07 | · | ≠ | · | · | · | · | · | · | · | = | · | · | ≠ |
 | 1 Peter 5.1-7 | p507.078, p517.073, p535.044-045, p544.010 | the day's: Ezekiel 3.16-19; 2 Timothy 3.10-15; John 10.11-16 | December 5 joined to the Saturday before Advent: the second canon's set (p544.001-013); the print names Nicholas first there, and Etchmiadzin 2020 and 2026 read his canon, as the engine (IR-2) (IR-2, #136) | = | = | = | · | = | = | = | = | 12-05 | = | = | = | = | · | = | = | = | = | ≠ |
 | 1 Timothy 3.14-16 | p470.077-078, p489.033-034, p528.053-054 | the day's: Song of Solomon 1.1-11; Proverbs 11.30-12.4; Isaiah 52.7-10; Zechariah 2.10-13; Malachi 3.1-2; 2 Corinthians 6.16-7.1; Luke 1.26-38 | the Lenten day's two readings before the Annunciation's (#72 §5.4) | = | = | 04-07 | = | = | = | · | · | · | · | · | · | · | · | · | · | · | · | = |
-| 2 Thessalonians 2.1-16 | p546.053-054 | the day's: Song of Solomon 6.3-8; Malachi 3.1-2; Galatians 3.24-29; Luke 1.39-56 | the Conception on a Wednesday: the Wednesday of St. James's fast's pair (p546.051-056) at the Liturgy, after the feast's Book and Gospel at the morning office (uncited), as the canon's Midday rubric (p546.015-017) lays them out; the engine reads the feast alone by IR-19, which Etchmiadzin 2015 and 2020 and Antelias 2020 support (IR-19, unresolved-conflicts.md §7) | ≠ | = | = | = | = | = | · | · | = | · | · | = | · | · | · | · | 12-09 | · | = |
 | 2 Timothy 4.9-22 |  | the day's: Isaiah 24.21-25.8; Acts 7.47-50; Galatians 4.1-7; Luke 2.41-52 | the Friday's two readings before the Presentation's (#72 §5.4) | 02-14 | · | ≠ | ≠ | · | · | · | · | = | · | · | = | = | = | · | · | = | · | = |
 | Daniel 7.2-27 | p470.059-060 | the day's: Song of Solomon 1.1-11; Proverbs 11.30-12.4; Isaiah 52.7-10; Zechariah 2.10-13; Malachi 3.1-2; 2 Corinthians 6.16-7.1; Luke 1.26-38 | the Lenten day's two readings before the Annunciation's (#72 §5.4) | = | = | = | = | = | 04-07 | · | ≠ | · | · | · | · | · | · | · | = | · | · | ≠ |
 | Exodus 1.1-2.10 | p467.018-019 | the day's: Isaiah 24.21-25.8; Acts 7.47-50; Galatians 4.1-7; Luke 2.41-52 | the Presentation on a Lenten Wednesday: the day's pair printed with the feast's four (unresolved-conflicts.md §4) | = | = | = | = | 02-14 | = | · | · | · | · | · | · | · | · | = | · | · | · | = |
@@ -293,7 +292,6 @@ A day counts once in each class its citations show (a day can show two).
 | Joel 1.14-20 | p467.020-021 | the day's: Isaiah 24.21-25.8; Acts 7.47-50; Galatians 4.1-7; Luke 2.41-52 | the Presentation on a Lenten Wednesday: the day's pair printed with the feast's four (unresolved-conflicts.md §4) | = | = | = | = | 02-14 | = | · | · | · | · | · | · | · | · | = | · | · | · | = |
 | John 15.17-25 | p540.061, p547.057-058 | the day's: Song of Solomon 8.14, Song of Solomon 9.1-6; Hosea 14.6-8; 2 Corinthians 6.16-7.1; Luke 8.1-3 | Juliana and Basilla, and Indes and Domna: the second canon's Gospel (Indes's, p547.057) with the first canon's books (IR-2, #136) | · | = | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | 11-29 |
 | John 7.14-23 | p465.004-005, p492.058-059 | the day's: Isaiah 24.21-25.8; Acts 7.47-50; Galatians 4.1-7; Luke 2.41-52 | the Friday's two readings before the Presentation's (#72 §5.4) | 02-14 | · | ≠ | ≠ | · | · | · | · | = | · | · | = | = | = | · | · | = | · | = |
-| Luke 14.25-27 | p546.055-056 | the day's: Song of Solomon 6.3-8; Malachi 3.1-2; Galatians 3.24-29; Luke 1.39-56 | the Conception on a Wednesday: the Wednesday of St. James's fast's pair (p546.051-056) at the Liturgy, after the feast's Book and Gospel at the morning office (uncited), as the canon's Midday rubric (p546.015-017) lays them out; the engine reads the feast alone by IR-19, which Etchmiadzin 2015 and 2020 and Antelias 2020 support (IR-19, unresolved-conflicts.md §7) | ≠ | = | = | = | = | = | · | · | = | · | · | = | · | · | · | · | 12-09 | · | = |
 | Malachi 2.5-7 | p517.071-072, p535.043, p544.008-009 | the day's: Ezekiel 3.16-19; 2 Timothy 3.10-15; John 10.11-16 | December 5 joined to the Saturday before Advent: the second canon's set (p544.001-013); the print names Nicholas first there, and Etchmiadzin 2020 and 2026 read his canon, as the engine (IR-2) (IR-2, #136) | = | = | = | · | = | = | = | = | 12-05 | = | = | = | = | · | = | = | = | = | ≠ |
 | Matthew 10.16-22 | p467.057-058, p509.073, p548.018-019 | the day's: Wisdom 5.16-18; Lamentations 3.22-56; 2 Timothy 3.10-15; Luke 12.32-40 | Abraham and Khoren, and Cosmas and Damian, and Astvatsatur: the last canon's Gospel (Astvatsatur's, p548.018) with the first canon's books (IR-2, #136) | · | ≠ | ≠ | ≠ | · | ≠ | · | · | · | · | · | · | · | · | · | · | · | · | 11-18 |
 | Matthew 10.26-33 | p507.009-010, p539.006, p547.037 | the day's: Wisdom 5.1-8; Jeremiah 6.16-21; 1 Corinthians 4.9-16; Mark 9.32-36 | Ignatius, Addai and Maruthas, and Theopemptus: the second canon's Gospel (Theopemptus's, p547.037) with the first canon's books (IR-2, #136) | · | = | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | 12-20 |

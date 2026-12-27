@@ -193,7 +193,7 @@ ids come from a shipped catalog. They never change.
 **`basis` is a string whose values may grow.** It says what sets the **service** of that
 place, nothing else. A client that switches over its values keeps a default branch. Two
 sibling keys on an item are reserved: `rule`, to name the inferred rule a basis rests on
-(`office_items` is IR-13, `default` IR-14, `inferred` IR-16 or IR-17; the register's `note` names
+(`office_items` is IR-13, `default` IR-14, `inferred` IR-16, IR-17 or IR-26; the register's `note` names
 it on each row), and `lines`, the print lines that set
 it. Both come with #81 and its approved follow-up.
 
@@ -624,6 +624,23 @@ Elsewhere the print heads only the first Old Testament reading «Գիրք» (for
 p543.020). Read so narrowly, these Liturgies would have no Epistle; hence the reading
 above.
 
+<a id="ir-26-the-midday-on-ir-18s-days"></a>**The Midday on IR-18's days
+([IR-26](inferred-rules.md#ir-26), an inferred rule, adopted 2026-12-27).** The Birth of the
+Virgin, the Presentation of the Virgin and the Conception close their Midday with "the day's
+Book" (p527.084–086, p543.038–041, p546.015–017). On a Saturday, and for the Conception on a
+Monday, Tuesday or Thursday, [IR-18](inferred-rules.md#ir-18) reads the feast alone, so there
+is no day's Book. The print does not say what the Midday reads then; the Ճաշոց says, for the
+same canons, that the morning's Book and Gospel are read (Ճաշոց PDF p655.071–072,
+p746.082–083, p770.049–051). So on these days the Midday reads all the feast's morning
+readings again, the Epistle included, as above: the Birth's four, the Presentation's seven,
+the Conception's four. They are `extras` of `reading_services.json` whose `line` is the
+canon's Midday rubric (p527.086, p543.040, p546.017) and whose `of` is the morning row,
+with `basis` `inferred`, and in `Services` a `midday` group of items with the morning items'
+indices. `ReadingsList` and `ReadingsRefs` do not change. The Birth and the Conception share
+their observance ids with the Friday, which reads the day's pair after the feast, so their
+extras carry `"last": true`: they apply only where the reading they follow is the day's
+last. 521 days in 1924–2532 (23 in 2001–2027), 2,348 items (104).
+
 ## The register
 
 [`reading-services.tsv`](reading-services.tsv) has one row per printed reading of
@@ -643,8 +660,9 @@ part, so a part row cites both. `rule` says what sets the service:
 part rests on, «inferred rule IR-n: …»: IR-13 on the `office_items` rows, IR-14 on the `default`
 rows, IR-15 on the Andastan rows whose part the print does not place and on the
 procession and requiem readings it keeps out of the Andastan, IR-16 on the Annunciation's seven and
-their Midday re-read, and IR-17 on Palm Sunday's door Gospel
-([inferred-rules.md](inferred-rules.md#service-labels-80)). IR-20 (Palm Sunday's two Song
+their Midday re-read, IR-17 on Palm Sunday's door Gospel, and IR-26 on the morning rows of
+the Birth of the Virgin, the Presentation of the Virgin and the Conception, which it reads
+again at Midday on IR-18's days ([inferred-rules.md](inferred-rules.md#service-labels-80)). IR-20 (Palm Sunday's two Song
 readings) and IR-21 (the Holy Forefathers' Genesis and 1 Samuel) are named too: they decide
 the reading's verses, not its service. The note is not served. IR-17's
 `inferred` entry, John 12:44-50, has no register row of its own: `ir17` lists it under the

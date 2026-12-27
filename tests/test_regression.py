@@ -57,15 +57,12 @@ def _expected(res, readings):
 # And 9385 -> 9384: the Presentation on the Second Sunday of Lent (2016-02-14) is served
 # by the provisional inferred rule IR-10, with the Sunday's readings beside the validated
 # entry's (dev/source_corrections.INFERRED_RULE_ADDITIONS).
-# And 9384 -> 9380: the Conception on a Wednesday (2009, 2015, 2020, 2026-12-09) is read
-# alone by inferred rule IR-19, without the Wednesday's pair the source adds
-# (dev/source_corrections.INFERRED_RULE_REMOVALS).
-# And 9380 -> 9353: the First Sunday after the octave on the Barekendan of the Catechumens
+# And 9384 -> 9357: the First Sunday after the octave on the Barekendan of the Catechumens
 # reads both Middays by inferred rule IR-23 (2002, 2005, 2013, 2016), and Sts. Gordius,
 # Polyeuctus and Grigoris are read after the first-named canon by IR-24 (23 validated days;
 # three more were second-volume-cycle), each beside the source's list
 # (dev/source_corrections.INFERRED_RULE_ADDITIONS).
-COVERAGE_RATCHET = int(os.environ.get("COVERAGE_RATCHET", "9353"))
+COVERAGE_RATCHET = int(os.environ.get("COVERAGE_RATCHET", "9357"))
 
 
 @requires_reference_cache
