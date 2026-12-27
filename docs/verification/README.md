@@ -25,7 +25,7 @@ changed, with the reason.
 
 | File | Checked against | Scope |
 |---|---|---|
-| [`oratsoyts.md`](oratsoyts.md) | Antelias 2020–2025; Etchmiadzin 2013–2016, 2019, 2020, 2022–2027; Constantinople 2021 | Every day of nineteen editions, each disagreement taken back to the Տօնացոյց |
+| [`oratsoyts.md`](oratsoyts.md) | Antelias 2020–2026; Etchmiadzin 2013–2016, 2019, 2020, 2022–2027; Constantinople 2021 | Every day of twenty editions, each disagreement taken back to the Տօնացոյց |
 | [`../sources/calendar-checks.md`](../sources/calendar-checks.md) | Antelias and Etchmiadzin, chosen days | The Օրացոյց entries behind 2.2.0's decisions and IR-2, IR-3, IR-7 |
 | [`../sources/verification-verify-annunciation.md`](../sources/verification-verify-annunciation.md) | The Տօնացոյց | The Annunciation (April 7) and its eve |
 | [`../sources/verification-verify-prelent.md`](../sources/verification-verify-prelent.md) | The Տօնացոյց | The pre-Lent weeks served from the First Volume |
