@@ -31,9 +31,11 @@ Findings are classified, strongest first:
   * ``CONTRADICTION`` -- the engine emits an Armenian component the source does not have.
   * ``OMISSION`` -- the source states a component the engine drops.
   * ``DECLINED`` -- the source states a component the engine deliberately does not serve
-    (``observance_ids._DECLINED_SOURCE_HY``). Not a defect and not an oversight: the only
-    entry is the civil New Year, which sacredtradition.am prints on Jan 1 and the 1915
-    Tonatsoyts does not carry at all.
+    (``observance_ids._DECLINED_SOURCE_HY`` and the other declared sets). Not a defect and
+    not an oversight: the civil New Year, which sacredtradition.am prints on Jan 1 and the
+    1915 Tonatsoyts does not carry at all, and, date-scoped
+    (``observance_ids.is_declined_on``), the Genocide martyrs on an April 24 before their
+    canonization in 2015.
   * ``EXPANSION`` -- the source named one canon of a packed pool and the engine serves
     others from the same pool. Not a defect: the Second Volume prints only the first saints
     "for the sake of brevity" and its preface (Sixth) says to celebrate the companions the
@@ -90,7 +92,7 @@ from armenian_lectionary.engine import (                                # noqa: 
     _OBSERVANCE_SEP, compute_armenian_lectionary, packed_pool,
 )
 from dev.build_observance_catalog import CATALOG_PATH, _INTERNAL_SEP   # noqa: E402
-from dev.observance_ids import is_declined_hy                          # noqa: E402
+from dev.observance_ids import is_declined_hy, is_declined_on          # noqa: E402
 from dev.fetch_translations import to_mashtots_names                    # noqa: E402
 from dev.source_corrections import (                                    # noqa: E402
     ground_truth_hy_fixes, normalize_position_label_hy,
@@ -255,8 +257,8 @@ def collect():
 
     for iso, raw in sorted(source_days().items()):
         src = source_feast(raw, iso)
-        eng = compute_armenian_lectionary(
-            datetime.date.fromisoformat(iso), language="hy")["Liturgical Day"]
+        date = datetime.date.fromisoformat(iso)
+        eng = compute_armenian_lectionary(date, language="hy")["Liturgical Day"]
         compared += 1
         if eng == src:
             exact += 1
@@ -270,7 +272,8 @@ def collect():
             kind = "DOMINANT_FORM"
         elif contradictions:
             kind = "CONTRADICTION"
-        elif omissions and all(is_declined_hy(o) for o in omissions):
+        elif omissions and all(is_declined_hy(o) or is_declined_on(o, date, "hy")
+                               for o in omissions):
             kind = "DECLINED"
         elif omissions:
             kind = "OMISSION"

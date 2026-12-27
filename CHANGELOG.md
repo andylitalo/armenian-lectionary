@@ -75,7 +75,9 @@ Every item here can break a consumer. What to do:
   client that cached which days are fasts must recompute.
 - **Ids change on days with no rename**: the Sundays after the Nativity are renumbered on
   177 days (0); 11 days (1) put the eve of the Fast of the Catechumens first; 7 days (0) name
-  Juliana and Basilla alone. Key on the day's `ObservanceIds` as served, never on a cached list.
+  Juliana and Basilla alone; 91 days (14), the April 24s before 2015, drop
+  `remembrance_of_the_armenian_genocide` (below). Key on the day's `ObservanceIds` as
+  served, never on a cached list.
 - **Display names change.** 76 catalog entries change their English name and 18 their
   Armenian name. `Liturgical Day` changes on 42,662 days (1,886) in English and 13,776 (601)
   in Armenian. Key on ids, not names.
@@ -126,6 +128,15 @@ bahk pins `armenian-lectionary>=2.1.0,<2.2.0`, so it takes 2.2.0, 2.2.1 and 3.0.
 - **`Readings`** is gone: anything that reads it moves to `ReadingsRefs[].kind`.
 - **`lazarus` is now a fast too**, so `is_commemoration_and_not_a_fast("lazarus")` turns
   False.
+- **April 24 names the Genocide martyrs only from 2015**, the year of their canonization
+  (April 23, 2015; the maintainer's decision, 2026-12-27). On April 24 before 2015,
+  `Observances`, `ObservanceIds` and `Liturgical Day` drop
+  `remembrance_of_the_armenian_genocide`: 91 days in 1924–2532, 14 in 2001–2027 (the April
+  24s of 1924–2014). On 73 of them (12) it was the day's only commemoration, so no
+  observance there is `is_comm` any more; the other 18 (2) keep the day's own (in
+  2001–2027, Easter in 2011 and the Appearance of the Holy Cross in 2005). Readings are
+  unchanged. A `Feast` row bahk made for one of those dates under that id is no longer
+  served there; from 2015 nothing changes.
 - **Tests that use the retired `theodore_the_tyron`** (now `theodore_the_general`, #631):
   `hub/tests/test_fast_designation_repair.py:35` and `:81`, and
   `hub/tests/test_feast_admin_observance_id.py:60`. The assertion at line 35,
@@ -274,7 +285,9 @@ redirects onto three of these ids now point at the new ids, so `demetrios_the_ma
   wording is served where it is clearer or more correct, as far as the Armenian and the
   print support it, for example "Sts. Atom the General and His Soldiers" and "Sts. James the
   Apostle and John the Evangelist, the Sons of Thunder". April 24 is "Remembrance of the
-  Holy Martyrs of the Armenian Genocide", with the official Օրացոյցներ's Armenian name.
+  Holy Martyrs of the Armenian Genocide", with the official Օրացոյցներ's Armenian name,
+  from 2015, the year of the canonization; before 2015 it is not served (91 days (14); see
+  For bahk).
   Also: "… Fast of the Catechumens (Arachavorats)" on the fast's eve and five days (#126);
   "Sts. Arethas (Aret) and His Companions, …" (#126, #132), "… and the Voluntary Poor John
   and Alexis", "The Twelve Holy Doctors of the Church: …" and "Holy Virgins Juliana and

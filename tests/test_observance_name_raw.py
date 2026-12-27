@@ -76,6 +76,17 @@ OMISSION_FLOOR = int(os.environ.get("FEAST_OMISSION_FLOOR", "5"))
 # addition is excluded from the contradiction count by construction.
 OBSERVANCE_ADDITION_DAYS = int(os.environ.get("OBSERVANCE_ADDITION_DAYS", "12"))
 
+# Days where the source prints an observance the engine serves only from a later FIRST YEAR:
+# "Remembrance of the Armenian Genocide (1915)", which sacredtradition.am prints on every
+# April 24 it publishes, while the engine names the Holy Martyrs of the Armenian Genocide
+# only from 2015, the year of their canonization (the maintainer's decision, 2026-12-27;
+# engine._GENOCIDE_REMEMBRANCE_FIRST_YEAR, dev/observance_ids.is_declined_on,
+# docs/observance-name-corrections.md section 9). Not an omission: a declared decline,
+# excluded from the omission count by construction -- so pinned here as an EQUALITY on the
+# days themselves, the April 24s of 2001-2014, or nothing would notice it spreading or the
+# engine serving the martyrs before 2015 again.
+DECLINED_BEFORE_FIRST_YEAR_DAYS = [f"{y}-04-24" for y in range(2001, 2015)]
+
 # Days whose raw name matches the source exactly (or under the registered folds).
 # Monotonic UP. 9,491 of 9,496: the 5 shortfalls are the packed-day omissions above, which
 # used to score as exact only because the fold could not see the difference.
@@ -168,6 +179,14 @@ class TestRawObservanceName(unittest.TestCase):
             "engine._FIXED_DATE_OBSERVANCES fires on days it should not, or stopped firing "
             "on days it should -- neither shows up as a contradiction, because an addition "
             "is excluded from that count by construction.")
+
+    def test_first_year_declines_are_exactly_the_declared_days(self):
+        self.assertEqual(
+            self.data["declined_days"], DECLINED_BEFORE_FIRST_YEAR_DAYS,
+            "the days on which the engine declines a source observance it serves only from "
+            "a later first year are not the April 24s of 2001-2014. Either the Genocide "
+            "martyrs are served before their canonization (2015) again, or a decline "
+            "now covers days it should not.")
 
     def test_exact_match_floor(self):
         n = self.data["exact"]

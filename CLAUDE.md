@@ -744,16 +744,18 @@ decisions, so the warrant for the 22 is recorded here.
 It answers **"does this named observance commemorate something"** — the mark a consumer
 rendering per-observance devotional content filters on. It does not answer "does this date
 have a commemoration to show" any more than `is_fast` answers "is this date a fast":
-**5,070 of the 9,861 days of 2001–2027 have no `is_comm` component at all**, overwhelmingly the
+**5,082 of the 9,861 days of 2001–2027 have no `is_comm` component at all**, overwhelmingly the
 weekly Wed/Fri fast (1,334 days) and the ordinal-day labels inside Nativity, Eastertide and
 the named fasts. Those days genuinely commemorate nobody, and a consumer is right to show
 nothing on them — but it must handle that as a normal case, not an error. Distribution:
-4,600 days carry one commemoration, 189 carry two, and 2 carry three (2015-01-22 and
+4,590 days carry one commemoration, 187 carry two, and 2 carry three (2015-01-22 and
 2026-01-22, by IR-24).
 
-That 5,070 is ratcheted by `tests/test_observances.py`, not pinned as an equality: marking a
+That 5,082 is ratcheted by `tests/test_observances.py`, not pinned as an equality: marking a
 further observance lowers it, and a *new* blank day means an observance lost its mark. Lower
-the ratchet when you mark one, never raise it.
+the ratchet when you mark one, never raise it. It was raised once, 5,070 → 5,082, by the
+maintainer's decision to serve the Genocide martyrs only from 2015 (2026-12-27): 12 April 24s
+of 2001–2014 had them as their only commemoration.
 
 ### A day's name is a list, not a string
 
@@ -1110,16 +1112,30 @@ it cannot go through `apply_ground_truth`; it is declared in the engine, listed 
 `dev/observance_ids._ADDED_OBSERVANCES`, and pinned by `OBSERVANCE_ADDITION_DAYS` as an
 **equality**, because an addition is excluded from the contradiction count by construction
 and nothing else would notice it firing on the wrong days. Each entry carries the **first
-year it applies** (2015 for the Pomegranates, the year the rite was instituted) — the one
-place the engine is a function of history rather than of the calendar, because the
-institution of a feast is a datable event and serving a rite before it existed is a claim
-about a year, not a rounding error.
+year it applies** (2015 for the Pomegranates, the year the rite was instituted) — with the
+Genocide martyrs below, the only places the engine is a function of history rather than of
+the calendar, because the institution of a feast is a datable event and serving a rite before
+it existed is a claim about a year, not a rounding error.
+
+**Both dated observances start in 2015.** The other is April 24's
+`remembrance_of_the_armenian_genocide`, the Holy Martyrs of the Armenian Genocide, served
+from their canonization (April 23, 2015): `engine._GENOCIDE_REMEMBRANCE_FIRST_YEAR`, stated
+beside `_GENOCIDE_REMEMBRANCE_ID`. `_anchor_genocide_remembrance` strips the note wherever
+the Easter-keyed table baked it, in every year, and appends it on April 24 only from 2015;
+before that the day names nothing beyond its own observances (91 April 24s in 1924–2014).
+The maintainer's decision, 2026-12-27.
 
 Its mirror is `dev/observance_ids._DECLINED_SOURCE_HY`: source text the engine deliberately
 does **not** serve (the civil New Year, which sacredtradition.am prints and the 1915
 Tōnats'oyts does not carry at all). Same reasoning — omitting what the source states needs
 declaring, or the omission ratchet stops meaning "unexplained" — and the same equality
-pinning, `HY_DECLINED_DAYS`. Adding to either set requires a write-up in docs §9.
+pinning, `HY_DECLINED_DAYS`. The date-scoped half is `observance_ids.is_declined_on`, keyed
+by id with the first year read from the engine: sacredtradition.am prints the Genocide
+remembrance on every April 24, so its 2001–2014 days are declines, pinned as equalities on
+the days themselves (`DECLINED_BEFORE_FIRST_YEAR_DAYS` in `test_observance_name_raw`, the
+14; `HY_DECLINED_BEFORE_FIRST_YEAR_DAYS` in `test_observance_name_hy_raw`, the 11 the
+Armenian cache samples), and `test_observance` drops them from the source side. Adding to
+any of these requires a write-up in docs §9.
 
 Storing them asserted the modal year's count for every year — the defect that shipped
 41 wrong names. If you add a family to either, run its verifier: MISMATCH and EXTRA must
