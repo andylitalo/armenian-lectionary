@@ -317,15 +317,16 @@ redirects onto three of these ids now point at the new ids, so `demetrios_the_ma
   named as a source; sacredtradition.am's gaps (`docs/verification/sacredtradition-discrepancies.md`
   §7); Constantinople 2021, Etchmiadzin 2013–2019 and Antelias 1967 read (#104–#106, #110,
   #114–#116, #120, #125, #131, #133, #138).
-- **Nineteen official Օրացոյցներ compared with the engine, day by day** (#117): Antelias
-  2020–2025, Etchmiadzin 2013–2016, 2019, 2020 and 2022–2027, Constantinople 2021. Each
+- **Twenty official Օրացոյցներ compared with the engine, day by day** (#117): Antelias
+  2020–2026, Etchmiadzin 2013–2016, 2019, 2020 and 2022–2027, Constantinople 2021. Each
   difference is classed in `docs/verification/oratsoyts-classes.tsv` and laid out edition by
-  edition in `oratsoyts-cross-edition.md`. Of the 783 disagreeing citations none is the
-  engine's error by the print: 48 copy a Տօնացոյց misprint, 162 are calendar misprints, 201
-  the publisher's own reading, 26 questions the print does not settle, 345 the same reading
+  edition in `oratsoyts-cross-edition.md`. Of the 840 disagreeing citations none is the
+  engine's error by the print: 52 copy a Տօնացոյց misprint, 177 are calendar misprints, 212
+  the publisher's own reading, 26 questions the print does not settle, 372 the same reading
   in another numbering, 1 a rubric. Etchmiadzin 2026-12-09, which reads the Wednesday's
-  pair, agrees with the engine since IR-19 was withdrawn. The open questions are
-  `unresolved-conflicts.md` §7 and §15–§20.
+  pair, agrees with the engine since IR-19 was withdrawn; Antelias 2026-12-09 reads the feast
+  alone, against the served reading. The open questions are `unresolved-conflicts.md` §7
+  and §15–§20.
 - **Joined saints' days keep IR-2**, the first canon's readings, following the Mother See
   (#136). Reading the second canon's Gospel instead would change 2,989 days (130); if it is
   ever adopted it is a change of readings, not of the response's shape.

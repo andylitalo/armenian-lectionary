@@ -50,15 +50,22 @@ the same way:
 | Etchmiadzin 2026 | 1 | 0 | 5 | 0 |
 | Etchmiadzin 2027 | 1 | 0 | 6 | 0 |
 
+Antelias 2026, compared on 2026-12-27 (`oratsoyts.md` §10), is listed after them:
+
+| Edition | Misprints | Copies a Տօնացոյց misprint | Publisher's reading | Question |
+|---|---:|---:|---:|---:|
+| Antelias 2026 | 10 | 4 | 9 | 0 |
+
 Days the calendar prints within the engine's readings have no class and are not listed
 above. Among them are Etchmiadzin 2015-12-09 (a Wednesday) and 2016-12-09 and 2022-12-09
-(Fridays), which print the Conception's four alone, without the day's pair that the canon's
-Midday rubric keeps (p546.015-017): the publisher's practice, as on the first seven's
-2020-12-09 (`oratsoyts.md` §5.4; `unresolved-conflicts.md` §7 and §8).
+(Fridays), and Antelias 2026-12-09 (a Wednesday), which print the Conception's four alone,
+without the day's pair that the canon's Midday rubric keeps (p546.015-017): the publisher's
+practice, as on the first seven's 2020-12-09 (`oratsoyts.md` §5.4, §10.3;
+`unresolved-conflicts.md` §7 and §8).
 
 Antelias 2024 also misprints two tones (2024-05-01 ԳԿ for ԴԿ; Saturday 2024-11-23 ԳՁ for ԳԿ),
 and Etchmiadzin four weekdays (2013-11-18 and 2014-11-17 «Դշ» for a Monday, 2016-08-02 «Բշ»
-for a Tuesday, 2016-10-27 «Գշ» for a Thursday). Every difference of all nineteen editions,
+for a Tuesday, 2016-10-27 «Գշ» for a Thursday). Every difference of all twenty editions,
 with what each edition prints on the day, is in
 [`oratsoyts-cross-edition.md`](oratsoyts-cross-edition.md).
 
@@ -874,3 +881,58 @@ the Presentation of the Virgin's seven (p543.018–033).
 | 2027-06-20 | «Հռոմ. 8.31-10.4» | Romans 9.30-10.4 | Etchmiadzin's span every year (#72 §4.1) |
 | 2027-10-31 | «Ես. 22.15-24» | Isaiah 22.15-25 | Etchmiadzin's span every year from 2016 |
 | 2027-11-07 | «Ղուկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57, and ending at 8:56 (Etchmiadzin from 2016) (print-serve.tsv) |
+
+## Antelias 2026
+
+Days: 10 with a misprint; 4 that copy a Տօնացոյց misprint; 9 of the publisher's own reading; 0 with a question the print does not settle; 26 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+
+### Misprints
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2026-01-04 | «Ես 51.15-52» | Isaiah 51.15-52.3 | the explicit's verse dropped (#72 §4.1) |
+| 2026-02-01 | «Ես 62.1-11»; «Բ.Տմ 2.15-19»; «Յհ 6.39-47» | — | another day's readings: the Third Sunday after the octave's (p460.031-038) on the Sunday after St. Sargis's, whose own hymn «Անսկիզբն Բանդ» the edition prints (p464.026) with the readings of the other Sunday; the day's proper is p464.026-034. Antelias 2021-01-31 and 2024-01-28, with the same hymn, read that proper (Isaiah 63.7-18, 2 Timothy 3.1-12, John 6.22-38) |
+| 2026-02-08 | «Ա.Տմ 1.1-11» | — | «Ա.Տմ» for Titus (#72 errata) |
+| 2026-03-17 | «Ես 7.10»; «8.10» | Isaiah 8.5-10 | «Ես 7.10։ 8.10», a broken citation for the print's «Ը. 5 … վ. 10», Isaiah 8.5-10, which Antelias 2020-2025 print |
+| 2026-08-12 | «Ա.Կր 15.20-23» | 1 Corinthians 15.20-33 | a slip: Antelias 2020 prints 15.20-33 (#72 §4.1) |
+| 2026-10-15 | «Բ.Թս 1.1-13» | 2 Thessalonians 1.1-12 | the chapter has 12 verses; the print's «վ. 12» (p538.028-029), which Antelias 2020-2025 print |
+| 2026-10-27 | «Յհ 10.21-24» | — | «Յհ» for Luke (Hipparchus's Gospel, Luke 10.21-24) (#72 errata) |
+| 2026-11-21 | «Կղ 1.12-23»; «Ղկ 11.27-32» | — | the Advent fast's Tuesday pair (p543.061-067), printed already on 11-17, before the feast's seven on Saturday November 21, which has no pair of its own; Antelias 2023-11-21, the fast's Tuesday, prints the same list, and Antelias 2020-11-21, a Saturday, the feast alone (IR-18) |
+| 2026-12-01 | «Եր 3.22-56» | — | «Եր» for Lamentations (#72 §4.2) |
+| 2026-12-01 | «Ղկ 12.2-8» | Luke 12.2-9 | «8» for the print's «վ. 9» (p545.028-029), which Antelias 2020–2022 print (2023–2025 print «Ղկ 12.12-19»); the explicit «հրեշտակաց աստուծոյ» closes 12:8 as well as 12:9 |
+| 2026-12-02 | «Բ.Թս 5.1-11» | — | «Բ.Թս» for 1 Thessalonians (#72 §4.2) |
+
+Punctuation the checker repairs and reports, not counted: 04-15 «Գրծ 8.3.13», 05-15 «Յհ
+11.47.54», 08-01 «Առ 11.2.11», 09-10 «Բ.Կր 9.10-10-6», 09-16 «Եբր 9-11-15» and 10-14 «Մր
+13.14.23».
+
+### A Տօնացոյց misprint the calendar copies (the engine corrects it)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2026-06-22 | «Բ.Տմ 3.10-16» | 2 Timothy 3.10-15 | the print's «վ. 16» (tonatsooyts-errata.md §1) |
+| 2026-07-16 | «Ղկ 4.14-23» | Luke 4.14-22 | the print's «վ. 23»; its words end in 4:22 (tonatsooyts-errata.md §1) |
+| 2026-07-23 | «Ա.Թգ 15.34-16.13» | 1 Samuel 15.34-35 | the print's «ԺԶ. 13» (tonatsooyts-errata.md §1) |
+| 2026-11-23 | «Ովս 13.6-8» | — | the print's «ԺԳ. 6» for 14:6; Antelias 2020-2025 print 14.6-8 (tonatsooyts-errata.md §1) |
+
+### The publisher's own reading (a span every year, or a departure from the print's rubric)
+
+| Day | Printed | Ours | Note |
+|---|---|---|---|
+| 2026-01-18 | «Ես 54.1-14» | Isaiah 54.1-13 | Antelias's span every year, and Etchmiadzin's to 2015 (#72 §4.1) |
+| 2026-03-10 | «Յոբ 38.2-39.35» | Job 38.1-39.35 | begins at the incipit «Ո՞վ է դա» (38:2), after the heading verse, and ends at 39:35, where the print's words end; the engine keeps the print's heading verse (maintainer ruling, print-alignment.tsv). Antelias 2020-2025 print the print's 38.1-39.36 (tonatsooyts-errata.md §1) |
+| 2026-03-13 | «Յոբ 16.2-17.16» | Job 16.1-17.16 | begins at the incipit «Լուայ այդպիսի» (16:2), after the heading verse; the engine keeps the print's heading verse (maintainer ruling, print-alignment.tsv). Antelias 2020-2025 print 16.1-17 |
+| 2026-04-02 | «Գ.Թգ 7.40-51» | 1 Kings 7.38-40 | follows the print's opening words (7:40), not its number, which stands (#72 §4.1) |
+| 2026-04-14 | «Մր 1.12-34» | Mark 1.21-34 | Antelias's span every year (#72 §4.1) |
+| 2026-06-14 | «Ես 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
+| 2026-07-28 | «Ովս 10.12» | Hosea 10.11-12 | the Twelve Prophets' Hosea as the Ճաշոց heads and reads it (10:12); the print reads 10.11-12, and so do Antelias 2020-2025 (print-alignment.tsv) |
+| 2026-07-28 | «Անգ 2.9» | Haggai 2.7-10 | the Twelve Prophets' Haggai cut to one verse; the print reads «Բ. 7 … վ. 10» (the 1895's 2:6-9), and Antelias 2020-2025 print 2.7-10 |
+| 2026-07-28 | «Զք 7.9-10» | Zechariah 7.9-13 | the Twelve Prophets' Zechariah cut to two verses; the print reads 7.9-13, and so do Antelias 2020-2025 |
+| 2026-11-03 | «Նհ 2.2-7» | Nahum 2.1-7 | begins at 2:2, where the Ճաշոց heads it; the print's words begin inside 2:1 (p541.003-004) and the engine keeps the print's start. Antelias 2020-2025 print 2.1-7 (print-alignment.tsv) |
+| 2026-11-08 | «Ղկ 8.49-57» | Luke 8.48-57 | begins at the incipit «նա խօսէր» (8:49); the print's start is kept (decided 2026-12-21) (print-serve.tsv) |
+
+### Practice within the engine's readings (not counted above)
+
+| Day | What the edition reads | See |
+|---|---|---|
+| 2026-12-09 | The Conception on a Wednesday of St. James's fast, marked «Պահք»: the feast's four alone, without the day's pair that the canon's Midday rubric keeps (p546.015-017), as Antelias 2020-12-09. The engine reads the pair after the feast (inferred rule IR-19, which read the feast alone, was withdrawn on 2026-12-27), as Etchmiadzin 2026-12-09 does: the two 2026 calendars split | oratsoyts.md §10.3; unresolved-conflicts.md §7 |
