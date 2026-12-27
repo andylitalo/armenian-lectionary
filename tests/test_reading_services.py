@@ -178,10 +178,6 @@ WHOLE_DAY_REPLACED = {
     "p527.007": (26, {"p462.028": 26}, DECIDED,
                  "Andrew the General and his companions, named after Eugenius and his "
                  "companions: " + _IR2),
-    "p546.051": (88, {"p545.082": 88}, DECIDED,
-                 "The third day of St. James of Nisibis's fast, a Wednesday, when it is "
-                 "December 9: the Conception is read alone, inferred rule IR-19 "
-                 "(docs/sources/inferred-rules.md#ir-19)"),
     "p547.081": (259, {"p549.025": 259}, DECIDED,
                  "The Fifth Sunday of Advent, when it is the last Sunday before the "
                  "Nativity fast: «Իսկ ՚ի կիւրակէին» (p549.025); " + _BAREKENDAN),
@@ -330,8 +326,10 @@ class TestTheRegister(unittest.TestCase):
         # requiem readings before it, IR15_PARTS), IR-16 (the
         # Annunciation's seven and their Midday re-read), IR-17 (Palm Sunday's door
         # Gospel, after which John 12.44-50 is read), IR-20 (Palm Sunday's two Song
-        # centos, served as the Ճաշոց's excerpts: the reading, not the service) and IR-21
-        # (the Holy Forefathers' Genesis and 1 Samuel, served as the Ճաշոց's excerpts).
+        # centos, served as the Ճաշոց's excerpts: the reading, not the service), IR-21
+        # (the Holy Forefathers' Genesis and 1 Samuel, served as the Ճաշոց's excerpts) and
+        # IR-26 (the three feasts of the Mother of God's readings, read again at Midday on
+        # IR-18's days).
         named = Counter()
         for r in self.rows:
             want = ((["IR-13"] if r["rule"] == "office_items" else [])
@@ -343,6 +341,9 @@ class TestTheRegister(unittest.TestCase):
                     + (["IR-16"] if r["day"] == services.IR16_FEAST_DAY else [])
                     + (["IR-17"] if r["line"] == services.IR17_DOOR_GOSPEL
                        and r["rule"] != "reread" else [])
+                    + (["IR-26"] if r["day"] in {d for d, _, _ in
+                                                 services.IR26_FEASTS.values()}
+                       and r["rule"] != "reread" else [])
                     + (["IR-20"] if r["line"] in services.IR20_CENTOS
                        and r["rule"] != "reread" else [])
                     + (["IR-21"] if r["line"] in services.IR21_EXCERPTS
@@ -351,7 +352,7 @@ class TestTheRegister(unittest.TestCase):
             self.assertEqual(len(re.findall(r"IR-\d+", r["note"])), len(want), r)
             named.update(want)
         self.assertEqual(named, {"IR-13": 54, "IR-14": 12, "IR-15": 72, "IR-16": 14,
-                                 "IR-17": 1, "IR-20": 2, "IR-21": 2})
+                                 "IR-17": 1, "IR-20": 2, "IR-21": 2, "IR-26": 15})
         # The five Andastan rows the print places are rows of the register.
         self.assertLessEqual(services.ANDASTAN_PRINTED,
                              {r["line"] for r in self.rows
@@ -378,7 +379,7 @@ class TestTheRegister(unittest.TestCase):
         with open(INFERRED_RULES, encoding="utf-8") as f:
             doc = f.read()
         named = {ir for r in self.rows for ir in re.findall(r"IR-(\d+)", r["note"])}
-        self.assertEqual(named, {"13", "14", "15", "16", "17", "20", "21"})
+        self.assertEqual(named, {"13", "14", "15", "16", "17", "20", "21", "26"})
         for n in named:
             anchor = f'<a id="ir-{n}"></a>'
             self.assertEqual(doc.count(anchor), 1, n)
@@ -453,8 +454,15 @@ class TestTheRegister(unittest.TestCase):
                 self.assertIn(rule["service"], catalog["services"], c)
                 self.assertIn(rule["part"], {None} | set(catalog["parts"]), c)
                 self.assertIn(rule["basis"], BASES, c)
+        # The only extras read by inference are IR-26's Midday repeats, at the canons'
+        # Midday rubric (services.IR26_FEASTS).
+        ir26_lines = {line for _, line, _ in services.IR26_FEASTS.values()}
         for x in data.extras:
             self.assertIn(x["service"], catalog["services"], x)
+            if x["basis"] == "inferred":
+                self.assertIn(x["line"], ir26_lines, x)
+                self.assertEqual(x["service"], "midday", x)
+                continue
             self.assertIn(x["basis"], {"rubric", "office_items", "default", "reread"}, x)
 
 
@@ -775,7 +783,8 @@ FROZEN_IDS = {
               "opening_of_the_doors"},
 }
 # "inferred": a reading an inferred rule moves out of the service its own row gives it
-# (IR-16, services.ir16), or gives a service no printed row gives it (IR-17, services.ir17).
+# (IR-16, services.ir16), gives a service no printed row gives it (IR-17, services.ir17), or
+# reads again at Midday (IR-26, services.ir26).
 BASES = {"rubric", "office_items", "default", "reread", "inferred"}
 SPAN = ("book", "start_chapter", "start_verse", "end_chapter", "end_verse")
 # The citations that name two ranges (ReadingsRefs' "ranges"): the Song of Songs with its
@@ -819,11 +828,12 @@ RECURRING_PARTS = {
 }
 
 # Register repeats in 1924-2532: Services readings beyond one per reading, summed over days
-# (1,839 in 2001-2027). The Annunciation's Midday (7 re-reads) is not among them on the 91
+# (1,943 in 2001-2027). The Annunciation's Midday (7 re-reads) is not among them on the 91
 # days of IR-16 nor on the 267 Fifty Days days (p487.037-038), and the Assumption's 4th and
 # 7th days read none (1,218 days, p524.087-093). Varag's and the Discovery's Midday (4
-# re-reads each, p536.006, p539.078) are 4,872 of them: 609 days each.
-REPEATS = 41342
+# re-reads each, p536.006, p539.078) are 4,872 of them: 609 days each. Inferred rule IR-26
+# reads the feast's readings again at Midday on IR-18's 521 days: 2,348 of them.
+REPEATS = 43690
 # Days in 1924-2532 with a reading whose basis is our reading of the book, not a rubric:
 # ratchets, which may only go down (484 and 117 days in 2001-2027). The one rise: 3.0.0
 # serves the Bun Barekendan's Matthew 27.57-61 (p466.045-046), an IR-13 row (+609 days).
@@ -1259,6 +1269,133 @@ class TestTheAssumptionsNineDays(unittest.TestCase):
                          ["morning", "midday", "blessing_of_grapes", "evening"])
         self.assertEqual(sum(x["basis"] == "reread" for g in r["Services"]
                              for x in readings_of(g)), 6)
+
+
+# Inferred rule IR-26 (docs/sources/inferred-rules.md#ir-26; services.ir26) in 1924-2532: on
+# the days inferred rule IR-18 reads a feast of the Mother of God alone, the Midday reads the
+# feast's readings again, all of them. (month, day, weekday) -> days: 521 days, 2,348 repeats.
+IR26_DAYS = {(9, 8, 5): 88, (11, 21, 5): 88, (12, 9, 0): 86, (12, 9, 1): 88, (12, 9, 3): 86,
+             (12, 9, 5): 85}
+IR26_REPEATS = 2348
+CONCEPTION_SERVED = ["Song of Solomon 6.3-8", "Malachi 3.1-2", "Galatians 3.24-29",
+                     "Luke 1.39-56"]
+# One day of each of the six kinds: its ObservanceIds, its readings (ReadingsList, unchanged
+# by the rule) and its morning basis.
+IR26_EXAMPLES = {
+    datetime.date(2018, 9, 8): (  # the Birth of the Virgin on a Saturday
+        ["feast_of_the_birth_of_st_mary"],
+        ["Proverbs 31.29-31", "Isaiah 61.9-10", "Galatians 3.24-29", "Matthew 1.1-17"],
+        "office_items"),
+    datetime.date(2026, 11, 21): (  # the Presentation of the Virgin on a Saturday
+        ["presentation_of_the_holy_mother"],
+        ["Song of Solomon 1.1-11", "Proverbs 11.30-12.4", "Isaiah 52.7-10",
+         "Zechariah 2.10-13", "Malachi 3.1-2", "2 Corinthians 6.16-7.1", "Luke 1.39-56"],
+        "rubric"),
+    datetime.date(2023, 12, 9): (  # the Conception on a Saturday
+        ["feast_of_the_conception_of_st_mary"], CONCEPTION_SERVED, "rubric"),
+    datetime.date(2024, 12, 9): (  # a Monday
+        ["james_nisibis_fast_day_1", "feast_of_the_conception_of_st_mary"],
+        CONCEPTION_SERVED, "rubric"),
+    datetime.date(2025, 12, 9): (  # a Tuesday
+        ["james_nisibis_fast_day_2", "feast_of_the_conception_of_st_mary"],
+        CONCEPTION_SERVED, "rubric"),
+    datetime.date(2021, 12, 9): (  # a Thursday
+        ["feast_of_the_conception_of_st_mary"], CONCEPTION_SERVED, "rubric"),
+}
+
+
+def _ir26_midday(services_):
+    """A day's IR-26 repeats: its Midday items with basis ``inferred``."""
+    return [x for g in services_ if g["id"] == "midday" for x in readings_of(g)
+            if x["basis"] == "inferred"]
+
+
+class TestInferredRule26(unittest.TestCase):
+    """IR-26: on IR-18's days the canon's Midday rubric, "the day's Book" (p527.086,
+    p543.040-041, p546.017), has no day's readings to read, and the Midday reads the
+    feast's again, as the Ճաշոց states for the Birth and the Presentation on a Saturday and
+    the Conception on the days its list names (Ճաշոց PDF p655.071-072, p746.082-083,
+    p770.049-051). A repeat is the morning reading's index again: ReadingsList and
+    ReadingsRefs do not change."""
+
+    @staticmethod
+    def shape(services_):
+        return TestTheEngineServesThem.shape(services_)
+
+    def test_one_day_of_each_kind(self):
+        for day, (ids, readings, basis) in IR26_EXAMPLES.items():
+            for language in ("en", "hy"):
+                with self.subTest(day=day, language=language):
+                    r = engine.compute_armenian_lectionary(day, language=language)
+                    self.assertEqual(r["ObservanceIds"], ids)
+                    n = len(readings)
+                    if language == "en":
+                        self.assertEqual(r["ReadingsList"], readings)
+                    self.assertEqual(len(r["ReadingsList"]), n)
+                    self.assertEqual(len(r["ReadingsRefs"]), n)
+                    self.assertEqual(self.shape(r["Services"]), [
+                        ("morning", None, [(k, None, basis) for k in range(n)]),
+                        ("midday", None, [(k, None, "inferred") for k in range(n)])])
+
+    def test_the_lists_are_the_feasts_alone(self):
+        # The repeats point at the readings the day already serves, and add nothing to
+        # ReadingsList or ReadingsRefs: one entry per reading, each the morning's.
+        for day, (_, readings, _) in IR26_EXAMPLES.items():
+            r = engine.compute_armenian_lectionary(day)
+            self.assertEqual([ref["citation"] for ref in r["ReadingsRefs"]], readings, day)
+            morning = [x["index"] for x in readings_of(r["Services"][0])]
+            self.assertEqual([x["index"] for x in _ir26_midday(r["Services"])], morning, day)
+
+    def test_the_days_in_1924_to_2532(self):
+        found, repeats = Counter(), 0
+        for year in range(1924, 2533):
+            for month, dom in ((9, 8), (11, 21), (12, 9)):
+                day = datetime.date(year, month, dom)
+                r = engine.compute_armenian_lectionary(day)
+                again = _ir26_midday(r["Services"])
+                if not again:
+                    continue
+                found[(month, dom, day.weekday())] += 1
+                repeats += len(again)
+                self.assertEqual([x["index"] for x in again],
+                                 list(range(len(r["ReadingsList"]))), day)
+        self.assertEqual(dict(found), IR26_DAYS)
+        self.assertEqual(repeats, IR26_REPEATS)
+
+    def test_no_other_kind_of_day_reads_a_midday_by_inference(self):
+        days = 0
+        for key, sv in _served_services().items():
+            again = _ir26_midday(sv)
+            if again:
+                self.assertTrue(set(key[1]) & set(services.IR26_FEASTS), key[1])
+                days += _days()[key][0]
+        self.assertEqual(days, sum(IR26_DAYS.values()))
+
+    def test_the_days_that_read_more_keep_their_midday(self):
+        # The Friday (the day's pair at Midday, unresolved-conflicts.md section 8) and the
+        # Wednesday of December 9 (the Wednesday's pair, IR-19 withdrawn 2026-12-27) have the
+        # same ObservanceIds as an IR-26 day, or read the feast's four and then more: the
+        # repeats are marked "last" and are not read there.
+        for day in (datetime.date(2023, 9, 8), datetime.date(2022, 12, 9),
+                    datetime.date(2026, 12, 9)):
+            r = engine.compute_armenian_lectionary(day)
+            self.assertEqual(_ir26_midday(r["Services"]), [], day)
+            midday = [x for g in r["Services"] if g["id"] == "midday" for x in readings_of(g)]
+            self.assertEqual([(x["index"], x["basis"]) for x in midday],
+                             [(4, "rubric"), (5, "rubric")], day)
+
+    def test_the_rule_applies_where_the_feast_is_read_alone(self):
+        register = services.Register()
+        own = services.owners(_days(), register)
+        for (readings, ids), (n, first) in _days().items():
+            feast = set(ids) & set(services.IR26_FEASTS)
+            if not feast:
+                continue
+            paired, extras = register.pair_day(readings, ids, own)
+            _, again = services.ir26(ids, readings, paired, extras)
+            alone = all(r is not None and r.day == services.IR26_FEASTS[min(feast)][0]
+                        for r in paired)
+            self.assertEqual(len(again) - len(extras), len(readings) if alone else 0, ids)
 
 
 class TestTheAnnunciationFollowsItsCanon(unittest.TestCase):

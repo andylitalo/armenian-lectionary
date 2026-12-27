@@ -52,7 +52,7 @@ Every item here can break a consumer. What to do:
   `numbering: "grabar"`. Do not fetch them from any of these sources.
 - **Readings are added, dropped and reordered on some days**, so positions shift. A client
   that persists readings by position must re-sync those days. In 2001–2027, 112 days serve
-  more readings, 31 fewer, and 104 the same readings in another order (2,546, 697 and 2,346
+  more readings, 27 fewer, and 104 the same readings in another order (2,546, 609 and 2,346
   in 1924–2532). See Changed and Fixed below.
 - **Nine observance ids are renamed and five merged** (table below). Migrate stored ids with
   the shipped map, `armenian_lectionary/data/renamed_ids.json`:
@@ -79,10 +79,10 @@ Every item here can break a consumer. What to do:
 - **Display names change.** 76 catalog entries change their English name and 18 their
   Armenian name. `Liturgical Day` changes on 42,662 days (1,886) in English and 13,776 (601)
   in Armenian. Key on ids, not names.
-- **`Source`, `Confidence` and `Note`** change on 834, 834 and 888 days (36, 36, 39), and
-  `Season` on 799 (51). The days that IR-19, IR-23, IR-24 and IR-4 (January 11) now serve
-  say `Source: "generative-composite"`, `Confidence: "inferred-rule"`: 88 + 126 + 609 + 4 =
-  827 days (4 + 5 + 27 + 0 = 36), each with a `Note` naming its rule.
+- **`Source`, `Confidence` and `Note`** change on 746, 746 and 800 days (32, 32, 35), and
+  `Season` on 799 (51). The days that IR-23, IR-24 and IR-4 (January 11) now serve say
+  `Source: "generative-composite"`, `Confidence: "inferred-rule"`: 126 + 609 + 4 = 739 days
+  (5 + 27 + 0 = 32), each with a `Note` naming its rule.
 - **New keys** (`Services`, `NonScriptureReadings`, `Version`, and `ReadingsRefs`' `kind`,
   `ranges`, `printed`, `mid_verse`, `alignment`). A client that rejects unknown keys must
   accept them. The forward-compatibility rules are in the README: skip keys you do not
@@ -165,7 +165,13 @@ bahk pins `armenian-lectionary>=2.1.0,<2.2.0`, so it takes 2.2.0, 2.2.1 and 3.0.
   the Annunciation's readings once, at the start of the first office, on Palm Sunday and
   Great Thursday to Easter; IR-17 reads Palm Sunday's John 12.44-50 at the Opening of the
   Doors (#119). The Varag and Discovery Sundays read the morning's readings again at
-  Midday (#130). The Assumption's fourth and seventh days follow its nine-day rubric
+  Midday (#130). On the days inferred rule IR-18 reads a feast of the Mother of God alone
+  (the Birth of the Virgin, the Presentation of the Virgin or the Conception on a Saturday,
+  the Conception on a Monday, Tuesday or Thursday), the Midday reads the feast's readings
+  again, by new inferred rule IR-26: 521 days (23), 2,348 items (104) with
+  `basis: "inferred"`, so these days have a `morning` and a `midday` group where they had a
+  `morning` group only; `ReadingsList` and `ReadingsRefs` are unchanged. This answers the
+  outside review's "27 feast days of the Mother of God without a Midday group". The Assumption's fourth and seventh days follow its nine-day rubric
   (p524.087–093; #137).
 - **`NonScriptureReadings`, and items of type `non_scripture_reading` in `Services`** (#135):
   the seven readings the print appoints that are not scripture, by reference only, never
@@ -287,11 +293,6 @@ redirects onto three of these ids now point at the new ids, so `demetrios_the_ma
 - **The eve of that fast leads on a Nativity octave day** (#126), as the Second Volume
   prints it (p557.008–010, p562.006–008): "Eve of the Fast of the Catechumens (Arachavorats)
   — Sixth day of Nativity". 11 days (1, 2008-01-13); elsewhere the eve stays last.
-- **The Conception (Dec 9) on a Wednesday is read alone** (inferred rule IR-19, #126): the
-  feast's four, without the Wednesday's 2 Thessalonians 2.1–16 and Luke 14.25–27, as
-  Antelias 2020, Etchmiadzin 2015 and 2020, the Companion and the Ճաշոց read it (Etchmiadzin
-  2026 reads the pair; see Docs). 88 days (4: 2009, 2015, 2020, 2026). A Friday keeps the
-  pair.
 - **Joined days are read whole** (#141). January 11 on the Barekendan Sunday of the
   Catechumens serves the sixth day's readings, then the Barekendan's (IR-4, widened; 4 days
   (0)). The First Sunday after the octave on that Barekendan serves both Middays, the First
@@ -306,8 +307,11 @@ redirects onto three of these ids now point at the new ids, so `demetrios_the_ma
   2080, …, 2520.
 - The `Note` of the Annunciation on Lazarus Saturday says inferred rule IR-11 is kept by
   default, no longer "provisional".
-- **Docs.** New inferred rules IR-13 to IR-25 in `docs/sources/inferred-rules.md` (IR-22 and
-  IR-21 change nothing served); the services schema and print evidence
+- **Docs.** New inferred rules IR-13 to IR-26 in `docs/sources/inferred-rules.md` (IR-22 and
+  IR-21 change nothing served). IR-19, the Conception alone on a Wednesday, was adopted
+  (#126) and withdrawn before the release, on 2026-12-27, following the canon's rubric and
+  Etchmiadzin 2026; the Wednesday reads the feast's four, then the Wednesday's pair, as in
+  2.2.1 (`unresolved-conflicts.md` §7); the services schema and print evidence
   (`docs/sources/tonatsooyts-reading-services.md`); the Տօնացոյց errata register's citation
   misprints; a sources-agreement table, a corrections path and issue template; the Companion
   named as a source; sacredtradition.am's gaps (`docs/verification/sacredtradition-discrepancies.md`
@@ -316,12 +320,13 @@ redirects onto three of these ids now point at the new ids, so `demetrios_the_ma
 - **Twenty official Օրացոյցներ compared with the engine, day by day** (#117): Antelias
   2020–2026, Etchmiadzin 2013–2016, 2019, 2020 and 2022–2027, Constantinople 2021. Each
   difference is classed in `docs/verification/oratsoyts-classes.tsv` and laid out edition by
-  edition in `oratsoyts-cross-edition.md`. Of the 842 disagreeing citations none is the
+  edition in `oratsoyts-cross-edition.md`. Of the 840 disagreeing citations none is the
   engine's error by the print: 52 copy a Տօնացոյց misprint, 174 are calendar misprints, 215
-  the publisher's own reading, 28 questions the print does not settle, 372 the same reading
-  in another numbering, 1 a rubric. Etchmiadzin 2026-12-09 reads the Wednesday's pair that
-  IR-19 drops, recorded for the maintainer; Antelias 2026-12-09 reads the feast alone. The
-  open questions are `unresolved-conflicts.md` §7 and §15–§20.
+  the publisher's own reading, 26 questions the print does not settle, 372 the same reading
+  in another numbering, 1 a rubric. Etchmiadzin 2026-12-09, which reads the Wednesday's
+  pair, agrees with the engine since IR-19 was withdrawn; Antelias 2026-12-09 reads the feast
+  alone, against the served reading. The open questions are `unresolved-conflicts.md` §7
+  and §15–§20.
 - **Joined saints' days keep IR-2**, the first canon's readings, following the Mother See
   (#136). Reading the second canon's Gospel instead would change 2,989 days (130); if it is
   ever adopted it is a change of readings, not of the response's shape.

@@ -1335,28 +1335,6 @@ _EMBEDDED_FEAST = {
 # Dedicated saint-weekday slots a floating feast displaces (proper only).
 _REPLACE_KS = {"AdvSat", "AdvSatB", "PnSat", "PnJohn", "PnEve"}
 
-# Inferred rule IR-19 (docs/sources/inferred-rules.md; adopted 2026-12-23): the
-# Conception of the Holy Mother of God on a Wednesday is read alone. Its canon closes the
-# Midday with "and then read the day's Book" (p546.015-017), which on a Friday adds the
-# day's pair (a Monday, Tuesday or Thursday is a saints' day: IR-18); the rule limits that
-# rubric on a Wednesday, so the Wednesday's own pair (p546.051-056, 2 Thessalonians 2 and
-# Luke 14.25-27) is not read.
-# Every Dec 9 Wednesday falls in the Fast of St. James of Nisibis (88 in 1924-2532). The
-# print does not name the case; the Antelias and Etchmiadzin calendars for 2020, the
-# Etchmiadzin calendar for 2015, the Armenian Liturgical Companion and the Chashots's
-# list of the weekdays its rubric excepts all read the feast alone, against
-# sacredtradition.am (the pair, 4 of 4 cached years). A Friday keeps the pair.
-_EMBEDDED_ALONE_ON_WEEKDAY = {(12, 9): (2, "IR-19")}
-
-
-def _embedded_inferred_rule(d):
-    """The inferred rule that reads ``d``'s embedded feast alone, or ``None``."""
-    entry = _EMBEDDED_ALONE_ON_WEEKDAY.get((d.month, d.day))
-    if entry is not None and d.weekday() == entry[0]:
-        return entry[1]
-    return None
-
-
 def _embedded_composite(d, tables):
     """Readings for an embedded fixed-feast via the displace/co-celebrate rule,
     or None if its slot is not (yet) resolvable. Returns a list of refs."""
@@ -1366,9 +1344,6 @@ def _embedded_composite(d, tables):
     cs = _movable_coords(d)
     # Saturday, or any dedicated winter saint-weekday slot -> feast displaces it.
     if d.weekday() == 5 or any(ks in cs for ks in _REPLACE_KS):
-        return list(proper)
-    # The feast alone by an inferred rule (IR-19: December 9 on a Wednesday).
-    if _embedded_inferred_rule(d) is not None:
         return list(proper)
     # Otherwise co-celebrate: proper ++ the resolved movable slot's readings.
     slot = _movable_slot_readings(d, tables, with_band=False)
@@ -4981,18 +4956,6 @@ _NOTE_PRESENTATION_ON_BAREKENDAN = (
     "rubrics). Not cross-year validated. Filter on Source/Confidence if you need only "
     "validated readings.")
 
-_NOTE_CONCEPTION_ON_WEDNESDAY = (
-    "Readings by inferred rule IR-19 (docs/sources/inferred-rules.md). The Conception of "
-    "the Holy Mother of God (Dec 9) falls on a Wednesday of the Fast of St. James of "
-    "Nisibis. Its canon (Tonats'oyts First Volume p546) closes the Midday with \"and then "
-    "read the day's Book\" (p546.015-017); by this rule that rubric does not reach a "
-    "Wednesday, and the feast's four proper readings are read alone, without the "
-    "Wednesday's own pair (p546.051-056). Not cross-year validated. Filter on "
-    "Source/Confidence if you need only validated readings.")
-
-# Inferred rule id -> the Note that names it, for the embedded feasts (_EMBEDDED_ALONE_ON_WEEKDAY).
-_NOTE_EMBEDDED_INFERRED_RULES = {"IR-19": _NOTE_CONCEPTION_ON_WEDNESDAY}
-
 _NOTE_PRESENTATION_EVE = (
     "Readings for February 13 by the canon of the Presentation of the Lord (Tonats'oyts "
     "First Volume pp.462-463): the day's own readings, read at the Midday hour, followed "
@@ -5172,11 +5135,6 @@ def _tier_embedded_composite(d):
         return None
     entry = _EMBEDDED_FEAST.get((d.month, d.day))
     feast = _catalog_text(*entry) if entry else "Feast"
-    rule = _embedded_inferred_rule(d)
-    if rule is not None:
-        return _TierResult(label=feast, season="Feast", readings=refs,
-                           source="generative-composite", confidence="inferred-rule",
-                           note=_NOTE_EMBEDDED_INFERRED_RULES[rule])
     return _TierResult(label=feast, season="Feast", readings=refs,
                        source="validated-composite")
 
