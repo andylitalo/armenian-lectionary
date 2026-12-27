@@ -2,7 +2,7 @@
 
 Two records, kept together: the official Օրացոյց entries the maintainer supplied, and a
 second digitization of the printed books with the dated sources it led to. Both are cited
-from `inferred-rules.md`. The full-year comparison of nineteen editions, every day against the
+from `inferred-rules.md`. The full-year comparison of twenty editions, every day against the
 engine, is in [`../verification/oratsoyts.md`](../verification/oratsoyts.md).
 
 ## Checks against the printed Օրացոյց
@@ -133,6 +133,26 @@ questions:
 | 2026-01-25, 08-09, 09-06, 12-27; 2027-01-17, 08-08, 09-05, 12-26 | the Barekendan's own proper (or the pre-fast proper) on every Barekendan Sunday | `unresolved-conflicts.md` §19, agrees |
 | 2026-04-24, 2027-04-24 | the day's own Eastertide readings, no proper | `unresolved-conflicts.md` §16, agrees |
 | Wednesdays and Fridays of both years | the weekly fast marked on Easter+45 and +47 and inside the named fasts; not in the Nativity or Assumption octave, nor on the Exaltation's Wednesday and Friday | IR-25, agrees |
+
+### Antelias 2026 (read 2026-12-27)
+
+The Catholicosate of Cilicia's edition for 2026, from the public repository
+frgarabed/calendar on GitHub, compared day by day (`../verification/oratsoyts.md` §10).
+The days that bear on the open questions:
+
+| Date | What it prints | Bears on |
+|---|---|---|
+| 2026-12-09 (Wed) | «Պահք»; the feast's four alone | against the served reading, the feast's four then the Wednesday's pair (IR-19, which read the feast alone, withdrawn 2026-12-27); as Antelias 2020, while Etchmiadzin 2026 reads the pair: the two 2026 calendars split (`unresolved-conflicts.md` §7) |
+| 2026-11-21 (Sat) | the Advent fast's Tuesday pair (p543.061–067), printed already on 11-17, then the feast's seven | IR-18; classed as the calendar's misprint, not counted (Antelias 2020-11-21, a Saturday: the feast alone) |
+| 2026-09-08 (Tue) | named the Holy Cross fast's second day; the day's pair, then the feast's four | `unresolved-conflicts.md` §13, row 13: the pair, as Antelias 2020–2022 and 2025 |
+| 2026-01-19, 01-22, 08-01, 08-03, 10-27; 12-05 (Sat) | the first-named canon's set on every joined day (Cyricus's five on 01-22, without Gordius's Gospel); Nicholas's three | IR-2, agrees (as 2023 and 2025); IR-24, the first canon's alone (as 2021, 2023, 2025) |
+| 2026-01-01 (Thu), 01-02 (Fri), 12-23 (Wed), 12-30, 12-31 | the third set; the Friday's set; the "among the feasts" Wednesday pair; the first and second sets | IR-22, agrees (`unresolved-conflicts.md` §15) |
+| 2026-04-07 (Easter Tuesday) | the day's Acts 2.42–3.21 and Luke 24.13–35, then the feast's seven | `unresolved-conflicts.md` §17: as Antelias 2021 and 2024 |
+| 2026-02-15 (Bun Barekendan) | "the burial only" of the Myrrhbearers' Gospel at the night office, uncited | `unresolved-conflicts.md` row 14: as 2021-02-14 |
+| 2026-01-25, 02-15, 06-14, 07-05, 08-09, 09-06, 09-20, 11-15, 12-06; 12-27 | the Barekendan's own proper on every Barekendan Sunday; the pre-fast proper on 12-27 | `unresolved-conflicts.md` §19, agrees |
+| 2026-02-01 (Sun) | headed with the Sunday after St. Sargis's own hymn, «Անսկիզբն Բանդ» (p464.026), but the Third Sunday after the octave's readings (p460.031–038), not that Sunday's own (p464.026–034) | the calendar's misprint, another day's readings; Antelias 2021-01-31 and 2024-01-28, with the same hymn, read the Sunday's own proper |
+| 2026-04-24 | the Twentieth day of Eastertide's own six | `unresolved-conflicts.md` §16, agrees |
+| Wednesdays and Fridays | «Պահք» on Easter+45 and +47, the Assumption octave's Wednesday and Friday, the Exaltation's Wednesday and Friday, and 12-09; not in the Nativity octave | IR-25: as Antelias 2022–2025; against the engine on the octave and the Exaltation's days (tiers 2 and 3) |
 
 ### On hand, not yet read
 
