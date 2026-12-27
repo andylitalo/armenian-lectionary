@@ -191,8 +191,9 @@ def is_declined_hy(text):
 # The Remembrance of the Holy Martyrs of the Armenian Genocide, from 2015: the martyrs of
 # 1915 were canonized on April 23, 2015. sacredtradition.am prints "Remembrance of the
 # Armenian Genocide (1915)" / «Յիշատակ Հայոց ցեղասպանութեան (1915) բիւրաւոր նահատակացն» on
-# every April 24 of 2001-2026, so its 2001-2014 days (14 in English; 11 in the Armenian
-# cache, which samples 2001-2011) are declines. See docs/observance-name-corrections.md
+# every cached April 24 (English 2001-2026; Armenian 2001-2011, 2015, 2018, 2019, 2022,
+# 2023), so its days before 2015 (14 in English, 2001-2014; 11 in Armenian, 2001-2011) are
+# declines. See docs/observance-name-corrections.md
 # section 9.
 #
 # Keyed by id, with the year read from the engine, so the two cannot disagree; matched

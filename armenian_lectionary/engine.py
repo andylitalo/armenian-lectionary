@@ -4687,8 +4687,8 @@ def compute_armenian_lectionary(target_date: datetime.date,
     """Return the liturgical day and readings for ``target_date``.
 
     Thin wrapper over :func:`_compute_lectionary` that re-anchors fixed civil-date
-    commemorations (Genocide Remembrance -> April 24) which the Easter-keyed table
-    would otherwise misplace, and re-adds the components a table key shared by several
+    commemorations (Genocide Remembrance -> April 24, from 2015) which the Easter-keyed
+    table would otherwise misplace, and re-adds the components a table key shared by several
     civil years cannot hold: the calendar-position label at the head
     (:func:`_apply_position_label`) and the ``Eve of ...`` note at the tail
     (:func:`_apply_eve_label`).

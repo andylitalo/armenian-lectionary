@@ -1838,11 +1838,12 @@ strips the note wherever the Easter-keyed table baked it, in every year; it appe
 April 24 only from 2015.
 
 What it declines. sacredtradition.am prints `Remembrance of the Armenian Genocide (1915)` /
-`Յիշատակ Հայոց ցեղասպանութեան (1915) բիւրաւոր նահատակացն` on every April 24 it publishes,
-2001–2014 included. On the **14 cached April 24s of 2001–2014** the engine now omits a
-component the source prints, so the omission is declared: `dev/observance_ids.is_declined_on`
-holds the date-scoped declines, keyed by id, with the first year read from the engine. It is
-pinned as an **equality on the days themselves**, in both languages: English,
+`Յիշատակ Հայոց ցեղասպանութեան (1915) բիւրաւոր նահատակացն` on every cached April 24 (English
+2001–2026; Armenian 2001–2011, 2015, 2018, 2019, 2022, 2023). On the **14 cached April 24s
+of 2001–2014** the engine now omits a component the source prints, so the omission is
+declared: `dev/observance_ids.is_declined_on` holds the date-scoped declines, keyed by id,
+with the first year read from the engine. It is pinned as an **equality on the days
+themselves**, in both languages: English,
 `tests/test_observance_name_raw.DECLINED_BEFORE_FIRST_YEAR_DAYS` (the 14); Armenian,
 `HY_DECLINED_BEFORE_FIRST_YEAR_DAYS` (the 11 the Armenian cache samples, 2001–2011; it holds
 no April 24 of 2012–2014), which takes `HY_DECLINED_DAYS` from 26 to 37. Range affected:
@@ -1851,13 +1852,14 @@ the **91 April 24s of 1924–2014**, of which 14 fall in 2001–2027.
 Readings do not change: the martyrs have no proper, and every day reads what its place in
 Eastertide gives it (`docs/sources/unresolved-conflicts.md` §16).
 
-What the calendars before 2015 print. Etchmiadzin 2013 and 2014, the two editions to hand
-from before the canonization, give April 24 its Eastertide name and readings and, beneath
-them, the anniversary («98-րդ» / «99-րդ տարելից») of the Great Genocide of «բիւրաւոր
+What the calendars before 2015 print. Etchmiadzin 2013 and 2014, the two transcribed
+editions from before the canonization, give April 24 its Eastertide name and readings and,
+beneath them, the anniversary («98-րդ» / «99-րդ տարելից») of the Great Genocide of «բիւրաւոր
 նահատակացն մերոց» of 1915, with a requiem (հոգեհանգիստ) in every church; their civil list
 names the day the remembrance of the Genocide's victims. That is a commemoration of the
 victims with a service for the dead, not a feast of saints, so it is not this observance.
-Whether such a pre-2015 remembrance should be served, under its own id, is left open.
+Antelias 1967, to hand as a scan but not transcribed, was not read. Whether such a pre-2015
+remembrance should be served, under its own id, is left open.
 
 ## 10. Corpus-wide consistency folds
 

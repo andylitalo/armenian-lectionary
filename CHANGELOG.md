@@ -133,9 +133,10 @@ bahk pins `armenian-lectionary>=2.1.0,<2.2.0`, so it takes 2.2.0, 2.2.1 and 3.0.
   `Observances`, `ObservanceIds` and `Liturgical Day` drop
   `remembrance_of_the_armenian_genocide`: 91 days in 1924–2532, 14 in 2001–2027 (the April
   24s of 1924–2014). On 73 of them (12) it was the day's only commemoration, so no
-  observance there is `is_comm` any more; the other 18 (2) keep the day's own (Easter in
-  2011, the Appearance of the Holy Cross in 2005). Readings are unchanged. A `Feast` row bahk made for one of
-  those dates under that id is no longer served there; from 2015 nothing changes.
+  observance there is `is_comm` any more; the other 18 (2) keep the day's own (in
+  2001–2027, Easter in 2011 and the Appearance of the Holy Cross in 2005). Readings are
+  unchanged. A `Feast` row bahk made for one of those dates under that id is no longer
+  served there; from 2015 nothing changes.
 - **Tests that use the retired `theodore_the_tyron`** (now `theodore_the_general`, #631):
   `hub/tests/test_fast_designation_repair.py:35` and `:81`, and
   `hub/tests/test_feast_admin_observance_id.py:60`. The assertion at line 35,

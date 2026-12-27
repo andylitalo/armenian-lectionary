@@ -100,8 +100,8 @@ HY_OMISSION_CEILING = int(os.environ.get("HY_OMISSION_CEILING", "2"))
 # prints it last. The other is 2010-02-14.
 HY_ORDER_CEILING = int(os.environ.get("HY_ORDER_CEILING", "2"))
 
-# Days where the source states a component the engine deliberately does not serve. Two
-# families, both declared:
+# Days where the source states a component the engine deliberately does not serve. Four
+# families, all declared:
 #   * 2 -- the cached Jan 1 days before 2015 on which sacredtradition.am prints "Կաղանդ.
 #     տարեմուտ", a civil New Year note the 1915 Tonatsoyts does not carry (docs section 9);
 #   * 22 -- the bare "Պահք" marker, dropped on every day that has another name
