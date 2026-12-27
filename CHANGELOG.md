@@ -129,7 +129,7 @@ bahk pins `armenian-lectionary>=2.1.0,<2.2.0`, so it takes 2.2.0, 2.2.1 and 3.0.
 - **`lazarus` is now a fast too**, so `is_commemoration_and_not_a_fast("lazarus")` turns
   False.
 - **April 24 names the Genocide martyrs only from 2015**, the year of their canonization
-  (April 23, 2015; the maintainer's decision, 2026-12-27). On April 24 before 2015,
+  (April 23, 2015; the maintainer's decision, 2026-12-27; #164). On April 24 before 2015,
   `Observances`, `ObservanceIds` and `Liturgical Day` drop
   `remembrance_of_the_armenian_genocide`: 91 days in 1924–2532, 14 in 2001–2027 (the April
   24s of 1924–2014). On 73 of them (12) it was the day's only commemoration, so no
@@ -179,10 +179,11 @@ bahk pins `armenian-lectionary>=2.1.0,<2.2.0`, so it takes 2.2.0, 2.2.1 and 3.0.
   Midday (#130). On the days inferred rule IR-18 reads a feast of the Mother of God alone
   (the Birth of the Virgin, the Presentation of the Virgin or the Conception on a Saturday,
   the Conception on a Monday, Tuesday or Thursday), the Midday reads the feast's readings
-  again, by new inferred rule IR-26: 521 days (23), 2,348 items (104) with
+  again, by new inferred rule IR-26 (#162): 521 days (23), 2,348 items (104) with
   `basis: "inferred"`, so these days have a `morning` and a `midday` group where they had a
   `morning` group only; `ReadingsList` and `ReadingsRefs` are unchanged. This answers the
-  outside review's "27 feast days of the Mother of God without a Midday group". The Assumption's fourth and seventh days follow its nine-day rubric
+  outside review's "27 feast days of the Mother of God without a Midday group". The
+  Assumption's fourth and seventh days follow its nine-day rubric
   (p524.087–093; #137).
 - **`NonScriptureReadings`, and items of type `non_scripture_reading` in `Services`** (#135):
   the seven readings the print appoints that are not scripture, by reference only, never
@@ -322,16 +323,16 @@ redirects onto three of these ids now point at the new ids, so `demetrios_the_ma
   default, no longer "provisional".
 - **Docs.** New inferred rules IR-13 to IR-26 in `docs/sources/inferred-rules.md` (IR-22 and
   IR-21 change nothing served). IR-19, the Conception alone on a Wednesday, was adopted
-  (#126) and withdrawn before the release, on 2026-12-27, following the canon's rubric and
-  Etchmiadzin 2026; the Wednesday reads the feast's four, then the Wednesday's pair, as in
+  (#126) and withdrawn before the release, on 2026-12-27 (#162), following the canon's
+  rubric and Etchmiadzin 2026; the Wednesday reads the feast's four, then the Wednesday's pair, as in
   2.2.1 (`unresolved-conflicts.md` §7); the services schema and print evidence
   (`docs/sources/tonatsooyts-reading-services.md`); the Տօնացոյց errata register's citation
   misprints; a sources-agreement table, a corrections path and issue template; the Companion
   named as a source; sacredtradition.am's gaps (`docs/verification/sacredtradition-discrepancies.md`
   §7); Constantinople 2021, Etchmiadzin 2013–2019 and Antelias 1967 read (#104–#106, #110,
-  #114–#116, #120, #125, #131, #133, #138).
-- **Twenty official Օրացոյցներ compared with the engine, day by day** (#117): Antelias
-  2020–2026, Etchmiadzin 2013–2016, 2019, 2020 and 2022–2027, Constantinople 2021. Each
+  #114–#116, #120, #125, #131, #133, #138, #159).
+- **Twenty official Օրացոյցներ compared with the engine, day by day** (#117, #158, #163):
+  Antelias 2020–2026, Etchmiadzin 2013–2016, 2019, 2020 and 2022–2027, Constantinople 2021. Each
   difference is classed in `docs/verification/oratsoyts-classes.tsv` and laid out edition by
   edition in `oratsoyts-cross-edition.md`. Of the 840 disagreeing citations none is the
   engine's error by the print: 52 copy a Տօնացոյց misprint, 177 are calendar misprints, 212
