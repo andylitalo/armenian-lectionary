@@ -6,7 +6,7 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 
 ## [Unreleased]
 
-## [3.0.0] — YYYY-MM-DD
+## [3.0.0] — 2026-12-27
 
 The engine serves the printed Տօնացոյց (Jerusalem, 1915): its citations, each reading's
 service, and the readings, names and fast marks that a full sweep of Volume I against the
