@@ -102,7 +102,13 @@ after IR-19 was withdrawn):
 
 The first seven's counts moved slightly from those #72 recorded (338 disagreeing days), as
 the checker now leaves out a rubric printed among the citations and repairs «9.10-10-6».
-Of the 629 disagreeing
+"Within" counts the days whose printed set is a subset of the
+engine's. The calendars print the Liturgy's readings only, so a subset is usually the Midday
+group. But it also takes in days where a calendar cites the feast alone at the Liturgy
+against the canon's rubric, while the engine reads the feast at the morning office and the
+day's own pair at Midday: a Wednesday or Friday December 9 and September 8 or November 21 on a
+weekday. Those days are departures. They are listed in `oratsoyts-errata.md` and in
+`../sources/unresolved-conflicts.md` §7, §8 and §13, not counted as disagreements. Of the 629 disagreeing
 days of all nineteen (604 of the seventeen), 219 (209) differ only because the calendar prints the Տօնացոյց's number where the engine
 serves the 1895 base (above, and `numbering` in the cross-edition table).
 
@@ -971,9 +977,11 @@ It was classed `question` while IR-19 stood. The maintainer took the Mother See'
 reading with the print's rubric over the 2015 and 2020 editions and withdrew IR-19, so the
 pair is served again on 88 days in 1924–2532, 4 in 2001–2027 (2009, 2015, 2020, 2026), and
 the day has no class. The editions that print the feast alone on a Wednesday December 9
-(Etchmiadzin 2015 and 2020, Antelias 2020) now depart from the served reading; they are
-within the engine's readings, so the cross-edition table has no row for them, and they are
-recorded as practice in `oratsoyts-errata.md` and in
+(Etchmiadzin 2015 and 2020, Antelias 2020) now depart from the served reading.
+Etchmiadzin 2015 and 2020 print a subset of the engine's readings, so they count as within
+and the cross-edition table has no row for them. Antelias 2020 prints the feast's three with
+the Third Sunday of Advent's Gospel, Luke 14.12-24, for the feast's, and is listed under that
+misprint's row. All three are recorded as practice in `oratsoyts-errata.md` and in
 `../sources/unresolved-conflicts.md` §7.
 
 ### 9.5 The open questions, against Etchmiadzin's other editions

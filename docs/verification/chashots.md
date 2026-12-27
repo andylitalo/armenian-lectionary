@@ -136,7 +136,9 @@ before the fast, on the Fathers of Egypt's day (p545.036). Neither reading chang
 served: IR-18 reads the feast alone on a Tuesday and a Thursday alike, and IR-26 reads its
 readings again at Midday on both (`../sources/inferred-rules.md`). Read as Tuesday, the
 Ճաշոց would support IR-26 on a Tuesday, which now rests on IR-18 and the calendars, and not
-on a Thursday. A second copy of the
+on a Thursday. Read as «Ե», the list runs forward through the week from Thursday
+(Thursday, Saturday, Monday, Wednesday); read as «Գ», it does not (Tuesday, Saturday,
+Monday, Wednesday). A second copy of the
 Ճաշոց, or another edition, would settle the letter.
 
 ## 2. Not yet read

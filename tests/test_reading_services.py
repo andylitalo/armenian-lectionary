@@ -828,7 +828,7 @@ RECURRING_PARTS = {
 }
 
 # Register repeats in 1924-2532: Services readings beyond one per reading, summed over days
-# (1,839 in 2001-2027). The Annunciation's Midday (7 re-reads) is not among them on the 91
+# (1,943 in 2001-2027). The Annunciation's Midday (7 re-reads) is not among them on the 91
 # days of IR-16 nor on the 267 Fifty Days days (p487.037-038), and the Assumption's 4th and
 # 7th days read none (1,218 days, p524.087-093). Varag's and the Discovery's Midday (4
 # re-reads each, p536.006, p539.078) are 4,872 of them: 609 days each. Inferred rule IR-26

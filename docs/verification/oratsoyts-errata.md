@@ -862,7 +862,7 @@ Days: 1 with a misprint; 0 that copy a Տօնացոյց misprint; 6 of the publi
 Punctuation the checker repairs and reports, not counted: 2027-05-09 «Մատթ. 20.29.21-17»
 for 20.29-21.17; and on 2027-11-21 all seven citations set a space for the chapter's
 point and commas for colons («Երգ. 1 1-11, Առակ. 11 30-12. 4, …, Ղուկ. 1 39-56»), read as
-the Presentation of the Virgin's seven (p543.014–033).
+the Presentation of the Virgin's seven (p543.018–033).
 
 ### The publisher's own reading (a span every year, or a departure from the print's rubric)
 

@@ -631,7 +631,8 @@ Book" (p527.084–086, p543.038–041, p546.015–017). On a Saturday, and for t
 Monday, Tuesday or Thursday, [IR-18](inferred-rules.md#ir-18) reads the feast alone, so there
 is no day's Book. The print does not say what the Midday reads then; the Ճաշոց says, for the
 same canons, that the morning's Book and Gospel are read (Ճաշոց PDF p655.071–072,
-p746.082–083, p770.049–051). So on these days the Midday reads all the feast's morning
+p746.082–083, p770.049–051; its Wednesday is not followed, since the print's Wednesday has
+its own pair, IR-19 withdrawn). So on these days the Midday reads all the feast's morning
 readings again, the Epistle included, as above: the Birth's four, the Presentation's seven,
 the Conception's four. They are `extras` of `reading_services.json` whose `line` is the
 canon's Midday rubric (p527.086, p543.040, p546.017) and whose `of` is the morning row,

@@ -1541,7 +1541,7 @@ on December 9: Etchmiadzin 2026 does (above), and the next such day is 2037; a s
 witness to the Ճաշոց's practice; a reading of the Ճաշոց's page image that changes
 p770.049–051.
 
-**Applied, until its withdrawal.** The paragraph above describes the code as it stood from
+**Applied, until its withdrawal.** The **Applied** paragraph above describes the code as it stood from
 2026-12-23 to 2026-12-27; all of it was removed with the rule, and the Wednesday's pair is
 served again.
 
@@ -2110,7 +2110,7 @@ reads the morning's readings again: all of the feast's readings, in the order th
 office reads them. The days are the Birth of the Virgin (September 8), the Presentation of
 the Virgin (November 21) and the Conception (December 9) on a Saturday, and the Conception
 on a Monday, Tuesday or Thursday. The readings are those the canon sets in the morning
-office: the Birth's four (p527.071–080), the Presentation's seven (p543.014–033), the
+office: the Birth's four (p527.071–080), the Presentation's seven (p543.018–033), the
 Conception's four (p546.004–012). "Book" is read as including the Epistle, as the services
 doc reads it (`tonatsooyts-reading-services.md`), so the Epistle is read again too.
 
@@ -2133,7 +2133,8 @@ and the Liturgy has readings.
   of the Virgin (p746.082–083), and for the Conception on the days its list names
   (p770.049–051; read as Thursday, Saturday, Monday and Wednesday, `../verification/chashots.md`
   §1b, where the first letter is an open question). On those days it reads the morning's
-  Book and Gospel at Midday.
+  Book and Gospel at Midday. Its Wednesday is not followed: the engine reads the Wednesday's
+  pair at Midday (IR-19 withdrawn, `unresolved-conflicts.md` §7).
 - The Օրացոյցներ cite the feast's readings as the Liturgy's, that is the Midday's, on these
   days: every one of IR-18's 15 cited Antelias and Etchmiadzin entries (IR-18, Precedent),
   among them Etchmiadzin 2026-11-21 and 2027-12-09 (`calendar-checks.md`).
