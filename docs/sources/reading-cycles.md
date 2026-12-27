@@ -1,0 +1,485 @@
+# The reading cycles: the running series, Lent's courses and Cyril's catecheses
+
+> **Source / provenance:** Տօնացոյց (*Tōnats'oyts'*, Jerusalem, 1915), Volume I, pp. 457–551,
+> and the Second Volume where it places a floating week. Grabar is quoted from the grabar-ocr
+> book-wide text (`book.bookwide.txt`). A line id such as **p519.041** is page 519, line 41 of
+> that text: the scan page of the 1915 printing, not always the number printed on the page
+> ([`scan-pages.md`](scan-pages.md)). The English renderings are ours, close to word for word.
+>
+> **Engine:** `armenian-lectionary` 3.0.0 (main at `a365d09`), run on every day of 1924–2532.
+> Day and year counts are over that range unless a range is given. Citations are as served in
+> `ReadingsRefs[].printed`: the print's numbers, with its misprints read as meant
+> ([`../verification/tonatsooyts-errata.md`](../verification/tonatsooyts-errata.md)).
+>
+> **Status:** issue #147, milestone 3.1.0. Documentation only: nothing here changes what is
+> served. It is the groundwork for #148 (a `Series` field and a `/series` catalog). The
+> coverage measurement #147 also asks for (the share of served readings in a series, and the
+> passages no day reads) is not made here.
+
+The Տօնացոյց does not print a list of series. It prints the days in order, and on the
+days that carry a series it prints the next passage of a book. This note records which runs
+of days do that, where the print shows it, and how the engine serves them today.
+
+Each claim is labelled by its basis:
+
+- **Printed**: a rubric says it, quoted with its line id.
+- **Print order**: the print's own days give the passages in sequence. No rubric names the
+  series.
+- **Inferred**: the print does not say it. Inferred rules the engine follows are registered in
+  [`inferred-rules.md`](inferred-rules.md); this note cites them by number.
+- **Scholarship**: from outside the book. A scholarly identification is not a rubric.
+
+The research note this file starts from (`church/docs/lectionary-reading-cycles.md`,
+2026-12-21, outside the repository) was built from the engine's output. Where it goes beyond
+the print, this file says so, or leaves the claim out (§7).
+
+The engine holds no series data today. `continua_sequence.json` and `dev/build_continua.py`
+were removed in 2.2.0 (#70). `second_volume_cycles.json` holds the Second Volume's saints by
+Easter date, not readings. A series is served only as the readings of its days. Most come
+from the validated table (`Source` `validated-table`, which serves 213,182 of the 222,434
+days of 1924–2532). Some of the floating weeks come from the First Volume's rules
+(`first-volume-continua`, 515 days; §1.5).
+
+---
+
+## 1. The year-long series: Pentecost to the Eve of Lent
+
+### 1.1 Days and services
+
+**Print order.** From the Monday after Pentecost to the Friday before the Bun Barekendan,
+three series run together:
+
+- an **Apostle** series: Paul's letters, Romans to Titus;
+- a **Gospel** series: Matthew, then Mark, then Luke, then John;
+- an **Isaiah** series, on Sundays only.
+
+They are read at the **Midday** office (`Services` id `midday`). Each day of a series reads
+the next passage:
+
+- **Sunday**: Isaiah, the Apostle and the Gospel. Exceptions: the First and Second Sundays
+  after Pentecost (Elijah, p506.051; Holy Etchmiadzin, p508.037) have propers of their own,
+  as do the Exaltation, the Third Sunday of the Holy Cross (Varak, p535.075) and the Seventh
+  (the Discovery of the Cross, p539.060).
+- **Wednesday and Friday**: the Apostle and the Gospel.
+- **Every weekday, Monday to Friday**, in six fast weeks: Pentecost week (p504.044–p505.093),
+  the fasts of the Transfiguration (p512.086–p513.025), the Assumption (p519.077–p520.017) and
+  the Holy Cross (p528.007–035), the first week of Advent (p543.053–084), and the Nativity
+  fast's numbered days (p549.035–061).
+
+The other weekday fasts carry the series only on Wednesday and Friday: St Gregory's (p510),
+Varak's (p535) and St James of Nisibis's (p546). Their Monday, Tuesday and Thursday are
+saints' days. Saturdays, and Monday, Tuesday and Thursday outside the fasts, read the saints.
+
+**Engine.** 2026-06-14 (Third Sunday after Pentecost): Isaiah 1.1-15, Romans 6.12-23,
+Matthew 12.1-8, all `midday`. 2026-06-17 and 06-19 (St Gregory's fast, Wednesday and
+Friday): Romans 7.1-11 with Matthew 12.9-15, then Romans 7.12-25 with Matthew 12.15-21.
+2026-07-06 to 07-10 (the Transfiguration fast): Romans 11.25-36 to 16.17-27 with Matthew
+14.22-36 to 15.39-16.12, one pair a day.
+
+### 1.2 The Apostle series
+
+**Print order.** One step is one printed passage. Steps are counted on the days listed in §1.1.
+
+| Book | First step | Last step | Steps | Where |
+|---|---|---|---|---|
+| Romans | 1.1-17 (p504.062) | 16.17-27 (p513.024) | 24 | Pentecost week to the Transfiguration fast |
+| 1 Corinthians | 1.1-9 (p516.074) | 16.12-24 (p525.049) | 16 | after Vardavar to the first week after the Assumption |
+| 2 Corinthians | 1.1-11 (p525.088) | 13.5-13 (p536.084) | 18 | the Assumption weeks to the Fourth Sunday of the Holy Cross |
+| Galatians | 1.1-10 (p537.023) | 6.1-13 (p540.048) | 10 | Holy Cross weeks 4–7 |
+| Ephesians | 1.1-14 (p540.069) | 6.13-24 (p542.037) | 6 | Holy Cross weeks 8–9 |
+| Philippians | 1.1-11 (p542.060) | 4.8-24 (p543.005) | 2 | the Tenth and Eleventh Sundays of the Holy Cross |
+| Colossians | 1.1-11 (p543.056) | 4.5-18 (p543.083) | 5 | the Advent fast, daily |
+| 1 Thessalonians | 1.1-10 (p544.018) | 5.12-28 (p545.056) | 6 | Advent weeks 1–2 |
+| 2 Thessalonians | 1.1-12 (p545.077) | 3.1-18 (p546.070) | 3 | Advent week 3 |
+| Hebrews | 1.1-14 (p547.005) | 13.18-25 (p549.085) | 13 | Advent week 4 to the Sunday in the Nativity fast |
+| 1 Timothy | 1.1-11 (p459.086) | 5.17-6.5 (p460.022) | 5 | after the Nativity octave |
+| 2 Timothy | 2.3-14 (p460.027) | 4.8-22 (p465.002) | 8 | after the octave to the weeks before Lent |
+| Titus | 1.1-11 (p465.026) | 3.1-15 (p465.083) | 3 | the last week before the Bun Barekendan |
+
+- **Hebrews before the Pastorals.** The print reads Hebrews in Advent and 1–2 Timothy and
+  Titus after the Nativity (print order). That this is the order of the Armenian Bible
+  (Hebrews after the Pauline letters to churches) is **scholarship** (Leylegian), not
+  checked here.
+- **Philemon** is neither printed nor served.
+- **Not every chapter is read.** Philippians has two steps (1.1-11; 4.8-24, read only in an
+  eight-week Holy Cross interval, §1.5). Colossians skips 2.8-3.14. 1 Thessalonians skips
+  most of chapter 3. The passages between steps are not measured here (#147).
+
+### 1.3 The Gospel series
+
+**Print order.**
+
+| Book | First step | Last step | Steps | Where |
+|---|---|---|---|---|
+| Matthew | 7.28-8.4 (p504.065) | 19.13-26 (p519.019) | 31 | Pentecost week to the Wednesday of the third week after Vardavar |
+| Mark | 1.35-45 (p519.037) | 13.24-37 (p538.035) | 32 | that week's Friday to Holy Cross week 5 |
+| Luke | 4.14-23 (p538.065) | 22.24-30 (p549.087) | 40 | the Sixth Sunday of the Holy Cross to the Sunday in the Nativity fast |
+| John | 2.1-11 (p459.089) | 8.21-30 (p465.085) | 16 | after the Nativity octave to the last Friday before Lent |
+
+The octave of the Nativity reads John 1.1-51 at the **morning** office in four steps (1.1-17,
+1.18-28, 1.29-34, 1.35-51; p458.092–p459.035), and the winter series then begins at John 2.1.
+That the two make one John series is **print order** only.
+
+### 1.4 The Sunday Isaiah series
+
+**Print order.** 31 steps, all at Midday on Sundays:
+
+- after Pentecost (Sundays 3–6): 1.1-15 · 1.21-31 · 2.5-11 · 3.1-11;
+- after Vardavar: 3.16-4.1 · 5.1-10 · 7.1-9 (the Barekendan, p519.065);
+- after the Assumption: 9.8-19 · 10.12-19 (four-week years only, §1.5) · 13.1-11 (the
+  Barekendan, p527.053);
+- after the Holy Cross: 14.3-17 · 17.7-14 · 19.1-11 · 20.2-21.6 · 22.15-25 · 24.1-13 ·
+  25.9-26.7 · 29.11-20 (eight-week years only);
+- Advent: 36.1-9 · 36.22-37.11 · 37.14-38 · 38.1-8 · 40.18-31 · 41.4-14 (the Sunday among the
+  great feasts, p549.025) · 51.15-52.3 (the Sunday in the fast, p549.080);
+- after the Nativity: 54.1-13 · 58.13-59.7 · 62.1-11 · 61.10-62.9 (the Barekendan of the
+  Catechumens, p462.038) · 63.7-18 · 63.18-64.12.
+
+The order is canonical except in winter, where the Barekendan of the Catechumens' 61.10-62.9
+follows the Third Sunday after the octave's 62.1-11 (§1.6).
+
+### 1.5 The floating weeks
+
+The year's length between the movable and the fixed feasts changes with Easter. The print
+absorbs the change with weeks that are read in one interval or another, as the year-letter
+(the Second Volume) shows. **This rule is printed.** The research note called it
+"observed from the engine, not read from the rubric"; the rubrics are these:
+
+- **After the Nativity octave** (p459.071–076), printed: «Աստի մինչեւ ՚ի յԱռաջաւորի
+  բարեկենդանն՝ միշտ ՚ի տարեգիրն տեսցես զմիջոցիդ որքանութիւնն … Նոյնպէս զկիւրակէսն,
+  զչորեքշաբաթս և զուրբաթսն դոցա հանդերձ Հարցիւքն իւրեանց՝ գիր տարւոյն ցուցանէ քեզ.
+  զպատճէնն աստ տեսցես։» "From here to the Barekendan of the Catechumens, always see in
+  the year-letter how long this interval is … Likewise their Sundays, Wednesdays and Fridays,
+  with their Harts: the letter of the year shows you; the pattern you will see here."
+- **A fourth winter Sunday** (p460.052–054), printed: «Եթէ աստ ըստ ցուցանելոյ տարեգրոյն
+  Չորրորդ կիւրակէ հարկաւորեսցի, տես զկնի Վարդավառի երկրորդ կիւրակէն» "If here, as the
+  year-letter shows, a Fourth Sunday is needed, see the Second Sunday after Vardavar".
+- **After Vardavar** (p519.041–049), printed: a fourth Sunday reads the Second Sunday after
+  the octave, a fifth the Third; if a sixth is needed, the First, Second and Third Sundays
+  after the octave take the places of the fourth, fifth and sixth.
+- **After the Assumption** (p526.079–089), printed: «… ուտիք միջոցիս եթէ երեք շաբաթ իցէ …
+  Չորրորդ կիւրակէն լինի բարեկենդան սուրբ Խաչի պահոցն. յայնժամ եւ ՚ի ներքոյ եդեալ տօնքդ
+  յայլում տեղւոջ տօնին։ Իսկ եթէ չորս շաբաթ լինիցի ուտիքն, աստ յաւելու շաբաթ մի …» "If
+  the meat-eating weeks of this interval are three … the Fourth Sunday becomes the Barekendan
+  of the fast of the Holy Cross; then the feasts set below are kept in another place. But if
+  the meat-eating weeks are four, a week is added here …"
+- **After the Holy Cross** (p542.065–072), printed: «… եթէ միջոցիս ուտիքն եօթն շաբաթ իցէ,
+  այս տասներորդ կիւրակէս լինի բարեկենդան Յիսնակաց պահոցն միշտ։ Իսկ եթէ ութն շաբաթ իցէ,
+  աստ յաւելու շաբաթ մի տօնիւք հանդերձ, որոյ շաբաթի օրն կատարի Տօն ամենայն սրբոցն …» "If
+  the meat-eating weeks of this interval are seven, this Tenth Sunday is always the
+  Barekendan of the Advent fast. But if eight, a week with its feasts is added here, on whose
+  Saturday the feast of All Saints is kept, and the Sunday below is called the Eleventh …"
+- **Advent** (p543.046–050), printed: "the interval after St James grows and shrinks.
+  Therefore keep the year-letter as your rule …"
+
+The weeks that move, and where the engine reads them. Days are the days in 1924–2532 that
+read the week's Sunday (or, in the added Holy Cross week, its Wednesday):
+
+| Week (printed at) | Sunday · Wednesday · Friday | Read as | Days |
+|---|---|---|---|
+| Second after the octave (p460.012–030) | Isaiah 58.13-59.7, 1 Timothy 4.12-5.10, John 3.13-21 · 1 Timothy 5.17-6.5, John 3.22-36 · 2 Timothy 2.3-14, John 5.31-47 | Second Sunday after the Nativity | 332 |
+| | | Fourth Sunday of the Transfiguration; the Fifth in the six-Sunday case | 272; 12 |
+| Third after the octave (p460.031–051) | Isaiah 62.1-11, 2 Timothy 2.15-19, John 6.39-47 · 2 Timothy 2.20-26, John 6.48-55 · 2 Timothy 3.1-7, John 6.64-72 | Third Sunday after the Nativity | 193 |
+| | | Fifth Sunday of the Transfiguration; the Sixth in the six-Sunday case | 131; 12 |
+| First after the octave (p459.077–p460.011) | Isaiah 54.1-13, 1 Timothy 1.1-11, John 2.1-11 · … | Fourth Sunday of the Transfiguration (the six-Sunday case) | 12 |
+| Second after Vardavar (p517.037–p518.028) | Isaiah 3.16-4.1, 1 Corinthians 1.25-30, Matthew 18.10-14 · 1 Corinthians 2.12-3.10, Matthew 18.15-22 · 1 Corinthians 5.9-6.10, Matthew 18.23-35 | Second Sunday of the Transfiguration | 576 |
+| | | Fourth Sunday after the Nativity | 36 |
+| Fourth after the Assumption (p526.090–p527.047) | Isaiah 10.12-19, 2 Corinthians 2.12-3.3, Mark 6.30-44 · 2 Corinthians 1.12-22, Mark 5.35-43 · 2 Corinthians 1.23-2.11, Mark 6.1-6 | a four-week Assumption interval | 173 |
+| | Wednesday and Friday only | the added week of an eight-week Holy Cross interval (inferred, below) | 174 |
+| Eleventh after the Holy Cross (p543.001–009) | Isaiah 29.11-20, Philippians 4.8-24, Luke 11.1-13 (no Wednesday or Friday printed) | an eight-week Holy Cross interval | 174 |
+
+**Engine.** Most of these days are in the validated table. The rest are served by the First
+Volume's rules: `_first_volume_summer_continua` for the summer weeks (p519.041–049), and
+`_first_volume_continua` for the borrowed winter weeks (p460.052–054, with the Second
+Volume's latest year types, e.g. p627.036–038). Samples: 2026-08-02, the Fourth Sunday of the
+Transfiguration, reads the Second Sunday after the octave. 2038-02-07, the Fourth Sunday after
+the Nativity, reads the Second Sunday after Vardavar. 2028-09-03, the Fourth Sunday after the
+Assumption, reads Isaiah 10.12-19.
+
+Three placements are **inferred**:
+
+- **A borrowed Wednesday or Friday that January already read** is replaced by the next unread
+  one: [IR-3](inferred-rules.md#ir-3-the-borrowed-summer-week-the-next-unread-wednesday-or-friday).
+  For example, 2026-08-05 and 08-07 read the Third Wednesday and Friday after the octave,
+  where the rubric names the Second's week.
+- **The Nativity fast's numbered days**: on which dates «Յառաջնում աւուր» ("on the first
+  day") to the fourth fall is
+  [IR-22](inferred-rules.md#ir-22).
+- **The added Holy Cross week's Wednesday and Friday.** The print gives that week no
+  Wednesday or Friday (p542.065–p543.009). The engine's table (from the source) reads the
+  Assumption's fourth-week pair: 2027-11-17, 2 Corinthians 1.12-22 and Mark 5.35-43;
+  2027-11-19, 2 Corinthians 1.23-2.11 and Mark 6.1-6. This fits the print without being
+  printed: the Assumption rubric sends its added week's feasts "to another place"
+  (p526.082–083), and the Second Volume keeps that week's saints (Andrew the General, Adrian,
+  Abraham and Khoren) in the added Holy Cross week (p570.031–039, p572.056–065). It is not in
+  the inferred-rules register (§6, item 1).
+
+**What it means for a series.** A date-ordered series jumps in many years. In summer, a 1–2
+Timothy and John week can sit between 1 Corinthians and Mark. In winter, a 1 Corinthians and
+Matthew week can sit among 2 Timothy and John. In an eight-week Holy Cross interval, a
+2 Corinthians and Mark pair sits between Philippians 1 and 4. A series in canonical order
+does not jump.
+
+### 1.6 Steps the print orders out of canon, and steps that overlap
+
+**Print order.** Two places where the print's own order is not canonical:
+
+- **The Assumption's fourth week.** The Third Sunday's week reads 2 Corinthians 3.4-17 and
+  5.6-18 (Mark 6.45-56, 7.24-30). The fourth week, printed after it, reads 2 Corinthians
+  1.12-3.3 (Mark 5.35-6.44). In a four-week year the series goes back. The engine reads it so:
+  2028-08-30 2 Corinthians 3.4-17; 09-01 5.6-18; 09-03 2.12-3.3; 09-06 1.12-22; 09-08 1.23-2.11.
+- **The winter Barekendan of the Catechumens.** The Third week after the octave reads
+  2 Timothy 2.15-19, 2.20-26, 3.1-7 (John 6.39-47, 6.48-55, 6.64-72). The Barekendan
+  (p462.038–049) reads 2 Timothy 2.15-26 (John 6.15-21), and the next Sunday (p464.026–034)
+  2 Timothy 3.1-12 (John 6.22-38). These overlap the Third week. The steps read on smoothly from
+  the Second week when the Third is not read in winter (416 of 609 years). Reading the Third
+  week and the Barekendan as alternatives is **inferred**; the print does not say it.
+  Example: in 2027 the First Sunday after the octave is the Barekendan
+  ([IR-23](inferred-rules.md#ir-23)),
+  and the next Sunday, 2027-01-24, reads 2 Timothy 3.1-12.
+
+### 1.7 Steps not read every year
+
+Besides the floating weeks (§1.5), a step is dropped in a year whose interval is too short
+to reach it. These steps of §1.2–1.4 are read on fewer than 609 days in 1924–2532. Outside
+the Nativity fast, which spans two civil years, a step is read at most once a year:
+
+| Interval | Step (line) | Days |
+|---|---|---|
+| after the octave | 1 Timothy 2.8-3.13 · 4.1-12 (the First Wednesday and Friday, p459.091, p460.005) | 550 · 578 |
+| after the octave | 2 Timothy 2.20-26 · 3.1-7 (the Third Wednesday and Friday, p460.040, p460.046; also read in summer by IR-3) | 459 · 549 |
+| before Lent | 2 Timothy 3.16-4.8 · 4.8-22 · Titus 1.12-2.10 · 3.1-15 (p464.074 → p465.081) | 584 · 593 · 592 · 589 |
+| after Vardavar | 1 Corinthians 2.12-3.10 · 5.9-6.10 · 7.25-35 · 11.1-16 (p517.077 → p519.035) | 576 · 592 · 524 · 564 |
+| after Vardavar | the Third Sunday, Isaiah 5.1-10 (p518.050) | 419 |
+| Advent | Hebrews 3.12-4.10 (p547.059) · the Fifth Sunday (p547.081) · Hebrews 6.9-7.10 (p549.019) | 523 · 350 · 521 |
+| Advent | the Sunday among the great feasts (p549.025) · the Sunday in the fast (p549.080) | 521 · 522 |
+| the Nativity fast | the fourth numbered day (p549.053) · the fast's Friday (p549.059) | 260 · 524 |
+
+Every other step of §1.2–1.4 is read every year.
+
+---
+
+## 2. Eastertide: Acts, the Catholic Epistles and the four Gospels, daily
+
+**Printed** (p488.008–013, the Monday after Low Sunday): «Այսօր սկիզբն արա ընթեռնուլ զչորս
+գլուխ աւետարանսն կարգաւ. զՂուկասուն յառաւօտուն. եւ զՅովհաննուն ՚ի ճաշուն. զՄատթէոսին
+յերեկոյին առաջին. եւ զՄարկոսին յարձակմանն, որ մինչեւ ՚ի Հոգեգալուստն վերջացուսցես
+զչորեսին աւետարանսն մինչեւ ՚ի չարչարանաց ճառսն։» "Today begin to read the four Gospels in
+order: Luke in the morning, John at midday, Matthew at the first evening [office], and Mark
+at the dismissal, so that by Pentecost you complete the four Gospels up to the discourses on
+the Passion." The Saturday before Pentecost (p500.013–014) is headed «Լրումն է կարգի
+տնօրինականացն Յարութեան եւ աւետարանացն» "the completion of the order of the
+dispensations of the Resurrection and of the Gospels". See also
+[`tonatsooyts-eastertide-gospels.md`](tonatsooyts-eastertide-gospels.md).
+
+| Series | Service | Steps | Span | Basis |
+|---|---|---|---|---|
+| Acts | midday | 47 | 2.22-41 (Easter Monday, p485.006) → 28.17-32 (p500.021) | print order |
+| Catholic Epistles | midday | 45 | James 1.1-12 (Wednesday of Easter week, p485.049) → Jude 1.17-25 (p500.023) | print order |
+| Luke | morning | 42 | 4.14-30 (Low Sunday, p487.052) → 22.1-30 (p500.016) | printed (p488) |
+| John | midday | 41 | 1.1-17 (Low Sunday, p487.066) → 13.31-14.13 (p500.026) | printed |
+| Matthew | evening | 41 | 4.12-25 (p488.014) → 24.1-26.2 (p500.029) | printed |
+| Mark | evening, dismissal | 41 | 1.14-20 (p488.018) → 14.1-26 (p500.038) | printed |
+
+- **The Catholic Epistles in order:** James (9 steps), 1 Peter (10), 2 Peter (6), 1 John
+  (14), 2 John (1), 3 John (1), Jude (4). Jude 1.16 is served as one verse: the print's «1.16-19» (p500.001) is a registered misprint.
+- **Ascension Thursday** reads no Acts or Catholic Epistle step; it reads Acts 1.1-14 as
+  its own. Its morning Gospel Luke 18.1-14 and its evening Matthew 19.1-15 and Mark 10.13-27
+  are the four-Gospel course's next steps (p503.035, p503.059, p498.002). The
+  Ascension canon's leaf is bound out of order ([`scan-pages.md`](scan-pages.md)).
+- **Easter week** reads Luke 24, Matthew 5.1-12 and John 21 at its offices. These are not a
+  continuous series.
+- **The Sundays' evening** adds a Passion Gospel: Matthew 27.50-61 on Low Sunday (p487.076),
+  then Luke 23.32-46, John 19.25-30, Matthew 27.36-50 and Mark 15.20-37 on the Fourth to
+  Seventh Sundays (p491.004, p492.066, p494.022, p498.089). This is print order only.
+- **Lent to Pentecost is fixed by Easter** (p466.075–080): "from here to the first Sunday of
+  the Coming of the Holy Spirit, all things set down here, feasts, Harts, intervals and
+  tones, are always immovable, except the Presentation and the Annunciation". Every
+  Eastertide step is read in all 609 years.
+
+**Engine.** 2026-04-13: Luke 4.31-41 `morning`; Acts 6.8-7.29, James 3.13-4.6, John 1.18-28
+`midday`; Matthew 4.12-25 `evening`; Mark 1.14-20 `evening`, part `dismissal`. 2026-05-23:
+Luke 22.1-30, Acts 28.17-32, Jude 1.17-25, John 13.31-14.13, Matthew 24.1-26.2, Mark 14.1-26.
+
+---
+
+## 3. Great Lent: the weekday courses
+
+**Print order.** Lent's weekdays read single Old Testament or Apostle readings at Midday,
+with no Gospel (p466.081–p470.086). Saturdays are saints' days. The Sundays are their own
+(§4). Holy Week is outside this note.
+
+### 3.1 Wednesday and Friday
+
+| Day | Course | Steps (week 1 → week 6) |
+|---|---|---|
+| Wednesday | Exodus | 1.1-2.10 · 2.11-22 · 2.23-3.15 · 3.16-22 · 4.1-21 · 4.21-5.3 (p467.018 → p470.068) |
+| Wednesday | Joel | 1.14-20 · 2.1-11 · 2.21-32 · 3.1-8 · 3.9-21 (weeks 1–5; p467.020 → p470.004) |
+| Wednesday | others | Micah 4.1-7 (week 2, p468.006); Zechariah 9.9-16 (week 6, p470.070) |
+| Friday | Deuteronomy | 6.4-7.10 · 7.11-8.1 · 8.11-9.10 · 9.11-23 · 10.1-15 · 11.10-25 (p467.034 → p470.082) |
+| Friday | Job | 6.2-7.13 · 9.1-10.2 · 12.1-13.6 · 16.1-17.16 · 19.1-29 · 21.1-34 (p467.036 → p470.084) |
+| Friday | Isaiah | 40.1-8 · 40.9-17 · 42.1-8 · 43.22-44.8 · 45.1-13 · 46.3-47.4 (p467.038 → p470.085) |
+
+Holy Monday and Tuesday read Isaiah 40.1-8 and 40.9-17 again (p474.010, p474.035).
+
+### 3.2 Monday, Tuesday and Thursday of week 2
+
+| Course | Steps (Monday · Tuesday · Thursday) |
+|---|---|
+| 1 Samuel | 1.1-23 · 1.23-2.26 · 3.21-4.18 (p467.077, p467.086, p468.012) |
+| Proverbs | 1.1-33 · 2.1-3.10 · 3.11-4.14 (p467.078, p467.088, p468.014) |
+| Jeremiah | 1.1-10 · 1.11-2.3 · 2.31-3.16 (p467.080, p467.090, p468.016) |
+
+### 3.3 Monday, Tuesday and Thursday of weeks 1, 3, 4, 5 and 6: Cyril's catecheses
+
+**Print order** for the readings. **Scholarship** for the identification: the print does not
+name Cyril or the catechumens here. The readings are, in order, the texts that head Cyril of
+Jerusalem's 18 Catechetical Lectures. The headings were checked against the New Advent edition
+on 2026-12-27.
+
+| Day | Line | Served | Cyril's lecture and its heading |
+|---|---|---|---|
+| wk 1 Mon | p466.086 | Isaiah 1.16-20 | 1, introductory: Isaiah 1.16 |
+| wk 1 Tue | p467.006 | Ezekiel 18.20-23 | 2, repentance: Ezekiel 18.20-23 |
+| wk 1 Thu | p467.030 | Romans 6.3-14 | 3, baptism: Romans 6.3-4 |
+| wk 3 Mon | p468.061 | Colossians 2.8-3.4 | 4, the ten points of doctrine: Colossians 2.8 |
+| wk 3 Tue | p468.065 | Hebrews 11.1-31 | 5, faith: Hebrews 11.1-2 |
+| wk 3 Thu | p468.077, p468.079 | Isaiah 45.16-26; Ephesians 3.14-4.13 | 6, one God: Isaiah 45.16-17; 7, the Father: Ephesians 3.14-15 |
+| wk 4 Mon | p469.031 | Jeremiah 32.19-44 | 8, Almighty: Jeremiah 39.18-19 in the Septuagint's numbering (32.18-19 in the KJV's) |
+| wk 4 Tue | p469.036 | Job 38.1-39.35 | 9, maker of heaven and earth: Job 38.2-3 |
+| wk 4 Thu | p469.047 | 1 Corinthians 8.5-9.23 | 10, one Lord Jesus Christ: 1 Corinthians 8.5-6 |
+| wk 5 Mon | p469.087 | Hebrews 1.1-14 | 11, the only-begotten Son: Hebrews 1.1 |
+| wk 5 Tue | p469.091 | **Isaiah 8.5-10** | 12, incarnate and made man: **Isaiah 7.10-14** |
+| wk 5 Thu | p470.008, p470.010 | Isaiah 53.1-54.5; 1 Corinthians 15.1-28 | 13, crucified and buried: Isaiah 53.1, 7; 14, rose again: 1 Corinthians 15.1-4 |
+| wk 6 Mon | p470.059, p470.060 | Daniel 7.2-27; 1 Corinthians 12.1-7 | 15, coming in judgement: Daniel 7.9-14; 16, the Holy Spirit: 1 Corinthians 12.1, 4 |
+| wk 6 Tue | p470.064 | 1 Corinthians 12.8-27 | 17, the Holy Spirit, continued: 1 Corinthians 12.8 |
+| wk 6 Thu | p470.075, p470.077 | Ezekiel 37.1-14; 1 Timothy 3.14-16 | 18, the Church and the resurrection of the flesh: Ezekiel 37.1 |
+
+- All 18 are present, in Cyril's order, on 15 days. Three days carry two lectures.
+- **Lecture 12** is the one difference: the print reads Isaiah 8.5-10 (p469.091–092), where
+  Cyril's heading is Isaiah 7.10-14.
+- **1 Timothy 3.14-16** on the sixth Thursday matches no lecture heading. Whether it is a
+  19th lesson of the Armenian Jerusalem lectionary (Jerusalem 121, Renoux) is **scholarship**
+  not checked here, and an open question of #147.
+
+### 3.4 How the engine serves Lent's courses
+
+Every course reading is served on its own day at `midday`. 2026-02-16 to 2026-03-27 reads all
+the steps above in order (e.g. 2026-03-17, Isaiah 8.5-10; 2026-03-26, Ezekiel 37.1-14 and
+1 Timothy 3.14-16).
+
+A step is dropped in some years when a great feast takes the weekday. The Presentation
+(February 14) or the Annunciation (April 7) is then read alone, by
+[IR-12](inferred-rules.md#ir-12-a-great-feast-on-a-fast-weekday-is-read-alone-unless-the-print-says-to-read-the-days-book-too).
+For example, 1972-02-14 drops Isaiah 1.16-20, and 1981-04-07 drops 1 Corinthians 12.8-27.
+Each Lent weekday step is read in 582 to 609 of the 609 years.
+
+---
+
+## 4. The Lenten Sundays read what the year's Apostle series leaves out
+
+**Print order.** Each Lenten Sunday's Apostle is a passage the year-long series skips.
+No rubric says so.
+
+| Sunday | Apostle (line) | The year's series around the gap |
+|---|---|---|
+| Bun Barekendan | Romans 13.11-14.25 (p466.064) | Romans 11.25-36 → 15.1-13 (p512.088, p513.003) |
+| Second | Romans 12.1-13.10 (p467.070) | the same gap |
+| Third | 2 Corinthians 6.1-7.1 (p468.054) | 2 Corinthians 5.6-18 → 7.4-16 (p526.061, p527.055) |
+| Fourth | Ephesians 4.17-5.14 (p469.024) | Ephesians 2.4-22 → 5.15-33 (p541.034, p541.076); 3.14-4.13 is Cyril's 7th (§3.3) |
+| Fifth | Philippians 3.1-4.9 (p469.081) | Philippians 1.1-11 → 4.8-24 (p542.060, p543.005) |
+| Sixth | Colossians 2.8-3.17 (p470.052) | Colossians 1.24-2.7 → 3.15-4.4 (p543.071, p543.077); 2.8-3.4 is Cyril's 4th |
+
+The Lenten Sundays' Isaiah (58.1-14, 33.2-22, 54.11-55.13, 56.1-57.21, 65.8-25, 66.1-24;
+p466.061 → p470.049) is not in canonical order, so it is not counted as a series here.
+
+---
+
+## 5. Not covered here
+
+Holy Week, the octaves, Pentecost week's morning propers, the Assumption octave's rotation and
+the saints' commons are themed propers, not series. The research note describes them, but
+they are not checked here. Psalms are #88.
+
+---
+
+## 6. Where the print and the engine differ
+
+**Citations.** None. Every step in §1–4 is served on its own day, at the service the print
+gives it.
+
+**Where the print is silent**, the engine serves a placement the print does not state:
+
+1. **The added Holy Cross week's Wednesday and Friday** (§1.5): the Assumption's fourth-week
+   pair, from the engine's table. 174 weeks (348 days). It is not in the inferred-rules register.
+2. **A borrowed Wednesday or Friday already read in January**: the next unread one (IR-3,
+   registered and confirmed by Antelias 2021).
+3. **The Nativity fast's numbered days** (IR-22, registered).
+4. **Lent course steps on the Presentation or the Annunciation** are dropped (IR-12,
+   registered).
+
+---
+
+## 7. Where the research note goes beyond the print
+
+- **The floating weeks.** The note says the rule is "observed from the engine, not read from
+  the rubric". The First Volume prints it (§1.5). Only the number of weeks comes from the
+  year-letter.
+- **Days counted from the engine.** The note's counts (for example 8/17 and 9/17) are counts
+  of the engine's output for 2024–2040. §1.5 gives counts for 1924–2532.
+- **Cyril** (§3.3) and **Hebrews before the Pastorals** (§1.2) are scholarship, not the print.
+- **Easter week's Gospels** are Luke 24, Matthew 5.1-12 and John 21 (p484.083–p486.052). The
+  note gives Luke 24 and John 20–21.
+- **The midday Lenten psalms**, the Assumption octave's three Marian sets and the saints'
+  commons are left out (§5). The note's addendum shows that the print does not choose
+  readings by a saint's class.
+
+---
+
+## For #148
+
+A `Series` entry in `/readings` points at readings by index, like `Services`. #148 gives its
+shape. From this note it needs:
+
+- **A stable series id**: one per book within a stream (`apostle_romans`, `gospel_mark`,
+  `isaiah_sundays`, `eastertide_acts`, `eastertide_luke`, `lent_exodus`, `cyril_catecheses`),
+  with `part_of` naming the stream (`apostle_pentecost_to_lent`, `eastertide_four_gospels`).
+- **The position in the series**: the step, numbered in canonical order. The date order
+  changes with the floating weeks (§1.5) and the print's own order (§1.6).
+- **Which `ReadingsRefs` items belong to it**: one or more indexes on the day. Three Lent days
+  carry two Cyril lectures (§3.3). A reading can be a step of one series and fill another's
+  gap: Romans 6.3-14 is Cyril's 3rd and a passage the Romans series skips, so the link is
+  many-to-many, as #148 has it.
+
+**Decisions** (recommendation after each):
+
+1. **The Holy Cross added week's Wednesday and Friday** (§6, item 1). A series test that
+   checks each step on its served day would encode this placement, which the print does not
+   state.
+   *Recommend:* register it as an inferred rule, with the Second Volume's saints as its basis
+   (p526.082–083, p570.031–039), before #148 is built. Nothing served changes.
+2. **Eastertide's Gospels: their own series, or the year's?** Luke 4.14 to 22.30 is read in
+   both, in different steps, services and seasons.
+   *Recommend:* separate series (`eastertide_luke` beside `gospel_luke`). Join them under
+   `part_of` only if a "whole Gospel" plan needs it.
+3. **Overlapping steps**, for example 2 Timothy 2.15-19 and 2.15-26, or Isaiah 62.1-11 and
+   61.10-62.9 (§1.6).
+   *Recommend:* keep both as steps, ordered by first verse and then last verse. Have
+   `/series/<id>` list the overlaps beside the gaps. Do not drop a step the print reads.
+4. **Cyril's course.**
+   *Recommend:* serve it as a `course` with `basis` `scholarship` and 18 steps, one per
+   lecture. Note the Isaiah 8.5-10 difference on step 12. Leave 1 Timothy 3.14-16 out of
+   the course, as a proper of the day, until Renoux settles a 19th lesson.
+5. **`basis` for the year-long series.** Only the Eastertide Gospels have a rubric (p488).
+   The others are print order.
+   *Recommend:* `rubric` for the four Eastertide Gospels. `table` for the rest, defined in the
+   catalog as "the print's own order of days; no rubric names the series", so the label is
+   not read as a rubric.
+6. **The Lenten Sundays** (§4).
+   *Recommend:* no series in 3.1.0. Their Apostle passages are listed as where the year's
+   Apostle gaps are read. Their Isaiah is not in order.
+7. **Keying the stated rows.** #148 keys rows on (observance id, citation). On Wednesday and
+   Friday the observance id is the generic `wednesday_fast` or `friday_fast`, so the citation
+   alone tells the steps apart.
+   *Recommend:* keep the key. Add a test that no (observance id, citation) pair belongs to
+   two steps of one series.
