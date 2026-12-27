@@ -24,6 +24,7 @@ from armenian_lectionary.print_citations import (  # noqa: E402
 from dev.print_pass import __main__ as cli  # noqa: E402
 from dev.print_pass import serve  # noqa: E402
 from dev.print_pass.citations import parse  # noqa: E402
+from tests.test_reading_services import readings_of  # noqa: E402
 
 
 # The source's composite, which the print reads as one reading, Daniel 3.1-90.
@@ -300,7 +301,7 @@ class TestTheSongOfSongs(unittest.TestCase):
         for iso in ("2026-03-29", "2026-04-07", "2026-06-09", "2026-08-16", "2026-08-19",
                     "2026-08-22", "2026-10-06", "2026-11-21", "2026-11-23"):
             got = _day(iso)
-            named = {x["index"] for g in got["Services"] if g["id"] for x in g["readings"]}
+            named = {x["index"] for g in got["Services"] if g["id"] for x in readings_of(g)}
             songs = [i for i, c in enumerate(got["ReadingsList"]) if c.startswith("Song")]
             self.assertTrue(songs, iso)
             for i in songs:

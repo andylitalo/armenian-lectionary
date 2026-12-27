@@ -8,7 +8,8 @@ John 21.1-14 (p486.045) was read on the 20 Easter+6 days that fall on April 7 an
 of the other 589, and a check over all served days together could not see it.
 
 - The pairing is ``services.paired_days``'s: ``pair_day`` with ``owners``, then
-  ``ir16``, ``fifty_days``, ``nine_days`` and ``ir17`` (``pairings``).
+  ``services.after_pairing`` (``ir16``, ``fifty_days``, ``nine_days``, ``ir17`` and
+  ``ir26``; ``pairings``).
 - A kind of day *governs* each printed day one of its readings is paired with.
 - ``pair_day`` also pairs a kind of day with a printed day whose readings it only borrows
   (St. Stephen's with January 7's, p458.063; St. Jeremiah's with the seventh day of
@@ -69,9 +70,7 @@ def pairings(days, register: services.Register) -> dict:
     out = {}
     for (readings, ids) in days:
         raw, raw_extras = register.pair_day(readings, ids, own)
-        paired, extras = services.nine_days(ids, *services.fifty_days(
-            ids, *services.ir16(ids, raw, raw_extras)))
-        paired = services.ir17(ids, readings, paired, register)
+        paired, extras = services.after_pairing(ids, readings, raw, raw_extras, register)
         out[(readings, ids)] = (raw, raw_extras, paired, extras)
     return out
 

@@ -1,0 +1,135 @@
+{
+ "meta": {
+  "source": "docs/sources/non-scripture-readings.tsv (python -m dev.print_pass.non_scripture)"
+ },
+ "readings": {
+  "testament_of_great_friday": {
+   "en": "Testament of Great Friday",
+   "hy": "Կտակ մեծի ուրբաթու",
+   "source": {
+    "work": "chashots",
+    "date": null
+   }
+  },
+  "letter_of_cyril_to_constantius": {
+   "en": "Letter of St. Cyril of Jerusalem",
+   "hy": "Թուղթ Կիւրղի",
+   "source": {
+    "work": "chashots",
+    "date": null
+   }
+  },
+  "death_of_zechariah": {
+   "en": "Death of the Prophet Zechariah",
+   "hy": "Մահ Զաքարեայ",
+   "source": {
+    "work": "haysmavurk",
+    "date": "05-15"
+   }
+  },
+  "hosea_oak_of_shiloh": {
+   "en": "From Hosea",
+   "hy": "Մարգարէ Ովսէ",
+   "source": {
+    "work": "chashots",
+    "date": null
+   }
+  },
+  "jeremiah_hides_the_ark": {
+   "en": "From Jeremiah",
+   "hy": "Մարգարէ Երեմիա",
+   "source": {
+    "work": "chashots",
+    "date": null
+   }
+  },
+  "death_of_isaiah": {
+   "en": "Death of the Prophet Isaiah",
+   "hy": "Մահ Եսայեայ մարգարէի",
+   "source": {
+    "work": "haysmavurk",
+    "date": "07-06"
+   }
+  },
+  "repose_of_john_the_evangelist": {
+   "en": "Repose of St. John the Evangelist",
+   "hy": "Էր ընդ եղբարսն երանելին",
+   "source": {
+    "work": "chashots",
+    "date": null
+   }
+  }
+ },
+ "placements": [
+  {
+   "id": "testament_of_great_friday",
+   "any": [
+    "great_friday"
+   ],
+   "service": "morning",
+   "part": null,
+   "basis": "rubric",
+   "after": "John 18.28-19.16"
+  },
+  {
+   "id": "letter_of_cyril_to_constantius",
+   "any": [
+    "appearance_of_the_holy_cross"
+   ],
+   "service": "morning",
+   "part": "blessing_of_the_fields",
+   "basis": "rubric",
+   "after": null
+  },
+  {
+   "id": "death_of_zechariah",
+   "any": [
+    "zechariah_the_prophet"
+   ],
+   "service": "midday",
+   "part": null,
+   "basis": "rubric",
+   "after": "Zechariah 3.7-4.9"
+  },
+  {
+   "id": "hosea_oak_of_shiloh",
+   "any": [
+    "twelve_apostles_and_paul"
+   ],
+   "service": "midday",
+   "part": null,
+   "basis": "rubric",
+   "after": "Exodus 15.23-27"
+  },
+  {
+   "id": "jeremiah_hides_the_ark",
+   "any": [
+    "remembrance_of_the_old_ark"
+   ],
+   "service": "midday",
+   "part": null,
+   "basis": "rubric",
+   "after": "2 Samuel 6.12-19"
+  },
+  {
+   "id": "death_of_isaiah",
+   "any": [
+    "isaiah_the_prophet"
+   ],
+   "service": "midday",
+   "part": null,
+   "basis": "rubric",
+   "after": "Isaiah 6.1-10"
+  },
+  {
+   "id": "repose_of_john_the_evangelist",
+   "any": [
+    "james_and_john"
+   ],
+   "service": "morning",
+   "part": null,
+   "basis": "office_items",
+   "after": null
+  }
+ ]
+}

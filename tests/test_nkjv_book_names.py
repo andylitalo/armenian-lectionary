@@ -28,14 +28,19 @@ def unaligned(refs: list) -> list:
 
 def unnamed(result: dict) -> dict:
     """``result`` without what ``language`` changes: the day's name, ``ReadingsList``,
-    the observance and service names, ``ReadingsRefs``' ``alignment`` and ``Language``."""
+    the observance, service and non-scripture reading names, ``ReadingsRefs``'
+    ``alignment`` and ``Language``."""
     out = {k: v for k, v in result.items()
            if k not in ("Liturgical Day", "ReadingsList", "Language")}
     out["ReadingsRefs"] = unaligned(result["ReadingsRefs"])
     out["Observances"] = [{**o, "name": None} for o in result["Observances"]]
-    out["Services"] = [{**g, "name": None,
-                        "readings": [{**r, "part": r["part"] and r["part"]["id"]}
-                                     for r in g["readings"]]} for g in result["Services"]]
+    out["NonScriptureReadings"] = [{**x, "name": None}
+                                   for x in result["NonScriptureReadings"]]
+
+    def unparted(places):
+        return [{**r, "part": r["part"] and r["part"]["id"]} for r in places]
+    out["Services"] = [{**g, "name": None, "items": unparted(g["items"])}
+                       for g in result["Services"]]
     return out
 
 
