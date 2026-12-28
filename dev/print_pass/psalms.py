@@ -79,6 +79,15 @@ CHASHOTS_DEFAULT = os.path.join(os.path.dirname(cli.REPO), "grabar-chashots", "d
 
 # A misprinted number, read as meant (the words win: #88's register P1-P11). Keyed by the
 # cue's first line; the psalm its words name.
+# Cues whose psalm an inferred rule gives (docs/sources/inferred-rules.md): the cue's first
+# line -> (psalm, note). Decided; the reading-services row's rule is ``inferred``
+# (services.INFERRED_PSALM_ROWS).
+INFERRED_PSALMS = {
+    "p474.093": (50, "no number printed («թիւ» is a rubric word, as at p475.068): inferred "
+                     "rule IR-28, Ps 50, which the same rite sings with the refrain «Ողորմեա "
+                     "ինձ» at p475.050-052"),
+}
+
 RENUMBERED = {
     "p459.037": (95, "P1: ՂԷ printed; «Աւետարանեցէք» is 95:2"),
     "p493.024": (94, "P2: ՂԳ printed; «Եկայք ցնծասցուք» opens Ps 94, the course"),
@@ -611,6 +620,11 @@ def _psalm_of(cue: T.Cue, incipit: str, ps: Psalter) -> tuple:
     n = T.numeral(cue.number) if cue.number else None
     start = cue.lines.split("-")[0]
     inc = T.norm(incipit)
+    if start in INFERRED_PSALMS:
+        p, why = INFERRED_PSALMS[start]
+        hit = ps.find(p, incipit)
+        if hit:
+            return p, hit[0], hit[1], why, "decided"
     if start in RENUMBERED:
         p, why = RENUMBERED[start]
         hit = _override(p, inc) or ps.find(p, incipit)
@@ -840,6 +854,8 @@ def resolve(cue: T.Cue) -> list[dict]:
         if hit:
             refrain = _vref(hit[0])
             break
+    if start in INFERRED_PSALMS:          # the rule gives the verse the words begin
+        return [_row(base, 1, inc, p, k, "verse", [k], 0, None, refrain, "", check, note)]
     if cue.whole or cue.lines in WHOLE_BY_RUBRIC:
         note = "; ".join(x for x in (note, WHOLE_BY_RUBRIC.get(cue.lines, "")) if x)
         return [_row(base, 1, inc, p, k, "whole", ps.whole(p), 0, None, refrain, "", check,

@@ -57,6 +57,7 @@ on two leaves bound out of order ([`scan-pages.md`](scan-pages.md)).
 | IR-25 | Where the weekly fast is marked: a named fast or Lent stands through any feast (printed); the festal seasons lift the weekly fast (marked again from Easter+45); on an ordinary Wednesday or Friday the Presentation, the Birth and Conception of the Mother of God and the Exaltation's Wednesday and Friday lift it; nothing else does | adopted 2026-12-24 (option a′); the print gives no decision on a feast on an ordinary Wed/Fri, and Etchmiadzin is followed; changes names and `is_fast` marks, no reading |
 | IR-26 | On IR-18's days (a feast of the Mother of God on a Saturday, or December 9 on a Monday, Tuesday or Thursday) the Midday reads the feast's morning readings again | adopted 2026-12-27; changes no reading, only `Services` (521 days in 1924–2532; 2,348 readings read again) |
 | IR-27 | In the week an eight-week Holy Cross interval adds, the Wednesday and Friday read the Assumption's fourth-week pair | **proposed** 2026-12-27; changes nothing served (the validated table already reads it on 348 days in 1924–2532); Antelias 2021 and 2022 and Constantinople 2021 read it |
+| IR-28 | Great Thursday's Absolution opens with Ps 50: the unnumbered «Սաղ. թիւ, Ողորմեա ինձ աստուած» (p474.093) is 50:3 | adopted 2026-12-27; a psalm, no reading (609 days in 1924–2532, 27 in 2001–2027), `basis: "inferred"` |
 
 Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
@@ -65,7 +66,8 @@ IR-13 to IR-17 concern which service a reading is listed under, not which readin
 verses of a printed reading are served, and not its service. [IR-22](#ir-22) decides which
 date reads which of the Nativity fast's numbered sets, and changes no reading. [IR-25](#ir-25)
 decides where the weekly fast is marked, and changes no reading. [IR-9](#ir-9) decides
-which psalm the Midday sings, and changes no reading. [IR-27](#ir-27) is proposed,
+which psalm the Midday sings, and [IR-28](#ir-28) which psalm opens the Absolution; neither
+changes a reading. [IR-27](#ir-27) is proposed,
 not adopted, and records a placement the validated table already serves.
 
 
@@ -2265,6 +2267,35 @@ the engine by the date's weekday, not in the pairing: a kind of day of the Nativ
 psalm.
 
 **Status.** Adopted by the maintainer, 2026-12-11. Restated on 3.0.0's ids for 3.1.0.
+
+<a id="ir-28"></a>
+
+### IR-28. The Absolution's unnumbered «Ողորմեա ինձ աստուած» is Psalm 50
+
+**Rule.** The cue that opens Great Thursday's Absolution of penitents, «Սաղ. թիւ, Ողորմեա
+ինձ աստուած» (p474.093–p475.001), is Psalm 50, sung at the verse its words begin: 50:3 in
+the 1895's numbering (KJV 51:1).
+
+**Not printed.** The cue prints no number. «թիւ» is a rubric word here, as in «Սաղ. ՃԺԷ.
+թիւ, Բացէք ինձ» (p475.068) and «սաղմոսարանին թիւ՝ գոբղայս վեց» (p475.004), not a
+numeral. The words «Ողորմեա ինձ աստուած» open three psalms of the 1895 (50, 55 and 56), so
+the words alone do not decide it.
+
+**Basis in the book.** The same rite sings Psalm 50 with the same words as its refrain:
+«Եւ ապա Սաղ. Ծ. ողբաձայն. Ցողեա յիս. փոխ, Ողորմեա ինձ» (p475.050–052). Psalm 50 is the
+penitential psalm, and the rite is the absolution of penitents.
+
+**Applied.** From 3.1.0: the cue's row of `docs/sources/psalm-cues.tsv` is `decided`, Ps
+50:3 at the incipit's verse (`psalms.INFERRED_PSALMS`), and its psalm row in
+`docs/sources/reading-services.tsv` has rule `inferred` (`services.INFERRED_PSALM_ROWS`), so
+the item heads the Absolution's `items` with `basis: "inferred"`. 609 days in 1924–2532, 27
+in 2001–2027 (every Great Thursday). Pinned by `tests/test_psalms.py`
+(`TestInferredRule28`).
+
+**Would confirm or overturn.** A Ճաշոց, a Մաշտոց or a calendar that numbers the psalm of
+the Absolution's opening.
+
+**Status.** Adopted by the maintainer, 2026-12-27.
 
 ## Proposed with the reading cycles (#147), 2026-12-27
 

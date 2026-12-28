@@ -851,6 +851,13 @@ def _cue_offset(pt: PrintText, line: str, cue: str) -> int:
 # canticle the print cites by chapter and verse (README, forward compatibility).
 NO_ENTRY = {"p475.027"}
 
+# Psalm rows whose psalm an inferred rule gives (psalms.INFERRED_PSALMS): the cue's lines ->
+# (rule, what it decides). Their rule is ``inferred``, served as ``basis``.
+INFERRED_PSALM_ROWS = {
+    "p474.093-p475.001": ("IR-28", "the psalm: Ps 50, which the rite sings with this "
+                                   "refrain at p475.050-052"),
+}
+
 
 def psalm_rows(pt: PrintText, evs: list[Event], rows: list[dict],
                offsets: dict[str, int]) -> list[dict]:
@@ -894,8 +901,11 @@ def psalm_rows(pt: PrintText, evs: list[Event], rows: list[dict],
                "rubric": a.rubric, "part_rubric": a.part_rubric if a.part else "",
                "rule": a.basis, "repeat_of": "", "note": "", "item": "psalm", "at": anchor}
         # The Andastan's bounds are IR-15's for a psalm as for a reading.
-        row["note"] = "; ".join(f"inferred rule {ir}: {what}"
-                                for ir, what in inferred_rules(row) if ir == "IR-15")
+        rules = [(ir, what) for ir, what in inferred_rules(row) if ir == "IR-15"]
+        if r["line"] in INFERRED_PSALM_ROWS:
+            row["rule"] = "inferred"
+            rules.append(INFERRED_PSALM_ROWS[r["line"]])
+        row["note"] = "; ".join(f"inferred rule {ir}: {what}" for ir, what in rules)
         out.append(row)
         placed.append((at, r, row))
     rereads = {r["line"]: r for r in sorted(

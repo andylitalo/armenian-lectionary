@@ -17,40 +17,45 @@ language: `en` and `hy` serve the same items.
 
 - **Skip a `Services` item whose `type` you do not know.** A client that loops over
   `items` and assumes every item is a `reading` or a `non_scripture_reading` breaks: most
-  days now have `psalm` items, 475,270 in all (21,070).
+  days now have `psalm` items, 475,879 in all (21,097).
 - **`Psalms` is a new top-level list**, `[]` on a day that sings none. Its entries have
   `ReadingsRefs`' keys, with `kind` `psalm` or `mesedi`, plus `extent` and `cue`. They are
   not readings: do not persist them as `Reading` rows.
 - **A psalm sung again is the same index** (`basis: "reread"`), as a repeated reading is.
 - **`alignment` follows `language`** here too: KJV ranges under `en`, Nor Ejmiatsin's
   under `hy`. It is `null` where the target has no verse to give: Psalm 151 under `en`
-  (609 items, 27), and Psalm 113:11 under `hy` (3,654 items, 162). Nor Ejmiatsin lacks
-  the Septuagint's 9:22–39, 113:9–16 and 151:2–6 (it folds Psalm 151 into 150:6–7).
-- **One psalm rests on an inferred rule**, [IR-9](docs/sources/inferred-rules.md#ir-9):
-  the Nativity fast's Monday to Friday Midday psalm, `basis: "inferred"`, on 2,612 days
-  (118).
+  (609 items, 27), and Psalm 113:11 under `hy` (3,654 items, 162). Nor Ejmiatsin, as held,
+  lacks the Septuagint's 9:22–39, 113:9–16 and 151:2–6: where its count restarts inside
+  Psalms 9 and 113 the restarted verses are lost, but for the first, which ends 9:21 and
+  113:8, and 113:9–18 there are the Hebrew 115:9–18. The whole Psalms 9, 113 and 151 get
+  its nearest ranges, `approximate`; 113:11 (the Hebrew 115:3) has no counterpart.
+- **Two psalms rest on an inferred rule**, with `basis: "inferred"`:
+  [IR-9](docs/sources/inferred-rules.md#ir-9), the Nativity fast's Monday to Friday Midday
+  psalm, on 2,612 days (118), and [IR-28](docs/sources/inferred-rules.md#ir-28), Great
+  Thursday's Absolution opening with Ps 50:3, on 609 days (27).
 
 ### Added
 
 - `docs/sources/reading-cycles.md`, the reading cycles (#147), and inferred rule IR-27, proposed; nothing served changes.
 - `Psalms` and the `psalm` item (README, "`Psalms`: the psalms sung in each service").
   Psalm items per service: Midday 320,058 (14,190), evening 75,516 (3,348), morning
-  42,547 (1,885), the absolution of penitents 11,571 (513), night 9,744 (432), the
+  42,547 (1,885), the absolution of penitents 12,180 (540), night 9,744 (432), the
   lamplighting 5,481 (243), the Crucifixion 4,872 (216), the Burial 1,827 (81), the
   washing of feet 1,218 (54), the elevation of the Cross 1,218 (54), the blessings of water
   and of grapes 609 (27) each.
 - `docs/sources/psalm-cues.tsv`, the register of the print's psalm and Մեսեդի cues (896
   rows), and its projection `armenian_lectionary/data/psalm_cues.json` (`python -m
-  dev.print_pass.psalms`, `--check`): 792 entries, of which 757 are sung on some day. 31
+  dev.print_pass.psalms`, `--check`): 793 entries, of which 758 are sung on some day. 31
   are placed nowhere, 29 Մեսեդի and 2 psalms of printed days whose own service reads
-  nothing there; 4 are placed only on printed days no kind of day is paired with. One cue
-  is not served and is listed for review (`check` `doubtful`): p474.093 prints no number
-  («թիւ» is a rubric word there, as at p475.068), and its incipit opens Ps 50, 55 and 56.
-  35 are served with `check` `review`: 31 at the incipit's verse, and 4 whole psalms of a
-  course (9, 113, 150, 151).
+  nothing there; 4 are placed only on printed days no kind of day is paired with. 35 are
+  served with `check` `review`: 31 at the incipit's verse, and 4 whole psalms of a course
+  (9, 113, 150, 151).
 - Psalm rows in `docs/sources/reading-services.tsv` (`item` `psalm`, and `at`, the reading
   each is sung before or after) and `psalms` in `reading_services.json`.
-- Inferred rule IR-9 in `docs/sources/inferred-rules.md`.
+- Inferred rules IR-9 and IR-28 in `docs/sources/inferred-rules.md`. IR-28 (adopted
+  2026-12-27): the Absolution's «Սաղ. թիւ, Ողորմեա ինձ աստուած» (p474.093), which prints
+  no number («թիւ» is a rubric word, as at p475.068), is Ps 50, which the same rite sings
+  with that refrain at p475.050.
 - `tests/test_psalms.py`, and `tests/data/psalm_verse_counts.json` for its bounds
   (`python -m dev.print_pass.psalms --verse-counts`).
 

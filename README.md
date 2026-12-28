@@ -632,7 +632,7 @@ types it does not know serves 3.0.0's `Services` unchanged.
 
 | Key | Value |
 |---|---|
-| `book` … `mid_verse`, `alignment` | as in `ReadingsRefs` ([Versification](#versification-the-1895-base-the-print-and-the-alignment)): the spans in the 1895's numbering (the Septuagint's, a psalm's title counted as its first verse where the 1895 numbers it, so 64:2 is the KJV's 65:1), `printed` the verse the print cues, and `alignment` the ranges in the language's Bible: the KJV's under `en`, Nor Ejmiatsin's under `hy`. Psalm 151 has no KJV range (`alignment` `null` under `en`), and Psalm 113:11 no Nor Ejmiatsin verse (`null` under `hy`; Nor Ejmiatsin lacks the Septuagint's 9:22–39, 113:9–16 and 151:2–6). Where the Septuagint joins two psalms (9, 113) the KJV has two ranges |
+| `book` … `mid_verse`, `alignment` | as in `ReadingsRefs` ([Versification](#versification-the-1895-base-the-print-and-the-alignment)): the spans in the 1895's numbering (the Septuagint's, a psalm's title counted as its first verse where the 1895 numbers it, so 64:2 is the KJV's 65:1), `printed` the verse the print cues, and `alignment` the ranges in the language's Bible: the KJV's under `en`, Nor Ejmiatsin's under `hy`. Psalm 151 has no KJV range (`alignment` `null` under `en`), and Psalm 113:11 no Nor Ejmiatsin verse (`null` under `hy`). Nor Ejmiatsin, as held, lacks the Septuagint's 9:22–39, 113:9–16 and 151:2–6, so the whole Psalms 9, 113 and 151 get its nearest ranges, with fit `approximate`. Where the Septuagint joins two psalms (9, 113) the KJV has two ranges |
 | `kind` | `psalm` or `mesedi` (a Մեսեդի, the psalm verse sung before a reading or a Gospel); may grow. It replaces `ReadingsRefs`' book kind |
 | `extent` | `verse` (one verse, or a verse and its pair, as cued), `part` (a stretch the print bounds) or `whole` (the psalm said whole) |
 | `cue` | the print's cue, in Armenian in both languages: its number and first words. Not a translation, and not the psalm's text |
@@ -643,9 +643,11 @@ types it does not know serves 3.0.0's `Services` unchanged.
   `index` and `basis: "reread"`.
 - **Indexes follow the day's order**: the first psalm sung is 0, the next new one 1.
 - `basis` is as on a reading: `rubric`, `reread`, `office_items` (IR-13), `default`
-  (IR-14), and `inferred` where an inferred rule gives the psalm. One does: in the
+  (IR-14), and `inferred` where an inferred rule gives the psalm. Two do: in the
   Nativity fast the Midday's psalm on a Monday to Friday is the one the book prints for
-  that weekday in the other week-long fasts ([IR-9](docs/sources/inferred-rules.md#ir-9)).
+  that weekday in the other week-long fasts ([IR-9](docs/sources/inferred-rules.md#ir-9)),
+  and Great Thursday's Absolution opens with Ps 50:3, whose cue prints no number
+  ([IR-28](docs/sources/inferred-rules.md#ir-28)).
 - **Where a psalm is sung follows its cue**: before the reading the print gives after it,
   or after the service's last reading where none follows. A cue in a service that reads
   nothing that day is not served yet: there is no reading to place it by. 31 cues are so,

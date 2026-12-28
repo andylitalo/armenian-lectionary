@@ -3694,7 +3694,7 @@ def _named(kind: str, sid, language: str):
 
 
 def _services(readings_list: list, observance_ids: list, language: str,
-              entries: list | None = None) -> tuple:
+              entries: Optional[list] = None) -> tuple:
     """``(Services, NonScriptureReadings)``. ``Services`` is the day's services as the
     printed Տօնացոյց's rubrics give them, ``[{"id", "name", "hour", "items"}]``, each
     service's ``items`` what is read in it, in printed order; ``NonScriptureReadings`` the
@@ -3779,7 +3779,7 @@ def _place_non_scripture(services: list, readings_list: list, observance_ids: li
 
 
 def _serve_psalms(services: list, readings_list: list, observance_ids: list,
-                  weekday: int, language: str, entries: list | None = None) -> list:
+                  weekday: int, language: str, entries: Optional[list] = None) -> list:
     """Put the day's psalms into ``services``' ``items``, in place, and return ``Psalms``:
     each psalm sung, ``psalm_cues.PsalmCues.item``, in the order the items reach them.
 

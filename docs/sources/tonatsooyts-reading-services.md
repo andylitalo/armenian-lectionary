@@ -65,7 +65,7 @@ the same list.
 | item | `type` | `reading` \| `non_scripture_reading` \| `psalm` | Which list `index` points into: `ReadingsList` and `ReadingsRefs`, `NonScriptureReadings` ([below](#readings-the-print-appoints-that-are-not-scripture)), or, since 3.1.0, the top-level `Psalms` ([README](../../README.md#psalms-the-psalms-sung-in-each-service)). The values may grow: skip an item whose `type` you do not know. |
 | item | `index` | integer | The item's place in that list. |
 | item | `part` | `{id, name}` or `null` | A named section inside the service, when the book marks one **and** prints readings in it. |
-| item | `basis` | `rubric` \| `office_items` \| `default` \| `reread` \| `inferred`, or `null` | What sets the service ([the register](#the-register)): `rubric` and `reread` are printed rubrics; `office_items` ([IR-13](inferred-rules.md#ir-13)) and `default` ([IR-14](inferred-rules.md#ir-14)) are our reading of the book; `inferred` is a reading an inferred rule moves out of the service its own row gives it ([IR-16](inferred-rules.md#ir-16), below) or gives a service no printed row gives it ([IR-17](inferred-rules.md#ir-17), Palm Sunday's John 12:44-50); on a `psalm` item, a psalm an inferred rule gives the service ([IR-9](inferred-rules.md#ir-9), the Nativity fast's weekday Midday psalm). `null` in the last group. |
+| item | `basis` | `rubric` \| `office_items` \| `default` \| `reread` \| `inferred`, or `null` | What sets the service ([the register](#the-register)): `rubric` and `reread` are printed rubrics; `office_items` ([IR-13](inferred-rules.md#ir-13)) and `default` ([IR-14](inferred-rules.md#ir-14)) are our reading of the book; `inferred` is a reading an inferred rule moves out of the service its own row gives it ([IR-16](inferred-rules.md#ir-16), below) or gives a service no printed row gives it ([IR-17](inferred-rules.md#ir-17), Palm Sunday's John 12:44-50); on a `psalm` item, a psalm an inferred rule gives the service ([IR-9](inferred-rules.md#ir-9), the Nativity fast's weekday Midday psalm) or names where the print does not ([IR-28](inferred-rules.md#ir-28), the Absolution's «Ողորմեա ինձ աստուած»). `null` in the last group. |
 
 **One citation, several ranges.** Most citations name one range. A citation names several
 where the reading is several pieces: the Song of Songs readings with the Armenian addition
@@ -150,6 +150,12 @@ Easter 119). In 2001–2027 it applies on 2007-04-07, 2012-04-07 (Great Saturday
 So 2023-04-07 (Great Friday) runs: the night vigil, the feast's seven readings
 (`inferred`) and then the vigil's own; the morning, Great Friday's John 18:28-19:16; the
 Crucifixion; the Burial. There is no Midday.
+
+The Annunciation's morning psalm (67:12, p486.071–073) is not served on the four days with a
+night: it is placed by the feast's morning readings, which these days read in the night, and
+the print says nothing of a psalm there. On Great Thursday, where the feast's readings stay
+first in the morning, it is sung before them. This is the maintainer's decision
+(2026-12-27), and no inferred rule adds it.
 
 <a id="the-fifty-days"></a>**The Fifty Days (printed, p487.037–038).** When the Annunciation
 falls in the Fifty Days, the Sunday of the World Church included, the canon goes on: «Իսկ ՚ի
@@ -564,6 +570,14 @@ feast's day, read:
 - the feast's Midday Book, which is the morning's three (p523.044: Song 4:9-15 with the
   addition, Isaiah 7:10-16, Galatians 3:29-4:7), and its Gospel, Luke 2:1-7, at the
   `midday`, once each.
+
+The Midday sings the morning's psalm too, with `basis` `reread` (131:8, the morning's
+`index`). The rubric names no Midday psalm: its list for the Midday is the entrance, hymn,
+Book and Gospel (p524.090–093), and the 1967 Ճաշոց lists the same (Ճաշոց PDF
+p631.043–045). But the Book it names is "the morning's" by the feast's Midday clause
+«Սաղմոս եւ գիրք առաւօտեանն է» (p523.043–044; Ճաշոց PDF p624.030–031), the same clause
+that gives the Midday the morning's psalm, so the psalm is served with the Book. The
+calendars to hand print no psalms and cannot settle it.
 
 We follow the rubric as printed. It names, for the morning, the song, the psalm and the
 Gospel, and no Book and no Andastan. So the feast's morning Book and the blessing of the

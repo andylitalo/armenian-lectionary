@@ -14621,6 +14621,20 @@
     "Isaiah 60.20-22",
     0
    ],
+   "basis": "inferred",
+   "part": null,
+   "psalm": "p474.093-p475.001#1",
+   "service": "absolution_of_penitents",
+   "where": "before"
+  },
+  {
+   "any": [
+    "last_supper"
+   ],
+   "at": [
+    "Isaiah 60.20-22",
+    0
+   ],
    "basis": "rubric",
    "part": null,
    "psalm": "p475.005-008#1",

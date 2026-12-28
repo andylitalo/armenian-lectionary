@@ -34,7 +34,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # The cues the register cannot read, listed for the maintainer (not served). Lower it as
 # they are decided; a new one means a cue the machine stopped reading.
-DOUBTFUL = {"p474.093-p475.001#1"}      # «Սաղ. թիւ, Ողորմեա ինձ աստուած»: Ps 50, 55 or 56
+DOUBTFUL: set = set()
 
 # The served cues no row of reading-services.tsv places: 29 Մեսեդի and 2 psalms of printed
 # days whose own service reads nothing there (services.psalm_unplaced). Their entries are
@@ -298,7 +298,9 @@ class TestTheShape(unittest.TestCase):
         for (readings, ids), (sv, _) in _served().items():
             entries = engine._READING_SERVICES.entries(list(readings), list(ids))
             placed = engine._READING_SERVICES.psalms_for(entries, list(ids))
-            n = sum(it["type"] == "psalm" and it["basis"] != "inferred"
+            # IR-9's Midday psalm is added at runtime, not placed (IR-28's is placed).
+            n = sum(it["type"] == "psalm" and not (it["basis"] == "inferred"
+                                                   and g["id"] == "midday")
                     for g in sv for it in g["items"])
             self.assertEqual(n, len(placed), (readings, ids))
 
@@ -470,11 +472,40 @@ class TestInferredRule9(unittest.TestCase):
         self.assertEqual(n, 118)
 
     def test_no_other_day_is_inferred(self):
+        # IR-28's Absolution psalm is the one other inferred psalm.
         for (readings, ids), (sv, _) in _served().items():
             if any(i.startswith("nativity_fast_day_") for i in ids):
                 continue
             self.assertFalse(any(it["type"] == "psalm" and it["basis"] == "inferred"
-                                 for g in sv for it in g["items"]), ids)
+                                 for g in sv if g["id"] != "absolution_of_penitents"
+                                 for it in g["items"]), ids)
+
+
+class TestInferredRule28(unittest.TestCase):
+    """docs/sources/inferred-rules.md#ir-28: the Absolution opens with Ps 50:3."""
+
+    def test_the_register(self):
+        r = next(r for r in _register() if r["id"] == "p474.093-p475.001#1")
+        self.assertEqual((r["citation"], r["extent"], r["check"]),
+                         ("Psalms 50.3", "verse", "decided"))
+        self.assertIn("IR-28", r["note"])
+
+    def test_great_thursday(self):
+        r = compute(datetime.date(2026, 4, 2))
+        g = next(g for g in r["Services"] if g["id"] == "absolution_of_penitents")
+        first = g["items"][0]
+        self.assertEqual((first["type"], first["basis"]), ("psalm", "inferred"))
+        self.assertEqual(r["Psalms"][first["index"]]["citation"], "Psalms 50.3")
+        self.assertEqual(r["Psalms"][first["index"]]["printed"], "Psalms 50.3")
+
+    def test_only_great_thursday(self):
+        days = []
+        for (readings, ids), (sv, _) in _served().items():
+            if any(it["type"] == "psalm" and it["basis"] == "inferred"
+                   for g in sv if g["id"] == "absolution_of_penitents" for it in g["items"]):
+                days.append(ids)
+        self.assertTrue(days)
+        self.assertTrue(all("great_thursday" in ids for ids in days), days)
 
 
 class TestStructure(unittest.TestCase):
