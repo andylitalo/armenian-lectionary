@@ -142,9 +142,9 @@ other days keep their tier's label). The other rules are not named in `Confidenc
 IR-6 correct the Paschal table every day rests on; IR-2's days are served `source-derived`
 (for example 2022-02-15 and 2023-02-06); IR-12's, IR-18's, IR-22's and IR-25's, which change no reading, keep
 their `Source` and `Confidence`; IR-13 to IR-17 show only in
-`Services[].items[].basis` (`office_items`, `default`, `inferred`), as does IR-26 (`inferred`), and IR-15, which sets a
+`Services[].items[].basis` (`office_items`, `default`, `inferred`), as do IR-26 and IR-29 to IR-31 (`inferred`, IR-29 to IR-31 on an `office_gospel` item), and IR-15, which sets a
 part's bounds, not even there; IR-20 shows as a `citation` that differs from `printed`; and
-IR-21 shows nowhere, its excerpts being the entries themselves. Labelling every rule is
+IR-21 shows nowhere, its excerpts being the entries themselves, and IR-32 shows only as a Healing Gospel's absence. Labelling every rule is
 issue #81.
 
 | Rule | In brief | Outside support |
@@ -169,6 +169,10 @@ issue #81.
 | IR-24 | Sts. Gordius, Polyeuctus and Grigoris, always named after another canon: the first-named canon's readings, then theirs, at Midday (609 days). For them only; IR-2 stays for the other joined days | none reads both sets. Antelias 2020, 2022, 2024 and Constantinople 2021 read their Gospel after the first canon's books; sacredtradition.am, Antelias 2021, 2023, 2025, 2026 and the Companion the first canon's alone |
 | IR-25 | Where the weekly fast is marked (`is_fast`): a named fast or Lent stands through any feast, as printed; the festal seasons lift the weekly fast, which returns on Easter+45 and +47; on an ordinary Wednesday or Friday the Presentation, the Birth and Conception of the Mother of God and the Exaltation's Wednesday and Friday lift it. The print gives no decision on those five, so Etchmiadzin is followed. Changes names and marks, no reading | Etchmiadzin 2013–2027; the Companion outside the named fasts. Against: Antelias, Constantinople 2021 and sacredtradition.am keep the weekly fast on the five feasts; Antelias 2022–2026, Constantinople 2021 and sacredtradition.am mark the Assumption octave's Wednesday and Friday |
 | IR-26 | On IR-18's days the Midday reads the feast's readings again (521 days; `Services` only). Changes no reading | the Ճաշոց's Birth, Presentation and Conception canons (on a Saturday, and on the days the Conception's list names); the Օրացոյցներ cite the feast's readings at the Liturgy on these days. Tuesday rests on IR-18 and the calendars, not the Ճաշոց |
+| IR-29 | One Myrrhbearers' Gospel each Sunday, chosen by the tone (`Mode.Number % 4`: 1 John, 2 Luke, 3 Mark, 0 Matthew); an `office_gospel` item, never a reading (30,558 Sundays) | the 2016 Etchmiadzin Ժամագիրք; the Companion on the 7 Sundays it shows one (2026-12-13 to 2027-01-31) |
+| IR-30 | Matthew's burial part on the Sundays of Lent is 27.57–61, the Bun Barekendan's (609 Sundays) | The book's own Bun Barekendan |
+| IR-31 | Pentecost keeps the Fifty Days' form, the resurrection part (609 Sundays) | Etchmiadzin 2013, 2023, 2027 start the whole form on the Sunday after Pentecost |
+| IR-32 | The Healing Gospel gives way to any morning Gospel the Տօնացոյց prints, and on the feasts of the Cross; on the dominical feasts it is printed (11,356 Sundays rest on the inference) | none found. Against: the Companion 2027-01-17 |
 
 Questions the print leaves open and the sources answer differently are listed, with what
 would settle each, in
@@ -405,7 +409,7 @@ in `Calendar`.
 | `items[].type` | which list `index` points into: `reading` (`ReadingsList` and `ReadingsRefs`) or `non_scripture_reading` (`NonScriptureReadings`, [below](#nonscripturereadings-the-readings-that-are-not-scripture)). `psalm`, into a top-level `Psalms`, is planned for 3.1.0; types may grow, so skip an item whose `type` you do not know |
 | `items[].index` | the item's place in that list |
 | `items[].part` | `{id, name}` or `null`: `procession`, `blessing_of_the_fields` (Անդաստան), `requiem`, `dismissal` or `opening_of_the_doors` (Դռնբացէք, Palm Sunday's evening), where the book prints readings inside one |
-| `items[].basis` | what sets the service: `rubric` (a service word or a stated gathering in the print), `reread` (a rubric that reads another service's readings again), or `office_items` and `default`, which are **our reading of the book, not a printed rubric** ([IR-13](docs/sources/inferred-rules.md#ir-13), [IR-14](docs/sources/inferred-rules.md#ir-14)): `office_items` where morning-office items, and no service word, come before a day's first readings (`morning`), `default` where a Liturgy's readings follow them with no rubric (`midday`); `inferred` where an inferred rule moves a reading out of the service its own row gives it ([IR-16](docs/sources/inferred-rules.md#ir-16), below) or gives a service to a reading no printed row gives the day ([IR-17](docs/sources/inferred-rules.md#ir-17), below). `null` in the last group |
+| `items[].basis` | what sets the service: `rubric` (a service word or a stated gathering in the print), `reread` (a rubric that reads another service's readings again), or `office_items` and `default`, which are **our reading of the book, not a printed rubric** ([IR-13](docs/sources/inferred-rules.md#ir-13), [IR-14](docs/sources/inferred-rules.md#ir-14)): `office_items` where morning-office items, and no service word, come before a day's first readings (`morning`), `default` where a Liturgy's readings follow them with no rubric (`midday`); `inferred` where an inferred rule moves a reading out of the service its own row gives it ([IR-16](docs/sources/inferred-rules.md#ir-16), below) or gives a service to a reading no printed row gives the day ([IR-17](docs/sources/inferred-rules.md#ir-17), [IR-26](docs/sources/inferred-rules.md#ir-26), below), and on the Myrrhbearers' Gospel's `office_gospel` item ([IR-29](docs/sources/inferred-rules.md#ir-29) to [IR-31](docs/sources/inferred-rules.md#ir-31)). The Healing Gospel's item is `rubric`; where it gives way is [IR-32](docs/sources/inferred-rules.md#ir-32). `null` in the last group |
 
 - **One group per service, in the order the day first reaches it.** A service the day
   comes back to would be merged into its first group (no day does today). Where the
@@ -488,8 +492,7 @@ in `Calendar`.
   `psalm` is planned for 3.1.0, into a top-level `Psalms`, reserved for it: the psalmody
   whatever its book, a canticle from Luke included. An entry of a new list may have no
   Bible reference (a refrain, a hymn text that is not scripture). No response uses a
-  reserved name today (`tests/test_reading_services.py`), but for `lines` on an
-  `OfficeGospels` entry.
+  reserved name today (`tests/test_reading_services.py`).
 - **Facts about the date come in `Calendar`** (top level, reserved): whether the day is a
   fast day and which fast, and more later, as an object with snake_case keys (`null` when
   the day's observances are not identified). A fact about one observance comes as a new
@@ -615,12 +618,12 @@ the `morning` group point into it: the Myrrhbearers' Gospel first, the Healing G
    "end_verse": 12, "citation": "Luke 23.50-24.12", "printed": "Luke 23.50-24.12",
    "kind": "myrrhbearers", "ranges": […], "mid_verse": [], "alignment": […],
    "id": "myrrhbearers_luke", "extent": "whole", "source": "zhamagirk",
-   "lines": ["p280.056-281.053"]},
+   "text_lines": ["p280.056-281.053"]},
   {"book": "Luke", …, "citation": "Luke 9.37-44", "kind": "healing",
    "mid_verse": ["end"], "alignment": [{"usfm": "LUK", "start_chapter": 9,
    "start_verse": 37, "end_chapter": 9, "end_verse": 43, "numbering": "kjv",
    "fit": "exact"}], "id": "healing_luke", "extent": "whole", "source": "zhamagirk",
-   "lines": ["p305.012-043"]}
+   "text_lines": ["p305.012-043"]}
 ]
 ```
 
@@ -630,7 +633,8 @@ the `morning` group point into it: the Myrrhbearers' Gospel first, the Healing G
 | `kind` | `myrrhbearers` or `healing`; more later (the night office's Gospels). Not a `ReadingsRefs` kind |
 | `id` | one of 15 (`myrrhbearers_john`, `myrrhbearers_mark_burial`, `healing_luke`, …); ids never change |
 | `extent` | `whole`, `burial` (Lent) or `resurrection` (Easter to Pentecost) |
-| `source`, `lines` | `zhamagirk`, and where the 1915 PDF prints the passage, by line id. The text is never served |
+| `source` | the book the passage is printed in: `zhamagirk` (the Ժամագիրք), or `tonatsooyts` for the Bun Barekendan's Matthew 27.57-61, which only the Տօնացոյց prints |
+| `text_lines` | where the 1915 PDF prints the passage, by line id (`p305.012-043`). The Ժամագիրք's ids come from a research OCR without a reviewed layout and may move by a line or two. The text is never served |
 
 - **Which one.** One of each a Sunday, by the tone: `Mode.Number % 4` gives 1 John, 2 Luke,
   3 Mark, 0 Matthew. The Healing Gospels' tones are printed; the Myrrhbearers' Gospel's are
@@ -638,11 +642,14 @@ the `morning` group point into it: the Myrrhbearers' Gospel first, the Healing G
   "inferred"`.
 - **Its form.** In Lent, from the Bun Barekendan through Palm Sunday, the burial part only;
   from Easter through Pentecost, the resurrection part (Matthew's in full); otherwise the
-  whole ([IR-30](docs/sources/inferred-rules.md#ir-30), [IR-31](docs/sources/inferred-rules.md#ir-31)).
+  whole. The forms are printed, except Matthew's burial part
+  ([IR-30](docs/sources/inferred-rules.md#ir-30)) and Pentecost's form
+  ([IR-31](docs/sources/inferred-rules.md#ir-31)).
   Where the Տօնացոյց cites it, at Easter and on the Bun Barekendan, it is a reading already,
   and no `office_gospel` is added.
-- **The Healing Gospel gives way** to a morning Gospel the Տօնացոյց prints for the day, and
-  on the dominical feasts and the feasts of the Cross.
+- **The Healing Gospel gives way** on the dominical feasts, as printed, and, by inferred rule
+  [IR-32](docs/sources/inferred-rules.md#ir-32), to any morning Gospel the Տօնացոյց prints
+  for the day and on the feasts of the Cross. Its item stays `basis: "rubric"`.
 - 1924–2532: of 31,776 Sundays, 15,459 read both, 15,099 the Myrrhbearers' Gospel only, and
   1,218 (Easter and the Bun Barekendan) neither. Details, evidence and the Companion's
   different spans: [`tonatsooyts-reading-services.md`](docs/sources/tonatsooyts-reading-services.md#the-sunday-office-gospels);

@@ -13,14 +13,15 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
   Gospels, from the Ժամագիրք, as a top-level list and items of type `office_gospel` in the
   `morning` group (the Myrrhbearers' first, the Healing last). One of each a Sunday, by the
   tone (`Mode.Number % 4`: 1 John, 2 Luke, 3 Mark, 0 Matthew); the Myrrhbearers' Gospel's
-  burial part in Lent and resurrection part from Easter through Pentecost; the Healing
-  Gospel only where the day has no morning Gospel of the Տօնացոյց's and is not a dominical
-  or Cross feast. Each entry has `ReadingsRefs`' keys and alignment, then `id`, `extent`,
-  `source` (`zhamagirk`) and `lines`; citations only, never text. 1924–2532: 30,558 Sundays
-  read a Myrrhbearers' Gospel (Easter and the Bun Barekendan, 1,218, cite it as a reading
-  already) and 15,459 a Healing Gospel. Inferred rules IR-29 (the tone key), IR-30 (Matthew's
-  Lenten burial part is 27.57–61; Mark's division, awaiting confirmation) and IR-31
-  (Pentecost keeps the Fifty Days' form), adopted 2026-12-27. `ReadingsList` and
+  burial part in Lent and resurrection part from Easter through Pentecost. The Healing
+  Gospel gives way on the dominical feasts (printed) and, by inferred rule IR-32, to any
+  morning Gospel the Տօնացոյց prints for the day and on the feasts of the Cross. Each entry
+  has `ReadingsRefs`' keys and alignment, then `id`, `extent`, `source` (the book the
+  passage is printed in, `zhamagirk` or `tonatsooyts`) and `text_lines`; citations only,
+  never text. 1924–2532: 30,558 Sundays read a Myrrhbearers' Gospel (Easter and the Bun
+  Barekendan, 1,218, cite it as a reading already) and 15,459 a Healing Gospel. Inferred
+  rules IR-29 (the tone key), IR-30 (Matthew's Lenten burial part is 27.57–61), IR-31
+  (Pentecost keeps the Fifty Days' form) and IR-32, adopted 2026-12-27. `ReadingsList` and
   `ReadingsRefs` do not change on any day; a Sunday with only a `midday` group gains a
   `morning` group. Register `docs/sources/office-gospels.tsv`, projected to
   `armenian_lectionary/data/office_gospels.json` by `python -m dev.print_pass.office_gospels`.

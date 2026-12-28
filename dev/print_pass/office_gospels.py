@@ -10,8 +10,10 @@ the office can read, with its ``kind`` (``myrrhbearers``, ``healing``), ``evange
 ``extent`` (``whole``, ``burial``, ``resurrection``), the ``tones`` the Ժամագիրք (or, for
 the Myrrhbearers', inferred rule IR-29) gives it, the ``citation`` served (the 1895's
 numbering), its mid-verse ``flags`` and its ranges in the KJV's and Nor Ejmiatsin's numbering
-(as ``print-alignment.tsv``), ``lines`` (where the 1915 PDF prints the passage: the
-Ժամագիրք's scans 179-452, or the Տօնացոյց's where the Ժամագիրք prints none),
+(as ``print-alignment.tsv``), the ``source`` (the book that prints the passage:
+``zhamagirk``, or ``tonatsooyts`` where the Ժամագիրք prints none), ``lines`` (where the
+1915 PDF prints it: the Ժամագիրք's scans 179-452, or the Տօնացոյց's; served as
+``text_lines``),
 ``tonatsooyts`` (where the Տօնացոյց prints the same span), the ``days`` it is read on, the
 ``basis`` of its items and the inferred ``rules`` it rests on. ``tonatsooyts``, ``days``,
 ``rules`` and ``note`` are evidence and are not served.
@@ -23,8 +25,9 @@ whose own pages (453-631) the Ժամագիրք's (179-452) do not overlap.
 
 The rules that choose a row on a Sunday are ``armenian_lectionary.office_gospels``'s; the
 days the Healing Gospel gives way to are stated here (``DOMINICAL``, ``CROSS``): the
-Ժամագիրք's own list of the dominical feasts (p232.064-070) and the Cross feasts its night
-rubric names beside them (p216.010). The alignment needs no witness: every range is either
+Ժամագիրք's own list of the dominical feasts (p232.064-070), on which its rubric reads the
+day's readings instead (p304.010-012), and, by inferred rule IR-32, the Cross feasts its
+night rubric names beside them (p216.010). The alignment needs no witness: every range is either
 the alignment register's own entry for the same citation, or lies inside its entries that
 number the verses alike in all three Bibles, and is then numbered alike itself.
 
@@ -52,25 +55,26 @@ REGISTER = os.path.join(cli.REPO, "docs", "sources", "office-gospels.tsv")
 JSON = os.path.join(cli.REPO, "armenian_lectionary", "data", "office_gospels.json")
 ALIGNMENT = os.path.join(cli.REPO, "armenian_lectionary", "data", "print_alignment.json")
 COLUMNS = ("id", "kind", "evangelist", "extent", "tones", "citation", "flags", "kjv",
-           "kjv_fit", "ne", "ne_fit", "lines", "tonatsooyts", "days", "basis", "rules",
-           "note")
+           "kjv_fit", "ne", "ne_fit", "source", "lines", "tonatsooyts", "days", "basis",
+           "rules", "note")
+SOURCES = ("zhamagirk", "tonatsooyts")
 KINDS = ("myrrhbearers", "healing")
 EXTENTS = ("whole", "burial", "resurrection")
 # The key, Mode.Number % 4, by Evangelist: the tone pairs the Ժամագիրք prints beside the
 # Healing Gospels (p304-305) and the Rest and Crucifixion Gospels (p213-224).
 TONE_CLASS = {"john": 1, "luke": 2, "mark": 3, "matthew": 0}
-SOURCE = "zhamagirk"
 MID_VERSE_FLAGS = {"partial-start": "start", "partial-end": "end", "partial-inner": "inner"}
 
 # The dominical feasts, as the Ժամագիրք lists them for the Մաղթանք of the dominical feasts
 # (p232.064-069): «թէ Յայտնութեան, թէ Գալստեան, թէ Տնօրէնութեան, թէ Մատնութեան, թէ
 # Խաչելութեան, թէ Թաղման, թէ Յարութեան, թէ Համբարձման, թէ Գալստեան Հոգւոյն Սրբոյ, և թէ
-# Պայծառակերպութեան». «Գալստեան» is read as Palm Sunday's Coming: the Տօնացոյց heads that
-# canon «Կանոն Գալստեան Քրիստոսի» (p471.039) and names the Մաղթանք's form for its week
-# «զմաղթանքն եւս գալստեանն» (p473.091-092), while both books always qualify the
-# Presentation as the «Քառասնօրեայ» Coming (p462.050, p462.052; the Ժամագիրք p250.045,
-# p372.053, p383.067). «Տնօրէնութեան», between it and the Betrayal, is read as Great
-# Thursday. Neither reading changes a served day (tests/test_office_gospels.py): every
+# Պայծառակերպութեան». «Գալստեան» is read as Palm Sunday's Coming: the list names the
+# Մաղթանք's forms, and the Տօնացոյց sets the Մաղթանք in its «գալստեանն» form for Palm
+# Sunday's week, «Զմաղթանքն եւս գալստեանն աստ մինչեւ ՚ի յուրբաթ օրն» (p473.091-092),
+# under the canon «Կանոն Գալստեան Քրիստոսի» (p471.039). The Presentation is
+# «Տեառնընդառաջ» (p466.078), or the «Քառասնօրեայ» Coming, qualified (p462.050, p462.052;
+# the Ժամագիրք p250.045, p372.053, p383.067). «Տնօրէնութեան», between it and the Betrayal,
+# is read as Great Thursday. Neither reading changes a served day (tests/test_office_gospels.py): every
 # Sunday Presentation has a morning Gospel of its own.
 DOMINICAL = {
     "nativity_and_theophany": "Յայտնութեան (p232.065)",
@@ -82,9 +86,10 @@ DOMINICAL = {
     "pentecost": "Գալստեան Հոգւոյն Սրբոյ (p232.068-069)",
     "transfiguration_of_our_lord": "Պայծառակերպութեան (p232.069)",
 }
-# The feasts of the Cross: «Ի հանդիսի տէրունիս կամ ի տօնս խաչի» (p216.010; p204.042), and
-# the list's «իսկ ի տօնս սրբոյ Խաչի» (p232.070). The Church's feasts, named with them at
-# p232.070, are not in the night rubric and are not here.
+# The feasts of the Cross, by inferred rule IR-32: the night rubric names them beside the
+# dominical feasts, «Ի հանդիսի տէրունիս կամ ի տօնս խաչի» (p216.010; p204.042), and the
+# list gives them a Մաղթանք of their own, «իսկ ի տօնս սրբոյ Խաչի» (p232.070). The Church's
+# feasts, named with them at p232.070, are not in the night rubric and are not here.
 CROSS = {
     "exaltation_of_the_holy_cross": "p216.010",
     "feast_of_the_holy_cross_of_varag": "p216.010",
@@ -96,11 +101,11 @@ CROSS = {
 # Where the print reads the Myrrhbearers' Gospel after one of the day's morning readings,
 # not at the head of the morning: {observance id: the printed citation it follows}. Each
 # day's canon says, «Իսկ թէ ՚ի կիւրակէի հանդիպի, Իւղաբերից աւետարանն կարդասցեն», "if it
-# falls on a Sunday, they read the Myrrhbearers' Gospel", after the morning song that
-# follows Luke 2.15-20 on January 6 (p457.022-029) and after Luke 1.26-38 on January 5
-# (p550.015-021). The eighth day, January 13, reads Luke 2.8-14 and 2.15-20 «Որպէս ՚ի
-# գիշերի ծննդեանն», "as on the night of the Nativity" (p459.048-057), and prints no
-# Sunday rubric: it follows January 6.
+# falls on a Sunday, they read the Myrrhbearers' Gospel", after the morning song and its
+# refrain «Ի վայելչութիւն» that follow Luke 2.15-20 on January 6 (p457.022-029), and after
+# Luke 1.26-38 on January 5 (p550.015-021). The eighth day, January 13, prints no Sunday
+# rubric, but its morning runs in January 6's order: Luke 2.8-14, the Gloria split, Luke
+# 2.15-20, the morning song (p459.046-057). It follows January 6.
 MYRRHBEARERS_AFTER = {
     "eve_of_the_nativity": "Luke 1.26-38",
     "nativity_and_theophany": "Luke 2.15-20",
@@ -213,8 +218,13 @@ def check(rows: list[dict]) -> list[str]:
         if r["kind"] == "myrrhbearers" and (r["basis"] != "inferred"
                                             or "IR-29" not in r["rules"].split()):
             problems.append(f"{r['id']}: a Myrrhbearers' Gospel rests on IR-29")
+        if r["kind"] == "healing" and r["rules"].split() != ["IR-32"]:
+            problems.append(f"{r['id']}: a Healing Gospel gives way by IR-32")
         if not r["lines"] or not r["citation"]:
             problems.append(f"{r['id']}: no lines or citation")
+        page = int(r["lines"][1:4])
+        if r["source"] not in SOURCES or (r["source"] == "zhamagirk") != (179 <= page <= 452):
+            problems.append(f"{r['id']}: source {r['source']!r} for lines {r['lines']}")
         seen[(r["kind"], r["extent"], r["evangelist"])] += 1
     for k, n in seen.items():
         if n > 1:
@@ -242,7 +252,8 @@ def entry(r: dict) -> dict:
             "mid_verse": [MID_VERSE_FLAGS[f] for f in r["flags"].split(",") if f],
             "alignment": {"en": _ranges(r["kjv"], r["kjv_fit"], "kjv"),
                           "hy": _ranges(r["ne"], r["ne_fit"], "ne")},
-            "extent": r["extent"], "source": SOURCE, "lines": r["lines"].split("; ")}
+            "extent": r["extent"], "source": r["source"],
+            "text_lines": r["lines"].split("; ")}
 
 
 def projection(rows: list[dict] | None = None) -> dict:

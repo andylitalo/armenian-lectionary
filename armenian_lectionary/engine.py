@@ -3782,9 +3782,10 @@ def _serve_office_gospels(services: list, readings_list: list, observance_ids: l
 
     The Myrrhbearers' Gospel heads the morning's ``items``: the office reads it after its
     «Հարց», before any reading, psalm or other item the print gives the morning (Palm
-    Sunday, p471.046-053; Easter, p483.009-027; the Presentation, p463.044-051). On
-    January 5, 6 and 13 the print reads it after the day's first morning Gospel, and it
-    follows that reading (``OfficeGospels.myrrhbearers_after``). The Healing Gospel ends
+    Sunday, p471.046-053; Easter, p483.009-016; the Presentation, p463.044-051). On
+    January 5 and 6 the print reads it after the day's first morning Gospel, and January
+    13, whose morning runs in January 6's order, follows January 6: there it follows that
+    reading (``OfficeGospels.myrrhbearers_after``). The Healing Gospel ends
     them: it is read after Psalm 112, in the place of a morning Gospel, and is served only
     where the day has none. A Sunday with no ``morning`` group gets one (:func:`_new_group_place`). Items are
     ``{type: "office_gospel", index, part: None, basis}``; nothing else moves, and

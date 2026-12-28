@@ -50,6 +50,9 @@ FORMS = {
     ("healing", "sunday", "whole", "mark"): (3739, 163),
     ("healing", "sunday", "whole", "matthew"): (3743, 168),
 }
+# The Myrrhbearers' Gospel by Evangelist, every form (IR-29).
+EVANGELISTS = {"john": (6924, 306), "luke": (7961, 353), "mark": (8141, 361),
+               "matthew": (7532, 334)}
 # What a Sunday reads: both, the Myrrhbearers' only, or neither.
 READS = {("healing", "myrrhbearers"): (15459, 686), ("myrrhbearers",): (15099, 668),
          (): (1218, 54)}
@@ -134,16 +137,22 @@ class TestTheRegister(unittest.TestCase):
                 # Lines of the 1915 PDF: the Ժամագիրք's scans 179-452, or the Տօնացոյց's.
                 for piece in r["lines"].split("; "):
                     self.assertRegex(piece, r"^p\d{3}\.\d{3}-(\d{3}\.)?\d{3}$")
+                    start, end = piece.split("-")
+                    if "." in end:       # a range on one page is written p304.013-047
+                        self.assertNotEqual(start[:4], f"p{end[:3]}", piece)
                 page = int(r["lines"][1:4])
                 if r["id"] == "myrrhbearers_matthew_burial":
-                    self.assertEqual(page, 466)      # the Ժամագիրք prints no Matthew burial
+                    # The Ժամագիրք prints no Matthew burial: the Տօնացոյց's.
+                    self.assertEqual((page, r["source"]), (466, "tonatsooyts"))
                 else:
                     self.assertTrue(179 <= page <= 452, page)
+                    self.assertEqual(r["source"], "zhamagirk")
                 self.assertTrue(r["note"] and r["days"])
 
     def test_the_spans_follow_the_1915_book(self):
-        # Decision 4 (2026-12-27); Mark's division is the Տօնացոյց's (p483.029-031,
-        # p483.043-044): open question 1 of the PR.
+        # The maintainer's decision, 2026-12-27. Mark's division is printed in both 1915
+        # books: the Ժամագիրք's paragraph break at p280.027/028, the Տօնացոյց's
+        # p483.043-045 and p483.029-031. Matthew's burial part is IR-30.
         cites = {r["id"]: r["citation"] for r in self.rows}
         self.assertEqual(cites, {
             "myrrhbearers_matthew": "Matthew 28.1-20",
@@ -224,6 +233,11 @@ class TestEverySunday(unittest.TestCase):
                 reads_[kinds] += 1
                 if not got:
                     none_[r["ObservanceIds"][0]] += 1
+        for k, (whole, recent) in EVANGELISTS.items():
+            self.assertEqual(sum(n for f, n in forms.items()
+                                 if f[0] == "myrrhbearers" and f[3] == k), whole, k)
+            self.assertEqual(sum(n for f, n in forms_.items()
+                                 if f[0] == "myrrhbearers" and f[3] == k), recent, k)
         self.assertEqual(dict(forms), {k: v[0] for k, v in FORMS.items()})
         self.assertEqual(dict(forms_), {k: v[1] for k, v in FORMS.items()})
         self.assertEqual(dict(reads), {k: v[0] for k, v in READS.items()})
@@ -258,10 +272,13 @@ class TestEverySunday(unittest.TestCase):
                                      d)
 
     def test_the_healing_gospel_gives_way(self):
-        # To a morning Gospel of the Տօնացոյց's, and on a dominical or Cross feast; and
-        # every Sunday of one of those has a morning Gospel, so the feast list, «Գալստեան»
-        # and «Տնօրէնութեան» with it, changes no served day.
+        # To a morning Gospel of the Տօնացոյց's (IR-32), and on a dominical or Cross feast;
+        # and every Sunday of one of those has a morning Gospel, so the feast list,
+        # «Գալստեան» and «Տնօրէնութեան» with it, changes no served day. IR-32's yield: the
+        # Sundays without the Healing Gospel that are not a dominical or Cross feast, by
+        # season (Lent, the Fifty Days, the rest).
         yields = OfficeGospels.load().yields_to
+        ir32, ir32_ = Counter(), Counter()
         for d, (r, _) in self.days.items():
             refs = r["ReadingsRefs"]
             morning = next((g for g in r["Services"] if g["id"] == "morning"), {"items": []})
@@ -272,6 +289,13 @@ class TestEverySunday(unittest.TestCase):
             if yields & set(r["ObservanceIds"]) or "presentation_of_our_lord" in r[
                     "ObservanceIds"]:
                 self.assertTrue(gospels, d)
+            if not healing and not yields & set(r["ObservanceIds"]):
+                season = og.form((d - engine.calculate_gregorian_easter(d.year)).days)
+                ir32[season] += 1
+                if 2001 <= d.year <= 2027:
+                    ir32_[season] += 1
+        self.assertEqual(dict(ir32), {"burial": 3654, "resurrection": 3045, "whole": 4657})
+        self.assertEqual(dict(ir32_), {"burial": 162, "resurrection": 135, "whole": 205})
 
     def test_where_the_print_cites_it_it_is_a_reading(self):
         for d, (r, _) in self.days.items():
@@ -309,7 +333,8 @@ class TestTheDays(unittest.TestCase):
 
     def morning(self, d, language="en"):
         """The day's morning items as ``office_gospel citation`` (``*`` and its basis) or
-        a reading's printed citation, and the result."""
+        a reading's printed citation, and the result. Items of type ``psalm`` (#167) are
+        left out: these tests pin the Gospels' places among the readings."""
         r = engine.compute_armenian_lectionary(d, language)
         g = next((g for g in r["Services"] if g["id"] == "morning"), {"items": []})
         out = []
@@ -319,6 +344,8 @@ class TestTheDays(unittest.TestCase):
                 out.append(f"*{x['citation']} {x['kind']} {it['basis']}")
             elif it["type"] == "reading":
                 out.append(r["ReadingsRefs"][it["index"]]["printed"])
+            elif it["type"] == "psalm":
+                continue
             else:
                 out.append(it["type"])
         return out, r
@@ -348,10 +375,10 @@ class TestTheDays(unittest.TestCase):
         self.assertEqual(list(luke), ["book", "start_chapter", "start_verse", "end_chapter",
                                       "end_verse", "citation", "printed", "kind", "ranges",
                                       "mid_verse", "alignment", "id", "extent", "source",
-                                      "lines"])
+                                      "text_lines"])
         self.assertEqual((luke["id"], luke["citation"], luke["printed"], luke["mid_verse"]),
                          ("healing_luke", "Luke 9.37-44", "Luke 9.37-44", ["end"]))
-        self.assertEqual((luke["source"], luke["lines"], luke["extent"]),
+        self.assertEqual((luke["source"], luke["text_lines"], luke["extent"]),
                          ("zhamagirk", ["p305.012-043"], "whole"))
         self.assertEqual(luke["alignment"][0]["end_verse"], 43)                 # KJV 9.43a
         self.assertEqual(hy["OfficeGospels"][1]["alignment"][0]["end_verse"], 44)   # NE
@@ -438,7 +465,7 @@ class TestTheDays(unittest.TestCase):
                                    "*John 19.38-20.18 myrrhbearers inferred", "Luke 1.1-25"])
         got, _ = self.morning(datetime.date(2025, 1, 5))      # p550.015-021
         self.assertEqual(got, ["Luke 1.26-38", "*John 19.38-20.18 myrrhbearers inferred"])
-        got, _ = self.morning(datetime.date(2002, 1, 13))     # as January 6, p459.051
+        got, _ = self.morning(datetime.date(2002, 1, 13))     # January 6's order, p459.046-057
         self.assertEqual(got, ["Luke 2.8-14", "Luke 2.15-20",
                                "*Luke 23.50-24.12 myrrhbearers inferred", "Luke 3.1-4.13"])
         # The Presentation reads it after the Hart, before the morning (p463.044-051).

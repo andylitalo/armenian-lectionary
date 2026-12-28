@@ -23,7 +23,7 @@ that governs it.
 | [`sources/tonatsooyts-packed-saint-pools.md`](sources/tonatsooyts-packed-saint-pools.md) | Տօնացոյց, pp. 461–462, 526, 556, 574 | When one printed line carries several canons **and when it must not**: preface Sixth's abbreviation warrant and the clause that conditions it, the variable gap that causes packing (p. 526, stated of the autumn interval), and the book unpacking a pair by hand (p. 574). The rule behind `engine._drop_owned_companions`. |
 | [`sources/great_paschal_cycle_index.md`](sources/great_paschal_cycle_index.md) | Տօնացոյց, p. 637 (printed page number; p. 641 of the scanned PDF) | The 532-year year-letter table: Taregir decoded as a **Julian** Easter-date code (closed form in `dev/paschal_index.py`, validated 171/171). Why it is not a Gregorian year-key, and how a Julian source transfers to the Gregorian engine via Easter-offset. |
 | [`sources/scan-pages.md`](sources/scan-pages.md) | Տօնացոյց, scan pp. 453–643 (page images) | Where a line id's page, the scanned PDF's, and the number printed on the page diverge in the 1915 Jerusalem printing: printed = scan − 4 on every numbered page, the 27 pages that print no number, and the two leaves scanned out of order. Other printings number pages differently (#89). |
-| [`sources/inferred-rules.md`](sources/inferred-rules.md) | Տօնացոյց, where it states no rule | Every rule the engine follows that the print does not print (IR-0 to IR-31; IR-8 withdrawn, IR-9 held, IR-27 proposed, IR-28 held by the psalms, #167): the rule, why it is not printed, its basis in the book and outside it, where it is applied, what would overturn it, and its status. |
+| [`sources/inferred-rules.md`](sources/inferred-rules.md) | Տօնացոյց, where it states no rule | Every rule the engine follows that the print does not print (IR-0 to IR-32; IR-8 withdrawn, IR-9 held, IR-27 proposed, IR-28 held by the psalms, #167): the rule, why it is not printed, its basis in the book and outside it, where it is applied, what would overturn it, and its status. |
 | [`sources/unresolved-conflicts.md`](sources/unresolved-conflicts.md) | Տօնացոյց, the Օրացոյցներ, the Ճաշոց, the Companion, sacredtradition.am | The questions the print leaves open and the sources answer differently, each with the print's text, every source's practice, what is served and what would settle it; and the engine's departures from each source, case by case. |
 | [`sources/calendar-checks.md`](sources/calendar-checks.md) | the official Օրացոյցներ | The targeted calendar checks behind 2.2.0's decisions and several inferred rules. |
 | [`sources/tonatsooyts-reading-services.md`](sources/tonatsooyts-reading-services.md) | Տօնացոյց, Vol. I, pp. 457–551 (Phase 11 OCR, with line ids) | Which service each reading belongs to (3.0.0, issue #80): the `service`, `part` and `hour` fields, the test that separates a service from a part, the vocabulary and its English names, readings the book says are "the morning's" (and what "Book" covers there), the seven readings the print appoints that are not scripture (served by reference in `NonScriptureReadings` and as `Services` items; #135), and the mapping to clients. |
@@ -134,10 +134,11 @@ the Sunday morning office can read:
 | `tones` | the tones it is read in (the key is `Mode.Number % 4`); printed for the Healing Gospels, IR-29 for the Myrrhbearers' |
 | `citation`, `flags` | the citation served (the 1895's numbering) and its mid-verse flags, as in `print-alignment.tsv` |
 | `kjv`, `kjv_fit`, `ne`, `ne_fit` | its ranges and fits in the KJV's and Nor Ejmiatsin's numbering, as in `print-alignment.tsv`; checked against that register's entries |
-| `lines` | where the 1915 PDF prints the passage: the Ժամագիրք's lines, or the Տօնացոյց's where the Ժամագիրք prints none; served |
+| `source` | the book that prints the passage: `zhamagirk`, or `tonatsooyts` where the Ժամագիրք prints none; served |
+| `lines` | where that book prints the passage, in the 1915 PDF's line ids (the Ժամագիրք's from the research OCR); served as `text_lines` |
 | `tonatsooyts` | where the Տօնացոյց prints the same span; not served |
 | `days` | the Sundays it is read on; not served |
-| `basis`, `rules` | the `basis` of its items (`inferred` or `rubric`) and the inferred rules it rests on; `rules` not served |
+| `basis`, `rules` | the `basis` of its items (`inferred` or `rubric`) and the inferred rules it rests on (the Healing rows name IR-32, where it gives way); `rules` not served |
 | `note` | the evidence, and where the Companion differs; not served |
 
 ### Per-year observance tables

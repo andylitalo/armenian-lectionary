@@ -10,16 +10,19 @@ not cite:
   3 Mark, 0 Matthew. In Lent, from the Bun Barekendan through Palm Sunday, only its burial
   part is read (printed, p466.047-048, p471.047-049; Matthew's is 27.57-61, IR-30); at
   Easter and on the Sundays of the Fifty Days its resurrection part, or Matthew's in full
-  (printed, p483.010-015; Pentecost included, IR-31);
+  (printed, p483.010-015; Pentecost included, IR-31). Luke's, John's and Mark's two parts
+  are the Ժամագիրք's own paragraphs;
 - **the Healing Gospel** («աւետարան բժշկութեան», p304.010-306.013), after Psalm 112, by the
-  tone labels printed beside each of the four, with the same key. It gives way to a morning
-  Gospel the Տօնացոյց prints for the day and on the dominical feasts and the feasts of
-  the Cross (p304.010-012, p232.064-070, p216.010).
+  tone labels printed beside each of the four, with the same key. On the dominical feasts
+  the day's own readings are read instead (printed, p304.010-012; the feasts, p232.064-070).
+  That it also gives way to any morning Gospel the Տօնացոյց prints for the day, and on the
+  feasts of the Cross (p216.010), is inferred rule IR-32.
 
 They are never entries of ``ReadingsList`` or ``ReadingsRefs``, which bahk persists entry by
 entry. The engine serves them as a top-level ``OfficeGospels`` list and, at the head of the
 day's ``morning`` group (the Myrrhbearers'; after the day's first morning Gospel on January
-5, 6 and 13, ``myrrhbearers_after``) or at its end (the Healing), an item ``{type:
+5 and 6, as printed, and on January 13, which runs in January 6's order:
+``myrrhbearers_after``) or at its end (the Healing), an item ``{type:
 "office_gospel", index, part, basis}``. Where the Տօնացոյց cites the day's Myrrhbearers'
 Gospel itself (Easter's John 20.1-18, the Bun Barekendan's Matthew 27.57-61), it is the
 day's reading already and no ``office_gospel`` is added.
@@ -27,7 +30,9 @@ day's reading already and no ``office_gospel`` is added.
 An entry carries ``ReadingsRefs``' keys (the 1895's numbering, ``printed``, ``ranges``,
 ``mid_verse``, ``alignment`` in the language's Bible), then ``id``, ``kind``
 (``myrrhbearers`` or ``healing``), ``extent`` (``whole``, ``burial`` or ``resurrection``),
-``source`` (``zhamagirk``) and ``lines`` (where the 1915 PDF prints the passage, by line id).
+``source`` (the book that prints the passage: ``zhamagirk``, or ``tonatsooyts`` for the
+Bun Barekendan's Matthew 27.57-61) and ``text_lines`` (where the 1915 PDF prints it, by line
+id; the Ժամագիրք's ids are the research OCR's and may move by a line or two).
 
 The data are the projection of the reviewed register ``docs/sources/office-gospels.tsv``,
 written by ``python -m dev.print_pass.office_gospels``. The file degrades to empty if
@@ -47,7 +52,7 @@ OFFICE_GOSPELS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
 # The keys of a served entry, in order: ReadingsRefs' keys, then the five of its own.
 _KEYS = ("book", "start_chapter", "start_verse", "end_chapter", "end_verse", "citation",
          "printed", "kind", "ranges", "mid_verse", "alignment",
-         "id", "extent", "source", "lines")
+         "id", "extent", "source", "text_lines")
 
 # The Myrrhbearers' Gospel's form by the Sunday's distance from Easter: the burial part
 # from the Bun Barekendan (Easter-49) through Palm Sunday (Easter-7); the resurrection part
@@ -121,19 +126,19 @@ class OfficeGospels:
         if date.weekday() != 6 or not self.entries:
             return []
         tone = mode_number % 4
+        ids = list(observance_ids)
         morning = list(morning)
         cited = {c for c, _ in morning}
         found = []
         myrrh = self.myrrhbearers.get(form((date - easter).days), {}).get(tone)
         own = self.entries[myrrh]["printed"] if myrrh else None
         if myrrh and own not in cited:
-            ids = list(observance_ids)
             after = next((self.myrrhbearers_after[i] for i in ids
                           if i in self.myrrhbearers_after
                           and self.myrrhbearers_after[i] in cited), None)
             found.append(Placement(myrrh, "inferred", "first", after))
         healing = self.healing.get(tone)
         gospel = any(k == "gospel" and c != own for c, k in morning)
-        if healing and not gospel and not (self.yields_to & set(observance_ids)):
+        if healing and not gospel and not (self.yields_to & set(ids)):
             found.append(Placement(healing, "rubric", "last"))
         return found
