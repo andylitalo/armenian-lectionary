@@ -10,7 +10,7 @@
 ``service`` it is read in, the ``part`` of that service where the book names one with
 readings of its own, the ``hour`` the book says the service starts, and the ``rubric`` line
 that sets its service and hour (``part_rubric``: its part). ``rule`` says what sets the
-service: ``rubric``, ``items``, ``default`` or ``reread``. ``day`` is the line that opens
+service: ``rubric``, ``office_items``, ``default`` or ``reread``. ``day`` is the line that opens
 the printed day the reading belongs to. ``note`` says why where a row needs it, and names
 each inferred rule the row's service or part rests on, «inferred rule IR-n: …»
 (``inferred_rules``; ``docs/sources/inferred-rules.md``). It is
@@ -31,7 +31,7 @@ The rules, in the order the text is read (the book's order: ``BOOK_PLACE``):
 - a day's heading (a weekday, an ordinal day or a canon's title at the start of a line, and
   ``DAY_STARTS``) clears the service. A reading after a heading and before any service word
   is ``morning`` if a morning-office item comes first («ահ.», «Հարց», «Մեծ.», «Մկք.»,
-  «Իւղաբերից աւետարան»; rule ``items``), else ``midday`` (rule ``default``). Such an item
+  «Իւղաբերից աւետարան»; rule ``office_items``), else ``midday`` (rule ``default``). Such an item
   after the night or the evening starts the morning. But where the day then prints a Liturgy's Apostle or Alleluia and no
   «Ճաշու» or «Առաւօտու» follows, those readings are ``midday`` (rule ``default``);
 - parts: «՚ի թափօր» opens the ``procession``; Psalm 129 («ՃԻԹ») opens the ``requiem``,
@@ -62,7 +62,12 @@ Fifty Days. By the print, too (``nine_days``, p524.087-093), the Assumption's fo
 seventh days read the feast's morning Gospel at the morning office and its Midday's Book and
 Gospel at the Midday, once each, with none of the feast's other services. Inferred rule
 IR-17 (``ir17``) puts Palm Sunday's John 12.44-50, which the
-print does not give the day, at the Opening of the Doors (basis ``inferred``).
+print does not give the day, at the Opening of the Doors (basis ``inferred``). Inferred
+rule IR-26 (``ir26``) reads a feast of the Mother of God's readings again at the Midday on
+the days inferred rule IR-18 reads it alone (basis ``inferred``), after the day's last
+reading; where no observance id tells such a day from one that reads more after the feast,
+the projection marks the extra ``last``. ``after_pairing`` applies these rules, for this
+module and for ``own_days``.
 ``service_catalog.json`` is the projection of ``docs/sources/service-catalog.tsv``.
 """
 from __future__ import annotations
@@ -408,6 +413,58 @@ def ir17(ids, readings, paired: list, register: Register) -> list:
             if c == IR17_READING and r is None else r for c, r in zip(readings, paired)]
 
 
+# Inferred rule IR-26 (docs/sources/inferred-rules.md#ir-26): on the days inferred rule IR-18
+# reads a feast of the Mother of God alone (the Birth of the Virgin, the Presentation of the
+# Virgin or the Conception on a Saturday; the Conception on a Monday, Tuesday or Thursday),
+# the Midday reads the feast's readings again, all of them ("Book" includes the Epistle:
+# docs/sources/tonatsooyts-reading-services.md). The canons' Midday rubric reads "the day's
+# Book" («Եւ ապա զաւուր գիրքն կարդա», p527.086, p546.017; «Սաղմոս, գիրք եւ աւետարան, ըստ
+# աւուր պատշաճին», p543.040-041), and IR-18 decides there is none on these days; the
+# Ճաշոց reads the morning's Book and Gospel there (Ճաշոց PDF p655.071-072, p746.082-083,
+# p770.049-051), and the Օրացոյցներ cite the feast's readings at the Liturgy. A day is one
+# of IR-18's where every reading it serves is paired with the feast's printed day. The
+# repeats are extras after the day's last reading: ``line`` the canon's Midday rubric,
+# ``of`` the reading's own row, basis "inferred". The feast's rows name the rule in their
+# note. observance id -> (the feast's printed day, its canon's Midday rubric line, IR-18's
+# days for it, as the note names them).
+IR26_FEASTS = {
+    "feast_of_the_birth_of_st_mary": ("p527.062", "p527.086", "Sep 8 is a Saturday"),
+    "presentation_of_the_holy_mother": ("p543.010", "p543.040", "Nov 21 is a Saturday"),
+    "feast_of_the_conception_of_st_mary": (
+        "p545.082", "p546.017", "Dec 9 is a Monday, Tuesday, Thursday or Saturday"),
+}
+
+
+def ir26(ids, readings, paired: list, extras: list) -> tuple[list, list]:
+    """``(paired, extras)`` with IR-26 applied to a kind of day with ``ids`` that reads
+    ``readings``: where one of ``IR26_FEASTS`` is read alone, its readings read again at the
+    Midday; unchanged on any other day."""
+    feast = [f for f in IR26_FEASTS if f in ids]
+    if not feast:
+        return paired, extras
+    day, rubric, _ = IR26_FEASTS[feast[0]]
+    if not paired or any(r is None or r.day != day for r in paired):
+        return paired, extras                  # the feast is not read alone
+    if any(r.service != "morning" for r in paired):
+        raise ValueError(f"IR-26: the feast {feast[0]} is not read at the morning office on "
+                         f"{sorted(ids)}")
+    last = len(readings) - 1
+    again = [(replace(r, line=rubric, service="midday", part="", hour=None, reread=True,
+                      repeat_of=r.line, rule="inferred"), c, last)
+             for c, r in zip(readings, paired)]
+    return paired, extras + again
+
+
+def after_pairing(ids, readings, paired: list, extras: list,
+                  register: Register) -> tuple[list, list]:
+    """``Register.pair_day``'s ``(paired, extras)`` for a kind of day with ``ids`` that reads
+    ``readings``, with the rules applied after the pairing: ``ir16``, ``fifty_days``,
+    ``nine_days``, ``ir17`` and ``ir26``."""
+    paired, extras = nine_days(ids, *fifty_days(ids, *ir16(ids, paired, extras)))
+    paired = ir17(ids, readings, paired, register)
+    return ir26(ids, readings, paired, extras)
+
+
 # Inferred rule IR-20 (docs/sources/inferred-rules.md#ir-20): Palm Sunday's two Song of
 # Songs readings are served as the Ճաշոց's excerpts (print-alignment.tsv), not as the
 # printed spans: the morning's «Բ. 8 … վ. Զ. 11», which the print marks as gathered
@@ -445,13 +502,14 @@ def _either(names: list[str]) -> str:
 
 def inferred_rules(row: dict, part_by_ir15: bool = False) -> list[tuple[str, str]]:
     """The inferred rules (``docs/sources/inferred-rules.md``) a register row's service or
-    part rests on, each with what it decides for the row, and IR-20 and IR-21, which decide
-    the reading itself (its excerpts), not its service. The row's note names them.
+    part rests on, each with what it decides for the row (IR-26: that it is read again,
+    at Midday), and IR-20 and IR-21, which decide the reading itself (its excerpts), not
+    its service. The row's note names them.
     ``part_by_ir15``: the row is a reading of a part (a procession, a requiem) that the
     draft's ``andastan`` event leaves in that part (``Assigned.part_by_ir15``)."""
     out = []
     reread = row["rule"] == "reread"
-    if row["rule"] == "items":
+    if row["rule"] == "office_items":
         out.append(("IR-13", "the service"))
     elif row["rule"] == "default":
         out.append(("IR-14", "the service"))
@@ -469,6 +527,9 @@ def inferred_rules(row: dict, part_by_ir15: bool = False) -> list[tuple[str, str
     if row["line"] == IR17_DOOR_GOSPEL and not reread:
         out.append(("IR-17", "Palm Sunday's John 12.44-50 is read after it, in its service "
                              "and part"))
+    ir26 = {day: when for day, _, when in IR26_FEASTS.values()}
+    if row["day"] in ir26 and not reread:
+        out.append(("IR-26", f"read again at Midday when {ir26[row['day']]}"))
     if row["line"] in IR20_CENTOS and not reread:
         out.append(("IR-20", "the reading, served as the Ճաշոց's excerpts, not the service"))
     if row["line"] in IR21_EXCERPTS and not reread:
@@ -531,7 +592,7 @@ class Assigned:
     hour: int | None
     rubric: str         # the line that sets the service and hour ("" for a default)
     day: str
-    basis: str          # rubric, items or default: what sets the service
+    basis: str          # rubric, office_items or default: what sets the service
     part_rubric: str = ""   # the line that sets the part
     # A reading of an open part (a procession, a requiem) printed before the last psalm
     # before the signing of the fields, or with no psalm after the part opens: IR-15 keeps
@@ -565,7 +626,7 @@ class _State:
             a = Assigned(self.service, self.part, self.hour, self.rubric, self.day, "rubric",
                          self.part_line)
         elif self.items:
-            a = Assigned("morning", self.part, None, self.items, self.day, "items",
+            a = Assigned("morning", self.part, None, self.items, self.day, "office_items",
                          self.part_line)
             self.by_items.append(a)
         else:
@@ -925,9 +986,8 @@ def paired_days(days: dict, register: Register | None = None) -> dict:
     own = owners(days, register)
     out = {}
     for (readings, ids) in days:
-        paired, extras = nine_days(ids, *fifty_days(
-            ids, *ir16(ids, *register.pair_day(readings, ids, own))))
-        paired = ir17(ids, readings, paired, register)
+        paired, extras = after_pairing(ids, readings, *register.pair_day(readings, ids, own),
+                                       register)
         out[(readings, ids)] = _entries(readings, paired, extras)
     found = declined(out, days)
     unstated = {(ids, c) for (readings, ids) in days for i, c, v in out[(readings, ids)]
@@ -1011,33 +1071,53 @@ def projection(paired: dict) -> dict:
         else:
             raise ValueError(f"no observance ids tell the services of {c} apart")
         rules[c] = out
-    extras_occ: dict[str, list] = defaultdict(list)
+    extras_occ: dict[str, list] = defaultdict(list)   # key -> (ids, after is last)
     for (readings, ids), entries in paired.items():
         seen = Counter()
         prev = None
         for index, c, value in entries:
             if index is None:
                 key = json.dumps({"citation": c, "after": prev, **value}, sort_keys=True)
-                extras_occ[key].append(frozenset(ids))
+                extras_occ[key].append((frozenset(ids), _is_last(readings, prev)))
             else:
                 prev = [c, seen[c]]
                 seen[c] += 1
     extras = []
     for key in sorted(extras_occ):
         x = json.loads(key)
-        mine = extras_occ[key]
-        others = []
+        mine = [ids for ids, _ in extras_occ[key]]
+        others, others_last = [], []
         for (readings, ids), entries in paired.items():
             if key in _extra_keys(entries):
                 continue
             if x["citation"] in readings and (x["after"] is None
                                               or x["after"][0] in readings):
                 others.append(frozenset(ids))
-        for cond in _separate(mine, others):
+                if _is_last(readings, x["after"]):
+                    others_last.append(frozenset(ids))
+        try:
+            conds = _separate(mine, others)
+        except ValueError:
+            # No observance ids tell these days from days that read the same readings and
+            # more (IR-26: the Conception on a Thursday or Saturday, read alone, from the
+            # Friday, which reads the day's pair after it): the extra is read only where its
+            # ``after`` is the day's last reading.
+            if not all(last for _, last in extras_occ[key]):
+                raise
+            conds = [{**cond, "last": True} for cond in _separate(mine, others_last)]
+        for cond in conds:
             extras.append({**cond, **x})
     extras.sort(key=lambda x: (_ordinal(_start(x["line"])),
                                _ordinal(_start(x["of"])) if "of" in x else 0))
     return {"rules": rules, "extras": extras}
+
+
+def _is_last(readings, after) -> bool:
+    """True if ``after`` (citation, occurrence) is the last of ``readings``."""
+    if after is None:
+        return False
+    places = [i for i, c in enumerate(readings) if c == after[0]]
+    return len(places) > after[1] and places[after[1]] == len(readings) - 1
 
 
 def _rules_for(by_value: dict, default: str) -> list[dict]:

@@ -174,7 +174,8 @@ def gather(paths: list[Path]) -> tuple[list[str], dict, dict]:
 def midday(e: dict) -> str:
     """The engine's Midday readings for a day (all its readings if no service is given)."""
     mid = [s for s in e.get("Services") or [] if s["id"] == "midday"]
-    idx = [x["index"] for s in mid for x in s["readings"]] or range(len(e["ReadingsRefs"]))
+    idx = [x["index"] for s in mid for x in s["items"]
+           if x["type"] == "reading"] or range(len(e["ReadingsRefs"]))
     return "; ".join(e["ReadingsRefs"][j]["printed"] for j in idx)
 
 

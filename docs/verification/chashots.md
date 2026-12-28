@@ -19,7 +19,7 @@ licensing is settled, so its text is not quoted here: only its line ids and vers
 | Canon | Ճաշոց | The Տօնացոյց | Agrees? | The engine |
 |---|---|---|---|---|
 | The Birth of the Virgin (Sep 8) | The canon's Midday rubric adds that on a Saturday the morning's Book and Gospel are read (PDF p.655, printed 229) | The Midday closes with «Եւ ապա զաւուր գիրքն կարդա», "and then read the day's Book" (p527.084–086) | Yes, on every weekday | The feast's four, then the day's pair |
-| The Conception of the Virgin (Dec 9) | The canon's Midday rubric (PDF p.769, the rubric on the following page) names Thursday, Saturday, Monday and Wednesday (printed p.344), in the maintainer's reading. On a Wednesday the feast would be read alone | The same rubric, with no weekday excepted (p546.015–017); a Wednesday in St. James of Nisibis's fast has its own Midday pair (p546.051–056) | **No**, on a Wednesday | Since 2026-12-23 the feast's four alone on a Wednesday, by inferred rule IR-19 (`../sources/inferred-rules.md`), which reads the rubric as the Ճաշոց does there; before, the Wednesday's pair after them (`../sources/unresolved-conflicts.md` §7) |
+| The Conception of the Virgin (Dec 9) | The canon's Midday rubric (PDF p.769, the rubric on the following page) names Thursday, Saturday, Monday and Wednesday (printed p.344), in the maintainer's reading. On a Wednesday the feast would be read alone | The same rubric, with no weekday excepted (p546.015–017); a Wednesday in St. James of Nisibis's fast has its own Midday pair (p546.051–056) | **No**, on a Wednesday | On a Wednesday the feast's four, then the Wednesday's pair, by the Տօնացոյց's rubric (`../sources/unresolved-conflicts.md` §7). Inferred rule IR-19 read the feast alone there, as the Ճաշոց does, from 2026-12-23 until it was withdrawn on 2026-12-27. On a Monday, Tuesday, Thursday or Saturday the feast alone (IR-18), its readings read again at Midday (IR-26) |
 | The Holy Forefathers | One Genesis heading «Ընթերցուածս ՚ի Ծննդոց։ Գլ. Դ. 1։» over ten excerpts: 4.1-8, 5.3-11, 5.23-24, 5.32, 9.28-29, 14.14-20, 25.7-11, 35.27-29, 49.32-50.13 (the 1895 numbering) and 50.24-26. Then Numbers 20.23 to «…տունն Իսրայէլի», Deuteronomy 34.5-12 and Joshua 24.29-33. Then 1 Samuel «Գլ. ԺԵ. 34»: 15.34, 15.35 to «…ի վերայ Սաւուղայ», and 25.1 to «…յԱրիմաթեմ». PDF p.594 for the Genesis heading, as the Companion cites it; printed pp.168–171, read from the maintainer's copy | Genesis «Դ. 1 – Ծ. 26», marked «Քաղուածոյ է ընթերցուածս», "this reading is excerpted" (p518.008–010). 1 Samuel «ԺԵ. 34. Եւ գնաց սամուէլ. վ. ԺԶ. 13. յարիմաթեմ» (p518.016–017): one run to the anointing of David, whose last verse, 16:13, ends «…գնաց յԱրիմաթեմ» | Genesis: yes. The print gives the excerpts' outer verses and says the reading is excerpted. 1 Samuel: yes, once the print's «ԺԶ. 13» is read as the compiler's misprint for 25.1. The opening and the last word are the same. The line image reads ԺԶ clearly, so this is an inference from the print's own evidence, not a slip seen on the page (`tonatsooyts-errata.md` §1) | The readings sacredtradition.am serves, which are the Ճաշոց's (decided 2026-12-11; 1 Samuel 2026-12-18), one entry per excerpt: inferred rule IR-21 (`../sources/inferred-rules.md`) |
 | Wednesday of Pentecost week | «Պօղոսի առաքելոյն ՚ի Գաղատացւոց թղթոյն է ընթերցուածս. Գլ. Դ. 1», from «Զայս ասեմ. ցորքան ժամանակս ժառանգն տղայ է» to «…եւ ժառանգ Աստուծոյ»: Galatians 4.1-7. PDF p.501, printed 75 | «Գաղ. Գ. 1. Զայս ասեմ. վ. 7. ժառանգ աստուծոյ» (p505.022–024): chapter Գ (3), with chapter 4's opening and closing words | Yes, once the print's Գ is read as the misprint for Դ (`tonatsooyts-errata.md` §1) | Galatians 4.1-7 (`dev/source_corrections.CITATION_CORRECTIONS`) |
 | Saturday of Pentecost week | «ըստ Ղուկասու. Գլ. Դ. 14», from «Եւ դարձաւ Յիսուս զօրութեամբ Հոգւոյն ՚ի Գալիլեա» to «…՚ի բերանոյ նորա»: Luke 4.14-22. PDF pp.508–509, printed 82–83 | «Ղուկ. Գ. 14. Եւ դարձաւ յիսուս. վ. 22. ՚ի բերանոյ նորա» (p506.023–025): chapter Գ (3), with chapter 4's words | Yes, as for Galatians | Luke 4.14-22 (`dev/source_corrections.CITATION_CORRECTIONS`) |
@@ -34,9 +34,12 @@ The Wednesday difference was the only one found to 2026-12-18; §1a adds a secon
 Palm Sunday's door Gospel (the last row) a third. On the Wednesday, both 2020 calendars also read
 the feast alone on 2020-12-09 (`oratsoyts.md` §5.4, decision 11), and so does the Armenian
 Liturgical Companion (`../sources/inferred-rules.md`, IR-8; `../sources/unresolved-conflicts.md`
-§7). Until 2026-12-23 the engine followed the Տօնացոյց's rubric there, because the rubric
-names no exception. The maintainer then adopted inferred rule IR-19: the print does not
-speak to the Wednesday, and the Ճաշոց and the calendars agree, so the feast is read alone.
+§7). The engine follows the Տօնացոյց's rubric there, because the rubric names no exception.
+From 2026-12-23 the maintainer had it read the feast alone, by inferred rule IR-19, since
+the print does not speak to the Wednesday and the Ճաշոց and the calendars agree. IR-19 was
+withdrawn on 2026-12-27: the maintainer follows the print's rubric and Etchmiadzin 2026,
+which reads the Wednesday's pair (`oratsoyts.md` §9.4), so the Ճաշոց's Wednesday is recorded
+here as a difference, not served.
 
 In the Galatians, Luke and Great Thursday rows the Ճաշոց agrees with the print once a
 misprinted number is corrected. Galatians, Luke and Hebrews were read in the Companion's
@@ -101,24 +104,42 @@ names no pieces, and for the Midday reading it prints a plain span. Elsewhere th
 governs where it is clear; for Nune and Mane it is, so the Ճաշոց's text is recorded here
 and not served.
 
-## 1b. The four canons behind the inferred rules (read 2026-12-22)
+## 1b. The canons behind the inferred rules (read 2026-12-22; the Presentation of the Virgin, 2026-12-27)
 
 Read in the machine draft, and for the Conception's rubric on the page image of the full
 scan. Line ids are the Ճաշոց's. Where the Տօնացոյց is silent, the Ճաշոց is too. The two
-Midday rubrics add weekday exceptions the Տօնացոյց does not print. The Birth's Saturday
-agrees with what the engine serves (IR-18); the Conception's Wednesday, the difference in
-§1, is served as the Ճաշոց reads it since 2026-12-23 (IR-19).
+Midday rubrics of the Mother of God's three feasts add weekday exceptions the Տօնացոյց does
+not print: on those days the morning's Book and Gospel are read at Midday in place of the
+day's. The Birth's Saturday, the Presentation of the Virgin's Saturday and the Conception's
+Thursday (as read), Saturday and Monday agree with what the engine serves: the feast alone
+(IR-18), and its readings again at Midday (IR-26). The Conception's Wednesday, the
+difference in §1, is not served (IR-19, withdrawn 2026-12-27).
 
 | Canon | Ճաշոց | The Տօնացոյց | Bears on |
 |---|---|---|---|
 | The Presentation of the Lord, PDF pp.59–64 (printed 53–58) | The February 13 clause: in the Fast of the Catechumens or in Lent, the day's Book is read at the Midday of the 13th (Ճաշոց PDF p61.018–022). The one Sunday clause adds the Myrrhbearers' Gospel at the night office (p62.058–059). The morning office reads the evening's Book and Gospel (p62.062). The Midday is the feast's four, then the evening (p64.003–006). Nothing on a Sunday's Midday or on a weekday's readings; the Lenten Sundays do not mention the Presentation | The same: p463.001–009, p463.045–047, p463.051–053, p463.056–068 | Silent, like the print: IR-7, IR-10, IR-12 (`../sources/unresolved-conflicts.md` §1–4, §12) |
 | The Annunciation, rubric at PDF p302.024–046 (printed 296) | The Midday is the morning's Psalm, Book and Gospel. Then the clauses for Palm Sunday and the great days, for Lazarus Saturday and Great Monday to Wednesday, for the Fifty Days and for the Sunday of the World Church | Word for word p487.005–041 | Silent, like the print: IR-5, IR-11, IR-12 (§5–6) |
-| The Birth of the Virgin, PDF p.655 (printed 229) | The Midday rubric, "then read the day's Book", and on a Saturday the morning's Book and Gospel instead (Ճաշոց PDF p655.071–072) | The rubric with no exception (p527.084–086) | The Saturday: IR-18. "The day's Book" set against "the morning's Book and Gospel": the Book and the Gospel (§9, settled 2026-12-22) |
-| The Conception, PDF p.770 (printed 344) | The same rubric, and on four days the morning's Book and Gospel instead (Ճաշոց PDF p770.049–051). The scan reads the first day «Է», not «Ե»: the letter lacks Ե's large bowl. The last is «Դ», Wednesday: it has no cross-stroke, so it is not «Գ». The others are Saturday and Monday | The rubric with no exception (p546.015–017) | «Է» is most likely a misprint for «Ե», Thursday, since a seventh day of the week would be Saturday, which the list names next (maintainer, 2026-12-22). So the list is Thursday, Saturday, Monday and Wednesday: IR-18 for Thursday, Saturday and Monday; Wednesday is §7. It leaves out Tuesday, which IR-18 reads as the feast alone |
+| The Birth of the Virgin, PDF p.655 (printed 229) | The Midday rubric, "then read the day's Book", and on a Saturday the morning's Book and Gospel instead (Ճաշոց PDF p655.071–072) | The rubric with no exception (p527.084–086) | The Saturday: IR-18, and the morning's readings again at Midday, IR-26. "The day's Book" set against "the morning's Book and Gospel": the Book and the Gospel (§9, settled 2026-12-22) |
+| The Presentation of the Virgin, PDF p.746 | The Midday rubric, the Psalm, Book and Gospel "according to the day", and on a Saturday the morning's Book and Gospel instead (Ճաշոց PDF p746.082–083) | The rubric with no exception (p543.038–041) | The Saturday: IR-18 and IR-26 |
+| The Conception, PDF p.770 (printed 344) | The same rubric, and on four days the morning's Book and Gospel instead (Ճաշոց PDF p770.049–051). The scan reads the first day «Է», not «Ե»: the letter lacks Ե's large bowl. The last is «Դ», Wednesday: it has no cross-stroke, so it is not «Գ». The others are Saturday and Monday | The rubric with no exception (p546.015–017) | «Է» is most likely a misprint for «Ե», Thursday, since a seventh day of the week would be Saturday, which the list names next (maintainer, 2026-12-22). So the list is Thursday, Saturday, Monday and Wednesday: IR-18 and IR-26 for Thursday, Saturday and Monday; Wednesday is §7. It leaves out Tuesday, which IR-18 reads as the feast alone. Whether the letter is Thursday is open (below) |
 
 The machine draft reads the Conception's first letter as «Է» too. The full-resolution scan
 confirms it, so the letter is the print's, not an OCR error. The crops checked are kept
 outside the repository.
+
+**Open question: which day the «Է» names** (recorded 2026-12-27). The list at p770.050 is
+read as Thursday («Ե»), the letter closest to «Է» in shape; the scan's letter looks like
+«Է». A list of Tuesday («Գ»), Saturday, Monday and Wednesday would also make sense: Saturday
+and the Monday, Tuesday and Wednesday of St. James of Nisibis's fast. Then Thursday is the
+day left out. That fits the Տօնացոյց, where December 9 on a Thursday falls
+before the fast, on the Fathers of Egypt's day (p545.036). Neither reading changes what is
+served: IR-18 reads the feast alone on a Tuesday and a Thursday alike, and IR-26 reads its
+readings again at Midday on both (`../sources/inferred-rules.md`). Read as Tuesday, the
+Ճաշոց would support IR-26 on a Tuesday, which now rests on IR-18 and the calendars, and not
+on a Thursday. Read as «Ե», the list runs forward through the week from Thursday
+(Thursday, Saturday, Monday, Wednesday); read as «Գ», it does not (Tuesday, Saturday,
+Monday, Wednesday). A second copy of the
+Ճաշոց, or another edition, would settle the letter.
 
 ## 2. Not yet read
 

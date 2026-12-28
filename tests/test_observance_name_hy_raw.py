@@ -82,6 +82,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from dev.hy_discrepancy import collect, counts                          # noqa: E402
+from dev.observance_ids import _catalog                                 # noqa: E402
 from tests._reference_cache import requires_reference_cache_hy          # noqa: E402
 
 # Days where the engine emits an Armenian component the source does not have.
@@ -99,8 +100,8 @@ HY_OMISSION_CEILING = int(os.environ.get("HY_OMISSION_CEILING", "2"))
 # prints it last. The other is 2010-02-14.
 HY_ORDER_CEILING = int(os.environ.get("HY_ORDER_CEILING", "2"))
 
-# Days where the source states a component the engine deliberately does not serve. Two
-# families, both declared:
+# Days where the source states a component the engine deliberately does not serve. Four
+# families, all declared:
 #   * 2 -- the cached Jan 1 days before 2015 on which sacredtradition.am prints "Կաղանդ.
 #     տարեմուտ", a civil New Year note the 1915 Tonatsoyts does not carry (docs section 9);
 #   * 22 -- the bare "Պահք" marker, dropped on every day that has another name
@@ -110,10 +111,21 @@ HY_ORDER_CEILING = int(os.environ.get("HY_ORDER_CEILING", "2"))
 #     2006-09-08 and 2020-02-14, so the marker there is declined (2005-12-09 was already);
 #   * 2 -- "ԽԱ օր Մեծի պահոց" on the cached Lazarus Saturdays (2001-04-07, 2002-03-23),
 #     a Lenten day number the 1915 Tonatsoyts does not give the day (docs section 5,
-#     issue #82).
+#     issue #82);
+#   * 11 -- the Genocide martyrs on the cached April 24s before 2015 (2001-2011; the cache
+#     holds no April 24 of 2012-2014), which sacredtradition.am prints every year and the
+#     engine serves only from their canonization in 2015 (the maintainer's decision,
+#     2026-12-27; docs section 9). 26 -> 37 in 3.0.0. Pinned to the days themselves too,
+#     HY_DECLINED_BEFORE_FIRST_YEAR_DAYS below.
 # An EQUALITY: a decline is excluded from the omission count by construction, so nothing
 # else would notice it spreading to days it was never meant to cover.
-HY_DECLINED_DAYS = int(os.environ.get("HY_DECLINED_DAYS", "26"))
+HY_DECLINED_DAYS = int(os.environ.get("HY_DECLINED_DAYS", "37"))
+
+# The date-scoped declines (dev/observance_ids.is_declined_on): the cached April 24s before
+# 2015 on which the source names the Genocide martyrs. The Armenian counterpart of
+# tests/test_observance_name_raw.DECLINED_BEFORE_FIRST_YEAR_DAYS, on the days this cache
+# samples.
+HY_DECLINED_BEFORE_FIRST_YEAR_DAYS = [f"{y}-04-24" for y in range(2001, 2012)]
 
 # Days where the source names one canon of a packed pool and the engine serves others from
 # the same pool. Correct as served -- but only conditionally, which is why this keeps
@@ -220,6 +232,16 @@ class TestRawArmenianObservanceName(unittest.TestCase):
             "construction, so a change either way means "
             "observance_ids._DECLINED_SOURCE_HY now covers days it should not, or has "
             "stopped covering days it should.")
+
+    def test_first_year_declines_are_exactly_the_declared_days(self):
+        martyrs = _catalog()["remembrance_of_the_armenian_genocide"]["hy"]
+        days = [f["iso"] for f in self.data["findings"]
+                if f["kind"] == "DECLINED" and martyrs in f["omissions"]]
+        self.assertEqual(
+            days, HY_DECLINED_BEFORE_FIRST_YEAR_DAYS,
+            "the days on which the engine declines the Genocide martyrs are not the cached "
+            "April 24s before 2015. Either they are served before their canonization "
+            "again, or the decline covers days it should not.")
 
     def test_expansions_within_ratchet(self):
         n = self.tally["EXPANSION"]

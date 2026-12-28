@@ -41,7 +41,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from dev.analyze import load_all                                    # noqa: E402
 from dev.observance_names import ORD                                     # noqa: E402
 from dev.observance_ids import (                                    # noqa: E402
-    is_added_text, is_declined_en, pool_of_text)
+    is_added_text, is_declined_en, is_declined_on, pool_of_text)
 from dev.source_corrections import canonical_commem                 # noqa: E402
 from armenian_lectionary.engine import (                            # noqa: E402
     _OBSERVANCE_SEP, compute_armenian_lectionary, REFERENCE_MAX_YEAR as MAX_YEAR, REFERENCE_MIN_YEAR as MIN_YEAR,
@@ -77,16 +77,18 @@ def is_position(component):
     return bool(_POSITION.match(component))
 
 
-def diff_components(src_comps, eng_comps):
+def diff_components(src_comps, eng_comps, date=None):
     """Align the engine's components against the source's.
 
-    Returns ``(contradictions, omissions, deliberate, expansions, additions)``: components
-    the engine asserts and the source lacks, components the source has and the engine
-    drops, (src, eng) pairs that differ only under the registered corrections, the
+    Returns ``(contradictions, omissions, deliberate, expansions, additions, declined)``:
+    components the engine asserts and the source lacks, components the source has and the
+    engine drops, (src, eng) pairs that differ only under the registered corrections, the
     components the engine adds by expanding the Second Volume's brevity into the First
-    Volume's canons, and the declared fixed-date observances the source's English never
-    names. Matching is greedy in component order -- exact first, then
-    correction-equivalent, then packed-pool -- so a component is never counted twice.
+    Volume's canons, the declared fixed-date observances the source's English never names,
+    and the source's components for an observance the engine serves only from a first year
+    later than ``date`` (``observance_ids.is_declined_on``). Matching is greedy in component
+    order -- exact first, then correction-equivalent, then packed-pool -- so a component is
+    never counted twice.
 
     The third pass is what keeps a packed day honest. The source may print one head canon
     where the engine serves that canon plus the others packed onto the same day; the
@@ -126,7 +128,13 @@ def diff_components(src_comps, eng_comps):
     # docs section 6e); counting those as omissions would put 437 registered decisions into
     # the budget reserved for accidents, which is the opposite of what a ratchet is for.
     unmatched_src = [s for s in unmatched_src if not is_declined_en(s)]
-    return still_wrong, unmatched_src, deliberate, expansions, additions
+    # The date-scoped declines: an observance served only from its first year (the Genocide
+    # martyrs, from their canonization in 2015), which the source prints in earlier years
+    # too. Returned rather than dropped silently, so the test can pin the days as an equality.
+    declined = [s for s in unmatched_src
+                if date is not None and is_declined_on(canonical_commem(s), date)]
+    unmatched_src = [s for s in unmatched_src if s not in declined]
+    return still_wrong, unmatched_src, deliberate, expansions, additions, declined
 
 
 def is_casing_only(contradictions, omissions):
@@ -176,6 +184,7 @@ def collect():
     days = load_all()
     findings, storage, untranslated = [], [], []
     compared = skipped = exact = expanded = added = 0
+    declined_days = []
 
     for iso in sorted(days):
         d = datetime.date.fromisoformat(iso)
@@ -196,12 +205,14 @@ def collect():
             continue
         compared += 1
 
-        contradictions, omissions, deliberate, expansions, additions = diff_components(
-            components(src), components(eng))
+        contradictions, omissions, deliberate, expansions, additions, declined = \
+            diff_components(components(src), components(eng), d)
         if expansions:
             expanded += 1
         if additions:
             added += 1
+        if declined:
+            declined_days.append(iso)
         if not contradictions and not omissions:
             exact += 1                      # byte-exact, or exact under the folds
             continue
@@ -223,6 +234,7 @@ def collect():
         "days": days, "findings": findings, "storage": storage,
         "untranslated": untranslated, "compared": compared,
         "skipped": skipped, "exact": exact, "expanded": expanded, "added": added,
+        "declined_days": declined_days,
         "total": len(days),
     }
 
@@ -245,8 +257,8 @@ def context_table(days, iso, span=2):
         src = (days.get(key, {}).get("feast") or "").strip() or "_(no ground truth)_"
         eng = compute_armenian_lectionary(d)["Liturgical Day"]
 
-        contradictions, omissions, _, _, _ = diff_components(
-            components(days.get(key, {}).get("feast") or ""), components(eng))
+        contradictions, omissions, _, _, _, _ = diff_components(
+            components(days.get(key, {}).get("feast") or ""), components(eng), d)
         if contradictions and is_casing_only(contradictions, omissions):
             mark, shown = " ⚠ casing", eng
         elif contradictions:

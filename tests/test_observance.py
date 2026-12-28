@@ -34,7 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from dev.analyze import load_all                                        # noqa: E402
 from dev.observance_names import commemoration_of                           # noqa: E402
-from dev.observance_ids import is_added_text                           # noqa: E402
+from dev.observance_ids import is_added_text, is_declined_on           # noqa: E402
 from dev.source_corrections import canonical_commem                     # noqa: E402
 from armenian_lectionary.engine import (                                # noqa: E402
     _OBSERVANCE_SEP, compute_armenian_lectionary,
@@ -74,6 +74,20 @@ def _strip_added(feast_str):
                            if c and not is_added_text(c))
 
 
+def _strip_declined(feast_str, d):
+    """The SOURCE's feast string without what the engine declines on ``d`` because it is
+    before the observance's first year: the Genocide martyrs on an April 24 before their
+    canonization in 2015 (dev/observance_ids.is_declined_on). Counted once, as an equality,
+    by tests/test_observance_name_raw.DECLINED_BEFORE_FIRST_YEAR_DAYS; dropped here for the
+    same reason additions are, so this test keeps measuring whether the commemoration we
+    DO serve is the one the source printed. Source side only: the engine never serves it
+    on those days, and serving it would then read as a mismatch here.
+    """
+    return _OBSERVANCE_SEP.join(
+        c for c in (feast_str or "").split(_OBSERVANCE_SEP)
+        if c and not is_declined_on(canonical_commem(c.strip()), d))
+
+
 @requires_reference_cache
 class TestObservanceCommemoration(unittest.TestCase):
     @classmethod
@@ -89,6 +103,7 @@ class TestObservanceCommemoration(unittest.TestCase):
             feast = (self.days[iso].get("feast") or "").strip()
             if not feast:
                 continue
+            feast = _strip_declined(feast, datetime.date.fromisoformat(iso))
             total += 1
             src = canonical_commem(commemoration_of(_strip_added(feast)))
             if "\x00" in src:

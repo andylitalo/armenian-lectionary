@@ -19,7 +19,8 @@ that pick its day (``any``: one of them; ``all``: every one; ``none``: not one),
 ``nth`` the occurrence
 where a day reads it twice; the rule with neither is the default. ``extras`` are the
 readings listed again, each after a reading of the day (``after``: citation and occurrence)
-or before them all.
+or before them all; one marked ``last`` only where that reading is the day's last (the
+days of inferred rule IR-26, whose ids are also a day's that reads more after it).
 
 The ids are the catalog's (``observance_catalog.json``), the service and part ids
 ``service_catalog.json``'s. Both files degrade to empty if absent: every reading then has
@@ -43,11 +44,13 @@ class Assignment:
     part: str | None        # a part id, or None
     hour: int | None        # the hour the book gathers the service at, or None
     basis: str | None = None  # what sets the service: "rubric" (a service word or a
-    #                           stated gathering), "items" (morning-office items before
+    #                           stated gathering), "office_items" (morning-office items before
     #                           the reading, no service word), "default" (no rubric: the
     #                           Liturgy's readings), "reread" (a rubric reading it again)
     #                           or "inferred" (an inferred rule moves it from the service
-    #                           its printed row gives it: IR-16, services.ir16)
+    #                           its printed row gives it, IR-16, services.ir16; gives it
+    #                           one no printed row gives it, IR-17; or reads it again,
+    #                           IR-26)
 
 
 @dataclass(frozen=True)
@@ -125,6 +128,8 @@ class ReadingServices:
                 if key not in place:
                     continue
                 anchor = place[key]
+            if x.get("last") and anchor != len(readings) - 1:
+                continue
             after.setdefault(anchor, []).append(
                 Entry(readings.index(x["citation"]), x["citation"], _assignment(x), True))
         result = list(after.get(-1, ()))

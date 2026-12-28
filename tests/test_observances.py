@@ -231,6 +231,41 @@ class TestLazarusSaturdayIsAFast(unittest.TestCase):
                                  [o["id"] for o in observances])
 
 
+class TestTheGenocideMartyrsFromTheirCanonization(unittest.TestCase):
+    """April 24 names the Holy Martyrs of the Armenian Genocide from 2015 only.
+
+    The martyrs of 1915 were canonized on April 23, 2015, and the observance is their feast
+    as saints, so it carries a first year like the Blessing of the Pomegranates
+    (engine._GENOCIDE_REMEMBRANCE_FIRST_YEAR; the maintainer's decision, 2026-12-27; docs
+    section 9). Self-contained, so CI holds it: the oracle tests that pin the declined days
+    need the git-ignored cache. Readings are not touched, since the martyrs have no proper.
+    """
+
+    SID = "remembrance_of_the_armenian_genocide"
+
+    def test_served_on_april_24_from_2015_and_never_before(self):
+        served = [y for y in range(engine.MIN_YEAR, 2533)
+                  if self.SID in compute_armenian_lectionary(
+                      datetime.date(y, 4, 24))["ObservanceIds"]]
+        self.assertEqual(served, list(range(2015, 2533)))
+        self.assertEqual(engine._GENOCIDE_REMEMBRANCE_FIRST_YEAR, 2015)
+
+    def test_in_both_languages(self):
+        for lang in ("en", "hy"):
+            with self.subTest(language=lang):
+                before = compute_armenian_lectionary(datetime.date(2014, 4, 24), language=lang)
+                since = compute_armenian_lectionary(datetime.date(2015, 4, 24), language=lang)
+                self.assertNotIn(self.SID, [o["id"] for o in before["Observances"]])
+                self.assertEqual(since["Observances"][-1]["id"], self.SID)
+                self.assertTrue(since["Observances"][-1]["is_comm"])
+
+    def test_a_day_it_alone_commemorated_is_left_with_none_before_2015(self):
+        # 2014-04-24, the Fifth day of Easter: the martyrs were its only commemoration.
+        day = compute_armenian_lectionary(datetime.date(2014, 4, 24))
+        self.assertEqual(day["ObservanceIds"], ["fifth_day_of_easter"])
+        self.assertFalse(any(o["is_comm"] for o in day["Observances"]))
+
+
 class TestLanguageIndependence(unittest.TestCase):
     def test_only_the_name_varies_by_language(self):
         en = compute_armenian_lectionary(GREAT_FRIDAY, language="en")["Observances"]
@@ -256,7 +291,14 @@ class TestObservancesOverTheCorpus(unittest.TestCase):
     # right to show nothing. A ratchet rather than an equality: marking more observances
     # lowers it, and a NEW blank day is a regression. Lower it when you mark one, never
     # raise it.
-    MAX_DAYS_WITH_NO_COMMEMORATION = 5070
+    #
+    # Raised once, 5070 -> 5082, by the maintainer's decision of 2026-12-27: the Genocide
+    # martyrs are served on April 24 only from their canonization in 2015
+    # (engine._GENOCIDE_REMEMBRANCE_FIRST_YEAR), and on 12 of the 14 April 24s of 2001-2014
+    # they were the day's only commemoration (all but 2005, the Appearance of the Holy
+    # Cross, and 2011, Easter). Exactly those 12 days; docs/observance-name-corrections.md
+    # section 9.
+    MAX_DAYS_WITH_NO_COMMEMORATION = 5082
     _DEFAULT_RANGE = (2001, 2027)
 
     @classmethod
