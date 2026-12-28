@@ -34,6 +34,8 @@ for s in result["Services"]:
             ref = result["ReadingsRefs"][it["index"]]
         elif it["type"] == "non_scripture_reading":
             item = result["NonScriptureReadings"][it["index"]]
+        elif it["type"] == "psalm":                  # since 3.1.0
+            psalm = result["Psalms"][it["index"]]
         # any other type: skip it
 ```
 
@@ -50,8 +52,8 @@ for s in result["Services"]:
 `items` holds only what the print says is read in that service. What belongs to the day as
 a whole is elsewhere: its observances in `Observances`, and later facts about the date in
 `Calendar`. One list per service in printed order is what a client showing one tab per
-service, with its items labelled in order, needs; a later type (psalms in 3.1.0) takes its
-place in the same list.
+service, with its items labelled in order, needs; the psalms (3.1.0) take their place in
+the same list.
 
 | Where | Key | Type | Meaning |
 |---|---|---|---|
@@ -60,10 +62,10 @@ place in the same list.
 | group | `id`, `name` | string, or `null` | The office or rite. `null` only in the last group, which holds the readings no rubric gives a service. |
 | group | `hour` | integer or `null` | The hour the book says the service starts. Hours are counted from sunrise, so 9 is about 3 pm. It is `null` when the book prints no hour. |
 | group | `items` | list | What the service reads, in printed order. |
-| item | `type` | `reading` \| `non_scripture_reading` | Which list `index` points into: `ReadingsList` and `ReadingsRefs`, or `NonScriptureReadings` ([below](#readings-the-print-appoints-that-are-not-scripture)). `psalm`, into a top-level `Psalms`, is planned for 3.1.0. The values may grow: skip an item whose `type` you do not know. |
+| item | `type` | `reading` \| `non_scripture_reading` \| `psalm` | Which list `index` points into: `ReadingsList` and `ReadingsRefs`, `NonScriptureReadings` ([below](#readings-the-print-appoints-that-are-not-scripture)), or, since 3.1.0, the top-level `Psalms` ([README](../../README.md#psalms-the-psalms-sung-in-each-service)). The values may grow: skip an item whose `type` you do not know. |
 | item | `index` | integer | The item's place in that list. |
 | item | `part` | `{id, name}` or `null` | A named section inside the service, when the book marks one **and** prints readings in it. |
-| item | `basis` | `rubric` \| `office_items` \| `default` \| `reread` \| `inferred`, or `null` | What sets the service ([the register](#the-register)): `rubric` and `reread` are printed rubrics; `office_items` ([IR-13](inferred-rules.md#ir-13)) and `default` ([IR-14](inferred-rules.md#ir-14)) are our reading of the book; `inferred` is a reading an inferred rule moves out of the service its own row gives it ([IR-16](inferred-rules.md#ir-16), below) or gives a service no printed row gives it ([IR-17](inferred-rules.md#ir-17), Palm Sunday's John 12:44-50). `null` in the last group. |
+| item | `basis` | `rubric` \| `office_items` \| `default` \| `reread` \| `inferred`, or `null` | What sets the service ([the register](#the-register)): `rubric` and `reread` are printed rubrics; `office_items` ([IR-13](inferred-rules.md#ir-13)) and `default` ([IR-14](inferred-rules.md#ir-14)) are our reading of the book; `inferred` is a reading an inferred rule moves out of the service its own row gives it ([IR-16](inferred-rules.md#ir-16), below) or gives a service no printed row gives it ([IR-17](inferred-rules.md#ir-17), Palm Sunday's John 12:44-50); on a `psalm` item, a psalm an inferred rule gives the service ([IR-9](inferred-rules.md#ir-9), the Nativity fast's weekday Midday psalm). `null` in the last group. |
 
 **One citation, several ranges.** Most citations name one range. A citation names several
 where the reading is several pieces: the Song of Songs readings with the Armenian addition
@@ -844,7 +846,7 @@ new parameter, under the forward-compatibility rules above; none changes what 3.
 
 | Need | Today | Later |
 |---|---|---|
-| A psalm in every service | not served (issue #88) | items of type `psalm`, into a top-level `Psalms` (reserved), planned for 3.1.0 |
+| A psalm in every service | served since 3.1.0 where the print cues one in a service that reads something (items of type `psalm`, into `Psalms`); a cue in a service that reads nothing that day is not | the cues in services without readings |
 | One chapter per item | a reading may cross a chapter; the client splits it by its own Bible's verse counts | a new key with per-chapter pieces |
 | RSV numbering (Catena's Bible) | `alignment` under `en` is the KJV's | a new parameter or a new `numbering` value, never a change to `en` |
 | A date-level "is this a fast day" | `is_fast` marks an observance, not the date | `Calendar` (reserved, top level) |

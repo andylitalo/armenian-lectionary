@@ -15,7 +15,17 @@ the printed day the reading belongs to. ``note`` says why where a row needs it, 
 each inferred rule the row's service or part rests on, «inferred rule IR-n: …»
 (``inferred_rules``; ``docs/sources/inferred-rules.md``). It is
 reviewed by hand; the schema and the evidence for each decision are in
-``docs/sources/tonatsooyts-reading-services.md``. ``--draft`` writes it from the book text
+``docs/sources/tonatsooyts-reading-services.md``.
+
+Since 3.1.0 it also has a psalm row (``item`` ``psalm``) for each served cue of
+``docs/sources/psalm-cues.tsv`` (``psalm_rows``): the service, part and day the same rules
+give the cue's place, and ``at``, the reading of its day and service it is sung before or
+after. A rubric that sings another service's psalm again (``PSALM_REREADS``) and the
+Eastertide Saturdays' carried evening psalms (``CARRIED_*``) are rows too. The pairing
+pairs the reading rows; ``psalm_projection`` then gives each kind of day the psalm rows of
+the printed days it is paired with, as ``reading_services.json``'s ``psalms``.
+
+``--draft`` writes it from the book text
 (``text.load``) by the rules below and the decisions stated in this module. It never
 touches the register itself.
 
