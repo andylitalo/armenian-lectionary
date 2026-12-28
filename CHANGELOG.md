@@ -6,6 +6,10 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 
 ## [Unreleased]
 
+### Added
+
+- `docs/sources/reading-cycles.md`, the reading cycles (#147), and inferred rule IR-27, proposed; nothing served changes.
+
 ## [3.0.0] — 2026-12-27
 
 The engine serves the printed Տօնացոյց (Jerusalem, 1915): its citations, each reading's
