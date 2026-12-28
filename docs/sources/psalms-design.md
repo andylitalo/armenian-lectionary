@@ -384,8 +384,13 @@ other extent.
   incipits, the words win, as for P1–P10, and the course confirms it: P10 (p487.092, ԻԷ for
   ԻԵ) and P11 (p489.044, ԽԴ for ԽԳ).
 - **The guard.** Each printed day's course should continue where the previous printed day's
-  ended. The build checks this and reports any break for review. A break would be a printed
-  day that interrupts the course, or the Ascension's.
+  ended. `tests/test_psalms.py` checks it (`TestTheEastertideCourse`): in the book's order,
+  from Easter Monday (p484.027) to Pentecost (p497.045), the course runs from Ps 1 to Ps 151
+  with no break. The Ascension is part of it: «ՃԺԸ. Երանեալ են. Բաժին իմ. Արարի իրաւ. Ի
+  նեղութեան. Համբարձի» (p503.041–042) names Ps 118 by its sections, then 119 and 120,
+  between the Wednesday's 115–117 (p494.070–071) and the Friday's 121–123 (p498.013–015).
+  A cue's number is its first psalm where the incipits loosely open the next psalms or name
+  later sections of the same one.
 - The Great Friday night's «երեք փոխ սաղմոս» (p477.013–016, Ps 2–4, with a sung verse) takes
   the same shape. Its sung verse «Իշխանք ժողովրդոց» stays in `cue`, like a refrain.
 
@@ -468,29 +473,35 @@ printed line in a service, and `pair_day` pairs every kind of day with its print
 | File | What |
 |---|---|
 | `docs/sources/psalm-cues.tsv` (new) | One row per (printed cue line, psalm): the cue as printed, kind, printed number, incipit, the verse by the words, extent, the Ճաշոց line its sung text comes from, the refrain's verse, the served range, and `kjv` / `kjv_fit` / `ne` / `ne_fit` in `print-alignment.tsv`'s cell format, plus `check` and `note`. Written by `python -m dev.print_pass.psalms --draft`; reviewed by hand; `check` confirmed or decided is kept on a redraft. |
-| `docs/sources/reading-services.tsv` | Gains psalm rows by printed line, beside the reading rows, so a psalm's service, part, hour and rubric come from the same rules (#88's comment). A new `item` column (`psalm`; empty for a reading) keeps them apart: `pair_day` pairs readings only, then takes the psalm rows of the printed days it chose. |
-| `armenian_lectionary/data/reading_services.json` | The projection's entries gain psalm entries in book order: the cue row, service, part and basis, in printed order among the day's items. The key is unchanged (served citations and `ObservanceIds`). |
+| `docs/sources/reading-services.tsv` | Gains psalm rows by printed line, beside the reading rows, so a psalm's service, part, hour and rubric come from the same rules (#88's comment). Two new columns: `item` (`psalm`; empty for a reading) keeps them apart, and `at` gives the reading row of the psalm's day and service it is sung by: `before LINE` (the first reading after the cue) or `after LINE` (none follows: the last before it), `LINE` a reading row's line or `RUBRIC of LINE` for a reading a rubric reads again. `pair_day` pairs readings only, then takes the psalm rows of the printed days it chose. |
+| `armenian_lectionary/data/reading_services.json` | Gains a top-level `psalms` list beside the reading rules, in printed order: `{psalm, service, part, basis, at: [citation, nth], where}`, `psalm` an entry id of `psalm_cues.json`, `at` the served citation of the entry it is sung by and its occurrence among the day's entries, `where` `before` or `after` it, and the conditions (`any`, `all`, `none` on `ObservanceIds`) that pick out the kinds of day that sing it. The reading rules' key is unchanged (served citations and `ObservanceIds`). |
 | `armenian_lectionary/data/psalm_cues.json` (new) | The cue rows the runtime serves: ranges, `printed`, `mid_verse`, alignment per language, kind, extent and cue. |
 
 #88's decision 4 still holds: the psalm comes from the paired printed day and its own printed
 line, not from the readings. The readings only pick the printed day, as they already do for
-`Services`.
+`Services`. So a printed day no kind of day is paired with (another printing of its proper
+is) sings nothing, as its readings are not served from it: its psalm rows are in the
+register and on no day.
 
 ### IR-9
 
-IR-9 was adopted 2026-12-11, and main holds its number («IR-9 is held by the psalm-of-the-day
-work», `inferred-rules.md`). Its entry exists only on the branch. The build PR adds it to
-`inferred-rules.md`, restated on 3.0.0's ids: `nativity_fast_day_N` is unchanged by #142, and
-IR-22's numbered sets do not change the weekday. It is applied as a post-pairing pass, like
-`ir16` and `ir17`, which adds the weekday's Midday psalm to a Nativity-fast kind of day whose
-Midday has none, with `basis: "inferred"`. The Ճաշոց prints the same «սաղմոս ըստ աւուր
+IR-9 was adopted 2026-12-11. Its entry existed only on the old branch; the build PR adds it
+to `inferred-rules.md`, restated on 3.0.0's ids: `nativity_fast_day_N` is unchanged by #142, and
+IR-22's numbered sets do not change the weekday. It is applied at runtime, by
+`engine._serve_psalms`, from the date's weekday: on a Nativity-fast Monday to Friday whose
+Midday has no psalm once the printed ones are placed, the weekday's psalm heads the Midday,
+with `basis: "inferred"`. Not in the pairing, like `ir16` and `ir17`: a kind of day of the
+Nativity fast (its readings and ids) is not one weekday (6 of the 32 in 1924–2532 fall on
+more than one). The Ճաշոց prints the same «սաղմոս ըստ աւուր
 պատշաճին» (Ճաշոց PDF p804.041–042 = p549.035–037), so it settles nothing, and IR-9 stays
 inferred.
 
 ### Guards and tests
 
 - **Reproduce.** `--check-draft` (with the book text) and `--check` (the projections, without
-  it), as for the other registers.
+  it), as for the other registers. The reading register's own tests
+  (`tests/test_reading_services.py`, `TestTheRegister`) take its reading rows only (`item`
+  empty); the psalm rows are checked by `tests/test_psalms.py`.
 - **Every printed cue is accounted for.** Each psalm or Մեսեդի cue in a service with readings
   is a register row with a service, or is listed in a `DECLINED` with its reason (an
   Alleluia, a tone-set Մեսեդի, a service with no readings that day).
@@ -551,7 +562,8 @@ table, and the build PR reports it.
 2. The register and build PR: `dev/print_pass/psalms.py`, `psalm-cues.tsv`, the psalm rows in
    `reading-services.tsv`, IR-9's entry, the guards. No served change.
 3. The serving PR: `Psalms` and the `psalm` items in `compute_armenian_lectionary`, the README, the
-   CHANGELOG, the services doc's "Not served yet" table, and the reserved-names test.
+   CHANGELOG, the services doc's "Not served yet" table, and the reserved-names test, which
+   then allows `Psalms` at the top level only (still not as a key of a group or an item).
 4. The 3.1.0 release, on the maintainer's explicit OK.
 
 ## Defaults the build will follow
@@ -568,7 +580,7 @@ default the build follows unless told otherwise.
   on `dev/print_pass`'s events. Each psalm or Մեսեդի cue becomes a row of `psalm-cues.tsv`
   and a psalm row of `reading-services.tsv`, placed in its service by the same rubric rules
   as the readings. `pair_day` takes the psalm rows of the printed days it pairs with each
-  kind of day, and IR-9 is applied after pairing.
+  kind of day, and IR-9 is applied at runtime, by the date's weekday.
 - **Scope (§5):** every printed psalm and Մեսեդի cue inside a service the register already
   gives that day, in every service (Holy Week and the great feasts' rites included), plus
   IR-9, the reread rubrics and the carry-forward rubric (p486.043–044). Later: the Alleluia,
@@ -592,7 +604,7 @@ default the build follows unless told otherwise.
   projection; `psalm_cues.json`. `psalms.py` and `GET /psalms` are dropped, and the old
   branch stays unchanged until the build merges.
 - **IR-9:** carried over as adopted, its entry added in the build PR restated on 3.0.0's ids,
-  and applied as a post-pairing pass with `basis: "inferred"`.
+  and applied at runtime by the date's weekday with `basis: "inferred"`.
 - **Guards (§6):** reproduce, every cue accounted for, the own-day guard and `displaced` for
   psalm rows, the shape invariants (psalms only inserted into 3.0.0's items), the structure checks
   (Sundays, the course, the Lenten cycle, IR-9), the pins, and the alignment bounds.
