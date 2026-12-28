@@ -1,5 +1,5 @@
 """The psalm register: every psalm and Մեսեդի cue of the printed Տօնացոյց, the psalm and verses
-it names, and what 3.1.0 serves for it (#88; docs/sources/psalms-design.md).
+it names, and what 3.1.0 serves for it (#88; the design is PR #152).
 
     python -m dev.print_pass.psalms --draft PATH   # a fresh draft of the register
     python -m dev.print_pass.psalms --check-draft  # exit 1 if the register is not the draft
@@ -101,6 +101,28 @@ RENUMBERED = {
     "p487.092": (25, "P10: ԻԷ printed for ԻԵ; the course is Ps 25-27"),
     "p489.044": (43, "P11: ԽԴ printed for ԽԳ; the course is Ps 43-45 (Ճաշոց PDF p329.073 "
                      "heads the day «ԽԳ»)"),
+    "p532.012": (98, "P12: ՂԷ printed for ՂԸ, a misprint (the maintainer read the page, "
+                     "2026-12-27); «Բարձր արարէք» is 98:5, served by the words"),
+}
+
+# The maintainer's decisions on cues the register left for review (2026-12-27): the cue's
+# first line -> the note. The row is ``decided``; its Ճաշոց cell is cleared where the
+# Ճաշոց line it cited is not this cue's.
+_PS96 = ("Ps 96:1 with the refrain 96:4: the same evening Մեսեդի is printed seven times "
+         "(p485.035, p488.053, p490.037, p492.008, p498.094, p504.071, p516.003), «Երեւեցան» "
+         "but at p488.054, whose «Երեւեցաւ» is the print's slip; the Companion (2026-04-15 "
+         "evening) serves «Տէր թագաւորեաց, ցնծասցէ երկիր», 96:1, and Ճաշոց PDF p345.026 "
+         "gives the same Մեսեդի, 96:1 with 96:4 (the maintainer, 2026-12-27)")
+_PS113 = ("113:11 (KJV 115:3) with the refrain 113:1: the Companion (2026-04-10 evening) "
+          "serves «Աստուած մեր յերկինս եւ յերկրի», 113:11 (the maintainer, 2026-12-27); no "
+          "Nor Ejmiatsin verse: the copy held lost Ps 113's restarted verses")
+DECIDED_CUES = {
+    "p498.028": ("ԻԳ printed (the book-wide OCR reads ԻԴ; the maintainer read the page, "
+                 "2026-12-27): «Համբարձէք» is 23:7"),
+    **{line: _PS96 for line in ("p485.034", "p488.053", "p490.036", "p492.008", "p498.093",
+                                     "p504.070", "p516.002")},
+    **{line: _PS113 for line in ("p486.009", "p491.008", "p492.090", "p494.062", "p499.060",
+                                 "p505.070", "p510.086")},
 }
 
 # Cues a rubric gives for several days, each of which prints its own: declined, with the
@@ -117,9 +139,10 @@ DECLINED_CUES = {
 CUE_RUNS_ON = {"p477.014-016": "p477.018"}
 
 # A number the book-wide OCR misreads, as the scan prints it: the cue's first line -> (read,
-# printed). The scan of p489.044 shows ԽԴ (P11), which the OCR reads ԽԳ. Only `number`
+# printed). The scan of p489.044 shows ԽԴ (P11), which the OCR reads ԽԳ; p498.028 prints ԻԳ
+# (the maintainer, 2026-12-27), which it reads ԻԴ. Only `number`
 # changes: `cue` keeps the OCR's words, by which the cue is found on its line.
-NUMBER_MISREAD = {"p489.044": ("ԽԳ", "ԽԴ")}
+NUMBER_MISREAD = {"p489.044": ("ԽԳ", "ԽԴ"), "p498.028": ("ԻԴ", "ԻԳ")}
 
 # Verses whose 1895 words differ from the liturgical psalter's: (psalm, the incipit's
 # opening, normalized) -> (verse, note). #88's B1, B2 and the reviewed cues.
@@ -310,7 +333,7 @@ def psalter() -> Psalter:
 # --------------------------------------------------------------------------- the Ճաշոց
 
 _CH_LINE = re.compile(r"^(?:⚑\s*)?`(p\d+\.\d+)`\s?(.*?)\s*$")
-_CH_MARK = re.compile(r"(?<![ա-ֆԱ-Ֆ])(?:[Սս]աղմոս(?:ն|ք)?|[Մմ]եսեդի(?:ք)?|[Սս]աղ\.)"
+_CH_MARK = re.compile(r"(?<![ա-ֆԱ-Ֆ])(?:[Սս]աղմոս(?:ն|ք)?|[Մմ]եսեդի(?:ք)?|[Մմ]եսե[՟.]|[Սս]աղ\.)"
                       r"[\s՝.,։:]*(?P<num>[ԱԲԳԴԵԶԷԸԹԺԻԼԽԾԿՀՁՂՃ]{1,4})?[\s.,։:՝]*")
 
 
@@ -367,6 +390,14 @@ def _sung_text(at: int) -> str:
 
 
 MAX_SKIP = 3
+# Where the Ճաշոց's words leave the psalm, a jump is its abbreviation («մինչեւ», "up to")
+# or its text running on into a rubric; anything else is not the sung end.
+# Both in ``wit.hnorm``'s spelling (օ is աւ).
+_UNTIL = "մինչ"
+_RUBRIC_HEADS = tuple(wit.hnorm(h)[0] for h in (
+    "ընթերց", "աւետար", "շարակ", "ալէլու", "սրբոյ", "պօղոս", "առաքել", "գործք", "հարց",
+    "ճաշու", "մեսեդ", "սաղմոս", "փոխ", "քարոզ", "աղօթք", "զկնի", "յեսայ", "եզեկի", "երեմի",
+    "դանիէ"))
 
 
 def _reading(p: int, key, at: int) -> dict:
@@ -374,7 +405,7 @@ def _reading(p: int, key, at: int) -> dict:
     by word, a word matching a nearby 1895 word closely enough counted as it):
     ``{"start", "start_w", "end", "end_w", "line"}``; ``{"incipit": True}`` where it prints
     only the incipit (its text runs on into a rubric); ``{"doubtful": why}``."""
-    from difflib import SequenceMatcher
+    from difflib import Match, SequenceMatcher
     ps = psalter()
     words = wit.hnorm(_sung_text(at))
     line = _ch_line(at)
@@ -390,16 +421,45 @@ def _reading(p: int, key, at: int) -> dict:
         canon.append(best if wit.wsim(w, best) >= 0.75 else w + "#")
     blocks = [b for b in SequenceMatcher(None, canon, sw, autojunk=False).get_matching_blocks()
               if b.size]
-    # The sung text runs on through the psalm's words: a block that skips more than
-    # MAX_SKIP of them is a word of a later verse read for an abbreviation («և մինչեւ.»)
-    # or a misread word, not the sung end, and it and those after it are dropped. The
-    # reading then ends with the verse of the last block kept.
+    # The sung text runs on through the psalm's words. Where a block skips more than
+    # MAX_SKIP of them, the words left after the blocks before it are read again against
+    # the verse's next words (a later verse may repeat them: Ps 150:1-2); failing that,
+    # the skip is the sung end only where the Ճաշոց says so: its «մինչեւ» (the Ps 18:5
+    # printings' «և մինչեւ») or the verse's next word cut off before a rubric (Ճաշոց PDF
+    # p639.013's «ա.»), which end the reading with the verse of the last block kept, or a
+    # rubric word, which ends it at that block (p613.033 sings 144:13 to «յազգ»). A first run of under four
+    # words is the incipit (and a refrain or rubric after it). Any other skip is not
+    # read as an end: Ճաշոց PDF p120.002 prints Ps 50:13 under «Հ.», and only its first
+    # four words are 70:9's.
     kept = blocks[:1]
     for bl in blocks[1:]:
         if bl.b - (kept[-1].b + kept[-1].size) > MAX_SKIP:
             break
         kept.append(bl)
-    jumped = len(kept) < len(blocks)
+    jumped = bounded = False
+    if len(kept) < len(blocks):
+        a_end, b_end = kept[-1].a + kept[-1].size, kept[-1].b + kept[-1].size
+        rest = canon[a_end:]
+        verse_end = b_end
+        while verse_end < len(st) and st[verse_end][1] == st[b_end - 1][1]:
+            verse_end += 1
+        near = [b for b in SequenceMatcher(None, rest, sw[b_end:verse_end],
+                                           autojunk=False).get_matching_blocks() if b.size]
+        after = words[a_end:a_end + 2]      # the next word, or the one after a cut-off word
+        if len(rest) <= MAX_SKIP + 1 and near and sum(b.size for b in near) >= len(rest) - 1:
+            kept += [Match(a_end + b.a, b_end + b.b, b.size) for b in near]
+        elif sum(b.size for b in kept) < 4:
+            return {"incipit": True, "line": line}
+        elif any(w.startswith(_UNTIL) for w in after):
+            jumped = True
+        elif after[0].startswith(_RUBRIC_HEADS):
+            bounded = True
+        elif (len(after) == 2 and after[1].startswith(_RUBRIC_HEADS) and b_end < len(sw)
+              and sw[b_end].startswith(after[0])):
+            jumped = True                     # a cut-off word («ա.»), then a rubric
+        else:
+            return {"doubtful": "the Ճաշոց's words leave the psalm with no «մինչեւ» and no "
+                                "rubric", "line": line}
     blocks = kept
     if not blocks:
         return {"doubtful": "the Ճաշոց's words are not in the 1895", "line": line}
@@ -409,7 +469,7 @@ def _reading(p: int, key, at: int) -> dict:
     if a0 > 3 or st[b0][1] != key:
         return {"doubtful": "the Ճաշոց's text does not start at the incipit's verse",
                 "line": line}
-    if len(words) - (a1 + 1) > 2 and not jumped:
+    if len(words) - (a1 + 1) > 2 and not (jumped or bounded):
         return {"incipit": True, "line": line}      # the incipit, then a rubric
     if matched < 4 and not jumped:
         return {"incipit": True, "line": line}
@@ -550,7 +610,10 @@ WHOLE_FIXES = {
                 "Nor Ejmiatsin, as read here, has no verses for the 1895's 9:22-39"),
     (10, "ne"): ("PSA 10:1-8", "exact", "Nor Ejmiatsin's 10:1 opens Ps 10 (the map gives "
                                         "it to Ps 9)"),
+    (115, "kjv"): ("PSA 116:10-19", "exact", "the KJV's 116:1-9 is the 1895's Ps 114"),
+    (115, "ne"): ("PSA 115:10-19", "exact", "Nor Ejmiatsin numbers Ps 115 from verse 10"),
     (147, "kjv"): ("PSA 147:12-20", "exact", "the KJV's 147:11 ends the 1895's Ps 146"),
+    (147, "ne"): ("PSA 147:12-20", "exact", "Nor Ejmiatsin numbers Ps 147 from verse 12"),
     (150, "kjv"): ("PSA 150:1-6", "exact", "the KJV's 150:6 is the 1895's 150:6 without "
                                            "its subscription"),
     (150, "ne"): ("PSA 150:1-6", "approximate", "Nor Ejmiatsin's 150:6 ends Ps 150 and opens "
@@ -800,8 +863,30 @@ def _sections(cue: T.Cue, ps: Psalter) -> int | None:
     return n if places == sorted(places) else None
 
 
+def _course_key(ps: Psalter, p: int, incipit: str):
+    """The verse a course's incipit names: one of the psalm's first verses where it holds
+    the words (arak29 puts a title inside the first verse: «Ընդէ՞ր» opens 73:1 after its
+    heading, and recurs at 73:11), else ``find``'s."""
+    inc = T.norm(incipit)
+    for k in ps.of.get(p, ())[:3]:
+        if f" {inc}" in f" {ps.norm[k]}":
+            return k
+    return ps.find(p, incipit)[0]
+
+
 def resolve(cue: T.Cue) -> list[dict]:
-    """The register rows of one cue: one per psalm it names."""
+    """The register rows of one cue: one per psalm it names, with the maintainer's
+    decisions (``DECIDED_CUES``)."""
+    rows = _resolve(cue)
+    start = cue.lines.split("-")[0]
+    if start in DECIDED_CUES:
+        for r in rows:
+            if r["citation"]:
+                r.update(check="decided", chashots="", note=DECIDED_CUES[start])
+    return rows
+
+
+def _resolve(cue: T.Cue) -> list[dict]:
     ps = psalter()
     start = cue.lines.split("-")[0]
     if start in NUMBER_MISREAD and cue.number == NUMBER_MISREAD[start][0]:
@@ -815,7 +900,7 @@ def resolve(cue: T.Cue) -> list[dict]:
         named = course or [(sections, cue.incipits[0])]
         start = cue.lines.split("-")[0]
         for i, (p, inc) in enumerate(named):
-            k = ps.find(p, inc)[0]
+            k = _course_key(ps, p, inc) if course else ps.find(p, inc)[0]
             note = (RENUMBERED[start][1] if i == 0 and start in RENUMBERED else
                     ("the psalm named by its sections" if sections else
                      "a cue naming psalms in course: each psalm whole (design §3)"))
@@ -885,15 +970,24 @@ def resolve(cue: T.Cue) -> list[dict]:
                                              "incipit's verse") if x))]
 
 
+PS151_NOTE = ("Psalm 151, which no English Bible has: the en alignment is the 1895's own "
+              "numbering (grabar), as for the Song's chapter 9 (the maintainer, 2026-12-27); "
+              "Nor Ejmiatsin as held here (bahk's copy) keeps 151:1 and 151:7 inside 150:6-7 "
+              "and has lost 151:2-6")
+
+
 def _row(base, n, inc, p, k, extent, keys, s_w, e_w, refrain, chashots_cell, check, note,
          mid=()) -> dict:
     m = _map_whole(p) if extent == "whole" else _map(keys, s_w, e_w, whole=extent == "part")
     if p == 151:
-        # Psalm 151, which the Septuagint adds: the KJV has none, and Nor Ejmiatsin prints
-        # it inside 150:6-7.
-        m = {"kjv": ("", "", ["the KJV has no Psalm 151"]),
-             "ne": (m["ne"][0], "approximate" if m["ne"][0] else "",
-                    ["Nor Ejmiatsin prints Psalm 151 inside 150:6-7"])}
+        # Psalm 151, which the Septuagint adds and no English Bible has: served in the 1895's
+        # own numbering (``grabar``), as the Song's chapter 9 is. Nor Ejmiatsin as held here
+        # (bahk's copy) keeps its verses 1 and 7 inside 150:6-7 and has lost 2-6.
+        a, b = psalter().lxx(keys[0]), psalter().lxx(keys[-1])
+        m = {"kjv": (al.fmt_range("PSA", *a, *b, grabar=True), "exact", []),
+             "ne": (m["ne"][0], "approximate" if m["ne"][0] else "", [])}
+        check = "decided"
+        note = "; ".join(x for x in (note, PS151_NOTE) if x)
     why = [w for lang in ("kjv", "ne") for w in m[lang][2]]
     if why and check in ("", "auto"):
         check = "review"
@@ -982,7 +1076,7 @@ def _ranges(cell: str, numbering: str, fit_cell: str) -> list[dict] | None:
         return None
     fits = al.range_fits(fit_cell, len(spans))
     return [{"usfm": s.code, "start_chapter": s.c1, "start_verse": s.v1, "end_chapter": s.c2,
-             "end_verse": s.v2, "numbering": numbering, "fit": f}
+             "end_verse": s.v2, "numbering": "grabar" if s.grabar else numbering, "fit": f}
             for s, f in zip(spans, fits)]
 
 

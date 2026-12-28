@@ -417,7 +417,10 @@ def nine_days_psalms(rows: list[dict]) -> list[dict]:
     for r in rows:
         if r["rule"] in ("reread", "carried") or r["line"] not in NINE_DAYS_PSALMS:
             continue
-        out += [{**r, "service": svc, "part": "", "hour": "", "at": at}
+        # The morning sings the cue; the Midday sings it again by the feast's clause
+        # «Սաղմոս եւ գիրք առաւօտեանն է» (p523.043-044): a reread of the morning's.
+        out += [{**r, "service": svc, "part": "", "hour": "", "at": at,
+                 **({"rule": "reread", "repeat_of": r["line"]} if svc == "midday" else {})}
                 for svc, at in NINE_DAYS_PSALMS[r["line"]]]
     return out
 

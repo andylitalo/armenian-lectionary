@@ -632,22 +632,24 @@ types it does not know serves 3.0.0's `Services` unchanged.
 
 | Key | Value |
 |---|---|
-| `book` … `mid_verse`, `alignment` | as in `ReadingsRefs` ([Versification](#versification-the-1895-base-the-print-and-the-alignment)): the spans in the 1895's numbering (the Septuagint's, a psalm's title counted as its first verse where the 1895 numbers it, so 64:2 is the KJV's 65:1), `printed` the verse the print cues, and `alignment` the ranges in the language's Bible: the KJV's under `en`, Nor Ejmiatsin's under `hy`. Psalm 151 has no KJV range (`alignment` `null` under `en`), and Psalm 113:11 no Nor Ejmiatsin verse (`null` under `hy`). Nor Ejmiatsin, as held, lacks the Septuagint's 9:22–39, 113:9–16 and 151:2–6, so the whole Psalms 9, 113 and 151 get its nearest ranges, with fit `approximate`. Where the Septuagint joins two psalms (9, 113) the KJV has two ranges |
+| `book` … `mid_verse`, `alignment` | as in `ReadingsRefs` ([Versification](#versification-the-1895-base-the-print-and-the-alignment)): the spans in the 1895's numbering (the Septuagint's, a psalm's title counted as its first verse where the 1895 numbers it, so 64:2 is the KJV's 65:1), `printed` the verse the print cues, and `alignment` the ranges in the language's Bible: the KJV's under `en`, Nor Ejmiatsin's under `hy`. **Psalm 151 is in no English Bible**: under `en` its range is in the 1895's own numbering (`numbering: "grabar"`, `PSA 151:1-7`, fit `exact`), as the Song of Songs' chapter 9 is, so a client must not fetch it from the KJV. Under `hy`, Psalm 113:11 has no verse (`null`) in the copy of Nor Ejmiatsin the alignment is made from (bahk's): where its source starts the count again inside a chapter, the copy lost the restarted verses, the Septuagint's 9:22–39, 113:9–16 and 151:2–6, which the edition has. So the whole Psalms 9, 113 and 151 get its nearest ranges, with fit `approximate`. Where the Septuagint joins two psalms (9, 113) the KJV has two ranges |
 | `kind` | `psalm` or `mesedi` (a Մեսեդի, the psalm verse sung before a reading or a Gospel); may grow. It replaces `ReadingsRefs`' book kind |
 | `extent` | `verse` (one verse, or a verse and its pair, as cued), `part` (a stretch the print bounds) or `whole` (the psalm said whole) |
 | `cue` | the print's cue, in Armenian in both languages: its number and first words. Not a translation, and not the psalm's text |
 
-- **One entry per psalm sung, and a psalm sung again points at the same index.** A rubric
-  that reads another service's psalm again («Սաղմոս եւ գիրք առաւօտեանն է», "the psalm and
-  Book are the morning's", p523.043–044) gives the Midday an item with the morning's
-  `index` and `basis: "reread"`.
+- **One entry per psalm cue; only a rubric's reread shares an index.** A rubric that reads
+  another service's psalm again («Սաղմոս եւ գիրք առաւօտեանն է», "the psalm and Book are
+  the morning's", p523.043–044) gives the Midday an item with the morning's `index` and
+  `basis: "reread"`. A psalm the print cues again is a new entry: Ps 46:6 is three entries
+  on 2026-05-15, and Ps 41 two in the Absolution of 2026-04-02.
 - **Indexes follow the day's order**: the first psalm sung is 0, the next new one 1.
 - `basis` is as on a reading: `rubric`, `reread`, `office_items` (IR-13), `default`
   (IR-14), and `inferred` where an inferred rule gives the psalm. Two do: in the
   Nativity fast the Midday's psalm on a Monday to Friday is the one the book prints for
   that weekday in the other week-long fasts ([IR-9](docs/sources/inferred-rules.md#ir-9)),
   and Great Thursday's Absolution opens with Ps 50:3, whose cue prints no number
-  ([IR-28](docs/sources/inferred-rules.md#ir-28)).
+  ([IR-28](docs/sources/inferred-rules.md#ir-28)): that entry's `printed`, `Psalms 50.3`,
+  is the rule's number, not the print's.
 - **Where a psalm is sung follows its cue**: before the reading the print gives after it,
   or after the service's last reading where none follows. A cue in a service that reads
   nothing that day is not served yet: there is no reading to place it by. 31 cues are so,

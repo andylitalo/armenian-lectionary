@@ -3843,7 +3843,8 @@ def _serve_psalms(services: list, readings_list: list, observance_ids: list,
     midday = next((g for g in services if g["id"] == "midday"), None)
     if ir9 and midday and not any(it["type"] == "psalm" for it in midday["items"]):
         midday["items"].insert(0, psalm_item(ir9, None, "inferred"))
-    # Index by first appearance in the day's order; a psalm sung again keeps its index.
+    # Index by first appearance in the day's order, one per psalm entry (cue): a rubric's
+    # reread of another service's psalm keeps its index; a cue printed again is its own.
     index: dict = {}
     placed = {id(it): pid for it, pid in sung}
     for g in services:

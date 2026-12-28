@@ -21,14 +21,22 @@ language: `en` and `hy` serve the same items.
 - **`Psalms` is a new top-level list**, `[]` on a day that sings none. Its entries have
   `ReadingsRefs`' keys, with `kind` `psalm` or `mesedi`, plus `extent` and `cue`. They are
   not readings: do not persist them as `Reading` rows.
-- **A psalm sung again is the same index** (`basis: "reread"`), as a repeated reading is.
+- **Only a rubric's reread shares an index.** Where a rubric reads another service's
+  psalm again, the item has that psalm's `index` and `basis: "reread"`, as a repeated
+  reading does (5,123 items, 228). A psalm the print cues again is a new entry: Ps 46:6 is
+  three entries on 2026-05-15, and Ps 41 two in the Absolution of 2026-04-02.
 - **`alignment` follows `language`** here too: KJV ranges under `en`, Nor Ejmiatsin's
-  under `hy`. It is `null` where the target has no verse to give: Psalm 151 under `en`
-  (609 items, 27), and Psalm 113:11 under `hy` (3,654 items, 162). Nor Ejmiatsin, as held,
-  lacks the Septuagint's 9:22–39, 113:9–16 and 151:2–6: where its count restarts inside
-  Psalms 9 and 113 the restarted verses are lost, but for the first, which ends 9:21 and
-  113:8, and 113:9–18 there are the Hebrew 115:9–18. The whole Psalms 9, 113 and 151 get
-  its nearest ranges, `approximate`; 113:11 (the Hebrew 115:3) has no counterpart.
+  under `hy`.
+- **Psalm 151 is in no English Bible.** Under `en` its range is in the 1895's own
+  numbering (`numbering: "grabar"`, `PSA 151:1-7`, fit `exact`), as the Song of Songs'
+  chapter 9 is: do not fetch it from the KJV.
+- **Under `hy`, `alignment` is `null` for Psalm 113:11** (the Hebrew 115:3; 3,654 items,
+  162). The copy of Nor Ejmiatsin the alignment is made from (bahk's `bible_hy`) lost the
+  verses where its source starts the count again inside a chapter: the Septuagint's
+  9:22–39, 113:9–16 and 151:2–6, which the edition itself has. What is left of them is
+  9:21 and 113:8, each holding the first restarted verse in its text, and 113:9–18, which
+  hold the Hebrew 115:9–18. So the whole Psalms 9, 113 and 151 get the nearest ranges, fit
+  `approximate`.
 - **Two psalms rest on an inferred rule**, with `basis: "inferred"`:
   [IR-9](docs/sources/inferred-rules.md#ir-9), the Nativity fast's Monday to Friday Midday
   psalm, on 2,612 days (118), and [IR-28](docs/sources/inferred-rules.md#ir-28), Great
@@ -47,9 +55,10 @@ language: `en` and `hy` serve the same items.
   rows), and its projection `armenian_lectionary/data/psalm_cues.json` (`python -m
   dev.print_pass.psalms`, `--check`): 793 entries, of which 758 are sung on some day. 31
   are placed nowhere, 29 Մեսեդի and 2 psalms of printed days whose own service reads
-  nothing there; 4 are placed only on printed days no kind of day is paired with. 35 are
-  served with `check` `review`: 31 at the incipit's verse, and 4 whole psalms of a course
-  (9, 113, 150, 151).
+  nothing there; 4 are placed only on printed days no kind of day is paired with. 10 are
+  served with `check` `review`: 6 at Ps 37:22, whose Nor Ejmiatsin start no neighbour
+  confirms, 1 at the incipit's verse (p505.035, «Վասն այսորիկ», served at 44:3, where the
+  1895 first has the words; the Ճաշոց prints 44:8 there, PDF p501.029), and 3 whole psalms of a course (9, 113, 150).
 - Psalm rows in `docs/sources/reading-services.tsv` (`item` `psalm`, and `at`, the reading
   each is sung before or after) and `psalms` in `reading_services.json`.
 - Inferred rules IR-9 and IR-28 in `docs/sources/inferred-rules.md`. IR-28 (adopted

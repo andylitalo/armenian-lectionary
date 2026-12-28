@@ -21187,6 +21187,21 @@
   },
   {
    "any": [
+    "fourth_day_of_assumption",
+    "seventh_day_of_assumption"
+   ],
+   "at": [
+    "Song of Solomon 4.9-15, Song of Solomon 9.6",
+    0
+   ],
+   "basis": "reread",
+   "part": null,
+   "psalm": "p523.017-019#1",
+   "service": "midday",
+   "where": "before"
+  },
+  {
+   "any": [
     "assumption_of_the_holy"
    ],
    "at": [
@@ -21197,21 +21212,6 @@
    "part": "blessing_of_the_fields",
    "psalm": "p523.017-019#1",
    "service": "morning",
-   "where": "before"
-  },
-  {
-   "any": [
-    "fourth_day_of_assumption",
-    "seventh_day_of_assumption"
-   ],
-   "at": [
-    "Song of Solomon 4.9-15, Song of Solomon 9.6",
-    0
-   ],
-   "basis": "rubric",
-   "part": null,
-   "psalm": "p523.017-019#1",
-   "service": "midday",
    "where": "before"
   },
   {

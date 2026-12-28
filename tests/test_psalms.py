@@ -1,4 +1,4 @@
-"""The psalms (3.1.0, issue #88; docs/sources/psalms-design.md).
+"""The psalms (3.1.0, issue #88; the design is PR #152).
 
 ``docs/sources/psalm-cues.tsv`` is the register of the print's psalm and Մեսեդի cues, and
 ``armenian_lectionary/data/psalm_cues.json`` its projection (``python -m
@@ -50,8 +50,9 @@ UNPLACED = {
     "p543.042-043#1", "p548.078-084#1",
 }
 
-# The Eastertide Midday's course (design §3): from Easter Monday (p484.027) to Pentecost
-# (p497.045, scan page 497 in the book's place 503), in the book's order.
+# The Eastertide Midday's course (design §3): from Easter Sunday, whose rubric begins it
+# (p484.023-026) and whose Midday sings Ps 1-3 (p484.027), to Pentecost (p497.045, scan
+# page 497 in the book's place 503), in the book's order.
 EASTERTIDE_COURSE = ("p484.027", "p497.045")
 
 WEEKDAY_PSALM = {0: "Psalms 144.13", 1: "Psalms 5.8", 2: "Psalms 85.2", 3: "Psalms 98.5",
@@ -195,10 +196,13 @@ class TestTheAlignment(unittest.TestCase):
                 for x in e["alignment"][lang] or ():
                     if x["usfm"] != "PSA":
                         continue
-                    self.assertEqual(x["numbering"], col)
+                    # Ps 151 under en is the 1895's own numbering (no English Bible has it).
+                    numbering = "grabar" if (lang, x["start_chapter"]) == ("en", 151) else col
+                    self.assertEqual(x["numbering"], numbering, pid)
                     self.assertLessEqual((x["start_chapter"], x["start_verse"]),
                                          (x["end_chapter"], x["end_verse"]), pid)
-                    self.assertLessEqual(x["end_verse"], self.counts[col][x["end_chapter"]],
+                    self.assertLessEqual(x["end_verse"],
+                                         self.counts[numbering][x["end_chapter"]],
                                          pid)
                     self.assertGreaterEqual(x["start_verse"], 1, pid)
 
@@ -216,7 +220,12 @@ class TestTheAlignment(unittest.TestCase):
         self.assertEqual(kjv("Psalms 114.0-9"), [(116, 1, 116, 9)])
         self.assertEqual(kjv("Psalms 146.0-11"), [(147, 1, 147, 11)])
         self.assertEqual(kjv("Psalms 147.0-20"), [(147, 12, 147, 20)])
-        self.assertIsNone(whole["Psalms 151.1-7"]["alignment"]["en"])
+        # Ps 151, which no English Bible has: served in the 1895's own numbering, as the
+        # Song's chapter 9 is (the maintainer, 2026-12-27). Not a KJV verse to fetch.
+        self.assertEqual(whole["Psalms 151.1-7"]["alignment"]["en"],
+                         [{"usfm": "PSA", "start_chapter": 151, "start_verse": 1,
+                           "end_chapter": 151, "end_verse": 7, "numbering": "grabar",
+                           "fit": "exact"}])
 
 
 class TestWhereTheyAreSung(unittest.TestCase):
@@ -348,7 +357,7 @@ class TestTheResponse(unittest.TestCase):
 
 
 class TestTheSampleDays(unittest.TestCase):
-    """The design's sample days (psalms-design.md, "The sample days in 3.1.0")."""
+    """The design's sample days (PR #152's design, "The sample days in 3.1.0")."""
 
     def test_an_ordinary_sunday(self):
         r = compute(datetime.date(2026, 10, 18))
@@ -403,8 +412,10 @@ class TestReviewFixes(unittest.TestCase):
         self.assertEqual(psalms_of(r, "morning"), ["Psalms 109.3"])
 
     def test_the_chashots_stops_at_its_abbreviation(self):
-        # «և մինչեւ.» ends the Ճաշոց's text: Ps 18 at 18:5 (p555.016-017), the Lenten
-        # Thursday Մեսեդի at 70:9 (p90.025-027, p160.014-015).
+        # Ps 18 is 18:5: p555.016-017 prints it whole, and other printings cut it short
+        # with «և մինչեւ.», "and so on" (p588.040, p637.028, p689.068). The Lenten
+        # Thursday Մեսեդի prints 70:9 whole and stops (p90.025-027, p133.040-042,
+        # p160.013-015); p120.002, which prints Ps 50:13 under «Հ.», is no evidence for it.
         served = {r["citation"] for r in psalms.served_rows(_register())}
         self.assertNotIn("Psalms 18.5-7", served)
         self.assertNotIn("Psalms 70.9-11", served)
@@ -423,6 +434,19 @@ class TestRereadsAndTheCarriedPsalms(unittest.TestCase):
         self.assertEqual((morning["type"], midday["type"]), ("psalm", "psalm"))
         self.assertEqual(midday["index"], morning["index"])
         self.assertEqual(midday["basis"], "reread")
+
+    def test_the_assumptions_fourth_and_seventh_days_reread_the_morning_psalm(self):
+        # The nine days' rubric (p524.087-093) gives these days the cue at the morning and
+        # at Midday; the Midday sings the morning's again (p523.043-044).
+        for d in (datetime.date(2026, 8, 19), datetime.date(2026, 8, 22)):
+            r = compute(d)
+            g = {g["id"]: g for g in r["Services"]}
+            morning = [it for it in g["morning"]["items"] if it["type"] == "psalm"]
+            midday = [it for it in g["midday"]["items"] if it["type"] == "psalm"]
+            self.assertEqual([it["basis"] for it in morning], ["rubric"], d)
+            self.assertEqual([it["basis"] for it in midday], ["reread"], d)
+            self.assertEqual(midday[0]["index"], morning[0]["index"], d)
+            self.assertEqual(len(r["Psalms"]), 1, d)
 
     def test_the_saturday_evenings_to_the_ascension(self):
         # «Մինչեւ ցՀամբարձումն շաբաթ երեկոյեան սաղմոսքն սոքա են» (p486.043-044).

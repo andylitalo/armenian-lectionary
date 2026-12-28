@@ -2285,10 +2285,13 @@ the words alone do not decide it.
 «Եւ ապա Սաղ. Ծ. ողբաձայն. Ցողեա յիս. փոխ, Ողորմեա ինձ» (p475.050–052). Psalm 50 is the
 penitential psalm, and the rite is the absolution of penitents.
 
+**Precedent outside the book.** None to hand; no Օրացոյց prints the Absolution's psalms.
+
 **Applied.** From 3.1.0: the cue's row of `docs/sources/psalm-cues.tsv` is `decided`, Ps
 50:3 at the incipit's verse (`psalms.INFERRED_PSALMS`), and its psalm row in
 `docs/sources/reading-services.tsv` has rule `inferred` (`services.INFERRED_PSALM_ROWS`), so
-the item heads the Absolution's `items` with `basis: "inferred"`. 609 days in 1924–2532, 27
+the item heads the Absolution's `items` with `basis: "inferred"`; its entry's `printed`,
+`Psalms 50.3`, is the rule's number, not the print's. 609 days in 1924–2532, 27
 in 2001–2027 (every Great Thursday). Pinned by `tests/test_psalms.py`
 (`TestInferredRule28`).
 
