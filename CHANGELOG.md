@@ -29,6 +29,7 @@ items is 3.0.0's. Counts are for 1924–2532, with 2001–2027 in parentheses.
 
 ### Added
 
+- `docs/sources/reading-cycles.md`, the reading cycles (#147), and inferred rule IR-27, proposed; nothing served changes.
 - `Psalms` and the `psalm` item (README, "`Psalms`: the psalms sung in each service").
   Psalm items per service: Midday 313,968 (13,920), evening 75,516 (3,348), morning
   43,156 (1,912), the absolution of penitents 10,353 (459), night 9,744 (432), the
