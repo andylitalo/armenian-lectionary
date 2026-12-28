@@ -417,59 +417,61 @@ Armenian 9:12, so 9.12 is served. This day also shows two things that are not co
    - the `See` echo, `basis: "calendar"`, `lines` with source-prefixed ids, and the `Basis`
      entry with `changes`.
 
-### Open, each with a recommendation
+### Decided as recommended (maintainer, 2026-12-27)
+
+All twenty were adopted as recommended. The alternatives are kept for the record.
 
 1. **Placement.** Items carry `status`, `rules` and `lines`, `ReadingsRefs[i]` carries
-   `correction`, and day facts go in `Basis`. *Recommended.* Alternative: everything in
+   `correction`, and day facts go in `Basis`. *Adopted.* Alternative: everything in
    `Basis`, pointing at items.
-2. **`rules`, a list, in place of the reserved `rule`.** *Recommended*: one item can rest on
+2. **`rules`, a list, in place of the reserved `rule`.** *Adopted*: one item can rest on
    two rules (IR-13 and IR-15 on 13,398 items). Alternative: one rule per item.
 3. **Item `status` values**: `printed`, `inferred`, `provisional`, `calendar`. `inferred`
-   means some facet rests on a rule, and `Basis[].about` says which. *Recommended.*
+   means some facet rests on a rule, and `Basis[].about` says which. *Adopted.*
    Alternative: a status per facet.
 4. **Status when several apply**: `calendar`, then `provisional`, then `inferred`, then
-   `printed`. *Recommended.* Alternative: list every status.
+   `printed`. *Adopted.* Alternative: list every status.
 5. **Every item type carries the keys** (`reading`, `non_scripture_reading`, later
-   `psalm`). *Recommended.* Alternative: readings only.
+   `psalm`). *Adopted.* Alternative: readings only.
 6. **Item `lines` include the day's printed heading and its Second Volume row**, so they say
-   why the reading is read today. *Recommended.* Alternative: only the reading's line and
+   why the reading is read today. *Adopted.* Alternative: only the reading's line and
    rubrics.
 7. **A correction states its own `status`.** `printed` where the print's words settle the
    number. `inferred` where the Ճաշոց settles it (Exodus 15.22-27, 1 Corinthians 1.1-9) or
    the misprint is inferred (1 Samuel for the Holy Forefathers), and then the item is
-   `inferred` too. *Recommended.* Alternative: every correction `printed`.
+   `inferred` too. *Adopted.* Alternative: every correction `printed`.
 8. **`Basis` keys are stated per `kind`.** A calendar entry keeps #161's `status` values,
-   and the other kinds use `printed`/`inferred`/`provisional`. *Recommended*, since #161 is
+   and the other kinds use `printed`/`inferred`/`provisional`. *Adopted*, since #161 is
    decided. Alternative: rename one of the two `status` keys.
 9. **`about` uses #161's `changes` words** (`readings`, `services`, `fast`, `observances`)
-   plus `citation`. *Recommended.* Alternative: a vocabulary of its own.
+   plus `citation`. *Adopted.* Alternative: a vocabulary of its own.
 10. **`Basis[].lines` are built per day**: the case's lines plus the day's own, such as the
-    Second Volume row. *Recommended.* Alternative: fixed per case, with cases split by
+    Second Volume row. *Adopted.* Alternative: fixed per case, with cases split by
     weekday.
 11. **Printed tiers of a rule are `print` entries** with `ref` to the rule (IR-25 tier 1,
     IR-12's exception). IR-25's goes only on a feast of the Lord or of the Mother of God
-    inside a fast. *Recommended.* Alternatives: `kind: "rule"` with `status: "printed"`;
+    inside a fast. *Adopted.* Alternatives: `kind: "rule"` with `status: "printed"`;
     an entry on every fast day; or listing only inferred cases.
 12. **`conflict` entries** cite `unresolved-conflicts.md` on days it covers, whether its
-    question is open or decided against some sources (§7). *Recommended.* Alternative: open
+    question is open or decided against some sources (§7). *Adopted.* Alternative: open
     questions only, as `kind: "open"`.
-13. **`Basis` order**: `print`, `rule` by number, `conflict`, `calendar`. *Recommended.*
+13. **`Basis` order**: `print`, `rule` by number, `conflict`, `calendar`. *Adopted.*
     Alternative: the order the engine applies them in.
 14. **A thin install serves `Basis: null`** (and `null` item keys), so `[]` always means
-    "print alone". *Recommended.* Alternative: `[]`.
+    "print alone". *Adopted.* Alternative: `[]`.
 15. **Explanations** live in `docs/sources/basis-cases.tsv`, with a `days` count per case,
     projected to `basis_cases.json` and tied to `inferred-rules.md` by tests that parse no
-    prose. *Recommended.* Alternative: parse the markdown register.
+    prose. *Adopted.* Alternative: parse the markdown register.
 16. **Armenian text** is reviewed by hand. Where an `hy` cell is empty, the `en` text is
-    served with `text_language: "en"`. *Recommended.* Alternative: `null`.
+    served with `text_language: "en"`. *Adopted.* Alternative: `null`.
 17. **`Note` is frozen at its 3.0.0 text**, except under `see`, where #161 item 13 names the
-    edition and page. New prose goes only into `Basis`. *Recommended.*
+    edition and page. New prose goes only into `Basis`. *Adopted.*
 18. **`Confidence` under `see`**: absent on a day whose readings the see changed, since the
-    tier that set it did not serve the list. *Recommended.* Alternative: keep the default
+    tier that set it did not serve the list. *Adopted.* Alternative: keep the default
     day's `Confidence`.
 19. **Outside agreement** (#81 goal 4) is limited to `conflict` entries and `see` in 3.1.0.
-    Per-day agreement with the site and the calendars waits. *Recommended.* Alternative: an
+    Per-day agreement with the site and the calendars waits. *Adopted.* Alternative: an
     `outside` entry on every day we can compare.
 20. **IR-0 and IR-6** have no `Basis` case, since no served day rests on them. One sentence
-    in the README's `Basis` section says why they never appear. *Recommended.* Alternative:
+    in the README's `Basis` section says why they never appear. *Adopted.* Alternative:
     mention them nowhere.
