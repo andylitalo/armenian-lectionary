@@ -51,10 +51,10 @@ Engine: `compute_armenian_lectionary(date, language="en", see=None)`. API:
 `/readings?date=2027-01-01&see=etchmiadzin`. An unknown value returns HTTP 400, as `language`
 does. The response echoes the parameter as `See` (null by default), as it echoes `Language`.
 
-### A second axis: `books` (open)
+### A second axis: `books` (decided: reserved)
 
 Which printing the base reads: `tonatsoyts-1915` today; later another printing, or
-`chashots-1967` (the Ճաշոց governs the Liturgy where the two books conflict). Proposed:
+`chashots-1967` (the Ճաշոց governs the Liturgy where the two books conflict). Decided:
 documented and reserved, accepted only once a second value is digitized (section 6). The two
 compose: the base is computed from `books`, and in a year the see's Օրացոյց is held the
 see's listing replaces the base's where it speaks. For that to hold, the see register stores
@@ -86,7 +86,7 @@ the Pomegranates, below).
 
 **The source edition.** Where several held editions share a type, the one whose year is
 **nearest** the requested year serves, and the response says which. A tie (two editions
-equally near) goes to the more recent (proposed, section 9); none occurs with what we hold,
+equally near) goes to the more recent (decided, section 9); none occurs with what we hold,
 since each shared pair is eleven years apart. Two Etchmiadzin pairs share a type: type 04-20
 is served from 2014 for 1930, 2003 and 2014, and from 2025 for 2025 and the 15 later years;
 type 04-05 from 2015 for 1931, 1942, 1953 and 2015, and from 2026 for 2026 and the 17 later
@@ -163,10 +163,10 @@ An Օրացոյց prints the Liturgy's readings («Ճշ. ընթ.») and nothing 
 | `practice`: the see's own reading | 201 items | the see's reading. Example: Etchmiadzin 2027-01-01 (section 4) |
 | `question`: the print does not settle it | 28 items | the see's reading. Example: the second canon's Gospel on the joined days of Antelias 2020 and 2024 (IR-2, #136) |
 | `numbering`: the same words under another number | 345 items | the engine's citation; not an override |
-| `oratsoyts-misprint`, `tonatsooyts-misprint` | 162 and 48 items | open (section 9): proposed, what is meant, flagged |
+| `oratsoyts-misprint`, `tonatsooyts-misprint` | 162 and 48 items | what is meant, flagged `calendar-misprint` (decided, section 9) |
 | A reading the see's list leaves out | 311 readings, clear (below) | dropped, by the rule below |
-| A reading the see lists at the Liturgy that the default reads in another office, or the see's other order (mostly Eastertide, where the calendar lists the morning's Gospel among the Liturgy's) | 514 days | the see's list; how the Midday group shows it is open (section 9) |
-| An uncited rubric | — | never turned into a citation, and it drops nothing |
+| A reading the see lists at the Liturgy that the default reads in another office, or the see's other order (mostly Eastertide, where the calendar lists the morning's Gospel among the Liturgy's) | 514 days | the see's list and order, repeating an index already read in an earlier office (decided, section 9) |
+| An uncited rubric, alone or beside the citations | — | never turned into a citation or an item, and it drops nothing (decided, section 9) |
 
 **The drop rule.** A reading the default serves at Midday is dropped where it is clear that
 that see's Օրացոյց for that year drops it: the day cites its readings, and the reading is not
@@ -186,7 +186,9 @@ Held editions:
 | Constantinople 2021 | 19 (8) | 9 (6) | 5 (2) |
 | **All twenty** | **311 (116)** | **111 (73)** | **29 (8)** |
 
-The 111 on misprint days are not dropped unless the misprint is resolved (section 9). Since
+A misprint is served as the reading meant (section 9), so the build resolves each misprint
+to that reading and then applies the drop rule; the 111 are not counted as drops until
+then. The 29 beside a rubric are not dropped. Since
 IR-19's withdrawal the default reads the Wednesday's pair on December 9, so Etchmiadzin
 2015-12-09 and 2020-12-09, which read the feast alone, are clear drops, and Etchmiadzin
 2026-12-09 agrees with the default. Over the held and projected years the clear drops are 1,521 for
@@ -205,6 +207,13 @@ class, not one by one, so the build checks each:
 | Antelias 2020–2025 | 2,192 | 41: the Assumption octave's Wednesday and Friday (2022–2025), the Exaltation's Wednesday and Friday, some Saturdays (the Seventh day of Pentecost, St. Sargis, the apostles at the end of August), the Sundays of Advent around January 1, and February 14, 2020 | 22: Lazarus Saturday, Great Saturday, saints' days in the Varag fast week (2020–2023), 2025-12-08 |
 | Constantinople 2021 | 365 | 7: as Antelias, and Palm Sunday and 2021-12-09 | 2: the Sixth Sunday of Lent, 2021-12-14 |
 | Antelias 2026 | 365 | 8 | 2 |
+
+**Deferred: a see's fast with no fast observance.** Where the see marks a fast and none of
+the day's observances is one (the "see marks a fast" column), the mark is not served until
+the date-level `Calendar.is_fast_day` (PR #16) exists to carry it. `is_fast` stays a mark on
+an observance, and the day's first observance is not marked in its place (maintainer,
+2026-12-27). Where the default marks a fast the see does not, the see's reading of the day
+governs as above.
 
 So `see=etchmiadzin` changes a fast mark on about one day a year. Antelias and
 Constantinople change 8 to 14 a year, where their marks differ from IR-25's tiers 2 and 3
@@ -229,7 +238,7 @@ wording variant is not a difference. The comparison goes through our ids, not te
    `ObservanceIds` and `Liturgical Day` change together, since one is the projection of
    another.
 4. A component that resolves to no id is a candidate new observance, not served until it has
-   a catalog row (open, section 9). The Genocide martyrs of April 24 are the known case where
+   a catalog row (decided, section 9). The Genocide martyrs of April 24 are the known case where
    the print predates the feast (`oratsoyts.md` §8.8).
 
 The count of days whose observances differ comes with the matcher; it was not swept for this
@@ -264,7 +273,7 @@ them through its type, so projection adds no rows.
 ## 4. Provenance in the response
 
 Fit the existing fields. Add one top-level echo, one `basis` value and one kind of `Basis`
-entry. The shape is proposed and open (section 9).
+entry. The shape is decided (section 9) and lands with #81.
 
 - **`See`**: the parameter, or null.
 - **`Services[].items[].basis: "calendar"`**: the see's Օրացոյց sets this reading at the
@@ -345,7 +354,7 @@ services). `books=chashots-1967` needs the Ճաշոց's human-reviewed text and 
 of its Liturgy readings against `print-citations.tsv`. Like a calendar it would govern the
 Midday group, with the Տօնացոյց still setting the calendar and the other offices. Both
 default books are Jerusalem printings: the 1967 Ճաշոց was printed by order of Patriarch
-Yeghishe. Proposed: reserve `books`, and ship a value only once its source is digitized and
+Yeghishe. Decided: reserve `books`, and ship a value only once its source is digitized and
 collated.
 
 **frgarabed/calendar** (read 2026-12-27; created 2026-12-24, last pushed 2026-12-26).
@@ -436,7 +445,7 @@ collated.
 
 ## 9. Decisions
 
-### Decided (maintainer, 2026-12-27)
+### Decided (maintainer, 2026-12-27; 8–17 later the same day)
 
 1. **Name:** `see`, with seat values `etchmiadzin`, `antelias` (alias `cilicia`),
    `constantinople`; `jerusalem` reserved.
@@ -463,32 +472,26 @@ collated.
    the same build.
 7. **Antelias 2026** is added to the 3.0.0 comparison as the twentieth edition, in another
    PR.
+8. **`books`:** reserved now, accepted only once a second value is digitized and collated.
+9. **Misprints:** the see's own slips and the Տօնացոյց misprints it copies are served as what
+   is meant, flagged `calendar-misprint`. A projected year never carries the misprint over
+   (decision 4); it gets what is meant.
+10. **The Midday group's order and placement:** the see's list and order, repeating an index
+    already read in an earlier office.
+11. **A rubric beside the citations:** nothing is dropped, and the rubric is not turned into
+    an item.
+12. **A calendar observance with no catalog id:** a catalog row is added before it is served.
+13. **`Source` on an overridden day:** `oratsoyts`, with a `Note` naming the edition and page.
+14. **The provenance shape:** the `See` echo, `basis: "calendar"`, `lines` with
+    source-prefixed ids, and the `Basis` entry with `changes`, landing with #81.
+15. **What to commit and ship:** facts only, for changed days, plus printed-date lists.
+16. **The Etchmiadzin 2020 Տօնացանկ** (frgarabed/calendar): its weekday readings are taken in as
+    citations once checked, without redistributing it.
+17. **A tie in projection:** the more recent edition serves. None occurs with the editions
+    held today.
 
-### Still open
+### Deferred
 
-1. **`books`:** reserve it now and accept it only with a second value (proposed), or leave it
-   out of the design until a source is digitized.
-2. **Misprints:** for the see's own slips and copied Տօնացոյց misprints, serve what is meant,
-   flagged `calendar-misprint` (proposed), or as printed. This also decides the 111 drops on
-   misprint days, and how a misprint day is served in its projected years.
-3. **The Midday group's order and placement** on the 514 services-only days: follow the
-   see's list and order, repeating an index already read in an earlier office (proposed), or
-   change readings only.
-4. **A rubric beside the citations** (29 drops on 8 days): nothing dropped (as counted), or
-   read the rubric case by case. And whether a rubric naming the day's served readings («the
-   morning's») becomes a `reread` item.
-5. **Where a see's fast mark goes when none of the day's observances is a fast** (the 48
-   "see marks a fast" days in the twenty editions): on the day's first observance, or on PR #16's
-   `Calendar.is_fast_day` once it lands.
-6. **A calendar observance with no catalog id:** add a catalog row before it is served
-   (proposed), or serve nothing for it.
-7. **`Source` on an overridden day:** `oratsoyts` with a `Note` (proposed), or unchanged with
-   `Basis` only.
-8. **The provenance shape:** the `See` echo, `basis: "calendar"`, `lines` with
-   source-prefixed ids, and the `Basis` entry with `changes` (proposed), landing with #81.
-9. **What to commit and ship:** facts only, for changed days, plus printed-date lists
-   (proposed).
-10. **The Etchmiadzin 2020 Տօնացանկ** from frgarabed/calendar: check it and take its weekday
-    readings in, without redistributing it.
-11. **A tie in projection** (a year equally near two held editions of its type): the more
-    recent serves (proposed). None occurs with the editions held today.
+1. **A see's fast mark on a day with no fast observance** (the 48 "see marks a fast" days in
+   the twenty editions): not served until PR #16's `Calendar.is_fast_day` lands (section 3,
+   Fast marks).
