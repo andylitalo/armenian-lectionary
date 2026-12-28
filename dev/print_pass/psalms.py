@@ -400,6 +400,25 @@ _RUBRIC_HEADS = tuple(wit.hnorm(h)[0] for h in (
     "դանիէ"))
 
 
+def _sung_end(words: list, a: int, sw: list, b: int) -> str | None:
+    """Where the Ճաշոց's words leave the psalm at ``words[a]`` (the 1895's ``sw[b]`` next),
+    whether they say the sung text ends: ``"verse"`` (with the verse of the last word read)
+    at its «մինչեւ», "and so on" (the Ps 18:5 printings' «և մինչեւ»), or at the verse's next
+    word cut off before a rubric (Ճաշոց PDF p639.013's «ա.»); ``"here"`` (at the last word
+    read) at a rubric word (p613.033 sings 144:13 to «յազգ»); None if neither."""
+    after = words[a:a + 2]      # the next word, or the one after a cut-off word
+    if not after:
+        return None
+    if any(w.startswith(_UNTIL) for w in after):
+        return "verse"
+    if after[0].startswith(_RUBRIC_HEADS):
+        return "here"
+    if (len(after) == 2 and after[1].startswith(_RUBRIC_HEADS) and b < len(sw)
+            and sw[b].startswith(after[0])):
+        return "verse"
+    return None
+
+
 def _reading(p: int, key, at: int) -> dict:
     """One Ճաշոց printing's sung text at ``at`` read against psalm ``p`` from ``key`` (word
     by word, a word matching a nearby 1895 word closely enough counted as it):
@@ -424,13 +443,10 @@ def _reading(p: int, key, at: int) -> dict:
     # The sung text runs on through the psalm's words. Where a block skips more than
     # MAX_SKIP of them, the words left after the blocks before it are read again against
     # the verse's next words (a later verse may repeat them: Ps 150:1-2); failing that,
-    # the skip is the sung end only where the Ճաշոց says so: its «մինչեւ» (the Ps 18:5
-    # printings' «և մինչեւ») or the verse's next word cut off before a rubric (Ճաշոց PDF
-    # p639.013's «ա.»), which end the reading with the verse of the last block kept, or a
-    # rubric word, which ends it at that block (p613.033 sings 144:13 to «յազգ»). A first run of under four
-    # words is the incipit (and a refrain or rubric after it). Any other skip is not
-    # read as an end: Ճաշոց PDF p120.002 prints Ps 50:13 under «Հ.», and only its first
-    # four words are 70:9's.
+    # the skip is the sung end only where the Ճաշոց says so (``_sung_end``). A first run
+    # of under four words is the incipit (and a refrain or rubric after it). Any other
+    # skip is not read as an end: Ճաշոց PDF p120.002 prints Ps 50:13 under «Հ.», and only
+    # its first four words are 70:9's.
     kept = blocks[:1]
     for bl in blocks[1:]:
         if bl.b - (kept[-1].b + kept[-1].size) > MAX_SKIP:
@@ -445,21 +461,16 @@ def _reading(p: int, key, at: int) -> dict:
             verse_end += 1
         near = [b for b in SequenceMatcher(None, rest, sw[b_end:verse_end],
                                            autojunk=False).get_matching_blocks() if b.size]
-        after = words[a_end:a_end + 2]      # the next word, or the one after a cut-off word
         if len(rest) <= MAX_SKIP + 1 and near and sum(b.size for b in near) >= len(rest) - 1:
             kept += [Match(a_end + b.a, b_end + b.b, b.size) for b in near]
         elif sum(b.size for b in kept) < 4:
             return {"incipit": True, "line": line}
-        elif any(w.startswith(_UNTIL) for w in after):
-            jumped = True
-        elif after[0].startswith(_RUBRIC_HEADS):
-            bounded = True
-        elif (len(after) == 2 and after[1].startswith(_RUBRIC_HEADS) and b_end < len(sw)
-              and sw[b_end].startswith(after[0])):
-            jumped = True                     # a cut-off word («ա.»), then a rubric
         else:
-            return {"doubtful": "the Ճաշոց's words leave the psalm with no «մինչեւ» and no "
-                                "rubric", "line": line}
+            end = _sung_end(words, a_end, sw, b_end)
+            if end is None:
+                return {"doubtful": "the Ճաշոց's words leave the psalm with no «մինչեւ» and "
+                                    "no rubric", "line": line}
+            jumped, bounded = end == "verse", end == "here"
     blocks = kept
     if not blocks:
         return {"doubtful": "the Ճաշոց's words are not in the 1895", "line": line}
@@ -470,7 +481,12 @@ def _reading(p: int, key, at: int) -> dict:
         return {"doubtful": "the Ճաշոց's text does not start at the incipit's verse",
                 "line": line}
     if len(words) - (a1 + 1) > 2 and not (jumped or bounded):
-        return {"incipit": True, "line": line}      # the incipit, then a rubric
+        # Words run on after the last block: the same end tests, or the incipit and then
+        # a rubric.
+        end = _sung_end(words, a1 + 1, sw, b1 + 1) if matched >= 4 else None
+        if end is None:
+            return {"incipit": True, "line": line}
+        jumped, bounded = end == "verse", end == "here"
     if matched < 4 and not jumped:
         return {"incipit": True, "line": line}
     if matched < 4 or matched < 0.6 * (a1 - a0 + 1):
@@ -1080,6 +1096,16 @@ def _ranges(cell: str, numbering: str, fit_cell: str) -> list[dict] | None:
             for s, f in zip(spans, fits)]
 
 
+def served_cue(row: dict) -> str:
+    """The cue as served: the register's OCR text (which services' ``_cue_offset`` finds
+    in the book), with the number the scan prints where the OCR misread it
+    (``NUMBER_MISREAD``)."""
+    fix = NUMBER_MISREAD.get(row["line"].split("-")[0])
+    if not fix or row["number"] != fix[1]:
+        return row["cue"]
+    return re.sub(rf"(?<![ա-ֆԱ-Ֆ]){fix[0]}(?![ա-ֆԱ-Ֆ])", fix[1], row["cue"], count=1)
+
+
 def _spans(citation: str) -> dict:
     m = re.match(r"^(?P<book>[A-Za-z ]+?) (?P<c1>\d+)\.(?P<v1>\d+)"
                  r"(?:-(?:(?P<c2>\d+)\.)?(?P<v2>\d+))?$", citation)
@@ -1098,7 +1124,7 @@ def entry(row: dict) -> dict:
                                             if f in row["mid_verse"].split(",")],
             "alignment": {"en": _ranges(row["kjv"], "kjv", row["kjv_fit"]),
                           "hy": _ranges(row["ne"], "ne", row["ne_fit"])},
-            "kind": row["kind"], "extent": row["extent"], "cue": row["cue"]}
+            "kind": row["kind"], "extent": row["extent"], "cue": served_cue(row)}
 
 
 def ir9(rows: list[dict]) -> dict:

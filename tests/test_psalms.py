@@ -411,6 +411,15 @@ class TestReviewFixes(unittest.TestCase):
         r = compute(datetime.date(2026, 1, 6))
         self.assertEqual(psalms_of(r, "morning"), ["Psalms 109.3"])
 
+    def test_the_served_cue_has_the_printed_number(self):
+        # The OCR reads ԻԴ at p498.028 and ԽԳ at p489.044; the scans print ԻԳ and ԽԴ.
+        # The register keeps the OCR's text; the served cue has the printed number.
+        entries = PsalmCues.load().entries
+        for pid, printed, read in (("p498.028#1", "ԻԳ", "ԻԴ"),
+                                   ("p489.044-045#1", "ԽԴ", "ԽԳ")):
+            self.assertIn(printed, entries[pid]["cue"], pid)
+            self.assertNotIn(read, entries[pid]["cue"], pid)
+
     def test_the_chashots_stops_at_its_abbreviation(self):
         # Ps 18 is 18:5: p555.016-017 prints it whole, and other printings cut it short
         # with «և մինչեւ.», "and so on" (p588.040, p637.028, p689.068). The Lenten
