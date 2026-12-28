@@ -12663,28 +12663,14 @@
   {
    "any": [
     "150_fathers_constantinople",
-    "catechumens_fast_day_1",
-    "catechumens_fast_day_2",
-    "catechumens_fast_day_3",
-    "eighth_day_of_great_lent",
-    "eve_of_great_lent",
-    "fifth_day_of_great_lent",
-    "fifth_sunday_after_nativity",
-    "first_day_of_great_lent",
-    "fourth_day_of_great_lent",
     "friday_fast",
     "ghevond",
-    "ninth_day_of_great_lent",
     "remembrance_of_the_prophet_jonah",
     "sahak_i_the_parthian",
     "sarkis",
-    "second_day_of_great_lent",
-    "second_sunday_of_great_lent",
     "sukiasian",
-    "tenth_day_of_great_lent",
     "thaddeus_and_sandoukht",
     "theodore_the_general",
-    "third_day_of_great_lent",
     "twelfth_day_of_great_lent",
     "vartan_the_general",
     "voskian",
@@ -12702,34 +12688,564 @@
    "where": "before"
   },
   {
+   "all": [
+    "catechumens_fast_day_1"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p462.058-060#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "catechumens_fast_day_2"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p462.058-060#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "catechumens_fast_day_3"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p462.058-060#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "eighth_day_of_great_lent"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p462.058-060#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "eve_of_great_lent"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p462.058-060#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "fifth_day_of_great_lent"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p462.058-060#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "fifth_sunday_after_nativity"
+   ],
+   "none": [
+    "eve_of_fast_of_catechumens",
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p462.058-060#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "first_day_of_great_lent"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p462.058-060#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "fourth_day_of_great_lent"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p462.058-060#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "ninth_day_of_great_lent"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p462.058-060#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "second_day_of_great_lent"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p462.058-060#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "second_sunday_of_great_lent"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p462.058-060#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "tenth_day_of_great_lent"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p462.058-060#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "third_day_of_great_lent"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p462.058-060#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "eve_of_fast_of_catechumens",
+    "fifth_sunday_after_nativity"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p462.058-060#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
    "any": [
     "150_fathers_constantinople",
-    "catechumens_fast_day_1",
-    "catechumens_fast_day_2",
-    "catechumens_fast_day_3",
-    "eighth_day_of_great_lent",
-    "eve_of_great_lent",
-    "fifth_day_of_great_lent",
-    "fifth_sunday_after_nativity",
-    "first_day_of_great_lent",
-    "fourth_day_of_great_lent",
     "friday_fast",
     "ghevond",
-    "ninth_day_of_great_lent",
     "remembrance_of_the_prophet_jonah",
     "sahak_i_the_parthian",
     "sarkis",
-    "second_day_of_great_lent",
-    "second_sunday_of_great_lent",
     "sukiasian",
-    "tenth_day_of_great_lent",
     "thaddeus_and_sandoukht",
     "theodore_the_general",
-    "third_day_of_great_lent",
     "twelfth_day_of_great_lent",
     "vartan_the_general",
     "voskian",
     "wednesday_fast"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": "blessing_of_the_fields",
+   "psalm": "p462.069-071#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "catechumens_fast_day_1"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": "blessing_of_the_fields",
+   "psalm": "p462.069-071#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "catechumens_fast_day_2"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": "blessing_of_the_fields",
+   "psalm": "p462.069-071#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "catechumens_fast_day_3"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": "blessing_of_the_fields",
+   "psalm": "p462.069-071#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "eighth_day_of_great_lent"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": "blessing_of_the_fields",
+   "psalm": "p462.069-071#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "eve_of_great_lent"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": "blessing_of_the_fields",
+   "psalm": "p462.069-071#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "fifth_day_of_great_lent"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": "blessing_of_the_fields",
+   "psalm": "p462.069-071#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "fifth_sunday_after_nativity"
+   ],
+   "none": [
+    "eve_of_fast_of_catechumens",
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": "blessing_of_the_fields",
+   "psalm": "p462.069-071#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "first_day_of_great_lent"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": "blessing_of_the_fields",
+   "psalm": "p462.069-071#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "fourth_day_of_great_lent"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": "blessing_of_the_fields",
+   "psalm": "p462.069-071#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "ninth_day_of_great_lent"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": "blessing_of_the_fields",
+   "psalm": "p462.069-071#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "second_day_of_great_lent"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": "blessing_of_the_fields",
+   "psalm": "p462.069-071#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "second_sunday_of_great_lent"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": "blessing_of_the_fields",
+   "psalm": "p462.069-071#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "tenth_day_of_great_lent"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": "blessing_of_the_fields",
+   "psalm": "p462.069-071#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "third_day_of_great_lent"
+   ],
+   "none": [
+    "presentation_of_our_lord"
+   ],
+   "at": [
+    "Leviticus 12.6-8",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": "blessing_of_the_fields",
+   "psalm": "p462.069-071#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "all": [
+    "eve_of_fast_of_catechumens",
+    "fifth_sunday_after_nativity"
+   ],
+   "none": [
+    "presentation_of_our_lord"
    ],
    "at": [
     "Leviticus 12.6-8",
@@ -14293,6 +14809,201 @@
    "basis": "rubric",
    "hour": 3,
    "part": null,
+   "psalm": "p475.005-008#1",
+   "service": "absolution_of_penitents",
+   "where": "before"
+  },
+  {
+   "any": [
+    "last_supper"
+   ],
+   "at": [
+    "Isaiah 60.20-22",
+    0
+   ],
+   "basis": "rubric",
+   "hour": 3,
+   "part": null,
+   "psalm": "p475.011-013#1",
+   "service": "absolution_of_penitents",
+   "where": "before"
+  },
+  {
+   "any": [
+    "last_supper"
+   ],
+   "at": [
+    "Isaiah 60.20-22",
+    0
+   ],
+   "basis": "rubric",
+   "hour": 3,
+   "part": null,
+   "psalm": "p475.011-013#2",
+   "service": "absolution_of_penitents",
+   "where": "before"
+  },
+  {
+   "any": [
+    "last_supper"
+   ],
+   "at": [
+    "Isaiah 60.20-22",
+    0
+   ],
+   "basis": "rubric",
+   "hour": 3,
+   "part": null,
+   "psalm": "p475.011-013#3",
+   "service": "absolution_of_penitents",
+   "where": "before"
+  },
+  {
+   "any": [
+    "last_supper"
+   ],
+   "at": [
+    "Isaiah 60.20-22",
+    0
+   ],
+   "basis": "rubric",
+   "hour": 3,
+   "part": null,
+   "psalm": "p475.015-016#1",
+   "service": "absolution_of_penitents",
+   "where": "before"
+  },
+  {
+   "any": [
+    "last_supper"
+   ],
+   "at": [
+    "Isaiah 60.20-22",
+    0
+   ],
+   "basis": "rubric",
+   "hour": 3,
+   "part": null,
+   "psalm": "p475.015-016#2",
+   "service": "absolution_of_penitents",
+   "where": "before"
+  },
+  {
+   "any": [
+    "last_supper"
+   ],
+   "at": [
+    "Isaiah 60.20-22",
+    0
+   ],
+   "basis": "rubric",
+   "hour": 3,
+   "part": null,
+   "psalm": "p475.018#1",
+   "service": "absolution_of_penitents",
+   "where": "before"
+  },
+  {
+   "any": [
+    "last_supper"
+   ],
+   "at": [
+    "Isaiah 60.20-22",
+    0
+   ],
+   "basis": "rubric",
+   "hour": 3,
+   "part": null,
+   "psalm": "p475.020-022#1",
+   "service": "absolution_of_penitents",
+   "where": "before"
+  },
+  {
+   "any": [
+    "last_supper"
+   ],
+   "at": [
+    "Isaiah 60.20-22",
+    0
+   ],
+   "basis": "rubric",
+   "hour": 3,
+   "part": null,
+   "psalm": "p475.020-022#2",
+   "service": "absolution_of_penitents",
+   "where": "before"
+  },
+  {
+   "any": [
+    "last_supper"
+   ],
+   "at": [
+    "Isaiah 60.20-22",
+    0
+   ],
+   "basis": "rubric",
+   "hour": 3,
+   "part": null,
+   "psalm": "p475.020-022#3",
+   "service": "absolution_of_penitents",
+   "where": "before"
+  },
+  {
+   "any": [
+    "last_supper"
+   ],
+   "at": [
+    "Isaiah 60.20-22",
+    0
+   ],
+   "basis": "rubric",
+   "hour": 3,
+   "part": null,
+   "psalm": "p475.023-025#1",
+   "service": "absolution_of_penitents",
+   "where": "before"
+  },
+  {
+   "any": [
+    "last_supper"
+   ],
+   "at": [
+    "Isaiah 60.20-22",
+    0
+   ],
+   "basis": "rubric",
+   "hour": 3,
+   "part": null,
+   "psalm": "p475.023-025#2",
+   "service": "absolution_of_penitents",
+   "where": "before"
+  },
+  {
+   "any": [
+    "last_supper"
+   ],
+   "at": [
+    "Isaiah 60.20-22",
+    0
+   ],
+   "basis": "rubric",
+   "hour": 3,
+   "part": null,
+   "psalm": "p475.023-025#3",
+   "service": "absolution_of_penitents",
+   "where": "before"
+  },
+  {
+   "any": [
+    "last_supper"
+   ],
+   "at": [
+    "Isaiah 60.20-22",
+    0
+   ],
+   "basis": "rubric",
+   "hour": 3,
+   "part": null,
    "psalm": "p475.050-052#1",
    "service": "absolution_of_penitents",
    "where": "before"
@@ -15709,126 +16420,6 @@
   },
   {
    "any": [
-    "fourteenth_day_of_eastertide"
-   ],
-   "at": [
-    "Matthew 7.1-8.17",
-    0
-   ],
-   "basis": "rubric",
-   "hour": null,
-   "part": null,
-   "psalm": "p486.041-042#1",
-   "service": "evening",
-   "where": "before"
-  },
-  {
-   "any": [
-    "twenty_first_day_of_eastertide"
-   ],
-   "at": [
-    "Matthew 11.1-24",
-    0
-   ],
-   "basis": "rubric",
-   "hour": null,
-   "part": null,
-   "psalm": "p486.041-042#1",
-   "service": "evening",
-   "where": "before"
-  },
-  {
-   "any": [
-    "twenty_eighth_day_of_eastertide"
-   ],
-   "at": [
-    "Matthew 13.36-52",
-    0
-   ],
-   "basis": "rubric",
-   "hour": null,
-   "part": null,
-   "psalm": "p486.041-042#1",
-   "service": "evening",
-   "where": "before"
-  },
-  {
-   "any": [
-    "thirty_fifth_day_of_eastertide"
-   ],
-   "at": [
-    "Matthew 15.29-16.12",
-    0
-   ],
-   "basis": "rubric",
-   "hour": null,
-   "part": null,
-   "psalm": "p486.041-042#1",
-   "service": "evening",
-   "where": "before"
-  },
-  {
-   "any": [
-    "fourteenth_day_of_eastertide"
-   ],
-   "at": [
-    "Mark 2.23-3.5",
-    0
-   ],
-   "basis": "rubric",
-   "hour": null,
-   "part": "dismissal",
-   "psalm": "p486.050-051#1",
-   "service": "evening",
-   "where": "before"
-  },
-  {
-   "any": [
-    "twenty_first_day_of_eastertide"
-   ],
-   "at": [
-    "Mark 4.21-25",
-    0
-   ],
-   "basis": "rubric",
-   "hour": null,
-   "part": "dismissal",
-   "psalm": "p486.050-051#1",
-   "service": "evening",
-   "where": "before"
-  },
-  {
-   "any": [
-    "twenty_eighth_day_of_eastertide"
-   ],
-   "at": [
-    "Mark 6.14-29",
-    0
-   ],
-   "basis": "rubric",
-   "hour": null,
-   "part": "dismissal",
-   "psalm": "p486.050-051#1",
-   "service": "evening",
-   "where": "before"
-  },
-  {
-   "any": [
-    "thirty_fifth_day_of_eastertide"
-   ],
-   "at": [
-    "Mark 8.10-26",
-    0
-   ],
-   "basis": "rubric",
-   "hour": null,
-   "part": "dismissal",
-   "psalm": "p486.050-051#1",
-   "service": "evening",
-   "where": "before"
-  },
-  {
-   "any": [
     "seventh_day_of_easter"
    ],
    "at": [
@@ -15859,7 +16450,37 @@
   },
   {
    "any": [
-    "annunciation_to_the_virgin"
+    "eleventh_day_of_eastertide",
+    "fifth_day_of_easter",
+    "fortieth_day_of_great_lent",
+    "fourteenth_day_of_eastertide",
+    "fourth_day_of_easter",
+    "great_monday",
+    "great_wednesday",
+    "last_supper",
+    "lazarus",
+    "ninth_day_of_eastertide",
+    "octave_of_easter_new",
+    "second_day_of_easter",
+    "seventeenth_day_of_eastertide",
+    "seventh_day_of_easter",
+    "sixteenth_day_of_eastertide",
+    "sixth_day_of_easter",
+    "sixth_sunday_of_great_lent",
+    "ten_virgins",
+    "tenth_day_of_eastertide",
+    "third_day_of_easter",
+    "third_sunday_of_eastertide",
+    "thirteenth_day_of_eastertide",
+    "thirty_eighth_day_of_great_lent",
+    "thirty_first_day_of_great_lent",
+    "thirty_fourth_day_of_great_lent",
+    "thirty_ninth_day_of_great_lent",
+    "thirty_second_day_of_great_lent",
+    "thirty_seventh_day_of_great_lent",
+    "thirty_sixth_day_of_great_lent",
+    "thirty_third_day_of_great_lent",
+    "twelfth_day_of_eastertide"
    ],
    "at": [
     "Song of Solomon 1.1-11",
@@ -19844,7 +20465,7 @@
    "basis": "reread",
    "hour": null,
    "part": null,
-   "psalm": "p508.063#1",
+   "psalm": "p508.048-049#1",
    "service": "midday",
    "where": "before"
   },
@@ -21007,6 +21628,22 @@
   },
   {
    "any": [
+    "fourth_day_of_assumption",
+    "seventh_day_of_assumption"
+   ],
+   "at": [
+    "Luke 1.26-38",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p523.017-019#1",
+   "service": "morning",
+   "where": "before"
+  },
+  {
+   "any": [
     "assumption_of_the_holy"
    ],
    "at": [
@@ -21018,6 +21655,22 @@
    "part": "blessing_of_the_fields",
    "psalm": "p523.017-019#1",
    "service": "morning",
+   "where": "before"
+  },
+  {
+   "any": [
+    "fourth_day_of_assumption",
+    "seventh_day_of_assumption"
+   ],
+   "at": [
+    "Song of Solomon 4.9-15, Song of Solomon 9.6",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p523.017-019#1",
+   "service": "midday",
    "where": "before"
   },
   {
@@ -21046,7 +21699,7 @@
    "basis": "reread",
    "hour": null,
    "part": null,
-   "psalm": "p523.032-033#1",
+   "psalm": "p523.017-019#1",
    "service": "midday",
    "where": "before"
   },
@@ -23410,6 +24063,126 @@
    "part": null,
    "psalm": "p550.077-078#1",
    "service": "lamplighting",
+   "where": "before"
+  },
+  {
+   "any": [
+    "fourteenth_day_of_eastertide"
+   ],
+   "at": [
+    "Matthew 7.1-8.17",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p486.041-042#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "any": [
+    "twenty_first_day_of_eastertide"
+   ],
+   "at": [
+    "Matthew 11.1-24",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p486.041-042#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "any": [
+    "twenty_eighth_day_of_eastertide"
+   ],
+   "at": [
+    "Matthew 13.36-52",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p486.041-042#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "any": [
+    "thirty_fifth_day_of_eastertide"
+   ],
+   "at": [
+    "Matthew 15.29-16.12",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": null,
+   "psalm": "p486.041-042#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "any": [
+    "fourteenth_day_of_eastertide"
+   ],
+   "at": [
+    "Mark 2.23-3.5",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": "dismissal",
+   "psalm": "p486.050-051#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "any": [
+    "twenty_first_day_of_eastertide"
+   ],
+   "at": [
+    "Mark 4.21-25",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": "dismissal",
+   "psalm": "p486.050-051#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "any": [
+    "twenty_eighth_day_of_eastertide"
+   ],
+   "at": [
+    "Mark 6.14-29",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": "dismissal",
+   "psalm": "p486.050-051#1",
+   "service": "evening",
+   "where": "before"
+  },
+  {
+   "any": [
+    "thirty_fifth_day_of_eastertide"
+   ],
+   "at": [
+    "Mark 8.10-26",
+    0
+   ],
+   "basis": "rubric",
+   "hour": null,
+   "part": "dismissal",
+   "psalm": "p486.050-051#1",
+   "service": "evening",
    "where": "before"
   }
  ]

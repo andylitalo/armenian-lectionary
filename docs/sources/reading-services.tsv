@@ -150,7 +150,7 @@ p462.042-043	Isaiah 61.10-62.9	p462.038	midday			p462.041		rubric
 p462.045-046	2 Timothy 2.15-26	p462.038	midday			p462.041		rubric				
 p462.047-048	John 6.15-21	p462.038	midday			p462.041		rubric				
 p462.058-060	Psalms 117.26	p462.050	evening			p462.057		rubric			psalm	before p462.071-072
-p462.069-071	Psalms 97.3	p462.050	evening	blessing_of_the_fields		p462.057	p462.083	rubric			psalm	before p462.071-072
+p462.069-071	Psalms 97.3	p462.050	evening	blessing_of_the_fields		p462.057	p462.083	rubric		inferred rule IR-15: the part	psalm	before p462.071-072
 p462.071-072	Leviticus 12.6-8	p462.050	evening	blessing_of_the_fields		p462.057	p462.083	rubric		inferred rule IR-15: the part		
 p462.073	Proverbs 8.22-34	p462.050	evening	blessing_of_the_fields		p462.057	p462.083	rubric		inferred rule IR-15: the part		
 p462.075	Ezekiel 44.1-2	p462.050	evening	blessing_of_the_fields		p462.057	p462.083	rubric		inferred rule IR-15: the part		
@@ -418,7 +418,7 @@ p471.021	Psalms 29.3-4	p470.089	midday			p471.018		rubric			psalm	before p471.02
 p471.022	Proverbs 14.27-35	p470.089	midday			p471.018		rubric				
 p471.024	1 Thessalonians 4.12-17	p470.089	midday			p471.018		rubric	p471.012			
 p471.026-027	John 11.55-12.11	p470.089	midday			p471.018		rubric				
-p471.057-058	Psalms 97.8-9	p471.039	morning	blessing_of_the_fields		p471.053	p471.068	rubric			psalm	before p471.058-059
+p471.057-058	Psalms 97.8-9	p471.039	morning	blessing_of_the_fields		p471.053	p471.068	rubric		inferred rule IR-15: the part	psalm	before p471.058-059
 p471.058-059	Song of Solomon 2.8-6.11	p471.039	morning	blessing_of_the_fields		p471.053	p471.068	rubric		inferred rule IR-15: the part; inferred rule IR-20: the reading, served as the Ճաշոց's excerpts, not the service		
 p471.062-063	Isaiah 62.11-12	p471.039	morning	blessing_of_the_fields		p471.053	p471.068	rubric		inferred rule IR-15: the part		
 p471.063-064	Ephesians 1.3-10	p471.039	morning	blessing_of_the_fields		p471.053	p471.068	rubric		inferred rule IR-15: the part		
@@ -440,7 +440,7 @@ p472.018-019	Matthew 21.1-9	p471.039	evening	procession	9	p472.004	p472.016	rubr
 p472.022	Mark 11.1-10	p471.039	evening	procession	9	p472.004	p472.016	rubric		inferred rule IR-15: the part (the procession's, not the Andastan's)		
 p472.025-026	Luke 18.31-19.28	p471.039	evening	procession	9	p472.004	p472.016	rubric		inferred rule IR-15: the part (the procession's, not the Andastan's)		
 p472.029	John 12.12-23	p471.039	evening	procession	9	p472.004	p472.016	rubric		inferred rule IR-15: the part (the procession's, not the Andastan's)		
-p472.031-032	Psalms 4.7-8	p471.039	evening	blessing_of_the_fields	9	p472.004	p472.034	rubric			psalm	before p472.032-033
+p472.031-032	Psalms 4.7-8	p471.039	evening	blessing_of_the_fields	9	p472.004	p472.034	rubric		inferred rule IR-15: the part	psalm	before p472.032-033
 p472.032-033	Matthew 24.27-35	p471.039	evening	blessing_of_the_fields	9	p472.004	p472.034	rubric		inferred rule IR-15: the part		
 p473.072-073	John 12.12-23	p471.039	evening	opening_of_the_doors	9	p472.004	p472.037	rubric	p472.029	inferred rule IR-17: Palm Sunday's John 12.44-50 is read after it, in its service and part		
 p473.084-086	Psalms 103.1	p473.077	morning			p473.078		rubric			psalm	before p473.086-087
@@ -469,19 +469,19 @@ p474.070-071	Psalms 40.5	p474.049	evening			p474.059		rubric			psalm	before p474
 p474.072-073	Matthew 26.3-16	p474.049	evening			p474.059		rubric				
 p474.081-082	Psalms 93.21	p474.076	morning			p474.077		rubric			psalm	before p474.082-084
 p474.082-084	John 12.27-43	p474.076	morning			p474.077		rubric				
-p475.005-008	Psalms 24.1-22	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.027
-p475.011-013	Psalms 27.0-9	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.027
-p475.011-013	Psalms 28.0-11	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.027
-p475.011-013	Psalms 29.0-13	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.027
-p475.015-016	Psalms 30.1-25	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.027
-p475.015-016	Psalms 31.0-11	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.027
-p475.018	Psalms 36.1	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.027
-p475.020-022	Psalms 37.1-22	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.027
-p475.020-022	Psalms 38.1-14	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.027
-p475.020-022	Psalms 39.1-18	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.027
-p475.023-025	Psalms 40.1-14	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.027
-p475.023-025	Psalms 41.1-12	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.027
-p475.023-025	Psalms 42.0-5	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.027
+p475.005-008	Psalms 24.1-22	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
+p475.011-013	Psalms 27.0-9	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
+p475.011-013	Psalms 28.0-11	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
+p475.011-013	Psalms 29.0-13	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
+p475.015-016	Psalms 30.1-25	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
+p475.015-016	Psalms 31.0-11	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
+p475.018	Psalms 36.1	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
+p475.020-022	Psalms 37.1-22	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
+p475.020-022	Psalms 38.1-14	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
+p475.020-022	Psalms 39.1-18	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
+p475.023-025	Psalms 40.1-14	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
+p475.023-025	Psalms 41.1-12	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
+p475.023-025	Psalms 42.0-5	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
 p475.027	Jonah 2.3-10	p474.076	absolution_of_penitents		3	p474.087		rubric				
 p475.050-052	Psalms 50.9	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
 p475.052-053	Isaiah 60.20-22	p474.076	absolution_of_penitents		3	p474.087		rubric				
@@ -599,7 +599,7 @@ p483.036-037	John 19.38-42	p483.001	morning	procession		p483.008	p483.024	office
 p483.040-041	Luke 23.50-56	p483.001	morning	procession		p483.008	p483.024	office_items		inferred rule IR-13: the service; inferred rule IR-15: the part (the procession's, not the Andastan's)		
 p483.043-044	Mark 15.42-16.1	p483.001	morning	procession		p483.008	p483.024	office_items		inferred rule IR-13: the service; inferred rule IR-15: the part (the procession's, not the Andastan's)		
 p483.047-048	Matthew 27.57-66	p483.001	morning	procession		p483.008	p483.024	office_items		inferred rule IR-13: the service; inferred rule IR-15: the part (the procession's, not the Andastan's)		
-p483.052	Psalms 4.7-8	p483.001	morning	blessing_of_the_fields		p483.008	p483.055	office_items			psalm	before p483.053-054
+p483.052	Psalms 4.7-8	p483.001	morning	blessing_of_the_fields		p483.008	p483.055	office_items		inferred rule IR-15: the part	psalm	before p483.053-054
 p483.053-054	John 19.16-22	p483.001	morning	blessing_of_the_fields		p483.008	p483.055	office_items		inferred rule IR-13: the service; inferred rule IR-15: the part		
 p483.060-062	Psalms 129.2	p483.001	morning			p483.008		office_items			psalm	before p483.062-063
 p483.062-063	John 11.1-46	p483.001	morning	requiem		p483.008	p483.061	office_items		inferred rule IR-13: the service		
@@ -614,7 +614,7 @@ p484.056-057	Luke 24.13-35	p483.001	evening		10	p484.052		rubric
 p484.062-063	John 20.1-18	p483.001	evening	procession	10	p484.052	p484.060	rubric	p483.011-012			
 p484.065-066	Psalms 129.2	p483.001	evening	procession	10	p484.052	p484.060	rubric			psalm	before p484.066-067
 p484.066-067	John 5.24-30	p483.001	evening	requiem	10	p484.052	p484.065	rubric		inferred rule IR-15: the part (the requiem's, not the Andastan's)		
-p484.069-070	Psalms 4.7-8	p483.001	evening	blessing_of_the_fields	10	p484.052	p484.072	rubric			psalm	before p484.070-071
+p484.069-070	Psalms 4.7-8	p483.001	evening	blessing_of_the_fields	10	p484.052	p484.072	rubric		inferred rule IR-15: the part	psalm	before p484.070-071
 p484.070-071	John 19.31-37	p483.001	evening	blessing_of_the_fields	10	p484.052	p484.072	rubric		inferred rule IR-15: the part		
 p484.076-077	Psalms 23.8	p483.001	evening		10	p484.052		rubric			psalm	before p484.080
 p484.078-079	Psalms 147.12	p483.001	evening	dismissal	10	p484.052	p484.078	rubric			psalm	before p484.080
@@ -737,7 +737,7 @@ p487.063-064	James 3.1-12	p487.042	midday			p487.055		rubric
 p487.066-067	John 1.1-17	p487.042	midday			p487.055		rubric				
 p487.068-069	Psalms 149.1	p487.042	evening			p487.068		rubric			psalm	before p487.071-072
 p487.071-072	John 21.15-25	p487.042	evening			p487.068		rubric				
-p487.075	Psalms 4.7-8	p487.042	evening	blessing_of_the_fields		p487.068	p487.078	rubric			psalm	before p487.076-077
+p487.075	Psalms 4.7-8	p487.042	evening	blessing_of_the_fields		p487.068	p487.078	rubric		inferred rule IR-15: the part	psalm	before p487.076-077
 p487.076-077	Matthew 27.50-61	p487.042	evening	blessing_of_the_fields		p487.068	p487.078	rubric				
 p487.081-082	Psalms 49.1	p487.042	evening			p487.068		rubric			psalm	before p487.086
 p487.083-084	Psalms 150.1-2	p487.042	evening			p487.068		rubric			psalm	before p487.086
@@ -806,7 +806,7 @@ p489.013	John 2.12-22	p489.003	midday			p489.007		rubric
 p489.016	Matthew 7.1-8.17	p489.003	evening			p489.015		rubric				
 p489.017-018	Psalms 117.26	p489.003	evening			p489.015		rubric			psalm	before p489.020-021
 p489.020-021	Mark 2.23-3.5	p489.003	evening	dismissal		p489.015	p489.019	rubric				
-p489.028-029	Psalms 67.27	p489.022	morning	blessing_of_the_fields		p489.023	p489.038	office_items			psalm	before p489.029-030
+p489.028-029	Psalms 67.27	p489.022	morning	blessing_of_the_fields		p489.023	p489.038	office_items		inferred rule IR-15: the part	psalm	before p489.029-030
 p489.029-030	Proverbs 3.9-17	p489.022	morning	blessing_of_the_fields		p489.023	p489.038	office_items		inferred rule IR-13: the service		
 p489.031-032	Isaiah 66.12-16	p489.022	morning	blessing_of_the_fields		p489.023	p489.038	office_items		inferred rule IR-13: the service		
 p489.033-034	1 Timothy 3.14-16	p489.022	morning	blessing_of_the_fields		p489.023	p489.038	office_items		inferred rule IR-13: the service		
@@ -897,7 +897,7 @@ p490.084-085	Psalms 64.2	p490.077	midday			p490.081		rubric			psalm	before p490.
 p490.085-086	1 Peter 5.1-14	p490.077	midday			p490.081		rubric				
 p490.088-089	John 5.19-30	p490.077	midday			p490.081		rubric				
 p490.091	Matthew 11.25-30	p490.077	evening			p490.090		rubric				
-p491.003-004	Psalms 4.7-8	p490.077	evening	blessing_of_the_fields		p490.090	p491.005	rubric			psalm	before p491.004-005
+p491.003-004	Psalms 4.7-8	p490.077	evening	blessing_of_the_fields		p490.090	p491.005	rubric		inferred rule IR-15: the part	psalm	before p491.004-005
 p491.004-005	Luke 23.32-46	p490.077	evening	blessing_of_the_fields		p490.090	p491.005	rubric		inferred rule IR-15: the part		
 p491.008-010	Psalms 113.11	p490.077	evening			p490.090		rubric			psalm	before p491.011-012
 p491.011-012	Mark 4.26-34	p490.077	evening	dismissal		p490.090	p491.011	rubric				
@@ -964,7 +964,7 @@ p492.023-024	John 7.1-13	p492.013	midday			p492.016		rubric
 p492.026	Matthew 13.36-52	p492.013	evening			p492.025		rubric				
 p492.027-028	Psalms 117.26	p492.013	evening			p492.025		rubric			psalm	before p492.029-030
 p492.029-030	Mark 6.14-29	p492.013	evening	dismissal		p492.025	p492.029	rubric				
-p492.039-040	Psalms 96.6	p492.031	morning	blessing_of_the_fields		p492.035	p492.046	rubric			psalm	before p492.042-043
+p492.039-040	Psalms 96.6	p492.031	morning	blessing_of_the_fields		p492.035	p492.046	rubric		inferred rule IR-15: the part	psalm	before p492.042-043
 p492.042-043	Galatians 6.14-18	p492.031	morning	blessing_of_the_fields		p492.035	p492.046	rubric		inferred rule IR-15: the part		
 p492.044-045	Matthew 24.30-36	p492.031	morning	blessing_of_the_fields		p492.035	p492.046	rubric		inferred rule IR-15: the part		
 p492.049-050	Luke 11.33-12.12	p492.031	morning			p492.049		rubric				
@@ -976,7 +976,7 @@ p492.054	Psalms 64.2	p492.031	midday			p492.051		rubric			psalm	before p492.055-
 p492.055-056	1 John 1.1-10	p492.031	midday			p492.051		rubric				
 p492.058-059	John 7.14-23	p492.031	midday			p492.051		rubric				
 p492.061	Matthew 13.53-58	p492.031	evening			p492.060		rubric				
-p492.065-066	Psalms 4.7-8	p492.031	evening	blessing_of_the_fields		p492.060	p492.068	rubric			psalm	before p492.066-067
+p492.065-066	Psalms 4.7-8	p492.031	evening	blessing_of_the_fields		p492.060	p492.068	rubric		inferred rule IR-15: the part	psalm	before p492.066-067
 p492.066-067	John 19.25-30	p492.031	evening	blessing_of_the_fields		p492.060	p492.068	rubric		inferred rule IR-15: the part		
 p492.071-072	Psalms 45.9	p492.031	evening			p492.060		rubric			psalm	before p492.074-075
 p492.074-075	Mark 6.30-44	p492.031	evening	dismissal		p492.060	p492.073	rubric				
@@ -1053,7 +1053,7 @@ p494.011	Psalms 64.2	p494.004	midday			p494.008		rubric			psalm	before p494.012
 p494.012	1 John 3.2-6	p494.004	midday			p494.008		rubric				
 p494.014-015	John 9.39-10.10	p494.004	midday			p494.008		rubric				
 p494.017	Matthew 16.13-17.13	p494.004	evening			p494.016		rubric				
-p494.020-021	Psalms 4.7-8	p494.004	evening	blessing_of_the_fields		p494.016	p494.023	rubric			psalm	before p494.022
+p494.020-021	Psalms 4.7-8	p494.004	evening	blessing_of_the_fields		p494.016	p494.023	rubric		inferred rule IR-15: the part	psalm	before p494.022
 p494.022	Matthew 27.36-50	p494.004	evening	blessing_of_the_fields		p494.016	p494.023	rubric		inferred rule IR-15: the part		
 p494.026-028	Psalms 99.3	p494.004	evening			p494.016		rubric			psalm	before p494.029-030
 p494.029-030	Mark 8.27-9.12	p494.004	evening	dismissal		p494.016	p494.028	rubric				
@@ -1088,7 +1088,7 @@ p494.076-077	John 11.1-46	p494.067	midday			p494.070		rubric
 p494.080	Matthew 18.10-35	p494.067	evening			p494.079		rubric				
 p494.081-082	Psalms 79.18	p494.067	evening			p494.079		rubric			psalm	before p494.083-084
 p494.083-084	Mark 10.1-12	p494.067	evening	dismissal		p494.079	p494.082	rubric				
-p503.019-020	Psalms 46.6	p503.001	morning	blessing_of_the_fields		p503.008	p503.031	office_items			psalm	before p503.020-021
+p503.019-020	Psalms 46.6	p503.001	morning	blessing_of_the_fields		p503.008	p503.031	office_items		inferred rule IR-15: the part	psalm	before p503.020-021
 p503.020-021	Song of Solomon 3.6-4.3	p503.001	morning	blessing_of_the_fields		p503.008	p503.031	office_items		inferred rule IR-13: the service; inferred rule IR-15: the part		
 p503.022-023	Isaiah 63.1-6	p503.001	morning	blessing_of_the_fields		p503.008	p503.031	office_items		inferred rule IR-13: the service; inferred rule IR-15: the part		
 p503.024	Acts 1.1-14	p503.001	morning	blessing_of_the_fields		p503.008	p503.031	office_items		inferred rule IR-13: the service; inferred rule IR-15: the part		
@@ -1099,7 +1099,7 @@ p503.035-036	Luke 18.1-14	p503.001	morning			p503.008		office_items		inferred ru
 p503.041-042	Psalms 118.1	p503.001	midday			p503.038		rubric			psalm	before p503.043
 p503.043	Acts 1.1-14	p503.001	midday			p503.038		rubric	p503.024			
 p503.046-047	Matthew 28.16-20	p503.001	midday			p503.038		rubric				
-p503.052-053	Psalms 46.6	p503.001	evening	blessing_of_the_fields		p503.049	p503.055	rubric			psalm	before p503.053 of p503.020-021
+p503.052-053	Psalms 46.6	p503.001	evening	blessing_of_the_fields		p503.049	p503.055	rubric		inferred rule IR-15: the part	psalm	before p503.053 of p503.020-021
 p503.053	Song of Solomon 3.6-4.3	p503.001	evening	blessing_of_the_fields		p503.053	p503.053	reread	p503.020-021	«Ընթեռնուցուն զառաւօտեան գիրքն եւ զաւետարանսն, եւ տեառնագրեսցեն զանդաստանն»: the morning's Andastan readings; inferred rule IR-15: the part		
 p503.053	Isaiah 63.1-6	p503.001	evening	blessing_of_the_fields		p503.053	p503.053	reread	p503.022-023	«Ընթեռնուցուն զառաւօտեան գիրքն եւ զաւետարանսն, եւ տեառնագրեսցեն զանդաստանն»: the morning's Andastan readings; inferred rule IR-15: the part		
 p503.053	Acts 1.1-14	p503.001	evening	blessing_of_the_fields		p503.053	p503.053	reread	p503.024	«Ընթեռնուցուն զառաւօտեան գիրքն եւ զաւետարանսն, եւ տեառնագրեսցեն զանդաստանն»: the morning's Andastan readings; inferred rule IR-15: the part		
@@ -1132,7 +1132,7 @@ p498.043	John 11.55-12.11	p498.031	midday			p498.035		rubric
 p498.046	Matthew 20.17-28	p498.031	evening			p498.045		rubric				
 p498.047-048	Psalms 117.26	p498.031	evening			p498.045		rubric			psalm	before p498.049-050
 p498.049-050	Mark 10.33-45	p498.031	evening	dismissal		p498.045	p498.049	rubric				
-p498.058-059	Psalms 97.8-9	p498.051	morning	blessing_of_the_fields		p498.054	p498.068	office_items			psalm	before p498.060-061
+p498.058-059	Psalms 97.8-9	p498.051	morning	blessing_of_the_fields		p498.054	p498.068	office_items		inferred rule IR-15: the part	psalm	before p498.060-061
 p498.060-061	Song of Solomon 6.9-8.13	p498.051	morning	blessing_of_the_fields		p498.054	p498.068	office_items		inferred rule IR-13: the service; inferred rule IR-15: the part		
 p498.062	Isaiah 63.1-6	p498.051	morning	blessing_of_the_fields		p498.054	p498.068	office_items		inferred rule IR-13: the service; inferred rule IR-15: the part		
 p498.063-064	Hebrews 9.24-28	p498.051	morning	blessing_of_the_fields		p498.054	p498.068	office_items		inferred rule IR-13: the service; inferred rule IR-15: the part		
@@ -1145,7 +1145,7 @@ p498.078	Psalms 46.6	p498.051	midday			p498.072		rubric			psalm	before p498.079
 p498.079	1 John 5.13-21	p498.051	midday			p498.072		rubric				
 p498.081-082	John 12.12-23	p498.051	midday			p498.072		rubric				
 p498.084	Matthew 20.29-21.17	p498.051	evening			p498.083		rubric				
-p498.087-088	Psalms 4.7-8	p498.051	evening	blessing_of_the_fields		p498.083	p498.091	rubric			psalm	before p498.089-090
+p498.087-088	Psalms 4.7-8	p498.051	evening	blessing_of_the_fields		p498.083	p498.091	rubric		inferred rule IR-15: the part	psalm	before p498.089-090
 p498.089-090	Mark 15.20-37	p498.051	evening	blessing_of_the_fields		p498.083	p498.091	rubric		inferred rule IR-15: the part		
 p498.093-p499.002	Psalms 96.1	p498.051	evening			p498.083		rubric			psalm	before p499.003
 p499.003	Mark 10.46-11.11	p498.051	evening	dismissal		p498.083	p499.002	rubric				
@@ -1214,7 +1214,7 @@ p500.029	Matthew 24.1-26.2	p500.013	evening			p500.028		rubric
 p500.031-032	Psalms 117.26	p500.013	evening			p500.028		rubric			psalm	before p500.038-039
 p500.036-038	Psalms 142.10	p500.013	evening	dismissal		p500.028	p500.036	rubric			psalm	before p500.038-039
 p500.038-039	Mark 14.1-26	p500.013	evening	dismissal		p500.028	p500.036	rubric				
-p497.021-023	Psalms 142.10	p497.004	morning	blessing_of_the_fields		p497.013	p497.028	rubric			psalm	before p497.023-024
+p497.021-023	Psalms 142.10	p497.004	morning	blessing_of_the_fields		p497.013	p497.028	rubric		inferred rule IR-15: the part	psalm	before p497.023-024
 p497.023-024	Acts 2.1-21	p497.004	morning	blessing_of_the_fields		p497.013	p497.028	rubric		inferred rule IR-15: the part		
 p497.026-027	John 14.15-24	p497.004	morning	blessing_of_the_fields		p497.013	p497.028	rubric		inferred rule IR-15: the part		
 p497.032-033	Psalms 129.2	p497.004	morning			p497.013		rubric			psalm	before p497.033-034
@@ -1347,19 +1347,19 @@ p508.021-022	Wisdom 5.1-8	p508.011	midday			p508.019		rubric
 p508.023-024	Isaiah 60.20-61.7	p508.011	midday			p508.019		rubric				
 p508.025-026	Hebrews 13.17-21	p508.011	midday			p508.019		rubric				
 p508.028-029	Matthew 19.27-29	p508.011	midday			p508.019		rubric				
-p508.048-049	Psalms 117.24	p508.037	morning	blessing_of_the_fields		p508.041	p508.057	office_items			psalm	before p508.050-051
+p508.048-049	Psalms 117.24	p508.037	morning	blessing_of_the_fields		p508.041	p508.057	office_items		inferred rule IR-15: the part	psalm	before p508.050-051
 p508.050-051	Proverbs 9.1-6	p508.037	morning	blessing_of_the_fields		p508.041	p508.057	office_items		inferred rule IR-13: the service; inferred rule IR-15: the part		
 p508.052-053	Zechariah 3.7-4.9	p508.037	morning	blessing_of_the_fields		p508.041	p508.057	office_items		inferred rule IR-13: the service; inferred rule IR-15: the part		
 p508.053-054	Hebrews 9.1-10	p508.037	morning	blessing_of_the_fields		p508.041	p508.057	office_items		inferred rule IR-13: the service; inferred rule IR-15: the part		
 p508.056	John 10.22-30	p508.037	morning	blessing_of_the_fields		p508.041	p508.057	office_items		inferred rule IR-13: the service; inferred rule IR-15: the part		
 p508.063	Psalms 129.2	p508.037	morning			p508.041		office_items			psalm	before p508.064
 p508.064	Matthew 13.31-35	p508.037	morning	requiem		p508.041	p508.063	office_items		inferred rule IR-13: the service		
+p508.071	Psalms 117.24	p508.037	midday			p508.071		reread	p508.048-049	«Սաղ. եւ Գիրք եւ Աւետարանն առաւօտեանն է»	psalm	before p508.071 of p508.050-051
 p508.071	Proverbs 9.1-6	p508.037	midday			p508.071		reread	p508.050-051	«Սաղ. եւ Գիրք եւ Աւետարանն առաւօտեանն է»		
 p508.071	Zechariah 3.7-4.9	p508.037	midday			p508.071		reread	p508.052-053	«Սաղ. եւ Գիրք եւ Աւետարանն առաւօտեանն է»		
 p508.071	Hebrews 9.1-10	p508.037	midday			p508.071		reread	p508.053-054	«Սաղ. եւ Գիրք եւ Աւետարանն առաւօտեանն է»		
 p508.071	John 10.22-30	p508.037	midday			p508.071		reread	p508.056	«Սաղ. եւ Գիրք եւ Աւետարանն առաւօտեանն է»		
-p508.071	Psalms 129.2	p508.037	midday			p508.071		reread	p508.063	«Սաղ. եւ Գիրք եւ Աւետարանն առաւօտեանն է»	psalm	before p508.071 of p508.050-051
-p508.076-077	Psalms 117.24	p508.037	evening	blessing_of_the_fields	10	p508.073	p508.081	rubric			psalm	before p508.078 of p508.050-051
+p508.076-077	Psalms 117.24	p508.037	evening	blessing_of_the_fields	10	p508.073	p508.081	rubric		inferred rule IR-15: the part	psalm	before p508.078 of p508.050-051
 p508.078	Proverbs 9.1-6	p508.037	evening	blessing_of_the_fields	10	p508.078	p508.078	reread	p508.050-051	«Ընթեռնուցուն զառաւօտեան գիրքն»; inferred rule IR-15: the part		
 p508.078	Zechariah 3.7-4.9	p508.037	evening	blessing_of_the_fields	10	p508.078	p508.078	reread	p508.052-053	«Ընթեռնուցուն զառաւօտեան գիրքն»; inferred rule IR-15: the part		
 p508.078	Hebrews 9.1-10	p508.037	evening	blessing_of_the_fields	10	p508.078	p508.078	reread	p508.053-054	«Ընթեռնուցուն զառաւօտեան գիրքն»; inferred rule IR-15: the part		
@@ -1508,7 +1508,7 @@ p513.044-045	1 Samuel 6.18-7.2	p513.028	midday			p513.037		rubric
 p513.045-046	2 Samuel 6.12-19	p513.028	midday			p513.037		rubric				
 p513.049-050	Hebrews 9.1-10	p513.028	midday			p513.037		rubric				
 p513.051-052	Matthew 5.17-20	p513.028	midday			p513.037		rubric				
-p515.021-022	Psalms 97.8-9	p515.001	morning	blessing_of_the_fields		p515.014	p515.030	office_items			psalm	before p515.022-023
+p515.021-022	Psalms 97.8-9	p515.001	morning	blessing_of_the_fields		p515.014	p515.030	office_items		inferred rule IR-15: the part	psalm	before p515.022-023
 p515.022-023	Ecclesiastes 11.9-12.7	p515.001	morning	blessing_of_the_fields		p515.014	p515.030	office_items		inferred rule IR-13: the service; inferred rule IR-15: the part		
 p515.024-025	Isaiah 33.20-22	p515.001	morning	blessing_of_the_fields		p515.014	p515.030	office_items		inferred rule IR-13: the service; inferred rule IR-15: the part		
 p515.026-027	2 Peter 1.12-19	p515.001	morning	blessing_of_the_fields		p515.014	p515.030	office_items		inferred rule IR-13: the service; inferred rule IR-15: the part		
@@ -1665,17 +1665,17 @@ p520.038-039	Proverbs 3.19-26	p520.023	midday			p520.034		rubric
 p520.040-041	Ezekiel 40.3-10	p520.023	midday			p520.034		rubric				
 p520.042-043	1 Peter 2.1-10	p520.023	midday			p520.034		rubric				
 p520.045	Matthew 16.13-19	p520.023	midday			p520.034		rubric				
-p523.017-019	Psalms 131.8	p523.001	morning	blessing_of_the_fields		p523.011	p523.029	rubric			psalm	before p523.019-020
+p523.017-019	Psalms 131.8	p523.001	morning	blessing_of_the_fields		p523.011	p523.029	rubric		inferred rule IR-15: the part	psalm	before p523.019-020
 p523.019-020	Song of Solomon 4.9-15	p523.001	morning	blessing_of_the_fields		p523.011	p523.029	rubric		inferred rule IR-15: the part		
 p523.022-023	Isaiah 7.10-16	p523.001	morning	blessing_of_the_fields		p523.011	p523.029	rubric		inferred rule IR-15: the part		
 p523.024-025	Galatians 3.29-4.7	p523.001	morning	blessing_of_the_fields		p523.011	p523.029	rubric		inferred rule IR-15: the part		
 p523.026-027	Luke 1.26-38	p523.001	morning	blessing_of_the_fields		p523.011	p523.029	rubric		inferred rule IR-15: the part		
 p523.032-033	Psalms 129.2	p523.001	morning			p523.011		rubric			psalm	before p523.034-035
 p523.034-035	John 11.1-46	p523.001	morning	requiem		p523.011	p523.032	rubric				
+p523.044	Psalms 131.8	p523.001	midday			p523.044		reread	p523.017-019	«Սաղմոս եւ գիրք առաւօտեանն է»	psalm	before p523.044 of p523.019-020
 p523.044	Song of Solomon 4.9-15	p523.001	midday			p523.044		reread	p523.019-020	«Սաղմոս եւ գիրք առաւօտեանն է»		
 p523.044	Isaiah 7.10-16	p523.001	midday			p523.044		reread	p523.022-023	«Սաղմոս եւ գիրք առաւօտեանն է»		
 p523.044	Galatians 3.29-4.7	p523.001	midday			p523.044		reread	p523.024-025	«Սաղմոս եւ գիրք առաւօտեանն է»		
-p523.044	Psalms 129.2	p523.001	midday			p523.044		reread	p523.032-033	«Սաղմոս եւ գիրք առաւօտեանն է»	psalm	before p523.044 of p523.019-020
 p523.045-047	Luke 2.1-7	p523.001	midday			p523.041		rubric				
 p523.052	Psalms 4.7-8	p523.001	blessing_of_grapes			p523.050		rubric			psalm	before p523.054-055
 p523.054-055	Proverbs 3.9-10	p523.001	blessing_of_grapes			p523.050		rubric				
@@ -1687,7 +1687,7 @@ p524.010	Song of Solomon 4.9-15	p523.001	evening		10	p524.010		reread	p523.019-0
 p524.010	Isaiah 7.10-16	p523.001	evening		10	p524.010		reread	p523.022-023	«Գիրք առաւօտեանն է»		
 p524.010	Galatians 3.29-4.7	p523.001	evening		10	p524.010		reread	p523.024-025	«Գիրք առաւօտեանն է»		
 p524.011-012	Luke 1.39-56	p523.001	evening		10	p524.007		rubric				
-p524.015	Psalms 4.7-8	p523.001	evening	blessing_of_the_fields	10	p524.007	p524.018	rubric			psalm	before p524.016-017
+p524.015	Psalms 4.7-8	p523.001	evening	blessing_of_the_fields	10	p524.007	p524.018	rubric		inferred rule IR-15: the part	psalm	before p524.016-017
 p524.016-017	John 19.25-30	p523.001	evening	blessing_of_the_fields	10	p524.007	p524.018	rubric		inferred rule IR-15: the part		
 p524.020-022	Psalms 2.7	p523.001	evening		10	p524.007		rubric			psalm	after p524.016-017
 p524.034-035	Psalms 71.6	p524.030	morning			p524.033		rubric			psalm	before p524.036-037
@@ -1806,7 +1806,7 @@ p528.049-050	Proverbs 3.9-17	p528.038	midday			p528.046		rubric
 p528.051-052	Isaiah 66.12-16	p528.038	midday			p528.046		rubric				
 p528.053-054	1 Timothy 3.14-16	p528.038	midday			p528.046		rubric				
 p528.055-056	John 10.22-42	p528.038	midday			p528.046		rubric				
-p531.016-017	Psalms 4.7-8	p531.001	morning	blessing_of_the_fields		p531.010	p531.025	rubric			psalm	before p531.017-018
+p531.016-017	Psalms 4.7-8	p531.001	morning	blessing_of_the_fields		p531.010	p531.025	rubric		inferred rule IR-15: the part	psalm	before p531.017-018
 p531.017-018	Wisdom 14.1-8	p531.001	morning	blessing_of_the_fields		p531.010	p531.025	rubric		inferred rule IR-15: the part		
 p531.019-020	Ezekiel 9.2-6	p531.001	morning	blessing_of_the_fields		p531.010	p531.025	rubric		inferred rule IR-15: the part		
 p531.021	1 Corinthians 1.18-24	p531.001	morning	blessing_of_the_fields		p531.010	p531.025	rubric		inferred rule IR-15: the part		

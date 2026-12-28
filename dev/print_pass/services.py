@@ -262,7 +262,7 @@ DECIDED: dict[str, dict] = {}
 
 # The rubrics of REREADS that name the psalm too («Սաղմոս եւ Գիրք եւ Աւետարան՝
 # առաւօտեանն է»): rubric line -> the service whose psalm is sung again. The psalm is the
-# last psalm cue (not a Մեսեդի) of that service on the rubric's printed day, before it.
+# psalm (not a Մեսեդի) that service sings before the first reading the rubric reads again.
 PSALM_REREADS: dict[str, str] = {
     "p487.006": "morning",      # «Սաղմոս եւ Գիրք եւ Աւետարան՝ առաւօտեանն է» (p487.005-006)
     "p508.071": "morning",      # «Սաղ. եւ Գիրք եւ Աւետարանն առաւօտեանն է» (p508.070-071)
@@ -390,6 +390,26 @@ NINE_DAYS_RUBRIC = "p524.087-093"
 NINE_DAYS_SERVICE = {"p523.026-027": "morning",
                      "p523.019-020": "midday", "p523.022-023": "midday",
                      "p523.024-025": "midday", "p523.045-047": "midday"}
+
+
+# The rubric's "psalm" is the morning's, sung before the morning Gospel; the Midday's psalm
+# is the morning's too, as the feast's Midday prints it («Սաղմոս եւ գիրք առաւօտեանն է»,
+# p523.043-044), the reading NINE_DAYS_SERVICE gives its Book. The feast's psalm cue line ->
+# [(service, at)]; its other psalms (the requiem's, the blessing of grapes') are not sung.
+NINE_DAYS_PSALMS = {"p523.017-019": [("morning", "before p523.026-027"),
+                                     ("midday", "before p523.019-020")]}
+
+
+def nine_days_psalms(rows: list[dict]) -> list[dict]:
+    """The Assumption's psalm rows as its fourth and seventh days sing them
+    (``NINE_DAYS_PSALMS``)."""
+    out = []
+    for r in rows:
+        if r["rule"] in ("reread", "carried") or r["line"] not in NINE_DAYS_PSALMS:
+            continue
+        out += [{**r, "service": svc, "part": "", "hour": "", "at": at}
+                for svc, at in NINE_DAYS_PSALMS[r["line"]]]
+    return out
 
 
 def nine_days(ids, paired: list, extras: list) -> tuple[list, list]:
@@ -817,6 +837,11 @@ def _cue_offset(pt: PrintText, line: str, cue: str) -> int:
     return at
 
 
+# Rows no day serves as an entry, so no psalm is placed by them: the Prayer of Jonah, a
+# canticle the print cites by chapter and verse (README, forward compatibility).
+NO_ENTRY = {"p475.027"}
+
+
 def psalm_rows(pt: PrintText, evs: list[Event], rows: list[dict],
                offsets: dict[str, int]) -> list[dict]:
     """The psalm rows (``item`` ``psalm``): each served row of ``psalm-cues.tsv`` with the
@@ -832,6 +857,8 @@ def psalm_rows(pt: PrintText, evs: list[Event], rows: list[dict],
     got = assign(evs, [_cue_offset(pt, r["line"], r["cue"]) for r in cues])
     by_day: dict[tuple[str, str], list[tuple[int, int, dict]]] = defaultdict(list)
     for r in rows:
+        if r["line"] in NO_ENTRY:
+            continue
         if r["rule"] == "reread":     # read again at its rubric, in the order of its lines
             o, n = pt.start_of(_start(r["line"])), _ordinal(_start(r["repeat_of"]))
         else:
@@ -856,6 +883,9 @@ def psalm_rows(pt: PrintText, evs: list[Event], rows: list[dict],
                "service": a.service, "part": a.part, "hour": _hour(a.hour),
                "rubric": a.rubric, "part_rubric": a.part_rubric if a.part else "",
                "rule": a.basis, "repeat_of": "", "note": "", "item": "psalm", "at": anchor}
+        # The Andastan's bounds are IR-15's for a psalm as for a reading.
+        row["note"] = "; ".join(f"inferred rule {ir}: {what}"
+                                for ir, what in inferred_rules(row) if ir == "IR-15")
         out.append(row)
         placed.append((at, r, row))
     rereads = {r["line"]: r for r in sorted(
@@ -868,7 +898,11 @@ def psalm_rows(pt: PrintText, evs: list[Event], rows: list[dict],
                 and row["service"] == svc and r["kind"] == "psalm" and o < at]
         if not sung:
             raise ValueError(f"{rubric}: no {svc} psalm on its day {first['day']}")
-        cue = max(sung, key=lambda x: x[0])[1]["line"]
+        # The psalm sung before the first reading the rubric reads again.
+        named = [x for x in sung if x[2]["at"] == f"before {first['repeat_of']}"]
+        if not named:
+            raise ValueError(f"{rubric}: no {svc} psalm before {first['repeat_of']}")
+        cue = named[0][1]["line"]
         for o, r, row in sung:
             if r["line"] != cue:
                 continue
@@ -1187,14 +1221,14 @@ def psalm_projection(rows: dict, register: Register) -> list[dict]:
     "where"}``, ``at`` the entry's citation and its occurrence among the day's entries
     (``ReadingServices.entries``), ``where`` ``before`` or ``after`` it, and the conditions
     (``any``, ``all``, ``none``) that pick out the kinds of day that sing it from those that
-    hold the same entry and do not. In printed order."""
+    hold the same entry and do not, in whatever service. In printed order."""
     ids_of = _psalm_ids()
     by_day: dict[str, list[tuple[int, dict]]] = defaultdict(list)
     for n, r in enumerate(register.psalm_rows):
         by_day[r["day"]].append((n, r))
     occ: dict[str, list] = defaultdict(list)
-    order: dict[str, int] = {}
-    held: dict[tuple, set] = {}            # kind -> {(citation, nth, service)}
+    order: dict[str, tuple] = {}
+    held: dict[tuple, set] = {}            # kind -> {(citation, nth)}
     placed: dict[tuple, set] = {}          # kind -> keys
     for kind, entries in rows.items():
         seen: Counter = Counter()
@@ -1204,11 +1238,14 @@ def psalm_projection(rows: dict, register: Register) -> list[dict]:
             svc = value and value["service"]
             if row is not None:
                 keyed.setdefault(anchor_name(row), (c, seen[c], svc))
-            held[kind].add((c, seen[c], svc))
+            held[kind].add((c, seen[c]))
             seen[c] += 1
         mine = set()
         for day in dict.fromkeys(row.day for *_, row in entries if row is not None):
-            for n, r in by_day.get(day, ()):
+            sung = by_day.get(day, ())
+            if day == NINE_DAYS_FEAST_DAY and set(kind[1]) & NINE_DAYS:
+                sung = [(n, x) for n, r in sung for x in nine_days_psalms([r])]
+            for n, r in sung:
                 where, name = r["at"].split(" ", 1)
                 if name not in keyed:
                     continue
@@ -1223,13 +1260,15 @@ def psalm_projection(rows: dict, register: Register) -> list[dict]:
                                   "at": [c, nth], "where": where}, ensure_ascii=False,
                                  sort_keys=True)
                 occ[key].append(frozenset(kind[1]))
-                order.setdefault(key, n)
+                # A carried psalm is sung after the day's own before the same reading
+                # (the Saturday's Մեսեդի, then the dismissal's psalm).
+                order.setdefault(key, (r["rule"] == "carried", n))
                 mine.add(key)
         placed[kind] = mine
     out = []
     for key in sorted(occ, key=lambda k: (order[k], k)):
         x = json.loads(key)
-        at = (*x["at"], x["service"])
+        at = tuple(x["at"])
         others = [frozenset(kind[1]) for kind in rows
                   if key not in placed[kind] and at in held[kind]]
         for cond in _separate(occ[key], others):

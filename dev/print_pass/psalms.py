@@ -5,6 +5,7 @@ it names, and what 3.1.0 serves for it (#88; docs/sources/psalms-design.md).
     python -m dev.print_pass.psalms --check-draft  # exit 1 if the register is not the draft
     python -m dev.print_pass.psalms                # psalm_cues.json from the register
     python -m dev.print_pass.psalms --check        # exit 1 if psalm_cues.json is not current
+    python -m dev.print_pass.psalms --verse-counts # rewrite tests/data/psalm_verse_counts.json
 
 ``docs/sources/psalm-cues.tsv`` has one row per (printed cue, psalm), and one per marker that
 is no cue (``check`` ``declined``, the note saying why: an Alleluia verse, a rubric that has
@@ -921,6 +922,26 @@ def render_json(data: dict) -> str:
     return "\n".join(out) + "\n"
 
 
+VERSE_COUNTS = os.path.join(cli.REPO, "tests", "data", "psalm_verse_counts.json")
+
+
+def verse_counts() -> str:
+    """``psalm_verse_counts.json``: the last verse of each psalm in the 1895 (``grabar``,
+    the Septuagint's numbering the citations use, Ps 151 apart) and in the two targets, so
+    the tests check bounds with no witness text. Needs the witnesses."""
+    ps = psalter()
+    grabar: dict[int, int] = {}
+    for p, ks in ps.of.items():
+        for k in ks:
+            c, v = ps.lxx(k)
+            grabar[c] = max(grabar.get(c, 0), v)
+    cols = {"grabar": grabar, "kjv": wit.verse_counts(wit.kjv(BOOK)),
+            "ne": wit.verse_counts(wit.ne(BOOK))}
+    return "{\n" + ",\n".join(
+        f'"{col}": {{' + ", ".join(f'"{c}": {v}' for c, v in sorted(vc.items())) + "}"
+        for col, vc in cols.items()) + "\n}\n"
+
+
 def counts(rows: list[dict]) -> str:
     c = Counter(r["check"] for r in rows)
     e = Counter(r["extent"] for r in served_rows(rows))
@@ -937,7 +958,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--check", action="store_true",
                     help="exit 1 if psalm_cues.json is not the register's projection")
     ap.add_argument("--counts", action="store_true", help="the register's counts")
+    ap.add_argument("--verse-counts", action="store_true",
+                    help="rewrite tests/data/psalm_verse_counts.json (needs the witnesses)")
     args = ap.parse_args(argv)
+    if args.verse_counts:
+        with open(VERSE_COUNTS, "w", encoding="utf-8") as f:
+            f.write(verse_counts())
+        print(f"wrote {VERSE_COUNTS}")
+        return 0
     if args.draft:
         keep = read() if os.path.exists(REGISTER) else []
         rows = draft(keep=keep)
