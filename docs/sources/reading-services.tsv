@@ -18,7 +18,6 @@ p458.012-013	2 Kings 2.19-22	p457.001	blessing_of_water			p458.001		rubric
 p458.014	Ezekiel 47.1-12	p457.001	blessing_of_water			p458.001		rubric				
 p458.016	1 Corinthians 10.1-4	p457.001	blessing_of_water			p458.001		rubric				
 p458.018-019	Matthew 3.1-17	p457.001	blessing_of_water			p458.001		rubric				
-p458.048-049	Psalms 109.3	p457.001	morning			p458.045		rubric			psalm	after p457.047-048
 p458.065-066	Psalms 109.3	p458.063	morning			p458.063		rubric			psalm	before p458.067-068
 p458.067-068	Mark 1.1-13	p458.063	morning			p458.063		rubric				
 p458.072-073	Psalms 5.13	p458.063	midday			p458.071		rubric			psalm	before p458.073-074
@@ -255,7 +254,7 @@ p467.016-017	Psalms 37.22	p467.009	midday			p467.016		rubric			psalm	before p467
 p467.018-019	Exodus 1.1-2.10	p467.009	midday			p467.016		rubric				
 p467.020-021	Joel 1.14-20	p467.009	midday			p467.016		rubric				
 p467.021-023	Psalms 50.1-21	p467.009	midday			p467.016		rubric			psalm	after p467.020-021
-p467.029-030	Psalms 70.9-11	p467.028	midday			p467.029		rubric			psalm	before p467.030-031
+p467.029-030	Psalms 70.9	p467.028	midday			p467.029		rubric			psalm	before p467.030-031
 p467.030-031	Romans 6.3-14	p467.028	midday			p467.029		rubric				
 p467.033-034	Psalms 118.169	p467.032	midday			p467.033		rubric			psalm	before p467.034-035
 p467.034-035	Deuteronomy 6.4-7.10	p467.032	midday			p467.033		rubric				
@@ -289,7 +288,7 @@ p468.003-004	Exodus 2.11-22	p468.001	midday			p468.002		rubric
 p468.005	Joel 2.1-11	p468.001	midday			p468.002		rubric				
 p468.006-007	Micah 4.1-7	p468.001	midday			p468.002		rubric				
 p468.008-009	Psalms 56.1-12	p468.001	midday			p468.002		rubric			psalm	after p468.006-007
-p468.011-012	Psalms 70.9-11	p468.010	midday			p468.011		rubric			psalm	before p468.012-013
+p468.011-012	Psalms 70.9	p468.010	midday			p468.011		rubric			psalm	before p468.012-013
 p468.012-013	1 Samuel 3.21-4.18	p468.010	midday			p468.011		rubric				
 p468.014-015	Proverbs 3.11-4.14	p468.010	midday			p468.011		rubric				
 p468.016-017	Jeremiah 2.31-3.16	p468.010	midday			p468.011		rubric				
@@ -320,7 +319,7 @@ p468.069	Psalms 37.22	p468.068	midday			p468.069		rubric			psalm	before p468.070
 p468.070-071	Exodus 2.23-3.15	p468.068	midday			p468.069		rubric				
 p468.072-073	Joel 2.21-32	p468.068	midday			p468.069		rubric				
 p468.073-074	Psalms 70.1-24	p468.068	midday			p468.069		rubric			psalm	after p468.072-073
-p468.076-077	Psalms 70.9-11	p468.075	midday			p468.076		rubric			psalm	before p468.077-078
+p468.076-077	Psalms 70.9	p468.075	midday			p468.076		rubric			psalm	before p468.077-078
 p468.077-078	Isaiah 45.16-26	p468.075	midday			p468.076		rubric				
 p468.079-080	Ephesians 3.14-4.13	p468.075	midday			p468.076		rubric				
 p468.082	Psalms 118.169	p468.081	midday			p468.082		rubric			psalm	before p468.083-084
@@ -348,7 +347,7 @@ p469.039-040	Psalms 37.22	p469.038	midday			p469.039		rubric			psalm	before p469
 p469.040-041	Exodus 3.16-22	p469.038	midday			p469.039		rubric				
 p469.042-043	Joel 3.1-8	p469.038	midday			p469.039		rubric				
 p469.043-044	Psalms 76.1-21	p469.038	midday			p469.039		rubric			psalm	after p469.042-043
-p469.046	Psalms 70.9-11	p469.045	midday			p469.046		rubric			psalm	before p469.047-048
+p469.046	Psalms 70.9	p469.045	midday			p469.046		rubric			psalm	before p469.047-048
 p469.047-048	1 Corinthians 8.5-9.23	p469.045	midday			p469.046		rubric				
 p469.050-051	Psalms 118.169	p469.049	midday			p469.050		rubric			psalm	before p469.051-052
 p469.051-052	Deuteronomy 9.11-23	p469.049	midday			p469.050		rubric				
@@ -374,7 +373,7 @@ p469.091-092	Isaiah 8.5-10	p469.089	midday			p469.090		rubric
 p470.002	Psalms 37.22	p470.001	midday			p470.002		rubric			psalm	before p470.003
 p470.003	Exodus 4.1-21	p470.001	midday			p470.002		rubric				
 p470.004-005	Joel 3.9-21	p470.001	midday			p470.002		rubric				
-p470.007	Psalms 70.9-11	p470.006	midday			p470.007		rubric			psalm	before p470.008-009
+p470.007	Psalms 70.9	p470.006	midday			p470.007		rubric			psalm	before p470.008-009
 p470.008-009	Isaiah 53.1-54.5	p470.006	midday			p470.007		rubric				
 p470.010	1 Corinthians 15.1-28	p470.006	midday			p470.007		rubric				
 p470.013-014	Psalms 118.169	p470.012	midday			p470.013		rubric			psalm	before p470.014-015
@@ -402,7 +401,7 @@ p470.067-068	Psalms 37.22	p470.066	midday			p470.067		rubric			psalm	before p470
 p470.068-069	Exodus 4.21-5.3	p470.066	midday			p470.067		rubric				
 p470.070-071	Zechariah 9.9-16	p470.066	midday			p470.067		rubric				
 p470.071-072	Psalms 85.0-17	p470.066	midday			p470.067		rubric			psalm	after p470.070-071
-p470.074-075	Psalms 70.9-11	p470.073	midday			p470.074		rubric			psalm	before p470.075-076
+p470.074-075	Psalms 70.9	p470.073	midday			p470.074		rubric			psalm	before p470.075-076
 p470.075-076	Ezekiel 37.1-14	p470.073	midday			p470.074		rubric				
 p470.077-078	1 Timothy 3.14-16	p470.073	midday			p470.074		rubric				
 p470.080-081	Psalms 118.169	p470.079	midday			p470.080		rubric			psalm	before p470.082
@@ -470,12 +469,14 @@ p474.072-073	Matthew 26.3-16	p474.049	evening			p474.059		rubric
 p474.081-082	Psalms 93.21	p474.076	morning			p474.077		rubric			psalm	before p474.082-084
 p474.082-084	John 12.27-43	p474.076	morning			p474.077		rubric				
 p475.005-008	Psalms 24.1-22	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
+p475.005-008	Psalms 25.0-12	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
+p475.005-008	Psalms 26.0-14	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
 p475.011-013	Psalms 27.0-9	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
 p475.011-013	Psalms 28.0-11	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
 p475.011-013	Psalms 29.0-13	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
 p475.015-016	Psalms 30.1-25	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
 p475.015-016	Psalms 31.0-11	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
-p475.018	Psalms 36.1	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
+p475.018	Psalms 36.0-40	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
 p475.020-022	Psalms 37.1-22	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
 p475.020-022	Psalms 38.1-14	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
 p475.020-022	Psalms 39.1-18	p474.076	absolution_of_penitents		3	p474.087		rubric			psalm	before p475.052-053
@@ -740,7 +741,7 @@ p487.071-072	John 21.15-25	p487.042	evening			p487.068		rubric
 p487.075	Psalms 4.7-8	p487.042	evening	blessing_of_the_fields		p487.068	p487.078	rubric		inferred rule IR-15: the part	psalm	before p487.076-077
 p487.076-077	Matthew 27.50-61	p487.042	evening	blessing_of_the_fields		p487.068	p487.078	rubric				
 p487.081-082	Psalms 49.1	p487.042	evening			p487.068		rubric			psalm	before p487.086
-p487.083-084	Psalms 150.1-2	p487.042	evening			p487.068		rubric			psalm	before p487.086
+p487.083-084	Psalms 150.1	p487.042	evening			p487.068		rubric			psalm	before p487.086
 p487.086	John 20.26-31	p487.042	evening	dismissal		p487.068	p487.085	rubric				
 p487.090-091	Luke 4.31-41	p487.088	morning			p487.089		rubric				
 p487.092-p488.001	Psalms 25.0-12	p487.088	midday			p487.092		rubric			psalm	before p488.001-002
@@ -923,7 +924,9 @@ p491.045	Matthew 12.22-37	p491.032	evening			p491.044		rubric
 p491.046-047	Psalms 49.1	p491.032	evening			p491.044		rubric			psalm	before p491.049-050
 p491.049-050	Mark 5.21-34	p491.032	evening	dismissal		p491.044	p491.048	rubric				
 p491.053-054	Luke 10.1-24	p491.051	morning			p491.052		rubric				
-p491.054-055	Psalms 73.11	p491.051	midday			p491.054		rubric			psalm	before p491.056
+p491.054-055	Psalms 73.1-23	p491.051	midday			p491.054		rubric			psalm	before p491.056
+p491.054-055	Psalms 74.1-11	p491.051	midday			p491.054		rubric			psalm	before p491.056
+p491.054-055	Psalms 75.1-13	p491.051	midday			p491.054		rubric			psalm	before p491.056
 p491.056	Acts 14.18-27	p491.051	midday			p491.054		rubric				
 p491.057	Psalms 147.12	p491.051	midday			p491.054		rubric			psalm	before p491.058-059
 p491.058-059	2 Peter 1.20-2.8	p491.051	midday			p491.054		rubric				
@@ -1036,7 +1039,9 @@ p493.074	Matthew 15.21-28	p493.061	evening			p493.073		rubric
 p493.075	Psalms 44.7	p493.061	evening			p493.073		rubric			psalm	before p493.077-078
 p493.077-078	Mark 8.1-9	p493.061	evening	dismissal		p493.073	p493.076	rubric				
 p493.081	Luke 14.1-24	p493.079	morning			p493.080		rubric				
-p493.082-083	Psalms 103.1	p493.079	midday			p493.082		rubric			psalm	before p493.084
+p493.082-083	Psalms 103.0-35	p493.079	midday			p493.082		rubric			psalm	before p493.084
+p493.082-083	Psalms 104.1-45	p493.079	midday			p493.082		rubric			psalm	before p493.084
+p493.082-083	Psalms 105.1-48	p493.079	midday			p493.082		rubric			psalm	before p493.084
 p493.084	Acts 20.1-16	p493.079	midday			p493.082		rubric				
 p493.085-086	Psalms 66.2	p493.079	midday			p493.082		rubric			psalm	before p493.086-087
 p493.086-087	1 John 2.28-3.1	p493.079	midday			p493.082		rubric				
@@ -1080,7 +1085,9 @@ p494.061	Matthew 17.21-18.9	p494.049	evening			p494.060		rubric
 p494.062-063	Psalms 113.11	p494.049	evening			p494.060		rubric			psalm	before p494.065
 p494.065	Mark 9.29-49	p494.049	evening	dismissal		p494.060	p494.064	rubric				
 p494.069-070	Luke 17.20-37	p494.067	morning			p494.068		rubric				
-p494.070-071	Psalms 115.10	p494.067	midday			p494.070		rubric			psalm	before p494.072
+p494.070-071	Psalms 115.0-19	p494.067	midday			p494.070		rubric			psalm	before p494.072
+p494.070-071	Psalms 116.0-2	p494.067	midday			p494.070		rubric			psalm	before p494.072
+p494.070-071	Psalms 117.0-29	p494.067	midday			p494.070		rubric			psalm	before p494.072
 p494.072	Acts 21.27-36	p494.067	midday			p494.070		rubric				
 p494.073-074	Psalms 147.12	p494.067	midday			p494.070		rubric			psalm	before p494.074-075
 p494.074-075	1 John 3.21-4.6	p494.067	midday			p494.070		rubric				
@@ -1096,7 +1103,9 @@ p503.026-027	Luke 24.41-53	p503.001	morning	blessing_of_the_fields		p503.008	p50
 p503.030-031	Mark 16.9-20	p503.001	morning	blessing_of_the_fields		p503.008	p503.031	office_items		inferred rule IR-13: the service; inferred rule IR-15: the part		
 p503.034	Psalms 23.7	p503.001	morning			p503.008		office_items			psalm	before p503.035-036
 p503.035-036	Luke 18.1-14	p503.001	morning			p503.008		office_items		inferred rule IR-13: the service		
-p503.041-042	Psalms 118.1	p503.001	midday			p503.038		rubric			psalm	before p503.043
+p503.041-042	Psalms 118.0-176	p503.001	midday			p503.038		rubric			psalm	before p503.043
+p503.041-042	Psalms 119.0-7	p503.001	midday			p503.038		rubric			psalm	before p503.043
+p503.041-042	Psalms 120.0-8	p503.001	midday			p503.038		rubric			psalm	before p503.043
 p503.043	Acts 1.1-14	p503.001	midday			p503.038		rubric	p503.024			
 p503.046-047	Matthew 28.16-20	p503.001	midday			p503.038		rubric				
 p503.052-053	Psalms 46.6	p503.001	evening	blessing_of_the_fields		p503.049	p503.055	rubric		inferred rule IR-15: the part	psalm	before p503.053 of p503.020-021
@@ -1124,7 +1133,9 @@ p498.025-026	Psalms 23.8	p498.005	evening			p498.022		rubric			psalm	before p498
 p498.028	Psalms 23.7	p498.005	evening	dismissal		p498.022	p498.027	rubric			psalm	before p498.029
 p498.029	Mark 10.28-32	p498.005	evening	dismissal		p498.022	p498.027	rubric				
 p498.033-034	Luke 18.35-19.28	p498.031	morning			p498.032		rubric				
-p498.036-037	Psalms 124.1	p498.031	midday			p498.035		rubric			psalm	before p498.037-038
+p498.036-037	Psalms 124.0-5	p498.031	midday			p498.035		rubric			psalm	before p498.037-038
+p498.036-037	Psalms 125.0-6	p498.031	midday			p498.035		rubric			psalm	before p498.037-038
+p498.036-037	Psalms 126.0-5	p498.031	midday			p498.035		rubric			psalm	before p498.037-038
 p498.037-038	Acts 22.30-23.11	p498.031	midday			p498.035		rubric				
 p498.039	Psalms 46.6	p498.031	midday			p498.035		rubric			psalm	before p498.040-041
 p498.040-041	1 John 5.1-12	p498.031	midday			p498.035		rubric				
@@ -1233,7 +1244,7 @@ p504.016-017	John 16.16-32	p497.004	evening	procession	10	p504.007	p504.014	rubr
 p504.019-020	John 16.33-17.12	p497.004	evening	procession	10	p504.007	p504.014	rubric		inferred rule IR-15: the part (the procession's, not the Andastan's)		
 p504.022	John 17.13-18.1	p497.004	evening	procession	10	p504.007	p504.014	rubric		inferred rule IR-15: the part (the procession's, not the Andastan's)		
 p504.026-027	Psalms 44.7	p497.004	evening		10	p504.007		rubric			psalm	before p504.030-031
-p504.029-030	Psalms 150.1-2	p497.004	evening	dismissal	10	p504.007	p504.029	rubric			psalm	before p504.030-031
+p504.029-030	Psalms 150.1	p497.004	evening	dismissal	10	p504.007	p504.029	rubric			psalm	before p504.030-031
 p504.030-031	John 14.15-24	p497.004	evening	dismissal	10	p504.007	p504.029	rubric	p497.026-027			
 p504.047-048	Psalms 103.30	p504.044	morning			p504.047		rubric			psalm	before p504.049-050
 p504.049-050	Genesis 1.1-5	p504.044	morning			p504.047		rubric				
@@ -1477,7 +1488,7 @@ p512.045-046	Luke 4.25-30	p512.034	midday			p512.038		rubric
 p512.048	Psalms 97.3	p512.047	midday			p512.048		rubric			psalm	before p512.049-050
 p512.049-050	Romans 11.1-12	p512.047	midday			p512.048		rubric				
 p512.051-052	Matthew 13.43-52	p512.047	midday			p512.048		rubric				
-p512.060	Psalms 18.5-7	p512.054	midday			p512.058		rubric			psalm	before p512.061-062
+p512.060	Psalms 18.5	p512.054	midday			p512.058		rubric			psalm	before p512.061-062
 p512.061-062	Wisdom 9.9-10.2	p512.054	midday			p512.058		rubric				
 p512.063	Exodus 15.23-27	p512.054	midday			p512.058		rubric				
 p512.066-067	1 Thessalonians 2.9-16	p512.054	midday			p512.058		rubric				
@@ -1562,7 +1573,7 @@ p516.092-093	Luke 4.14-22	p516.079	midday			p516.083		rubric
 p517.002-003	Psalms 97.3	p517.001	midday			p517.002		rubric			psalm	before p517.003-004
 p517.003-004	1 Corinthians 1.10-18	p517.001	midday			p517.002		rubric				
 p517.006	Matthew 18.2-9	p517.001	midday			p517.002		rubric				
-p517.025-026	Psalms 18.5-7	p517.016	midday			p517.024		rubric			psalm	before p517.026-027
+p517.025-026	Psalms 18.5	p517.016	midday			p517.024		rubric			psalm	before p517.026-027
 p517.026-027	Wisdom 1.1-7	p517.016	midday			p517.024		rubric				
 p517.028-029	Jeremiah 16.16-21	p517.016	midday			p517.024		rubric				
 p517.030-031	1 Corinthians 12.28-13.10	p517.016	midday			p517.024		rubric				
@@ -1721,7 +1732,7 @@ p525.045-046	Matthew 2.16-18	p525.034	midday			p525.037		rubric
 p525.048	Psalms 97.3	p525.047	midday			p525.047		rubric			psalm	before p525.049-050
 p525.049-050	1 Corinthians 16.12-24	p525.047	midday			p525.047		rubric				
 p525.051-052	Mark 4.26-34	p525.047	midday			p525.047		rubric				
-p525.057-058	Psalms 18.5-7	p525.053	midday					default			psalm	before p525.058-059
+p525.057-058	Psalms 18.5	p525.053	midday					default			psalm	before p525.058-059
 p525.058-059	Wisdom 9.13-10.3	p525.053	midday					default		inferred rule IR-14: the service		
 p525.060-061	Micah 7.18-20	p525.053	midday					default		inferred rule IR-14: the service		
 p525.062-063	1 Corinthians 12.28-13.3	p525.053	midday					default		inferred rule IR-14: the service		
@@ -1907,7 +1918,7 @@ p536.053-054	John 16.1-4	p536.043	midday			p536.046		rubric
 p536.056	Psalms 97.3	p536.055	midday			p536.055		rubric			psalm	before p536.057-058
 p536.057-058	2 Corinthians 12.19-13.4	p536.055	midday			p536.055		rubric				
 p536.059-060	Mark 11.15-26	p536.055	midday			p536.055		rubric				
-p536.065-066	Psalms 18.5-7	p536.062	midday			p536.065		rubric			psalm	before p536.066-067
+p536.065-066	Psalms 18.5	p536.062	midday			p536.065		rubric			psalm	before p536.066-067
 p536.066-067	Wisdom 9.9-10.2	p536.062	midday			p536.065		rubric				
 p536.068-069	Exodus 15.27-16.1	p536.062	midday			p536.065		rubric				
 p536.070-071	2 Corinthians 2.14-3.3	p536.062	midday			p536.065		rubric				
@@ -1951,14 +1962,14 @@ p537.084-085	Jeremiah 33.14-22	p537.072	midday			p537.081		rubric
 p537.086-087	Isaiah 18.7	p537.072	midday			p537.081		rubric				
 p537.088-089	Hebrews 10.32-36	p537.072	midday			p537.081		rubric				
 p537.090-091	Luke 10.21-24	p537.072	midday			p537.081		rubric				
-p538.007-008	Psalms 18.5-7	p538.001	midday			p538.006		rubric			psalm	before p538.008-009
+p538.007-008	Psalms 18.5	p538.001	midday			p538.006		rubric			psalm	before p538.008-009
 p538.008-009	Zechariah 8.1-3	p538.001	midday			p538.006		rubric				
 p538.009-010	Acts 9.1-22	p538.001	midday			p538.006		rubric				
 p538.012-013	Luke 9.1-6	p538.001	midday			p538.006		rubric				
 p538.015	Psalms 85.2	p538.014	midday			p538.015		rubric			psalm	before p538.016-017
 p538.016-017	Galatians 2.11-20	p538.014	midday			p538.015		rubric				
 p538.018-019	Mark 13.14-23	p538.014	midday			p538.015		rubric				
-p538.024	Psalms 18.5-7	p538.020	midday			p538.023		rubric			psalm	before p538.025-026
+p538.024	Psalms 18.5	p538.020	midday			p538.023		rubric			psalm	before p538.025-026
 p538.025-026	Isaiah 33.2-6	p538.020	midday			p538.023		rubric				
 p538.027	Acts 17.16-34	p538.020	midday			p538.023		rubric				
 p538.028-029	2 Thessalonians 1.1-12	p538.020	midday			p538.023		rubric				
@@ -2094,7 +2105,7 @@ p542.033-034	Matthew 19.27-29	p542.021	midday			p542.025		rubric
 p542.036	Psalms 97.3	p542.035	midday			p542.035		rubric			psalm	before p542.037
 p542.037	Ephesians 6.13-24	p542.035	midday			p542.035		rubric				
 p542.039-040	Luke 9.37-44	p542.035	midday			p542.035		rubric				
-p542.044-045	Psalms 18.5-7	p542.042	midday			p542.044		rubric			psalm	before p542.045-046
+p542.044-045	Psalms 18.5	p542.042	midday			p542.044		rubric			psalm	before p542.045-046
 p542.045-046	Wisdom 9.13-10.2	p542.042	midday			p542.044		rubric				
 p542.047-048	Jeremiah 16.16-19	p542.042	midday			p542.044		rubric				
 p542.049-050	Acts 8.26-40	p542.042	midday			p542.044		rubric				
@@ -2149,7 +2160,7 @@ p544.027-028	Song of Solomon 8.14-24	p544.023	midday			p544.026		rubric
 p544.029-030	Hosea 14.6-8	p544.023	midday			p544.026		rubric				
 p544.031-032	2 Corinthians 6.16-7.1	p544.023	midday			p544.026		rubric				
 p544.033-034	Luke 8.1-3	p544.023	midday			p544.026		rubric				
-p544.039-040	Psalms 18.5-7	p544.035	midday			p544.039		rubric			psalm	before p544.040-041
+p544.039-040	Psalms 18.5	p544.035	midday			p544.039		rubric			psalm	before p544.040-041
 p544.040-041	Wisdom 9.9-12	p544.035	midday			p544.039		rubric				
 p544.042-043	Isaiah 41.15-19	p544.035	midday			p544.039		rubric				
 p544.044-045	2 Corinthians 2.14-17	p544.035	midday			p544.039		rubric				
@@ -2165,7 +2176,7 @@ p544.066-067	Luke 9.1-6	p544.055	midday			p544.059		rubric
 p544.070	Psalms 97.3	p544.069	midday			p544.069		rubric			psalm	before p544.071-072
 p544.071-072	1 Thessalonians 2.17-19	p544.069	midday			p544.069		rubric				
 p544.073-074	Luke 12.49-59	p544.069	midday			p544.069		rubric				
-p544.079-080	Psalms 18.5-7	p544.075	midday			p544.079		rubric			psalm	before p544.080-081
+p544.079-080	Psalms 18.5	p544.075	midday			p544.079		rubric			psalm	before p544.080-081
 p544.080-081	Wisdom 9.13-10.2	p544.075	midday			p544.079		rubric				
 p544.082-083	Jeremiah 16.16-19	p544.075	midday			p544.079		rubric				
 p544.084-085	1 Corinthians 12.26-13.10	p544.075	midday			p544.079		rubric				
@@ -2212,7 +2223,7 @@ p546.029-030	Proverbs 15.33-16.7	p546.024	midday			p546.028		rubric
 p546.031-032	Isaiah 18.7	p546.024	midday			p546.028		rubric				
 p546.033-034	Philippians 1.27-2.4	p546.024	midday			p546.028		rubric				
 p546.035-036	Matthew 10.37-42	p546.024	midday			p546.028		rubric				
-p546.042-043	Psalms 18.5-7	p546.037	midday			p546.042		rubric			psalm	before p546.043-044
+p546.042-043	Psalms 18.5	p546.037	midday			p546.042		rubric			psalm	before p546.043-044
 p546.043-044	Wisdom 1.1-7	p546.037	midday			p546.042		rubric				
 p546.045-046	Jeremiah 16.16-21	p546.037	midday			p546.042		rubric				
 p546.047-048	Acts 1.12-14	p546.037	midday			p546.042		rubric				
@@ -2286,7 +2297,7 @@ p548.045-046	Matthew 22.41-46	p548.028	midday			p548.034		rubric
 p548.053-054	Acts 6.8-8.2	p548.048	midday			p548.050		rubric				
 p548.053	Psalms 5.13	p548.048	midday			p548.050		rubric			psalm	before p548.053-054
 p548.056-057	John 12.24-26	p548.048	midday			p548.050		rubric				
-p548.062-063	Psalms 18.5-7	p548.058	midday			p548.060		rubric			psalm	before p548.063-064
+p548.062-063	Psalms 18.5	p548.058	midday			p548.060		rubric			psalm	before p548.063-064
 p548.063-064	Wisdom 9.13-10.2	p548.058	midday			p548.060		rubric				
 p548.065-066	Isaiah 28.16-19	p548.058	midday			p548.060		rubric				
 p548.067-068	2 Peter 1.12-19	p548.058	midday			p548.060		rubric				

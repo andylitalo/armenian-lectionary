@@ -3693,7 +3693,8 @@ def _named(kind: str, sid, language: str):
     return {"id": sid, "name": entry.get(language) or entry.get("en") or sid}
 
 
-def _services(readings_list: list, observance_ids: list, language: str) -> tuple:
+def _services(readings_list: list, observance_ids: list, language: str,
+              entries: list | None = None) -> tuple:
     """``(Services, NonScriptureReadings)``. ``Services`` is the day's services as the
     printed Տօնացոյց's rubrics give them, ``[{"id", "name", "hour", "items"}]``, each
     service's ``items`` what is read in it, in printed order; ``NonScriptureReadings`` the
@@ -3718,8 +3719,10 @@ def _services(readings_list: list, observance_ids: list, language: str) -> tuple
     sets the service (``rubric``, ``office_items``, ``default``, ``reread``, or
     ``inferred`` where inferred rule IR-16 moves the reading or IR-17 gives it a service;
     ``None`` in the last group). A service only a reading that is not scripture opens is a group whose
-    ``items`` hold only that reading."""
-    entries = _READING_SERVICES.entries(readings_list, observance_ids)
+    ``items`` hold only that reading. ``entries``, the day's
+    :meth:`reading_services.ReadingServices.entries`, is computed when not given."""
+    if entries is None:
+        entries = _READING_SERVICES.entries(readings_list, observance_ids)
     found = groups(entries)
     if "annunciation_to_the_virgin" in observance_ids:
         order = _annunciation_service_order(entries)
@@ -3776,7 +3779,7 @@ def _place_non_scripture(services: list, readings_list: list, observance_ids: li
 
 
 def _serve_psalms(services: list, readings_list: list, observance_ids: list,
-                  weekday: int, language: str) -> list:
+                  weekday: int, language: str, entries: list | None = None) -> list:
     """Put the day's psalms into ``services``' ``items``, in place, and return ``Psalms``:
     each psalm sung, ``psalm_cues.PsalmCues.item``, in the order the items reach them.
 
@@ -3793,8 +3796,11 @@ def _serve_psalms(services: list, readings_list: list, observance_ids: list,
     Nativity fast whose Midday sings no psalm, the weekday's psalm of the other week-long
     fasts heads the Midday's items, with ``basis`` ``inferred``. Applied here, by the date's
     weekday, because a kind of day of the Nativity fast (its readings and ids) is not one
-    weekday. Only ``psalm`` items are added: dropping them gives the ``items`` of 3.0.0."""
-    entries = _READING_SERVICES.entries(readings_list, observance_ids)
+    weekday. Only ``psalm`` items are added: dropping them gives the ``items`` of 3.0.0.
+    ``entries`` are the ones ``services`` was built from (:func:`_services`), computed when
+    not given."""
+    if entries is None:
+        entries = _READING_SERVICES.entries(readings_list, observance_ids)
     # Each entry's item: a service's reading items are its entries, in order.
     by_service: dict = {}
     for j, e in enumerate(entries):
@@ -4897,10 +4903,11 @@ def compute_armenian_lectionary(target_date: datetime.date,
     _serve_print_citations(result)
     # The print's citations (NKJV heads): what every register behind Services is keyed on.
     printed = [served_citation(r) for r in result.get("ReadingsList", [])]
+    entries = _READING_SERVICES.entries(printed, result["ObservanceIds"])
     result["Services"], result["NonScriptureReadings"] = _services(
-        printed, result["ObservanceIds"], language)
+        printed, result["ObservanceIds"], language, entries)
     result["Psalms"] = _serve_psalms(result["Services"], printed, result["ObservanceIds"],
-                                     target_date.weekday(), language)
+                                     target_date.weekday(), language, entries)
     aligned = _serve_print_alignment(result, printed)
     result["ReadingsRefs"] = _readings_refs(
         [a.citation if a else p for p, a in zip(printed, aligned)], printed, aligned,

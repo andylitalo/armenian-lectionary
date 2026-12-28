@@ -85,7 +85,7 @@ RENUMBERED = {
     "p510.042": (115, "P3: ՃԺԷ printed; «Պատուական է» is 115:15"),
     "p512.048": (97, "P4: ՂԸ printed; «Տեսին ամենայն» is 97:3"),
     "p512.087": (144, "P5: ՃԽԳ printed; «Արքայութիւն քո» is 144:13"),
-    "p534.030": (85, "P6: ՁԸ printed; «Կեցո զծառայս» is 85:2"),
+    "p534.030": (86, "P6: ՁԸ printed for ՁԶ; «Հիմունք նորա» is 86:2"),
     "p534.068": (96, "P7: ՂԸ printed; the incipit is in Ps 96"),
     "p535.006": (123, "P8: ՃԽԳ printed; the incipit is 123:8"),
     "p545.045": (123, "P9: ՃԻԴ printed; the incipit is 123:1"),
@@ -93,6 +93,24 @@ RENUMBERED = {
     "p489.044": (43, "P11: ԽԴ printed for ԽԳ; the course is Ps 43-45 (Ճաշոց PDF p329.073 "
                      "heads the day «ԽԳ»)"),
 }
+
+# Cues a rubric gives for several days, each of which prints its own: declined, with the
+# reason. The cue's lines -> why.
+DECLINED_CUES = {
+    "p458.048-049": "the Nativity octave's rubric («Յայս ութ օրս», p458.045-049) names the "
+                    "morning psalm of the eight days; each octave day prints its own cue",
+}
+
+# Cues whose sung verse the print gives after the cue's full stop: the cue's lines -> the
+# line the cue runs on to. Great Friday night's three psalms are sung with «Իշխանք
+# ժողովրդոց» (Ps 2:2) as the verse («Եւ այլքն եղանակեսցեն ձայնիւ. …», p477.016-018),
+# which stays in `cue`, like a refrain (design §3).
+CUE_RUNS_ON = {"p477.014-016": "p477.018"}
+
+# A number the book-wide OCR misreads, as the scan prints it: the cue's first line -> (read,
+# printed). The scan of p489.044 shows ԽԴ (P11), which the OCR reads ԽԳ. Only `number`
+# changes: `cue` keeps the OCR's words, by which the cue is found on its line.
+NUMBER_MISREAD = {"p489.044": ("ԽԳ", "ԽԴ")}
 
 # Verses whose 1895 words differ from the liturgical psalter's: (psalm, the incipit's
 # opening, normalized) -> (verse, note). #88's B1, B2 and the reviewed cues.
@@ -127,8 +145,14 @@ CANTICLES = {
                                            "p43.040-042); a Psalms entry of the book Luke"),
 }
 LUKE_CODE = "LUK"
-# Cues whose marker opens no psalm the words find, declined with the reason.
-DECLINED_CUES: dict[str, str] = {}
+
+# Cues the print's own rubric says are said whole though the cue does not: the Absolution's
+# six sections of the psalter on Great Thursday, «Եւ ասա ՚ի վերայ սաղմոսարանին թիւ՝
+# գոբղայս վեց» (p475.004), whose other five name two or three psalms in course or «լման».
+WHOLE_BY_RUBRIC = {
+    "p475.018": "the fourth of the six sections of the psalter the rubric reads "
+                "(«սաղմոսարանին թիւ՝ գոբղայս վեց», p475.004): said whole",
+}
 
 # Inferred rule IR-9 (docs/sources/inferred-rules.md#ir-9): the Nativity fast's weekday
 # Midday psalm is the one every other week-long fast prints for the weekday, the Advent
@@ -333,6 +357,9 @@ def _sung_text(at: int) -> str:
     return s[:m.start()] if m else s[:300]
 
 
+MAX_SKIP = 3
+
+
 def _reading(p: int, key, at: int) -> dict:
     """One Ճաշոց printing's sung text at ``at`` read against psalm ``p`` from ``key`` (word
     by word, a word matching a nearby 1895 word closely enough counted as it):
@@ -354,6 +381,17 @@ def _reading(p: int, key, at: int) -> dict:
         canon.append(best if wit.wsim(w, best) >= 0.75 else w + "#")
     blocks = [b for b in SequenceMatcher(None, canon, sw, autojunk=False).get_matching_blocks()
               if b.size]
+    # The sung text runs on through the psalm's words: a block that skips more than
+    # MAX_SKIP of them is a word of a later verse read for an abbreviation («և մինչեւ.»)
+    # or a misread word, not the sung end, and it and those after it are dropped. The
+    # reading then ends with the verse of the last block kept.
+    kept = blocks[:1]
+    for bl in blocks[1:]:
+        if bl.b - (kept[-1].b + kept[-1].size) > MAX_SKIP:
+            break
+        kept.append(bl)
+    jumped = len(kept) < len(blocks)
+    blocks = kept
     if not blocks:
         return {"doubtful": "the Ճաշոց's words are not in the 1895", "line": line}
     a0, b0 = blocks[0].a, blocks[0].b
@@ -362,15 +400,18 @@ def _reading(p: int, key, at: int) -> dict:
     if a0 > 3 or st[b0][1] != key:
         return {"doubtful": "the Ճաշոց's text does not start at the incipit's verse",
                 "line": line}
-    if len(words) - (a1 + 1) > 2:
+    if len(words) - (a1 + 1) > 2 and not jumped:
         return {"incipit": True, "line": line}      # the incipit, then a rubric
-    if matched < 4:
+    if matched < 4 and not jumped:
         return {"incipit": True, "line": line}
-    if matched < 0.6 * (a1 - a0 + 1):
+    if matched < 4 or matched < 0.6 * (a1 - a0 + 1):
         return {"doubtful": "the Ճաշոց's words are not read well enough to bound the verse",
                 "line": line}
-    return {"start": st[b0][1], "start_w": st[b0][2] if a0 == 0 else 0, "end": st[b1][1],
-            "end_w": st[b1][2], "line": line}
+    end, end_w = st[b1][1], st[b1][2]
+    if jumped:
+        end_w = len(ps.A[end].words) - 1
+    return {"start": st[b0][1], "start_w": st[b0][2] if a0 == 0 else 0, "end": end,
+            "end_w": end_w, "line": line}
 
 
 def chashots_extent(p: int, key, incipit: str):
@@ -672,22 +713,63 @@ def _override(p: int, inc: str):
     return (OVERRIDES[(p, head)][0], "override") if head else None
 
 
-def _is_course(cue: T.Cue, ps: Psalter) -> list[int] | None:
+def _opens_loosely(ps: Psalter, p: int, inc: str) -> bool:
+    """True if the incipit is in one of psalm ``p``'s first verses (a heading and the first
+    two), however ``Psalter.find`` finds it: inside a heading («Իմաստութիւն Ասափայ. Ընդէր
+    մերժեցեր»), after an «Ալէլուիա» («Ալէլուիա. Խոստովան եղերուք»), or closely
+    («Օրհնէցէք», «Ո՞ յուսայ» for «Որ յուսայ»)."""
+    if p in ps.opens(inc):
+        return True
+    inc = T.norm(inc)
+    w = inc.split()
+    for k in ps.of.get(p, [])[:3]:
+        t = ps.norm[k]
+        if f" {inc}" in f" {t}":
+            return True
+        v = t.split()
+        if any(wit.wsim(inc, " ".join(v[i:i + len(w)])) >= 0.8
+               for i in range(max(1, len(v) - len(w) + 1))):
+            return True
+    return False
+
+
+def _is_course(cue: T.Cue, ps: Psalter) -> list[tuple[int, str]] | None:
     """The psalms of a cue naming several in course (the Eastertide Midday's three, Great
-    Friday night's), or None. Each incipit opens the next psalm."""
-    if cue.kind != "psalm" or len(cue.incipits) < 2 or cue.whole or cue.bound:
+    Friday night's, the Absolution's sections of the psalter), as ``[(psalm, its first
+    incipit)]``, or None. A printed number is the first psalm where each incipit after the
+    first either loosely opens the next psalm (``_opens_loosely``) or names a later section
+    of the same one (the Ascension's «ՃԺԸ. Երանեալ են. Բաժին իմ. Արարի իրաւ. Ի
+    նեղութեան. Համբարձի», Ps 118 by its sections, then 119 and 120, p503.041-042); with
+    no number, each incipit opens the next psalm."""
+    if cue.kind != "psalm" or len(cue.incipits) < 2 or cue.bound:
         return None
     n = T.numeral(cue.number) if cue.number else None
     start = cue.lines.split("-")[0]
     first = RENUMBERED[start][0] if start in RENUMBERED else n
-    opens = [ps.opens(i) for i in cue.incipits]
     if first is None:
-        cands = sorted(opens[0])
-    else:
-        cands = [first] + [x for x in T.confusable_variants(cue.number or "") if x != first]
+        opens = [ps.opens(i) for i in cue.incipits]
+        for p0 in sorted(opens[0]):
+            if all(p0 + i in o for i, o in enumerate(opens)):
+                return [(p0 + i, inc) for i, inc in enumerate(cue.incipits)]
+        return None
+    cands = [first] + [x for x in T.confusable_variants(cue.number or "") if x != first]
     for p0 in cands:
-        if all(p0 + i in o for i, o in enumerate(opens)):
-            return [p0 + i for i in range(len(opens))]
+        if not _opens_loosely(ps, p0, cue.incipits[0]):
+            continue
+        out, at = [(p0, cue.incipits[0])], ps.place[ps.of[p0][0]] if ps.of.get(p0) else -1
+        for inc in cue.incipits[1:]:
+            p = out[-1][0]
+            hit = ps.find(p, inc)
+            if _opens_loosely(ps, p + 1, inc):
+                out.append((p + 1, inc))
+                at = -1
+            elif hit and hit[1] != "fuzzy" and ps.place[hit[0]] > at:
+                at = ps.place[hit[0]]          # a later section of the same psalm
+            else:
+                break
+        else:
+            if len(out) >= 2:
+                return out
     return None
 
 
@@ -707,15 +789,18 @@ def _sections(cue: T.Cue, ps: Psalter) -> int | None:
 def resolve(cue: T.Cue) -> list[dict]:
     """The register rows of one cue: one per psalm it names."""
     ps = psalter()
+    start = cue.lines.split("-")[0]
+    if start in NUMBER_MISREAD and cue.number == NUMBER_MISREAD[start][0]:
+        read, printed = NUMBER_MISREAD[start]
+        cue = T.Cue(**{**cue.__dict__, "number": printed})
     base = {"line": cue.lines, "cue": cue.text, "kind": cue.kind, "number": cue.number}
     rows = []
     course = _is_course(cue, ps)
     sections = None if course else _sections(cue, ps)
     if course or sections:
-        psalms = course or [sections]
-        incs = cue.incipits if course else [cue.incipits[0]]
+        named = course or [(sections, cue.incipits[0])]
         start = cue.lines.split("-")[0]
-        for i, (p, inc) in enumerate(zip(psalms, incs)):
+        for i, (p, inc) in enumerate(named):
             k = ps.find(p, inc)[0]
             note = (RENUMBERED[start][1] if i == 0 and start in RENUMBERED else
                     ("the psalm named by its sections" if sections else
@@ -755,7 +840,8 @@ def resolve(cue: T.Cue) -> list[dict]:
         if hit:
             refrain = _vref(hit[0])
             break
-    if cue.whole:
+    if cue.whole or cue.lines in WHOLE_BY_RUBRIC:
+        note = "; ".join(x for x in (note, WHOLE_BY_RUBRIC.get(cue.lines, "")) if x)
         return [_row(base, 1, inc, p, k, "whole", ps.whole(p), 0, None, refrain, "", check,
                      note)]
     if cue.bound:
@@ -841,6 +927,14 @@ def draft(pt=None, keep: list[dict] | None = None) -> list[dict]:
     """The register: the machine's rows, with a reviewed row (``decided``) of the current
     register kept as it is."""
     pt, cues, declined = scan(pt)
+    declined = list(declined) + [T.Declined(c.offset, c.lines, c.text, DECLINED_CUES[c.lines])
+                                 for c in cues if c.lines in DECLINED_CUES]
+    cues = [c for c in cues if c.lines not in DECLINED_CUES]
+    for i, c in enumerate(cues):
+        if c.lines in CUE_RUNS_ON:
+            last = pt.line_ids.index(CUE_RUNS_ON[c.lines])
+            text = " ".join(pt.text[c.offset:pt.starts[last + 1]].split()).rstrip(" .։")
+            cues[i] = T.Cue(**{**c.__dict__, "text": text})
     _number_elsewhere(cues)
     rows = [r for c in cues for r in resolve(c)] + [_declined(d) for d in declined]
     kept = {r["id"]: r for r in (keep or []) if r["check"] in KEPT}

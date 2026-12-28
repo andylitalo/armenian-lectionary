@@ -62,7 +62,6 @@ class PsalmPlacement:
     psalm: str              # an entry id of psalm_cues.json
     service: str
     part: str | None
-    hour: int | None
     basis: str              # "rubric", "office_items", "default" or "reread"
     entry: int              # the place in ``entries`` of the entry it is sung next to
     where: str              # "before" or "after" it
@@ -98,6 +97,10 @@ class ReadingServices:
         self.rules: dict[str, list[dict]] = data.get("rules", {})
         self.extras: list[dict] = data.get("extras", [])
         self.psalms: list[dict] = data.get("psalms", [])
+        # The placements by the citation of the entry they are sung next to.
+        self._psalms_at: dict[str, list[dict]] = {}
+        for k, x in enumerate(self.psalms):
+            self._psalms_at.setdefault(x["at"][0], []).append({**x, "_order": k})
 
     @classmethod
     def load(cls, path: str = READING_SERVICES_PATH) -> "ReadingServices":
@@ -162,19 +165,16 @@ class ReadingServices:
         has."""
         ids = set(observance_ids)
         seen: dict[str, int] = {}
-        place: dict[tuple[str, int], int] = {}
+        found = []
         for j, e in enumerate(entries):
             nth = seen.get(e.citation, 0)
             seen[e.citation] = nth + 1
-            place[(e.citation, nth)] = j
-        out = []
-        for x in self.psalms:
-            key = (x["at"][0], x["at"][1])
-            if key in place and _applies(x, ids):
-                out.append(PsalmPlacement(x["psalm"], x["service"], x.get("part"),
-                                          x.get("hour"), x["basis"], place[key],
-                                          x["where"]))
-        return out
+            for x in self._psalms_at.get(e.citation, ()):
+                if x["at"][1] == nth and _applies(x, ids):
+                    found.append((x["_order"], j, x))
+        found.sort(key=lambda f: f[0])
+        return [PsalmPlacement(x["psalm"], x["service"], x.get("part"), x["basis"], j,
+                               x["where"]) for _, j, x in found]
 
 
 @dataclass(frozen=True)

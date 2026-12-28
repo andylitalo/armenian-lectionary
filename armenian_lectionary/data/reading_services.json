@@ -12106,7 +12106,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p457.045-046#1",
    "service": "morning",
@@ -12121,7 +12120,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p457.059-061#1",
    "service": "midday",
@@ -12136,26 +12134,10 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p458.003-005#1",
    "service": "blessing_of_water",
    "where": "before"
-  },
-  {
-   "any": [
-    "nativity_and_theophany"
-   ],
-   "at": [
-    "Matthew 1.1-17",
-    0
-   ],
-   "basis": "rubric",
-   "hour": null,
-   "part": null,
-   "psalm": "p458.048-049#1",
-   "service": "morning",
-   "where": "after"
   },
   {
    "any": [
@@ -12166,7 +12148,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p458.065-066#1",
    "service": "morning",
@@ -12182,7 +12163,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p458.072-073#1",
    "service": "midday",
@@ -12197,7 +12177,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p458.079-080#1",
    "service": "morning",
@@ -12212,7 +12191,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p458.084-085#1",
    "service": "midday",
@@ -12227,7 +12205,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p459.002#1",
    "service": "midday",
@@ -12242,7 +12219,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p459.012-014#1",
    "service": "midday",
@@ -12257,7 +12233,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p459.025-026#1",
    "service": "midday",
@@ -12272,7 +12247,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p459.037-038#1",
    "service": "midday",
@@ -12287,7 +12261,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p459.057-059#1",
    "service": "morning",
@@ -12302,7 +12275,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p459.061-063#1",
    "service": "midday",
@@ -12318,7 +12290,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p459.079-080#1",
    "service": "morning",
@@ -12334,7 +12305,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p459.084#1",
    "service": "midday",
@@ -12349,7 +12319,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p459.091-093#1",
    "service": "midday",
@@ -12364,7 +12333,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p460.005-006#1",
    "service": "midday",
@@ -12381,7 +12349,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p460.012-013#1",
    "service": "midday",
@@ -12396,7 +12363,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p460.020-021#1",
    "service": "midday",
@@ -12411,7 +12377,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p460.026-027#1",
    "service": "midday",
@@ -12428,7 +12393,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p460.031-032#1",
    "service": "midday",
@@ -12443,7 +12407,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p460.040-041#1",
    "service": "midday",
@@ -12458,7 +12421,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p460.046-047#1",
    "service": "midday",
@@ -12473,7 +12435,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p460.063#1",
    "service": "midday",
@@ -12488,7 +12449,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p460.081-082#1",
    "service": "midday",
@@ -12503,7 +12463,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p461.006-007#1",
    "service": "midday",
@@ -12518,7 +12477,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p461.022-023#1",
    "service": "midday",
@@ -12533,7 +12491,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p461.036-037#1",
    "service": "midday",
@@ -12548,7 +12505,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p461.050#1",
    "service": "midday",
@@ -12563,7 +12519,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p461.062-063#1",
    "service": "midday",
@@ -12579,7 +12534,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p461.075-076#1",
    "service": "midday",
@@ -12594,7 +12548,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p461.085-086#1",
    "service": "midday",
@@ -12609,7 +12562,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p462.004-005#1",
    "service": "midday",
@@ -12624,7 +12576,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p462.017-018#1",
    "service": "midday",
@@ -12639,7 +12590,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p462.030-031#1",
    "service": "midday",
@@ -12654,7 +12604,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p462.041-042#1",
    "service": "midday",
@@ -12681,7 +12630,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p462.058-060#1",
    "service": "evening",
@@ -12699,7 +12647,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p462.058-060#1",
    "service": "evening",
@@ -12717,7 +12664,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p462.058-060#1",
    "service": "evening",
@@ -12735,7 +12681,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p462.058-060#1",
    "service": "evening",
@@ -12753,7 +12698,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p462.058-060#1",
    "service": "evening",
@@ -12771,7 +12715,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p462.058-060#1",
    "service": "evening",
@@ -12789,7 +12732,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p462.058-060#1",
    "service": "evening",
@@ -12808,7 +12750,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p462.058-060#1",
    "service": "evening",
@@ -12826,7 +12767,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p462.058-060#1",
    "service": "evening",
@@ -12844,7 +12784,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p462.058-060#1",
    "service": "evening",
@@ -12862,7 +12801,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p462.058-060#1",
    "service": "evening",
@@ -12880,7 +12818,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p462.058-060#1",
    "service": "evening",
@@ -12898,7 +12835,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p462.058-060#1",
    "service": "evening",
@@ -12916,7 +12852,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p462.058-060#1",
    "service": "evening",
@@ -12934,7 +12869,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p462.058-060#1",
    "service": "evening",
@@ -12953,7 +12887,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p462.058-060#1",
    "service": "evening",
@@ -12980,7 +12913,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p462.069-071#1",
    "service": "evening",
@@ -12998,7 +12930,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p462.069-071#1",
    "service": "evening",
@@ -13016,7 +12947,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p462.069-071#1",
    "service": "evening",
@@ -13034,7 +12964,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p462.069-071#1",
    "service": "evening",
@@ -13052,7 +12981,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p462.069-071#1",
    "service": "evening",
@@ -13070,7 +12998,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p462.069-071#1",
    "service": "evening",
@@ -13088,7 +13015,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p462.069-071#1",
    "service": "evening",
@@ -13107,7 +13033,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p462.069-071#1",
    "service": "evening",
@@ -13125,7 +13050,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p462.069-071#1",
    "service": "evening",
@@ -13143,7 +13067,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p462.069-071#1",
    "service": "evening",
@@ -13161,7 +13084,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p462.069-071#1",
    "service": "evening",
@@ -13179,7 +13101,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p462.069-071#1",
    "service": "evening",
@@ -13197,7 +13118,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p462.069-071#1",
    "service": "evening",
@@ -13215,7 +13135,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p462.069-071#1",
    "service": "evening",
@@ -13233,7 +13152,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p462.069-071#1",
    "service": "evening",
@@ -13252,7 +13170,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p462.069-071#1",
    "service": "evening",
@@ -13267,7 +13184,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": null,
    "psalm": "p463.049-051#1",
    "service": "morning",
@@ -13282,7 +13198,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p463.058-059#1",
    "service": "midday",
@@ -13297,7 +13212,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p463.090-091#1",
    "service": "midday",
@@ -13312,7 +13226,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p464.017-018#1",
    "service": "midday",
@@ -13332,7 +13245,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p464.028#1",
    "service": "midday",
@@ -13347,7 +13259,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p464.049-050#1",
    "service": "midday",
@@ -13362,7 +13273,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p464.064-065#1",
    "service": "midday",
@@ -13377,7 +13287,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p464.075-076#1",
    "service": "midday",
@@ -13392,7 +13301,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p464.083-084#1",
    "service": "midday",
@@ -13407,7 +13315,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p465.001-002#1",
    "service": "midday",
@@ -13422,7 +13329,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p465.012#1",
    "service": "midday",
@@ -13442,7 +13348,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p465.023#1",
    "service": "midday",
@@ -13457,7 +13362,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p465.034-035#1",
    "service": "midday",
@@ -13472,7 +13376,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p465.048#1",
    "service": "midday",
@@ -13487,7 +13390,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p465.059-060#1",
    "service": "midday",
@@ -13502,7 +13404,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p465.072-073#1",
    "service": "midday",
@@ -13517,7 +13418,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p465.082-083#1",
    "service": "midday",
@@ -13532,7 +13432,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p465.094#1",
    "service": "midday",
@@ -13547,7 +13446,6 @@
     0
    ],
    "basis": "default",
-   "hour": null,
    "part": null,
    "psalm": "p466.040#1",
    "service": "midday",
@@ -13562,7 +13460,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p466.060#1",
    "service": "midday",
@@ -13577,7 +13474,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p466.062-063#1",
    "service": "midday",
@@ -13592,7 +13488,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p466.084-086#1",
    "service": "midday",
@@ -13607,7 +13502,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p467.005#1",
    "service": "midday",
@@ -13622,7 +13516,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p467.016-017#1",
    "service": "midday",
@@ -13637,7 +13530,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p467.021-023#1",
    "service": "midday",
@@ -13652,7 +13544,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p467.029-030#1",
    "service": "midday",
@@ -13667,7 +13558,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p467.033-034#1",
    "service": "midday",
@@ -13682,7 +13572,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p467.039-040#1",
    "service": "midday",
@@ -13697,7 +13586,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p467.049#1",
    "service": "midday",
@@ -13712,7 +13600,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": null,
    "psalm": "p467.062-064#1",
    "service": "morning",
@@ -13727,7 +13614,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p467.066#1",
    "service": "midday",
@@ -13742,7 +13628,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p467.069#1",
    "service": "midday",
@@ -13757,7 +13642,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p467.076-077#1",
    "service": "midday",
@@ -13772,7 +13656,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p467.082-083#1",
    "service": "midday",
@@ -13787,7 +13670,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p467.085-086#1",
    "service": "midday",
@@ -13802,7 +13684,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p467.091-092#1",
    "service": "midday",
@@ -13817,7 +13698,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p468.002-003#1",
    "service": "midday",
@@ -13832,7 +13712,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p468.008-009#1",
    "service": "midday",
@@ -13847,7 +13726,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p468.011-012#1",
    "service": "midday",
@@ -13862,7 +13740,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p468.018-019#1",
    "service": "midday",
@@ -13877,7 +13754,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p468.021#1",
    "service": "midday",
@@ -13892,7 +13768,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p468.028-029#1",
    "service": "midday",
@@ -13907,7 +13782,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p468.035#1",
    "service": "midday",
@@ -13922,7 +13796,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": null,
    "psalm": "p468.047#1",
    "service": "morning",
@@ -13937,7 +13810,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p468.050#1",
    "service": "midday",
@@ -13952,7 +13824,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p468.053#1",
    "service": "midday",
@@ -13967,7 +13838,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p468.055-056#1",
    "service": "midday",
@@ -13982,7 +13852,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p468.060-061#1",
    "service": "midday",
@@ -13997,7 +13866,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p468.064-065#1",
    "service": "midday",
@@ -14012,7 +13880,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p468.069#1",
    "service": "midday",
@@ -14027,7 +13894,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p468.073-074#1",
    "service": "midday",
@@ -14042,7 +13908,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p468.076-077#1",
    "service": "midday",
@@ -14057,7 +13922,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p468.082#1",
    "service": "midday",
@@ -14072,7 +13936,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p468.089-090#1",
    "service": "midday",
@@ -14087,7 +13950,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p469.006#1",
    "service": "midday",
@@ -14102,7 +13964,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": null,
    "psalm": "p469.018#1",
    "service": "morning",
@@ -14117,7 +13978,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p469.021#1",
    "service": "midday",
@@ -14132,7 +13992,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p469.023-024#1",
    "service": "midday",
@@ -14147,7 +14006,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p469.030#1",
    "service": "midday",
@@ -14162,7 +14020,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p469.035#1",
    "service": "midday",
@@ -14177,7 +14034,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p469.039-040#1",
    "service": "midday",
@@ -14192,7 +14048,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p469.043-044#1",
    "service": "midday",
@@ -14207,7 +14062,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p469.046#1",
    "service": "midday",
@@ -14222,7 +14076,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p469.050-051#1",
    "service": "midday",
@@ -14237,7 +14090,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p469.060#1",
    "service": "midday",
@@ -14252,7 +14104,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": null,
    "psalm": "p469.074#1",
    "service": "morning",
@@ -14267,7 +14118,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p469.077#1",
    "service": "midday",
@@ -14282,7 +14132,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p469.080#1",
    "service": "midday",
@@ -14297,7 +14146,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p469.086#1",
    "service": "midday",
@@ -14312,7 +14160,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p469.090-091#1",
    "service": "midday",
@@ -14327,7 +14174,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p470.002#1",
    "service": "midday",
@@ -14342,7 +14188,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p470.007#1",
    "service": "midday",
@@ -14357,7 +14202,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p470.013-014#1",
    "service": "midday",
@@ -14372,7 +14216,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p470.033-034#1",
    "service": "midday",
@@ -14387,7 +14230,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": null,
    "psalm": "p470.046#1",
    "service": "morning",
@@ -14402,7 +14244,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p470.048-049#1",
    "service": "midday",
@@ -14417,7 +14258,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p470.051-052#1",
    "service": "midday",
@@ -14432,7 +14272,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p470.058#1",
    "service": "midday",
@@ -14447,7 +14286,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p470.063#1",
    "service": "midday",
@@ -14462,7 +14300,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p470.067-068#1",
    "service": "midday",
@@ -14477,7 +14314,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p470.071-072#1",
    "service": "midday",
@@ -14492,7 +14328,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p470.074-075#1",
    "service": "midday",
@@ -14507,7 +14342,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p470.080-081#1",
    "service": "midday",
@@ -14522,7 +14356,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p470.087-088#1",
    "service": "midday",
@@ -14537,7 +14370,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p471.008-009#1",
    "service": "morning",
@@ -14552,7 +14384,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p471.021#1",
    "service": "midday",
@@ -14567,7 +14398,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p471.057-058#1",
    "service": "morning",
@@ -14582,7 +14412,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p471.073-075#1",
    "service": "morning",
@@ -14597,7 +14426,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p471.083#1",
    "service": "midday",
@@ -14612,7 +14440,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p471.084-085#1",
    "service": "midday",
@@ -14627,7 +14454,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 9,
    "part": null,
    "psalm": "p472.005-006#1",
    "service": "evening",
@@ -14642,7 +14468,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 9,
    "part": "blessing_of_the_fields",
    "psalm": "p472.031-032#1",
    "service": "evening",
@@ -14657,7 +14482,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p473.084-086#1",
    "service": "morning",
@@ -14672,7 +14496,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p474.005-006#1",
    "service": "evening",
@@ -14687,7 +14510,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p474.015-016#1",
    "service": "evening",
@@ -14702,7 +14524,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p474.023-024#1",
    "service": "morning",
@@ -14717,7 +14538,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p474.030-031#1",
    "service": "evening",
@@ -14732,7 +14552,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p474.039-040#1",
    "service": "evening",
@@ -14747,7 +14566,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p474.052-054#1",
    "service": "morning",
@@ -14762,7 +14580,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p474.060-061#1",
    "service": "evening",
@@ -14777,7 +14594,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p474.070-071#1",
    "service": "evening",
@@ -14792,7 +14608,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p474.081-082#1",
    "service": "morning",
@@ -14807,7 +14622,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 3,
    "part": null,
    "psalm": "p475.005-008#1",
    "service": "absolution_of_penitents",
@@ -14822,7 +14636,34 @@
     0
    ],
    "basis": "rubric",
-   "hour": 3,
+   "part": null,
+   "psalm": "p475.005-008#2",
+   "service": "absolution_of_penitents",
+   "where": "before"
+  },
+  {
+   "any": [
+    "last_supper"
+   ],
+   "at": [
+    "Isaiah 60.20-22",
+    0
+   ],
+   "basis": "rubric",
+   "part": null,
+   "psalm": "p475.005-008#3",
+   "service": "absolution_of_penitents",
+   "where": "before"
+  },
+  {
+   "any": [
+    "last_supper"
+   ],
+   "at": [
+    "Isaiah 60.20-22",
+    0
+   ],
+   "basis": "rubric",
    "part": null,
    "psalm": "p475.011-013#1",
    "service": "absolution_of_penitents",
@@ -14837,7 +14678,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 3,
    "part": null,
    "psalm": "p475.011-013#2",
    "service": "absolution_of_penitents",
@@ -14852,7 +14692,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 3,
    "part": null,
    "psalm": "p475.011-013#3",
    "service": "absolution_of_penitents",
@@ -14867,7 +14706,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 3,
    "part": null,
    "psalm": "p475.015-016#1",
    "service": "absolution_of_penitents",
@@ -14882,7 +14720,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 3,
    "part": null,
    "psalm": "p475.015-016#2",
    "service": "absolution_of_penitents",
@@ -14897,7 +14734,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 3,
    "part": null,
    "psalm": "p475.018#1",
    "service": "absolution_of_penitents",
@@ -14912,7 +14748,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 3,
    "part": null,
    "psalm": "p475.020-022#1",
    "service": "absolution_of_penitents",
@@ -14927,7 +14762,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 3,
    "part": null,
    "psalm": "p475.020-022#2",
    "service": "absolution_of_penitents",
@@ -14942,7 +14776,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 3,
    "part": null,
    "psalm": "p475.020-022#3",
    "service": "absolution_of_penitents",
@@ -14957,7 +14790,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 3,
    "part": null,
    "psalm": "p475.023-025#1",
    "service": "absolution_of_penitents",
@@ -14972,7 +14804,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 3,
    "part": null,
    "psalm": "p475.023-025#2",
    "service": "absolution_of_penitents",
@@ -14987,7 +14818,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 3,
    "part": null,
    "psalm": "p475.023-025#3",
    "service": "absolution_of_penitents",
@@ -15002,7 +14832,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 3,
    "part": null,
    "psalm": "p475.050-052#1",
    "service": "absolution_of_penitents",
@@ -15017,7 +14846,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 3,
    "part": null,
    "psalm": "p475.058-059#1",
    "service": "absolution_of_penitents",
@@ -15032,7 +14860,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 3,
    "part": null,
    "psalm": "p475.068-070#1",
    "service": "absolution_of_penitents",
@@ -15047,7 +14874,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 3,
    "part": null,
    "psalm": "p475.072-073#1",
    "service": "absolution_of_penitents",
@@ -15062,7 +14888,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 6,
    "part": null,
    "psalm": "p475.090-091#1",
    "service": "midday",
@@ -15077,7 +14902,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 6,
    "part": null,
    "psalm": "p476.002-004#1",
    "service": "midday",
@@ -15092,7 +14916,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 6,
    "part": null,
    "psalm": "p476.013-014#1",
    "service": "midday",
@@ -15107,7 +14930,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 10,
    "part": null,
    "psalm": "p476.047-048#1",
    "service": "washing_of_feet",
@@ -15122,7 +14944,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 10,
    "part": null,
    "psalm": "p476.056-058#1",
    "service": "washing_of_feet",
@@ -15137,7 +14958,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p477.014-016#1",
    "service": "night",
@@ -15152,7 +14972,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p477.014-016#2",
    "service": "night",
@@ -15167,7 +14986,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p477.014-016#3",
    "service": "night",
@@ -15182,7 +15000,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p477.034-036#1",
    "service": "night",
@@ -15197,7 +15014,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p477.034-036#2",
    "service": "night",
@@ -15212,7 +15028,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p477.034-036#3",
    "service": "night",
@@ -15227,7 +15042,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p477.043-045#1",
    "service": "night",
@@ -15242,7 +15056,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p477.043-045#2",
    "service": "night",
@@ -15257,7 +15070,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p477.043-045#3",
    "service": "night",
@@ -15272,7 +15084,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p477.051-053#1",
    "service": "night",
@@ -15287,7 +15098,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p477.051-053#2",
    "service": "night",
@@ -15302,7 +15112,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p477.051-053#3",
    "service": "night",
@@ -15317,7 +15126,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p477.059-061#1",
    "service": "night",
@@ -15332,7 +15140,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p477.059-061#2",
    "service": "night",
@@ -15347,7 +15154,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p477.059-061#3",
    "service": "night",
@@ -15362,7 +15168,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p477.068-070#1",
    "service": "night",
@@ -15377,7 +15182,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p477.092-095#1",
    "service": "morning",
@@ -15392,7 +15196,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 6,
    "part": null,
    "psalm": "p478.044-045#1",
    "service": "crucifixion",
@@ -15407,7 +15210,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 6,
    "part": null,
    "psalm": "p478.054-056#1",
    "service": "crucifixion",
@@ -15422,7 +15224,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 6,
    "part": null,
    "psalm": "p478.062-063#1",
    "service": "crucifixion",
@@ -15437,7 +15238,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 6,
    "part": null,
    "psalm": "p478.069-071#1",
    "service": "crucifixion",
@@ -15452,7 +15252,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 6,
    "part": null,
    "psalm": "p478.076-078#1",
    "service": "crucifixion",
@@ -15467,7 +15266,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 6,
    "part": null,
    "psalm": "p478.086-088#1",
    "service": "crucifixion",
@@ -15482,7 +15280,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 6,
    "part": null,
    "psalm": "p479.001-003#1",
    "service": "crucifixion",
@@ -15497,7 +15294,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 6,
    "part": null,
    "psalm": "p479.011-013#1",
    "service": "crucifixion",
@@ -15512,7 +15308,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": 10,
    "part": null,
    "psalm": "p479.035-036#1",
    "service": "burial",
@@ -15527,7 +15322,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 10,
    "part": null,
    "psalm": "p479.040-041#1",
    "service": "burial",
@@ -15542,7 +15336,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 10,
    "part": null,
    "psalm": "p479.047-049#1",
    "service": "burial",
@@ -15557,7 +15350,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p479.090-092#1",
    "service": "morning",
@@ -15572,7 +15364,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 9,
    "part": null,
    "psalm": "p480.017-019#1",
    "service": "lamplighting",
@@ -15587,7 +15378,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 9,
    "part": null,
    "psalm": "p480.023-024#1",
    "service": "lamplighting",
@@ -15602,7 +15392,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 9,
    "part": null,
    "psalm": "p480.076#1",
    "service": "lamplighting",
@@ -15617,7 +15406,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": "procession",
    "psalm": "p483.027#1",
    "service": "morning",
@@ -15632,7 +15420,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p483.052#1",
    "service": "morning",
@@ -15647,7 +15434,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": null,
    "psalm": "p483.060-062#1",
    "service": "morning",
@@ -15662,7 +15448,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p484.027-028#1",
    "service": "midday",
@@ -15677,7 +15462,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p484.027-028#2",
    "service": "midday",
@@ -15692,7 +15476,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p484.027-028#3",
    "service": "midday",
@@ -15707,7 +15490,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": 10,
    "part": null,
    "psalm": "p484.053-054#1",
    "service": "evening",
@@ -15722,7 +15504,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 10,
    "part": "procession",
    "psalm": "p484.065-066#1",
    "service": "evening",
@@ -15737,7 +15518,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 10,
    "part": "blessing_of_the_fields",
    "psalm": "p484.069-070#1",
    "service": "evening",
@@ -15752,7 +15532,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 10,
    "part": null,
    "psalm": "p484.076-077#1",
    "service": "evening",
@@ -15767,7 +15546,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 10,
    "part": "dismissal",
    "psalm": "p484.078-079#1",
    "service": "evening",
@@ -15782,7 +15560,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p484.090#1",
    "service": "morning",
@@ -15797,7 +15574,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.004-006#1",
    "service": "midday",
@@ -15812,7 +15588,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.004-006#2",
    "service": "midday",
@@ -15827,7 +15602,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.004-006#3",
    "service": "midday",
@@ -15842,7 +15616,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.011-012#1",
    "service": "evening",
@@ -15857,7 +15630,6 @@
     2
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.013-014#1",
    "service": "evening",
@@ -15872,7 +15644,6 @@
     2
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "dismissal",
    "psalm": "p485.016#1",
    "service": "evening",
@@ -15887,7 +15658,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.021-022#1",
    "service": "morning",
@@ -15902,7 +15672,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.024-025#1",
    "service": "midday",
@@ -15917,7 +15686,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.024-025#2",
    "service": "midday",
@@ -15932,7 +15700,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.024-025#3",
    "service": "midday",
@@ -15947,7 +15714,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.031-032#1",
    "service": "evening",
@@ -15962,7 +15728,6 @@
     2
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.034-035#1",
    "service": "evening",
@@ -15977,7 +15742,6 @@
     2
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "dismissal",
    "psalm": "p485.036-037#1",
    "service": "evening",
@@ -15992,7 +15756,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": null,
    "psalm": "p485.042#1",
    "service": "morning",
@@ -16007,7 +15770,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.045-046#1",
    "service": "midday",
@@ -16022,7 +15784,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.045-046#2",
    "service": "midday",
@@ -16037,7 +15798,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.045-046#3",
    "service": "midday",
@@ -16052,7 +15812,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.054-055#1",
    "service": "evening",
@@ -16067,7 +15826,6 @@
     2
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.057-058#1",
    "service": "evening",
@@ -16082,7 +15840,6 @@
     2
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "dismissal",
    "psalm": "p485.059#1",
    "service": "evening",
@@ -16097,7 +15854,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.064-065#1",
    "service": "morning",
@@ -16112,7 +15868,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.067-069#1",
    "service": "midday",
@@ -16127,7 +15882,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.067-069#2",
    "service": "midday",
@@ -16142,7 +15896,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.067-069#3",
    "service": "midday",
@@ -16157,7 +15910,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.071-072#1",
    "service": "midday",
@@ -16172,7 +15924,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.077-078#1",
    "service": "evening",
@@ -16187,7 +15938,6 @@
     2
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.080-081#1",
    "service": "evening",
@@ -16202,7 +15952,6 @@
     2
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "dismissal",
    "psalm": "p485.082-083#1",
    "service": "evening",
@@ -16217,7 +15966,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.086-088#1",
    "service": "morning",
@@ -16232,7 +15980,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.090-091#1",
    "service": "midday",
@@ -16247,7 +15994,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.090-091#2",
    "service": "midday",
@@ -16262,7 +16008,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.090-091#3",
    "service": "midday",
@@ -16277,7 +16022,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p485.093#1",
    "service": "midday",
@@ -16292,7 +16036,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p486.007#1",
    "service": "evening",
@@ -16307,7 +16050,6 @@
     2
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p486.009-010#1",
    "service": "evening",
@@ -16322,7 +16064,6 @@
     2
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "dismissal",
    "psalm": "p486.011-012#1",
    "service": "evening",
@@ -16337,7 +16078,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p486.018-019#1",
    "service": "morning",
@@ -16352,7 +16092,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p486.031-033#1",
    "service": "midday",
@@ -16367,7 +16106,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p486.031-033#2",
    "service": "midday",
@@ -16382,7 +16120,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p486.031-033#3",
    "service": "midday",
@@ -16397,7 +16134,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p486.035#1",
    "service": "midday",
@@ -16412,7 +16148,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p486.041-042#1",
    "service": "evening",
@@ -16427,7 +16162,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p486.047-048#1",
    "service": "evening",
@@ -16442,7 +16176,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "dismissal",
    "psalm": "p486.050-051#1",
    "service": "evening",
@@ -16487,7 +16220,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p486.071-073#1",
    "service": "morning",
@@ -16502,7 +16234,6 @@
     1
    ],
    "basis": "reread",
-   "hour": null,
    "part": null,
    "psalm": "p486.071-073#1",
    "service": "midday",
@@ -16517,7 +16248,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p487.048-050#1",
    "service": "morning",
@@ -16532,7 +16262,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p487.059-061#1",
    "service": "midday",
@@ -16547,7 +16276,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p487.059-061#2",
    "service": "midday",
@@ -16562,7 +16290,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p487.059-061#3",
    "service": "midday",
@@ -16577,7 +16304,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p487.062-063#1",
    "service": "midday",
@@ -16592,7 +16318,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p487.068-069#1",
    "service": "evening",
@@ -16607,7 +16332,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p487.075#1",
    "service": "evening",
@@ -16622,7 +16346,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p487.081-082#1",
    "service": "evening",
@@ -16637,7 +16360,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p487.083-084#1",
    "service": "evening",
@@ -16652,7 +16374,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p487.092-p488.001#1",
    "service": "midday",
@@ -16667,7 +16388,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p487.092-p488.001#2",
    "service": "midday",
@@ -16682,7 +16402,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p487.092-p488.001#3",
    "service": "midday",
@@ -16697,7 +16416,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.002-003#1",
    "service": "midday",
@@ -16712,7 +16430,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.016-017#1",
    "service": "evening",
@@ -16727,7 +16444,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.025-026#1",
    "service": "midday",
@@ -16742,7 +16458,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.025-026#2",
    "service": "midday",
@@ -16757,7 +16472,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.025-026#3",
    "service": "midday",
@@ -16772,7 +16486,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.028-029#1",
    "service": "midday",
@@ -16787,7 +16500,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.036#1",
    "service": "evening",
@@ -16802,7 +16514,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.044-045#1",
    "service": "midday",
@@ -16817,7 +16528,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.044-045#2",
    "service": "midday",
@@ -16832,7 +16542,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.044-045#3",
    "service": "midday",
@@ -16847,7 +16556,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.053-054#1",
    "service": "evening",
@@ -16862,7 +16570,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.061-062#1",
    "service": "midday",
@@ -16877,7 +16584,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.061-062#2",
    "service": "midday",
@@ -16892,7 +16598,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.061-062#3",
    "service": "midday",
@@ -16907,7 +16612,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.064#1",
    "service": "midday",
@@ -16922,7 +16626,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.071-072#1",
    "service": "evening",
@@ -16937,7 +16640,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.079-080#1",
    "service": "midday",
@@ -16952,7 +16654,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.079-080#2",
    "service": "midday",
@@ -16967,7 +16668,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.079-080#3",
    "service": "midday",
@@ -16982,7 +16682,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.082#1",
    "service": "midday",
@@ -16997,7 +16696,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p488.090-092#1",
    "service": "evening",
@@ -17012,7 +16710,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p489.007-008#1",
    "service": "midday",
@@ -17027,7 +16724,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p489.007-008#2",
    "service": "midday",
@@ -17042,7 +16738,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p489.007-008#3",
    "service": "midday",
@@ -17057,7 +16752,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p489.017-018#1",
    "service": "evening",
@@ -17072,7 +16766,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p489.028-029#1",
    "service": "morning",
@@ -17087,7 +16780,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p489.044-045#1",
    "service": "midday",
@@ -17102,7 +16794,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p489.044-045#2",
    "service": "midday",
@@ -17117,7 +16808,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p489.044-045#3",
    "service": "midday",
@@ -17132,7 +16822,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p489.047#1",
    "service": "midday",
@@ -17147,7 +16836,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p489.055-056#1",
    "service": "evening",
@@ -17162,7 +16850,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p489.063-065#1",
    "service": "midday",
@@ -17177,7 +16864,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p489.063-065#2",
    "service": "midday",
@@ -17192,7 +16878,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p489.063-065#3",
    "service": "midday",
@@ -17207,7 +16892,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p489.066-067#1",
    "service": "midday",
@@ -17222,7 +16906,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p489.074-075#1",
    "service": "evening",
@@ -17237,7 +16920,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p489.082-083#1",
    "service": "midday",
@@ -17252,7 +16934,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p489.082-083#2",
    "service": "midday",
@@ -17267,7 +16948,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p489.082-083#3",
    "service": "midday",
@@ -17282,7 +16962,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p489.085#1",
    "service": "midday",
@@ -17297,7 +16976,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p489.092#1",
    "service": "evening",
@@ -17312,7 +16990,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.007-009#1",
    "service": "midday",
@@ -17327,7 +17004,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.007-009#2",
    "service": "midday",
@@ -17342,7 +17018,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.007-009#3",
    "service": "midday",
@@ -17357,7 +17032,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.011#1",
    "service": "midday",
@@ -17372,7 +17046,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.018-019#1",
    "service": "evening",
@@ -17387,7 +17060,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.026-027#1",
    "service": "midday",
@@ -17402,7 +17074,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.026-027#2",
    "service": "midday",
@@ -17417,7 +17088,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.026-027#3",
    "service": "midday",
@@ -17432,7 +17102,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.028-029#1",
    "service": "midday",
@@ -17447,7 +17116,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.036-037#1",
    "service": "evening",
@@ -17462,7 +17130,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.044-046#1",
    "service": "midday",
@@ -17477,7 +17144,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.044-046#2",
    "service": "midday",
@@ -17492,7 +17158,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.044-046#3",
    "service": "midday",
@@ -17507,7 +17172,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.047-048#1",
    "service": "midday",
@@ -17522,7 +17186,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.055#1",
    "service": "evening",
@@ -17537,7 +17200,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.062-064#1",
    "service": "midday",
@@ -17552,7 +17214,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.062-064#2",
    "service": "midday",
@@ -17567,7 +17228,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.062-064#3",
    "service": "midday",
@@ -17582,7 +17242,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.066#1",
    "service": "midday",
@@ -17597,7 +17256,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.073-074#1",
    "service": "evening",
@@ -17612,7 +17270,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.081-082#1",
    "service": "midday",
@@ -17627,7 +17284,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.081-082#2",
    "service": "midday",
@@ -17642,7 +17298,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.081-082#3",
    "service": "midday",
@@ -17657,7 +17312,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p490.084-085#1",
    "service": "midday",
@@ -17672,7 +17326,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p491.003-004#1",
    "service": "evening",
@@ -17687,7 +17340,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.008-010#1",
    "service": "evening",
@@ -17702,7 +17354,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.017-018#1",
    "service": "midday",
@@ -17717,7 +17368,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.017-018#2",
    "service": "midday",
@@ -17732,7 +17382,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.017-018#3",
    "service": "midday",
@@ -17747,7 +17396,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.020#1",
    "service": "midday",
@@ -17762,7 +17410,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.028-029#1",
    "service": "evening",
@@ -17777,7 +17424,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.036-037#1",
    "service": "midday",
@@ -17792,7 +17438,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.036-037#2",
    "service": "midday",
@@ -17807,7 +17452,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.036-037#3",
    "service": "midday",
@@ -17822,7 +17466,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.046-047#1",
    "service": "evening",
@@ -17837,9 +17480,36 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.054-055#1",
+   "service": "midday",
+   "where": "before"
+  },
+  {
+   "any": [
+    "twenty_fifth_day_of_eastertide"
+   ],
+   "at": [
+    "Acts 14.18-27",
+    0
+   ],
+   "basis": "rubric",
+   "part": null,
+   "psalm": "p491.054-055#2",
+   "service": "midday",
+   "where": "before"
+  },
+  {
+   "any": [
+    "twenty_fifth_day_of_eastertide"
+   ],
+   "at": [
+    "Acts 14.18-27",
+    0
+   ],
+   "basis": "rubric",
+   "part": null,
+   "psalm": "p491.054-055#3",
    "service": "midday",
    "where": "before"
   },
@@ -17852,7 +17522,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.057#1",
    "service": "midday",
@@ -17867,7 +17536,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.064-065#1",
    "service": "evening",
@@ -17882,7 +17550,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.071-073#1",
    "service": "midday",
@@ -17897,7 +17564,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.071-073#2",
    "service": "midday",
@@ -17912,7 +17578,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.071-073#3",
    "service": "midday",
@@ -17927,7 +17592,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.074-075#1",
    "service": "midday",
@@ -17942,7 +17606,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.082-083#1",
    "service": "evening",
@@ -17957,7 +17620,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.090-091#1",
    "service": "midday",
@@ -17972,7 +17634,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.090-091#2",
    "service": "midday",
@@ -17987,7 +17648,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p491.090-091#3",
    "service": "midday",
@@ -18002,7 +17662,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p492.001#1",
    "service": "midday",
@@ -18017,7 +17676,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p492.008#1",
    "service": "evening",
@@ -18032,7 +17690,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p492.016-018#1",
    "service": "midday",
@@ -18047,7 +17704,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p492.016-018#2",
    "service": "midday",
@@ -18062,7 +17718,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p492.016-018#3",
    "service": "midday",
@@ -18077,7 +17732,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p492.019-020#1",
    "service": "midday",
@@ -18092,7 +17746,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p492.027-028#1",
    "service": "evening",
@@ -18107,7 +17760,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p492.039-040#1",
    "service": "morning",
@@ -18122,7 +17774,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p492.051-052#1",
    "service": "midday",
@@ -18137,7 +17788,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p492.051-052#2",
    "service": "midday",
@@ -18152,7 +17802,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p492.051-052#3",
    "service": "midday",
@@ -18167,7 +17816,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p492.054#1",
    "service": "midday",
@@ -18182,7 +17830,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p492.065-066#1",
    "service": "evening",
@@ -18197,7 +17844,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p492.071-072#1",
    "service": "evening",
@@ -18212,7 +17858,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p492.080-081#1",
    "service": "midday",
@@ -18227,7 +17872,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p492.080-081#2",
    "service": "midday",
@@ -18242,7 +17886,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p492.080-081#3",
    "service": "midday",
@@ -18257,7 +17900,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p492.083#1",
    "service": "midday",
@@ -18272,7 +17914,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p492.090-091#1",
    "service": "evening",
@@ -18287,7 +17928,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.004-006#1",
    "service": "midday",
@@ -18302,7 +17942,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.004-006#2",
    "service": "midday",
@@ -18317,7 +17956,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.004-006#3",
    "service": "midday",
@@ -18332,7 +17970,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.008#1",
    "service": "midday",
@@ -18347,7 +17984,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.016#1",
    "service": "evening",
@@ -18362,7 +17998,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.024-026#1",
    "service": "midday",
@@ -18377,7 +18012,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.024-026#2",
    "service": "midday",
@@ -18392,7 +18026,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.024-026#3",
    "service": "midday",
@@ -18407,7 +18040,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.027-028#1",
    "service": "midday",
@@ -18422,7 +18054,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.035#1",
    "service": "evening",
@@ -18437,7 +18068,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.045-046#1",
    "service": "midday",
@@ -18452,7 +18082,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.045-046#2",
    "service": "midday",
@@ -18467,7 +18096,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.045-046#3",
    "service": "midday",
@@ -18482,7 +18110,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.048#1",
    "service": "midday",
@@ -18497,7 +18124,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.056-058#1",
    "service": "evening",
@@ -18512,7 +18138,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.065-066#1",
    "service": "midday",
@@ -18527,7 +18152,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.065-066#2",
    "service": "midday",
@@ -18542,7 +18166,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.065-066#3",
    "service": "midday",
@@ -18557,7 +18180,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.068#1",
    "service": "midday",
@@ -18572,7 +18194,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.075#1",
    "service": "evening",
@@ -18587,9 +18208,36 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.082-083#1",
+   "service": "midday",
+   "where": "before"
+  },
+  {
+   "any": [
+    "thirty_fifth_day_of_eastertide"
+   ],
+   "at": [
+    "Acts 20.1-16",
+    0
+   ],
+   "basis": "rubric",
+   "part": null,
+   "psalm": "p493.082-083#2",
+   "service": "midday",
+   "where": "before"
+  },
+  {
+   "any": [
+    "thirty_fifth_day_of_eastertide"
+   ],
+   "at": [
+    "Acts 20.1-16",
+    0
+   ],
+   "basis": "rubric",
+   "part": null,
+   "psalm": "p493.082-083#3",
    "service": "midday",
    "where": "before"
   },
@@ -18602,7 +18250,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.085-086#1",
    "service": "midday",
@@ -18617,7 +18264,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p493.093-094#1",
    "service": "evening",
@@ -18632,7 +18278,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p494.008-009#1",
    "service": "midday",
@@ -18647,7 +18292,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p494.008-009#2",
    "service": "midday",
@@ -18662,7 +18306,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p494.008-009#3",
    "service": "midday",
@@ -18677,7 +18320,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p494.011#1",
    "service": "midday",
@@ -18692,7 +18334,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p494.020-021#1",
    "service": "evening",
@@ -18707,7 +18348,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p494.026-028#1",
    "service": "evening",
@@ -18722,7 +18362,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p494.034-035#1",
    "service": "midday",
@@ -18737,7 +18376,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p494.034-035#2",
    "service": "midday",
@@ -18752,7 +18390,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p494.034-035#3",
    "service": "midday",
@@ -18767,7 +18404,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p494.037-038#1",
    "service": "midday",
@@ -18782,7 +18418,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p494.045-046#1",
    "service": "evening",
@@ -18797,7 +18432,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p494.052-053#1",
    "service": "midday",
@@ -18812,7 +18446,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p494.052-053#2",
    "service": "midday",
@@ -18827,7 +18460,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p494.052-053#3",
    "service": "midday",
@@ -18842,7 +18474,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p494.055#1",
    "service": "midday",
@@ -18857,7 +18488,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p494.062-063#1",
    "service": "evening",
@@ -18872,9 +18502,36 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p494.070-071#1",
+   "service": "midday",
+   "where": "before"
+  },
+  {
+   "any": [
+    "thirty_ninth_day_of_eastertide"
+   ],
+   "at": [
+    "Acts 21.27-36",
+    0
+   ],
+   "basis": "rubric",
+   "part": null,
+   "psalm": "p494.070-071#2",
+   "service": "midday",
+   "where": "before"
+  },
+  {
+   "any": [
+    "thirty_ninth_day_of_eastertide"
+   ],
+   "at": [
+    "Acts 21.27-36",
+    0
+   ],
+   "basis": "rubric",
+   "part": null,
+   "psalm": "p494.070-071#3",
    "service": "midday",
    "where": "before"
   },
@@ -18887,7 +18544,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p494.073-074#1",
    "service": "midday",
@@ -18902,7 +18558,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p494.081-082#1",
    "service": "evening",
@@ -18917,7 +18572,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p503.019-020#1",
    "service": "morning",
@@ -18932,7 +18586,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": null,
    "psalm": "p503.034#1",
    "service": "morning",
@@ -18947,9 +18600,36 @@
     1
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p503.041-042#1",
+   "service": "midday",
+   "where": "before"
+  },
+  {
+   "any": [
+    "fortieth_day_of_eastertide"
+   ],
+   "at": [
+    "Acts 1.1-14",
+    1
+   ],
+   "basis": "rubric",
+   "part": null,
+   "psalm": "p503.041-042#2",
+   "service": "midday",
+   "where": "before"
+  },
+  {
+   "any": [
+    "fortieth_day_of_eastertide"
+   ],
+   "at": [
+    "Acts 1.1-14",
+    1
+   ],
+   "basis": "rubric",
+   "part": null,
+   "psalm": "p503.041-042#3",
    "service": "midday",
    "where": "before"
   },
@@ -18962,7 +18642,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p503.052-053#1",
    "service": "evening",
@@ -18977,7 +18656,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p503.061-062#1",
    "service": "evening",
@@ -18992,7 +18670,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "dismissal",
    "psalm": "p503.064-p498.001#1",
    "service": "evening",
@@ -19007,7 +18684,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p498.007-008#1",
    "service": "morning",
@@ -19022,7 +18698,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p498.013-015#1",
    "service": "midday",
@@ -19037,7 +18712,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p498.013-015#2",
    "service": "midday",
@@ -19052,7 +18726,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p498.013-015#3",
    "service": "midday",
@@ -19067,7 +18740,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p498.016-017#1",
    "service": "midday",
@@ -19082,7 +18754,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p498.022-023#1",
    "service": "evening",
@@ -19097,7 +18768,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p498.025-026#1",
    "service": "evening",
@@ -19112,7 +18782,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "dismissal",
    "psalm": "p498.028#1",
    "service": "evening",
@@ -19127,9 +18796,36 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p498.036-037#1",
+   "service": "midday",
+   "where": "before"
+  },
+  {
+   "any": [
+    "forty_second_day_of_eastertide"
+   ],
+   "at": [
+    "Acts 22.30-23.11",
+    0
+   ],
+   "basis": "rubric",
+   "part": null,
+   "psalm": "p498.036-037#2",
+   "service": "midday",
+   "where": "before"
+  },
+  {
+   "any": [
+    "forty_second_day_of_eastertide"
+   ],
+   "at": [
+    "Acts 22.30-23.11",
+    0
+   ],
+   "basis": "rubric",
+   "part": null,
+   "psalm": "p498.036-037#3",
    "service": "midday",
    "where": "before"
   },
@@ -19142,7 +18838,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p498.039#1",
    "service": "midday",
@@ -19157,7 +18852,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p498.047-048#1",
    "service": "evening",
@@ -19172,7 +18866,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p498.058-059#1",
    "service": "morning",
@@ -19187,7 +18880,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p498.074-076#1",
    "service": "midday",
@@ -19202,7 +18894,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p498.074-076#2",
    "service": "midday",
@@ -19217,7 +18908,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p498.074-076#3",
    "service": "midday",
@@ -19232,7 +18922,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p498.078#1",
    "service": "midday",
@@ -19247,7 +18936,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p498.087-088#1",
    "service": "evening",
@@ -19262,7 +18950,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p498.093-p499.002#1",
    "service": "evening",
@@ -19277,7 +18964,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.009-010#1",
    "service": "midday",
@@ -19292,7 +18978,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.009-010#2",
    "service": "midday",
@@ -19307,7 +18992,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.009-010#3",
    "service": "midday",
@@ -19322,7 +19006,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.012#1",
    "service": "midday",
@@ -19337,7 +19020,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.019-020#1",
    "service": "evening",
@@ -19352,7 +19034,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.028-029#1",
    "service": "midday",
@@ -19367,7 +19048,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.028-029#2",
    "service": "midday",
@@ -19382,7 +19062,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.028-029#3",
    "service": "midday",
@@ -19397,7 +19076,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.031-032#1",
    "service": "midday",
@@ -19412,7 +19090,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.039-040#1",
    "service": "evening",
@@ -19427,7 +19104,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.049-050#1",
    "service": "midday",
@@ -19442,7 +19118,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.049-050#2",
    "service": "midday",
@@ -19457,7 +19132,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.049-050#3",
    "service": "midday",
@@ -19472,7 +19146,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.052-053#1",
    "service": "midday",
@@ -19487,7 +19160,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.060-061#1",
    "service": "evening",
@@ -19502,7 +19174,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.071-072#1",
    "service": "midday",
@@ -19517,7 +19188,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.071-072#2",
    "service": "midday",
@@ -19532,7 +19202,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.071-072#3",
    "service": "midday",
@@ -19547,7 +19216,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.081-082#1",
    "service": "evening",
@@ -19562,7 +19230,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.090-092#1",
    "service": "midday",
@@ -19577,7 +19244,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.090-092#2",
    "service": "midday",
@@ -19592,7 +19258,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p499.090-092#3",
    "service": "midday",
@@ -19607,7 +19272,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p500.008-009#1",
    "service": "evening",
@@ -19622,7 +19286,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p500.019-020#1",
    "service": "midday",
@@ -19637,7 +19300,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p500.019-020#2",
    "service": "midday",
@@ -19652,7 +19314,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p500.019-020#3",
    "service": "midday",
@@ -19667,7 +19328,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p500.022-023#1",
    "service": "midday",
@@ -19682,7 +19342,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p500.031-032#1",
    "service": "evening",
@@ -19697,7 +19356,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "dismissal",
    "psalm": "p500.036-038#1",
    "service": "evening",
@@ -19712,7 +19370,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p497.021-023#1",
    "service": "morning",
@@ -19727,7 +19384,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p497.032-033#1",
    "service": "morning",
@@ -19742,7 +19398,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p497.043-044#1",
    "service": "midday",
@@ -19757,7 +19412,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p497.045-047#1",
    "service": "midday",
@@ -19772,7 +19426,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p497.045-047#2",
    "service": "midday",
@@ -19787,7 +19440,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p497.045-047#3",
    "service": "midday",
@@ -19802,7 +19454,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p497.045-047#4",
    "service": "midday",
@@ -19817,7 +19468,6 @@
     2
    ],
    "basis": "rubric",
-   "hour": 10,
    "part": null,
    "psalm": "p504.008-009#1",
    "service": "evening",
@@ -19832,7 +19482,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": 10,
    "part": null,
    "psalm": "p504.026-027#1",
    "service": "evening",
@@ -19847,7 +19496,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": 10,
    "part": "dismissal",
    "psalm": "p504.029-030#1",
    "service": "evening",
@@ -19862,7 +19510,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p504.047-048#1",
    "service": "morning",
@@ -19877,7 +19524,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p504.067-068#1",
    "service": "evening",
@@ -19892,7 +19538,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p504.070-071#1",
    "service": "evening",
@@ -19907,7 +19552,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "dismissal",
    "psalm": "p504.072-073#1",
    "service": "evening",
@@ -19922,7 +19566,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p504.082-083#1",
    "service": "morning",
@@ -19937,7 +19580,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p504.087-088#1",
    "service": "morning",
@@ -19952,7 +19594,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p504.092-093#1",
    "service": "midday",
@@ -19967,7 +19608,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p505.006-007#1",
    "service": "evening",
@@ -19982,7 +19622,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p505.009-010#1",
    "service": "evening",
@@ -19997,7 +19636,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "dismissal",
    "psalm": "p505.011-012#1",
    "service": "evening",
@@ -20012,7 +19650,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p505.017-018#1",
    "service": "morning",
@@ -20027,7 +19664,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p505.029-030#1",
    "service": "midday",
@@ -20042,7 +19678,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p505.035-036#1",
    "service": "evening",
@@ -20057,7 +19692,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p505.038-039#1",
    "service": "evening",
@@ -20072,7 +19706,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "dismissal",
    "psalm": "p505.040-041#1",
    "service": "evening",
@@ -20087,7 +19720,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p505.047-048#1",
    "service": "morning",
@@ -20102,7 +19734,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p505.059-061#1",
    "service": "midday",
@@ -20117,7 +19748,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p505.066-067#1",
    "service": "evening",
@@ -20132,7 +19762,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p505.070#1",
    "service": "evening",
@@ -20147,7 +19776,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "dismissal",
    "psalm": "p505.071-072#1",
    "service": "evening",
@@ -20162,7 +19790,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p505.079-080#1",
    "service": "morning",
@@ -20177,7 +19804,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p505.090-091#1",
    "service": "midday",
@@ -20192,7 +19818,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p506.004-005#1",
    "service": "evening",
@@ -20207,7 +19832,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p506.007-008#1",
    "service": "evening",
@@ -20222,7 +19846,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "dismissal",
    "psalm": "p506.009-010#1",
    "service": "evening",
@@ -20237,7 +19860,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p506.016-017#1",
    "service": "morning",
@@ -20253,7 +19875,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p506.028-029#1",
    "service": "midday",
@@ -20268,7 +19889,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p506.037-038#1",
    "service": "evening",
@@ -20283,7 +19903,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p506.040#1",
    "service": "evening",
@@ -20298,7 +19917,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "dismissal",
    "psalm": "p506.041-042#1",
    "service": "evening",
@@ -20313,7 +19931,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p506.055#1",
    "service": "midday",
@@ -20328,7 +19945,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p506.059-060#1",
    "service": "midday",
@@ -20343,7 +19959,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p507.002-003#1",
    "service": "midday",
@@ -20358,7 +19973,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p507.025#1",
    "service": "midday",
@@ -20373,7 +19987,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p507.057-058#1",
    "service": "midday",
@@ -20388,7 +20001,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p507.073-074#1",
    "service": "midday",
@@ -20403,7 +20015,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p508.003#1",
    "service": "midday",
@@ -20418,7 +20029,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p508.020-021#1",
    "service": "midday",
@@ -20433,7 +20043,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p508.048-049#1",
    "service": "morning",
@@ -20448,7 +20057,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": null,
    "psalm": "p508.063#1",
    "service": "morning",
@@ -20463,7 +20071,6 @@
     1
    ],
    "basis": "reread",
-   "hour": null,
    "part": null,
    "psalm": "p508.048-049#1",
    "service": "midday",
@@ -20478,7 +20085,6 @@
     2
    ],
    "basis": "rubric",
-   "hour": 10,
    "part": "blessing_of_the_fields",
    "psalm": "p508.076-077#1",
    "service": "evening",
@@ -20493,7 +20099,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 10,
    "part": null,
    "psalm": "p508.084-085#1",
    "service": "evening",
@@ -20508,7 +20113,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p509.010-011#1",
    "service": "midday",
@@ -20523,7 +20127,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p509.023#1",
    "service": "midday",
@@ -20538,7 +20141,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p509.032#1",
    "service": "midday",
@@ -20553,7 +20155,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p509.046-047#1",
    "service": "midday",
@@ -20568,7 +20169,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p509.056-057#1",
    "service": "midday",
@@ -20583,7 +20183,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p509.066#1",
    "service": "midday",
@@ -20598,7 +20197,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p509.079#1",
    "service": "midday",
@@ -20613,7 +20211,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p509.081#1",
    "service": "midday",
@@ -20628,7 +20225,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p510.008#1",
    "service": "midday",
@@ -20643,7 +20239,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p510.023-024#1",
    "service": "midday",
@@ -20658,7 +20253,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p510.033#1",
    "service": "midday",
@@ -20673,7 +20267,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p510.042#1",
    "service": "midday",
@@ -20688,7 +20281,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p510.049-050#1",
    "service": "midday",
@@ -20703,7 +20295,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p510.064-065#1",
    "service": "midday",
@@ -20718,7 +20309,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p510.079-080#1",
    "service": "midday",
@@ -20733,7 +20323,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p510.081-082#1",
    "service": "midday",
@@ -20748,7 +20337,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p511.006#1",
    "service": "midday",
@@ -20763,7 +20351,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p511.022-023#1",
    "service": "midday",
@@ -20778,7 +20365,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p511.030-031#1",
    "service": "midday",
@@ -20793,7 +20379,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p511.038-039#1",
    "service": "midday",
@@ -20808,7 +20393,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p511.048-049#1",
    "service": "midday",
@@ -20823,7 +20407,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p511.060#1",
    "service": "midday",
@@ -20838,7 +20421,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p511.076-078#1",
    "service": "morning",
@@ -20853,7 +20435,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p511.082-083#1",
    "service": "midday",
@@ -20868,7 +20449,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p511.085#1",
    "service": "midday",
@@ -20883,7 +20463,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p512.005#1",
    "service": "midday",
@@ -20898,7 +20477,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p512.018#1",
    "service": "midday",
@@ -20913,7 +20491,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p512.028-029#1",
    "service": "midday",
@@ -20928,7 +20505,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p512.040#1",
    "service": "midday",
@@ -20943,7 +20519,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p512.048#1",
    "service": "midday",
@@ -20958,7 +20533,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p512.060#1",
    "service": "midday",
@@ -20973,7 +20547,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p512.076#1",
    "service": "midday",
@@ -20988,7 +20561,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p512.087-088#1",
    "service": "midday",
@@ -21003,7 +20575,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p513.002-003#1",
    "service": "midday",
@@ -21018,7 +20589,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p513.009-010#1",
    "service": "midday",
@@ -21033,7 +20603,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p513.016-017#1",
    "service": "midday",
@@ -21048,7 +20617,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p513.023-024#1",
    "service": "midday",
@@ -21063,7 +20631,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p513.039-040#1",
    "service": "midday",
@@ -21078,7 +20645,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p515.021-022#1",
    "service": "morning",
@@ -21093,7 +20659,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p515.039-040#1",
    "service": "midday",
@@ -21108,7 +20673,6 @@
     1
    ],
    "basis": "reread",
-   "hour": 10,
    "part": null,
    "psalm": "p515.021-022#1",
    "service": "evening",
@@ -21123,7 +20687,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 10,
    "part": null,
    "psalm": "p516.002-003#1",
    "service": "evening",
@@ -21138,7 +20701,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 10,
    "part": null,
    "psalm": "p516.007#1",
    "service": "evening",
@@ -21153,7 +20715,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": null,
    "psalm": "p516.027-028#1",
    "service": "morning",
@@ -21168,7 +20729,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p516.040#1",
    "service": "midday",
@@ -21183,7 +20743,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": null,
    "psalm": "p516.052-053#1",
    "service": "morning",
@@ -21198,7 +20757,6 @@
     1
    ],
    "basis": "reread",
-   "hour": null,
    "part": null,
    "psalm": "p516.052-053#1",
    "service": "midday",
@@ -21213,7 +20771,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p516.073-074#1",
    "service": "midday",
@@ -21228,7 +20785,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p516.085#1",
    "service": "midday",
@@ -21243,7 +20799,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p517.002-003#1",
    "service": "midday",
@@ -21258,7 +20813,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p517.025-026#1",
    "service": "midday",
@@ -21274,7 +20828,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p517.040#1",
    "service": "midday",
@@ -21290,7 +20843,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p517.042-043#1",
    "service": "midday",
@@ -21305,7 +20857,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p517.057-058#1",
    "service": "midday",
@@ -21320,7 +20871,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p517.069#1",
    "service": "midday",
@@ -21335,7 +20885,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p517.078-079#1",
    "service": "midday",
@@ -21350,7 +20899,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p518.007-008#1",
    "service": "midday",
@@ -21365,7 +20913,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p518.024#1",
    "service": "midday",
@@ -21380,7 +20927,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p518.037-038#1",
    "service": "midday",
@@ -21395,7 +20941,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p518.052#1",
    "service": "midday",
@@ -21410,7 +20955,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p518.054#1",
    "service": "midday",
@@ -21425,7 +20969,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p518.064-065#1",
    "service": "midday",
@@ -21440,7 +20983,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p518.083#1",
    "service": "midday",
@@ -21455,7 +20997,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p519.018-019#1",
    "service": "midday",
@@ -21470,7 +21011,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p519.027#1",
    "service": "midday",
@@ -21485,7 +21025,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p519.036#1",
    "service": "midday",
@@ -21500,7 +21039,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p519.056#1",
    "service": "midday",
@@ -21515,7 +21053,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p519.067#1",
    "service": "midday",
@@ -21530,7 +21067,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p519.069-070#1",
    "service": "midday",
@@ -21545,7 +21081,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p519.080-081#1",
    "service": "midday",
@@ -21560,7 +21095,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p519.087#1",
    "service": "midday",
@@ -21575,7 +21109,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p520.002#1",
    "service": "midday",
@@ -21590,7 +21123,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p520.010#1",
    "service": "midday",
@@ -21605,7 +21137,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p520.016#1",
    "service": "midday",
@@ -21620,7 +21151,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p520.037-038#1",
    "service": "midday",
@@ -21636,7 +21166,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p523.017-019#1",
    "service": "morning",
@@ -21651,7 +21180,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p523.017-019#1",
    "service": "morning",
@@ -21667,7 +21195,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p523.017-019#1",
    "service": "midday",
@@ -21682,7 +21209,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p523.032-033#1",
    "service": "morning",
@@ -21697,7 +21223,6 @@
     1
    ],
    "basis": "reread",
-   "hour": null,
    "part": null,
    "psalm": "p523.017-019#1",
    "service": "midday",
@@ -21712,7 +21237,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p523.052#1",
    "service": "blessing_of_grapes",
@@ -21727,7 +21251,6 @@
     2
    ],
    "basis": "rubric",
-   "hour": 10,
    "part": null,
    "psalm": "p524.008-009#1",
    "service": "evening",
@@ -21742,7 +21265,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 10,
    "part": "blessing_of_the_fields",
    "psalm": "p524.015#1",
    "service": "evening",
@@ -21757,7 +21279,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 10,
    "part": null,
    "psalm": "p524.020-022#1",
    "service": "evening",
@@ -21774,7 +21295,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p524.034-035#1",
    "service": "morning",
@@ -21791,7 +21311,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p524.042-043#1",
    "service": "midday",
@@ -21808,7 +21327,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p524.062-064#1",
    "service": "morning",
@@ -21825,7 +21343,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p524.070-071#1",
    "service": "midday",
@@ -21840,7 +21357,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p525.015-017#1",
    "service": "midday",
@@ -21855,7 +21371,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p525.029#1",
    "service": "midday",
@@ -21870,7 +21385,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p525.048#1",
    "service": "midday",
@@ -21886,7 +21400,6 @@
     0
    ],
    "basis": "default",
-   "hour": null,
    "part": null,
    "psalm": "p525.057-058#1",
    "service": "midday",
@@ -21901,7 +21414,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p525.078-079#1",
    "service": "morning",
@@ -21916,7 +21428,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p525.084-085#1",
    "service": "midday",
@@ -21931,7 +21442,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p526.013#1",
    "service": "midday",
@@ -21946,7 +21456,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p526.027-028#1",
    "service": "midday",
@@ -21961,7 +21470,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p526.037#1",
    "service": "midday",
@@ -21976,7 +21484,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p526.046-047#1",
    "service": "midday",
@@ -21991,7 +21498,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p526.060#1",
    "service": "midday",
@@ -22006,7 +21512,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p526.071#1",
    "service": "midday",
@@ -22021,7 +21526,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p526.092#1",
    "service": "midday",
@@ -22036,7 +21540,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p527.010-011#1",
    "service": "midday",
@@ -22051,7 +21554,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p527.022-023#1",
    "service": "midday",
@@ -22066,7 +21568,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p527.031#1",
    "service": "midday",
@@ -22082,7 +21583,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p527.043#1",
    "service": "midday",
@@ -22097,7 +21597,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p527.054-055#1",
    "service": "midday",
@@ -22112,7 +21611,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": null,
    "psalm": "p527.071-073#1",
    "service": "morning",
@@ -22127,7 +21625,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p528.008-009#1",
    "service": "midday",
@@ -22142,7 +21639,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p528.015#1",
    "service": "midday",
@@ -22157,7 +21653,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p528.021#1",
    "service": "midday",
@@ -22172,7 +21667,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p528.027#1",
    "service": "midday",
@@ -22187,7 +21681,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p528.033#1",
    "service": "midday",
@@ -22202,7 +21695,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p528.048-049#1",
    "service": "midday",
@@ -22217,7 +21709,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "blessing_of_the_fields",
    "psalm": "p531.016-017#1",
    "service": "morning",
@@ -22232,7 +21723,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p531.043-044#1",
    "service": "midday",
@@ -22247,7 +21737,6 @@
     1
    ],
    "basis": "rubric",
-   "hour": 9,
    "part": null,
    "psalm": "p532.012-013#1",
    "service": "elevation_of_the_cross",
@@ -22262,7 +21751,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 9,
    "part": null,
    "psalm": "p533.044-045#1",
    "service": "elevation_of_the_cross",
@@ -22277,7 +21765,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p533.059-060#1",
    "service": "midday",
@@ -22292,7 +21779,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p533.083#1",
    "service": "midday",
@@ -22307,7 +21793,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p534.010#1",
    "service": "midday",
@@ -22322,7 +21807,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p534.030-031#1",
    "service": "midday",
@@ -22337,7 +21821,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p534.049-050#1",
    "service": "midday",
@@ -22352,7 +21835,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p534.068#1",
    "service": "midday",
@@ -22367,7 +21849,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p534.086#1",
    "service": "midday",
@@ -22382,7 +21863,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p535.006-007#1",
    "service": "midday",
@@ -22397,7 +21877,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p535.020#1",
    "service": "midday",
@@ -22412,7 +21891,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p535.030#1",
    "service": "midday",
@@ -22429,7 +21907,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p535.040-041#1",
    "service": "midday",
@@ -22444,7 +21921,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p535.049#1",
    "service": "midday",
@@ -22459,7 +21935,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p535.061-062#1",
    "service": "midday",
@@ -22474,7 +21949,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p535.080#1",
    "service": "morning",
@@ -22489,7 +21963,6 @@
     1
    ],
    "basis": "reread",
-   "hour": null,
    "part": null,
    "psalm": "p535.080#1",
    "service": "midday",
@@ -22504,7 +21977,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p536.016#1",
    "service": "midday",
@@ -22519,7 +21991,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p536.029#1",
    "service": "midday",
@@ -22534,7 +22005,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p536.038#1",
    "service": "midday",
@@ -22549,7 +22019,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p536.046#1",
    "service": "midday",
@@ -22564,7 +22033,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p536.056#1",
    "service": "midday",
@@ -22579,7 +22047,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p536.065-066#1",
    "service": "midday",
@@ -22594,7 +22061,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p536.082#1",
    "service": "midday",
@@ -22609,7 +22075,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p536.091-092#1",
    "service": "midday",
@@ -22624,7 +22089,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p537.012-013#1",
    "service": "midday",
@@ -22639,7 +22103,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p537.022#1",
    "service": "midday",
@@ -22654,7 +22117,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p537.031#1",
    "service": "midday",
@@ -22669,7 +22131,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p537.041#1",
    "service": "midday",
@@ -22684,7 +22145,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p537.052-053#1",
    "service": "midday",
@@ -22699,7 +22159,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p537.064-065#1",
    "service": "midday",
@@ -22714,7 +22173,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p537.083-084#1",
    "service": "midday",
@@ -22729,7 +22187,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p538.007-008#1",
    "service": "midday",
@@ -22744,7 +22201,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p538.015#1",
    "service": "midday",
@@ -22759,7 +22215,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p538.024#1",
    "service": "midday",
@@ -22774,7 +22229,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p538.034#1",
    "service": "midday",
@@ -22789,7 +22243,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p538.044-045#1",
    "service": "midday",
@@ -22804,7 +22257,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p538.060#1",
    "service": "midday",
@@ -22819,7 +22271,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p538.077#1",
    "service": "midday",
@@ -22834,7 +22285,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p538.089-090#1",
    "service": "midday",
@@ -22849,7 +22299,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p539.008#1",
    "service": "midday",
@@ -22864,7 +22313,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p539.018-019#1",
    "service": "midday",
@@ -22879,7 +22327,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p539.029#1",
    "service": "midday",
@@ -22894,7 +22341,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p539.064-065#1",
    "service": "morning",
@@ -22909,7 +22355,6 @@
     1
    ],
    "basis": "reread",
-   "hour": null,
    "part": null,
    "psalm": "p539.064-065#1",
    "service": "midday",
@@ -22924,7 +22369,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p539.087#1",
    "service": "midday",
@@ -22940,7 +22384,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p540.018-019#1",
    "service": "midday",
@@ -22955,7 +22398,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p540.029#1",
    "service": "midday",
@@ -22970,7 +22412,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p540.037-038#1",
    "service": "midday",
@@ -22985,7 +22426,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p540.047#1",
    "service": "midday",
@@ -23000,7 +22440,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p540.056#1",
    "service": "midday",
@@ -23015,7 +22454,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p540.066#1",
    "service": "midday",
@@ -23030,7 +22468,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p540.078-079#1",
    "service": "midday",
@@ -23045,7 +22482,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p541.001#1",
    "service": "midday",
@@ -23060,7 +22496,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p541.011#1",
    "service": "midday",
@@ -23075,7 +22510,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p541.024#1",
    "service": "midday",
@@ -23090,7 +22524,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p541.033#1",
    "service": "midday",
@@ -23105,7 +22538,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p541.057#1",
    "service": "midday",
@@ -23120,7 +22552,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p541.075-076#1",
    "service": "midday",
@@ -23135,7 +22566,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p541.087-088#1",
    "service": "midday",
@@ -23150,7 +22580,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p542.006-007#1",
    "service": "midday",
@@ -23165,7 +22594,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p542.016#1",
    "service": "midday",
@@ -23180,7 +22608,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p542.025-026#1",
    "service": "midday",
@@ -23195,7 +22622,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p542.036#1",
    "service": "midday",
@@ -23210,7 +22636,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p542.044-045#1",
    "service": "midday",
@@ -23225,7 +22650,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p542.057#1",
    "service": "midday",
@@ -23240,7 +22664,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p542.084-085#1",
    "service": "midday",
@@ -23255,7 +22678,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p543.002-003#1",
    "service": "midday",
@@ -23270,7 +22692,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p543.018-020#1",
    "service": "morning",
@@ -23285,7 +22706,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p543.055-056#1",
    "service": "midday",
@@ -23300,7 +22720,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p543.062-063#1",
    "service": "midday",
@@ -23315,7 +22734,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p543.070#1",
    "service": "midday",
@@ -23330,7 +22748,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p543.076#1",
    "service": "midday",
@@ -23345,7 +22762,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p543.082-083#1",
    "service": "midday",
@@ -23360,7 +22776,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p544.015-016#1",
    "service": "midday",
@@ -23377,7 +22792,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p544.026-027#1",
    "service": "midday",
@@ -23392,7 +22806,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p544.039-040#1",
    "service": "midday",
@@ -23407,7 +22820,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p544.050#1",
    "service": "midday",
@@ -23422,7 +22834,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p544.059-060#1",
    "service": "midday",
@@ -23437,7 +22848,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p544.070#1",
    "service": "midday",
@@ -23452,7 +22862,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p544.079-080#1",
    "service": "midday",
@@ -23467,7 +22876,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p544.090-091#1",
    "service": "midday",
@@ -23483,7 +22891,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p545.011-012#1",
    "service": "midday",
@@ -23498,7 +22905,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p545.021#1",
    "service": "midday",
@@ -23513,7 +22919,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p545.031#1",
    "service": "midday",
@@ -23528,7 +22933,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p545.045#1",
    "service": "midday",
@@ -23544,7 +22948,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p545.055#1",
    "service": "midday",
@@ -23559,7 +22962,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p545.064-065#1",
    "service": "midday",
@@ -23574,7 +22976,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p545.074-075#1",
    "service": "midday",
@@ -23589,7 +22990,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p546.004#1",
    "service": "morning",
@@ -23604,7 +23004,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p546.028-029#1",
    "service": "midday",
@@ -23620,7 +23019,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p546.042-043#1",
    "service": "midday",
@@ -23635,7 +23033,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p546.052#1",
    "service": "midday",
@@ -23650,7 +23047,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p546.061#1",
    "service": "midday",
@@ -23665,7 +23061,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p546.069#1",
    "service": "midday",
@@ -23680,7 +23075,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p546.079-080#1",
    "service": "midday",
@@ -23695,7 +23089,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p547.002-003#1",
    "service": "midday",
@@ -23711,7 +23104,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p547.017#1",
    "service": "midday",
@@ -23726,7 +23118,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p547.030#1",
    "service": "midday",
@@ -23741,7 +23132,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p547.040#1",
    "service": "midday",
@@ -23756,7 +23146,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p547.050-051#1",
    "service": "midday",
@@ -23771,7 +23160,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p547.060#1",
    "service": "midday",
@@ -23786,7 +23174,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p547.070#1",
    "service": "midday",
@@ -23801,7 +23188,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p547.082-083#1",
    "service": "midday",
@@ -23817,7 +23203,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p548.001#1",
    "service": "midday",
@@ -23832,7 +23217,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p548.011-012#1",
    "service": "midday",
@@ -23847,7 +23231,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p548.036#1",
    "service": "midday",
@@ -23862,7 +23245,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p548.062-063#1",
    "service": "midday",
@@ -23877,7 +23259,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p548.091-092#1",
    "service": "midday",
@@ -23892,7 +23273,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p549.014#1",
    "service": "midday",
@@ -23907,7 +23287,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p549.020#1",
    "service": "midday",
@@ -23923,7 +23302,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p549.026-027#1",
    "service": "midday",
@@ -23938,7 +23316,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p549.071-072#1",
    "service": "midday",
@@ -23954,7 +23331,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p549.082-083#1",
    "service": "midday",
@@ -23969,7 +23345,6 @@
     0
    ],
    "basis": "office_items",
-   "hour": null,
    "part": null,
    "psalm": "p550.013-014#1",
    "service": "morning",
@@ -23984,7 +23359,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 9,
    "part": null,
    "psalm": "p550.025-028#1",
    "service": "lamplighting",
@@ -23999,7 +23373,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 9,
    "part": null,
    "psalm": "p550.029-030#1",
    "service": "lamplighting",
@@ -24014,7 +23387,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 9,
    "part": null,
    "psalm": "p550.033-035#1",
    "service": "lamplighting",
@@ -24029,7 +23401,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 9,
    "part": null,
    "psalm": "p550.036-038#1",
    "service": "lamplighting",
@@ -24044,7 +23415,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 9,
    "part": null,
    "psalm": "p550.042#1",
    "service": "lamplighting",
@@ -24059,7 +23429,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": 9,
    "part": null,
    "psalm": "p550.077-078#1",
    "service": "lamplighting",
@@ -24074,7 +23443,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p486.041-042#1",
    "service": "evening",
@@ -24089,7 +23457,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p486.041-042#1",
    "service": "evening",
@@ -24104,7 +23471,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p486.041-042#1",
    "service": "evening",
@@ -24119,7 +23485,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": null,
    "psalm": "p486.041-042#1",
    "service": "evening",
@@ -24134,7 +23499,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "dismissal",
    "psalm": "p486.050-051#1",
    "service": "evening",
@@ -24149,7 +23513,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "dismissal",
    "psalm": "p486.050-051#1",
    "service": "evening",
@@ -24164,7 +23527,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "dismissal",
    "psalm": "p486.050-051#1",
    "service": "evening",
@@ -24179,7 +23541,6 @@
     0
    ],
    "basis": "rubric",
-   "hour": null,
    "part": "dismissal",
    "psalm": "p486.050-051#1",
    "service": "evening",

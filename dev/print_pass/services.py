@@ -1227,7 +1227,7 @@ def psalm_projection(rows: dict, register: Register) -> list[dict]:
     """``reading_services.json``'s ``psalms``: where each psalm row is sung, on the kinds of
     day ``rows`` (``paired_days(..., rows=)``) gives. A psalm row of a printed day a kind of
     day is paired with is sung there if its ``at`` reading is one of the day's entries and in
-    its service: ``{"psalm", "service", "part", "hour", "basis", "at": [citation, nth],
+    its service: ``{"psalm", "service", "part", "basis", "at": [citation, nth],
     "where"}``, ``at`` the entry's citation and its occurrence among the day's entries
     (``ReadingServices.entries``), ``where`` ``before`` or ``after`` it, and the conditions
     (``any``, ``all``, ``none``) that pick out the kinds of day that sing it from those that
@@ -1265,7 +1265,6 @@ def psalm_projection(rows: dict, register: Register) -> list[dict]:
                 line = r["repeat_of"] if r["rule"] in ("reread", "carried") else r["line"]
                 key = json.dumps({"psalm": ids_of[(line, r["citation"])],
                                   "service": r["service"], "part": r["part"] or None,
-                                  "hour": int(r["hour"]) if r["hour"] else None,
                                   "basis": "rubric" if r["rule"] == "carried" else r["rule"],
                                   "at": [c, nth], "where": where}, ensure_ascii=False,
                                  sort_keys=True)

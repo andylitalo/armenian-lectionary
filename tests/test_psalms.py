@@ -36,6 +36,24 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # they are decided; a new one means a cue the machine stopped reading.
 DOUBTFUL = {"p474.093-p475.001#1"}      # «Սաղ. թիւ, Ողորմեա ինձ աստուած»: Ps 50, 55 or 56
 
+# The served cues no row of reading-services.tsv places: 29 Մեսեդի and 2 psalms of printed
+# days whose own service reads nothing there (services.psalm_unplaced). Their entries are
+# in Psalms' data and on no day. Lower it as they are placed; a new one means a cue lost
+# its place.
+UNPLACED = {
+    "p508.030-031#1", "p509.086-087#1", "p510.072-074#1", "p510.086-p511.001#1",
+    "p512.083-084#1", "p513.054-055#1", "p516.043#1", "p516.068-069#1", "p517.035#1",
+    "p517.048#1", "p518.047#1", "p519.063#1", "p520.049#1", "p524.080-081#1",
+    "p525.066-067#1", "p528.058-059#1", "p533.067-068#1", "p533.092#1", "p534.017-018#1",
+    "p534.037-038#1", "p534.056-057#1", "p534.075#1", "p535.070-071#1", "p536.007-008#1",
+    "p536.075#1", "p538.055#1", "p539.055-056#1", "p541.046#1", "p541.069-070#1",
+    "p543.042-043#1", "p548.078-084#1",
+}
+
+# The Eastertide Midday's course (design §3): from Easter Monday (p484.027) to Pentecost
+# (p497.045, scan page 497 in the book's place 503), in the book's order.
+EASTERTIDE_COURSE = ("p484.027", "p497.045")
+
 WEEKDAY_PSALM = {0: "Psalms 144.13", 1: "Psalms 5.8", 2: "Psalms 85.2", 3: "Psalms 98.5",
                  4: "Psalms 97.3"}
 
@@ -101,10 +119,57 @@ class TestTheRegister(unittest.TestCase):
 
     @unittest.skipUnless(all(os.path.exists(p) for p in (
         os.environ.get("GRABAR_BOOKWIDE", ""), psalms.chashots_dir()))
-        and os.environ.get("ARAK29_DIR"), "needs the book text, the witnesses and the Ճաշոց")
+        and os.environ.get("ARAK29_DIR"),
+        "the draft needs the book text (GRABAR_BOOKWIDE), the 1895 Bible (ARAK29_DIR) and "
+        "the private Ճաշոց draft (psalms.chashots_dir()), which are kept outside the "
+        "repository")
     def test_the_draft_reproduces(self):
         self.assertEqual(psalms.render(psalms.draft(keep=psalms.read())),
                          psalms.render(psalms.read()))
+
+
+class TestTheEastertideCourse(unittest.TestCase):
+    """Each printed day's course continues where the previous printed day's ended (design
+    §3, the course-continuity guard). The Ascension's Midday is part of it: «ՃԺԸ.
+    Երանեալ են. Բաժին իմ. Արարի իրաւ. Ի նեղութեան. Համբարձի» (p503.041-042) names
+    Ps 118 by its sections, then 119 and 120, between the Wednesday's 115-117 (p494.070-071)
+    and the Friday's 121-123 (p498.013-015). No printed day breaks it."""
+
+    def test_the_course_runs_from_1_to_151_without_a_break(self):
+        lo, hi = (services._place(x) for x in EASTERTIDE_COURSE)
+        cues: dict = {}
+        for r in psalms.served_rows(_register()):
+            start = r["line"].split("-")[0]
+            if r["kind"] == "psalm" and lo <= services._place(start) <= hi:
+                cues.setdefault(r["line"], []).append(int(r["citation"].split()[1]
+                                                          .split(".")[0]))
+        course = sorted(((services._place(line.split("-")[0]), line, ps)
+                         for line, ps in cues.items() if len(ps) > 1))
+        expect = 1
+        for _, line, ps in course:
+            self.assertEqual(ps, list(range(expect, expect + len(ps))), line)
+            expect += len(ps)
+        self.assertEqual(expect, 152)
+
+    def test_the_cues_naming_three_are_courses(self):
+        rows = {r["id"]: r["citation"] for r in _register()}
+        for line, first in (("p491.054-055", 73), ("p493.082-083", 103),
+                            ("p494.070-071", 115), ("p498.036-037", 124),
+                            ("p503.041-042", 118)):
+            self.assertEqual([rows[f"{line}#{k}"].split(".")[0] for k in (1, 2, 3)],
+                             [f"Psalms {first + k}" for k in range(3)], line)
+
+
+class TestTheAbsolution(unittest.TestCase):
+    """Holy Thursday's Absolution reads the psalter in six sections (p475.004: «սաղմոսարանին
+    թիւ՝ գոբղայս վեց»), each said whole."""
+
+    def test_the_six_sections(self):
+        rows = {r["id"]: r for r in _register()}
+        self.assertEqual([rows[f"p475.005-008#{k}"]["citation"] for k in (1, 2, 3)],
+                         ["Psalms 24.1-22", "Psalms 25.0-12", "Psalms 26.0-14"])
+        self.assertEqual((rows["p475.018#1"]["citation"], rows["p475.018#1"]["extent"]),
+                         ("Psalms 36.0-40", "whole"))
 
 
 class TestTheAlignment(unittest.TestCase):
@@ -172,6 +237,15 @@ class TestWhereTheyAreSung(unittest.TestCase):
         for x in placed:
             self.assertIn(x["psalm"], cues, x)
             self.assertIn(x["where"], ("before", "after"))
+
+    def test_the_unplaced_cues(self):
+        ids = services._psalm_ids()
+        placed = {(r["repeat_of"] if r["rule"] in ("reread", "carried") else r["line"],
+                   r["citation"]) for r in services.read() if r["item"] == "psalm"}
+        unplaced = {r["id"] for r in psalms.served_rows(_register())
+                    if (r["line"], r["citation"]) not in placed}
+        self.assertEqual(unplaced, UNPLACED)
+        self.assertEqual(len(ids), len(psalms.served_rows(_register())))
 
     def test_every_psalm_row_of_a_paired_day_is_sung(self):
         # A printed day no kind of day is paired with (another printing of its proper is)
@@ -317,6 +391,23 @@ class TestTheSampleDays(unittest.TestCase):
         self.assertEqual(items(r, "morning")[0], ("psalm", "Psalms 96.6"))
         self.assertEqual(psalms_of(r, "midday"), ["Psalms 85.0-17", "Psalms 86.1-7",
                                                   "Psalms 87.1-19", "Psalms 64.2"])
+
+
+class TestReviewFixes(unittest.TestCase):
+
+    def test_the_nativity_sings_its_morning_psalm_once(self):
+        # The octave's rubric (p458.045-049) is declined: each octave day prints its own.
+        r = compute(datetime.date(2026, 1, 6))
+        self.assertEqual(psalms_of(r, "morning"), ["Psalms 109.3"])
+
+    def test_the_chashots_stops_at_its_abbreviation(self):
+        # «և մինչեւ.» ends the Ճաշոց's text: Ps 18 at 18:5 (p555.016-017), the Lenten
+        # Thursday Մեսեդի at 70:9 (p90.025-027, p160.014-015).
+        served = {r["citation"] for r in psalms.served_rows(_register())}
+        self.assertNotIn("Psalms 18.5-7", served)
+        self.assertNotIn("Psalms 70.9-11", served)
+        self.assertIn("Psalms 18.5", served)
+        self.assertIn("Psalms 70.9", served)
 
 
 class TestRereadsAndTheCarriedPsalms(unittest.TestCase):
