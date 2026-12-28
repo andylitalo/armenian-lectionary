@@ -6,12 +6,9 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 
 ## [Unreleased]
 
-### Docs
+### Added
 
-- **The reading cycles** (#147): `docs/sources/reading-cycles.md` records the year-long Apostle,
-  Gospel and Isaiah series, Eastertide's daily series, Lent's weekday courses and Cyril of
-  Jerusalem's catecheses, with the print's lines, the floating-week rubrics and the engine's
-  service of each, and what a `Series` field (#148) needs. Nothing served changes.
+- `docs/sources/reading-cycles.md`, the reading cycles (#147), and inferred rule IR-27, proposed; nothing served changes.
 
 ## [3.0.0] — 2026-12-27
 

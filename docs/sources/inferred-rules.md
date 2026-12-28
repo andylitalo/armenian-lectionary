@@ -55,6 +55,7 @@ on two leaves bound out of order ([`scan-pages.md`](scan-pages.md)).
 | IR-24 | On a day that names Sts. Gordius, Polyeuctus and Grigoris after another canon, both sets are read whole at Midday, the first-named canon's first | adopted 2026-12-23; adds their four (609 days in 1924–2532); for Gordius only, IR-2 stays for the other joined days; served from 3.0.0 as `inferred-rule` |
 | IR-25 | Where the weekly fast is marked: a named fast or Lent stands through any feast (printed); the festal seasons lift the weekly fast (marked again from Easter+45); on an ordinary Wednesday or Friday the Presentation, the Birth and Conception of the Mother of God and the Exaltation's Wednesday and Friday lift it; nothing else does | adopted 2026-12-24 (option a′); the print gives no decision on a feast on an ordinary Wed/Fri, and Etchmiadzin is followed; changes names and `is_fast` marks, no reading |
 | IR-26 | On IR-18's days (a feast of the Mother of God on a Saturday, or December 9 on a Monday, Tuesday or Thursday) the Midday reads the feast's morning readings again | adopted 2026-12-27; changes no reading, only `Services` (521 days in 1924–2532; 2,348 readings read again) |
+| IR-27 | In the week an eight-week Holy Cross interval adds, the Wednesday and Friday read the Assumption's fourth-week pair | **proposed** 2026-12-27; changes nothing served (the validated table already reads it on 348 days in 1924–2532); Antelias 2021 and 2022 and Constantinople 2021 read it |
 
 IR-9 is held by the psalm-of-the-day work. Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
@@ -62,7 +63,8 @@ IR-13 to IR-17 concern which service a reading is listed under, not which readin
 (see [Service labels](#service-labels-80)), and so does [IR-26](#ir-26). [IR-20](#ir-20) and [IR-21](#ir-21) decide which
 verses of a printed reading are served, and not its service. [IR-22](#ir-22) decides which
 date reads which of the Nativity fast's numbered sets, and changes no reading. [IR-25](#ir-25)
-decides where the weekly fast is marked, and changes no reading.
+decides where the weekly fast is marked, and changes no reading. [IR-27](#ir-27) is proposed,
+not adopted, and records a placement the validated table already serves.
 
 
 ## Reading order: the order of the offices
@@ -2194,3 +2196,70 @@ first letter.
 
 **Status.** Adopted by the maintainer, 2026-12-27. It answers the outside review's "27
 feast days of the Mother of God without a Midday group".
+
+## Proposed with the reading cycles (#147), 2026-12-27
+
+<a id="ir-27"></a>
+
+### IR-27. The added Holy Cross week's Wednesday and Friday read the Assumption's fourth-week pair
+
+**Rule.** In a year whose interval after the Holy Cross has eight meat-eating weeks, the
+print adds a week before the Eleventh Sunday. Its Wednesday reads 2 Corinthians 1.12–22 and
+Mark 5.35–43 at Midday, and its Friday 2 Corinthians 1.23–2.11 and Mark 6.1–6. These are
+the Wednesday and Friday of the fourth week after the Assumption (First Volume
+p527.030–036, p527.042–047), the week that a three-week Assumption interval does not read.
+
+**Why it is not printed.** The Holy Cross rubric adds the week "with its feasts" and gives
+it All Saints on the Saturday (p542.065–072): «Իսկ եթէ ութն շաբաթ իցէ, աստ յաւելու շաբաթ մի
+տօնիւք հանդերձ, որոյ շաբաթի օրն կատարի Տօն ամենայն սրբոցն». It prints no Wednesday or
+Friday readings for that week: after the rubric come the Saturday (p542.073) and the
+Eleventh Sunday (p543.001–009). The Second Volume lists the week's Wednesday with a Hart
+and no readings, «16. Դշ. ԲՁ. Հարց դձ. Օրհնեալ ես յա։» (p570.036; also p572.060), and does
+not list its Friday.
+
+**Basis in the book.**
+- The First Volume's Assumption rubric says that in a three-week year the fourth week's
+  feasts «յայլում տեղւոջ տօնին» "are kept in another place" (p526.079–083).
+- The Second Volume keeps those feasts in the added Holy Cross week: Andrew the General on
+  the Monday, Adrian on the Tuesday, and Abraham and Khoren with Cosmas and Damian on the
+  Thursday (p570.031–040, p572.056–065). These are the First Volume's fourth week after the
+  Assumption (p527.007, p527.019, p527.037).
+- The rule reads the week's Wednesday and Friday from the same week that its saints come
+  from. Whether "in another place" carries that week's Wednesday and Friday too is not
+  printed.
+- The two intervals trade the week. In 1924–2532 no year reads the pair twice: 173 years
+  read it in September, in a four-week Assumption interval, and 174 in November, in the
+  added Holy Cross week.
+
+**Precedent outside the book.**
+- sacredtradition.am reads the pair on every cached day of the kind: 14 days, in 2004,
+  2005, 2010, 2011, 2016, 2021 and 2022. Those days put it in the validated table.
+- The Antelias Օրացոյց for 2021 reads it on 11-17 and 11-19, «Բ Կր 1.12-22։ Մր 5.35-43» and
+  «Բ.Կր 1.23-2.11։ Մր 6.1-6».
+- The Antelias Օրացոյց for 2022 reads it on 11-16 and 11-18, before All Saints on the
+  Saturday.
+- The Constantinople Օրացոյց for 2021 reads it on 11-17 and 11-19, and says where the pair
+  comes from: the Ճաշոց's Wednesday and Friday after the Fourth Sunday after the Assumption,
+  «որք գտանին ի ճաշոցի զկնի վերափոխման Դ. Կիրակիի ԴՇ. յաւուր».
+- Etchmiadzin 2016, 2022 and 2027 print the days as fasts with no readings. That is its
+  usual practice on a plain fast Wednesday or Friday: it gives readings on 16 of the 110 in
+  2022.
+
+**Applies to.** 174 Wednesdays and 174 Fridays in 1924–2532, all `validated-table`. In
+2001–2027 these are the weeks of 2004, 2005, 2010, 2011, 2016, 2021, 2022 and 2027. The
+first was 1926-11-17 and 19.
+
+**Applied.** Nowhere by this rule. The readings are the validated table's, built from the
+source, and the days keep their `Source` and `Confidence`. Adopting it changes no reading.
+The maintainer would also decide whether the days then say `Confidence: "inferred-rule"`,
+as the register's adopted rules do, or keep their labels until #81, as IR-12's days do. See
+[`reading-cycles.md`](reading-cycles.md) §1.5.
+
+**Would confirm or overturn.**
+- Would confirm: a Ճաշոց or Տօնացոյց rubric for the added week's Wednesday and Friday, or
+  a Mother See calendar that cites readings for them.
+- Would overturn: a calendar of an eight-week year that reads anything else there, for
+  example the Eleventh Sunday's week or a repeat of the Tenth's.
+
+**Status.** Proposed, 2026-12-27. Not adopted: the maintainer decides, and nothing served
+changes.
