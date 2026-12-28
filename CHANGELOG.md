@@ -10,19 +10,22 @@ The engine serves the psalms the Տօնացոյց cues in each service (#88): ea
 type `psalm` in its `Services` group, at its printed place, pointing into a new top-level
 `Psalms`. Nothing else in the response changes: on every day of 1924–2532, in both
 languages, every key but `Services` is as in 3.0.0, and `Services` without its `psalm`
-items is 3.0.0's. Counts are for 1924–2532, with 2001–2027 in parentheses.
+items is 3.0.0's. Counts are for 1924–2532, with 2001–2027 in parentheses, and are per
+language: `en` and `hy` serve the same items.
 
 ### For bahk
 
 - **Skip a `Services` item whose `type` you do not know.** A client that loops over
   `items` and assumes every item is a `reading` or a `non_scripture_reading` breaks: most
-  days now have `psalm` items, 468,571 in all (20,773).
+  days now have `psalm` items, 475,270 in all (21,070).
 - **`Psalms` is a new top-level list**, `[]` on a day that sings none. Its entries have
   `ReadingsRefs`' keys, with `kind` `psalm` or `mesedi`, plus `extent` and `cue`. They are
   not readings: do not persist them as `Reading` rows.
 - **A psalm sung again is the same index** (`basis: "reread"`), as a repeated reading is.
 - **`alignment` follows `language`** here too: KJV ranges under `en`, Nor Ejmiatsin's
-  under `hy`. Psalm 151 has none under `en`.
+  under `hy`. It is `null` where the target has no verse to give: Psalm 151 under `en`
+  (609 items, 27), and Psalm 113:11 under `hy` (3,654 items, 162). Nor Ejmiatsin lacks
+  the Septuagint's 9:22–39, 113:9–16 and 151:2–6 (it folds Psalm 151 into 150:6–7).
 - **One psalm rests on an inferred rule**, [IR-9](docs/sources/inferred-rules.md#ir-9):
   the Nativity fast's Monday to Friday Midday psalm, `basis: "inferred"`, on 2,612 days
   (118).
@@ -31,16 +34,20 @@ items is 3.0.0's. Counts are for 1924–2532, with 2001–2027 in parentheses.
 
 - `docs/sources/reading-cycles.md`, the reading cycles (#147), and inferred rule IR-27, proposed; nothing served changes.
 - `Psalms` and the `psalm` item (README, "`Psalms`: the psalms sung in each service").
-  Psalm items per service: Midday 313,968 (13,920), evening 75,516 (3,348), morning
-  43,156 (1,912), the absolution of penitents 10,353 (459), night 9,744 (432), the
+  Psalm items per service: Midday 320,058 (14,190), evening 75,516 (3,348), morning
+  42,547 (1,885), the absolution of penitents 11,571 (513), night 9,744 (432), the
   lamplighting 5,481 (243), the Crucifixion 4,872 (216), the Burial 1,827 (81), the
   washing of feet 1,218 (54), the elevation of the Cross 1,218 (54), the blessings of water
   and of grapes 609 (27) each.
-- `docs/sources/psalm-cues.tsv`, the register of the print's psalm and Մեսեդի cues (884
-  rows; 781 served), and its projection `armenian_lectionary/data/psalm_cues.json`
-  (`python -m dev.print_pass.psalms`, `--check`). One cue the OCR leaves undecided is not
-  served and is listed for review (`check` `doubtful`); 36 are served at the incipit's
-  verse with `check` `review`.
+- `docs/sources/psalm-cues.tsv`, the register of the print's psalm and Մեսեդի cues (896
+  rows), and its projection `armenian_lectionary/data/psalm_cues.json` (`python -m
+  dev.print_pass.psalms`, `--check`): 792 entries, of which 757 are sung on some day. 31
+  are placed nowhere, 29 Մեսեդի and 2 psalms of printed days whose own service reads
+  nothing there; 4 are placed only on printed days no kind of day is paired with. One cue
+  is not served and is listed for review (`check` `doubtful`): p474.093 prints no number
+  («թիւ» is a rubric word there, as at p475.068), and its incipit opens Ps 50, 55 and 56.
+  35 are served with `check` `review`: 31 at the incipit's verse, and 4 whole psalms of a
+  course (9, 113, 150, 151).
 - Psalm rows in `docs/sources/reading-services.tsv` (`item` `psalm`, and `at`, the reading
   each is sung before or after) and `psalms` in `reading_services.json`.
 - Inferred rule IR-9 in `docs/sources/inferred-rules.md`.

@@ -102,7 +102,7 @@ and one per reading a rubric reads again; since 3.1.0, one per psalm sung (`item
 | `day` | the line that opens its printed day |
 | `service`, `part`, `hour` | the service id, the part id (empty if none) and the hour, from [`service-catalog.tsv`](sources/service-catalog.tsv) |
 | `rubric`, `part_rubric` | the line that sets the service and hour, and the line that sets the part |
-| `rule` | what sets the service, served as `basis`: `rubric` (a service word or a stated gathering), `office_items` (morning-office items, no service word: IR-13), `default` (a Liturgy's readings with no rubric: IR-14), `reread` (a rubric that reads another service's readings again) |
+| `rule` | what sets the service, served as `basis`: `rubric` (a service word or a stated gathering), `office_items` (morning-office items, no service word: IR-13), `default` (a Liturgy's readings with no rubric: IR-14), `reread` (a rubric that reads another service's readings again), `carried` (a psalm row only: a psalm a rubric carries to other days, served as `rubric`) |
 | `repeat_of` | for a `reread` row, or a reading printed twice in a day: the line of the reading read again |
 | `note` | why, where a row needs it, and «inferred rule IR-n: …» for each inferred rule the row rests on; not served |
 | `item` | empty for a reading; `psalm` for a psalm row, whose `line` and `citation` are its [`psalm-cues.tsv`](sources/psalm-cues.tsv) row's (a `reread` or `carried` row: the rubric's line, and `repeat_of` the cue's) |
