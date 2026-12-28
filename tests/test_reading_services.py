@@ -1817,7 +1817,9 @@ class TestTheEngineServesThem(unittest.TestCase):
         # ``Psalms`` at the top level, the list a 3.1.0 item of type ``psalm`` points
         # into; ``rule`` and ``lines`` on an item (#81); and ``Calendar`` at the top level
         # for facts about the date. No response may use one of them, at any level, for
-        # anything else.
+        # anything else. The one exception is ``lines`` on an ``OfficeGospels`` entry
+        # (#85, #128): where the Ժամագիրք prints the passage, an entry's key, not an
+        # item's.
         reserved = {"Psalms", "rule", "lines", "Calendar"}
 
         def keys(value):
@@ -1832,7 +1834,10 @@ class TestTheEngineServesThem(unittest.TestCase):
             day = datetime.date(year, 1, 1)
             while day.year == year:
                 for language in ("en", "hy"):
-                    used = reserved & set(keys(self.result(day, language)))
+                    r = self.result(day, language)
+                    entries = [{k: v for k, v in x.items() if k != "lines"}
+                               for x in r["OfficeGospels"]]
+                    used = reserved & set(keys({**r, "OfficeGospels": entries}))
                     self.assertEqual(used, set(), (day, language))
                 day += datetime.timedelta(days=1)
 

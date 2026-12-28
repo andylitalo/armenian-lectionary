@@ -215,12 +215,14 @@ it. Both come with #81 and its approved follow-up.
   prayers, rubrics, each in its printed place, with its content in a **new top-level list**
   the item's `index` points into, never inside `ReadingsList` or `ReadingsRefs`. **Skip a
   `Services` item whose `type` you do not know.** The first is `non_scripture_reading`, into
-  `NonScriptureReadings` ([below](#readings-the-print-appoints-that-are-not-scripture)).
+  `NonScriptureReadings` ([below](#readings-the-print-appoints-that-are-not-scripture)), and
+  `office_gospel`, into `OfficeGospels` ([below](#the-sunday-office-gospels)).
   `psalm` is planned for 3.1.0, into a top-level `Psalms`, reserved for it; `Psalms` will
   hold the psalmody whatever its book, a canticle from Luke included. An entry of a new
   list may have no Bible reference (a refrain, a hymn text that is not scripture). No
   response uses a reserved name today (`tests/test_reading_services.py`,
-  `test_the_reserved_names_are_served_nowhere`).
+  `test_the_reserved_names_are_served_nowhere`), but for `lines` on an `OfficeGospels`
+  entry: an entry's key, where the Ժամագիրք prints the passage, not an item's.
 - **Facts about the date come in `Calendar`** (top level, reserved): whether the day is a
   fast day and which fast, and more later, as an object with snake_case keys (`null` when
   the day's observances are not identified). A fact about one observance comes as a new
@@ -360,6 +362,124 @@ printed citation it follows, and, not served, its Տօնացոյց lines, the ru
 service, its Ճաշոց lines, a `kind` (`homily`, `letter`, `life`, `prophecy`) and the
 evidence. `python -m dev.print_pass.non_scripture` projects it to
 `armenian_lectionary/data/non_scripture_readings.json` (`--check` exits 1 if stale).
+
+### The Sunday office Gospels
+
+The Sunday morning office reads two Gospels that are not the day's lectionary readings
+(#85, #128). The Ժամագիրք (the Book of Hours, Jerusalem, 1915; scans 179–452 of the same
+PDF) prints them; the Տօնացոյց mostly does not cite them, because the office reads them
+every Sunday:
+
+- **the Myrrhbearers' Gospel** («Իւղաբերից աւետարան», p278.001–283.013), the burial and
+  resurrection of the four Evangelists, read after the office's «Հարց»;
+- **the Healing Gospel** («աւետարան բժշկութեան»), read after Psalm 112 (p303.052–053,
+  p304.010–012), one of four (p304.013–306.013).
+
+They are never entries of `ReadingsList` or `ReadingsRefs`. They come in a top-level list
+of their own, `OfficeGospels`, and as items of type `office_gospel` in the `morning`
+group:
+
+```json
+"Services": [
+  {"id": "morning", "name": "Morning Office", "hour": null,
+   "items": [
+     {"type": "office_gospel", "index": 0, "part": null, "basis": "inferred"},
+     {"type": "office_gospel", "index": 1, "part": null, "basis": "rubric"}]},
+  {"id": "midday", …}
+],
+"OfficeGospels": [
+  {"book": "Luke", "start_chapter": 23, "start_verse": 50, "end_chapter": 24,
+   "end_verse": 12, "citation": "Luke 23.50-24.12", "printed": "Luke 23.50-24.12",
+   "kind": "myrrhbearers", "ranges": […], "mid_verse": [],
+   "alignment": [{"usfm": "LUK", …, "numbering": "kjv", "fit": "exact"}],
+   "id": "myrrhbearers_luke", "extent": "whole", "source": "zhamagirk",
+   "lines": ["p280.056-281.053"]},
+  {…, "citation": "Luke 9.37-44", "kind": "healing", "mid_verse": ["end"],
+   "alignment": [{"usfm": "LUK", "start_chapter": 9, "start_verse": 37, "end_chapter": 9,
+                  "end_verse": 43, …}], "id": "healing_luke", "extent": "whole",
+   "source": "zhamagirk", "lines": ["p305.012-043"]}
+]
+```
+
+An entry has `ReadingsRefs`' keys and meanings (the 1895's numbering, `printed`,
+`ranges`, `mid_verse`, `alignment` in the language's Bible), but `kind` is
+`myrrhbearers` or `healing`, not a `ReadingsRefs` kind. Then `id` (one of 15, never
+changing), `extent` (`whole`, `burial` or `resurrection`), `source` (`zhamagirk`, the book
+the passage is printed in) and `lines` (where the 1915 PDF prints it, by line id). The
+Bun Barekendan's Matthew burial is printed only in the Տօնացոյց (p466.045–046), and its
+`lines` are those.
+
+**Which one.** One of each a Sunday, by the tone: `Mode.Number % 4` gives 1 John, 2 Luke,
+3 Mark, 0 Matthew. The Ժամագիրք prints the tone pairs beside each Healing Gospel (Matthew
+ԲԿ ԴԿ, Mark ԲՁ ԴՁ, Luke ԱԿ ԳԿ, John ԱՁ ԳՁ); for the Myrrhbearers' Gospel the same key is
+inferred rule [IR-29](inferred-rules.md#ir-29) (`basis: "inferred"`).
+
+**The Myrrhbearers' Gospel's three forms.**
+- On the Sundays of Lent, from the Bun Barekendan (Easter−49) through Palm Sunday, the
+  burial part only (printed, p466.047–048, p471.047–049): Matthew 27.57–61, Mark
+  15.42–16.1, Luke 23.50–56, John 19.38–42. Matthew's and Mark's division is
+  [IR-30](inferred-rules.md#ir-30).
+- From Easter through Pentecost, the resurrection part, «երեք գլխոց յետին փոխն», "the
+  last section of three", and Matthew's in full, «զՄատթէոսինն՝ լման» (p483.013–015): Matthew
+  28.1–20, Mark 16.2–8, Luke 24.1–12, John 20.1–18. Pentecost is [IR-31](inferred-rules.md#ir-31).
+- On every other Sunday the whole: Matthew 28.1–20, Mark 15.42–16.8, Luke 23.50–24.12,
+  John 19.38–20.18.
+
+**Where it is a reading already.** Easter's canon cites John 20.1–18 (p483.010–012) and
+the Bun Barekendan's Matthew 27.57–61 (p466.045–046). There they are the day's readings, so
+those 1,218 Sundays in 1924–2532 (54 in 2001–2027) have no `office_gospel`. A Sunday with
+its own proper still reads it (2027-01-10, the Theophany octave's fifth day), as the
+canons of Theophany, the Presentation and January 5 say: «Իսկ թէ ՚ի կիւրակէի հանդիպի,
+Իւղաբերից աւետարանն կարդասցեն» (p457.028–029, p463.045–047, p550.019–021).
+
+**Where the Healing Gospel gives way.** It is the morning office's Gospel after Psalm 112
+on a Sunday that has none (p304.010–012). Where the
+Տօնացոյց prints a morning Gospel for the day, that is read and the Healing Gospel is not
+(#128); and it is not read on the dominical feasts or the feasts of the Cross. The
+dominical feasts are the Ժամագիրք's own list (p232.064–070): Theophany, «Գալստեան» (read as
+Palm Sunday: the Տօնացոյց heads its canon «Կանոն Գալստեան Քրիստոսի», p471.039, and names
+the Մաղթանք's form for its week «զմաղթանքն եւս գալստեանն», p473.091–092, while both books
+always call the Presentation the «Քառասնօրեայ» Coming, p462.050), «Տնօրէնութեան» and the
+Betrayal (Great Thursday), the Crucifixion and Burial (Great Friday), the Resurrection,
+the Ascension, Pentecost and the Transfiguration; the Cross feasts are the four the night
+rubric names beside them (p216.010). Every one of those Sundays has a morning Gospel of the
+Տօնացոյց's, as has every Sunday Presentation, so the list changes no served day
+(`tests/test_office_gospels.py`).
+
+**Where it is placed.** The Myrrhbearers' Gospel is the morning's first item: the office
+reads it after the «Հարց», before the morning's readings, psalms and other items (Palm
+Sunday, p471.046–053; Easter, p483.009–027; the Presentation, p463.044–051). On January 5
+and 6 the print reads it after the day's first morning Gospel (Luke 1.26–38, p550.015–021;
+Luke 2.15–20, p457.022–029), and January 13, which reads its Gospels «Որպէս ՚ի գիշերի
+ծննդեանն» (p459.051), follows January 6. The Healing Gospel is the morning's last item, in
+Psalm 112's place. Psalm 112 itself is not served on an ordinary Sunday (the psalms are
+served where the Տօնացոյց cues them), so the two items are in the office's order with
+nothing between them. A Sunday with only a `midday` group gets a `morning` group before it.
+
+**Counts.** 1924–2532: 31,776 Sundays; 15,459 read both (686 in 2001–2027), 15,099 the
+Myrrhbearers' only (668), 1,218 neither (54). Myrrhbearers' by form: whole 22,641 (1,003),
+burial 3,654 (162), resurrection 4,263 (189). Healing: John 3,809 (169), Luke 4,168 (186),
+Mark 3,739 (163), Matthew 3,743 (168).
+
+**Where the Companion differs.** It reads Matthew's Myrrhbearers' Gospel as 27.57–28.20
+and the Luke Healing Gospel as 9.38–44, and serves no John Healing Gospel. The spans served
+are the 1915 books': Matthew 28.1–20 (the Ժամագիրք's Matthew is headed «Վասն յարութեան»,
+the resurrection only, p278.046–047), Luke 9.37–44 to «մեծամեծացն աստուծոյ» (the
+KJV's 9.37–43a; the Տօնացոյց prints the same, p542.039–041), and John 4.46–54
+(p305.044–306.013). For 2026-12-13 to 2027-01-31, the only Sundays it shows, it gives the
+same Evangelist as IR-29 on all 7 where it serves a Myrrhbearers' Gospel; it serves none on
+2027-01-10, and on 2027-01-17 it serves Matthew's Healing Gospel where the Տօնացոյց prints
+a morning Gospel (Luke 4.14–30).
+
+**Not built yet.** The night office's Rest and Crucifixion Gospels (p213–224) come later,
+as new `kind` values of the same list.
+
+The register is [`office-gospels.tsv`](office-gospels.tsv): one row per Gospel, with its
+tones, citation, alignment, lines, the Տօնացոյց lines that print the same span, the days it
+is read and the evidence. `python -m dev.print_pass.office_gospels` projects it to
+`armenian_lectionary/data/office_gospels.json` (`--check` exits 1 if stale; `--sweep FIRST
+LAST` prints the counts). The Ժամագիրք's line ids are those of the research OCR
+(`grabar-ocr/runs/zhamagirk_survey/root`), cited in the register.
 
 ## Why `hour` is a separate field
 
@@ -807,6 +927,7 @@ Gospels, across the procession, the requiem, the Andastan and the dismissal, so 
 |---|---|
 | `(night, —)` | none: Catena has no key for it, to agree with Catena |
 | `(morning, —)` | `matins` |
+| `(morning, —)`, items of type `office_gospel` | `matins`: the Myrrhbearers' and Healing Gospels, each its own `service_titles` entry if the client shows them (`OfficeGospels[].kind`) |
 | `(morning, procession \| blessing_of_the_fields \| requiem)` | `matins`, each part its own `service_titles` entry |
 | `(midday, —)` | `liturgy` |
 | `(evening, —)` | `vespers` |
@@ -844,6 +965,7 @@ new parameter, under the forward-compatibility rules above; none changes what 3.
 
 | Need | Today | Later |
 |---|---|---|
+| The night office's Rest and Crucifixion Gospels (Ժամագիրք p213–224) | not served | new `kind` values of `OfficeGospels` |
 | A psalm in every service | not served (issue #88) | items of type `psalm`, into a top-level `Psalms` (reserved), planned for 3.1.0 |
 | One chapter per item | a reading may cross a chapter; the client splits it by its own Bible's verse counts | a new key with per-chapter pieces |
 | RSV numbering (Catena's Bible) | `alignment` under `en` is the KJV's | a new parameter or a new `numbering` value, never a change to `en` |

@@ -9,6 +9,21 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 ### Added
 
 - `docs/sources/reading-cycles.md`, the reading cycles (#147), and inferred rule IR-27, proposed; nothing served changes.
+- `OfficeGospels` (#85, #128): the Sunday morning office's Myrrhbearers' and Healing
+  Gospels, from the Ժամագիրք, as a top-level list and items of type `office_gospel` in the
+  `morning` group (the Myrrhbearers' first, the Healing last). One of each a Sunday, by the
+  tone (`Mode.Number % 4`: 1 John, 2 Luke, 3 Mark, 0 Matthew); the Myrrhbearers' Gospel's
+  burial part in Lent and resurrection part from Easter through Pentecost; the Healing
+  Gospel only where the day has no morning Gospel of the Տօնացոյց's and is not a dominical
+  or Cross feast. Each entry has `ReadingsRefs`' keys and alignment, then `id`, `extent`,
+  `source` (`zhamagirk`) and `lines`; citations only, never text. 1924–2532: 30,558 Sundays
+  read a Myrrhbearers' Gospel (Easter and the Bun Barekendan, 1,218, cite it as a reading
+  already) and 15,459 a Healing Gospel. Inferred rules IR-29 (the tone key), IR-30 (Matthew's
+  Lenten burial part is 27.57–61; Mark's division, awaiting confirmation) and IR-31
+  (Pentecost keeps the Fifty Days' form), adopted 2026-12-27. `ReadingsList` and
+  `ReadingsRefs` do not change on any day; a Sunday with only a `midday` group gains a
+  `morning` group. Register `docs/sources/office-gospels.tsv`, projected to
+  `armenian_lectionary/data/office_gospels.json` by `python -m dev.print_pass.office_gospels`.
 
 ## [3.0.0] — 2026-12-27
 

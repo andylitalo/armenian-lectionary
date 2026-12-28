@@ -35,6 +35,7 @@ from .observance_catalog import ObservanceCatalog
 from .observance_name import OBSERVANCE_SEP, ObservanceName
 from . import print_citations as _print_citations
 from .non_scripture_readings import NonScriptureReadings
+from .office_gospels import OfficeGospels
 from .reading_services import ReadingServices, groups, load_catalog
 
 DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -3637,6 +3638,9 @@ _SERVICE_CATALOG = load_catalog()
 # The readings the print appoints that are not scripture, and where (#135); see
 # non_scripture_readings.py. Degrades to empty: no day then serves one.
 _NON_SCRIPTURE_READINGS = NonScriptureReadings.load()
+# The Sunday morning office's Myrrhbearers' and Healing Gospels (#85, #128); see
+# office_gospels.py. Degrades to empty: no day then serves one.
+_OFFICE_GOSPELS = OfficeGospels.load()
 # The day's offices in the order the book reads them, for placing a group only a reading
 # that is not scripture opens (the Sons of Thunder's morning, before its Midday).
 _DAY_ORDER = ("night", "morning", "midday", "evening")
@@ -3768,6 +3772,49 @@ def _place_non_scripture(services: list, readings_list: list, observance_ids: li
         items.insert(at, {"type": "non_scripture_reading", "index": len(listed),
                           "part": _named("parts", p.part, language), "basis": p.basis})
         listed.append(_NON_SCRIPTURE_READINGS.item(p.id, "en"))
+    return listed
+
+
+def _serve_office_gospels(services: list, readings_list: list, observance_ids: list,
+                          date: datetime.date, mode_number: int, language: str) -> list:
+    """Put a Sunday's office Gospels into ``services``' ``morning`` group, in place, and
+    return ``OfficeGospels`` (:mod:`office_gospels`): ``[]`` on any other day.
+
+    The Myrrhbearers' Gospel heads the morning's ``items``: the office reads it after its
+    «Հարց», before any reading, psalm or other item the print gives the morning (Palm
+    Sunday, p471.046-053; Easter, p483.009-027; the Presentation, p463.044-051). On
+    January 5, 6 and 13 the print reads it after the day's first morning Gospel, and it
+    follows that reading (``OfficeGospels.myrrhbearers_after``). The Healing Gospel ends
+    them: it is read after Psalm 112, in the place of a morning Gospel, and is served only
+    where the day has none. A Sunday with no ``morning`` group gets one (:func:`_new_group_place`). Items are
+    ``{type: "office_gospel", index, part: None, basis}``; nothing else moves, and
+    ``ReadingsList`` and ``ReadingsRefs`` are untouched. ``readings_list`` holds the
+    print's citations (NKJV heads)."""
+    if any(g["id"] is None for g in services):
+        return []           # readings with no service: there is no morning to read them in
+    group = next((g for g in services if g["id"] == "morning"), None)
+    morning = [(readings_list[it["index"]],
+                _reading_kind(_parse_citation_ref(readings_list[it["index"]])[0]["book"]))
+               for it in (group["items"] if group else ()) if it["type"] == "reading"]
+    found = _OFFICE_GOSPELS.for_sunday(date, calculate_gregorian_easter(date.year),
+                                       mode_number, observance_ids, morning)
+    if not found:
+        return []
+    if group is None:
+        group = {**_named("services", "morning", language), "hour": None, "items": []}
+        services.insert(_new_group_place(services, "morning"), group)
+    listed = []
+    for p in found:
+        it = {"type": "office_gospel", "index": len(listed), "part": None, "basis": p.basis}
+        if p.where == "last":
+            place = len(group["items"])
+        elif p.after is None:
+            place = 0
+        else:
+            place = 1 + next(k for k, x in enumerate(group["items"]) if x["type"] == "reading"
+                             and readings_list[x["index"]] == p.after)
+        group["items"].insert(place, it)
+        listed.append(_OFFICE_GOSPELS.item(p.id, language))
     return listed
 
 
@@ -4809,6 +4856,7 @@ def compute_armenian_lectionary(target_date: datetime.date,
     result["ReadingsRefs"] = []
     result["Services"] = []
     result["NonScriptureReadings"] = []
+    result["OfficeGospels"] = []
     # Resolved from the ENGLISH label, before _localize rewrites it for language="hy" --
     # the catalog's reverse index is keyed on English, and the ids must not vary by
     # language (see tests.test_observance_ids.TestObservanceIdsAreLanguageIndependent).
@@ -4822,6 +4870,9 @@ def compute_armenian_lectionary(target_date: datetime.date,
     printed = [served_citation(r) for r in result.get("ReadingsList", [])]
     result["Services"], result["NonScriptureReadings"] = _services(
         printed, result["ObservanceIds"], language)
+    result["OfficeGospels"] = _serve_office_gospels(
+        result["Services"], printed, result["ObservanceIds"], target_date,
+        result["Mode"]["Number"], language)
     aligned = _serve_print_alignment(result, printed)
     result["ReadingsRefs"] = _readings_refs(
         [a.citation if a else p for p, a in zip(printed, aligned)], printed, aligned,

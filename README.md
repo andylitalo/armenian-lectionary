@@ -316,6 +316,7 @@ curl "https://lectionary.andylitalo.com/readings?date=2026-06-01"
        {"type": "reading", "index": 3, "part": null, "basis": "rubric"}]}
   ],
   "NonScriptureReadings": [],
+  "OfficeGospels": [],
   "Observances": [
     {"id": "hripsime_and_her_companions", "name": "Sts. Hripsime and Her Companions",
      "is_fast": false, "is_comm": true}
@@ -387,6 +388,8 @@ for s in reading["Services"]:
             ref = reading["ReadingsRefs"][it["index"]]
         elif it["type"] == "non_scripture_reading":
             item = reading["NonScriptureReadings"][it["index"]]
+        elif it["type"] == "office_gospel":
+            gospel = reading["OfficeGospels"][it["index"]]
         # any other type: skip it (forward compatibility, below)
 ```
 
@@ -480,11 +483,13 @@ in `Calendar`.
   top-level list** the item's `index` points into. Never inside `ReadingsList` or
   `ReadingsRefs`. **Skip a `Services` item whose `type` you do not know.** The first is
   `non_scripture_reading`, into
-  `NonScriptureReadings` ([below](#nonscripturereadings-the-readings-that-are-not-scripture)).
+  `NonScriptureReadings` ([below](#nonscripturereadings-the-readings-that-are-not-scripture)), and the second
+  `office_gospel`, into `OfficeGospels` ([below](#officegospels-the-sunday-office-gospels)).
   `psalm` is planned for 3.1.0, into a top-level `Psalms`, reserved for it: the psalmody
   whatever its book, a canticle from Luke included. An entry of a new list may have no
   Bible reference (a refrain, a hymn text that is not scripture). No response uses a
-  reserved name today (`tests/test_reading_services.py`).
+  reserved name today (`tests/test_reading_services.py`), but for `lines` on an
+  `OfficeGospels` entry.
 - **Facts about the date come in `Calendar`** (top level, reserved): whether the day is a
   fast day and which fast, and more later, as an object with snake_case keys (`null` when
   the day's observances are not identified). A fact about one observance comes as a new
@@ -586,6 +591,68 @@ The item is `{type: "non_scripture_reading", index, part, basis}`: `index` its p
   «Կտակ» as the Ճաշոց's homily, by position) are in
   [`tonatsooyts-reading-services.md`](docs/sources/tonatsooyts-reading-services.md#readings-the-print-appoints-that-are-not-scripture);
   the catalog is [`docs/sources/non-scripture-readings.tsv`](docs/sources/non-scripture-readings.tsv).
+
+#### `OfficeGospels`: the Sunday office Gospels
+
+Unreleased (#85, #128). The Sunday morning office reads two Gospels that are not the day's
+lectionary readings, both printed in the Ժամագիրք (the Book of Hours, Jerusalem, 1915): the
+**Myrrhbearers' Gospel**, the burial and resurrection of one of the four Evangelists, and
+the **Healing Gospel**, after Psalm 112. They are never entries of `ReadingsList` or
+`ReadingsRefs`. The day's `OfficeGospels` lists them, and items of type `office_gospel` in
+the `morning` group point into it: the Myrrhbearers' Gospel first, the Healing Gospel last.
+`OfficeGospels` is `[]` on every day but a Sunday.
+
+```json
+"Services": [
+  {"id": "morning", "name": "Morning Office", "hour": null,
+   "items": [
+     {"type": "office_gospel", "index": 0, "part": null, "basis": "inferred"},
+     {"type": "office_gospel", "index": 1, "part": null, "basis": "rubric"}]},
+  {"id": "midday", …}
+],
+"OfficeGospels": [
+  {"book": "Luke", "start_chapter": 23, "start_verse": 50, "end_chapter": 24,
+   "end_verse": 12, "citation": "Luke 23.50-24.12", "printed": "Luke 23.50-24.12",
+   "kind": "myrrhbearers", "ranges": […], "mid_verse": [], "alignment": […],
+   "id": "myrrhbearers_luke", "extent": "whole", "source": "zhamagirk",
+   "lines": ["p280.056-281.053"]},
+  {"book": "Luke", …, "citation": "Luke 9.37-44", "kind": "healing",
+   "mid_verse": ["end"], "alignment": [{"usfm": "LUK", "start_chapter": 9,
+   "start_verse": 37, "end_chapter": 9, "end_verse": 43, "numbering": "kjv",
+   "fit": "exact"}], "id": "healing_luke", "extent": "whole", "source": "zhamagirk",
+   "lines": ["p305.012-043"]}
+]
+```
+
+| Key | Value |
+|---|---|
+| `book` … `alignment` | as in `ReadingsRefs`: the 1895's numbering, `ranges`, `mid_verse`, and `alignment` in the language's Bible (the KJV's under `en`, Nor Ejmiatsin's under `hy`). Read `alignment` to fetch the text |
+| `kind` | `myrrhbearers` or `healing`; more later (the night office's Gospels). Not a `ReadingsRefs` kind |
+| `id` | one of 15 (`myrrhbearers_john`, `myrrhbearers_mark_burial`, `healing_luke`, …); ids never change |
+| `extent` | `whole`, `burial` (Lent) or `resurrection` (Easter to Pentecost) |
+| `source`, `lines` | `zhamagirk`, and where the 1915 PDF prints the passage, by line id. The text is never served |
+
+- **Which one.** One of each a Sunday, by the tone: `Mode.Number % 4` gives 1 John, 2 Luke,
+  3 Mark, 0 Matthew. The Healing Gospels' tones are printed; the Myrrhbearers' Gospel's are
+  inferred rule [IR-29](docs/sources/inferred-rules.md#ir-29), so its item is `basis:
+  "inferred"`.
+- **Its form.** In Lent, from the Bun Barekendan through Palm Sunday, the burial part only;
+  from Easter through Pentecost, the resurrection part (Matthew's in full); otherwise the
+  whole ([IR-30](docs/sources/inferred-rules.md#ir-30), [IR-31](docs/sources/inferred-rules.md#ir-31)).
+  Where the Տօնացոյց cites it, at Easter and on the Bun Barekendan, it is a reading already,
+  and no `office_gospel` is added.
+- **The Healing Gospel gives way** to a morning Gospel the Տօնացոյց prints for the day, and
+  on the dominical feasts and the feasts of the Cross.
+- 1924–2532: of 31,776 Sundays, 15,459 read both, 15,099 the Myrrhbearers' Gospel only, and
+  1,218 (Easter and the Bun Barekendan) neither. Details, evidence and the Companion's
+  different spans: [`tonatsooyts-reading-services.md`](docs/sources/tonatsooyts-reading-services.md#the-sunday-office-gospels);
+  the register is [`docs/sources/office-gospels.tsv`](docs/sources/office-gospels.tsv).
+
+**For bahk.** Nothing it persists changes: `ReadingsList` and `ReadingsRefs` are the same
+on every day. A client that skips unknown item types sees no difference. To show the
+Gospels, read `OfficeGospels` by the items' `index`, fetch the text by `alignment`, and do
+not store them as `Reading` rows: they are the morning office's, not the day's lectionary
+readings.
 
 English book heads are the NKJV's (since 3.0.0): `Acts`, `Romans`, `1 Corinthians`,
 `2 Corinthians`, `Galatians`, `Ephesians`, `Philippians`, `Colossians`,
