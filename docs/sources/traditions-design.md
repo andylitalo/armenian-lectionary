@@ -1,18 +1,19 @@
 # Design: choosing a see's calendar and the source books
 
-Status: **design, decided in part** (section 9): the maintainer's decisions of 2026-12-27
-are stated as decided; the questions left open are listed apart. Nothing here is built.
-The counts are from the engine at `release/3.0.0` (fb7d8cd, after IR-19's withdrawal and
-IR-26), swept over 1924–2532, and from `dev/verify_oratsoyts.py` on the twenty editions of
-[`../verification/oratsoyts.md`](../verification/oratsoyts.md) with Antelias 2026. They come
-from dev scripts, not from a register, and are estimates.
+Status: **design, decided** (section 9: the maintainer's decisions of 2026-12-27 and
+2026-12-28; one item deferred). Nothing here is built. The counts are from the engine at
+`release/3.0.0` (fb7d8cd, after IR-19's withdrawal and IR-26), swept over 1924–2532, and
+from `dev/verify_oratsoyts.py` on the twenty editions of
+[`../verification/oratsoyts.md`](../verification/oratsoyts.md), Antelias 2026 the twentieth
+(§10). They come from dev scripts, not from a register, and are estimates. The provenance
+keys are those of [`basis-design.md`](basis-design.md) (#81).
 
 ## 1. The problem
 
 The package serves the 1915 Jerusalem Տօնացոյց, read with the inferred rules the maintainer
 has adopted ([`inferred-rules.md`](inferred-rules.md)). A parish does not read the Տօնացոյց
 directly. It reads its see's yearly Օրացոյց, and the sees differ from the print and from one
-another. Nineteen editions differ from the engine on 630 of their 4,024 printed days
+another. The twenty editions differ from the engine on 675 of their 4,384 printed days
 (`oratsoyts.md` §2), and Etchmiadzin differs from itself on December 9 on a Wednesday
 (2015 and 2020 against 2026, `oratsoyts.md` §9.5). The aim, after the Armenian Liturgical
 Companion, is to publish what each authority prints as faithfully as we can, add as little
@@ -35,7 +36,7 @@ not checked against a source in this repository.
 | See | Publishes an Օրացոյց | What we hold with readings |
 |---|---|---|
 | Etchmiadzin | yearly, «Պաշտօնական Օրացոյց»; readings on Liturgy days only (118–134 a year) | 2013–2016, 2019, 2020, 2022–2027 (2017 and 2018 cite no readings; 2021 not found) |
-| Cilicia (Antelias) | yearly; readings almost every day (359–362) | 2020–2025, and 2026, which is being added to the 3.0.0 comparison as the twentieth edition in another PR (section 6); 1967 cites none on the pages read |
+| Cilicia (Antelias) | yearly; readings almost every day (359–362) | 2020–2026 (2026 is the comparison's twentieth edition, `oratsoyts.md` §10); 1967 cites none on the pages read |
 | Constantinople | yearly; almost every day (356) | 2021; 1829 and 1836 held, not compared |
 | Jerusalem | not known to us | none. Jerusalem keeps the Julian calendar (general knowledge), so its dates are not the engine's |
 
@@ -53,7 +54,8 @@ does. The response echoes the parameter as `See` (null by default), as it echoes
 
 ### A second axis: `books` (decided: reserved)
 
-Which printing the base reads: `tonatsoyts-1915` today; later another printing, or
+Which printing the base reads: `tonatsooyts-1915` today (the repository's spelling, as in
+#168's `source: "tonatsooyts"`); later another printing, or
 `chashots-1967` (the Ճաշոց governs the Liturgy where the two books conflict). Decided:
 documented and reserved, accepted only once a second value is digitized (section 6). The two
 compose: the base is computed from `books`, and in a year the see's Օրացոյց is held the
@@ -93,12 +95,13 @@ type 04-05 from 2015 for 1931, 1942, 1953 and 2015, and from 2026 for 2026 and t
 years. The pairs drift (compared day by day, by MM-DD; readings as cited, fast marks by the
 detector of section 3):
 
-| Pair (type) | Days printed in both | Same readings | Spans or numbers | Other readings | One prints more | Printed in one only | Fast marks differ |
+| Pair (type) | Days printed in either | Same readings | Spans or numbers | Other readings | One prints more | Printed in one only | Fast marks differ |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 2014 / 2025 (04-20) | 135 | 97 | 15 | 8 | 8 | 7 | 0 |
 | 2015 / 2026 (04-05) | 129 | 78 | 12 | 18 | 13 | 8 | 0 |
 
-So 38 and 51 of the printed days differ, and no fast mark does. Much of it is the 2016
+So 38 of 135 and 51 of 129 days printed in either edition differ (of the days printed in
+both, 128 and 121, 31 and 43), and no fast mark does. Much of it is the 2016
 revision of Etchmiadzin's text (`oratsoyts.md` §8.2): the 2013–2015 text's spans and slips
 (Luke 1.26-28 for 1.26-38, Colossians 2.8-3.7 for 3.17, Isaiah 54.1-14 for 54.1-13, and the
 like) are the "spans or numbers" column, and among the "other readings" are that text's
@@ -121,8 +124,9 @@ the practice of a year near it.
   Etchmiadzin 2013, predates it. Projected years before 2015: 19 for Etchmiadzin, 15 for
   Antelias, 3 for Constantinople. The engine dates nothing else; the Genocide martyrs'
   canonization (2015) is not a first-year rule in the engine (`oratsoyts.md` §8.8).
-- **A calendar misprint is never projected.** It is served as open item 2 decides, in the
-  held year and in every projected one.
+- **A calendar misprint is never projected.** In the held year the reading meant is served,
+  with a `calendar-misprint` correction on it (decision 9; section 4). A projected year gets
+  the reading meant and no correction: the misprint is the held year's print, not its own.
 - A projected year is never presented as the see's print for that year: `projected` names the
   year the readings were printed for.
 
@@ -158,12 +162,12 @@ Where the calendar is silent, the default stands.
 An Օրացոյց prints the Liturgy's readings («Ճշ. ընթ.») and nothing else, so it governs the
 `midday` group. Every other office (night, morning, evening, the rites) stays the print's.
 
-| Case | Count (items: the nineteen editions' classes; drops and days: all twenty) | Serve |
+| Case | Count (items: the twenty editions' classes, `oratsoyts-cross-edition.md`; drops and days: all twenty) | Serve |
 |---|---:|---|
-| `practice`: the see's own reading | 201 items | the see's reading. Example: Etchmiadzin 2027-01-01 (section 4) |
-| `question`: the print does not settle it | 28 items | the see's reading. Example: the second canon's Gospel on the joined days of Antelias 2020 and 2024 (IR-2, #136) |
-| `numbering`: the same words under another number | 345 items | the engine's citation; not an override |
-| `oratsoyts-misprint`, `tonatsooyts-misprint` | 162 and 48 items | what is meant, flagged `calendar-misprint` (decided, section 9) |
+| `practice`: the see's own reading | 212 items | the see's reading. Example: Etchmiadzin 2027-01-01 (section 4) |
+| `question`: the print does not settle it | 26 items | the see's reading. Example: the second canon's Gospel on the joined days of Antelias 2020 and 2024 (IR-2, #136) |
+| `numbering`: the same words under another number | 372 items | the engine's citation; not an override |
+| `oratsoyts-misprint`, `tonatsooyts-misprint` | 177 and 52 items | what is meant, with a `calendar-misprint` correction on the reading (decision 9; section 4) |
 | A reading the see's list leaves out | 311 readings, clear (below) | dropped, by the rule below |
 | A reading the see lists at the Liturgy that the default reads in another office, or the see's other order (mostly Eastertide, where the calendar lists the morning's Gospel among the Liturgy's) | 514 days | the see's list and order, repeating an index already read in an earlier office (decided, section 9) |
 | An uncited rubric, alone or beside the citations | — | never turned into a citation or an item, and it drops nothing (decided, section 9) |
@@ -188,11 +192,18 @@ Held editions:
 
 A misprint is served as the reading meant (section 9), so the build resolves each misprint
 to that reading and then applies the drop rule; the 111 are not counted as drops until
-then. The 29 beside a rubric are not dropped. Since
-IR-19's withdrawal the default reads the Wednesday's pair on December 9, so Etchmiadzin
+then. The 29 beside a rubric are not dropped. The default reads the Wednesday's pair on
+December 9 (IR-19 is withdrawn), so Etchmiadzin
 2015-12-09 and 2020-12-09, which read the feast alone, are clear drops, and Etchmiadzin
 2026-12-09 agrees with the default. Over the held and projected years the clear drops are 1,521 for
 Etchmiadzin, 2,285 for Antelias and 361 for Constantinople (the size table below).
+
+**Psalms** (decided, maintainer, 2026-12-28). The Օրացոյց prints no psalms, so a see
+changes none. The default's psalm items stay in their places relative to the reading slots
+the see's readings fill: a psalm the default sings before or after the reading at a slot is
+sung before or after the see's reading there, and IR-9's Nativity-fast psalm still heads the
+Midday (section 4). The drop rule applies to readings only, so no psalm item is dropped.
+The overlay runs after psalm placement (section 7).
 
 ### Fast marks
 
@@ -247,7 +258,9 @@ doc.
 ### Size
 
 Estimated per printed day (misprints taken as meant, numbering equated, drops by the rule
-above). Antelias 2026's practice is not yet classed, so its additions are undercounted.
+above). The estimate was made before Antelias 2026's differences were classed (they now
+are, column A26 of `oratsoyts-cross-edition.md`), so its additions may be undercounted;
+the build's draft recounts them.
 
 Held years:
 
@@ -272,44 +285,70 @@ them through its type, so projection adds no rows.
 
 ## 4. Provenance in the response
 
-Fit the existing fields. Add one top-level echo, one `basis` value and one kind of `Basis`
-entry. The shape is decided (section 9) and lands with #81.
+Fit the existing fields and #81's keys ([`basis-design.md`](basis-design.md)). Add one
+top-level echo, one `basis` value, one item `status`, one `Source` value, one `correction`
+kind and one kind of `Basis` entry. The shape is decided (section 9) and lands with #81.
 
 - **`See`**: the parameter, or null.
-- **`Services[].items[].basis: "calendar"`**: the see's Օրացոյց sets this reading at the
-  Liturgy. `basis` values may grow, and clients keep a default branch (README, Services).
-  The reserved item key `lines` (#81) carries the citation in grabar-ocr Phase 13's
-  source-prefixed ids (`J1915:p458.003`; a bare `p458.003` stays the 1915 print's), extended
-  to calendar pages (`E2027:p22`), so one key cites print lines, Ճաշոց lines (`ch`) and
-  calendar pages.
-- **`Basis`** (#81, planned for 3.1.0 as an addition) gets one entry of `kind: "calendar"` on
-  every day under `see`: `{kind, see, edition, page, status, changes, classes, omitted}`.
+- **`Services[].items[].basis: "calendar"`** and **`status: "calendar"`**: the see's
+  Օրացոյց sets this reading at the Liturgy. Its `rules` is `[]`. `basis` values may grow,
+  and clients keep a default branch (README, Services). #81's item key `lines` carries the
+  citation in grabar-ocr Phase 13's source-prefixed ids (`J1915:p458.003`; a bare
+  `p458.003` stays the 1915 print's). This repository extends them to calendar pages
+  (`E2027:p22`), so one key cites print lines, Ճաշոց lines (`ch`) and calendar pages.
+- **One edition, three spellings.** Etchmiadzin 2027 is `E27` in the register and in the
+  columns of `oratsoyts-cross-edition.md`, `etchmiadzin-2027` as the served `edition`, and
+  `E2027` as the line-id prefix.
+- **`Basis`** (#81, for 3.1.0, an addition) gets one entry of `kind: "calendar"` on every
+  day under `see`: `{kind, see, edition, page, status, changes, classes, omitted}`.
   `status` is `overrides`, `agrees`, `silent`, `projected` or `not-held`; `changes` lists
   what the see changed (`readings`, `services`, `fast`, `observances`); `classes` the
   register classes behind it; `omitted` the default's citations the see drops. `edition` and
   `page` always name the edition the day was read from: on a `projected` day that is the
-  held edition of the year's type, and the entry adds `year`, the date it printed (so
-  2038-01-01, whose type is 2027's, carries `"status": "projected"`, `"edition":
-  "etchmiadzin-2027"`, `"year": "2027-01-01"`, and `changes` as on the held day).
+  held edition of the year's type, and the entry adds `year`, the full date that edition
+  printed. So 2100-01-01, a Friday whose type is 2027's (Easter 03-28, not a leap year),
+  carries `"status": "projected"`, `"edition": "etchmiadzin-2027"`, `"year": "2027-01-01"`,
+  and `changes` as on the held day; the default serves it Hebrews 13.10-16 and Luke
+  21.34-38, as on 2027-01-01. (1937, 2179 and 2247 are of the same type; 2038's is 04-25,
+  which no held Etchmiadzin edition has, so 2038 is `not-held`.)
+- **A calendar misprint** (decision 9) is a `correction` on the reading, the key #81 puts
+  on every entry that carries `printed`: `{how: "calendar-misprint", status: "printed",
+  as_printed, lines, ref}`, with `as_printed` the calendar's citation as the checker reads
+  it and `lines` the calendar page. The day's calendar entry names the class in `classes`
+  (`oratsoyts-misprint`, or `tonatsooyts-misprint` where the calendar copies a misprint of
+  the print's). Etchmiadzin 2015-08-30 prints Isaiah «19.8-19» for 9.8-19 (the print,
+  p525.085), so its Isaiah entry carries `{"how": "calendar-misprint", "status": "printed",
+  "as_printed": "Isaiah 19.8-19", "lines": ["E2015:p…"], "ref":
+  "docs/verification/oratsoyts-errata.md#etchmiadzin-2015"}`; the page waits for the page
+  markers of section 7. A projected year has no such correction (section 2).
 - **`Source` / `Note`**: on a day whose readings the see changed, `Source: "oratsoyts"` and
   a `Note` naming the edition and page, so the day does not claim a tier that no longer
   served it.
 
 Example, `see=etchmiadzin`, 2027-01-01, a Friday and the third day of the Nativity fast.
 The default serves the Friday's set, Hebrews 13.10-16 and Luke 21.34-38 (p549.059–064,
-IR-22, at Midday by IR-14). Etchmiadzin 2027 cites the third day's set (p549.047–052), as
-Etchmiadzin 2016-01-01 does: `practice` in `oratsoyts-classes.tsv`, cross-edition column
-E27 (`oratsoyts.md` §9.2). Both mark the day a fast.
+IR-22, at Midday by IR-14), after the Friday's psalm of IR-9 (Psalms 97.3, p543.082-083).
+Etchmiadzin 2027 cites the third day's set (p549.047–052), as Etchmiadzin 2016-01-01 does:
+`practice` in `oratsoyts-classes.tsv`, cross-edition column E27 (`oratsoyts.md` §9.2). Both
+mark the day a fast. The psalm stays at the head of the Midday (section 3, Psalms), so its
+IR-9 entry stays in `Basis`; IR-22's and IR-14's go with the readings they placed.
 
 ```json
 "See": "etchmiadzin",
 "ReadingsList": ["Hebrews 12.5-17", "Luke 20.41-21.4"],
 "Services": [
   {"id": "midday", "items": [
-    {"type": "reading", "index": 0, "basis": "calendar", "lines": ["E2027:p22"]},
-    {"type": "reading", "index": 1, "basis": "calendar", "lines": ["E2027:p22"]}]}],
+    {"type": "psalm", "index": 0, "part": null, "basis": "inferred",
+     "status": "inferred", "rules": ["IR-9"], "lines": ["p543.082-083", "p549.035-037"]},
+    {"type": "reading", "index": 0, "part": null, "basis": "calendar",
+     "status": "calendar", "rules": [], "lines": ["E2027:p22"]},
+    {"type": "reading", "index": 1, "part": null, "basis": "calendar",
+     "status": "calendar", "rules": [], "lines": ["E2027:p22"]}]}],
 "Source": "oratsoyts",
-"Basis": [{"kind": "calendar", "see": "etchmiadzin", "edition": "etchmiadzin-2027",
+"Basis": [{"kind": "rule", "rule": "IR-9", "case": "IR-9.nativity-fast-weekday",
+           "status": "inferred", "about": "readings", "lines": ["p549.035-037"],
+           "text": "…"},
+          {"kind": "calendar", "see": "etchmiadzin", "edition": "etchmiadzin-2027",
            "page": 22, "status": "overrides", "changes": ["readings"],
            "classes": ["practice"], "omitted": ["Hebrews 13.10-16", "Luke 21.34-38"]}]
 ```
@@ -326,11 +365,15 @@ leaves no reading at all, and the service rules (IR-13 to IR-17) place readings 
 otherwise have no service.
 
 Saying less is done by marking, per item. #81's `Basis` names the rule on every day it
-governs, and the reserved `rule` key does the same on `Services` items. Today 1,085 days in
-1924–2532 carry `Confidence: "inferred-rule"` (45 in 2001–2027), and `Services` marks 33,478
-items `office_items` (IR-13), 6,442 `default` (IR-14) and 3,426 `inferred` (IR-16, IR-17,
-IR-26): 16,272 of 222,434 days (7.3%) carry some mark. Several rules carry none yet: IR-2 (the joined days), IR-12 (356 days), IR-18
-(521), IR-20 and IR-21 (609 each), IR-22 (2,433) and IR-25 (fast marks). #81 closes that gap.
+governs, and its item key `rules` (a list, in place of the reserved `rule`;
+[`basis-design.md`](basis-design.md)) does the same on `Services` items. Today 1,085 days in
+1924–2532 carry `Confidence: "inferred-rule"` (45 in 2001–2027). Of the reading and
+non-scripture items, `Services` marks 33,478 `office_items` (IR-13), 6,442 `default` (IR-14)
+and 3,426 `inferred` (IR-16, IR-17, IR-26); of the psalm items (#167), 12,772
+`office_items`, 1,218 `default` and 3,221 `inferred` (IR-9, IR-28). 18,011 of 222,434 days
+(8.1%) carry some mark (16,272 before the psalms). Several rules carry none yet: IR-2 (the
+joined days), IR-12 (356 days), IR-15 (the Andastan's bounds), IR-18 (521),
+IR-20 and IR-21 (609 each), IR-22 (2,433) and IR-25 (fast marks). #81 closes that gap.
 
 ## 6. Other source books
 
@@ -371,9 +414,9 @@ collated.
 - **Against our copies.** 21 PDFs are byte-identical to the maintainer's (SHA-256). Antelias
   2023 and 2025 differ as files but extract to identical text. Its Constantinople 1836 is
   another scan (76 pages against our 79).
-- **New to us.** **Antelias 2026**: 360 printed days, 261 exact, 44 within, 9 in another
-  order, 46 disagreeing; it is being added to the 3.0.0 comparison as the twentieth edition in
-  another PR, which classes those 46. **The Etchmiadzin 2020 Տօնացանկ**: about 1,150
+- **New to us.** **Antelias 2026**: 360 printed days, 260 exact, 45 within, 9 in another
+  order, 46 disagreeing; it is now the 3.0.0 comparison's twentieth edition (#146;
+  `oratsoyts.md` §10), which classes those 46. **The Etchmiadzin 2020 Տօնացանկ**: about 1,150
   citations, weekdays included; it could fill the weekdays the Օրացոյց leaves out
   (`oratsoyts.md` §7), in a layout the checker does not parse yet. The Antelias 2021 Տօնացանկ
   and Venice 1793 cite no readings in their text layers.
@@ -391,7 +434,8 @@ collated.
   `oratsoyts-classes.tsv` (the record of decisions); drops are applied by the rule of
   section 3 without a row-by-row review; the diff of a redraft is reviewed as a whole.
   Projected to `armenian_lectionary/data/see_overrides.json`, `--check` for staleness. The
-  overlay is a post-pass after `_services` and before `_serve_print_alignment` for readings,
+  overlay is a post-pass after `_services` and `_serve_psalms` (so psalm items are placed
+  first and keep their places, section 3) and before `_serve_print_alignment` for readings,
   and after `_observances` for names and fast marks; it is not a tier, so the tier ladder is
   untouched.
 - **Work first.**
@@ -404,19 +448,23 @@ collated.
   witnesses), for changed days only, plus the printed-date lists. Never the PDFs or their
   text, the calendars' wording of names, hymn names, rubrics or notes, and do not
   redistribute frgarabed/calendar's copies. The documentation keeps to brief citations, as
-  now. Not legal advice; open in section 9.
+  now. Not legal advice; decided in section 9, item 15.
 - **Projection by year type.** The register holds the held editions only. The build maps
   each see's held editions to `engine._year_type(year)` and ships that map (type → held
   editions) beside the overrides; at request time a year not held is read from the nearest
-  held edition of its type (a tie to the more recent), its dates re-dated by MM-DD. So projection adds no rows. A misprint row is
-  served as open item 2 decides in every year that reads it; an observance the engine dates
+  held edition of its type (a tie to the more recent), its dates re-dated by MM-DD. So
+  projection adds no rows. A misprint row is served as decision 9 decides: the reading meant
+  in every year that reads it, with its `calendar-misprint` correction in the held year only.
+  An observance the engine dates
   (`_FIXED_DATE_OBSERVANCES`) is left to the engine's first-year rule.
 - **Size, estimated.** About 2,000 register rows (258 changed-reading days, 514
   services-only days and 95 fast-mark days in the twenty editions, before names), a
   projection on the order of 100 KB.
 - **Tests.**
   - With `see` omitted, every day is unchanged (the existing suite, and a full sweep against
-    3.0.x).
+    the same build without `see_overrides.json`).
+  - Under `see`, the psalm items and their order among the group's items equal the
+    default's, slot for slot; no psalm item is dropped.
   - For every held edition and printed day, the Midday group equals the see's list under the
     class mapping and the drop rule; from the committed register in CI, and re-drafted byte for
     byte where the texts are present, as `test_print_pass` does.
@@ -463,19 +511,20 @@ collated.
    Constantinople, `engine._year_type(year)` (Gregorian Easter MM-DD and leap year), **not
    the taregir**, which is the Julian Easter code; for a Julian see (Jerusalem, reserved),
    the taregir with leap parity. Where several held editions share a type, the edition
-   whose year is nearest the requested year serves: a year before 2014 takes Etchmiadzin
-   2014 rather than 2025, and a year after 2025 takes 2025. The engine's first-year rules govern dated observances, and a calendar misprint
-   is never projected.
+   whose year is nearest the requested year serves: for type 04-20, a year before 2014
+   takes Etchmiadzin 2014 rather than 2025, and a year after 2025 takes 2025. The engine's
+   first-year rules govern dated observances, and a calendar misprint is never projected.
 5. **No printed-only mode.** With no `see`, the default is our convention and its inferred
    rules.
 6. **Phasing:** `see=etchmiadzin` in 3.1.0 with #81, then Antelias and Constantinople from
    the same build.
-7. **Antelias 2026** is added to the 3.0.0 comparison as the twentieth edition, in another
-   PR.
+7. **Antelias 2026** is added to the 3.0.0 comparison as the twentieth edition. Done in
+   3.0.0 (#146; `oratsoyts.md` §10).
 8. **`books`:** reserved now, accepted only once a second value is digitized and collated.
 9. **Misprints:** the see's own slips and the Տօնացոյց misprints it copies are served as what
-   is meant, flagged `calendar-misprint`. A projected year never carries the misprint over
-   (decision 4); it gets what is meant.
+   is meant, flagged `calendar-misprint`: a `correction` on the reading, with the class in
+   the calendar entry's `classes` (section 4; item 19). A projected year never carries the
+   misprint over (decision 4); it gets what is meant.
 10. **The Midday group's order and placement:** the see's list and order, repeating an index
     already read in an earlier office.
 11. **A rubric beside the citations:** nothing is dropped, and the rubric is not turned into
@@ -490,8 +539,18 @@ collated.
 17. **A tie in projection:** the more recent edition serves. None occurs with the editions
     held today.
 
+### Decided (maintainer, 2026-12-28)
+
+18. **Psalm items under `see`:** the Օրացոյց prints no psalms. The default's psalm items stay
+    in their places, relative to the reading slots the see's readings fill; the drop rule
+    applies to readings only; the overlay runs after psalm placement (section 3, Psalms).
+19. **Where a calendar misprint lives:** `correction: {how: "calendar-misprint", status:
+    "printed", as_printed, lines: ["E2015:p…"], ref}` on the reading, with the class
+    (`oratsoyts-misprint` or `tonatsooyts-misprint`) in the calendar `Basis` entry's
+    `classes` (section 4; `basis-design.md` §2).
+
 ### Deferred
 
-1. **A see's fast mark on a day with no fast observance** (the 48 "see marks a fast" days in
+1. **A see's fast mark on a day with no fast observance** (the 56 "see marks a fast" days in
    the twenty editions): not served until PR #16's `Calendar.is_fast_day` lands (section 3,
    Fast marks).
