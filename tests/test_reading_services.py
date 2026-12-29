@@ -311,13 +311,13 @@ class TestTheRegister(unittest.TestCase):
             self.assertEqual(kinds.get(r["service"]), "service", r)
             self.assertIn(r["part"], {""} | {k for k, v in kinds.items() if v == "part"}, r)
             self.assertRegex(r["hour"], r"^(|[1-9]|1[0-2])$", r)
-            self.assertIn(r["rule"], {"rubric", "office_items", "default", "decided", "reread"}, r)
-            self.assertEqual(bool(r["rubric"]), r["rule"] != "default", r)
+            self.assertIn(r["basis"], {"rubric", "office_items", "default", "decided", "reread"}, r)
+            self.assertEqual(bool(r["rubric"]), r["basis"] != "default", r)
             self.assertEqual(bool(r["part_rubric"]), bool(r["part"]), r)
 
     def test_the_rules_counts(self):
         # The register's basis for each service, as the schema doc states it.
-        self.assertEqual(Counter(r["rule"] for r in self.rows),
+        self.assertEqual(Counter(r["basis"] for r in self.rows),
                          {"rubric": 1472, "office_items": 54, "reread": 50, "default": 12})
 
     def test_every_row_resting_on_an_inferred_rule_names_it(self):
@@ -333,22 +333,22 @@ class TestTheRegister(unittest.TestCase):
         # IR-18's days).
         named = Counter()
         for r in self.rows:
-            want = ((["IR-13"] if r["rule"] == "office_items" else [])
-                    + (["IR-14"] if r["rule"] == "default" else [])
+            want = ((["IR-13"] if r["basis"] == "office_items" else [])
+                    + (["IR-14"] if r["basis"] == "default" else [])
                     + (["IR-15"] if r["part"] == "blessing_of_the_fields"
                        and r["line"] not in services.ANDASTAN_PRINTED
                        or r["part"] in {"procession", "requiem"} and r["line"] in IR15_PARTS
                        else [])
                     + (["IR-16"] if r["day"] == services.IR16_FEAST_DAY else [])
                     + (["IR-17"] if r["line"] == services.IR17_DOOR_GOSPEL
-                       and r["rule"] != "reread" else [])
+                       and r["basis"] != "reread" else [])
                     + (["IR-26"] if r["day"] in {d for d, _, _ in
                                                  services.IR26_FEASTS.values()}
-                       and r["rule"] != "reread" else [])
+                       and r["basis"] != "reread" else [])
                     + (["IR-20"] if r["line"] in services.IR20_CENTOS
-                       and r["rule"] != "reread" else [])
+                       and r["basis"] != "reread" else [])
                     + (["IR-21"] if r["line"] in services.IR21_EXCERPTS
-                       and r["rule"] != "reread" else []))
+                       and r["basis"] != "reread" else []))
             self.assertEqual(re.findall(r"inferred rule (IR-\d+): ", r["note"]), want, r)
             self.assertEqual(len(re.findall(r"IR-\d+", r["note"])), len(want), r)
             named.update(want)
@@ -373,7 +373,7 @@ class TestTheRegister(unittest.TestCase):
         rows = [r for r in self.rows if r["day"] == services.IR16_FEAST_DAY]
         self.assertEqual(len(rows), 14)
         for r in rows:
-            want = set(services.IR16_FIRST_OFFICE) if r["rule"] == "reread" else night
+            want = set(services.IR16_FIRST_OFFICE) if r["basis"] == "reread" else night
             self.assertEqual(days(r["note"]), want, r)
 
     def test_every_rule_a_note_names_is_registered_and_adopted(self):
@@ -398,34 +398,34 @@ class TestTheRegister(unittest.TestCase):
         moved, dropped = set(), set()
         for day in services.IR16_FIRST_OFFICE:
             paired, extras = services.ir16({services.IR16_FEAST, day}, printed, rereads)
-            moved |= {row.index for row in paired if row.rule == "inferred"}
+            moved |= {row.index for row in paired if row.basis == "inferred"}
             dropped |= {x[0].index for x in rereads} - {x[0].index for x in extras}
         self.assertEqual((len(moved), len(dropped)), (7, 7))
         for i in moved | dropped:
             self.assertIn("inferred rule IR-16: ", note[i])
         [door] = services.ir17({services.IR17_DAY}, (services.IR17_READING,), [None],
                                register)
-        self.assertEqual(door.rule, "inferred")
+        self.assertEqual(door.basis, "inferred")
         self.assertIn("inferred rule IR-17: ", note[door.index])
 
     def test_every_printed_reading_has_one_row(self):
-        printed = Counter(r["line"] for r in self.rows if r["rule"] != "reread")
+        printed = Counter(r["line"] for r in self.rows if r["basis"] != "reread")
         self.assertEqual([line for line, n in printed.items() if n > 1], [])
         want = _printed_lines() - set(services.NOT_READINGS)
         self.assertEqual(set(printed), want)
 
     def test_a_reread_points_at_a_printed_row(self):
-        printed = {r["line"]: r for r in self.rows if r["rule"] != "reread"}
-        rereads = [r for r in self.rows if r["rule"] == "reread"]
+        printed = {r["line"]: r for r in self.rows if r["basis"] != "reread"}
+        rereads = [r for r in self.rows if r["basis"] == "reread"]
         self.assertEqual(len(rereads), sum(len(x[1]) for x in services.REREADS))
         for r in rereads:
             self.assertIn(r["repeat_of"], printed, r)
             self.assertEqual(r["citation"], printed[r["repeat_of"]]["citation"], r)
 
     def test_a_repeat_points_back_within_its_day(self):
-        printed = {r["line"]: r for r in self.rows if r["rule"] != "reread"}
+        printed = {r["line"]: r for r in self.rows if r["basis"] != "reread"}
         for r in self.rows:
-            if r["repeat_of"] and r["rule"] != "reread":
+            if r["repeat_of"] and r["basis"] != "reread":
                 first = printed[r["repeat_of"]]
                 self.assertEqual((first["day"], first["citation"]), (r["day"], r["citation"]))
 
@@ -446,7 +446,8 @@ class TestTheRegister(unittest.TestCase):
             # Every rule is a value under conditions, and the last one has none: the default.
             self.assertFalse(rules[-1].keys() & conditions, c)
             for rule in rules:
-                self.assertLessEqual(rule.keys(), values | conditions, c)
+                self.assertLessEqual(rule.keys(),
+                                     values | conditions | {"rules", "lines", "correction"}, c)
                 self.assertEqual(rule.keys() & values, values, c)
                 if rule["service"] is None:
                     self.assertEqual((rule["part"], rule["hour"], rule["basis"]),
@@ -488,6 +489,15 @@ def _paired():
     return services.paired_days(_days())
 
 
+# A pairing's service keys; the others (#81: ``rules``, ``lines``, ``correction``) are the
+# basis, tested in tests/test_basis.py.
+SERVICE_KEYS = ("service", "part", "hour", "basis")
+
+
+def _service(v):
+    return v and {k: v[k] for k in SERVICE_KEYS}
+
+
 class TestEveryServedReading(unittest.TestCase):
 
     def test_the_projection_is_current(self):
@@ -502,9 +512,12 @@ class TestEveryServedReading(unittest.TestCase):
         for (readings, ids), want in _paired().items():
             got = [(None if e.again else e.index, e.citation, e.assignment and
                     {"service": e.assignment.service, "part": e.assignment.part,
-                     "hour": e.assignment.hour, "basis": e.assignment.basis})
+                     "hour": e.assignment.hour, "basis": e.assignment.basis,
+                     "rules": list(e.assignment.rules), "lines": list(e.assignment.lines),
+                     "correction": e.assignment.correction})
                    for e in data.entries(readings, ids)]
-            want = [(i, c, v and {k: v[k] for k in ("service", "part", "hour", "basis")})
+            want = [(i, c, v and {**_service(v), "rules": v["rules"], "lines": v["lines"],
+                                  "correction": v.get("correction")})
                     for i, c, v in want]
             if got != want:
                 wrong.append(ids)
@@ -664,7 +677,7 @@ class TestEveryServedReading(unittest.TestCase):
         def day(*ids):
             for (readings, key_ids), entries in _paired().items():
                 if key_ids == ids:
-                    return {(c, i is None): v for i, c, v in entries}
+                    return {(c, i is None): _service(v) for i, c, v in entries}
             raise KeyError(ids)
         palm = day("palm_sunday")
         self.assertEqual(palm[("Mark 10.46-11.11", False)],
@@ -738,7 +751,7 @@ class TestEveryServedReading(unittest.TestCase):
         for (readings, ids), entries in _paired().items():
             if "feast_of_holy_etchmiadzin" in ids:
                 n += 1
-                got = {c: v for i, c, v in entries if i is not None}
+                got = {c: _service(v) for i, c, v in entries if i is not None}
                 self.assertNotIn("Matthew 14.27-36", got)
                 self.assertEqual(got["Matthew 24.27-35"],
                                  {"service": "evening", "part": "blessing_of_the_fields",
@@ -881,8 +894,8 @@ class TestTheServicesShape(unittest.TestCase):
             refs = engine._readings_refs(list(readings))
             self.assertEqual([ref["citation"] for ref in refs], list(readings), ids)
             for ref in refs:
-                self.assertEqual(list(ref), [*SPAN, "citation", "printed", "kind", "ranges",
-                                             "mid_verse", "alignment"], ids)
+                self.assertEqual(list(ref), [*SPAN, "citation", "printed", "correction", "kind",
+                                             "ranges", "mid_verse", "alignment"], ids)
                 self.assertEqual({k: ref[k] for k in SPAN}, ref["ranges"][0], ids)
                 self.assertEqual(len(ref["ranges"]), 2 if ref["citation"] in COMPOSITES else 1,
                                  ids)
@@ -892,7 +905,8 @@ class TestTheServicesShape(unittest.TestCase):
             for g in sv:
                 self.assertEqual(list(g), ["id", "name", "hour", "items"], ids)
                 for x in g["items"]:
-                    self.assertEqual(list(x), ["type", "index", "part", "basis"], ids)
+                    self.assertEqual(list(x), ["type", "index", "part", "basis", "status",
+                                               "rules", "lines"], ids)
                     self.assertIn(x["type"], {"reading", "non_scripture_reading"}, ids)
             indexes = [r["index"] for r in _readings(sv)]
             self.assertTrue(all(0 <= i < len(readings) for i in indexes), ids)
@@ -1031,7 +1045,7 @@ class TestInferredRule16(unittest.TestCase):
                         if e.assignment and e.assignment.basis == "inferred"
                         and e.citation != services.IR17_READING]
             self.assertEqual(len(inferred),
-                             sum(r is not None and r.rule == "inferred" for r in paired), ids)
+                             sum(r is not None and r.basis == "inferred" for r in paired), ids)
             day = set(ids) & set(services.IR16_FIRST_OFFICE)
             if not day:
                 fifty = bool(set(ids) & services.FIFTY_DAYS)
@@ -1544,9 +1558,13 @@ class TestTheEngineServesThem(unittest.TestCase):
         r = self.result(datetime.date(2026, 6, 1))
         self.assertEqual(r["Services"], [
             {"id": "midday", "name": "Midday Office", "hour": None,
-             "items": [{"type": "psalm", "index": 0, "part": None, "basis": "rubric"}]
-             + [{"type": "reading", "index": k, "part": None, "basis": "rubric"}
-                for k in range(4)]}])
+             "items": [{"type": "psalm", "index": 0, "part": None, "basis": "rubric",
+                        "status": "printed", "rules": [],
+                        "lines": ["p507.002-003", "p507.001", "p506.072"]}]
+             + [{"type": "reading", "index": k, "part": None, "basis": "rubric",
+                 "status": "printed", "rules": [], "lines": [line, "p507.001", "p506.072"]}
+                for k, line in enumerate(("p507.003-004", "p507.005-006", "p507.007-008",
+                                          "p507.009-010"))]}])
 
     def test_varag_and_the_discovery_read_the_mornings_at_midday(self):
         # After «Ճաշու ժամամուտ» (p536.003, p539.075) the print reads the morning's psalm,
@@ -1809,34 +1827,47 @@ class TestTheEngineServesThem(unittest.TestCase):
             r = self.result(datetime.date(2026, 4, 5))
             self.assertEqual(r["Services"], [
                 {"id": None, "name": None, "hour": None,
-                 "items": [{"type": "reading", "index": k, "part": None, "basis": None}
+                 "items": [{"type": "reading", "index": k, "part": None, "basis": None,
+                            "status": None, "rules": None, "lines": None}
                            for k in range(len(r["ReadingsList"]))]}])
         finally:
             engine._READING_SERVICES = saved
 
     def test_the_reserved_names_are_served_nowhere(self):
         # Reserved (README, forward compatibility; tonatsooyts-reading-services.md):
-        # ``rule`` and ``lines`` on an item (#81), and ``Calendar`` at the top level for
-        # facts about the date. No response may use one of them, at any level, for anything
-        # else. ``Psalms``, reserved in 3.0.0, is served from 3.1.0 at the top level only.
-        reserved = {"Psalms", "rule", "lines", "Calendar"}
-
-        def keys(value):
+        # ``Calendar`` at the top level for facts about the date. From 3.1.0 (#81) ``lines``
+        # is served on items, in a ``correction`` and in ``Basis`` entries; ``rule`` only as
+        # a ``Basis`` entry's key; ``rules`` on items. No response may use one of them
+        # anywhere else. ``Psalms``, reserved in 3.0.0, is served at the top level only.
+        def keys(value, where=()):
             if isinstance(value, dict):
                 for k, v in value.items():
-                    yield k
-                    yield from keys(v)
+                    yield k, where
+                    yield from keys(v, (*where, k))
             elif isinstance(value, list):
                 for v in value:
-                    yield from keys(v)
+                    yield from keys(v, where)
+
+        def allowed(key, where):
+            if key == "Psalms":
+                return where == ()
+            if key == "Calendar":
+                return False
+            if key == "lines":
+                return where in (("Services", "items"), ("Basis",)) or where[-1:] == (
+                    "correction",)
+            if key == "rule":
+                return where == ("Basis",)
+            if key == "rules":
+                return where == ("Services", "items")
+            return True
         for year in (2026, 2027):
             day = datetime.date(year, 1, 1)
             while day.year == year:
                 for language in ("en", "hy"):
                     r = self.result(day, language)
                     self.assertIn("Psalms", r)
-                    used = reserved & set(keys({k: v for k, v in r.items() if k != "Psalms"}))
-                    used |= reserved & set(keys(r["Psalms"]))
+                    used = {(k, w) for k, w in keys(r) if not allowed(k, w)}
                     self.assertEqual(used, set(), (day, language))
                 day += datetime.timedelta(days=1)
 

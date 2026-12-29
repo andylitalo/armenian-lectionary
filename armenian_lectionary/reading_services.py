@@ -34,7 +34,7 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Iterable, Sequence
 
 _DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
@@ -55,6 +55,13 @@ class Assignment:
     #                           its printed row gives it, IR-16, services.ir16; gives it
     #                           one no printed row gives it, IR-17; or reads it again,
     #                           IR-26)
+    # Since 3.1.0 (#81): the inferred rules the item rests on, and the print's lines it
+    # rests on (``Services[].items[].rules`` and ``lines``); ``None`` in data without them.
+    rules: tuple | None = None
+    lines: tuple | None = None
+    # The correction of the print's number of the reading, on its own printed row:
+    # ``ReadingsRefs[i].correction`` (``{how, status, as_printed, lines, ref}``), or None.
+    correction: dict | None = field(default=None, compare=False)
 
 
 @dataclass(frozen=True)
@@ -65,6 +72,8 @@ class PsalmPlacement:
     basis: str              # "rubric", "office_items", "default" or "reread"
     entry: int              # the place in ``entries`` of the entry it is sung next to
     where: str              # "before" or "after" it
+    rules: tuple | None = None   # as ``Assignment.rules`` (#81)
+    lines: tuple | None = None   # as ``Assignment.lines`` (#81)
 
 
 @dataclass(frozen=True)
@@ -75,10 +84,21 @@ class Entry:
     again: bool = False     # a place the reading is read again, not its own printed place
 
 
+def _tuple(value) -> tuple | None:
+    return None if value is None else tuple(value)
+
+
+# A correction's keys, in the order it is served (``ReadingsRefs[i].correction``).
+CORRECTION_KEYS = ("how", "status", "as_printed", "lines", "ref")
+
+
 def _assignment(d: dict) -> Assignment | None:
     if d.get("service") is None:
         return None
-    return Assignment(d["service"], d.get("part"), d.get("hour"), d.get("basis"))
+    c = d.get("correction")
+    return Assignment(d["service"], d.get("part"), d.get("hour"), d.get("basis"),
+                      _tuple(d.get("rules")), _tuple(d.get("lines")),
+                      {k: c[k] for k in CORRECTION_KEYS} if c else None)
 
 
 def _applies(rule: dict, ids: set) -> bool:
@@ -174,7 +194,8 @@ class ReadingServices:
                     found.append((x["_order"], j, x))
         found.sort(key=lambda f: f[0])
         return [PsalmPlacement(x["psalm"], x["service"], x.get("part"), x["basis"], j,
-                               x["where"]) for _, j, x in found]
+                               x["where"], _tuple(x.get("rules")), _tuple(x.get("lines")))
+                for _, j, x in found]
 
 
 @dataclass(frozen=True)

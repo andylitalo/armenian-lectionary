@@ -213,7 +213,8 @@ elsewhere, or ends the same reading one lower in another printing. A likely caus
 
 | Line | The print has | It should be | How we know |
 |---|---|---|---|
-| p564.033 | «14. Եշ.» | Դշ (Wednesday) | February 14 is a Wednesday in section Դ |
+| p564.033 | «14. Եշ.» | Դշ (Wednesday) | February 14 is a Wednesday in section Դ (Easter March 25): the month's grid prints February 4 a Sunday |
+| p565.030-031 | «երեք» ("three") weeks after the Assumption | four | section Դ's own Sundays make four: a Fourth Sunday on September 2 that is not the Barekendan (p565.036), and a Fifth, the Barekendan of the Holy Cross fast, on September 9 (p565.050) ([`reading-cycles.md`](../sources/reading-cycles.md) §1.5) |
 | p566.069 | «14. Դշ.» | Գշ (Tuesday) | section Ե |
 | p573.049 | «28. Բշ.» | 26 | section Ը; January 25 is the Sunday at p573.047 |
 | p600.049 | «28» | 23 (October) | the section's grid |
@@ -224,7 +225,15 @@ elsewhere, or ends the same reading one lower in another printing. A likely caus
 
 None of these changes what is served. The engine reads the days from its own calendar, and
 the Second Volume laydown (`docs/sources/second_volume_laydown.tsv`) carries the corrected
-date with the line id.
+date with the line id. In particular:
+
+- **p564.033** (February 14 in section Դ): the engine serves the day as the Wednesday it
+  is, with the Presentation's readings; the row is registered with its corrected weekday in
+  [`second_volume_feast_rows.tsv`](../sources/second_volume_feast_rows.tsv) (`Wed`), and a
+  `Basis` entry that cites the row cites p564.033-035.
+- **p565.030-031** (section Դ's Assumption interval): the engine counts the weeks after the
+  Assumption from its own calendar, four in this year type, as the section's Sundays do; it
+  reads nothing from the printed count.
 
 ## 3. Spelling
 

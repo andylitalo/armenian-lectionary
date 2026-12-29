@@ -7,10 +7,12 @@
 reading, with its ``id``, its name (``en``, ``hy``: the print's own words), its ``source``
 (``work``: ``haysmavurk`` or ``chashots``; ``date``: the Յայսմաւուրք's day, ``MM-DD``), the
 observance ``ids`` (``|``-joined; any one of them picks out its day), the ``service``,
-``part`` and ``basis`` of its place, and ``after``: the printed citation of the reading of
-that service it comes after, empty for before them all. ``lines`` (the Տօնացոյց),
-``rubric`` (the line that sets the service), ``chashots`` (the Ճաշոց PDF's lines, cited by
-id only), ``kind`` and ``note`` are evidence and are not served. The schema and the
+``part`` and ``basis`` of its place, ``rules`` (the inferred rules its place rests on, as
+its note names them: IR-13, IR-15), and ``after``: the printed citation of the reading of
+that service it comes after, empty for before them all. ``lines`` (the Տօնացոյց) and
+``rubric`` (the line that sets the service) are served as the item's ``lines`` (#81), in
+that order; ``chashots`` (the Ճաշոց PDF's lines, cited by id only), ``kind`` and ``note``
+are evidence and are not served. The schema and the
 evidence: ``docs/sources/tonatsooyts-reading-services.md``, "Readings the print appoints
 that are not scripture".
 
@@ -31,8 +33,8 @@ from . import __main__ as cli
 
 CATALOG = os.path.join(cli.REPO, "docs", "sources", "non-scripture-readings.tsv")
 JSON = os.path.join(cli.REPO, "armenian_lectionary", "data", "non_scripture_readings.json")
-COLUMNS = ("id", "en", "hy", "work", "date", "ids", "service", "part", "basis", "after",
-           "lines", "rubric", "chashots", "kind", "note")
+COLUMNS = ("id", "en", "hy", "work", "date", "ids", "service", "part", "basis", "rules",
+           "after", "lines", "rubric", "chashots", "kind", "note")
 WORKS = ("haysmavurk", "chashots")
 
 
@@ -43,7 +45,7 @@ def read(path: str = CATALOG) -> list[dict]:
 
 def projection(rows: list[dict]) -> dict:
     """``{"readings": {id: {en, hy, source}}, "placements": [{id, any, service, part,
-    basis, after}]}``, in the catalog's order."""
+    basis, rules, lines, after}]}``, in the catalog's order."""
     readings, placements = {}, []
     for r in rows:
         if r["work"] not in WORKS:
@@ -52,7 +54,10 @@ def projection(rows: list[dict]) -> dict:
                              "source": {"work": r["work"], "date": r["date"] or None}}
         placements.append({"id": r["id"], "any": r["ids"].split("|"),
                            "service": r["service"], "part": r["part"] or None,
-                           "basis": r["basis"], "after": r["after"] or None})
+                           "basis": r["basis"], "rules": r["rules"].split(),
+                           "lines": list(dict.fromkeys(
+                               c for c in (r["lines"], r["rubric"]) if c)),
+                           "after": r["after"] or None})
     return {"readings": readings, "placements": placements}
 
 

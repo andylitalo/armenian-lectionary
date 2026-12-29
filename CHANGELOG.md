@@ -8,10 +8,13 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 
 The engine serves the psalms the Տօնացոյց cues in each service (#88): each is an item of
 type `psalm` in its `Services` group, at its printed place, pointing into a new top-level
-`Psalms`. Nothing else in the response changes: on every day of 1924–2532, in both
-languages, every key but `Services` is as in 3.0.0, and `Services` without its `psalm`
-items is 3.0.0's. Counts are for 1924–2532, with 2001–2027 in parentheses, and are per
-language: `en` and `hy` serve the same items.
+`Psalms`. It serves the Sunday office Gospels (#85, #128), and it says what each reading
+rests on (#81): every `Services` item carries `status`, `rules` and `lines`, every entry
+with `printed` a `correction`, and the day a top-level `Basis`. Nothing else in the
+response changes: on every day of 1924–2532, in both languages, dropping `Psalms`,
+`OfficeGospels`, `Basis`, their items and the new keys gives 3.0.0's response
+(`tests/test_basis.py` holds the last step to a recorded sweep). Counts are for 1924–2532,
+with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the same items.
 
 ### For bahk
 
@@ -41,6 +44,15 @@ language: `en` and `hy` serve the same items.
   [IR-9](docs/sources/inferred-rules.md#ir-9), the Nativity fast's Monday to Friday Midday
   psalm, on 2,612 days (118), and [IR-28](docs/sources/inferred-rules.md#ir-28), Great
   Thursday's Absolution opening with Ps 50:3, on 609 days (27).
+- **New keys, all additive** (#81): `status`, `rules` and `lines` on every `Services`
+  item; `correction` on every `ReadingsRefs`, `Psalms` and `OfficeGospels` entry, right
+  after `printed`; the top-level `Basis`. `readings_from_refs` copies the span keys by
+  name, so nothing bahk persists changes. `Source`, `Confidence` and `Note` keep their
+  3.0.0 meaning and text.
+- **Two of 3.0.0's reserved names are now served.** The item key reserved as `rule` is
+  served as `rules`, a list, since one item can rest on two rules (an Andastan reading at a
+  morning office rests on IR-13 and IR-15), and `lines` as reserved. `Psalms`, reserved
+  too, is the top-level list above. `Calendar` stays reserved.
 
 ### Added
 
@@ -87,6 +99,46 @@ language: `en` and `hy` serve the same items.
   `ReadingsRefs` do not change on any day; a Sunday with only a `midday` group gains a
   `morning` group. Register `docs/sources/office-gospels.tsv`, projected to
   `armenian_lectionary/data/office_gospels.json` by `python -m dev.print_pass.office_gospels`.
+- **The basis of each reading** (#81; README, "`Basis`: what each reading rests on";
+  design `docs/sources/basis-design.md`). Every `Services` item, of every type, carries
+  `lines` (the print's lines it rests on: its own, its rubrics, its day's heading, and the
+  Second Volume row on a day the Second Volume lays down), `rules` (the inferred rules it
+  rests on, in any facet) and `status` (`printed` 1,335,289 items (59,196), `inferred`
+  160,944 (7,140), `provisional` 249 (10)). `correction` gives the print's number where a
+  misprint or a decision is served otherwise: misprints on 69,472 reading entries (3,080)
+  and 7,308 psalm entries (324), decided numbers on 3,045 (135), and inferred ones, which
+  make the item `inferred`, on 1,827 (81). `Basis` lists the day's cases from
+  `docs/sources/basis-cases.tsv`: 61,137 days (2,700) have one, a `rule` entry on 57,767
+  (2,560), a `print` entry on 4,282 (192) and a `conflict` entry on 4,995 (212); the
+  other 161,297 days (7,161) are served from the print alone, `"Basis": []`. Every
+  adopted inferred rule that bears on a served day is now named on it (but IR-0 and IR-6,
+  on which no served day rests), including the eight the response never named: IR-2
+  (3,184 days), IR-12 (356), IR-15 (7,917), IR-18 (521), IR-20 and IR-21 (609 each), IR-22
+  (2,433) and IR-25 (12,340, every tier but its printed first, which is a `print` entry on
+  1,626, and including tier 4, the weekly fast a Barekendan keeps, on 171).
+- **The `Basis` texts are English only in 3.1.0.** No case has its Armenian text yet:
+  under `language="hy"` every `Basis` entry serves the English `text`, with
+  `"text_language": "en"`. Nothing is machine-translated. Every other key of the entry is
+  the same in both languages.
+- `docs/sources/basis-cases.tsv`, the register of the cases a `Basis` entry names (67:
+  6 `print`, 44 `rule`, 17 `conflict`), each with its lines, its days in 1924–2532 and its
+  explanation (English only: its `hy` column is empty in 3.1.0), projected to `armenian_lectionary/data/basis_cases.json` by
+  `python -m dev.print_pass.basis` (`--check`, `--counts`, `--days`).
+- `docs/sources/second_volume_feast_rows.tsv`: the Second Volume's printed row for
+  February 14, April 7, September 8, November 21, December 9, 23 and 29 in each year type
+  (237 rows), the rows `Basis` cites that no laydown row holds.
+- `tests/test_basis.py`, and `tests/data/basis_prebuild_digests.json`, the per-year
+  digests of the responses before #81 that it holds the stripped responses to.
+
+### Changed
+
+- `docs/sources/reading-services.tsv`'s `rule` column, which holds the served basis, is
+  `basis`, as in the other registers, and the register gains `rules` (the inferred rules a
+  row rests on, which its `note` names; a psalm row's add IR-13 or IR-14 as its basis
+  says) and `correction` (`how status` where the row's served number is not the print's).
+  `non-scripture-readings.tsv` gains `rules`. `reading_services.json`,
+  `non_scripture_readings.json`, `office_gospels.json` and `psalm_cues.json` carry each
+  item's `rules`, `lines` and correction.
 
 ## [3.0.0] — 2026-12-27
 

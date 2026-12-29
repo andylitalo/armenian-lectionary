@@ -21,7 +21,7 @@ from tests.test_reading_services import readings_of  # noqa: E402
 COMPOSITES = {"Song of Solomon 4.9-15, Song of Solomon 9.6",
               "Song of Solomon 8.14, Song of Solomon 9.1-6"}
 SPAN = ("book", "start_chapter", "start_verse", "end_chapter", "end_verse")
-KEYS = (*SPAN, "citation", "printed", "kind", "ranges", "mid_verse", "alignment")
+KEYS = (*SPAN, "citation", "printed", "correction", "kind", "ranges", "mid_verse", "alignment")
 
 
 class TestParseCitationRef(unittest.TestCase):

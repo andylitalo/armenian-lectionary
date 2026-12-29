@@ -41,7 +41,7 @@ on two leaves bound out of order ([`scan-pages.md`](scan-pages.md)).
 | IR-9 | In the Nativity fast, "the psalm proper to the day" is the weekday's Midday psalm of the week-long fasts | adopted 2026-12-11; served from 3.1.0 in `Services` and `Psalms` (`basis: "inferred"`; 2,612 days in 1924–2532, 118 in 2001–2027) |
 | IR-10 | The Presentation on a Sunday after the Nativity or the Second Sunday of Lent keeps the Sunday's readings | adopted 2026-12-13, **provisional**; limited to the Sundays 2026-12-15; the Sunday's morning Gospel dropped 2026-12-16; kept provisional for both Sundays 2026-12-22, with Etchmiadzin 2016 against it (and Etchmiadzin 2027, read 2026-12-26); open in `unresolved-conflicts.md` §1–§2 |
 | IR-11 | The Annunciation on Lazarus Saturday keeps the Saturday's Midday readings after the feast's | adopted 2026-12-13; limited to Lazarus Saturday 2026-12-15; kept by default 2026-12-22; open in `unresolved-conflicts.md` §5 |
-| IR-12 | A great feast on a fast weekday is read alone, unless the print says to read the day's Book too | adopted 2026-12-16, Monday to Friday (a Saturday is never a fast weekday in the print's structure); changes no reading; the response does not name it yet (issue #81); kept 2026-12-22, its basis restated; basis restated again 2026-12-25 (#91): outside precedent and the Second Volume's move of Jonah (p622.060–062), not the canons' wording; evidence in `unresolved-conflicts.md` §13 |
+| IR-12 | A great feast on a fast weekday is read alone, unless the print says to read the day's Book too | adopted 2026-12-16, Monday to Friday (a Saturday is never a fast weekday in the print's structure); changes no reading; named in the response's `Basis` from 3.1.0 (#81); kept 2026-12-22, its basis restated; basis restated again 2026-12-25 (#91): outside precedent and the Second Volume's move of Jonah (p622.060–062), not the canons' wording; evidence in `unresolved-conflicts.md` §13 |
 | IR-13 | A reading after the morning office's items, with no service word before it, is read at the morning office | adopted 2026-12-21 (all 54 rows, `basis` `office_items`); changes no reading; served in `Services` since #113 (`basis: "office_items"`) |
 | IR-14 | A Liturgy's readings after the morning office's items, with no «Ճաշու» or «Առաւօտու» after them, are read at the Midday office | adopted 2026-12-21; changes no reading; in the data since #112, served in `Services` since #113 (`basis: "default"`) |
 | IR-15 | The Andastan holds the readings between the last psalm and «տեառնագրեսցեն զանդաստանն» | adopted 2026-12-21; changes no reading; in the data since #112, where the part has no `basis` of its own |
@@ -61,7 +61,7 @@ on two leaves bound out of order ([`scan-pages.md`](scan-pages.md)).
 | IR-29 | The Sunday morning office reads one Myrrhbearers' Gospel, by the tone: `Mode.Number % 4` 1 John, 2 Luke, 3 Mark, 0 Matthew | adopted 2026-12-27; an `office_gospel` item, never a reading; 30,558 Sundays in 1924–2532, the other 1,218 (Easter, the Bun Barekendan) cite it as a reading |
 | IR-30 | On the Sundays of Lent, Matthew's burial part is 27.57–61, the Bun Barekendan's (the Ժամագիրք prints no Matthew burial) | adopted 2026-12-27; 609 Sundays in 1924–2532 (Easter−21) |
 | IR-31 | Pentecost keeps the Fifty Days' form of the Myrrhbearers' Gospel, the resurrection part | adopted 2026-12-27; 609 Sundays in 1924–2532 (Luke 24.1–12) |
-| IR-32 | The Healing Gospel gives way to any morning Gospel the Տօնացոյց prints for the day, and on the feasts of the Cross (not the Church's); on the dominical feasts it is printed | adopted 2026-12-27 (#128); 11,356 Sundays in 1924–2532 rest on it (502 in 2001–2027); the item keeps `basis: "rubric"` |
+| IR-32 | The Healing Gospel gives way to any morning Gospel the Տօնացոյց prints for the day, and on the feasts of the Cross (not the Church's); on the dominical feasts it is printed | adopted 2026-12-27 (#128); 13,792 Sundays in 1924–2532 rest on it (610 in 2001–2027): 11,356 (502) on the morning Gospel alone and 2,436 (108) on a feast of the Cross; the item keeps `basis: "rubric"` |
 
 Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
@@ -291,8 +291,8 @@ Tryphon. A note to its author is held until the author answers the follow-up of
 ## Lately decided
 
 IR-2 to IR-7, IR-10, IR-11, IR-23 and IR-24 are adopted and built (IR-10 provisionally);
-IR-8 and IR-19 were withdrawn; IR-12 is adopted and changes no reading (its days are not yet labelled
-`inferred-rule`: issue #81). The rules that read a day's own readings beside a feast (IR-4,
+IR-8 and IR-19 were withdrawn; IR-12 is adopted and changes no reading (its days keep their
+`Source` and `Confidence`, and since 3.1.0 their `Basis` names it: #81). The rules that read a day's own readings beside a feast (IR-4,
 IR-5, IR-7, IR-10, IR-11) were reviewed again by the maintainer on 2026-12-21 and
 2026-12-22, and all are kept as served: IR-10 provisionally, IR-11 by default. A day the engine serves by IR-3, IR-4, IR-5, IR-7, IR-10, IR-11,
 IR-23 or IR-24 carries `Confidence: "inferred-rule"` and a `Note` that names the rule
@@ -314,7 +314,8 @@ print) and never says whose Midday readings are read.
 with none against.
 **Changed.** 18 days in type Ս (first 2060), where the print names the Atomians
 before Sargis and the engine read Sargis's; the printed row is now served, with the
-Atomians' readings. 165 days rest on it.
+Atomians' readings. 3,184 days in 1924–2532 rest on it: the joined days where a later
+canon's readings go unread (`Basis` `IR-2.first-canon`, with them in `omitted`).
 **Would confirm.** Any Օրացոյց entry with readings for a joined day: 2022-02-15 and
 2023-02-06 (both to hand).
 **Checked 2026-12-09.** The Antelias Օրացոյց lists only the first-named canon's readings on
@@ -990,9 +991,11 @@ the rule governs: 356 days in 1924–2532 (the Presentation on a Wednesday or Fr
 Lent, 78, or on a weekday of Lent, 151; the Annunciation on a weekday of Lent, 127), 16 in
 2001–2027. On a fast weekday it keeps the day's readings beside a feast only where a canon
 says so: September 8 (435 days), November 21 (435), December 9 (176) and the Annunciation
-in Holy Week (103). The response does not yet name IR-12 on the 356 days: they keep their
-`Source` and `Confidence`. How a day's response should cite the print and name the rule it
-rests on is issue #81, which redefines those fields. Antelias's entries for these
+in Holy Week (103). The 356 days keep their `Source` and `Confidence`; since 3.1.0 each
+day's `Basis` names the rule (`IR-12.presentation-fast-weekday`,
+`IR-12.annunciation-lent-weekday`, with the day's unread readings in `omitted`), and the
+canons that keep the day's readings are `print` entries (#81, which adds `Basis` and
+redefines nothing). Antelias's entries for these
 days are recorded as calendar practice (`unresolved-conflicts.md` §3, §6).
 
 **Would confirm or overturn.** Antelias calendars for more years of the type (the next
@@ -1001,7 +1004,7 @@ weekday of Lent; 2031-02-14, the Presentation on a Wednesday or Friday before Le
 Ճաշոց's Presentation canon (PDF pp.59–64) and Annunciation canon (PDF p302.024–046), read
 2026-12-22, are as silent on a fast weekday as the print.
 
-**Applied.** The engine's existing service of the 356 days; the response does not name the rule yet (issue #81).
+**Applied.** The engine's existing service of the 356 days; named in `Basis` since 3.1.0 (#81).
 
 ---
 
@@ -1222,7 +1225,8 @@ in 22 places in the book. All 61 are served (Etchmiadzin's evening Matthew 24.27
 p508.079–080, since the source's Matthew 14.27–36 was corrected to it, 2026-12-22):
 10,353 days and 43,239 entries in 1924–2532; 459 days and 1,917 entries in 2001–2027.
 Leaving out the five rows the print places (p487.076–077, p489.029–037;
-`services.ANDASTAN_PRINTED`), 9,135 days in 1924–2532 and 405 in 2001–2027. The other 56
+`services.ANDASTAN_PRINTED`, and the psalms sung with them), the rule is named on 7,917
+days in 1924–2532 and 351 in 2001–2027 (the days whose `Basis` names IR-15). The other 56
 rows have the note «inferred rule IR-15: the part». The 15 procession rows the rule keeps
 the procession's have the note «inferred rule IR-15: the part (the procession's, not the
 Andastan's)»: Palm Sunday's evening (p472.018–029, 4) and Easter morning (p483.028–048, 6),
@@ -1481,7 +1485,7 @@ readings are not read on these days.
 **Applied.** The engine's existing service, unchanged: 521 days in 1924–2532. They are
 September 8, November 21 and December 9 on a Saturday (88, 88 and 85 days), and December 9
 on a Monday, Tuesday or Thursday (86, 88 and 86). 22 of them fall in 2001–2026, all
-`validated-composite`. Like IR-12, the response does not name the rule (issue #81). Before
+`validated-composite`. Like IR-12, the rule is named in `Basis` since 3.1.0 (#81). Before
 2026-12-22 this service was described in `../verification/oratsoyts.md` §5.4 and listed
 for review in issue #91, but not registered. Which service reads the feast's readings on
 these days is [IR-26](#ir-26): the morning office, then the Midday again.
@@ -1656,8 +1660,8 @@ each. No other day serves either printed span.
 Solomon 2.8-6.11`) and p471.086-087 (`Song of Solomon 1.1-2.3`), whose `grabar` lists are
 the pieces and whose notes name this rule; projected into `data/print_alignment.json` by
 `python -m dev.print_pass.align_project`. The [`reading-services.tsv`](reading-services.tsv)
-rows for the two readings name it in their note (`services.IR20_CENTOS`). The response does
-not name the rule (issue #81).
+rows for the two readings name it in their note and `rules` (`services.IR20_CENTOS`), and
+since 3.1.0 their items' `rules` and the day's `Basis` name it (#81).
 
 **Would confirm or overturn.** A Ճաշոց or Տօնացոյց of another edition that prints the Midday
 reading with inner numbers or a "gathered" note, or as a continuous reading; an Օրացոյց or
@@ -1734,8 +1738,8 @@ the rule: the engine served these twelve before 3.0.0, from the source.
 of its line (`services.ALIASES`). [`print-alignment.tsv`](print-alignment.tsv): the ten
 Genesis rows (p518.008-009), the 1 Samuel row (p518.016-017) and the `1 Samuel 25.1` row,
 `check` `decided`, whose notes name this rule. The [`reading-services.tsv`](reading-services.tsv)
-rows for the two readings name it in their note (`services.IR21_EXCERPTS`). The response does
-not name the rule (issue #81).
+rows for the two readings name it in their note and `rules` (`services.IR21_EXCERPTS`), and
+since 3.1.0 their items' `rules` and the day's `Basis` name it (#81).
 
 **Would confirm or overturn.** A Տօնացոյց or Ճաշոց of another edition that numbers the
 pieces, or prints 1 Samuel as 15:34-16:13 with no break; an Օրացոյց or service book that
@@ -1845,8 +1849,8 @@ engine served these sets on these days before the rule was written, and still do
 
 **Applied.** The engine's existing service, unchanged. All 2,433 days are served by the
 validated table (`Source: validated-table`). The readings are `midday`: the first day by its
-«Ճաշու» (p549.036), and the other three by IR-14. Like IR-12 and IR-18, the response does
-not name the rule (issue #81).
+«Ճաշու» (p549.036), and the other three by IR-14. Like IR-12 and IR-18, the rule is named
+in `Basis` since 3.1.0 (#81), and on the readings it dates.
 
 **Would confirm or overturn.**
 - A calendar that places the numbered sets by calendar day, or reads a Wednesday December 23
@@ -2081,7 +2085,7 @@ Dates are the days read.
 | November 21 in Advent's first week | the fast stands | ✓ 2014, 2016, 2017, 2022–2025 | ✓ 2022–2025 | — | ✓ | ✗ 2025-11-21 | ✓ tier 1 |
 | December 9 in St. James's fast (88 on a Wed) | the fast stands | ✓ 2014, 2015, 2019, 2020, 2024–2026 | ✓ 2020, 2024–2026 | — | ✓ | ✗ 2025-12-09, 2026-12-09 | ✓ tier 1 |
 | A saint's day in a fast week | the saint does not lift it | — | — | — | — | ✓ 2025-12-11 | ✓ tier 4 |
-| The Eve of the Fast of Nativity on a Wed/Fri (171) | a Barekendan | — | ✓ 2023-12-29 | — | ✓ | — | ✓ tier 4 |
+| The Eve of the Fast of Nativity on a Wed/Fri (171; `Basis` `IR-25.barekendan-keeps-fast`) | a Barekendan | — | ✓ 2023-12-29 | — | ✓ | — | ✓ tier 4 |
 
 **The Companion.** Read one page at a time on 2026-12-24 (each page carries a "Feast of
 the Lord" tag, a "Fast lifted" tag, and a fortnight strip with a dot under each fast day):
@@ -2362,7 +2366,8 @@ first was 1926-11-17 and 19.
 **Applied.** Nowhere by this rule. The readings are the validated table's, built from the
 source, and the days keep their `Source` and `Confidence`. Adopting it changes no reading.
 The maintainer would also decide whether the days then say `Confidence: "inferred-rule"`,
-as the register's adopted rules do, or keep their labels until #81, as IR-12's days do. See
+as the register's adopted rules do, or keep their labels, as IR-12's days do (named in
+`Basis` from 3.1.0, #81). See
 [`reading-cycles.md`](reading-cycles.md) §1.5.
 
 **Would confirm or overturn.**
@@ -2584,7 +2589,9 @@ The feasts of the Church are not among these.
 - The other 11,356 rest on the morning Gospel alone: Lent 3,654, the Fifty Days 3,045,
   others 4,657.
 
-In 2001–2027: 722 Sundays, 220 of them feasts, and 502 others (162, 135, 205).
+In 2001–2027: 722 Sundays, 220 of them feasts, and 502 others (162, 135, 205). So IR-32
+decides 13,792 Sundays (610): those 11,356 (502) and the 2,436 (108) feasts of the Cross,
+where both of its clauses withhold the Healing Gospel; the dominical feasts' is printed.
 
 **Applied.** `OfficeGospels.for_sunday`: no Healing Gospel where the morning group has an
 item of type `reading` whose `ReadingsRefs[].kind` is `gospel` (other than the day's

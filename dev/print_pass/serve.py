@@ -102,6 +102,14 @@ DECIDED = {
                      "p754.025-044)"),
 }
 
+# The status of each decision's correction (#81, ``ReadingsRefs[i].correction``, ``how``
+# ``decided``): ``printed`` where the print's own words settle the number (Obadiah, the Song
+# of Songs' addition), ``inferred`` where another book settles it: line -> why.
+INFERRED_DECISIONS = {
+    "p458.010-011": "the Ճաշոց settles the end, 15:27; the print's words end 15:25",
+    "p516.074-075": "the Ճաշոց settles the end, 1:9; the print's words end at 1:7 or 1:8",
+}
+
 # Readings the source serves apart that the print reads inside another of the day's, as
 # excerpts of a cento: (line, the source's citation) -> why. Not served, so each is read once.
 _MORNING_CENTO = ("the morning cento «Բ. 8 … վ. Զ. 11» (p471.058-061), which the day cites "

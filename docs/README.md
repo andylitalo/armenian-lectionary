@@ -25,7 +25,7 @@ that governs it.
 | [`sources/scan-pages.md`](sources/scan-pages.md) | Տօնացոյց, scan pp. 453–643 (page images) | Where a line id's page, the scanned PDF's, and the number printed on the page diverge in the 1915 Jerusalem printing: printed = scan − 4 on every numbered page, the 27 pages that print no number, and the two leaves scanned out of order. Other printings number pages differently (#89). |
 | [`sources/inferred-rules.md`](sources/inferred-rules.md) | Տօնացոյց, where it states no rule | Every rule the engine follows that the print does not print (IR-0 to IR-32; IR-8 and IR-19 withdrawn, IR-27 proposed): the rule, why it is not printed, its basis in the book and outside it, where it is applied, what would overturn it, and its status. |
 | [`sources/unresolved-conflicts.md`](sources/unresolved-conflicts.md) | Տօնացոյց, the Օրացոյցներ, the Ճաշոց, the Companion, sacredtradition.am | The questions the print leaves open and the sources answer differently, each with the print's text, every source's practice, what is served and what would settle it; and the engine's departures from each source, case by case. |
-| [`sources/basis-design.md`](sources/basis-design.md) | Տօնացոյց, its registers and the inferred rules | Design (#81, 3.1.0; nothing built): the `status`, `rules` and `lines` of each `Services` item, `correction` beside `printed`, and the day's `Basis`. |
+| [`sources/basis-design.md`](sources/basis-design.md) | Տօնացոյց, its registers and the inferred rules | Design (#81, 3.1.0; built): the `status`, `rules` and `lines` of each `Services` item, `correction` beside `printed`, and the day's `Basis`. |
 | [`sources/calendar-checks.md`](sources/calendar-checks.md) | the official Օրացոյցներ | The targeted calendar checks behind 2.2.0's decisions and several inferred rules. |
 | [`sources/traditions-design.md`](sources/traditions-design.md) | the official Օրացոյցներ; the Տօնացոյց and Ճաշոց printings | Design (3.1.0; nothing built): the `see` parameter, a see's calendar served over the default, projection by year type, and the reserved `books`. |
 | [`sources/tonatsooyts-reading-services.md`](sources/tonatsooyts-reading-services.md) | Տօնացոյց, Vol. I, pp. 457–551 (Phase 11 OCR, with line ids) | Which service each reading belongs to (3.0.0, issue #80): the `service`, `part` and `hour` fields, the test that separates a service from a part, the vocabulary and its English names, readings the book says are "the morning's" (and what "Book" covers there), the seven readings the print appoints that are not scripture (served by reference in `NonScriptureReadings` and as `Services` items; #135), and the mapping to clients. |
@@ -106,8 +106,10 @@ and one per reading a rubric reads again; since 3.1.0, one per psalm sung (`item
 | `day` | the line that opens its printed day |
 | `service`, `part`, `hour` | the service id, the part id (empty if none) and the hour, from [`service-catalog.tsv`](sources/service-catalog.tsv) |
 | `rubric`, `part_rubric` | the line that sets the service and hour, and the line that sets the part |
-| `rule` | what sets the service, served as `basis`: `rubric` (a service word or a stated gathering), `office_items` (morning-office items, no service word: IR-13), `default` (a Liturgy's readings with no rubric: IR-14), `reread` (a rubric that reads another service's readings again), `carried` (a psalm row only: a psalm a rubric carries to other days, served as `rubric`), `inferred` (a psalm row only: an inferred rule names the psalm, IR-28) |
+| `basis` | what sets the service, served as `basis`: `rubric` (a service word or a stated gathering), `office_items` (morning-office items, no service word: IR-13), `default` (a Liturgy's readings with no rubric: IR-14), `reread` (a rubric that reads another service's readings again), `carried` (a psalm row only: a psalm a rubric carries to other days, served as `rubric`), `inferred` (a psalm row only: an inferred rule names the psalm, IR-28) |
 | `repeat_of` | for a `reread` row, or a reading printed twice in a day: the line of the reading read again |
+| `rules` | the inferred rules the row rests on, space-separated (`services.inferred_rules`, from the note; a psalm row adds IR-13 or IR-14 by its `basis`); served on the items' `rules`, but IR-16, IR-17 and IR-26 only on the items their passes move or add (#81) |
+| `correction` | `how status` where the row's served number is not the print's: `misprint printed`, `decided printed`, `decided inferred` or `misprint inferred` (`dev/print_pass/corrections.py`); served as `ReadingsRefs[i].correction` (#81) |
 | `note` | why, where a row needs it, and «inferred rule IR-n: …» for each inferred rule the row rests on; not served |
 | `item` | empty for a reading; `psalm` for a psalm row, whose `line` and `citation` are its [`psalm-cues.tsv`](sources/psalm-cues.tsv) row's (a `reread` or `carried` row: the rubric's line, and `repeat_of` the cue's) |
 | `at` | for a psalm row: `before LINE` or `after LINE`, the reading row of its day and service it is sung before (the first after the cue) or after (none after it: the last before it). `LINE` is a reading row's `line`, or `RUBRIC of LINE` for a reading a rubric reads again |
@@ -141,8 +143,9 @@ scripture:
 | `work`, `date` | the served `source`: `haysmavurk` or `chashots`, and the Յայսմաւուրք's day (`MM-DD`), empty for the Ճաշոց |
 | `ids` | the observance ids that pick out its day, `\|`-joined |
 | `service`, `part`, `basis` | where it is read, as on a `Services` item |
+| `rules` | the inferred rules the placement rests on (IR-13 for the Sons of Thunder's morning, IR-15 for Cyril's letter in the Andastan), served on the item's `rules` (#81) |
 | `after` | the printed citation of the service's reading it follows; empty for first. Not served: it sets the item's place in the group's `items` |
-| `lines`, `rubric` | the print's lines, and the line that sets the service; not served |
+| `lines`, `rubric` | the print's lines, and the line that sets the service; served on the item's `lines` (#81) |
 | `chashots` | the Ճաշոց PDF's lines, by id only; not served |
 | `kind`, `note` | `homily`, `letter`, `life` or `prophecy`, and the evidence; not served |
 
@@ -157,11 +160,30 @@ the Sunday morning office can read:
 | `citation`, `flags` | the citation served (the 1895's numbering) and its mid-verse flags, as in `print-alignment.tsv` |
 | `kjv`, `kjv_fit`, `ne`, `ne_fit` | its ranges and fits in the KJV's and Nor Ejmiatsin's numbering, as in `print-alignment.tsv`; checked against that register's entries |
 | `source` | the book that prints the passage: `zhamagirk`, or `tonatsooyts` where the Ժամագիրք prints none; served |
-| `lines` | where that book prints the passage, in the 1915 PDF's line ids (the Ժամագիրք's from the research OCR); served as `text_lines` |
+| `lines` | where that book prints the passage, in the 1915 PDF's line ids (the Ժամագիրք's from the research OCR; a range across pages names both, `p279.061-p280.055`); served as `text_lines` |
 | `tonatsooyts` | where the Տօնացոյց prints the same span; not served |
 | `days` | the Sundays it is read on; not served |
-| `basis`, `rules` | the `basis` of its items (`inferred` or `rubric`) and the inferred rules any of its days rest on (the Healing rows name IR-32, where it gives way); `rules` not served |
+| `basis`, `rules` | the `basis` of its items (`inferred` or `rubric`) and the inferred rules any of its days rest on (the Healing rows name IR-32, where it gives way); `rules` is served on the items but IR-31 (added on Pentecost by date) and IR-32 (a day-level `Basis` entry only; `office_gospels.NOT_ON_ITEMS`) (#81) |
 | `note` | the evidence, and where the Companion differs; not served |
+
+[`basis-cases.tsv`](sources/basis-cases.tsv) (#81), reviewed by hand, has one row per case
+a `Basis` entry can name:
+
+| Column | Meaning |
+|---|---|
+| `case` | the served id: `IR-n.<slug>`, `print.<slug>` or `conflict.<slug>`; never changes |
+| `rule`, `kind`, `status`, `about` | the rule (`IR-n`, empty for `print` and `conflict`), `print`, `rule` or `conflict`, the served `status` (`printed`, `inferred` or `provisional`; empty for `conflict`) and what the case decides (`readings`, `citation`, `services`, `fast`, `observances`) |
+| `ref` | for `print`: the rule whose printed tier it is (empty: none); for `conflict`: the `unresolved-conflicts.md` section; for `rule`: empty |
+| `lines` | the case's own print lines, space-separated (a day adds its own; may be empty, where every line is the day's) |
+| `days` | the days it is served on in 1924–2532 (`python -m dev.print_pass.basis --days`); not served, held by `tests/test_basis.py` |
+| `en`, `hy` | the served `text`; `hy` is empty today, and the response serves `en` with `text_language: "en"` |
+| `note` | why, and the evidence; not served |
+
+[`second_volume_feast_rows.tsv`](sources/second_volume_feast_rows.tsv) (#81) has one row per
+Second Volume row of February 14, April 7, September 8, November 21, December 9, 23 and 29 in
+each year type: `taregir`, `easter_md`, `parity`, `date`, `weekday` (keyed as
+`second_volume_laydown.tsv`), `line_ids` (the row's lines in the 1915 PDF) and `note`. Line ids
+only; `Basis` cites them.
 
 ### Per-year observance tables
 

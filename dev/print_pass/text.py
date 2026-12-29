@@ -189,6 +189,14 @@ MISPRINTS = {
     "p549.038": ("St. Paul's Epistle to the Hebrews 7.20-8.13", "St. Paul's Epistle to the Hebrews 7.26-8.13"),
 }
 
+# The status of each misprint's correction (#81, ``ReadingsRefs[i].correction``): ``printed``
+# where the print's own words settle the number, as for every row of MISPRINTS but these,
+# whose correction another book settles or which the errata infers: line -> why.
+INFERRED_MISPRINTS = {
+    "p518.016": "errata section 1: inferred from the print's own evidence, not seen; the "
+                "words close 25:1 too, and the Ճաշոց reads 15:34-35 and 25:1",
+}
+
 NUMERALS = "ԱԲԳԴԵԶԷԸԹԺԻԼԽԾԿՀՁՂՃՄՅՆՇՈՉՊՋՌ"
 _LINE = re.compile(r"^(p\d{3}\.\d{3})\t([^\t]*)(?:\t(.*))?$")
 
