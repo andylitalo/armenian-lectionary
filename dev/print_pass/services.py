@@ -96,7 +96,7 @@ from dataclasses import dataclass, replace
 from armenian_lectionary.book_names import served_citation
 
 from . import __main__ as cli
-from . import serve
+from . import corrections, serve
 from .text import MISPRINTS, PrintText, bookwide_path, from_lines
 
 REGISTER = os.path.join(cli.REPO, "docs", "sources", "reading-services.tsv")
@@ -104,7 +104,7 @@ CATALOG = os.path.join(cli.REPO, "docs", "sources", "service-catalog.tsv")
 CATALOG_JSON = os.path.join(cli.REPO, "armenian_lectionary", "data", "service_catalog.json")
 SERVICES_JSON = os.path.join(cli.REPO, "armenian_lectionary", "data", "reading_services.json")
 COLUMNS = ("line", "citation", "day", "service", "part", "hour", "rubric", "part_rubric",
-           "rule", "repeat_of", "note", "item", "at")
+           "basis", "rules", "correction", "repeat_of", "note", "item", "at")
 CATALOG_COLUMNS = ("id", "kind", "hy", "en", "book", "note")
 FIRST_YEAR, LAST_YEAR = 1924, 2532
 
@@ -228,6 +228,10 @@ NOT_READINGS = {
     "p642.023": "the preface's example of how citations are shortened",
 }
 
+# Served citations no line of the print gives (``print-citations.tsv``'s row with no line),
+# read on an alias's line: their items cite no line (#81).
+UNPRINTED = frozenset({"1 Samuel 25.1"})
+
 # Served citations read on a printed line under another reading: citation -> lines.
 ALIASES: dict[str, tuple[str, ...]] = {
     "Song of Solomon 3.1-4": ("p509.024-025",),      # Nune and Mane, kept beside the print's
@@ -338,7 +342,8 @@ def ir16(ids, paired: list, extras: list) -> tuple[list, list]:
     first = next((IR16_FIRST_OFFICE[i] for i in sorted(ids) if i in IR16_FIRST_OFFICE),
                  None)
     if first is not None:
-        paired = [replace(r, service=first, part="", hour=None, rule="inferred")
+        paired = [replace(r, service=first, part="", hour=None, basis="inferred",
+                          rubric="", part_rubric="", rules=_moved(r.rules, "IR-16"))
                   if r is not None and r.day == IR16_FEAST_DAY and r.service != first
                   else r for r in paired]
     return paired, extras
@@ -415,12 +420,13 @@ def nine_days_psalms(rows: list[dict]) -> list[dict]:
     (``NINE_DAYS_PSALMS``)."""
     out = []
     for r in rows:
-        if r["rule"] in ("reread", "carried") or r["line"] not in NINE_DAYS_PSALMS:
+        if r["basis"] in ("reread", "carried") or r["line"] not in NINE_DAYS_PSALMS:
             continue
         # The morning sings the cue; the Midday sings it again by the feast's clause
         # «Սաղմոս եւ գիրք առաւօտեանն է» (p523.043-044): a reread of the morning's.
         out += [{**r, "service": svc, "part": "", "hour": "", "at": at,
-                 **({"rule": "reread", "repeat_of": r["line"]} if svc == "midday" else {})}
+                 "rubric": NINE_DAYS_RUBRIC, "part_rubric": "",
+                 **({"basis": "reread", "repeat_of": r["line"]} if svc == "midday" else {})}
                 for svc, at in NINE_DAYS_PSALMS[r["line"]]]
     return out
 
@@ -441,7 +447,8 @@ def nine_days(ids, paired: list, extras: list) -> tuple[list, list]:
                 raise ValueError(f"the nine-day rubric ({NINE_DAYS_RUBRIC}) does not repeat "
                                  f"{line} on {sorted(ids)}")
             r = replace(r, line=line, service=NINE_DAYS_SERVICE[line], part="", hour=None,
-                        reread=False, repeat_of="", rule="rubric")
+                        reread=False, repeat_of="", basis="rubric", rubric=NINE_DAYS_RUBRIC,
+                        part_rubric="", rules=_moved(r.rules))
         out.append(r)
     return out, extras
 
@@ -463,7 +470,10 @@ def ir17(ids, readings, paired: list, register: Register) -> list:
     if IR17_DAY not in ids or IR17_READING not in readings:
         return paired
     door = next(r for r in register.rows if r.line == IR17_DOOR_GOSPEL and not r.reread)
-    return [replace(door, citation=c, repeat_of="", rule="inferred")
+    # The reading still cites its own line, where the print gives it (p499.056).
+    own = next(r.line for r in register.rows if r.citation == IR17_READING and not r.reread)
+    return [replace(door, citation=c, repeat_of="", basis="inferred", correction="",
+                    rules=tuple(dict.fromkeys((*door.rules, "IR-17"))), own=own)
             if c == IR17_READING and r is None else r for c, r in zip(readings, paired)]
 
 
@@ -504,7 +514,8 @@ def ir26(ids, readings, paired: list, extras: list) -> tuple[list, list]:
                          f"{sorted(ids)}")
     last = len(readings) - 1
     again = [(replace(r, line=rubric, service="midday", part="", hour=None, reread=True,
-                      repeat_of=r.line, rule="inferred"), c, last)
+                      repeat_of=r.line, basis="inferred", rubric=rubric, part_rubric="",
+                      rules=_moved(r.rules, "IR-26"), correction=""), c, last)
              for c, r in zip(readings, paired)]
     return paired, extras + again
 
@@ -550,6 +561,40 @@ IR16_DAY_NAMES = {"palm_sunday": "Palm Sunday", "great_thursday": "Great Thursda
                   "resurrection_of_our_lord": "Easter"}
 
 
+# The rules a row's note names that only some of its days rest on: the passes above give
+# them to the entries they move or add (``ir16``, ``ir17``, ``ir26``), not the row itself.
+PASS_RULES = frozenset({"IR-16", "IR-17", "IR-26"})
+
+
+def served_rules(cell: str) -> tuple[str, ...]:
+    """The inferred rules every item of a register row rests on: its ``rules`` cell but
+    ``PASS_RULES``."""
+    return tuple(r for r in cell.split() if r not in PASS_RULES)
+
+
+def _moved(rules: tuple[str, ...], *added: str) -> tuple[str, ...]:
+    """A row's ``rules`` once a pass gives it another service or reads it again with no
+    part (so not IR-15's), with ``added``."""
+    return tuple(dict.fromkeys((*(r for r in rules if r != "IR-15"), *added)))
+
+
+def item_lines(own: str, rubric: str, part_rubric: str, part: str, day: str) -> list[str]:
+    """An item's ``lines`` (#81): the line that prints the reading, the rubric that sets
+    its service (or reads it again) and its part's, and the heading of its printed day, in
+    that order, each once."""
+    return list(dict.fromkeys(c for c in (own, rubric, part_rubric if part else "", day)
+                              if c))
+
+
+def row_lines(row: Row) -> list[str]:
+    """``item_lines`` of a register row as paired: a repeat cites the line it reads again.
+    A citation no line prints (1 Samuel 25.1, read on its alias's line) cites none."""
+    if not row.reread and row.citation in UNPRINTED:
+        return []
+    own = row.repeat_of if row.reread else (row.own or row.line)
+    return item_lines(own, row.rubric, row.part_rubric, row.part, row.day)
+
+
 def _either(names: list[str]) -> str:
     return ", ".join(names[:-1]) + " or " + names[-1]
 
@@ -562,10 +607,10 @@ def inferred_rules(row: dict, part_by_ir15: bool = False) -> list[tuple[str, str
     ``part_by_ir15``: the row is a reading of a part (a procession, a requiem) that the
     draft's ``andastan`` event leaves in that part (``Assigned.part_by_ir15``)."""
     out = []
-    reread = row["rule"] == "reread"
-    if row["rule"] == "office_items":
+    reread = row["basis"] == "reread"
+    if row["basis"] == "office_items":
         out.append(("IR-13", "the service"))
-    elif row["rule"] == "default":
+    elif row["basis"] == "default":
         out.append(("IR-14", "the service"))
     if row["part"] == "blessing_of_the_fields" and row["line"] not in ANDASTAN_PRINTED:
         out.append(("IR-15", "the part"))
@@ -808,12 +853,12 @@ def draft(pt: PrintText | None = None) -> list[dict]:
     for c, a in zip(cells, got):
         rows.append({"line": c, "citation": citation[c], "day": a.day, "service": a.service,
                      "part": a.part, "hour": _hour(a.hour), "rubric": a.rubric,
-                     "part_rubric": a.part_rubric if a.part else "", "rule": a.basis,
+                     "part_rubric": a.part_rubric if a.part else "", "basis": a.basis,
                      "repeat_of": "", "note": ""})
     by_line = {r["line"]: r for r in rows}
     for line, d in DECIDED.items():
         by_line[line].update(d)
-        by_line[line]["rule"] = "decided"
+        by_line[line]["basis"] = "decided"
     # A reading printed twice in one day: the second is a repeat of the first.
     seen: dict[tuple[str, str], str] = {}
     for r in sorted(rows, key=lambda r: _ordinal(_start(r["line"]))):
@@ -825,16 +870,20 @@ def draft(pt: PrintText | None = None) -> list[dict]:
     for (rubric, line, svc, part, hour, note), a in zip(rereads, got[len(cells):]):
         rows.append({"line": rubric, "citation": by_line[line]["citation"], "day": a.day,
                      "service": svc, "part": part, "hour": _hour(hour), "rubric": rubric,
-                     "part_rubric": rubric if part else "", "rule": "reread",
+                     "part_rubric": rubric if part else "", "basis": "reread",
                      "repeat_of": line, "note": note})
+    fixed = corrections.corrections()
     for r in rows:
+        irs = inferred_rules(r, r["line"] in kept)
         r["note"] = "; ".join(([r["note"]] if r["note"] else [])
-                              + [f"inferred rule {ir}: {what}"
-                                 for ir, what in inferred_rules(r, r["line"] in kept)])
+                              + [f"inferred rule {ir}: {what}" for ir, what in irs])
+        r["rules"] = " ".join(dict.fromkeys(ir for ir, _ in irs))
+        r["correction"] = ("" if r["basis"] == "reread"
+                           else corrections.cell(fixed, r["line"], r["citation"]))
         r["item"] = r["at"] = ""
     offsets = {c: _offset(pt, c, printed.get(c)) for c in cells}
     rows += psalm_rows(pt, evs, rows, offsets)
-    return sorted(rows, key=lambda r: (_ordinal(_start(r["line"])), r["rule"] in
+    return sorted(rows, key=lambda r: (_ordinal(_start(r["line"])), r["basis"] in
                                        ("reread", "carried"),
                                        _ordinal(_start(r["repeat_of"])) if r["repeat_of"]
                                        else 0, r["item"] == "psalm"))
@@ -879,7 +928,7 @@ def psalm_rows(pt: PrintText, evs: list[Event], rows: list[dict],
     for r in rows:
         if r["line"] in NO_ENTRY:
             continue
-        if r["rule"] == "reread":     # read again at its rubric, in the order of its lines
+        if r["basis"] == "reread":     # read again at its rubric, in the order of its lines
             o, n = pt.start_of(_start(r["line"])), _ordinal(_start(r["repeat_of"]))
         else:
             o, n = offsets[r["line"]], 0
@@ -902,17 +951,19 @@ def psalm_rows(pt: PrintText, evs: list[Event], rows: list[dict],
         row = {"line": r["line"], "citation": r["citation"], "day": a.day,
                "service": a.service, "part": a.part, "hour": _hour(a.hour),
                "rubric": a.rubric, "part_rubric": a.part_rubric if a.part else "",
-               "rule": a.basis, "repeat_of": "", "note": "", "item": "psalm", "at": anchor}
+               "basis": a.basis, "rules": "", "correction": "", "repeat_of": "", "note": "",
+               "item": "psalm", "at": anchor}
         # The Andastan's bounds are IR-15's for a psalm as for a reading.
         rules = [(ir, what) for ir, what in inferred_rules(row) if ir == "IR-15"]
         if r["line"] in INFERRED_PSALM_ROWS:
-            row["rule"] = "inferred"
+            row["basis"] = "inferred"
             rules.append(INFERRED_PSALM_ROWS[r["line"]])
         row["note"] = "; ".join(f"inferred rule {ir}: {what}" for ir, what in rules)
+        row["rules"] = " ".join(dict.fromkeys(ir for ir, _ in rules))
         out.append(row)
         placed.append((at, r, row))
     rereads = {r["line"]: r for r in sorted(
-        (r for r in rows if r["rule"] == "reread"),
+        (r for r in rows if r["basis"] == "reread"),
         key=lambda r: -_ordinal(_start(r["repeat_of"])))}
     for rubric, svc in PSALM_REREADS.items():
         first = rereads[rubric]
@@ -932,11 +983,12 @@ def psalm_rows(pt: PrintText, evs: list[Event], rows: list[dict],
             out.append({"line": rubric, "citation": r["citation"], "day": first["day"],
                         "service": first["service"], "part": first["part"],
                         "hour": first["hour"], "rubric": rubric,
-                        "part_rubric": first["part_rubric"], "rule": "reread",
+                        "part_rubric": first["part_rubric"], "basis": "reread",
+                        "rules": first["rules"], "correction": "",
                         "repeat_of": cue, "note": first["note"], "item": "psalm",
                         "at": f"before {rubric} of {first['repeat_of']}"})
     for day in CARRIED_DAYS:
-        evening = [x for _, x in by_day.get((day, "evening"), []) if x["rule"] != "reread"]
+        evening = [x for _, x in by_day.get((day, "evening"), []) if x["basis"] != "reread"]
         own = [row for _, r, row in placed if row["day"] == day
                and row["service"] == "evening" and r["kind"] == "psalm"]
         if not evening or own:
@@ -949,8 +1001,8 @@ def psalm_rows(pt: PrintText, evs: list[Event], rows: list[dict],
                 out.append({"line": CARRIED_RUBRIC, "citation": r["citation"], "day": day,
                             "service": "evening", "part": anchor["part"],
                             "hour": anchor["hour"], "rubric": CARRIED_RUBRIC,
-                            "part_rubric": anchor["part_rubric"], "rule": "carried",
-                            "repeat_of": line,
+                            "part_rubric": anchor["part_rubric"], "basis": "carried",
+                            "rules": "", "correction": "", "repeat_of": line,
                             "note": "«Մինչեւ ցՀամբարձումն շաբաթ երեկոյեան սաղմոսքն սոքա են»",
                             "item": "psalm", "at": f"before {anchor_name(anchor)}"})
     return out
@@ -960,9 +1012,9 @@ def anchor_name(row) -> str:
     """How a psalm row's ``at`` names a reading row: its line, and for a row reading
     another again, «RUBRIC of LINE»."""
     if isinstance(row, dict):
-        line, rule, of = row["line"], row["rule"], row["repeat_of"]
+        line, rule, of = row["line"], row["basis"], row["repeat_of"]
     else:
-        line, rule, of = row.line, row.rule, row.repeat_of
+        line, rule, of = row.line, row.basis, row.repeat_of
     return f"{line} of {of}" if rule == "reread" else line
 
 
@@ -1026,7 +1078,12 @@ class Row:
     reread: bool
     ordinal: int
     repeat_of: str
-    rule: str
+    basis: str
+    rubric: str = ""
+    part_rubric: str = ""
+    rules: tuple[str, ...] = ()     # the inferred rules its items rest on (served)
+    correction: str = ""            # the register's ``correction`` cell: "how status"
+    own: str = ""                   # the line that prints it, where that is not ``line``
 
 
 class Register:
@@ -1037,8 +1094,10 @@ class Register:
         self.psalm_rows = [r for r in rows if r.get("item") == "psalm"]
         rows = [r for r in rows if not r.get("item")]
         self.rows = [Row(i, r["line"], r["citation"], r["day"], r["service"], r["part"],
-                         int(r["hour"]) if r["hour"] else None, r["rule"] == "reread",
-                         _ordinal(_start(r["line"])), r["repeat_of"], r["rule"])
+                         int(r["hour"]) if r["hour"] else None, r["basis"] == "reread",
+                         _ordinal(_start(r["line"])), r["repeat_of"], r["basis"],
+                         r["rubric"], r["part_rubric"], served_rules(r["rules"]),
+                         r["correction"])
                      for i, r in enumerate(rows)]
         stands: dict[str, set[str]] = defaultdict(set)
         with open(cli.TABLE, encoding="utf-8", newline="") as f:
@@ -1051,7 +1110,7 @@ class Register:
         for citation, lines in ALIASES.items():
             for line in lines:
                 stands[line].add(citation)
-        source = {(r["line"], r["repeat_of"] if r["rule"] == "reread" else ""): r
+        source = {(r["line"], r["repeat_of"] if r["basis"] == "reread" else ""): r
                   for r in rows}
         self.by_citation: dict[str, list[Row]] = defaultdict(list)
         self.stands: dict[int, set[str]] = {}
@@ -1192,11 +1251,46 @@ def paired_days(days: dict, register: Register | None = None, rows: dict | None 
     return out
 
 
-def _value(row: Row | None) -> dict | None:
+def _value(row: Row | None, citation: str | None = None) -> dict | None:
+    """A row's assignment as ``reading_services.json`` serves it on an entry reading
+    ``citation``: with ``correction`` where the row corrects the print's number of it."""
     if row is None:
         return None
-    return {"service": row.service, "part": row.part or None, "hour": row.hour,
-            "basis": row.rule}
+    out = {"service": row.service, "part": row.part or None, "hour": row.hour,
+           "basis": row.basis, "rules": list(row.rules), "lines": row_lines(row)}
+    if row.correction and not row.reread and citation is not None:
+        found = _correction(row, citation)
+        if found:
+            out["correction"] = found
+    return out
+
+
+def _correction(row: Row, citation: str) -> dict | None:
+    """The served ``correction`` of ``citation`` read on a row (``corrections.py``): the
+    register cell says the row has one, and it must agree with the registers it is drawn
+    from. A citation the row stands for that is not the corrected one has none."""
+    if corrections.cell(_CORRECTIONS, row.line, row.citation) != row.correction:
+        raise ValueError(f"{row.line}: the register's correction {row.correction!r} is not "
+                         "the registers'; redraft reading-services.tsv")
+    return _CORRECTIONS.get((row.line, citation))
+
+
+class _Corrections(dict):
+    """``corrections.corrections()``, read once, when first asked."""
+    def _load(self):
+        if not self:
+            self.update(corrections.corrections())
+
+    def get(self, key, default=None):
+        self._load()
+        return super().get(key, default)
+
+    def items(self):
+        self._load()
+        return super().items()
+
+
+_CORRECTIONS = _Corrections()
 
 
 def _entries(readings, paired, extras) -> list:
@@ -1206,7 +1300,7 @@ def _entries(readings, paired, extras) -> list:
         after[anchor].append((None, citation, {**_value(row), **where}))
     out = list(after[-1])
     for i, (c, row) in enumerate(zip(readings, paired)):
-        out.append((i, c, _value(row)))
+        out.append((i, c, _value(row, c)))
         out.extend(after[i])
     return out
 
@@ -1219,7 +1313,7 @@ def _row_entries(readings, paired, extras) -> list:
         after[anchor].append((None, citation, _value(row), row))
     out = list(after[-1])
     for i, (c, row) in enumerate(zip(readings, paired)):
-        out.append((i, c, _value(row), row))
+        out.append((i, c, _value(row, c), row))
         out.extend(after[i])
     return out
 
@@ -1275,16 +1369,19 @@ def psalm_projection(rows: dict, register: Register) -> list[dict]:
                 c, nth, svc = keyed[name]
                 if svc != r["service"]:
                     continue
-                line = r["repeat_of"] if r["rule"] in ("reread", "carried") else r["line"]
+                line = r["repeat_of"] if r["basis"] in ("reread", "carried") else r["line"]
                 key = json.dumps({"psalm": ids_of[(line, r["citation"])],
                                   "service": r["service"], "part": r["part"] or None,
-                                  "basis": "rubric" if r["rule"] == "carried" else r["rule"],
+                                  "basis": "rubric" if r["basis"] == "carried" else r["basis"],
+                                  "rules": list(served_rules(r["rules"])),
+                                  "lines": item_lines(line, r["rubric"], r["part_rubric"],
+                                                      r["part"], r["day"]),
                                   "at": [c, nth], "where": where}, ensure_ascii=False,
                                  sort_keys=True)
                 occ[key].append(frozenset(kind[1]))
                 # A carried psalm is sung after the day's own before the same reading
                 # (the Saturday's Մեսեդի, then the dismissal's psalm).
-                order.setdefault(key, (r["rule"] == "carried", n))
+                order.setdefault(key, (r["basis"] == "carried", n))
                 mine.add(key)
         placed[kind] = mine
     out = []

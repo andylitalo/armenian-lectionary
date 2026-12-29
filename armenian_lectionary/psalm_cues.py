@@ -27,9 +27,9 @@ import os
 _DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 PSALM_CUES_PATH = os.path.join(_DATA, "psalm_cues.json")
 
-# The keys of a served entry, in order: ReadingsRefs' keys, then the three of its own.
+# The keys of a served entry, in order: ReadingsRefs' keys, then the two of its own.
 _KEYS = ("book", "start_chapter", "start_verse", "end_chapter", "end_verse", "citation",
-         "printed", "kind", "ranges", "mid_verse", "alignment", "extent", "cue")
+         "printed", "correction", "kind", "ranges", "mid_verse", "alignment", "extent", "cue")
 
 
 class PsalmCues:
@@ -42,6 +42,8 @@ class PsalmCues:
         self.ir9_days: str = ir9.get("days", "")
         self.ir9_weekdays: dict[int, str] = {int(k): v
                                              for k, v in ir9.get("weekdays", {}).items()}
+        # The rubric IR-9 reads («սաղմոս ըստ աւուր պատշաճին», p549.037; #81), or None.
+        self.ir9_rubric: str | None = ir9.get("rubric")
 
     @classmethod
     def load(cls, path: str = PSALM_CUES_PATH) -> "PsalmCues":
@@ -61,7 +63,8 @@ class PsalmCues:
         """The ``Psalms`` entry of ``psalm_id``, its ``alignment`` in ``language``'s
         numbering (``en``: the KJV's, ``hy``: Nor Ejmiatsin's)."""
         e = self.entries[psalm_id]
-        out = {**e, "alignment": (e.get("alignment") or {}).get(language)}
+        out = {"correction": None, **e,
+               "alignment": (e.get("alignment") or {}).get(language)}
         return {k: out[k] for k in _KEYS}
 
     def ir9_psalm(self, observance_ids, weekday: int) -> str | None:

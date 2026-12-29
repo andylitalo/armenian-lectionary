@@ -15,8 +15,12 @@ numbering), its mid-verse ``flags`` and its ranges in the KJV's and Nor Ejmiatsi
 1915 PDF prints it: the Ժամագիրք's scans 179-452, or the Տօնացոյց's; served as
 ``text_lines``),
 ``tonatsooyts`` (where the Տօնացոյց prints the same span), the ``days`` it is read on, the
-``basis`` of its items and its ``rules``, the inferred rules any of its days rest on. ``tonatsooyts``, ``days``,
-``rules`` and ``note`` are evidence and are not served.
+``basis`` of its items and its ``rules``, the inferred rules any of its days rest on.
+``tonatsooyts``, ``days`` and ``note`` are evidence and are not served. Since 3.1.0 (#81)
+``rules`` is served on the items, but IR-31, which the engine adds on Pentecost by date,
+and IR-32, a day's ``Basis`` entry where it withholds the Healing Gospel
+(``NOT_ON_ITEMS``); an item's ``lines`` are its ``text_lines`` and the line that sets its
+slot (``SLOT_LINES``).
 
 The Ժամագիրք line ids (``p304.010``) are those of the research OCR,
 ``grabar-ocr/runs/zhamagirk_survey/root/data/verified_lines``: two engines, no reviewed
@@ -109,6 +113,19 @@ CROSS = {
 # is the morning song's; the psalm item Ps 109.3 «Սաղմոս ՃԹ. կցորդ՝ Ի վայելչութիւն» comes
 # later there (p457.045-046), and right after the morning song on January 13 (p459.058-059):
 # on both days the Myrrhbearers' item, inserted right after the reading, precedes it.
+# The line that sets each office Gospel's slot, served after its ``text_lines`` as its
+# item's ``lines`` (#81): the Healing Gospel's rubric «Յաւուրս կիւրակէից աստ ընթերցեալ
+# լինի աւետարան բժշկութեան» (p304.010-012); for the Myrrhbearers', which no rubric reads
+# each Sunday (IR-29), the heading of the hymn that opens its order, «Երգ իւղաբերից
+# աւետարանին» (p278.001). Research-OCR ids, which may move by a line or two.
+SLOT_LINES = {"myrrhbearers": "p278.001", "healing": "p304.010-012"}
+
+# The rules of a row's ``rules`` cell its items do not carry (#81): IR-31 decides a day,
+# Pentecost, not a form, so the engine adds it on Pentecost only, by date (the resurrection
+# rows also serve Easter+21); IR-32 decides where the Healing Gospel is not read, so it is a
+# day's ``Basis`` entry, never on an item.
+NOT_ON_ITEMS = frozenset({"IR-31", "IR-32"})
+
 MYRRHBEARERS_AFTER = {
     "eve_of_the_nativity": "Luke 1.26-38",
     "nativity_and_theophany": "Luke 2.15-20",
@@ -277,7 +294,11 @@ def projection(rows: list[dict] | None = None) -> dict:
             "myrrhbearers": myrrh,
             "healing": {str(k): by[("healing", "whole", ev)] for ev, k in TONE_CLASS.items()},
             "healing_yields_to": sorted((*DOMINICAL, *CROSS)),
-            "myrrhbearers_after": MYRRHBEARERS_AFTER}
+            "healing_yields_by_ir32": sorted(CROSS),
+            "myrrhbearers_after": MYRRHBEARERS_AFTER,
+            "item_rules": {r["id"]: [x for x in r["rules"].split() if x not in NOT_ON_ITEMS]
+                           for r in rows},
+            "slot_lines": SLOT_LINES}
 
 
 def render_json(data: dict) -> str:
@@ -292,7 +313,10 @@ def render_json(data: dict) -> str:
     for key in ("myrrhbearers", "healing"):
         out.append(json.dumps(key) + ": " + json.dumps(data[key], ensure_ascii=False) + ",")
     out.append('"healing_yields_to": ' + json.dumps(data["healing_yields_to"]) + ",")
-    out.append('"myrrhbearers_after": ' + json.dumps(data["myrrhbearers_after"]))
+    out.append('"healing_yields_by_ir32": ' + json.dumps(data["healing_yields_by_ir32"]) + ",")
+    out.append('"myrrhbearers_after": ' + json.dumps(data["myrrhbearers_after"]) + ",")
+    out.append('"item_rules": ' + json.dumps(data["item_rules"]) + ",")
+    out.append('"slot_lines": ' + json.dumps(data["slot_lines"]))
     out.append("}")
     return "\n".join(out) + "\n"
 

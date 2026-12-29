@@ -196,6 +196,9 @@ WHOLE_BY_RUBRIC = {
 # fast's lines.
 IR9_LINES = {0: "p543.055", 1: "p543.062", 2: "p543.070", 3: "p543.076", 4: "p543.082"}
 IR9_DAY_PREFIX = "nativity_fast_day_"
+# The Nativity fast's rubric IR-9 reads, «սաղմոս ըստ աւուր պատշաճին» (the register's
+# declined row p549.037#0): served in the IR-9 psalm's ``lines`` (#81), after the cue's.
+IR9_RUBRIC = "p549.037"
 
 
 # --------------------------------------------------------------------------- the 1895 psalter
@@ -1121,11 +1124,30 @@ def _spans(citation: str) -> dict:
             "end_verse": v2}
 
 
+# The served correction of a renumbered cue (#81, ``Psalms[i].correction``): ``how``
+# ``misprint``, ``status`` ``printed`` for every one of P1-P12, since the cue's own words
+# (or, for P2, P10 and P11, the print's own course of psalms) settle the number; the
+# register's row is the evidence.
+RENUMBERED_STATUS = "printed"
+CUES_REF = "docs/sources/psalm-cues.tsv"
+
+
+def correction(row: dict) -> dict | None:
+    """The ``correction`` of a row's entry: on the first psalm of a cue whose number the
+    print gives wrongly (``RENUMBERED``), the number as printed read as a psalm; else
+    None."""
+    if row["line"].split("-")[0] not in RENUMBERED or not row["id"].endswith("#1"):
+        return None
+    return {"how": "misprint", "status": RENUMBERED_STATUS,
+            "as_printed": f"Psalms {T.numeral(row['number'])}", "lines": [row["line"]],
+            "ref": CUES_REF}
+
+
 def entry(row: dict) -> dict:
     """A row's ``Psalms`` entry, with ``alignment`` per language (``{"en", "hy"}``)."""
     span = _spans(row["citation"])
     return {**span, "citation": row["citation"], "printed": row["printed"],
-            "ranges": [span], "mid_verse": [f for f in ("start", "end", "inner")
+            "correction": correction(row), "ranges": [span], "mid_verse": [f for f in ("start", "end", "inner")
                                             if f in row["mid_verse"].split(",")],
             "alignment": {"en": _ranges(row["kjv"], "kjv", row["kjv_fit"]),
                           "hy": _ranges(row["ne"], "ne", row["ne_fit"])},
@@ -1141,7 +1163,7 @@ def ir9(rows: list[dict]) -> dict:
 def projection(rows: list[dict] | None = None) -> dict:
     rows = read() if rows is None else rows
     return {"psalms": {r["id"]: entry(r) for r in served_rows(rows)},
-            "ir9": {"days": IR9_DAY_PREFIX, "weekdays": ir9(rows)}}
+            "ir9": {"days": IR9_DAY_PREFIX, "weekdays": ir9(rows), "rubric": IR9_RUBRIC}}
 
 
 def render_json(data: dict) -> str:

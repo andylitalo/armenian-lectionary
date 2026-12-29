@@ -30,6 +30,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 from . import alignment as _alignment
+from .basis import BasisCases, rule_number
 from .book_names import served_citation, served_head, source_citation
 from .observance_catalog import ObservanceCatalog
 from .observance_name import OBSERVANCE_SEP, ObservanceName
@@ -3612,7 +3613,8 @@ def _build_readings_refs(readings_list: list) -> list:
 
 
 def _readings_refs(readings_list: list, printed: Optional[list] = None,
-                   aligned: Optional[list] = None, language: str = "en") -> list:
+                   aligned: Optional[list] = None, language: str = "en",
+                   corrections: Optional[list] = None) -> list:
     """``ReadingsRefs``: :func:`_build_readings_refs` with each entry's ``kind``, the kind of
     its first range's book. One entry per ``ReadingsList`` entry, in its order.
 
@@ -3623,13 +3625,15 @@ def _readings_refs(readings_list: list, printed: Optional[list] = None,
     is ``None``."""
     printed = readings_list if printed is None else printed
     aligned = [None] * len(readings_list) if aligned is None else aligned
+    corrections = [None] * len(readings_list) if corrections is None else corrections
     col = _alignment.LANGUAGE_COLUMNS[language]
     return [{**{k: ref[k] for k in (*_SPAN_KEYS, "citation")},
-             "printed": p,
+             "printed": p, "correction": c,
              "kind": _reading_kind(ref["book"]), "ranges": ref["ranges"],
              "mid_verse": a.mid_verse if a else None,
              "alignment": a.targets[col] if a else None}
-            for ref, p, a in zip(_build_readings_refs(readings_list), printed, aligned)]
+            for ref, p, a, c in zip(_build_readings_refs(readings_list), printed, aligned,
+                                    corrections)]
 
 
 # Which service each reading is read in, from the printed Տօնացոյց's rubrics (#80); see
@@ -3697,6 +3701,16 @@ def _named(kind: str, sid, language: str):
     return {"id": sid, "name": entry.get(language) or entry.get("en") or sid}
 
 
+def _item(kind: str, index, part, basis, rules=None, lines=None) -> dict:
+    """A ``Services`` item: ``{"type", "index", "part", "basis", "status", "rules",
+    "lines"}``. ``rules`` and ``lines`` (3.1.0, #81) are lists, ``None`` where the data have
+    none (a reading no rule gives a service, a thin install); ``status`` is set last, by
+    :func:`_serve_basis`, from ``rules`` and the entry's ``correction``."""
+    return {"type": kind, "index": index, "part": part, "basis": basis, "status": None,
+            "rules": None if rules is None else list(rules),
+            "lines": None if lines is None else list(lines)}
+
+
 def _services(readings_list: list, observance_ids: list, language: str,
               entries: Optional[list] = None) -> tuple:
     """``(Services, NonScriptureReadings)``. ``Services`` is the day's services as the
@@ -3738,11 +3752,11 @@ def _services(readings_list: list, observance_ids: list, language: str,
         out.append({
             **named,
             "hour": g.hour,
-            "items": [{"type": "reading",
-                       "index": e.index,
-                       "part": _named("parts", e.assignment and e.assignment.part,
-                                      language),
-                       "basis": e.assignment and e.assignment.basis}
+            "items": [_item("reading", e.index,
+                            _named("parts", e.assignment and e.assignment.part, language),
+                            e.assignment and e.assignment.basis,
+                            e.assignment and e.assignment.rules,
+                            e.assignment and e.assignment.lines)
                       for e in g.entries],
         })
     return out, _place_non_scripture(out, readings_list, observance_ids, language)
@@ -3776,8 +3790,8 @@ def _place_non_scripture(services: list, readings_list: list, observance_ids: li
         if group is None:
             group = {**_named("services", p.service, language), "hour": None, "items": items}
             services.insert(_new_group_place(services, p.service), group)
-        items.insert(at, {"type": "non_scripture_reading", "index": len(listed),
-                          "part": _named("parts", p.part, language), "basis": p.basis})
+        items.insert(at, _item("non_scripture_reading", len(listed),
+                               _named("parts", p.part, language), p.basis, p.rules, p.lines))
         listed.append(_NON_SCRIPTURE_READINGS.item(p.id, "en"))
     return listed
 
@@ -3817,9 +3831,8 @@ def _serve_psalms(services: list, readings_list: list, observance_ids: list,
     after_placed: set = set()
     sung: list = []     # (item, psalm id)
 
-    def psalm_item(psalm_id, part, basis):
-        it = {"type": "psalm", "index": None, "part": _named("parts", part, language),
-              "basis": basis}
+    def psalm_item(psalm_id, part, basis, rules, lines):
+        it = _item("psalm", None, _named("parts", part, language), basis, rules, lines)
         sung.append((it, psalm_id))
         return it
 
@@ -3839,14 +3852,24 @@ def _serve_psalms(services: list, readings_list: list, observance_ids: list,
             at += 1
             while at < len(items) and id(items[at]) in after_placed:
                 at += 1
-        it = psalm_item(p.psalm, p.part, p.basis)
+        it = psalm_item(p.psalm, p.part, p.basis, p.rules, p.lines)
+        # The reading it is sung next to, for a rule that reads that reading on the day
+        # (_serve_basis, which removes the key).
+        it[_SUNG_AT] = entries[p.entry].index
         if p.where == "after":
             after_placed.add(id(it))
         items.insert(at, it)
     ir9 = _PSALM_CUES.ir9_psalm(observance_ids, weekday)
     midday = next((g for g in services if g["id"] == "midday"), None)
     if ir9 and midday and not any(it["type"] == "psalm" for it in midday["items"]):
-        midday["items"].insert(0, psalm_item(ir9, None, "inferred"))
+        # Its lines (#81): the cue where the print gives it, the rubric IR-9 reads, and the
+        # heading of the day its Midday's readings are printed under.
+        first = next((it for it in midday["items"] if it["type"] == "reading"), None)
+        day = first["lines"][-1:] if first and first["lines"] else []
+        lines = (None if first is None or first["lines"] is None else
+                 [ir9.split("#")[0], *([_PSALM_CUES.ir9_rubric] if _PSALM_CUES.ir9_rubric
+                                       else []), *day])
+        midday["items"].insert(0, psalm_item(ir9, None, "inferred", ("IR-9",), lines))
     # Index by first appearance in the day's order, one per psalm entry (cue): a rubric's
     # reread of another service's psalm keeps its index; a cue printed again is its own.
     index: dict = {}
@@ -3889,7 +3912,7 @@ def _serve_office_gospels(services: list, readings_list: list, observance_ids: l
         services.insert(_new_group_place(services, "morning"), group)
     listed = []
     for p in found:
-        it = {"type": "office_gospel", "index": len(listed), "part": None, "basis": p.basis}
+        it = _item("office_gospel", len(listed), None, p.basis, p.rules, p.lines)
         if p.where == "last":
             place = len(group["items"])
         elif p.after is None:
@@ -4103,6 +4126,162 @@ def _serve_book_names(result: dict) -> dict:
     if "ReadingsList" in result:
         result["ReadingsList"] = [served_citation(r) for r in result["ReadingsList"]]
     return result
+
+
+# --------------------------------------------------------------------------- #
+# The basis of each reading (3.1.0, #81; docs/sources/basis-design.md)
+#
+# Each Services item says what it rests on: ``rules`` (the inferred rules of any of its
+# facets: that it is read today, its verses, its service or part), ``lines`` (the print's
+# lines: its own, its service's rubric and its part's, its day's heading, and on a day the
+# Second Volume lays down, the row) and ``status``, the strongest claim of ours among them:
+# ``provisional`` (a provisional rule), then ``inferred`` (any rule, or a correction a book
+# other than the print settles), then ``printed``. What no item can carry is the day's
+# ``Basis``: a printed statement no item holds, each case of an inferred rule applied to
+# the day (one per rule, so an item's ``rules`` join it by rule id), each recorded conflict
+# of the sources that touches the day. Its cases and their explanations are the register
+# ``docs/sources/basis-cases.tsv`` (basis.py); which a day has is decided here, by the
+# rules where they are applied (an item's ``rules``, the tier's Note) and, for the rules
+# that change nothing the engine serves, by predicates over the date and the ids
+# (_BASIS_FINDERS). Nothing here changes a served reading, name or service: dropping
+# ``Basis``, the items' ``status``, ``rules`` and ``lines`` and the entries' ``correction``
+# gives the 3.0 response (tests/test_basis.py).
+# --------------------------------------------------------------------------- #
+
+_BASIS = BasisCases.load()
+# A placed psalm item's anchor reading, while the day's Basis is decided (_serve_psalms).
+_SUNG_AT = "_sung_at"
+# ``_Found.items``: every reading, psalm and non-scripture item of the day.
+_EVERY_ITEM = "every"
+
+
+@dataclass(frozen=True)
+class _Found:
+    """A case a day rests on, and what of the day rests on it."""
+    case: str
+    items: object = None        # None, _EVERY_ITEM, or a frozenset of ReadingsList indexes
+    lines: tuple = ()           # the day's own lines, after the case's
+    observances: tuple = ()
+    omitted: tuple = ()
+
+
+@dataclass(frozen=True)
+class _Day:
+    """What a finder reads of a day: the date, its ids, the readings as the print cites
+    them (NKJV heads, the registers' key), the response so far and its entries."""
+    date: datetime.date
+    ids: tuple
+    readings: tuple
+    result: dict
+    entries: tuple
+
+    @property
+    def offset(self) -> int:
+        """Days from the year's Easter."""
+        return (self.date - calculate_gregorian_easter(self.date.year)).days
+
+
+def _entry_corrections(entries, n: int) -> list:
+    """Each reading's ``correction`` (``ReadingsRefs[i].correction``): its own printed
+    row's, from its first entry that is not a repeat; None where it has none."""
+    out = [None] * n
+    done = set()
+    for e in entries:
+        if e.again or e.index in done:
+            continue
+        done.add(e.index)
+        out[e.index] = e.assignment.correction if e.assignment else None
+    return out
+
+
+def _second_volume_lines(d: datetime.date, ids) -> tuple:
+    """The line ids of the Second Volume row that lays down ``d`` in its year type, where
+    the day serves the row's first-named canon; () elsewhere, and for a row an inferred
+    rule sets, which no line prints (IR-1)."""
+    rec = _cycle_record(d)
+    if not rec or len(rec) < 3 or not rec[2] or rec[2][0] not in ids:
+        return ()
+    e = calculate_gregorian_easter(d.year)
+    row = _BASIS.second_volume_rows.get(f"{e.month:02d}-{e.day:02d}", {}).get(
+        f"{d.month:02d}-{d.day:02d}")
+    if isinstance(row, dict):
+        row = row.get("leap" if calendar.isleap(d.year) else "common")
+    return tuple(row or ())
+
+
+def _items(services: list):
+    """Every item of the day, in order."""
+    for g in services:
+        yield from g["items"]
+
+
+def _rests_on(it: dict, items) -> bool:
+    """Whether item ``it`` is among ``_Found.items``: a reading of the set (or a psalm sung
+    next to one), or any reading, psalm or reading that is not scripture for
+    _EVERY_ITEM."""
+    if items is None or it["type"] == "office_gospel":
+        return False
+    if items == _EVERY_ITEM:
+        return True
+    if it["type"] == "reading":
+        return it["index"] in items
+    return it["type"] == "psalm" and it.get(_SUNG_AT) in items
+
+
+def _status(rules, correction) -> Optional[str]:
+    """An item's ``status``: the strongest claim of ours among its rules and its entry's
+    correction (design section 2)."""
+    if rules is None:
+        return None
+    statuses = {_BASIS.rule_status(r) or "inferred" for r in rules}
+    if "provisional" in statuses:
+        return "provisional"
+    if rules or (correction and correction.get("status") == "inferred"):
+        return "inferred"
+    return "printed"
+
+
+def _serve_basis(result: dict, d: datetime.date, printed: list, entries: list,
+                 corrections: list, language: str) -> Optional[list]:
+    """Set each ``Services`` item's ``status`` (and the day's rules on the items they
+    concern) and return the day's ``Basis``: ``None`` on an install without
+    ``basis_cases.json``, ``[]`` on a day served from the print alone."""
+    day = _Day(d, tuple(result.get("ObservanceIds") or ()), tuple(printed), result,
+               tuple(entries))
+    found = [f for finder in _BASIS_FINDERS for f in finder(day)] if _BASIS else []
+    services = result["Services"]
+    # The rules a finder names reach the items they concern.
+    for f in found:
+        rule = _BASIS.cases[f.case]["rule"]
+        if rule is None or f.items is None:
+            continue
+        for it in _items(services):
+            if it["rules"] is not None and _rests_on(it, f.items) and rule not in it["rules"]:
+                it["rules"].append(rule)
+    sv_lines = _second_volume_lines(d, day.ids) if _BASIS else ()
+    named = {_BASIS.cases[f.case]["rule"] for f in found}
+    for it in _items(services):
+        it.pop(_SUNG_AT, None)
+        if it["rules"] is None:
+            continue
+        it["rules"].sort(key=rule_number)
+        if sv_lines and it["type"] != "office_gospel":
+            it["lines"] = list(dict.fromkeys((*it["lines"], *sv_lines)))
+        it["status"] = _status(it["rules"], corrections[it["index"]]
+                               if it["type"] == "reading" else None)
+        for rule in it["rules"]:
+            if rule not in named and _BASIS:
+                found.append(_Found(_BASIS.only_case(rule)))
+                named.add(rule)
+    if not _BASIS:
+        return None
+    out = [_BASIS.entry(f.case, language, f.lines, f.observances, f.omitted) for f in found]
+    out.sort(key=_BASIS.sort_key)
+    return out
+
+
+# The finders of the day's cases, in no particular order (Basis is sorted after them).
+_BASIS_FINDERS: tuple = ()
 
 
 # --------------------------------------------------------------------------- #
@@ -4942,6 +5121,7 @@ def compute_armenian_lectionary(target_date: datetime.date,
     result["NonScriptureReadings"] = []
     result["Psalms"] = []
     result["OfficeGospels"] = []
+    result["Basis"] = None
     # Resolved from the ENGLISH label, before _localize rewrites it for language="hy" --
     # the catalog's reverse index is keyed on English, and the ids must not vary by
     # language (see tests.test_observance_ids.TestObservanceIdsAreLanguageIndependent).
@@ -4961,10 +5141,13 @@ def compute_armenian_lectionary(target_date: datetime.date,
     result["OfficeGospels"] = _serve_office_gospels(
         result["Services"], printed, result["ObservanceIds"], target_date,
         result["Mode"]["Number"], language)
+    corrections = _entry_corrections(entries, len(printed))
+    result["Basis"] = _serve_basis(result, target_date, printed, entries, corrections,
+                                   language)
     aligned = _serve_print_alignment(result, printed)
     result["ReadingsRefs"] = _readings_refs(
         [a.citation if a else p for p, a in zip(printed, aligned)], printed, aligned,
-        language)
+        language, corrections)
     result = _serve_book_names(_localize(result, language))
     # The package version, on every response, so a client of the hosted API can tell which
     # release served it. Imported here, not at module level: the package's __init__

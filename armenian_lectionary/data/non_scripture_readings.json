@@ -69,6 +69,11 @@
    "service": "morning",
    "part": null,
    "basis": "rubric",
+   "rules": [],
+   "lines": [
+    "p478.028-030",
+    "p477.089"
+   ],
    "after": "John 18.28-19.16"
   },
   {
@@ -79,6 +84,13 @@
    "service": "morning",
    "part": "blessing_of_the_fields",
    "basis": "rubric",
+   "rules": [
+    "IR-15"
+   ],
+   "lines": [
+    "p492.040-041",
+    "p492.035"
+   ],
    "after": null
   },
   {
@@ -89,6 +101,11 @@
    "service": "midday",
    "part": null,
    "basis": "rubric",
+   "rules": [],
+   "lines": [
+    "p512.020-022",
+    "p512.017"
+   ],
    "after": "Zechariah 3.7-4.9"
   },
   {
@@ -99,6 +116,11 @@
    "service": "midday",
    "part": null,
    "basis": "rubric",
+   "rules": [],
+   "lines": [
+    "p512.064-065",
+    "p512.058"
+   ],
    "after": "Exodus 15.23-27"
   },
   {
@@ -109,6 +131,11 @@
    "service": "midday",
    "part": null,
    "basis": "rubric",
+   "rules": [],
+   "lines": [
+    "p513.047-049",
+    "p513.037"
+   ],
    "after": "2 Samuel 6.12-19"
   },
   {
@@ -119,6 +146,11 @@
    "service": "midday",
    "part": null,
    "basis": "rubric",
+   "rules": [],
+   "lines": [
+    "p516.087-089",
+    "p516.083"
+   ],
    "after": "Isaiah 6.1-10"
   },
   {
@@ -129,6 +161,13 @@
    "service": "morning",
    "part": null,
    "basis": "office_items",
+   "rules": [
+    "IR-13"
+   ],
+   "lines": [
+    "p548.084-086",
+    "p548.075"
+   ],
    "after": null
   }
  ]

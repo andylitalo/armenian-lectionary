@@ -38,6 +38,8 @@ class Placement:
     part: str | None        # a part id, or None
     basis: str              # what sets the service, as ``Services[].items[].basis``
     after: str | None       # the printed citation it follows in its service; None: first
+    rules: tuple | None = None  # the inferred rules its place rests on (#81)
+    lines: tuple | None = None  # the print's lines: its own, then the rubric (#81)
 
 
 class NonScriptureReadings:
@@ -49,7 +51,9 @@ class NonScriptureReadings:
         self.readings: dict[str, dict] = data.get("readings", {})
         self.placements = tuple(
             Placement(p["id"], frozenset(p["any"]), p["service"], p.get("part"),
-                      p["basis"], p.get("after"))
+                      p["basis"], p.get("after"),
+                      None if p.get("rules") is None else tuple(p["rules"]),
+                      None if p.get("lines") is None else tuple(p["lines"]))
             for p in data.get("placements", ()))
 
     @classmethod
