@@ -34,7 +34,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 
 from armenian_lectionary import engine  # noqa: E402
-from armenian_lectionary.basis import BasisCases  # noqa: E402
+from armenian_lectionary.basis import LINE_ID, BasisCases  # noqa: E402
 from armenian_lectionary.reading_services import ReadingServices  # noqa: E402
 from dev.print_pass import basis as register  # noqa: E402
 
@@ -53,13 +53,27 @@ ENTRY_KEYS = {
 CORRECTION_KEYS = ["how", "status", "as_printed", "lines", "ref"]
 # The items whose basis names a rule (README, Services): they must name it in ``rules``.
 RULE_BASES = ("office_items", "default", "inferred")
+# The rules and cases that leave readings unread, and say which in ``omitted``.
+OMITTING_RULES = ("IR-2", "IR-3", "IR-12", "IR-32")
+OMITTING_CASES = ("IR-7.bun-barekendan", "IR-10.second-sunday-of-lent")
+# The entries with a printed number: their item's correction.
+LISTS = {"reading": "ReadingsRefs", "psalm": "Psalms", "office_gospel": "OfficeGospels"}
+
+
+def _short_form(line: str) -> str:
+    """A line id across pages as ``main`` served it before #81 gave every served line id one
+    form: ``p279.061-p280.055`` -> ``p279.061-280.055``."""
+    return re.sub(r"^(p\d{3}\.\d{3})-p(\d{3}\.\d{3})$", r"\1-\2", line)
 
 
 def stripped(r: dict) -> dict:
-    """The response without ``Version`` and what #81 adds."""
+    """The response without ``Version`` and what #81 adds, and with ``OfficeGospels``'
+    ``text_lines`` in the form ``main`` served (the one served value #81 changes)."""
     r = {k: v for k, v in r.items() if k not in ("Version", "Basis")}
     for key in ("ReadingsRefs", "Psalms", "OfficeGospels"):
         r[key] = [{k: v for k, v in e.items() if k != "correction"} for e in r.get(key, [])]
+    r["OfficeGospels"] = [{**e, "text_lines": [_short_form(x) for x in e["text_lines"]]}
+                          if "text_lines" in e else e for e in r["OfficeGospels"]]
     r["Services"] = [{**g, "items": [{k: v for k, v in it.items() if k not in ITEM_KEYS}
                                      for it in g["items"]]} for g in r.get("Services", [])]
     return r
@@ -108,8 +122,13 @@ def check_day(d: datetime.date, r: dict, cases: BasisCases, language: str) -> li
         if e["text"] != (c.get(language) or c["en"]) or (
                 ("text_language" in e) != (not c.get(language))):
             out.append(f"{d}: {e['case']} text")
-        if not all(isinstance(x, str) and x for x in e["lines"]):
-            out.append(f"{d}: {e['case']} lines")
+        if not all(isinstance(x, str) and re.fullmatch(LINE_ID, x) for x in e["lines"]):
+            out.append(f"{d}: {e['case']} lines {e['lines']}")
+        if (e.get("rule") in OMITTING_RULES or e["case"] in OMITTING_CASES) \
+                and not e.get("omitted"):
+            out.append(f"{d}: {e['case']} omits nothing")
+        if e.get("rule") == "IR-2" and not e["lines"]:
+            out.append(f"{d}: IR-2 cites no canon's day")
         for key in ("observances", "omitted"):
             if key in e and not e[key]:
                 out.append(f"{d}: {e['case']} empty {key}")
@@ -124,10 +143,16 @@ def check_day(d: datetime.date, r: dict, cases: BasisCases, language: str) -> li
                 continue
             if not it["lines"] and not it["rules"]:
                 out.append(f"{d}: an item with no lines and no rule: {it}")
+            if not all(re.fullmatch(LINE_ID, x) for x in it["lines"]):
+                out.append(f"{d}: item lines {it['lines']}")
+            # A pass's service is its own: the row's service rules are not the item's.
+            if {"IR-16", "IR-26"} & set(it["rules"]) and it["basis"] == "inferred" \
+                    and {"IR-13", "IR-14", "IR-15"} & set(it["rules"]):
+                out.append(f"{d}: a moved item keeps its row's service rules {it}")
             if it["basis"] in RULE_BASES and not it["rules"]:
                 out.append(f"{d}: unlabelled {it['basis']} item {it}")
-            corr = (r["ReadingsRefs"][it["index"]]["correction"]
-                    if it["type"] == "reading" else None)
+            corr = (r[LISTS[it["type"]]][it["index"]]["correction"]
+                    if it["type"] in LISTS else None)
             if it["status"] != expected_status(it["rules"], corr, cases):
                 out.append(f"{d}: status {it}")
             for x in it["rules"]:
@@ -137,6 +162,24 @@ def check_day(d: datetime.date, r: dict, cases: BasisCases, language: str) -> li
                 kind = r["OfficeGospels"][it["index"]]["kind"]
                 if kind == "healing" and (it["status"], it["rules"]) != ("printed", []):
                     out.append(f"{d}: a served Healing Gospel {it}")
+    for key in ("ReadingsRefs", "Psalms", "OfficeGospels"):
+        for e in r[key]:
+            lines = (e["correction"] or {}).get("lines", []) + e.get("text_lines", [])
+            if not all(re.fullmatch(LINE_ID, x) for x in lines):
+                out.append(f"{d}: {key} lines {lines}")
+    # IR-18 reads the feast alone, and IR-22 a day's own set: every reading item stands
+    # under one printed day, which IR-22's entry names where it cites the day.
+    sv = set(engine._second_volume_lines(d, tuple(r["ObservanceIds"])))
+    headings = {[x for x in it["lines"] if x not in sv][-1]
+                for g in r["Services"] for it in g["items"]
+                if it["type"] == "reading" and it["basis"] != "reread"
+                and [x for x in it["lines"] if x not in sv]}
+    for e in basis:
+        if e.get("rule") in ("IR-18", "IR-22") and len(headings) != 1:
+            out.append(f"{d}: {e['case']} on readings of several days {sorted(headings)}")
+        if e["case"] in ("IR-22.numbered-days", "IR-22.dec29") \
+                and not headings <= set(e["lines"]):
+            out.append(f"{d}: {e['case']} lines {e['lines']} miss {sorted(headings)}")
     # Every inferred-rule day names its Note's rule.
     if r.get("Confidence") == "inferred-rule":
         rule = re.search(r"IR-\d+", r["Note"]).group(0)
@@ -413,6 +456,26 @@ class TestTheDays(unittest.TestCase):
         item = next(it for g in r["Services"] for it in g["items"]
                     if it["type"] == "reading" and it["index"] == k)
         self.assertEqual((item["lines"], item["rules"]), ([], ["IR-21"]))
+
+    def test_a_psalms_or_gospels_inferred_correction_makes_its_item_inferred(self):
+        # None is served today (the psalm corrections are all printed); the rule is the
+        # readings'.
+        inferred, printed = {"status": "inferred"}, {"status": "printed"}
+        for t, key in (("psalm", "Psalms"), ("office_gospel", "OfficeGospels")):
+            for corr, want in ((inferred, "inferred"), (printed, "printed"), (None, "printed")):
+                got = engine._entry_correction({key: [{"correction": corr}]}, [],
+                                               {"type": t, "index": 0})
+                self.assertEqual(engine._status([], got), want, (t, corr))
+        self.assertEqual(engine._status(
+            [], engine._entry_correction({}, [inferred], {"type": "reading", "index": 0})),
+            "inferred")
+
+    def test_line_ids_across_pages_name_both_pages(self):
+        self.assertTrue(re.fullmatch(LINE_ID, "p474.093-p475.001"))
+        self.assertTrue(re.fullmatch(LINE_ID, "p546.053-054"))
+        self.assertFalse(re.fullmatch(LINE_ID, "p279.061-280.055"))
+        r = self.r(2026, 11, 1)
+        self.assertEqual(r["OfficeGospels"][0]["text_lines"], ["p279.061-p280.055"])
 
     def test_the_office_gospels(self):
         r = self.r(2026, 5, 24)            # Pentecost: IR-31 by date

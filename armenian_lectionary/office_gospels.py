@@ -4,7 +4,7 @@ The Ժամագիրք (the Book of Hours, Jerusalem, 1915; scans 179-452 of the s
 Տօնացոյց) prints two Gospels in the Sunday morning office that the Տօնացոյց mostly does
 not cite:
 
-- **the Myrrhbearers' Gospel** («Իւղաբերից աւետարան», p278.001-283.013), the burial and
+- **the Myrrhbearers' Gospel** («Իւղաբերից աւետարան», p278.001-p283.013), the burial and
   resurrection accounts of the four Evangelists, after the office's «Հարց». One is read a
   Sunday, chosen by the tone (inferred rule IR-29): ``Mode.Number % 4`` 1 John, 2 Luke,
   3 Mark, 0 Matthew. In Lent, from the Bun Barekendan through Palm Sunday, only its burial
@@ -12,7 +12,7 @@ not cite:
   Easter and on the Sundays of the Fifty Days its resurrection part, or Matthew's in full
   (printed, p483.010-015; Pentecost included, IR-31). Luke's, John's and Mark's two parts
   are the Ժամագիրք's own paragraphs;
-- **the Healing Gospel** («աւետարան բժշկութեան», p304.010-306.013), after Psalm 112, by the
+- **the Healing Gospel** («աւետարան բժշկութեան», p304.010-p306.013), after Psalm 112, by the
   tone labels printed beside each of the four, with the same key. On the dominical feasts
   the day's own readings are read instead (printed, p304.010-012; the feasts, p232.064-070).
   That it also gives way to any morning Gospel the Տօնացոյց prints for the day, and on the

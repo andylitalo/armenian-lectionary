@@ -137,10 +137,10 @@ class TestTheRegister(unittest.TestCase):
                 self.assertTrue(r["id"].startswith(f"{r['kind']}_{r['evangelist']}"))
                 # Lines of the 1915 PDF: the Ժամագիրք's scans 179-452, or the Տօնացոյց's.
                 for piece in r["lines"].split("; "):
-                    self.assertRegex(piece, r"^p\d{3}\.\d{3}-(\d{3}\.)?\d{3}$")
+                    self.assertRegex(piece, r"^p\d{3}\.\d{3}-(p\d{3}\.)?\d{3}$")
                     start, end = piece.split("-")
                     if "." in end:       # a range on one page is written p304.013-047
-                        self.assertNotEqual(start[:4], f"p{end[:3]}", piece)
+                        self.assertNotEqual(start[:4], end[:4], piece)
                 page = int(r["lines"][1:4])
                 if r["id"] == "myrrhbearers_matthew_burial":
                     # The Ժամագիրք prints no Matthew burial: the Տօնացոյց's.

@@ -9,8 +9,8 @@
 ``docs/sources/reading-services.tsv`` is the register: one row per printed reading, with the
 ``service`` it is read in, the ``part`` of that service where the book names one with
 readings of its own, the ``hour`` the book says the service starts, and the ``rubric`` line
-that sets its service and hour (``part_rubric``: its part). ``basis`` (``rule`` until
-3.1.0) says what sets the service: ``rubric``, ``office_items``, ``default`` or ``reread``.
+that sets its service and hour (``part_rubric``: its part). ``basis`` says what sets the
+service: ``rubric``, ``office_items``, ``default`` or ``reread``.
 ``day`` is the line that opens the printed day the reading belongs to. ``note`` says why
 where a row needs it, and names each inferred rule the row's service or part rests on,
 «inferred rule IR-n: …» (``inferred_rules``; ``docs/sources/inferred-rules.md``), and
@@ -576,10 +576,18 @@ def served_rules(cell: str) -> tuple[str, ...]:
     return tuple(r for r in cell.split() if r not in PASS_RULES)
 
 
+# The rules that decide only a row's service or part: IR-13 (the morning, by its items),
+# IR-14 (the Midday, by default) and IR-15 (the Andastan's bounds).
+SERVICE_RULES = frozenset({"IR-13", "IR-14", "IR-15"})
+
+
 def _moved(rules: tuple[str, ...], *added: str) -> tuple[str, ...]:
-    """A row's ``rules`` once a pass gives it another service or reads it again with no
-    part (so not IR-15's), with ``added``."""
-    return tuple(dict.fromkeys((*(r for r in rules if r != "IR-15"), *added)))
+    """A row's ``rules`` once a pass gives it another service, or reads it again in
+    another, with no part, with ``added``. The row's own service and part are not the
+    item's, so the rules that set them are not its: ``ir16``'s first office, ``nine_days``'
+    rubric and ``ir26``'s Midday set the service (IR-26 reads all the feast's readings
+    again, whatever service the row gives them)."""
+    return tuple(dict.fromkeys((*(r for r in rules if r not in SERVICE_RULES), *added)))
 
 
 def item_lines(own: str, rubric: str, part_rubric: str, part: str, day: str) -> list[str]:
@@ -958,10 +966,13 @@ def psalm_rows(pt: PrintText, evs: list[Event], rows: list[dict],
                "rubric": a.rubric, "part_rubric": a.part_rubric if a.part else "",
                "basis": a.basis, "rules": "", "correction": "", "repeat_of": "", "note": "",
                "item": "psalm", "at": anchor}
-        # The Andastan's bounds are IR-15's for a psalm as for a reading; its service rests
+        # The Andastan's bounds are IR-15's for a psalm as for a reading, but where the
+        # print places the reading it is sung with (``ANDASTAN_PRINTED``); its service rests
         # on IR-13 or IR-14 as its basis says (the note names IR-15 only).
+        printed_part = (after[0] if after else before[-1])["line"] in ANDASTAN_PRINTED
         served = [(ir, what) for ir, what in inferred_rules(row)
-                  if ir in ("IR-13", "IR-14", "IR-15")]
+                  if ir in ("IR-13", "IR-14", "IR-15")
+                  and not (ir == "IR-15" and printed_part)]
         rules = [(ir, what) for ir, what in served if ir == "IR-15"]
         if r["line"] in INFERRED_PSALM_ROWS:
             row["basis"] = "inferred"

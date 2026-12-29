@@ -44,6 +44,8 @@ import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 
+from armenian_lectionary.basis import LINE_ID
+
 from . import __main__ as cli
 
 REGISTER = os.path.join(cli.REPO, "docs", "sources", "basis-cases.tsv")
@@ -119,7 +121,7 @@ def check(rows: list[dict]) -> list[str]:
                     "rule": ""}[kind]
         if not re.fullmatch(want_ref, r["ref"]):
             problems.append(f"{cid}: ref {r['ref']!r}")
-        if any(not re.fullmatch(r"p\d{3}\.\d{3}(-(p?\d{3}\.)?\d{3})?", x)
+        if any(not re.fullmatch(LINE_ID, x)
                for x in r["lines"].split()):
             problems.append(f"{cid}: lines {r['lines']!r}")
         if not r["days"].isdigit():
@@ -245,7 +247,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--check", action="store_true",
                     help="exit 1 if the JSON is not the register's projection")
     ap.add_argument("--counts", action="store_true",
-                    help="print the days each case is served on, 1924-2532")
+                    help="print the days each case is served on, 1924-2532, beside the "
+                         "register's; exit 1 if any differs")
     ap.add_argument("--days", action="store_true",
                     help="write the days each case is served on to the register")
     args = ap.parse_args(argv)
@@ -264,6 +267,12 @@ def main(argv: list[str] | None = None) -> int:
             with open(REGISTER, "w", encoding="utf-8", newline="") as f:
                 f.write(render(rows))
             print(f"wrote {REGISTER}")
+            return 0
+        differ = [r["case"] for r in rows if r["days"] != str(found.get(r["case"], 0))]
+        if differ:
+            print(f"{len(differ)} cases differ from the register's days: {differ}; "
+                  "run python -m dev.print_pass.basis --days")
+            return 1
         return 0
     text = render_json(projection(rows))
     if args.check:

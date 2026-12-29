@@ -30,6 +30,10 @@ from typing import Iterable
 BASIS_CASES_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data",
                                 "basis_cases.json")
 
+# A served print line id: ``p546.005``, a range on one page ``p546.053-054``, or across pages
+# ``p474.093-p475.001`` (the 1915 PDF's scans; the Ժամագիրք's research-OCR ids alike).
+LINE_ID = r"p\d{3}\.\d{3}(-(p\d{3}\.)?\d{3})?"
+
 # The order of the kinds in ``Basis``.
 KINDS = ("print", "rule", "conflict", "calendar")
 

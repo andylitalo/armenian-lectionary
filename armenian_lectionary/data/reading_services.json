@@ -24684,7 +24684,6 @@
    "of": "p527.073-074",
    "part": null,
    "rules": [
-    "IR-13",
     "IR-26"
    ],
    "service": "midday"
@@ -24710,7 +24709,6 @@
    "of": "p527.075",
    "part": null,
    "rules": [
-    "IR-13",
     "IR-26"
    ],
    "service": "midday"
@@ -24736,7 +24734,6 @@
    "of": "p527.076-077",
    "part": null,
    "rules": [
-    "IR-13",
     "IR-26"
    ],
    "service": "midday"
@@ -24762,7 +24759,6 @@
    "of": "p527.079-080",
    "part": null,
    "rules": [
-    "IR-13",
     "IR-26"
    ],
    "service": "midday"
@@ -31382,9 +31378,7 @@
    ],
    "part": "blessing_of_the_fields",
    "psalm": "p487.075#1",
-   "rules": [
-    "IR-15"
-   ],
+   "rules": [],
    "service": "evening",
    "where": "before"
   },
@@ -32006,8 +32000,7 @@
    "part": "blessing_of_the_fields",
    "psalm": "p489.028-029#1",
    "rules": [
-    "IR-13",
-    "IR-15"
+    "IR-13"
    ],
    "service": "morning",
    "where": "before"

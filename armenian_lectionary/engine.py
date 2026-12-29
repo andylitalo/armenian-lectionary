@@ -4237,6 +4237,16 @@ def _status(rules, correction) -> Optional[str]:
     return "printed"
 
 
+def _entry_correction(result: dict, corrections: list, it: dict) -> Optional[dict]:
+    """The ``correction`` of the entry an item points at: a reading's from ``corrections``
+    (``ReadingsRefs`` is built after this pass), a psalm's or an office Gospel's from its
+    entry; ``None`` for a type with no ``printed``."""
+    if it["type"] == "reading":
+        return corrections[it["index"]]
+    lst = {"psalm": "Psalms", "office_gospel": "OfficeGospels"}.get(it["type"])
+    return result[lst][it["index"]].get("correction") if lst else None
+
+
 def _serve_basis(result: dict, d: datetime.date, printed: list, entries: list,
                  corrections: list, language: str) -> Optional[list]:
     """Set each ``Services`` item's ``status`` (and the day's rules on the items they
@@ -4264,8 +4274,7 @@ def _serve_basis(result: dict, d: datetime.date, printed: list, entries: list,
         it["rules"].sort(key=rule_number)
         if sv_lines and it["type"] != "office_gospel":
             it["lines"] = list(dict.fromkeys((*it["lines"], *sv_lines)))
-        it["status"] = _status(it["rules"], corrections[it["index"]]
-                               if it["type"] == "reading" else None)
+        it["status"] = _status(it["rules"], _entry_correction(result, corrections, it))
         for rule in it["rules"]:
             # A rule applied where the item is built names its only case; a rule of
             # several cases is named by its finder (tests/test_basis.py holds that).
@@ -4429,7 +4438,7 @@ _CONFLICTS = (
     ("conflict.presentation-fast-weekday-before-lent",
      lambda day: _md(day.date) == (2, 14) and day.offset in (-60, -58, -53, -51)),
     ("conflict.presentation-lenten-weekday",
-     lambda day: _md(day.date) == (2, 14) and -48 <= day.offset <= -38
+     lambda day: _md(day.date) == (2, 14) and -48 <= day.offset <= -37
      and day.date.weekday() < 5),
     ("conflict.annunciation-lazarus-saturday",
      lambda day: _md(day.date) == (4, 7) and day.offset == -8),
@@ -4515,8 +4524,10 @@ def _find_ir2(day: _Day):
     unread = tuple(dict.fromkeys(c for _, x in canons[1:] for c in _BASIS.day_readings.get(x, ())
                                  if c not in served))
     if unread:
+        # The canons' printed days, then the Second Volume row that joins them.
         yield _Found("IR-2.first-canon", items=_headed(first),
-                     lines=_second_volume_lines(day.date, day.ids),
+                     lines=tuple(dict.fromkeys((*(x for _, x in canons),
+                                                *_second_volume_lines(day.date, day.ids)))),
                      observances=tuple(dict.fromkeys(i for i, _ in canons)), omitted=unread)
 
 
