@@ -242,6 +242,21 @@ class TestTheAlignment(unittest.TestCase):
         self.assertEqual(ne("Psalms 113.0-26"), [(113, 1, 113, 26, "exact")])
         self.assertEqual(ne("Psalms 150.0-6"), [(150, 1, 150, 6, "exact")])
         self.assertEqual(ne("Psalms 151.1-7"), [(151, 1, 151, 7, "exact")])
+        # KJV 115:16, the 1895's second run of Ps 113, is Nor Ejmiatsin's 113:24.
+        self.assertEqual([(x["start_chapter"], x["start_verse"], x["end_chapter"],
+                           x["end_verse"], x["fit"])
+                          for x in PsalmCues.load().entries["p541.046#1"]["alignment"]["hy"]],
+                         [(113, 24, 113, 24, "exact")])
+
+    @unittest.skipUnless(os.environ.get("NE_BIBLE_DIR")
+                         and os.path.isdir(os.environ.get("NE_BIBLE_DIR", "")),
+                         "needs bahk's Nor Ejmiatsin (NE_BIBLE_DIR), kept outside the "
+                         "repository")
+    def test_the_ne_verse_counts_are_the_witness(self):
+        from dev.print_pass import align_witness as wit
+        self.assertEqual(wit.verse_counts(wit.ne("Psalms")),
+                         self.counts["ne"],
+                         psalms.STALE_NE.format(wit.path("NE_BIBLE_DIR")))
 
 
 class TestWhereTheyAreSung(unittest.TestCase):

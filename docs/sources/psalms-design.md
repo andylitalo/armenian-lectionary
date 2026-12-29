@@ -610,7 +610,8 @@ rule's number, not the print's.
   the same in both languages and the `alignment` numbering following the language, and no
   psalm without `psalm_cues.json`.
 - **`TestTheAlignment`:** verse bounds against `tests/data/psalm_verse_counts.json`, and the
-  Septuagint's joined (9, 113) and split (114, 115, 146, 147) psalms, and Ps 151.
+  Septuagint's joined (9, 113) and split (114, 115, 146, 147) psalms, and Ps 151, and Nor
+  Ejmiatsin's ranges for whole Ps 9, 113, 150 and 151.
 - **Structure:** `TestTheEastertideCourse` (Ps 1 to 151 without a break, and the cues naming
   three are courses); `TestTheAbsolution` (its first and fourth sections); `TestStructure` (the Lenten
   weekdays' Մեսեդի are Ծ, ՃԻԷ, ԼԷ, Հ, ՃԺԸ, p466.084–p467.034, and 64:2 on two ordinary

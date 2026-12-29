@@ -33,8 +33,8 @@ language: `en` and `hy` serve the same items.
 - **Under `hy`, psalm ranges are in the Septuagint numbering of bahk's `bible_hy` as
   surp-hovhannes/bahk#644 corrects it**: where the Septuagint joins two psalms the count
   runs on (9:22–39 is the Hebrew 10:1–18, 113:9–26 the Hebrew 115:1–18), and Psalm 151 is
-  chapter 151. Fetch them from that copy: in the copy before it, 113:9–16, 9:22–39 and
-  151:2–6 are missing and 113:9–18 hold what is now 113:17–26.
+  chapter 151. Fetch `hy` psalm text from `bible_hy` as of bahk #644. An older copy has no
+  Ps 151, lacks 9:22–39 and 113:9–16, and numbers 113:17–26 as 113:9–18.
 - **Two psalms rest on an inferred rule**, with `basis: "inferred"`:
   [IR-9](docs/sources/inferred-rules.md#ir-9), the Nativity fast's Monday to Friday Midday
   psalm, on 2,612 days (118), and [IR-28](docs/sources/inferred-rules.md#ir-28), Great

@@ -1144,6 +1144,17 @@ def render_json(data: dict) -> str:
 
 
 VERSE_COUNTS = os.path.join(cli.REPO, "tests", "data", "psalm_verse_counts.json")
+STALE_NE = ("the Nor Ejmiatsin Psalms at NE_BIBLE_DIR ({}) do not have the verse counts "
+            "tests/data/psalm_verse_counts.json records: the copy predates bahk #644 "
+            "(Ps 9:22-39, 113:9-26 and Ps 151, numbered as the Septuagint does); point "
+            "NE_BIBLE_DIR at a bible_hy from #644 on before redrafting")
+
+
+def ne_counts_match() -> bool:
+    """Whether the Nor Ejmiatsin Psalms held have the ``ne`` verse counts on record."""
+    with open(VERSE_COUNTS, encoding="utf-8") as f:
+        held = {int(c): v for c, v in json.load(f)["ne"].items()}
+    return wit.verse_counts(wit.ne(BOOK)) == held
 
 
 def verse_counts() -> str:
@@ -1196,6 +1207,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.check_draft:
         same = render(draft(keep=read())) == render(read())
+        if not same and not ne_counts_match():
+            print(STALE_NE.format(wit.path("NE_BIBLE_DIR")))
+            return 1
         print("the register is the draft" if same else
               f"{REGISTER} differs from the draft: run --draft and review the diff")
         return 0 if same else 1
