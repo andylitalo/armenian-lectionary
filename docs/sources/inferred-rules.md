@@ -38,6 +38,7 @@ on two leaves bound out of order ([`scan-pages.md`](scan-pages.md)).
 | IR-6 | The Great Paschal table's two cells for 1956 and 2040 are corrected by its pattern | adopted 2026-12-09 |
 | IR-7 | The Presentation on a Barekendan Sunday reads the feast's Midday and then the Sunday's | adopted 2026-12-09, on the Antelias Օրացոյց; extended the same day to the Barekendan of the Catechumens; re-examined against the print and kept 2026-12-13; the Bun Barekendan's morning Gospel kept 2026-12-15 and dropped 2026-12-16, decided not read 2026-12-22 (`unresolved-conflicts.md` §12); the Bun Barekendan case kept 2026-12-22, Antelias 2021 printing what the engine serves; the extension unchanged; Constantinople 2021 reads the feast alone at Midday, reviewed 2026-12-23: kept as served (keep-by-default; the 2021 calendars split, Antelias for, Constantinople against) |
 | IR-8 | The Conception and the Birth of the Virgin on a Wednesday or Friday of the running Advent or after-Assumption sequence are read without the sequence's pair | **withdrawn** 2026-12-11: the canons' Midday rubric keeps the pair; never reuse the number |
+| IR-9 | In the Nativity fast, "the psalm proper to the day" is the weekday's Midday psalm of the week-long fasts | adopted 2026-12-11; served from 3.1.0 in `Services` and `Psalms` (`basis: "inferred"`; 2,612 days in 1924–2532, 118 in 2001–2027) |
 | IR-10 | The Presentation on a Sunday after the Nativity or the Second Sunday of Lent keeps the Sunday's readings | adopted 2026-12-13, **provisional**; limited to the Sundays 2026-12-15; the Sunday's morning Gospel dropped 2026-12-16; kept provisional for both Sundays 2026-12-22, with Etchmiadzin 2016 against it (and Etchmiadzin 2027, read 2026-12-26); open in `unresolved-conflicts.md` §1–§2 |
 | IR-11 | The Annunciation on Lazarus Saturday keeps the Saturday's Midday readings after the feast's | adopted 2026-12-13; limited to Lazarus Saturday 2026-12-15; kept by default 2026-12-22; open in `unresolved-conflicts.md` §5 |
 | IR-12 | A great feast on a fast weekday is read alone, unless the print says to read the day's Book too | adopted 2026-12-16, Monday to Friday (a Saturday is never a fast weekday in the print's structure); changes no reading; the response does not name it yet (issue #81); kept 2026-12-22, its basis restated; basis restated again 2026-12-25 (#91): outside precedent and the Second Volume's move of Jonah (p622.060–062), not the canons' wording; evidence in `unresolved-conflicts.md` §13 |
@@ -56,14 +57,17 @@ on two leaves bound out of order ([`scan-pages.md`](scan-pages.md)).
 | IR-25 | Where the weekly fast is marked: a named fast or Lent stands through any feast (printed); the festal seasons lift the weekly fast (marked again from Easter+45); on an ordinary Wednesday or Friday the Presentation, the Birth and Conception of the Mother of God and the Exaltation's Wednesday and Friday lift it; nothing else does | adopted 2026-12-24 (option a′); the print gives no decision on a feast on an ordinary Wed/Fri, and Etchmiadzin is followed; changes names and `is_fast` marks, no reading |
 | IR-26 | On IR-18's days (a feast of the Mother of God on a Saturday, or December 9 on a Monday, Tuesday or Thursday) the Midday reads the feast's morning readings again | adopted 2026-12-27; changes no reading, only `Services` (521 days in 1924–2532; 2,348 readings read again) |
 | IR-27 | In the week an eight-week Holy Cross interval adds, the Wednesday and Friday read the Assumption's fourth-week pair | **proposed** 2026-12-27; changes nothing served (the validated table already reads it on 348 days in 1924–2532); Antelias 2021 and 2022 and Constantinople 2021 read it |
+| IR-28 | Great Thursday's Absolution opens with Ps 50: the unnumbered «Սաղ. թիւ, Ողորմեա ինձ աստուած» (p474.093) is 50:3 | adopted 2026-12-27; a psalm, no reading (609 days in 1924–2532, 27 in 2001–2027), `basis: "inferred"` |
 
-IR-9 is held by the psalm-of-the-day work. Questions the print does not settle and the
+Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
 IR-13 to IR-17 concern which service a reading is listed under, not which readings are read
 (see [Service labels](#service-labels-80)), and so does [IR-26](#ir-26). [IR-20](#ir-20) and [IR-21](#ir-21) decide which
 verses of a printed reading are served, and not its service. [IR-22](#ir-22) decides which
 date reads which of the Nativity fast's numbered sets, and changes no reading. [IR-25](#ir-25)
-decides where the weekly fast is marked, and changes no reading. [IR-27](#ir-27) is proposed,
+decides where the weekly fast is marked, and changes no reading. [IR-9](#ir-9) decides
+which psalm the Midday sings, and [IR-28](#ir-28) which psalm opens the Absolution; neither
+changes a reading. [IR-27](#ir-27) is proposed,
 not adopted, and records a placement the validated table already serves.
 
 
@@ -2196,6 +2200,105 @@ first letter.
 
 **Status.** Adopted by the maintainer, 2026-12-27. It answers the outside review's "27
 feast days of the Mother of God without a Midday group".
+
+
+## Psalms (3.1.0)
+
+<a id="ir-9"></a>
+
+### IR-9. In the Nativity fast, "the psalm proper to the day" is the fast-week weekday psalm
+
+**Rule.** On a weekday (Monday to Friday) of the Nativity fast, a day with a
+`nativity_fast_day_N` id, whose Midday sings no psalm of its own, the Midday psalm is the
+one the book prints for that weekday in every other week-long fast:
+
+| Weekday | Cue | Verse (1895 = KJV) |
+|---|---|---|
+| Monday | `ՃԽԴ. Արքայութիւն քո` | 144:13 = 145:13 |
+| Tuesday | `Ե. Երկիրպագից ՚ի տաճար` | 5:8 = 5:7 |
+| Wednesday | `ՁԵ. Կեցո զծառայս` | 85:2 = 86:2 |
+| Thursday | `ՂԸ. Բարձր արարէք` | 98:5 = 99:5 |
+| Friday | `ՂԷ. Տեսին ամենայն` | 97:3 = 98:3 |
+
+A Saturday or Sunday in the fast prints its own cue (a saint's day or the Sunday's), so the
+rule does not reach it. #142's ids leave `nativity_fast_day_N` unchanged, and IR-22's
+numbered sets do not change the weekday.
+
+**Not printed.** The fast's first day reads «Ճաշու ժամամուտ, շարական եւ սաղմոս ըստ աւուր
+պատշաճին» (p549.035–037): the Midday hymn and psalm "proper to the day". Nothing says which
+psalm that is. The days after it print only their readings (p549.042 onward). The Ճաշոց
+prints the same words (Ճաշոց PDF p804.041–042), so it settles nothing.
+
+**Basis in the book.** All four other week-long fasts print the same Monday–Friday set:
+
+| Fast | Lines, Monday to Friday |
+|---|---|
+| Transfiguration | p512.087, p513.002, p513.010, p513.016, p513.023 |
+| Assumption | p519.081, p519.087, p520.002, p520.010, p520.016 |
+| Holy Cross | p528.008, p528.015, p528.021, p528.027, p528.033 |
+| Advent | p543.055, p543.062, p543.070, p543.076, p543.082 |
+
+The Monday and Friday numbers on p512.087 and p512.048 are misprinted (ՃԽԳ, ՂԸ); the
+incipits settle them. The only fast week with other psalms is the Prophet Elijah's
+(pp.504–505), which falls inside Pentecost's octave.
+
+**Precedent.**
+
+- The Etchmiadzin Օրացոյց prints the *hymn* half of the same rubric, and it follows the
+  fast-week weekdays. For 2020: Wednesday 01-01 «Փառաբանութիւն», Thursday 01-02 «Քրիստոս
+  Աստուած», Friday 01-03 «Որ յանէից». 2025 is the same by weekday, and gives Tuesday 12-30
+  «Քրիստոս Աստուած». Wednesday and Friday are p.543's own (p543.069, p543.082). For Tuesday
+  and Thursday, which p.543 leaves without a hymn, it takes the Monday hymn (p543.054).
+  No Օրացոյց prints the Midday psalm.
+- The Antelias Օրացոյց prints the readings only.
+- companion.achrct.org (read 2026-12-10) serves this psalm on all 11 Nativity-fast weekdays
+  checked in 2025–2027, covering every weekday Monday to Friday.
+
+**Applied.** From 3.1.0, by `engine._serve_psalms`: on such a day whose `midday` group has
+no `psalm` item once the printed psalms are placed, an item `{type: "psalm", basis:
+"inferred"}` heads the group's `items`, and its `Psalms` entry is the Advent fast's row of
+`docs/sources/psalm-cues.tsv` for the weekday (`psalm_cues.json`'s `ir9`). It is applied in
+the engine by the date's weekday, not in the pairing: a kind of day of the Nativity fast
+(its readings and ids) is not one weekday (6 of the 32 in 1924–2532 fall on more than one).
+2,612 days in 1924–2532, 118 in 2001–2027. Pinned by `tests/test_psalms.py`
+(`TestInferredRule9`).
+
+**Would confirm.** A Ճաշոց or a Midday-psalm calendar for the Nativity fast that names the
+psalm.
+
+**Status.** Adopted by the maintainer, 2026-12-11. Restated on 3.0.0's ids for 3.1.0.
+
+<a id="ir-28"></a>
+
+### IR-28. The Absolution's unnumbered «Ողորմեա ինձ աստուած» is Psalm 50
+
+**Rule.** The cue that opens Great Thursday's Absolution of penitents, «Սաղ. թիւ, Ողորմեա
+ինձ աստուած» (p474.093–p475.001), is Psalm 50, sung at the verse its words begin: 50:3 in
+the 1895's numbering (KJV 51:1).
+
+**Not printed.** The cue prints no number. «թիւ» is a rubric word here, as in «Սաղ. ՃԺԷ.
+թիւ, Բացէք ինձ» (p475.068) and «սաղմոսարանին թիւ՝ գոբղայս վեց» (p475.004), not a
+numeral. The words «Ողորմեա ինձ աստուած» open three psalms of the 1895 (50, 55 and 56), so
+the words alone do not decide it.
+
+**Basis in the book.** The same rite sings Psalm 50 with the same words as its refrain:
+«Եւ ապա Սաղ. Ծ. ողբաձայն. Ցողեա յիս. փոխ, Ողորմեա ինձ» (p475.050–052). Psalm 50 is the
+penitential psalm, and the rite is the absolution of penitents.
+
+**Precedent outside the book.** None to hand; no Օրացոյց prints the Absolution's psalms.
+
+**Applied.** From 3.1.0: the cue's row of `docs/sources/psalm-cues.tsv` is `decided`, Ps
+50:3 at the incipit's verse (`psalms.INFERRED_PSALMS`), and its psalm row in
+`docs/sources/reading-services.tsv` has rule `inferred` (`services.INFERRED_PSALM_ROWS`), so
+the item heads the Absolution's `items` with `basis: "inferred"`; its entry's `printed`,
+`Psalms 50.3`, is the rule's number, not the print's. 609 days in 1924–2532, 27
+in 2001–2027 (every Great Thursday). Pinned by `tests/test_psalms.py`
+(`TestInferredRule28`).
+
+**Would confirm or overturn.** A Ճաշոց, a Մաշտոց or a calendar that numbers the psalm of
+the Absolution's opening.
+
+**Status.** Adopted by the maintainer, 2026-12-27.
 
 ## Proposed with the reading cycles (#147), 2026-12-27
 

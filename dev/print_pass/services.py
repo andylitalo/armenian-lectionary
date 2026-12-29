@@ -15,7 +15,17 @@ the printed day the reading belongs to. ``note`` says why where a row needs it, 
 each inferred rule the row's service or part rests on, «inferred rule IR-n: …»
 (``inferred_rules``; ``docs/sources/inferred-rules.md``). It is
 reviewed by hand; the schema and the evidence for each decision are in
-``docs/sources/tonatsooyts-reading-services.md``. ``--draft`` writes it from the book text
+``docs/sources/tonatsooyts-reading-services.md``.
+
+Since 3.1.0 it also has a psalm row (``item`` ``psalm``) for each served cue of
+``docs/sources/psalm-cues.tsv`` (``psalm_rows``): the service, part and day the same rules
+give the cue's place, and ``at``, the reading of its day and service it is sung before or
+after. A rubric that sings another service's psalm again (``PSALM_REREADS``) and the
+Eastertide Saturdays' carried evening psalms (``CARRIED_*``) are rows too. The pairing
+pairs the reading rows; ``psalm_projection`` then gives each kind of day the psalm rows of
+the printed days it is paired with, as ``reading_services.json``'s ``psalms``.
+
+``--draft`` writes it from the book text
 (``text.load``) by the rules below and the decisions stated in this module. It never
 touches the register itself.
 
@@ -94,7 +104,7 @@ CATALOG = os.path.join(cli.REPO, "docs", "sources", "service-catalog.tsv")
 CATALOG_JSON = os.path.join(cli.REPO, "armenian_lectionary", "data", "service_catalog.json")
 SERVICES_JSON = os.path.join(cli.REPO, "armenian_lectionary", "data", "reading_services.json")
 COLUMNS = ("line", "citation", "day", "service", "part", "hour", "rubric", "part_rubric",
-           "rule", "repeat_of", "note")
+           "rule", "repeat_of", "note", "item", "at")
 CATALOG_COLUMNS = ("id", "kind", "hy", "en", "book", "note")
 FIRST_YEAR, LAST_YEAR = 1924, 2532
 
@@ -260,6 +270,27 @@ REREADS: list[tuple[str, tuple[str, ...], str, str, int | None, str]] = [
 # Decisions for single lines: line -> {column: value}, with "note" saying why.
 DECIDED: dict[str, dict] = {}
 
+# The rubrics of REREADS that name the psalm too («Սաղմոս եւ Գիրք եւ Աւետարան՝
+# առաւօտեանն է»): rubric line -> the service whose psalm is sung again. The psalm is the
+# psalm (not a Մեսեդի) that service sings before the first reading the rubric reads again.
+PSALM_REREADS: dict[str, str] = {
+    "p487.006": "morning",      # «Սաղմոս եւ Գիրք եւ Աւետարան՝ առաւօտեանն է» (p487.005-006)
+    "p508.071": "morning",      # «Սաղ. եւ Գիրք եւ Աւետարանն առաւօտեանն է» (p508.070-071)
+    "p515.050": "morning",      # «զառաւօտեան սաղմոս եւ զգիրքն ընթեռնուլ» (p515.050-051)
+    "p516.066": "morning",      # «Սաղմոս, Գիրք եւ Աւետարան առաւօտեանն է» (p516.065-066)
+    "p523.044": "morning",      # «Սաղմոս եւ գիրք առաւօտեանն է» (p523.043-044)
+    "p536.006": "morning",      # «Սաղ. գիրք եւ աւետարան առաւօտեանքն են» (p536.005-006)
+    "p539.078": "morning",      # «Սաղմոս, գիրք, եւ աւետարան առաւօտեանքն են» (p539.077-078)
+}
+
+# «Մինչեւ ցՀամբարձումն շաբաթ երեկոյեան սաղմոսքն սոքա են» (p486.043-044): until the
+# Ascension, a Saturday's evening psalms are those of the Saturday of p486.014, its first
+# psalm (p486.041-042) before the evening's first reading and the dismissal's (p486.050-051)
+# before its last. The Saturdays to the Ascension print no evening psalm of their own.
+CARRIED_RUBRIC = "p486.043-044"
+CARRIED_PSALMS = (("p486.041-042", "first"), ("p486.050-051", "last"))
+CARRIED_DAYS = ("p489.003", "p490.059", "p492.013", "p493.079")
+
 # Inferred rule IR-16 (docs/sources/inferred-rules.md#ir-16): when the Annunciation (its
 # printed day IR16_FEAST_DAY) falls on one of the five days of p487.009-017, its readings are
 # read ONCE, at the start of the day's first office. The print reads them "before the
@@ -369,6 +400,29 @@ NINE_DAYS_RUBRIC = "p524.087-093"
 NINE_DAYS_SERVICE = {"p523.026-027": "morning",
                      "p523.019-020": "midday", "p523.022-023": "midday",
                      "p523.024-025": "midday", "p523.045-047": "midday"}
+
+
+# The rubric's "psalm" is the morning's, sung before the morning Gospel; the Midday's psalm
+# is the morning's too, as the feast's Midday prints it («Սաղմոս եւ գիրք առաւօտեանն է»,
+# p523.043-044), the reading NINE_DAYS_SERVICE gives its Book. The feast's psalm cue line ->
+# [(service, at)]; its other psalms (the requiem's, the blessing of grapes') are not sung.
+NINE_DAYS_PSALMS = {"p523.017-019": [("morning", "before p523.026-027"),
+                                     ("midday", "before p523.019-020")]}
+
+
+def nine_days_psalms(rows: list[dict]) -> list[dict]:
+    """The Assumption's psalm rows as its fourth and seventh days sing them
+    (``NINE_DAYS_PSALMS``)."""
+    out = []
+    for r in rows:
+        if r["rule"] in ("reread", "carried") or r["line"] not in NINE_DAYS_PSALMS:
+            continue
+        # The morning sings the cue; the Midday sings it again by the feast's clause
+        # «Սաղմոս եւ գիրք առաւօտեանն է» (p523.043-044): a reread of the morning's.
+        out += [{**r, "service": svc, "part": "", "hour": "", "at": at,
+                 **({"rule": "reread", "repeat_of": r["line"]} if svc == "midday" else {})}
+                for svc, at in NINE_DAYS_PSALMS[r["line"]]]
+    return out
 
 
 def nine_days(ids, paired: list, extras: list) -> tuple[list, list]:
@@ -777,9 +831,143 @@ def draft(pt: PrintText | None = None) -> list[dict]:
         r["note"] = "; ".join(([r["note"]] if r["note"] else [])
                               + [f"inferred rule {ir}: {what}"
                                  for ir, what in inferred_rules(r, r["line"] in kept)])
-    return sorted(rows, key=lambda r: (_ordinal(_start(r["line"])), r["rule"] == "reread",
+        r["item"] = r["at"] = ""
+    offsets = {c: _offset(pt, c, printed.get(c)) for c in cells}
+    rows += psalm_rows(pt, evs, rows, offsets)
+    return sorted(rows, key=lambda r: (_ordinal(_start(r["line"])), r["rule"] in
+                                       ("reread", "carried"),
                                        _ordinal(_start(r["repeat_of"])) if r["repeat_of"]
-                                       else 0))
+                                       else 0, r["item"] == "psalm"))
+
+
+def _cue_offset(pt: PrintText, line: str, cue: str) -> int:
+    """Where a psalm cue of ``psalm-cues.tsv`` starts in the text: its printed words, on
+    its first line."""
+    first = _start(line)
+    at = pt.text.find(cue[:12], pt.start_of(first))
+    if at < 0 or pt.line_at(at) != first:
+        raise ValueError(f"the cue of {line} is not on its line: {cue!r}")
+    return at
+
+
+# Rows no day serves as an entry, so no psalm is placed by them: the Prayer of Jonah, a
+# canticle the print cites by chapter and verse (README, forward compatibility).
+NO_ENTRY = {"p475.027"}
+
+# Psalm rows whose psalm an inferred rule gives (psalms.INFERRED_PSALMS): the cue's lines ->
+# (rule, what it decides). Their rule is ``inferred``, served as ``basis``.
+INFERRED_PSALM_ROWS = {
+    "p474.093-p475.001": ("IR-28", "the psalm: Ps 50, which the rite sings with this "
+                                   "refrain at p475.050-052"),
+}
+
+
+def psalm_rows(pt: PrintText, evs: list[Event], rows: list[dict],
+               offsets: dict[str, int]) -> list[dict]:
+    """The psalm rows (``item`` ``psalm``): each served row of ``psalm-cues.tsv`` with the
+    service, part, hour, rubric and day the rules give its cue's place, and ``at``, the
+    reading of its printed day and service it is sung before («before LINE»: the first
+    after it) or after («after LINE»: none after it, the last before it). A cue whose
+    printed day reads nothing in its service is not a row (``psalm_unplaced``). Then a
+    row for each psalm a rubric sings again (``PSALM_REREADS``: rule ``reread``, before the
+    first reading the rubric reads again) and for each Saturday the Eastertide rubric
+    carries the evening psalms to (``CARRIED_*``: rule ``carried``)."""
+    from . import psalms as P
+    cues = P.served_rows()
+    got = assign(evs, [_cue_offset(pt, r["line"], r["cue"]) for r in cues])
+    by_day: dict[tuple[str, str], list[tuple[int, int, dict]]] = defaultdict(list)
+    for r in rows:
+        if r["line"] in NO_ENTRY:
+            continue
+        if r["rule"] == "reread":     # read again at its rubric, in the order of its lines
+            o, n = pt.start_of(_start(r["line"])), _ordinal(_start(r["repeat_of"]))
+        else:
+            o, n = offsets[r["line"]], 0
+        by_day[(r["day"], r["service"])].append((o, n, r))
+    for k, v in by_day.items():
+        v.sort(key=lambda x: (x[0], x[1]))
+        by_day[k] = [(o, r) for o, _, r in v]
+    out, placed = [], []
+    psalm_unplaced.clear()
+    for r, a in zip(cues, got):
+        at = _cue_offset(pt, r["line"], r["cue"])
+        here = by_day.get((a.day, a.service), [])
+        after = [x for o, x in here if o > at]
+        before = [x for o, x in here if o < at]
+        if not here:
+            psalm_unplaced.append(r["id"])
+            continue
+        anchor = (f"before {anchor_name(after[0])}" if after
+                  else f"after {anchor_name(before[-1])}")
+        row = {"line": r["line"], "citation": r["citation"], "day": a.day,
+               "service": a.service, "part": a.part, "hour": _hour(a.hour),
+               "rubric": a.rubric, "part_rubric": a.part_rubric if a.part else "",
+               "rule": a.basis, "repeat_of": "", "note": "", "item": "psalm", "at": anchor}
+        # The Andastan's bounds are IR-15's for a psalm as for a reading.
+        rules = [(ir, what) for ir, what in inferred_rules(row) if ir == "IR-15"]
+        if r["line"] in INFERRED_PSALM_ROWS:
+            row["rule"] = "inferred"
+            rules.append(INFERRED_PSALM_ROWS[r["line"]])
+        row["note"] = "; ".join(f"inferred rule {ir}: {what}" for ir, what in rules)
+        out.append(row)
+        placed.append((at, r, row))
+    rereads = {r["line"]: r for r in sorted(
+        (r for r in rows if r["rule"] == "reread"),
+        key=lambda r: -_ordinal(_start(r["repeat_of"])))}
+    for rubric, svc in PSALM_REREADS.items():
+        first = rereads[rubric]
+        at = pt.start_of(rubric)
+        sung = [(o, r, row) for o, r, row in placed if row["day"] == first["day"]
+                and row["service"] == svc and r["kind"] == "psalm" and o < at]
+        if not sung:
+            raise ValueError(f"{rubric}: no {svc} psalm on its day {first['day']}")
+        # The psalm sung before the first reading the rubric reads again.
+        named = [x for x in sung if x[2]["at"] == f"before {first['repeat_of']}"]
+        if not named:
+            raise ValueError(f"{rubric}: no {svc} psalm before {first['repeat_of']}")
+        cue = named[0][1]["line"]
+        for o, r, row in sung:
+            if r["line"] != cue:
+                continue
+            out.append({"line": rubric, "citation": r["citation"], "day": first["day"],
+                        "service": first["service"], "part": first["part"],
+                        "hour": first["hour"], "rubric": rubric,
+                        "part_rubric": first["part_rubric"], "rule": "reread",
+                        "repeat_of": cue, "note": first["note"], "item": "psalm",
+                        "at": f"before {rubric} of {first['repeat_of']}"})
+    for day in CARRIED_DAYS:
+        evening = [x for _, x in by_day.get((day, "evening"), []) if x["rule"] != "reread"]
+        own = [row for _, r, row in placed if row["day"] == day
+               and row["service"] == "evening" and r["kind"] == "psalm"]
+        if not evening or own:
+            raise ValueError(f"{CARRIED_RUBRIC}: {day} has no evening or its own psalm")
+        for line, which in CARRIED_PSALMS:
+            anchor = evening[0] if which == "first" else evening[-1]
+            for _, r, row in placed:
+                if r["line"] != line:
+                    continue
+                out.append({"line": CARRIED_RUBRIC, "citation": r["citation"], "day": day,
+                            "service": "evening", "part": anchor["part"],
+                            "hour": anchor["hour"], "rubric": CARRIED_RUBRIC,
+                            "part_rubric": anchor["part_rubric"], "rule": "carried",
+                            "repeat_of": line,
+                            "note": "«Մինչեւ ցՀամբարձումն շաբաթ երեկոյեան սաղմոսքն սոքա են»",
+                            "item": "psalm", "at": f"before {anchor_name(anchor)}"})
+    return out
+
+
+def anchor_name(row) -> str:
+    """How a psalm row's ``at`` names a reading row: its line, and for a row reading
+    another again, «RUBRIC of LINE»."""
+    if isinstance(row, dict):
+        line, rule, of = row["line"], row["rule"], row["repeat_of"]
+    else:
+        line, rule, of = row.line, row.rule, row.repeat_of
+    return f"{line} of {of}" if rule == "reread" else line
+
+
+# The served psalm cues the draft found no reading for in their service and day.
+psalm_unplaced: list[str] = []
 
 
 def read(path: str = REGISTER) -> list[dict]:
@@ -846,6 +1034,8 @@ class Register:
 
     def __init__(self, rows: list[dict] | None = None):
         rows = read() if rows is None else rows
+        self.psalm_rows = [r for r in rows if r.get("item") == "psalm"]
+        rows = [r for r in rows if not r.get("item")]
         self.rows = [Row(i, r["line"], r["citation"], r["day"], r["service"], r["part"],
                          int(r["hour"]) if r["hour"] else None, r["rule"] == "reread",
                          _ordinal(_start(r["line"])), r["repeat_of"], r["rule"])
@@ -974,10 +1164,11 @@ def declined(paired: dict, days) -> set[tuple[str, str]]:
             if v is None for sid in ids}
 
 
-def paired_days(days: dict, register: Register | None = None) -> dict:
+def paired_days(days: dict, register: Register | None = None, rows: dict | None = None) -> dict:
     """``{(readings, ids): entries}``: each kind of day as served, paired with the register,
     as the list ``ReadingServices.entries`` must give (index or None, citation, assignment
-    dict or None).
+    dict or None). Given ``rows`` (a dict), it also gets each kind of day's entries with
+    the register row of each (``_row_entries``), for ``psalm_projection``.
 
     A lone reading paired with another observance's printed day has no service, and each
     such reading must be stated in ``DECLINED``: this raises if one is not, or if an entry
@@ -989,6 +1180,8 @@ def paired_days(days: dict, register: Register | None = None) -> dict:
         paired, extras = after_pairing(ids, readings, *register.pair_day(readings, ids, own),
                                        register)
         out[(readings, ids)] = _entries(readings, paired, extras)
+        if rows is not None:
+            rows[(readings, ids)] = _row_entries(readings, paired, extras)
     found = declined(out, days)
     unstated = {(ids, c) for (readings, ids) in days for i, c, v in out[(readings, ids)]
                 if v is None and not {(sid, c) for sid in ids} & set(DECLINED)}
@@ -1015,6 +1208,93 @@ def _entries(readings, paired, extras) -> list:
     for i, (c, row) in enumerate(zip(readings, paired)):
         out.append((i, c, _value(row)))
         out.extend(after[i])
+    return out
+
+
+def _row_entries(readings, paired, extras) -> list:
+    """``_entries`` with the register row of each: (index or None, citation, assignment
+    dict or None, row or None)."""
+    after: dict[int, list] = defaultdict(list)
+    for row, citation, anchor in extras:
+        after[anchor].append((None, citation, _value(row), row))
+    out = list(after[-1])
+    for i, (c, row) in enumerate(zip(readings, paired)):
+        out.append((i, c, _value(row), row))
+        out.extend(after[i])
+    return out
+
+
+def _psalm_ids() -> dict[tuple[str, str], str]:
+    """``{(cue line, citation): psalm id}`` for the served rows of ``psalm-cues.tsv``."""
+    from . import psalms as P
+    out: dict[tuple[str, str], str] = {}
+    for r in P.served_rows():
+        key = (r["line"], r["citation"])
+        if key in out:
+            raise ValueError(f"two psalm entries of {r['line']} are {r['citation']}")
+        out[key] = r["id"]
+    return out
+
+
+def psalm_projection(rows: dict, register: Register) -> list[dict]:
+    """``reading_services.json``'s ``psalms``: where each psalm row is sung, on the kinds of
+    day ``rows`` (``paired_days(..., rows=)``) gives. A psalm row of a printed day a kind of
+    day is paired with is sung there if its ``at`` reading is one of the day's entries and in
+    its service: ``{"psalm", "service", "part", "basis", "at": [citation, nth],
+    "where"}``, ``at`` the entry's citation and its occurrence among the day's entries
+    (``ReadingServices.entries``), ``where`` ``before`` or ``after`` it, and the conditions
+    (``any``, ``all``, ``none``) that pick out the kinds of day that sing it from those that
+    hold the same entry and do not, in whatever service. In printed order."""
+    ids_of = _psalm_ids()
+    by_day: dict[str, list[tuple[int, dict]]] = defaultdict(list)
+    for n, r in enumerate(register.psalm_rows):
+        by_day[r["day"]].append((n, r))
+    occ: dict[str, list] = defaultdict(list)
+    order: dict[str, tuple] = {}
+    held: dict[tuple, set] = {}            # kind -> {(citation, nth)}
+    placed: dict[tuple, set] = {}          # kind -> keys
+    for kind, entries in rows.items():
+        seen: Counter = Counter()
+        keyed: dict[str, tuple[str, int, str | None]] = {}
+        held[kind] = set()
+        for index, c, value, row in entries:
+            svc = value and value["service"]
+            if row is not None:
+                keyed.setdefault(anchor_name(row), (c, seen[c], svc))
+            held[kind].add((c, seen[c]))
+            seen[c] += 1
+        mine = set()
+        for day in dict.fromkeys(row.day for *_, row in entries if row is not None):
+            sung = by_day.get(day, ())
+            if day == NINE_DAYS_FEAST_DAY and set(kind[1]) & NINE_DAYS:
+                sung = [(n, x) for n, r in sung for x in nine_days_psalms([r])]
+            for n, r in sung:
+                where, name = r["at"].split(" ", 1)
+                if name not in keyed:
+                    continue
+                c, nth, svc = keyed[name]
+                if svc != r["service"]:
+                    continue
+                line = r["repeat_of"] if r["rule"] in ("reread", "carried") else r["line"]
+                key = json.dumps({"psalm": ids_of[(line, r["citation"])],
+                                  "service": r["service"], "part": r["part"] or None,
+                                  "basis": "rubric" if r["rule"] == "carried" else r["rule"],
+                                  "at": [c, nth], "where": where}, ensure_ascii=False,
+                                 sort_keys=True)
+                occ[key].append(frozenset(kind[1]))
+                # A carried psalm is sung after the day's own before the same reading
+                # (the Saturday's Մեսեդի, then the dismissal's psalm).
+                order.setdefault(key, (r["rule"] == "carried", n))
+                mine.add(key)
+        placed[kind] = mine
+    out = []
+    for key in sorted(occ, key=lambda k: (order[k], k)):
+        x = json.loads(key)
+        at = tuple(x["at"])
+        others = [frozenset(kind[1]) for kind in rows
+                  if key not in placed[kind] and at in held[kind]]
+        for cond in _separate(occ[key], others):
+            out.append({**cond, **x})
     return out
 
 
@@ -1185,9 +1465,13 @@ def render_json(data: dict, source: str) -> str:
 
 def outputs(days: dict | None = None) -> dict[str, str]:
     """The two shipped files' text, from the registers (and a sweep of 1924-2532)."""
-    paired = paired_days(served_days() if days is None else days)
+    register = Register()
+    rows: dict = {}
+    paired = paired_days(served_days() if days is None else days, register, rows)
     return {
-        SERVICES_JSON: render_json(projection(paired), "docs/sources/reading-services.tsv "
+        SERVICES_JSON: render_json({**projection(paired),
+                                    "psalms": psalm_projection(rows, register)},
+                                   "docs/sources/reading-services.tsv "
                                    "(python -m dev.print_pass.services)"),
         CATALOG_JSON: render_json(catalog_projection(read_catalog()),
                                   "docs/sources/service-catalog.tsv "
