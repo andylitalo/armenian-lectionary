@@ -2414,7 +2414,7 @@ The Տօնացոյց names one Gospel on only two days, in their canons.
   tone gives.
 - Three canons say the Gospel is read when their feast falls on a Sunday: «Իսկ թէ ՚ի
   կիւրակէի հանդիպի, Իւղաբերից աւետարանն կարդասցեն» (Theophany, p457.028–029; the
-  Presentation, p463.045–047; January 5, p550.019–021). Each names one Gospel, unnamed.
+  Presentation, p463.045–047; January 5, p550.019–021). Each says the Myrrhbearers' Gospel is read, without naming the Evangelist.
 
 **Precedent outside the book.**
 - The 2016 Etchmiadzin Ժամագիրք (PDF p.174 onward) states the rule by tone.

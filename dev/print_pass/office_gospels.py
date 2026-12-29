@@ -21,7 +21,7 @@ PDF's line ids, the Ժամագիրք's scans 179-452 or the Տօնացոյց's; 
 edition of ``EDITIONS`` and its pages, ``B1960:p52-53``, the source-prefixed form of the
 #81 design; served as ``text_lines``),
 ``tonatsooyts`` (where the Տօնացոյց prints the same span), the ``days`` it is read on, the
-``basis`` of its items and the inferred ``rules`` it rests on. ``tonatsooyts``, ``days``,
+``basis`` of its items and its ``rules``, the inferred rules any of its days rest on. ``tonatsooyts``, ``days``,
 ``rules`` and ``note`` are evidence and are not served.
 
 The Ժամագիրք line ids (``p304.010``) are those of the research OCR,

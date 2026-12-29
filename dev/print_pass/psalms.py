@@ -1,5 +1,5 @@
 """The psalm register: every psalm and Մեսեդի cue of the printed Տօնացոյց, the psalm and verses
-it names, and what 3.1.0 serves for it (#88; the design is PR #152).
+it names, and what 3.1.0 serves for it (#88; the design is docs/sources/psalms-design.md).
 
     python -m dev.print_pass.psalms --draft PATH   # a fresh draft of the register
     python -m dev.print_pass.psalms --check-draft  # exit 1 if the register is not the draft
@@ -19,7 +19,7 @@ by its alternatives, the word «սաղմոս» in a hymn). Its columns:
 - ``incipit``: the incipit this row's psalm is cued by (for the Eastertide course, each
   psalm's own);
 - ``printed``: the verse the incipit begins, read by the words (``Psalms 64.2``), a
-  misprinted number read as meant (P1-P11, ``RENUMBERED``) or a verse arak29 words otherwise
+  misprinted number read as meant (P1-P12, ``RENUMBERED``) or a verse arak29 words otherwise
   read by hand (``OVERRIDES``);
 - ``extent``: ``whole`` (the print says «լման ասա», and the Eastertide course and its
   shape on Great Friday night: every psalm of a cue naming several), ``part`` (the print
@@ -77,7 +77,7 @@ BOOK, CODE = "Psalms", "PSA"
 CHASHOTS_ENV = "CHASHOTS_DRAFT"
 CHASHOTS_DEFAULT = os.path.join(os.path.dirname(cli.REPO), "grabar-chashots", "draft")
 
-# A misprinted number, read as meant (the words win: #88's register P1-P11). Keyed by the
+# A misprinted number, read as meant (the words win: #88's register P1-P12). Keyed by the
 # cue's first line; the psalm its words name.
 # Cues whose psalm an inferred rule gives (docs/sources/inferred-rules.md): the cue's first
 # line -> (psalm, note). Decided; the reading-services row's rule is ``inferred``
@@ -170,6 +170,11 @@ OVERRIDES = {
     (50, "դարձո զիս"): ((50, 11), "the Lenten Մեսեդի: 50:11 in the liturgical wording, "
                                   "«Դարձո զիս Տէր» for «Դարձո զերեսս քո» (Ճաշոց PDF "
                                   "p88.021-024, p142.065-067); design §4"),
+    (44, "վասն այսորիկ"): ((44, 8), "the cue «Վասն այսորիկ» fits 44:3 and 44:8; the "
+                                     "evening psalm is 44:8: the day's Alleluia reads «Վասն "
+                                     "այսորիկ էօծ» (p505.024-025), and the Ճաշոց prints the "
+                                     "evening's first psalm as 44:8 (PDF p502.038-041) and "
+                                     "the Alleluia as 44:8 (PDF p501.028-031)"),
 }
 # A cue naming a canticle, not a psalm: its book, verse and note.
 CANTICLES = {
