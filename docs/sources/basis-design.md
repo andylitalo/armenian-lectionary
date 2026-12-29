@@ -6,7 +6,7 @@ served changes. The counts come from a sweep of the engine at `main` a16ceaf (3.
 `Confidence` and `Note` are as at a365d09 (3.0.0), which the psalms did not change. It
 answers #81. It also fills in the provenance shape that the `see` design
 ([`traditions-design.md`](traditions-design.md), PR #161) decided in its §9, items 13, 14
-and 19, and covers the Sunday office Gospels of open PR #168 (`OfficeGospels`, IR-29 to
+and 19, and covers the Sunday office Gospels of PR #168 (`OfficeGospels`, IR-29 to
 IR-32).
 
 The principle (maintainer, 2026-12-27): publish what the authorities practise as faithfully
@@ -81,18 +81,19 @@ A fact is marked where it lives, using one vocabulary:
   reading an inferred rule places on a day that does not print it still cites its own line:
   Palm Sunday's John 12.44-50 cites p499.056, where the print gives it, with IR-17 in
   `rules`; IR-9's Nativity-fast psalm cites the cue where the print gives it (Friday's
-  p543.082-083) and the rubric «ըստ աւուր պատշաճին» (p549.035-037). `lines` is empty only
-  for a reading printed nowhere. One served citation is, 1 Samuel 25.1 for the Holy
-  Forefathers, and its item rests on IR-21.
+  p543.082-083), the rubric «ըստ աւուր պատշաճին» (p549.037, the register's cell) and the
+  day's heading (p549.059 on Friday 2027-01-01). `lines` is empty only for a reading
+  printed nowhere. One served citation is, 1 Samuel 25.1 for the Holy Forefathers, and its
+  item rests on IR-21.
 
   For an `office_gospel` (decided, 2026-12-28): the entry's `text_lines` first (the passage
-  as printed), then the Ժամագիրք rubric line that sets the slot: for the Healing Gospel
-  «Յաւուրս կիւրակէից աստ ընթերցեալ լինի աւետարան բժշկութեան» (p304.010-012), so
-  `healing_luke` has `["p305.012-043", "p304.010-012"]`; for the Myrrhbearers' Gospel, which
-  no rubric reads each Sunday (IR-29), the section's heading «Իւղաբերից աւետարան»
-  (p278.001). The Ժամագիրք's ids come from a research OCR without a reviewed layout and may
-  move by a line or two; they are bare ids, since the Ժամագիրք is in the same PDF as the
-  Տօնացոյց (scans 179–452, #168).
+  as printed), then the Ժամագիրք rubric or heading line that sets the slot. For the Healing
+  Gospel that is the rubric «Յաւուրս կիւրակէից աստ ընթերցեալ լինի աւետարան բժշկութեան»
+  (p304.010-012), so `healing_luke` has `["p305.012-043", "p304.010-012"]`. No rubric reads
+  the Myrrhbearers' Gospel each Sunday (IR-29), so its item cites the heading of the hymn
+  that opens its order, «Երգ իւղաբերից աւետարանին» (p278.001). The Ժամագիրք's ids come from
+  a research OCR without a reviewed layout and may move by a line or two; they are bare ids,
+  since the Ժամագիրք is in the same PDF as the Տօնացոյց (scans 179–452, #168).
 - `rules`: the inferred rules the item rests on, in any facet: that it is read today
   (IR-1, IR-2, IR-3, IR-4, IR-5, IR-7, IR-9, IR-10, IR-11, IR-22, IR-23, IR-24, IR-29), its
   verses or number (IR-20, IR-21, IR-28, IR-30, IR-31), its service or part (IR-13 to IR-17,
@@ -110,7 +111,9 @@ A fact is marked where it lives, using one vocabulary:
   nothing takes its slot. IR-32 appears only as a day-level `rule` entry, on the Sundays
   where it removes the Healing Gospel, with the withheld Gospel in `omitted`. IR-29 to IR-31
   make the Myrrhbearers' item `inferred` (IR-29 on every one, IR-30 or IR-31 beside it on
-  the forms they decide).
+  the Sundays they decide). IR-31 decides a day, Pentecost, not a form: the build adds it
+  on Pentecost only, by date, and does not take it from the `rules` cell of #168's
+  `myrrhbearers_luke_resurrection` row, which also serves Easter+21.
 
 **`correction`** (on `ReadingsRefs[i]`, `Psalms[i]` and `OfficeGospels[i]`; decided,
 2026-12-28). `{how, status, as_printed, lines, ref}`:
@@ -194,10 +197,11 @@ Rules:
 
 **Print line ids.** Each line id is the register cell verbatim, so a client can join it to
 `reading-services.tsv`, `print-citations.tsv` and `second_volume_laydown.tsv`. A bare id is
-the 1915 PDF: the Տօնացոյց, and the Ժամագիրք in scans 179–452 of the same PDF (#168). Other books take
-source prefixes: grabar-ocr Phase 13 defines the books' (Ճաշոց lines), and the calendar
-pages' (`E2027:p22`, #161 §4) are this repository's extension. Alternative:
-expand each range into single lines. That is longer and joins nothing better.
+the 1915 PDF: the Տօնացոյց, and the Ժամագիրք in scans 179–452 of the same PDF (#168). Other
+sources take prefixes. grabar-ocr Phase 13 defines the source prefix (`J1915:`); a book's
+prefix comes from grabar-ocr's book table (`docs/backlog/second_book.md`: `ch:` for the
+Ճաշոց); and the calendar pages' (`E2027:p22`, #161 §4) are this repository's extension.
+Alternative: expand each range into single lines. That is longer and joins nothing better.
 
 **Rule ids.** Use `IR-n` exactly as in `inferred-rules.md`. Numbers are never reused
 (IR-8, IR-19). A case id is `IR-n.<slug>`, or `print.<slug>` / `conflict.<slug>`.
@@ -283,16 +287,17 @@ changes. `readings_from_refs` copies `book` and the four span keys by name and i
 rest, so the new `correction` key is safe. The README's advice to gate on `Source` is the
 only known gating, and it stays true.
 
-**Minor or major.** This fits a minor release, **3.1.0**. It adds keys to the items, one key,
-`correction`, to each entry that carries `printed`, and the new `Basis` field, and no key or value is removed or changes
-meaning. The item key the README reserved as `rule` becomes `rules`, a list, because one
-item can rest on two rules. An Andastan reading at a morning office rests on IR-13 and
-IR-15: 13,398 items on 3,654 days in 1924–2532 (594 on 162 in 2001–2027), Easter
-2026-04-05 among them. That reservation was never served. The reserved-names test
-(`tests/test_reading_services.py`, `test_the_reserved_names_are_served_nowhere`, which
-forbids `rule` and `lines` at any level) changes with it: `lines` is allowed on items, in a
-`correction` and in `Basis` entries; `rule` only as a `Basis` entry's key, and `rules` on
-items. 4.0 is needed only to remove or redefine `Source`, `Confidence` or `Note`.
+**Minor or major.** This fits a minor release, **3.1.0**. It adds keys to the items, one
+key, `correction`, to each entry that carries `printed`, and the new `Basis` field, and no
+key or value is removed or changes meaning. The item key the README reserved as `rule`
+becomes `rules`, a list, because one item can rest on two rules. An Andastan reading at a
+morning office rests on IR-13 and IR-15: 13,398 items on 3,654 days in 1924–2532 (594 on 162
+in 2001–2027), Easter 2026-04-05 among them. That reservation was never served. The
+reserved-names test (`tests/test_reading_services.py`,
+`test_the_reserved_names_are_served_nowhere`, which forbids `rule` and `lines` at any level)
+changes with it: `lines` is allowed on items, in a `correction` and in `Basis` entries;
+`rule` only as a `Basis` entry's key, and `rules` on items. 4.0 is needed only to remove or
+redefine `Source`, `Confidence` or `Note`.
 
 ## 4. Five days
 
@@ -441,8 +446,9 @@ Armenian 9:12, so 9.12 is served. This day also shows two things that are not co
   `test_second_volume_cycles`). The build reads that prefix and adds no column.
 - **`non-scripture-readings.tsv`**: its `lines` column is served on its items.
 - **`office-gospels.tsv`** (#168): its `basis` and `rules` columns, with `lines` built from
-  `text_lines` and the slot's rubric (section 2). The Healing rows' `rules` cell, IR-32, is
-  served as the day's `Basis` entry where IR-32 withholds the Gospel, never on the item.
+  `text_lines` and the slot's rubric or heading (section 2). The Healing rows' `rules` cell,
+  IR-32, is served as the day's `Basis` entry where IR-32 withholds the Gospel, never on the
+  item. IR-31 is added on Pentecost only, by date, not from the row's cell (section 2).
 - **Psalms**: an item's `rules` from its row (IR-28's is `inferred`) and IR-9's weekday
   psalm; a psalm's `correction` from `psalm-cues.tsv` (the `RENUMBERED` cues P1–P12 of
   `dev/print_pass/psalms.py`).
@@ -468,8 +474,8 @@ Armenian 9:12, so 9.12 is served. This day also shows two things that are not co
   - every day with `Confidence: "inferred-rule"` has a `rule` entry for the IR its `Note`
     names;
   - the unlabelled-rule days of section 1 go to 0 and are ratcheted;
-  - with `Basis` and the new keys removed, every response equals that of the same build
-    without `basis_cases.json` and the new keys;
+  - with `Basis` and the new keys removed, every response equals a sweep of `main` recorded
+    before the #81 build, 1924–2532;
   - the reserved-names test allows `lines` on items, in `correction` and in `Basis`, `rule`
     only in `Basis`, and `rules` on items (section 3);
   - every entry with `printed` (`ReadingsRefs`, `Psalms`, `OfficeGospels`) has `correction`;
@@ -506,7 +512,7 @@ Armenian 9:12, so 9.12 is served. This day also shows two things that are not co
 The alternatives are kept for the record.
 
 6. **Placement.** Items carry `status`, `rules` and `lines`, `ReadingsRefs[i]` carries
-   `correction` (every entry with `printed` since decision 28), and day facts go in
+   `correction` (as does every entry with `printed`, decision 28), and day facts go in
    `Basis`. Alternative: everything in
    `Basis`, pointing at items.
 7. **`rules`, a list, in place of the reserved `rule`.** One item can rest on
@@ -569,8 +575,8 @@ The alternatives are kept for the record.
     entry where it removes the Gospel. IR-29 to IR-31 make the Myrrhbearers' item
     `inferred` (section 2).
 27. **An `office_gospel` item's `lines`:** the entry's `text_lines` (the passage as
-    printed), then the Ժամագիրք rubric line that sets the slot. The Ժամագիրք's ids come from
-    the research OCR and may move by a line or two (section 2).
+    printed), then the Ժամագիրք rubric or heading line that sets the slot. The Ժամագիրք's
+    ids come from the research OCR and may move by a line or two (section 2).
 28. **`correction` on every entry that carries `printed`** (`ReadingsRefs[i]`, `Psalms[i]`,
     `OfficeGospels[i]`): always present, `null` where there is none. A psalm's `as_printed`
     comes from `psalm-cues.tsv`. P1–P12 are `misprint` corrections; IR-28's number is a rule
@@ -579,7 +585,7 @@ The alternatives are kept for the record.
     "printed", as_printed, lines: ["E2015:p…"], ref}` on the reading, with the class in the
     calendar `Basis` entry's `classes` (#161 decision 19).
 30. **`reading-services.tsv`'s `rule` column is renamed `basis`** in the same change that
-    adds `rules` (section 5). It is not renamed now.
+    adds `rules` (section 5), as a build step of #81.
 
 #161's decision 18 (psalm items under `see` keep their places; the drop rule applies to
 readings only) is the same day's, and changes nothing here.
