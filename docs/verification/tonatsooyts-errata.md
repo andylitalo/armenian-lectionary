@@ -214,6 +214,7 @@ elsewhere, or ends the same reading one lower in another printing. A likely caus
 | Line | The print has | It should be | How we know |
 |---|---|---|---|
 | p564.033 | «14. Եշ.» | Դշ (Wednesday) | February 14 is a Wednesday in section Դ (Easter March 25): the month's grid prints February 4 a Sunday |
+| p565.030-031 | «երեք» ("three") weeks after the Assumption | four | section Դ's own Sundays make four: a Fourth Sunday on September 2 that is not the Barekendan (p565.036), and a Fifth, the Barekendan of the Holy Cross fast, on September 9 (p565.050) ([`reading-cycles.md`](../sources/reading-cycles.md) §1.5) |
 | p566.069 | «14. Դշ.» | Գշ (Tuesday) | section Ե |
 | p573.049 | «28. Բշ.» | 26 | section Ը; January 25 is the Sunday at p573.047 |
 | p600.049 | «28» | 23 (October) | the section's grid |
@@ -221,7 +222,6 @@ elsewhere, or ends the same reading one lower in another printing. A likely caus
 | p605.067, p610.021, p611.065, p612.008, p619.010 | a weekday abbreviation | the grid's weekday | the abbreviation does not fit its section's grid |
 | p640.050 | taregir «ՈՉ» for 2440 | ՈՇ | the table prints ՈՇ (p641.582), and ՈՉ is no possible taregir (TYPOS.md, i2) |
 | p641.017 | veradir «ԺԴ» | probably ԺԳ | the header steps by 11; the book's rule for veradirs is not settled (TYPOS.md, i3) |
-| p565.030-031 | «երեք» ("three") weeks after the Assumption | four | section Դ's own Sundays make four: a Fourth Sunday on September 2 that is not the Barekendan (p565.036), and a Fifth, the Barekendan of the Holy Cross fast, on September 9 (p565.050) ([`reading-cycles.md`](../sources/reading-cycles.md) §1.5) |
 
 None of these changes what is served. The engine reads the days from its own calendar, and
 the Second Volume laydown (`docs/sources/second_volume_laydown.tsv`) carries the corrected
