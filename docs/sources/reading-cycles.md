@@ -192,8 +192,8 @@ Holy Cross (that one on the line of the feast of Varak). The Easter date fixes e
   nearest August 15), less the Assumption's fast;
 - after the Assumption: the weeks to the Exaltation (the Sunday nearest September 14),
   less the Holy Cross's fast;
-- after the Holy Cross: the weeks from the Exaltation to the Sunday nearest November 18,
-  less the fasts of Varak and of Advent.
+- after the Holy Cross: the weeks from the feast of Varak (the Third Sunday of the Holy
+  Cross) to the Sunday nearest November 18.
 
 The sections print 127 such statements, and all but one give the length computed from the
 section's Easter date:
@@ -504,7 +504,8 @@ vol. 7), as New Advent gives it: <https://www.newadvent.org/fathers/3101.htm>.
   - **Print.** It is printed as the day's Apostle, after Ezekiel 37.1-14 (p470.077–078),
     with nothing that names a catechesis. The print reads it on two other days, both feasts
     of the Church: the Third Sunday of Eastertide, «որ ասի Աշխարհամատրան» "which is called
-    of the World Church" (morning, p489.022, p489.033–034), and the Feast of the Holy Church
+    of the World Church" (p489.022–023; read at the morning office by
+    [IR-13](inferred-rules.md#ir-13), p489.033–034), and the Feast of the Holy Church
     «՚ի Նաւակատիս սրբոյ Խաչին» "at the Dedication of the Holy Cross" (Midday, p528.038–039,
     p528.053–054).
   - **Scholarship.** Lecture 18 is on the Church as well as the resurrection, and quotes
@@ -611,7 +612,7 @@ gives it.
 ## 8. Coverage
 
 Measured by [`dev/reading_cycle_coverage.py`](../../dev/reading_cycle_coverage.py) on main
-at `bf1e13d` (3.0.0), every day of 1924–2532. It runs in about 90 seconds and exits 1 if a
+at `bf1e13d`, every day of 1924–2532. It runs in about 90 seconds and exits 1 if a
 series' step count differs from the counts above.
 
 **Method.**
@@ -623,8 +624,11 @@ series' step count differs from the counts above.
   but an eve (on a Sunday, also the Belt and the Box of the Mother of God, which sit on a
   series Sunday). The Eastertide series are read on the days and at the services of §2.
   The Lent courses are read at Midday on the weekdays of §3. The Presentation (February 14)
-  and the Annunciation (April 7) are left out. Every citation served under a rule is a
-  step. The counts match §1.2–1.4, §2 and §3: 119 Apostle steps, 119 Gospel, 31 Isaiah, 47
+  and the Annunciation (April 7) are left out. Three exclusions are typed in by hand:
+  seven Eastertide Gospels that are not steps (`EASTERTIDE_NOT_STEPS`: the Sundays' five
+  evening Passion Gospels and the Ascension's own Luke 24.41-53 and Mark 16.9-20), the
+  Ascension's own Acts 1.1-14, and 1 Timothy 3.14-16, kept out of Cyril's course (§3.3).
+  Every other citation served under a rule is a step. The counts match §1.2–1.4, §2 and §3: 119 Apostle steps, 119 Gospel, 31 Isaiah, 47
   Acts, 45 Catholic Epistles, 42 Luke, 41 each of John, Matthew and Mark, Cyril's 18
   lectures, and 38 in the other Lent courses.
 - **Seasons.** By date: the Nativity octave (January 6–13); after the octave, to the
@@ -636,7 +640,9 @@ series' step count differs from the counts above.
   `printed` citation is a step of a series whose season it is served in. So a step read on
   a feast that keeps the series counts (the 85 Fridays of "For #148", decision 7), and so
   does a step read again in its season (John 11.1-46 on Easter Day); a step read outside
-  its season (Isaiah 40.1-8 on Holy Monday) does not.
+  its season (Isaiah 40.1-8 on Holy Monday) does not. Of the 352,324 readings in a
+  series, 12,074 (3.4%) are a step's citation read on a day where no series rule fires:
+  feast propers, such as the Exaltation's John 3.13-21.
 - **Verses.** On the 1895 base the engine serves (`ranges`), against
   `tests/data/grabar_verse_counts.json`. A reading that starts or ends inside a verse
   counts the whole verse. "Read on no day" means that no reading of any day of 1924–2532,
@@ -702,12 +708,13 @@ Read on no day:
 - **The Gospels, Acts and the Catholic Epistles.** None: every verse of the four Gospels,
   Acts and the seven letters is read on some day.
 - **Sunday Isaiah.** 2.12-22, 5.11-30, 6.11-13, 7.18-8.4, 8.11-9.4, 9.20-10.11, 10.20-34,
-  11.10-16, 13.12-14.2, 14.18-16.8, 16.13-18.6, 19.12-18, 19.22-20.1, 21.7-23.18,
-  24.13-20, 26.8-28.15, 28.21-29.10, 29.21-33.1, 34.2-17, 35.9-10, 36.10-21, 37.12-13,
-  38.9-39.8, 41.21-29, 42.9-25, 43.4-15, 44.9-23, 44.27-28, 45.14-46.2, 47.5-48.15, 49.7,
-  49.12, 49.24-50.3, 50.10-51.3, 51.12-14, 52.4-6, 52.11-12, 59.8-21, 60.14-19.
-- **Lent's Isaiah 40–47.** 41.21-29, 42.9-25, 43.4-15, 44.9-23, 44.27-28, 45.14-46.2
-  (all in the Sunday list).
+  11.10-16, 13.12-14.2, 14.18-16.8, 16.13-17.6, 18.1-6, 19.12-18, 19.22-20.1, 21.7-22.14,
+  23.1-18, 24.13-20, 26.8-27.10, 28.1-15, 28.21-29.10, 29.21-33.1, 34.2-17, 35.9-10,
+  36.10-21, 37.12-13, 38.9-39.8, 41.21-29, 42.9-25, 43.4-15, 44.9-23, 44.27-28, 45.14-16,
+  46.1-2, 47.5-48.15, 49.7, 49.12, 49.24-50.3, 50.10-51.3, 51.12-14, 52.4-6, 52.11-12,
+  59.8-21, 60.14-19.
+- **Lent's Isaiah 40–47.** 41.21-29, 42.9-25, 43.4-15, 44.9-23, 44.27-28, 45.14-16,
+  46.1-2 (all in the Sunday list).
 - **Lent's other courses.** Joel 2.14-20; Deuteronomy 8.2-10, 9.24-29, 10.16-11.9; Job
   7.14-8.22, 10.3-11.20, 13.7-15.35, 18.1-21, 20.1-29; 1 Samuel 2.27-3.20; Jeremiah
   2.4-30. These courses read chosen passages of their books, not the whole.

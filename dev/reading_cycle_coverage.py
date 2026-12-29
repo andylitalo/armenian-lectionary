@@ -9,9 +9,11 @@ Two figures (#147):
    service, and the Sunday office Gospels). For the series that read their books through
    (`WHOLE_BOOKS`), also the unread verses before the first step and after the last.
 
-A series' steps are collected from the engine's output, not typed in: each series is a
-rule naming its books, its service and the days that carry it (`SERIES` below, the days
-and services of the doc's sections 1-3). The collected step counts are printed beside the
+A series' steps are collected from the engine's output: each series is a rule naming its
+books, its service and the days that carry it (`SERIES` below, the days and services of
+the doc's sections 1-3). Three exclusions are typed in by hand: `EASTERTIDE_NOT_STEPS`
+(seven Eastertide Gospels, the Sundays' Passion Gospels and the Ascension's own), the
+Ascension's Acts 1.1-14, and 1 Timothy 3.14-16, kept out of Cyril's course. The collected step counts are printed beside the
 counts the doc gives from the print (`EXPECTED`), and the script exits 1 if any differs.
 
 A served reading is in a series if its citation (`ReadingsRefs[].printed`) is a step of
@@ -252,13 +254,16 @@ def verses(ranges, usfm, counts):
     return out
 
 
-def runs(vs):
-    """Join sorted (usfm, chapter, verse) into contiguous runs."""
+def runs(vs, counts):
+    """Join sorted (usfm, chapter, verse) into contiguous runs. A run crosses into the
+    next chapter only from the last verse of its chapter."""
     out = []
     for key in sorted(vs):
-        if out and out[-1][-1][0] == key[0] and (
-                (key[1] == out[-1][-1][1] and key[2] == out[-1][-1][2] + 1)
-                or (key[1] == out[-1][-1][1] + 1 and key[2] == 1)):
+        prev = out[-1][-1] if out else None
+        if prev and prev[0] == key[0] and (
+                (key[1] == prev[1] and key[2] == prev[2] + 1)
+                or (key[1] == prev[1] + 1 and key[2] == 1
+                    and prev[2] == counts[prev[0]][str(prev[1])])):
             out[-1].append(key)
         else:
             out.append([key])
@@ -299,6 +304,7 @@ def main(argv=None):
     names = {}
     steps = collections.defaultdict(dict)        # series -> printed -> verse set
     read = set()                                 # every verse any day reads
+    fired = set()                                # (date, index) a series rule claims
     for day in days:
         for i, ref in enumerate(day["refs"]):
             u = _usfm(ref)
@@ -310,6 +316,7 @@ def main(argv=None):
             for sid, _, _, rule in SERIES:
                 if rule(day, ref, day["services"][i]):
                     steps[sid][ref["printed"]] = vs
+                    fired.add((day["date"], i))
         for og in day["office"]:
             u = _usfm(og)
             if u is not None:
@@ -328,15 +335,17 @@ def main(argv=None):
     inseries = collections.Counter()
     ndays = collections.Counter()
     stepdays = collections.Counter()
+    unclaimed = 0                                # in a series, but no rule fires there
     for day in days:
         se = season(day["date"])
         ndays[se] += 1
         hits = 0
-        for ref in day["refs"]:
+        for i, ref in enumerate(day["refs"]):
             total[se] += 1
             if any(se in windows[sid] and (sid, ref["printed"]) in member
                    for sid, _, _, _ in SERIES):
                 hits += 1
+                unclaimed += (day["date"], i) not in fired
         inseries[se] += hits
         stepdays[se] += hits > 0
     print(f"\nServed readings in a series, {args.first}-{args.last}:")
@@ -347,6 +356,9 @@ def main(argv=None):
         else:
             t, s, n, k = total[se], inseries[se], ndays[se], stepdays[se]
         print(f"  {se} | {t} | {s} | {s / t:.1%} | {n} | {k} | {k / n:.1%}")
+    s = sum(inseries.values())
+    print(f"  of the {s} in a series, {unclaimed} ({unclaimed / s:.1%}) are a step's citation"
+          " on a day where no series rule fires")
 
     print("\nSkipped verses no day reads (within each series' span, per book):")
     for sid, label, _, _ in SERIES:
@@ -359,13 +371,13 @@ def main(argv=None):
         skipped = span - covered
         unread = skipped - read
         print(f"  {label}: {len(skipped)} verses skipped, {len(unread)} read on no day")
-        for run in runs(unread):
+        for run in runs(unread, counts):
             print(f"    {fmt(run, names)}")
         outside = {(u, int(c), v) for u in {k[0] for k in covered}
                    for c, n in counts[u].items() for v in range(1, n + 1)} - span
         if sid in WHOLE_BOOKS and outside - read:
             print(f"    outside the span, read on no day: "
-                  + "; ".join(fmt(r, names) for r in runs(outside - read)))
+                  + "; ".join(fmt(r, names) for r in runs(outside - read, counts)))
     return 0 if ok else 1
 
 
