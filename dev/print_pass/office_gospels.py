@@ -105,7 +105,10 @@ CROSS = {
 # refrain «Ի վայելչութիւն» that follow Luke 2.15-20 on January 6 (p457.022-029), and after
 # Luke 1.26-38 on January 5 (p550.015-021). The eighth day, January 13, prints no Sunday
 # rubric, but its morning runs in January 6's order: Luke 2.8-14, the Gloria split, Luke
-# 2.15-20, the morning song (p459.046-057). It follows January 6.
+# 2.15-20, the morning song (p459.046-058). It follows January 6. The refrain on January 6
+# is the morning song's; the psalm item Ps 109.3 «Սաղմոս ՃԹ. կցորդ՝ Ի վայելչութիւն» comes
+# later there (p457.045-046), and right after the morning song on January 13 (p459.058-059):
+# on both days the Myrrhbearers' item, inserted right after the reading, precedes it.
 MYRRHBEARERS_AFTER = {
     "eve_of_the_nativity": "Luke 1.26-38",
     "nativity_and_theophany": "Luke 2.15-20",

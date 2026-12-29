@@ -331,10 +331,11 @@ class TestEverySunday(unittest.TestCase):
 
 class TestTheDays(unittest.TestCase):
 
-    def morning(self, d, language="en"):
+    def morning(self, d, language="en", psalms=False):
         """The day's morning items as ``office_gospel citation`` (``*`` and its basis) or
-        a reading's printed citation, and the result. Items of type ``psalm`` (#167) are
-        left out: these tests pin the Gospels' places among the readings."""
+        a reading's printed citation, and the result. Items of type ``psalm`` are left out
+        unless ``psalms`` (as ``Ps citation``): most of these tests pin the Gospels' places
+        among the readings."""
         r = engine.compute_armenian_lectionary(d, language)
         g = next((g for g in r["Services"] if g["id"] == "morning"), {"items": []})
         out = []
@@ -345,7 +346,8 @@ class TestTheDays(unittest.TestCase):
             elif it["type"] == "reading":
                 out.append(r["ReadingsRefs"][it["index"]]["printed"])
             elif it["type"] == "psalm":
-                continue
+                if psalms:
+                    out.append("Ps " + r["Psalms"][it["index"]]["citation"])
             else:
                 out.append(it["type"])
         return out, r
@@ -386,7 +388,7 @@ class TestTheDays(unittest.TestCase):
         self.assertEqual([{**x, "alignment": None} for x in en["OfficeGospels"]],
                          [{**x, "alignment": None} for x in hy["OfficeGospels"]])
         keys = list(en)
-        self.assertEqual(keys[keys.index("NonScriptureReadings") + 1], "OfficeGospels")
+        self.assertEqual(keys[keys.index("Psalms") + 1], "OfficeGospels")
 
     def test_easter_reads_john_as_printed(self):
         got, r = self.morning(datetime.date(2026, 4, 5))
@@ -465,12 +467,32 @@ class TestTheDays(unittest.TestCase):
                                    "*John 19.38-20.18 myrrhbearers inferred", "Luke 1.1-25"])
         got, _ = self.morning(datetime.date(2025, 1, 5))      # p550.015-021
         self.assertEqual(got, ["Luke 1.26-38", "*John 19.38-20.18 myrrhbearers inferred"])
-        got, _ = self.morning(datetime.date(2002, 1, 13))     # January 6's order, p459.046-057
+        got, _ = self.morning(datetime.date(2002, 1, 13))     # January 6's order, p459.046-058
         self.assertEqual(got, ["Luke 2.8-14", "Luke 2.15-20",
                                "*Luke 23.50-24.12 myrrhbearers inferred", "Luke 3.1-4.13"])
         # The Presentation reads it after the Hart, before the morning (p463.044-051).
         got, _ = self.morning(datetime.date(2044, 2, 14))
         self.assertTrue(got[0].startswith("*"), got)
+
+    def test_among_the_psalms(self):
+        # January 6: the Sunday clause (p457.028-029) follows the morning song and its
+        # refrain «Ի վայելչութիւն սրբոց» (p457.025-027), not Ps 109.3 «Սաղմոս ՃԹ. կցորդ՝
+        # Ի վայելչութիւն», which the print sings before Matthew 1.1-17 (p457.045-046).
+        got, _ = self.morning(datetime.date(2019, 1, 6), psalms=True)
+        self.assertEqual(got, ["Luke 2.8-14", "Luke 2.15-20",
+                               "*John 19.38-20.18 myrrhbearers inferred", "Luke 1.1-25",
+                               "Luke 1.26-38", "Luke 1.39-80", "Luke 2.1-7", "Ps Psalms 109.3",
+                               "Matthew 1.1-17"])
+        # January 13, in January 6's order: after the morning song, which Ps 109.3 follows
+        # directly (p459.058-059).
+        got, _ = self.morning(datetime.date(2002, 1, 13), psalms=True)
+        self.assertEqual(got, ["Luke 2.8-14", "Luke 2.15-20",
+                               "*Luke 23.50-24.12 myrrhbearers inferred", "Ps Psalms 109.3",
+                               "Luke 3.1-4.13"])
+        # Elsewhere the Myrrhbearers' Gospel heads the morning, ahead of its psalms.
+        got, _ = self.morning(datetime.date(2026, 6, 28), psalms=True)
+        self.assertEqual(got, ["*John 19.38-20.18 myrrhbearers inferred", "Ps Psalms 109.3",
+                               "Luke 1.26-38"])
 
     def test_the_presentation_on_a_sunday_of_lent(self):
         got, _ = self.morning(datetime.date(2027, 2, 14))

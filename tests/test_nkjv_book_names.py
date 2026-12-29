@@ -29,10 +29,11 @@ def unaligned(refs: list) -> list:
 def unnamed(result: dict) -> dict:
     """``result`` without what ``language`` changes: the day's name, ``ReadingsList``,
     the observance, service and non-scripture reading names, ``ReadingsRefs``' and
-    ``OfficeGospels``' ``alignment`` and ``Language``."""
+    ``Psalms``' and ``OfficeGospels``' ``alignment`` and ``Language``."""
     out = {k: v for k, v in result.items()
            if k not in ("Liturgical Day", "ReadingsList", "Language")}
     out["ReadingsRefs"] = unaligned(result["ReadingsRefs"])
+    out["Psalms"] = unaligned(result["Psalms"])
     out["Observances"] = [{**o, "name": None} for o in result["Observances"]]
     out["NonScriptureReadings"] = [{**x, "name": None}
                                    for x in result["NonScriptureReadings"]]

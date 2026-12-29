@@ -34,6 +34,8 @@ for s in result["Services"]:
             ref = result["ReadingsRefs"][it["index"]]
         elif it["type"] == "non_scripture_reading":
             item = result["NonScriptureReadings"][it["index"]]
+        elif it["type"] == "psalm":                  # since 3.1.0
+            psalm = result["Psalms"][it["index"]]
         # any other type: skip it
 ```
 
@@ -50,8 +52,8 @@ for s in result["Services"]:
 `items` holds only what the print says is read in that service. What belongs to the day as
 a whole is elsewhere: its observances in `Observances`, and later facts about the date in
 `Calendar`. One list per service in printed order is what a client showing one tab per
-service, with its items labelled in order, needs; a later type (psalms in 3.1.0) takes its
-place in the same list.
+service, with its items labelled in order, needs; the psalms (3.1.0) take their place in
+the same list.
 
 | Where | Key | Type | Meaning |
 |---|---|---|---|
@@ -60,10 +62,10 @@ place in the same list.
 | group | `id`, `name` | string, or `null` | The office or rite. `null` only in the last group, which holds the readings no rubric gives a service. |
 | group | `hour` | integer or `null` | The hour the book says the service starts. Hours are counted from sunrise, so 9 is about 3 pm. It is `null` when the book prints no hour. |
 | group | `items` | list | What the service reads, in printed order. |
-| item | `type` | `reading` \| `non_scripture_reading` | Which list `index` points into: `ReadingsList` and `ReadingsRefs`, or `NonScriptureReadings` ([below](#readings-the-print-appoints-that-are-not-scripture)). `psalm`, into a top-level `Psalms`, is planned for 3.1.0. The values may grow: skip an item whose `type` you do not know. |
+| item | `type` | `reading` \| `non_scripture_reading` \| `psalm` | Which list `index` points into: `ReadingsList` and `ReadingsRefs`, `NonScriptureReadings` ([below](#readings-the-print-appoints-that-are-not-scripture)), or, since 3.1.0, the top-level `Psalms` ([README](../../README.md#psalms-the-psalms-sung-in-each-service)). The values may grow: skip an item whose `type` you do not know. |
 | item | `index` | integer | The item's place in that list. |
 | item | `part` | `{id, name}` or `null` | A named section inside the service, when the book marks one **and** prints readings in it. |
-| item | `basis` | `rubric` \| `office_items` \| `default` \| `reread` \| `inferred`, or `null` | What sets the service ([the register](#the-register)): `rubric` and `reread` are printed rubrics; `office_items` ([IR-13](inferred-rules.md#ir-13)) and `default` ([IR-14](inferred-rules.md#ir-14)) are our reading of the book; `inferred` is a reading an inferred rule moves out of the service its own row gives it ([IR-16](inferred-rules.md#ir-16), below) or gives a service no printed row gives it ([IR-17](inferred-rules.md#ir-17), Palm Sunday's John 12:44-50). `null` in the last group. |
+| item | `basis` | `rubric` \| `office_items` \| `default` \| `reread` \| `inferred`, or `null` | What sets the service ([the register](#the-register)): `rubric` and `reread` are printed rubrics; `office_items` ([IR-13](inferred-rules.md#ir-13)) and `default` ([IR-14](inferred-rules.md#ir-14)) are our reading of the book; `inferred` is a reading an inferred rule moves out of the service its own row gives it ([IR-16](inferred-rules.md#ir-16), below) or gives a service no printed row gives it ([IR-17](inferred-rules.md#ir-17), Palm Sunday's John 12:44-50); on a `psalm` item, a psalm an inferred rule gives the service ([IR-9](inferred-rules.md#ir-9), the Nativity fast's weekday Midday psalm) or names where the print does not ([IR-28](inferred-rules.md#ir-28), the Absolution's «Ողորմեա ինձ աստուած»). `null` in the last group. |
 
 **One citation, several ranges.** Most citations name one range. A citation names several
 where the reading is several pieces: the Song of Songs readings with the Armenian addition
@@ -149,6 +151,12 @@ So 2023-04-07 (Great Friday) runs: the night vigil, the feast's seven readings
 (`inferred`) and then the vigil's own; the morning, Great Friday's John 18:28-19:16; the
 Crucifixion; the Burial. There is no Midday.
 
+The Annunciation's morning psalm (67:12, p486.071–073) is not served on the four days with a
+night: it is placed by the feast's morning readings, which these days read in the night, and
+the print says nothing of a psalm there. On Great Thursday, where the feast's readings stay
+first in the morning, it is sung before them. This is the maintainer's decision
+(2026-12-27), and no inferred rule adds it.
+
 <a id="the-fifty-days"></a>**The Fifty Days (printed, p487.037–038).** When the Annunciation
 falls in the Fifty Days, the Sunday of the World Church included, the canon goes on: «Իսկ ՚ի
 ճաշուն եւ յերեկոյին՝ սաղմոսք եւ գիրք եւ աւետարանք յարութեան են», "at Midday and in the
@@ -216,12 +224,12 @@ it. Both come with #81 and its approved follow-up.
   prayers, rubrics, each in its printed place, with its content in a **new top-level list**
   the item's `index` points into, never inside `ReadingsList` or `ReadingsRefs`. **Skip a
   `Services` item whose `type` you do not know.** The first is `non_scripture_reading`, into
-  `NonScriptureReadings` ([below](#readings-the-print-appoints-that-are-not-scripture)), and
-  `office_gospel`, into `OfficeGospels` ([below](#the-sunday-office-gospels)).
-  `psalm` is planned for 3.1.0, into a top-level `Psalms`, reserved for it; `Psalms` will
-  hold the psalmody whatever its book, a canticle from Luke included. An entry of a new
-  list may have no Bible reference (a refrain, a hymn text that is not scripture). No
-  response uses a reserved name today (`tests/test_reading_services.py`,
+  `NonScriptureReadings` ([below](#readings-the-print-appoints-that-are-not-scripture)), the
+  second, since 3.1.0, `psalm`, into the top-level `Psalms`, which holds the psalmody
+  whatever its book, a canticle from Luke included, and the third `office_gospel`, into
+  `OfficeGospels` ([below](#the-sunday-office-gospels)). An entry of a new list may have no
+  Bible reference (a refrain, a hymn text that is not scripture). No response uses a
+  reserved name today (`tests/test_reading_services.py`,
   `test_the_reserved_names_are_served_nowhere`).
 - **Facts about the date come in `Calendar`** (top level, reserved): whether the day is a
   fast day and which fast, and more later, as an object with snake_case keys (`null` when
@@ -476,10 +484,14 @@ day. The canons of Theophany, the Presentation and January 5 say so: «Իսկ թ
   Presentation, p463.044–051).
 - **January 5 and 6:** the print reads it after the day's first morning Gospel. On January
   5 that is Luke 1.26–38 (p550.015–021). On January 6 it is Luke 2.15–20 and the morning
-  song with its refrain «Ի վայելչութիւն» (p457.022–029).
+  song with its refrain «Ի վայելչութիւն սրբոց» (p457.022–029). That refrain is the
+  song's, not the psalm served as an item: Ps 109.3 «Սաղմոս ՃԹ. կցորդ՝ Ի վայելչութիւն»
+  comes later, before Matthew 1.1–17 (p457.045–046), so the Myrrhbearers' item is well
+  ahead of it.
 - **January 13** prints no Sunday rubric, but its morning runs in January 6's order: Luke
-  2.8–14, the Gloria split, Luke 2.15–20, the morning song (p459.046–057). So it follows
-  January 6.
+  2.8–14, the Gloria split, Luke 2.15–20, the morning song (p459.046–058). So it follows
+  January 6. Here Ps 109.3 follows the morning song directly (p459.058–059), so the
+  Myrrhbearers' item, after the song, comes before the psalm's item.
 - **The Healing Gospel** is the morning's last item, in Psalm 112's place. Psalm 112 itself
   is not served on an ordinary Sunday (the psalms are served where the Տօնացոյց cues
   them), so the two items are in the office's order with nothing between them.
@@ -720,6 +732,14 @@ feast's day, read:
 - the feast's Midday Book, which is the morning's three (p523.044: Song 4:9-15 with the
   addition, Isaiah 7:10-16, Galatians 3:29-4:7), and its Gospel, Luke 2:1-7, at the
   `midday`, once each.
+
+The Midday sings the morning's psalm too, with `basis` `reread` (131:8, the morning's
+`index`). The rubric names no Midday psalm: its list for the Midday is the entrance, hymn,
+Book and Gospel (p524.090–093), and the 1967 Ճաշոց lists the same (Ճաշոց PDF
+p631.043–045). But the Book it names is "the morning's" by the feast's Midday clause
+«Սաղմոս եւ գիրք առաւօտեանն է» (p523.043–044; Ճաշոց PDF p624.030–031), the same clause
+that gives the Midday the morning's psalm, so the psalm is served with the Book. The
+calendars to hand print no psalms and cannot settle it.
 
 We follow the rubric as printed. It names, for the morning, the song, the psalm and the
 Gospel, and no Book and no Andastan. So the feast's morning Book and the blessing of the
@@ -1004,7 +1024,7 @@ new parameter, under the forward-compatibility rules above; none changes what 3.
 | Need | Today | Later |
 |---|---|---|
 | The night office's Rest and Crucifixion Gospels (Ժամագիրք p213–224) | not served | new `kind` values of `OfficeGospels` |
-| A psalm in every service | not served (issue #88) | items of type `psalm`, into a top-level `Psalms` (reserved), planned for 3.1.0 |
+| A psalm in every service | served since 3.1.0 where the print cues one in a service that reads something (items of type `psalm`, into `Psalms`); a cue in a service that reads nothing that day is not | the cues in services without readings |
 | One chapter per item | a reading may cross a chapter; the client splits it by its own Bible's verse counts | a new key with per-chapter pieces |
 | RSV numbering (Catena's Bible) | `alignment` under `en` is the KJV's | a new parameter or a new `numbering` value, never a change to `en` |
 | A date-level "is this a fast day" | `is_fast` marks an observance, not the date | `Calendar` (reserved, top level) |
