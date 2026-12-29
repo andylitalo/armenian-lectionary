@@ -55,11 +55,13 @@ language: `en` and `hy` serve the same items.
   rows), and its projection `armenian_lectionary/data/psalm_cues.json` (`python -m
   dev.print_pass.psalms`, `--check`): 793 entries, of which 758 are sung on some day. 31
   are placed nowhere, 29 Մեսեդի and 2 psalms of printed days whose own service reads
-  nothing there; 4 are placed only on printed days no kind of day is paired with. 10 are
+  nothing there; 4 are placed only on printed days no kind of day is paired with. 9 are
   served with `check` `review`: 6 at Ps 37:22, whose Nor Ejmiatsin start no neighbour
-  confirms, 3 whole psalms of a course (9, 113, 150), and p505.035 «Վասն այսորիկ», served
-  at 44:3, where the 1895 first has the words. The Ճաշոց prints 44:8 for that evening
-  (PDF p501.028–031, p502.038–041); the row awaits the maintainer's decision.
+  confirms, and 3 whole psalms of a course (9, 113, 150). The evening psalm «Վասն
+  այսորիկ» (p505.035–036) is decided as 44:8, mid-verse (KJV 45:7, Nor Ejmiatsin 44:8),
+  on 609 days (27): the cue's words are in 44:3 and 44:8, the day's Alleluia reads «Վասն
+  այսորիկ էօծ» (p505.024–025), and the Ճաշոց prints the evening's first psalm as 44:8
+  (PDF p502.038–041) and the Alleluia as 44:8 (PDF p501.028–031).
 - Psalm rows in `docs/sources/reading-services.tsv` (`item` `psalm`, and `at`, the reading
   each is sung before or after) and `psalms` in `reading_services.json`.
 - Inferred rules IR-9 and IR-28 in `docs/sources/inferred-rules.md`. IR-28 (adopted
