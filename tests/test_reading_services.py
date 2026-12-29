@@ -299,7 +299,7 @@ class TestTheRegister(unittest.TestCase):
         ids = [r["id"] for r in self.catalog]
         self.assertEqual(len(ids), len(set(ids)))
         self.assertEqual(Counter(r["kind"] for r in self.catalog),
-                         {"service": 13, "part": 5})
+                         {"service": 14, "part": 5})     # rest: the Rest hour's Gospel
         for r in self.catalog:
             self.assertRegex(r["id"], r"^[a-z_]+$")
             self.assertTrue(r["en"] and r["hy"] and r["book"], r)
@@ -873,6 +873,12 @@ def _readings(services_):
     return [r for g in services_ for r in readings_of(g)]
 
 
+def without_rest(services_):
+    """``services_`` without the Rest office's group, the day's last on every day, which
+    holds only its Gospel and no reading (tests/test_every_day_gospels.py)."""
+    return [g for g in services_ if g["id"] != "rest"]
+
+
 class TestTheServicesShape(unittest.TestCase):
     """``Services`` over every kind of day in 1924-2532."""
 
@@ -1232,7 +1238,7 @@ class TestTheAssumptionsNineDays(unittest.TestCase):
     def shape(services_):
         return [(g["id"], g["hour"],
                  [(r["index"], r["part"] and r["part"]["id"], r["basis"])
-                  for r in readings_of(g)]) for g in services_]
+                  for r in readings_of(g)]) for g in without_rest(services_)]
 
     def test_the_counts_in_1924_to_2532(self):
         register, days = services.Register(), 0
@@ -1267,7 +1273,7 @@ class TestTheAssumptionsNineDays(unittest.TestCase):
         r = engine.compute_armenian_lectionary(datetime.date(2026, 8, 16))
         self.assertEqual(r["ObservanceIds"], ["assumption_of_the_holy"])
         self.assertEqual([g["id"] for g in r["Services"]],
-                         ["morning", "midday", "blessing_of_grapes", "evening"])
+                         ["morning", "midday", "blessing_of_grapes", "evening", "rest"])
         self.assertEqual(sum(x["basis"] == "reread" for g in r["Services"]
                              for x in readings_of(g)), 6)
 
@@ -1535,10 +1541,10 @@ class TestTheEngineServesThem(unittest.TestCase):
 
     @staticmethod
     def shape(services_):
-        """``[(id, hour, [(index, part id, basis)])]``."""
+        """``[(id, hour, [(index, part id, basis)])]``, without the ``rest`` group."""
         return [(g["id"], g["hour"],
                  [(r["index"], r["part"] and r["part"]["id"], r["basis"])
-                  for r in readings_of(g)]) for g in services_]
+                  for r in readings_of(g)]) for g in without_rest(services_)]
 
     def test_a_simple_day(self):
         r = self.result(datetime.date(2026, 6, 1))
@@ -1546,7 +1552,12 @@ class TestTheEngineServesThem(unittest.TestCase):
             {"id": "midday", "name": "Midday Office", "hour": None,
              "items": [{"type": "psalm", "index": 0, "part": None, "basis": "rubric"}]
              + [{"type": "reading", "index": k, "part": None, "basis": "rubric"}
-                for k in range(4)]}])
+                for k in range(4)]
+             # The Last Gospel, and the Rest hour's (tests/test_every_day_gospels.py).
+             + [{"type": "office_gospel", "index": 0, "part": None, "basis": "inferred"}]},
+            {"id": "rest", "name": "Rest Office", "hour": None,
+             "items": [{"type": "office_gospel", "index": 1, "part": None,
+                        "basis": "rubric"}]}])
 
     def test_varag_and_the_discovery_read_the_mornings_at_midday(self):
         # After «Ճաշու ժամամուտ» (p536.003, p539.075) the print reads the morning's psalm,
@@ -1840,13 +1851,16 @@ class TestTheEngineServesThem(unittest.TestCase):
                     self.assertEqual(used, set(), (day, language))
                 day += datetime.timedelta(days=1)
 
-    def test_a_day_with_no_readings_has_no_services(self):
+    def test_a_day_with_no_readings_has_only_the_rest_office(self):
         for year in range(2026, 2028):
             day = datetime.date(year, 1, 1)
             while day.year == year:
                 r = self.result(day)
                 if not r["ReadingsList"]:
-                    self.assertEqual(r["Services"], [], day)
+                    self.assertEqual(r["Services"], [
+                        {"id": "rest", "name": "Rest Office", "hour": None,
+                         "items": [{"type": "office_gospel", "index": 0, "part": None,
+                                    "basis": "rubric"}]}], day)
                     return
                 day += datetime.timedelta(days=1)
         self.fail("no day without readings in 2026-2027")

@@ -952,3 +952,25 @@ morning placement is inferred rule IR-13).**
   entry is kept because the cross-edition count shows these four days as uncompared.
 - **Would settle it.** A checker that reads the morning office's citations would count
   them.
+
+## 21. The Last Gospel in the Fifty Days
+
+Every Liturgy day from Easter to Pentecost (offsets 0 to +49): 30,450 days in 1924–2532,
+1,350 in 2001–2027. **Served: no Last Gospel on those days; on every other Liturgy day John
+1.1–14 ([IR-33](inferred-rules.md#ir-33), proposed).**
+
+- **Print.** Neither 1915 book prints the Last Gospel; it is the Liturgy book's.
+- **Missakian** (Boston, 1960, pp. 52–53) and **London** (1908, pp. 109–110) print John
+  1.1–14 with no seasonal exception.
+- **Catergian** (Vienna, 1897, p. 719, l. 1285) gives the first words, «Ի սկզբանէ էր Բանն,
+  եւն», then «Իսկ ի Յինանսն. Եւ իբրեւ ճաշեցին, եւն»: in the Fifty Days, the Gospel opening
+  «Եւ իբրեւ ճաշեցին», John 21.15, with no end verse.
+- **Engine.** The Last Gospel is withheld in the Fifty Days rather than served as 1.1–14,
+  which Catergian replaces, or as John 21.15 to an end no book here gives
+  (`dev/print_pass/office_gospels.LAST_GOSPEL_WITHHELD`). Great Saturday's Lamplighting
+  (offset −1) reads 1.1–14.
+- **Open.** Whether to serve John 21.15 and to which verse; whether the Fifty Days of the
+  rubric begin with Easter's eve.
+- **Would settle it.** A Mother See Պատարագամատոյց with the Fifty Days' Last Gospel printed
+  in full, or a parish order of the Fifty Days.
+

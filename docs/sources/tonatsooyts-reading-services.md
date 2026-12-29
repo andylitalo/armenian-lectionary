@@ -36,6 +36,8 @@ for s in result["Services"]:
             item = result["NonScriptureReadings"][it["index"]]
         elif it["type"] == "psalm":                  # since 3.1.0
             psalm = result["Psalms"][it["index"]]
+        elif it["type"] == "office_gospel":          # since 3.1.0
+            gospel = result["OfficeGospels"][it["index"]]
         # any other type: skip it
 ```
 
@@ -62,10 +64,10 @@ the same list.
 | group | `id`, `name` | string, or `null` | The office or rite. `null` only in the last group, which holds the readings no rubric gives a service. |
 | group | `hour` | integer or `null` | The hour the book says the service starts. Hours are counted from sunrise, so 9 is about 3 pm. It is `null` when the book prints no hour. |
 | group | `items` | list | What the service reads, in printed order. |
-| item | `type` | `reading` \| `non_scripture_reading` \| `psalm` | Which list `index` points into: `ReadingsList` and `ReadingsRefs`, `NonScriptureReadings` ([below](#readings-the-print-appoints-that-are-not-scripture)), or, since 3.1.0, the top-level `Psalms` ([README](../../README.md#psalms-the-psalms-sung-in-each-service)). The values may grow: skip an item whose `type` you do not know. |
+| item | `type` | `reading` \| `non_scripture_reading` \| `psalm` \| `office_gospel` | Which list `index` points into: `ReadingsList` and `ReadingsRefs`, `NonScriptureReadings` ([below](#readings-the-print-appoints-that-are-not-scripture)), or, since 3.1.0, the top-level `Psalms` ([README](../../README.md#psalms-the-psalms-sung-in-each-service)) and `OfficeGospels` ([below](#the-sunday-office-gospels)). The values may grow: skip an item whose `type` you do not know. |
 | item | `index` | integer | The item's place in that list. |
 | item | `part` | `{id, name}` or `null` | A named section inside the service, when the book marks one **and** prints readings in it. |
-| item | `basis` | `rubric` \| `office_items` \| `default` \| `reread` \| `inferred`, or `null` | What sets the service ([the register](#the-register)): `rubric` and `reread` are printed rubrics; `office_items` ([IR-13](inferred-rules.md#ir-13)) and `default` ([IR-14](inferred-rules.md#ir-14)) are our reading of the book; `inferred` is a reading an inferred rule moves out of the service its own row gives it ([IR-16](inferred-rules.md#ir-16), below) or gives a service no printed row gives it ([IR-17](inferred-rules.md#ir-17), Palm Sunday's John 12:44-50); on a `psalm` item, a psalm an inferred rule gives the service ([IR-9](inferred-rules.md#ir-9), the Nativity fast's weekday Midday psalm) or names where the print does not ([IR-28](inferred-rules.md#ir-28), the Absolution's «Ողորմեա ինձ աստուած»). `null` in the last group. |
+| item | `basis` | `rubric` \| `office_items` \| `default` \| `reread` \| `inferred`, or `null` | What sets the service ([the register](#the-register)): `rubric` and `reread` are printed rubrics; `office_items` ([IR-13](inferred-rules.md#ir-13)) and `default` ([IR-14](inferred-rules.md#ir-14)) are our reading of the book; `inferred` is a reading an inferred rule moves out of the service its own row gives it ([IR-16](inferred-rules.md#ir-16), below) or gives a service no printed row gives it ([IR-17](inferred-rules.md#ir-17), Palm Sunday's John 12:44-50); on a `psalm` item, a psalm an inferred rule gives the service ([IR-9](inferred-rules.md#ir-9), the Nativity fast's weekday Midday psalm) or names where the print does not ([IR-28](inferred-rules.md#ir-28), the Absolution's «Ողորմեա ինձ աստուած»); on an `office_gospel` item, a Gospel read by an inferred rule ([IR-29](inferred-rules.md#ir-29) to [IR-31](inferred-rules.md#ir-31), the Myrrhbearers'; [IR-33](inferred-rules.md#ir-33), proposed, the Last Gospel). `null` in the last group. |
 
 **One citation, several ranges.** Most citations name one range. A citation names several
 where the reading is several pieces: the Song of Songs readings with the Armenian addition
@@ -186,9 +188,10 @@ therefore not an identity key within a day; the index is.
 **Every reading is in `Services`.** The readings no rule covers go in one last group whose
 `id`, `name` and `hour` are `null` ([below](#the-register)). In 1924–2532 no reading is left
 there today; the group stays in the schema for the readings a later change may serve before
-a rule covers them. Today a day with no readings has
-`"Services": []`; that is a fact about today, not a promise (see
-[Forward compatibility](#forward-compatibility)). An install without `reading_services.json`
+a rule covers them. Since 3.1.0 no day has `"Services": []`: every day has the Rest office's
+group (`rest`, [below](#the-rest-hours-gospel-and-the-last-gospel)), and a day with no
+readings has only that group. Read an empty `Services` as nothing known, never as no
+services (see [Forward compatibility](#forward-compatibility)). An install without `reading_services.json`
 serves every reading in that last group: the same shape with nothing known.
 
 **What varies with `language`.** The group and part `name`s, and, outside `Services`,
@@ -202,7 +205,7 @@ ids come from a shipped catalog. They never change.
 place, nothing else. A client that switches over its values keeps a default branch. Two
 sibling keys on an item are reserved: `rule`, to name the inferred rule a basis rests on
 (`office_items` is IR-13, `default` IR-14, `inferred` IR-16, IR-17 or IR-26, and on an
-`office_gospel` item IR-29 to IR-31; the register's `note` names
+`office_gospel` item IR-29 to IR-31 and IR-33; the register's `note` names
 it on each row), and `lines`, the print lines that set
 it. Both come with #81 and its approved follow-up.
 
@@ -237,9 +240,11 @@ it. Both come with #81 and its approved follow-up.
   key in its `Observances` entry, never in `Calendar`.
 - **A group may have no item of type `reading`, and new groups may appear** on a day, in the day's order,
   between the ones served today (a morning office with only psalms and hymns; a day with no
-  readings may then have groups). One does today: the Sons of Thunder's morning, which reads
+  readings may then have groups). Some do today: the Sons of Thunder's morning, which reads
   only a reading that is not scripture
-  ([below](#readings-the-print-appoints-that-are-not-scripture)). Find a group by its `id`, never by its position, and do
+  ([below](#readings-the-print-appoints-that-are-not-scripture)), a Sunday morning that
+  reads only its office Gospels, and the Rest office's `rest` group, which every day has,
+  with its one Gospel ([below](#the-rest-hours-gospel-and-the-last-gospel)). Find a group by its `id`, never by its position, and do
   not read an empty `Services` as "no services".
 - **Ids and enum values only grow**: service and part ids, `Services[].items[].type`,
   `ReadingsRefs[].kind`, `basis`, and
@@ -522,8 +527,105 @@ day. The canons of Theophany, the Presentation and January 5 say so: «Իսկ թ
   - On 2027-01-17 it serves Matthew's Healing Gospel, where the Տօնացոյց prints a morning
     Gospel (Luke 4.14–30).
 
-**Not built yet.** The night office's Rest and Crucifixion Gospels (p213–224) come later, as
-new `kind` values of the same list.
+**Not built yet.** The night office's Rest and Crucifixion Gospels (p213–224), read by the
+tone, come later, as new `kind` values of the same list.
+
+### The Rest hour's Gospel and the Last Gospel
+
+Two more Gospels are read whatever the weekday and the tone, one in the day's last office and
+one at the end of the Liturgy. They are entries of `OfficeGospels` and items of type
+`office_gospel`, like the Sunday ones:
+
+```json
+"Services": [
+  …,
+  {"id": "midday", "name": "Midday Office", "hour": null,
+   "items": [
+     {"type": "reading", "index": 0, …}, {"type": "reading", "index": 1, …},
+     {"type": "reading", "index": 2, …},
+     {"type": "office_gospel", "index": 2, "part": null, "basis": "inferred"}]},
+  {"id": "rest", "name": "Rest Office", "hour": null,
+   "items": [{"type": "office_gospel", "index": 3, "part": null, "basis": "rubric"}]}
+],
+"OfficeGospels": [
+  …,
+  {"book": "John", "start_chapter": 1, "start_verse": 1, "end_chapter": 1, "end_verse": 14,
+   "citation": "John 1.1-14", "kind": "last_gospel", …, "id": "last_gospel_john",
+   "extent": "whole", "source": "pataragamatoyts",
+   "text_lines": ["B1960:p52-53", "L1908:p109-110"]},
+  {"book": "John", "start_chapter": 12, "start_verse": 24, "end_chapter": 12,
+   "end_verse": 26, "citation": "John 12.24-26", "kind": "rest_hour", …,
+   "id": "rest_hour_john", "extent": "whole", "source": "zhamagirk",
+   "text_lines": ["p443.015-041"]}
+]
+```
+
+`OfficeGospels` is in the order of the day: the Sunday morning's, then the Last Gospel, then
+the Rest hour's.
+
+**The Rest hour's Gospel**, John 12.24–26 (`kind` `rest_hour`).
+- The Ժամագիրք prints it in the Rest office, «ՀԱՆԳՍՏԵԱՆ ԺԱՄՈՒՆ» (p437.001), the day's last
+  hour, after the evening and the Peace office («ԽԱՂԱՂԱԿԱՆ ԺԱՄՈՒՆ», p414.003–004).
+  «Ալէլուիա. Օրթի», the deacon's call, «… որ ըստ Յովհաննու» and the text: p443.015–041.
+- The print gives no chapter. The citation is identified from the words: they are the 1895
+  Bible's John 12.24–26 word for word, the span the Տօնացոյց cites four times (p458.076–077,
+  p499.015–016, p509.029–030, p548.056–057).
+- It is the one item of the `rest` group («Հանգստեան ժամ», Rest Office), the day's last
+  group, which the catalog adds for it. `basis: "rubric"`: the print sets the service by
+  printing the Gospel inside the office's fixed order.
+- It is read **every day**. No rubric of either 1915 book drops the Rest office (open
+  questions below).
+- It is not the night office's «հանգստեան աւետարան» (p204.041), the tone's Gospel of the
+  repose, which is another passage, not built yet. That is why the `kind` is `rest_hour`.
+
+**The Last Gospel**, John 1.1–14 (`kind` `last_gospel`).
+- It ends the Divine Liturgy. Neither 1915 book prints it: the Liturgy book
+  (Պատարագամատոյց) does, so its `source` is `pataragamatoyts`.
+- Its `text_lines` cite the editions by a prefix and a page, the place and the year, as the
+  #81 design writes a source other than the 1915 PDF (`J1915:`, `E2027:`), never by line:
+  - `B1960:p52-53`, Missakian (Boston, 1960; cited only): the rubric «… որ ըստ Յովհաննու
+    (Յվ. Ա.–1–14)», "the first fourteen verses", p. 52, and the text, p. 53;
+  - `L1908:p109-110`, the London translation (1908): 1.1–14, to "full of grace and truth",
+    under a rubric misprinted «Chap. v., 1-18».
+  Catergian (Vienna, 1897, `V1897` p. 719) gives only the first words, and is kept in the
+  register's note.
+- It is the **last item of the day's Liturgy group**: `midday`, or `lamplighting` on January
+  5 and Great Saturday, whichever first reads a Gospel. Which days have a Liturgy is inferred
+  rule [IR-33](inferred-rules.md#ir-33), **proposed**, so the item is `basis: "inferred"`.
+- **Not in the Fifty Days** (Easter to Pentecost, offsets 0 to +49). Catergian reads another
+  Gospel then, «Իսկ ի Յինանսն. Եւ իբրեւ ճաշեցին, եւն», John 21.15 by its first words, to no
+  stated end. It is withheld rather than guessed.
+- On January 6 it comes before the blessing of the water, which follows the Liturgy
+  («զկնի պատարագին», p458.001); on January 5 and Great Saturday before the pre-feast office
+  (p550.084–085, p480.084).
+
+**Counts, 1924–2532 (2001–2027 in brackets).** 222,434 days (9,861).
+- The Rest hour's Gospel: every day, 222,434 (9,861).
+- The Last Gospel: 168,658 days (7,479): `midday` 167,440 (7,425), `lamplighting` 1,218
+  (54). Withheld in the Fifty Days on 30,450 Liturgy days (1,350).
+- No Liturgy: 18,601 days with a Midday that reads no Gospel (824), 4,725 with no Midday
+  (208).
+
+**Open questions** (each served as stated until the maintainer decides):
+1. **Days without the Rest office.** No rubric drops it, so it is served every day. These
+   rubrics name the evening's end without it, and may mean the hour is not said:
+   - the Lenten weekdays' evening, «Իսկ յերեկոյսն զԽաղաղականն, … եւ ապա Հոգւոց. եւ
+     արձակին … մինչեւ ՚ի Ծաղկազարդն» (p467.023–027): the Peace office, the requiem, the
+     dismissal; about 30 days a year, 18,270 in 1924–2532;
+   - the Catechumens' fast, «եւ Խաղաղական՝ որպէս ՚ի հասարակ աւուրս պահոց» (p463.083–085),
+     5 days a year;
+   - Great Thursday's Washing of the Feet (p476.040), before Great Friday's night vigil
+     (p477.004); Great Friday's Burial (p479.031); the Lamplighting and pre-feast office of
+     Great Saturday and January 5 (p480.084, p550.084); 609 days each;
+   - the evening Dismissal from Easter (p484.078), with its own psalm, Gospel and prayer,
+     «Թագաւոր խաղաղութեան»; if it takes the Rest office's place on each of the Fifty Days,
+     30,450 days;
+   - «Եւ ապա Խաղաղական՝ անխափան» (p507.017).
+2. **The Last Gospel in the Fifty Days**: withhold (served now), serve John 21.15 to an end
+   the maintainer settles, or serve 1.1–14. And whether Great Saturday's Lamplighting,
+   Easter's eve (offset −1), counts with them: served now.
+3. **Which days have a Liturgy** ([IR-33](inferred-rules.md#ir-33)): 5,996 days read an
+   Apostle at Midday but no Gospel, and have none.
 
 The register is [`office-gospels.tsv`](office-gospels.tsv). It has one row per Gospel, with
 its tones, citation, alignment, source, lines, the Տօնացոյց lines that print the same span,
@@ -922,6 +1024,7 @@ shows. That is a cross-check only.
 | `morning` | Առաւօտու | Morning Office |
 | `midday` | Ճաշու | Midday Office |
 | `evening` | Յերեկոյին | Evening Office |
+| `rest` | Հանգստեան ժամ («ՀԱՆԳՍՏԵԱՆ ԺԱՄՈՒՆ», Ժամագիրք p437.001) | Rest Office |
 | `lamplighting` | Ճրագալոյց | Lamplighting |
 | `prefeast` | Նախատօնակ | Pre-feast Office |
 | `absolution_of_penitents` | արձակել զապաշխարողսն | Absolution of Penitents |
@@ -955,7 +1058,9 @@ Notes on the English:
   catalog TSV settles them.
 
 Offices the book names but never with readings get no id: Արեւագալ,
-Խաղաղական, Հանգստեան, and the «հասարակ ժամ», "common hour".
+Խաղաղական, and the «հասարակ ժամ», "common hour". Հանգստեան has one, `rest`, since 3.1.0:
+the Տօնացոյց prints no reading for it, but the Ժամագիրք prints its Gospel
+([above](#the-rest-hours-gospel-and-the-last-gospel)), and the group holds only that.
 
 ## Dates
 
@@ -988,14 +1093,16 @@ Gospels, across the procession, the requiem, the Andastan and the dismissal, so 
 | `(morning, —)`, items of type `office_gospel` | `matins`: the Myrrhbearers' and Healing Gospels, each its own `service_titles` entry if the client shows them (`OfficeGospels[].kind`) |
 | `(morning, procession \| blessing_of_the_fields \| requiem)` | `matins`, each part its own `service_titles` entry |
 | `(midday, —)` | `liturgy` |
+| `(midday, —)` or `(lamplighting, —)`, the `office_gospel` item of `kind` `last_gospel` | `liturgy`: the Last Gospel, its own `service_titles` entry if the client shows it |
 | `(evening, —)` | `vespers` |
 | `(evening, procession \| requiem \| blessing_of_the_fields \| dismissal \| opening_of_the_doors)` | `vespers`, each part its own `service_titles` entry |
 | `(lamplighting, —)` | `liturgy` (Eve Liturgy); an eve (below) |
 | `(prefeast, —)` | a named service with its own `service_titles` entry (Pre-feast Office); an eve (below) |
+| `(rest, —)` | a named service with its own `service_titles` entry (Rest Office; compline), or none: it holds only the Rest hour's Gospel |
 | the seven rites, each `(rite, —)`: `absolution_of_penitents`, `washing_of_feet`, `crucifixion`, `burial`, `elevation_of_the_cross`, `blessing_of_water`, `blessing_of_grapes` | a named service with its own `service_titles` entry |
 
-The rows cover all 13 service ids of [the catalog](#the-catalog) and every `(service,
-part)` pair served in 1924–2532 (21). A slot holds a list, not one reading: a Midday often
+The rows cover all 14 service ids of [the catalog](#the-catalog) and every `(service,
+part)` pair served in 1924–2532 (22). A slot holds a list, not one reading: a Midday often
 has several Old Testament readings (the Holy Forefathers' Midday has fifteen), and a few
 have two Gospels.
 
@@ -1023,7 +1130,7 @@ new parameter, under the forward-compatibility rules above; none changes what 3.
 
 | Need | Today | Later |
 |---|---|---|
-| The night office's Rest and Crucifixion Gospels (Ժամագիրք p213–224) | not served | new `kind` values of `OfficeGospels` |
+| The night office's Rest and Crucifixion Gospels (Ժամագիրք p213–224) | not served (the Rest hour's Gospel and the Last Gospel are, since 3.1.0) | new `kind` values of `OfficeGospels` |
 | A psalm in every service | served since 3.1.0 where the print cues one in a service that reads something (items of type `psalm`, into `Psalms`); a cue in a service that reads nothing that day is not | the cues in services without readings |
 | One chapter per item | a reading may cross a chapter; the client splits it by its own Bible's verse counts | a new key with per-chapter pieces |
 | RSV numbering (Catena's Bible) | `alignment` under `en` is the KJV's | a new parameter or a new `numbering` value, never a change to `en` |

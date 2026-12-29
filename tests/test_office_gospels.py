@@ -9,6 +9,11 @@ the Myrrhbearers' Gospel first, the Healing Gospel last.
 ``TestTheRegister`` needs nothing. ``TestEverySunday`` sweeps every Sunday of 1924-2532 once,
 with the data and without it, and every day of 2001-2027 the same way; it is the only class
 that sweeps. ``TestTheDays`` pins one date of each form and kind of Sunday.
+
+The register's other two rows, the Rest hour's Gospel and the Liturgy's Last Gospel, are
+read on every day they apply, whatever the weekday: ``tests/test_every_day_gospels.py``.
+Here a Sunday's office Gospels are its ``myrrhbearers`` and ``healing`` entries
+(``sunday_gospels``), and ``strip`` leaves the other two in place.
 """
 import copy
 import datetime
@@ -27,6 +32,8 @@ from armenian_lectionary.office_gospels import (  # noqa: E402
 from dev.print_pass import office_gospels as register  # noqa: E402
 
 FIRST, LAST = 1924, 2532
+# The kinds the Sunday morning office reads; the register's others are every day's.
+SUNDAY_KINDS = ("myrrhbearers", "healing")
 # The key, Mode.Number % 4 (IR-29 for the Myrrhbearers'; printed for the Healing).
 EVANGELIST = {1: "john", 2: "luke", 3: "mark", 0: "matthew"}
 
@@ -63,30 +70,48 @@ NONE = {"resurrection_of_our_lord": (609, 27), "eve_of_great_lent": (585, 25),
         "presentation_of_our_lord": (24, 2)}
 
 
+def sunday_gospels(result):
+    """The day's ``OfficeGospels`` entries of the Sunday kinds."""
+    return [g for g in result["OfficeGospels"] if g["kind"] in SUNDAY_KINDS]
+
+
 def office_items(result):
-    """``[(group id, place in items, item)]`` for the items of type ``office_gospel``."""
+    """``[(group id, place in items, item)]`` for the items of type ``office_gospel`` of the
+    Sunday kinds. A swept day's ``OfficeGospels`` holds the Sunday kinds only, and its
+    ``AllOfficeGospels`` what the items index."""
+    og_ = result.get("AllOfficeGospels", result["OfficeGospels"])
     return [(g["id"], k, it) for g in result["Services"] for k, it in enumerate(g["items"])
-            if it["type"] == "office_gospel"]
+            if it["type"] == "office_gospel" and og_[it["index"]]["kind"] in SUNDAY_KINDS]
 
 
 def strip(result):
-    """``result`` without what #85/#128 add: ``OfficeGospels``, the ``office_gospel`` items,
-    and a group only those open."""
+    """``result`` without what #85/#128 add: the Sunday kinds' ``OfficeGospels`` entries and
+    ``office_gospel`` items, and a group only those open. The other kinds' entries and
+    items stay, renumbered."""
+    og_ = result["OfficeGospels"]
+    keep = [i for i, g in enumerate(og_) if g["kind"] not in SUNDAY_KINDS]
     out = {k: v for k, v in result.items() if k != "OfficeGospels"}
+    out["OfficeGospels"] = [og_[i] for i in keep]
     out["Services"] = []
     for g in result["Services"]:
-        items = [it for it in g["items"] if it["type"] != "office_gospel"]
+        items = [it if it["type"] != "office_gospel" else {**it, "index": keep.index(it["index"])}
+                 for it in g["items"]
+                 if it["type"] != "office_gospel" or og_[it["index"]]["kind"] not in SUNDAY_KINDS]
         if items or not g["items"]:
             out["Services"].append({**g, "items": items})
     return out
 
 
 class _Without:
-    """The engine with no office Gospels: what it served before #85/#128."""
+    """The engine with no Sunday office Gospels: what it served before #85/#128, with the
+    every-day Gospels kept."""
 
     def __enter__(self):
         self.saved = engine._OFFICE_GOSPELS
-        engine._OFFICE_GOSPELS = OfficeGospels()
+        data = OfficeGospels.load()
+        engine._OFFICE_GOSPELS = OfficeGospels({
+            "gospels": data.entries, "rest_hour": data.rest_hour,
+            "last_gospel": data.last_gospel})
 
     def __exit__(self, *exc):
         engine._OFFICE_GOSPELS = self.saved
@@ -109,9 +134,10 @@ def _sweep():
         r = engine.compute_armenian_lectionary(d)
         with _Without():
             plain = engine.compute_armenian_lectionary(d)
-        out[d] = ({k: r[k] for k in ("Mode", "ObservanceIds", "ReadingsRefs", "Services",
-                                     "OfficeGospels")},
-                  strip(r) == strip(plain) and plain["OfficeGospels"] == [])
+        out[d] = ({**{k: r[k] for k in ("Mode", "ObservanceIds", "ReadingsRefs",
+                                        "Services")}, "OfficeGospels": sunday_gospels(r),
+                   "AllOfficeGospels": r["OfficeGospels"]},
+                  strip(r) == strip(plain) and sunday_gospels(plain) == [])
     return out
 
 
@@ -129,9 +155,11 @@ class TestTheRegister(unittest.TestCase):
         self.assertEqual(register.check(self.rows), [])
 
     def test_the_rows(self):
-        self.assertEqual(len(self.rows), 15)
-        self.assertEqual(len({r["id"] for r in self.rows}), 15)
+        self.assertEqual(len(self.rows), 17)
+        self.assertEqual(len({r["id"] for r in self.rows}), 17)
         for r in self.rows:
+            if r["kind"] not in SUNDAY_KINDS:
+                continue        # tests/test_every_day_gospels.py
             with self.subTest(r["id"]):
                 self.assertTrue(r["id"].startswith(f"{r['kind']}_{r['evangelist']}"))
                 # Lines of the 1915 PDF: the Ժամագիրք's scans 179-452, or the Տօնացոյց's.
@@ -170,6 +198,8 @@ class TestTheRegister(unittest.TestCase):
             "healing_mark": "Mark 7.31-37",
             "healing_luke": "Luke 9.37-44",       # the KJV's 9.37-43a
             "healing_john": "John 4.46-54",
+            "rest_hour_john": "John 12.24-26",
+            "last_gospel_john": "John 1.1-14",
         })
 
     def test_the_alignment_check_catches_a_wrong_range(self):
@@ -204,8 +234,8 @@ class TestTheRegister(unittest.TestCase):
         self.assertEqual(len(OfficeGospels.load("/nonexistent.json")), 0)
         with _Without():
             r = engine.compute_armenian_lectionary(datetime.date(2026, 6, 21))
-        self.assertEqual(r["OfficeGospels"], [])
-        self.assertEqual([g["id"] for g in r["Services"]], ["midday"])
+        self.assertEqual(sunday_gospels(r), [])
+        self.assertEqual([g["id"] for g in r["Services"]], ["midday", "rest"])
 
 
 class TestEverySunday(unittest.TestCase):
@@ -310,8 +340,9 @@ class TestEverySunday(unittest.TestCase):
             self.assertIn(want, printed, d)
 
     def test_nothing_else_moves_on_any_sunday(self):
-        # Dropping OfficeGospels, its items and a morning group only they open gives what
-        # the engine served before: ReadingsList and ReadingsRefs above all.
+        # Dropping the Sunday kinds' OfficeGospels, their items and a morning group only
+        # they open gives what the engine served before: ReadingsList and ReadingsRefs
+        # above all.
         for d, (_, same) in self.days.items():
             self.assertTrue(same, d)
 
@@ -323,9 +354,9 @@ class TestEverySunday(unittest.TestCase):
                 with _Without():
                     plain = engine.compute_armenian_lectionary(d, language)
                 self.assertEqual(strip(r), strip(plain), (d, language))
-                self.assertEqual(plain["OfficeGospels"], [], d)
+                self.assertEqual(sunday_gospels(plain), [], d)
                 if d.weekday() != 6:
-                    self.assertEqual(r["OfficeGospels"], [], d)
+                    self.assertEqual(sunday_gospels(r), [], d)
             d += datetime.timedelta(days=1)
 
 
@@ -367,8 +398,10 @@ class TestTheDays(unittest.TestCase):
         for d, want in cases.items():
             got, r = self.morning(d)
             self.assertEqual(got, want, d)
-            # A Sunday with only a Midday gets a morning group before it.
-            self.assertEqual([g["id"] for g in r["Services"]], ["morning", "midday"], d)
+            # A Sunday with only a Midday gets a morning group before it (and the Rest
+            # hour's, tests/test_every_day_gospels.py, after it).
+            self.assertEqual([g["id"] for g in r["Services"]], ["morning", "midday", "rest"],
+                             d)
 
     def test_the_entry(self):
         _, en = self.morning(datetime.date(2027, 1, 3))
@@ -392,13 +425,13 @@ class TestTheDays(unittest.TestCase):
 
     def test_easter_reads_john_as_printed(self):
         got, r = self.morning(datetime.date(2026, 4, 5))
-        self.assertEqual(r["OfficeGospels"], [])
+        self.assertEqual(sunday_gospels(r), [])
         self.assertEqual(got[0], "John 20.1-18")
 
     def test_the_bun_barekendan_reads_matthew_as_printed(self):
         for d in (datetime.date(2026, 2, 15), datetime.date(2021, 2, 14)):   # 2021: IR-7
             got, r = self.morning(d)
-            self.assertEqual(r["OfficeGospels"], [], d)
+            self.assertEqual(sunday_gospels(r), [], d)
             self.assertIn("Matthew 27.57-61", got, d)
 
     def test_the_sundays_of_lent_read_the_burial(self):
@@ -410,13 +443,13 @@ class TestTheDays(unittest.TestCase):
         for d, (myrrh, gospel) in cases.items():
             got, r = self.morning(d)
             self.assertEqual(got, [f"*{myrrh} myrrhbearers inferred", gospel], d)
-            self.assertEqual(r["OfficeGospels"][0]["extent"], "burial", d)
+            self.assertEqual(sunday_gospels(r)[0]["extent"], "burial", d)
 
     def test_palm_sunday(self):
         got, r = self.morning(datetime.date(2026, 3, 29))
         self.assertEqual(got[:2], ["*Luke 23.50-56 myrrhbearers inferred",
                                    "Song of Solomon 2.8-6.11"])
-        self.assertEqual(len(r["OfficeGospels"]), 1)
+        self.assertEqual(len(sunday_gospels(r)), 1)
 
     def test_the_fifty_days_read_the_resurrection(self):
         cases = {datetime.date(2026, 4, 12): ("Matthew 28.1-20", "whole"),
@@ -427,7 +460,7 @@ class TestTheDays(unittest.TestCase):
         for d, (myrrh, extent) in cases.items():
             got, r = self.morning(d)
             self.assertEqual(got[0], f"*{myrrh} myrrhbearers inferred", d)
-            self.assertEqual([x["extent"] for x in r["OfficeGospels"]], [extent], d)
+            self.assertEqual([x["extent"] for x in sunday_gospels(r)], [extent], d)
         # Before the Andastan's Letter of St. Cyril, after the office's «Հարց».
         got, _ = self.morning(datetime.date(2026, 5, 3))
         self.assertEqual(got[1], "non_scripture_reading")
@@ -458,7 +491,7 @@ class TestTheDays(unittest.TestCase):
         self.assertNotIn("healing", " ".join(got))
         got, r = self.morning(datetime.date(2019, 1, 6))      # the Nativity on a Sunday
         self.assertIn("nativity_and_theophany", r["ObservanceIds"])
-        self.assertEqual([x["kind"] for x in r["OfficeGospels"]], ["myrrhbearers"])
+        self.assertEqual([x["kind"] for x in sunday_gospels(r)], ["myrrhbearers"])
 
     def test_where_the_print_reads_it_after_a_morning_gospel(self):
         # «Իսկ թէ ՚ի կիւրակէի հանդիպի, Իւղաբերից աւետարանն կարդասցեն» (p457.028-029).

@@ -1,4 +1,5 @@
-"""The Gospels the Sunday morning office reads outside the Liturgy (#85, #128).
+"""The Gospels the offices read outside the lectionary: the Sunday morning office's (#85,
+#128), the Rest hour's and the Liturgy's Last Gospel.
 
 The Ժամագիրք (the Book of Hours, Jerusalem, 1915; scans 179-452 of the same PDF as the
 Տօնացոյց) prints two Gospels in the Sunday morning office that the Տօնացոյց mostly does
@@ -27,12 +28,30 @@ day's ``morning`` group (the Myrrhbearers'; after the day's first morning Gospel
 Gospel itself (Easter's John 20.1-18, the Bun Barekendan's Matthew 27.57-61), it is the
 day's reading already and no ``office_gospel`` is added.
 
+Two more are read on every day they apply, whatever its weekday:
+
+- **the Rest hour's Gospel**, John 12.24-26 («… որ ըստ Յովհաննու», no chapter given; the
+  words, p443.027-041), printed in the Ժամագիրք's Rest office (Հանգստեան ժամ, p437.001,
+  the last hour of the day, after the Peace office of p414). It is part of the hour's
+  fixed order: no rubric governs it and none drops the hour, so it is served every day
+  (``rest_hour``), the only item of a ``rest`` group, last in the day;
+- **the Last Gospel of the Divine Liturgy**, John 1.1-14, which the Liturgy book reads at
+  the end of every Liturgy (the 1915 PDF has no Liturgy book: Missakian, Boston 1960,
+  p. 52-53; London 1908, pp. 109-110). It is served last in the day's Liturgy group: the
+  ``lamplighting`` group, or else the ``midday`` group, where that group reads a Gospel
+  (``LITURGY_SERVICES``; which days have a Liturgy is inferred rule IR-33, proposed), and
+  not in ``last_gospel["withheld"]``, the Fifty Days, for which Catergian's Vienna text
+  (1897, p. 719) names another Gospel by its first words only.
+
 An entry carries ``ReadingsRefs``' keys (the 1895's numbering, ``printed``, ``ranges``,
 ``mid_verse``, ``alignment`` in the language's Bible), then ``id``, ``kind``
-(``myrrhbearers`` or ``healing``), ``extent`` (``whole``, ``burial`` or ``resurrection``),
-``source`` (the book that prints the passage: ``zhamagirk``, or ``tonatsooyts`` for the
-Bun Barekendan's Matthew 27.57-61) and ``text_lines`` (where the 1915 PDF prints it, by line
-id; the Ժամագիրք's ids are the research OCR's and may move by a line or two).
+(``myrrhbearers``, ``healing``, ``rest_hour`` or ``last_gospel``), ``extent`` (``whole``,
+``burial`` or ``resurrection``), ``source`` (the book that prints the passage:
+``zhamagirk``, ``tonatsooyts`` for the Bun Barekendan's Matthew 27.57-61, or
+``pataragamatoyts``, the Liturgy book, for the Last Gospel) and ``text_lines`` (where it is
+printed: line ids of the 1915 PDF, the Ժամագիրք's being the research OCR's and liable to
+move by a line or two; for the Liturgy book, which is not in that PDF, an edition's
+prefix and its pages, ``B1960:p52-53``).
 
 The data are the projection of the reviewed register ``docs/sources/office-gospels.tsv``,
 written by ``python -m dev.print_pass.office_gospels``. The file degrades to empty if
@@ -60,14 +79,22 @@ _KEYS = ("book", "start_chapter", "start_verse", "end_chapter", "end_verse", "ci
 LENT = (-49, -7)
 FIFTY_DAYS = (0, 49)
 
+# The services that hold a day's Liturgy, in the order they are looked for (inferred rule
+# IR-33): the Ճրագալոյց, whose «Ճաշու ժամամուտ» opens its Liturgy (p480.070; January 5
+# and Great Saturday), then the Midday office, whose readings on a day with a Liturgy are
+# the Liturgy's. Either holds the Liturgy only where it reads a Gospel.
+LITURGY_SERVICES = ("lamplighting", "midday")
+
 
 @dataclass(frozen=True)
 class Placement:
     id: str                 # an entry id of office_gospels.json
     basis: str              # as ``Services[].items[].basis``: "inferred" or "rubric"
-    where: str              # "first" (head of the morning group) or "last" (its end)
+    where: str              # "first" (head of its group) or "last" (its end)
     after: str | None = None    # "first" only: the printed citation of the morning
                                 # reading it follows, where the print reads one before it
+    service: str = "morning"    # the group: a service id, or "liturgy" for the day's
+                                # Liturgy group (LITURGY_SERVICES)
 
 
 def form(offset: int) -> str:
@@ -93,6 +120,11 @@ class OfficeGospels:
         self.yields_to: frozenset = frozenset(data.get("healing_yields_to", ()))
         # {observance id: the printed citation the Myrrhbearers' Gospel follows}
         self.myrrhbearers_after: dict[str, str] = data.get("myrrhbearers_after", {})
+        # {"id", "basis"}: the Rest hour's Gospel, read every day.
+        self.rest_hour: dict = data.get("rest_hour", {})
+        # {"id", "basis", "withheld": [first, last]}: the Last Gospel, read at the end of
+        # each Liturgy but on the days ``withheld`` from Easter.
+        self.last_gospel: dict = data.get("last_gospel", {})
 
     @classmethod
     def load(cls, path: str = OFFICE_GOSPELS_PATH) -> "OfficeGospels":
@@ -141,4 +173,22 @@ class OfficeGospels:
         gospel = any(k == "gospel" and c != own for c, k in morning)
         if healing and not gospel and not (self.yields_to & set(ids)):
             found.append(Placement(healing, "rubric", "last"))
+        return found
+
+    def for_every_day(self, date: datetime.date, easter: datetime.date,
+                      liturgy: bool) -> list:
+        """The :class:`Placement` s of the Gospels read whatever the weekday: the Last
+        Gospel, at the end of the day's Liturgy where it has one (``liturgy``) and the day
+        is not ``withheld``, then the Rest hour's, at the end of the day (a ``rest``
+        group)."""
+        found = []
+        last = self.last_gospel
+        if last and liturgy:
+            first, end = last["withheld"]
+            if not first <= (date - easter).days <= end:
+                found.append(Placement(last["id"], last["basis"], "last",
+                                       service="liturgy"))
+        if self.rest_hour:
+            found.append(Placement(self.rest_hour["id"], self.rest_hour["basis"], "last",
+                                   service="rest"))
         return found

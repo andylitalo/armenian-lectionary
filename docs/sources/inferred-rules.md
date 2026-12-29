@@ -62,6 +62,7 @@ on two leaves bound out of order ([`scan-pages.md`](scan-pages.md)).
 | IR-30 | On the Sundays of Lent, Matthew's burial part is 27.57–61, the Bun Barekendan's (the Ժամագիրք prints no Matthew burial) | adopted 2026-12-27; 609 Sundays in 1924–2532 (Easter−21) |
 | IR-31 | Pentecost keeps the Fifty Days' form of the Myrrhbearers' Gospel, the resurrection part | adopted 2026-12-27; 609 Sundays in 1924–2532 (Luke 24.1–12) |
 | IR-32 | The Healing Gospel gives way to any morning Gospel the Տօնացոյց prints for the day, and on the feasts of the Cross (not the Church's); on the dominical feasts it is printed | adopted 2026-12-27 (#128); 11,356 Sundays in 1924–2532 rest on it (502 in 2001–2027); the item keeps `basis: "rubric"` |
+| IR-33 | A day has a Divine Liturgy where its Midday reads a Gospel, or, on January 5 and Great Saturday, its Lamplighting; the Liturgy book's Last Gospel (John 1.1–14) is read at the end of it, but in the Fifty Days | **proposed** 2026-12-28; served from 3.1.0 as an `office_gospel` item, `basis: "inferred"`, pending the maintainer's decision (168,658 days in 1924–2532, 7,479 in 2001–2027; withheld on 30,450 and 1,350) |
 
 Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
@@ -75,7 +76,9 @@ changes a reading. [IR-27](#ir-27) is proposed,
 not adopted, and records a placement the validated table already serves. [IR-29](#ir-29) to
 [IR-31](#ir-31) choose the Sunday morning office's Myrrhbearers' Gospel, and
 [IR-32](#ir-32) where the Healing Gospel gives way; both are served as `office_gospel`
-items, never as readings, and change no reading.
+items, never as readings, and change no reading. [IR-33](#ir-33) is proposed, and is the
+one proposed rule something is served on: it decides which days read the Liturgy book's
+Last Gospel, an `office_gospel` item, and changes no reading.
 
 
 ## Reading order: the order of the offices
@@ -2603,3 +2606,111 @@ Myrrhbearers' citation), or where the day's ids meet `healing_yields_to`
   Gospel.
 
 **Status.** Adopted by the maintainer, 2026-12-27 (#128).
+
+## The Liturgy's Last Gospel, proposed 2026-12-28
+
+The Last Gospel is not in either 1915 book: it ends the Divine Liturgy, whose text is the
+Liturgy book (Պատարագամատոյց). The editions are cited by a prefix and a page
+(`dev/print_pass/office_gospels.EDITIONS`): `B1960`, Missakian (Boston, 1960; cited only);
+`L1908`, the London translation (1908); `V1897`, Catergian (Vienna, 1897). The register is
+[`office-gospels.tsv`](office-gospels.tsv), row `last_gospel_john`; the shape served is in
+[`tonatsooyts-reading-services.md`](tonatsooyts-reading-services.md#the-rest-hours-gospel-and-the-last-gospel).
+
+<a id="ir-33"></a>
+
+### IR-33. A day whose Midday or Lamplighting reads a Gospel has a Liturgy, which ends with the Last Gospel
+
+**Rule.**
+- A day has a Divine Liturgy where its `midday` group reads a Gospel, or, on January 5 and
+  Great Saturday, its `lamplighting` group does (`office_gospels.LITURGY_SERVICES`, the
+  first of the two that reads one).
+- The Liturgy ends with the Last Gospel, John 1.1–14. It is the last item of that group.
+- It is not read in the Fifty Days, Easter (offset 0) to Pentecost (+49), where Catergian
+  names another Gospel.
+
+**Why it is not printed.** The Տօնացոյց gives each day's readings and the services they are
+read in, but not the Liturgy's fixed order, and nowhere says "this day has a Liturgy" as
+such. The Last Gospel belongs to that fixed order:
+- Missakian prints the rubric «… Սրբոյ Աւետարանիս Յիսուսի Քրիստոսի, որ ըստ Յովհաննու
+  (Յվ. Ա.–1–14)» and "the first fourteen verses of the First Chapter" (B1960 p. 52), and
+  the text (p. 53). It prints no exception.
+- London prints 1.1–14, to "full of grace and truth", under a rubric misprinted «Chap. v.,
+  1-18» (L1908 pp. 109–110). No exception.
+- Catergian's common recension gives the first words, «Ի սկզբանէ էր Բանն, եւն», then «Իսկ
+  ի Յինանսն. Եւ իբրեւ ճաշեցին, եւն» (V1897 p. 719, l. 1285): in the Fifty Days the
+  Gospel that opens «Եւ իբրեւ ճաշեցին», John 21.15. It names no end verse. Its note says
+  that none of the 22 manuscripts it collates has the passage, so the Last Gospel is a later
+  addition to the order.
+
+So that the Liturgy reads it is printed, in the Liturgy books; which days of the Տօնացոյց
+have a Liturgy is our reading of the Տօնացոյց.
+
+**Basis in the book.**
+- The Liturgy's readings are read at «Ճաշու ժամամուտ», the Midday entrance (95 lines in the
+  book), and a Liturgy's readings are the Apostle, the Alleluia and a Gospel
+  ([IR-14](#ir-14)).
+- The print says where a day has none. Great Monday to Wednesday: «ոչ պատարագ
+  մատուցանելոյ» (p473.093–p474.001); the engine serves those days no Midday, but where
+  the Annunciation falls on one and its Midday is read (61 days in 1924–2532). The Lenten
+  weekdays: the three «Ողորմեա», then the Book and the requiem at Midday, no Apostle and no
+  Gospel (p466.088–p467.001).
+- On January 5 and Great Saturday the Liturgy is the Lamplighting's: «Ճաշու ժամամուտ»
+  inside it (p480.070), and the pre-feast office after the Liturgy, «զկնի պատարագին»
+  (p480.084, p550.084–085).
+- «զկնի պատարագին» also follows the Midday at p458.001 (Theophany's blessing of the water)
+  and p523.049 (the Assumption's blessing of the grapes).
+
+**What is inferred.**
+- That every Midday that reads a Gospel is a Liturgy, and that a Midday without one is not.
+- That the Last Gospel is read on every such day, as Missakian and London print it with no
+  exception.
+- The Fifty Days are withheld, not served otherwise: Catergian names the other Gospel by its
+  first words only, and no book here gives its end.
+
+**Precedent outside the book.**
+- The three editions above. The ACHRCT Companion lists the Last Gospel as the Badarak's
+  item 53 (the maintainer's check; not fetched).
+- No calendar to hand prints the Last Gospel: it is fixed, and the Օրացոյցներ give only the
+  day's readings.
+
+**Applies to.** 222,434 days in 1924–2532, 9,861 in 2001–2027:
+
+| Day | 1924–2532 | 2001–2027 |
+|---|--:|--:|
+| `midday` reads a Gospel: a Liturgy | 197,890 | 8,775 |
+| `lamplighting` reads one (January 5, Great Saturday) | 1,218 | 54 |
+| of these, in the Fifty Days: withheld | 30,450 | 1,350 |
+| **the Last Gospel served** | **168,658** (`midday` 167,440, `lamplighting` 1,218) | **7,479** (7,425, 54) |
+| `midday` reads no Gospel: no Liturgy (the Lenten weekdays, the Catechumens' Friday and fourth day, and the Midday that reads an Apostle and no Gospel) | 18,601 | 824 |
+| no `midday` or `lamplighting` (Great Monday to Wednesday, Great Friday, the Catechumens' Monday to Thursday) | 4,725 | 208 |
+
+Of the 18,601 days with a Midday and no Gospel, 5,996 read an Apostle at Midday and 12,605
+neither; whether the first have a Liturgy the print does not say directly.
+
+**Applied.** `OfficeGospels.for_every_day` and `engine._serve_office_gospels`: the item
+`{type: "office_gospel", index, part: null, basis: "inferred"}` is the last of the
+Liturgy's group, after its readings and psalms. The register's row names IR-33 in `rules`;
+the withheld days are `office_gospels.json`'s `last_gospel.withheld` (`[0, 49]`, from
+`dev/print_pass/office_gospels.LAST_GOSPEL_WITHHELD`). `ReadingsList` and `ReadingsRefs` do
+not change. Pinned by `tests/test_every_day_gospels.py` (`test_the_counts`,
+`test_the_last_gospel_ends_the_liturgy`, `test_the_fifty_days_withhold_it`).
+
+**Open questions.**
+- The Fifty Days: serve John 21.15 to an end the maintainer settles, serve 1.1–14, or
+  withhold (served now).
+- Great Saturday's Lamplighting is Easter's eve (offset −1), outside the Fifty Days, so it
+  reads 1.1–14. Whether Catergian's Fifty Days begin with it is not said.
+- The 5,996 Middays that read an Apostle and no Gospel.
+- A Liturgy that reads John 1.1–17 as its Gospel (p458.092–093, p463.040–041,
+  p487.066–067, p516.034–035) still reads the Last Gospel after it.
+
+**Would confirm or overturn.**
+- Would confirm: a Mother See's Պատարագամատոյց or a parish order that reads the Last
+  Gospel on every Liturgy day.
+- Would overturn: a rubric that drops it on some class of days, or a Midday with a Gospel
+  that the print says has no Liturgy.
+
+**Status.** Proposed, 2026-12-28. The register's rule is that nothing is built on a
+proposed rule; the change that adds the item serves it from 3.1.0 and asks the maintainer
+to adopt the rule or withhold the item before the release. Until adopted, the item's
+`basis: "inferred"` says that it is not printed.

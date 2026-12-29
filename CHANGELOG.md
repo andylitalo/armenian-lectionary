@@ -84,6 +84,22 @@ language: `en` and `hy` serve the same items.
   `ReadingsRefs` do not change on any day; a Sunday with only a `midday` group gains a
   `morning` group. Register `docs/sources/office-gospels.tsv`, projected to
   `armenian_lectionary/data/office_gospels.json` by `python -m dev.print_pass.office_gospels`.
+- `OfficeGospels` also serves two Gospels read whatever the weekday, with new `kind`
+  values:
+  - `rest_hour`: the Rest hour's Gospel, John 12.24-26, printed in the Ժամագիրք's Rest office
+    (p443.015-041; the citation identified from the words), every day, as the one item of a
+    new `rest` group, the day's last («Հանգստեան ժամ», Rest Office; a new service id in
+    `service_catalog.json`), `basis: "rubric"`. 222,434 days in 1924–2532.
+  - `last_gospel`: the Last Gospel of the Divine Liturgy, John 1.1-14, from the Liturgy book
+    (`source` `pataragamatoyts`, a new value; `text_lines` cite editions by prefix and page,
+    `B1960:p52-53` (Missakian, Boston 1960) and `L1908:p109-110` (London 1908)). The last
+    item of the day's Liturgy group, `midday`, or `lamplighting` on January 5 and Great
+    Saturday, where that group reads a Gospel, by inferred rule IR-33, **proposed**
+    (`basis: "inferred"`). Not served in the Fifty Days, for which Catergian (Vienna 1897,
+    p. 719) names another Gospel by its first words only (`unresolved-conflicts.md` §21).
+    168,658 days in 1924–2532 (7,479 in 2001–2027); withheld on 30,450 (1,350).
+  - Every day now has a `Services` group: no day serves `"Services": []`. `ReadingsList`,
+    `ReadingsRefs` and every other item and group are unchanged on every day.
 
 ## [3.0.0] — 2026-12-27
 

@@ -35,6 +35,7 @@ from .observance_catalog import ObservanceCatalog
 from .observance_name import OBSERVANCE_SEP, ObservanceName
 from . import print_citations as _print_citations
 from .non_scripture_readings import NonScriptureReadings
+from . import office_gospels as _office_gospels
 from .office_gospels import OfficeGospels
 from .psalm_cues import PsalmCues
 from .reading_services import ReadingServices, groups, load_catalog
@@ -3642,12 +3643,14 @@ _NON_SCRIPTURE_READINGS = NonScriptureReadings.load()
 # The psalms the print has sung in a service (3.1.0, #88); see psalm_cues.py, and
 # reading_services.json's ``psalms`` for where. Degrades to empty: no day then sings one.
 _PSALM_CUES = PsalmCues.load()
-# The Sunday morning office's Myrrhbearers' and Healing Gospels (#85, #128); see
-# office_gospels.py. Degrades to empty: no day then serves one.
+# The Gospels the offices read outside the lectionary: the Sunday morning office's
+# Myrrhbearers' and Healing Gospels (#85, #128), the Rest hour's and the Liturgy's Last
+# Gospel; see office_gospels.py. Degrades to empty: no day then serves one.
 _OFFICE_GOSPELS = OfficeGospels.load()
-# The day's offices in the order the book reads them, for placing a group only a reading
-# that is not scripture opens (the Sons of Thunder's morning, before its Midday).
-_DAY_ORDER = ("night", "morning", "midday", "evening")
+# The day's offices in the order the book reads them, for placing a group only an item that
+# is not a reading opens (the Sons of Thunder's morning, before its Midday; a Sunday's
+# morning office Gospels; the Rest hour, the day's last).
+_DAY_ORDER = ("night", "morning", "midday", "evening", "rest")
 
 
 def _annunciation_service_order(entries) -> Optional[list]:
@@ -3860,35 +3863,51 @@ def _serve_psalms(services: list, readings_list: list, observance_ids: list,
 
 def _serve_office_gospels(services: list, readings_list: list, observance_ids: list,
                           date: datetime.date, mode_number: int, language: str) -> list:
-    """Put a Sunday's office Gospels into ``services``' ``morning`` group, in place, and
-    return ``OfficeGospels`` (:mod:`office_gospels`): ``[]`` on any other day.
+    """Put the day's office Gospels into ``services``, in place, and return
+    ``OfficeGospels`` (:mod:`office_gospels`), in the order they are read.
 
-    The Myrrhbearers' Gospel heads the morning's ``items``: the office reads it after its
-    «Հարց», before any reading, psalm or other item the print gives the morning (Palm
-    Sunday, p471.046-053; Easter, p483.009-016; the Presentation, p463.044-051). On
-    January 5 and 6 the print reads it after the day's first morning Gospel, and January
-    13, whose morning runs in January 6's order, follows January 6: there it follows that
-    reading (``OfficeGospels.myrrhbearers_after``). The Healing Gospel ends
-    them: it is read after Psalm 112, in the place of a morning Gospel, and is served only
-    where the day has none. A Sunday with no ``morning`` group gets one (:func:`_new_group_place`). Items are
+    A Sunday's go into its ``morning`` group. The Myrrhbearers' Gospel heads the morning's
+    ``items``: the office reads it after its «Հարց», before any reading, psalm or other
+    item the print gives the morning (Palm Sunday, p471.046-053; Easter, p483.009-016; the
+    Presentation, p463.044-051). On January 5 and 6 the print reads it after the day's
+    first morning Gospel, and January 13, whose morning runs in January 6's order, follows
+    January 6: there it follows that reading (``OfficeGospels.myrrhbearers_after``). The
+    Healing Gospel ends them: it is read after Psalm 112, in the place of a morning Gospel,
+    and is served only where the day has none. A Sunday with no ``morning`` group gets one
+    (:func:`_new_group_place`).
+
+    Every day, the Last Gospel ends the day's Liturgy group, the first of
+    ``office_gospels.LITURGY_SERVICES`` that reads a Gospel (inferred rule IR-33), and the
+    Rest hour's Gospel is the only item of a ``rest`` group, the day's last. Items are
     ``{type: "office_gospel", index, part: None, basis}``; nothing else moves, and
     ``ReadingsList`` and ``ReadingsRefs`` are untouched. ``readings_list`` holds the
     print's citations (NKJV heads)."""
     if any(g["id"] is None for g in services):
-        return []           # readings with no service: there is no morning to read them in
-    group = next((g for g in services if g["id"] == "morning"), None)
-    morning = [(readings_list[it["index"]],
-                _reading_kind(_parse_citation_ref(readings_list[it["index"]])[0]["book"]))
-               for it in (group["items"] if group else ()) if it["type"] == "reading"]
-    found = _OFFICE_GOSPELS.for_sunday(date, calculate_gregorian_easter(date.year),
-                                       mode_number, observance_ids, morning)
-    if not found:
-        return []
-    if group is None:
-        group = {**_named("services", "morning", language), "hour": None, "items": []}
-        services.insert(_new_group_place(services, "morning"), group)
+        return []           # readings with no service: there is no office to read them in
+
+    def gospel_kinds(group):
+        return [_reading_kind(_parse_citation_ref(readings_list[it["index"]])[0]["book"])
+                for it in group["items"] if it["type"] == "reading"]
+
+    morning = next((g for g in services if g["id"] == "morning"), None)
+    read = [(readings_list[it["index"]], k) for it, k in zip(
+        (it for it in (morning["items"] if morning else ()) if it["type"] == "reading"),
+        gospel_kinds(morning) if morning else ())]
+    easter = calculate_gregorian_easter(date.year)
+    liturgy = next((g for sid in _office_gospels.LITURGY_SERVICES for g in services
+                    if g["id"] == sid and "gospel" in gospel_kinds(g)), None)
+    found = (_OFFICE_GOSPELS.for_sunday(date, easter, mode_number, observance_ids, read)
+             + _OFFICE_GOSPELS.for_every_day(date, easter, liturgy is not None))
     listed = []
     for p in found:
+        if p.service == "liturgy":
+            group = liturgy
+        else:
+            group = next((g for g in services if g["id"] == p.service), None)
+            if group is None:
+                group = {**_named("services", p.service, language), "hour": None,
+                         "items": []}
+                services.insert(_new_group_place(services, p.service), group)
         it = {"type": "office_gospel", "index": len(listed), "part": None, "basis": p.basis}
         if p.where == "last":
             place = len(group["items"])

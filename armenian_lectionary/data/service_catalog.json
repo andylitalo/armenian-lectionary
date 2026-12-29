@@ -19,6 +19,10 @@
    "en": "Evening Office",
    "hy": "Երեկոյեան ժամ"
   },
+  "rest": {
+   "en": "Rest Office",
+   "hy": "Հանգստեան ժամ"
+  },
   "lamplighting": {
    "en": "Lamplighting",
    "hy": "Ճրագալոյց"

@@ -124,8 +124,8 @@ class TestTheCatalog(unittest.TestCase):
         with _Without():
             r = engine.compute_armenian_lectionary(DATES["testament_of_great_friday"])
         self.assertEqual(r["NonScriptureReadings"], [])
-        self.assertTrue(all(x["type"] in ("reading", "psalm") for g in r["Services"]
-                            for x in g["items"]))
+        self.assertTrue(all(x["type"] in ("reading", "psalm", "office_gospel")
+                            for g in r["Services"] for x in g["items"]))
 
 
 class TestWhereTheyAreRead(unittest.TestCase):
@@ -235,8 +235,9 @@ class TestTheShape(unittest.TestCase):
     def test_a_day_without_one(self):
         r = engine.compute_armenian_lectionary(datetime.date(2026, 6, 1))
         self.assertEqual(r["NonScriptureReadings"], [])
+        # The Last Gospel and the Rest hour's (tests/test_every_day_gospels.py) follow.
         self.assertEqual([x["type"] for g in r["Services"] for x in g["items"]],
-                         ["psalm"] + ["reading"] * 4)
+                         ["psalm"] + ["reading"] * 4 + ["office_gospel"] * 2)
 
     def test_it_follows_the_first_place_of_its_reading(self):
         # Palm Sunday's evening reads John 12.12-23 twice, in the procession and at the
