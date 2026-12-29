@@ -1,10 +1,13 @@
 # Design: the basis of each reading (#81)
 
-Status: **design, for 3.1.0**. Nothing here is built, and nothing served changes. The
-counts come from a sweep of the engine at `main` a365d09 (3.0.0) over 1924–2532 (222,434
-days) and 2001–2027 (9,861 days). It answers #81. It also fills in the provenance shape that
-the `see` design ([`traditions-design.md`](traditions-design.md), draft PR #161) decided in
-its §9, items 13 and 14.
+Status: **design for 3.1.0, decided** (section 6). Nothing here is built, and nothing
+served changes. The counts come from a sweep of the engine at `main` a16ceaf (3.0.0 with
+#167's psalms) over 1924–2532 (222,434 days) and 2001–2027 (9,861 days); `Source`,
+`Confidence` and `Note` are as at a365d09 (3.0.0), which the psalms did not change. It
+answers #81. It also fills in the provenance shape that the `see` design
+([`traditions-design.md`](traditions-design.md), PR #161) decided in its §9, items 13, 14
+and 19, and covers the Sunday office Gospels of open PR #168 (`OfficeGospels`, IR-29 to
+IR-32).
 
 The principle (maintainer, 2026-12-27): publish what the authorities practise as faithfully
 as we can, and add as little of our own convention as we can. Where the books are silent or
@@ -13,19 +16,22 @@ item gets a status and a reason.
 
 ## 1. What the response carries today
 
-| Field | Values, 1924–2532 | 2001–2027 | What it means now that the print is the authority |
+| Field | Values, 1924–2532 | 2001–2027 | What it means, the print being the authority |
 |---|---|---|---|
 | `Source` | `validated-table` 213,182; `first-volume-cohort` 2,716; `second-volume-cycle` 2,430; `validated-composite` 1,838; `generative-composite` 881; `first-volume-continua` 515; `first-volume-canon` 440; `first-volume-composite` 432 | 9,504; 124; 65; 82; 39; 24; 13; 10 | The **mechanism** that produced the list, not the evidence for it. `validated-*` (96.7%) says sacredtradition.am's table agreed in every cached year. It does not say whether the print supports the list: the print pass checks that line by line (`print-citations.tsv`). The other values name a part of the print (a Second Volume row, a First Volume canon) or a joined day. |
 | `Confidence` | absent 212,711; `source-derived` 6,329; `validated` 2,309; `inferred-rule` 1,085 | 9,484; 230; 102; 45 | Coarse, and absent on 95.6% of days. `validated` is set only on the aliturgical days, the Fast of the Catechumens' Monday to Thursday. `inferred-rule` covers IR-1, 3, 4, 5, 7, 10, 11, 23 and 24 only. |
 | `Note` | on 9,734 days; 1,085 name a rule (IR-24 609, IR-3 180, IR-23 126, IR-10 58, IR-7 30, IR-11 24, IR-1 24, IR-5 23, IR-4 11); the rest describe the tier (pre-Lent cohort 2,716, aliturgical 2,309, Second Volume saint 1,691 and row 715, and five more) | 378; 45 name a rule | Free prose, one text per tier, often still in the old model ("not cross-year validated against sacredtradition.am"). It is not structured and has no line ids. |
-| `Services[].items[].basis` | `rubric` 903,296; `office_items` 33,478 (IR-13); `reread` 27,944; `default` 6,442 (IR-14); `inferred` 3,426 (IR-16, IR-17, IR-26); of 974,586 items | 40,041; 1,483; 1,245; 288; 152; of 43,209 | Already per item and already tied to the print, but **only for the service**. It does not say which line or which rule, or why the reading is read on this day. |
+| `Services[].items[].basis` | `rubric` 1,356,841; `office_items` 46,250 (IR-13); `reread` 33,067; `default` 7,660 (IR-14); `inferred` 6,647 (IR-9, IR-16, IR-17, IR-26, IR-28); of 1,450,465 items, 475,879 of them psalms (before #167: 903,296; 33,478; 27,944; 6,442; 3,426; of 974,586) | 60,146; 2,048; 1,473; 342; 297; of 64,306 (43,209 before #167) | Already per item and already tied to the print, but **only for the service**. It does not say which line or which rule, or why the reading is read on this day. |
 
-16,272 days (7.3%) carry some mark (`inferred-rule`, or an item whose basis is not `rubric`
-or `reread`); 718 do in 2001–2027. Eight adopted rules that bear on served days carry no
-mark at all: IR-2 (the joined days), IR-12 (356 days), IR-15 (the Andastan's bounds), IR-18
-(521), IR-20 and IR-21 (609 each), IR-22 (2,433) and IR-25 (fast marks). The 117 misprints
-the print pass corrects (`print-citations.tsv`, `how` `misprint`) are marked nowhere in the
-response.
+18,011 days (8.1%) carry some mark (`inferred-rule`, or an item whose basis is not `rubric`
+or `reread`); 796 do in 2001–2027 (16,272 and 718 before #167's psalms, whose `inferred`
+items are IR-9's, 2,612, and IR-28's, 609). Eight adopted rules that bear on served days
+carry no mark at all: IR-2 (the joined days), IR-12 (356 days), IR-15 (the Andastan's
+bounds), IR-18 (521), IR-20 and IR-21 (609 each), IR-22 (2,433) and IR-25 (fast marks). The
+117 misprints the print pass corrects (`print-citations.tsv`, `how` `misprint`) and the 12
+psalm numbers it reads as meant (`psalm-cues.tsv`, P1–P12) are marked nowhere in the
+response. #168 adds IR-29 to IR-32: IR-29 to IR-31 show as `basis: "inferred"` on the
+Myrrhbearers' Gospel's `office_gospel` item, and IR-32 only as the Healing Gospel's absence.
 
 IR-0 and IR-6 extend and correct the Great Paschal table (`great_paschal_cycle_index.csv`),
 which the engine does not read. It chooses the Second Volume's section by the Gregorian
@@ -39,9 +45,10 @@ A fact is marked where it lives, using one vocabulary:
 - **Per item.** Whatever makes an item what it is: why it is read today, and its service.
   Every item of `Services[].items[]` gains `status`, `rules` and `lines`, whatever its
   `type`: `reading`, `non_scripture_reading` (from `non-scripture-readings.tsv`'s `lines`),
-  and `psalm` when it comes.
-- **Per reading.** A correction to its citation goes on `ReadingsRefs[i]`, beside `printed`,
-  as `correction`. The key is always present, `null` where there is none, as `mid_verse` is.
+  `psalm` (#167) and `office_gospel` (#168).
+- **Per entry.** A correction to a citation goes beside `printed`, as `correction`, on every
+  entry that carries `printed`: `ReadingsRefs[i]`, `Psalms[i]` and `OfficeGospels[i]`. The
+  key is always present, `null` where there is none, as `mid_verse` is.
 - **Per day.** What no item can carry goes in a new top-level `Basis` list: readings that
   are *not* read (IR-12, IR-18), fast marks (IR-25), a printed statement with no item (an
   aliturgical day), a recorded conflict of sources, and a see's calendar (#161). Each rule
@@ -73,11 +80,24 @@ A fact is marked where it lives, using one vocabulary:
   For a repeat: the reading's line, the rubric that reads it again, and the day's heading. A
   reading an inferred rule places on a day that does not print it still cites its own line:
   Palm Sunday's John 12.44-50 cites p499.056, where the print gives it, with IR-17 in
-  `rules`. `lines` is empty only for a reading printed nowhere. One served citation is,
-  1 Samuel 25.1 for the Holy Forefathers, and its item rests on IR-21.
+  `rules`; IR-9's Nativity-fast psalm cites the cue where the print gives it (Friday's
+  p543.082-083) and the rubric «ըստ աւուր պատշաճին» (p549.035-037). `lines` is empty only
+  for a reading printed nowhere. One served citation is, 1 Samuel 25.1 for the Holy
+  Forefathers, and its item rests on IR-21.
+
+  For an `office_gospel` (decided, 2026-12-28): the entry's `text_lines` first (the passage
+  as printed), then the Ժամագիրք rubric line that sets the slot: for the Healing Gospel
+  «Յաւուրս կիւրակէից աստ ընթերցեալ լինի աւետարան բժշկութեան» (p304.010-012), so
+  `healing_luke` has `["p305.012-043", "p304.010-012"]`; for the Myrrhbearers' Gospel, which
+  no rubric reads each Sunday (IR-29), the section's heading «Իւղաբերից աւետարան»
+  (p278.001). The Ժամագիրք's ids come from a research OCR without a reviewed layout and may
+  move by a line or two; they are bare ids, since the Ժամագիրք is in the same PDF as the
+  Տօնացոյց (scans 179–452, #168).
 - `rules`: the inferred rules the item rests on, in any facet: that it is read today
-  (IR-1, IR-2, IR-3, IR-4, IR-5, IR-7, IR-10, IR-11, IR-22, IR-23, IR-24), its verses
-  (IR-20, IR-21), its service or part (IR-13 to IR-17, IR-26). `[]` if none.
+  (IR-1, IR-2, IR-3, IR-4, IR-5, IR-7, IR-9, IR-10, IR-11, IR-22, IR-23, IR-24, IR-29), its
+  verses or number (IR-20, IR-21, IR-28, IR-30, IR-31), its service or part (IR-13 to IR-17,
+  IR-26). `[]` if none. IR-32 is never on an item: it decides where the Healing Gospel is
+  not read, so it is a day's `Basis` entry (below).
 - `status`: `printed` (no rule), `inferred` (some rule), `provisional` (a rule the register
   calls provisional, IR-10 today), `calendar` (a see's Օրացոյց sets it, #161). `inferred`
   means that at least one facet rests on a rule, and the day's `Basis` entry for that rule
@@ -85,29 +105,54 @@ A fact is marked where it lives, using one vocabulary:
   `calendar`, then `provisional`, then `inferred`, then `printed`. A corrected misprint
   stays `printed` where the print's own words settle the number. A correction whose
   `status` is `inferred` makes its item `inferred` (below).
+- **An item's `status` follows its own presence** (decided, 2026-12-28). A served Healing
+  Gospel is `printed`, its `basis` `rubric` and its `rules` `[]`: its rubric reads it and
+  nothing takes its slot. IR-32 appears only as a day-level `rule` entry, on the Sundays
+  where it removes the Healing Gospel, with the withheld Gospel in `omitted`. IR-29 to IR-31
+  make the Myrrhbearers' item `inferred` (IR-29 on every one, IR-30 or IR-31 beside it on
+  the forms they decide).
 
-**`ReadingsRefs[i].correction`.** `{how, status, as_printed, lines, ref}`:
+**`correction`** (on `ReadingsRefs[i]`, `Psalms[i]` and `OfficeGospels[i]`; decided,
+2026-12-28). `{how, status, as_printed, lines, ref}`:
 
-- `how`: `misprint` (errata §1) or `decided` (a number its own words disagree with, errata
-  §4).
-- `as_printed`: the print's citation as printed. That is `print-citations.tsv`'s
-  `citation` column, not `print-serve.tsv`'s `from`, which is sacredtradition.am's.
-- `status`: `printed` where the print's own words settle the number. `inferred` where
+- `how`: `misprint` (errata §1, and the psalm numbers P1–P12), `decided` (a number its own
+  words disagree with, errata §4), or `calendar-misprint` (a see's calendar misprint, #161
+  decision 9, below).
+- `as_printed`: the citation as printed. For a reading that is `print-citations.tsv`'s
+  `citation` column, not `print-serve.tsv`'s `from`, which is sacredtradition.am's. For a
+  psalm it comes from `psalm-cues.tsv`: the cue's printed number (`number`), read as a
+  psalm. On the Exaltation (2026-09-13) the cue «սաղ. ՂԷ. Բարձր արարէք» (p532.012-013, P12)
+  prints ՂԷ for ՂԸ, and its words are 98:5, so `Psalms[i]` serves `Psalms 98.5` with
+  `{"how": "misprint", "status": "printed", "as_printed": "Psalms 97", "lines":
+  ["p532.012-013"], "ref": "docs/sources/psalm-cues.tsv"}`.
+- `status`: `printed` where the print's own words settle the number, as for P1–P12 (the
+  cue's words, or, for P2, P10 and P11, the print's own course of psalms). `inferred` where
   another book settles it or the misprint is inferred:
   - Exodus 15.22-27 and 1 Corinthians 1.1-9, settled by the Ճաշոց;
   - 1 Samuel for the Holy Forefathers, which errata §1 marks "inferred, not seen".
-- `ref`: a repository path with its anchor.
+- `ref`: a repository path with its anchor; for a psalm, the register, whose row the line
+  id in `lines` names.
+- **A see's calendar misprint** (#161 decision 9; decided, 2026-12-28): `{how:
+  "calendar-misprint", status: "printed", as_printed, lines: ["E2015:p…"], ref}` on the
+  reading, `as_printed` the calendar's citation and `lines` its page, with the class
+  (`oratsoyts-misprint` or `tonatsooyts-misprint`) in the calendar `Basis` entry's `classes`.
+  Etchmiadzin 2015-08-30's Isaiah «19.8-19» for 9.8-19 is one (#161 §4). A projected year
+  carries none.
+- `OfficeGospels[i].correction` is `null` on every Sunday today: no office Gospel's number
+  is corrected.
 
-IR-20 and IR-21 excerpts are rule cases with `about: "citation"`, not corrections.
+IR-20 and IR-21 excerpts are rule cases with `about: "citation"`, not corrections. So is
+IR-28: its cue prints no number, so `Psalms[i].printed`, `Psalms 50.3`, is the rule's number,
+and the entry's `correction` is `null`; the item has `rules: ["IR-28"]`.
 
 **`Basis` entries.** Their keys depend on `kind`, which a client reads first:
 
 | `kind` | What it is | Keys |
 |---|---|---|
 | `print` | a printed statement no item holds: «Եւ ապա զաւուր գիրքն կարդա» keeping the day's pair, an aliturgical day, the printed tier of a rule (IR-25 tier 1, IR-12's exception) | `case`, `status` (`printed`), `about`, `lines`, `text`; `ref` (the rule whose printed tier it is); `observances` |
-| `rule` | a case of an inferred rule | `rule`, `case`, `status` (`inferred` or `provisional`), `about`, `lines`, `text`; `observances`; `omitted` |
+| `rule` | a case of an inferred rule | `rule`, `case`, `status` (`inferred` or `provisional`), `about`, `lines`, `text`; `observances`; `omitted` (also the Healing Gospel IR-32 withholds) |
 | `conflict` | an entry of `unresolved-conflicts.md` that touches the day: an open question, or a decided one the sources split on | `case`, `about`, `ref`, `lines`, `text` (no `status`) |
-| `calendar` | a see's calendar, #161 §4 unchanged | `see`, `edition`, `page`, `status` (#161's: `overrides`, `agrees`, `silent`, `projected`, `not-held`), `changes`, `classes`, `omitted`, and `year` when projected |
+| `calendar` | a see's calendar, #161 §4 unchanged | `see`, `edition`, `page`, `status` (#161's: `overrides`, `agrees`, `silent`, `projected`, `not-held`), `changes`, `classes`, `omitted`, and `year` (the full date the held edition printed) when projected |
 
 - `about`: `readings`, `citation`, `services`, `fast`, `observances`. These are #161's
   `changes` values, plus `citation`. IR-1 and IR-25 change names and marks, so
@@ -119,7 +164,8 @@ IR-20 and IR-21 excerpts are rule cases with `about: "citation"`, not correction
 - `observances`: the ids the entry concerns. On IR-25 it is the fast observance the case
   marks or leaves unmarked, whether or not the day serves it.
 - `omitted`: where a rule leaves printed readings of the day unread (IR-2's second canon,
-  IR-12's weekday pair), their citations, as on #161's calendar entry.
+  IR-12's weekday pair, the Healing Gospel IR-32 withholds), their citations, as on #161's
+  calendar entry.
 - `text`: the explanation, in `language` (section 3).
 - A rule's printed tier is a `print` entry, so `kind: "rule"` always means an inferred
   rule. IR-25's tier 1 gets one only on the classes its register lists in tier 1: a feast
@@ -148,8 +194,9 @@ Rules:
 
 **Print line ids.** Each line id is the register cell verbatim, so a client can join it to
 `reading-services.tsv`, `print-citations.tsv` and `second_volume_laydown.tsv`. A bare id is
-the 1915 print. Other books take #161's source prefixes (Ճաշոց lines; calendar pages
-`E2027:p22`). The prefixes themselves are defined by grabar-ocr Phase 13. Alternative:
+the 1915 PDF: the Տօնացոյց, and the Ժամագիրք in scans 179–452 of the same PDF (#168). Other books take
+source prefixes: grabar-ocr Phase 13 defines the books' (Ճաշոց lines), and the calendar
+pages' (`E2027:p22`, #161 §4) are this repository's extension. Alternative:
 expand each range into single lines. That is longer and joins nothing better.
 
 **Rule ids.** Use `IR-n` exactly as in `inferred-rules.md`. Numbers are never reused
@@ -168,7 +215,9 @@ avoided by generation, and no test parses prose:
   status column agrees (adopted or provisional). IR-0 and IR-6 are the exception: no day
   rests on them;
 - a withdrawn rule (IR-8, IR-19) has none;
-- every IR id in the `rules` column of `reading-services.tsv` (section 5) has a case;
+- every IR id in a `rules` column has a case: `reading-services.tsv`'s (section 5), its
+  psalm rows included, and `office-gospels.tsv`'s; so does IR-9, whose weekday psalm no row
+  holds (`psalm_cues.json`'s `ir9`);
 - each case's served day count equals its `days` cell. The register's prose counts are kept
   in step by hand, as the README's are.
 
@@ -186,36 +235,39 @@ the response's sentence.
   `Basis[].text` follows `language`, while every id, `kind`, `case`, `status` and `about`
   stays English.
 
-**A `see` override and a `projected` year.** This adopts #161 §4 as it stands:
+**A `see` override and a `projected` year.** This adopts #161 §4 and its decision 19:
 - an item the see's calendar sets has `basis: "calendar"`, `status: "calendar"`,
   `rules: []` and `lines: ["E2027:p22"]`;
 - `Basis` gains #161's `kind: "calendar"` entry (`see`, `edition`, `page`, `status` of
   `overrides`, `agrees`, `silent`, `projected` or `not-held`, `changes`, `classes`,
   `omitted`, and `year` when projected);
 - default entries whose items the see replaced are dropped. On Etchmiadzin 2027-01-01, for
-  example, IR-22 and IR-14 go, and the replaced citations are in `omitted`.
+  example, IR-22 and IR-14 go, and the replaced citations are in `omitted`; IR-9's psalm
+  stays where it was, and so does its entry (#161 §3, Psalms);
+- a calendar misprint is a `correction` with `how: "calendar-misprint"` (section 2).
 
 A projected year cites the held edition's page, and its `year` says which printing. So
-2038-01-01 cites `E2027:p22` and never claims a 2038 print.
+2100-01-01, of 2027's type (03-28, not a leap year), cites `E2027:p22` and never claims a
+2100 print.
 
 **`Source`, `Confidence` and `Note`.**
 - **Decided** (2026-12-25): they stay, with their 3.0.0 meaning, through 3.x. Retiring them
   is a decision for a later major release. Under this design the README calls them "the
   mechanism that served the list" and points readers to `Basis` for provenance.
-- **`Note`**: freeze its 3.0.0 text too (Decision 17), except under `see`.
+- **`Note`**: freeze its 3.0.0 text too (decision 22), except under `see`.
 - **IR-12's days** keep their `Source` and `Confidence`. #81 adds `Basis`; it does not
   redefine those fields. CLAUDE.md's "until issue #81 redefines those fields" will need
   rewording, and so will IR-12's "What it changes" paragraph in `inferred-rules.md`
   ("issue #81, which redefines those fields").
 - **Under `see`** (decided in #161 §9, item 13): `Source: "oratsoyts"` and a `Note` naming
   the edition and page, on a day whose readings the see changed. The calendar overlay is
-  then the mechanism that served the list, and `see` is opt-in. Whether `Confidence` is
-  dropped there is Decision 18.
+  then the mechanism that served the list, and `see` is opt-in. `Confidence` is absent
+  there (decision 23).
   - `Source` is not in the README's list of values that only grow. `oratsoyts` appears only
     under the opt-in `see`, so no 3.0 client meets it. The README should still list it.
 - **Whether `validated` stays a tier** (#81). Under `Source` it is a mechanism, so it stays.
   As evidence it is agreement with one outside source. That evidence belongs with the other
-  outside witnesses (Decision 19), not with the print.
+  outside witnesses (decision 24), not with the print.
 
 **bahk.** The issue says bahk gates on `Source`. It does not, in any checkout or remote
 branch read on 2026-12-27 (`origin/main` 26f8627, worktrees, `bahk_react_native`). It reads
@@ -231,19 +283,22 @@ changes. `readings_from_refs` copies `book` and the four span keys by name and i
 rest, so the new `correction` key is safe. The README's advice to gate on `Source` is the
 only known gating, and it stays true.
 
-**Minor or major.** This fits a minor release, **3.1.0**. It adds keys to the items, one key
-to `ReadingsRefs`, and the new `Basis` field, and no key or value is removed or changes
+**Minor or major.** This fits a minor release, **3.1.0**. It adds keys to the items, one key,
+`correction`, to each entry that carries `printed`, and the new `Basis` field, and no key or value is removed or changes
 meaning. The item key the README reserved as `rule` becomes `rules`, a list, because one
 item can rest on two rules. An Andastan reading at a morning office rests on IR-13 and
 IR-15: 13,398 items on 3,654 days in 1924–2532 (594 on 162 in 2001–2027), Easter
-2026-04-05 among them. That reservation was never served. The reserved-names test in
-`tests/test_reading_services.py` changes with it. 4.0 is needed only to remove or redefine
-`Source`, `Confidence` or `Note`.
+2026-04-05 among them. That reservation was never served. The reserved-names test
+(`tests/test_reading_services.py`, `test_the_reserved_names_are_served_nowhere`, which
+forbids `rule` and `lines` at any level) changes with it: `lines` is allowed on items, in a
+`correction` and in `Basis` entries; `rule` only as a `Basis` entry's key, and `rules` on
+items. 4.0 is needed only to remove or redefine `Source`, `Confidence` or `Note`.
 
 ## 4. Five days
 
-Abbreviated. Keys not shown are as in 3.0.0; `ReadingsRefs` is shown only for a correction.
-The `text` values are drafts of `basis-cases.tsv` rows.
+Abbreviated. Psalm items are shown on day 1 only; keys not shown are as on `main`;
+`ReadingsRefs` is shown only for a correction. The `text` values are drafts of
+`basis-cases.tsv` rows.
 
 **1. An ordinary day: 2026-11-01, the Eighth Sunday of the Holy Cross.** The print's row
 (p540.063) and its Midday rubric (p540.065) settle the day. Everything is `printed`.
@@ -251,12 +306,15 @@ The `text` values are drafts of `basis-cases.tsv` rows.
 ```json
 "Source": "validated-table",
 "Services": [{"id": "midday", "items": [
+  {"type": "psalm", "index": 0, "part": null, "basis": "rubric", "status": "printed",
+   "rules": [], "lines": ["p540.066", "p540.065", "p540.063"]},
   {"type": "reading", "index": 0, "part": null, "basis": "rubric", "status": "printed",
    "rules": [], "lines": ["p540.067-068", "p540.065", "p540.063"]},
   {"type": "reading", "index": 1, "part": null, "basis": "rubric", "status": "printed",
    "rules": [], "lines": ["p540.069-070", "p540.065", "p540.063"]},
   {"type": "reading", "index": 2, "part": null, "basis": "rubric", "status": "printed",
    "rules": [], "lines": ["p540.071-072", "p540.065", "p540.063"]}]}],
+"Psalms": [{"citation": "Psalms 64.2", "printed": "Psalms 64.2", "…": "…", "correction": null}],
 "Basis": []
 ```
 
@@ -294,7 +352,7 @@ decision, and the engine follows Etchmiadzin. This day also corrects a misprint 
 "Source": "validated-table",
 "Observances": [{"id": "feast_of_the_holy_cross", "is_fast": false, "is_comm": true, "…": "…"}],
 "Basis": [
-  {"kind": "rule", "rule": "IR-25", "case": "IR-25.3", "status": "inferred", "about": "fast",
+  {"kind": "rule", "rule": "IR-25", "case": "IR-25.tier-3", "status": "inferred", "about": "fast",
    "observances": ["friday_fast"], "lines": [],
    "text": "On an ordinary Wednesday or Friday this feast lifts the weekly fast. The print gives no decision here; the engine follows the Etchmiadzin Օրացոյց, which lifts it on every such day it prints. Antelias and Constantinople keep the fast. Inferred rule IR-25."}]
 ```
@@ -310,7 +368,10 @@ day with no fast observance until the date-level `Calendar.is_fast_day` (PR #16)
 - the fast, which stands inside the Fast of St. James of Nisibis (IR-25 tier 1, printed).
   The Second Volume's row for 2026's type marks the day «Պահք» beside the feast (p590.026–027).
 
-The sources still split on the day, so a `conflict` entry says which. No item is `inferred`.
+The sources still split on the day, so a `conflict` entry says which. The Midday's Gospel
+rests on what «զաւուր գիրքն», "the day's Book", covers: the Book and the Gospel, the
+maintainer's reading of the print (settled 2026-12-22, `unresolved-conflicts.md` §9), so a
+second `conflict` entry names it. No item is `inferred`.
 
 ```json
 "Source": "validated-composite",
@@ -333,7 +394,10 @@ The sources still split on the day, so a `conflict` entry says which. No item is
    "text": "The day falls inside a named fast, and the print keeps a fast through a feast that falls in it."},
   {"kind": "conflict", "case": "conflict.dec9-wednesday", "about": "readings",
    "ref": "docs/sources/unresolved-conflicts.md#7-december-9-on-a-wednesday", "lines": [],
-   "text": "The calendars differ on December 9 on a Wednesday: Etchmiadzin 2026 reads the Wednesday's pair, as the canon says; Antelias 2020 and 2026 and Etchmiadzin 2015 and 2020 read the feast alone."}]
+   "text": "The calendars differ on December 9 on a Wednesday: Etchmiadzin 2026 reads the Wednesday's pair, as the canon says; Antelias 2020 and 2026 and Etchmiadzin 2015 and 2020 read the feast alone."},
+  {"kind": "conflict", "case": "conflict.day-book-and-gospel", "about": "readings",
+   "ref": "docs/sources/unresolved-conflicts.md#9-what-զաւուր-գիրքն-covers", "lines": [],
+   "text": "«Եւ ապա զաւուր գիրքն կարդա» says \"the day's Book\". It is read as the day's Book and Gospel, as the Presentation of the Virgin's canon names them (p543.040-041) and Etchmiadzin prints wherever it gives the rubric."}]
 ```
 
 **5. A misprint corrected: 2026-05-10, the Sixth Sunday of Eastertide.** The dismissal's
@@ -368,14 +432,23 @@ Armenian 9:12, so 9.12 is served. This day also shows two things that are not co
 
 ## 5. Build, in brief
 
-- **`reading-services.tsv`**: move the IR ids its `note` names into a `rules` column. Its
+- **`reading-services.tsv`**: move the IR ids its `note` names into a `rules` column, and
+  in the same change rename its `rule` column, which holds the served basis, to `basis`, as
+  `office-gospels.tsv` and `non-scripture-readings.tsv` name it (decided, 2026-12-28). Its
   projection, `reading_services.json`, gains each row's `lines` (with the `day` heading) and
   `rules`, so `Services` items are filled where they are built today. IR-1's laydown rows
   already say so in `basis` (`not printed: inferred rule IR-1`, 9 rows, held by
   `test_second_volume_cycles`). The build reads that prefix and adds no column.
 - **`non-scripture-readings.tsv`**: its `lines` column is served on its items.
-- **Corrections**: `as_printed` and `how: misprint` come from `print-citations.tsv`, and
-  `how: decided` from `print-serve.tsv` (`decided`). Key them on the printed citation and
+- **`office-gospels.tsv`** (#168): its `basis` and `rules` columns, with `lines` built from
+  `text_lines` and the slot's rubric (section 2). The Healing rows' `rules` cell, IR-32, is
+  served as the day's `Basis` entry where IR-32 withholds the Gospel, never on the item.
+- **Psalms**: an item's `rules` from its row (IR-28's is `inferred`) and IR-9's weekday
+  psalm; a psalm's `correction` from `psalm-cues.tsv` (the `RENUMBERED` cues P1–P12 of
+  `dev/print_pass/psalms.py`).
+- **Corrections**: `as_printed` and `how: misprint` come from `print-citations.tsv` (and,
+  for psalms, `psalm-cues.tsv`), `how: decided` from `print-serve.tsv` (`decided`), and
+  `how: calendar-misprint` from #161's see register. Key them on the printed citation and
   the day's ids, as `print_citations.json` is keyed. Each correction's `status` is stated
   with its decision in `dev/print_pass` and written to the registers.
 - **Second Volume rows** that no register holds yet, such as December 9's (p590.026-027 in
@@ -395,7 +468,18 @@ Armenian 9:12, so 9.12 is served. This day also shows two things that are not co
   - every day with `Confidence: "inferred-rule"` has a `rule` entry for the IR its `Note`
     names;
   - the unlabelled-rule days of section 1 go to 0 and are ratcheted;
-  - with `Basis` and the new keys removed, every response equals 3.0.x's.
+  - with `Basis` and the new keys removed, every response equals that of the same build
+    without `basis_cases.json` and the new keys;
+  - the reserved-names test allows `lines` on items, in `correction` and in `Basis`, `rule`
+    only in `Basis`, and `rules` on items (section 3);
+  - every entry with `printed` (`ReadingsRefs`, `Psalms`, `OfficeGospels`) has `correction`;
+  - a served Healing Gospel is `printed` with `rules: []`, and every Sunday where IR-32
+    withholds it has an IR-32 entry naming it in `omitted`.
+- **README.** Its `Basis` section says plainly what readers will confuse: the day's `Basis`
+  and an item's `basis` (its service); `Basis[].observances` and the day's `Observances`;
+  `Source` (the mechanism) and an entry's `source` (the book, #168); and `kind`'s four
+  meanings (`Basis[].kind`, `ReadingsRefs[].kind`, `Psalms[].kind`,
+  `OfficeGospels[].kind`).
 
 ## 6. Decisions
 
@@ -417,61 +501,85 @@ Armenian 9:12, so 9.12 is served. This day also shows two things that are not co
    - the `See` echo, `basis: "calendar"`, `lines` with source-prefixed ids, and the `Basis`
      entry with `changes`.
 
-### Decided as recommended (maintainer, 2026-12-27)
+### Decided on this design (maintainer, 2026-12-27)
 
-All twenty were adopted as recommended. The alternatives are kept for the record.
+The alternatives are kept for the record.
 
-1. **Placement.** Items carry `status`, `rules` and `lines`, `ReadingsRefs[i]` carries
-   `correction`, and day facts go in `Basis`. *Adopted.* Alternative: everything in
+6. **Placement.** Items carry `status`, `rules` and `lines`, `ReadingsRefs[i]` carries
+   `correction` (every entry with `printed` since decision 28), and day facts go in
+   `Basis`. Alternative: everything in
    `Basis`, pointing at items.
-2. **`rules`, a list, in place of the reserved `rule`.** *Adopted*: one item can rest on
+7. **`rules`, a list, in place of the reserved `rule`.** One item can rest on
    two rules (IR-13 and IR-15 on 13,398 items). Alternative: one rule per item.
-3. **Item `status` values**: `printed`, `inferred`, `provisional`, `calendar`. `inferred`
-   means some facet rests on a rule, and `Basis[].about` says which. *Adopted.*
+8. **Item `status` values**: `printed`, `inferred`, `provisional`, `calendar`. `inferred`
+   means some facet rests on a rule, and `Basis[].about` says which.
    Alternative: a status per facet.
-4. **Status when several apply**: `calendar`, then `provisional`, then `inferred`, then
-   `printed`. *Adopted.* Alternative: list every status.
-5. **Every item type carries the keys** (`reading`, `non_scripture_reading`, later
-   `psalm`). *Adopted.* Alternative: readings only.
-6. **Item `lines` include the day's printed heading and its Second Volume row**, so they say
-   why the reading is read today. *Adopted.* Alternative: only the reading's line and
-   rubrics.
-7. **A correction states its own `status`.** `printed` where the print's words settle the
-   number. `inferred` where the Ճաշոց settles it (Exodus 15.22-27, 1 Corinthians 1.1-9) or
-   the misprint is inferred (1 Samuel for the Holy Forefathers), and then the item is
-   `inferred` too. *Adopted.* Alternative: every correction `printed`.
-8. **`Basis` keys are stated per `kind`.** A calendar entry keeps #161's `status` values,
-   and the other kinds use `printed`/`inferred`/`provisional`. *Adopted*, since #161 is
-   decided. Alternative: rename one of the two `status` keys.
-9. **`about` uses #161's `changes` words** (`readings`, `services`, `fast`, `observances`)
-   plus `citation`. *Adopted.* Alternative: a vocabulary of its own.
-10. **`Basis[].lines` are built per day**: the case's lines plus the day's own, such as the
-    Second Volume row. *Adopted.* Alternative: fixed per case, with cases split by
+9. **Status when several apply**: `calendar`, then `provisional`, then `inferred`, then
+   `printed`. Alternative: list every status.
+10. **Every item type carries the keys** (`reading`, `non_scripture_reading`, `psalm`, and
+    #168's `office_gospel`). Alternative: readings only.
+11. **Item `lines` include the day's printed heading and its Second Volume row**, so they say
+    why the reading is read today. Alternative: only the reading's line and
+    rubrics.
+12. **A correction states its own `status`.** `printed` where the print's words settle the
+    number. `inferred` where the Ճաշոց settles it (Exodus 15.22-27, 1 Corinthians 1.1-9) or
+    the misprint is inferred (1 Samuel for the Holy Forefathers), and then the item is
+    `inferred` too. Alternative: every correction `printed`.
+13. **`Basis` keys are stated per `kind`.** A calendar entry keeps #161's `status` values,
+    since #161 is decided, and the other kinds use `printed`/`inferred`/`provisional`.
+    Alternative: rename one of the two `status` keys.
+14. **`about` uses #161's `changes` words** (`readings`, `services`, `fast`, `observances`)
+    plus `citation`. Alternative: a vocabulary of its own.
+15. **`Basis[].lines` are built per day**: the case's lines plus the day's own, such as the
+    Second Volume row. Alternative: fixed per case, with cases split by
     weekday.
-11. **Printed tiers of a rule are `print` entries** with `ref` to the rule (IR-25 tier 1,
+16. **Printed tiers of a rule are `print` entries** with `ref` to the rule (IR-25 tier 1,
     IR-12's exception). IR-25's goes only on a feast of the Lord or of the Mother of God
-    inside a fast. *Adopted.* Alternatives: `kind: "rule"` with `status: "printed"`;
+    inside a fast. Alternatives: `kind: "rule"` with `status: "printed"`;
     an entry on every fast day; or listing only inferred cases.
-12. **`conflict` entries** cite `unresolved-conflicts.md` on days it covers, whether its
-    question is open or decided against some sources (§7). *Adopted.* Alternative: open
+17. **`conflict` entries** cite `unresolved-conflicts.md` on days it covers, whether its
+    question is open or decided against some sources (as `unresolved-conflicts.md` §7,
+    December 9 on a Wednesday). Alternative: open
     questions only, as `kind: "open"`.
-13. **`Basis` order**: `print`, `rule` by number, `conflict`, `calendar`. *Adopted.*
+18. **`Basis` order**: `print`, `rule` by number, `conflict`, `calendar`.
     Alternative: the order the engine applies them in.
-14. **A thin install serves `Basis: null`** (and `null` item keys), so `[]` always means
-    "print alone". *Adopted.* Alternative: `[]`.
-15. **Explanations** live in `docs/sources/basis-cases.tsv`, with a `days` count per case,
+19. **A thin install serves `Basis: null`** (and `null` item keys), so `[]` always means
+    "print alone". Alternative: `[]`.
+20. **Explanations** live in `docs/sources/basis-cases.tsv`, with a `days` count per case,
     projected to `basis_cases.json` and tied to `inferred-rules.md` by tests that parse no
-    prose. *Adopted.* Alternative: parse the markdown register.
-16. **Armenian text** is reviewed by hand. Where an `hy` cell is empty, the `en` text is
-    served with `text_language: "en"`. *Adopted.* Alternative: `null`.
-17. **`Note` is frozen at its 3.0.0 text**, except under `see`, where #161 item 13 names the
-    edition and page. New prose goes only into `Basis`. *Adopted.*
-18. **`Confidence` under `see`**: absent on a day whose readings the see changed, since the
-    tier that set it did not serve the list. *Adopted.* Alternative: keep the default
+    prose. Alternative: parse the markdown register.
+21. **Armenian text** is reviewed by hand. Where an `hy` cell is empty, the `en` text is
+    served with `text_language: "en"`. Alternative: `null`.
+22. **`Note` is frozen at its 3.0.0 text**, except under `see`, where #161 item 13 names the
+    edition and page. New prose goes only into `Basis`.
+23. **`Confidence` under `see`**: absent on a day whose readings the see changed, since the
+    tier that set it did not serve the list. Alternative: keep the default
     day's `Confidence`.
-19. **Outside agreement** (#81 goal 4) is limited to `conflict` entries and `see` in 3.1.0.
-    Per-day agreement with the site and the calendars waits. *Adopted.* Alternative: an
+24. **Outside agreement** (#81 goal 4) is limited to `conflict` entries and `see` in 3.1.0.
+    Per-day agreement with the site and the calendars waits. Alternative: an
     `outside` entry on every day we can compare.
-20. **IR-0 and IR-6** have no `Basis` case, since no served day rests on them. One sentence
-    in the README's `Basis` section says why they never appear. *Adopted.* Alternative:
+25. **IR-0 and IR-6** have no `Basis` case, since no served day rests on them. One sentence
+    in the README's `Basis` section says why they never appear. Alternative:
     mention them nowhere.
+
+### Decided (maintainer, 2026-12-28)
+
+26. **The Healing Gospel's status** follows its own presence: a served Healing Gospel is
+    `printed` (`basis: "rubric"`, `rules: []`), and IR-32 appears only as a day-level `rule`
+    entry where it removes the Gospel. IR-29 to IR-31 make the Myrrhbearers' item
+    `inferred` (section 2).
+27. **An `office_gospel` item's `lines`:** the entry's `text_lines` (the passage as
+    printed), then the Ժամագիրք rubric line that sets the slot. The Ժամագիրք's ids come from
+    the research OCR and may move by a line or two (section 2).
+28. **`correction` on every entry that carries `printed`** (`ReadingsRefs[i]`, `Psalms[i]`,
+    `OfficeGospels[i]`): always present, `null` where there is none. A psalm's `as_printed`
+    comes from `psalm-cues.tsv`. P1–P12 are `misprint` corrections; IR-28's number is a rule
+    case, not a correction (section 2).
+29. **A see's calendar misprint** is `correction: {how: "calendar-misprint", status:
+    "printed", as_printed, lines: ["E2015:p…"], ref}` on the reading, with the class in the
+    calendar `Basis` entry's `classes` (#161 decision 19).
+30. **`reading-services.tsv`'s `rule` column is renamed `basis`** in the same change that
+    adds `rules` (section 5). It is not renamed now.
+
+#161's decision 18 (psalm items under `see` keep their places; the drop rule applies to
+readings only) is the same day's, and changes nothing here.
