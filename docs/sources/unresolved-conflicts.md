@@ -490,7 +490,7 @@ served from the Ժամագիրք, which prints all four (p278.001–283.013), as
 `office_gospel` into a top-level `OfficeGospels`, never in `ReadingsList` or
 `ReadingsRefs`: one a Sunday by the tone, `Mode.Number % 4` 1 John, 2 Luke, 3 Mark, 0
 Matthew ([IR-29](inferred-rules.md#ir-29)); the burial part in Lent, Matthew's being the
-Bun Barekendan's 27.57–61 and Mark's ending at 16.1 ([IR-30](inferred-rules.md#ir-30)); the
+Bun Barekendan's 27.57–61 ([IR-30](inferred-rules.md#ir-30)); the
 resurrection part in the Fifty Days, Pentecost included ([IR-31](inferred-rules.md#ir-31)).
 The Healing Gospel the Ժամագիրք reads after Psalm 112 (p304.010–012) is served the same way,
 where the day has no morning Gospel of the Տօնացոյց's and is not a dominical or Cross feast

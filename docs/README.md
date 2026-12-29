@@ -157,7 +157,7 @@ the Sunday morning office can read:
 | `lines` | where that book prints the passage, in the 1915 PDF's line ids (the Ժամագիրք's from the research OCR); served as `text_lines` |
 | `tonatsooyts` | where the Տօնացոյց prints the same span; not served |
 | `days` | the Sundays it is read on; not served |
-| `basis`, `rules` | the `basis` of its items (`inferred` or `rubric`) and the inferred rules it rests on (the Healing rows name IR-32, where it gives way); `rules` not served |
+| `basis`, `rules` | the `basis` of its items (`inferred` or `rubric`) and the inferred rules any of its days rest on (the Healing rows name IR-32, where it gives way); `rules` not served |
 | `note` | the evidence, and where the Companion differs; not served |
 
 ### Per-year observance tables

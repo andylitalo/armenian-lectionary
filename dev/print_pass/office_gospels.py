@@ -15,7 +15,7 @@ numbering), its mid-verse ``flags`` and its ranges in the KJV's and Nor Ejmiatsi
 1915 PDF prints it: the Ժամագիրք's scans 179-452, or the Տօնացոյց's; served as
 ``text_lines``),
 ``tonatsooyts`` (where the Տօնացոյց prints the same span), the ``days`` it is read on, the
-``basis`` of its items and the inferred ``rules`` it rests on. ``tonatsooyts``, ``days``,
+``basis`` of its items and its ``rules``, the inferred rules any of its days rest on. ``tonatsooyts``, ``days``,
 ``rules`` and ``note`` are evidence and are not served.
 
 The Ժամագիրք line ids (``p304.010``) are those of the research OCR,
@@ -32,7 +32,7 @@ the alignment register's own entry for the same citation, or lies inside its ent
 number the verses alike in all three Bibles, and is then numbered alike itself.
 
 ``armenian_lectionary/data/office_gospels.json`` is the projection. Evidence and decisions:
-``docs/sources/inferred-rules.md`` (IR-29 to IR-31) and
+``docs/sources/inferred-rules.md`` (IR-29 to IR-32) and
 ``docs/sources/tonatsooyts-reading-services.md``, "The Sunday office Gospels".
 """
 from __future__ import annotations
