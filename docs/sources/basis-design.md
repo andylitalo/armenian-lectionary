@@ -1,7 +1,9 @@
 # Design: the basis of each reading (#81)
 
-Status: **design for 3.1.0, decided** (section 6). Nothing here is built, and nothing
-served changes. The counts come from a sweep of the engine at `main` a16ceaf (3.0.0 with
+Status: **design for 3.1.0, decided** (section 6), and **built** (#81): the register is
+[`basis-cases.tsv`](basis-cases.tsv), the engine's pass `engine._serve_basis`, the tests
+`tests/test_basis.py`; the README's "`Basis`" section is the served contract. Where the
+build departs from a figure or example below, the PR #81 body says why. The counts come from a sweep of the engine at `main` a16ceaf (3.0.0 with
 #167's psalms) over 1924–2532 (222,434 days) and 2001–2027 (9,861 days); `Source`,
 `Confidence` and `Note` are as at a365d09 (3.0.0), which the psalms did not change. It
 answers #81. It also fills in the provenance shape that the `see` design

@@ -65,6 +65,7 @@ the same list.
 | item | `type` | `reading` \| `non_scripture_reading` \| `psalm` | Which list `index` points into: `ReadingsList` and `ReadingsRefs`, `NonScriptureReadings` ([below](#readings-the-print-appoints-that-are-not-scripture)), or, since 3.1.0, the top-level `Psalms` ([README](../../README.md#psalms-the-psalms-sung-in-each-service)). The values may grow: skip an item whose `type` you do not know. |
 | item | `index` | integer | The item's place in that list. |
 | item | `part` | `{id, name}` or `null` | A named section inside the service, when the book marks one **and** prints readings in it. |
+| item | `status`, `rules`, `lines` | `printed` \| `inferred` \| `provisional`; list of `IR-n`; list of line ids; each `null` in the last group | Since 3.1.0 (#81): what the item rests on ([`basis-design.md`](basis-design.md)). `lines` are the row's own line, its `rubric`, its `part_rubric` and its `day`, and the Second Volume row on a day it lays down; `rules` the inferred rules of any facet; `status` the strongest claim of ours. |
 | item | `basis` | `rubric` \| `office_items` \| `default` \| `reread` \| `inferred`, or `null` | What sets the service ([the register](#the-register)): `rubric` and `reread` are printed rubrics; `office_items` ([IR-13](inferred-rules.md#ir-13)) and `default` ([IR-14](inferred-rules.md#ir-14)) are our reading of the book; `inferred` is a reading an inferred rule moves out of the service its own row gives it ([IR-16](inferred-rules.md#ir-16), below) or gives a service no printed row gives it ([IR-17](inferred-rules.md#ir-17), Palm Sunday's John 12:44-50); on a `psalm` item, a psalm an inferred rule gives the service ([IR-9](inferred-rules.md#ir-9), the Nativity fast's weekday Midday psalm) or names where the print does not ([IR-28](inferred-rules.md#ir-28), the Absolution's «Ողորմեա ինձ աստուած»). `null` in the last group. |
 
 **One citation, several ranges.** Most citations name one range. A citation names several
@@ -195,16 +196,17 @@ serves every reading in that last group: the same shape with nothing known.
 `ReadingsList`, `Liturgical Day`, `Observances[].name`, `NonScriptureReadings[].name` and
 `ReadingsRefs[].alignment` (the KJV's numbering under `en`, Nor Ejmiatsin's under `hy`;
 decided 2026-12-21). The ids, the item `type`, `index`, `hour`, `basis`, `source` and every other key of `ReadingsRefs` (`book`, the spans,
-`citation`, `printed`, `kind`, `ranges`, `mid_verse`) are the same in both languages. The
+`citation`, `printed`, `correction`, `kind`, `ranges`, `mid_verse`) are the same in both languages. The
 ids come from a shipped catalog. They never change.
 
 **`basis` is a string whose values may grow.** It says what sets the **service** of that
-place, nothing else. A client that switches over its values keeps a default branch. Two
-sibling keys on an item are reserved: `rule`, to name the inferred rule a basis rests on
-(`office_items` is IR-13, `default` IR-14, `inferred` IR-16, IR-17 or IR-26, and on an
-`office_gospel` item IR-29 to IR-31; the register's `note` names
-it on each row), and `lines`, the print lines that set
-it. Both come with #81 and its approved follow-up.
+place, nothing else. A client that switches over its values keeps a default branch. Since
+3.1.0 (#81) its siblings say what the item rests on: `rules`, the inferred rules of any of
+its facets (`office_items` is IR-13, `default` IR-14, `inferred` IR-16, IR-17 or IR-26, and
+on an `office_gospel` item IR-29 to IR-31; the register's `rules` column holds them on each
+row), `lines`, the print lines (the row's own, its `rubric`, `part_rubric` and `day`), and
+`status`; the day's `Basis` explains each rule
+([`basis-design.md`](basis-design.md), README "`Basis`").
 
 ### Forward compatibility
 
@@ -826,9 +828,10 @@ last. 521 days in 1924–2532 (23 in 2001–2027), 2,348 items (104).
 [`print-citations.tsv`](print-citations.tsv) (and the few that file does not read), with
 its `service`, `part` and `hour` and the `day` line that opens its printed day. `rubric`
 is the line that sets the service and hour, and `part_rubric` the line that sets the
-part, so a part row cites both. `rule` says what sets the service:
+part, so a part row cites both. `basis` (called `rule` until 3.1.0) says what sets the
+service:
 
-| `rule` | rows | the service comes from |
+| `basis` | rows | the service comes from |
 |---|---|---|
 | `rubric` | 1,472 | a service word or a stated gathering in the print |
 | `office_items` | 54 | morning-office items before the reading, with no service word (below) |
@@ -843,9 +846,15 @@ their Midday re-read, IR-17 on Palm Sunday's door Gospel, and IR-26 on the morni
 the Birth of the Virgin, the Presentation of the Virgin and the Conception, which it reads
 again at Midday on IR-18's days ([inferred-rules.md](inferred-rules.md#service-labels-80)). IR-20 (Palm Sunday's two Song
 readings) and IR-21 (the Holy Forefathers' Genesis and 1 Samuel) are named too: they decide
-the reading's verses, not its service. The note is not served. IR-17's
+the reading's verses, not its service. The note is not served; the `rules` column (3.1.0,
+#81) lists the same ids, and is: on each item's `rules`, but for IR-16, IR-17 and IR-26,
+which the after-pairing passes put only on the items they move or add. A psalm row's
+`rules` also name IR-13 or IR-14 where its `basis` is `office_items` or `default`. IR-17's
 `inferred` entry, John 12:44-50, has no register row of its own: `ir17` lists it under the
-door row p473.072–073, and that row's note names the rule.
+door row p473.072–073, and that row's note names the rule. `correction` (`how status`,
+from `dev/print_pass/corrections.py`) marks a row whose served number is not the print's:
+a misprint (errata §1) or a decided number (`print-serve.tsv` `decided`); it is served as
+`ReadingsRefs[i].correction`.
 
 `reading_services.json` carries the same fact as each reading's `basis`. [`service-catalog.tsv`](service-catalog.tsv) names the
 ids in English and Armenian. `python -m dev.print_pass.services --draft` writes the
@@ -876,7 +885,7 @@ How the draft reads the rubrics, beyond the sections above:
   does not say "morning" there; the items are the morning office's, so this is our
   reading of the book
   ([IR-13](inferred-rules.md#ir-13)).
-  Such rows have `rule` `office_items`, and `rubric` names the items' line.
+  Such rows have `basis` `office_items`, and `rubric` names the items' line.
 - **`default` (12 rows).** A day that prints a Liturgy's readings (an Apostle, an
   Alleluia) after morning-office items, with no «Ճաշու» or «Առաւօտու» after them, reads
   them at `midday` (p525.053, and the days of the Fast of the Nativity and Theophany,

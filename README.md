@@ -274,7 +274,8 @@ returns HTTP 400 with a message explaining the range.
 `lang`); an unsupported value returns HTTP 400. In `hy` the feast name and the
 scripture book names come back in Armenian (`?date=2026-04-05&language=hy` →
 `"ՅԱՐՈՒԹԻՒՆ ՏԵԱՌՆ ՄԵՐՈՅ ՅԻՍՈՒՍԻ ՔՐԻՍՏՈՍԻ (Զատիկ)"`, `"Աւետարան ըստ Յովհաննէսի
-20.1-18"`); provenance fields stay English. Example:
+20.1-18"`); provenance fields stay English: every id, `kind`, `case`, `status`, `about`
+and `basis`. `Basis[].text` (since 3.1.0) follows `language`. Example:
 
 ```bash
 curl "https://lectionary.andylitalo.com/readings?date=2026-06-01"
@@ -294,7 +295,7 @@ curl "https://lectionary.andylitalo.com/readings?date=2026-06-01"
     …,
     {"book": "Romans", "start_chapter": 15, "start_verse": 30,
      "end_chapter": 16, "end_verse": 2, "citation": "Romans 15.30-16.2",
-     "printed": "Romans 15.30-16.2", "kind": "epistle",
+     "printed": "Romans 15.30-16.2", "correction": null, "kind": "epistle",
      "ranges": [{"book": "Romans", "start_chapter": 15, "start_verse": 30,
                  "end_chapter": 16, "end_verse": 2}],
      "mid_verse": [],
@@ -303,7 +304,7 @@ curl "https://lectionary.andylitalo.com/readings?date=2026-06-01"
                     "fit": "exact"}]},
     {"book": "Matthew", "start_chapter": 10, "start_verse": 26,
      "end_chapter": 10, "end_verse": 33, "citation": "Matthew 10.26-33",
-     "printed": "Matthew 10.26-33", "kind": "gospel",
+     "printed": "Matthew 10.26-33", "correction": null, "kind": "gospel",
      "ranges": [{"book": "Matthew", "start_chapter": 10, "start_verse": 26,
                  "end_chapter": 10, "end_verse": 33}],
      "mid_verse": ["start"],
@@ -314,13 +315,18 @@ curl "https://lectionary.andylitalo.com/readings?date=2026-06-01"
   "Services": [
     {"id": "midday", "name": "Midday Office", "hour": null,
      "items": [
-       {"type": "reading", "index": 0, "part": null, "basis": "rubric"},
-       {"type": "reading", "index": 1, "part": null, "basis": "rubric"},
-       {"type": "reading", "index": 2, "part": null, "basis": "rubric"},
-       {"type": "reading", "index": 3, "part": null, "basis": "rubric"}]}
+       {"type": "psalm", "index": 0, "part": null, "basis": "rubric",
+        "status": "printed", "rules": [], "lines": ["p507.002-003", "p507.001", "p506.072"]},
+       {"type": "reading", "index": 0, "part": null, "basis": "rubric",
+        "status": "printed", "rules": [], "lines": ["p507.003-004", "p507.001", "p506.072"]},
+       …,
+       {"type": "reading", "index": 3, "part": null, "basis": "rubric",
+        "status": "printed", "rules": [], "lines": ["p507.009-010", "p507.001", "p506.072"]}]}
   ],
   "NonScriptureReadings": [],
+  "Psalms": […],
   "OfficeGospels": [],
+  "Basis": [],
   "Observances": [
     {"id": "hripsime_and_her_companions", "name": "Sts. Hripsime and Her Companions",
      "is_fast": false, "is_comm": true}
@@ -342,8 +348,8 @@ way by every tier. `Confidence` and `Note` appear where the tier gives them (see
 [Gating on `Source` / `Confidence`](#gating-on-source--confidence)).
 
 `ReadingsRefs` gives the same readings as structured
-`{book, start_chapter, start_verse, end_chapter, end_verse, citation, printed, kind, ranges,
-mid_verse, alignment}` dicts, so a consumer does not have to parse citation strings like
+`{book, start_chapter, start_verse, end_chapter, end_verse, citation, printed, correction,
+kind, ranges, mid_verse, alignment}` dicts, so a consumer does not have to parse citation strings like
 `"Mark 15.42-16.1"` back apart itself. It is **one entry per `ReadingsList` entry, in the
 same order**. `book` is always the English head and `kind` (`old_testament`, `acts`,
 `epistle` or `gospel`) is English too, whatever the `language`. `ranges` (since 3.0.0) lists
@@ -407,11 +413,12 @@ in `Calendar`.
 |---|---|
 | `id`, `name` | the service: `night`, `morning`, `midday` (Ճաշու ժամ, the third, sixth and ninth hours said together, then the day's readings: the Liturgy's on a day with a Liturgy, the Book alone on the Lenten fast weekdays and the Friday of the Catechumens fast, none on that fast's Monday to Thursday (p463.081); not the Sixth Hour alone, [one id](docs/sources/tonatsooyts-reading-services.md#is-midday-the-sixth-hour)), `evening`, `lamplighting` (Ճրագալոյց), `prefeast`, or one of seven rites (`absolution_of_penitents`, `washing_of_feet`, `crucifixion`, `burial`, `elevation_of_the_cross`, `blessing_of_water`, `blessing_of_grapes`); `null` in the last group (below) |
 | `hour` | the hour the book gathers the service at (counted from sunrise: 9 is about 3 pm), or `null` where it prints none |
-| `items` | what the service reads, in printed order, `{type, index, part, basis}` |
+| `items` | what the service reads, in printed order, `{type, index, part, basis, status, rules, lines}` |
 | `items[].type` | which list `index` points into: `reading` (`ReadingsList` and `ReadingsRefs`), `non_scripture_reading` (`NonScriptureReadings`, [below](#nonscripturereadings-the-readings-that-are-not-scripture)) `psalm` (`Psalms`, [below](#psalms-the-psalms-sung-in-each-service); since 3.1.0) or `office_gospel` (`OfficeGospels`, [below](#officegospels-the-sunday-office-gospels)); types may grow, so skip an item whose `type` you do not know |
 | `items[].index` | the item's place in that list |
 | `items[].part` | `{id, name}` or `null`: `procession`, `blessing_of_the_fields` (Անդաստան), `requiem`, `dismissal` or `opening_of_the_doors` (Դռնբացէք, Palm Sunday's evening), where the book prints readings inside one |
 | `items[].basis` | what sets the service: `rubric` (a service word or a stated gathering in the print), `reread` (a rubric that reads another service's readings again), or `office_items` and `default`, which are **our reading of the book, not a printed rubric** ([IR-13](docs/sources/inferred-rules.md#ir-13), [IR-14](docs/sources/inferred-rules.md#ir-14)): `office_items` where morning-office items, and no service word, come before a day's first readings (`morning`), `default` where a Liturgy's readings follow them with no rubric (`midday`); `inferred` where an inferred rule moves a reading out of the service its own row gives it ([IR-16](docs/sources/inferred-rules.md#ir-16), below) or gives a service to a reading no printed row gives the day ([IR-17](docs/sources/inferred-rules.md#ir-17), [IR-26](docs/sources/inferred-rules.md#ir-26), below), and on the Myrrhbearers' Gospel's `office_gospel` item ([IR-29](docs/sources/inferred-rules.md#ir-29) to [IR-31](docs/sources/inferred-rules.md#ir-31)). The Healing Gospel's item is `rubric`; where it gives way is [IR-32](docs/sources/inferred-rules.md#ir-32). `null` in the last group |
+| `items[].status`, `items[].rules`, `items[].lines` | since 3.1.0: what the item rests on, the print's lines and the inferred rules ([below](#basis-what-each-reading-rests-on)); `null` in the last group |
 
 - **One group per service, in the order the day first reaches it.** A service the day
   comes back to would be merged into its first group (no day does today). Where the
@@ -453,15 +460,16 @@ in `Calendar`.
 - `basis` says what sets the **service** only, and is a string whose values may grow:
   keep a default branch. Where a reading sits inside a part (the Andastan above all) is
   our reading of where the print's part begins and ends
-  ([IR-15](docs/sources/inferred-rules.md#ir-15)). Two sibling keys are reserved on an
-  item: `rule` (the inferred rule a basis rests on) and `lines` (the print lines that
-  set it), coming with #81.
+  ([IR-15](docs/sources/inferred-rules.md#ir-15)). Since 3.1.0 its siblings `rules` and
+  `lines` say which rules and which print lines the item rests on, in every facet, not
+  only its service ([`Basis`](#basis-what-each-reading-rests-on)).
 - **Language.** `name` (of groups and parts) is in `language`, as are `ReadingsList`,
   `Liturgical Day`, `Observances[].name`, `NonScriptureReadings[].name` and
   `ReadingsRefs[].alignment` (KJV/NKJV
   numbering under `en`, Nor Ejmiatsin's under `hy`). Ids, the item `type`, `index`, `hour`, `basis` and
-  every other key of `ReadingsRefs` (spans, `citation`, `printed`, `kind`, `mid_verse`) are
-  the same in both languages.
+  every other key of `ReadingsRefs` (spans, `citation`, `printed`, `correction`, `kind`,
+  `mid_verse`) are the same in both languages, and so are the items' `status`, `rules`
+  and `lines`.
   The ids are [`docs/sources/service-catalog.tsv`](docs/sources/service-catalog.tsv)'s.
 - **Dates.** A reading is served on the date the Տօնացոյց gives its service, vigils
   included. A client that lists an eve's office under the feast it leads into (Catena's
@@ -504,7 +512,8 @@ in `Calendar`.
   reading that is not scripture (below). Find a group by its `id`, never by its position, and do not read an
   empty `Services` as "no services".
 - **Ids and enum values only grow** (service and part ids, `Services[].items[].type`,
-  `ReadingsRefs[].kind`, `basis`, and
+  `ReadingsRefs[].kind`, `basis`, the items' `status`, `Basis[].kind`, `case`, `about`
+  and `correction.how`, and
   `ReadingsRefs`' `mid_verse`, `alignment[].numbering` and `alignment[].fit`): treat an
   unknown one as unknown, not as an error.
 - **Skip keys you do not know**, at every level.
@@ -512,7 +521,8 @@ in `Calendar`.
   these promises is a new major version.
 
 A multi-service day, Easter (2026-04-05; `ReadingsList` 0 is John 20.1-18, 1 Acts 1.1-8,
-2 Mark 16.2-8, 9 Acts 1.15-26, 10 Luke 24.13-35):
+2 Mark 16.2-8, 9 Acts 1.15-26, 10 Luke 24.13-35; the psalms and the items' `status`, `rules`
+and `lines` left out):
 
 ```json
 "Services": [
@@ -814,6 +824,103 @@ doxology). `mid_verse` and `alignment` are `null` only on an install without
 `data/print_alignment.json`; with it, every reading from 1924 to 2532 has both. The note
 behind each row is kept in the register, not in the response.
 
+#### `Basis`: what each reading rests on
+
+Since 3.1.0 the response says, for each thing it serves, whether the printed Տօնացոյց says
+so or the rest is ours: where the print's lines settle it, which inferred rule
+([`inferred-rules.md`](docs/sources/inferred-rules.md)) it rests on where they do not, and
+where the sources disagree. The facts live where they apply:
+
+- **On each `Services` item**, of every `type`: `status`, `rules` and `lines`.
+- **On each entry that carries `printed`** (`ReadingsRefs[i]`, `Psalms[i]`,
+  `OfficeGospels[i]`): `correction`, right after `printed`, always present, `null` where the
+  print's number is served as printed.
+- **On the day**: the top-level `Basis` list, for what no item can carry: readings that are
+  *not* read, fast marks, a printed statement with no item, a recorded conflict of the
+  sources, and one entry for each inferred rule applied to the day, with its explanation.
+
+| Item key | Value |
+|---|---|
+| `lines` | the print's lines the item rests on, as the registers write them (`p546.053-054`): its own line, the rubric that sets its service, its part's rubric, the heading of its day, and on a day the Second Volume lays down, its row. A repeat cites the line it reads again. An office Gospel cites its Ժամագիրք passage (`text_lines`), then the rubric or heading that sets its slot. `[]` only for a reading printed nowhere (1 Samuel 25.1 for the Holy Forefathers, by [IR-21](docs/sources/inferred-rules.md#ir-21)) |
+| `rules` | the inferred rules the item rests on, in any facet: that it is read today, its verses or number, its service or part. `[]` if none |
+| `status` | `printed` (no rule), `inferred` (some rule, or a correction another book settles), `provisional` (a rule the register calls provisional, IR-10 today); the strongest claim of ours wins: `provisional`, then `inferred`, then `printed`. A `see` (#171) will add `calendar` |
+
+`correction` is `{how, status, as_printed, lines, ref}`: `how` is `misprint` (the print's
+number is a slip, [errata](docs/verification/tonatsooyts-errata.md) §1, and the psalm
+numbers P1–P12 of [`psalm-cues.tsv`](docs/sources/psalm-cues.tsv)) or `decided` (a number
+its own words disagree with, errata §4); `as_printed` is the citation as printed;
+`status` is `printed` where the print's own words settle the served number and `inferred`
+where another book does (the Ճաշոց, for Exodus 15.22-26 at p458.010-011 and 1 Corinthians
+1.1-6 at p516.074-075) or the misprint is itself inferred (the Holy Forefathers' 1 Samuel,
+p518.016-017), and then the item is
+`inferred` too; `ref` is the repository path, with its anchor, that states it.
+
+Each `Basis` entry names a **case**, a row of
+[`docs/sources/basis-cases.tsv`](docs/sources/basis-cases.tsv), and its keys follow its
+`kind`, which a client reads first:
+
+| `kind` | What it is | Keys |
+|---|---|---|
+| `print` | a printed statement no item holds: a canon's «Եւ ապա զաւուր գիրքն կարդա» keeping the day's readings, an aliturgical day, the printed tier of a rule | `case`, `status` (`printed`), `about`, `ref` (the rule whose printed tier it is, or `null`), `observances`, `lines`, `text` |
+| `rule` | a case of an inferred rule | `rule`, `case`, `status` (`inferred` or `provisional`), `about`, `observances`, `lines`, `omitted`, `text` |
+| `conflict` | a section of [`unresolved-conflicts.md`](docs/sources/unresolved-conflicts.md) that touches the day: an open question, or a decided one the sources split on | `case`, `about`, `ref` (the section), `lines`, `text`; no `status` |
+
+- `about` says what the case decides: `readings`, `citation`, `services`, `fast` or
+  `observances`.
+- `observances` (the ids the entry concerns; on a fast mark, the fast the case marks or
+  leaves unmarked, whether or not the day serves it) and `omitted` (citations a rule leaves
+  unread on the day, such as IR-2's later canons, IR-12's weekday pair, the Healing Gospel IR-32
+  withholds) appear only where they have something to say.
+- `lines` start from the case's own and add the day's, such as the Second Volume row of
+  the year's type.
+- `text` is in `language`. Where a case has no Armenian text yet, the response under
+  `hy` serves the English and adds `"text_language": "en"`; it never serves a machine
+  translation.
+- At most one case of a rule a day, so an item's `rules` join to `Basis` by `rule`.
+  Entries come in a fixed order: `print`, `rule` by rule number, `conflict`.
+- A day served from the print alone has `"Basis": []`: its items cite their lines. An
+  install without `basis_cases.json` serves `"Basis": null`, and one without
+  `reading_services.json` serves `null` item keys, so `[]` keeps its one meaning.
+- IR-0 and IR-6 never appear: they extend and correct the Great Paschal table, which the
+  engine does not read, so no served day rests on them.
+
+Four pairs are easy to confuse:
+
+- **`Basis` and an item's `basis`.** The day's `Basis` is this list; an item's `basis` is
+  what sets its service (`rubric`, `office_items`, …), as before.
+- **`Basis[].observances` and the day's `Observances`.** The entry's are the ids it
+  concerns, and may name one the day does not serve (a fast the day leaves unmarked).
+- **`Source` and an entry's `source`.** `Source` is the mechanism that served the list
+  (below); `OfficeGospels[i].source` is the book that prints the passage.
+- **`kind`** means four things: `Basis[].kind` (this table), `ReadingsRefs[].kind` (the
+  reading's kind: `gospel`, …), `Psalms[].kind` (`psalm` or `mesedi`) and
+  `OfficeGospels[].kind` (`myrrhbearers` or `healing`).
+
+The Conception on a Thursday (2027-12-09): the feast is read alone (IR-18), and its Midday
+reads the morning's four again (IR-26):
+
+```json
+"Services": [
+  {"id": "morning", "items": [
+    {"type": "reading", "index": 0, "part": null, "basis": "rubric", "status": "printed",
+     "rules": [], "lines": ["p546.005", "p545.088", "p545.082"]}, …]},
+  {"id": "midday", "items": [
+    {"type": "reading", "index": 0, "part": null, "basis": "inferred", "status": "inferred",
+     "rules": ["IR-26"], "lines": ["p546.005", "p546.017", "p545.082"]}, …]}],
+"Basis": [
+  {"kind": "rule", "rule": "IR-18", "case": "IR-18.dec9-saints-day", "status": "inferred",
+   "about": "readings", "lines": ["p546.015-017", "p545.036", "p573.003-004"],
+   "text": "December 9 falls on a saints' day, whose saint the Second Volume moves, so the canon's «the day's Book» adds no reading: the feast is read alone. Not printed: inferred rule IR-18."},
+  {"kind": "rule", "rule": "IR-26", "case": "IR-26.midday-again", "status": "inferred",
+   "about": "services", "lines": ["p487.005-006"],
+   "text": "With no day's readings to give the Midday, the Midday reads the feast's morning readings again, as the Annunciation's canon does. Not printed: inferred rule IR-26."}]
+```
+
+`Source`, `Confidence` and `Note` keep their 3.0.0 meaning and text: they say which of the
+engine's mechanisms served the list ([Gating](#gating-on-source--confidence)), and
+`Basis` says what the list rests on. The design, its decisions and the alternatives are in
+[`docs/sources/basis-design.md`](docs/sources/basis-design.md).
+
 ### Observances: the day as a list, with its marks
 
 `"Liturgical Day"` is corrected data, not a stable key — a spelling fix or a source
@@ -992,7 +1099,9 @@ years checked day by day).
 cycle and correct for any date.
 
 Because the output blends tiers of differing certainty, **gate on the `Source` field** (and
-`Confidence` where present) rather than assuming every result is authoritative:
+`Confidence` where present) rather than assuming every result is authoritative. `Source`
+names the mechanism that served the list, not the evidence for it: for what each reading
+rests on, read [`Basis`](#basis-what-each-reading-rests-on) (since 3.1.0).
 
 - `validated-table` / `validated-composite` — the table distilled from sacredtradition.am,
   kept only where every year agreed; it matches the site on every one of the 9,496 checked
@@ -1005,6 +1114,8 @@ Because the output blends tiers of differing certainty, **gate on the `Source` f
   pattern after the Theophany octave.
 - `generative-composite` — two observances on one day, combined by an inferred rule.
 - `algorithmic-estimate` — no readings; not served on any day from 1924 to 2532.
+- `oratsoyts` — a see's Օրացոյց set the day's readings; only under the opt-in `see`
+  parameter (#171, not yet served), so no client that does not ask for a see meets it.
 
 `Confidence`, where present, is `"source-derived"` (the print states it for this year
 type), `"inferred-rule"` (see [How the readings are derived](#how-the-readings-are-derived);

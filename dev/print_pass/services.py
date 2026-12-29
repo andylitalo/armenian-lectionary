@@ -9,11 +9,13 @@
 ``docs/sources/reading-services.tsv`` is the register: one row per printed reading, with the
 ``service`` it is read in, the ``part`` of that service where the book names one with
 readings of its own, the ``hour`` the book says the service starts, and the ``rubric`` line
-that sets its service and hour (``part_rubric``: its part). ``rule`` says what sets the
-service: ``rubric``, ``office_items``, ``default`` or ``reread``. ``day`` is the line that opens
-the printed day the reading belongs to. ``note`` says why where a row needs it, and names
-each inferred rule the row's service or part rests on, «inferred rule IR-n: …»
-(``inferred_rules``; ``docs/sources/inferred-rules.md``). It is
+that sets its service and hour (``part_rubric``: its part). ``basis`` (``rule`` until
+3.1.0) says what sets the service: ``rubric``, ``office_items``, ``default`` or ``reread``.
+``day`` is the line that opens the printed day the reading belongs to. ``note`` says why
+where a row needs it, and names each inferred rule the row's service or part rests on,
+«inferred rule IR-n: …» (``inferred_rules``; ``docs/sources/inferred-rules.md``), and
+``rules`` lists them (#81). ``correction`` (``how status``) marks a row whose served number
+is not the print's (``dev/print_pass/corrections.py``). It is
 reviewed by hand; the schema and the evidence for each decision are in
 ``docs/sources/tonatsooyts-reading-services.md``.
 
