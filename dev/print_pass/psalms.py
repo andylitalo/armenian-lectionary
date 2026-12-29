@@ -114,8 +114,7 @@ _PS96 = ("Ps 96:1 with the refrain 96:4: the same evening Մեսեդի is printe
          "evening) serves «Տէր թագաւորեաց, ցնծասցէ երկիր», 96:1, and Ճաշոց PDF p345.026 "
          "gives the same Մեսեդի, 96:1 with 96:4 (the maintainer, 2026-12-27)")
 _PS113 = ("113:11 (KJV 115:3) with the refrain 113:1: the Companion (2026-04-10 evening) "
-          "serves «Աստուած մեր յերկինս եւ յերկրի», 113:11 (the maintainer, 2026-12-27); no "
-          "Nor Ejmiatsin verse: the copy held lost Ps 113's restarted verses")
+          "serves «Աստուած մեր յերկինս եւ յերկրի», 113:11 (the maintainer, 2026-12-27)")
 DECIDED_CUES = {
     "p498.028": ("ԻԳ printed (the book-wide OCR reads ԻԴ; the maintainer read the page, "
                  "2026-12-27): «Համբարձէք» is 23:7"),
@@ -599,9 +598,8 @@ def _map(keys: list, s_w: int, e_w: int | None, whole: bool = False) -> dict:
                 max(0, len(ps.A[run[-1]].words) - 1)
             a, ca = _bound(run, sw, "start", target, whole)
             b, cb = _bound(run, ew, "end", target, whole)
-            if a is None or b is None or b < a and lang == "ne" and run[0][1] > 1000:
-                why.append(f"the {lang} has no verse for it" if a is not None
-                           else f"no {lang} map")
+            if a is None or b is None:
+                why.append(f"no {lang} map")
                 continue
             if b < a:
                 why.append(f"{lang} range not forward")
@@ -624,21 +622,15 @@ def _map(keys: list, s_w: int, e_w: int | None, whole: bool = False) -> dict:
 
 
 # Whole psalms whose verse map strays at an edge (a title or a subscription the map puts in
-# the neighbouring chapter, a witness with verses missing): (psalm, target) -> (cell, fit,
-# why). Read from the chapters' words.
+# the neighbouring chapter, a chapter the target numbers from a later verse): (psalm,
+# target) -> (cell, fit, why). Read from the chapters' words.
 WHOLE_FIXES = {
-    (9, "ne"): ("PSA 9:1-21", "approximate",
-                "Nor Ejmiatsin, as read here, has no verses for the 1895's 9:22-39"),
-    (10, "ne"): ("PSA 10:1-8", "exact", "Nor Ejmiatsin's 10:1 opens Ps 10 (the map gives "
-                                        "it to Ps 9)"),
     (115, "kjv"): ("PSA 116:10-19", "exact", "the KJV's 116:1-9 is the 1895's Ps 114"),
     (115, "ne"): ("PSA 115:10-19", "exact", "Nor Ejmiatsin numbers Ps 115 from verse 10"),
     (147, "kjv"): ("PSA 147:12-20", "exact", "the KJV's 147:11 ends the 1895's Ps 146"),
     (147, "ne"): ("PSA 147:12-20", "exact", "Nor Ejmiatsin numbers Ps 147 from verse 12"),
     (150, "kjv"): ("PSA 150:1-6", "exact", "the KJV's 150:6 is the 1895's 150:6 without "
                                            "its subscription"),
-    (150, "ne"): ("PSA 150:1-6", "approximate", "Nor Ejmiatsin's 150:6 ends Ps 150 and opens "
-                                                "Ps 151"),
 }
 
 
@@ -689,9 +681,6 @@ def _map_whole(p: int) -> dict:
         cell = al.JOIN.join(al.fmt_range(CODE, *a, *b) for a, b in spans)
         if not cell:
             why.append(f"no {lang} map")
-        if lang == "ne" and any(k[1] >= wit.DUPLICATE for k in ps.of[p]):
-            why.append("Nor Ejmiatsin, as read here, has no verses for the 1895's second "
-                       f"numbering of Ps {ps.of[p][0][0]}")
         out[lang] = (cell, ("approximate" if why else "exact") if cell else "", why)
         if (p, lang) in WHOLE_FIXES:
             cell, fit, note = WHOLE_FIXES[(p, lang)]
@@ -992,9 +981,7 @@ def _resolve(cue: T.Cue) -> list[dict]:
 
 
 PS151_NOTE = ("Psalm 151, which no English Bible has: the en alignment is the 1895's own "
-              "numbering (grabar), as for the Song's chapter 9 (the maintainer, 2026-12-27); "
-              "Nor Ejmiatsin as held here (bahk's copy) keeps 151:1 and 151:7 inside 150:6-7 "
-              "and has lost 151:2-6")
+              "numbering (grabar), as for the Song's chapter 9 (the maintainer, 2026-12-27)")
 
 
 def _row(base, n, inc, p, k, extent, keys, s_w, e_w, refrain, chashots_cell, check, note,
@@ -1002,11 +989,10 @@ def _row(base, n, inc, p, k, extent, keys, s_w, e_w, refrain, chashots_cell, che
     m = _map_whole(p) if extent == "whole" else _map(keys, s_w, e_w, whole=extent == "part")
     if p == 151:
         # Psalm 151, which the Septuagint adds and no English Bible has: served in the 1895's
-        # own numbering (``grabar``), as the Song's chapter 9 is. Nor Ejmiatsin as held here
-        # (bahk's copy) keeps its verses 1 and 7 inside 150:6-7 and has lost 2-6.
+        # own numbering (``grabar``), as the Song's chapter 9 is. Nor Ejmiatsin numbers it
+        # as its chapter 151, mapped as any other psalm.
         a, b = psalter().lxx(keys[0]), psalter().lxx(keys[-1])
-        m = {"kjv": (al.fmt_range("PSA", *a, *b, grabar=True), "exact", []),
-             "ne": (m["ne"][0], "approximate" if m["ne"][0] else "", [])}
+        m = {**m, "kjv": (al.fmt_range("PSA", *a, *b, grabar=True), "exact", [])}
         check = "decided"
         note = "; ".join(x for x in (note, PS151_NOTE) if x)
     why = [w for lang in ("kjv", "ne") for w in m[lang][2]]

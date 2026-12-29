@@ -30,13 +30,11 @@ language: `en` and `hy` serve the same items.
 - **Psalm 151 is in no English Bible.** Under `en` its range is in the 1895's own
   numbering (`numbering: "grabar"`, `PSA 151:1-7`, fit `exact`), as the Song of Songs'
   chapter 9 is: do not fetch it from the KJV.
-- **Under `hy`, `alignment` is `null` for Psalm 113:11** (the Hebrew 115:3; 3,654 items,
-  162). The copy of Nor Ejmiatsin the alignment is made from (bahk's `bible_hy`) lost the
-  verses where its source starts the count again inside a chapter: the Septuagint's
-  9:22–39, 113:9–16 and 151:2–6, which the edition itself has. What is left of them is
-  9:21 and 113:8, each holding the first restarted verse in its text, and 113:9–18, which
-  hold the Hebrew 115:9–18. So the whole Psalms 9, 113 and 151 get the nearest ranges, fit
-  `approximate`.
+- **Under `hy`, psalm ranges are in the Septuagint numbering of bahk's `bible_hy` as
+  surp-hovhannes/bahk#644 corrects it**: where the Septuagint joins two psalms the count
+  runs on (9:22–39 is the Hebrew 10:1–18, 113:9–26 the Hebrew 115:1–18), and Psalm 151 is
+  chapter 151. Fetch them from that copy: in the copy before it, 113:9–16, 9:22–39 and
+  151:2–6 are missing and 113:9–18 hold what is now 113:17–26.
 - **Two psalms rest on an inferred rule**, with `basis: "inferred"`:
   [IR-9](docs/sources/inferred-rules.md#ir-9), the Nativity fast's Monday to Friday Midday
   psalm, on 2,612 days (118), and [IR-28](docs/sources/inferred-rules.md#ir-28), Great
@@ -55,9 +53,9 @@ language: `en` and `hy` serve the same items.
   rows), and its projection `armenian_lectionary/data/psalm_cues.json` (`python -m
   dev.print_pass.psalms`, `--check`): 793 entries, of which 758 are sung on some day. 31
   are placed nowhere, 29 Մեսեդի and 2 psalms of printed days whose own service reads
-  nothing there; 4 are placed only on printed days no kind of day is paired with. 9 are
-  served with `check` `review`: 6 at Ps 37:22, whose Nor Ejmiatsin start no neighbour
-  confirms, and 3 whole psalms of a course (9, 113, 150). The evening psalm «Վասն
+  nothing there; 4 are placed only on printed days no kind of day is paired with. 6 are
+  served with `check` `review`, at Ps 37:22, whose Nor Ejmiatsin start no neighbour
+  confirms. The evening psalm «Վասն
   այսորիկ» (p505.035–036) is decided as 44:8, mid-verse (KJV 45:7, Nor Ejmiatsin 44:8),
   on 609 days (27): the cue's words are in 44:3 and 44:8, the day's Alleluia reads «Վասն
   այսորիկ էօծ» (p505.024–025), and the Ճաշոց prints the evening's first psalm as 44:8

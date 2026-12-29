@@ -229,6 +229,20 @@ class TestTheAlignment(unittest.TestCase):
                            "end_chapter": 151, "end_verse": 7, "numbering": "grabar",
                            "fit": "exact"}])
 
+    def test_nor_ejmiatsin_runs_the_count_on(self):
+        # Nor Ejmiatsin (bahk's bible_hy from bahk #644) numbers as the Septuagint does:
+        # a joined psalm's count runs on (9:22-39, 113:9-26) and Ps 151 is chapter 151.
+        whole = {e["citation"]: e for e in PsalmCues.load().entries.values()
+                 if e["extent"] == "whole"}
+
+        def ne(c):
+            return [(x["start_chapter"], x["start_verse"], x["end_chapter"], x["end_verse"],
+                     x["fit"]) for x in whole[c]["alignment"]["hy"]]
+        self.assertEqual(ne("Psalms 9.1-39"), [(9, 1, 9, 39, "exact")])
+        self.assertEqual(ne("Psalms 113.0-26"), [(113, 1, 113, 26, "exact")])
+        self.assertEqual(ne("Psalms 150.0-6"), [(150, 1, 150, 6, "exact")])
+        self.assertEqual(ne("Psalms 151.1-7"), [(151, 1, 151, 7, "exact")])
+
 
 class TestWhereTheyAreSung(unittest.TestCase):
 
