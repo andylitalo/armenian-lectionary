@@ -4,7 +4,7 @@ sacredtradition.am is the day-by-day reference the validated table was built fro
 tested against (`dev/reference_data/`, 2001–2026). It is not always right. This file lists
 every kind of difference found between it and the Տօնացոյց or the official Օրացոյցներ, and
 where each one is registered. §7 is the full list from the sweep of the print of
-2026-12-23, ST-01 to ST-45, each marked corrected, partly corrected, kept or not served. The governing rule
+2026-12-23, ST-01 to ST-45, each marked corrected, partly corrected, kept or out of the site's scope. The governing rule
 (CLAUDE.md): a difference from the source is either counted by a ratchet or registered in
 `dev/source_corrections.py`. Nothing passes silently.
 
@@ -107,10 +107,12 @@ The engine column says what the engine does about each:
   **corrected in 3.0.0** where the change comes with 3.0.0;
 - **partly corrected**: a row that groups both, some of it corrected and some kept;
 - **kept**: the site's reading is kept on purpose, or the site and the engine agree;
-- **not served**: a gap the engine inherits from the site and still does not fill.
+- **out of scope**: a reading of the hours outside the feasts, which the site does not cover (it
+  lists the Liturgy's readings and those of special services), so the site's silence is not a
+  difference from the print; the row says what the engine serves.
 
 Each row is classed by what 3.0.0 serves. 45 rows: 37 corrected, 2 partly corrected (ST-28,
-ST-40), 4 kept, 2 not served. Grouped rows expand to about 120 day-level
+ST-40), 4 kept, 2 out of scope (ST-04, ST-05). Grouped rows expand to about 120 day-level
 differences.
 
 ### 7.1 Readings the site lacks
@@ -120,8 +122,8 @@ differences.
 | ST-01 | Saturday of Easter week (Easter+6), every year but those with April 7 there (25 cached) | the evening ends at the dismissal, John 21.15-25 | John 21.1-14 at the evening office, then the dismissal John 21.15-25 (p486.041-046, p486.050-052) | **corrected in 3.0.0** (#139): John 21.1-14 is read at the evening office, before the dismissal. Before 3.0.0 it was served only when April 7 fell there | `apply_easter_saturday_evening`; §1 |
 | ST-02 | Great Saturday (26 cached) | ends at the Liturgy's Matthew 28.1-20 | Matthew 28.16-20 in the pre-feast office after the Liturgy (p480.084-093) | **corrected in 3.0.0** (#134) | `apply_great_saturday_prefeast`; §1 |
 | ST-03 | The Bun Barekendan | no Myrrhbearers' Gospel | Matthew 27.57-61, the Myrrhbearers' Gospel (p466.045-047) | **corrected in 3.0.0** (#139), where the print gives it, at the morning office by IR-13 (#85's first step) | `apply_bun_barekendan_myrrhbearers`; §1; `unresolved-conflicts.md` §11 and row 14 |
-| ST-04 | The Bun Barekendan, night office | no Gospel of the Crucifixion | an uncited «Աւետարան Խաչելութեան» (p466.039-043); on the later Sundays of Lent, an inference | **not served**: no source to hand cites the passage, the Ճաշոց included | `unresolved-conflicts.md` §11 (#85) |
-| ST-05 | Uncited Myrrhbearers' Gospels on a Sunday: the Theophany (2002, 2008, 2013, 2019); the Presentation; the Second to Sixth Sundays of Lent and Palm Sunday (156 cached days); the Sundays of the Fifty Days; January 5 (2003, 2014, 2020, 2025) | none | an uncited Myrrhbearers' Gospel (p457.028-029, p463.045-047, p466.047-048, p471.047-049, p483.013-015, p550.019-021) | **not served**: uncited. Decided 2026-12-16 that it should be served once its passages are known | #85, #128; `unresolved-conflicts.md` §11 and row 14 |
+| ST-04 | The Bun Barekendan, night office | no Gospel of the Crucifixion | an uncited «Աւետարան Խաչելութեան» (p466.039-043); on the later Sundays of Lent, an inference | **out of scope**; not served: no source to hand cites the passage, the Ճաշոց included; serving it by the tone comes after 3.1.0 | `unresolved-conflicts.md` §11 (#85) |
+| ST-05 | Uncited Myrrhbearers' Gospels on a Sunday: the Theophany (2002, 2008, 2013, 2019); the Presentation; the Second to Sixth Sundays of Lent and Palm Sunday (156 cached days); the Sundays of the Fifty Days; January 5 (2003, 2014, 2020, 2025) | none | an uncited Myrrhbearers' Gospel (p457.028-029, p463.045-047, p466.047-048, p471.047-049, p483.013-015, p550.019-021) | **out of scope**; served from 3.1.0 as `OfficeGospels` (#168), one a Sunday by the tone, from the Ժամագիրք (inferred rules IR-29 to IR-31) | #85, #128; `unresolved-conflicts.md` §11 and row 14 |
 | ST-06 | The seven readings that are not scripture | none | named readings: a «Կտակ» (probably a homily), a letter, two Deaths from the Յայսմաւուրք, two prophet readings "not in the Bible", the repose of St. John (p478.028-030, p492.040-041, p512.020-022, p512.064-065, p513.047-049, p516.086-089, p548.084-086) | **corrected in 3.0.0** (#135): served by reference, in `NonScriptureReadings` and as items of type `non_scripture_reading` in `Services`, at the place the print reads each; never in `ReadingsList` or `ReadingsRefs`, which hold scripture only, and their text is not served | `tonatsooyts-reading-services.md`, "Readings the print appoints that are not scripture"; #135 |
 | ST-07 | Gordius, Polyeuctus and Grigoris | never their proper | Wisdom 2.23-3.8, Isaiah 16.9-12, 2 Corinthians 5.1-5, Luke 21.12-19 (p461.084-093) | **corrected in 3.0.0** (#141), by inferred rule IR-24 | #103; `inferred-rules.md`; `INFERRED_RULE_ADDITIONS` |
 | ST-08 | Joined days: Tryphon, the Hyperiqeans and Severianus, Jacoc, Theodoron, Theopemptus, Indes | the first-named canon's set only | each canon its own proper (p461.060-070, p540.011-045, p545.019-029, p548.010-019, p547.026-058) | **kept**: the first-named canon's set, by IR-2 | IR-2; #136 |
