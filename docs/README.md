@@ -23,7 +23,7 @@ that governs it.
 | [`sources/tonatsooyts-packed-saint-pools.md`](sources/tonatsooyts-packed-saint-pools.md) | Տօնացոյց, pp. 461–462, 526, 556, 574 | When one printed line carries several canons **and when it must not**: preface Sixth's abbreviation warrant and the clause that conditions it, the variable gap that causes packing (p. 526, stated of the autumn interval), and the book unpacking a pair by hand (p. 574). The rule behind `engine._drop_owned_companions`. |
 | [`sources/great_paschal_cycle_index.md`](sources/great_paschal_cycle_index.md) | Տօնացոյց, p. 637 (printed page number; p. 641 of the scanned PDF) | The 532-year year-letter table: Taregir decoded as a **Julian** Easter-date code (closed form in `dev/paschal_index.py`, validated 171/171). Why it is not a Gregorian year-key, and how a Julian source transfers to the Gregorian engine via Easter-offset. |
 | [`sources/scan-pages.md`](sources/scan-pages.md) | Տօնացոյց, scan pp. 453–643 (page images) | Where a line id's page, the scanned PDF's, and the number printed on the page diverge in the 1915 Jerusalem printing: printed = scan − 4 on every numbered page, the 27 pages that print no number, and the two leaves scanned out of order. Other printings number pages differently (#89). |
-| [`sources/inferred-rules.md`](sources/inferred-rules.md) | Տօնացոյց, where it states no rule | Every rule the engine follows that the print does not print (IR-0 to IR-28; IR-8 and IR-19 withdrawn, IR-27 proposed): the rule, why it is not printed, its basis in the book and outside it, where it is applied, what would overturn it, and its status. |
+| [`sources/inferred-rules.md`](sources/inferred-rules.md) | Տօնացոյց, where it states no rule | Every rule the engine follows that the print does not print (IR-0 to IR-32; IR-8 and IR-19 withdrawn, IR-27 proposed): the rule, why it is not printed, its basis in the book and outside it, where it is applied, what would overturn it, and its status. |
 | [`sources/unresolved-conflicts.md`](sources/unresolved-conflicts.md) | Տօնացոյց, the Օրացոյցներ, the Ճաշոց, the Companion, sacredtradition.am | The questions the print leaves open and the sources answer differently, each with the print's text, every source's practice, what is served and what would settle it; and the engine's departures from each source, case by case. |
 | [`sources/calendar-checks.md`](sources/calendar-checks.md) | the official Օրացոյցներ | The targeted calendar checks behind 2.2.0's decisions and several inferred rules. |
 | [`sources/traditions-design.md`](sources/traditions-design.md) | the official Օրացոյցներ; the Տօնացոյց and Ճաշոց printings | Design (3.1.0; nothing built): the `see` parameter, a see's calendar served over the default, projection by year type, and the reserved `books`. |
@@ -38,11 +38,12 @@ that governs it.
 | [`sources/psalms-design.md`](sources/psalms-design.md) | Տօնացոյց, Vol. I, pp. 457–551 (Phase 11 OCR, with line ids); the Ճաշոց (Jerusalem, 1967) by PDF line id only | What 3.1.0 serves for the psalms (issue #88) and why: the `psalm` item in `Services` and the top-level `Psalms`, the sample days, the extent of a sung psalm (§2), cues naming several psalms and the Eastertide course (§3), the Lenten Մեսեդի (§4), the scope, how it is built and what the tests check. |
 | [`sources/psalm-cues.tsv`](sources/psalm-cues.tsv) | Տօնացոյց, Vol. I, pp. 457–551 (line ids of the grabar-ocr book-wide run); the Ճաշոց (Jerusalem, 1967) by PDF line id only | Every psalm and Մեսեդի cue the print gives, with its verse, extent and ranges (3.1.0, issue #88). Written by `python -m dev.print_pass.psalms --draft`; `python -m dev.print_pass.psalms` projects it into `armenian_lectionary/data/psalm_cues.json`. Where each is sung is `reading-services.tsv`'s psalm rows. `tests/test_psalms.py`. |
 | [`sources/non-scripture-readings.tsv`](sources/non-scripture-readings.tsv) | Տօնացոյց, the seven readings it appoints that are not scripture (line ids of the grabar-ocr book-wide run; the Ճաշոց by line id only) | Each reading's id, names and source, the day and the place in `Services` it is read (`NonScriptureReadings`, and an item of type `non_scripture_reading` in the service's `items`; #135), with the evidence. Projected to `armenian_lectionary/data/non_scripture_readings.json` by `python -m dev.print_pass.non_scripture` |
+| [`sources/office-gospels.tsv`](sources/office-gospels.tsv) | Ժամագիրք (Book of Hours, the same 1915 PDF, scans 179–452; line ids of the research OCR `grabar-ocr/runs/zhamagirk_survey/root`) and the Տօնացոյց where it prints the same span | The Sunday morning office's Myrrhbearers' and Healing Gospels (#85, #128): each Gospel's tones, citation, alignment and lines, the days it is read and the evidence. Served as `OfficeGospels`, and items of type `office_gospel` in the `morning` group. Projected to `armenian_lectionary/data/office_gospels.json` by `python -m dev.print_pass.office_gospels` (`--check`; `--sweep FIRST LAST` for the counts); `tests/test_office_gospels.py` checks it. |
 | [`sources/second_volume_index.md`](sources/second_volume_index.md) | Տօնացոյց Second Volume, pp. ~555–643 | Per-year-type "Roman cycle" calendars: saint groups (preface §6), the floating-feast list (§7), leap-year rules. Coverage: **42/50** non-validated days (and **22/22** floating saints) are named in the Second Volume. Plus the section→calendar-letter index (`second_volume_index.csv`) and how to verify/label it. |
 
 ### Register columns
 
-The four print-pass registers in `sources/`, column by column. Each is written by its tool
+The four print-pass registers in `sources/` (and the two catalogs after them), column by column. Each is written by its tool
 (the table above), and the tool's `--check` fails if the register or its projection is
 stale. A line id (`p518.016`) is the page and line of the grabar-ocr book-wide run of the
 Տօնացոյց; `p518.008-009` spans two lines. The page is the scanned PDF's page of the 1915
@@ -143,6 +144,23 @@ scripture:
 | `lines`, `rubric` | the print's lines, and the line that sets the service; not served |
 | `chashots` | the Ճաշոց PDF's lines, by id only; not served |
 | `kind`, `note` | `homily`, `letter`, `life` or `prophecy`, and the evidence; not served |
+
+[`office-gospels.tsv`](sources/office-gospels.tsv), reviewed by hand, has one row per Gospel
+the Sunday morning office can read:
+
+| Column | Meaning |
+|---|---|
+| `id` | the entry's id, served; never changes |
+| `kind`, `evangelist`, `extent` | `myrrhbearers` or `healing`; the Evangelist; `whole`, `burial` or `resurrection` |
+| `tones` | the tones it is read in (the key is `Mode.Number % 4`); printed for the Healing Gospels, IR-29 for the Myrrhbearers' |
+| `citation`, `flags` | the citation served (the 1895's numbering) and its mid-verse flags, as in `print-alignment.tsv` |
+| `kjv`, `kjv_fit`, `ne`, `ne_fit` | its ranges and fits in the KJV's and Nor Ejmiatsin's numbering, as in `print-alignment.tsv`; checked against that register's entries |
+| `source` | the book that prints the passage: `zhamagirk`, or `tonatsooyts` where the Ժամագիրք prints none; served |
+| `lines` | where that book prints the passage, in the 1915 PDF's line ids (the Ժամագիրք's from the research OCR); served as `text_lines` |
+| `tonatsooyts` | where the Տօնացոյց prints the same span; not served |
+| `days` | the Sundays it is read on; not served |
+| `basis`, `rules` | the `basis` of its items (`inferred` or `rubric`) and the inferred rules any of its days rest on (the Healing rows name IR-32, where it gives way); `rules` not served |
+| `note` | the evidence, and where the Companion differs; not served |
 
 ### Per-year observance tables
 

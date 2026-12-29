@@ -64,11 +64,13 @@ def compute(d, language="en"):
 
 
 def items(r, service):
-    """``[(type, citation)]`` of a group's items: the reading's or the psalm's citation."""
+    """``[(type, citation)]`` of a group's items: the reading's or the psalm's citation.
+    A Sunday's ``office_gospel`` items (``tests/test_office_gospels.py``) are left out."""
     lists = {"reading": r["ReadingsList"], "psalm": [p["citation"] for p in r["Psalms"]],
              "non_scripture_reading": [x["id"] for x in r["NonScriptureReadings"]]}
     g = next(g for g in r["Services"] if g["id"] == service)
-    return [(it["type"], lists[it["type"]][it["index"]]) for it in g["items"]]
+    return [(it["type"], lists[it["type"]][it["index"]]) for it in g["items"]
+            if it["type"] != "office_gospel"]
 
 
 def psalms_of(r, service):
@@ -453,9 +455,10 @@ class TestRereadsAndTheCarriedPsalms(unittest.TestCase):
     def test_a_reread_psalm_keeps_its_index(self):
         # The Assumption's Midday: «Սաղմոս եւ գիրք առաւօտեանն է» (p523.043-044).
         r = compute(datetime.date(2026, 8, 16))
-        g = {g["id"]: g for g in r["Services"]}
-        morning = g["morning"]["items"][0]
-        midday = g["midday"]["items"][0]
+        g = {g["id"]: [it for it in g["items"] if it["type"] != "office_gospel"]
+             for g in r["Services"]}      # a Sunday: its office Gospels left out
+        morning = g["morning"][0]
+        midday = g["midday"][0]
         self.assertEqual((morning["type"], midday["type"]), ("psalm", "psalm"))
         self.assertEqual(midday["index"], morning["index"])
         self.assertEqual(midday["basis"], "reread")
