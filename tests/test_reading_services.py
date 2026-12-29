@@ -284,7 +284,8 @@ class TestTheRegister(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.rows = services.read()
+        # The reading rows; the psalm rows (``item`` ``psalm``) are tests/test_psalms.py's.
+        cls.rows = [r for r in services.read() if not r["item"]]
         cls.catalog = services.read_catalog()
 
     def test_columns(self):
@@ -1543,8 +1544,9 @@ class TestTheEngineServesThem(unittest.TestCase):
         r = self.result(datetime.date(2026, 6, 1))
         self.assertEqual(r["Services"], [
             {"id": "midday", "name": "Midday Office", "hour": None,
-             "items": [{"type": "reading", "index": k, "part": None, "basis": "rubric"}
-                       for k in range(4)]}])
+             "items": [{"type": "psalm", "index": 0, "part": None, "basis": "rubric"}]
+             + [{"type": "reading", "index": k, "part": None, "basis": "rubric"}
+                for k in range(4)]}])
 
     def test_varag_and_the_discovery_read_the_mornings_at_midday(self):
         # After «Ճաշու ժամամուտ» (p536.003, p539.075) the print reads the morning's psalm,
@@ -1814,10 +1816,9 @@ class TestTheEngineServesThem(unittest.TestCase):
 
     def test_the_reserved_names_are_served_nowhere(self):
         # Reserved (README, forward compatibility; tonatsooyts-reading-services.md):
-        # ``Psalms`` at the top level, the list a 3.1.0 item of type ``psalm`` points
-        # into; ``rule`` and ``lines`` on an item (#81); and ``Calendar`` at the top level
-        # for facts about the date. No response may use one of them, at any level, for
-        # anything else.
+        # ``rule`` and ``lines`` on an item (#81), and ``Calendar`` at the top level for
+        # facts about the date. No response may use one of them, at any level, for anything
+        # else. ``Psalms``, reserved in 3.0.0, is served from 3.1.0 at the top level only.
         reserved = {"Psalms", "rule", "lines", "Calendar"}
 
         def keys(value):
@@ -1832,7 +1833,10 @@ class TestTheEngineServesThem(unittest.TestCase):
             day = datetime.date(year, 1, 1)
             while day.year == year:
                 for language in ("en", "hy"):
-                    used = reserved & set(keys(self.result(day, language)))
+                    r = self.result(day, language)
+                    self.assertIn("Psalms", r)
+                    used = reserved & set(keys({k: v for k, v in r.items() if k != "Psalms"}))
+                    used |= reserved & set(keys(r["Psalms"]))
                     self.assertEqual(used, set(), (day, language))
                 day += datetime.timedelta(days=1)
 

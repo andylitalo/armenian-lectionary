@@ -387,6 +387,8 @@ for s in reading["Services"]:
             ref = reading["ReadingsRefs"][it["index"]]
         elif it["type"] == "non_scripture_reading":
             item = reading["NonScriptureReadings"][it["index"]]
+        elif it["type"] == "psalm":                  # since 3.1.0
+            psalm = reading["Psalms"][it["index"]]
         # any other type: skip it (forward compatibility, below)
 ```
 
@@ -399,7 +401,7 @@ in `Calendar`.
 | `id`, `name` | the service: `night`, `morning`, `midday` (Ճաշու ժամ, the third, sixth and ninth hours said together, then the day's readings: the Liturgy's on a day with a Liturgy, the Book alone on the Lenten fast weekdays and the Friday of the Catechumens fast, none on that fast's Monday to Thursday (p463.081); not the Sixth Hour alone, [one id](docs/sources/tonatsooyts-reading-services.md#is-midday-the-sixth-hour)), `evening`, `lamplighting` (Ճրագալոյց), `prefeast`, or one of seven rites (`absolution_of_penitents`, `washing_of_feet`, `crucifixion`, `burial`, `elevation_of_the_cross`, `blessing_of_water`, `blessing_of_grapes`); `null` in the last group (below) |
 | `hour` | the hour the book gathers the service at (counted from sunrise: 9 is about 3 pm), or `null` where it prints none |
 | `items` | what the service reads, in printed order, `{type, index, part, basis}` |
-| `items[].type` | which list `index` points into: `reading` (`ReadingsList` and `ReadingsRefs`) or `non_scripture_reading` (`NonScriptureReadings`, [below](#nonscripturereadings-the-readings-that-are-not-scripture)). `psalm`, into a top-level `Psalms`, is planned for 3.1.0; types may grow, so skip an item whose `type` you do not know |
+| `items[].type` | which list `index` points into: `reading` (`ReadingsList` and `ReadingsRefs`), `non_scripture_reading` (`NonScriptureReadings`, [below](#nonscripturereadings-the-readings-that-are-not-scripture)) or, since 3.1.0, `psalm` (`Psalms`, [below](#psalms-the-psalms-sung-in-each-service)); types may grow, so skip an item whose `type` you do not know |
 | `items[].index` | the item's place in that list |
 | `items[].part` | `{id, name}` or `null`: `procession`, `blessing_of_the_fields` (Անդաստան), `requiem`, `dismissal` or `opening_of_the_doors` (Դռնբացէք, Palm Sunday's evening), where the book prints readings inside one |
 | `items[].basis` | what sets the service: `rubric` (a service word or a stated gathering in the print), `reread` (a rubric that reads another service's readings again), or `office_items` and `default`, which are **our reading of the book, not a printed rubric** ([IR-13](docs/sources/inferred-rules.md#ir-13), [IR-14](docs/sources/inferred-rules.md#ir-14)): `office_items` where morning-office items, and no service word, come before a day's first readings (`morning`), `default` where a Liturgy's readings follow them with no rubric (`midday`); `inferred` where an inferred rule moves a reading out of the service its own row gives it ([IR-16](docs/sources/inferred-rules.md#ir-16), below) or gives a service to a reading no printed row gives the day ([IR-17](docs/sources/inferred-rules.md#ir-17), below). `null` in the last group |
@@ -481,8 +483,8 @@ in `Calendar`.
   `ReadingsRefs`. **Skip a `Services` item whose `type` you do not know.** The first is
   `non_scripture_reading`, into
   `NonScriptureReadings` ([below](#nonscripturereadings-the-readings-that-are-not-scripture)).
-  `psalm` is planned for 3.1.0, into a top-level `Psalms`, reserved for it: the psalmody
-  whatever its book, a canticle from Luke included. An entry of a new list may have no
+  The second, since 3.1.0, is `psalm`, into the top-level `Psalms`
+  ([below](#psalms-the-psalms-sung-in-each-service)). An entry of a new list may have no
   Bible reference (a refrain, a hymn text that is not scripture). No response uses a
   reserved name today (`tests/test_reading_services.py`).
 - **Facts about the date come in `Calendar`** (top level, reserved): whether the day is a
@@ -576,8 +578,8 @@ The item is `{type: "non_scripture_reading", index, part, basis}`: `index` its p
   the Midday's first reading (Zechariah 3.7-4.9, p512.017–022), so it is the second item.
   The order of `items` is the printed order for every type, so a later type takes its
   place among them: on Easter+28 the print gives Psalm 96, then the Letter of St. Cyril of
-  Jerusalem, then Galatians 6.14 (p492.039–042). Today the Letter is the first item, before
-  Galatians; when psalms come, Psalm 96 is an item of type `psalm` before it.
+  Jerusalem, then Galatians 6.14 (p492.039–042). Since 3.1.0 Psalm 96 is the first item, of
+  type `psalm`, then the Letter, then Galatians.
 - **The Sons of Thunder's `Services` is `morning`, then `midday`.** The morning holds one
   item, the repose of St. John: the day prints no morning scripture reading. It is the only
   group in 1924–2532 with no item of type `reading`, so find groups by `id`, and do not
@@ -598,6 +600,66 @@ already matched it. No reading is served with an `Azariah` head any more: the so
 Daniel/Azariah composite is the print's `"Daniel 3.1-90"` (above).
 The rename covers `ReadingsList` and `ReadingsRefs`' `book`, `citation` and `printed`; the
 table is `armenian_lectionary/book_names.py`.
+
+#### `Psalms`: the psalms sung in each service
+
+Since 3.1.0 the engine serves the psalms the Տօնացոյց cues in each service (issue #88): a
+psalm verse (the Midday's «Քեզ վայել է», Psalm 64:2), a Մեսեդի, or a psalm sung whole (the
+Eastertide Midday's three). Each is an item `{type: "psalm", index, part, basis}` in its
+`Services` group, at the place the print sings it among the readings, and `index` points
+into the top-level `Psalms`. `Psalms` is served on every day, `[]` when the day sings none.
+Psalms are never entries of `ReadingsList` or `ReadingsRefs`, so a client that skips item
+types it does not know serves 3.0.0's `Services` unchanged.
+
+```json
+"Services": [
+  {"id": "midday", "name": "Midday Office", "hour": null,
+   "items": [
+     {"type": "psalm", "index": 0, "part": null, "basis": "rubric"},
+     {"type": "reading", "index": 0, "part": null, "basis": "rubric"}, …]}
+],
+"Psalms": [
+  {"book": "Psalms", "start_chapter": 64, "start_verse": 2, "end_chapter": 64,
+   "end_verse": 2, "citation": "Psalms 64.2", "printed": "Psalms 64.2", "kind": "psalm",
+   "ranges": [{"book": "Psalms", "start_chapter": 64, "start_verse": 2,
+               "end_chapter": 64, "end_verse": 2}],
+   "mid_verse": [],
+   "alignment": [{"usfm": "PSA", "start_chapter": 65, "start_verse": 1, "end_chapter": 65,
+                  "end_verse": 1, "numbering": "kjv", "fit": "exact"}],
+   "extent": "verse", "cue": "սաղ. ԿԴ. Քեզ վայել է"}
+]
+```
+
+| Key | Value |
+|---|---|
+| `book` … `mid_verse`, `alignment` | as in `ReadingsRefs` ([Versification](#versification-the-1895-base-the-print-and-the-alignment)): the spans in the 1895's numbering (the Septuagint's, a psalm's title counted as its first verse where the 1895 numbers it, so 64:2 is the KJV's 65:1), `printed` the verse the print cues, and `alignment` the ranges in the language's Bible: the KJV's under `en`, Nor Ejmiatsin's under `hy`. **Psalm 151 is in no English Bible**: under `en` its range is in the 1895's own numbering (`numbering: "grabar"`, `PSA 151:1-7`, fit `exact`), as the Song of Songs' chapter 9 is, so a client must not fetch it from the KJV. Under `hy`, Psalm 113:11 has no verse (`null`) in the copy of Nor Ejmiatsin the alignment is made from (bahk's): where its source starts the count again inside a chapter, the copy lost the restarted verses, the Septuagint's 9:22–39, 113:9–16 and 151:2–6, which the edition has. So the whole Psalms 9, 113 and 151 get its nearest ranges, with fit `approximate`. Where the Septuagint joins two psalms (9, 113) the KJV has two ranges |
+| `kind` | `psalm` or `mesedi` (a Մեսեդի, the psalm verse sung before a reading or a Gospel); may grow. It replaces `ReadingsRefs`' book kind |
+| `extent` | `verse` (one verse, or a verse and its pair, as cued), `part` (a stretch the print bounds) or `whole` (the psalm said whole) |
+| `cue` | the print's cue, in Armenian in both languages: its number and first words. Not a translation, and not the psalm's text |
+
+- **One entry per psalm cue; only a rubric's reread shares an index.** A rubric that reads
+  another service's psalm again («Սաղմոս եւ գիրք առաւօտեանն է», "the psalm and Book are
+  the morning's", p523.043–044) gives the Midday an item with the morning's `index` and
+  `basis: "reread"`. A psalm the print cues again is a new entry: Ps 46:6 is three entries
+  on 2026-05-15, and Ps 41 two in the Absolution of 2026-04-02.
+- **Indexes follow the day's order**: the first psalm sung is 0, the next new one 1.
+- `basis` is as on a reading: `rubric`, `reread`, `office_items` (IR-13), `default`
+  (IR-14), and `inferred` where an inferred rule gives the psalm. Two do: in the
+  Nativity fast the Midday's psalm on a Monday to Friday is the one the book prints for
+  that weekday in the other week-long fasts ([IR-9](docs/sources/inferred-rules.md#ir-9)),
+  and Great Thursday's Absolution opens with Ps 50:3, whose cue prints no number
+  ([IR-28](docs/sources/inferred-rules.md#ir-28)): that entry's `printed`, `Psalms 50.3`,
+  is the rule's number, not the print's.
+- **Where a psalm is sung follows its cue**: before the reading the print gives after it,
+  or after the service's last reading where none follows. A cue in a service that reads
+  nothing that day is not served yet: there is no reading to place it by. 31 cues are so,
+  29 Մեսեդի and 2 psalms; their ids are pinned in `tests/test_psalms.py` (`UNPLACED`).
+- The register is [`docs/sources/psalm-cues.tsv`](docs/sources/psalm-cues.tsv) (one row
+  per printed psalm, with the verse, the extent and how sure the reading of the OCR is),
+  and where each is sung is in
+  [`docs/sources/reading-services.tsv`](docs/sources/reading-services.tsv)'s psalm rows.
+  The Ճաշոց (Jerusalem, 1967) settles an extent or a number only where the print is
+  unclear, and is cited by line id only.
 
 #### Versification: the 1895 base, the print and the alignment
 
