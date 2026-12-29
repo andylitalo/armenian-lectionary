@@ -175,11 +175,12 @@ class OfficeGospels:
 
     def withheld_by_ir32(self, date: datetime.date, easter: datetime.date,
                          mode_number: int, observance_ids: Iterable[str],
-                         morning: Iterable[tuple]) -> str | None:
-        """The id of the Healing Gospel inferred rule IR-32 withholds on a Sunday (it gives
-        way to a morning Gospel of the day, or to a Cross feast), or None: on any other
-        day, where it is read, and where it gives way to a dominical feast, which is
-        printed (p304.010-012). Arguments as :meth:`for_sunday`'s."""
+                         morning: Iterable[tuple]) -> tuple | None:
+        """``(id, why)``: the Healing Gospel inferred rule IR-32 withholds on a Sunday, and
+        ``"cross"`` where it gives way to a Cross feast or ``"gospel"`` where it gives way
+        to a morning Gospel of the day; None on any other day, where it is read, and where
+        it gives way to a dominical feast, which is printed (p304.010-012). Arguments as
+        :meth:`for_sunday`'s."""
         if date.weekday() != 6 or not self.entries:
             return None
         ids = set(observance_ids)
@@ -188,4 +189,6 @@ class OfficeGospels:
             return None
         myrrh = self.myrrhbearers.get(form((date - easter).days), {}).get(mode_number % 4)
         own = self.entries[myrrh]["printed"] if myrrh else None
-        return healing if self._healing_yields(own, ids, list(morning)) else None
+        if ids & self.yields_by_ir32:
+            return healing, "cross"
+        return (healing, "gospel") if self._healing_yields(own, ids, list(morning)) else None

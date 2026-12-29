@@ -1373,11 +1373,7 @@
    {
     "basis": "rubric",
     "hour": null,
-    "lines": [
-     "p518.016-017",
-     "p518.005",
-     "p517.084"
-    ],
+    "lines": [],
     "part": null,
     "rules": [
      "IR-21"
@@ -26881,7 +26877,9 @@
    ],
    "part": null,
    "psalm": "p463.049-051#1",
-   "rules": [],
+   "rules": [
+    "IR-13"
+   ],
    "service": "morning",
    "where": "before"
   },
@@ -27248,7 +27246,9 @@
    ],
    "part": null,
    "psalm": "p466.040#1",
-   "rules": [],
+   "rules": [
+    "IR-14"
+   ],
    "service": "midday",
    "where": "before"
   },
@@ -27466,7 +27466,9 @@
    ],
    "part": null,
    "psalm": "p467.062-064#1",
-   "rules": [],
+   "rules": [
+    "IR-13"
+   ],
    "service": "morning",
    "where": "before"
   },
@@ -27742,7 +27744,9 @@
    ],
    "part": null,
    "psalm": "p468.047#1",
-   "rules": [],
+   "rules": [
+    "IR-13"
+   ],
    "service": "morning",
    "where": "before"
   },
@@ -27979,7 +27983,9 @@
    ],
    "part": null,
    "psalm": "p469.018#1",
-   "rules": [],
+   "rules": [
+    "IR-13"
+   ],
    "service": "morning",
    "where": "before"
   },
@@ -28175,7 +28181,9 @@
    ],
    "part": null,
    "psalm": "p469.074#1",
-   "rules": [],
+   "rules": [
+    "IR-13"
+   ],
    "service": "morning",
    "where": "before"
   },
@@ -28351,7 +28359,9 @@
    ],
    "part": null,
    "psalm": "p470.046#1",
-   "rules": [],
+   "rules": [
+    "IR-13"
+   ],
    "service": "morning",
    "where": "before"
   },
@@ -30042,7 +30052,9 @@
    ],
    "part": "procession",
    "psalm": "p483.027#1",
-   "rules": [],
+   "rules": [
+    "IR-13"
+   ],
    "service": "morning",
    "where": "before"
   },
@@ -30064,6 +30076,7 @@
    "part": "blessing_of_the_fields",
    "psalm": "p483.052#1",
    "rules": [
+    "IR-13",
     "IR-15"
    ],
    "service": "morning",
@@ -30085,7 +30098,9 @@
    ],
    "part": null,
    "psalm": "p483.060-062#1",
-   "rules": [],
+   "rules": [
+    "IR-13"
+   ],
    "service": "morning",
    "where": "before"
   },
@@ -30551,7 +30566,9 @@
    ],
    "part": null,
    "psalm": "p485.042#1",
-   "rules": [],
+   "rules": [
+    "IR-13"
+   ],
    "service": "morning",
    "where": "before"
   },
@@ -31989,6 +32006,7 @@
    "part": "blessing_of_the_fields",
    "psalm": "p489.028-029#1",
    "rules": [
+    "IR-13",
     "IR-15"
    ],
    "service": "morning",
@@ -34584,6 +34602,7 @@
    "part": "blessing_of_the_fields",
    "psalm": "p503.019-020#1",
    "rules": [
+    "IR-13",
     "IR-15"
    ],
    "service": "morning",
@@ -34605,7 +34624,9 @@
    ],
    "part": null,
    "psalm": "p503.034#1",
-   "rules": [],
+   "rules": [
+    "IR-13"
+   ],
    "service": "morning",
    "where": "before"
   },
@@ -35012,6 +35033,7 @@
    "part": "blessing_of_the_fields",
    "psalm": "p498.058-059#1",
    "rules": [
+    "IR-13",
     "IR-15"
    ],
    "service": "morning",
@@ -36710,6 +36732,7 @@
    "part": "blessing_of_the_fields",
    "psalm": "p508.048-049#1",
    "rules": [
+    "IR-13",
     "IR-15"
    ],
    "service": "morning",
@@ -36731,7 +36754,9 @@
    ],
    "part": null,
    "psalm": "p508.063#1",
-   "rules": [],
+   "rules": [
+    "IR-13"
+   ],
    "service": "morning",
    "where": "before"
   },
@@ -37570,6 +37595,7 @@
    "part": "blessing_of_the_fields",
    "psalm": "p515.021-022#1",
    "rules": [
+    "IR-13",
     "IR-15"
    ],
    "service": "morning",
@@ -37670,7 +37696,9 @@
    ],
    "part": null,
    "psalm": "p516.027-028#1",
-   "rules": [],
+   "rules": [
+    "IR-13"
+   ],
    "service": "morning",
    "where": "before"
   },
@@ -37709,7 +37737,9 @@
    ],
    "part": null,
    "psalm": "p516.052-053#1",
-   "rules": [],
+   "rules": [
+    "IR-13"
+   ],
    "service": "morning",
    "where": "before"
   },
@@ -38305,9 +38335,7 @@
    ],
    "part": null,
    "psalm": "p523.017-019#1",
-   "rules": [
-    "IR-15"
-   ],
+   "rules": [],
    "service": "morning",
    "where": "before"
   },
@@ -38328,9 +38356,7 @@
    ],
    "part": null,
    "psalm": "p523.017-019#1",
-   "rules": [
-    "IR-15"
-   ],
+   "rules": [],
    "service": "midday",
    "where": "before"
   },
@@ -38641,7 +38667,9 @@
    ],
    "part": null,
    "psalm": "p525.057-058#1",
-   "rules": [],
+   "rules": [
+    "IR-14"
+   ],
    "service": "midday",
    "where": "before"
   },
@@ -38937,7 +38965,9 @@
    ],
    "part": null,
    "psalm": "p527.071-073#1",
-   "rules": [],
+   "rules": [
+    "IR-13"
+   ],
    "service": "morning",
    "where": "before"
   },
@@ -41373,7 +41403,9 @@
    ],
    "part": null,
    "psalm": "p550.013-014#1",
-   "rules": [],
+   "rules": [
+    "IR-13"
+   ],
    "service": "morning",
    "where": "before"
   },

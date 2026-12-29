@@ -237,7 +237,7 @@ class TestWhereTheyAreSung(unittest.TestCase):
         for r in services.read():
             if r["item"] != "psalm":
                 continue
-            line = r["repeat_of"] if r["rule"] in ("reread", "carried") else r["line"]
+            line = r["repeat_of"] if r["basis"] in ("reread", "carried") else r["line"]
             self.assertIn((line, r["citation"]), ids, r)
             self.assertRegex(r["at"], r"^(before|after) ", r)
 
@@ -251,7 +251,7 @@ class TestWhereTheyAreSung(unittest.TestCase):
 
     def test_the_unplaced_cues(self):
         ids = services._psalm_ids()
-        placed = {(r["repeat_of"] if r["rule"] in ("reread", "carried") else r["line"],
+        placed = {(r["repeat_of"] if r["basis"] in ("reread", "carried") else r["line"],
                    r["citation"]) for r in services.read() if r["item"] == "psalm"}
         unplaced = {r["id"] for r in psalms.served_rows(_register())
                     if (r["line"], r["citation"]) not in placed}
@@ -270,7 +270,7 @@ class TestWhereTheyAreSung(unittest.TestCase):
         unsung = []
         for r in services.read():
             if r["item"] == "psalm" and r["day"] in paired:
-                line = r["repeat_of"] if r["rule"] in ("reread", "carried") else r["line"]
+                line = r["repeat_of"] if r["basis"] in ("reread", "carried") else r["line"]
                 if ids[(line, r["citation"])] not in sung:
                     unsung.append(r["line"])
         self.assertEqual(unsung, [])
@@ -332,8 +332,8 @@ class TestTheResponse(unittest.TestCase):
     def test_the_keys_of_an_entry(self):
         p = compute(datetime.date(2026, 10, 18))["Psalms"][0]
         self.assertEqual(list(p), ["book", "start_chapter", "start_verse", "end_chapter",
-                                   "end_verse", "citation", "printed", "kind", "ranges",
-                                   "mid_verse", "alignment", "extent", "cue"])
+                                   "end_verse", "citation", "printed", "correction", "kind",
+                                   "ranges", "mid_verse", "alignment", "extent", "cue"])
 
     def test_the_cue_is_armenian_in_both_languages_and_the_alignment_follows(self):
         d = datetime.date(2026, 4, 19)

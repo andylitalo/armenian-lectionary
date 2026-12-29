@@ -58,8 +58,9 @@ def placed_in(group):
 
 def strip(result):
     """``result`` without what #135 adds: ``NonScriptureReadings``, the items of type
-    ``non_scripture_reading``, and a group only those open."""
-    out = {k: v for k, v in result.items() if k != "NonScriptureReadings"}
+    ``non_scripture_reading``, and a group only those open; and without ``Basis``, whose
+    entries follow the items (tests/test_basis.py)."""
+    out = {k: v for k, v in result.items() if k not in ("NonScriptureReadings", "Basis")}
     if "Services" in out:
         out["Services"] = [{**g, "items": readings_of(g)}
                            for g in out["Services"] if readings_of(g) or not g["items"]]
@@ -210,7 +211,8 @@ class TestTheShape(unittest.TestCase):
                     for g in r["Services"]:
                         self.assertEqual(list(g), ["id", "name", "hour", "items"])
                         for x in g["items"]:
-                            self.assertEqual(list(x), ["type", "index", "part", "basis"])
+                            self.assertEqual(list(x), ["type", "index", "part", "basis",
+                                                       "status", "rules", "lines"])
                     self.assertEqual(sum(x["type"] == "non_scripture_reading" for g in r["Services"]
                                          for x in g["items"]), 1)
                     with _Without():

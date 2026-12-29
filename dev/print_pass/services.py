@@ -426,6 +426,8 @@ def nine_days_psalms(rows: list[dict]) -> list[dict]:
         # «Սաղմոս եւ գիրք առաւօտեանն է» (p523.043-044): a reread of the morning's.
         out += [{**r, "service": svc, "part": "", "hour": "", "at": at,
                  "rubric": NINE_DAYS_RUBRIC, "part_rubric": "",
+                 # in no part, so not on IR-15's bounds
+                 "rules": " ".join(x for x in r["rules"].split() if x != "IR-15"),
                  **({"basis": "reread", "repeat_of": r["line"]} if svc == "midday" else {})}
                 for svc, at in NINE_DAYS_PSALMS[r["line"]]]
     return out
@@ -586,10 +588,11 @@ def item_lines(own: str, rubric: str, part_rubric: str, part: str, day: str) -> 
                               if c))
 
 
-def row_lines(row: Row) -> list[str]:
+def row_lines(row: Row, citation: str | None = None) -> list[str]:
     """``item_lines`` of a register row as paired: a repeat cites the line it reads again.
-    A citation no line prints (1 Samuel 25.1, read on its alias's line) cites none."""
-    if not row.reread and row.citation in UNPRINTED:
+    A citation no line prints (1 Samuel 25.1, served on the row of its alias,
+    ``citation`` the served one) cites none."""
+    if not row.reread and (citation or row.citation) in UNPRINTED:
         return []
     own = row.repeat_of if row.reread else (row.own or row.line)
     return item_lines(own, row.rubric, row.part_rubric, row.part, row.day)
@@ -953,13 +956,18 @@ def psalm_rows(pt: PrintText, evs: list[Event], rows: list[dict],
                "rubric": a.rubric, "part_rubric": a.part_rubric if a.part else "",
                "basis": a.basis, "rules": "", "correction": "", "repeat_of": "", "note": "",
                "item": "psalm", "at": anchor}
-        # The Andastan's bounds are IR-15's for a psalm as for a reading.
-        rules = [(ir, what) for ir, what in inferred_rules(row) if ir == "IR-15"]
+        # The Andastan's bounds are IR-15's for a psalm as for a reading; its service rests
+        # on IR-13 or IR-14 as its basis says (the note names IR-15 only).
+        served = [(ir, what) for ir, what in inferred_rules(row)
+                  if ir in ("IR-13", "IR-14", "IR-15")]
+        rules = [(ir, what) for ir, what in served if ir == "IR-15"]
         if r["line"] in INFERRED_PSALM_ROWS:
             row["basis"] = "inferred"
             rules.append(INFERRED_PSALM_ROWS[r["line"]])
+            served = [x for x in served if x[0] == "IR-15"]
         row["note"] = "; ".join(f"inferred rule {ir}: {what}" for ir, what in rules)
-        row["rules"] = " ".join(dict.fromkeys(ir for ir, _ in rules))
+        row["rules"] = " ".join(sorted(dict.fromkeys(ir for ir, _ in served + rules),
+                                       key=lambda ir: int(ir[3:])))
         out.append(row)
         placed.append((at, r, row))
     rereads = {r["line"]: r for r in sorted(
@@ -1257,7 +1265,7 @@ def _value(row: Row | None, citation: str | None = None) -> dict | None:
     if row is None:
         return None
     out = {"service": row.service, "part": row.part or None, "hour": row.hour,
-           "basis": row.basis, "rules": list(row.rules), "lines": row_lines(row)}
+           "basis": row.basis, "rules": list(row.rules), "lines": row_lines(row, citation)}
     if row.correction and not row.reread and citation is not None:
         found = _correction(row, citation)
         if found:

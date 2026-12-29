@@ -71,8 +71,9 @@ def office_items(result):
 
 def strip(result):
     """``result`` without what #85/#128 add: ``OfficeGospels``, the ``office_gospel`` items,
-    and a group only those open."""
-    out = {k: v for k, v in result.items() if k != "OfficeGospels"}
+    and a group only those open; and without ``Basis``, whose IR-29 to IR-32 entries are
+    theirs (tests/test_basis.py)."""
+    out = {k: v for k, v in result.items() if k not in ("OfficeGospels", "Basis")}
     out["Services"] = []
     for g in result["Services"]:
         items = [it for it in g["items"] if it["type"] != "office_gospel"]
@@ -375,9 +376,9 @@ class TestTheDays(unittest.TestCase):
         _, hy = self.morning(datetime.date(2027, 1, 3), "hy")
         luke = en["OfficeGospels"][1]
         self.assertEqual(list(luke), ["book", "start_chapter", "start_verse", "end_chapter",
-                                      "end_verse", "citation", "printed", "kind", "ranges",
-                                      "mid_verse", "alignment", "id", "extent", "source",
-                                      "text_lines"])
+                                      "end_verse", "citation", "printed", "correction",
+                                      "kind", "ranges", "mid_verse", "alignment", "id",
+                                      "extent", "source", "text_lines"])
         self.assertEqual((luke["id"], luke["citation"], luke["printed"], luke["mid_verse"]),
                          ("healing_luke", "Luke 9.37-44", "Luke 9.37-44", ["end"]))
         self.assertEqual((luke["source"], luke["text_lines"], luke["extent"]),

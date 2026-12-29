@@ -3853,9 +3853,6 @@ def _serve_psalms(services: list, readings_list: list, observance_ids: list,
             while at < len(items) and id(items[at]) in after_placed:
                 at += 1
         it = psalm_item(p.psalm, p.part, p.basis, p.rules, p.lines)
-        # The reading it is sung next to, for a rule that reads that reading on the day
-        # (_serve_basis, which removes the key).
-        it[_SUNG_AT] = entries[p.entry].index
         if p.where == "after":
             after_placed.add(id(it))
         items.insert(at, it)
@@ -4149,17 +4146,17 @@ def _serve_book_names(result: dict) -> dict:
 # --------------------------------------------------------------------------- #
 
 _BASIS = BasisCases.load()
-# A placed psalm item's anchor reading, while the day's Basis is decided (_serve_psalms).
-_SUNG_AT = "_sung_at"
-# ``_Found.items``: every reading, psalm and non-scripture item of the day.
+# ``_Found.items``: every reading, psalm and non-scripture item of the day, or every
+# reading; else a predicate on an item and its service id (_headed).
 _EVERY_ITEM = "every"
+_READINGS = "readings"
 
 
 @dataclass(frozen=True)
 class _Found:
     """A case a day rests on, and what of the day rests on it."""
     case: str
-    items: object = None        # None, _EVERY_ITEM, or a frozenset of ReadingsList indexes
+    items: object = None        # None, _EVERY_ITEM, _READINGS or a predicate (_headed)
     lines: tuple = ()           # the day's own lines, after the case's
     observances: tuple = ()
     omitted: tuple = ()
@@ -4215,17 +4212,16 @@ def _items(services: list):
         yield from g["items"]
 
 
-def _rests_on(it: dict, items) -> bool:
-    """Whether item ``it`` is among ``_Found.items``: a reading of the set (or a psalm sung
-    next to one), or any reading, psalm or reading that is not scripture for
-    _EVERY_ITEM."""
+def _rests_on(it: dict, group: Optional[str], items) -> bool:
+    """Whether item ``it``, of the service ``group``, is among ``_Found.items``. An
+    office Gospel never is: its rules are its own (IR-29 to IR-31)."""
     if items is None or it["type"] == "office_gospel":
         return False
     if items == _EVERY_ITEM:
         return True
-    if it["type"] == "reading":
-        return it["index"] in items
-    return it["type"] == "psalm" and it.get(_SUNG_AT) in items
+    if items == _READINGS:
+        return it["type"] == "reading"
+    return items(it, group)
 
 
 def _status(rules, correction) -> Optional[str]:
@@ -4255,13 +4251,14 @@ def _serve_basis(result: dict, d: datetime.date, printed: list, entries: list,
         rule = _BASIS.cases[f.case]["rule"]
         if rule is None or f.items is None:
             continue
-        for it in _items(services):
-            if it["rules"] is not None and _rests_on(it, f.items) and rule not in it["rules"]:
-                it["rules"].append(rule)
+        for g in services:
+            for it in g["items"]:
+                if (it["rules"] is not None and rule not in it["rules"]
+                        and _rests_on(it, g["id"], f.items)):
+                    it["rules"].append(rule)
     sv_lines = _second_volume_lines(d, day.ids) if _BASIS else ()
     named = {_BASIS.cases[f.case]["rule"] for f in found}
     for it in _items(services):
-        it.pop(_SUNG_AT, None)
         if it["rules"] is None:
             continue
         it["rules"].sort(key=rule_number)
@@ -4270,7 +4267,9 @@ def _serve_basis(result: dict, d: datetime.date, printed: list, entries: list,
         it["status"] = _status(it["rules"], corrections[it["index"]]
                                if it["type"] == "reading" else None)
         for rule in it["rules"]:
-            if rule not in named and _BASIS:
+            # A rule applied where the item is built names its only case; a rule of
+            # several cases is named by its finder (tests/test_basis.py holds that).
+            if rule not in named and _BASIS and len(_BASIS.by_rule.get(rule, ())) == 1:
                 found.append(_Found(_BASIS.only_case(rule)))
                 named.add(rule)
     if not _BASIS:
@@ -4280,8 +4279,340 @@ def _serve_basis(result: dict, d: datetime.date, printed: list, entries: list,
     return out
 
 
-# The finders of the day's cases, in no particular order (Basis is sorted after them).
-_BASIS_FINDERS: tuple = ()
+# The finders: each takes a _Day and yields the _Found cases it decides. The rules applied
+# where an item is built (IR-9, IR-13 to IR-17, IR-20, IR-21, IR-26, IR-28 to IR-31) need
+# none: an item's ``rules`` name their case (the rule's only one).
+
+def _md(d: datetime.date) -> tuple:
+    return d.month, d.day
+
+
+def _day_heading(day: _Day) -> tuple:
+    """The printed heading of the day the first reading item's row stands under: the last
+    of its ``lines`` (() where it has none)."""
+    for it in _items(day.result["Services"]):
+        if it["type"] == "reading" and it["lines"]:
+            return tuple(it["lines"][-1:])
+    return ()
+
+
+def _feast_rows(day: _Day) -> tuple:
+    """The Second Volume's printed row for the day's date in its year type, where the
+    register of those rows holds one (``second_volume_feast_rows.tsv``); ()."""
+    e = calculate_gregorian_easter(day.date.year)
+    row = _BASIS.second_volume_feast_rows.get(f"{e.month:02d}-{e.day:02d}", {}).get(
+        f"{day.date.month:02d}-{day.date.day:02d}")
+    if isinstance(row, dict):
+        row = row.get("leap" if calendar.isleap(day.date.year) else "common")
+    return tuple(row or ())
+
+
+# IR-16 (p487.009-017): the Annunciation on Palm Sunday, Great Friday, Great Saturday or
+# Easter is read in the night office, whose heading each day prints; on Great Thursday at
+# the morning office that opens the day. Days from Easter -> the night office's heading.
+_IR16_NIGHT = {-7: "p471.041-042", -2: "p477.004", -1: "p479.078-082", 0: "p483.003-004"}
+_IR16_GREAT_THURSDAY = -3
+
+
+def _find_ir16(day: _Day):
+    if "annunciation_to_the_virgin" not in day.ids:
+        return
+    if day.offset in _IR16_NIGHT:
+        yield _Found("IR-16.night", lines=(_IR16_NIGHT[day.offset],))
+    elif day.offset == _IR16_GREAT_THURSDAY:
+        yield _Found("IR-16.no-midday")
+
+
+# IR-18: the feasts of the Mother of God whose canon reads «զաւուր գիրքն» at Midday, and
+# that canon's rubric; December 9's saints' days (the Second Volume moves their saint) by
+# weekday, and the lines that print them.
+_IR18_FEASTS = {(9, 8): "p527.084-086", (11, 21): "p543.038-041", (12, 9): "p546.015-017"}
+_IR18_SAINTS_DAYS = {0: ("p546.022-023", "p546.024-036"), 1: ("p546.022-023", "p546.037-050"),
+                     3: ("p545.036",)}
+
+
+def _find_ir18(day: _Day):
+    md, wd = _md(day.date), day.date.weekday()
+    if md in _IR18_FEASTS and wd == 5:
+        yield _Found("IR-18.saturday", lines=(_IR18_FEASTS[md], *_feast_rows(day)))
+    elif md == (12, 9) and wd in _IR18_SAINTS_DAYS:
+        yield _Found("IR-18.dec9-saints-day",
+                     lines=(*_IR18_SAINTS_DAYS[wd], *_feast_rows(day)))
+
+
+def _find_ir22(day: _Day):
+    md, wd = _md(day.date), day.date.weekday()
+    if wd <= 3 and any(i.startswith("nativity_fast_day_") for i in day.ids):
+        yield _Found("IR-22.numbered-days", items=_READINGS, lines=_day_heading(day))
+    elif md == (12, 23) and wd == 2:
+        yield _Found("IR-22.dec23-wednesday", items=_EVERY_ITEM, lines=_feast_rows(day))
+    elif md == (12, 29) and wd in (2, 4, 6):
+        yield _Found("IR-22.dec29", items=_EVERY_ITEM,
+                     lines=(*_day_heading(day), *_feast_rows(day)))
+
+
+# IR-25 (docs/sources/inferred-rules.md): the feasts of the Lord and of the Mother of God
+# its first, printed, tier names inside a fast, and the weekly fast's ids.
+_IR25_TIER_1 = frozenset({(2, 14), (4, 7), (9, 8), (11, 21), (12, 9)})
+_WEEKLY_FAST_IDS = {2: "wednesday_fast", 4: "friday_fast"}
+
+
+def _find_ir25(day: _Day):
+    d, off, wd = day.date, day.offset, day.date.weekday()
+    fasts = tuple(o["id"] for o in day.result.get("Observances") or () if o["is_fast"])
+    weekly = (_WEEKLY_FAST_IDS[wd],) if wd in _WEEKLY_FAST_IDS else ()
+    if _md(d) in _IR25_TIER_1 and fasts:
+        yield _Found("print.fast-stands-through-feast", observances=fasts,
+                     lines=_feast_rows(day))
+    elif off in (45, 47):
+        yield _Found("IR-25.fasts-resume", observances=weekly)
+    elif not weekly or fasts:
+        return
+    elif 0 <= off <= 39:
+        yield _Found("IR-25.fifty-days", observances=weekly)
+    elif d.month == 1 and 5 <= d.day <= 13:
+        yield _Found("IR-25.nativity-octave", observances=weekly)
+    elif 1 <= (d - sunday_closest_to(d.year, 8, 15)).days <= 8:
+        yield _Found("IR-25.assumption-octave", observances=weekly)
+    elif _weekly_fast_lifted(d):
+        yield _Found("IR-25.tier-3", observances=weekly)
+
+
+def _find_ir32(day: _Day):
+    """The Healing Gospel IR-32 withholds, in ``omitted``; none where a dominical feast
+    takes its place, which is printed (p304.010-012)."""
+    services = day.result["Services"]
+    if any(g["id"] is None for g in services):
+        return
+    group = next((g for g in services if g["id"] == "morning"), None)
+    morning = [(day.readings[it["index"]],
+                _reading_kind(_parse_citation_ref(day.readings[it["index"]])[0]["book"]))
+               for it in (group["items"] if group else ()) if it["type"] == "reading"]
+    found = _OFFICE_GOSPELS.withheld_by_ir32(day.date, calculate_gregorian_easter(
+        day.date.year), day.result["Mode"]["Number"], day.ids, morning)
+    if found:
+        gid, why = found
+        yield _Found("IR-32.cross-feast" if why == "cross" else "IR-32.morning-gospel",
+                     omitted=(_OFFICE_GOSPELS.entries[gid]["printed"],))
+
+
+# The entries of docs/sources/unresolved-conflicts.md that touch a day: case -> predicate.
+_CONFLICT_NUMBERED_SUNDAYS = frozenset({
+    "second_sunday_after_nativity", "third_sunday_after_nativity",
+    "fourth_sunday_after_nativity", "fifth_sunday_after_nativity"})
+
+
+def _transfiguration_short_year(day: _Day) -> bool:
+    if day.date.weekday() != 6 or "eve_of_fast_of_assumption" in day.ids:
+        return False
+    gap = (sunday_closest_to(day.date.year, 8, 15) - datetime.timedelta(days=7)
+           - day.date).days
+    if "fourth_sunday_of_the_transfiguration" in day.ids:
+        return gap in (7, 14)
+    return "fifth_sunday_of_the_transfiguration" in day.ids and gap == 7
+
+
+def _barekendan_numbered_sunday(day: _Day) -> bool:
+    ids = set(day.ids)
+    return (("eve_of_fast_of_exaltation" in ids and "fourth_sunday_of_the_assumption" in ids)
+            or ("eve_of_fast_of_catechumens" in ids and bool(ids & _CONFLICT_NUMBERED_SUNDAYS))
+            or "eve_of_fast_of_assumption" in ids
+            or ("fifth_sunday_of_advent" in ids and day.date.month == 12
+                and day.date.day >= 24))
+
+
+_CONFLICTS = (
+    ("conflict.presentation-second-sunday-of-lent",
+     lambda day: _md(day.date) == (2, 14) and day.offset == -42),
+    ("conflict.presentation-sunday-after-nativity",
+     lambda day: _md(day.date) == (2, 14) and day.offset in (-63, -56)),
+    ("conflict.presentation-fast-weekday-before-lent",
+     lambda day: _md(day.date) == (2, 14) and day.offset in (-60, -58, -53, -51)),
+    ("conflict.presentation-lenten-weekday",
+     lambda day: _md(day.date) == (2, 14) and -48 <= day.offset <= -38
+     and day.date.weekday() < 5),
+    ("conflict.annunciation-lazarus-saturday",
+     lambda day: _md(day.date) == (4, 7) and day.offset == -8),
+    ("conflict.annunciation-lenten-weekday",
+     lambda day: _md(day.date) == (4, 7) and -18 <= day.offset <= -9
+     and day.date.weekday() < 5),
+    ("conflict.dec9-wednesday",
+     lambda day: _md(day.date) == (12, 9) and day.date.weekday() == 2),
+    ("conflict.sep8-dec9-friday",
+     lambda day: _md(day.date) in ((9, 8), (12, 9)) and day.date.weekday() == 4),
+    ("conflict.day-book-and-gospel",
+     lambda day: (_md(day.date) == (9, 8) and day.date.weekday() != 5)
+     or (_md(day.date) == (12, 9) and day.date.weekday() in (2, 4, 6))),
+    ("conflict.etchmiadzin-sep8-rubric",
+     lambda day: _md(day.date) == (9, 8) and day.date.weekday() != 5),
+    ("conflict.myrrhbearers-gospel-on-a-sunday-feast",
+     lambda day: day.date.weekday() == 6
+     and (_md(day.date) in ((1, 5), (1, 6), (2, 14)) or day.offset == -49)),
+    ("conflict.crucifixion-gospel", lambda day: day.offset == -49),
+    ("conflict.presentation-sunday-morning-gospel",
+     lambda day: _md(day.date) == (2, 14) and day.offset in (-49, -42)),
+    ("conflict.nov21-fast-weekday",
+     lambda day: _md(day.date) == (11, 21) and day.date.weekday() < 5),
+    ("conflict.nativity-fast-jan1",
+     lambda day: _md(day.date) == (1, 1) and day.date.weekday() < 5),
+    ("conflict.genocide-martyrs-readings",
+     lambda day: _GENOCIDE_REMEMBRANCE_ID in day.ids),
+    ("conflict.annunciation-fifty-days",
+     lambda day: _md(day.date) == (4, 7) and 1 <= day.offset <= 16),
+    ("conflict.transfiguration-sundays-short-year", _transfiguration_short_year),
+    ("conflict.barekendan-numbered-sunday", _barekendan_numbered_sunday),
+)
+
+
+def _find_conflicts(day: _Day):
+    for case, touches in _CONFLICTS:
+        if touches(day):
+            yield _Found(case)
+
+
+def _headed(*days, service=None, unlike=False):
+    """``_Found.items``: the items printed under one of the day lines ``days`` (the last
+    of their ``lines``), or with ``unlike`` under none of them; in ``service`` only, if
+    given."""
+    days = frozenset(days)
+
+    def rests(it, group):
+        if service is not None and group != service:
+            return False
+        return bool(it["lines"]) and ((it["lines"][-1] in days) != unlike)
+    return rests
+
+
+def _omitted(day: _Day, readings) -> tuple:
+    """The citations of ``readings`` (the source's) as the print cites them and the day
+    does not serve."""
+    if not readings:
+        return ()
+    served = set(day.readings)
+    return tuple(dict.fromkeys(c for c in _print_citations.printed_readings(readings, day.ids)
+                               if c not in served))
+
+
+def _find_ir1(day: _Day):
+    rec = _cycle_record(day.date)
+    if not (rec and len(rec) > 3 and rec[3] == "IR-1"):
+        return
+    lines = _second_volume_lines(day.date, day.ids)
+    if _md(day.date) in ((1, 18), (1, 22), (1, 23), (1, 27), (11, 25)):
+        yield _Found("IR-1.companion-keeps-own-day", lines=lines, observances=day.ids)
+    elif len(rec[2]) > 1:
+        yield _Found("IR-1.joined-as-first-letter", items=_EVERY_ITEM, lines=lines)
+    else:
+        yield _Found("IR-1.kept-once", items=_EVERY_ITEM, lines=lines)
+
+
+def _find_ir2(day: _Day):
+    canons = [(i, x) for i in day.ids for x in _BASIS.canon_days.get(i, ())]
+    if len(canons) < 2:
+        return
+    first = canons[0][1]
+    served = set(day.readings)
+    unread = tuple(dict.fromkeys(c for _, x in canons[1:] for c in _BASIS.day_readings.get(x, ())
+                                 if c not in served))
+    if unread:
+        yield _Found("IR-2.first-canon", items=_headed(first),
+                     lines=_second_volume_lines(day.date, day.ids),
+                     observances=tuple(dict.fromkeys(i for i, _ in canons)), omitted=unread)
+
+
+def _find_ir3(day: _Day):
+    found = _first_volume_summer_continua(day.date)
+    if found is None or found[2]:
+        return
+    a = _hinge_anchors(day.date.year)
+    named = _APA_SUNDAY_FOR[(a["AS"] - a["TR"]).days // 7 - 1][(day.date - a["TR"]).days // 7 + 1]
+    refs = (_APA_WEDNESDAYS if day.date.weekday() == 2 else _APA_FRIDAYS).get(named)
+    yield _Found("IR-3.next-unread", items=_EVERY_ITEM, omitted=_omitted(day, refs))
+
+
+# The Barekendan Sunday of the Catechumens' Midday (p462.038-049), which IR-4, IR-7 and
+# IR-23 add to another proper; the First Sunday after the octave (p459.077).
+_CATECHUMENS_BAREKENDAN_DAY = "p462.038"
+_FIRST_SUNDAY_AFTER_OCTAVE_DAY = "p459.077"
+_PRESENTATION_DAY = "p463.010"
+_LAZARUS_SATURDAY_DAY = "p470.089"
+_SIXTH_SUNDAY_OF_LENT_DAY = "p470.044"
+
+
+def _find_ir4(day: _Day):
+    if day.offset != -70:
+        return
+    if _md(day.date) == (1, 13):
+        yield _Found("IR-4.octave-day-on-barekendan", items=_headed(_CATECHUMENS_BAREKENDAN_DAY))
+    elif _md(day.date) == (1, 11):
+        yield _Found("IR-4.sixth-day-on-barekendan", items=_headed(_CATECHUMENS_BAREKENDAN_DAY))
+
+
+def _find_ir5(day: _Day):
+    if _md(day.date) == (4, 7) and day.offset == -14:
+        yield _Found("IR-5.sixth-sunday-of-lent", items=_headed(_SIXTH_SUNDAY_OF_LENT_DAY))
+
+
+def _find_ir7_ir10(day: _Day):
+    """The Presentation on a Sunday: the Sunday's items are read beside the feast's."""
+    if _md(day.date) != (2, 14):
+        return
+    sunday = _headed(_PRESENTATION_DAY, unlike=True)
+    slot = _movable_slot_readings(day.date) or []
+    if day.offset == -49:
+        yield _Found("IR-7.bun-barekendan", items=sunday, omitted=_omitted(day, slot[1:2]))
+    elif day.offset == -70:
+        yield _Found("IR-7.catechumens-barekendan", items=sunday)
+    elif day.offset == -42:
+        yield _Found("IR-10.second-sunday-of-lent", items=sunday,
+                     omitted=_omitted(day, slot[:1]))
+    elif day.offset in (-63, -56):
+        yield _Found("IR-10.sunday-after-nativity", items=sunday)
+
+
+def _find_ir11(day: _Day):
+    if _md(day.date) == (4, 7) and day.offset == -8:
+        yield _Found("IR-11.lazarus-saturday",
+                     items=_headed(_LAZARUS_SATURDAY_DAY, service="midday"))
+
+
+def _find_ir12(day: _Day):
+    """IR-12, and its printed exception, the canons that keep the day's readings."""
+    md, off, wd = _md(day.date), day.offset, day.date.weekday()
+    if wd > 4:
+        return
+    if md == (4, 7) and -48 <= off <= -9:
+        yield _Found("IR-12.annunciation-lent-weekday",
+                     omitted=_omitted(day, _movable_slot_readings(day.date)))
+    elif md == (2, 14) and (-48 <= off <= -9 or (wd in (2, 4) and -63 <= off <= -50)):
+        yield _Found("IR-12.presentation-fast-weekday",
+                     omitted=_omitted(day, _movable_slot_readings(day.date)))
+    elif md == (9, 8) or (md == (12, 9) and wd in (2, 4)):
+        yield _Found("print.canon-keeps-day", lines=(_IR18_FEASTS[md],))
+    elif md == (11, 21):
+        yield _Found("print.canon-keeps-day-proper")
+    elif md == (4, 7) and -6 <= off <= -2:
+        yield _Found("print.annunciation-keeps-day")
+
+
+def _find_ir23_ir24(day: _Day):
+    if "first_sunday_after_nativity" in day.ids and "eve_of_fast_of_catechumens" in day.ids:
+        yield _Found("IR-23.first-sunday-on-barekendan",
+                     items=_headed(_FIRST_SUNDAY_AFTER_OCTAVE_DAY, service="midday"))
+    if "gordius_polyeuctus_and_grigoris" in day.ids[1:]:
+        yield _Found("IR-24.gordius-after-first-canon",
+                     items=_headed(*_BASIS.canon_days.get("gordius_polyeuctus_and_grigoris", ())),
+                     lines=_second_volume_lines(day.date, day.ids))
+
+
+def _find_aliturgical(day: _Day):
+    if -69 <= day.offset <= -66 and not day.readings:
+        yield _Found("print.aliturgical-day")
+
+
+_BASIS_FINDERS = (_find_aliturgical, _find_ir1, _find_ir2, _find_ir3, _find_ir4, _find_ir5,
+                  _find_ir7_ir10, _find_ir11, _find_ir12, _find_ir16, _find_ir18, _find_ir22,
+                  _find_ir23_ir24, _find_ir25, _find_ir32, _find_conflicts)
 
 
 # --------------------------------------------------------------------------- #

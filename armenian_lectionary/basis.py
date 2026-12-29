@@ -48,6 +48,11 @@ class BasisCases:
         # {easter md: {date: line ids, or {"common", "leap"}}}: the Second Volume's rows,
         # keyed as second_volume_cycles.json.
         self.second_volume_rows: dict = data.get("second_volume_rows", {})
+        # The same for the rows no laydown entry holds (second_volume_feast_rows.tsv).
+        self.second_volume_feast_rows: dict = data.get("second_volume_feast_rows", {})
+        # IR-2: canon id -> its proper's day lines; day line -> the citations it prints.
+        self.canon_days: dict = data.get("canon_days", {})
+        self.day_readings: dict = data.get("day_readings", {})
         self._order = {c: k for k, c in enumerate(self.cases)}
         self.by_rule: dict[str, list[str]] = {}
         for cid, c in self.cases.items():
@@ -103,7 +108,7 @@ class BasisCases:
             out["status"] = c["status"]
         out["about"] = c["about"]
         if kind in ("print", "conflict"):
-            out["ref"] = c["ref"]
+            out["ref"] = c["ref"]       # None on a print case that is no rule's tier
         if observances:
             out["observances"] = list(observances)
         out["lines"] = list(dict.fromkeys((*c["lines"], *lines)))
