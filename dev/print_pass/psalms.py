@@ -1,5 +1,5 @@
 """The psalm register: every psalm and Մեսեդի cue of the printed Տօնացոյց, the psalm and verses
-it names, and what 3.1.0 serves for it (#88; the design is PR #152).
+it names, and what 3.1.0 serves for it (#88; the design is docs/sources/psalms-design.md).
 
     python -m dev.print_pass.psalms --draft PATH   # a fresh draft of the register
     python -m dev.print_pass.psalms --check-draft  # exit 1 if the register is not the draft
