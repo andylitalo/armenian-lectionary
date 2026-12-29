@@ -61,7 +61,7 @@ on two leaves bound out of order ([`scan-pages.md`](scan-pages.md)).
 | IR-29 | The Sunday morning office reads one Myrrhbearers' Gospel, by the tone: `Mode.Number % 4` 1 John, 2 Luke, 3 Mark, 0 Matthew | adopted 2026-12-27; an `office_gospel` item, never a reading; 30,558 Sundays in 1924–2532, the other 1,218 (Easter, the Bun Barekendan) cite it as a reading |
 | IR-30 | On the Sundays of Lent, Matthew's burial part is 27.57–61, the Bun Barekendan's (the Ժամագիրք prints no Matthew burial) | adopted 2026-12-27; 609 Sundays in 1924–2532 (Easter−21) |
 | IR-31 | Pentecost keeps the Fifty Days' form of the Myrrhbearers' Gospel, the resurrection part | adopted 2026-12-27; 609 Sundays in 1924–2532 (Luke 24.1–12) |
-| IR-32 | The Healing Gospel gives way to any morning Gospel the Տօնացոյց prints for the day, and on the feasts of the Cross (not the Church's); on the dominical feasts it is printed | adopted 2026-12-27 (#128); 11,356 Sundays in 1924–2532 rest on it (502 in 2001–2027); the item keeps `basis: "rubric"` |
+| IR-32 | The Healing Gospel gives way to any morning Gospel the Տօնացոյց prints for the day, and on the feasts of the Cross (not the Church's); on the dominical feasts it is printed | adopted 2026-12-27 (#128); 13,792 Sundays in 1924–2532 rest on it (610 in 2001–2027): 11,356 (502) on the morning Gospel alone and 2,436 (108) on a feast of the Cross; the item keeps `basis: "rubric"` |
 
 Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
@@ -314,7 +314,8 @@ print) and never says whose Midday readings are read.
 with none against.
 **Changed.** 18 days in type Ս (first 2060), where the print names the Atomians
 before Sargis and the engine read Sargis's; the printed row is now served, with the
-Atomians' readings. 165 days rest on it.
+Atomians' readings. 3,184 days in 1924–2532 rest on it: the joined days where a later
+canon's readings go unread (`Basis` `IR-2.first-canon`, with them in `omitted`).
 **Would confirm.** Any Օրացոյց entry with readings for a joined day: 2022-02-15 and
 2023-02-06 (both to hand).
 **Checked 2026-12-09.** The Antelias Օրացոյց lists only the first-named canon's readings on
@@ -1224,7 +1225,8 @@ in 22 places in the book. All 61 are served (Etchmiadzin's evening Matthew 24.27
 p508.079–080, since the source's Matthew 14.27–36 was corrected to it, 2026-12-22):
 10,353 days and 43,239 entries in 1924–2532; 459 days and 1,917 entries in 2001–2027.
 Leaving out the five rows the print places (p487.076–077, p489.029–037;
-`services.ANDASTAN_PRINTED`), 9,135 days in 1924–2532 and 405 in 2001–2027. The other 56
+`services.ANDASTAN_PRINTED`, and the psalms sung with them), the rule is named on 7,917
+days in 1924–2532 and 351 in 2001–2027 (the days whose `Basis` names IR-15). The other 56
 rows have the note «inferred rule IR-15: the part». The 15 procession rows the rule keeps
 the procession's have the note «inferred rule IR-15: the part (the procession's, not the
 Andastan's)»: Palm Sunday's evening (p472.018–029, 4) and Easter morning (p483.028–048, 6),
@@ -2587,7 +2589,9 @@ The feasts of the Church are not among these.
 - The other 11,356 rest on the morning Gospel alone: Lent 3,654, the Fifty Days 3,045,
   others 4,657.
 
-In 2001–2027: 722 Sundays, 220 of them feasts, and 502 others (162, 135, 205).
+In 2001–2027: 722 Sundays, 220 of them feasts, and 502 others (162, 135, 205). So IR-32
+decides 13,792 Sundays (610): those 11,356 (502) and the 2,436 (108) feasts of the Cross,
+where both of its clauses withhold the Healing Gospel; the dominical feasts' is printed.
 
 **Applied.** `OfficeGospels.for_sunday`: no Healing Gospel where the morning group has an
 item of type `reading` whose `ReadingsRefs[].kind` is `gospel` (other than the day's

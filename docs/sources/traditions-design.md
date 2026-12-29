@@ -329,12 +329,12 @@ kind and one kind of `Basis` entry. The shape is decided (section 9) and lands w
   served it.
 
 Example, `see=etchmiadzin`, 2027-01-01, a Friday and the third day of the Nativity fast.
-The default serves the Friday's set, Hebrews 13.10-16 and Luke 21.34-38 (p549.059–064,
-IR-22, at Midday by IR-14), after the Friday's psalm of IR-9 (Psalms 97.3, p543.082-083).
+The default serves the Friday's set, Hebrews 13.10-16 and Luke 21.34-38 (p549.059–064, at
+Midday by IR-14), after the Friday's psalm of IR-9 (Psalms 97.3, p543.082-083).
 Etchmiadzin 2027 cites the third day's set (p549.047–052), as Etchmiadzin 2016-01-01 does:
 `practice` in `oratsoyts-classes.tsv`, cross-edition column E27 (`oratsoyts.md` §9.2). Both
 mark the day a fast. The psalm stays at the head of the Midday (section 3, Psalms), so its
-IR-9 entry stays in `Basis`; IR-22's and IR-14's go with the readings they placed.
+IR-9 entry stays in `Basis`; IR-14's goes with the readings it placed.
 
 ```json
 "See": "etchmiadzin",
@@ -349,8 +349,8 @@ IR-9 entry stays in `Basis`; IR-22's and IR-14's go with the readings they place
     {"type": "reading", "index": 1, "part": null, "basis": "calendar",
      "status": "calendar", "rules": [], "lines": ["E2027:p22"]}]}],
 "Source": "oratsoyts",
-"Basis": [{"kind": "rule", "rule": "IR-9", "case": "IR-9.nativity-fast-weekday",
-           "status": "inferred", "about": "readings", "lines": ["p549.037"],
+"Basis": [{"kind": "rule", "rule": "IR-9", "case": "IR-9.nativity-fast-psalm",
+           "status": "inferred", "about": "readings", "lines": ["p549.035-037"],
            "text": "…"},
           {"kind": "calendar", "see": "etchmiadzin", "edition": "etchmiadzin-2027",
            "page": 22, "status": "overrides", "changes": ["readings"],

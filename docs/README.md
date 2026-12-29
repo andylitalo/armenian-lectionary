@@ -106,7 +106,7 @@ and one per reading a rubric reads again; since 3.1.0, one per psalm sung (`item
 | `day` | the line that opens its printed day |
 | `service`, `part`, `hour` | the service id, the part id (empty if none) and the hour, from [`service-catalog.tsv`](sources/service-catalog.tsv) |
 | `rubric`, `part_rubric` | the line that sets the service and hour, and the line that sets the part |
-| `basis` | (called `rule` until 3.1.0) what sets the service, served as `basis`: `rubric` (a service word or a stated gathering), `office_items` (morning-office items, no service word: IR-13), `default` (a Liturgy's readings with no rubric: IR-14), `reread` (a rubric that reads another service's readings again), `carried` (a psalm row only: a psalm a rubric carries to other days, served as `rubric`), `inferred` (a psalm row only: an inferred rule names the psalm, IR-28) |
+| `basis` | what sets the service, served as `basis`: `rubric` (a service word or a stated gathering), `office_items` (morning-office items, no service word: IR-13), `default` (a Liturgy's readings with no rubric: IR-14), `reread` (a rubric that reads another service's readings again), `carried` (a psalm row only: a psalm a rubric carries to other days, served as `rubric`), `inferred` (a psalm row only: an inferred rule names the psalm, IR-28) |
 | `repeat_of` | for a `reread` row, or a reading printed twice in a day: the line of the reading read again |
 | `rules` | the inferred rules the row rests on, space-separated (`services.inferred_rules`, from the note; a psalm row adds IR-13 or IR-14 by its `basis`); served on the items' `rules`, but IR-16, IR-17 and IR-26 only on the items their passes move or add (#81) |
 | `correction` | `how status` where the row's served number is not the print's: `misprint printed`, `decided printed`, `decided inferred` or `misprint inferred` (`dev/print_pass/corrections.py`); served as `ReadingsRefs[i].correction` (#81) |
@@ -160,7 +160,7 @@ the Sunday morning office can read:
 | `citation`, `flags` | the citation served (the 1895's numbering) and its mid-verse flags, as in `print-alignment.tsv` |
 | `kjv`, `kjv_fit`, `ne`, `ne_fit` | its ranges and fits in the KJV's and Nor Ejmiatsin's numbering, as in `print-alignment.tsv`; checked against that register's entries |
 | `source` | the book that prints the passage: `zhamagirk`, or `tonatsooyts` where the Ժամագիրք prints none; served |
-| `lines` | where that book prints the passage, in the 1915 PDF's line ids (the Ժամագիրք's from the research OCR); served as `text_lines` |
+| `lines` | where that book prints the passage, in the 1915 PDF's line ids (the Ժամագիրք's from the research OCR; a range across pages names both, `p279.061-p280.055`); served as `text_lines` |
 | `tonatsooyts` | where the Տօնացոյց prints the same span; not served |
 | `days` | the Sundays it is read on; not served |
 | `basis`, `rules` | the `basis` of its items (`inferred` or `rubric`) and the inferred rules any of its days rest on (the Healing rows name IR-32, where it gives way); `rules` is served on the items but IR-31 (added on Pentecost by date) and IR-32 (a day-level `Basis` entry only; `office_gospels.NOT_ON_ITEMS`) (#81) |

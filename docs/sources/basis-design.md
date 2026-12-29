@@ -2,14 +2,13 @@
 
 Status: **design for 3.1.0, decided** (section 6), and **built** (#81): the register is
 [`basis-cases.tsv`](basis-cases.tsv), the engine's pass `engine._serve_basis`, the tests
-`tests/test_basis.py`; the README's "`Basis`" section is the served contract. Where the
-build departs from a figure or example below, the PR #81 body says why. The counts come from a sweep of the engine at `main` a16ceaf (3.0.0 with
-#167's psalms) over 1924–2532 (222,434 days) and 2001–2027 (9,861 days); `Source`,
-`Confidence` and `Note` are as at a365d09 (3.0.0), which the psalms did not change. It
-answers #81. It also fills in the provenance shape that the `see` design
-([`traditions-design.md`](traditions-design.md), PR #161) decided in its §9, items 13, 14
-and 19, and covers the Sunday office Gospels of PR #168 (`OfficeGospels`, IR-29 to
-IR-32).
+`tests/test_basis.py`; the README's "`Basis`" section is the served contract. The section 1
+counts come from a sweep of the engine at `main` a16ceaf (3.0.0 with #167's psalms) over
+1924–2532 (222,434 days) and 2001–2027 (9,861 days); `Source`, `Confidence` and `Note` are
+as at a365d09 (3.0.0), which the psalms did not change. It answers #81. It also fills in the
+provenance shape that the `see` design ([`traditions-design.md`](traditions-design.md), PR
+#161) decided in its §9, items 13, 14 and 19, and covers the Sunday office Gospels of PR
+#168 (`OfficeGospels`, IR-29 to IR-32).
 
 The principle (maintainer, 2026-12-27): publish what the authorities practise as faithfully
 as we can, and add as little of our own convention as we can. Where the books are silent or
@@ -248,7 +247,7 @@ the response's sentence.
   `overrides`, `agrees`, `silent`, `projected` or `not-held`, `changes`, `classes`,
   `omitted`, and `year` when projected);
 - default entries whose items the see replaced are dropped. On Etchmiadzin 2027-01-01, for
-  example, IR-22 and IR-14 go, and the replaced citations are in `omitted`; IR-9's psalm
+  example, IR-14 goes, and the replaced citations are in `omitted`; IR-9's psalm
   stays where it was, and so does its entry (#161 §3, Psalms);
 - a calendar misprint is a `correction` with `how: "calendar-misprint"` (section 2).
 
@@ -293,8 +292,9 @@ only known gating, and it stays true.
 key, `correction`, to each entry that carries `printed`, and the new `Basis` field, and no
 key or value is removed or changes meaning. The item key the README reserved as `rule`
 becomes `rules`, a list, because one item can rest on two rules. An Andastan reading at a
-morning office rests on IR-13 and IR-15: 13,398 items on 3,654 days in 1924–2532 (594 on 162
-in 2001–2027), Easter 2026-04-05 among them. That reservation was never served. The
+morning office rests on IR-13 and IR-15: 14,616 reading items and 3,045 psalm items, on
+3,045 days in 1924–2532 (648 and 135, on 135 days, in 2001–2027), Easter 2026-04-05 among
+them. That reservation was never served. The
 reserved-names test (`tests/test_reading_services.py`,
 `test_the_reserved_names_are_served_nowhere`, which forbids `rule` and `lines` at any level)
 changes with it: `lines` is allowed on items, in a `correction` and in `Basis` entries;
@@ -308,11 +308,20 @@ Abbreviated. Psalm items are shown on day 1 only; keys not shown are as on `main
 `basis-cases.tsv` rows.
 
 **1. An ordinary day: 2026-11-01, the Eighth Sunday of the Holy Cross.** The print's row
-(p540.063) and its Midday rubric (p540.065) settle the day. Everything is `printed`.
+(p540.063) and its Midday rubric (p540.065) settle the day's readings, and they are
+`printed`. The Sunday's morning office reads the Ժամագիրք's two Gospels: the Healing
+Gospel is printed for the tone (p304.010-012), and the Myrrhbearers' Gospel's place in the
+Sunday order is ours, by IR-29, so that item is `inferred` and the day has IR-29's entry.
 
 ```json
 "Source": "validated-table",
-"Services": [{"id": "midday", "items": [
+"Services": [
+  {"id": "morning", "items": [
+    {"type": "office_gospel", "index": 0, "part": null, "basis": "inferred",
+     "status": "inferred", "rules": ["IR-29"], "lines": ["p279.061-p280.055", "p278.001"]},
+    {"type": "office_gospel", "index": 1, "part": null, "basis": "rubric",
+     "status": "printed", "rules": [], "lines": ["p304.048-p305.011", "p304.010-012"]}]},
+  {"id": "midday", "items": [
   {"type": "psalm", "index": 0, "part": null, "basis": "rubric", "status": "printed",
    "rules": [], "lines": ["p540.066", "p540.065", "p540.063"]},
   {"type": "reading", "index": 0, "part": null, "basis": "rubric", "status": "printed",
@@ -322,8 +331,16 @@ Abbreviated. Psalm items are shown on day 1 only; keys not shown are as on `main
   {"type": "reading", "index": 2, "part": null, "basis": "rubric", "status": "printed",
    "rules": [], "lines": ["p540.071-072", "p540.065", "p540.063"]}]}],
 "Psalms": [{"citation": "Psalms 64.2", "printed": "Psalms 64.2", "…": "…", "correction": null}],
-"Basis": []
+"OfficeGospels": [{"id": "myrrhbearers_mark", "citation": "Mark 15.42-16.8", "…": "…"},
+                  {"id": "healing_mark", "citation": "Mark 7.31-37", "…": "…"}],
+"Basis": [
+  {"kind": "rule", "rule": "IR-29", "case": "IR-29.myrrhbearers-by-tone", "status": "inferred",
+   "about": "readings",
+   "lines": ["p483.010-012", "p466.016-017", "p466.045-046", "p304.013-p306.013"],
+   "text": "…"}]
 ```
+
+A weekday served from the print alone, such as 2026-06-01, has `"Basis": []`.
 
 **2. IR-18 and IR-26: 2027-12-09, the Conception on a Thursday.** The feast's four readings
 are printed for the morning. IR-18 decides that the canon's «the day's Book» adds nothing,
@@ -361,7 +378,7 @@ decision, and the engine follows Etchmiadzin. This day also corrects a misprint 
 "Basis": [
   {"kind": "rule", "rule": "IR-25", "case": "IR-25.tier-3", "status": "inferred", "about": "fast",
    "observances": ["friday_fast"], "lines": [],
-   "text": "On an ordinary Wednesday or Friday this feast lifts the weekly fast. The print gives no decision here; the engine follows the Etchmiadzin Օրացոյց, which lifts it on every such day it prints. Antelias and Constantinople keep the fast. Inferred rule IR-25."}]
+   "text": "On an ordinary Wednesday or Friday this feast lifts the weekly fast. The print gives no decision here; the engine follows the Etchmiadzin Օրացոյց, which lifts it on every such day it prints. Antelias and Constantinople keep the fast. Not printed: inferred rule IR-25."}]
 ```
 
 `observances` names the weekly fast that the case leaves unmarked. A see that marks the fast
@@ -387,6 +404,8 @@ second `conflict` entry names it. No item is `inferred`.
 "Services": [
   {"id": "morning", "items": ["… indexes 0 to 3 as on day 2, status printed"]},
   {"id": "midday", "items": [
+    {"type": "psalm", "index": 1, "part": null, "basis": "rubric", "status": "printed",
+     "rules": [], "lines": ["p546.052", "p546.051"]},
     {"type": "reading", "index": 4, "part": null, "basis": "rubric", "status": "printed",
      "rules": [], "lines": ["p546.053-054", "p546.052", "p546.051"]},
     {"type": "reading", "index": 5, "part": null, "basis": "rubric", "status": "printed",
@@ -397,14 +416,14 @@ second `conflict` entry names it. No item is `inferred`.
    "text": "The feast's canon reads the day's Book at Midday, after the feast's readings: «Եւ ապա զաւուր գիրքն կարդա»."},
   {"kind": "print", "case": "print.fast-stands-through-feast", "status": "printed",
    "about": "fast", "ref": "IR-25", "observances": ["james_nisibis_fast_day_3"],
-   "lines": ["p590.026-027", "p464.003-008", "p504.040-043", "p463.073-075"],
+   "lines": ["p464.003-008", "p504.040-043", "p463.073-075", "p590.026-027"],
    "text": "The day falls inside a named fast, and the print keeps a fast through a feast that falls in it."},
   {"kind": "conflict", "case": "conflict.dec9-wednesday", "about": "readings",
    "ref": "docs/sources/unresolved-conflicts.md#7-december-9-on-a-wednesday", "lines": [],
    "text": "The calendars differ on December 9 on a Wednesday: Etchmiadzin 2026 reads the Wednesday's pair, as the canon says; Antelias 2020 and 2026 and Etchmiadzin 2015 and 2020 read the feast alone."},
   {"kind": "conflict", "case": "conflict.day-book-and-gospel", "about": "readings",
    "ref": "docs/sources/unresolved-conflicts.md#9-what-զաւուր-գիրքն-covers", "lines": [],
-   "text": "«Եւ ապա զաւուր գիրքն կարդա» says \"the day's Book\". It is read as the day's Book and Gospel, as the Presentation of the Virgin's canon names them (p543.040-041) and Etchmiadzin prints wherever it gives the rubric."}]
+   "text": "«Եւ ապա զաւուր գիրքն կարդա» says \"the day's Book\". It is read as all the day's own readings (on a weekday its Book and Gospel, on a Sunday its three), as the Presentation of the Virgin's canon names them, «Սաղմոս, գիրք եւ աւետարան» (p543.040-041), and as Etchmiadzin prints wherever it gives the rubric."}]
 ```
 
 **5. A misprint corrected: 2026-05-10, the Sixth Sunday of Eastertide.** The dismissal's
@@ -433,9 +452,15 @@ Armenian 9:12, so 9.12 is served. This day also shows two things that are not co
    "lines": ["p494.029-030", "p494.016", "p494.028", "p494.004"]}]}],
 "Basis": [
   {"kind": "rule", "rule": "IR-15", "case": "IR-15.andastan-bounds", "status": "inferred",
-   "about": "services", "lines": [],
-   "text": "Where the Blessing of the Fields begins and ends is our reading of the print. Inferred rule IR-15."}]
+   "about": "services", "lines": ["p487.033-035", "p487.072-077"],
+   "text": "The print names the Blessing of the Fields only at its end, «տեառնագրեսցեն զանդաստանն». Its readings are taken to be those after the last psalm before that rubric, and those before the psalm the procession's. Not printed: inferred rule IR-15."},
+  {"kind": "rule", "rule": "IR-29", "case": "IR-29.myrrhbearers-by-tone", "…": "…"},
+  {"kind": "rule", "rule": "IR-32", "case": "IR-32.morning-gospel", "…": "…",
+   "omitted": ["Matthew 15.21-28"]}]
 ```
+
+The Sunday's morning office also reads the Myrrhbearers' Gospel (IR-29), and the
+Տօնացոյց's morning Gospel takes the Healing Gospel's place (IR-32), as on day 1.
 
 ## 5. Build, in brief
 
@@ -518,7 +543,8 @@ The alternatives are kept for the record.
    `Basis`. Alternative: everything in
    `Basis`, pointing at items.
 7. **`rules`, a list, in place of the reserved `rule`.** One item can rest on
-   two rules (IR-13 and IR-15 on 13,398 items). Alternative: one rule per item.
+   two rules (IR-13 and IR-15 on 17,661 items, 14,616 readings and 3,045 psalms).
+   Alternative: one rule per item.
 8. **Item `status` values**: `printed`, `inferred`, `provisional`, `calendar`. `inferred`
    means some facet rests on a rule, and `Basis[].about` says which.
    Alternative: a status per facet.

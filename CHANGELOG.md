@@ -49,6 +49,10 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   after `printed`; the top-level `Basis`. `readings_from_refs` copies the span keys by
   name, so nothing bahk persists changes. `Source`, `Confidence` and `Note` keep their
   3.0.0 meaning and text.
+- **Two of 3.0.0's reserved names are now served.** The item key reserved as `rule` is
+  served as `rules`, a list, since one item can rest on two rules (an Andastan reading at a
+  morning office rests on IR-13 and IR-15), and `lines` as reserved. `Psalms`, reserved
+  too, is the top-level list above. `Calendar` stays reserved.
 
 ### Added
 
@@ -99,8 +103,8 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   design `docs/sources/basis-design.md`). Every `Services` item, of every type, carries
   `lines` (the print's lines it rests on: its own, its rubrics, its day's heading, and the
   Second Volume row on a day the Second Volume lays down), `rules` (the inferred rules it
-  rests on, in any facet) and `status` (`printed` 1,334,680 items (59,169), `inferred`
-  161,553 (7,167), `provisional` 249 (10)). `correction` gives the print's number where a
+  rests on, in any facet) and `status` (`printed` 1,335,289 items (59,196), `inferred`
+  160,944 (7,140), `provisional` 249 (10)). `correction` gives the print's number where a
   misprint or a decision is served otherwise: misprints on 69,472 reading entries (3,080)
   and 7,308 psalm entries (324), decided numbers on 3,045 (135), and inferred ones, which
   make the item `inferred`, on 1,827 (81). `Basis` lists the day's cases from
@@ -108,7 +112,7 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   (2,560), a `print` entry on 4,108 (184) and a `conflict` entry on 5,755 (245); the
   other 161,297 days (7,161) are served from the print alone, `"Basis": []`. Every
   adopted inferred rule that bears on a served day is now named on it, including the eight
-  the response never named: IR-2 (3,184 days), IR-12 (356), IR-15 (9,135), IR-18 (521),
+  the response never named: IR-2 (3,184 days), IR-12 (356), IR-15 (7,917), IR-18 (521),
   IR-20 and IR-21 (609 each), IR-22 (2,433) and IR-25 (12,169, and its printed tier on
   1,626).
 - `docs/sources/basis-cases.tsv`, the register of the cases a `Basis` entry names (67:

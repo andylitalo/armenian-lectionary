@@ -404,7 +404,7 @@ group:
    "kind": "myrrhbearers", "ranges": […], "mid_verse": [],
    "alignment": [{"usfm": "LUK", …, "numbering": "kjv", "fit": "exact"}],
    "id": "myrrhbearers_luke", "extent": "whole", "source": "zhamagirk",
-   "text_lines": ["p280.056-281.053"]},
+   "text_lines": ["p280.056-p281.053"]},
   {…, "citation": "Luke 9.37-44", "kind": "healing", "mid_verse": ["end"],
    "alignment": [{"usfm": "LUK", "start_chapter": 9, "start_verse": 37, "end_chapter": 9,
                   "end_verse": 43, …}], "id": "healing_luke", "extent": "whole",
@@ -474,8 +474,10 @@ day. The canons of Theophany, the Presentation and January 5 say so: «Իսկ թ
 - **The Cross feasts** are the four the night rubric names (p216.010).
 - **The lists change no served day.** Every one of those Sundays has a morning Gospel of the
   Տօնացոյց's, and so has every Sunday Presentation (`tests/test_office_gospels.py`).
-- **The yield.** IR-32 alone withholds the Healing Gospel on 11,356 Sundays in 1924–2532:
-  Lent 3,654, the Fifty Days 3,045, others 4,657. In 2001–2027 it is 502.
+- **The yield.** IR-32 withholds the Healing Gospel on 13,792 Sundays in 1924–2532 (610 in
+  2001–2027): on 11,356 (502) by the morning Gospel alone (Lent 3,654, the Fifty Days 3,045,
+  others 4,657), and on the 2,436 (108) feasts of the Cross, by both of its clauses
+  (`Basis`: `IR-32.morning-gospel`, `IR-32.cross-feast`).
 - **`basis`.** The Healing item keeps `basis: "rubric"`: it is served only where the printed
   rubric reads it and nothing takes its slot.
 
@@ -828,8 +830,7 @@ last. 521 days in 1924–2532 (23 in 2001–2027), 2,348 items (104).
 [`print-citations.tsv`](print-citations.tsv) (and the few that file does not read), with
 its `service`, `part` and `hour` and the `day` line that opens its printed day. `rubric`
 is the line that sets the service and hour, and `part_rubric` the line that sets the
-part, so a part row cites both. `basis` (called `rule` until 3.1.0) says what sets the
-service:
+part, so a part row cites both. `basis` says what sets the service:
 
 | `basis` | rows | the service comes from |
 |---|---|---|
