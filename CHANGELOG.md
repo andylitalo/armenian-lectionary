@@ -45,6 +45,7 @@ language: `en` and `hy` serve the same items.
 ### Added
 
 - `docs/sources/reading-cycles.md`, the reading cycles (#147), and inferred rule IR-27, proposed; nothing served changes.
+- `dev/reading_cycle_coverage.py`, and in `reading-cycles.md` the coverage it measures (the share of served readings in a series per season, and the skipped passages no day reads) and each interval's length as the Second Volume prints it per year letter (#147); nothing served changes.
 - `Psalms` and the `psalm` item (README, "`Psalms`: the psalms sung in each service").
   Psalm items per service: Midday 320,058 (14,190), evening 75,516 (3,348), morning
   42,547 (1,885), the absolution of penitents 12,180 (540), night 9,744 (432), the
