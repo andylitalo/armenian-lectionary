@@ -1,11 +1,14 @@
 # Design: choosing a see's calendar and the source books
 
 Status: **design, decided** (section 9: the maintainer's decisions of 2026-12-27 and
-2026-12-28; one item deferred). Nothing here is built. The counts are from the engine at
-`release/3.0.0` (fb7d8cd, after IR-19's withdrawal and IR-26), swept over 1924–2532, and
-from `dev/verify_oratsoyts.py` on the twenty editions of
-[`../verification/oratsoyts.md`](../verification/oratsoyts.md), Antelias 2026 the twentieth
-(§10). They come from dev scripts, not from a register, and are estimates. The provenance
+2026-12-28; one item deferred). Nothing here is built. The counts of sections 2, 3 and 7
+are from the engine at `release/3.0.0` (fb7d8cd, after IR-19's withdrawal and IR-26),
+swept over 1924–2532, and from `dev/verify_oratsoyts.py` on the twenty editions of
+[`../verification/oratsoyts.md`](../verification/oratsoyts.md) (Antelias 2026 is §10). The
+class counts of section 3 are `oratsoyts-cross-edition.md`'s. The item and marked-day counts
+of section 5, and the readings and psalm of the examples in section 4, are from `main`
+a16ceaf (3.0.0 with #167's psalms). They come from dev scripts, not from a register, and
+are estimates. The provenance
 keys are those of [`basis-design.md`](basis-design.md) (#81).
 
 ## 1. The problem
@@ -258,9 +261,9 @@ doc.
 ### Size
 
 Estimated per printed day (misprints taken as meant, numbering equated, drops by the rule
-above). The estimate was made before Antelias 2026's differences were classed (they now
-are, column A26 of `oratsoyts-cross-edition.md`), so its additions may be undercounted;
-the build's draft recounts them.
+above). The estimate counts Antelias 2026 without its classes (column A26 of
+`oratsoyts-cross-edition.md`), so its additions may be undercounted; the build's draft
+recounts them.
 
 Held years:
 
@@ -339,14 +342,15 @@ IR-9 entry stays in `Basis`; IR-22's and IR-14's go with the readings they place
 "Services": [
   {"id": "midday", "items": [
     {"type": "psalm", "index": 0, "part": null, "basis": "inferred",
-     "status": "inferred", "rules": ["IR-9"], "lines": ["p543.082-083", "p549.035-037"]},
+     "status": "inferred", "rules": ["IR-9"],
+     "lines": ["p543.082-083", "p549.037", "p549.059"]},
     {"type": "reading", "index": 0, "part": null, "basis": "calendar",
      "status": "calendar", "rules": [], "lines": ["E2027:p22"]},
     {"type": "reading", "index": 1, "part": null, "basis": "calendar",
      "status": "calendar", "rules": [], "lines": ["E2027:p22"]}]}],
 "Source": "oratsoyts",
 "Basis": [{"kind": "rule", "rule": "IR-9", "case": "IR-9.nativity-fast-weekday",
-           "status": "inferred", "about": "readings", "lines": ["p549.035-037"],
+           "status": "inferred", "about": "readings", "lines": ["p549.037"],
            "text": "…"},
           {"kind": "calendar", "see": "etchmiadzin", "edition": "etchmiadzin-2027",
            "page": 22, "status": "overrides", "changes": ["readings"],
@@ -415,8 +419,8 @@ collated.
   2023 and 2025 differ as files but extract to identical text. Its Constantinople 1836 is
   another scan (76 pages against our 79).
 - **New to us.** **Antelias 2026**: 360 printed days, 260 exact, 45 within, 9 in another
-  order, 46 disagreeing; it is now the 3.0.0 comparison's twentieth edition (#146;
-  `oratsoyts.md` §10), which classes those 46. **The Etchmiadzin 2020 Տօնացանկ**: about 1,150
+  order, 46 disagreeing; it is the comparison's twentieth edition (`oratsoyts.md` §10),
+  which classes those 46. **The Etchmiadzin 2020 Տօնացանկ**: about 1,150
   citations, weekdays included; it could fill the weekdays the Օրացոյց leaves out
   (`oratsoyts.md` §7), in a layout the checker does not parse yet. The Antelias 2021 Տօնացանկ
   and Venice 1793 cite no readings in their text layers.
