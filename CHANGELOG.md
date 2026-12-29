@@ -109,7 +109,7 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   and 7,308 psalm entries (324), decided numbers on 3,045 (135), and inferred ones, which
   make the item `inferred`, on 1,827 (81). `Basis` lists the day's cases from
   `docs/sources/basis-cases.tsv`: 61,137 days (2,700) have one, a `rule` entry on 57,767
-  (2,560), a `print` entry on 4,282 (192) and a `conflict` entry on 5,755 (245); the
+  (2,560), a `print` entry on 4,282 (192) and a `conflict` entry on 4,995 (212); the
   other 161,297 days (7,161) are served from the print alone, `"Basis": []`. Every
   adopted inferred rule that bears on a served day is now named on it (but IR-0 and IR-6,
   on which no served day rests), including the eight the response never named: IR-2
@@ -120,8 +120,8 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   under `language="hy"` every `Basis` entry serves the English `text`, with
   `"text_language": "en"`. Nothing is machine-translated. Every other key of the entry is
   the same in both languages.
-- `docs/sources/basis-cases.tsv`, the register of the cases a `Basis` entry names (69:
-  6 `print`, 44 `rule`, 19 `conflict`), each with its lines, its days in 1924–2532 and its
+- `docs/sources/basis-cases.tsv`, the register of the cases a `Basis` entry names (67:
+  6 `print`, 44 `rule`, 17 `conflict`), each with its lines, its days in 1924–2532 and its
   explanation (English only: its `hy` column is empty in 3.1.0), projected to `armenian_lectionary/data/basis_cases.json` by
   `python -m dev.print_pass.basis` (`--check`, `--counts`, `--days`).
 - `docs/sources/second_volume_feast_rows.tsv`: the Second Volume's printed row for

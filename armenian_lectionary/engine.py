@@ -4458,10 +4458,6 @@ _CONFLICTS = (
      or (_md(day.date) == (12, 9) and day.date.weekday() in (2, 4, 6))),
     ("conflict.etchmiadzin-sep8-rubric",
      lambda day: _md(day.date) == (9, 8) and day.date.weekday() != 5),
-    ("conflict.myrrhbearers-gospel-on-a-sunday-feast",
-     lambda day: day.date.weekday() == 6
-     and (_md(day.date) in ((1, 5), (1, 6), (2, 14)) or day.offset == -49)),
-    ("conflict.crucifixion-gospel", lambda day: day.offset == -49),
     ("conflict.presentation-sunday-morning-gospel",
      lambda day: _md(day.date) == (2, 14) and day.offset in (-49, -42)),
     ("conflict.nov21-fast-weekday",
