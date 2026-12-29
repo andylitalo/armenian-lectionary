@@ -170,6 +170,11 @@ OVERRIDES = {
     (50, "դարձո զիս"): ((50, 11), "the Lenten Մեսեդի: 50:11 in the liturgical wording, "
                                   "«Դարձո զիս Տէր» for «Դարձո զերեսս քո» (Ճաշոց PDF "
                                   "p88.021-024, p142.065-067); design §4"),
+    (44, "վասն այսորիկ"): ((44, 8), "the cue «Վասն այսորիկ» fits 44:3 and 44:8; the "
+                                     "evening psalm is 44:8: the day's Alleluia reads «Վասն "
+                                     "այսորիկ էօծ» (p505.024-025), and the Ճաշոց prints the "
+                                     "evening's first psalm as 44:8 (PDF p502.038-041) and "
+                                     "the Alleluia as 44:8 (PDF p501.028-031)"),
 }
 # A cue naming a canticle, not a psalm: its book, verse and note.
 CANTICLES = {
