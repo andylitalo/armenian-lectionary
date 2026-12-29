@@ -95,11 +95,20 @@ _BOOKS_BY_SOURCE_HEAD = {
     "St. Jude's General Epistle": ("Jude", "JUD", "jude"),
 }
 BOOKS = {served_head(k): v for k, v in _BOOKS_BY_SOURCE_HEAD.items()}
+# The Psalter, which no reading cites: the psalm register's (``psalms``) only. Kept out of
+# ``BOOKS``, which ``align_plus`` trains its tables on and ``align`` reads its heads from, so
+# adding it changes neither.
+PSALTER = {"Psalms": ("Ps", "PSA", "ps")}
+
+
+def _book(book: str) -> tuple | None:
+    head = served_head(book)
+    return BOOKS.get(head) or PSALTER.get(head)
 
 
 def usfm(book: str) -> str | None:
     """The USFM code of a served (or source) head; None for one with no witness book."""
-    b = BOOKS.get(served_head(book))
+    b = _book(book)
     return b[1] if b else None
 
 
@@ -153,7 +162,7 @@ DUPLICATE = 1000
 
 @lru_cache(None)
 def arak(book: str) -> dict:
-    b = BOOKS.get(served_head(book))
+    b = _book(book)
     if not b:
         return {}
     out = {}
@@ -221,7 +230,7 @@ def ne(book: str) -> dict:
 # ----------------------------------------------------------------------------- shavigh /gl/
 @lru_cache(None)
 def shav(book: str) -> dict:
-    b = BOOKS.get(served_head(book))
+    b = _book(book)
     f = os.path.join(path("SHAVIGH_DIR"), f"{b[2]}_api.json") if b else ""
     if not f or not os.path.exists(f):
         return {}

@@ -186,6 +186,9 @@ _PRINT_REPAIRS = [
     (re.compile(r"\b(\d+)\.(\d+)-(\d+)-(\d+)\b"), r"\1.\2-\3.\4"),  # 9.10-10-6
     (re.compile(r"\b(\d+)\.(\d+)\.(\d+)\b(?![-.]\d)"), r"\1.\2-\3"),  # 8.3.13
     (re.compile(r"\b(\d+)-(\d+)-(\d+)\b"), r"\1.\2-\3"),                  # 9-11-15
+    # A space for the chapter's point, in a citation with no other point before its
+    # dash: "Ղուկ. 1 39-56", "Առակ. 11 30-12.4" (Etchmiadzin 2027-11-21).
+    (re.compile(r"^(\D*?)\b(\d+) (\d+)(?=-|$)"), r"\1\2.\3"),
 ]
 
 

@@ -1819,6 +1819,48 @@ there the source glues the New Year onto the **saints** (`Կաղանդ. տարե
 rather than printing it as its own component, and a review row holds one `source_hy`, not
 one per year.
 
+### The Genocide martyrs, from 2015
+
+The mirror case: a decline, not an addition. `remembrance_of_the_armenian_genocide`,
+**Remembrance of the Holy Martyrs of the Armenian Genocide** /
+`Յիշատակ սրբոց նահատակացն, որք կատարեցան յընթացս Հայոց Ցեղասպանութեան …`, is served on
+April 24 **from 2015**, the year of the canonization: the martyrs of 1915 were canonized on
+April 23, 2015. Before 2015 no observance is served on April 24 beyond the day's own (its
+place in Eastertide, Easter itself in 2011, the Appearance of the Holy Cross in 2005). The
+maintainer decided this on 2026-12-27.
+
+The reason is the Pomegranates' reason. The name is the Օրացոյցներ's name for **saints**
+(the 2026-12-11 decision above), and the institution of a feast is a datable event: serving
+a commemoration of saints on an April 24 before they were saints is a claim about a year,
+not a rounding error. The first year is stated beside the id, as
+`engine._GENOCIDE_REMEMBRANCE_FIRST_YEAR = 2015`, and `_anchor_genocide_remembrance` still
+strips the note wherever the Easter-keyed table baked it, in every year; it appends it on
+April 24 only from 2015.
+
+What it declines. sacredtradition.am prints `Remembrance of the Armenian Genocide (1915)` /
+`Յիշատակ Հայոց ցեղասպանութեան (1915) բիւրաւոր նահատակացն` on every cached April 24 (English
+2001–2026; Armenian 2001–2011, 2015, 2018, 2019, 2022, 2023). On the **14 cached April 24s
+of 2001–2014** the engine now omits a component the source prints, so the omission is
+declared: `dev/observance_ids.is_declined_on` holds the date-scoped declines, keyed by id,
+with the first year read from the engine. It is pinned as an **equality on the days
+themselves**, in both languages: English,
+`tests/test_observance_name_raw.DECLINED_BEFORE_FIRST_YEAR_DAYS` (the 14); Armenian,
+`HY_DECLINED_BEFORE_FIRST_YEAR_DAYS` (the 11 the Armenian cache samples, 2001–2011; it holds
+no April 24 of 2012–2014), which takes `HY_DECLINED_DAYS` from 26 to 37. Range affected:
+the **91 April 24s of 1924–2014**, of which 14 fall in 2001–2027.
+
+Readings do not change: the martyrs have no proper, and every day reads what its place in
+Eastertide gives it (`docs/sources/unresolved-conflicts.md` §16).
+
+What the calendars before 2015 print. Etchmiadzin 2013 and 2014, the two transcribed
+editions from before the canonization, give April 24 its Eastertide name and readings and,
+beneath them, the anniversary («98-րդ» / «99-րդ տարելից») of the Great Genocide of «բիւրաւոր
+նահատակացն մերոց» of 1915, with a requiem (հոգեհանգիստ) in every church; their civil list
+names the day the remembrance of the Genocide's victims. That is a commemoration of the
+victims with a service for the dead, not a feast of saints, so it is not this observance.
+Antelias 1967, to hand as a scan but not transcribed, was not read. Whether such a pre-2015
+remembrance should be served, under its own id, is left open.
+
 ## 10. Corpus-wide consistency folds
 
 None of these is a self-contradiction in the row it lands on — each is the source being

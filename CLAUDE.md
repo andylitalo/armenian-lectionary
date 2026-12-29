@@ -31,9 +31,14 @@ with no install step.
 | `armenian_lectionary/book_names.py` | `NKJV_BOOK_NAMES`, the 21 renames from the source's English book heads to the NKJV's (`St. Paul's Epistle to the Romans` → `Romans`, `Acts of the Apostles` → `Acts`), and `served_citation`. Applied once, as the last step of `compute_armenian_lectionary`, to `ReadingsList`, and before `ReadingsRefs` is built, to its `book`/`citation`/`printed` (in both languages for `ReadingsRefs`); `source_citation` is its inverse, which the alignment uses to hand a moved citation to the Armenian translation. **Rename at output only; shipped data and `book_names_hy.json` keep the source's heads.** Everything before that step (readings-hash lookups, the Armenian translation) reads the source's heads, and a test or dev script comparing served output with the cache passes the cache through `served_citation`. |
 | `armenian_lectionary/print_citations.py` | `PrintCitations`: where the printed Տօնացոյց numbers a reading otherwise than the source, its citation replaces the source's, on a day that serves the source's citation under one of the printed proper's observance ids. Applied by `engine._serve_print_citations` in `compute_armenian_lectionary`, after the labels and `ObservanceIds` (both read the source's readings) and before `Services`, the alignment, `ReadingsRefs`, the Armenian translation and the NKJV rename; the result is what `ReadingsRefs[i]["printed"]` serves. Keyed on ids because neither the citation alone (Hosea 14.6-7 is printed three ways) nor the day's other readings (the Fathers of Egypt and Anthony the Hermit serve one list) pick out the proper. `served_readings(readings, ids)` is the source's list as `ReadingsList` serves it (the print's citations, then the 1895 bases): **a test or dev script comparing served output with the cache passes the cache through it**, with the day's `ObservanceIds`; `printed_readings(readings, ids)` stops at the print's citations, the form `printed` and every print-pass register is keyed on. A substitution may add a second piece of the same book: the Song of Songs' Armenian addition after 8:14, served as **chapter 9** (`Song of Solomon 8.14, Song of Solomon 9.1-6`; #79), a chapter no English Bible has. |
 | `armenian_lectionary/data/print_citations.json` | The substitutions, a **projection** of `docs/sources/print-serve.tsv` (rows whose `to` differs from `from`; an empty `to`, rule `piece`, drops a reading the print reads inside another of the day's, as Palm Sunday's Song 4.16 and 6.9-11 inside the morning cento 2.8-6.11), written by `python -m dev.print_pass.serve`. Loaded at import; degrades to none if absent (the source's citations). |
-| `armenian_lectionary/reading_services.py` | `ReadingServices`: the `service`, `part`, `hour` and `basis` of each reading a day serves, keyed by served citation and the day's `ObservanceIds`, and the readings the book reads again in the day (`entries(readings, ids)`, each entry with the `index` of its reading and `again` for a repeat); `groups(entries)` gathers them one group per service id, in order of first appearance, with the unassigned readings in a last `None` group. `engine._services` builds the public `Services` field from it (`[{id, name, hour, readings: [{index, part, basis}]}]`), after `_serve_print_citations` (its keys are the served English citations, NKJV heads and the print's numbers, whatever the `language`) and with the day's `ObservanceIds`; it names services and parts in the response's `language` from `service_catalog.json`. On a day the Annunciation joins to a movable day, `engine._annunciation_service_order` puts the services in the day's order (Canon of the Annunciation, p487.009–036). Inferred rule IR-16 (Palm Sunday and the great days, p487.009–017) is applied in the pairing, so it holds in `reading_services.json` itself: `dev/print_pass/services.ir16` reads the feast's readings once, at the start of the day's first office (`IR16_FIRST_OFFICE`; a reading moved out of its own row's service gets `basis: "inferred"`), and drops its Midday re-read rows (`IR16_MIDDAY_DROPPED`); `services.fifty_days` drops the same rows in the Fifty Days by the print (p487.037–038, `FIFTY_DAYS`: not an inferred rule, kept apart from IR-16). `services.nine_days` places the Assumption's fourth and seventh days by their rubric (p524.087–093), a post-pairing pass like the two above, not an inferred rule ([the services doc](docs/sources/tonatsooyts-reading-services.md#the-assumptions-nine-days)). `tests/test_reading_services.py` pins the three (`TestInferredRule16`, `TestTheFiftyDaysMiddayIsTheResurrections`, `TestTheAssumptionsNineDays`). Inferred rule IR-17 (`services.ir17`) reads Palm Sunday's John 12.44-50, which no printed row gives the day, at the Opening of the Doors after the print's John 12.12-23 (`basis: "inferred"`; `TestInferredRule17`), so `services.DECLINED` is empty and no reading in 1924–2532 is in the last, null group. **`Services` points at readings by `index`; a repeat never adds an entry to `ReadingsList` or `ReadingsRefs`**, which bahk persists entry by entry, keyed by span, with order from position. `ReadingsRefs` is always one entry per `ReadingsList` entry; a citation naming several ranges (a Song of Songs reading with its chapter 9, and a reading whose 1895 base is a list, such as a cento) keeps them in the entry's `ranges`; the source's Daniel/Azariah composite is served as the print cites it, `Daniel 3.1-90`. `Services` is keyed on the print's citations (`printed`), not on the bases `ReadingsList` serves. Client loop: `for s in Services: for r in s["readings"]: ref = ReadingsRefs[r["index"]]`. |
+| `armenian_lectionary/reading_services.py` | `ReadingServices`: the `service`, `part`, `hour` and `basis` of each reading a day serves, keyed by served citation and the day's `ObservanceIds`, and the readings the book reads again in the day (`entries(readings, ids)`, each entry with the `index` of its reading and `again` for a repeat); `groups(entries)` gathers them one group per service id, in order of first appearance, with the unassigned readings in a last `None` group. `engine._services` builds the public `Services` field from it (`[{id, name, hour, items: [{type, index, part, basis}]}]`, one ordered list per service in printed order; `type` `reading` indexes `ReadingsList`/`ReadingsRefs`, `non_scripture_reading` indexes `NonScriptureReadings`, `psalm` (3.1.0) indexes the top-level `Psalms`, and later types come as new `type` values with their own top-level list; `ReadingsRefs[].kind` is a different key) and, with `engine._place_non_scripture`, `NonScriptureReadings` (see `non_scripture_readings.py` below), after `_serve_print_citations` (its keys are the served English citations, NKJV heads and the print's numbers, whatever the `language`) and with the day's `ObservanceIds`; it names services and parts in the response's `language` from `service_catalog.json`. On a day the Annunciation joins to a movable day, `engine._annunciation_service_order` puts the services in the day's order (Canon of the Annunciation, p487.009–036). Inferred rule IR-16 (Palm Sunday and the great days, p487.009–017) is applied in the pairing, so it holds in `reading_services.json` itself: `dev/print_pass/services.ir16` reads the feast's readings once, at the start of the day's first office (`IR16_FIRST_OFFICE`; a reading moved out of its own row's service gets `basis: "inferred"`), and drops its Midday re-read rows (`IR16_MIDDAY_DROPPED`); `services.fifty_days` drops the same rows in the Fifty Days by the print (p487.037–038, `FIFTY_DAYS`: not an inferred rule, kept apart from IR-16). `services.nine_days` places the Assumption's fourth and seventh days by their rubric (p524.087–093), a post-pairing pass like the two above, not an inferred rule ([the services doc](docs/sources/tonatsooyts-reading-services.md#the-assumptions-nine-days)). `tests/test_reading_services.py` pins the three (`TestInferredRule16`, `TestTheFiftyDaysMiddayIsTheResurrections`, `TestTheAssumptionsNineDays`). Inferred rule IR-17 (`services.ir17`) reads Palm Sunday's John 12.44-50, which no printed row gives the day, at the Opening of the Doors after the print's John 12.12-23 (`basis: "inferred"`; `TestInferredRule17`), so `services.DECLINED` is empty and no reading in 1924–2532 is in the last, null group. Inferred rule IR-26 (`services.ir26`) reads the feast's readings again at Midday on IR-18's days (a feast of the Mother of God on a Saturday, or December 9 on a Monday, Tuesday or Thursday; `basis: "inferred"`; `TestInferredRule26`); its extras carry `"last": true` where the kind's ids cannot tell it from a Friday that reads the day's pair after the feast, so they apply only where the reading they follow is the day's last. The post-pairing passes run in `services.after_pairing`, which `dev/print_pass/own_days.py` shares. **`Services` points at readings by `index`; a repeat never adds an entry to `ReadingsList` or `ReadingsRefs`**, which bahk persists entry by entry, keyed by span, with order from position. `items` holds only what the print reads in that service (day-level facts go in `Observances`, later `Calendar`). `ReadingsRefs` is always one entry per `ReadingsList` entry; a citation naming several ranges (a Song of Songs reading with its chapter 9, and a reading whose 1895 base is a list, such as a cento) keeps them in the entry's `ranges`; the source's Daniel/Azariah composite is served as the print cites it, `Daniel 3.1-90`. `Services` is keyed on the print's citations (`printed`), not on the bases `ReadingsList` serves. Client loop: `for s in Services: for it in s["items"]: if it["type"] == "reading": ref = ReadingsRefs[it["index"]]`, skipping a `type` it does not know. `basis` values: `rubric`, `office_items` (IR-13), `default` (IR-14), `reread`, `inferred` (IR-16, IR-17, IR-26). |
+| `armenian_lectionary/non_scripture_readings.py` | `NonScriptureReadings` (#135): the seven readings the print appoints that are not scripture (`readings`: `id -> {en, hy, source}`) and their `placements`, each picked out by the day's `ObservanceIds` (`any`) and naming its `service`, `part`, `basis` and `after`, the printed citation of the service's reading it follows (`None`: first). `engine._services` calls `engine._place_non_scripture` after the groups are built and ordered: it inserts an item `{type: "non_scripture_reading", index, part, basis}` (`index` into `NonScriptureReadings`) into the group's `items` right after the first `reading` item whose printed citation is the placement's `after` (or first, past any non-scripture item already there); `after` is never served, the item's place is the order. It returns the top-level `NonScriptureReadings` (`[{id, name, source: {work, date}}]`, named in English; `_localize` names them by id in `language`). A day with no group for the service gets one holding only that item, in `engine._DAY_ORDER` (only the Sons of Thunder's morning, IR-13). **Served by reference only, never the text; nothing moves in `Services`' readings or in any other list** (`tests/test_non_scripture_readings.py`: counts 609 each in 1924–2532 and 27 in 2001–2027, positions, en/hy, and that dropping `NonScriptureReadings`, the `non_scripture_reading` items and the opened group gives the old `Services` on every kind of day). Ճաշոց text is private: the catalog cites it by line id only. |
 | `armenian_lectionary/alignment.py` | `PrintAlignment` (#78): per served sub-reference (and, where printings differ, per proper's `ids`), its 1895 base (`to`), its mid-verse flags (`mid_verse`) and its target ranges (each with its own `fit`) in the KJV's and Nor Ejmiatsin's numbering. Applied by `engine._serve_print_alignment` in `compute_armenian_lectionary`, **after `Services`** (keyed on the print's citations, as every register before it) and before `ReadingsRefs`, `_localize` and the NKJV rename: `ReadingsList` and `ReadingsRefs`' `citation`/`ranges` serve the base in both languages, `printed` keeps the print's citation, `mid_verse` the register's `partial-*` flags, and `alignment` the ranges of the response's `language` (`LANGUAGE_COLUMNS`: `en` → `kjv`, `hy` → `ne`). A reading's place never moves, so `Services`' indexes are unchanged. **Dev tooling that sweeps the engine to key a register reads `ReadingsRefs[i]["printed"]` (`dev.print_pass.served.printed`), never `ReadingsList`.** All or nothing per citation: a piece with no entry leaves the citation as printed, with `mid_verse` and `alignment` `None`. `tests/test_alignment.py` pins it. |
 | `armenian_lectionary/data/print_alignment.json` | The alignment, a **projection** of `docs/sources/print-alignment.tsv` (one entry per register entry, one per line for review), written by `python -m dev.print_pass.align_project`; `--check` exits 1 if it is stale (also `tests/test_alignment.py`). **Never hand-merge it: regenerate it.** Loaded at import; degrades to none if absent (the print's citations, `mid_verse`/`alignment` `None`). A fit cell is one fit for every range of its cell, or one per range joined by ` + ` (`dev/print_pass/align.range_fits`). |
+| `armenian_lectionary/psalm_cues.py` | `PsalmCues` (#88, 3.1.0): the served psalm entries by id (`item(id, language)`: `ReadingsRefs`' keys, `kind` `psalm`/`mesedi`, `extent`, `cue`, with `alignment` in the language's numbering) and IR-9's weekday psalm (`ir9_psalm`). Where each is sung is `reading_services.json`'s `psalms` (`ReadingServices.psalms_for(entries, ids)`: each placement's `at`, a citation and its occurrence among the day's entries, and `where`, before or after it). `engine._serve_psalms` runs after `_services`: it inserts each placement's item `{type: "psalm", index, part, basis}` into its group (skipping one whose anchor is in another service that day), then IR-9 at the head of a Nativity-fast Monday-to-Friday Midday with no psalm (`basis: "inferred"`), and returns the top-level `Psalms`, indexed by first appearance; a rubric's reread shares the psalm's index; a cue the print gives again is a new entry. **Dropping the `psalm` items gives `_services`' `Services`** (`tests/test_psalms.py`, every kind of day in 1924–2532). Degrades to none if `psalm_cues.json` is absent. |
+| `armenian_lectionary/data/psalm_cues.json` | Projection of `docs/sources/psalm-cues.tsv` (served rows only, and IR-9's weekdays), written by `python -m dev.print_pass.psalms` (`--check` exits 1 if stale). Psalm entries are built here, not by `engine._parse_citation_ref`, which cannot parse a psalm. |
+| `docs/sources/psalm-cues.tsv` | The register of the print's psalm and Մեսեդի cues, one row per printed psalm item: the verse (the 1895's numbering), extent, kind, the KJV and NE ranges, and `check` (`auto`, `decided`, `review`, `doubtful`, `declined`). Written by `python -m dev.print_pass.psalms --draft` from the book text, the witnesses and the Ճաշոց draft (outside the repository; its `chashots` column holds line ids only, never text), keeping `decided` rows; decisions are `OVERRIDES` and `WHOLE_FIXES` in `dev/print_pass/psalms.py`. `--check-draft` re-builds it; `--counts` prints its counts. Where each is sung is `reading-services.tsv`'s psalm rows (`item` `psalm`, `at` the reading it is sung before or after; rereads from `services.PSALM_REREADS`, the Eastertide Saturdays from `CARRIED_*`, the Assumption's nine days from `NINE_DAYS_PSALMS`). |
+| `armenian_lectionary/data/non_scripture_readings.json` | Projection of `docs/sources/non-scripture-readings.tsv`, written by `python -m dev.print_pass.non_scripture` (`--check` exits 1 if stale; also `tests/test_non_scripture_readings.py`). No book text or engine sweep needed. Degrades to empty if absent (no day serves one). |
 | `armenian_lectionary/data/{reading_services,service_catalog}.json` | Projections of `docs/sources/reading-services.tsv` (paired with every kind of day the engine serves in 1924–2532) and `docs/sources/service-catalog.tsv`, written by `python -m dev.print_pass.services`. Degrade to empty if absent. |
 | `app.py` | Flask web app: `/readings`, `/health`, `/` doc. Imports the package. Range guard + rate limiting live here. |
 | `Dockerfile` / `.dockerignore` | Container image for Cloud Run (`pip install .` + gunicorn on `0.0.0.0:$PORT`). |
@@ -42,7 +47,8 @@ with no install step.
 | `tests/` | `unittest` suite. |
 | `docs/sources/print-citations.tsv` | Every citation the printed Տօնացոյց gives, matched to the served ones (exact / near / none; "served" here is `ReadingsRefs[i]["printed"]`, the print's citation before the 1895 base; columns: [`docs/README.md`, Register columns](docs/README.md#register-columns)). Written by `python -m dev.print_pass` from grabar-ocr's `book.bookwide.txt`, which is kept outside the repository; **regenerate it after any change to the served citations.** `tests/test_print_pass.py` checks its served citations against the engine in CI (no book text needed) and, where the text is present, re-builds it byte for byte. Nothing at runtime reads it. |
 | `docs/sources/print-serve.tsv` | The register of printed lines whose own day serves another citation: the source's citation (`from`), the one served from 3.0.0 (`to`) and the `rule` that decides it (columns: [`docs/README.md`, Register columns](docs/README.md#register-columns)). Written by `python -m dev.print_pass.serve --draft` from a day-first pairing of the engine's days with `print-citations.tsv` and the decisions stated in `dev/print_pass/serve.py` (holds, decisions, pairings the readings cannot decide); **a decision is an edit there, then a redraft and review of the diff.** `tests/test_print_serve.py` checks the draft reproduces it (one sweep, 1924-2532), each row on its date, the projection, and that every printed line without an exact reading is accounted for. Regenerate `print-citations.tsv` after it changes. |
-| `docs/sources/reading-services.tsv` | The register of printed readings and the service, part and hour the Տօնացոյց's rubrics give each, and of the rubrics that read another service's readings again. Its `note` names each inferred rule a row's service or part rests on (IR-13 to IR-17), and IR-20 and IR-21, which decide the verses of Palm Sunday's two Song readings and of the Holy Forefathers' Genesis and 1 Samuel (`services.inferred_rules`, not served). Columns: [`docs/README.md`, Register columns](docs/README.md#register-columns). Written by `python -m dev.print_pass.services --draft` from the book text and the rules and decisions in `dev/print_pass/services.py`; **a decision is an edit there, then a redraft and review of the diff, then `python -m dev.print_pass.services`.** `tests/test_reading_services.py` checks the draft reproduces it (with the book text), the projection (one sweep, 1924-2532) and that every served reading has a service but those in `services.DECLINED`. Regenerate the JSON after `print-serve.tsv` changes what is served. |
+| `docs/sources/reading-services.tsv` | The register of printed readings and the service, part and hour the Տօնացոյց's rubrics give each, and of the rubrics that read another service's readings again. Its `note` names each inferred rule a row's service or part rests on (IR-13 to IR-17, and IR-26 on the feast rows it reads again at Midday), and IR-20 and IR-21, which decide the verses of Palm Sunday's two Song readings and of the Holy Forefathers' Genesis and 1 Samuel (`services.inferred_rules`, not served). Columns: [`docs/README.md`, Register columns](docs/README.md#register-columns). Written by `python -m dev.print_pass.services --draft` from the book text and the rules and decisions in `dev/print_pass/services.py`; **a decision is an edit there, then a redraft and review of the diff, then `python -m dev.print_pass.services`.** `tests/test_reading_services.py` checks the draft reproduces it (with the book text), the projection (one sweep, 1924-2532) and that every served reading has a service but those in `services.DECLINED`. Regenerate the JSON after `print-serve.tsv` changes what is served. |
+| `docs/sources/non-scripture-readings.tsv` | The catalog of the seven readings the Տօնացոյց appoints that are not scripture (#135), reviewed by hand: `id`, `en`/`hy` names (the print's own words, with "St." for a saint; g's English says what the reading is, since the print gives only its first words), `work`/`date` (the served `source`), the observance `ids` that pick out the day, `service`, `part`, `basis`, `after` (the printed citation it follows; empty: first), and, not served, `lines` (Տօնացոյց), `rubric`, `chashots` (Ճաշոց PDF line ids only), `kind` and `note`. Evidence and decisions: [the services doc](docs/sources/tonatsooyts-reading-services.md#readings-the-print-appoints-that-are-not-scripture). **An edit here, then `python -m dev.print_pass.non_scripture`.** |
 | `docs/sources/print-alignment.tsv` | The alignment register (#78): one row per (printed line, served sub-reference) of `print-citations.tsv`, plus one per sub-reference printed nowhere, with where the print's words sit in the 1895 Grabar Bible, the 1895 base 3.0.0 serves, and the ranges in the KJV's and Nor Ejmiatsin's numbering, each with a fit (columns: [`docs/README.md`, Register columns](docs/README.md#register-columns)). Written by `python -m dev.print_pass.align --draft` from the witnesses (arak29, NE, eng-kjv; never committed, see `dev/print_pass/align_witness.PATHS`) and reviewed by hand (`check` confirmed/decided, kept on a redraft); `--check` re-builds it byte for byte, `--changes` lists what serving the bases changes in 2001-2027. `tests/test_print_alignment.py` checks it without the witnesses (bounds from `tests/data/*_verse_counts.json`, written by `--verse-counts`). Served through its projection, `data/print_alignment.json` (`python -m dev.print_pass.align_project`): **regenerate the JSON after any change to the register.** |
 | `docs/observance-names-<year>.tsv` | What every day of 2026 and 2027 is called, in English and Armenian, and by which catalog ids. Written by `python dev/observance_year_table.py 2026 2027 --write`; **regenerate it in every names rebuild.** `tests/test_observance_year_tables.py` regenerates both in-process and fails on any difference. Nothing at runtime reads it. |
 | `.github/workflows/release.yml` | Builds and publishes to PyPI (Trusted Publishing) on a `v*` tag. |
@@ -415,7 +421,7 @@ in a docstring, a `Source` value or a report.
 
 A day the engine serves by an adopted inferred rule says so in the response:
 `Confidence: "inferred-rule"`, with a `Note` that names the rule id and
-`docs/sources/inferred-rules.md` (IR-3, IR-4, IR-5, IR-7, IR-10, IR-11, IR-19, IR-23, IR-24;
+`docs/sources/inferred-rules.md` (IR-3, IR-4, IR-5, IR-7, IR-10, IR-11, IR-23, IR-24;
 counted by `tests/test_print_corrections.py`). Most are set by a tier of the ladder. A joined
 day whose second proper a rule adds (IR-4 on January 11, IR-23, IR-24) is set after it, by
 `engine._serve_joined_days`, a post-pass in `compute_armenian_lectionary` keyed on the day's
@@ -424,10 +430,8 @@ day whose second proper a rule adds (IR-4 on January 11, IR-23, IR-24) is set af
 that rebuilds the served list from it runs the post-pass too. IR-12 is the stated exception: it changes no reading,
 and its days keep their `Source` and `Confidence` until issue #81 redefines those fields. Where such a rule adds readings to a day the source
 publishes, the addition is listed in `dev/source_corrections.INFERRED_RULE_ADDITIONS` (what
-is read before the source's list and what after); where one reads fewer than the source
-(IR-19, the Conception on a Wednesday alone), the readings it does not read are in
-`INFERRED_RULE_REMOVALS`, and the oracle tests apply both through `apply_inferred_rules`.
-A question the print leaves open and the
+is read before the source's list and what after), and the oracle tests apply it through
+`apply_inferred_rule_additions`. A question the print leaves open and the
 sources answer differently is recorded in `docs/sources/unresolved-conflicts.md`.
 
 ### Departing from the source's readings
@@ -443,8 +447,7 @@ oracle tests, so a reading that differs from sacredtradition.am is always stated
   Armenian page.
 - `WITHHELD_TABLE_KEYS`: a key the source states consistently is kept out of the table,
   so a rule of the engine serves the day under its own `Source`.
-- `INFERRED_RULE_ADDITIONS` and `INFERRED_RULE_REMOVALS`: readings an inferred rule adds,
-  or does not read; not applied on read.
+- `INFERRED_RULE_ADDITIONS`: readings an inferred rule adds; not applied on read.
 
 Every discrepancy found between our sources (the print, the official Օրացոյցներ, the
 Ճաշոց, sacredtradition.am) is written up under `docs/verification/`, and the README's
@@ -513,8 +516,8 @@ Working rules:
 
 - **A new observance attribute is a new key in the entry, never a new top-level field.**
   If it answers a question about one canon, it goes here; if it is a fact about the *date*,
-  it belongs in the `Calendar` object of PR #16 instead (weekday, `Is Sunday`,
-  `Is Fast Day`, fast context). The test is whether the fact would change if you deleted
+  it belongs in the reserved top-level `Calendar` object instead (`weekday`, `is_sunday`,
+  `is_fast_day`, `fast_context`). The test is whether the fact would change if you deleted
   one of the day's observances.
 - **Never collapse independent marks into one `kind` enum.** `is_fast` and `is_comm`
   overlap on 7 ids; an enum would re-impose the false exclusivity that made "the
@@ -605,7 +608,7 @@ each of the 47 is recorded here rather than beside the row.
 It is a *per-observance* tag, not a per-date one. It answers **"is this named observance a
 fast"**, and nothing more. It does not answer "is this date a fast day". Those are different
 questions whenever some of a day's observances are fasts and some are not, which is so on
-695 of the 9,861 days in range (on 614 of them one of the others is a commemoration):
+695 of the 9,861 days of 2001–2027 (on 614 of them one of the others is a commemoration):
 `Wednesday Fast — Eve of Fast of Nativity`, `Sixth day of Great Lent — St. Theodore the
 Tyron`, `Great Thursday — Remembrance of the Last Supper`. On those days a fast
 and a commemoration are both true, of different components.
@@ -613,14 +616,15 @@ and a commemoration are both true, of different components.
 So `any(o["is_fast"] for o in Observances)` is not "today is a fast". Deciding whether the
 *date* is a fast needs the precedence rules for a feast and a fast colliding on one day,
 which this engine does not implement — consumers that need it (bahk does) have their own,
-and PR #16's `Calendar` object is where such a date-level fact would belong. Split over the
-supported range: 3,351 days where every observance is a fast, 695 where some are, 5,815
-where none is.
+and the reserved top-level `Calendar` object is where such a date-level fact would belong.
+Split over 2001–2027: 3,351 days where every observance is a fast, 695 where some are, 5,815
+where none is (75,423, 15,803 and 131,208 of the 222,434 days of 1924–2532).
 
 **And `not is_fast` is not "a commemoration"** — that was the design error this field's
-shape now prevents. Of the 389 ids served in range, 283 are not fasts, but only 182 are
-commemorations; the other 101 are bare calendar-position labels (`Third day of Nativity`,
-`Fifth day of Eastertide`), carried on 2,534 days. Read `is_comm`.
+shape now prevents. Of the 384 ids served in 2001–2027 (the same 384 in 1924–2532), 283
+are not fasts, but only 182 are commemorations; the other 101 are bare calendar-position
+labels (`Third day of Nativity`, `Fifth day of Eastertide`), carried on 2,534 of the 9,861
+days of 2001–2027 (57,179 in 1924–2532). Read `is_comm`.
 
 #### The `fast_day` hole (closed in 3.0.0)
 
@@ -673,7 +677,9 @@ orthogonal, and all four quadrants are populated:
 | **`is_fast`** | `third_sunday_of_great_lent` (Sunday of the Prodigal Son), `twenty_fourth_day_of_great_lent` (Mijink), `lazarus` — 7 ids | `wednesday_fast`, `great_friday`, `nativity_fast_day_1` — 95 ids |
 | **not `is_fast`** | `appearance_of_the_holy_cross`, `eve_of_the_nativity` — 182 ids | `third_day_of_nativity`, `fifth_day_of_eastertide` — 101 ids |
 
-189 ids are marked, 102 are fasts, 7 are both, 101 are neither. So neither set is the
+The counts are the catalog's 385 ids: 189 are marked, 102 are fasts, 7 are both, 101 are
+neither. All but `fast_day` (a fast, never served) are served, so 384 are served in 2001–2027
+and in 1924–2532, 94 of them fasts only. So neither set is the
 other's complement and neither may be computed from the other —
 `tests/test_observances.py` pins one date per quadrant plus the two set relations,
 and `tests/test_observance_catalog.py` pins that `replacing` one flag leaves the other.
@@ -688,7 +694,7 @@ prefix it would key on.
 
 #### What is marked, and on whose authority
 
-189 ids, every one of which is served at least once in range (no `fast_day`-style
+189 ids, every one of which is served at least once in 2001–2027 (no `fast_day`-style
 unreachable mark — `tests/test_observances.py` asserts it, with no exemption list).
 The artifact is the authority — `python3 -c "import json; c =
 json.load(open('armenian_lectionary/data/observance_catalog.json')); print(sorted(k for k, v
@@ -741,15 +747,18 @@ decisions, so the warrant for the 22 is recorded here.
 It answers **"does this named observance commemorate something"** — the mark a consumer
 rendering per-observance devotional content filters on. It does not answer "does this date
 have a commemoration to show" any more than `is_fast` answers "is this date a fast":
-**5,070 of the 9,861 days in range have no `is_comm` component at all**, overwhelmingly the
+**5,082 of the 9,861 days of 2001–2027 have no `is_comm` component at all**, overwhelmingly the
 weekly Wed/Fri fast (1,334 days) and the ordinal-day labels inside Nativity, Eastertide and
 the named fasts. Those days genuinely commemorate nobody, and a consumer is right to show
 nothing on them — but it must handle that as a normal case, not an error. Distribution:
-4,606 days carry one commemoration, 185 carry two, none carries three.
+4,590 days carry one commemoration, 187 carry two, and 2 carry three (2015-01-22 and
+2026-01-22, by IR-24).
 
-That 5,070 is ratcheted by `tests/test_observances.py`, not pinned as an equality: marking a
+That 5,082 is ratcheted by `tests/test_observances.py`, not pinned as an equality: marking a
 further observance lowers it, and a *new* blank day means an observance lost its mark. Lower
-the ratchet when you mark one, never raise it.
+the ratchet when you mark one, never raise it. It was raised once, 5,070 → 5,082, by the
+maintainer's decision to serve the Genocide martyrs only from 2015 (2026-12-27): 12 April 24s
+of 2001–2014 had them as their only commemoration.
 
 ### A day's name is a list, not a string
 
@@ -1106,16 +1115,30 @@ it cannot go through `apply_ground_truth`; it is declared in the engine, listed 
 `dev/observance_ids._ADDED_OBSERVANCES`, and pinned by `OBSERVANCE_ADDITION_DAYS` as an
 **equality**, because an addition is excluded from the contradiction count by construction
 and nothing else would notice it firing on the wrong days. Each entry carries the **first
-year it applies** (2015 for the Pomegranates, the year the rite was instituted) — the one
-place the engine is a function of history rather than of the calendar, because the
-institution of a feast is a datable event and serving a rite before it existed is a claim
-about a year, not a rounding error.
+year it applies** (2015 for the Pomegranates, the year the rite was instituted) — with the
+Genocide martyrs below, the only places the engine is a function of history rather than of
+the calendar, because the institution of a feast is a datable event and serving a rite before
+it existed is a claim about a year, not a rounding error.
+
+**Both dated observances start in 2015.** The other is April 24's
+`remembrance_of_the_armenian_genocide`, the Holy Martyrs of the Armenian Genocide, served
+from their canonization (April 23, 2015): `engine._GENOCIDE_REMEMBRANCE_FIRST_YEAR`, stated
+beside `_GENOCIDE_REMEMBRANCE_ID`. `_anchor_genocide_remembrance` strips the note wherever
+the Easter-keyed table baked it, in every year, and appends it on April 24 only from 2015;
+before that the day names nothing beyond its own observances (91 April 24s in 1924–2014).
+The maintainer's decision, 2026-12-27.
 
 Its mirror is `dev/observance_ids._DECLINED_SOURCE_HY`: source text the engine deliberately
 does **not** serve (the civil New Year, which sacredtradition.am prints and the 1915
 Tōnats'oyts does not carry at all). Same reasoning — omitting what the source states needs
 declaring, or the omission ratchet stops meaning "unexplained" — and the same equality
-pinning, `HY_DECLINED_DAYS`. Adding to either set requires a write-up in docs §9.
+pinning, `HY_DECLINED_DAYS`. The date-scoped half is `observance_ids.is_declined_on`, keyed
+by id with the first year read from the engine: sacredtradition.am prints the Genocide
+remembrance on every April 24, so its 2001–2014 days are declines, pinned as equalities on
+the days themselves (`DECLINED_BEFORE_FIRST_YEAR_DAYS` in `test_observance_name_raw`, the
+14; `HY_DECLINED_BEFORE_FIRST_YEAR_DAYS` in `test_observance_name_hy_raw`, the 11 the
+Armenian cache samples), and `test_observance` drops them from the source side. Adding to
+any of these requires a write-up in docs §9.
 
 Storing them asserted the modal year's count for every year — the defect that shipped
 41 wrong names. If you add a family to either, run its verifier: MISMATCH and EXTRA must
@@ -1188,7 +1211,7 @@ bundled under `armenian_lectionary/data/`). Build and check locally:
 ```bash
 pip install build twine
 python -m build                       # -> dist/*.whl, dist/*.tar.gz
-python -m zipfile -l dist/*.whl       # confirm every data/*.json is bundled (eleven)
+python -m zipfile -l dist/*.whl       # confirm every data/*.json is bundled (fourteen)
 twine check dist/*
 ```
 

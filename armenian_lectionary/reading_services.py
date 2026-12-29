@@ -19,7 +19,12 @@ that pick its day (``any``: one of them; ``all``: every one; ``none``: not one),
 ``nth`` the occurrence
 where a day reads it twice; the rule with neither is the default. ``extras`` are the
 readings listed again, each after a reading of the day (``after``: citation and occurrence)
-or before them all.
+or before them all; one marked ``last`` only where that reading is the day's last (the
+days of inferred rule IR-26, whose ids are also a day's that reads more after it).
+``psalms`` (3.1.0) are the psalms sung in a service, each a ``psalm_cues.json`` entry
+(``psalm``) sung ``before`` or ``after`` (``where``) one of the day's entries (``at``: its
+citation and its occurrence among the day's entries), picked out by the same conditions
+(:meth:`ReadingServices.psalms_for`).
 
 The ids are the catalog's (``observance_catalog.json``), the service and part ids
 ``service_catalog.json``'s. Both files degrade to empty if absent: every reading then has
@@ -43,11 +48,23 @@ class Assignment:
     part: str | None        # a part id, or None
     hour: int | None        # the hour the book gathers the service at, or None
     basis: str | None = None  # what sets the service: "rubric" (a service word or a
-    #                           stated gathering), "items" (morning-office items before
+    #                           stated gathering), "office_items" (morning-office items before
     #                           the reading, no service word), "default" (no rubric: the
     #                           Liturgy's readings), "reread" (a rubric reading it again)
     #                           or "inferred" (an inferred rule moves it from the service
-    #                           its printed row gives it: IR-16, services.ir16)
+    #                           its printed row gives it, IR-16, services.ir16; gives it
+    #                           one no printed row gives it, IR-17; or reads it again,
+    #                           IR-26)
+
+
+@dataclass(frozen=True)
+class PsalmPlacement:
+    psalm: str              # an entry id of psalm_cues.json
+    service: str
+    part: str | None
+    basis: str              # "rubric", "office_items", "default" or "reread"
+    entry: int              # the place in ``entries`` of the entry it is sung next to
+    where: str              # "before" or "after" it
 
 
 @dataclass(frozen=True)
@@ -79,6 +96,11 @@ class ReadingServices:
         data = data or {}
         self.rules: dict[str, list[dict]] = data.get("rules", {})
         self.extras: list[dict] = data.get("extras", [])
+        self.psalms: list[dict] = data.get("psalms", [])
+        # The placements by the citation of the entry they are sung next to.
+        self._psalms_at: dict[str, list[dict]] = {}
+        for k, x in enumerate(self.psalms):
+            self._psalms_at.setdefault(x["at"][0], []).append({**x, "_order": k})
 
     @classmethod
     def load(cls, path: str = READING_SERVICES_PATH) -> "ReadingServices":
@@ -125,6 +147,8 @@ class ReadingServices:
                 if key not in place:
                     continue
                 anchor = place[key]
+            if x.get("last") and anchor != len(readings) - 1:
+                continue
             after.setdefault(anchor, []).append(
                 Entry(readings.index(x["citation"]), x["citation"], _assignment(x), True))
         result = list(after.get(-1, ()))
@@ -132,6 +156,25 @@ class ReadingServices:
             result.append(e)
             result.extend(after.get(e.index, ()))
         return result
+
+
+    def psalms_for(self, entries: Sequence[Entry],
+                   observance_ids: Iterable[str]) -> list[PsalmPlacement]:
+        """The psalms sung on a day whose :meth:`entries` are ``entries``, in printed order:
+        each placement whose conditions the day's ids meet and whose ``at`` entry the day
+        has."""
+        ids = set(observance_ids)
+        seen: dict[str, int] = {}
+        found = []
+        for j, e in enumerate(entries):
+            nth = seen.get(e.citation, 0)
+            seen[e.citation] = nth + 1
+            for x in self._psalms_at.get(e.citation, ()):
+                if x["at"][1] == nth and _applies(x, ids):
+                    found.append((x["_order"], j, x))
+        found.sort(key=lambda f: f[0])
+        return [PsalmPlacement(x["psalm"], x["service"], x.get("part"), x["basis"], j,
+                               x["where"]) for _, j, x in found]
 
 
 @dataclass(frozen=True)

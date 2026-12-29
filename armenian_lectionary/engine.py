@@ -34,6 +34,8 @@ from .book_names import served_citation, served_head, source_citation
 from .observance_catalog import ObservanceCatalog
 from .observance_name import OBSERVANCE_SEP, ObservanceName
 from . import print_citations as _print_citations
+from .non_scripture_readings import NonScriptureReadings
+from .psalm_cues import PsalmCues
 from .reading_services import ReadingServices, groups, load_catalog
 
 DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -1334,28 +1336,6 @@ _EMBEDDED_FEAST = {
 # Dedicated saint-weekday slots a floating feast displaces (proper only).
 _REPLACE_KS = {"AdvSat", "AdvSatB", "PnSat", "PnJohn", "PnEve"}
 
-# Inferred rule IR-19 (docs/sources/inferred-rules.md; adopted 2026-12-23): the
-# Conception of the Holy Mother of God on a Wednesday is read alone. Its canon closes the
-# Midday with "and then read the day's Book" (p546.015-017), which on a Friday adds the
-# day's pair (a Monday, Tuesday or Thursday is a saints' day: IR-18); the rule limits that
-# rubric on a Wednesday, so the Wednesday's own pair (p546.051-056, 2 Thessalonians 2 and
-# Luke 14.25-27) is not read.
-# Every Dec 9 Wednesday falls in the Fast of St. James of Nisibis (88 in 1924-2532). The
-# print does not name the case; the Antelias and Etchmiadzin calendars for 2020, the
-# Etchmiadzin calendar for 2015, the Armenian Liturgical Companion and the Chashots's
-# list of the weekdays its rubric excepts all read the feast alone, against
-# sacredtradition.am (the pair, 4 of 4 cached years). A Friday keeps the pair.
-_EMBEDDED_ALONE_ON_WEEKDAY = {(12, 9): (2, "IR-19")}
-
-
-def _embedded_inferred_rule(d):
-    """The inferred rule that reads ``d``'s embedded feast alone, or ``None``."""
-    entry = _EMBEDDED_ALONE_ON_WEEKDAY.get((d.month, d.day))
-    if entry is not None and d.weekday() == entry[0]:
-        return entry[1]
-    return None
-
-
 def _embedded_composite(d, tables):
     """Readings for an embedded fixed-feast via the displace/co-celebrate rule,
     or None if its slot is not (yet) resolvable. Returns a list of refs."""
@@ -1365,9 +1345,6 @@ def _embedded_composite(d, tables):
     cs = _movable_coords(d)
     # Saturday, or any dedicated winter saint-weekday slot -> feast displaces it.
     if d.weekday() == 5 or any(ks in cs for ks in _REPLACE_KS):
-        return list(proper)
-    # The feast alone by an inferred rule (IR-19: December 9 on a Wednesday).
-    if _embedded_inferred_rule(d) is not None:
         return list(proper)
     # Otherwise co-celebrate: proper ++ the resolved movable slot's readings.
     slot = _movable_slot_readings(d, tables, with_band=False)
@@ -3658,6 +3635,15 @@ def _readings_refs(readings_list: list, printed: Optional[list] = None,
 # reading_services.py. Both degrade to empty: every reading then has no service.
 _READING_SERVICES = ReadingServices.load()
 _SERVICE_CATALOG = load_catalog()
+# The readings the print appoints that are not scripture, and where (#135); see
+# non_scripture_readings.py. Degrades to empty: no day then serves one.
+_NON_SCRIPTURE_READINGS = NonScriptureReadings.load()
+# The psalms the print has sung in a service (3.1.0, #88); see psalm_cues.py, and
+# reading_services.json's ``psalms`` for where. Degrades to empty: no day then sings one.
+_PSALM_CUES = PsalmCues.load()
+# The day's offices in the order the book reads them, for placing a group only a reading
+# that is not scripture opens (the Sons of Thunder's morning, before its Midday).
+_DAY_ORDER = ("night", "morning", "midday", "evening")
 
 
 def _annunciation_service_order(entries) -> Optional[list]:
@@ -3707,9 +3693,13 @@ def _named(kind: str, sid, language: str):
     return {"id": sid, "name": entry.get(language) or entry.get("en") or sid}
 
 
-def _services(readings_list: list, observance_ids: list, language: str) -> list:
-    """``Services``: the day's readings by the service the printed Տօնացոյց's rubrics
-    read them in, as ``[{"id", "name", "hour", "readings"}]``.
+def _services(readings_list: list, observance_ids: list, language: str,
+              entries: Optional[list] = None) -> tuple:
+    """``(Services, NonScriptureReadings)``. ``Services`` is the day's services as the
+    printed Տօնացոյց's rubrics give them, ``[{"id", "name", "hour", "items"}]``, each
+    service's ``items`` what is read in it, in printed order; ``NonScriptureReadings`` the
+    readings it appoints that are not scripture, ``[{"id", "name", "source"}]``, ``name``
+    in English (:func:`_localize` names them in ``language``).
 
     ``readings_list`` is the served English list (NKJV heads, the print's numbers) whatever
     the response's ``language`` -- the citations ``ReadingsRefs`` carries -- and
@@ -3720,14 +3710,19 @@ def _services(readings_list: list, observance_ids: list, language: str) -> list:
     it (:func:`reading_services.groups`), or on a day the Annunciation joins, the day's own
     order (:func:`_annunciation_service_order`); then one group with ``id``, ``name`` and
     ``hour`` ``None`` holding the readings no rule covers. ``hour`` is the hour the book
-    gathers the service at, or ``None``. Each reading is ``{"index", "part", "basis"}``:
-    ``index`` is its place in ``ReadingsList`` and ``ReadingsRefs``, and a reading the book
-    reads again, in another service or in the same one, is its index appearing again.
-    ``part`` (``{"id", "name"}`` or ``None``) is the named section of the service,
-    ``basis`` what sets the service (``rubric``, ``items``, ``default``, ``reread``, or
+    gathers the service at, or ``None``. Each item is ``{"type", "index", "part",
+    "basis"}``. ``type`` says which list ``index`` points into: ``"reading"``, a place in
+    ``ReadingsList`` and ``ReadingsRefs``, or ``"non_scripture_reading"``, a place in
+    ``NonScriptureReadings`` (:func:`_place_non_scripture`). A reading the book reads
+    again, in another service or in the same one, is its index appearing again. ``part``
+    (``{"id", "name"}`` or ``None``) is the named section of the service, ``basis`` what
+    sets the service (``rubric``, ``office_items``, ``default``, ``reread``, or
     ``inferred`` where inferred rule IR-16 moves the reading or IR-17 gives it a service;
-    ``None`` in the last group)."""
-    entries = _READING_SERVICES.entries(readings_list, observance_ids)
+    ``None`` in the last group). A service only a reading that is not scripture opens is a group whose
+    ``items`` hold only that reading. ``entries``, the day's
+    :meth:`reading_services.ReadingServices.entries`, is computed when not given."""
+    if entries is None:
+        entries = _READING_SERVICES.entries(readings_list, observance_ids)
     found = groups(entries)
     if "annunciation_to_the_virgin" in observance_ids:
         order = _annunciation_service_order(entries)
@@ -3739,13 +3734,134 @@ def _services(readings_list: list, observance_ids: list, language: str) -> list:
         out.append({
             **named,
             "hour": g.hour,
-            "readings": [{"index": e.index,
-                          "part": _named("parts", e.assignment and e.assignment.part,
-                                         language),
-                          "basis": e.assignment and e.assignment.basis}
-                         for e in g.entries],
+            "items": [{"type": "reading",
+                       "index": e.index,
+                       "part": _named("parts", e.assignment and e.assignment.part,
+                                      language),
+                       "basis": e.assignment and e.assignment.basis}
+                      for e in g.entries],
         })
-    return out
+    return out, _place_non_scripture(out, readings_list, observance_ids, language)
+
+
+def _place_non_scripture(services: list, readings_list: list, observance_ids: list,
+                         language: str) -> list:
+    """Put the day's readings that are not scripture into ``services``' ``items``, in
+    place, and return ``NonScriptureReadings``: each reading, ``{"id", "name",
+    "source"}``, in the order they are placed (the catalog's), ``name`` in English.
+
+    A placement (:class:`non_scripture_readings.Placement`) goes into its service's group:
+    right after the first ``reading`` item whose printed citation is its ``after``, or at
+    the head of ``items``, past any reading that is not scripture already placed there. A
+    day with no group for the service gets one, holding only it, in the day's order of
+    offices (``_DAY_ORDER``). One whose ``after`` reading the group does not hold is not
+    placed and not listed: none in 1924-2532 (``tests/test_non_scripture_readings.py``)."""
+    listed = []
+    for p in _NON_SCRIPTURE_READINGS.for_day(observance_ids):
+        group = next((g for g in services if g["id"] == p.service), None)
+        items = group["items"] if group else []
+        at = 0
+        if p.after is not None:
+            anchor = next((k for k, it in enumerate(items) if it["type"] == "reading"
+                           and readings_list[it["index"]] == p.after), None)
+            if anchor is None:
+                continue
+            at = anchor + 1
+        while at < len(items) and items[at]["type"] == "non_scripture_reading":
+            at += 1
+        if group is None:
+            group = {**_named("services", p.service, language), "hour": None, "items": items}
+            services.insert(_new_group_place(services, p.service), group)
+        items.insert(at, {"type": "non_scripture_reading", "index": len(listed),
+                          "part": _named("parts", p.part, language), "basis": p.basis})
+        listed.append(_NON_SCRIPTURE_READINGS.item(p.id, "en"))
+    return listed
+
+
+def _serve_psalms(services: list, readings_list: list, observance_ids: list,
+                  weekday: int, language: str, entries: Optional[list] = None) -> list:
+    """Put the day's psalms into ``services``' ``items``, in place, and return ``Psalms``:
+    each psalm sung, ``psalm_cues.PsalmCues.item``, in the order the items reach them.
+
+    A placement (:meth:`reading_services.ReadingServices.psalms_for`) is sung before or
+    after one of the day's entries, in its service. ``before``: right before that entry's
+    item, or, where only readings that are not scripture stand between it and the head of
+    the group (and psalms already placed there), before those (Easter+28: Ps 96, then the
+    Letter of St. Cyril, then Galatians, p492.039-042). ``after``: right after it, past the
+    psalms already placed after it. A placement whose entry is not in its service's group
+    is not sung: none in 1924-2532 (``tests/test_psalms.py``). A psalm a rubric has sung
+    again (``basis`` ``reread``) is the same entry, so its item has the same ``index``.
+
+    Then inferred rule IR-9 (``docs/sources/inferred-rules.md``): on a weekday of the
+    Nativity fast whose Midday sings no psalm, the weekday's psalm of the other week-long
+    fasts heads the Midday's items, with ``basis`` ``inferred``. Applied here, by the date's
+    weekday, because a kind of day of the Nativity fast (its readings and ids) is not one
+    weekday. Only ``psalm`` items are added: dropping them gives the ``items`` of 3.0.0.
+    ``entries`` are the ones ``services`` was built from (:func:`_services`), computed when
+    not given."""
+    if entries is None:
+        entries = _READING_SERVICES.entries(readings_list, observance_ids)
+    # Each entry's item: a service's reading items are its entries, in order.
+    by_service: dict = {}
+    for j, e in enumerate(entries):
+        by_service.setdefault(e.assignment.service if e.assignment else None, []).append(j)
+    item_of, group_of = {}, {}
+    for g in services:
+        readings = [it for it in g["items"] if it["type"] == "reading"]
+        for j, it in zip(by_service.get(g["id"], ()), readings):
+            item_of[j], group_of[j] = it, g
+    after_placed: set = set()
+    sung: list = []     # (item, psalm id)
+
+    def psalm_item(psalm_id, part, basis):
+        it = {"type": "psalm", "index": None, "part": _named("parts", part, language),
+              "basis": basis}
+        sung.append((it, psalm_id))
+        return it
+
+    for p in _READING_SERVICES.psalms_for(entries, observance_ids):
+        group = group_of.get(p.entry)
+        if group is None or group["id"] != p.service or p.psalm not in _PSALM_CUES:
+            continue
+        items = group["items"]
+        at = next(k for k, it in enumerate(items) if it is item_of[p.entry])
+        if p.where == "before":
+            b = at
+            while b > 0 and items[b - 1]["type"] == "non_scripture_reading":
+                b -= 1
+            if b < at and all(it["type"] == "psalm" for it in items[:b]):
+                at = b
+        else:
+            at += 1
+            while at < len(items) and id(items[at]) in after_placed:
+                at += 1
+        it = psalm_item(p.psalm, p.part, p.basis)
+        if p.where == "after":
+            after_placed.add(id(it))
+        items.insert(at, it)
+    ir9 = _PSALM_CUES.ir9_psalm(observance_ids, weekday)
+    midday = next((g for g in services if g["id"] == "midday"), None)
+    if ir9 and midday and not any(it["type"] == "psalm" for it in midday["items"]):
+        midday["items"].insert(0, psalm_item(ir9, None, "inferred"))
+    # Index by first appearance in the day's order, one per psalm entry (cue): a rubric's
+    # reread of another service's psalm keeps its index; a cue printed again is its own.
+    index: dict = {}
+    placed = {id(it): pid for it, pid in sung}
+    for g in services:
+        for it in g["items"]:
+            if id(it) in placed:
+                it["index"] = index.setdefault(placed[id(it)], len(index))
+    return [_PSALM_CUES.item(pid, language) for pid in index]
+
+
+def _new_group_place(services: list, sid: str) -> int:
+    """Where a new group for service ``sid`` goes: before the first group of an office
+    the day reads later (``_DAY_ORDER``), else before the last, null group, else last."""
+    rank = _DAY_ORDER.index(sid) if sid in _DAY_ORDER else len(_DAY_ORDER)
+    for k, g in enumerate(services):
+        if g["id"] is None or (g["id"] in _DAY_ORDER and _DAY_ORDER.index(g["id"]) > rank):
+            return k
+    return len(services)
 
 
 def _resolve_observance_names(label: str, language: str) -> str:
@@ -3848,8 +3964,10 @@ def _localize(result: dict, language: str) -> dict:
     is structured data -- its ``book``, ``citation``, ``printed`` and ``kind`` stay English
     regardless of ``language``; only its ``alignment`` (built with the response's
     ``language`` by :func:`_readings_refs`) varies. In ``Services`` only the service and part
-    ``name`` are in ``language``, and :func:`_services` sets those. The result always
-    carries a ``Language`` key naming the language its names are in.
+    ``name`` are in ``language``, and :func:`_services` sets those. In
+    ``NonScriptureReadings`` only ``name`` is, set here by id (the print's own words under
+    ``hy``). The result always carries a ``Language`` key naming the language its names
+    are in.
 
     Runs on the SOURCE's book heads, which ``book_names_hy.json`` is keyed on; the NKJV
     rename (:func:`_serve_book_names`) comes after it.
@@ -3868,6 +3986,10 @@ def _localize(result: dict, language: str) -> dict:
         for o in result.get("Observances", ())]
     result["ReadingsList"] = [
         _translate_reading(r, _BOOK_NAMES_HY) for r in result.get("ReadingsList", [])]
+    # Named by id, like the observances: ``id`` and ``source`` do not vary by language.
+    result["NonScriptureReadings"] = [
+        _NON_SCRIPTURE_READINGS.item(x["id"], language)
+        for x in result.get("NonScriptureReadings", ())]
     return result
 
 
@@ -3943,11 +4065,23 @@ def _serve_book_names(result: dict) -> dict:
 # commemoration kept on April 24. The cross-year-validated table keys days by their
 # *liturgical* (Easter-offset) coordinate, so a genocide note baked into one key's
 # label floats onto whatever civil date that coordinate hits in another year. Re-anchor
-# it to April 24: strip it wherever it was baked, and append it iff the date is Apr 24.
+# it to April 24: strip it wherever it was baked, and append it iff the date is Apr 24 of
+# _GENOCIDE_REMEMBRANCE_FIRST_YEAR or later.
 # Resolved through the catalog by id (``_genocide_remembrance``), like _EMBEDDED_FEAST: the
 # literal is the thin-install fallback, kept equal to the current approved_en.
+#
+# The first year is 2015, for the same reason _FIXED_DATE_OBSERVANCES carries one: the
+# martyrs of 1915 were canonized on April 23, 2015, and the observance is their feast as
+# saints. Serving it on an earlier April 24 claims a commemoration of saints in a year the
+# Church had none. Before 2015 the note is still stripped wherever the table baked it and is
+# not appended, though sacredtradition.am prints "Remembrance of the Armenian Genocide
+# (1915)" on every April 24 it publishes, 2001-2014 included -- a declared decline
+# (dev/observance_ids._FIRST_YEAR_DECLINES; docs/observance-name-corrections.md
+# section 9). Readings are unchanged: the martyrs have no proper (docs/sources/
+# unresolved-conflicts.md section 16).
 _GENOCIDE_REMEMBRANCE_ID = "remembrance_of_the_armenian_genocide"
 _GENOCIDE_REMEMBRANCE = "Remembrance of the Holy Martyrs of the Armenian Genocide"
+_GENOCIDE_REMEMBRANCE_FIRST_YEAR = 2015
 
 
 def _genocide_remembrance():
@@ -3958,11 +4092,12 @@ def _anchor_genocide_remembrance(label: str, d: datetime.date) -> str:
     """Return ``label`` with the Genocide Remembrance note anchored to April 24.
 
     The note is a distinct component; drop it wherever the Easter-keyed table baked it (it
-    floats off April 24 in other years) and re-append it only on April 24. Placeholders
-    are deliberately NOT dropped here -- this runs before the overlays that consume them."""
+    floats off April 24 in other years) and re-append it only on April 24, from
+    ``_GENOCIDE_REMEMBRANCE_FIRST_YEAR``. Placeholders are deliberately NOT dropped here --
+    this runs before the overlays that consume them."""
     remembrance = _genocide_remembrance()
     name = ObservanceName.parse(label).without({remembrance})
-    if (d.month, d.day) == (4, 24):
+    if (d.month, d.day) == (4, 24) and d.year >= _GENOCIDE_REMEMBRANCE_FIRST_YEAR:
         name = name.with_tail(remembrance)
     return name.render()
 
@@ -4635,8 +4770,8 @@ def compute_armenian_lectionary(target_date: datetime.date,
     """Return the liturgical day and readings for ``target_date``.
 
     Thin wrapper over :func:`_compute_lectionary` that re-anchors fixed civil-date
-    commemorations (Genocide Remembrance -> April 24) which the Easter-keyed table
-    would otherwise misplace, and re-adds the components a table key shared by several
+    commemorations (Genocide Remembrance -> April 24, from 2015) which the Easter-keyed
+    table would otherwise misplace, and re-adds the components a table key shared by several
     civil years cannot hold: the calendar-position label at the head
     (:func:`_apply_position_label`) and the ``Eve of ...`` note at the tail
     (:func:`_apply_eve_label`).
@@ -4675,12 +4810,17 @@ def compute_armenian_lectionary(target_date: datetime.date,
     "fit"}]``, in the KJV's numbering under ``"en"`` and Nor Ejmiatsin's under ``"hy"``:
     the one key of ``ReadingsRefs`` that varies with ``language``.
 
-    ``Services`` says which service of the day each reading is read in, from the printed
-    Տօնացոյց's rubrics: one group per service, ``{"id", "name", "hour", "readings":
-    [{"index", "part", "basis"}]}``, with ``index`` a place in ``ReadingsList`` and
-    ``ReadingsRefs``. A reading the book reads again («… առաւօտեանն է», "… is the
-    morning's") is its index appearing again; ``ReadingsList`` and ``ReadingsRefs`` list it
-    once. See :func:`_services` and ``docs/sources/tonatsooyts-reading-services.md``.
+    ``Services`` says what is read in each service of the day, from the printed
+    Տօնացոյց's rubrics: one group per service, ``{"id", "name", "hour", "items":
+    [{"type", "index", "part", "basis"}]}``, ``items`` in printed order. An item of
+    ``type`` ``"reading"`` has ``index`` a place in ``ReadingsList`` and ``ReadingsRefs``; a
+    reading the book reads again («… առաւօտեանն է», "… is the morning's") is its index
+    appearing again, and ``ReadingsList`` and ``ReadingsRefs`` list it once. An item of
+    ``type`` ``"non_scripture_reading"`` has ``index`` a place in ``NonScriptureReadings``,
+    the readings the print appoints that are not scripture (#135), by reference only,
+    ``[{"id", "name", "source": {"work", "date"}}]``, ``[]`` on most days. See
+    :func:`_services`, :func:`_place_non_scripture` and
+    ``docs/sources/tonatsooyts-reading-services.md``.
 
     English book heads are the NKJV's ("Romans", "1 John", "Acts"), not the source's
     ("St. Paul's Epistle to the Romans"); see ``book_names.py``. The rename is applied
@@ -4751,6 +4891,8 @@ def compute_armenian_lectionary(target_date: datetime.date,
     # Keyed here to keep the response's key order; built below, from the print's citations.
     result["ReadingsRefs"] = []
     result["Services"] = []
+    result["NonScriptureReadings"] = []
+    result["Psalms"] = []
     # Resolved from the ENGLISH label, before _localize rewrites it for language="hy" --
     # the catalog's reverse index is keyed on English, and the ids must not vary by
     # language (see tests.test_observance_ids.TestObservanceIdsAreLanguageIndependent).
@@ -4762,7 +4904,11 @@ def compute_armenian_lectionary(target_date: datetime.date,
     _serve_print_citations(result)
     # The print's citations (NKJV heads): what every register behind Services is keyed on.
     printed = [served_citation(r) for r in result.get("ReadingsList", [])]
-    result["Services"] = _services(printed, result["ObservanceIds"], language)
+    entries = _READING_SERVICES.entries(printed, result["ObservanceIds"])
+    result["Services"], result["NonScriptureReadings"] = _services(
+        printed, result["ObservanceIds"], language, entries)
+    result["Psalms"] = _serve_psalms(result["Services"], printed, result["ObservanceIds"],
+                                     target_date.weekday(), language, entries)
     aligned = _serve_print_alignment(result, printed)
     result["ReadingsRefs"] = _readings_refs(
         [a.citation if a else p for p, a in zip(printed, aligned)], printed, aligned,
@@ -4909,18 +5055,6 @@ _NOTE_PRESENTATION_ON_BAREKENDAN = (
     "feast's night Gospels (p463.045-047, p466.045-047; our reading of the two "
     "rubrics). Not cross-year validated. Filter on Source/Confidence if you need only "
     "validated readings.")
-
-_NOTE_CONCEPTION_ON_WEDNESDAY = (
-    "Readings by inferred rule IR-19 (docs/sources/inferred-rules.md). The Conception of "
-    "the Holy Mother of God (Dec 9) falls on a Wednesday of the Fast of St. James of "
-    "Nisibis. Its canon (Tonats'oyts First Volume p546) closes the Midday with \"and then "
-    "read the day's Book\" (p546.015-017); by this rule that rubric does not reach a "
-    "Wednesday, and the feast's four proper readings are read alone, without the "
-    "Wednesday's own pair (p546.051-056). Not cross-year validated. Filter on "
-    "Source/Confidence if you need only validated readings.")
-
-# Inferred rule id -> the Note that names it, for the embedded feasts (_EMBEDDED_ALONE_ON_WEEKDAY).
-_NOTE_EMBEDDED_INFERRED_RULES = {"IR-19": _NOTE_CONCEPTION_ON_WEDNESDAY}
 
 _NOTE_PRESENTATION_EVE = (
     "Readings for February 13 by the canon of the Presentation of the Lord (Tonats'oyts "
@@ -5101,11 +5235,6 @@ def _tier_embedded_composite(d):
         return None
     entry = _EMBEDDED_FEAST.get((d.month, d.day))
     feast = _catalog_text(*entry) if entry else "Feast"
-    rule = _embedded_inferred_rule(d)
-    if rule is not None:
-        return _TierResult(label=feast, season="Feast", readings=refs,
-                           source="generative-composite", confidence="inferred-rule",
-                           note=_NOTE_EMBEDDED_INFERRED_RULES[rule])
     return _TierResult(label=feast, season="Feast", readings=refs,
                        source="validated-composite")
 

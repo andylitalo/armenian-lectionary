@@ -51,7 +51,6 @@ feast falls on the day. Registered as a rule, not by date: `apply_easter_week_or
 | The Annunciation on Lazarus Saturday (2001) | the engine adds the Saturday's Midday, Proverbs 14.27-35 and John 11.55-12.11, after the feast's seven, by IR-11 (adopted, kept by default 2026-12-22) | `INFERRED_RULE_ADDITIONS` |
 | The First Sunday after the octave on the Barekendan of the Catechumens (2002, 2005, 2013, 2016) | the site reads the First Sunday's morning Gospel and the Barekendan's Midday; the engine adds the First Sunday's Midday, Isaiah 54.1-13, 1 Timothy 1.1-11 and John 2.1-11, before the Barekendan's, by IR-23 (from 3.0.0) | `INFERRED_RULE_ADDITIONS` |
 | Sts. Gordius, Polyeuctus and Grigoris, named after Cyricus and Julitta or Vahan of Goghtn (all 26 cached, 2001-2026) | the site reads the first-named canon's set; the engine adds their four, Wisdom 2.23-3.8, Isaiah 16.9-12, 2 Corinthians 5.1-5 and Luke 21.12-19 (p461.084-093), after it, by IR-24 (from 3.0.0) | `INFERRED_RULE_ADDITIONS` |
-| The Conception on a Wednesday (2009, 2015, 2020, 2026) | the engine reads the feast's four alone, without the Wednesday's 2 Thessalonians 2.1-17 (the site's numbering; the print's is 2.1–16) and Luke 14.25-27, by IR-19 | `INFERRED_RULE_REMOVALS` |
 
 IR-10 also covers the Presentation on a Sunday after the Nativity, which does not fall in
 2001–2026. The inferred rules are written up in `docs/sources/inferred-rules.md`, and the
@@ -110,8 +109,8 @@ The engine column says what the engine does about each:
 - **kept**: the site's reading is kept on purpose, or the site and the engine agree;
 - **not served**: a gap the engine inherits from the site and still does not fill.
 
-Each row is classed by what 3.0.0 serves. 45 rows: 36 corrected, 2 partly corrected (ST-28,
-ST-40), 4 kept, 3 not served. Grouped rows expand to about 120 day-level
+Each row is classed by what 3.0.0 serves. 45 rows: 37 corrected, 2 partly corrected (ST-28,
+ST-40), 4 kept, 2 not served. Grouped rows expand to about 120 day-level
 differences.
 
 ### 7.1 Readings the site lacks
@@ -123,7 +122,7 @@ differences.
 | ST-03 | The Bun Barekendan | no Myrrhbearers' Gospel | Matthew 27.57-61, the Myrrhbearers' Gospel (p466.045-047) | **corrected in 3.0.0** (#139), where the print gives it, at the morning office by IR-13 (#85's first step) | `apply_bun_barekendan_myrrhbearers`; §1; `unresolved-conflicts.md` §11 and row 14 |
 | ST-04 | The Bun Barekendan, night office | no Gospel of the Crucifixion | an uncited «Աւետարան Խաչելութեան» (p466.039-043); on the later Sundays of Lent, an inference | **not served**: no source to hand cites the passage, the Ճաշոց included | `unresolved-conflicts.md` §11 (#85) |
 | ST-05 | Uncited Myrrhbearers' Gospels on a Sunday: the Theophany (2002, 2008, 2013, 2019); the Presentation; the Second to Sixth Sundays of Lent and Palm Sunday (156 cached days); the Sundays of the Fifty Days; January 5 (2003, 2014, 2020, 2025) | none | an uncited Myrrhbearers' Gospel (p457.028-029, p463.045-047, p466.047-048, p471.047-049, p483.013-015, p550.019-021) | **not served**: uncited. Decided 2026-12-16 that it should be served once its passages are known | #85, #128; `unresolved-conflicts.md` §11 and row 14 |
-| ST-06 | The seven readings that are not scripture | none | named readings: a «Կտակ» (probably a homily), a letter, two Deaths from the Յայսմաւուրք, two prophet readings "not in the Bible", the repose of St. John (p478.028-030, p492.040-041, p512.020-022, p512.064-065, p513.047-049, p516.086-089, p548.084-086) | **not served**, by policy: the reading lists hold scripture only | `tonatsooyts-reading-services.md`, "Readings the print appoints that are not scripture"; #135 |
+| ST-06 | The seven readings that are not scripture | none | named readings: a «Կտակ» (probably a homily), a letter, two Deaths from the Յայսմաւուրք, two prophet readings "not in the Bible", the repose of St. John (p478.028-030, p492.040-041, p512.020-022, p512.064-065, p513.047-049, p516.086-089, p548.084-086) | **corrected in 3.0.0** (#135): served by reference, in `NonScriptureReadings` and as items of type `non_scripture_reading` in `Services`, at the place the print reads each; never in `ReadingsList` or `ReadingsRefs`, which hold scripture only, and their text is not served | `tonatsooyts-reading-services.md`, "Readings the print appoints that are not scripture"; #135 |
 | ST-07 | Gordius, Polyeuctus and Grigoris | never their proper | Wisdom 2.23-3.8, Isaiah 16.9-12, 2 Corinthians 5.1-5, Luke 21.12-19 (p461.084-093) | **corrected in 3.0.0** (#141), by inferred rule IR-24 | #103; `inferred-rules.md`; `INFERRED_RULE_ADDITIONS` |
 | ST-08 | Joined days: Tryphon, the Hyperiqeans and Severianus, Jacoc, Theodoron, Theopemptus, Indes | the first-named canon's set only | each canon its own proper (p461.060-070, p540.011-045, p545.019-029, p548.010-019, p547.026-058) | **kept**: the first-named canon's set, by IR-2 | IR-2; #136 |
 | ST-09 | 2008-01-13 | lacks Colossians 2.8-15 and Luke 2.21 | the octave's five and the Barekendan's three (p459.044-070) | **corrected**, by IR-4 | §3 |
