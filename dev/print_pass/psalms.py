@@ -19,7 +19,7 @@ by its alternatives, the word «սաղմոս» in a hymn). Its columns:
 - ``incipit``: the incipit this row's psalm is cued by (for the Eastertide course, each
   psalm's own);
 - ``printed``: the verse the incipit begins, read by the words (``Psalms 64.2``), a
-  misprinted number read as meant (P1-P11, ``RENUMBERED``) or a verse arak29 words otherwise
+  misprinted number read as meant (P1-P12, ``RENUMBERED``) or a verse arak29 words otherwise
   read by hand (``OVERRIDES``);
 - ``extent``: ``whole`` (the print says «լման ասա», and the Eastertide course and its
   shape on Great Friday night: every psalm of a cue naming several), ``part`` (the print
@@ -77,7 +77,7 @@ BOOK, CODE = "Psalms", "PSA"
 CHASHOTS_ENV = "CHASHOTS_DRAFT"
 CHASHOTS_DEFAULT = os.path.join(os.path.dirname(cli.REPO), "grabar-chashots", "draft")
 
-# A misprinted number, read as meant (the words win: #88's register P1-P11). Keyed by the
+# A misprinted number, read as meant (the words win: #88's register P1-P12). Keyed by the
 # cue's first line; the psalm its words name.
 # Cues whose psalm an inferred rule gives (docs/sources/inferred-rules.md): the cue's first
 # line -> (psalm, note). Decided; the reading-services row's rule is ``inferred``

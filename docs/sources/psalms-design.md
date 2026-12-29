@@ -7,7 +7,7 @@
 > image. The Ճաշոց is private: this file names its lines and quotes at most a few words.
 > Verse numbers are the 1895 Grabar Bible's (arak29), mapped by the words.
 >
-> **Status:** 3.1.0 (unreleased) serves what this note describes; it is built in #167. The
+> **Status:** 3.1.0 (unreleased) serves what this note describes; it is built in #167 and #169. The
 > note records what is served and what was decided, with the reasons. 3.0.0 serves
 > `Services` as one ordered list of items per service; 3.1.0 adds items of `type: "psalm"` to
 > those lists and a top-level `Psalms` they point into. Counts are for 2001–2027 unless they
@@ -408,7 +408,8 @@ How the Ճաշոց's text is read (`dev/print_pass/psalms.py`: `chashots_extent`
 `_sung_end`): where it prints the cue more than once, its most common reading wins. A printing
 whose words do not settle the verses counts only where no printing does, and then the row is
 served at the incipit's verse with `check` `review`. The sung text ends at «մինչեւ» (and at
-«և մինչեւ», "and so on") or at a rubric word; a first run of under four words is the incipit
+«և մինչեւ», "and so on"), at a rubric word, or where the verse's next word is cut off before
+a rubric (Ճաշոց PDF p639.013's «ա.»); a first run of under four words is the incipit
 only, with a refrain or rubric after it.
 
 The print gives only the incipit, so the Ճաշոց is not contradicting it here: it clarifies
@@ -417,14 +418,14 @@ plays in IR-20 and IR-21. Those two were registered as inferred rules because th
 Ճաշոց's excerpts depart from a span the print states. Here the print states no span, so this
 is a sourcing convention, recorded in this doc and in the register's `note`. It is not an
 inferred rule. Of the 580 entries served at a verse, 458 take their bounds from a Ճաշոց
-printing (82 distinct citations), and 154 start or end inside a verse.
+printing (82 distinct citations), and 155 start or end inside a verse.
 
 **p505.035 «Վասն այսորիկ»**, the evening's first psalm on the Wednesday after Pentecost
-(p505.014), is **Ps 44:8**: decided by the maintainer; served from 3.1.0. The words open no
-verse of Ps 44: the 1895 has them first inside 44:3 («… վասն այսորիկ աւրհնեաց զքեզ») and
+(p505.014), is **Ps 44:8**, decided by the maintainer (2026-12-28), served from 3.1.0
+(#169), with `mid_verse` `start` (2026-05-27 sings it). The words open no verse of Ps 44: the 1895 has them first inside 44:3 («… վասն այսորիկ աւրհնեաց զքեզ») and
 again inside 44:8 («… վասն այսորիկ աւծ զքեզ»). The day's own Alleluia sings «Վասն այսորիկ
-էօծ» (p505.024–025), the words of 44:8, and the Ճաշոց sings 44:8 there (Ճաշոց PDF
-p502.038–041, p501.028–031).
+էօծ» (p505.024–025), the words of 44:8, and the Ճաշոց prints the evening's first psalm as 44:8 (Ճաշոց PDF
+p502.038–041) and the Alleluia as 44:8 (p501.028–031).
 
 Set aside: the cue verse only (2.2.0's rule, which drops half of «Պատուական է»'s sung text)
 and the whole psalm everywhere (which would serve 27 verses where one is sung).
@@ -557,7 +558,7 @@ rule, which adds no psalm.
 
 | File | What |
 |---|---|
-| `docs/sources/psalm-cues.tsv` | One row per (printed cue, psalm), and one per marker that is no cue (`check` `declined`, with the reason). Columns: [`docs/README.md`, Register columns](../README.md#register-columns). 896 rows: 645 `auto`, 138 `decided`, 10 `review`, 103 `declined`, none `doubtful`. The 793 served are 580 `verse`, 2 `part` and 211 `whole`; 662 psalms and 131 Մեսեդի. |
+| `docs/sources/psalm-cues.tsv` | One row per (printed cue, psalm), and one per marker that is no cue (`check` `declined`, with the reason). Columns: [`docs/README.md`, Register columns](../README.md#register-columns). 896 rows: 645 `auto`, 139 `decided`, 9 `review`, 103 `declined`, none `doubtful`. The 793 served are 580 `verse`, 2 `part` and 211 `whole`; 662 psalms and 131 Մեսեդի. |
 | `docs/sources/reading-services.tsv` | Its psalm rows (`item` `psalm`), beside the reading rows, so a psalm's service, part, hour and rubric come from the same rules (#88's comment). `at` gives the reading row of the psalm's day and service it is sung by: `before LINE` (the first reading after the cue) or `after LINE` (none follows: the last before it), `LINE` a reading row's line or `RUBRIC of LINE` for a reading a rubric reads again. 777 rows: 738 `rubric`, 21 `office_items`, 8 `carried`, 7 `reread`, 2 `default`, 1 `inferred`. 762 of the 793 served cues are placed; the other 31 are `UNPLACED` (§5). |
 | `armenian_lectionary/data/psalm_cues.json` | The served entries by id (`psalms`: ranges, `printed`, `mid_verse`, alignment per language, kind, extent and cue) and IR-9's weekday psalms (`ir9`: the day-id prefix and the Advent fast's row for each weekday). |
 | `armenian_lectionary/data/reading_services.json` | `psalms`, beside the reading rules, in printed order: `{psalm, service, part, basis, at: [citation, nth], where}`, `psalm` an entry id of `psalm_cues.json`, `at` the served citation of the entry it is sung by and its occurrence among the day's entries, `where` `before` or `after` it, and the conditions (`any`, `all`, `none` on `ObservanceIds`) that pick out the kinds of day that sing it. 805 placements of 758 entries: a cue placed only on printed days no kind of day is paired with is sung on no day. |
