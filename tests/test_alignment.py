@@ -79,8 +79,8 @@ class TestTheResponse(unittest.TestCase):
     def test_every_entry_carries_the_new_keys(self):
         for lang in ("en", "hy"):
             for ref in _day("2026-04-05", lang)["ReadingsRefs"]:
-                self.assertEqual(list(ref), ["book", *SPAN, "citation", "printed", "kind",
-                                             "ranges", "mid_verse", "alignment"])
+                self.assertEqual(list(ref), ["book", *SPAN, "citation", "printed", "correction",
+                                             "kind", "ranges", "mid_verse", "alignment"])
                 for a in ref["alignment"]:
                     self.assertEqual(tuple(a), RANGE_KEYS)
 

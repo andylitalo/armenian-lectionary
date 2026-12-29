@@ -210,7 +210,9 @@ class TestEtchmiadzinReadsMatthew24AtTheEvening(unittest.TestCase):
             self.assertIn({"type": "reading", "index": 5,
                            "part": {"id": "blessing_of_the_fields",
                                     "name": "Blessing of the Fields"},
-                           "basis": "rubric"}, readings_of(evening), d)
+                           "basis": "rubric"},
+                          [{k: x[k] for k in ("type", "index", "part", "basis")}
+                           for x in readings_of(evening)], d)
             # Served only there: the morning and Midday read the feast's other readings.
             self.assertEqual([g["id"] for g in r["Services"]
                               if 5 in {x["index"] for x in readings_of(g)}], ["evening"], d)
