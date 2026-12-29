@@ -58,6 +58,10 @@ on two leaves bound out of order ([`scan-pages.md`](scan-pages.md)).
 | IR-26 | On IR-18's days (a feast of the Mother of God on a Saturday, or December 9 on a Monday, Tuesday or Thursday) the Midday reads the feast's morning readings again | adopted 2026-12-27; changes no reading, only `Services` (521 days in 1924–2532; 2,348 readings read again) |
 | IR-27 | In the week an eight-week Holy Cross interval adds, the Wednesday and Friday read the Assumption's fourth-week pair | **proposed** 2026-12-27; changes nothing served (the validated table already reads it on 348 days in 1924–2532); Antelias 2021 and 2022 and Constantinople 2021 read it |
 | IR-28 | Great Thursday's Absolution opens with Ps 50: the unnumbered «Սաղ. թիւ, Ողորմեա ինձ աստուած» (p474.093) is 50:3 | adopted 2026-12-27; a psalm, no reading (609 days in 1924–2532, 27 in 2001–2027), `basis: "inferred"` |
+| IR-29 | The Sunday morning office reads one Myrrhbearers' Gospel, by the tone: `Mode.Number % 4` 1 John, 2 Luke, 3 Mark, 0 Matthew | adopted 2026-12-27; an `office_gospel` item, never a reading; 30,558 Sundays in 1924–2532, the other 1,218 (Easter, the Bun Barekendan) cite it as a reading |
+| IR-30 | On the Sundays of Lent, Matthew's burial part is 27.57–61, the Bun Barekendan's (the Ժամագիրք prints no Matthew burial) | adopted 2026-12-27; 609 Sundays in 1924–2532 (Easter−21) |
+| IR-31 | Pentecost keeps the Fifty Days' form of the Myrrhbearers' Gospel, the resurrection part | adopted 2026-12-27; 609 Sundays in 1924–2532 (Luke 24.1–12) |
+| IR-32 | The Healing Gospel gives way to any morning Gospel the Տօնացոյց prints for the day, and on the feasts of the Cross (not the Church's); on the dominical feasts it is printed | adopted 2026-12-27 (#128); 11,356 Sundays in 1924–2532 rest on it (502 in 2001–2027); the item keeps `basis: "rubric"` |
 
 Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
@@ -68,7 +72,10 @@ date reads which of the Nativity fast's numbered sets, and changes no reading. [
 decides where the weekly fast is marked, and changes no reading. [IR-9](#ir-9) decides
 which psalm the Midday sings, and [IR-28](#ir-28) which psalm opens the Absolution; neither
 changes a reading. [IR-27](#ir-27) is proposed,
-not adopted, and records a placement the validated table already serves.
+not adopted, and records a placement the validated table already serves. [IR-29](#ir-29) to
+[IR-31](#ir-31) choose the Sunday morning office's Myrrhbearers' Gospel, and
+[IR-32](#ir-32) where the Healing Gospel gives way; both are served as `office_gospel`
+items, never as readings, and change no reading.
 
 
 ## Reading order: the order of the offices
@@ -2366,3 +2373,233 @@ as the register's adopted rules do, or keep their labels until #81, as IR-12's d
 
 **Status.** Proposed, 2026-12-27. Not adopted: the maintainer decides, and nothing served
 changes.
+
+## The Sunday office Gospels (#85, #128), decided 2026-12-27
+
+The Ժամագիրք (the Book of Hours, Jerusalem, 1915) is cited here by the scan page and line
+of the same PDF as the Տօնացոյց (scans 179–452), `pNNN.LLL`. Its line numbers are those of
+the research OCR (`grabar-ocr/runs/zhamagirk_survey/root/data/verified_lines`: two engines,
+no reviewed layout), so a line id may move by a line or two if that layout is reviewed. The
+register is [`office-gospels.tsv`](office-gospels.tsv); the shape served is in
+[`tonatsooyts-reading-services.md`](tonatsooyts-reading-services.md#the-sunday-office-gospels).
+
+<a id="ir-29"></a>
+
+### IR-29. The Sunday morning office reads one Myrrhbearers' Gospel, chosen by the tone
+
+**Rule.** Every Sunday, the morning office reads one of the four Myrrhbearers' Gospels the
+Ժամագիրք prints (p278.001–283.013), after its «Հարց». It is chosen by `Mode.Number % 4`:
+1 John (ԱՁ, ԳՁ), 2 Luke (ԱԿ, ԳԿ), 3 Mark (ԲՁ, ԴՁ), 0 Matthew (ԲԿ, ԴԿ).
+
+**Why it is not printed.** The Ժամագիրք prints the four one after another: Matthew
+(p278.038–279.060), Mark (p279.061–280.055), Luke (p280.056–281.053) and John
+(p281.054–283.013). It does not say which one is read on a Sunday, nor that all four are.
+The Տօնացոյց names one Gospel on only two days, in their canons.
+
+**Basis in the book.**
+- Easter is always ԱՁ, and its canon reads John: «Իւղաբերից աւետարան Յովհ. յետին փոխն է.
+  Ի. 1 … վ. 18» (p483.010–012).
+- The Bun Barekendan is set to ԴԿ: «փոխեա զձայնն ՚ի վերջ. դկ.» (p466.016–017), and its
+  Blessing is «Ահ. դկ.» (p466.044). Its canon reads Matthew: «Իւղաբերից աւետարան Մատթ. ԻԷ.
+  57 … վ. 61» (p466.045–046).
+- The Ժամագիրք labels the Healing Gospels with the same tone pairs, in the same order:
+  Matthew ԲԿ ԴԿ, Mark ԲՁ ԴՁ, Luke ԱԿ ԳԿ, John ԱՁ ԳՁ (p304.013–306.013). It labels the
+  night office's Rest and Crucifixion Gospels the same way (p213–224).
+- The Easter procession reads the four burial Gospels under the tones of its hymns: John
+  under ԱՁ, Luke under ԱԿ, Mark under ԲՁ, Matthew under ԲԿ (p483.034–047).
+- Easter and the Bun Barekendan each read one Gospel, not four, and each reads the one its
+  tone gives.
+- Three canons say the Gospel is read when their feast falls on a Sunday: «Իսկ թէ ՚ի
+  կիւրակէի հանդիպի, Իւղաբերից աւետարանն կարդասցեն» (Theophany, p457.028–029; the
+  Presentation, p463.045–047; January 5, p550.019–021). Each says the Myrrhbearers' Gospel is read, without naming the Evangelist.
+
+**Precedent outside the book.**
+- The 2016 Etchmiadzin Ժամագիրք (PDF p.174 onward) states the rule by tone.
+- The Companion shows these Gospels only for the Sundays of 2026-12-13 to 2027-01-31:
+  - It gives the same Evangelist on all 7 Sundays where it serves one.
+  - It serves none on 2027-01-10, the Theophany octave's fifth day, where the rule reads
+    John.
+  - It reads Matthew as 27.57–28.20; the print's Matthew is 28.1–20
+    (`tonatsooyts-reading-services.md`).
+
+**Applies to.** Every Sunday: 31,776 in 1924–2532 and 1,408 in 2001–2027.
+- 30,558 serve one as an `office_gospel` (1,354 in 2001–2027): John 6,924, Luke 7,961,
+  Mark 8,141, Matthew 7,532 (2001–2027: 306, 353, 361, 334).
+- The other 1,218 (54) are Easter and the Bun Barekendan. There the canon cites the
+  Gospel, and it is served as a reading already. 24 of those Bun Barekendans are also the
+  Presentation (IR-7).
+- By form: whole 22,641, burial 3,654, resurrection 4,263 (2001–2027: 1,003, 162, 189).
+
+**Applied.** `armenian_lectionary/office_gospels.py` (`OfficeGospels.for_sunday`) reads
+`office_gospels.json`'s `myrrhbearers` map, which `dev/print_pass/office_gospels.py` writes
+from the register.
+- Each item is `{type: "office_gospel", index, part: null, basis: "inferred"}`.
+- It is the first item of the day's `morning` group, with two exceptions:
+  - On January 5 and 6 the print reads it after the day's first morning Gospel
+    (p550.015–021, p457.022–029).
+  - January 13 prints no Sunday rubric, but its morning runs in January 6's order
+    (p459.046–058), so it follows January 6.
+  - Against the psalms (`Psalms`): on January 6 the refrain the Sunday clause follows,
+    «Ի վայելչութիւն սրբոց» (p457.026–027), is the morning song's; the psalm Ps 109.3 is
+    sung later, before Matthew 1.1–17 (p457.045–046). On January 13 Ps 109.3 follows the
+    morning song directly (p459.058–059). On both days the item comes before Ps 109.3's.
+- `ReadingsList` and `ReadingsRefs` do not change.
+- Pinned by `tests/test_office_gospels.py` (`test_the_tone_chooses_the_evangelist`,
+  `test_the_counts`).
+
+**Would confirm or overturn.**
+- A rubric of the 1915 Ժամագիրք or Տօնացոյց that names the Sunday's Myrrhbearers' Gospel
+  otherwise, or says all four are read.
+- A Mother See calendar or Ժամագիրք that reads another Evangelist on an ordinary Sunday.
+
+**Status.** Adopted by the maintainer, 2026-12-27 (#85).
+
+<a id="ir-30"></a>
+
+### IR-30. Matthew's burial part on the Sundays of Lent is 27.57–61
+
+**Rule.** On the Sundays of Lent the office reads only the burial part of the Myrrhbearers'
+Gospel (printed, below). Matthew's burial part is 27.57–61, the Bun Barekendan's
+(p466.045–046), on every Sunday of Lent that reads Matthew. In the Fifty Days Matthew is
+read in full, 28.1–20.
+
+**What is printed.**
+- The burial-only form: «Ի մեծ պահոց կիւրակէսն՝ Իւղաբերից աւետարան՝ զթաղմանն միայն
+  կարդա» (p466.047–048). On Palm Sunday: «Իւղաբերից աւետարան՝ զթաղմանն միայն, որպէս ՚ի
+  յանցեալ կիւրակէս» (p471.047–049).
+- The resurrection part in the Fifty Days: «Յայս յինանց կիւրակէս Իւղաբերից աւետարան՝ երեք
+  գլխոց յետին փոխն կարդա, և զՄատթէոսինն՝ լման» (p483.013–015).
+- Mark's, Luke's and John's two parts are each two paragraphs in the Ժամագիրք. The burial
+  paragraph ends on a centred, paragraph-final line, and the resurrection opens flush left
+  with a large initial:
+  - Mark: 16.1 «եկեսցեն եւ օծցեն զնա։» (p280.027), then «Եւ ընդ առաւօտս» (p280.028).
+  - Luke: p281.014, then «Բայց ի միաշաբաթուն» (p281.015).
+  - John: p282.012, then «Եւ ի միաշաբաթոջն» (p282.013).
+- The Տօնացոյց divides Mark the same way. Its Easter procession reads Mark 15.42–16.1 among
+  the burial Gospels (p483.043–045), and its resurrection reading is Mark 16.2–8
+  (p483.029–031, p484.033–034, p485.012–013).
+
+**Why it is not printed.** The Ժամագիրք's Matthew is the resurrection only, headed «Վասն
+յարութեան» (p278.046–047). It prints no Matthew burial. Only the Bun Barekendan's canon
+gives one.
+
+**Basis in the book.** The Bun Barekendan's 27.57–61 is the only burial part the print gives
+for Matthew. It is read on the first Sunday of the season that «Ի մեծ պահոց կիւրակէսն»
+opens.
+
+**Precedent outside the book.**
+- Matthew: the Easter procession's Matthew is 27.57–66 (p483.047–048), a longer burial
+  reading. It is not followed.
+- Mark, not part of this rule: the 2016 Etchmiadzin Ժամագիրք divides Mark 15.42–47 |
+  16.1–8. That departs from both 1915 books, and the 1915 division is served.
+
+**Applies to.** The Fifth Sunday of Lent (Easter−21): 609 Sundays in 1924–2532, 27 in
+2001–2027.
+
+**Applied.** The register's row `myrrhbearers_matthew_burial`, whose `source` is
+`tonatsooyts`. Pinned by `tests/test_office_gospels.py` (`test_the_spans_follow_the_1915_book`,
+`test_the_sundays_of_lent_read_the_burial`).
+
+**Would confirm or overturn.** A print that reads the Easter procession's 27.57–66, or
+another Matthew passage, on a Lenten Sunday.
+
+**Status.** Adopted by the maintainer, 2026-12-27.
+
+<a id="ir-31"></a>
+
+### IR-31. Pentecost keeps the Fifty Days' form
+
+**Rule.** Pentecost (Easter+49) reads the resurrection part of the Myrrhbearers' Gospel, as
+the Sundays of the Fifty Days do. Pentecost is ԱԿ, so it reads Luke 24.1–12.
+
+**Why it is not printed.** The form is given at Easter, «Յայս յինանց կիւրակէս», "on these
+Sundays of the Fifty" (p483.013). The print does not say whether Pentecost, the fiftieth
+day, is one of them, and Pentecost's canon names no Myrrhbearers' Gospel.
+
+**Basis in the book.** The Bun Barekendan's general rubric keeps the movable cycle until the
+first Sunday after Pentecost: «Այլեւ աստի մինչեւ ՚ի Հոգւոյ Գալստեան առաջին կիւրակէն՝
+ամենայն եդեալքդ, այսինքն տօնք, հարցք, միջոցք, եւ ձայնք, են միշտ անշարժք» (p466.075–077).
+Pentecost falls inside that span, and so does the Fifty Days' form.
+
+**Precedent outside the book.** The Etchmiadzin Օրացոյց starts the whole form on the first
+Sunday after Pentecost: «(Յօրէս ցԲուն Բարեկենդան զԻւղաբերից Աւետարանն զԹաղմանն եւ
+զՅարութեանն միասին ընթեռնուլ)», "from today until the Bun Barekendan, read the burial and
+the resurrection together". It prints this on 2013-05-26, 2023-06-04 and 2027-05-23. So
+Pentecost, the Sunday before, is not yet in the whole form.
+
+**Applies to.** 609 Sundays in 1924–2532, 27 in 2001–2027.
+
+**Applied.** `office_gospels.FIFTY_DAYS = (0, 49)`. Pinned by `tests/test_office_gospels.py`
+(`test_pentecost_keeps_the_fifty_days_form`).
+
+**Would confirm or overturn.** A Pentecost rubric naming the whole Gospel or the burial
+part; a Mother See Ժամագիրք or calendar that starts the whole form on Pentecost.
+
+**Status.** Adopted by the maintainer, 2026-12-27.
+
+<a id="ir-32"></a>
+
+### IR-32. The Healing Gospel gives way to the day's morning Gospel and on the feasts of the Cross
+
+**Rule.** The Healing Gospel is read on a Sunday after Psalm 112, chosen by the tone, as the
+Ժամագիրք prints. It is not read where:
+- the Տօնացոյց prints a morning Gospel for the day; that Gospel is read in its slot;
+- the day is a dominical feast;
+- the day is a feast of the Cross.
+
+The feasts of the Church are not among these.
+
+**What is printed.**
+- «Յաւուրս կիւրակէից աստ ընթերցեալ լինի աւետարան բժշկութեան։ Եւ ի տօնս տէրունականս
+  սաղմոսք և գիրք և աւետարանք ըստ ցուցակին» (Ժամ. p304.010–012): on Sundays the Healing
+  Gospel is read here, and on the dominical feasts the psalms, readings and Gospels of the
+  index are read instead.
+- The dominical feasts are the Ժամագիրք's list (p232.064–070).
+- The night office names the feasts of the Cross beside them: «Ի հանդիսի տէրունիս կամ ի
+  տօնս խաչի» (p216.010; p204.042).
+
+**What is inferred.**
+- That a morning Gospel the Տօնացոյց prints for any day (an octave day, a Lenten Sunday's
+  Psalm 112 and Gospel, a saint's Sunday) takes the same slot. The rubric says only "on
+  the dominical feasts".
+- That the feasts of the Cross count with the dominical feasts here, as they do in the night
+  office, while the Church's feasts, which the list's Մաղթանք names with the Cross's
+  (p232.070), do not.
+
+**Basis in the book.**
+- Psalm 112 is sung «յառաջընթաց աւետարանին», "before the Gospel" (p303.052–053), so the
+  office has one Gospel slot after it.
+- Where the Տօնացոյց gives the morning a psalm and a Gospel, as on the Sundays of Lent
+  («Սաղ. ՃԺԲ. … Աւետարան Ղուկ. Դ. 42», p467.062–065), that is the slot's Gospel.
+
+**Precedent outside the book.** None found that states it. The Companion differs:
+- On 2027-01-17 it reads Matthew's Healing Gospel beside the Տօնացոյց's morning Gospel
+  (Luke 4.14–30).
+- On 2027-01-10, which has a morning Gospel (John 1.18–28), it shows no office Gospel at
+  all.
+
+**Applies to.** In 1924–2532, 16,317 Sundays have no Healing Gospel:
+- 4,961 are dominical or Cross feasts. Every one of them also has a morning Gospel, so the
+  feast lists alone withhold nothing.
+- The other 11,356 rest on the morning Gospel alone: Lent 3,654, the Fifty Days 3,045,
+  others 4,657.
+
+In 2001–2027: 722 Sundays, 220 of them feasts, and 502 others (162, 135, 205).
+
+**Applied.** `OfficeGospels.for_sunday`: no Healing Gospel where the morning group has an
+item of type `reading` whose `ReadingsRefs[].kind` is `gospel` (other than the day's
+Myrrhbearers' citation), or where the day's ids meet `healing_yields_to`
+(`dev/print_pass/office_gospels.DOMINICAL`, `CROSS`).
+- The item, where served, keeps `basis: "rubric"`: it is served only where the printed
+  rubric reads it and nothing takes its slot.
+- The register's Healing rows name IR-32 in `rules`.
+- Pinned by `tests/test_office_gospels.py` (`test_the_healing_gospel_gives_way`, with the
+  yield above).
+
+**Would confirm or overturn.**
+- A rubric that reads the Healing Gospel beside a printed morning Gospel.
+- A calendar of a Mother See that does so on a Sunday with its own morning Gospel.
+- A rubric that names the Church's feasts, or leaves out the Cross's, for the Healing
+  Gospel.
+
+**Status.** Adopted by the maintainer, 2026-12-27 (#128).

@@ -1,4 +1,4 @@
-"""The psalms (3.1.0, issue #88; the design is PR #152).
+"""The psalms (3.1.0, issue #88; the design is docs/sources/psalms-design.md).
 
 ``docs/sources/psalm-cues.tsv`` is the register of the print's psalm and Մեսեդի cues, and
 ``armenian_lectionary/data/psalm_cues.json`` its projection (``python -m
@@ -64,11 +64,13 @@ def compute(d, language="en"):
 
 
 def items(r, service):
-    """``[(type, citation)]`` of a group's items: the reading's or the psalm's citation."""
+    """``[(type, citation)]`` of a group's items: the reading's or the psalm's citation.
+    A Sunday's ``office_gospel`` items (``tests/test_office_gospels.py``) are left out."""
     lists = {"reading": r["ReadingsList"], "psalm": [p["citation"] for p in r["Psalms"]],
              "non_scripture_reading": [x["id"] for x in r["NonScriptureReadings"]]}
     g = next(g for g in r["Services"] if g["id"] == service)
-    return [(it["type"], lists[it["type"]][it["index"]]) for it in g["items"]]
+    return [(it["type"], lists[it["type"]][it["index"]]) for it in g["items"]
+            if it["type"] != "office_gospel"]
 
 
 def psalms_of(r, service):
@@ -357,7 +359,7 @@ class TestTheResponse(unittest.TestCase):
 
 
 class TestTheSampleDays(unittest.TestCase):
-    """The design's sample days (PR #152's design, "The sample days in 3.1.0")."""
+    """The design's sample days (docs/sources/psalms-design.md, "The sample days in 3.1.0")."""
 
     def test_an_ordinary_sunday(self):
         r = compute(datetime.date(2026, 10, 18))
@@ -431,15 +433,32 @@ class TestReviewFixes(unittest.TestCase):
         self.assertIn("Psalms 18.5", served)
         self.assertIn("Psalms 70.9", served)
 
+    def test_the_evening_psalm_of_p505_is_44_8(self):
+        # «Վասն այսորիկ» (p505.035-036) fits 44:3 and 44:8; the day's Alleluia reads
+        # «Վասն այսորիկ էօծ» (p505.024-025), and the Ճաշոց prints the evening's first
+        # psalm as 44:8 (PDF p502.038-041). The maintainer's decision, 2026-12-28.
+        r = next(r for r in _register() if r["id"] == "p505.035-036#1")
+        self.assertEqual((r["citation"], r["mid_verse"], r["kjv"], r["ne"], r["check"]),
+                         ("Psalms 44.8", "start", "PSA 45:7", "PSA 44:8", "decided"))
+        cues = PsalmCues.load()
+        en = cues.item("p505.035-036#1", "en")
+        hy = cues.item("p505.035-036#1", "hy")
+        self.assertEqual((en["citation"], en["mid_verse"]), ("Psalms 44.8", ["start"]))
+        self.assertEqual([(a["usfm"], a["start_chapter"], a["start_verse"])
+                          for a in en["alignment"]], [("PSA", 45, 7)])
+        self.assertEqual([(a["usfm"], a["start_chapter"], a["start_verse"])
+                          for a in hy["alignment"]], [("PSA", 44, 8)])
+
 
 class TestRereadsAndTheCarriedPsalms(unittest.TestCase):
 
     def test_a_reread_psalm_keeps_its_index(self):
         # The Assumption's Midday: «Սաղմոս եւ գիրք առաւօտեանն է» (p523.043-044).
         r = compute(datetime.date(2026, 8, 16))
-        g = {g["id"]: g for g in r["Services"]}
-        morning = g["morning"]["items"][0]
-        midday = g["midday"]["items"][0]
+        g = {g["id"]: [it for it in g["items"] if it["type"] != "office_gospel"]
+             for g in r["Services"]}      # a Sunday: its office Gospels left out
+        morning = g["morning"][0]
+        midday = g["midday"][0]
         self.assertEqual((morning["type"], midday["type"]), ("psalm", "psalm"))
         self.assertEqual(midday["index"], morning["index"])
         self.assertEqual(midday["basis"], "reread")
