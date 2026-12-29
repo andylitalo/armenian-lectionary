@@ -1,4 +1,4 @@
-"""The psalms (3.1.0, issue #88; the design is PR #152).
+"""The psalms (3.1.0, issue #88; the design is docs/sources/psalms-design.md).
 
 ``docs/sources/psalm-cues.tsv`` is the register of the print's psalm and Մեսեդի cues, and
 ``armenian_lectionary/data/psalm_cues.json`` its projection (``python -m
@@ -359,7 +359,7 @@ class TestTheResponse(unittest.TestCase):
 
 
 class TestTheSampleDays(unittest.TestCase):
-    """The design's sample days (PR #152's design, "The sample days in 3.1.0")."""
+    """The design's sample days (docs/sources/psalms-design.md, "The sample days in 3.1.0")."""
 
     def test_an_ordinary_sunday(self):
         r = compute(datetime.date(2026, 10, 18))
