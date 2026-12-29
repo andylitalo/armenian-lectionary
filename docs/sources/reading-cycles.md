@@ -203,8 +203,8 @@ section's Easter date:
 - one is a misprint. Section Դ (Easter March 25) prints «երեք» "three" weeks after the
   Assumption (p565.030–031). Its own Sundays make four: a Fourth Sunday on September 2 that
   is not the Barekendan (p565.036) and a Fifth, the Barekendan of the Holy Cross fast, on
-  September 9 (p565.050). It is not in
-  [`../verification/tonatsooyts-errata.md`](../verification/tonatsooyts-errata.md) (§9).
+  September 9 (p565.050). It is registered in
+  [`../verification/tonatsooyts-errata.md`](../verification/tonatsooyts-errata.md) §2.
 
 Where a section states no length, the column gives the computed one. Section Ք covers
 January and February of a leap year with Easter April 25 only.
@@ -725,8 +725,9 @@ Read on no day:
 
 1. **Section Դ's Assumption interval** (§1.5). The print says three weeks (p565.030–031);
    the section's own Sundays and the dates make four, and the engine reads four. The
-   misprint is not registered in
-   [`../verification/tonatsooyts-errata.md`](../verification/tonatsooyts-errata.md).
+   misprint is registered in
+   [`../verification/tonatsooyts-errata.md`](../verification/tonatsooyts-errata.md) §2
+   (2026-12-29).
 2. **The book-wide text at p597.020 and p605.063** reads «տասն» where the image has
    «քսան». The correction belongs to grabar-ocr's text, outside this repository.
 3. **1 Timothy 3.14-16 and a 19th lesson** (§3.3). The print and the engine do not settle

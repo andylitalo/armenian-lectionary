@@ -109,16 +109,20 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   and 7,308 psalm entries (324), decided numbers on 3,045 (135), and inferred ones, which
   make the item `inferred`, on 1,827 (81). `Basis` lists the day's cases from
   `docs/sources/basis-cases.tsv`: 61,137 days (2,700) have one, a `rule` entry on 57,767
-  (2,560), a `print` entry on 4,108 (184) and a `conflict` entry on 5,755 (245); the
+  (2,560), a `print` entry on 4,282 (192) and a `conflict` entry on 5,755 (245); the
   other 161,297 days (7,161) are served from the print alone, `"Basis": []`. Every
-  adopted inferred rule that bears on a served day is now named on it, including the eight
-  the response never named: IR-2 (3,184 days), IR-12 (356), IR-15 (7,917), IR-18 (521),
-  IR-20 and IR-21 (609 each), IR-22 (2,433) and IR-25 (12,169, and its printed tier on
-  1,626).
-- `docs/sources/basis-cases.tsv`, the register of the cases a `Basis` entry names (67:
-  5 `print`, 43 `rule`, 19 `conflict`), each with its lines, its days in 1924–2532 and its
-  explanation (English; the Armenian is to come, and `hy` serves the English with
-  `text_language: "en"`), projected to `armenian_lectionary/data/basis_cases.json` by
+  adopted inferred rule that bears on a served day is now named on it (but IR-0 and IR-6,
+  on which no served day rests), including the eight the response never named: IR-2
+  (3,184 days), IR-12 (356), IR-15 (7,917), IR-18 (521), IR-20 and IR-21 (609 each), IR-22
+  (2,433) and IR-25 (12,340, every tier but its printed first, which is a `print` entry on
+  1,626, and including tier 4, the weekly fast a Barekendan keeps, on 171).
+- **The `Basis` texts are English only in 3.1.0.** No case has its Armenian text yet:
+  under `language="hy"` every `Basis` entry serves the English `text`, with
+  `"text_language": "en"`. Nothing is machine-translated. Every other key of the entry is
+  the same in both languages.
+- `docs/sources/basis-cases.tsv`, the register of the cases a `Basis` entry names (69:
+  6 `print`, 44 `rule`, 19 `conflict`), each with its lines, its days in 1924–2532 and its
+  explanation (English only: its `hy` column is empty in 3.1.0), projected to `armenian_lectionary/data/basis_cases.json` by
   `python -m dev.print_pass.basis` (`--check`, `--counts`, `--days`).
 - `docs/sources/second_volume_feast_rows.tsv`: the Second Volume's printed row for
   February 14, April 7, September 8, November 21, December 9, 23 and 29 in each year type

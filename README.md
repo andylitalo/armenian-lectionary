@@ -874,9 +874,10 @@ Each `Basis` entry names a **case**, a row of
   withholds) appear only where they have something to say.
 - `lines` start from the case's own and add the day's, such as the Second Volume row of
   the year's type.
-- `text` is in `language`. Where a case has no Armenian text yet, the response under
-  `hy` serves the English and adds `"text_language": "en"`; it never serves a machine
-  translation.
+- `text` is in `language` where the case has a text in it. **In 3.1.0 no case has its
+  Armenian text yet**: under `hy` every entry serves the English `text` and adds
+  `"text_language": "en"`. It never serves a machine translation. When a case gains its
+  Armenian, its `hy` entries drop `text_language`.
 - At most one case of a rule a day, so an item's `rules` join to `Basis` by `rule`.
   Entries come in a fixed order: `print`, `rule` by rule number, `conflict`.
 - A day served from the print alone has `"Basis": []`: its items cite their lines. An

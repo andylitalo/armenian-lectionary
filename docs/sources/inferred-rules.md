@@ -2085,7 +2085,7 @@ Dates are the days read.
 | November 21 in Advent's first week | the fast stands | ✓ 2014, 2016, 2017, 2022–2025 | ✓ 2022–2025 | — | ✓ | ✗ 2025-11-21 | ✓ tier 1 |
 | December 9 in St. James's fast (88 on a Wed) | the fast stands | ✓ 2014, 2015, 2019, 2020, 2024–2026 | ✓ 2020, 2024–2026 | — | ✓ | ✗ 2025-12-09, 2026-12-09 | ✓ tier 1 |
 | A saint's day in a fast week | the saint does not lift it | — | — | — | — | ✓ 2025-12-11 | ✓ tier 4 |
-| The Eve of the Fast of Nativity on a Wed/Fri (171) | a Barekendan | — | ✓ 2023-12-29 | — | ✓ | — | ✓ tier 4 |
+| The Eve of the Fast of Nativity on a Wed/Fri (171; `Basis` `IR-25.barekendan-keeps-fast`) | a Barekendan | — | ✓ 2023-12-29 | — | ✓ | — | ✓ tier 4 |
 
 **The Companion.** Read one page at a time on 2026-12-24 (each page carries a "Feast of
 the Lord" tag, a "Fast lifted" tag, and a fortnight strip with a dot under each fast day):

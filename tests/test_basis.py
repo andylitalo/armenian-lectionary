@@ -10,7 +10,8 @@ their explanations are ``docs/sources/basis-cases.tsv``, projected to
 ``inferred-rules.md``'s table and every ``rules`` column, and its projection.
 ``TestEveryDay`` sweeps every day of 1924-2532 (English) and 2001-2027 (Armenian) once, in
 parallel: the shape, the status rule, one case per rule, every inferred-rule day and every
-rule of an item named in ``Basis``, the Healing Gospel's IR-32, each case's ``days``, and
+rule of an item named in ``Basis``, the Healing Gospel's IR-32, each case's ``days`` (and
+that a case a finder yields is served on its finder's days only), and
 that dropping ``Basis`` and the new keys gives the responses ``main`` served before the
 build (``tests/data/basis_prebuild_digests.json``). ``TestThinInstalls`` and
 ``TestTheDays`` pin the degraded installs and the design's five days.
@@ -201,19 +202,48 @@ def check_day(d: datetime.date, r: dict, cases: BasisCases, language: str) -> li
     return out
 
 
+_FINDERS = engine._BASIS_FINDERS
+
+
+def _recording(found: list):
+    """``engine._BASIS_FINDERS``, each recording the cases it yields in ``found``."""
+    def wrap(finder):
+        def recorded(day):
+            out = list(finder(day))
+            found.extend(f.case for f in out)
+            return iter(out)
+        return recorded
+    return tuple(wrap(f) for f in _FINDERS)
+
+
 def sweep_year(args):
+    """A year's ``(days, problems, digest, by_finder, unfound)``: the days of each case
+    served, what is wrong, the year's digest, the days each case a finder yields, and the
+    days a case is served that no finder yielded (from an item's single-case rule)."""
     year, language = args
     cases = engine._BASIS
     days, problems, lines = Counter(), [], []
-    d = datetime.date(year, 1, 1)
-    while d.year == year:
-        r = engine.compute_armenian_lectionary(d, language=language)
-        problems += check_day(d, r, cases, language)
-        days.update(e["case"] for e in r["Basis"] or ())
-        lines.append(f"{d.isoformat()}\t{day_digest(r)}\n")
-        d += datetime.timedelta(days=1)
+    by_finder, unfound = Counter(), Counter()
+    found: list = []
+    engine._BASIS_FINDERS = _recording(found)
+    try:
+        d = datetime.date(year, 1, 1)
+        while d.year == year:
+            found.clear()
+            r = engine.compute_armenian_lectionary(d, language=language)
+            problems += check_day(d, r, cases, language)
+            served = {e["case"] for e in r["Basis"] or ()}
+            days.update(served)
+            by_finder.update(set(found))
+            unfound.update(served - set(found))
+            if set(found) - served:
+                problems.append(f"{d}: found, not served: {sorted(set(found) - served)}")
+            lines.append(f"{d.isoformat()}\t{day_digest(r)}\n")
+            d += datetime.timedelta(days=1)
+    finally:
+        engine._BASIS_FINDERS = _FINDERS
     digest = hashlib.sha256("".join(lines).encode()).hexdigest()[:32]
-    return year, days, problems[:20], digest
+    return year, days, problems[:20], digest, by_finder, unfound
 
 
 def sweep(first: int, last: int, language: str) -> dict:
@@ -321,21 +351,37 @@ class TestEveryDay(unittest.TestCase):
 
     def test_every_day_holds_the_shape_and_the_rules(self):
         for found in (self.en, self.hy):
-            problems = [p for _, ps, _ in found.values() for p in ps]
+            problems = [p for _, ps, *_ in found.values() for p in ps]
             self.assertEqual(problems[:20], [])
 
     def test_each_case_serves_its_days(self):
         days = Counter()
-        for counts, _, _ in self.en.values():
+        for counts, *_ in self.en.values():
             days.update(counts)
         want = {r["case"]: int(r["days"]) for r in register.read()}
         self.assertEqual({c: days.get(c, 0) for c in want}, want,
                          "run python -m dev.print_pass.basis --days")
         self.assertLessEqual(set(days), set(want))
 
+    def test_a_found_case_is_served_on_its_finders_days_only(self):
+        # The reverse of the days test: a case a finder yields is served on exactly the
+        # days it yields it (never from an item alone), and those are its register days.
+        by_finder, unfound = Counter(), Counter()
+        for *_, f, u in self.en.values():
+            by_finder.update(f)
+            unfound.update(u)
+        want = {r["case"]: int(r["days"]) for r in register.read()}
+        self.assertEqual({c: unfound[c] for c in by_finder if unfound[c]}, {})
+        self.assertEqual({c: n for c, n in by_finder.items()},
+                         {c: want[c] for c in by_finder})
+        # A case no finder yields comes from an item's rule: the rule's only case.
+        for c in unfound:
+            rule = engine._BASIS.cases[c]["rule"]
+            self.assertEqual(engine._BASIS.only_case(rule), c)
+
     def test_without_the_basis_every_response_is_as_before(self):
         for language, found in (("en", self.en), ("hy", self.hy)):
-            got = {str(y): digest for y, (_, _, digest) in found.items()}
+            got = {str(y): digest for y, (_, _, digest, *_) in found.items()}
             self.assertEqual(got, self.digests[language], language)
 
 
@@ -500,7 +546,7 @@ def record() -> None:
     """Re-record the pre-build digests from the engine as it is."""
     out = {"meta": json.load(open(DIGESTS, encoding="utf-8"))["meta"]}
     for language, first, last in (("en", FIRST, LAST), ("hy", HY_FIRST, HY_LAST)):
-        out[language] = {str(y): digest for y, (_, _, digest)
+        out[language] = {str(y): digest for y, (_, _, digest, *_)
                          in sorted(sweep(first, last, language).items())}
     with open(DIGESTS, "w", encoding="utf-8") as f:
         f.write(json.dumps(out, indent=0) + "\n")

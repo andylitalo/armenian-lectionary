@@ -4375,6 +4375,10 @@ def _find_ir25(day: _Day):
                      lines=_feast_rows(day))
     elif off in (45, 47):
         yield _Found("IR-25.fasts-resume", observances=weekly)
+    elif weekly and weekly[0] in day.ids and any(i.startswith("eve_of_") for i in day.ids):
+        # Tier 4: nothing else lifts it, a Barekendan included (a saint's day never meets
+        # an ordinary Wednesday or Friday in 1924-2532).
+        yield _Found("IR-25.barekendan-keeps-fast", observances=weekly)
     elif not weekly or fasts:
         return
     elif 0 <= off <= 39:
@@ -4590,6 +4594,9 @@ def _find_ir11(day: _Day):
 def _find_ir12(day: _Day):
     """IR-12, and its printed exception, the canons that keep the day's readings."""
     md, off, wd = _md(day.date), day.offset, day.date.weekday()
+    if wd == 6 and md in ((9, 8), (12, 9)):
+        # A Sunday keeps its readings anyway; the canon says so too (not IR-12's).
+        yield _Found("print.canon-keeps-day-sunday", lines=(_IR18_FEASTS[md],))
     if wd > 4:
         return
     if md == (4, 7) and -48 <= off <= -9:

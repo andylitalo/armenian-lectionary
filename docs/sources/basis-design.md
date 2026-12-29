@@ -486,13 +486,18 @@ The Sunday's morning office also reads the Myrrhbearers' Gospel (IR-29), and the
   with its decision in `dev/print_pass` and written to the registers.
 - **Second Volume rows** that no register holds yet, such as December 9's (p590.026-027 in
   2026's type, p573.003-004 in 2027's), go into a register before a `Basis` entry cites them.
-- **Rules that select readings** are named where they are applied:
-  - `_TierResult` gains `cases`;
-  - `_serve_joined_days` adds its own case;
-  - the position overlay reports its IR-25 tier;
-  - the rules that change no reading the engine serves (IR-2, IR-12, IR-18, IR-22) are
-    named by a post-pass of predicates over the date and `ObservanceIds`, each pinned to its
-    cases' `days` (IR-12 356, IR-18 521, IR-22 2,433).
+- **Rules that select readings** are named by one post-pass, `engine._serve_basis`
+  (decided 2026-12-29, as built):
+  - a rule applied where an item is built (the registers' `rules`) names its case on the
+    item, and the day's entry is that rule's only case;
+  - every other case is found by a predicate over the date, the `ObservanceIds`, the
+    Second Volume row and the response so far (`engine._BASIS_FINDERS`): the rules that
+    change no reading the engine serves (IR-2, IR-12, IR-18, IR-22, IR-25's tiers), the
+    days a tier or `_serve_joined_days` serves by a rule (IR-1, IR-3 to IR-5, IR-7, IR-10,
+    IR-11, IR-23, IR-24), and the conflicts. `_TierResult` is not changed;
+  - `tests/test_basis.py` holds each found case to its register `days` (IR-12 356, IR-18
+    521, IR-22 2,433), holds that it is served on its finder's days only, and that every
+    day whose `Note` names a rule has that rule's entry.
   - The tier ladder does not move.
 - **Tests**, beyond those in section 3:
   - every item has `lines` or a rule;
@@ -569,7 +574,10 @@ The alternatives are kept for the record.
     weekday.
 16. **Printed tiers of a rule are `print` entries** with `ref` to the rule (IR-25 tier 1,
     IR-12's exception). IR-25's goes only on a feast of the Lord or of the Mother of God
-    inside a fast. Alternatives: `kind: "rule"` with `status: "printed"`;
+    inside a fast. The same canon rubric on a Sunday (September 8, December 9) is a `print`
+    entry too, `print.canon-keeps-day-sunday`, with `ref` null, since IR-12 is a fast
+    weekday's (maintainer, 2026-12-29). IR-25's tier 4, the weekly fast a Barekendan keeps,
+    is a `rule` entry, `IR-25.barekendan-keeps-fast` (171 days; maintainer, 2026-12-29). Alternatives: `kind: "rule"` with `status: "printed"`;
     an entry on every fast day; or listing only inferred cases.
 17. **`conflict` entries** cite `unresolved-conflicts.md` on days it covers, whether its
     question is open or decided against some sources (as `unresolved-conflicts.md` §7,
@@ -583,7 +591,8 @@ The alternatives are kept for the record.
     projected to `basis_cases.json` and tied to `inferred-rules.md` by tests that parse no
     prose. Alternative: parse the markdown register.
 21. **Armenian text** is reviewed by hand. Where an `hy` cell is empty, the `en` text is
-    served with `text_language: "en"`. Alternative: `null`.
+    served with `text_language: "en"`. Alternative: `null`. 3.1.0 ships every `hy` cell
+    empty (maintainer, 2026-12-29).
 22. **`Note` is frozen at its 3.0.0 text**, except under `see`, where #161 item 13 names the
     edition and page. New prose goes only into `Basis`.
 23. **`Confidence` under `see`**: absent on a day whose readings the see changed, since the
