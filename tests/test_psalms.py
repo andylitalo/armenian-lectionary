@@ -431,6 +431,22 @@ class TestReviewFixes(unittest.TestCase):
         self.assertIn("Psalms 18.5", served)
         self.assertIn("Psalms 70.9", served)
 
+    def test_the_evening_psalm_of_p505_is_44_8(self):
+        # «Վասն այսորիկ» (p505.035-036) fits 44:3 and 44:8; the day's Alleluia reads
+        # «Վասն այսորիկ էօծ» (p505.024-025), and the Ճաշոց prints the evening's first
+        # psalm as 44:8 (PDF p502.038-041). The maintainer's decision, 2026-12-28.
+        r = next(r for r in _register() if r["id"] == "p505.035-036#1")
+        self.assertEqual((r["citation"], r["mid_verse"], r["kjv"], r["ne"], r["check"]),
+                         ("Psalms 44.8", "start", "PSA 45:7", "PSA 44:8", "decided"))
+        cues = PsalmCues.load()
+        en = cues.item("p505.035-036#1", "en")
+        hy = cues.item("p505.035-036#1", "hy")
+        self.assertEqual((en["citation"], en["mid_verse"]), ("Psalms 44.8", ["start"]))
+        self.assertEqual([(a["usfm"], a["start_chapter"], a["start_verse"])
+                          for a in en["alignment"]], [("PSA", 45, 7)])
+        self.assertEqual([(a["usfm"], a["start_chapter"], a["start_verse"])
+                          for a in hy["alignment"]], [("PSA", 44, 8)])
+
 
 class TestRereadsAndTheCarriedPsalms(unittest.TestCase):
 
