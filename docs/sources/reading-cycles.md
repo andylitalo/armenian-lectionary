@@ -12,9 +12,9 @@
 > ([`../verification/tonatsooyts-errata.md`](../verification/tonatsooyts-errata.md)).
 >
 > **Status:** issue #147, milestone 3.1.0. Documentation only: nothing here changes what is
-> served. It is the groundwork for #148 (a `Series` field and a `/series` catalog). The
-> coverage measurement #147 also asks for (the share of served readings in a series, and the
-> passages no day reads) is not made here.
+> served. It is the groundwork for #148 (a `Series` field and a `/series` catalog). §8
+> measures how much of what is served falls in a series, and which skipped passages no day
+> reads (`dev/reading_cycle_coverage.py`).
 
 The Տօնացոյց does not print a list of series. It prints the days in order, and on the
 days that carry a series it prints the next passage of a book. This note records which runs
@@ -111,7 +111,7 @@ Friday): Romans 7.1-11 with Matthew 12.9-15, then Romans 7.12-25 with Matthew 12
 - **Philemon** is neither printed nor served.
 - **Not every chapter is read.** Philippians has two steps (1.1-11; 4.8-24, read only in an
   eight-week Holy Cross interval, §1.5). Colossians skips 2.8-3.14. 1 Thessalonians skips
-  most of chapter 3. The passages between steps are not measured here (#147).
+  most of chapter 3. The passages between steps that no day reads are listed in §8.2.
 
 ### 1.3 The Gospel series
 
@@ -150,8 +150,8 @@ follows the Third Sunday after the octave's 62.1-11 (§1.6).
 
 The year's length between the movable and the fixed feasts changes with Easter. The print
 absorbs the change with weeks that are read in one interval or another, as the year-letter
-(the Second Volume) shows. **This rule is printed.** The research note called it
-"observed from the engine, not read from the rubric"; the rubrics are these:
+(the Second Volume) shows. **This rule is printed.** The year-letter gives each interval's
+length (below); the First Volume's rubrics name the weeks that fill it:
 
 - **After the Nativity octave** (p459.071–076), printed: «Աստի մինչեւ ՚ի յԱռաջաւորի
   բարեկենդանն՝ միշտ ՚ի տարեգիրն տեսցես զմիջոցիդ որքանութիւնն … Նոյնպէս զկիւրակէսն,
@@ -179,6 +179,91 @@ absorbs the change with weeks that are read in one interval or another, as the y
   Saturday the feast of All Saints is kept, and the Sunday below is called the Eleventh …"
 - **Advent** (p543.046–050), printed: "the interval after St James grows and shrinks.
   Therefore keep the year-letter as your rule …"
+
+**The length of each interval, per year letter.** Printed. Each section of the Second
+Volume states four lengths, on the line of the feast that opens the interval: the days
+after the Nativity («Միջոց ուտիքն վեց օր է» "the meat-eating interval is six days",
+p557.007), and the meat-eating weeks after Vardavar, after the Assumption and after the
+Holy Cross (that one on the line of the feast of Varak). The Easter date fixes each:
+
+- after the Nativity: the days from January 6 to the Barekendan of the Catechumens
+  (Easter−70), both counted;
+- after Vardavar: the weeks from Vardavar (Easter+98) to the Assumption (the Sunday
+  nearest August 15), less the Assumption's fast;
+- after the Assumption: the weeks to the Exaltation (the Sunday nearest September 14),
+  less the Holy Cross's fast;
+- after the Holy Cross: the weeks from the feast of Varak (the Third Sunday of the Holy
+  Cross) to the Sunday nearest November 18.
+
+The sections print 127 such statements, and all but one give the length computed from the
+section's Easter date:
+
+- two agree only as read on the image: at p597.020 and p605.063 the book-wide text reads
+  «տասն» ("ten"), where the image has «քսան» ("twenty"), 24 and 28 days;
+- one is a misprint. Section Դ (Easter March 25) prints «երեք» "three" weeks after the
+  Assumption (p565.030–031). Its own Sundays make four: a Fourth Sunday on September 2 that
+  is not the Barekendan (p565.036) and a Fifth, the Barekendan of the Holy Cross fast, on
+  September 9 (p565.050). It is not in
+  [`../verification/tonatsooyts-errata.md`](../verification/tonatsooyts-errata.md) (§9).
+
+Where a section states no length, the column gives the computed one. Section Ք covers
+January and February of a leap year with Easter April 25 only.
+
+| Letter | Easter (Julian) | After the Nativity (days) | After Vardavar (weeks) | After the Assumption (weeks) | After the Holy Cross (weeks) |
+|---|---|---|---|---|---|
+| Ա | 3/22 | 6 (p557.007) | 6 (p558.010–011) | 3 (p558.092) | 7 (p559.024–025) |
+| Բ | 3/23 | 7 (p560.025) | 6 (p561.002–003) | 3 (p561.009–010) | not stated (7) |
+| Գ | 3/24 | 8 (p562.004–005) | 6 (p562.049–050) | 3 (p562.064–065) | 7 (p563.019–020) |
+| Դ | 3/25 | 9 (p564.016) | 5 (p564.054–055) | **3** (p565.030–031; 4 by the dates) | 7 (p565.067) |
+| Ե | 3/26 | 10 (p566.057) | 5 (p567.016–017) | 4 (p567.059–060) | not stated (7) |
+| Զ | 3/27 | 11 (p568.072–073) | 5 (p569.025–026) | 3 (p569.069–070) | 8 (p570.009–010) |
+| Է | 3/28 | 12 (p571.005–006) | 5 (p571.041–042) | 3 (p572.010–011) | 8 (p572.032–033) |
+| Ը | 3/29 | 13 (p573.039–040) | 5 (p573.069–070) | 3 (p574.050–051) | 7 (p574.073) |
+| Թ | 3/30 | 14 (p575.063–064) | 5 (p576.014–015) | 3 (p576.067–068) | not stated (7) |
+| Ժ | 3/31 | 15 (p577.057–058) | 5 (p578.021–022) | 3 (p578.060–061) | 7 (p578.078) |
+| Ի | 4/1 | 16 (p580.004–005) | 4 (p580.039–040) | 4 (p581.002–003) | 7 (p581.036–037) |
+| Լ | 4/2 | 17 (p582.020–021) | 4 (p582.051–052) | 4 (p583.012–013) | not stated (7) |
+| Խ | 4/3 | 18 (p584.020–021) | 4 (p584.055–056) | 3 (p585.021–022) | 8 (p585.044–045) |
+| Ծ | 4/4 | 19 (p586.045–046) | 4 (p587.009–010) | 3 (p587.038–039) | not stated (8) |
+| Կ | 4/5 | 20 (p588.028–029) | 4 (p589.002–003) | 3 (p589.033–034) | 7 (p589.057–058) |
+| Հ | 4/6 | 21 (p590.059–060) | 4 (p591.028–029) | 3 (p591.055–056) | not stated (7) |
+| Ձ | 4/7 | 22 (p592.056–057) | 4 (p593.030–031) | 3 (p593.070–071) | 7 (p594.006–007) |
+| Ղ | 4/8 | 23 (p595.004–005) | 3 (p595.050–051) | 4 (p595.062–063) | 7 (p596.036–037) |
+| Ճ | 4/9 | 24 (p597.019–020) | 3 (p597.068–p598.001) | 4 (p598.014–015) | not stated (7) |
+| Մ | 4/10 | 25 (p599.029–030) | 3 (p599.065–066) | 3 (p600.016–017) | 8 (p600.037) |
+| Յ | 4/11 | 26 (p601.041–042) | 3 (p602.019–020) | 3 (p602.034–035) | not stated (8) |
+| Ն | 4/12 | 27 (p603.028–029) | 3 (p604.019–020) | 3 (p604.040–041) | 7 (p604.064–065) |
+| Շ | 4/13 | 28 (p605.062–063) | 3 (p606.043–044) | 3 (p606.062–063) | not stated (7) |
+| Ո | 4/14 | 29 (p607.060–061) | 3 (p608.043–044) | 3 (p608.061–062) | 7 (p608.081–082) |
+| Չ | 4/15 | 30 (p610.004–005) | 2 (p611.002–003) | 4 (p611.017–018) | 7 (p611.053–054) |
+| Պ | 4/16 | 31 (p612.037–038) | 2 (p613.023–024) | 4 (p613.036–037) | not stated (7) |
+| Ջ | 4/17 | 32 (p614.052–053) | 2 (p615.060–061) | 3 (p615.078–079) | 8 (p616.017) |
+| Ռ | 4/18 | 33 (p617.014–015) | 2 (p618.009–010) | 3 (p618.025–026) | not stated (8) |
+| Ս | 4/19 | 34 (p619.011–012) | 2 (p620.019–020) | 3 (p620.039–040) | 7 (p620.063–064) |
+| Վ | 4/20 | 35 (p622.005) | 2 (p623.014–015) | 3 (p623.032–033) | not stated (7) |
+| Տ | 4/21 | 36 (p624.026–027) | 2 (p625.040–041) | 3 (p625.057–058) | 7 (p625.078) |
+| Ր | 4/22 | 37 (p627.004–005) | 1 (p628.044–045) | 4 (p628.057–058) | 7 (p629.010) |
+| Ց | 4/23 | 38 (p630.004–005) | 1 (p631.020–021) | 4 (p631.034–035) | not stated (7) |
+| Ւ | 4/24 | 39 (p632.049–050) | 1 (p633.073–074) | 3 (p633.084–085) | 8 (p634.024) |
+| Փ | 4/25 | 40 (p635.023–024) | 1 (p636.053–054) | 3 (p636.063–064) | not stated (8) |
+| Ք | 4/25, leap | 41 (p638.005–006) | – | – | – |
+
+**Engine.** The engine computes the same lengths from the Gregorian Easter date and the
+fixed feasts (`engine.anchors`), so a year whose Easter falls on the month-day of a
+section has that section's lengths; in a leap year the winter interval is one day longer,
+the next section's. In each of the 609 years of 1924–2532 the floating weeks follow these
+lengths:
+
+- the Sundays after Vardavar read the octave's borrowed Sundays (Isaiah 54.1-13,
+  58.13-59.7, 62.1-11) in exactly the years whose interval is longer than three weeks, one
+  for each week over three;
+- the Assumption's Fourth Sunday (Isaiah 10.12-19) is read in exactly the four-week years;
+- the Eleventh Sunday of the Holy Cross (Isaiah 29.11-20) is read in exactly the
+  eight-week years;
+- before the Barekendan of the Catechumens a winter has 0 to 4 Sundays after the octave
+  (137, 140, 139, 157 and 36 years). The first three read the octave's First to Third
+  Sundays; a Fourth reads the Second Sunday after Vardavar (Isaiah 3.16-4.1), as p460.052–054
+  says.
 
 The weeks that move, and where the engine reads them. Days are the days in 1924–2532 that
 read the row's Sunday, or, on a row of weekdays, its Wednesday and its Friday:
@@ -414,8 +499,28 @@ vol. 7), as New Advent gives it: <https://www.newadvent.org/fathers/3101.htm>.
 - **Lecture 12** is the one difference: the print reads Isaiah 8.5-10 (p469.091–092), where
   Cyril's heading is Isaiah 7.10-14.
 - **1 Timothy 3.14-16** on the sixth Thursday matches no lecture heading. Whether it is a
-  19th lesson of the Armenian Jerusalem lectionary (Jerusalem 121, Renoux) is **scholarship**
-  not checked here, and an open question of #147.
+  19th lesson of the Armenian Jerusalem lectionary (Jerusalem 121) is not settled (§9).
+  What is known:
+  - **Print.** It is printed as the day's Apostle, after Ezekiel 37.1-14 (p470.077–078),
+    with nothing that names a catechesis. The print reads it on two other days, both feasts
+    of the Church: the Third Sunday of Eastertide, «որ ասի Աշխարհամատրան» "which is called
+    of the World Church" (p489.022–023; read at the morning office by
+    [IR-13](inferred-rules.md#ir-13), p489.033–034), and the Feast of the Holy Church
+    «՚ի Նաւակատիս սրբոյ Խաչին» "at the Dedication of the Holy Cross" (Midday, p528.038–039,
+    p528.053–054).
+  - **Scholarship.** Lecture 18 is on the Church as well as the resurrection, and quotes
+    1 Timothy 3.15 in its part on the Church (§25 in Gifford's translation,
+    <https://www.newadvent.org/fathers/310118.htm>). The Oxford page on the Armenian
+    Jerusalem Lectionary says Jerusalem 121 has "19 catechumenal lectures"
+    (<https://users.ox.ac.uk/~mikef/durham/armlect.html>), and its translation of the
+    Encaenia, the dedication feast of September 13, gives 1 Timothy 3.14-16 as that day's
+    Apostle in Jerusalem 121 and Paris 44 (<https://users.ox.ac.uk/~mikef/durham/armen.html>).
+    Neither page lists the 19 lessons. Cyril's own course is also 19 pieces, the
+    Procatechesis and the 18 lectures, so the count alone does not point to this reading.
+  - **What would settle it:** the list of catechetical lessons in Renoux's edition of
+    Jerusalem 121 (*Patrologia Orientalis* 35.1 and 36.2) or in Conybeare's translation
+    of Paris 44 (*Rituale Armenorum*, 1905). The same list would show which Isaiah
+    passage the Jerusalem lectionary gives Lecture 12.
 
 ### 3.4 How the engine serves Lent's courses
 
@@ -488,7 +593,10 @@ gives it.
 
 - **The floating weeks.** The note says the rule is "observed from the engine, not read from
   the rubric". The First Volume prints it (§1.5). Only the number of weeks comes from the
-  year-letter.
+  year-letter, and each section prints it (§1.5).
+- **Unread passages.** The note asks whether the passages no series reads are cuts that
+  long years restore. The sweep of §8 covers every year type, and no year reads them
+  (§8.2).
 - **Days counted from the engine.** The note's counts (for example 8/17 and 9/17) are counts
   of the engine's output for 2024–2040. §1.5 gives counts for 1924–2532.
 - **Cyril** (§3.3) and **Hebrews before the Pastorals** (§1.2) are scholarship, not the print.
@@ -498,6 +606,131 @@ gives it.
 - **The midday Lenten psalms**, the Assumption octave's three Marian sets and the saints'
   commons are left out (§5). The note's addendum shows that the print does not choose
   readings by a saint's class.
+
+---
+
+## 8. Coverage
+
+Measured by [`dev/reading_cycle_coverage.py`](../../dev/reading_cycle_coverage.py) on main
+at `bf1e13d`, every day of 1924–2532. It runs in about 90 seconds and exits 1 if a
+series' step count differs from the counts above.
+
+**Method.**
+
+- **Steps.** A series is a rule: its books, its service and the days that carry it, as
+  §1–3 give them. The year-long series are read at Midday on a Sunday, Wednesday or
+  Friday, or a weekday of the six daily fast weeks (§1.1), between Pentecost and the Bun
+  Barekendan, outside the Nativity and Assumption octaves, on a day with no commemoration
+  but an eve (on a Sunday, also the Belt and the Box of the Mother of God, which sit on a
+  series Sunday). The Eastertide series are read on the days and at the services of §2.
+  The Lent courses are read at Midday on the weekdays of §3. The Presentation (February 14)
+  and the Annunciation (April 7) are left out. Three exclusions are typed in by hand:
+  seven Eastertide Gospels that are not steps (`EASTERTIDE_NOT_STEPS`: the Sundays' five
+  evening Passion Gospels and the Ascension's own Luke 24.41-53 and Mark 16.9-20), the
+  Ascension's own Acts 1.1-14, and 1 Timothy 3.14-16, kept out of Cyril's course (§3.3).
+  Every other citation served under a rule is a step. The counts match §1.2–1.4, §2 and §3: 119 Apostle steps, 119 Gospel, 31 Isaiah, 47
+  Acts, 45 Catholic Epistles, 42 Luke, 41 each of John, Matthew and Mark, Cyril's 18
+  lectures, and 38 in the other Lent courses.
+- **Seasons.** By date: the Nativity octave (January 6–13); after the octave, to the
+  Saturday before the Bun Barekendan; Great Lent, the Bun Barekendan to Lazarus Saturday;
+  Holy Week; Eastertide, Easter to Pentecost; after Pentecost, to Vardavar; after
+  Vardavar, to the Assumption; after the Assumption, to the Exaltation; after the Holy
+  Cross, to the Sunday nearest November 18; and Advent, from that Sunday to January 5.
+- **In a series.** A served reading (a `ReadingsRefs` entry) is in a series if its
+  `printed` citation is a step of a series whose season it is served in. So a step read on
+  a feast that keeps the series counts (the 85 Fridays of "For #148", decision 7), and so
+  does a step read again in its season (John 11.1-46 on Easter Day); a step read outside
+  its season (Isaiah 40.1-8 on Holy Monday) does not. Of the 352,324 readings in a
+  series, 12,074 (3.4%) are a step's citation read on a day where no series rule fires:
+  feast propers, such as the Exaltation's John 3.13-21.
+- **Verses.** On the 1895 base the engine serves (`ranges`), against
+  `tests/data/grabar_verse_counts.json`. A reading that starts or ends inside a verse
+  counts the whole verse. "Read on no day" means that no reading of any day of 1924–2532,
+  at any service, and no Sunday office Gospel includes the verse. The range holds every
+  year type, so a passage no day reads is read in no year.
+
+### 8.1 The share of served readings in a series
+
+| Season | Readings | In a series | Share | Days | Days with a step | Share |
+|---|---:|---:|---:|---:|---:|---:|
+| Nativity octave | 23,784 | 0 | 0.0% | 4,872 | 0 | 0.0% |
+| After the octave | 74,489 | 19,517 | 26.2% | 21,779 | 8,294 | 38.1% |
+| Great Lent | 71,734 | 33,581 | 46.8% | 25,578 | 17,992 | 70.3% |
+| Holy Week | 63,063 | 0 | 0.0% | 4,263 | 0 | 0.0% |
+| Eastertide | 195,650 | 157,731 | 80.6% | 30,450 | 29,841 | 98.0% |
+| After Pentecost | 110,229 | 32,277 | 29.3% | 29,232 | 15,225 | 52.1% |
+| After Vardavar | 75,850 | 21,000 | 27.7% | 18,564 | 9,783 | 52.7% |
+| After the Assumption | 72,880 | 15,827 | 21.7% | 18,263 | 7,218 | 39.5% |
+| After the Holy Cross | 134,154 | 35,931 | 26.8% | 39,585 | 18,183 | 45.9% |
+| Advent | 104,800 | 36,460 | 34.8% | 29,848 | 16,011 | 53.6% |
+| **All** | **926,633** | **352,324** | **38.0%** | **222,434** | **122,547** | **55.1%** |
+
+- **Eastertide** is almost all series: every day but Pentecost reads a step.
+- **Great Lent's** weekdays read a course; its Saturdays (saints) and Sundays (§4) do not.
+- **Between Pentecost and Lent** about half the days read a step, but only a quarter to a
+  third of the readings are steps: a day with a step serves 2.9 readings on average, a day
+  without one 4.3. The Assumption interval is lowest; its octave reads the Marian sets.
+- **The octaves and Holy Week** read no step (§5).
+
+### 8.2 The passages each series skips that no day reads
+
+A skipped verse lies between a series' first and last step in a book, and no step reads
+it. For the series that read their books through (the Apostle, the Gospel, Acts and the
+Catholic Epistles) the verses before the first step and after the last are listed too.
+
+| Series | Verses skipped | Read on no day |
+|---|---:|---:|
+| Apostle, Romans to Titus | 819 | 217 |
+| Gospel, Matthew to John | 910 | 0 |
+| Sunday Isaiah | 897 | 525 |
+| Eastertide: Acts, Catholic Epistles, Luke, John, Mark | 0 | 0 |
+| Eastertide: Matthew | 2 | 0 |
+| Lent: Exodus, Proverbs | 0 | 0 |
+| Lent: Joel | 9 | 7 |
+| Lent: Deuteronomy | 31 | 31 |
+| Lent: Job | 199 | 199 |
+| Lent: Isaiah 40–47 | 115 | 60 |
+| Lent: 1 Samuel | 30 | 30 |
+| Lent: Jeremiah | 27 | 27 |
+
+Read on no day:
+
+- **Apostle.**
+  - Romans 1.26-2.1, 3.10-18, 4.23-25, 6.1-2, 9.28-29, 10.18-21; after the last step,
+    16.27, the grace (the last step ends with the doxology, 1895 16.24-26).
+  - 1 Corinthians 2.1-5, 2.11, 3.11-4.8, 4.17-5.8, 6.11-17, 7.12-24, 7.36-8.4, 9.24-27,
+    10.5-33, 11.17-22, 11.33-34, 14.6-17.
+  - 2 Corinthians 5.19-21, 7.2-3; Galatians 3.23; Ephesians 3.11-13, 4.14-16;
+    Philippians 1.22-26, 2.12-30; 1 Thessalonians 2.20-3.13; Hebrews 3.7-11, 10.37-39.
+  - 1 Timothy 1.18-20, 5.11-16; after the last step, 6.6-12 and 6.17-21.
+  - 2 Timothy, before the first step: 1.1-5 and 1.15-2.2.
+  - Colossians, 2 Thessalonians and Titus: none. Philemon is served on no day (§1.2).
+- **The Gospels, Acts and the Catholic Epistles.** None: every verse of the four Gospels,
+  Acts and the seven letters is read on some day.
+- **Sunday Isaiah.** 2.12-22, 5.11-30, 6.11-13, 7.18-8.4, 8.11-9.4, 9.20-10.11, 10.20-34,
+  11.10-16, 13.12-14.2, 14.18-16.8, 16.13-17.6, 18.1-6, 19.12-18, 19.22-20.1, 21.7-22.14,
+  23.1-18, 24.13-20, 26.8-27.10, 28.1-15, 28.21-29.10, 29.21-33.1, 34.2-17, 35.9-10,
+  36.10-21, 37.12-13, 38.9-39.8, 41.21-29, 42.9-25, 43.4-15, 44.9-23, 44.27-28, 45.14-16,
+  46.1-2, 47.5-48.15, 49.7, 49.12, 49.24-50.3, 50.10-51.3, 51.12-14, 52.4-6, 52.11-12,
+  59.8-21, 60.14-19.
+- **Lent's Isaiah 40–47.** 41.21-29, 42.9-25, 43.4-15, 44.9-23, 44.27-28, 45.14-16,
+  46.1-2 (all in the Sunday list).
+- **Lent's other courses.** Joel 2.14-20; Deuteronomy 8.2-10, 9.24-29, 10.16-11.9; Job
+  7.14-8.22, 10.3-11.20, 13.7-15.35, 18.1-21, 20.1-29; 1 Samuel 2.27-3.20; Jeremiah
+  2.4-30. These courses read chosen passages of their books, not the whole.
+
+---
+
+## 9. What is not settled
+
+1. **Section Դ's Assumption interval** (§1.5). The print says three weeks (p565.030–031);
+   the section's own Sundays and the dates make four, and the engine reads four. The
+   misprint is not registered in
+   [`../verification/tonatsooyts-errata.md`](../verification/tonatsooyts-errata.md).
+2. **The book-wide text at p597.020 and p605.063** reads «տասն» where the image has
+   «քսան». The correction belongs to grabar-ocr's text, outside this repository.
+3. **1 Timothy 3.14-16 and a 19th lesson** (§3.3). The print and the engine do not settle
+   it; the catechetical lessons in Renoux's edition, or in Conybeare's Paris 44, would.
 
 ---
 
