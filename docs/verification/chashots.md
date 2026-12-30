@@ -4,8 +4,11 @@ The Ճաշոց (*Chashots'*, the Lectionary) printed in Jerusalem in 1967 (the "
 Ճաշոց" of `../sources/inferred-rules.md` and `oratsoyts.md`; the Companion's scan of it is
 labelled "Jashots (Jerusalem 1967)", `../sources/calendar-checks.md` §4) is a second opinion
 on how to read the Տօնացոյց (Jerusalem, 1915). It is not a source of readings. Where it
-differs from the Տօնացոյց, the engine follows the Տօնացոյց (maintainer, 2026-12-13). It is
-read as evidence of practice, where the print's rubric is unclear or does not reach a case.
+differs from a clear Տօնացոյց, the engine follows the Տօնացոյց (maintainer, 2026-12-13),
+with two registered exceptions, plain printed spans served as the Ճաշոց's excerpts: Palm
+Sunday's Midday Song of Songs reading (inferred rule IR-20) and the Holy Forefathers' 1
+Samuel (IR-21). It is read as evidence of practice, where the print's rubric is unclear or
+does not reach a case.
 
 Pages are cited as `unresolved-conflicts.md` cites them: the page of the scanned PDF, with
 the book's printed page where it was noted. Line ids (`p546.015`) are the Տօնացոյց's, from
@@ -71,7 +74,7 @@ the same word inside 25:1. The print's line is taken to refer to that excerpted 
 So 25:1 is inferred from the Ճաշոց, not printed: inferred rule IR-21
 (`../sources/inferred-rules.md`, which gives the full case; maintainer, 2026-12-18 and
 2026-12-29). The engine serves 15.34-35 and 25.1, as sacredtradition.am does. The Antelias Օրացոյց prints 15.34–16.13
-in all five years, and the Companion lists it, both after the Տօնացոյց's number. So 1 Samuel
+in all seven editions compared (2020–2026), and the Companion lists it, both after the Տօնացոյց's number. So 1 Samuel
 is a difference, as Palm Sunday's Midday is: a plain printed span the Ճաշոց excerpts, served
 as the Ճաշոց's excerpts by an inferred rule. The Genesis excerpts are no difference: the
 print marks its single span as excerpted, and the Ճաշոց prints the excerpts. Of the other readings, Numbers runs to the chapter's last verse. That is

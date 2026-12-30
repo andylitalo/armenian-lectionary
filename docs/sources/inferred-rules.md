@@ -1746,10 +1746,11 @@ reading is excerpted, but names no excerpt. For 1 Samuel it gives one run, 15:34
    - every other reading that day closes on the Ճաշոց's last words, some of them inside a
      verse.
 3. The Ճաշոց prints the pieces; sacredtradition.am serves the same twelve, and Vemkar
-   (2019-08-08) reads the same 1 Samuel. **Against:** the Antelias Օրացոյց (2020–2023, 2025)
+   (2019-08-08) reads the same 1 Samuel. **Against:** the Antelias Օրացոյց (2020–2026)
    prints the print's bounds, Genesis 4.1-50.26 and 1 Samuel 15.34-16.13
-   ([`../verification/oratsoyts.md`](../verification/oratsoyts.md) §3), and the Companion
-   prints 1 Samuel 15.34-16.13 ([`../verification/chashots.md`](../verification/chashots.md)
+   ([`../verification/oratsoyts.md`](../verification/oratsoyts.md) §3,
+   [`../verification/oratsoyts-cross-edition.md`](../verification/oratsoyts-cross-edition.md)),
+   and the Companion prints 1 Samuel 15.34-16.13 ([`../verification/chashots.md`](../verification/chashots.md)
    §1). A calendar cites a reading by its bounds, so for
    Genesis it neither confirms nor overturns the pieces; for 1 Samuel both keep the print's
    «ԺԶ. 13».
@@ -2661,7 +2662,7 @@ keep-by-default stance (maintainer, 2026-12-13; [IR-11](#ir-11)): a day's own re
 dropped on the print's silence alone. IR-33 places one such reading: the virgins Nune and
 Mane's (`virgins_nune_and_mane`) Song of Solomon 3.1-4, read at the Midday after the print's
 Song of Solomon 8.14 and the Armenian addition (served as 9.1-6). Palm Sunday's John
-12.44-50 (p473.070–074), the other source reading the day's print does not give, is kept
+12.44-50, the other source reading the day's print does not give, is kept
 and placed by its own rule, [IR-17](#ir-17).
 
 **Why it is not printed.** The day's heading «Երեքշաբաթ. ակ. Սրբոց կուսանացն՝ Նունեայ եւ
