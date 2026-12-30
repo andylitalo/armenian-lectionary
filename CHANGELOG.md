@@ -140,6 +140,14 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   `non_scripture_readings.json`, `office_gospels.json` and `psalm_cues.json` carry each
   item's `rules`, `lines` and correction.
 
+### Fixed
+
+- **February 5 in a leap year with Easter April 25 keeps the Holy Forefathers alone**, as
+  section Ք prints it (p639.001–009). The Աբրահամու in the Forefathers' list is the
+  patriarch, and the laydown row had added Sts. Abraham and Khoren with Cosmas and Damian,
+  who are kept on November 18 that year. Only the name, `ObservanceIds` and `Observances`
+  change; the readings do not. 12 days, the first 3784-02-05; none in 1924–2532.
+
 ## [3.0.0] — 2026-12-27
 
 The engine serves the printed Տօնացոյց (Jerusalem, 1915): its citations, each reading's

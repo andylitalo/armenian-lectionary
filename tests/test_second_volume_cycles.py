@@ -175,6 +175,14 @@ class TestTheLaydownIsWhatThePrintSays(unittest.TestCase):
         self._assert((2152, 2, 3), "forefathers_adam_abel_seth")
         self._assert((2152, 2, 12), "thaddeus_and_sandoukht")
 
+    def test_a_leap_year_with_easter_april_25_reads_january_from_section_q(self):
+        """Section Ք has no Easter of its own: it is the first letter of ՔՓ (3784 is the
+        first such year). p639.001-009 lists the Forefathers alone; its Աբրահամու is the
+        patriarch, so Abraham and Khoren are kept only on Փ's November 18 (p634.053-056,
+        by p636.079-085)."""
+        self._assert((3784, 2, 5), "forefathers_adam_abel_seth")
+        self._assert((3784, 11, 18), "abraham_and_khoren_moneyless_with_asdvadzadour")
+
     def test_a_leap_note_replaces_the_sections_row(self):
         # ՂՁ (p593.044-056), leap Easter April 7 (2080): August 5 is Abraham and Khoren
         # with Theodoron, in place of Eugenios.
