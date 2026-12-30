@@ -147,15 +147,77 @@ class TestHeldDay(unittest.TestCase):
         self.assertNotIn("Mark 7.31-37", r["ReadingsList"])
         self.assertEqual(len(r["ReadingsRefs"]), len(r["ReadingsList"]))
 
-    def test_a_midday_is_made_where_the_default_has_none(self):
-        d = D(2013, 3, 25)                 # Great Monday: the calendar lists a Liturgy
-        self.assertEqual(readings_at(c(d), "midday"), [])
-        r = c(d, see=SEE)
-        self.assertEqual(len(readings_at(r, "midday")), 5)
+    def test_the_evening_readings_are_not_a_liturgy(self):
+        # Great Monday and Tuesday 2013 and 2014: the inline list runs on after
+        # «Յերեկոյին» with the evening's readings; the default has no Midday.
+        for d in (D(2013, 3, 25), D(2013, 3, 26), D(2014, 4, 14), D(2014, 4, 15)):
+            with self.subTest(d=d):
+                plain, r = c(d), c(d, see=SEE)
+                self.assertEqual(readings_at(r, "midday"), [])
+                self.assertEqual((r["ReadingsList"], r["Services"]),
+                                 (plain["ReadingsList"], plain["Services"]))
+                self.assertEqual(calendar_entry(r)["changes"], [])
+
+    def test_no_midday_is_made_of_the_lamplighting_liturgy(self):
+        # January 5 and Holy Saturday: the list is the lamplighting Liturgy's own readings.
+        for d in (D(2013, 1, 5), D(2027, 1, 5), D(2013, 3, 30), D(2027, 3, 27)):
+            with self.subTest(d=d):
+                plain, r = c(d), c(d, see=SEE)
+                self.assertNotIn("midday", [g["id"] for g in r["Services"]])
+                self.assertEqual(r["Services"], plain["Services"])
+                self.assertEqual(calendar_entry(r)["changes"], [])
+
+    def test_a_rites_readings_are_not_the_liturgys(self):
+        # Great Friday (the Crucifixion's and the Burial's groups), and Great Thursday,
+        # whose 2015 inline list prints the washing of feet's readings after the Liturgy.
+        for d in (D(2026, 4, 3), D(2019, 4, 19), D(2023, 4, 7), D(2015, 4, 2),
+                  D(2026, 4, 2)):
+            with self.subTest(d=d):
+                plain, r = c(d), c(d, see=SEE)
+                self.assertEqual(r["ReadingsList"], plain["ReadingsList"])
+                self.assertNotIn("readings", calendar_entry(r)["changes"])
+                washing = {plain["ReadingsRefs"][it["index"]]["printed"]
+                           for it in readings_at(plain, "washing_of_feet")}
+                midday = {r["ReadingsRefs"][it["index"]]["printed"]
+                          for it in readings_at(r, "midday")}
+                self.assertEqual(midday & washing, set())
+        self.assertNotIn("1 Kings 7.40-51", c(D(2015, 4, 2), see=SEE)["ReadingsList"])
+
+    def test_a_later_offices_reading_moves_to_midday(self):
+        d = D(2013, 4, 13)                 # Eastertide: the list holds the evening's pair
+        plain, r = c(d), c(d, see=SEE)
+        cites = lambda res, g: [res["ReadingsRefs"][it["index"]]["printed"]
+                                for it in readings_at(res, g)]
+        self.assertEqual(cites(plain, "evening"), ["Matthew 7.1-8.17", "Mark 2.23-3.5"])
+        self.assertEqual(cites(r, "midday"), [
+            "Luke 6.1-11", "Acts 9.1-22", "1 Peter 1.13-25", "John 2.12-22",
+            "Matthew 7.1-8.17", "Mark 2.23-3.5"])
+        self.assertEqual(cites(r, "evening"), [])
+        self.assertEqual(cites(r, "morning"), ["Luke 6.1-11"])   # an earlier office repeats
+        self.assertEqual(r["ReadingsList"], plain["ReadingsList"])
         self.assertEqual(calendar_entry(r)["changes"], ["services"])
-        ids = [g["id"] for g in r["Services"]]
-        self.assertLess(ids.index("morning"), ids.index("midday"))
-        self.assertLess(ids.index("midday"), ids.index("evening"))
+
+    def test_a_reading_in_place_of_the_defaults_takes_its_place(self):
+        for d, order in ((D(2027, 6, 6), ["Isaiah 1.2-15", "Romans 6.12-23", "Matthew 12.1-8"]),
+                         (D(2013, 1, 20), ["Luke 4.14-30", "Isaiah 54.1-14",
+                                           "1 Timothy 1.1-11", "John 2.1-11"])):
+            with self.subTest(d=d):
+                self.assertEqual(c(d, see=SEE)["ReadingsList"], order)
+
+    def test_a_misprint_on_a_day_served_as_the_default_has_its_correction(self):
+        r = c(D(2023, 5, 14), see=SEE)     # unresolved: Matthew 11.25-30 means nothing here
+        self.assertEqual(r["ReadingsList"], c(D(2023, 5, 14))["ReadingsList"])
+        luke = next(x for x in r["ReadingsRefs"] if x["printed"] == "Luke 14.25-15.32")
+        self.assertEqual((luke["correction"]["how"], luke["correction"]["as_printed"]),
+                         ("calendar-misprint", "Luke 13.25-14.32"))
+
+    def test_every_see_reading_is_aligned(self):
+        for d in (D(2013, 1, 20), D(2027, 6, 6), D(2016, 6, 19), D(2016, 10, 30),
+                  D(2022, 6, 16), D(2027, 11, 7)):
+            for language in ("en", "hy"):
+                with self.subTest(d=d, language=language):
+                    r = c(d, see=SEE, language=language)
+                    self.assertNotIn(None, [x["alignment"] for x in r["ReadingsRefs"]])
 
 
 class TestFastMarks(unittest.TestCase):
@@ -197,6 +259,10 @@ class TestProjection(unittest.TestCase):
         r = c(D(year, 8, 30), see=SEE)
         self.assertFalse(any((x["correction"] or {}).get("how") == "calendar-misprint"
                              for x in r["ReadingsRefs"]))
+        # Nor names the misprint's class: it belongs to the held edition's printing.
+        self.assertEqual(calendar_entry(r)["classes"], [])
+        self.assertEqual(calendar_entry(c(D(2015, 8, 30), see=SEE))["classes"],
+                         ["oratsoyts-misprint"])
 
     def test_a_projected_year_keeps_the_engines_observances(self):
         # 2086 is read from Etchmiadzin 2013, which predates the Pomegranates on January 1;
@@ -264,6 +330,11 @@ class TestHeldYears(unittest.TestCase):
                     listed = [i.serve for i in day.items if i.serve]
                     served = [r["ReadingsRefs"][it["index"]]["printed"]
                               for it in readings_at(r, "midday")]
+                    if not readings_at(plain, "midday") and not served:
+                        # No Midday is made of readings the day reads elsewhere.
+                        everywhere = {x["printed"] for x in r["ReadingsRefs"]}
+                        self.assertLessEqual(set(listed), everywhere)
+                        continue
                     if day.rubric:
                         self.assertEqual([s for s in served if s in listed],
                                          list(dict.fromkeys(listed)))

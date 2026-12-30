@@ -941,19 +941,25 @@ Midday, and its fast mark. Nothing else changes; observance names are not change
   readings. The other 464 years' types are in no held edition, and the day is served as
   the default with a `not-held` entry. The type, not the taregir, because the Օրացոյց
   follows the Gregorian calendar and the taregir the Julian.
-- **Readings.** The see's list replaces the default's Midday readings, in its order; a
-  psalm keeps its place by the reading slot it is sung at, and none is dropped. A reading
-  the default reads at Midday and the see does not list is dropped (in `omitted`), unless
-  the calendar prints a rubric beside its citations, which keeps it. A reading no other
-  service reads leaves `ReadingsList` and `ReadingsRefs`; a reading the see adds joins
-  their end. A see's item may point at a reading another office of the day already reads
-  (the same `index`), as a repeat does.
+- **Readings.** Only the calendar's Liturgy list is read: not a rite's readings (Great
+  Thursday's and Great Friday's), nor the evening's, which some editions print in the same
+  run. The see's list replaces the default's Midday readings, in its order; a psalm keeps
+  its place by the reading slot it is sung at, and none is dropped. A reading the default
+  reads at Midday and the see does not list is dropped (in `omitted`), unless the calendar
+  prints a rubric beside its citations, which keeps it. A listed reading the default reads
+  at a later office of the day (Eastertide's evening Gospels) is moved to Midday and
+  leaves that office; one an earlier office reads is read again (the same `index`, as a
+  repeat). No Midday is made of readings the day reads elsewhere (January 5, Holy
+  Saturday). A reading no service reads any more leaves `ReadingsList` and `ReadingsRefs`;
+  a reading the see reads in place of one of the default's takes that one's place in the
+  list, and only a new one joins their end.
 - **Misprints.** A citation the calendar misprints is served as the reading it means. In
   the held year it carries `correction` `{how: "calendar-misprint", status: "printed",
   as_printed, lines, ref}` (`as_printed` the calendar's citation, `lines` its page, `ref`
   the edition's section of [`oratsoyts-errata.md`](docs/verification/oratsoyts-errata.md));
-  a projected year has none. Where the class record gives a misprint no meant reading, the
-  day is served as the default.
+  a projected year has none, and does not list the misprint's class. Where the class
+  record gives a misprint no meant reading, the day is served as the default (with the
+  correction on its other misprints in the held year).
 - **Fast marks.** Where the default marks a fast and the see does not (Lazarus Saturday in
   every edition, and 2013-02-14), the observance's `is_fast` is `false`. A fast the see
   marks where no observance of the day is one is not served (it waits for
@@ -967,7 +973,7 @@ Midday, and its fast mark. Nothing else changes; observance names are not change
   edition, changed or not), `agrees` (printed, nothing changed), `silent` (the edition
   prints no readings that day, and its fast mark changed nothing) or `not-held`. `changes`
   lists what changed: `readings` (the list), `services` (only where they are read: the
-  see reads a Liturgy where the default has none, or another office's readings again),
+  see moves a later office's reading to Midday, or reads an earlier office's again),
   `fast`. `classes` names the register classes behind it (`practice`, `question`,
   `oratsoyts-misprint`, `tonatsooyts-misprint`); `omitted` the default's citations the see
   drops. Where the see changed the readings, the rule cases that placed the dropped
@@ -982,11 +988,13 @@ IR-9's psalm, and the calendar entry is `{"kind": "calendar", "see": "etchmiadzi
 "classes": ["practice"], "omitted": ["Hebrews 13.10-16", "Luke 21.34-38"]}`. 2100-01-01,
 of 2027's type, serves the same with `"status": "projected"` and `"year": "2027-01-01"`.
 
-Over 1924–2532, `see=etchmiadzin` changes the readings on 1,277 days (115 in the held
-years), where they are read on 2,215 more (171), and a fast mark on 165 (15); it drops
-1,543 readings (143). What it serves is the register
+Over 1924–2532, `see=etchmiadzin` changes the readings on 1,243 days (111 in the held
+years), only where they are read on 1,696 more (130), and a fast mark on 165 (15); it
+drops 1,423 readings (131) and moves 3,268 from a later office on 1,634 days (248 on
+124). What it serves is the register
 [`docs/sources/oratsoyts-serve.tsv`](docs/sources/oratsoyts-serve.tsv) (citations,
-classes, fast marks and PDF pages; never the publisher's text). The design and its
+classes, fast marks, PDF pages and the class record's notes, brief quotes among them;
+never the publisher's text). The design and its
 decisions are in [`docs/sources/traditions-design.md`](docs/sources/traditions-design.md).
 `antelias` (alias `cilicia`) and `constantinople` are refused until their data ships.
 

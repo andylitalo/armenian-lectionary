@@ -4154,6 +4154,11 @@ class _SeeDay:
     changes: list
     classes: list
     omitted: list
+    moved: list = None               # readings moved to Midday from a later office
+
+# The offices a reading the calendar lists at the Liturgy is moved from, where the default
+# reads it later in the day; never a rite's own readings (the draft does not list them).
+_SEE_LATER_OFFICES = ("evening", "prefeast")
 
 
 def _see_reading(see: str, d: datetime.date):
@@ -4277,6 +4282,11 @@ def _see_midday(services: list, printed: list, day, read) -> Optional[tuple]:
     now = [it["index"] for it in items if it["type"] == "reading"]
     if old == now and not new:
         return None
+    if group is None and not new:
+        # The calendar lists readings the day reads in its other offices: no Midday is
+        # made of them. On January 5 and Holy Saturday the list is the lamplighting
+        # Liturgy's own readings, read there (the group also holds the vigil's).
+        return None
     return items, new
 
 
@@ -4289,12 +4299,15 @@ def _serve_see(result: dict, read, printed: list, corrections: list,
     corrections of the readings now served. On a day the calendar's list holds a misprint
     the record gives no meant reading for, the default is served."""
     day = read.day
-    out = _SeeDay(read, [], [], [])
+    out = _SeeDay(read, [], [], [], [])
     if day is None:
         return printed, corrections, out
-    out.classes = list(dict.fromkeys(i.klass for i in day.items
-                                     if i.klass in _sees.CHANGE_CLASSES))
     held = read.status == "held"
+    # A misprint is the held edition's printing: a projected year serves what is meant and
+    # names no misprint class (decision 4).
+    out.classes = list(dict.fromkeys(
+        i.klass for i in day.items if i.klass in _sees.CHANGE_CLASSES
+        and (held or i.klass not in _sees.MISPRINT_CLASSES)))
     if day.unmark:
         obs = result.get("Observances") or []
         if any(o["id"] in day.unmark and o["is_fast"] for o in obs):
@@ -4307,21 +4320,20 @@ def _serve_see(result: dict, read, printed: list, corrections: list,
         first.setdefault(c, k)
     if not day.items:                 # only its fast mark changes anything
         return printed, corrections, out
+    if held:
+        # A misprint served as the reading meant carries the calendar's citation; on a day
+        # served as the default, so does the default's reading a misprint stands for.
+        for it in day.items:
+            if it.klass not in _sees.MISPRINT_CLASSES or it.cited == it.serve:
+                continue
+            k = (first.get(it.serve) if it.serve and it.serve == it.default
+                 else first.get(it.default) if it.serve is None and day.unresolved else None)
+            if k is not None and not corrections[k]:
+                corrections[k] = _misprint_correction(read, it.cited)
     if day.unresolved:
-        if held:
-            for it in day.items:
-                k = first.get(it.default) if it.serve is None else None
-                if k is not None and it.klass in _sees.MISPRINT_CLASSES and not corrections[k]:
-                    corrections[k] = _misprint_correction(read, it.cited)
         return printed, corrections, out
     services = result["Services"]
     built = _see_midday(services, printed, day, read)
-    if held:
-        for it in day.items:
-            k = first.get(it.serve) if it.serve and it.serve == it.default else None
-            if (k is not None and it.klass in _sees.MISPRINT_CLASSES and it.cited != it.serve
-                    and not corrections[k]):
-                corrections[k] = _misprint_correction(read, it.cited)
     if built is None:
         return printed, corrections, out
     items, new = built
@@ -4333,13 +4345,36 @@ def _serve_see(result: dict, read, printed: list, corrections: list,
     else:
         group["items"] = items
     after = {it["index"] for it in items if it["type"] == "reading"}
+    # A reading the calendar lists at the Liturgy that the default reads only at a later
+    # office of the day is moved, not repeated (maintainer, 2026-12-29); one an earlier
+    # office reads is read again (decision 10).
+    at = services.index(group)
+    earlier = {it["index"] for g in services[:at] for it in g["items"] if it["type"] == "reading"}
+    for g in services[at + 1:]:
+        if g["id"] not in _SEE_LATER_OFFICES:
+            continue
+        moved = [it for it in g["items"] if it["type"] == "reading"
+                 and it["index"] in after and it["index"] not in earlier]
+        if moved:
+            out.moved += [printed[it["index"]] for it in moved]
+            g["items"] = [it for it in g["items"] if not any(it is m for m in moved)]
     # A default reading the calendar reads otherwise (its span) is replaced, not dropped.
     replaced = {it.default for it in day.items if it.serve and it.default != it.serve}
     out.omitted = list(dict.fromkeys(printed[k] for k in before
                                      if k not in after and printed[k] not in replaced))
+    # A reading the calendar reads in place of one of the default's takes that one's place
+    # in the list (after it, where the default's is still read); only a new one goes last.
     listed = printed + new
+    anchored, tail = {}, []
+    for j, c in enumerate(new):
+        k = next((first[i.default] for i in day.items
+                  if i.serve == c and i.default in first and i.default != c), None)
+        (anchored.setdefault(k, []).append(j) if k is not None else tail.append(j))
+    order = [x for k in range(len(printed))
+             for x in [k] + [len(printed) + j for j in anchored.get(k, ())]]
+    order += [len(printed) + j for j in tail]
     read_now = {it["index"] for g in services for it in g["items"] if it["type"] == "reading"}
-    keep = [k for k in range(len(listed)) if k in read_now]
+    keep = [k for k in order if k in read_now]
     remap = {k: n for n, k in enumerate(keep)}
     for g in services:
         for it in g["items"]:

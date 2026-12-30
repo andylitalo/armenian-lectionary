@@ -1,7 +1,8 @@
 # Design: choosing a see's calendar and the source books
 
 Status: **design, decided** (section 9: the maintainer's decisions of 2026-12-27 and
-2026-12-28; one item deferred). Nothing here is built. The counts of sections 2, 3 and 7
+2026-12-28; one item deferred). Built for 3.1.0 as `see=etchmiadzin` (#171); where the
+build departs from this design is at the end, "As built for 3.1.0". The counts of sections 2, 3 and 7
 are from the engine at `release/3.0.0` (fb7d8cd, after IR-19's withdrawal and IR-26),
 swept over 1924–2532, and from `dev/verify_oratsoyts.py` on the twenty editions of
 [`../verification/oratsoyts.md`](../verification/oratsoyts.md) (Antelias 2026 is §10). The
@@ -567,33 +568,64 @@ collated.
 2. **The register's `default`, not `index_of`** (section 7): a `reading` row names the
    default's citation it is or replaces, as the print cites it, not an index. A citation
    reads the same in every year projected from the edition, where an index depends on the
-   day's other offices. Rows are written for every printed day whose list is not the
-   default's Midday or holds a non-exact class, and `what` adds `edition` (the SHA-256),
-   `printed`, `pages` and `rubric` (no text).
-3. **Names are not built** (section 3, Observance names; decision 2). Matching the
+   day's other offices. Rows are written for every printed day whose Liturgy list is not
+   the default's Midday or holds a non-exact class, and `what` adds `edition` (the
+   SHA-256), `printed`, `pages` and `rubric` (no text). The `note` column carries the class
+   record's note, brief quotes among them.
+3. **Only the Liturgy's list is read.** A calendar day can print the readings of several
+   offices. The draft (`dev/oratsoyts_serve.blocks`) keeps the Liturgy's block and cuts:
+   - a rite's group («Կարգ Խաչելութեան», «Կարգ Թաղման», «Կարգ Ոտնլուայի»: Great Friday
+     and Great Thursday, 2019–2027);
+   - an inline run after «Յերեկոյին» (Great Monday to Wednesday 2013 and 2014), unless
+     what it reads is the default's Midday (the cue is a hymn's there: 2015-04-25,
+     2016-05-01);
+   - a citation that is, or replaces, a reading the default reads only in a rite (the 2015
+     inline list prints the washing of feet's readings after the Liturgy, and the
+     absolution's with it).
+   The engine makes no Midday of readings the day reads elsewhere (January 5 and Holy
+   Saturday: the list is the lamplighting Liturgy's own readings, read there).
+4. **A later office's reading is moved** (the maintainer, 2026-12-29). Where the Liturgy
+   list names a reading the default reads only at a later office of the day (`evening`,
+   `prefeast`), it is served at Midday in the calendar's order and taken out of that
+   office. One an earlier office reads is read again (decision 10). In the held years this
+   moves 248 readings on 124 days, all in Eastertide, whose lists hold the evening's
+   Gospel pair (2013-04-13: Matthew 7.1-8.17 and Mark 2.23-3.5). 160 days repeat an
+   earlier office's reading, mostly Eastertide's morning Gospel (130 days, one each) and
+   the feasts whose list holds their morning's (September 8, November 21, December 9).
+5. **A reading in place of the default's takes its place** in `ReadingsList`, after it
+   where the default's is still read; only a new reading is appended (2027-06-06: Isaiah
+   1.2-15, Romans 6.12-23, Matthew 12.1-8).
+6. **The Midday's Book named without a citation** («Ի Ճաշուն … Գիրք», Great Thursday) is
+   read as a rubric beside the list (decision 11): nothing is dropped.
+7. **Names are not built** (section 3, Observance names; decision 2). Matching the
    calendars' headings to catalog ids exactly reaches few of them: most differ in the
    calendars' own wording, and no reviewed register from that wording to ids exists. So
    `changes` never holds `observances` in 3.1.0, and `Observances` changes only by its fast
-   marks.
-4. **A misprint with no meant reading.** Where the class record gives a misprinted citation
+   marks. A heading-to-id register is drafted for review in a follow-up PR.
+8. **A misprint with no meant reading.** Where the class record gives a misprinted citation
    no reading it stands for, the whole day is served as the default (section 3, "misprint
    day, default served"), its fast mark still applied, with `status` `agrees` and the class
    in `classes`. In the held year the misprint's `correction` goes on the default's reading
    of the same book where exactly one is left unlisted (Isaiah 19.8-19 for 9.8-19, decision
-   19).
-5. **2017 and 2018 are not projected.** They print no readings, so the types list only the
+   19), on a day served as the default too (2023-05-14: Luke 13.25-14.32 for
+   14.25-15.32). In a projected year no correction is served and the misprint's class is
+   not listed in `classes`: the misprint belongs to the held edition's printing.
+9. **2017 and 2018 are not projected.** They print no readings, so the types list only the
    twelve editions with readings (143 years, section 8); their fast marks serve in their own
    years.
-6. **The size, measured** (section 3, Size; `python dev/oratsoyts_serve.py --counts`). Held
-   years: 1,503 printed days, 115 change readings and 171 only services, as estimated; 56
-   are misprint days with the default served (estimated 39), counting the 28 with no meant
-   reading, 21 whose misprint is read as meant with nothing else changed, and 7 that copy
-   the print's misprint; 143 clear drops; 15 fast marks with 2017–2018. Held and projected:
-   1,277 readings, 2,215 services only, 516 misprint days, 1,543 clear drops, 165 fast marks
-   (163 and the two fast-only years).
-7. **`cilicia` is refused** with `antelias`, which is not served yet (section 7's test asks
+10. **The size, measured** (section 3, Size; `python dev/oratsoyts_serve.py --counts`). Held
+   years: 1,503 printed days, 111 change readings and 130 only services (estimated 115 and
+   171, which counted the rite and evening lists); 55 are printed days whose list holds a
+   misprint, served as the default; 131 clear drops; 124 days move 248 readings from a
+   later office; 15 fast marks with 2017–2018. Held and projected: 1,243 readings, 1,696
+   services only, 513 misprint days, 1,423 clear drops, 1,634 days moving 3,268 readings,
+   165 fast marks (163 and the two fast-only years).
+11. **`cilicia` is refused** with `antelias`, which is not served yet (section 7's test asks
    for the alias to be accepted once Antelias ships).
-8. **No alignment rows were added.** Nine see-only spans have none and serve
-   `alignment: null` (section 7, Work first): 1 Kings 7.40-51, Isaiah 1.2-15, 22.15-24,
-   22.20-24, 54.1-14, 63.7-9, Luke 8.49-56, 8.49-57, Romans 8.31-10.4.
-9. **The CLI is unchanged**: the design names only the engine and the API.
+12. **The see-only spans have alignment rows** (section 7, Work first): Isaiah 1.2-15,
+   22.15-24, 22.20-24, 54.1-14, 63.7-9, Luke 8.49-56, 8.49-57 and Romans 8.31-10.4, line
+   empty in `print-alignment.tsv` (printed nowhere in the Տօնացոյց), mapped by their
+   numbers and `confirmed`; `dev/print_pass/align.see_spans` calls for them. Luke 8.49-56,
+   Etchmiadzin's from 2016 for its 8.49-57, is read as the chapter's end in the KJV's and
+   NE's numbering (1895 8:49-57). No see reading serves `alignment: null`.
+13. **The CLI is unchanged**: the design names only the engine and the API.

@@ -112,9 +112,115 @@ def _midday(e: dict) -> list:
             if g["id"] == "midday" for it in g["items"] if it["type"] == "reading"]
 
 
+# ------------------------------------------------------------------ the Liturgy's block
+
+def _letters(word: str) -> str:
+    """``word`` as the extracted text may space or hyphenate it («Յե րե կո յին»)."""
+    return r"[\s-]*".join(word)
+
+
+# A labelled group the calendar heads with a rite's order («Կարգ Ոտնլուայի - Ճշ. ընթ.»).
+_RITE_HEAD = re.compile(r"[Կկ]" + _letters("արգ") + r"[^:։]*-\s*$")
+# The evening office's cue, and the cues of a Liturgy that may follow it on the same day
+# (the lamplighting Liturgy of January 5 and Holy Saturday: «Ժմտ.», «Ճշ. շրկ.»).
+_EVENING = re.compile(_letters("Յերեկոյին"))
+_LITURGY_CUE = re.compile(r"Ճշ\.\s*(?:շրկ|ընթ)|Ժմտ\.|Սրբ\.")
+# The offices that are rites: their own readings are never the Liturgy's.
+# The Midday («Ի Ճաշու», «Ի Ճաշուն»), and its Book («Գիրք») named with no citation.
+_MIDDAY = re.compile(r"Ի\s*Ճա[\s-]*շ")
+_BOOK = re.compile(_letters("Գիրք"))
+RITES = frozenset({"absolution_of_penitents", "washing_of_feet", "crucifixion", "burial",
+                   "elevation_of_the_cross", "blessing_of_water", "blessing_of_grapes"})
+
+
+def blocks(day: dict) -> list[tuple[str, list[dict]]]:
+    """The day's citations as the parser reads them, in blocks ``(kind, parts)``: ``rite``
+    (a group the calendar heads «Կարգ … -»), ``evening`` (citations printed after the
+    evening's «Յերեկոյին» with no Liturgy cue between, in an edition that does not label
+    the Liturgy's group) or ``liturgy``. The parts are ``parse_citations``' (rubric parts
+    included); together they are the day's ``readings`` and ``rubrics``."""
+    text = day["text"]
+    labelled = list(v._READ.finditer(text))
+    found = []
+    if labelled and v._liturgy_groups(text):
+        for m in labelled:
+            group = v._liturgy_groups(text[m.start():])
+            if not group:
+                continue
+            kind = "rite" if _RITE_HEAD.search(text[:m.start()]) else "liturgy"
+            found.append((kind, v.parse_citations(group[0])))
+    else:
+        runs = list(v._GROUP.finditer(text)) or list(v._INLINE.finditer(text))
+        prev = 0
+        for m in runs:
+            before = text[prev:m.start()]
+            ev = [x.end() for x in _EVENING.finditer(before)]
+            cue = [x.end() for x in _LITURGY_CUE.finditer(before)]
+            kind = "evening" if ev and (not cue or cue[-1] < ev[-1]) else "liturgy"
+            found.append((kind, v.parse_citations(m.group(1) if m.re is v._GROUP else m.group())))
+            prev = m.end()
+    parts = [x for _, ps in found for x in ps]
+    readings = [x["raw"] for x in parts if not x.get("rubric")]
+    if readings != [x["raw"] for x in day["readings"] or []]:
+        return [("liturgy", list(day["readings"] or []) + [{"raw": r, "rubric": True}
+                                                            for r in day["rubrics"]])]
+    return found
+
+
+def names_the_book(day: dict) -> bool:
+    """Whether the calendar names the Midday's Book («Ի Ճաշուն … Գիրք, Աւետարան») before
+    the citations it gives, without citing it: Great Thursday, whose Liturgy group cites only
+    the Epistle and Gospel after the office's Book. Read as a rubric beside the citations
+    (decision 11): nothing is dropped."""
+    text = day["text"]
+    m = _MIDDAY.search(text)
+    first = next(iter(list(v._READ.finditer(text)) or list(v._GROUP.finditer(text))
+                      or list(v._INLINE.finditer(text))), None)
+    return bool(m and first and m.start() < first.start()
+                and _BOOK.search(text[m.start():first.start()]))
+
+
+def _where(e: dict) -> dict:
+    """``{printed citation: [service ids]}``, the default's services that read it."""
+    out: dict = {}
+    for g in e["Services"]:
+        for it in g["items"]:
+            if it["type"] == "reading":
+                out.setdefault(e["ReadingsRefs"][it["index"]]["printed"], []).append(g["id"])
+    return out
+
+
 def resolve(day: dict, e: dict, code: str, classes: list) -> tuple:
     """The calendar's Liturgy list on one day as register items ``(cited, serve, default,
-    class, note)``, and whether a rubric is printed beside it."""
+    class, note)``, and whether a rubric is printed beside it. Only the Liturgy's block is
+    read (``blocks``): a rite's group and the evening office's citations are not, nor a
+    citation that is or replaces a reading the default reads only in a rite (an edition
+    that does not label the Liturgy prints a rite's readings after it, Great Thursday's
+    washing of feet in 2015, and lists the Liturgy with the absolution's)."""
+    where = _where(e)
+
+    def only(ps):
+        return dict(day, readings=[x for x in ps if not x.get("rubric")],
+                    rubrics=[x["raw"] for x in ps if x.get("rubric")])
+
+    def is_liturgy(kind, ps):
+        # A run after «Յերեկոյին» is the evening's, unless what it reads is the default's
+        # Midday: the evening cue there is a hymn's («Լոյս զուարթ», 2015-04-25, 2016-05-01).
+        if kind != "evening":
+            return kind == "liturgy"
+        defaults = [i[2] for i in _resolve(only(ps), e, code, classes)[0] if i[2]]
+        return bool(defaults) and all("midday" in where.get(d, ()) for d in defaults)
+
+    liturgy = [x for kind, ps in blocks(day) if is_liturgy(kind, ps) for x in ps]
+    day = only(liturgy)
+    items, rubric = _resolve(day, e, code, classes)
+    rubric = rubric or names_the_book(day)
+    keep = [i for i in items
+            if not (i[2] and where.get(i[2]) and set(where[i[2]]) <= RITES)]
+    return keep, rubric
+
+
+def _resolve(day: dict, e: dict, code: str, classes: list) -> tuple:
     refs = e["ReadingsRefs"]
     ranges = [[(x["book"], x["start_chapter"], x["start_verse"], x["end_chapter"],
                 x["end_verse"]) for x in ref["ranges"]] for ref in refs]
@@ -207,7 +313,7 @@ def draft_edition(path_dir: Path, year: int, code: str, classes: list) -> list:
         date, page = d["date"].isoformat(), str(d["page"])
         if d["readings"] is not None:
             items, rubric = resolve(d, e, code, classes)
-            if not _changes_nothing(items, e):
+            if items and not _changes_nothing(items, e):
                 if rubric:
                     rows.append([code, date, page, "rubric", "", "", "", "rubric",
                                  "an uncited rubric beside the citations"])
@@ -325,8 +431,11 @@ def render_json(data: dict) -> str:
 
 def counts() -> dict:
     """The design's tables, from the engine under ``see``: per see, the held and the held
-    and projected years' printed days by what the see changes, the clear drops, and the
-    fast marks changed; and the years covered, projected and not held in 1924-2532."""
+    and projected years' printed days by what the see changes, the clear drops, the
+    readings moved to Midday from a later office, and the fast marks changed; and the years
+    covered, projected and not held in 1924-2532. A misprint day is a printed day the
+    edition's list leaves as the default's because of a misprint (no correction is served
+    in a projected year, nor its class named, but the day is the same)."""
     out = {}
     for see in sees.SUPPORTED_SEES:
         tally = {"held": collections.Counter(), "all": collections.Counter()}
@@ -340,28 +449,44 @@ def counts() -> dict:
             while d.year == y:
                 e = engine.compute_armenian_lectionary(d, see=see)
                 cal = e["Basis"][-1]
-                keys = ["all"] + (["held"] if status == "held" else [])
-                for k in keys:
+                read = engine._SEES.read(see, d, engine._year_type(y))
+                misprint = bool(read.day) and any(
+                    i.klass in sees.MISPRINT_CLASSES for i in read.day.items)
+                moved = _moved(e)
+                for k in ["all"] + (["held"] if status == "held" else []):
                     t = tally[k]
-                    if cal["status"] != "silent" and engine._SEES.read(
-                            see, d, engine._year_type(y)).printed:
+                    if read.printed:
                         t["printed days"] += 1
                         ch = cal["changes"]
                         if "readings" in ch:
                             t["readings change"] += 1
                         elif "services" in ch:
                             t["services only"] += 1
-                        elif set(cal["classes"]) & set(sees.MISPRINT_CLASSES):
+                        elif misprint:
                             t["misprint day, default served"] += 1
                         else:
                             t["unchanged"] += 1
                         t["clear drops"] += len(cal.get("omitted", ()))
+                        if moved:
+                            t["days moving a later office's reading"] += 1
+                            t["readings moved"] += moved
                     if "fast" in cal["changes"]:
                         t["fast marks change"] += 1
                 d += datetime.timedelta(days=1)
         out[see] = {"years": dict(years), "held": dict(tally["held"]),
                     "held and projected": dict(tally["all"])}
     return out
+
+
+def _moved(e: dict) -> int:
+    """How many of the day's readings are at Midday and no longer at a later office."""
+    plain = engine.compute_armenian_lectionary(datetime.date.fromisoformat(e["Date"]))
+    def later(r):
+        return sorted(r["ReadingsRefs"][it["index"]]["printed"] for g in r["Services"]
+                      if g["id"] in engine._SEE_LATER_OFFICES
+                      for it in g["items"] if it["type"] == "reading")
+    gone = collections.Counter(later(plain)) - collections.Counter(later(e))
+    return sum(gone.values())
 
 
 def main(argv: list[str] | None = None) -> int:
