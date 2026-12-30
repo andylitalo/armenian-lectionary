@@ -84,6 +84,7 @@ MISPRINTS = {
     "p468.054": ("St. Paul's Second Epistle to the Corinthians 6.1-18", "St. Paul's Second Epistle to the Corinthians 6.1-7.1"),
     "p469.036": ("Job 38.1-39.36", "Job 38.1-39.35"),  # errata p469.037
     "p469.055": ("Isaiah 44.22-8", "Isaiah 43.22-44.8"),
+    "p469.091": ("Isaiah 8.5-10", "Isaiah 7.10-8.10"),
     "p470.084": ("Job 21.1-24", "Job 21.1-34"),
     "p472.001": ("Matthew 20.29-21.47", "Matthew 20.29-21.17"),  # errata p472.002
     "p472.018": ("Matthew 21.1-10", "Matthew 21.1-9"),  # errata p472.019
