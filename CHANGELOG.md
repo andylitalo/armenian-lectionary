@@ -182,6 +182,28 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   Barekendan's Isaiah 61.10–62.9, 2 Timothy 2.15–26 and John 6.15–21 at Midday, `Source`
   `generative-composite`, `Confidence` `inferred-rule`, with IR-4's `Note` and `Basis`
   case `IR-4.seventh-day-on-barekendan`. 56 days, the first 2600-01-12; none in 1924–2532.
+- **Nine more printed pre-Lent cohort rows are in the Second Volume laydown**
+  (maintainer, 2026-12-30): Sargis joined to the Atomians on their Monday in sections Ա,
+  Բ and Գ (p557.026–029, p560.038–041, p562.015–018), the Atomians with Mark in Ճ and Մ
+  (p597.046–048, p599.042–043), the Ghevondians on Mark's Monday in Ճ (p597.049), the
+  Atomians with the Sukiasians in Պ and Ջ (p613.004, p615.033–035), and Sahak on January 31
+  in Ն (p603.064–066). The engine already served each of these days as printed, so no
+  reading, name or id changes on any day to 9998. The rows' line ids are now in the day's
+  `Basis` and its `Services` items' `lines`, on 139 days of 1924–2532 (10 of 2001–2027);
+  `Source` becomes `second-volume-cycle`, with its `Note`, on five dates:
+  - January 19 with Easter March 22, and January 21 with Easter March 24 (6 days of
+    1924–2532);
+  - February 15 in a leap year with Easter April 16 (6; the first 2028-02-15);
+  - past 2532, January 20 with Easter March 22 in a leap year, or with Easter March 23 in
+    a common one.
+
+  These year types have no cached year. The cohort's own label for these dates also
+  names Mark, and a later overlay drops him, so the Second Volume's tier serves the
+  row. In the other uncached cells the day keeps its `Source`, because the tier below
+  already serves the row's name and readings: the cohort on Մ's February 7, and the
+  validated table on Պ's February 13 in a leap year with Easter April 15 (the row tier
+  leaves every February 13 to the tiers below). `engine._SECOND_VOLUME_FEAST_CANONS`
+  gains `ghevond` (p465.042–057).
 - `docs/sources/reading-services.tsv`'s `rule` column, which holds the served basis, is
   `basis`, as in the other registers, and the register gains `rules` (the inferred rules a
   row rests on, which its `note` names; a psalm row's add IR-13 or IR-14 as its basis
