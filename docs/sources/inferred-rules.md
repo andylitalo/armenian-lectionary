@@ -800,6 +800,8 @@ Sundays 2026-12-15; the Sunday's morning Gospel dropped 2026-12-16. Kept provisi
 both Sundays and served as now (maintainer, 2026-12-22), with Etchmiadzin 2016 recorded
 against it; to be checked against Antelias 2027.
 
+<a id="ir-11"></a>
+
 ### IR-11. The Annunciation on Lazarus Saturday keeps the Saturday's Midday
 
 **Rule.** When April 7 falls on Lazarus Saturday (Easter−8), the Saturday's morning
@@ -1651,10 +1653,10 @@ register's three conditions:
    reading by its bounds, so it neither confirms nor overturns the pieces.
 
 So the morning reading's excerpts clarify a print that says it is excerpted, and the
-Midday reading rests on the Ճաշոց alone. This is the one place where the engine serves the
-Ճաշոց's verses where the print states a plain span and the span is not read as a misprint
-(the Holy Forefathers' 1 Samuel is: [IR-21](#ir-21)). It is adopted because the incipit and
-explicit are the print's, so the reading the print names is still the one read.
+Midday reading rests on the Ճաշոց alone. This is one of two places where the engine serves
+the Ճաշոց's verses where the print states a plain span; the other is the Holy Forefathers'
+1 Samuel ([IR-21](#ir-21)). It is adopted because the incipit and explicit are the print's,
+so the reading the print names is still the one read.
 
 **What the rule decides.** The verses served inside each printed reading. It does not add
 or drop a reading, and it does not change a reading's service (both are `basis:
@@ -1742,7 +1744,8 @@ reading is excerpted, but names no excerpt. For 1 Samuel it gives one run, 15:34
    (2019-08-08) reads the same 1 Samuel. **Against:** the Antelias Օրացոյց (2020–2023, 2025)
    prints the print's bounds, Genesis 4.1-50.26 and 1 Samuel 15.34-16.13
    ([`../verification/oratsoyts.md`](../verification/oratsoyts.md) §3), and the Companion
-   prints 1 Samuel 15.34-16.13 (errata §1). A calendar cites a reading by its bounds, so for
+   prints 1 Samuel 15.34-16.13 ([`../verification/chashots.md`](../verification/chashots.md)
+   §1). A calendar cites a reading by its bounds, so for
    Genesis it neither confirms nor overturns the pieces; for 1 Samuel both keep the print's
    «ԺԶ. 13».
 
@@ -2647,10 +2650,14 @@ Myrrhbearers' citation), or where the day's ids meet `healing_yields_to`
 
 **Rule.** Where the source (sacredtradition.am's validated table, which the engine serves
 before the print pass) reads on a day a reading that the day's print does not give, the
-reading is kept, unless the print drops it or reads it inside another of the day's readings.
-The one such reading served is the virgins Nune and Mane's (`virgins_nune_and_mane`) Song of
-Solomon 3.1-4, read at the Midday after the print's Song of Solomon 8.14 and the Armenian
-addition (served as 9.1-6).
+reading is kept, unless the print drops it or, by the maintainer's Palm Sunday decision
+(2026-12-22, below), reads it inside another of the day's readings. It applies the
+keep-by-default stance (maintainer, 2026-12-13; [IR-11](#ir-11)): a day's own readings are not
+dropped on the print's silence alone. IR-33 places one such reading: the virgins Nune and
+Mane's (`virgins_nune_and_mane`) Song of Solomon 3.1-4, read at the Midday after the print's
+Song of Solomon 8.14 and the Armenian addition (served as 9.1-6). Palm Sunday's John
+12.44-50 (p473.070–074), the other source reading the day's print does not give, is kept
+and placed by its own rule, [IR-17](#ir-17).
 
 **Why it is not printed.** The day's heading «Երեքշաբաթ. ակ. Սրբոց կուսանացն՝ Նունեայ եւ
 Մանեայ» (p509.019–020) and its Midday («Ճաշու ժամամուտ», p509.022) give one Song of Songs
@@ -2659,10 +2666,11 @@ whole addition after it. No line of the day gives 3:1-4, and no rubric drops it.
 item cites only the Midday's rubric and the day's heading (p509.022, p509.019), not
 p509.024-025, which prints another reading.
 
-**Printed precedent.** The print drops a source's reading only where it says so or reads it
-already: Palm Sunday's Song 4.16 and 6.9-11 lie inside the printed cento 2.8-6.11
-(p471.058–061) and are not served apart (`print-serve.tsv`, rule `piece`). 3:1-4 lies inside
-no reading of Nune and Mane's day.
+**Precedent: the Palm Sunday decision.** The maintainer's decision of 2026-12-22 drops a
+source's reading that the print reads already: Palm Sunday's Song 4.16 and 6.9-11 lie inside
+the printed cento 2.8-6.11 (p471.058–061) and are not served apart, so they are read once
+(`print-serve.tsv`, rule `piece`; `../verification/chashots.md` §1a). 3:1-4 lies inside no
+reading the print gives on Nune and Mane's day.
 
 **Precedent outside the book.**
 - sacredtradition.am serves 3.1-4 on the day beside 8.14 ([`../verification/sacredtradition-discrepancies.md`](../verification/sacredtradition-discrepancies.md)

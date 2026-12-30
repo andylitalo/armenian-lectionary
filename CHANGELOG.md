@@ -106,8 +106,9 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   rests on, in any facet) and `status` (`printed` 1,334,680 items (59,169), `inferred`
   160,944 (7,140), `provisional` 249 (10)). `correction` gives the print's number where a
   misprint or a decision is served otherwise: misprints on 69,472 reading entries (3,080)
-  and 7,308 psalm entries (324), decided numbers on 3,045 (135), and inferred ones, which
-  make the item `inferred`, on 1,218 (54). `Basis` lists the day's cases from
+  and 7,308 psalm entries (324), all `printed`, and decided numbers (`how: "decided"`) on
+  3,045 (135) `printed` and 1,218 (54) `inferred`, where another book settles the number;
+  an inferred correction makes the item `inferred`. `Basis` lists the day's cases from
   `docs/sources/basis-cases.tsv`: 61,746 days (2,727) have one, a `rule` entry on 58,376
   (2,587), a `print` entry on 4,282 (192) and a `conflict` entry on 4,995 (212); the
   other 160,688 days (7,134) are served from the print alone, `"Basis": []`. Every
@@ -165,6 +166,11 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   `INFERRED_MISPRINTS` lose it (the latter is gone: every misprint's correction is
   `printed`), `serve.EXCERPT` gains the line (a `print-serve.tsv` row, rule `excerpt`), and
   `print-citations.tsv` matches 15.34-35 to it as `same start`.
+- `docs/verification/oratsoyts-classes.tsv` classes the calendars' 1 Samuel 15.34-16.13
+  `numbering`, as the Genesis beside it (the print's own citation for IR-21's excerpts;
+  maintainer, 2026-12-30), not `tonatsooyts-misprint`. In `oratsoyts-cross-edition.md` the
+  twenty editions now copy 44 Տօնացոյց misprints (16 in Constantinople 2021) and print 380
+  citations in another numbering.
 
 ## [3.0.0] — 2026-12-27
 

@@ -129,8 +129,9 @@ EXCERPT = {
     "p518.008-009": "Holy Forefathers: the outer bounds of the Ճաշոց's ten excerpts, served "
                     "as excerpts, one entry each (inferred rule IR-21; decided 2026-12-18)",
     "p518.016-017": "Holy Forefathers: the run «ԺԵ. 34 … վ. ԺԶ. 13. յարիմաթեմ», with no "
-                    "excerpt note, read as the Ճաշոց's two excerpts, 15:34-35 and 25:1, one "
-                    "entry each (inferred rule IR-21; decided 2026-12-18 and 2026-12-29)",
+                    "excerpt note, read as the Ճաշոց's two excerpts, one entry each (inferred "
+                    "rule IR-21; decided 2026-12-18 and 2026-12-29): this row serves 15:34-35; "
+                    "25:1, which no line prints, is served through services.ALIASES",
 }
 
 # Where the print starts or ends inside a verse: the whole verse is served. Keyed on the
