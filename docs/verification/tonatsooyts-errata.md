@@ -182,6 +182,7 @@ elsewhere, or ends the same reading one lower in another printing. A likely caus
 | p566.069 | «14. Դշ.» | Գշ (Tuesday) | section Ե |
 | p573.049 | «28. Բշ.» | 26 | section Ը; January 25 is the Sunday at p573.047 |
 | p600.049 | «28» | 23 (October) | the section's grid |
+| p614.007-008 | «27. Բշ. ԱԿ. Յուլիանեայ եւ Վասիլուհւոյ. — և Ինդոսի, եւայլն» (section Պ, November 27) | Juliana and Basilla alone | the four sister sections whose Barekendan of Heesnak is November 19 print Juliana alone on the same Monday: Ե p568.027-028, Լ p583.068-069, Ճ p598.074-075, Ց p632.007-008. Indes is joined to Juliana in all five November-29 sections (Է p572.076-077, Ծ p587.066-067, Յ p602.063-064, Ռ p618.053-054, Փ p637.013-014), where she has no day of her own, and on November 27 only in Պ, whose December 21 is her own day in the First Volume (the Thursday at p547.045). The note at p593.046-056 shows the book keeping a canon once. The maintainer's decision, 2026-12-29 |
 | p628.017 | «7» | 17 (March) | the section's grid |
 | p605.067, p610.021, p611.065, p612.008, p619.010 | a weekday abbreviation | the grid's weekday | the abbreviation does not fit its section's grid |
 | p640.050 | taregir «ՈՉ» for 2440 | ՈՇ | the table prints ՈՇ (p641.582), and ՈՉ is no possible taregir (TYPOS.md, i2) |
@@ -198,6 +199,14 @@ date with the line id. In particular:
 - **p565.030-031** (section Դ's Assumption interval): the engine counts the weeks after the
   Assumption from its own calendar, four in this year type, as the section's Sundays do; it
   reads nothing from the printed count.
+- **p612.008** (December 4 in section Չ, Easter April 15): «4. Դշ.», a Wednesday, is
+  printed on a Tuesday. The laydown's row keeps the date as the Tuesday it is, and its note
+  says the printed weekday does not fit the section grid.
+- **p614.007-008** (November 27 in section Պ, Easter April 16, common and leap years): the
+  engine serves Juliana and Basilla alone that day and Indes and Domna on December 21, as
+  the sister sections do: they print Juliana alone and send the reader to the First
+  Volume for the rest (p568.029-030, p583.070, p598.076-077, p632.009). The laydown has no
+  row for the day.
 
 ## 3. Spelling
 
