@@ -193,11 +193,15 @@ WHOLE_DAY_REPLACED = {
     "p545.019": (521, {"p545.007": 521}, DECIDED,
                  "Hakovik and Themistocles, named after Gennaro and Mercurius («Գենարիոսի "
                  "... - և Յակովկայ», p568.035-037 and its fellows): " + _IR2),
-    "p545.060": (108, {"p535.036": 108}, DECIDED,
+    "p544.001": (65, {"p545.060": 65}, DECIDED,
+                 "Gregory the Wonderworker, named after St. Nicholas of Myra on December 5 "
+                 "in the other four sections («Նիկողայոսի, - եւ Գրիգորի», p559.070-071, "
+                 "p575.024-025, p590.016-017, p605.021-022): Nicholas's set, by " + _IR2),
+    "p545.060": (108, {"p544.001": 108}, DECIDED,
                  "St. Nicholas of Myra, named after Gregory the Wonderworker on November 25 "
                  "and on December 5 in section Ս («Գրիգորի եւ Նիկողայոսի», p568.018-021, "
-                 "p621.024-027): Gregory's set (p544.001), read through its twin p535.036, "
-                 "by " + _IR2 + " and its note «IR-2 applied to December 5»"),
+                 "p621.024-027): Gregory's set (p544.001), by " + _IR2 + " and its note "
+                 "«IR-2 applied to December 5»"),
     "p547.026": (86, {"p547.010": 86}, DECIDED,
                  "Theopemptus, Theonas and the four soldiers, named after Ignatius, Addai and "
                  "Maruthas («- և Թէոպոմպայ», p637.044-049): " + _IR2),
@@ -214,17 +218,18 @@ WHOLE_DAY_REPLACED = {
                  "row after Juliana and Basilla (p563.055-059: 79): " + _IR2),
 }
 # Printed days the whole-day check does not cover (own_days.uncovered), a limit accepted
-# for 3.0.0: 78 of the 368 governed days in 1924-2532. The row check still covers their
+# for 3.0.0: 76 of the 372 governed days in 1924-2532. The row check still covers their
 # partial misses; a whole replacement of one of them is not seen. A change to either list
 # means the check covers other days than it did: say why. (Merging the first week of
 # Advent's duplicate ids, #142, anchored its five days, p543.053-081; the joined ids'
 # canons anchored the five read alone and joined, p540.016, p544.023, p545.007, p547.010
-# and p547.090.)
+# and p547.090. services.OWN_DAYS gave the four twins their own propers, which also
+# anchored Athanasius and Cyril's, p461.071, and Barlaam's, p535.036.)
 # Their own kinds of day share no id (numbered Sundays, the Nativity-fast days, days read
-# under several saints' or fasts' ids): 22.
+# under several saints' or fasts' ids): 20.
 NO_COMMON_ID = (
-    "p459.077", "p460.012", "p460.031", "p461.071", "p462.050", "p464.026", "p465.021",
-    "p517.037", "p524.030", "p524.060", "p525.053", "p527.042", "p535.036", "p545.054",
+    "p459.077", "p460.012", "p460.031", "p462.050", "p464.026", "p465.021",
+    "p517.037", "p524.030", "p524.060", "p525.053", "p527.042", "p545.054",
     "p546.037", "p549.025", "p549.035", "p549.042", "p549.047", "p549.053", "p549.059",
     "p549.080")
 # Their anchor is another printed day's anchor too (the numbered Wednesday and Friday
@@ -242,31 +247,14 @@ SHARED_ANCHOR = (
 # (how it is served, status, why). "twin <day>" is a governed day printing the same rows in
 # the same services and parts, read in full by its own kind of day (own_days.twins);
 # "not served" is a day nothing reads.
-UNGOVERNED = {
-    "p525.034": ("twin p506.012", DECIDED,
-                 "St. Jeremiah's Thursday prints the seventh day of Pentecost's four "
-                 "Midday readings (p506.012)"),
-    "p539.034": ("twin p461.071", DECIDED,
-                 "The Twelve Doctors' Saturday prints the four of Athanasius and Cyril "
-                 "(p461.071)"),
-    "p544.001": ("twin p535.036", DECIDED,
-                 "Gregory the Wonderworker's Saturday prints the four of the Thursday of "
-                 "the hierarchs Barlaam, Anthimus and Irenaeus (p535.036)"),
-    "p548.048": ("twin p458.063", DECIDED,
-                 "St. Stephen's second feast prints the Midday pair of January 7 "
-                 "(p458.063)"),
-}
+UNGOVERNED: dict = {}
+# None since services.OWN_DAYS pairs each of the four twins that used to be (p525.034,
+# p539.034, p544.001, p548.048) with its own proper.
 # Printed days some kind of day only borrows from (own_days.unserved "borrowers"):
 # printed day -> (how each borrowing kind is served, status, why). "twin <day>": it reads
 # its own printed day's twin there; "nine days": services.nine_days reads it by the print;
 # "not served": neither.
 BORROWERS = {
-    "p458.063": ("twin p548.048", DECIDED,
-                 "St. Stephen's day reads January 7's Liturgy pair, which is his own second "
-                 "feast's (p548.048)"),
-    "p506.012": ("twin p525.034", DECIDED,
-                 "St. Jeremiah's day reads the seventh day of Pentecost's Midday, which is "
-                 "his own Thursday's (p525.034)"),
     "p523.001": ("nine days", DECIDED,
                  "The Assumption's fourth and seventh days read its first day's by the "
                  "rubric p524.087-093 (services.nine_days; docs/verification/chashots.md, "

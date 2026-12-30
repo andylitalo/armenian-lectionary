@@ -1261,12 +1261,27 @@
     "service": "midday"
    },
    {
+    "any": [
+     "patriarchs_barlaam_anthimus_irenaeus"
+    ],
     "basis": "rubric",
     "hour": null,
     "lines": [
      "p535.044-045",
      "p535.039",
      "p535.036"
+    ],
+    "part": null,
+    "rules": [],
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "lines": [
+     "p544.010",
+     "p544.005",
+     "p544.001"
     ],
     "part": null,
     "rules": [],
@@ -2645,7 +2660,6 @@
   "2 Peter 2.9-22": [
    {
     "any": [
-     "jeremiah_the_prophet",
      "seventh_day_of_pentecost"
     ],
     "basis": "rubric",
@@ -2654,6 +2668,21 @@
      "p506.033",
      "p506.026",
      "p506.012"
+    ],
+    "part": null,
+    "rules": [],
+    "service": "midday"
+   },
+   {
+    "any": [
+     "jeremiah_the_prophet"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "lines": [
+     "p525.043-044",
+     "p525.037",
+     "p525.034"
     ],
     "part": null,
     "rules": [],
@@ -3999,6 +4028,21 @@
    }
   ],
   "Acts 6.8-8.2": [
+   {
+    "any": [
+     "stephen_the_proto_deacon"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "lines": [
+     "p548.053-054",
+     "p548.050",
+     "p548.048"
+    ],
+    "part": null,
+    "rules": [],
+    "service": "midday"
+   },
    {
     "basis": "rubric",
     "hour": null,
@@ -6681,6 +6725,21 @@
    },
    {
     "any": [
+     "twelve_holy_doctors_of_church"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "lines": [
+     "p539.050-051",
+     "p539.044",
+     "p539.034"
+    ],
+    "part": null,
+    "rules": [],
+    "service": "midday"
+   },
+   {
+    "any": [
      "metrophanes_alexander_and_paul"
     ],
     "basis": "rubric",
@@ -8729,6 +8788,21 @@
   "Isaiah 61.3-7": [
    {
     "any": [
+     "fathers_athanasius_and_cyril"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "lines": [
+     "p461.077-078",
+     "p461.074",
+     "p461.071"
+    ],
+    "part": null,
+    "rules": [],
+    "service": "midday"
+   },
+   {
+    "any": [
      "sahak_i_the_parthian"
     ],
     "basis": "rubric",
@@ -8737,21 +8811,6 @@
      "p465.015",
      "p465.011",
      "p465.007"
-    ],
-    "part": null,
-    "rules": [],
-    "service": "midday"
-   },
-   {
-    "any": [
-     "cyril_of_jerusalem_cyril_and_anna"
-    ],
-    "basis": "rubric",
-    "hour": null,
-    "lines": [
-     "p468.038-039",
-     "p468.035",
-     "p468.030"
     ],
     "part": null,
     "rules": [],
@@ -8773,12 +8832,27 @@
     "service": "midday"
    },
    {
+    "any": [
+     "twelve_holy_doctors_of_church"
+    ],
     "basis": "rubric",
     "hour": null,
     "lines": [
-     "p461.077-078",
-     "p461.074",
-     "p461.071"
+     "p539.049-050",
+     "p539.044",
+     "p539.034"
+    ],
+    "part": null,
+    "rules": [],
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "lines": [
+     "p468.038-039",
+     "p468.035",
+     "p468.030"
     ],
     "part": null,
     "rules": [],
@@ -9387,7 +9461,6 @@
   "Jeremiah 1.1-10": [
    {
     "any": [
-     "jeremiah_the_prophet",
      "seventh_day_of_pentecost"
     ],
     "basis": "rubric",
@@ -9396,6 +9469,21 @@
      "p506.029-030",
      "p506.026",
      "p506.012"
+    ],
+    "part": null,
+    "rules": [],
+    "service": "midday"
+   },
+   {
+    "any": [
+     "jeremiah_the_prophet"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "lines": [
+     "p525.040",
+     "p525.037",
+     "p525.034"
     ],
     "part": null,
     "rules": [],
@@ -9687,6 +9775,21 @@
    }
   ],
   "Jeremiah 38.1-13": [
+   {
+    "any": [
+     "jeremiah_the_prophet"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "lines": [
+     "p525.041-042",
+     "p525.037",
+     "p525.034"
+    ],
+    "part": null,
+    "rules": [],
+    "service": "midday"
+   },
    {
     "basis": "rubric",
     "hour": null,
@@ -10276,26 +10379,7 @@
    },
    {
     "any": [
-     "gregory_and_nicholas_wonderworkers",
      "patriarchs_barlaam_anthimus_irenaeus"
-    ],
-    "basis": "rubric",
-    "hour": null,
-    "lines": [
-     "p535.046-047",
-     "p535.039",
-     "p535.036"
-    ],
-    "part": null,
-    "rules": [],
-    "service": "midday"
-   },
-   {
-    "all": [
-     "gregory_the_wonderworker"
-    ],
-    "none": [
-     "nicholas_wonderworker_the_bishop"
     ],
     "basis": "rubric",
     "hour": null,
@@ -10318,6 +10402,39 @@
      "p540.086",
      "p540.077",
      "p540.073"
+    ],
+    "part": null,
+    "rules": [],
+    "service": "midday"
+   },
+   {
+    "any": [
+     "gregory_and_nicholas_wonderworkers"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "lines": [
+     "p544.012-013",
+     "p544.005",
+     "p544.001"
+    ],
+    "part": null,
+    "rules": [],
+    "service": "midday"
+   },
+   {
+    "all": [
+     "gregory_the_wonderworker"
+    ],
+    "none": [
+     "nicholas_wonderworker_the_bishop"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "lines": [
+     "p544.012-013",
+     "p544.005",
+     "p544.001"
     ],
     "part": null,
     "rules": [],
@@ -10606,6 +10723,21 @@
      "p509.029-030",
      "p509.022",
      "p509.019"
+    ],
+    "part": null,
+    "rules": [],
+    "service": "midday"
+   },
+   {
+    "any": [
+     "stephen_the_proto_deacon"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "lines": [
+     "p548.056-057",
+     "p548.050",
+     "p548.048"
     ],
     "part": null,
     "rules": [],
@@ -11108,6 +11240,21 @@
      "p517.075-076",
      "p517.067",
      "p517.064"
+    ],
+    "part": null,
+    "rules": [],
+    "service": "midday"
+   },
+   {
+    "any": [
+     "twelve_holy_doctors_of_church"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "lines": [
+     "p539.053-054",
+     "p539.044",
+     "p539.034"
     ],
     "part": null,
     "rules": [],
@@ -15451,12 +15598,27 @@
     "service": "midday"
    },
    {
+    "any": [
+     "patriarchs_barlaam_anthimus_irenaeus"
+    ],
     "basis": "rubric",
     "hour": null,
     "lines": [
      "p535.043",
      "p535.039",
      "p535.036"
+    ],
+    "part": null,
+    "rules": [],
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "lines": [
+     "p544.008-009",
+     "p544.005",
+     "p544.001"
     ],
     "part": null,
     "rules": [],
@@ -18411,6 +18573,21 @@
     "service": "midday"
    },
    {
+    "any": [
+     "jeremiah_the_prophet"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "lines": [
+     "p525.045-046",
+     "p525.037",
+     "p525.034"
+    ],
+    "part": null,
+    "rules": [],
+    "service": "midday"
+   },
+   {
     "basis": "rubric",
     "hour": null,
     "lines": [
@@ -20185,8 +20362,7 @@
   "Proverbs 11.2-11": [
    {
     "any": [
-     "fathers_athanasius_and_cyril",
-     "twelve_holy_doctors_of_church"
+     "fathers_athanasius_and_cyril"
     ],
     "basis": "rubric",
     "hour": null,
@@ -20209,6 +20385,21 @@
      "p468.036",
      "p468.035",
      "p468.030"
+    ],
+    "part": null,
+    "rules": [],
+    "service": "midday"
+   },
+   {
+    "any": [
+     "twelve_holy_doctors_of_church"
+    ],
+    "basis": "rubric",
+    "hour": null,
+    "lines": [
+     "p539.047-048",
+     "p539.044",
+     "p539.034"
     ],
     "part": null,
     "rules": [],
@@ -22133,12 +22324,27 @@
   ],
   "Wisdom 10.9-12": [
    {
+    "any": [
+     "patriarchs_barlaam_anthimus_irenaeus"
+    ],
     "basis": "rubric",
     "hour": null,
     "lines": [
      "p535.041-042",
      "p535.039",
      "p535.036"
+    ],
+    "part": null,
+    "rules": [],
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "lines": [
+     "p544.006-007",
+     "p544.005",
+     "p544.001"
     ],
     "part": null,
     "rules": [],
@@ -25412,8 +25618,7 @@
   },
   {
    "any": [
-    "second_day_of_nativity",
-    "stephen_the_proto_deacon"
+    "second_day_of_nativity"
    ],
    "at": [
     "Acts 6.8-8.2",
@@ -25928,8 +26133,7 @@
   },
   {
    "any": [
-    "fathers_athanasius_and_cyril",
-    "twelve_holy_doctors_of_church"
+    "fathers_athanasius_and_cyril"
    ],
    "at": [
     "Proverbs 11.2-11",
@@ -36442,7 +36646,6 @@
   },
   {
    "any": [
-    "jeremiah_the_prophet",
     "seventh_day_of_pentecost"
    ],
    "at": [
@@ -38602,6 +38805,26 @@
   },
   {
    "any": [
+    "jeremiah_the_prophet"
+   ],
+   "at": [
+    "Jeremiah 1.1-10",
+    0
+   ],
+   "basis": "rubric",
+   "lines": [
+    "p525.039",
+    "p525.037",
+    "p525.034"
+   ],
+   "part": null,
+   "psalm": "p525.039#1",
+   "rules": [],
+   "service": "midday",
+   "where": "before"
+  },
+  {
+   "any": [
     "friday_fast"
    ],
    "at": [
@@ -39337,8 +39560,6 @@
   },
   {
    "any": [
-    "gregory_and_nicholas_wonderworkers",
-    "gregory_the_wonderworker",
     "patriarchs_barlaam_anthimus_irenaeus"
    ],
    "at": [
@@ -39942,6 +40163,26 @@
    ],
    "part": null,
    "psalm": "p539.029#1",
+   "rules": [],
+   "service": "midday",
+   "where": "before"
+  },
+  {
+   "any": [
+    "twelve_holy_doctors_of_church"
+   ],
+   "at": [
+    "Proverbs 11.2-11",
+    0
+   ],
+   "basis": "rubric",
+   "lines": [
+    "p539.046-047",
+    "p539.044",
+    "p539.034"
+   ],
+   "part": null,
+   "psalm": "p539.046-047#1",
    "rules": [],
    "service": "midday",
    "where": "before"
@@ -40554,6 +40795,27 @@
    ],
    "part": null,
    "psalm": "p543.082-083#1",
+   "rules": [],
+   "service": "midday",
+   "where": "before"
+  },
+  {
+   "any": [
+    "gregory_and_nicholas_wonderworkers",
+    "gregory_the_wonderworker"
+   ],
+   "at": [
+    "Wisdom 10.9-12",
+    0
+   ],
+   "basis": "rubric",
+   "lines": [
+    "p544.005-006",
+    "p544.005",
+    "p544.001"
+   ],
+   "part": null,
+   "psalm": "p544.005-006#1",
    "rules": [],
    "service": "midday",
    "where": "before"
@@ -41211,6 +41473,26 @@
    ],
    "part": null,
    "psalm": "p548.036#1",
+   "rules": [],
+   "service": "midday",
+   "where": "before"
+  },
+  {
+   "any": [
+    "stephen_the_proto_deacon"
+   ],
+   "at": [
+    "Acts 6.8-8.2",
+    0
+   ],
+   "basis": "rubric",
+   "lines": [
+    "p548.053",
+    "p548.050",
+    "p548.048"
+   ],
+   "part": null,
+   "psalm": "p548.053#1",
    "rules": [],
    "service": "midday",
    "where": "before"
