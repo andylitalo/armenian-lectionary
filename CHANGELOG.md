@@ -240,9 +240,9 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   «Ը. 5 … վ. 10» (p469.091–092) is a misprint for «Է. 10»: its incipit «Եւ յաւել տէր» is
   7:10's words, as the print gives 7:10 at p523.022 and p550.050, its explicit closes 8:10,
   and the 1967 Ճաշոց reads 7:10-8:10 on the same Tuesday, under the same Mesedi. On its 609
-  days (27) `ReadingsList` and the entry's `citation`, `printed`, `ranges` and `alignment`
-  are Isaiah 7.10-8.10 (KJV and Nor Ejmiatsin ISA 7:10-8:10, `exact`), and its `correction`
-  is a `misprint` (`status` `printed`, `as_printed` Isaiah 8.5-10, p469.091-092); the
+  days (27) `ReadingsList` and the entry's `citation`, `printed`, `start_chapter`,
+  `start_verse`, `ranges` and `alignment` are Isaiah 7.10-8.10 (KJV and Nor Ejmiatsin
+  ISA 7:10-8:10, `exact`), and its `correction` is a `misprint` (`status` `printed`, `as_printed` Isaiah 8.5-10, p469.091-092); the
   `Services` item and its psalm are unchanged. Nothing else changes, under `see` too. The
   errata's §1 has 117 misprints (`text.MISPRINTS`); `print-serve.tsv` loses the row, so
   `print_citations.json` has 86 substitutions. The Օրացոյցներ that print 8.5-10 (Antelias

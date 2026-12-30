@@ -734,7 +734,7 @@ Days: 7 with a misprint; 5 that copy a Տօնացոյց misprint; 16 of the publ
 | Day | Printed | Ours | Note |
 |---|---|---|---|
 | 2024-03-05 | «Յոբ 38.1-39.36» | Job 38.1-39.35 | the print's «ԼԹ. 36» (tonatsooyts-errata.md §1) |
-| 2024-03-12 | «Ես 8.5-10» | Isaiah 7.10-8.10 | the print's «Ը. 5» for «Է. 10»: its incipit «Եւ յաւել տէր» is 7:10's, its explicit closes 8:10; Antelias 2026 reads 7.10-8.10 (tonatsooyts-errata.md §1) |
+| 2024-03-12 | «Ես 8.5-10» | Isaiah 7.10-8.10 | the print's «Ը. 5» for «Է. 10»: its incipit «Եւ յաւել տէր» is 7:10's, its explicit closes 8:10; Antelias 2026 prints «Ես 7.10։ 8.10» (7.10-8.10) (tonatsooyts-errata.md §1) |
 | 2024-08-01 | «Ա. Պտ 2.9-15» | — | the print's «ա. Պետրոս» for 2 Peter (tonatsooyts-errata.md §1) |
 | 2024-09-27 | «Մր 10.28-33» | Mark 10.28-34 | the print's «վ. 33» (tonatsooyts-errata.md §1) |
 | 2024-10-12 | «Ա.Կր 12.5-11» | 1 Corinthians 12.4-11 | the print's «ԺԲ. 5» (tonatsooyts-errata.md §1) |
@@ -797,7 +797,7 @@ Days: 12 with a misprint; 17 that copy a Տօնացոյց misprint; 2 of the pub
 | 2021-02-19 | «Յոբ. 6.13-7.13» | Job 6.2-7.13 | the print's «Զ. 13» (tonatsooyts-errata.md §1) |
 | 2021-02-28 | «Բ. Կրն. 6.1-18» | 2 Corinthians 6.1-7.1 | the print's «վ. 18» (tonatsooyts-errata.md §1) |
 | 2021-03-09 | «Յոբ. 38.1-39.36» | Job 38.1-39.35 | the print's «ԼԹ. 36» (tonatsooyts-errata.md §1) |
-| 2021-03-16 | «Եսյ. 8.5-10» | Isaiah 7.10-8.10 | the print's «Ը. 5» for «Է. 10»: its incipit «Եւ յաւել տէր» is 7:10's, its explicit closes 8:10; Antelias 2026 reads 7.10-8.10 (tonatsooyts-errata.md §1) |
+| 2021-03-16 | «Եսյ. 8.5-10» | Isaiah 7.10-8.10 | the print's «Ը. 5» for «Է. 10»: its incipit «Եւ յաւել տէր» is 7:10's, its explicit closes 8:10; Antelias 2026 prints «Ես 7.10։ 8.10» (7.10-8.10) (tonatsooyts-errata.md §1) |
 | 2021-03-26 | «Յոբ 21.1-24» | Job 21.1-34 | the print's «վ. 24» (tonatsooyts-errata.md §1) |
 | 2021-03-28 | «Մտթ. 20.29-21.47» | Matthew 20.29-21.17 | the print's «վ. 47» (tonatsooyts-errata.md §1) |
 | 2021-06-21 | «Բ. Տմթ. 3.10-16» | 2 Timothy 3.10-15 | the print's «վ. 16» (tonatsooyts-errata.md §1) |

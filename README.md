@@ -783,7 +783,7 @@ both languages): the citation the printed Տօնացոյց gives the reading on 
 Its misprints are read as meant, and where its number and its own words disagree, the
 reading is the one decided in
 [errata §4](docs/verification/tonatsooyts-errata.md#4-a-printed-number-its-own-words-disagree-with).
-85 printed citations differ from sacredtradition.am's; they are listed with their printed
+84 printed citations differ from sacredtradition.am's; they are listed with their printed
 lines in [`docs/sources/print-serve.tsv`](docs/sources/print-serve.tsv). Where the print
 does not cite the reading, it is the source's citation. One case departs from this: the
 Holy Forefathers, where the print cites one Genesis reading at its outer bounds
