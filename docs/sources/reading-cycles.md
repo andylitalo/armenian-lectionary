@@ -494,15 +494,17 @@ vol. 7), as New Advent gives it: <https://www.newadvent.org/fathers/3101.htm>.
 | wk 4 Tue | p469.036 | Job 38.1-39.35 | 9, maker of heaven and earth: Job 38.2-3 |
 | wk 4 Thu | p469.047 | 1 Corinthians 8.5-9.23 | 10, one Lord Jesus Christ: 1 Corinthians 8.5-6 |
 | wk 5 Mon | p469.087 | Hebrews 1.1-14 | 11, the only-begotten Son: Hebrews 1.1 |
-| wk 5 Tue | p469.091 | **Isaiah 8.5-10** | 12, incarnate and made man: **Isaiah 7.10-14** |
+| wk 5 Tue | p469.091 | Isaiah 7.10-8.10 | 12, incarnate and made man: Isaiah 7.10-14 |
 | wk 5 Thu | p470.008, p470.010 | Isaiah 53.1-54.5; 1 Corinthians 15.1-28 | 13, crucified and buried: Isaiah 53.1, 7; 14, rose again: 1 Corinthians 15.1-4 |
 | wk 6 Mon | p470.059, p470.060 | Daniel 7.2-27; 1 Corinthians 12.1-7 | 15, coming in judgement: Daniel 7.9-14; 16, the Holy Spirit: 1 Corinthians 12.1, 4 |
 | wk 6 Tue | p470.064 | 1 Corinthians 12.8-27 | 17, the Holy Spirit, continued: 1 Corinthians 12.8 |
 | wk 6 Thu | p470.075, p470.077 | Ezekiel 37.1-14; 1 Timothy 3.14-16 | 18, the Church and the resurrection of the flesh: Ezekiel 37.1 |
 
 - All 18 are present, in Cyril's order, on 15 days. Three days carry two lectures.
-- **Lecture 12** is the one difference: the print reads Isaiah 8.5-10 (p469.091–092), where
-  Cyril's heading is Isaiah 7.10-14.
+- **Lecture 12** agrees too. The print numbers its reading «Ը. 5 … վ. 10» (p469.091–092), a
+  misprint for «Է. 10»: its incipit «Եւ յաւել տէր» is 7:10's words, so the reading is 7.10-8.10
+  and opens with Cyril's heading, Isaiah 7.10-14 (`tonatsooyts-errata.md` §1; maintainer,
+  2026-12-30). Served as 7.10-8.10 since then; 3.0.0 served 8.5-10.
 - **1 Timothy 3.14-16** on the sixth Thursday matches no lecture heading. Whether it is a
   19th lesson of the Armenian Jerusalem lectionary (Jerusalem 121) is not settled (§9).
   What is known:
@@ -530,7 +532,7 @@ vol. 7), as New Advent gives it: <https://www.newadvent.org/fathers/3101.htm>.
 ### 3.4 How the engine serves Lent's courses
 
 Every course reading is served on its own day at `midday`. 2026-02-16 to 2026-03-27 reads all
-the steps above in order (e.g. 2026-03-17, Isaiah 8.5-10; 2026-03-26, Ezekiel 37.1-14 and
+the steps above in order (e.g. 2026-03-17, Isaiah 7.10-8.10; 2026-03-26, Ezekiel 37.1-14 and
 1 Timothy 3.14-16).
 
 A step is dropped in some years when a great feast takes the weekday. The Presentation
@@ -780,7 +782,8 @@ shape. From this note it needs:
    order, never go backwards by (first verse, last verse).
 4. **Cyril's course.**
    *Recommend:* serve it as a `course` with `basis` `scholarship` and 18 steps, one per
-   lecture. Note the Isaiah 8.5-10 difference on step 12. Leave 1 Timothy 3.14-16 out of
+   lecture. Every step agrees with its lecture's heading, step 12 too (Isaiah 7.10-8.10, the
+   print's «Ը. 5» a misprint). Leave 1 Timothy 3.14-16 out of
    the course, as a proper of the day, until Renoux settles a 19th lesson.
 5. **`basis` for the series.** Only Eastertide's four Gospels (p488.008–013) and its
    Catholic Epistles (p485.048–049) have a rubric. The others are print order.

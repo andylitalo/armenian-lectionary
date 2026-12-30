@@ -77,15 +77,15 @@ after IR-19 was withdrawn; Antelias 2026, 2026-12-27):
 
 | Edition | Tone | Printed days | Exact | Within engine | Other order | Disagree |
 |---|---|---:|---:|---:|---:|---:|
-| Antelias 2020 | 366/366 | 362 | 251 | 43 | 9 | 59 |
-| Antelias 2021 | 365/365 | 359 | 246 | 41 | 8 | 64 |
-| Antelias 2022 | 365/365 | 361 | 245 | 43 | 9 | 64 |
-| Antelias 2023 | 364/365 | 360 | 249 | 45 | 7 | 59 |
-| Antelias 2025 | 364/365 | 361 | 252 | 43 | 8 | 58 |
+| Antelias 2020 | 366/366 | 362 | 250 | 43 | 9 | 60 |
+| Antelias 2021 | 365/365 | 359 | 245 | 41 | 8 | 65 |
+| Antelias 2022 | 365/365 | 361 | 244 | 43 | 9 | 65 |
+| Antelias 2023 | 364/365 | 360 | 248 | 45 | 7 | 60 |
+| Antelias 2025 | 364/365 | 361 | 251 | 43 | 8 | 59 |
 | Etchmiadzin 2020 | 366/366 | 121 | 74 | 32 | 4 | 11 |
 | Etchmiadzin 2025 | 365/365 | 129 | 79 | 33 | 5 | 12 |
-| **The first seven** | | **2,053** | **1,396** | **280** | **50** | **327** |
-| Antelias 2024 | 364/366 | 362 | 253 | 42 | 9 | 58 |
+| **The first seven** | | **2,053** | **1,391** | **280** | **50** | **332** |
+| Antelias 2024 | 364/366 | 362 | 252 | 42 | 9 | 59 |
 | Etchmiadzin 2013 | 365/365 | 124 | 65 | 31 | 2 | 26 |
 | Etchmiadzin 2014 | 365/365 | 134 | 68 | 36 | 3 | 27 |
 | Etchmiadzin 2015 | 365/365 | 122 | 54 | 33 | 2 | 33 |
@@ -94,13 +94,13 @@ after IR-19 was withdrawn; Antelias 2026, 2026-12-27):
 | Etchmiadzin 2022 | 365/365 | 124 | 74 | 32 | 4 | 14 |
 | Etchmiadzin 2023 | 365/365 | 125 | 74 | 35 | 4 | 12 |
 | Etchmiadzin 2024 | 366/366 | 122 | 73 | 34 | 3 | 12 |
-| Constantinople 2021 | 365/365 | 356 | 212 | 77 | 7 | 60 |
-| **All seventeen** | | **3,769** | **2,404** | **671** | **90** | **604** |
+| Constantinople 2021 | 365/365 | 356 | 211 | 77 | 7 | 61 |
+| **All seventeen** | | **3,769** | **2,397** | **671** | **90** | **611** |
 | Etchmiadzin 2026 | 365/365 | 128 | 77 | 35 | 4 | 12 |
 | Etchmiadzin 2027 | 365/365 | 127 | 76 | 34 | 4 | 13 |
-| **All nineteen** | | **4,024** | **2,557** | **740** | **98** | **629** |
+| **All nineteen** | | **4,024** | **2,550** | **740** | **98** | **636** |
 | Antelias 2026 | 365/365 | 360 | 260 | 45 | 9 | 46 |
-| **All twenty** | | **4,384** | **2,817** | **785** | **107** | **675** |
+| **All twenty** | | **4,384** | **2,810** | **785** | **107** | **682** |
 
 The first seven's counts moved slightly from those #72 recorded (338 disagreeing days), as
 the checker now leaves out a rubric printed among the citations and repairs «9.10-10-6».
@@ -110,8 +110,8 @@ group. But it also takes in days where a calendar cites the feast alone at the L
 against the canon's rubric, while the engine reads the feast at the morning office and the
 day's own pair at Midday: a Wednesday or Friday December 9 (among them Antelias 2026-12-09) and September 8 or
 November 21 on a weekday. Those days are departures. They are listed in `oratsoyts-errata.md` and in
-`../sources/unresolved-conflicts.md` §7, §8 and §13, not counted as disagreements. Of the 675 disagreeing
-days of all twenty (629 of the nineteen, 604 of the seventeen), 236 (219, 209) differ only because the calendar prints the Տօնացոյց's number where the engine
+`../sources/unresolved-conflicts.md` §7, §8 and §13, not counted as disagreements. Of the 682 disagreeing
+days of all twenty (636 of the nineteen, 611 of the seventeen), 236 (219, 209) differ only because the calendar prints the Տօնացոյց's number where the engine
 serves the 1895 base (above, and `numbering` in the cross-edition table).
 
 "Other order" days have the same readings, listed in another order: Lazarus Saturday in every
@@ -189,7 +189,7 @@ Two rows were settled on the line image here:
 | 1 Samuel 3.21-4.18 | 1 Samuel 4.1-18 | p468.012 | 1–2 verses | A20,A21,A22,A23,A25 |
 | Isaiah 45.16-26 | Isaiah 45.17-25 | p468.077 | numbering (1895) | A20,A21,A22,A23,A25 |
 | Job 38.1-39.36 | Job 38.2-40.5 | p469.036 | numbering (chapter division) | A20,A21,A22,A23,A25 |
-| Isaiah 8.5-10 | Isaiah 7.10-8.10 | p469.091 | more | A20,A21,A22,A23,A25 |
+| Isaiah 8.5-10 | Isaiah 7.10-8.10 (**kept**: the print's «Ը. 5» is a misprint for «Է. 10», 2026-12-30; 3.0.0 served 8.5-10) | p469.091 | more | A20,A21,A22,A23,A25 |
 | Joel 3.9-21 | Joel 3.9-22 | p470.004 | numbering (1895) | A20,A21,A22,A23,A25 |
 | John 6.39-72 | John 6.39-71 | p460.037 | more | A20,A21,A22,A23,A25 |
 | Matthew 17.14-20 | Matthew 17.14-21 | p494.044 | numbering (KJV) | A20,A21,A22,A23,A25 |
@@ -682,8 +682,8 @@ the generated table's "Days by edition and class":
 | Etchmiadzin 2022 | 2 | 0 | 6 | 0 | 6 | 14 |
 | Etchmiadzin 2023 | 1 | 0 | 6 | 0 | 5 | 12 |
 | Etchmiadzin 2024 | 2 | 0 | 5 | 0 | 5 | 12 |
-| Antelias 2024 | 7 | 4 | 16 | 2 | 33 | 58 |
-| Constantinople 2021 | 12 | 16 | 2 | 5 | 29 | 60 |
+| Antelias 2024 | 7 | 5 | 16 | 2 | 33 | 59 |
+| Constantinople 2021 | 12 | 17 | 2 | 5 | 29 | 61 |
 
 Constantinople 2021 also prints one rubric among its citations («Սղմ. 87 լման ասել», Psalm
 87 said whole). Tones agree on every day but two of Antelias 2024: 2024-05-01, ԳԿ for ԴԿ
@@ -715,27 +715,27 @@ Friday's tone repeated as in Antelias 2023 and 2025 (4.2).
 
 ### 8.3 Constantinople 2021 copies the Տօնացոյց's misprints
 
-Sixteen of Constantinople 2021's citations are the print's numbers where
+Seventeen of Constantinople 2021's citations are the print's numbers where
 `tonatsooyts-errata.md` registers a misprint and the engine serves the correction:
 Hebrews 12.17-27 (p459.015), 1 Thess 4.12-18 (p459.026), Job 6.13-7.13 (p467.036),
-2 Cor 6.1-18 (p468.054), Job 38.1-39.36 (p469.036), Job 21.1-24 (p470.084), Matthew
+2 Cor 6.1-18 (p468.054), Job 38.1-39.36 (p469.036), Isaiah 8.5-10 (p469.091), Job 21.1-24 (p470.084), Matthew
 20.29-21.47 (p472.001), 2 Tim 3.10-16 (p511.010), 1 Cor 1.1-6 (p516.074), «1 Cor 13.18-25» for 14.18 (p519.082), 1 Cor 15.20-32 (p520.004),
 2 Cor 1.1-12 (p525.088), Romans 8.10-26 (p536.050), 1 Cor 12.5-11 (p537.057), Luke 8.40-47
 (p541.036) and Wisdom 9.12-10.2 (p542.045). Its 1 Sam 15.34-16.13 (p518.016) is the
 print's own citation too, but no misprint: the engine serves it as the Ճաշոց's two
 excerpts, 15.34-35 and 25.1 (inferred rule IR-21), and it is classed `numbering`, as the
 Genesis beside it is (2026-12-30). The edition was set from the 1915 book, or from
-a calendar that was. It is no evidence against the corrections: each of the sixteen was made because the
+a calendar that was. It is no evidence against the corrections: each of the seventeen was made because the
 print's own words, or the Bible, contradict its number. The last registered is Luke
 8.40-47 (#150: the words close 8:48, and the Ճաշոց reads to 8:48); Constantinople's «47»
 repeats the print's numeral and adds nothing against it.
 
-Antelias copies four of the print's misprints in 2020–2025 (1 Cor 12.5-11, Job
-38.1-39.36, Mark 10.28-33, p535.053, and «Ա. Պտ 2.9-15» for 2 Peter, p461.066, in 2024);
+Antelias copies five of the print's misprints in 2020–2025 (1 Cor 12.5-11, Job
+38.1-39.36, Isaiah 8.5-10, p469.091, Mark 10.28-33, p535.053, and «Ա. Պտ 2.9-15» for 2 Peter, p461.066, in 2024);
 Etchmiadzin two (1 Cor 12.5-11 to 2020; Luke 10.21-23, p537.090, in 2016). Every Antelias
 edition also prints the print's 1 Sam 15.34-16.13, classed `numbering` (IR-21, above).
 Antelias 2026 copies three it did not copy in 2020–2025, 2 Tim 3.10-16 (p511.010), Luke 4.14-23 (p516.093) and Hosea 13.6-8 for
-14.6-8 (p544.029). It no longer copies 1 Cor 12.5-11, Job 38.1-39.36 or Mark 10.28-33
+14.6-8 (p544.029). It no longer copies 1 Cor 12.5-11, Job 38.1-39.36, Isaiah 8.5-10 or Mark 10.28-33
 (section 10.2).
 
 ### 8.4 The Sundays after the Transfiguration (Etchmiadzin 2013, 2015, 2016)
@@ -1076,8 +1076,8 @@ the feet, and the burial service). Neither the extractor nor the checker needed 
 
 The differences that are not numbering:
 - **Calendar misprints** (10 days): the explicit's verse dropped (01-04 «Ես 51.15-52»);
-  «Ա.Տմ» for Titus (02-08, as 2025); a broken citation «Ես 7.10։ 8.10» for Isaiah 8.5-10
-  (03-17); 1 Cor 15.20-23 for 15.20-33 (08-12, as 2024); 2 Thess 1.1-13, a verse the
+  «Ա.Տմ» for Titus (02-08, as 2025); a broken citation «Ես 7.10։ 8.10», a colon for the dash, for
+  Isaiah 7.10-8.10, the reading as served (03-17); 1 Cor 15.20-23 for 15.20-33 (08-12, as 2024); 2 Thess 1.1-13, a verse the
   chapter lacks (10-15); «Յհ» for Hipparchus's Luke 10.21-24 (10-27, as 2024); «Եր» for
   Lamentations and Luke 12.2-8 for the print's «վ. 9», which Antelias 2020–2022 print
   (12-01); «Բ.Թս» for 1 Thessalonians
@@ -1112,7 +1112,8 @@ the incipit or where the Ճաշոց heads the reading (Job 38.2-39.35, Job 16.2-
 - **Gone**: yearly spans and slips of 2020–2025, each now printed as the engine serves it
   or nearer to it: 1 Cor 12.5-11 (now 12.4-11), Job 38.1-39.36, Mark 16.1-8 (now 16.2-8),
   Acts 7.46-50, John 7.14-24, Luke 4.14-24, 1 Cor 1.1-8, Jeremiah 15.16-20, 1 Cor
-  6.15-7.11, Mark 4.35-41 (now 4.35-40), 1 Thess 4.13-18 (now 4.12-17), Mark 10.28-33.
+  6.15-7.11, Mark 4.35-41 (now 4.35-40), 1 Thess 4.13-18 (now 4.12-17), Mark 10.28-33, Isaiah 8.5-10
+  (now «Ես 7.10։ 8.10», the 7.10-8.10 the engine serves since 2026-12-30).
 - **New**: Romans 13.11-14.26 (Nor Ejmiatsin's numbering, as Etchmiadzin prints it from
   2022; classed `numbering`), Song 8.14-9.6 for the Assumption's compiled Song of Songs
   (the chapter 9 the engine serves, section 5.6; earlier editions print «8.14-24»), and the

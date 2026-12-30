@@ -39,8 +39,8 @@ are days, each counted once for every class it shows:
 | Etchmiadzin 2022 | 2 | 0 | 6 | 0 |
 | Etchmiadzin 2023 | 1 | 0 | 6 | 0 |
 | Etchmiadzin 2024 | 2 | 0 | 5 | 0 |
-| Antelias 2024 | 7 | 4 | 16 | 2 |
-| Constantinople 2021 | 12 | 16 | 2 | 5 |
+| Antelias 2024 | 7 | 5 | 16 | 2 |
+| Constantinople 2021 | 12 | 17 | 2 | 5 |
 
 Etchmiadzin 2026 and 2027, compared on 2026-12-26 (`oratsoyts.md` §9), are listed last, in
 the same way:
@@ -715,7 +715,7 @@ Days: 2 with a misprint; 0 that copy a Տօնացոյց misprint; 5 of the publi
 
 ## Antelias 2024
 
-Days: 7 with a misprint; 4 that copy a Տօնացոյց misprint; 16 of the publisher's own reading; 2 with a question the print does not settle; 33 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+Days: 7 with a misprint; 5 that copy a Տօնացոյց misprint; 16 of the publisher's own reading; 2 with a question the print does not settle; 33 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
 
 ### Misprints
 
@@ -734,6 +734,7 @@ Days: 7 with a misprint; 4 that copy a Տօնացոյց misprint; 16 of the publ
 | Day | Printed | Ours | Note |
 |---|---|---|---|
 | 2024-03-05 | «Յոբ 38.1-39.36» | Job 38.1-39.35 | the print's «ԼԹ. 36» (tonatsooyts-errata.md §1) |
+| 2024-03-12 | «Ես 8.5-10» | Isaiah 7.10-8.10 | the print's «Ը. 5» for «Է. 10»: its incipit «Եւ յաւել տէր» is 7:10's, its explicit closes 8:10; Antelias 2026 prints «Ես 7.10։ 8.10» (7.10-8.10) (tonatsooyts-errata.md §1) |
 | 2024-08-01 | «Ա. Պտ 2.9-15» | — | the print's «ա. Պետրոս» for 2 Peter (tonatsooyts-errata.md §1) |
 | 2024-09-27 | «Մր 10.28-33» | Mark 10.28-34 | the print's «վ. 33» (tonatsooyts-errata.md §1) |
 | 2024-10-12 | «Ա.Կր 12.5-11» | 1 Corinthians 12.4-11 | the print's «ԺԲ. 5» (tonatsooyts-errata.md §1) |
@@ -768,7 +769,7 @@ Days: 7 with a misprint; 4 that copy a Տօնացոյց misprint; 16 of the publ
 
 ## Constantinople 2021
 
-Days: 12 with a misprint; 16 that copy a Տօնացոյց misprint; 2 of the publisher's own reading; 5 with a question the print does not settle; 29 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+Days: 12 with a misprint; 17 that copy a Տօնացոյց misprint; 2 of the publisher's own reading; 5 with a question the print does not settle; 29 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
 
 ### Misprints
 
@@ -796,6 +797,7 @@ Days: 12 with a misprint; 16 that copy a Տօնացոյց misprint; 2 of the pub
 | 2021-02-19 | «Յոբ. 6.13-7.13» | Job 6.2-7.13 | the print's «Զ. 13» (tonatsooyts-errata.md §1) |
 | 2021-02-28 | «Բ. Կրն. 6.1-18» | 2 Corinthians 6.1-7.1 | the print's «վ. 18» (tonatsooyts-errata.md §1) |
 | 2021-03-09 | «Յոբ. 38.1-39.36» | Job 38.1-39.35 | the print's «ԼԹ. 36» (tonatsooyts-errata.md §1) |
+| 2021-03-16 | «Եսյ. 8.5-10» | Isaiah 7.10-8.10 | the print's «Ը. 5» for «Է. 10»: its incipit «Եւ յաւել տէր» is 7:10's, its explicit closes 8:10; Antelias 2026 prints «Ես 7.10։ 8.10» (7.10-8.10) (tonatsooyts-errata.md §1) |
 | 2021-03-26 | «Յոբ 21.1-24» | Job 21.1-34 | the print's «վ. 24» (tonatsooyts-errata.md §1) |
 | 2021-03-28 | «Մտթ. 20.29-21.47» | Matthew 20.29-21.17 | the print's «վ. 47» (tonatsooyts-errata.md §1) |
 | 2021-06-21 | «Բ. Տմթ. 3.10-16» | 2 Timothy 3.10-15 | the print's «վ. 16» (tonatsooyts-errata.md §1) |
@@ -891,7 +893,7 @@ Days: 10 with a misprint; 3 that copy a Տօնացոյց misprint; 9 of the publ
 | 2026-01-04 | «Ես 51.15-52» | Isaiah 51.15-52.3 | the explicit's verse dropped (#72 §4.1) |
 | 2026-02-01 | «Ես 62.1-11»; «Բ.Տմ 2.15-19»; «Յհ 6.39-47» | — | another day's readings: the Third Sunday after the octave's (p460.031-038) on the Sunday after St. Sargis's, whose own hymn «Անսկիզբն Բանդ» the edition prints (p464.026) with the readings of the other Sunday; the day's proper is p464.026-034. Antelias 2021-01-31 and 2024-01-28, with the same hymn, read that proper (Isaiah 63.7-18, 2 Timothy 3.1-12, John 6.22-38) |
 | 2026-02-08 | «Ա.Տմ 1.1-11» | — | «Ա.Տմ» for Titus (#72 errata) |
-| 2026-03-17 | «Ես 7.10»; «8.10» | Isaiah 8.5-10 | «Ես 7.10։ 8.10», a broken citation for the print's «Ը. 5 … վ. 10», Isaiah 8.5-10, which Antelias 2020-2025 print |
+| 2026-03-17 | «Ես 7.10»; «8.10» | Isaiah 7.10-8.10 | «Ես 7.10։ 8.10», a colon for the dash: Isaiah 7.10-8.10, the reading as served (the print's «Ը. 5» a misprint for «Է. 10»), where Antelias 2020-2025 print the print's number, 8.5-10 |
 | 2026-08-12 | «Ա.Կր 15.20-23» | 1 Corinthians 15.20-33 | a slip: Antelias 2020 prints 15.20-33 (#72 §4.1) |
 | 2026-10-15 | «Բ.Թս 1.1-13» | 2 Thessalonians 1.1-12 | the chapter has 12 verses; the print's «վ. 12» (p538.028-029), which Antelias 2020-2025 print |
 | 2026-10-27 | «Յհ 10.21-24» | — | «Յհ» for Luke (Hipparchus's Gospel, Luke 10.21-24) (#72 errata) |

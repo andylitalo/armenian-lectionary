@@ -111,9 +111,9 @@ The engine column says what the engine does about each:
   lists the Liturgy's readings and those of special services), so the site's silence is not a
   difference from the print; the row says what the engine serves.
 
-Each row is classed by what 3.0.0 serves. 45 rows: 36 corrected, 2 partly corrected (ST-28,
-ST-40), 4 kept, 3 out of scope (ST-03 to ST-05). Grouped rows expand to about 120 day-level
-differences.
+Each row is classed by what 3.0.0 serves, but ST-23, reversed after it (2026-12-30). 45
+rows: 35 corrected, 2 partly corrected (ST-28, ST-40), 5 kept, 3 out of scope (ST-03 to
+ST-05). Grouped rows expand to about 120 day-level differences.
 
 ### 7.1 Readings the site lacks or does not cover
 
@@ -146,7 +146,7 @@ differences.
 | ST-20 | Holy Etchmiadzin, evening | Matthew 14.27-36 | Matthew 24.27 to «վ. 36» (p508.073-081), a misprint for 24.27-35 | **corrected in 3.0.0** | §1 |
 | ST-21 | December 5, Nicholas named first | the joined canon | Nicholas's own (p545.060-071) | **corrected** | §1 |
 | ST-22 | September 2, James and Simon apart | Thomas's canon | the Tuesday of St. James's fast (p567.068-071) | **corrected** | §1 |
-| ST-23 | Tuesday of the fifth week of Lent (Easter−19) | Isaiah 7.10-8.10 | Isaiah 8.5-10 (p469.089-092) | **corrected in 3.0.0** | `print-serve.tsv` |
+| ST-23 | Tuesday of the fifth week of Lent (Easter−19) | Isaiah 7.10-8.10 | Isaiah «Ը. 5 … վ. 10» (p469.089-092), a misprint for 7.10-8.10: its incipit «Եւ յաւել տէր» is 7:10's | **kept** (agrees; maintainer, 2026-12-30): served 7.10-8.10, the misprint read as meant, with its `correction`. 3.0.0 served 8.5-10, the print's number (decided 2026-12-19, reversed) | `tonatsooyts-errata.md` §1 (`text.MISPRINTS`) |
 | ST-24 | Thursday of the second week of Lent (Easter−38) | 1 Samuel 4.1-18 | 1 Samuel 3.21-4.18 (p468.010-019) | **corrected in 3.0.0** | `print-serve.tsv` |
 | ST-25 | Easter+34 | 1 John 2.28-3.6 | 1 John 2.28-3.1 (p493.086-087) | **corrected in 3.0.0** | `print-serve.tsv` |
 | ST-26 | Easter+36 | Mark 9.15-29, which lacks the KJV's 9:14 | Mark 9.13-28, the KJV's 9.14-29 (p494.046-048) | **corrected in 3.0.0** | `print-serve.tsv`, `print-alignment.tsv` |

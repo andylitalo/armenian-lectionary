@@ -29,7 +29,7 @@ or `reread`); 796 do in 2001–2027 (16,272 and 718 before #167's psalms, whose 
 items are IR-9's, 2,612, and IR-28's, 609). Eight adopted rules that bear on served days
 carry no mark at all: IR-2 (the joined days), IR-12 (356 days), IR-15 (the Andastan's
 bounds), IR-18 (521), IR-20 and IR-21 (609 each), IR-22 (2,433) and IR-25 (fast marks). The
-116 misprints the print pass corrects (`print-citations.tsv`, `how` `misprint`) and the 12
+117 misprints the print pass corrects (`print-citations.tsv`, `how` `misprint`) and the 12
 psalm numbers it reads as meant (`psalm-cues.tsv`, P1–P12) are marked nowhere in the
 response. #168 adds IR-29 to IR-32: IR-29 to IR-31 show as `basis: "inferred"` on the
 Myrrhbearers' Gospel's `office_gospel` item, and IR-32 only as the Healing Gospel's absence.
