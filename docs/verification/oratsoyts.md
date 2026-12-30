@@ -1187,3 +1187,14 @@ and rows 11, 13, 14, 15, 18) and in the inferred rules' write-ups (IR-2, IR-18, 
 IR-22, IR-24, IR-25). On December 9, a Wednesday, it reads the feast alone, as Antelias
 2020 and as the withdrawn IR-19 did; that is recorded against the served reading
 (decision 13), and Etchmiadzin 2026 reads the pair.
+
+## 11. The Etchmiadzin 2020 Տօնացանկ
+
+Etchmiadzin also published, for 2020, a list of every day's readings «ըստ Հայ Եկեղեցու
+Ճաշոցի» (frgarabed/calendar), weekdays included: the weekdays this check cannot see
+(section 7). It was compared with the engine and with the 2020 Օրացոյց on 2026-12-29, in
+[`tonatsank-etchmiadzin-2020.md`](tonatsank-etchmiadzin-2020.md), with the classes used
+here; its citations, pages and classes are in
+[`tonatsank-etchmiadzin-2020.tsv`](tonatsank-etchmiadzin-2020.tsv). It lists the same
+readings as the Օրացոյց on all 121 days the Օրացոյց prints, and adds 241 weekdays. It is not
+one of the twenty editions above, and it changes none of their counts.
