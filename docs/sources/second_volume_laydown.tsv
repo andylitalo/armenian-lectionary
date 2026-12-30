@@ -22,6 +22,8 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ա	03-22	both	08-04	Tue	andrew_the_general_and_martyrs	p558.075 p558.076	printed	
 Ա	03-22	both	08-06	Thu	adrian_and_his_wife	p558.079 p558.080	printed	
 Ա	03-22	both	08-08	Sat	200_fathers_ephesus	p558.081 p558.082	printed	
+Ա	03-22	both	12-05	Sat	nicholas_wonderworker_the_bishop+gregory_the_wonderworker	p559.070 p559.071 p559.072 p559.073	printed	not a pool canon: Nicholas named first, then Gregory, served as two ids as 3.0.0 serves them (the December 5 day rewrite, dev/source_corrections.py); Nicholas's canon: First Volume p545.060
+Բ	03-23	both	01-18	Sat	feast_of_the_birth_of_st_john_the_forerunner	p560.034 p560.035	printed	not a pool canon: the Nativity of John the Forerunner, kept on the Saturday after the Fast of the Catechumens, which opens January 13 (p560.029)
 Բ	03-23	both	01-20	Mon	sarkis+atom	p560.038 p560.039 p560.040 p560.041	printed	not pool canons: Sargis, displaced from his Saturday by John the Forerunner (p560.034-035), joined to the Atomians on their Monday
 Բ	03-23	both	07-07	Mon	cyprian_martyrs_and_virgins	p558.016 p558.017 p558.018 p558.019 p558.020 p558.021	cross-reference p561.002-006: as in Ա, dates +1	
 Բ	03-23	both	07-08	Tue	athenogenes_the_bishop_disciples_martyrs	p558.022 p558.023 p558.024 p558.025	cross-reference p561.002-006: as in Ա, dates +1	
@@ -43,6 +45,10 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Բ	03-23	both	08-05	Tue	andrew_the_general_and_martyrs	p558.075 p558.076	cross-reference p561.002-006: as in Ա, dates +1	
 Բ	03-23	both	08-07	Thu	adrian_and_his_wife	p558.079 p558.080	cross-reference p561.002-006: as in Ա, dates +1	
 Բ	03-23	both	08-09	Sat	200_fathers_ephesus	p558.081 p558.082	cross-reference p561.002-006: as in Ա, dates +1	
+Բ	03-23	both	12-01	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p561.047 p561.048 p561.049	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— եւ Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Բ	03-23	both	12-02	Tue	cornelius_the_centurion_simeon	p561.050 p561.051 p561.052 p561.053	printed	not a pool canon: Cornelius on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); First Volume p546.037
+Բ	03-23	both	12-22	Mon	abraham_and_khoren_moneyless_with_asdvadzadour	p561.068 p561.069 p561.070 p561.071 p561.072	printed	not a pool canon in December: Abraham and Khoren with Asdvadzadour («— և Աստուածատրոյ»), served as the one joined id 3.0.0 serves, with Abraham and Khoren's readings; First Volume p547.090 (p527.040-041)
+Գ	03-24	both	01-19	Sat	feast_of_the_birth_of_st_john_the_forerunner	p562.011 p562.012	printed	not a pool canon: the Nativity of John the Forerunner, kept on the Saturday after the Fast of the Catechumens, which opens January 14 (p562.009)
 Գ	03-24	both	01-21	Mon	sarkis+atom	p562.015 p562.016 p562.017 p562.018	printed	not pool canons: Sargis, displaced from his Saturday by John the Forerunner (p562.011-012), joined to the Atomians on their Monday
 Գ	03-24	both	07-08	Mon	cyprian_martyrs_and_virgins	p558.016 p558.017 p558.018 p558.019 p558.020 p558.021	cross-reference p562.049-053: as in Ա, dates +2	
 Գ	03-24	both	07-09	Tue	athenogenes_the_bishop_disciples_martyrs	p558.022 p558.023 p558.024 p558.025	cross-reference p562.049-053: as in Ա, dates +2	
@@ -64,6 +70,9 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Գ	03-24	both	08-06	Tue	andrew_the_general_and_martyrs	p558.075 p558.076	cross-reference p562.049-053: as in Ա, dates +2	
 Գ	03-24	both	08-08	Thu	adrian_and_his_wife	p558.079 p558.080	cross-reference p562.049-053: as in Ա, dates +2	
 Գ	03-24	both	08-10	Sat	200_fathers_ephesus	p558.081 p558.082	cross-reference p562.049-053: as in Ա, dates +2	
+Գ	03-24	both	11-25	Mon	virgins_juliana_and_basilla_with_abraham_and_khoren	p563.055 p563.056 p563.057 p563.058 p563.059	printed	not a pool canon: Juliana and Basilla packed with Abraham and Khoren, Cosmas and Damian and Asdvadzadour, served as the one joined id 3.0.0 serves, with Juliana's readings; Juliana's canon: First Volume p544.023
+Գ	03-24	both	12-02	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p563.064 p563.065	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Գ	03-24	both	12-03	Tue	menas_hermogenes_eugraphus_and_poor_men	p563.066 p563.067 p563.068 p563.069	printed	not a pool canon: Menas on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); First Volume p546.024
 Դ	03-25	both	01-20	Sat	feast_of_the_birth_of_st_john_the_forerunner	p564.023 p564.024	printed	not a pool canon: the Nativity of John the Forerunner on Sargis's Saturday; January 14 is the Barekendan of the Catechumens (p564.019)
 Դ	03-25	both	01-22	Mon	sarkis+atom	p564.027 p564.028 p564.029 p564.030	printed	not pool canons: Sargis, displaced from his Saturday by John the Forerunner (p564.023-024), joined to the Atomians on their Monday
 Դ	03-25	both	07-21	Sat	peter_the_patriarch_blaise	p564.061 p564.062 p564.063	printed	
@@ -78,6 +87,9 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Դ	03-25	both	09-03	Mon	andrew_the_general_and_martyrs	p565.039 p565.040	printed	
 Դ	03-25	both	09-04	Tue	adrian_and_his_wife	p565.041 p565.042 p565.043	printed	
 Դ	03-25	both	09-06	Thu	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p565.044 p565.045 p565.046 p565.047	printed	
+Դ	03-25	both	12-03	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p566.020 p566.021 p566.022	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Դ	03-25	both	12-04	Tue	abgar_the_witness_and_king	p566.023	printed	not a pool canon: Abgar on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); Abgar's own day in the First Volume is a Saturday (p547.065)
+Դ	03-25	both	12-22	Sat	basil_gregory_sylvester_ephrem	p566.033 p566.034	printed	not a pool canon: Basil's own day is the Saturday of the Nativity fast (p549.065); here the fast opens on Sunday, December 30 (p566.042), and holds no Saturday before the eve, January 5 (p566.051), and the section keeps him on December 22; First Volume p549.065
 Ե	03-26	both	07-22	Sat	peter_the_patriarch_blaise	p567.023 p567.024 p567.025	printed	
 Ե	03-26	both	07-24	Mon	hermit_st_anton	p567.029	printed	
 Ե	03-26	both	07-25	Tue	theodosius_and_the_children	p567.030 p567.031	printed	
@@ -87,9 +99,15 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ե	03-26	both	08-01	Tue	hermit_sts_tryphon_barsauma	p567.046 p567.047	printed	
 Ե	03-26	both	08-03	Thu	eugenius_macarius_valerius_candidus	p567.048 p567.049	printed	
 Ե	03-26	both	08-05	Sat	200_fathers_ephesus	p567.050 p567.051	printed	
+Ե	03-26	both	08-26	Sat	apostle_thomas	p567.063	printed	not a pool canon: Thomas alone: «երբեմն եւս Յակոբ եւ Շմաւոն առաքեալքն բաժանելով ՚ի Թովմայէն» (p526.086-088); his readings are the three apostles' (First Volume p525.053)
+Ե	03-26	both	09-02	Sat	apostles_james_and_simon	p567.068 p567.069 p567.070 p567.071	printed	not a pool canon: James and Simon kept apart from Thomas, «յայս շաբաթի օրս» (p526.086-088); the Second Volume dates them September 2, a week after Thomas's August 26 (p567.063); «Զգիրք և զաւետարանն սուրբ Յակոբայ պահոց երեքշաբաթի աւուրն կարդա» (p567.069-071): the readings of the Tuesday of St. James's fast (First Volume p546.037)
 Ե	03-26	both	09-04	Mon	andrew_the_general_and_martyrs	p567.075 p567.076	printed	
 Ե	03-26	both	09-05	Tue	adrian_and_his_wife	p567.077 p567.078 p567.079	printed	
 Ե	03-26	both	09-07	Thu	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p567.080 p567.081 p567.082 p567.083	printed	
+Ե	03-26	both	09-09	Sat	318_fathers_nicea	p567.086 p567.087 p567.088	printed	not a pool canon: the Council of Nicaea on the Saturday after James and Simon's; First Volume p526.065
+Ե	03-26	both	11-25	Sat	gregory_and_nicholas_wonderworkers	p568.018 p568.019 p568.020 p568.021 p568.022 p568.023	printed	not a pool canon: Gregory named first, then Nicholas, served as the one joined id 3.0.0 serves, as Ս's December 5 (p621.024); Gregory's canon: First Volume p544.001-013
+Ե	03-26	both	12-04	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p568.035 p568.036 p568.037	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Ե	03-26	both	12-05	Tue	abgar_the_witness_and_king	p568.038	printed	not a pool canon: Abgar on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); Abgar's own day in the First Volume is a Saturday (p547.065)
 Զ	03-27	both	07-23	Sat	peter_the_patriarch_blaise	p569.032 p569.033 p569.034	printed	
 Զ	03-27	leap	07-23	Sat	fathers_athanasius_and_cyril		not printed: inferred rule IR-1; sacredtradition.am 2016	pair ԷԶ: Peter was kept on January 16 under Է (p571.010-012), so he is not kept again; Athanasius and Cyril move up and the Theologian stands alone, as the ԺԹ note does (p576.019-029). See docs/sources/inferred-rules.md
 Զ	03-27	both	07-25	Mon	hermit_st_anton	p569.038	printed	
@@ -104,6 +122,8 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Զ	03-27	both	11-14	Mon	andrew_the_general_and_martyrs	p570.031 p570.032	printed	
 Զ	03-27	both	11-15	Tue	adrian_and_his_wife	p570.033 p570.034 p570.035	printed	
 Զ	03-27	both	11-17	Thu	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p570.037 p570.038 p570.039 p570.040	printed	
+Զ	03-27	both	12-05	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p570.064 p570.065 p570.066	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Զ	03-27	both	12-06	Tue	abgar_the_witness_and_king	p570.067	printed	not a pool canon: Abgar on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); Abgar's own day in the First Volume is a Saturday (p547.065)
 Է	03-28	both	01-16	Sat	peter_the_patriarch_blaise	p571.010 p571.011 p571.012	printed	
 Է	03-28	both	07-24	Sat	hermit_st_anton	p571.047	printed	
 Է	03-28	both	07-26	Mon	theodosius_and_the_children	p571.051 p571.052	printed	
@@ -117,6 +137,11 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Է	03-28	both	11-15	Mon	andrew_the_general_and_martyrs	p572.056 p572.057	printed	
 Է	03-28	both	11-16	Tue	adrian_and_his_wife	p572.058 p572.059	printed	
 Է	03-28	both	11-18	Thu	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p572.062 p572.063 p572.064 p572.065	printed	
+Է	03-28	both	11-29	Mon	virgins_juliana_and_basilla_with_indes_domna_and_clericus	p572.076 p572.077 p572.078 p572.079	printed	not a pool canon: Juliana and Basilla packed with Indes and Domna («— և Ինդոսի»), served as the one joined id 3.0.0 serves, with Juliana's readings; Juliana's canon: First Volume p544.023
+Է	03-28	both	12-06	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p572.088 p572.089 p572.090	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Է	03-28	both	12-07	Tue	fathers_of_egypt_paul	p573.001 p573.002	printed	not a pool canon: the Fathers of Egypt on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); First Volume p545.036
+Է	03-28	both	12-20	Mon	patriarchs_ignatius_the_bishop_and_companions	p573.013 p573.014 p573.015 p573.016	printed	not a pool canon: Ignatius, Addai and Maruta packed with Theopemptus («— և Թէոպոմպայ»), served as the one joined id 3.0.0 serves, with Ignatius's readings; Ignatius's canon: First Volume p547.010
+Է	03-28	both	12-21	Tue	abgar_the_witness_and_king	p573.017	printed	not a pool canon: Abgar on the Tuesday, Theopemptus being joined to Ignatius on the Monday (his own day in the First Volume is a Tuesday, p547.026); Abgar's own day in the First Volume is a Saturday (p547.065)
 Ը	03-29	both	01-17	Sat	peter_the_patriarch_blaise	p573.042 p573.043 p573.044	printed	
 Ը	03-29	both	01-26	Mon	atom+theodore_the_general	p573.049 p573.050	printed	not pool canons: printed «28. Բշ.»; the Monday is the 26th (print typo). Theodore's own Saturday is February 14, the Presentation (p573.054)
 Ը	03-29	both	07-25	Sat	hermit_st_anton+hermit_sts_tryphon_barsauma	p574.004 p574.005 p574.006 p574.007 p574.008 p574.009 p574.010 p574.011 p574.012 p574.013 p574.014 p574.015	printed	
@@ -132,6 +157,7 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ը	03-29	both	08-04	Tue	andrew_the_general_and_martyrs	p574.036 p574.037	printed	
 Ը	03-29	both	08-06	Thu	adrian_and_his_wife	p574.038 p574.039 p574.040	printed	
 Ը	03-29	both	08-08	Sat	200_fathers_ephesus	p574.041 p574.042	printed	
+Ը	03-29	both	12-05	Sat	nicholas_wonderworker_the_bishop+gregory_the_wonderworker	p575.024 p575.025 p575.026 p575.027 p575.028 p575.029	printed	not a pool canon: Nicholas named first, then Gregory, served as two ids as 3.0.0 serves them (the December 5 day rewrite, dev/source_corrections.py); Nicholas's canon: First Volume p545.060
 Թ	03-30	both	01-16	Thu	peter_the_patriarch_blaise	p575.066	printed	
 Թ	03-30	both	01-18	Sat	hermit_st_anton	p575.067	printed	
 Թ	03-30	both	07-26	Sat	theodosius_and_the_children	p576.019 p576.020 p576.021 p576.022 p576.023 p576.024 p576.025 p576.026 p576.027 p576.028 p576.029	printed	
@@ -145,6 +171,9 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Թ	03-30	both	08-05	Tue	andrew_the_general_and_martyrs	p576.054 p576.055	printed	
 Թ	03-30	both	08-07	Thu	adrian_and_his_wife	p576.056 p576.057	printed	
 Թ	03-30	both	08-09	Sat	200_fathers_ephesus	p576.058 p576.059	printed	
+Թ	03-30	both	12-01	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p577.015 p577.016 p577.017	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Թ	03-30	both	12-02	Tue	cornelius_the_centurion_simeon	p577.018 p577.019	printed	not a pool canon: Cornelius on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); First Volume p546.037
+Թ	03-30	both	12-22	Mon	abraham_and_khoren_moneyless_with_asdvadzadour	p577.033 p577.034 p577.035 p577.036	printed	not a pool canon in December: Abraham and Khoren with Asdvadzadour («— և Աստուածատրոյ»), served as the one joined id 3.0.0 serves, with Abraham and Khoren's readings; First Volume p547.090 (p527.040-041)
 Ժ	03-31	both	01-15	Tue	peter_the_patriarch_blaise	p577.060 p577.061	printed	
 Ժ	03-31	both	01-17	Thu	hermit_st_anton	p577.062	printed	
 Ժ	03-31	both	01-19	Sat	theodosius_and_the_children	p577.063 p577.064	printed	
@@ -157,6 +186,9 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ժ	03-31	both	08-06	Tue	andrew_the_general_and_martyrs	p578.047 p578.048	printed	
 Ժ	03-31	both	08-08	Thu	adrian_and_his_wife	p578.049 p578.050	printed	
 Ժ	03-31	both	08-10	Sat	200_fathers_ephesus	p578.051 p578.052	printed	
+Ժ	03-31	both	11-25	Mon	virgins_juliana_and_basilla_with_abraham_and_khoren	p579.029 p579.030 p579.031 p579.032 p579.033	printed	not a pool canon: Juliana and Basilla packed with Abraham and Khoren, Cosmas and Damian and Asdvadzadour, served as the one joined id 3.0.0 serves, with Juliana's readings; Juliana's canon: First Volume p544.023
+Ժ	03-31	both	12-02	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p579.038 p579.039 p579.040	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Ժ	03-31	both	12-03	Tue	menas_hermogenes_eugraphus_and_poor_men	p579.041 p579.042	printed	not a pool canon: Menas on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); First Volume p546.024
 Ի	04-01	both	01-16	Tue	peter_the_patriarch_blaise	p580.011 p580.012	printed	
 Ի	04-01	both	01-18	Thu	hermit_st_anton+hermit_sts_tryphon_barsauma	p580.013 p580.014 p580.015	printed	
 Ի	04-01	leap	01-18	Thu	hermit_st_anton		not printed: inferred rule IR-1; sacredtradition.am 2024	pair ԻԺ: Tryphon has his own day on August 1 under Ժ (p578.039-040), so the companion mention printed here (p580.013-015) is dropped, as the ՉՈ note un-joins a January pair (p610.034-051)
@@ -170,6 +202,9 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ի	04-01	both	09-03	Mon	andrew_the_general_and_martyrs	p581.009 p581.010	printed	
 Ի	04-01	both	09-04	Tue	adrian_and_his_wife	p581.011 p581.012 p581.013	printed	
 Ի	04-01	both	09-06	Thu	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p581.014 p581.015 p581.016 p581.017	printed	
+Ի	04-01	both	12-03	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p581.076 p581.077 p581.078	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— եւ Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Ի	04-01	both	12-04	Tue	abgar_the_witness_and_king	p581.079	printed	not a pool canon: Abgar on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); Abgar's own day in the First Volume is a Saturday (p547.065)
+Ի	04-01	both	12-22	Sat	basil_gregory_sylvester_ephrem	p581.089 p581.090	printed	not a pool canon: Basil's own day is the Saturday of the Nativity fast (p549.065); here the fast opens on Sunday, December 30 (p582.008), and holds no Saturday before the eve, January 5 (p582.015), and the section keeps him on December 22; First Volume p549.065
 Լ	04-02	both	01-16	Mon	peter_the_patriarch_blaise	p582.025 p582.026	printed	
 Լ	04-02	both	01-17	Tue	hermit_st_anton+hermit_sts_tryphon_barsauma	p582.027 p582.028	printed	
 Լ	04-02	both	01-19	Thu	theodosius_and_the_children	p582.029 p582.030	printed	
@@ -179,9 +214,15 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Լ	04-02	both	08-01	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p582.066 p582.067 p582.068	printed	
 Լ	04-02	both	08-03	Thu	eugenius_macarius_valerius_candidus	p583.001 p583.002	printed	
 Լ	04-02	both	08-05	Sat	200_fathers_ephesus	p583.003 p583.004	printed	
+Լ	04-02	both	08-26	Sat	apostle_thomas	p583.014	printed	not a pool canon: Thomas alone: «երբեմն եւս Յակոբ եւ Շմաւոն առաքեալքն բաժանելով ՚ի Թովմայէն» (p526.086-088); his readings are the three apostles' (First Volume p525.053)
+Լ	04-02	both	09-02	Sat	apostles_james_and_simon	p583.018 p583.019 p583.020 p583.021	printed	not a pool canon: James and Simon kept apart from Thomas, «յայս շաբաթի օրս» (p526.086-088); the Second Volume dates them September 2, a week after Thomas's August 26 (p583.014); «Զգիրք և զաւետարանն սուրբ Յակոբայ պահոց երեքշաբաթ աւուրն կարդա» (p583.019-021): the readings of the Tuesday of St. James's fast (First Volume p546.037)
 Լ	04-02	both	09-04	Mon	andrew_the_general_and_martyrs	p583.025 p583.026	printed	
 Լ	04-02	both	09-05	Tue	adrian_and_his_wife	p583.027 p583.028 p583.029	printed	
 Լ	04-02	both	09-07	Thu	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p583.030 p583.031 p583.032 p583.033	printed	
+Լ	04-02	both	09-09	Sat	318_fathers_nicea	p583.036 p583.037 p583.038	printed	not a pool canon: the Council of Nicaea on the Saturday after James and Simon's; First Volume p526.065
+Լ	04-02	both	11-25	Sat	gregory_and_nicholas_wonderworkers	p583.058 p583.059 p583.060 p583.061 p583.062 p583.063 p583.064	printed	not a pool canon: Gregory named first, then Nicholas, served as the one joined id 3.0.0 serves, as Ս's December 5 (p621.024); Gregory's canon: First Volume p544.001-013
+Լ	04-02	both	12-04	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p583.075 p583.076	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Լ	04-02	both	12-05	Tue	abgar_the_witness_and_king	p583.077 p583.078	printed	not a pool canon: Abgar on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); Abgar's own day in the First Volume is a Saturday (p547.065); the row prints «Գիրք և աւետարան Թէոդոսինն է։» (p583.078): Theodosius's canon (p461.017-031) and Abgar's (p547.065-078) print the same Wisdom 6.2-10, 1 Timothy 2.1-7 and Luke 7.1-10 and differ only in the last verse of Isaiah 45 (v. 2, p461.026; v. 3, p547.074); Abgar's own readings are served
 Խ	04-03	both	01-17	Mon	peter_the_patriarch_blaise	p584.025 p584.026	printed	
 Խ	04-03	both	01-18	Tue	hermit_st_anton+hermit_sts_tryphon_barsauma	p584.027 p584.028	printed	
 Խ	04-03	both	01-20	Thu	theodosius_and_the_children	p584.029 p584.030	printed	
@@ -196,6 +237,8 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Խ	04-03	both	11-14	Mon	andrew_the_general_and_martyrs	p585.068 p585.069	printed	
 Խ	04-03	both	11-15	Tue	adrian_and_his_wife	p585.070 p585.071	printed	
 Խ	04-03	both	11-17	Thu	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p585.074 p585.075 p585.076 p585.077	printed	
+Խ	04-03	both	12-05	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p586.009 p586.010 p586.011	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Խ	04-03	both	12-06	Tue	abgar_the_witness_and_king	p586.012 p586.013 p586.014	printed	not a pool canon: Abgar on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); Abgar's own day in the First Volume is a Saturday (p547.065); the row prints «զԳիրք և զաւետարան Թէոդոսինն կարդա։» (p586.013-014): Theodosius's canon (p461.017-031) and Abgar's (p547.065-078) print the same Wisdom 6.2-10, 1 Timothy 2.1-7 and Luke 7.1-10 and differ only in the last verse of Isaiah 45 (v. 2, p461.026; v. 3, p547.074); Abgar's own readings are served
 Ծ	04-04	both	01-16	Sat	peter_the_patriarch_blaise	p586.048 p586.049	printed	
 Ծ	04-04	both	01-18	Mon	hermit_st_anton+hermit_sts_tryphon_barsauma	p586.052 p586.053	printed	
 Ծ	04-04	both	01-19	Tue	theodosius_and_the_children	p586.054 p586.055	printed	
@@ -210,6 +253,11 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ծ	04-04	both	11-15	Mon	andrew_the_general_and_martyrs	p585.068 p585.069	cross-reference p587.050-056: last week's feasts as in Խ, own dates (+1)	
 Ծ	04-04	both	11-16	Tue	adrian_and_his_wife	p585.070 p585.071	cross-reference p587.050-056: last week's feasts as in Խ, own dates (+1)	
 Ծ	04-04	both	11-18	Thu	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p585.074 p585.075 p585.076 p585.077	cross-reference p587.050-056: last week's feasts as in Խ, own dates (+1)	
+Ծ	04-04	both	11-29	Mon	virgins_juliana_and_basilla_with_indes_domna_and_clericus	p587.066 p587.067 p587.068	printed	not a pool canon: Juliana and Basilla packed with Indes and Domna («— և Ինդոսի»), served as the one joined id 3.0.0 serves, with Juliana's readings; Juliana's canon: First Volume p544.023
+Ծ	04-04	both	12-06	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p587.075 p587.076 p587.077	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Ծ	04-04	both	12-07	Tue	fathers_of_egypt_paul	p587.078 p587.079	printed	not a pool canon: the Fathers of Egypt on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); First Volume p545.036
+Ծ	04-04	both	12-20	Mon	patriarchs_ignatius_the_bishop_and_companions	p588.005 p588.006 p588.007 p588.008 p588.009	printed	not a pool canon: Ignatius, Addai and Maruta packed with Theopemptus («— և Թէոպոմպայ»), served as the one joined id 3.0.0 serves, with Ignatius's readings; Ignatius's canon: First Volume p547.010
+Ծ	04-04	both	12-21	Tue	abgar_the_witness_and_king	p588.010 p588.011	printed	not a pool canon: Abgar on the Tuesday, Theopemptus being joined to Ignatius on the Monday (his own day in the First Volume is a Tuesday, p547.026); Abgar's own day in the First Volume is a Saturday (p547.065); the row prints «Գիրք և աւետարան Թէոդոսին կարդա։» (p588.011): Theodosius's canon (p461.017-031) and Abgar's (p547.065-078) print the same Wisdom 6.2-10, 1 Timothy 2.1-7 and Luke 7.1-10 and differ only in the last verse of Isaiah 45 (v. 2, p461.026; v. 3, p547.074); Abgar's own readings are served
 Կ	04-05	both	01-17	Sat	peter_the_patriarch_blaise	p588.031 p588.032	printed	
 Կ	04-05	both	01-19	Mon	hermit_st_anton+hermit_sts_tryphon_barsauma	p588.035 p588.036	printed	
 Կ	04-05	both	01-20	Tue	theodosius_and_the_children	p588.037 p588.038	printed	
@@ -222,6 +270,7 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Կ	04-05	both	08-04	Tue	andrew_the_general_and_martyrs	p589.020 p589.021	printed	
 Կ	04-05	both	08-06	Thu	adrian_and_his_wife	p589.022 p589.023	printed	
 Կ	04-05	both	08-08	Sat	200_fathers_ephesus	p589.024 p589.025	printed	
+Կ	04-05	both	12-05	Sat	nicholas_wonderworker_the_bishop+gregory_the_wonderworker	p590.016 p590.017 p590.018 p590.019 p590.020 p590.021	printed	not a pool canon: Nicholas named first, then Gregory, served as two ids as 3.0.0 serves them (the December 5 day rewrite, dev/source_corrections.py); Nicholas's canon: First Volume p545.060
 Հ	04-06	both	01-16	Thu	peter_the_patriarch_blaise	p590.062 p590.063	printed	
 Հ	04-06	both	01-18	Sat	hermit_st_anton+hermit_sts_tryphon_barsauma	p590.064 p590.065 p590.066	printed	
 Հ	04-06	both	01-20	Mon	theodosius_and_the_children	p590.069 p590.070	printed	
@@ -234,6 +283,9 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Հ	04-06	both	08-05	Tue	andrew_the_general_and_martyrs	p591.042 p591.043	printed	
 Հ	04-06	both	08-07	Thu	adrian_and_his_wife	p591.044 p591.045	printed	
 Հ	04-06	both	08-09	Sat	200_fathers_ephesus	p591.046 p591.047	printed	
+Հ	04-06	both	12-01	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p592.013 p592.014 p592.015	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Հ	04-06	both	12-02	Tue	cornelius_the_centurion_simeon	p592.016 p592.017	printed	not a pool canon: Cornelius on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); First Volume p546.037
+Հ	04-06	both	12-22	Mon	abraham_and_khoren_moneyless_with_asdvadzadour	p592.033 p592.034 p592.035 p592.036	printed	not a pool canon in December: Abraham and Khoren with Asdvadzadour («— և Աստուածատրոյ»), served as the one joined id 3.0.0 serves, with Abraham and Khoren's readings; First Volume p547.090 (p527.040-041)
 Ձ	04-07	both	01-15	Tue	peter_the_patriarch_blaise	p592.059 p592.060	printed	
 Ձ	04-07	both	01-17	Thu	hermit_st_anton	p592.061	printed	
 Ձ	04-07	both	01-19	Sat	theodosius_and_the_children	p592.062 p592.063	printed	
@@ -249,7 +301,10 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ձ	04-07	both	08-06	Tue	andrew_the_general_and_martyrs	p593.057 p593.058	printed	
 Ձ	04-07	both	08-08	Thu	adrian_and_his_wife	p593.059 p593.060 p593.061	printed	
 Ձ	04-07	both	08-10	Sat	200_fathers_ephesus	p593.062 p593.063	printed	
+Ձ	04-07	both	11-25	Mon	virgins_juliana_and_basilla_with_abraham_and_khoren	p594.041 p594.042 p594.043 p594.044 p594.045	printed	not a pool canon: Juliana and Basilla packed with Abraham and Khoren, Cosmas and Damian and Asdvadzadour, served as the one joined id 3.0.0 serves, with Juliana's readings; Juliana's canon: First Volume p544.023
 Ձ	04-07	leap	11-25	Mon	virgins_juliana_and_basilla		not printed: inferred rule IR-1	pair ՂՁ: the ՂՁ note keeps Abraham, Khoren and Astvatsatur on August 5, «որք ՚ի ստորև եդեալ են ընդ Յուլիանեայ կուսին» (p593.046-056), so the companion mention printed with Juliana here (p594.041-044) is dropped, as the ՉՈ note un-joins a January pair (p610.034-051). See docs/sources/inferred-rules.md
+Ձ	04-07	both	12-02	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p594.051 p594.052 p594.053	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Ձ	04-07	both	12-03	Tue	menas_hermogenes_eugraphus_and_poor_men	p594.054 p594.055	printed	not a pool canon: Menas on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); First Volume p546.024
 Ղ	04-08	both	01-16	Tue	peter_the_patriarch_blaise	p595.009 p595.010	printed	
 Ղ	04-08	both	01-18	Thu	hermit_st_anton+hermit_sts_tryphon_barsauma	p595.011 p595.012 p595.013	printed	
 Ղ	04-08	both	01-20	Sat	theodosius_and_the_children	p595.014 p595.015	printed	
@@ -261,6 +316,9 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ղ	04-08	both	09-03	Mon	andrew_the_general_and_martyrs	p596.004 p596.005	printed	
 Ղ	04-08	both	09-04	Tue	adrian_and_his_wife	p596.006 p596.007 p596.008	printed	
 Ղ	04-08	both	09-06	Thu	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p596.011 p596.012 p596.013 p596.014	printed	
+Ղ	04-08	both	12-03	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p596.078 p596.079 p596.080	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Ղ	04-08	both	12-04	Tue	abgar_the_witness_and_king	p596.081 p596.082	printed	not a pool canon: Abgar on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); Abgar's own day in the First Volume is a Saturday (p547.065); the row prints «Գիրք և աւետարան Թէոդոսին են։» (p596.082): Theodosius's canon (p461.017-031) and Abgar's (p547.065-078) print the same Wisdom 6.2-10, 1 Timothy 2.1-7 and Luke 7.1-10 and differ only in the last verse of Isaiah 45 (v. 2, p461.026; v. 3, p547.074); Abgar's own readings are served
+Ղ	04-08	both	12-22	Sat	basil_gregory_sylvester_ephrem	p596.090 p596.091	printed	not a pool canon: Basil's own day is the Saturday of the Nativity fast (p549.065); here the fast opens on Sunday, December 30 (p597.008), and holds no Saturday before the eve, January 5 (p597.014), and the section keeps him on December 22; First Volume p549.065
 Ճ	04-09	both	01-16	Mon	peter_the_patriarch_blaise	p597.024 p597.025	printed	
 Ճ	04-09	both	01-17	Tue	hermit_st_anton+hermit_sts_tryphon_barsauma	p597.026 p597.027	printed	
 Ճ	04-09	both	01-19	Thu	theodosius_and_the_children	p597.028 p597.029	printed	
@@ -271,9 +329,15 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ճ	04-09	both	01-28	Sat	gregory_the_theologian	p597.040	printed	
 Ճ	04-09	both	02-06	Mon	atom+mark_the_bishop_pionius	p597.046 p597.047 p597.048	printed	not pool canons: Mark's own Monday, February 13, is given to the Ghevondians (p597.049)
 Ճ	04-09	both	02-13	Mon	ghevond	p597.049	printed	not a pool canon: the Ghevondians' own Tuesday is February 14, the Presentation (p597.050); they take Mark's Monday
+Ճ	04-09	both	08-26	Sat	apostle_thomas	p598.019	printed	not a pool canon: Thomas alone: «երբեմն եւս Յակոբ եւ Շմաւոն առաքեալքն բաժանելով ՚ի Թովմայէն» (p526.086-088); his readings are the three apostles' (First Volume p525.053)
+Ճ	04-09	both	09-02	Sat	apostles_james_and_simon	p598.023 p598.024 p598.025 p598.026	printed	not a pool canon: James and Simon kept apart from Thomas, «յայս շաբաթի օրս» (p526.086-088); the Second Volume dates them September 2, a week after Thomas's August 26 (p598.019); «Զգիրք և զաւետարանն, սուրբ Յակոբայ պահոց երեքշաբաթի աւուրն կարդա» (p598.024-026): the readings of the Tuesday of St. James's fast (First Volume p546.037)
 Ճ	04-09	both	09-04	Mon	andrew_the_general_and_martyrs	p598.030 p598.031	printed	
 Ճ	04-09	both	09-05	Tue	adrian_and_his_wife	p598.032 p598.033 p598.034	printed	
 Ճ	04-09	both	09-07	Thu	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p598.035 p598.036 p598.037 p598.038	printed	
+Ճ	04-09	both	09-09	Sat	318_fathers_nicea	p598.041 p598.042 p598.043	printed	not a pool canon: the Council of Nicaea on the Saturday after James and Simon's; First Volume p526.065
+Ճ	04-09	both	11-25	Sat	gregory_and_nicholas_wonderworkers	p598.065 p598.066 p598.067 p598.068 p598.069 p598.070	printed	not a pool canon: Gregory named first, then Nicholas, served as the one joined id 3.0.0 serves, as Ս's December 5 (p621.024); Gregory's canon: First Volume p544.001-013
+Ճ	04-09	both	12-04	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p598.082 p598.083 p598.084	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Ճ	04-09	both	12-05	Tue	abgar_the_witness_and_king	p598.085	printed	not a pool canon: Abgar on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); Abgar's own day in the First Volume is a Saturday (p547.065)
 Մ	04-10	both	01-17	Mon	peter_the_patriarch_blaise	p597.024 p597.025	cross-reference p599.034-037: as in Ճ, own dates (+1)	
 Մ	04-10	both	01-18	Tue	hermit_st_anton+hermit_sts_tryphon_barsauma	p597.026 p597.027	cross-reference p599.034-037: as in Ճ, own dates (+1)	
 Մ	04-10	both	01-20	Thu	theodosius_and_the_children	p597.028 p597.029	cross-reference p599.034-037: as in Ճ, own dates (+1)	
@@ -286,6 +350,8 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Մ	04-10	both	11-14	Mon	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p600.063 p600.064 p600.065 p600.066	printed	
 Մ	04-10	both	11-15	Tue	andrew_the_general_and_martyrs	p600.067 p600.068	printed	
 Մ	04-10	both	11-17	Thu	adrian_and_his_wife	p600.071 p600.072 p600.073	printed	
+Մ	04-10	both	12-05	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p601.005 p601.006 p601.007	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Մ	04-10	both	12-06	Tue	abgar_the_witness_and_king	p601.008 p601.009	printed	not a pool canon: Abgar on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); Abgar's own day in the First Volume is a Saturday (p547.065); the row prints «Գիրք և աւետարան Թէոդոսինն են։» (p601.009): Theodosius's canon (p461.017-031) and Abgar's (p547.065-078) print the same Wisdom 6.2-10, 1 Timothy 2.1-7 and Luke 7.1-10 and differ only in the last verse of Isaiah 45 (v. 2, p461.026; v. 3, p547.074); Abgar's own readings are served
 Յ	04-11	both	01-16	Sat	peter_the_patriarch_blaise	p601.044 p601.045	printed	
 Յ	04-11	both	01-18	Mon	hermit_st_anton+hermit_sts_tryphon_barsauma	p601.048 p601.049	printed	
 Յ	04-11	both	01-19	Tue	theodosius_and_the_children	p601.050 p601.051	printed	
@@ -298,6 +364,11 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Յ	04-11	both	11-15	Mon	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p600.063 p600.064 p600.065 p600.066	cross-reference p602.046-052: last week's feasts as in Մ, own dates (+1)	
 Յ	04-11	both	11-16	Tue	andrew_the_general_and_martyrs	p600.067 p600.068	cross-reference p602.046-052: last week's feasts as in Մ, own dates (+1)	
 Յ	04-11	both	11-18	Thu	adrian_and_his_wife	p600.071 p600.072 p600.073	cross-reference p602.046-052: last week's feasts as in Մ, own dates (+1)	
+Յ	04-11	both	11-29	Mon	virgins_juliana_and_basilla_with_indes_domna_and_clericus	p602.063 p602.064 p602.065	printed	not a pool canon: Juliana and Basilla packed with Indes and Domna («— և Ինդոսի»), served as the one joined id 3.0.0 serves, with Juliana's readings; Juliana's canon: First Volume p544.023
+Յ	04-11	both	12-06	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p602.071 p602.072 p602.073	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Յ	04-11	both	12-07	Tue	fathers_of_egypt_paul	p602.074 p602.075	printed	not a pool canon: the Fathers of Egypt on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); First Volume p545.036
+Յ	04-11	both	12-20	Mon	patriarchs_ignatius_the_bishop_and_companions	p603.004 p603.005 p603.006 p603.007	printed	not a pool canon: Ignatius, Addai and Maruta packed with Theopemptus («— և Թէոպոմպայ»), served as the one joined id 3.0.0 serves, with Ignatius's readings; Ignatius's canon: First Volume p547.010
+Յ	04-11	both	12-21	Tue	abgar_the_witness_and_king	p603.008 p603.009	printed	not a pool canon: Abgar on the Tuesday, Theopemptus being joined to Ignatius on the Monday (his own day in the First Volume is a Tuesday, p547.026); Abgar's own day in the First Volume is a Saturday (p547.065); the row prints «Գիրք և աւետարան Թէոդոսինն են։» (p603.009): Theodosius's canon (p461.017-031) and Abgar's (p547.065-078) print the same Wisdom 6.2-10, 1 Timothy 2.1-7 and Luke 7.1-10 and differ only in the last verse of Isaiah 45 (v. 2, p461.026; v. 3, p547.074); Abgar's own readings are served
 Ն	04-12	both	01-17	Sat	peter_the_patriarch_blaise	p603.031 p603.032	printed	
 Ն	04-12	both	01-19	Mon	hermit_st_anton+hermit_sts_tryphon_barsauma	p603.035 p603.036	printed	
 Ն	04-12	both	01-20	Tue	theodosius_and_the_children	p603.037 p603.038	printed	
@@ -310,6 +381,7 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ն	04-12	both	01-29	Thu	adrian_and_his_wife	p603.051 p603.052 p603.053 p603.054 p603.055 p603.056 p603.057 p603.058 p603.059 p603.060 p603.061 p603.062 p603.063	printed	
 Ն	04-12	leap	01-29	Thu	eugenius_macarius_valerius_candidus	p603.051 p603.052 p603.053 p603.054 p603.055 p603.056 p603.057 p603.058 p603.059 p603.060 p603.061 p603.062 p603.063	leap note ՆՅ	
 Ն	04-12	both	01-31	Sat	sahak_i_the_parthian	p603.064 p603.065 p603.066	printed	Sahak's own day is February 14, the Presentation: «Զի յաւուր տօնի սորա Տեառնընդառաջ է» (p603.065-066, p603.071). Section Ն's leap rule (p603.052-063) covers only January 26-29.
+Ն	04-12	both	12-05	Sat	nicholas_wonderworker_the_bishop+gregory_the_wonderworker	p605.021 p605.022 p605.023 p605.024 p605.025 p605.026	printed	not a pool canon: Nicholas named first, then Gregory, served as two ids as 3.0.0 serves them (the December 5 day rewrite, dev/source_corrections.py); Nicholas's canon: First Volume p545.060
 Շ	04-13	both	01-16	Thu	peter_the_patriarch_blaise	p605.065 p605.066	printed	
 Շ	04-13	both	01-18	Sat	hermit_st_anton+hermit_sts_tryphon_barsauma	p605.067 p605.068	printed	printed weekday does not fit the section grid (print typo); date kept
 Շ	04-13	both	01-20	Mon	theodosius_and_the_children	p606.001 p606.002	printed	
@@ -320,6 +392,9 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Շ	04-13	both	01-28	Tue	andrew_the_general_and_martyrs	p606.014 p606.015	printed	
 Շ	04-13	both	01-30	Thu	adrian_and_his_wife	p606.016 p606.017	printed	
 Շ	04-13	both	02-01	Sat	gregory_the_theologian	p606.019	printed	
+Շ	04-13	both	12-01	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p607.016 p607.017 p607.018	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Շ	04-13	both	12-02	Tue	cornelius_the_centurion_simeon	p607.019 p607.020	printed	not a pool canon: Cornelius on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); First Volume p546.037
+Շ	04-13	both	12-22	Mon	abraham_and_khoren_moneyless_with_asdvadzadour	p607.035 p607.036 p607.037 p607.038	printed	not a pool canon in December: Abraham and Khoren with Asdvadzadour («— և Աստուածատրոյ»), served as the one joined id 3.0.0 serves, with Abraham and Khoren's readings; First Volume p547.090 (p527.040-041)
 Ո	04-14	both	01-15	Tue	peter_the_patriarch_blaise	p607.063 p607.064	printed	
 Ո	04-14	both	01-17	Thu	hermit_st_anton	p607.065	printed	
 Ո	04-14	both	01-19	Sat	theodosius_and_the_children	p607.066 p607.067	printed	
@@ -332,6 +407,9 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ո	04-14	both	01-31	Thu	adrian_and_his_wife	p608.012 p608.013	printed	
 Ո	04-14	both	02-02	Sat	gregory_the_theologian	p608.015	printed	
 Ո	04-14	both	02-12	Tue	sukiasian+voskian	p608.018 p608.019	printed	not pool canons: the Voskians' own Thursday is February 14, the Presentation (p608.020)
+Ո	04-14	both	11-25	Mon	virgins_juliana_and_basilla_with_abraham_and_khoren	p609.031 p609.032 p609.033 p609.034 p609.035	printed	not a pool canon: Juliana and Basilla packed with Abraham and Khoren, Cosmas and Damian and Asdvadzadour, served as the one joined id 3.0.0 serves, with Juliana's readings; Juliana's canon: First Volume p544.023
+Ո	04-14	both	12-02	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p609.041 p609.042 p609.043	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Ո	04-14	both	12-03	Tue	menas_hermogenes_eugraphus_and_poor_men	p609.044 p609.045	printed	not a pool canon: Menas on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); First Volume p546.024
 Չ	04-15	both	01-16	Tue	peter_the_patriarch_blaise	p610.009 p610.010	printed	
 Չ	04-15	both	01-18	Thu	hermit_st_anton+hermit_sts_tryphon_barsauma	p610.011 p610.012 p610.013	printed	
 Չ	04-15	both	01-20	Sat	theodosius_and_the_children	p610.014 p610.015	printed	
@@ -353,6 +431,9 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Չ	04-15	both	09-03	Mon	andrew_the_general_and_martyrs	p611.024 p611.025	printed	
 Չ	04-15	both	09-04	Tue	adrian_and_his_wife	p611.026 p611.027 p611.028	printed	
 Չ	04-15	both	09-06	Thu	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p611.029 p611.030 p611.031 p611.032	printed	
+Չ	04-15	both	12-03	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p612.005 p612.006 p612.007	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Չ	04-15	both	12-04	Tue	abgar_the_witness_and_king	p612.008 p612.009	printed	not a pool canon: Abgar on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); Abgar's own day in the First Volume is a Saturday (p547.065); the row prints «Գիրք և աւետարան Թէոդոսինն են։» (p612.009): Theodosius's canon (p461.017-031) and Abgar's (p547.065-078) print the same Wisdom 6.2-10, 1 Timothy 2.1-7 and Luke 7.1-10 and differ only in the last verse of Isaiah 45 (v. 2, p461.026; v. 3, p547.074); Abgar's own readings are served; printed weekday does not fit the section grid (print typo); date kept
+Չ	04-15	both	12-22	Sat	basil_gregory_sylvester_ephrem	p612.017 p612.018	printed	not a pool canon: Basil's own day is the Saturday of the Nativity fast (p549.065); here the fast opens on Sunday, December 30 (p612.026), and holds no Saturday before the eve, January 5 (p612.032), and the section keeps him on December 22; First Volume p549.065
 Պ	04-16	both	01-16	Mon	peter_the_patriarch_blaise	p612.042 p612.043	printed	
 Պ	04-16	both	01-17	Tue	hermit_st_anton+hermit_sts_tryphon_barsauma	p612.044 p612.045 p612.046	printed	
 Պ	04-16	both	01-19	Thu	theodosius_and_the_children	p612.047 p612.048	printed	
@@ -367,9 +448,15 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Պ	04-16	both	02-04	Sat	gregory_the_illuminator_sons_and_grandsons	p612.070 p612.071	printed	
 Պ	04-16	both	02-13	Mon	atom+sukiasian	p613.004	printed	not pool canons: the Sukiasians' own Tuesday is February 14, the Presentation (p613.005), so they join the Atomians on their Monday
 Պ	04-16	both	08-05	Sat	200_fathers_ephesus	p613.028 p613.029	printed	
+Պ	04-16	both	08-26	Sat	apostle_thomas	p613.039	printed	not a pool canon: Thomas alone: «երբեմն եւս Յակոբ եւ Շմաւոն առաքեալքն բաժանելով ՚ի Թովմայէն» (p526.086-088); his readings are the three apostles' (First Volume p525.053)
+Պ	04-16	both	09-02	Sat	apostles_james_and_simon	p613.042 p613.043 p613.044 p613.045	printed	not a pool canon: James and Simon kept apart from Thomas, «յայս շաբաթի օրս» (p526.086-088); the Second Volume dates them September 2, a week after Thomas's August 26 (p613.039); «Զգիրք և զաւետարանն սուրբ Յակոբայ պահոց երեքշաբաթի աւուրն կարդա» (p613.043-045): the readings of the Tuesday of St. James's fast (First Volume p546.037)
 Պ	04-16	both	09-04	Mon	andrew_the_general_and_martyrs	p613.049 p613.050	printed	
 Պ	04-16	both	09-05	Tue	adrian_and_his_wife	p613.051 p613.052 p613.053	printed	
 Պ	04-16	both	09-07	Thu	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p613.054 p613.055 p613.056 p613.057	printed	
+Պ	04-16	both	09-09	Sat	318_fathers_nicea	p613.060 p613.061 p613.062	printed	not a pool canon: the Council of Nicaea on the Saturday after James and Simon's; First Volume p526.065
+Պ	04-16	both	11-25	Sat	gregory_and_nicholas_wonderworkers	p613.084 p613.085 p613.086 p614.001 p614.002 p614.003	printed	not a pool canon: Gregory named first, then Nicholas, served as the one joined id 3.0.0 serves, as Ս's December 5 (p621.024); Gregory's canon: First Volume p544.001-013
+Պ	04-16	both	12-04	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p614.014 p614.015 p614.016	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Պ	04-16	both	12-05	Tue	abgar_the_witness_and_king	p614.017 p614.018 p614.019	printed	not a pool canon: Abgar on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); Abgar's own day in the First Volume is a Saturday (p547.065); the row prints «Զգիրք և զաւետարան Թէոդոսինն կարդա։» (p614.018-019): Theodosius's canon (p461.017-031) and Abgar's (p547.065-078) print the same Wisdom 6.2-10, 1 Timothy 2.1-7 and Luke 7.1-10 and differ only in the last verse of Isaiah 45 (v. 2, p461.026; v. 3, p547.074); Abgar's own readings are served
 Ջ	04-17	both	01-17	Mon	peter_the_patriarch_blaise	p614.057 p614.058	printed	
 Ջ	04-17	both	01-18	Tue	hermit_st_anton+hermit_sts_tryphon_barsauma	p614.059 p614.060 p614.061	printed	
 Ջ	04-17	both	01-20	Thu	theodosius_and_the_children	p614.064 p614.065	printed	
@@ -387,6 +474,8 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ջ	04-17	both	11-14	Mon	andrew_the_general_and_martyrs	p616.038 p616.039	printed	
 Ջ	04-17	both	11-15	Tue	adrian_and_his_wife	p616.040 p616.041 p616.042	printed	
 Ջ	04-17	both	11-17	Thu	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p616.043 p616.044 p616.045 p616.046	printed	
+Ջ	04-17	both	12-05	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p616.067 p616.068 p616.069	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Ջ	04-17	both	12-06	Tue	abgar_the_witness_and_king	p616.070 p616.071	printed	not a pool canon: Abgar on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); Abgar's own day in the First Volume is a Saturday (p547.065); the row prints «Գիրք և աւետարան Թէոդոսինն են։» (p616.071): Theodosius's canon (p461.017-031) and Abgar's (p547.065-078) print the same Wisdom 6.2-10, 1 Timothy 2.1-7 and Luke 7.1-10 and differ only in the last verse of Isaiah 45 (v. 2, p461.026; v. 3, p547.074); Abgar's own readings are served
 Ռ	04-18	both	01-16	Sat	peter_the_patriarch_blaise	p617.017 p617.018	printed	
 Ռ	04-18	both	01-18	Mon	hermit_st_anton	p617.021	printed	
 Ռ	04-18	both	01-19	Tue	theodosius_and_the_children	p617.022 p617.023	printed	
@@ -404,6 +493,11 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ռ	04-18	both	11-15	Mon	andrew_the_general_and_martyrs	p570.031 p570.032	cross-reference p618.037-043: last week's feasts as in Զ, own dates (+1)	the page reads Զ (image checked); the neighbouring letter Ջ (p616.038-046) prints the same three saints on the same dates
 Ռ	04-18	both	11-16	Tue	adrian_and_his_wife	p570.033 p570.034 p570.035	cross-reference p618.037-043: last week's feasts as in Զ, own dates (+1)	the page reads Զ (image checked); the neighbouring letter Ջ (p616.038-046) prints the same three saints on the same dates
 Ռ	04-18	both	11-18	Thu	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p570.037 p570.038 p570.039 p570.040	cross-reference p618.037-043: last week's feasts as in Զ, own dates (+1)	the page reads Զ (image checked); the neighbouring letter Ջ (p616.038-046) prints the same three saints on the same dates
+Ռ	04-18	both	11-29	Mon	virgins_juliana_and_basilla_with_indes_domna_and_clericus	p618.053 p618.054 p618.055	printed	not a pool canon: Juliana and Basilla packed with Indes and Domna («— և Ինդոսի»), served as the one joined id 3.0.0 serves, with Juliana's readings; Juliana's canon: First Volume p544.023
+Ռ	04-18	both	12-06	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p618.060 p618.061 p618.062	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Ռ	04-18	both	12-07	Tue	fathers_of_egypt_paul	p618.063 p618.064	printed	not a pool canon: the Fathers of Egypt on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); First Volume p545.036
+Ռ	04-18	both	12-20	Mon	patriarchs_ignatius_the_bishop_and_companions	p618.076 p618.077 p618.078 p618.079	printed	not a pool canon: Ignatius, Addai and Maruta packed with Theopemptus («— և Թէոպոմպայ»), served as the one joined id 3.0.0 serves, with Ignatius's readings; Ignatius's canon: First Volume p547.010
+Ռ	04-18	both	12-21	Tue	abgar_the_witness_and_king	p618.080 p618.081	printed	not a pool canon: Abgar on the Tuesday, Theopemptus being joined to Ignatius on the Monday (his own day in the First Volume is a Tuesday, p547.026); Abgar's own day in the First Volume is a Saturday (p547.065); the row prints «Գիրք և աւետարան Թէոդոսինն են։» (p618.081): Theodosius's canon (p461.017-031) and Abgar's (p547.065-078) print the same Wisdom 6.2-10, 1 Timothy 2.1-7 and Luke 7.1-10 and differ only in the last verse of Isaiah 45 (v. 2, p461.026; v. 3, p547.074); Abgar's own readings are served
 Ս	04-19	both	01-17	Sat	peter_the_patriarch_blaise	p619.014 p619.015	printed	
 Ս	04-19	both	01-19	Mon	hermit_st_anton+hermit_sts_tryphon_barsauma	p619.018 p619.019	printed	
 Ս	04-19	both	01-20	Tue	theodosius_and_the_children	p619.020 p619.021	printed	
@@ -438,6 +532,9 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Վ	04-20	both	02-06	Thu	sophia_and_her_three_daughters	p622.051 p622.052	printed	
 Վ	04-20	both	02-08	Sat	gregory_the_illuminator_sons_and_grandsons	p622.053 p622.054	printed	
 Վ	04-20	both	08-09	Sat	200_fathers_ephesus	p623.022 p623.023	printed	
+Վ	04-20	both	12-01	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p623.069 p623.070 p623.071	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Վ	04-20	both	12-02	Tue	cornelius_the_centurion_simeon	p623.072 p623.073	printed	not a pool canon: Cornelius on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); First Volume p546.037
+Վ	04-20	both	12-22	Mon	abraham_and_khoren_moneyless_with_asdvadzadour	p624.003 p624.004 p624.005 p624.006	printed	not a pool canon in December: Abraham and Khoren with Asdvadzadour («— և Աստուածատրոյ»), served as the one joined id 3.0.0 serves, with Abraham and Khoren's readings; First Volume p547.090 (p527.040-041)
 Տ	04-21	both	01-15	Tue	peter_the_patriarch_blaise	p624.029 p624.030	printed	
 Տ	04-21	both	01-17	Thu	hermit_st_anton	p624.033	printed	
 Տ	04-21	both	01-19	Sat	theodosius_and_the_children	p624.034 p624.035	printed	
@@ -454,6 +551,9 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Տ	04-21	both	02-07	Thu	sophia_and_her_three_daughters	p625.001 p625.002 p625.003	printed	
 Տ	04-21	both	02-09	Sat	gregory_the_illuminator_sons_and_grandsons	p625.004 p625.005	printed	
 Տ	04-21	both	08-10	Sat	200_fathers_ephesus	p625.048 p625.049	printed	
+Տ	04-21	both	11-25	Mon	virgins_juliana_and_basilla_with_abraham_and_khoren	p626.028 p626.029 p626.030 p626.031 p626.032	printed	not a pool canon: Juliana and Basilla packed with Abraham and Khoren, Cosmas and Damian and Asdvadzadour, served as the one joined id 3.0.0 serves, with Juliana's readings; Juliana's canon: First Volume p544.023
+Տ	04-21	both	12-02	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p626.036 p626.037 p626.038	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Տ	04-21	both	12-03	Tue	menas_hermogenes_eugraphus_and_poor_men	p626.039 p626.040 p626.041	printed	not a pool canon: Menas on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); First Volume p546.024
 Ր	04-22	both	01-16	Tue	peter_the_patriarch_blaise	p627.009 p627.010	printed	
 Ր	04-22	both	01-18	Thu	hermit_st_anton+hermit_sts_tryphon_barsauma	p627.013 p627.014 p627.015	printed	
 Ր	04-22	both	01-20	Sat	theodosius_and_the_children	p627.016 p627.017	printed	
@@ -482,6 +582,9 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ր	04-22	both	09-03	Mon	andrew_the_general_and_martyrs	p628.065 p628.066	printed	
 Ր	04-22	both	09-04	Tue	adrian_and_his_wife	p628.067 p628.068 p628.069	printed	
 Ր	04-22	both	09-06	Thu	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p628.072 p628.073 p628.074 p628.075	printed	
+Ր	04-22	both	12-03	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p629.051 p629.052 p629.053	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Ր	04-22	both	12-04	Tue	abgar_the_witness_and_king	p629.054 p629.055	printed	not a pool canon: Abgar on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); Abgar's own day in the First Volume is a Saturday (p547.065); the row prints «Գիրք և աւետարան Թէոդոսինն են։» (p629.055): Theodosius's canon (p461.017-031) and Abgar's (p547.065-078) print the same Wisdom 6.2-10, 1 Timothy 2.1-7 and Luke 7.1-10 and differ only in the last verse of Isaiah 45 (v. 2, p461.026; v. 3, p547.074); Abgar's own readings are served
+Ր	04-22	both	12-22	Sat	basil_gregory_sylvester_ephrem	p629.063 p629.064	printed	not a pool canon: Basil's own day is the Saturday of the Nativity fast (p549.065); here the fast opens on Sunday, December 30 (p629.072), and holds no Saturday before the eve, January 5 (p629.079), and the section keeps him on December 22; First Volume p549.065
 Ց	04-23	both	01-16	Mon	peter_the_patriarch_blaise	p630.009 p630.010	printed	
 Ց	04-23	both	01-17	Tue	hermit_st_anton+hermit_sts_tryphon_barsauma	p630.011 p630.012 p630.013	printed	
 Ց	04-23	both	01-19	Thu	theodosius_and_the_children	p630.016 p630.017	printed	
@@ -499,9 +602,15 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ց	04-23	both	02-09	Thu	sophia_and_her_three_daughters	p630.060 p630.061	printed	
 Ց	04-23	both	02-11	Sat	thaddeus_and_sandoukht	p630.062 p630.063	printed	
 Ց	04-23	both	08-05	Sat	200_fathers_ephesus	p631.024 p631.025	printed	
+Ց	04-23	both	08-26	Sat	apostle_thomas	p631.038	printed	not a pool canon: Thomas alone: «երբեմն եւս Յակոբ եւ Շմաւոն առաքեալքն բաժանելով ՚ի Թովմայէն» (p526.086-088); his readings are the three apostles' (First Volume p525.053)
+Ց	04-23	both	09-02	Sat	apostles_james_and_simon	p631.043 p631.044 p631.045 p631.046	printed	not a pool canon: James and Simon kept apart from Thomas, «յայս շաբաթի օրս» (p526.086-088); the Second Volume dates them September 2, a week after Thomas's August 26 (p631.038); «Զգիրք և զաւետարանն սուրբ Յակոբայ պահոց երեքշաբաթի աւուրն կարդա» (p631.044-046): the readings of the Tuesday of St. James's fast (First Volume p546.037)
 Ց	04-23	both	09-04	Mon	andrew_the_general_and_martyrs	p631.050 p631.051	printed	
 Ց	04-23	both	09-05	Tue	adrian_and_his_wife	p631.052 p631.053 p631.054	printed	
 Ց	04-23	both	09-07	Thu	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p631.055 p631.056 p631.057 p631.058	printed	
+Ց	04-23	both	09-09	Sat	318_fathers_nicea	p631.061 p631.062 p631.063	printed	not a pool canon: the Council of Nicaea on the Saturday after James and Simon's; First Volume p526.065
+Ց	04-23	both	11-25	Sat	gregory_and_nicholas_wonderworkers	p631.085 p631.086 p631.087 p632.001 p632.002 p632.003	printed	not a pool canon: Gregory named first, then Nicholas, served as the one joined id 3.0.0 serves, as Ս's December 5 (p621.024); Gregory's canon: First Volume p544.001-013
+Ց	04-23	both	12-04	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p632.013 p632.014 p632.015	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Ց	04-23	both	12-05	Tue	abgar_the_witness_and_king	p632.016 p632.017	printed	not a pool canon: Abgar on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); Abgar's own day in the First Volume is a Saturday (p547.065); the row prints «Գիրք և աւետարանն Թէոդոսինն են։» (p632.017): Theodosius's canon (p461.017-031) and Abgar's (p547.065-078) print the same Wisdom 6.2-10, 1 Timothy 2.1-7 and Luke 7.1-10 and differ only in the last verse of Isaiah 45 (v. 2, p461.026; v. 3, p547.074); Abgar's own readings are served
 Ւ	04-24	both	01-17	Mon	peter_the_patriarch_blaise	p632.054 p632.055	printed	
 Ւ	04-24	both	01-18	Tue	hermit_st_anton+hermit_sts_tryphon_barsauma	p632.056 p632.057 p632.058	printed	
 Ւ	04-24	both	01-20	Thu	theodosius_and_the_children	p632.061 p632.062	printed	
@@ -522,6 +631,8 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ւ	04-24	both	11-14	Mon	andrew_the_general_and_martyrs	p634.047 p634.048	printed	
 Ւ	04-24	both	11-15	Tue	adrian_and_his_wife	p634.049 p634.050	printed	
 Ւ	04-24	both	11-17	Thu	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p634.053 p634.054 p634.055 p634.056	printed	
+Ւ	04-24	both	12-05	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p634.079 p634.080 p634.081	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Ւ	04-24	both	12-06	Tue	abgar_the_witness_and_king	p634.082 p634.083	printed	not a pool canon: Abgar on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); Abgar's own day in the First Volume is a Saturday (p547.065); the row prints «Գիր, և աւետարանն Թէոդոսինն են։» (p634.083): Theodosius's canon (p461.017-031) and Abgar's (p547.065-078) print the same Wisdom 6.2-10, 1 Timothy 2.1-7 and Luke 7.1-10 and differ only in the last verse of Isaiah 45 (v. 2, p461.026; v. 3, p547.074); Abgar's own readings are served
 Փ	04-25	both	01-16	Sat	peter_the_patriarch_blaise	p635.026 p635.027	printed	
 Փ	04-25	both	01-18	Mon	hermit_st_anton	p635.030	printed	
 Փ	04-25	both	01-19	Tue	theodosius_and_the_children	p635.031 p635.032	printed	
@@ -543,6 +654,11 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Փ	04-25	both	11-15	Mon	andrew_the_general_and_martyrs	p634.047 p634.048	cross-reference p636.079-085: last week's feasts as in Ւ, own dates (+1)	
 Փ	04-25	both	11-16	Tue	adrian_and_his_wife	p634.049 p634.050	cross-reference p636.079-085: last week's feasts as in Ւ, own dates (+1)	
 Փ	04-25	both	11-18	Thu	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p634.053 p634.054 p634.055 p634.056	cross-reference p636.079-085: last week's feasts as in Ւ, own dates (+1)	
+Փ	04-25	both	11-29	Mon	virgins_juliana_and_basilla_with_indes_domna_and_clericus	p637.013 p637.014 p637.015 p637.016 p637.017 p637.018	printed	not a pool canon: Juliana and Basilla packed with Indes and Domna («— և Ինդոսի»), served as the one joined id 3.0.0 serves, with Juliana's readings; Juliana's canon: First Volume p544.023
+Փ	04-25	both	12-06	Mon	gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles	p637.023 p637.024 p637.025 p637.026	printed	not a pool canon: Gennaro and Mercurius packed with Hakovik and Themistocles («— և Վկայիցն Յակովկայ»), served as the one joined id 3.0.0 serves, with Gennaro's readings; Gennaro's canon: First Volume p545.007
+Փ	04-25	both	12-07	Tue	fathers_of_egypt_paul	p637.027 p637.028 p637.029	printed	not a pool canon: the Fathers of Egypt on the Tuesday, Hakovik being joined to Gennaro on the Monday (his own day in the First Volume is a Tuesday, p545.019); First Volume p545.036
+Փ	04-25	both	12-20	Mon	patriarchs_ignatius_the_bishop_and_companions	p637.044 p637.045 p637.046 p637.047 p637.048 p637.049	printed	not a pool canon: Ignatius, Addai and Maruta packed with Theopemptus («— և Թէոպոմպայ»), served as the one joined id 3.0.0 serves, with Ignatius's readings; Ignatius's canon: First Volume p547.010
+Փ	04-25	both	12-21	Tue	abgar_the_witness_and_king	p637.050 p637.051	printed	not a pool canon: Abgar on the Tuesday, Theopemptus being joined to Ignatius on the Monday (his own day in the First Volume is a Tuesday, p547.026); Abgar's own day in the First Volume is a Saturday (p547.065); the row prints «Գիրս և աւետարան Թէոդոսինն են։» (p637.051): Theodosius's canon (p461.017-031) and Abgar's (p547.065-078) print the same Wisdom 6.2-10, 1 Timothy 2.1-7 and Luke 7.1-10 and differ only in the last verse of Isaiah 45 (v. 2, p461.026; v. 3, p547.074); Abgar's own readings are served
 Ք		both	01-17	Sat	peter_the_patriarch_blaise	p638.012 p638.013 p638.014	printed	
 Ք		both	01-19	Mon	hermit_st_anton	p638.018	printed	
 Ք		both	01-20	Tue	theodosius_and_the_children	p638.019 p638.020	printed	
