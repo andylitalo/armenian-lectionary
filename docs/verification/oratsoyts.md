@@ -682,8 +682,8 @@ the generated table's "Days by edition and class":
 | Etchmiadzin 2022 | 2 | 0 | 6 | 0 | 6 | 14 |
 | Etchmiadzin 2023 | 1 | 0 | 6 | 0 | 5 | 12 |
 | Etchmiadzin 2024 | 2 | 0 | 5 | 0 | 5 | 12 |
-| Antelias 2024 | 7 | 5 | 16 | 2 | 33 | 58 |
-| Constantinople 2021 | 12 | 17 | 2 | 5 | 29 | 60 |
+| Antelias 2024 | 7 | 4 | 16 | 2 | 33 | 58 |
+| Constantinople 2021 | 12 | 16 | 2 | 5 | 29 | 60 |
 
 Constantinople 2021 also prints one rubric among its citations («Սղմ. 87 լման ասել», Psalm
 87 said whole). Tones agree on every day but two of Antelias 2024: 2024-05-01, ԳԿ for ԴԿ
@@ -715,24 +715,26 @@ Friday's tone repeated as in Antelias 2023 and 2025 (4.2).
 
 ### 8.3 Constantinople 2021 copies the Տօնացոյց's misprints
 
-Seventeen of Constantinople 2021's citations are the print's numbers where
+Sixteen of Constantinople 2021's citations are the print's numbers where
 `tonatsooyts-errata.md` registers a misprint and the engine serves the correction:
 Hebrews 12.17-27 (p459.015), 1 Thess 4.12-18 (p459.026), Job 6.13-7.13 (p467.036),
 2 Cor 6.1-18 (p468.054), Job 38.1-39.36 (p469.036), Job 21.1-24 (p470.084), Matthew
-20.29-21.47 (p472.001), 2 Tim 3.10-16 (p511.010), 1 Cor 1.1-6 (p516.074), 1 Sam
-15.34-16.13 (p518.016), «1 Cor 13.18-25» for 14.18 (p519.082), 1 Cor 15.20-32 (p520.004),
+20.29-21.47 (p472.001), 2 Tim 3.10-16 (p511.010), 1 Cor 1.1-6 (p516.074), «1 Cor 13.18-25» for 14.18 (p519.082), 1 Cor 15.20-32 (p520.004),
 2 Cor 1.1-12 (p525.088), Romans 8.10-26 (p536.050), 1 Cor 12.5-11 (p537.057), Luke 8.40-47
-(p541.036) and Wisdom 9.12-10.2 (p542.045). The edition was set from the 1915 book, or from
-a calendar that was. It is no evidence against the corrections: each was made because the
+(p541.036) and Wisdom 9.12-10.2 (p542.045). Its 1 Sam 15.34-16.13 (p518.016) is the
+print's own citation too, but no misprint: the engine serves it as the Ճաշոց's two
+excerpts, 15.34-35 and 25.1 (inferred rule IR-21), and it is classed `numbering`, as the
+Genesis beside it is (2026-12-30). The edition was set from the 1915 book, or from
+a calendar that was. It is no evidence against the corrections: each of the sixteen was made because the
 print's own words, or the Bible, contradict its number. The last registered is Luke
 8.40-47 (#150: the words close 8:48, and the Ճաշոց reads to 8:48); Constantinople's «47»
 repeats the print's numeral and adds nothing against it.
 
-Antelias copies five of the print's misprints in 2020–2025 (1 Cor 12.5-11, 1 Sam
-15.34-16.13, Job 38.1-39.36, Mark 10.28-33, p535.053, and «Ա. Պտ 2.9-15» for 2 Peter,
-p461.066, in 2024); Etchmiadzin two (1 Cor 12.5-11 to 2020; Luke 10.21-23, p537.090, in
-2016). Antelias 2026 copies four: 1 Sam 15.34-16.13 as before, and three it did not copy
-in 2020–2025, 2 Tim 3.10-16 (p511.010), Luke 4.14-23 (p516.093) and Hosea 13.6-8 for
+Antelias copies four of the print's misprints in 2020–2025 (1 Cor 12.5-11, Job
+38.1-39.36, Mark 10.28-33, p535.053, and «Ա. Պտ 2.9-15» for 2 Peter, p461.066, in 2024);
+Etchmiadzin two (1 Cor 12.5-11 to 2020; Luke 10.21-23, p537.090, in 2016). Every Antelias
+edition also prints the print's 1 Sam 15.34-16.13, classed `numbering` (IR-21, above).
+Antelias 2026 copies three it did not copy in 2020–2025, 2 Tim 3.10-16 (p511.010), Luke 4.14-23 (p516.093) and Hosea 13.6-8 for
 14.6-8 (p544.029). It no longer copies 1 Cor 12.5-11, Job 38.1-39.36 or Mark 10.28-33
 (section 10.2).
 
@@ -1063,7 +1065,7 @@ Days, each counted once for every class its citations show, from the generated t
 
 | Edition | Calendar misprint | Copies a Տօնացոյց misprint | Publisher's reading | Question | Another numbering | Disagreeing days |
 |---|---:|---:|---:|---:|---:|---:|
-| Antelias 2026 | 10 | 4 | 9 | 0 | 26 | 46 |
+| Antelias 2026 | 10 | 3 | 9 | 0 | 26 | 46 |
 
 Of the 46, 17 differ only because the calendar prints the Տօնացոյց's number where the
 engine serves the 1895 base. Every day parses, and the tone agrees on all 365. The checker
@@ -1088,10 +1090,10 @@ The differences that are not numbering:
   octave's readings (Isaiah 62.1-11, 2 Timothy 2.15-19, John 6.39-47; p460.031–038), not
   that Sunday's own (p464.026–034). Antelias 2021-01-31 and 2024-01-28, with the same hymn,
   read the Sunday's own proper (Isaiah 63.7-18, 2 Timothy 3.1-12, John 6.22-38).
-- **Copies a Տօնացոյց misprint** (4 days): 1 Sam 15.34-16.13 (07-23), as every Antelias
-  edition; and three it did not copy in 2020–2025, 2 Tim 3.10-16 (06-22, p511.010), Luke
-  4.14-23 (07-16, p516.093) and Hosea 13.6-8 for 14.6-8 (11-23, the print's «ԺԳ. 6»,
-  p544.029).
+- **Copies a Տօնացոյց misprint** (3 days): three it did not copy in 2020–2025, 2 Tim
+  3.10-16 (06-22, p511.010), Luke 4.14-23 (07-16, p516.093) and Hosea 13.6-8 for 14.6-8
+  (11-23, the print's «ԺԳ. 6», p544.029). Its 1 Sam 15.34-16.13 (07-23), as every Antelias
+  edition's, is the print's own citation for IR-21's excerpts, classed `numbering`.
 - **The publisher's own reading** (9 days). Spans Antelias prints every year: Isaiah
   54.1-14 (01-18), Mark 1.12-34 (04-14), 1 Kings 7.40-51 (04-02). Spans that begin at the
   incipit, after the heading verse the engine keeps: Isaiah 1.2-15 (06-14), Luke 8.49-57

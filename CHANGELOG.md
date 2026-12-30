@@ -103,14 +103,15 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   design `docs/sources/basis-design.md`). Every `Services` item, of every type, carries
   `lines` (the print's lines it rests on: its own, its rubrics, its day's heading, and the
   Second Volume row on a day the Second Volume lays down), `rules` (the inferred rules it
-  rests on, in any facet) and `status` (`printed` 1,335,289 items (59,196), `inferred`
-  160,335 (7,113), `provisional` 249 (10)). `correction` gives the print's number where a
+  rests on, in any facet) and `status` (`printed` 1,334,680 items (59,169), `inferred`
+  160,944 (7,140), `provisional` 249 (10)). `correction` gives the print's number where a
   misprint or a decision is served otherwise: misprints on 69,472 reading entries (3,080)
-  and 7,308 psalm entries (324), decided numbers on 3,045 (135), and inferred ones, which
-  make the item `inferred`, on 1,827 (81). `Basis` lists the day's cases from
-  `docs/sources/basis-cases.tsv`: 61,137 days (2,700) have one, a `rule` entry on 57,767
-  (2,560), a `print` entry on 4,282 (192) and a `conflict` entry on 4,995 (212); the
-  other 161,297 days (7,161) are served from the print alone, `"Basis": []`. Every
+  and 7,308 psalm entries (324), all `printed`, and decided numbers (`how: "decided"`) on
+  3,045 (135) `printed` and 1,218 (54) `inferred`, where another book settles the number;
+  an inferred correction makes the item `inferred`. `Basis` lists the day's cases from
+  `docs/sources/basis-cases.tsv`: 61,746 days (2,727) have one, a `rule` entry on 58,376
+  (2,587), a `print` entry on 4,282 (192) and a `conflict` entry on 4,995 (212); the
+  other 160,688 days (7,134) are served from the print alone, `"Basis": []`. Every
   adopted inferred rule that bears on a served day is now named on it (but IR-0 and IR-6,
   on which no served day rests), including the eight the response never named: IR-2
   (3,184 days), IR-12 (356), IR-15 (7,917), IR-18 (521), IR-20 and IR-21 (609 each), IR-22
@@ -120,15 +121,52 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   under `language="hy"` every `Basis` entry serves the English `text`, with
   `"text_language": "en"`. Nothing is machine-translated. Every other key of the entry is
   the same in both languages.
-- `docs/sources/basis-cases.tsv`, the register of the cases a `Basis` entry names (67:
-  6 `print`, 44 `rule`, 17 `conflict`), each with its lines, its days in 1924–2532 and its
+- `docs/sources/basis-cases.tsv`, the register of the cases a `Basis` entry names (68:
+  6 `print`, 45 `rule`, 17 `conflict`), each with its lines, its days in 1924–2532 and its
   explanation (English only: its `hy` column is empty in 3.1.0), projected to `armenian_lectionary/data/basis_cases.json` by
   `python -m dev.print_pass.basis` (`--check`, `--counts`, `--days`).
+- **The `see` parameter** (#171; README, "`see`: a see's calendar"; design
+  `docs/sources/traditions-design.md`). `see="etchmiadzin"` (engine) and
+  `/readings?see=etchmiadzin` (API) serve the Etchmiadzin Օրացոյց's Liturgy readings and
+  fast marks in its twelve editions with readings (2013–2016, 2019–2020, 2022–2027) and
+  2017–2018 (fast marks only), and in the 131 other years of 1924–2532 whose year type
+  (Easter's date and leap year) a held edition has, read from the nearest such edition:
+  143 years in all. Only the calendar's Liturgy list is read (not a rite's or the
+  evening's readings); a list that is the whole day's readings of several offices in
+  their order (Eastertide, Great Thursday) is read for its Midday part only, the other
+  offices staying the print's; elsewhere a listed reading the default reads at a later
+  office moves to Midday. Over 1924–2532 it changes the readings on 1,243 days (111 in
+  the held years) and a fast mark on 165 (15: Lazarus Saturday and 2013-02-14), and drops
+  1,423 readings (131). Observance names do not change. The response gains `See`, a `Basis` entry of `kind` `calendar` on every day,
+  items with `basis` and `status` `calendar`, `Source` `oratsoyts` with a `Note` on a day
+  whose readings changed, and `correction.how` `calendar-misprint` on a reading the
+  calendar misprints in its own year. `antelias`, its alias `cilicia`, and
+  `constantinople` are refused (HTTP 400) until their data ships. **With no `see` every
+  response is unchanged**, byte for byte, on every day of 1924–2532 (en) and 2001–2027
+  (hy).
+- `docs/sources/oratsoyts-serve.tsv`, the see register (1,505 rows: per edition its PDF's
+  SHA-256, printed days and pages, 1,437 citation rows, 11 rubric rows and 15 fast rows;
+  citations, classes and the class record's notes, brief quotes among them, never the
+  publisher's text), drafted by `python
+  dev/oratsoyts_serve.py --draft DIR` from the maintainer's copies (`--check-draft DIR`)
+  and projected to `armenian_lectionary/data/see_overrides.json` (`--check`; `--counts`
+  prints the counts above). `dev/oratsoyts_pdf.py --pages` marks each PDF page, and
+  `dev/verify_oratsoyts.py` gives each parsed day its `page`.
+- Alignment rows for the eight spans only the see serves (`print-alignment.tsv`, line
+  empty; `dev/print_pass/align.see_spans`), so no see reading serves `alignment: null`.
+- `tests/test_sees.py`.
 - `docs/sources/second_volume_feast_rows.tsv`: the Second Volume's printed row for
   February 14, April 7, September 8, November 21, December 9, 23 and 29 in each year type
   (237 rows), the rows `Basis` cites that no laydown row holds.
 - `tests/test_basis.py`, and `tests/data/basis_prebuild_digests.json`, the per-year
   digests of the responses before #81 that it holds the stripped responses to.
+- **Inferred rule IR-33**, the keep-readings rule (maintainer, 2026-12-22): a reading the
+  source serves on a day whose print does not give it is kept, unless the print drops it
+  or reads it inside another of the day's readings. It keeps the virgins Nune and Mane's
+  Song of Solomon 3.1-4 (609 days, 27), whose item is now `inferred` with `rules:
+  ["IR-33"]` and cites only the Midday's rubric and the day's heading (p509.022,
+  p509.019), not p509.024-025, which prints 8.14 and the Armenian addition; the day's
+  `Basis` has the case `IR-33.nune-and-mane-song`.
 
 ### Changed
 
@@ -147,6 +185,30 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   IR-14's default. `psalm-cues.tsv` declines it
   (`psalms.DECLINED_CUES`) until that Gospel is served with it, after 3.1.0 (#85). IR-14
   is now on 7,051 items (315) on 2,612 days (117).
+- **The Holy Forefathers' 1 Samuel is IR-21's excerpts, not a misprint** (maintainer,
+  2026-12-29). The print gives one run, «ԺԵ. 34 … վ. ԺԶ. 13. յարիմաթեմ» (p518.016–017), with
+  no excerpt note; its line is taken to refer to the Ճաշոց's excerpted reading, 15.34-35 and
+  25.1, and 25.1 is inferred from the Ճաշոց, not printed. On its 609 days (27):
+  `1 Samuel 15.34-35`'s `correction` is `null` (it was an inferred misprint), and the
+  `1 Samuel 25.1` item cites p518.016-017, its rubric and the day's heading (it cited no
+  line, or only the Second Volume row). Nothing else served changes. The errata's §1 drops
+  the row, so the print has 116 misprinted citations; `text.MISPRINTS` and
+  `INFERRED_MISPRINTS` lose it (the latter is gone: every misprint's correction is
+  `printed`), `serve.EXCERPT` gains the line (a `print-serve.tsv` row, rule `excerpt`), and
+  `print-citations.tsv` matches 15.34-35 to it as `same start`.
+- `docs/verification/oratsoyts-classes.tsv` classes the calendars' 1 Samuel 15.34-16.13
+  `numbering`, as the Genesis beside it (the print's own citation for IR-21's excerpts;
+  maintainer, 2026-12-30), not `tonatsooyts-misprint`. In `oratsoyts-cross-edition.md` the
+  twenty editions now copy 44 Տօնացոյց misprints (16 in Constantinople 2021) and print 380
+  citations in another numbering.
+
+### Fixed
+
+- **February 5 in a leap year with Easter April 25 keeps the Holy Forefathers alone**, as
+  section Ք prints it (p639.001–009). The Աբրահամու in the Forefathers' list is the
+  patriarch, and the laydown row had added Sts. Abraham and Khoren with Cosmas and Damian,
+  who are kept on November 18 that year. Only the name, `ObservanceIds` and `Observances`
+  change; the readings do not. 12 days, the first 3784-02-05; none in 1924–2532.
 
 ## [3.0.0] — 2026-12-27
 

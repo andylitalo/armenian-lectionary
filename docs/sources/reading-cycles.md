@@ -198,8 +198,13 @@ Holy Cross (that one on the line of the feast of Varak). The Easter date fixes e
 The sections print 127 such statements, and all but one give the length computed from the
 section's Easter date:
 
-- two agree only as read on the image: at p597.020 and p605.063 the book-wide text reads
-  «տասն» ("ten"), where the image has «քսան» ("twenty"), 24 and 28 days;
+- two agree only as read on the image: at p597.020 and p605.063 the image has «քսան»
+  ("twenty"), 24 and 28 days. In grabar-ocr's book-wide run Gemini read «տասն» ("ten") and
+  GPT 6.2 and Opus 5.5 «քասն» (the corrector outputs, `runs/correct/corr-*/20261204T*/`);
+  the draft takes the majority «քասն», and the copy this repository reads
+  (`GRABAR_BOOKWIDE`) has Gemini's «տասն» in its first column and «քասն» in both
+  correctors' readings. grabar-ocr corrected both lines to «քսան» on 2026-12-29 (its
+  ERRATA E7, merged in andylitalo/grabar-ocr #217, 5326fca, and in the live labeler);
 - one is a misprint. Section Դ (Easter March 25) prints «երեք» "three" weeks after the
   Assumption (p565.030–031). Its own Sundays make four: a Fourth Sunday on September 2 that
   is not the Barekendan (p565.036) and a Fifth, the Barekendan of the Holy Cross fast, on
@@ -728,8 +733,11 @@ Read on no day:
    misprint is registered in
    [`../verification/tonatsooyts-errata.md`](../verification/tonatsooyts-errata.md) §2
    (2026-12-29).
-2. **The book-wide text at p597.020 and p605.063** reads «տասն» where the image has
-   «քսան». The correction belongs to grabar-ocr's text, outside this repository.
+2. **The book-wide text at p597.020 and p605.063.** The image has «քսան». The copy this
+   repository reads (`GRABAR_BOOKWIDE`) has Gemini's «տասն» in its first column and «քասն»
+   in both correctors' readings (GPT 6.2 and Opus 5.5), and grabar-ocr's current draft
+   reads the majority «քասն». grabar-ocr corrected both lines on 2026-12-29: its ERRATA E7
+   (andylitalo/grabar-ocr #217, 5326fca) and the live labeler.
 3. **1 Timothy 3.14-16 and a 19th lesson** (§3.3). The print and the engine do not settle
    it; the catechetical lessons in Renoux's edition, or in Conybeare's Paris 44, would.
 

@@ -292,7 +292,7 @@ class TestTheRegister(unittest.TestCase):
 
     def test_every_adopted_rule_has_a_case_and_its_status(self):
         table = rules_table()
-        self.assertEqual(len(table), 33)
+        self.assertEqual(len(table), 34)
         for rule, status in table.items():
             cases = self.by_rule.get(rule, [])
             if (rule in ("IR-0", "IR-6") or not status.startswith("adopted")
@@ -494,22 +494,42 @@ class TestTheDays(unittest.TestCase):
             "lines": ["p532.012-013"], "ref": "docs/sources/psalm-cues.tsv"})
 
     def test_an_inferred_correction_makes_its_item_inferred(self):
-        # The Holy Forefathers' 1 Samuel 15.34-35 (errata section 1, "inferred, not seen").
+        # Theophany's Exodus 15.22-27 (errata section 4): the Ճաշոց settles the end.
+        r = self.r(2027, 1, 6)
+        k = next(i for i, e in enumerate(r["ReadingsRefs"]) if e["printed"] == "Exodus 15.22-27")
+        self.assertEqual(r["ReadingsRefs"][k]["correction"]["status"], "inferred")
+        item = next(it for g in r["Services"] for it in g["items"]
+                    if it["type"] == "reading" and it["index"] == k)
+        self.assertEqual((item["status"], item["rules"]), ("inferred", []))
+
+    def test_the_holy_forefathers_1_samuel(self):
+        # IR-21: two excerpts of the run «ԺԵ. 34 … վ. ԺԶ. 13» (p518.016-017), no correction;
+        # 25.1, which the Ճաշոց supplies, cites the run's line.
         d = datetime.date(2026, 12, 1)
         while "forefathers_adam_abel_seth" not in self.r(d.year, d.month, d.day)["ObservanceIds"]:
             d += datetime.timedelta(days=1)
         r = self.r(d.year, d.month, d.day)
-        k = next(i for i, e in enumerate(r["ReadingsRefs"]) if e["printed"].startswith(
-            "1 Samuel 15.34"))
-        self.assertEqual(r["ReadingsRefs"][k]["correction"]["status"], "inferred")
+        for printed in ("1 Samuel 15.34-35", "1 Samuel 25.1"):
+            k = next(i for i, e in enumerate(r["ReadingsRefs"]) if e["printed"] == printed)
+            self.assertIsNone(r["ReadingsRefs"][k]["correction"], printed)
+            item = next(it for g in r["Services"] for it in g["items"]
+                        if it["type"] == "reading" and it["index"] == k)
+            self.assertEqual((item["status"], item["rules"], item["lines"][:3]),
+                             ("inferred", ["IR-21"], ["p518.016-017", "p518.005", "p517.084"]),
+                             printed)
+
+    def test_nune_and_manes_song_3_1_4(self):
+        # IR-33: kept beside the print's Song reading, citing the rubric and the heading only.
+        d = datetime.date(2026, 1, 1)
+        while "virgins_nune_and_mane" not in self.r(d.year, d.month, d.day)["ObservanceIds"]:
+            d += datetime.timedelta(days=1)
+        r = self.r(d.year, d.month, d.day)
+        k = r["ReadingsList"].index("Song of Solomon 3.1-4")
         item = next(it for g in r["Services"] for it in g["items"]
                     if it["type"] == "reading" and it["index"] == k)
-        self.assertEqual(item["status"], "inferred")
-        # 1 Samuel 25.1 is printed nowhere: no lines, and IR-21.
-        k = next(i for i, e in enumerate(r["ReadingsRefs"]) if e["printed"] == "1 Samuel 25.1")
-        item = next(it for g in r["Services"] for it in g["items"]
-                    if it["type"] == "reading" and it["index"] == k)
-        self.assertEqual((item["lines"], item["rules"]), ([], ["IR-21"]))
+        self.assertEqual((item["status"], item["rules"], item["lines"]),
+                         ("inferred", ["IR-33"], ["p509.022", "p509.019"]))
+        self.assertIn("IR-33.nune-and-mane-song", self.cases(r))
 
     def test_a_psalms_or_gospels_inferred_correction_makes_its_item_inferred(self):
         # None is served today (the psalm corrections are all printed); the rule is the

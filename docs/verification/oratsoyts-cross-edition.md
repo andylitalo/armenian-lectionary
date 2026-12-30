@@ -29,13 +29,13 @@ Classes:
 
 | Edition | our-error | tonatsooyts-misprint | oratsoyts-misprint | practice | question | numbering | rubric | Items |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| A20 |  | 3 | 10 | 14 | 5 | 38 |  | 70 |
-| A21 |  | 4 | 18 | 20 | 2 | 39 |  | 83 |
-| A22 |  | 4 | 9 | 24 | 6 | 37 |  | 80 |
-| A23 |  | 4 | 9 | 18 |  | 38 |  | 69 |
-| A24 |  | 5 | 9 | 17 | 3 | 37 |  | 71 |
-| A25 |  | 4 | 11 | 15 | 2 | 38 |  | 70 |
-| A26 |  | 4 | 15 | 11 |  | 27 |  | 57 |
+| A20 |  | 2 | 10 | 14 | 5 | 39 |  | 70 |
+| A21 |  | 3 | 18 | 20 | 2 | 40 |  | 83 |
+| A22 |  | 3 | 9 | 24 | 6 | 38 |  | 80 |
+| A23 |  | 3 | 9 | 18 |  | 39 |  | 69 |
+| A24 |  | 4 | 9 | 17 | 3 | 38 |  | 71 |
+| A25 |  | 3 | 11 | 15 | 2 | 39 |  | 70 |
+| A26 |  | 3 | 15 | 11 |  | 28 |  | 57 |
 | E13 |  | 1 | 13 | 9 |  | 10 |  | 33 |
 | E14 |  | 1 | 20 | 6 |  | 12 |  | 39 |
 | E15 |  | 1 | 27 | 18 | 3 | 9 |  | 58 |
@@ -48,8 +48,8 @@ Classes:
 | E25 |  |  | 1 | 5 |  | 6 |  | 12 |
 | E26 |  |  | 1 | 5 |  | 6 |  | 12 |
 | E27 |  |  | 1 | 7 |  | 6 |  | 14 |
-| C21 |  | 17 | 15 | 2 | 5 | 34 | 1 | 74 |
-| **All** | **0** | **52** | **177** | **212** | **26** | **372** | **1** | **840** |
+| C21 |  | 16 | 15 | 2 | 5 | 35 | 1 | 74 |
+| **All** | **0** | **44** | **177** | **212** | **26** | **380** | **1** | **840** |
 
 ## Days by edition and class
 
@@ -57,13 +57,13 @@ A day counts once in each class its citations show (a day can show two).
 
 | Edition | our-error | tonatsooyts-misprint | oratsoyts-misprint | practice | question | numbering | rubric | Disagreeing days |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| A20 |  | 3 | 8 | 14 | 4 | 34 |  | 59 |
-| A21 |  | 4 | 12 | 15 | 2 | 35 |  | 64 |
-| A22 |  | 4 | 8 | 17 | 5 | 33 |  | 64 |
-| A23 |  | 4 | 8 | 17 |  | 34 |  | 59 |
-| A24 |  | 5 | 7 | 16 | 2 | 33 |  | 58 |
-| A25 |  | 4 | 9 | 14 | 1 | 34 |  | 58 |
-| A26 |  | 4 | 10 | 9 |  | 26 |  | 46 |
+| A20 |  | 2 | 8 | 14 | 4 | 34 |  | 59 |
+| A21 |  | 3 | 12 | 15 | 2 | 35 |  | 64 |
+| A22 |  | 3 | 8 | 17 | 5 | 33 |  | 64 |
+| A23 |  | 3 | 8 | 17 |  | 34 |  | 59 |
+| A24 |  | 4 | 7 | 16 | 2 | 33 |  | 58 |
+| A25 |  | 3 | 9 | 14 | 1 | 34 |  | 58 |
+| A26 |  | 3 | 10 | 9 |  | 26 |  | 46 |
 | E13 |  | 1 | 12 | 5 |  | 9 |  | 26 |
 | E14 |  | 1 | 13 | 4 |  | 11 |  | 27 |
 | E15 |  | 1 | 16 | 9 | 1 | 8 |  | 33 |
@@ -76,14 +76,13 @@ A day counts once in each class its citations show (a day can show two).
 | E25 |  |  | 1 | 5 |  | 6 |  | 12 |
 | E26 |  |  | 1 | 5 |  | 6 |  | 12 |
 | E27 |  |  | 1 | 6 |  | 6 |  | 13 |
-| C21 |  | 17 | 12 | 2 | 5 | 29 | 1 | 60 |
+| C21 |  | 16 | 12 | 2 | 5 | 29 | 1 | 60 |
 
-## tonatsooyts-misprint (22)
+## tonatsooyts-misprint (21)
 
 | Calendar | Print | Ours | Note | A20 | A21 | A22 | A23 | A24 | A25 | A26 | E13 | E14 | E15 | E16 | E19 | E20 | E22 | E23 | E24 | E25 | E26 | E27 | C21 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 Corinthians 12.5-11 | p537.057-058 | 1 Corinthians 12.4-11 | the print's «ԺԲ. 5» (tonatsooyts-errata.md §1) | 10-10 | 10-09 | 10-08 | 10-14 | 10-12 | 10-11 | = | 10-12 | 10-11 | 10-10 | 10-08 | 10-12 | 10-10 | = | = | = | = | = | = | 10-09 |
-| 1 Samuel 15.34-16.13 | p518.016-017 | 1 Samuel 15.34-35 | the print's «ԺԶ. 13» (tonatsooyts-errata.md §1) | 07-30 | 07-22 | 08-04 | 07-27 | 07-18 | 08-07 | 07-23 | · | · | · | · | · | · | · | · | · | · | · | · | 07-22 |
 | Job 38.1-39.36 | p469.036-037 | Job 38.1-39.35 | the print's «ԼԹ. 36» (tonatsooyts-errata.md §1) | 03-17 | 03-09 | 03-22 | 03-14 | 03-05 | 03-25 | ≠ | · | · | · | · | · | · | · | · | · | · | · | · | 03-09 |
 | Mark 10.28-33 | p535.053 | Mark 10.28-34 | the print's «վ. 33» (tonatsooyts-errata.md §1) | = | 09-24 | 09-23 | 09-29 | 09-27 | 09-26 | = | · | · | · | · | · | · | · | · | · | · | · | · | = |
 | 2 Timothy 3.10-16 | p511.010-011 | 2 Timothy 3.10-15 | the print's «վ. 16» (tonatsooyts-errata.md §1) | = | = | = | = | = | = | 06-22 | = | = | ≠ | = | = | = | = | · | = | = | = | = | 06-21 |
@@ -243,7 +242,7 @@ A day counts once in each class its citations show (a day can show two).
 | Luke 8.49-57 | p541.080-081 | Luke 8.48-57 | begins at the incipit «նա խօսէր» (8:49); the print's start is kept (decided 2026-12-21) (print-serve.tsv) | 11-08 | 11-07 | 11-06 | 11-12 | 11-10 | 11-09 | 11-08 | 11-10 | 11-09 | 11-08 | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ |
 | 1 Kings 7.40-51 | p476.060-061 | 1 Kings 7.38-40 | follows the print's opening words (7:40), not its number, which stands (#72 §4.1) | 04-09 | 04-01 | 04-14 | 04-06 | 03-28 | 04-17 | 04-02 | = | = | 04-02 | = | = | = | = | = | = | = | = | = | 04-01 |
 | Isaiah 22.15-24 | p540.067-068 | Isaiah 22.15-25 | Etchmiadzin's span every year from 2016 | = | = | = | = | = | = | = | = | = | = | 10-30 | 11-03 | 11-01 | 10-30 | 11-05 | 11-03 | 11-02 | 11-01 | 10-31 | = |
-| Luke 8.49-56 | p541.080-081 | Luke 8.48-57 | as Luke 8.49-57, and ending at 8:56 (Etchmiadzin from 2016) (print-serve.tsv) | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | 11-06 | 11-10 | 11-08 | 11-06 | 11-12 | 11-10 | 11-09 | 11-08 | 11-07 | ≠ |
+| Luke 8.49-56 | p541.080-081 | Luke 8.48-57 | as Luke 8.49-57: Etchmiadzin prints 8.49-57 to 2015 and 8.49-56 from 2016, the same passage to the chapter's end; perhaps the compiler then followed another Bible's numbering (modern, Nor Ejmiatsin, where Luke 8 has 56 verses), a likely explanation, not a fact (maintainer, 2026-12-30); served as Luke 8.49-57 (print-serve.tsv) | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | 11-06 | 11-10 | 11-08 | 11-06 | 11-12 | 11-10 | 11-09 | 11-08 | 11-07 | ≠ |
 | Romans 8.31-10.4 | p511.086 | Romans 9.30-10.4 | Etchmiadzin's span every year (#72 §4.1) | = | = | = | = | = | = | = | = | = | = | 06-19 | 07-14 | 07-05 | 07-10 | 07-02 | 06-23 | 07-13 | 06-28 | 06-20 | = |
 | Isaiah 22.20-24 | p507.076-077 | Isaiah 22.20-25 | Etchmiadzin's span every year from 2016 | = | = | = | = | = | = | = | = | = | · | 05-26 | · | · | 06-16 | 06-08 | 05-30 | 06-19 | 06-04 | 05-27 | = |
 | Mark 1.12-34 | p488.038 | Mark 1.21-34 | Antelias's span every year (#72 §4.1) | 04-21 | 04-13 | 04-26 | 04-18 | 04-09 | 04-29 | 04-14 | · | · | · | · | · | · | · | · | · | · | · | · | = |
@@ -316,7 +315,7 @@ A day counts once in each class its citations show (a day can show two).
 | Matthew 10.26-33 | p507.009-010, p539.006, p547.037 | the day's: Wisdom 5.1-8; Jeremiah 6.16-21; 1 Corinthians 4.9-16; Mark 9.32-36 | Ignatius, Addai and Maruthas, and Theopemptus: the second canon's Gospel (Theopemptus's, p547.037) with the first canon's books (IR-2, #136) | · | = | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | · | 12-20 |
 | Wisdom 10.9-12 | p535.041-042, p544.006-007 | the day's: Ezekiel 3.16-19; 2 Timothy 3.10-15; John 10.11-16 | December 5 joined to the Saturday before Advent: the second canon's set (p544.001-013); the print names Nicholas first there, and Etchmiadzin 2020 and 2026 read his canon, as the engine (IR-2) (IR-2, #136) | = | = | = | · | = | = | = | = | = | 12-05 | = | = | = | = | · | = | = | = | = | ≠ |
 
-## numbering (36)
+## numbering (37)
 
 | Calendar | Print | Ours | Note | A20 | A21 | A22 | A23 | A24 | A25 | A26 | E13 | E14 | E15 | E16 | E19 | E20 | E22 | E23 | E24 | E25 | E26 | E27 | C21 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -332,6 +331,7 @@ A day counts once in each class its citations show (a day can show two).
 | Isaiah 24.1-13 | p541.076-077 | Isaiah 24.1-13 |  | 11-08 | 11-07 | 11-06 | 11-12 | 11-10 | 11-09 | 11-08 | 11-10 | 11-09 | 11-08 | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | 11-07 |
 | Isaiah 61.6-9 | p511.041-042 | Isaiah 61.6-9 |  | 07-02 | 06-24 | 07-07 | 06-29 | 06-20 | 07-10 | = | · | 07-10 | · | 06-16 | · | · | · | · | · | · | · | · | 06-24 |
 | Mark 10.33-45 | p498.049-050 | Mark 10.33-45 |  | 05-23 | 05-15 | 05-28 | 05-20 | 05-11 | 05-31 | 05-16 | 05-11 | 05-31 | = | = | = | = | = | = | = | = | = | = | = |
+| 1 Samuel 15.34-16.13 | p518.016-017 | 1 Samuel 15.34-35 | the print's own citation «ԺԵ. 34 վ. ԺԶ. 13» for the Holy Forefathers' excerpts, served under IR-21 (IR-21) | 07-30 | 07-22 | 08-04 | 07-27 | 07-18 | 08-07 | 07-23 | · | · | · | · | · | · | · | · | · | · | · | · | 07-22 |
 | Genesis 4.1-50.26 | p518.008-009 | Genesis 4.1-8 | the print's own citation «Դ. 1 վ. Ծ. 26» for the Holy Forefathers' excerpts, which the engine serves one by one (IR-21) | 07-30 | 07-22 | 08-04 | 07-27 | 07-18 | 08-07 | 07-23 | · | · | · | · | · | · | · | · | · | · | · | · | 07-22 |
 | Hosea 14.6-9 | p519.029-030 | Hosea 14.6-9 |  | 08-06 | 07-29 | 02-03 | 08-03 | 07-25 | 02-06 | 07-30 | · | · | · | · | · | · | · | · | · | · | · | · | 07-29 |
 | Luke 4.31-40 | p539.011-012 | Luke 4.31-40 |  | 10-21 | 10-20 | 10-19 | 10-25 | 10-23 | 10-22 | 10-21 | · | · | · | · | · | · | · | · | · | · | · | · | 10-20 |

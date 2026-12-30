@@ -39,8 +39,8 @@ are days, each counted once for every class it shows:
 | Etchmiadzin 2022 | 2 | 0 | 6 | 0 |
 | Etchmiadzin 2023 | 1 | 0 | 6 | 0 |
 | Etchmiadzin 2024 | 2 | 0 | 5 | 0 |
-| Antelias 2024 | 7 | 5 | 16 | 2 |
-| Constantinople 2021 | 12 | 17 | 2 | 5 |
+| Antelias 2024 | 7 | 4 | 16 | 2 |
+| Constantinople 2021 | 12 | 16 | 2 | 5 |
 
 Etchmiadzin 2026 and 2027, compared on 2026-12-26 (`oratsoyts.md` §9), are listed last, in
 the same way:
@@ -54,7 +54,7 @@ Antelias 2026, compared on 2026-12-27 (`oratsoyts.md` §10), is listed after the
 
 | Edition | Misprints | Copies a Տօնացոյց misprint | Publisher's reading | Question |
 |---|---:|---:|---:|---:|
-| Antelias 2026 | 10 | 4 | 9 | 0 |
+| Antelias 2026 | 10 | 3 | 9 | 0 |
 
 Days the calendar prints within the engine's readings have no class and are not listed
 above. Among them are Etchmiadzin 2015-12-09 (a Wednesday) and 2016-12-09 and 2022-12-09
@@ -619,7 +619,7 @@ Days: 4 with a misprint; 2 that copy a Տօնացոյց misprint; 7 of the publi
 | 2016-07-24 | «Ես. 54.1-13»; «Ա. Տմ. 1.1-11»; «Յհ. 2.1-11» | — | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) |
 | 2016-07-31 | «Ես.58.13-59.7»; «Ա.Տմ.4.12-5.10»; «Յհ.3.13-21» | — | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) |
 | 2016-10-30 | «Ես. 22.15-24» | Isaiah 22.15-25 | Etchmiadzin's span every year from 2016 |
-| 2016-11-06 | «Ղկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57, and ending at 8:56 (Etchmiadzin from 2016) (print-serve.tsv) |
+| 2016-11-06 | «Ղկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57: Etchmiadzin prints 8.49-57 to 2015 and 8.49-56 from 2016, the same passage to the chapter's end; perhaps the compiler then followed another Bible's numbering (modern, Nor Ejmiatsin, where Luke 8 has 56 verses), a likely explanation, not a fact (maintainer, 2026-12-30); served as Luke 8.49-57 (print-serve.tsv) |
 
 ## Etchmiadzin 2019
 
@@ -646,7 +646,7 @@ Days: 3 with a misprint; 1 that copy a Տօնացոյց misprint; 4 of the publi
 | 2019-06-30 | «Ես. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
 | 2019-07-14 | «Հռ. 8.31-10.4» | Romans 9.30-10.4 | Etchmiadzin's span every year (#72 §4.1) |
 | 2019-11-03 | «Ես. 22.15-24» | Isaiah 22.15-25 | Etchmiadzin's span every year from 2016 |
-| 2019-11-10 | «Ղկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57, and ending at 8:56 (Etchmiadzin from 2016) (print-serve.tsv) |
+| 2019-11-10 | «Ղկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57: Etchmiadzin prints 8.49-57 to 2015 and 8.49-56 from 2016, the same passage to the chapter's end; perhaps the compiler then followed another Bible's numbering (modern, Nor Ejmiatsin, where Luke 8 has 56 verses), a likely explanation, not a fact (maintainer, 2026-12-30); served as Luke 8.49-57 (print-serve.tsv) |
 
 ## Etchmiadzin 2022
 
@@ -667,7 +667,7 @@ Days: 2 with a misprint; 0 that copy a Տօնացոյց misprint; 6 of the publi
 | 2022-06-26 | «Ես. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
 | 2022-07-10 | «Հռոմ. 8.31-10.4» | Romans 9.30-10.4 | Etchmiadzin's span every year (#72 §4.1) |
 | 2022-10-30 | «Ես. 22.15-24» | Isaiah 22.15-25 | Etchmiadzin's span every year from 2016 |
-| 2022-11-06 | «Ղուկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57, and ending at 8:56 (Etchmiadzin from 2016) (print-serve.tsv) |
+| 2022-11-06 | «Ղուկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57: Etchmiadzin prints 8.49-57 to 2015 and 8.49-56 from 2016, the same passage to the chapter's end; perhaps the compiler then followed another Bible's numbering (modern, Nor Ejmiatsin, where Luke 8 has 56 verses), a likely explanation, not a fact (maintainer, 2026-12-30); served as Luke 8.49-57 (print-serve.tsv) |
 | 2022-12-25 | «Ես. 40.18-31»; «Եբր. 4.16-5.10»; «Ղկ. 18.9-14» | — | the Fifth Sunday of Advent's readings on the last Sunday before the Nativity fast (p549.025-032) (#72 §5.2) |
 
 ## Etchmiadzin 2023
@@ -689,7 +689,7 @@ Days: 1 with a misprint; 0 that copy a Տօնացոյց misprint; 6 of the publi
 | 2023-06-18 | «Ես. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
 | 2023-07-02 | «Հռոմ. 8.31-10.4» | Romans 9.30-10.4 | Etchmiadzin's span every year (#72 §4.1) |
 | 2023-11-05 | «Ես. 22.15-24» | Isaiah 22.15-25 | Etchmiadzin's span every year from 2016 |
-| 2023-11-12 | «Ղուկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57, and ending at 8:56 (Etchmiadzin from 2016) (print-serve.tsv) |
+| 2023-11-12 | «Ղուկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57: Etchmiadzin prints 8.49-57 to 2015 and 8.49-56 from 2016, the same passage to the chapter's end; perhaps the compiler then followed another Bible's numbering (modern, Nor Ejmiatsin, where Luke 8 has 56 verses), a likely explanation, not a fact (maintainer, 2026-12-30); served as Luke 8.49-57 (print-serve.tsv) |
 | 2023-12-24 | «Ես. 40.18-31»; «Եբր. 4.16-5.10»; «Ղկ. 18.9-14» | — | the Fifth Sunday of Advent's readings on the last Sunday before the Nativity fast (p549.025-032) (#72 §5.2) |
 
 ## Etchmiadzin 2024
@@ -711,11 +711,11 @@ Days: 2 with a misprint; 0 that copy a Տօնացոյց misprint; 5 of the publi
 | 2024-06-09 | «Ես. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
 | 2024-06-23 | «Հռոմ. 8.31-10.4» | Romans 9.30-10.4 | Etchmiadzin's span every year (#72 §4.1) |
 | 2024-11-03 | «Ես. 22.15-24» | Isaiah 22.15-25 | Etchmiadzin's span every year from 2016 |
-| 2024-11-10 | «Ղուկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57, and ending at 8:56 (Etchmiadzin from 2016) (print-serve.tsv) |
+| 2024-11-10 | «Ղուկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57: Etchmiadzin prints 8.49-57 to 2015 and 8.49-56 from 2016, the same passage to the chapter's end; perhaps the compiler then followed another Bible's numbering (modern, Nor Ejmiatsin, where Luke 8 has 56 verses), a likely explanation, not a fact (maintainer, 2026-12-30); served as Luke 8.49-57 (print-serve.tsv) |
 
 ## Antelias 2024
 
-Days: 7 with a misprint; 5 that copy a Տօնացոյց misprint; 16 of the publisher's own reading; 2 with a question the print does not settle; 33 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+Days: 7 with a misprint; 4 that copy a Տօնացոյց misprint; 16 of the publisher's own reading; 2 with a question the print does not settle; 33 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
 
 ### Misprints
 
@@ -734,7 +734,6 @@ Days: 7 with a misprint; 5 that copy a Տօնացոյց misprint; 16 of the publ
 | Day | Printed | Ours | Note |
 |---|---|---|---|
 | 2024-03-05 | «Յոբ 38.1-39.36» | Job 38.1-39.35 | the print's «ԼԹ. 36» (tonatsooyts-errata.md §1) |
-| 2024-07-18 | «Ա.Թգ 15.34-16.13» | 1 Samuel 15.34-35 | the print's «ԺԶ. 13» (tonatsooyts-errata.md §1) |
 | 2024-08-01 | «Ա. Պտ 2.9-15» | — | the print's «ա. Պետրոս» for 2 Peter (tonatsooyts-errata.md §1) |
 | 2024-09-27 | «Մր 10.28-33» | Mark 10.28-34 | the print's «վ. 33» (tonatsooyts-errata.md §1) |
 | 2024-10-12 | «Ա.Կր 12.5-11» | 1 Corinthians 12.4-11 | the print's «ԺԲ. 5» (tonatsooyts-errata.md §1) |
@@ -769,7 +768,7 @@ Days: 7 with a misprint; 5 that copy a Տօնացոյց misprint; 16 of the publ
 
 ## Constantinople 2021
 
-Days: 12 with a misprint; 17 that copy a Տօնացոյց misprint; 2 of the publisher's own reading; 5 with a question the print does not settle; 29 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+Days: 12 with a misprint; 16 that copy a Տօնացոյց misprint; 2 of the publisher's own reading; 5 with a question the print does not settle; 29 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
 
 ### Misprints
 
@@ -801,7 +800,6 @@ Days: 12 with a misprint; 17 that copy a Տօնացոյց misprint; 2 of the pub
 | 2021-03-28 | «Մտթ. 20.29-21.47» | Matthew 20.29-21.17 | the print's «վ. 47» (tonatsooyts-errata.md §1) |
 | 2021-06-21 | «Բ. Տմթ. 3.10-16» | 2 Timothy 3.10-15 | the print's «վ. 16» (tonatsooyts-errata.md §1) |
 | 2021-07-14 | «Ա. Կրն. 1.1-6» | 1 Corinthians 1.1-9 | the print's «վ. 6», words to 1:7 or 1:8; served 1.1-9 (decided 2026-12-21) (tonatsooyts-errata.md §4) |
-| 2021-07-22 | «Ա. Թգ. 15.34-16.13» | 1 Samuel 15.34-35 | the print's «ԺԶ. 13» (tonatsooyts-errata.md §1) |
 | 2021-08-09 | «Ա. Կրն. 13.18-25» | — | the print's «ԺԳ. 18» for 14:18 (tonatsooyts-errata.md §1) |
 | 2021-08-11 | «Ա. Կրն. 15.20-32» | 1 Corinthians 15.20-33 | the print's «վ. 32» (tonatsooyts-errata.md §1) |
 | 2021-08-29 | «Բ. Կրն. 1.1-12» | 2 Corinthians 1.1-11 | the print's «վ. 12» (tonatsooyts-errata.md §1) |
@@ -854,7 +852,7 @@ for 20.29-21.17, as Etchmiadzin 2025.
 | 2026-06-14 | «Ես. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
 | 2026-06-28 | «Հռոմ. 8.31-10.4» | Romans 9.30-10.4 | Etchmiadzin's span every year (#72 §4.1) |
 | 2026-11-01 | «Ես. 22.15-24» | Isaiah 22.15-25 | Etchmiadzin's span every year from 2016 |
-| 2026-11-08 | «Ղուկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57, and ending at 8:56 (Etchmiadzin from 2016) (print-serve.tsv) |
+| 2026-11-08 | «Ղուկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57: Etchmiadzin prints 8.49-57 to 2015 and 8.49-56 from 2016, the same passage to the chapter's end; perhaps the compiler then followed another Bible's numbering (modern, Nor Ejmiatsin, where Luke 8 has 56 verses), a likely explanation, not a fact (maintainer, 2026-12-30); served as Luke 8.49-57 (print-serve.tsv) |
 
 ## Etchmiadzin 2027
 
@@ -880,11 +878,11 @@ the Presentation of the Virgin's seven (p543.018–033).
 | 2027-06-06 | «Ես. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
 | 2027-06-20 | «Հռոմ. 8.31-10.4» | Romans 9.30-10.4 | Etchmiadzin's span every year (#72 §4.1) |
 | 2027-10-31 | «Ես. 22.15-24» | Isaiah 22.15-25 | Etchmiadzin's span every year from 2016 |
-| 2027-11-07 | «Ղուկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57, and ending at 8:56 (Etchmiadzin from 2016) (print-serve.tsv) |
+| 2027-11-07 | «Ղուկ. 8.49-56» | Luke 8.48-57 | as Luke 8.49-57: Etchmiadzin prints 8.49-57 to 2015 and 8.49-56 from 2016, the same passage to the chapter's end; perhaps the compiler then followed another Bible's numbering (modern, Nor Ejmiatsin, where Luke 8 has 56 verses), a likely explanation, not a fact (maintainer, 2026-12-30); served as Luke 8.49-57 (print-serve.tsv) |
 
 ## Antelias 2026
 
-Days: 10 with a misprint; 4 that copy a Տօնացոյց misprint; 9 of the publisher's own reading; 0 with a question the print does not settle; 26 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+Days: 10 with a misprint; 3 that copy a Տօնացոյց misprint; 9 of the publisher's own reading; 0 with a question the print does not settle; 26 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
 
 ### Misprints
 
@@ -912,7 +910,6 @@ Punctuation the checker repairs and reports, not counted: 04-15 «Գրծ 8.3.13�
 |---|---|---|---|
 | 2026-06-22 | «Բ.Տմ 3.10-16» | 2 Timothy 3.10-15 | the print's «վ. 16» (tonatsooyts-errata.md §1) |
 | 2026-07-16 | «Ղկ 4.14-23» | Luke 4.14-22 | the print's «վ. 23»; its words end in 4:22 (tonatsooyts-errata.md §1) |
-| 2026-07-23 | «Ա.Թգ 15.34-16.13» | 1 Samuel 15.34-35 | the print's «ԺԶ. 13» (tonatsooyts-errata.md §1) |
 | 2026-11-23 | «Ովս 13.6-8» | — | the print's «ԺԳ. 6» for 14:6; Antelias 2020-2025 print 14.6-8 (tonatsooyts-errata.md §1) |
 
 ### The publisher's own reading (a span every year, or a departure from the print's rubric)

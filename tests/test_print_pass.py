@@ -447,7 +447,8 @@ class TestRubricProseRows(unittest.TestCase):
             self.assertLessEqual(set(table), starts)
 
     def test_no_served_citation_is_printed_nowhere_but_25_1(self):
-        # 1 Samuel 25.1 is the second piece of a misprinted line (errata section 1).
+        # 1 Samuel 25.1 is the Holy Forefathers' second 1 Samuel excerpt, which the Ճաշոց
+        # supplies and no line prints (inferred rule IR-21).
         self.assertEqual([r["served"] for r in self.rows if not r["line"]], ["1 Samuel 25.1"])
 
 
