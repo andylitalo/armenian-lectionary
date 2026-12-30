@@ -987,6 +987,7 @@ class TestTheSeventhDayOnTheBarekendanReadsBothSets(unittest.TestCase):
     def test_every_january_12_in_the_range_is_the_seventh_day_alone(self):
         for y in range(1924, 2533):
             res = engine.compute_armenian_lectionary(datetime.date(y, 1, 12))
+            self.assertEqual(res["ReadingsList"][:3], self.SEVENTH, y)
             self.assertNotEqual(res.get("Confidence"), "inferred-rule", y)
             self.assertNotIn("eve_of_fast_of_catechumens", res["ObservanceIds"], y)
 

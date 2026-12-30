@@ -449,18 +449,19 @@ those four days the Barekendan's Isaiah 61.10–62.9 and 2 Timothy 2.15–26 wer
 day of the year. The maintainer decided to read both sets there too, the sixth day's first.
 This supersedes the plan (c) of `verification-verify-decisions.md` Q2b (the octave day's
 readings alone, "as the engine already serves January 11 in type Ա"). That plan was never
-built for January 13, and January 11 now follows the adopted rule too. The calendars have no year of type
-Ա to hand (the next is 2285).
+built for January 13, and January 11 now follows the adopted rule too. The calendars have
+no year of type Ա to hand (the next is 2285).
 **Widened to January 12 in type Բ (2026-12-30).** Section Բ sets out January 12 as Ա sets
 out January 11 and Գ January 13: the Barekendan Sunday of the Catechumens, then the seventh
 day of the octave, with no order of readings (p560.026–028). Until this widening the day
-served the seventh day's three alone (John 1.35–51, Romans 1.1–7, Luke 2.1–7; p459.032–043),
-from the validated table, which stores the seventh day of every year, and the Barekendan's
-Isaiah 61.10–62.9 and 2 Timothy 2.15–26 were read on no day of the year. The maintainer decided to follow the print in the
-default (no `see`) as on the other two days, both sets whole, the seventh day's first, and
-to let a see override it only where its calendar says otherwise. Type Բ at Easter−70 is
-Easter on March 22 in a leap year or March 23 in a common year: no year of 1924–2532 (the
-first is 2600), so no calendar of the type is to hand.
+served the seventh day's three alone (John 1.35–51, Romans 1.1–7, Luke 2.1–7;
+p459.032–043), from the validated table, which stores the seventh day of every year, and
+the Barekendan's Isaiah 61.10–62.9 and 2 Timothy 2.15–26 were read on no day of the year.
+The maintainer decided to read both sets there too in the default (no `see`), as on the
+other two days, the seventh day's first; a see overrides it only where its calendar says
+otherwise. Type Բ at Easter−70 is Easter on March 22 in a leap year or March 23 in a
+common year: no year of 1924–2532 (the first is 2600), so no calendar of the type is to
+hand.
 **Status.** Adopted by the maintainer, 2026-12-09, as candidate (iii): both sets whole, the
 octave's first. No dated calendar yet stands behind it; the 2008 Օրացոյց is still wanted.
 Reviewed again and kept unchanged by the maintainer, 2026-12-22. Widened to January 11 in
