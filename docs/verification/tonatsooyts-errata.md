@@ -205,9 +205,9 @@ date with the line id. In particular:
   says the printed weekday does not fit the section grid.
 - **p614.007-008** (November 27 in section Պ, Easter April 16, common and leap years): the
   engine serves Juliana and Basilla alone that day and Indes and Domna on December 21, as
-  the sister sections do: they print Juliana alone and send the reader to the First
-  Volume for the rest (p568.029-030, p583.070, p598.076-077, p632.009). The laydown has no
-  row for the day.
+  the sister sections do: they print Juliana alone, and three send the reader to the First
+  Volume for the rest (p568.029-030, p583.070, p598.076-077); Ց prints only «Եւ այլն ըստ
+  կարգին» (p632.009), naming no volume. The laydown has no row for the day.
 
 ## 3. Spelling
 

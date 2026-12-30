@@ -426,12 +426,13 @@ class TestPrintedTransfersAndJoinedDays(unittest.TestCase):
     def test_the_saint_rows_are_cited_where_the_ladder_already_serves_them(self):
         """The Assumption-season, Advent and John the Forerunner rows added 2026-12-30
         change no reading, name or Source: the ladder below already serves each day as
-        printed, and its items cite the row's lines. One day per canon that heads a row."""
+        printed, and its items cite the row's lines. One day per canon that heads a row,
+        each in a year type the reference cache does not hold, where the row tier is asked."""
         cases = {
             D(2285, 12, 5): ("p559.070", "p559.071", "p559.072", "p559.073"),  # Ա Nicholas
-            D(2008, 12, 1): ("p561.047", "p561.048", "p561.049"),            # Բ Gennaro
-            D(2008, 12, 2): ("p561.050", "p561.051", "p561.052", "p561.053"),  # Բ Cornelius
-            D(2008, 12, 22): ("p561.068", "p561.069", "p561.070", "p561.071",
+            D(2600, 12, 1): ("p561.047", "p561.048", "p561.049"),            # Բ Gennaro
+            D(2600, 12, 2): ("p561.050", "p561.051", "p561.052", "p561.053"),  # Բ Cornelius
+            D(2600, 12, 22): ("p561.068", "p561.069", "p561.070", "p561.071",
                               "p561.072"),                                   # Բ Abraham
             D(1940, 11, 25): ("p563.055", "p563.056", "p563.057", "p563.058",
                               "p563.059"),                                   # Գ Juliana
@@ -446,7 +447,7 @@ class TestPrintedTransfersAndJoinedDays(unittest.TestCase):
             D(2027, 11, 29): ("p572.076", "p572.077", "p572.078", "p572.079"),  # Է Juliana
             D(2027, 12, 7): ("p573.001", "p573.002"),                        # Է Egypt
             D(2027, 12, 20): ("p573.013", "p573.014", "p573.015", "p573.016"),  # Է Ignatius
-            D(2010, 12, 21): ("p588.010", "p588.011"),                       # Ծ Abgar
+            D(2488, 12, 21): ("p588.010", "p588.011"),                       # Ծ Abgar
             D(2600, 1, 18): ("p560.034", "p560.035"),                        # Բ John
             D(2391, 1, 19): ("p562.011", "p562.012"),                        # Գ John
         }

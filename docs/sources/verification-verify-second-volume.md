@@ -346,7 +346,7 @@ the head's line is served as the one joined id 3.0.0 serves, with the head's rea
 
 | Rows | Sections | Canon (First Volume) |
 |---|---|---|
-| Aug 26 Sat: Thomas alone; Sep 2 Sat: James and Simon, «Զգիրք և զաւետարանն սուրբ Յակոբայ պահոց երեքշաբաթի աւուրն կարդա»; Sep 9 Sat: the Council of Nicaea | Ե, Լ, Ճ, Պ, Ց | p525.053; p546.037 (the Tuesday of St. James's fast, by the rubric); p526.065 |
+| Aug 26 Sat: Thomas alone; Sep 2 Sat: James and Simon, «Զգիրք և զաւետարանն սուրբ Յակոբայ պահոց երեքշաբաթի աւուրն կարդա» (Լ «երեքշաբաթ», Ճ «զաւետարանն,»); Sep 9 Sat: the Council of Nicaea | Ե, Լ, Ճ, Պ, Ց | p525.053; p546.037 (the Tuesday of St. James's fast, by the rubric); p526.065 |
 | Nov 25 Sat: Gregory and Nicholas | Ե, Լ, Ճ, Պ, Ց | p544.001 |
 | Nov 25 Mon: Juliana and Basilla, — and Abraham and Khoren, — and Asdvadzadour | Գ, Ժ, Ձ, Ո, Տ | p544.023 |
 | Nov 29 Mon: Juliana and Basilla, — and Indes and Domna | Է, Ծ, Յ, Ռ, Փ | p544.023 |

@@ -217,7 +217,8 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
 
   Also John the Forerunner on the Saturday after the Fast of the Catechumens in sections
   Բ and Գ (p560.034–035, p562.011–012). The engine already served each of these days as
-  printed, so no reading, name, id, `Source` or `Confidence` changes on any day to 9998.
+  printed, so no reading, name, id, `Source` or `Confidence` changes on any day to 9998 in
+  English, or of 2001–2027 in Armenian.
   The rows' line ids are now in the `Services` items' `lines` on 1,967 days of 1924–2532
   (87 of 2001–2027), and in IR-2's `Basis` entry on 1,010 of them (46).
   `engine._SECOND_VOLUME_FEAST_CANONS` gains the 14 canons that head the new rows.
