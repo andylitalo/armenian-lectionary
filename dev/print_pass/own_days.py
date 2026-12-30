@@ -11,11 +11,12 @@ of the other 589, and a check over all served days together could not see it.
   ``services.after_pairing`` (``ir16``, ``fifty_days``, ``nine_days``, ``ir17`` and
   ``ir26``; ``pairings``).
 - A kind of day *governs* each printed day one of its readings is paired with.
-- ``pair_day`` also pairs a kind of day with a printed day whose readings it only borrows
-  (St. Stephen's with January 7's, p458.063; St. Jeremiah's with the seventh day of
-  Pentecost's, p506.012). So a printed day's *own* kinds are those that share an
-  observance id with the kinds that read most of its rows; the rest borrow from it
-  (``own_kinds``).
+- ``pair_day`` can also pair a kind of day with a printed day whose readings it only
+  borrows (the Assumption's fourth and seventh days with its first, p523.001). So a printed
+  day's *own* kinds are those that share an observance id with the kinds that read most of
+  its rows; the rest borrow from it (``own_kinds``). A proper printed with another day's
+  readings is paired with its own rows by ``services.OWN_DAYS`` (St. Stephen's second
+  feast, p548.048, not January 7's, p458.063).
 - A row is served on one of its own kinds when that kind pairs a reading with it, or
   ``pair_day`` places it as an extra (a re-read, or a line printed twice) that no rule
   then drops. A row ``pair_day`` places but a rule drops is ``dropped``; one it never
@@ -23,9 +24,9 @@ of the other 589, and a check over all served days together could not see it.
 - A printed day no kind governs is checked through its *twin*: a governed printed day
   whose rows stand for the same citations in the same services and parts, row by row (two
   rows at least), and which some kind reads in full (``twins``). A borrowing kind of day
-  reads a twin of its own printed day in full (January 7's Stephen readings are his
-  second feast's, p548.048), or is one of the days ``services.nine_days`` reads by the
-  print.
+  reads a twin of its own printed day in full, or is one of the days
+  ``services.nine_days`` reads by the print. Since ``services.OWN_DAYS`` there is no
+  twin of either kind in 1924-2532.
 
 This checks rows on the dates their printed day is paired with. It does not see a whole
 printed day replaced by another's on some of its dates (the precedence rules: IR-2, IR-12,

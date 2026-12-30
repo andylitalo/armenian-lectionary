@@ -209,6 +209,22 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   patriarch, and the laydown row had added Sts. Abraham and Khoren with Cosmas and Damian,
   who are kept on November 18 that year. Only the name, `ObservanceIds` and `Observances`
   change; the readings do not. 12 days, the first 3784-02-05; none in 1924–2532.
+- **Four propers cite their own printed lines.** Each of these prints the same readings as
+  another day, and their `Services` items cited that other day's lines:
+  - St. Stephen cited the second day of the Nativity (p458.063); his own is p548.048.
+  - St. Jeremiah cited the seventh day of Pentecost (p506.012); his own is p525.034.
+  - The Twelve Doctors cited Athanasius and Cyril (p461.071); theirs is p539.034.
+  - Gregory the Wonderworker cited Barlaam, Anthimus and Irenaeus (p535.036); his own is
+    p544.001. This includes his joined day with Nicholas.
+
+  `services.OWN_DAYS` now pairs each with its own rows. The readings, services and `Basis`
+  are unchanged.
+  - Only the items' `lines` change, on 2,371 days (104).
+  - Each psalm item now has the cue its proper prints. Stephen's is «Սաղ. Ե. Տէր որպէս
+    զինու», not «… կց. … փոխ. Բանից իմոց». Jeremiah's is «Սաղ. ԼԹ. Եհան զիս», not «… փոխ,
+    Համբերելով». Gregory's is «սաղ. ՃԼԱ. Քահանայք քո», after «Ճաշու».
+  - On the 108 days (3) of `gregory_and_nicholas_wonderworkers`, the items carry IR-2 and
+    `status: "inferred"`, as that day's `IR-2.first-canon` entry already says.
 
 ## [3.0.0] — 2026-12-27
 

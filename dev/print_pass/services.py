@@ -281,6 +281,27 @@ REREADS: list[tuple[str, tuple[str, ...], str, str, int | None, str]] = [
 # Decisions for single lines: line -> {column: value}, with "note" saying why.
 DECIDED: dict[str, dict] = {}
 
+# Printed days that print another day's readings for their own observance: day line -> the
+# observance ids it is printed for. ``pair_day`` pairs such a day only with a kind of day
+# carrying one of its ids, and prefers it to one holding as many of the day's readings (its
+# twin) for that kind, so each proper cites its own rows. Without this the twin printed
+# first in the book took both.
+OWN_DAYS: dict[str, frozenset[str]] = {
+    # «Երկրորդ տօն՝ Սրբոյն Ստեփանոսի նախավկային» (p548.048-049): the Midday pair of the
+    # Nativity's second day, p458.071-077
+    "p548.048": frozenset({"stephen_the_proto_deacon"}),
+    # «Հինգշաբաթ. Սրբոյն Երեմիայի մարգարէին» (p525.034-035): the seventh day of
+    # Pentecost's Midday, p506.026-036
+    "p525.034": frozenset({"jeremiah_the_prophet"}),
+    # «Շաբաթ. Սրբոց երկոտասան վարդապետացն» (p539.034-043): Athanasius and Cyril's,
+    # p461.074-082
+    "p539.034": frozenset({"twelve_holy_doctors_of_church"}),
+    # «Շաբաթ. Սրբոցն՝ Գրիգորի սքանչելագործին, Նիկողայոսի հայրապետին, եւ Միւռոնայ
+    # եպիսկոպոսին» (p544.001-003): the hierarchs Barlaam, Anthimus and Irenaeus',
+    # p535.039-047
+    "p544.001": frozenset({"gregory_the_wonderworker", "gregory_and_nicholas_wonderworkers"}),
+}
+
 # The rubrics of REREADS that name the psalm too («Սաղմոս եւ Գիրք եւ Աւետարան՝
 # առաւօտեանն է»): rubric line -> the service whose psalm is sung again. The psalm is the
 # psalm (not a Մեսեդի) that service sings before the first reading the rubric reads again.
@@ -1165,8 +1186,10 @@ class Register:
 
         The printed days are taken in turn, the one holding most of the day's readings
         first; in each, the readings are paired in the book's order with its rows, a
-        printed row before a re-read one. Given ``owners`` (:func:`owners`), a reading
-        that is the only one paired with a printed day none of ``ids`` owns is left
+        printed row before a re-read one. A day of ``OWN_DAYS`` is taken only for a kind
+        of day carrying one of its ids, and before another holding as many of its
+        readings. Given ``owners`` (:func:`owners`), a reading that is the only one
+        paired with a printed day none of ``ids`` owns is left
         unpaired: the citation is printed there for another observance, and that service
         says nothing about this one. (Two or more readings from one printed day are its
         Liturgy read on this day too: the Advent weekday's on Nov 21, the Nisibis
@@ -1188,9 +1211,11 @@ class Register:
                     if not row.reread and row.day not in chosen:
                         score[row.day][1] += 1
                         break
+            for d in [d for d in score if d in OWN_DAYS and not OWN_DAYS[d] & set(ids)]:
+                del score[d]
             if not score:
                 break
-            day = max(sorted(score), key=lambda d: score[d])
+            day = max(sorted(score), key=lambda d: (score[d][0], d in OWN_DAYS, score[d][1]))
             chosen.append(day)
             last = -1
             for i in sorted(left):
@@ -1473,7 +1498,10 @@ def projection(paired: dict) -> dict:
         by_value: dict[str, list] = defaultdict(list)
         for (key, nth), idss in occ[c].items():
             by_value[key].extend((nth, s) for s in idss)
-        for default in sorted(by_value, key=lambda k: (-len(by_value[k]), k)):
+        # The default needs no condition, so a day of OWN_DAYS, which is paired only under
+        # its ids, is never it where another value can be.
+        candidates = [k for k in by_value if not _on_own_day(k)] or list(by_value)
+        for default in sorted(candidates, key=lambda k: (-len(by_value[k]), k)):
             try:
                 out = _rules_for(by_value, default)
                 break
@@ -1521,6 +1549,12 @@ def projection(paired: dict) -> dict:
     extras.sort(key=lambda x: (_ordinal(_start(x["line"])),
                                _ordinal(_start(x["of"])) if "of" in x else 0))
     return {"rules": rules, "extras": extras}
+
+
+def _on_own_day(key: str) -> bool:
+    """True if the assignment ``key`` (``projection``'s JSON) cites a day of ``OWN_DAYS``."""
+    value = json.loads(key)
+    return bool(value) and any(line in OWN_DAYS for line in value.get("lines") or ())
 
 
 def _is_last(readings, after) -> bool:
