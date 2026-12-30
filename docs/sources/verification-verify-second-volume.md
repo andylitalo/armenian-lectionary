@@ -362,7 +362,13 @@ Fourteen of the Abgar rows print after his name that the book and Gospel are The
 («Գիրք և աւետարան Թէոդոսինն են», p612.009, and its variants). Theodosius's canon
 (p461.017–031) and Abgar's (p547.065–078) print the same Wisdom 6.2–10, 1 Timothy 2.1–7
 and Luke 7.1–10, and differ only in the last verse of Isaiah 45 (v. 2, p461.026; v. 3,
-p547.074). Abgar's own readings are served, as before.
+p547.074). Since 2026-12-30 (the maintainer's decision: printed, no inferred rule) those
+rows' `reads` column names Theodosius's canon, and the engine serves his Book and Gospel on
+them in every year type, Isaiah 45.1–2 (`engine._serve_second_volume_reads`), with Abgar's
+psalm (p547.070), which the rubric does not name: 244 days in 1924–2532, 10 in 2001–2026,
+where the source has Abgar's canon (`dev/source_corrections.SECOND_VOLUME_READS_DAYS`). The
+six sections that move him without the rubric (Դ, Ե, Զ, Է, Ի, Ճ), and his Saturdays, read
+his own.
 
 No reading, name, id, `Source` or `Confidence` changes on any day of 1924–9998, in
 English, or of 2001–2027 in Armenian (a sweep of every response against `main`). The rows'

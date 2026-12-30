@@ -21,6 +21,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from dev.analyze import load_all  # noqa: E402
 from dev.build_table import build, rsig  # noqa: E402
+from dev.source_corrections import apply_second_volume_reads  # noqa: E402
 from armenian_lectionary.print_citations import served_readings  # noqa: E402
 from armenian_lectionary.engine import (  # noqa: E402
     compute_armenian_lectionary, coords_for, WINDOWS, PRECEDENCE,
@@ -135,8 +136,10 @@ def main():
         d = datetime.date.fromisoformat(iso)
         res = compute_armenian_lectionary(d)
         # The cache keeps the source's citations and book heads; the engine serves the
-        # print's citations and the NKJV's heads.
-        truth = served_readings(day["readings"], res["ObservanceIds"])
+        # print's citations and the NKJV's heads, and on Abgar's Tuesday in 14 sections
+        # Theodosius's Book and Gospel (source_corrections.SECOND_VOLUME_READS_DAYS).
+        truth = served_readings(apply_second_volume_reads(iso, day["readings"]),
+                                res["ObservanceIds"])
         status = ("est" if res["Source"] == "algorithmic-estimate"
                   else "ok" if res["ReadingsList"] == truth
                   else "wrong")

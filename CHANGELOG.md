@@ -11,7 +11,8 @@ type `psalm` in its `Services` group, at its printed place, pointing into a new 
 `Psalms`. It serves the Sunday office Gospels (#85, #128), and it says what each reading
 rests on (#81): every `Services` item carries `status`, `rules` and `lines`, every entry
 with `printed` a `correction`, and the day a top-level `Basis`. Nothing else in the
-response changes but one reading, Easter−19's Isaiah (Changed, below): on every other day
+response changes but two readings, Easter−19's Isaiah and Abgar's Isaiah on the Tuesdays
+the Second Volume gives him Theodosius's Book and Gospel (Changed, below): on every other day
 of 1924–2532, in both languages, dropping `Psalms`, `OfficeGospels`, `Basis`, their items
 and the new keys gives 3.0.0's response (`tests/test_basis.py` holds the last step to a
 recorded sweep). Counts are for 1924–2532,
@@ -54,9 +55,11 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   served as `rules`, a list, since one item can rest on two rules (an Andastan reading at a
   morning office rests on IR-13 and IR-15), and `lines` as reserved. `Psalms`, reserved
   too, is the top-level list above. `Calendar` stays reserved.
-- **One reading's span changes.** On the Tuesday of Lent's fifth week (Easter−19, 609 days,
-  27) Isaiah 8.5-10 is now Isaiah 7.10-8.10 (Changed, below): a `Reading` stored for that
-  day under the old span, and a passage cached for it, are stale.
+- **Two readings' spans change.** On the Tuesday of Lent's fifth week (Easter−19, 609 days,
+  27) Isaiah 8.5-10 is now Isaiah 7.10-8.10, and on Abgar's Tuesday in 14 Second Volume
+  sections (244 days, 10) Isaiah 45.1-3 is now Isaiah 45.1-2 (Changed, below): a `Reading`
+  stored for those days under the old span, and a passage cached for it, are stale. The
+  day's name, ids and `Source` (`validated-table`) do not change.
 
 ### Added
 
@@ -268,6 +271,28 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   disagree on 682 of their 4,384 printed days, and 51 of their 847 classed citations are
   copied misprints (17 in Constantinople 2021). The Etchmiadzin 2020 Տօնացանկ's 7.10-8.10
   (03-24) is served as listed, no longer a `question`.
+- **Abgar's moved Tuesday reads Theodosius's Book and Gospel** (maintainer, 2026-12-30;
+  printed, no inferred rule). Where the Second Volume moves Abgar from his Saturday to a
+  Tuesday, 14 of the 20 sections add «Գիրք և աւետարան Թէոդոսինն են», "the Book and Gospel
+  are Theodosius's" (Լ p583.078, Խ p586.013–014, Ծ p588.011, Ղ p596.082, Մ p601.009,
+  Յ p603.009, Չ p612.009, Պ p614.018–019, Ջ p616.071, Ռ p618.081, Ր p629.055,
+  Ց p632.017, Ւ p634.083, Փ p637.051). Theodosius's canon (p461.017–031) differs from
+  Abgar's (p547.065–078) only in Isaiah: 45.1–2 (p461.026) for 45.1–3 (p547.074). On those
+  244 days (10: 2001, 2004, 2006, 2007, 2010, 2011, 2012, 2017, 2021, 2022), December 4,
+  5, 6 or 21, `ReadingsList` and the Isaiah entry's `citation`, `printed`, `end_verse`,
+  `ranges` and `alignment` are Isaiah 45.1-2, and the reading items' `lines` are
+  Theodosius's (p461.017–031) beside the row's. The psalm stays Abgar's (Ps 20.2,
+  p547.070): the rubric names the Book and the Gospel only. The day's name, ids, `Source`,
+  `Basis` and the items' `status` are unchanged. The six sections that move him without
+  the rubric (Դ, Ե, Զ, Է, Ի, Ճ) and his Saturdays keep his own. The laydown gains a
+  `reads` column (the record's fifth element in `second_volume_cycles.json`), served by a
+  post-pass in every year type. sacredtradition.am has Abgar's canon on the 10 cached
+  days (`dev/source_corrections.SECOND_VOLUME_READS_DAYS`, the register's 15th reading
+  correction). No calendar serves 45.1-2 on his day: Antelias 2020–2026 prints
+  «(Գիրք եւ Աւետարան Թէոդոսինն է)» on every Abgar day yet cites 45.1-3, as Constantinople
+  2021 and the Companion (2021-12-21) do; the 1967 Ճաշոց's Theodosius ends at 45:2
+  (Ճաշոց PDF p48.034). The twenty Օրացոյցներ now disagree on 685 of their 4,384 printed
+  days, and 215 of their 850 classed citations are the publisher's practice.
 
 ### Fixed
 

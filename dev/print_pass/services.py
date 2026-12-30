@@ -1094,13 +1094,15 @@ def write(rows: list[dict], path: str) -> None:
 # --------------------------------------------------------------------------- the pairing
 
 def _one_year(year: int) -> dict:
-    from armenian_lectionary.engine import compute_armenian_lectionary
+    from armenian_lectionary.engine import _proper_ids, compute_armenian_lectionary
     from .served import printed
     out: dict = {}
     d = datetime.date(year, 1, 1)
     while d.year == year:
         r = compute_armenian_lectionary(d)
-        e = out.setdefault((tuple(printed(r)), tuple(r["ObservanceIds"])),
+        # Keyed on the ids the engine keys its registers on: Theodosius's on Abgar's
+        # Tuesday where the Second Volume's rubric reads his Book and Gospel.
+        e = out.setdefault((tuple(printed(r)), tuple(_proper_ids(d, r["ObservanceIds"]))),
                            [0, d.isoformat()])
         e[0] += 1
         d += datetime.timedelta(days=1)

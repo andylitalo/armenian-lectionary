@@ -73,18 +73,19 @@ problems are four weekdays the editions misprint (Etchmiadzin 2013-11-18 and 201
 
 On the current data (3.0.0 before its release; `python dev/verify_oratsoyts.py` on each
 edition, 2026-12-25; Etchmiadzin 2026 and 2027, 2026-12-26; rerun on all nineteen 2026-12-27,
-after IR-19 was withdrawn; Antelias 2026, 2026-12-27):
+after IR-19 was withdrawn; Antelias 2026, 2026-12-27; Antelias 2021 and 2022 and Constantinople
+2021 rerun 2026-12-30, after Abgar's Tuesday took Theodosius's Book and Gospel):
 
 | Edition | Tone | Printed days | Exact | Within engine | Other order | Disagree |
 |---|---|---:|---:|---:|---:|---:|
 | Antelias 2020 | 366/366 | 362 | 250 | 43 | 9 | 60 |
-| Antelias 2021 | 365/365 | 359 | 245 | 41 | 8 | 65 |
-| Antelias 2022 | 365/365 | 361 | 244 | 43 | 9 | 65 |
+| Antelias 2021 | 365/365 | 359 | 244 | 41 | 8 | 66 |
+| Antelias 2022 | 365/365 | 361 | 243 | 43 | 9 | 66 |
 | Antelias 2023 | 364/365 | 360 | 248 | 45 | 7 | 60 |
 | Antelias 2025 | 364/365 | 361 | 251 | 43 | 8 | 59 |
 | Etchmiadzin 2020 | 366/366 | 121 | 74 | 32 | 4 | 11 |
 | Etchmiadzin 2025 | 365/365 | 129 | 79 | 33 | 5 | 12 |
-| **The first seven** | | **2,053** | **1,391** | **280** | **50** | **332** |
+| **The first seven** | | **2,053** | **1,389** | **280** | **50** | **334** |
 | Antelias 2024 | 364/366 | 362 | 252 | 42 | 9 | 59 |
 | Etchmiadzin 2013 | 365/365 | 124 | 65 | 31 | 2 | 26 |
 | Etchmiadzin 2014 | 365/365 | 134 | 68 | 36 | 3 | 27 |
@@ -94,13 +95,13 @@ after IR-19 was withdrawn; Antelias 2026, 2026-12-27):
 | Etchmiadzin 2022 | 365/365 | 124 | 74 | 32 | 4 | 14 |
 | Etchmiadzin 2023 | 365/365 | 125 | 74 | 35 | 4 | 12 |
 | Etchmiadzin 2024 | 366/366 | 122 | 73 | 34 | 3 | 12 |
-| Constantinople 2021 | 365/365 | 356 | 211 | 77 | 7 | 61 |
-| **All seventeen** | | **3,769** | **2,397** | **671** | **90** | **611** |
+| Constantinople 2021 | 365/365 | 356 | 210 | 77 | 7 | 62 |
+| **All seventeen** | | **3,769** | **2,394** | **671** | **90** | **614** |
 | Etchmiadzin 2026 | 365/365 | 128 | 77 | 35 | 4 | 12 |
 | Etchmiadzin 2027 | 365/365 | 127 | 76 | 34 | 4 | 13 |
-| **All nineteen** | | **4,024** | **2,550** | **740** | **98** | **636** |
+| **All nineteen** | | **4,024** | **2,547** | **740** | **98** | **639** |
 | Antelias 2026 | 365/365 | 360 | 260 | 45 | 9 | 46 |
-| **All twenty** | | **4,384** | **2,810** | **785** | **107** | **682** |
+| **All twenty** | | **4,384** | **2,807** | **785** | **107** | **685** |
 
 The first seven's counts moved slightly from those #72 recorded (338 disagreeing days), as
 the checker now leaves out a rubric printed among the citations and repairs «9.10-10-6».
@@ -110,8 +111,8 @@ group. But it also takes in days where a calendar cites the feast alone at the L
 against the canon's rubric, while the engine reads the feast at the morning office and the
 day's own pair at Midday: a Wednesday or Friday December 9 (among them Antelias 2026-12-09) and September 8 or
 November 21 on a weekday. Those days are departures. They are listed in `oratsoyts-errata.md` and in
-`../sources/unresolved-conflicts.md` §7, §8 and §13, not counted as disagreements. Of the 682 disagreeing
-days of all twenty (636 of the nineteen, 611 of the seventeen), 236 (219, 209) differ only because the calendar prints the Տօնացոյց's number where the engine
+`../sources/unresolved-conflicts.md` §7, §8 and §13, not counted as disagreements. Of the 685 disagreeing
+days of all twenty (639 of the nineteen, 614 of the seventeen), 236 (219, 209) differ only because the calendar prints the Տօնացոյց's number where the engine
 serves the 1895 base (above, and `numbering` in the cross-edition table).
 
 "Other order" days have the same readings, listed in another order: Lazarus Saturday in every
