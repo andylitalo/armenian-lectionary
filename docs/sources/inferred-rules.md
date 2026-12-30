@@ -218,8 +218,13 @@ pairs, which read January and February against the summer only.
 | ՀԿ | April 5 | 2048, 2268, 2336, 2420 (4) | Eugenia with Vahan on Jan 23 (p591.001–002) and again Aug 3 (p589.016–018); Athanasius and Cyril on Jan 25 (p591.003–004) and again Aug 1 (p589.010–012) | Jan 23 Vahan alone; Aug 1 the Theologian alone | (b), (a) |
 | ԿԾ | April 4 | 2488 (1) | Vahan and Gordius with Cyricus on Jan 22 (p588.039–042) and again Aug 2 (p587.022–024); Athanasius and Cyril not kept | Jan 22 Cyricus alone; Jul 31 Athanasius and Cyril with the Theologian | (b), (c) |
 
-Pair ՔՓ (Easter April 25 in a leap year) would keep Abraham and Khoren twice. No such year
-falls in 2001–2532, so no row was written.
+Pair ՔՓ (Easter April 25 in a leap year; none in 2001–2532, the first is 3784) keeps no
+saint twice and omits none, so it needs no row. Section Ք's January and February keep every
+pooled saint Փ keeps in those months, once each (the Theologian joined to Athanasius and
+Cyril on January 24, p638.029–031, where Փ keeps him alone). Փ's own days from March keep
+the 200 Fathers of Ephesus (August 7, p636.055–056), and Andrew, Adrian, and Abraham and
+Khoren with Astvatsatur (November 15, 16 and 18), and Ք names none of them. Its February 5 row keeps the Forefathers alone (p639.001–009). The Աբրահամու in
+their list is the patriarch, not Abraham of Abraham and Khoren.
 
 The rows quoted in the table were read on the line images on 2026-12-09. The comparison of
 all 35 pairs was made from the laydown, whose rows the verification branch read from the

@@ -148,6 +148,14 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   (`psalms.DECLINED_CUES`) until that Gospel is served with it, after 3.1.0 (#85). IR-14
   is now on 7,051 items (315) on 2,612 days (117).
 
+### Fixed
+
+- **February 5 in a leap year with Easter April 25 keeps the Holy Forefathers alone**, as
+  section Ք prints it (p639.001–009). The Աբրահամու in the Forefathers' list is the
+  patriarch, and the laydown row had added Sts. Abraham and Khoren with Cosmas and Damian,
+  who are kept on November 18 that year. Only the name, `ObservanceIds` and `Observances`
+  change; the readings do not. 12 days, the first 3784-02-05; none in 1924–2532.
+
 ## [3.0.0] — 2026-12-27
 
 The engine serves the printed Տօնացոյց (Jerusalem, 1915): its citations, each reading's
