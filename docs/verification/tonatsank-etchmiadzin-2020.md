@@ -118,9 +118,10 @@ The two are one text wherever both print: the Տօնացանկ shares even the �
 reading of December 9, a Wednesday, the Conception's four alone (`oratsoyts-errata.md`,
 Etchmiadzin 2020). On the other **241 days**, every Monday to Friday the Օրացոյց leaves
 without readings (45 Mondays, 47 Tuesdays, 50 Wednesdays, 49 Thursdays, 50 Fridays), the
-Տօնացանկ is the only Etchmiadzin witness. The fast marks agree too: run on both texts, PR
-the see's fast detector (`dev/oratsoyts_serve.py`'s `fast_mark`) gives the same mark on 365 days, and on February 2 it
-reads the note on the Catechumens' fast (section 1) as a mark; the day's heading has none.
+Տօնացանկ is the only Etchmiadzin witness. The fast marks agree too: run on both texts, the
+see's fast detector (`dev/oratsoyts_serve.py`'s `fast_mark`) gives the same mark on 365
+days, and on February 2 it reads the note on the Catechumens' fast (section 1) as a mark;
+the day's heading has none.
 
 **Citations by class**, as `oratsoyts-cross-edition.md` classes an Օրացոյց's (44 days show
 a class):
@@ -167,17 +168,17 @@ and Isaiah 28.16-19 (12-28). Besides them:
   calendars cite it (`oratsoyts.md` §5.6). On the virgins' days 06-16 and 10-06 «Երգ. 8.14»
   is the first range of the engine's reading (8.14 with the addition as chapter 9) and
   counts as served.
-- **Genesis 4.1-50.26 and 1 Samuel 15.34-16.13** (07-30, the Holy Forefathers): the
-  print's own citations, «Դ. 1 … Ծ. 26» and «ԺԵ. 34 … ԺԶ. 13» (p518.008-009), for the
-  excerpts the engine serves one by one under IR-21: ten from Genesis, and 1 Samuel
-  15.34-35 and 25.1 (the 1 Samuel class decided 2026-12-30, #180).
+- **Genesis 4.1-50.26 and 1 Samuel 15.34-16.13** (07-30, the Holy Forefathers): the print's
+  own citations, «Դ. 1 … Ծ. 26» (p518.008-009) and «ԺԵ. 34 … ԺԶ. 13» (p518.016-017), for the
+  excerpts the engine serves one by one under IR-21: ten from Genesis, and 1 Samuel 15.34-35
+  and 25.1 (the 1 Samuel class decided 2026-12-30, #180).
 
 ### 4.2 The Տօնացանկ's own spans (`practice`, 16 distinct)
 
 Already classed for the Օրացոյցներ, four of them Etchmiadzin's every year: Isaiah 1.2-15
 (06-21) and Job 38.2-39.35 (03-17), at the incipit after the heading verse; Isaiah 22.20-24
 (06-11) and Isaiah 22.15-24 (11-01); Romans 8.31-10.4 (07-05); Luke 8.49-56 (11-08). Luke
-8.49-56 is served as the engine's 8.49-57 (the maintainer, 2026-12-30): the same passage to
+8.49-56 is served as Luke 8.49-57 (the maintainer, 2026-12-30): the same passage to
 the chapter's end, whose number the compiler perhaps took from another Bible's numbering.
 
 New, all on days the Օրացոյց is silent:
@@ -232,7 +233,7 @@ the Օրացոյց lists the same:
   too (`oratsoyts.md` §2).
 - **06-16**, the virgins Nune and Mane: the Song of Songs' addition, Isaiah 27.11-13, 1 Peter
   5.8-11 and John 12.24-26, without Song of Solomon 3.1-4, which the engine keeps beside the
-  addition (`oratsoyts.md` decision 7). No calendar prints 3.1-4 on the day.
+  addition (`oratsoyts.md` decision 7, IR-33). No calendar prints 3.1-4 on the day.
 - **09-08**, a Tuesday of the Holy Cross fast: the Birth of the Virgin's four (the engine's
   morning readings), without the day's pair, 2 Corinthians 8.16-24 and Mark 8.10-21, which
   the engine reads at Midday on the canon's rubric (p527.084-086; `oratsoyts.md` decision 10).
@@ -247,11 +248,11 @@ the Օրացոյց lists the same:
   choose between them: the Տօնացանկ extends the Օրացոյց to the weekdays and contradicts it
   nowhere.
 - **The weekdays.** Served by the see code as it reads the Օրացոյց (section 6), 224 of the
-  241 days it alone covers serve the default's readings and 15 change them: 11 by its own
-  spans or the question (4.2, 4.3), 05-19 by its own span in a whole-day list's Midday part,
-  and 3 by a drop (4.5 and section 6). On 2 days it copies a Տօնացոյց misprint the engine
-  already corrects (09-25, 12-30). Its 29 Fifty Days lists are whole days; 05-25's own span
-  is in the evening, which stays the print's.
+  241 days it alone covers would serve the default's readings and 15 would change them: 11
+  by its own spans or the question (4.2, 4.3), 05-19 by its own span in a whole-day list's
+  Midday part, and 3 by a drop (4.5 and section 6). On 2 days it copies a Տօնացոյց misprint
+  the engine already corrects (09-25, 12-30). Its 29 Fifty Days lists are whole days;
+  05-25's own span is in the evening, which stays the print's.
 - **The conventions hold.** The weekday spans are the ones the Օրացոյցներ print on Liturgy
   days: the whole verses of the print's span, the incipit after the heading verse, the
   print's own number against the 1895 base. Etchmiadzin's yearly spans (Isaiah 22.20-24,
@@ -296,9 +297,10 @@ its resolver and drafter wrote the days as an edition, and the engine served the
 | 2 | 4 | the default, with the misprint's correction it already serves: 09-25 and 12-30 copy a Տօնացոյց misprint |
 | 15 | 55 | other readings: the table below, and 05-19 (1 John 3.11-20 for 3.10-20 in a whole-day list's Midday part; 6 rows) |
 
-That is 47 days and 237 rows, as the drafter writes an Օրացոյց's days (it writes a whole-day
-list in full, as it writes the Օրացոյց's Eastertide days), and 15 clear drops. No reading
-moves between offices.
+That is 47 days and 237 rows (45 days / 227 rows once item 4's skip is in), as the drafter
+writes an Օրացոյց's days (it writes a whole-day list in full, as it writes the Օրացոյց's
+Eastertide days), and 15 clear drops (10 of them 07-30's, item 3). No reading moves between
+offices.
 
 | Day | Page | What changes | Class |
 |---|---:|---|---|
@@ -334,14 +336,14 @@ moves between offices.
    (the evening keeps the print's 11.12-26), like the see code's other unserved spans.
 3. **The Holy Forefathers (07-30).** The list cites Genesis by the print's outer bounds
    (4.1-50.26) and 1 Samuel 15.34-16.13, both `numbering`. The see code's resolver maps each
-   to the one reading it overlaps (Genesis 4.1-8; 1 Samuel 15.34-35, the 1 Samuel misprint resolving to 15.34-35
-   only). So the calendar entry's `omitted` lists the other nine Genesis excerpts and 1
-   Samuel 25.1, which IR-21 serves with 15.34-35. The drafter needs an excerpt rule: the
-   outer bounds stand for all ten Genesis excerpts, and 15.34-16.13 for both 1 Samuel
-   readings. Both are the print's citations for IR-21's excerpts (1 Samuel's class decided
-   2026-12-30, #180), and with the excerpt rule 07-30 drops nothing. No held Etchmiadzin
-   Օրացոյց prints the day's readings, so the see code has not met the case; Antelias and
-   Constantinople print the same citations.
+   to the one reading it overlaps (Genesis 4.1-8; 1 Samuel 15.34-35, 1 Samuel 15.34-16.13
+   resolving to 15.34-35 only). So the calendar entry's `omitted` lists the other nine
+   Genesis excerpts and 1 Samuel 25.1, which IR-21 serves with 15.34-35. The drafter needs
+   an excerpt rule: the outer bounds stand for all ten Genesis excerpts, and 15.34-16.13 for
+   both 1 Samuel readings. Both are the print's citations for IR-21's excerpts (1 Samuel's
+   class decided 2026-12-30, #180), and with the excerpt rule 07-30 drops nothing. No held
+   Etchmiadzin Օրացոյց prints the day's readings, so the see code has not met the case;
+   Antelias and Constantinople print the same citations.
 4. **The drafter**: read the list with `dev/tonatsank.py`, taking its classes from
    `tonatsank-classes.tsv`, then `oratsoyts-classes.tsv`, and skip a day whose default has
    no Midday (04-06, 04-08), where the engine makes none.
@@ -372,9 +374,9 @@ reading does.
    (a row in `tonatsooyts-errata.md` and `unresolved-conflicts.md`), with the line image
    read first.
 5. **The drops** (01-21, Gordius's four under IR-24; 06-16, Song of Solomon 3.1-4 by
-   decision 7): the drop rule applies them without review (decision 3). *Recommendation:*
-   apply them as built; both agree with what other calendars print. 07-30's are not drops
-   the list means (section 6, item 3).
+   decision 7, IR-33): the drop rule applies them without review (decision 3).
+   *Recommendation:* apply them as built; both agree with what other calendars print.
+   07-30's are not drops the list means (section 6, item 3).
 6. **Editions and projection**: an edition per code, merged per day with the Օրացոյց's for
    2020 (section 6), and projection with Etchmiadzin 2020 to the year type's other years
    (recommended, as decision 4 projects a held edition).
