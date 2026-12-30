@@ -458,7 +458,13 @@ def main(argv: list[str] | None = None) -> int:
     out = render(rows, sha)
     if args.check:
         same = REGISTER.exists() and REGISTER.read_text(encoding="utf-8") == out
-        print("register is current" if same else f"{REGISTER.name} differs from a redraft")
+        if not same:
+            print(f"{REGISTER.name} differs from a redraft")
+        elif unclassified or problems:
+            print(f"{REGISTER.name} matches a redraft, but the text has faults or "
+                  "unclassified citations (above)")
+        else:
+            print("register is current")
         return 0 if same and not unclassified and not problems else 1
     if unclassified or problems:
         return 1
