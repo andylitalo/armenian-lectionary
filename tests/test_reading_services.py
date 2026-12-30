@@ -388,6 +388,18 @@ class TestTheRegister(unittest.TestCase):
             self.assertRegex(entry, rf"\n### IR-{n}\. ", n)
             self.assertRegex(entry, r"\*\*Status\.\*\* Adopted", n)
 
+    def test_a_kept_citation_is_read_on_an_alias_and_its_rule_is_adopted(self):
+        # services.KEPT strips the alias's own line from the item, so a KEPT citation must
+        # be paired by ALIASES, and its rule must be registered and adopted.
+        self.assertLessEqual(set(services.KEPT), set(services.ALIASES))
+        with open(INFERRED_RULES, encoding="utf-8") as f:
+            doc = f.read()
+        for citation, rule in services.KEPT.items():
+            anchor = f'<a id="ir-{rule.removeprefix("IR-")}"></a>'
+            self.assertEqual(doc.count(anchor), 1, citation)
+            entry = doc.split(anchor)[1].split('<a id="ir-')[0]
+            self.assertRegex(entry, r"\*\*Status\.\*\* Adopted", citation)
+
     def test_a_row_an_inferred_rule_moves_or_drops_names_it(self):
         # Tied to the code that applies the rules: every row ``ir16`` gives basis
         # "inferred" or drops, and the row ``ir17`` lists John 12.44-50 under, names it.

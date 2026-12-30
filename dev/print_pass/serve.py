@@ -17,7 +17,8 @@ A row's ``rule``:
 - ``decided``: a maintainer's decision other than the print's number (``DECIDED``).
 - ``hold``: waits for a source the maintainer is reading; the source's citation is kept (no
   line does now).
-- ``excerpt``: the print gives the outer bounds of excerpts (the Holy Forefathers).
+- ``excerpt``: the Holy Forefathers' Genesis and 1 Samuel, served as the Ճաշոց's excerpts
+  (inferred rule IR-21).
 - ``no-end``: the print gives the first verse only (no line does now: every printed citation
   has its end).
 - ``piece``: a reading the source serves apart that the print reads inside another of the
@@ -127,6 +128,10 @@ PIECES = {
 EXCERPT = {
     "p518.008-009": "Holy Forefathers: the outer bounds of the Ճաշոց's ten excerpts, served "
                     "as excerpts, one entry each (inferred rule IR-21; decided 2026-12-18)",
+    "p518.016-017": "Holy Forefathers: the run «ԺԵ. 34 … վ. ԺԶ. 13. յարիմաթեմ», with no "
+                    "excerpt note, read as the Ճաշոց's two excerpts, one entry each (inferred "
+                    "rule IR-21; decided 2026-12-18 and 2026-12-29): this row serves 15:34-35; "
+                    "25:1, which no line prints, is served through services.ALIASES",
 }
 
 # Where the print starts or ends inside a verse: the whole verse is served. Keyed on the

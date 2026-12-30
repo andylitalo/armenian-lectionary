@@ -152,7 +152,6 @@ MISPRINTS = {
     "p516.055": ("2 Kings 19.11-16", "1 Kings 19.11-16"),
     "p516.092": ("Luke 4.14-23", "Luke 4.14-22"),  # errata p516.093
     "p518.014": ("Joshua 24.29-23", "Joshua 24.29-33"),  # errata p518.015
-    "p518.016": ("1 Samuel 15.34-16.13", "1 Samuel 15.34-35"),  # errata p518.017; and 25.1
     "p519.082": ("St. Paul's First Epistle to the Corinthians 13.18-25", "St. Paul's First Epistle to the Corinthians 14.18-25"),  # errata p519.081
     "p520.003": ("St. Paul's First Epistle to the Corinthians 15.20-32", "St. Paul's First Epistle to the Corinthians 15.20-33"),  # errata p520.004
     "p523.057": ("St. Paul's Epistle to the Hebrews 6.16-7.7", "St. Paul's Epistle to the Hebrews 6.18-7.7"),  # errata p523.058
@@ -187,14 +186,6 @@ MISPRINTS = {
     "p547.085": ("St. Paul's Epistle to the Hebrews 3.16-5.10", "St. Paul's Epistle to the Hebrews 4.16-5.10"),
     "p548.041": ("Ezekiel 33.23-27", "Ezekiel 34.23-27"),
     "p549.038": ("St. Paul's Epistle to the Hebrews 7.20-8.13", "St. Paul's Epistle to the Hebrews 7.26-8.13"),
-}
-
-# The status of each misprint's correction (#81, ``ReadingsRefs[i].correction``): ``printed``
-# where the print's own words settle the number, as for every row of MISPRINTS but these,
-# whose correction another book settles or which the errata infers: line -> why.
-INFERRED_MISPRINTS = {
-    "p518.016": "errata section 1: inferred from the print's own evidence, not seen; the "
-                "words close 25:1 too, and the Ճաշոց reads 15:34-35 and 25:1",
 }
 
 NUMERALS = "ԱԲԳԴԵԶԷԸԹԺԻԼԽԾԿՀՁՂՃՄՅՆՇՈՉՊՋՌ"
