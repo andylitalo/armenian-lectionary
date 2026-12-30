@@ -142,9 +142,8 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   office moves to Midday. For 2020 the see's **Տօնացանկ**, its list of every day's
   readings, serves the 241 days the 2020 Օրացոյց prints none on, in 2020 and the six
   years projected from it (edition `etchmiadzin-2020-tonatsank`, lines `T2020:p…`; the
-  Օրացոյց keeps its own days and the fast marks; its open questions are built as
-  recommended, pending the maintainer: `docs/verification/tonatsank-etchmiadzin-2020.md`
-  §7). Over 1924–2532 it changes the readings on 1,327 days (123 in the held years; 84 and
+  Օրացոյց keeps its own days and the fast marks; its questions decided by the
+  maintainer on 2026-12-30: `docs/verification/tonatsank-etchmiadzin-2020.md` §7). Over 1924–2532 it changes the readings on 1,327 days (123 in the held years; 84 and
   12 of them the Տօնացանկ's) and a fast mark on 165 (15: Lazarus Saturday and
   2013-02-14), and drops 1,458 readings (136). Observance names do not change. The response gains `See`, a `Basis` entry of `kind` `calendar` on every day,
   items with `basis` and `status` `calendar`, `Source` `oratsoyts` with a `Note` on a day

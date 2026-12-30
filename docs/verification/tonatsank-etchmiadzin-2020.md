@@ -225,7 +225,7 @@ Antelias 2020–2025 and Constantinople 2021, which print 8.5-10, copy the mispr
   1967 Ճաշոց (PDF p718.008-028) end at 2:10 here, and 2.3-14 is the print's span on
   another day (p460.027-028, January 24 in 2020), so the list perhaps copied the wrong
   day's number. Served as 2.3-10, with the `calendar-misprint` correction in 2020
-  (question 3: recommended, pending the maintainer).
+  (question 3, decided 2026-12-30).
 
 ### 4.5 Days within the engine's readings that bear on the see
 
@@ -358,26 +358,27 @@ reopen design §3 (an Օրացոյց governs the Midday group only) and decision
 Օրացոյց as well. It changes nothing on the Տօնացանկ's days beyond what the whole-day
 reading does.
 
-## 7. Open questions for the maintainer
+## 7. The questions, decided
 
-Questions 2, 3, 5 and 6 are built as recommended and are **pending the maintainer**
-(question 4 is settled, for the default). Each is one
-value to flip, then `python dev/oratsoyts_serve.py --draft DIR --tonatsank T20` and
+The maintainer decided every question on 2026-12-30, questions 2, 3, 5 and 6 as built
+(question 4 for the default, ST-23). Each built answer is one value, so a later change is a
+flip, then `python dev/oratsoyts_serve.py --draft DIR --tonatsank T20` and
 `python dev/oratsoyts_serve.py`:
 
 1. **The Holy Week and Fifty Days lists** (decided, 2026-12-30). A list that is the
    default's offices' readings in office order is read as the whole day: only its Midday part
    governs, for the Օրացոյց and the Տօնացանկ alike (`engine._see_whole_day`).
-2. **Which source wins where both list a day?** In 2020 the two never differ.
-   *Recommendation, built:* keep the Օրացոյց's rows on its 121 days and take the Տօնացանկ
+2. **Which source wins where both list a day?** (decided, 2026-12-30: as built). In 2020
+   the two never differ. *Built:* keep the Օրացոյց's rows on its 121 days and take the Տօնացանկ
    on the 241 others only (`SUPPLEMENTS["T20"]["fills"]` `"silent"`). *Served effect:*
    none today, since the lists agree. The other value, `"all"`, would read the Տօնացանկ on
    every day it lists; the drafter would first need its rites cut on Great Thursday and
    Great Friday, and refuses until then.
-3. **2 Timothy 2.3-14 on 10-26**: the Տօնացանկ's reading, or a slip for 2.3-10? The print
-   and the 1967 Ճաշոց end at 2:10, and 2.3-14 is the print's span on another day.
-   *Recommendation, built:* classed `oratsoyts-misprint` (served 2.3-10) unless the 1872
-   Ճաշոց is found to read 2:14. *Served effect:* 10-26 reads the default's 2 Timothy
+3. **2 Timothy 2.3-14 on 10-26**: the Տօնացանկ's reading, or a slip for 2.3-10?
+   (decided, 2026-12-30: as built). The print and the 1967 Ճաշոց end at 2:10, and 2.3-14
+   is the print's span on another day. No 1872 Ճաշոց is to hand: the Companion's Ճաշոց is
+   the 1967 edition (its p718 is our p718.008, 2 Timothy 2.3). *Built:* classed
+   `oratsoyts-misprint` (served 2.3-10). *Served effect:* 10-26 reads the default's 2 Timothy
    2.3-10, with `correction` `{how: "calendar-misprint", as_printed: "2 Timothy 2.3-14",
    lines: ["T2020:p38"]}` in 2020 (none in projected years) and `classes`
    `["oratsoyts-misprint"]`. To flip: its class in `tonatsank-classes.tsv` back to
@@ -387,15 +388,32 @@ value to flip, then `python dev/oratsoyts_serve.py --draft DIR --tonatsank T20` 
    misprint for «Է. 10» (`tonatsooyts-errata.md` §1), so the default serves 7.10-8.10 and
    the list agrees.
 5. **The drops** (01-21, Gordius's four under IR-24; 06-16, Song of Solomon 3.1-4 by
-   decision 7, IR-33): the drop rule applies them without review (decision 3).
-   *Recommendation, built:* applied as built; both agree with what other calendars print.
+   decision 7, IR-33) (decided, 2026-12-30: keep both, deliberate omissions). The drop
+   rule applies them without review (decision 3). The check behind the decision:
+   - *Not a question of scope.* The default reads all five at Midday on every day they
+     fall (2013-2027), the Liturgy the lists give; Gordius's canon is a Midday of its own
+     in the print (p461.084-093), and the Ճաշոց and sacredtradition.am read 3.1-4 at the
+     Liturgy.
+   - *Every list that has the day leaves them out.* The Տօնացանկ reads Cyricus's five on
+     01-21 (p.8) and the print's «Երգ. 8.14» with its three on 06-16 (p.25). Antelias
+     2020-2026 gives hymns for the other offices but readings only at «Ճշ. ընթ.»: on a
+     Gordius day Cyricus's or Vahan's set, or their books with Gordius's Gospel (2020,
+     2022, 2024), never his whole set; on Nune and Mane «Երգ 8.14-24» (8.14-9.6 in 2026)
+     with no 3.1-4, all seven years. Constantinople 2021 the same, with a note that points
+     to the Ճաշոց.
+   - *One set per joined day is the calendars' practice.* No calendar to hand lists two
+     whole sets at a joined day's Liturgy (`oratsoyts.md` §5.1, §8.6, §9.5): Etchmiadzin
+     reads one canon's set on every joined day it cites, as on the IR-10 and IR-23 days
+     (2016, 2013).
+   - *Caveat.* The Etchmiadzin Օրացոյց prints no readings on these weekdays in any year,
+     so its support is that one-set-per-joined-day practice, not the same day.
    07-30's are not drops the list means (section 6, item 3). *Served effect:* 01-21 drops
    Wisdom 2.23-3.8, Isaiah 16.9-12, 2 Corinthians 5.1-5 and Luke 21.12-19; 06-16 drops Song
    of Solomon 3.1-4 (in `omitted`; 7 days each with the projected years). To flip one: add
    its MM-DD to `skip` (the default is served).
 6. **Editions and projection**: an edition per code, merged per day with the Օրացոյց's for
    2020 (section 6), and projection with Etchmiadzin 2020 to the year type's other years.
-   *Recommendation, built:* projected, as decision 4 projects a held edition. *Served
+   (decided, 2026-12-30: project.) *Built:* projected, as decision 4 projects a held edition. *Served
    effect:* 1,446 days of 1936, 2172, 2240, 2308, 2392 and 2476 read the Տօնացանկ (72 of
    them change readings). To flip: `SUPPLEMENTS["T20"]["projects"]` `False`; those days
    are then the Օրացոյց's silent days, the default.

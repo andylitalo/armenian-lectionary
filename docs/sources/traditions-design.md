@@ -709,6 +709,6 @@ collated.
    question 3), 226 unchanged, 5 clear drops (01-21's Gordius, 06-16's Song of Solomon
    3.1-4, question 5), 29 whole days and 1 span unserved (05-25's Mark 11.12-25); held and
    projected, 1,687 days, 84 changing readings, 35 drops, 203 whole days, 7 spans unserved.
-   No fast mark changes. Nine new see spans have alignment rows (item 12). The open
-   questions 2, 3, 5 and 6 are built as recommended and are pending the maintainer;
-   question 4 is settled for the default (ST-23), so 03-24 agrees.
+   No fast mark changes. Nine new see spans have alignment rows (item 12). The
+   questions were decided on 2026-12-30: 2, 3, 5 (both drops kept, as deliberate Midday
+   omissions) and 6 as built; question 4 for the default (ST-23), so 03-24 agrees.
