@@ -173,19 +173,50 @@ def heading(text: str) -> list[str]:
 # What Etchmiadzin names after the day's rubrics, not in its heading (``notes``): the
 # Remembrance of the Dead, in capitals after the Liturgy («ՅԻՇԱՏԱԿ ՄԵՌԵԼՈՑ»), a Barekendan,
 # last in the day («Բարեկենդան Յիսնակաց պահոց»; its rubric after a comma, «…, բայց տօնք
-# լինին», is not kept), and any other part that opens with «Տօն» or «Յիշատակ»: the national
-# and civil days («Տօն ազգային», «Տօն Անկախութեան»), the Remembrance of the Dead on
-# Vartanants Thursday («Յիշատակ մեռելոց եւ տօն ազգային»), the Catholicos's name day.
+# լինին», is not kept), and a part that opens as a day's observance does (``_NOTE_OPENS``,
+# on the fold): «Տօն …», «Յիշատակ …», «Ոգեկոչումն …» (the national and civil days, the
+# Remembrance of the Dead on Vartanants Thursday, the Catholicos's name day), an ordinal
+# anniversary of the Catholicos's consecration or birth («Քսաներեքերորդ տարեդարձ օծման …»),
+# and the Genocide's anniversary as 2013-2015 print it («98-րդ տարելից Մեծի Եղեռնի …»).
+# Deliberately not read: the rest of what follows the rubrics, which is the day's services
+# and cues («Զկնի Սրբոյ Պատարագի կատարի …», «Կատարի հոգեհանգիստ …»), the moon's phases,
+# local church festivals («Եկեղեցական հանդէս ի վանս …», «Հանդէս ի Ս. Էջմիածին»), and the
+# pictures' captions (the anniversaries of past Catholicoi, of foundations: «… տարելից»,
+# «… ամեակ»), none of which is an observance of the day.
 _DEAD = re.compile(r"Յ\s?Ի\s?Շ\s?Ա\s?Տ\s?Ա\s?Կ\s+Մ\s?Ե\s?Ռ\s?Ե\s?Լ\s?Ո\s?Ց")
-_NOTE_WORDS = ("տօն", "յիշատակ")
-# Where a note ends without a colon: a symbol font's glyph (the moon's phase), or the
-# evening's cue.
-_NOTE_END = re.compile(r"[\ue000-\uf8ff]|\sՅ\s?ե\s?ր\s?ե\s?կ\s?ո\s?յ\s?ի\s?ն")
+# An ordinal opens with a number's root («չորեքտասաներորդ», «քսանեւհինգերորդ»).
+_NUMBER_ROOTS = ("մեկ|մէկ|երկ|երեք|չորս|չորեք|հինգ|հնգ|վեց|վեշտ|եօթ|ութ|ինն|տասն|տասա|քսան"
+                 "|երեսուն|քառասուն|յիսուն|վաթսուն|եօթանասուն|ութսուն|իննսուն|հարիւր")
+_NOTE_OPENS = re.compile(r"^(?:տօն|յիշատակ|ոգեկոչումն|րդտարելիցմեծիեղեռնի"
+                         rf"|(?:{_NUMBER_ROOTS})[ա-ֆ]{{0,24}}երորդտարեդարձ)")
+# Where a note ends without a colon: a symbol font's glyph (the moon's phase), the evening's
+# cue, an office's abbreviation, or a reading's citation («Ղուկ. 1.39-56»). In these editions
+# only the last two fire (the Catholicos's birthdays, 2026 and 2027); the first two are a
+# guard, met only after «ՅԻՇԱՏԱԿ ՄԵՌԵԼՈՑ», which ``_DEAD`` reads apart.
+_NOTE_END = re.compile(r"[-]|\sՅ\s?ե\s?ր\s?ե\s?կ\s?ո\s?յ\s?ի\s?ն"
+                       r"|\s(?:Օրհ|Հրց|Մնկ|Ժմտ|Ճշ|Հմբ|Քրզ|Աղթ|Շրկ|Սրբ|Աւտրն)\."
+                       r"|\s[Ա-Ֆ][ա-ֆ]{1,4}\.\s?\d")
+
+
+def _strip_running_head(s: str) -> str:
+    """``s`` without a running head (a month, «ՄԱ ՅԻՍ») glued to its start."""
+    f = fold(s)
+    month = next((m for m in _MONTHS if f.startswith(m)), None)
+    if not month:
+        return s
+    n = 0
+    for i, ch in enumerate(s):
+        if fold(ch):
+            n += len(fold(ch))
+            if n == len(month):
+                return s[i + 1:].strip(" ,.")
+    return ""
 
 
 def notes(text: str) -> list[str]:
-    """What a day's text names after its rubrics (``_DEAD``, a Barekendan, a part opening
-    with «Տօն» or «Յիշատակ»), in order; a part of the heading is not a note."""
+    """What a day's text names after its rubrics (``_DEAD``, a Barekendan, a part that
+    opens as ``_NOTE_OPENS``), in order, cut at ``_NOTE_END`` and without a running head; a
+    part of the heading is not a note."""
     head = {fold(c) for c in heading(text)}
     out = ["ՅԻՇԱՏԱԿ ՄԵՌԵԼՈՑ"] if _DEAD.search(text) else []
     started = False
@@ -194,10 +225,11 @@ def notes(text: str) -> list[str]:
         if not started:
             started = _opens_rubric(s) or bool(_RUBRIC_INSIDE.search(" " + s))
             continue
+        s = _strip_running_head(s)
         f = fold(s)
         if f.startswith("բարեկենդան"):
             out.append(s.split(",")[0].strip())
-        elif f.startswith(_NOTE_WORDS) and not _DEAD.search(s):
+        elif _NOTE_OPENS.match(f) and not _DEAD.search(s):
             m = _NOTE_END.search(s)
             out.append((s[:m.start()] if m else s).strip(" ,."))
     return [c for c in out if fold(c) not in head]
@@ -477,6 +509,18 @@ def _most_common(variants: collections.Counter) -> str:
     return min(variants, key=lambda t: (-variants[t], t.count(" "), t))
 
 
+# A note after the rubrics that names an observance in words no catalog form is near, by the
+# fold it opens with: ``(id, note)``. The Genocide's anniversary as Etchmiadzin 2013-2015
+# print it on April 24 («98-րդ տարելից Մեծի Եղեռնի բիւրաւոր նահատակացն մերոց …»; the ordinal's
+# digits fold away), which shares «բիւրաւոր նահատակացն» with the id's ``source_hy``
+# («Յիշատակ Հայոց ցեղասպանութեան (1915) բիւրաւոր նահատակացն»).
+NOTE_PROPOSALS = {
+    "րդտարելիցմեծիեղեռնիբիւրաւորնահատակացն": (
+        "remembrance_of_the_armenian_genocide",
+        "the Genocide's anniversary; «բիւրաւոր նահատակացն», as its source_hy"),
+}
+
+
 def draft_rows(seen: dict[str, dict], forms: Forms, previous: list[dict]) -> list[dict]:
     decided = {fold(r["text"]): r for r in previous if r["check"] == "decided"}
     rows = []
@@ -488,6 +532,9 @@ def draft_rows(seen: dict[str, dict], forms: Forms, previous: list[dict]) -> lis
         else:
             ident, match, note = resolve(text, e["variants"], forms)
             check = "review" if match in ("proposed", "none") else "auto"
+            if e["after"] and match == "none" and key.startswith(tuple(NOTE_PROPOSALS)):
+                ident, why = next(v for k, v in NOTE_PROPOSALS.items() if key.startswith(k))
+                match, note = "proposed", why
             if e["after"]:
                 note = "; ".join(filter(None, [AFTER, note, NO_ID if match == "none" else ""]))
         rows.append({"text": text, "editions": str(len(e["editions"])), "days": str(e["days"]),
@@ -517,15 +564,18 @@ def draft(path_dir: Path, forms: Forms | None = None,
 # ------------------------------------------------------------------ the review
 
 # The review rows by the kind of evidence behind them, in the review view's order: a
-# ``--decide-kind`` decision covers a whole kind. ``notes`` is the components printed after
-# the rubrics that no similarity proposes (the national and civil days, the Remembrance of
-# the Dead on Vartanants Thursday); a Barekendan there falls in its similarity's kind.
+# ``--decide-kind`` decision covers a whole kind, except ``noid``, which proposes nothing.
+# ``notes`` is the components printed after the rubrics that no similarity proposes (the
+# national, civil and local days, suggested as no id; the Remembrance of the Dead on
+# Vartanants Thursday; the Genocide's anniversary, ``NOTE_PROPOSALS``); a Barekendan there
+# falls in its similarity's kind. ``other`` holds any proposal none of the rest names (a split
+# into names); the register has none.
 KINDS = {
     "near95": "near 0.95 or more, with the words agreeing or silent",
     "near80": "near 0.80 to 0.94",
     "begins": "a catalog form begins with it",
     "reordered": "the catalog form's words, reordered",
-    "split": "split into names",
+    "other": "another proposal (a split into names)",
     "noid": "no id: ambiguous, id-less or declined",
     "notes": "after the rubrics: the new notes",
 }
@@ -537,23 +587,27 @@ def kind(row: dict) -> str | None:
     if row["check"] != "review":
         return None
     note = row["note"]
-    if AFTER in note and (NO_ID in note or "it begins with a catalog form" in note):
+    if AFTER in note and (NO_ID in note or "it begins with a catalog form" in note
+                          or row["id"] in {i for i, _ in NOTE_PROPOSALS.values()}):
         return "notes"
     if not row["id"]:
         return "noid"
-    if note.startswith("split into") or "; split into" in note:
-        return "split"
     if "a catalog form begins with it" in note:
         return "begins"
     m = _NEAR_NOTE.search(note)
     if m:
         return "near95" if float(m.group(1)) >= 0.95 else "near80"
-    return "reordered"
+    return "reordered" if "its words" in note else "other"
+
+
+UNDECIDABLE = ("noid",)   # no proposal to accept: each row is decided in the register
 
 
 def decide_kind(rows: list[dict], which: str) -> int:
-    """Mark every review row of kind ``which`` decided as proposed (its id, or none);
-    returns how many."""
+    """Mark every review row of kind ``which`` decided as proposed (its id, or no id where
+    the row suggests none); returns how many. A kind without proposals is refused."""
+    if which in UNDECIDABLE:
+        raise ValueError(f"{which} rows propose no id: decide each in the register")
     n = 0
     for r in rows:
         if kind(r) == which:
@@ -730,7 +784,7 @@ def days_table(drafted: dict, accepted: dict) -> str:
             ("an id added", "added"), ("an id dropped", "dropped"),
             ("a component unresolved", "unresolved"),
             ("Dated observance, before its first year", "dated")]
-    out = ["| | As drafted (`exact`, `fold`) | The register as drafted, proposals taken |",
+    out = ["| | As drafted (`exact`, `fold`, `decided`) | Proposals taken |",
            "|---|---:|---:|"]
     out += [f"| {label} | {drafted[k]:,} | {accepted[k]:,} |" for label, k in rows]
     return "\n".join(out) + "\n"
@@ -748,9 +802,9 @@ def main(argv: list[str] | None = None) -> int:
                          "against the default's, as drafted and with the proposals taken")
     ap.add_argument("--json", action="store_true",
                     help="with --counts: print both measurements as JSON, with examples")
-    ap.add_argument("--decide-kind", choices=KINDS, metavar="KIND",
-                    help="mark every review row of KIND decided as proposed "
-                         f"({', '.join(KINDS)})")
+    ap.add_argument("--decide-kind", choices=[k for k in KINDS if k not in UNDECIDABLE],
+                    metavar="KIND", help="mark every review row of KIND decided as proposed "
+                    f"({', '.join(k for k in KINDS if k not in UNDECIDABLE)})")
     args = ap.parse_args(argv)
     if args.draft or args.check_draft:
         text = draft(args.draft or args.check_draft)

@@ -138,6 +138,7 @@ text	editions	days	first	id	match	check	note
 ԻԳ օր Յինանց	14	14	2013-04-22	twenty_third_day_of_eastertide	position	auto	resolves (exact)
 ԻԴ օր Յինանց	14	14	2013-04-23	twenty_fourth_day_of_eastertide	position	auto	resolves (exact)
 ԻԵ օր Յինանց	14	14	2013-04-24	twenty_fifth_day_of_eastertide	position	auto	resolves (exact)
+100րդ տա րե լից Մե ծի Ե ղեռ նի բիւ րա ւոր նա հա տա կացն մե րոց որք կա տա րե ցան յա մի 1915 յԱ րեւմ տեան Հա յաս տան	3	3	2013-04-24	remembrance_of_the_armenian_genocide	proposed	review	after the rubrics; the Genocide's anniversary; «բիւրաւոր նահատակացն», as its source_hy
 Յիշատակ սրբոց նահատակաց մերոց, որք կա տարեցան յընթացս Հայոց Ցեղա սպանութեանն վասն հաւատոյ եւ վասն հայրենեաց	11	11	2016-04-24	remembrance_of_the_armenian_genocide	proposed	review	near 0.96; its words 1.00
 Դ օր Զատկի	1	1	2019-04-24	fourth_day_of_easter	position	auto	resolves (exact)
 ԻԶ օր Յինանց	14	14	2013-04-25	twenty_sixth_day_of_eastertide	position	auto	resolves (exact)
@@ -176,7 +177,7 @@ text	editions	days	first	id	match	check	note
 Բ օր Հոգեգալստեան	14	14	2013-05-20	second_day_of_pentecost	position	auto	resolves (exact)
 Գ օր Հոգեգալստեան	14	14	2013-05-21	third_day_of_pentecost	position	auto	resolves (exact)
 Դ օր Հոգեգալստեան	14	14	2013-05-22	fourth_day_of_pentecost	position	auto	resolves (exact)
-Յիշատակ աշխարհազօրաց եւ զօրավարացն հայոց, որք կատարեցան ի հերոսամարտին Սարդարապատի 1918 ամի, վասն հաւատոյ եւ հայրենեաց	13	13	2014-05-22		none	review	after the rubrics; suggest: decided, no id
+Յիշատակ աշխարհազօրաց եւ զօրավարացն հայոց, որք կատարեցան ի հերոսամարտին Սարդարապատի 1918 ամի, վասն հաւատոյ եւ հայրենեաց	14	14	2013-05-22		none	review	after the rubrics; suggest: decided, no id
 Ե օր Հոգեգալստեան	14	14	2013-05-23	fifth_day_of_pentecost	position	auto	resolves (exact)
 Զ օր Հոգեգալստեան	14	14	2013-05-24	sixth_day_of_pentecost	position	auto	resolves (exact)
 Է օր Հոգեգալստեան	14	14	2013-05-25	seventh_day_of_pentecost	position	auto	resolves (exact)
@@ -187,6 +188,7 @@ text	editions	days	first	id	match	check	note
 Յիշատակ վերահաստատութեան Հայրապետական Աթոռոյն Ամենայն Հայոց ի Սսոյ ի Ս. Էջմիածին, յամի Տեառն 1441	6	6	2022-05-26		none	review	after the rubrics; suggest: decided, no id
 Սրբոց կուսանացն Հռիփսի մեանց	14	14	2013-05-27	hripsime_and_her_companions	fold	auto	
 Ա կիր. զկնի Հոգեգալըս տեան	1	1	2018-05-27		position	auto	
+Ոգեկոչումն հռչակման Հայաստանի Հանրապետութեան 1918 թ	14	14	2013-05-28		none	review	after the rubrics; suggest: decided, no id
 Սրբոց կուսանացն Գայիա նեանց	14	14	2013-05-28	gayane_and_her_companions	fold	auto	
 Տօն Սրբոցն Յովհաննու Կա րապետին եւ Աթանագինեայ եպիս կոպոսին	13	13	2013-05-30	john_the_forerunner_baptist	proposed	review	near 0.98; its words 1.00
 ՀՈԳԵԳԱԼՈՒՍՏ Պենտե կոս տէ ( Յիս նե րորդ օր ի Ս. ԶատՕ կէն)	1	1	2020-05-31	pentecost	proposed	review	near 0.97
@@ -274,9 +276,11 @@ text	editions	days	first	id	match	check	note
 Տօն Շողակաթի Ս. Էջմիած նի` ըստ տեսլեան Սրբոյն Գրիգորի Լուսաւորչին	13	13	2013-08-17	feast_of_shoghagat_of_etchmiadzin	proposed	review	near 0.92; its words 0.92
 ՎԵՐԱՓՈԽՈՒՄՆ ՍՈՒՐԲ ԱՍՏՈՒԱԾԱԾՆԻ	14	14	2013-08-18	assumption_of_the_holy	proposed	review	near 0.92; its words 1.00
 Բ օր Վերափոխման	14	14	2013-08-19	second_day_of_assumption	position	auto	resolves (exact)
+Եօթանասունեւհինգերորդ տարեդարձ ծննդեան Ն. Ս. Օ. Տ. Տ. ԳԱՐԵԳՆԻ ԵՐԿՐՈՐԴԻ Ծայրագոյն Պատրիարքի եւ Սրբազնագոյն Կաթողիկոսի Ամենայն Հայոց	1	1	2026-08-19		none	review	after the rubrics; suggest: decided, no id
 Գ օր Վերափոխման	14	14	2013-08-20	third_day_of_assumption	position	auto	resolves (exact)
 Դ օր Վերափոխման	14	14	2013-08-21	fourth_day_of_assumption	position	auto	resolves (exact)
 Ե օր Վերափոխման	14	14	2013-08-22	fifth_day_of_assumption	position	auto	resolves (exact)
+Եօթանասունեւվեցերորդ տարեդարձ ծննդեան Ն. Ս. Օ. Տ. Տ. ԳԱՐԵԳՆԻ ԵՐԿՐՈՐԴԻ Ծայրագոյն Պատրիարքի եւ Սրբազնագոյն Կաթողիկոսի Ամենայն Հայոց	1	1	2027-08-22		none	review	after the rubrics; suggest: decided, no id
 Զ օր Վերափոխման	14	14	2013-08-23	sixth_day_of_assumption	position	auto	resolves (exact)
 Է օր Վերափոխման	14	14	2013-08-24	seventh_day_of_assumption	position	auto	resolves (exact)
 Բ կիր. զկնի Վերափոխ ման	14	14	2013-08-25		position	auto	
@@ -352,11 +356,25 @@ text	editions	days	first	id	match	check	note
 Սրբոյն Յովհաննու Ոսկե բերան Հայրապետին	14	14	2013-10-31	john_chrysostom	fold	auto	
 Սրբոցն Հիպիրիքեանցն, որք ի Սամուսատ կատարեցան եւ Սեւերիանոսի Սեբաստացւոյն, Բա բելայ ծերոյն եւ ութսուն եւ չորից աշակերտաց նորին	5	5	2017-10-31	hipparchus_and_companions_with_severianus_and_babylas	proposed	review	near 0.99; also severianus_of_sebastia_babylas_disciples; its words 1.00
 Սրբոցն Հիպիրիքեանցն, որք ի Սամուսատ կատարեցան եւ Սևեռիանոսի Սեբաստացւոյն, Բաբելայ ծերոյն եւ ութսուն չորս աշակերտաց նորին	2	2	2023-10-31	hipparchus_and_companions_with_severianus_and_babylas	proposed	review	near 0.95; its words 0.95
+Վեշտա սա նե րորդ տա րե դարձ օծ ման Ն. Ս. Օ. Տ. Տ. ԳԱՐԵԳՆԻ Բ Ծայ րա գոյն Պատ րիար քի եւ Սր բազ նա գոյն Կա թո ղի կո սի Ա մե նայն Հա յոց	1	1	2015-11-01		none	review	after the rubrics; suggest: decided, no id
+Քսանմեկե րորդ տա րե դարձ օծ ման Ն. Ս. Օ. Տ. Տ. ԳԱՐԵԳՆԻ Բ Ծայ րա գոյն Պատ րիար քի եւ Սր բազ նա գոյն Կա թո ղի կո սի Ա մե նայն Հա յոց	1	1	2020-11-01		none	review	after the rubrics; suggest: decided, no id
+Քսանեւեօթերորդ տարեդարձ օծման Ն. Ս. Օ. Տ. Տ. ԳԱՐԵԳՆԻ Բ Ծայրագոյն Պատրիարքի եւ Սրբազնագոյն Կաթողիկոսի Ամենայն Հայոց	1	1	2026-11-01		none	review	after the rubrics; suggest: decided, no id
 Տօն ամենայն սրբոց` հնոց եւ նորոց, յայտից եւ անյայտից	14	14	2013-11-02	feast_of_all_saints	exact	auto	
+Հն գե տա սա նե րորդ տա րե դարձ օծ ման Ն. Ս. Օ. Տ. Տ. ԳԱՐԵԳՆԻ Բ Ծայ րա գոյն Պատ րիար քի եւ Սր բազ նա գոյն Կա թո ղի կո սի Ա մե նայն Հա յոց	1	1	2014-11-02		none	review	after the rubrics; suggest: decided, no id
+Քսանեւվեցերորդ տարեդարձ օծման Ն. Ս. Օ. Տ. Տ. ԳԱՐԵԳՆԻ Բ Ծայրագոյն Պատրիարքի եւ Սրբազնագոյն Կաթողիկոսի Ամենայն Հայոց	1	1	2025-11-02		none	review	after the rubrics; suggest: decided, no id
 Ը կիր. զկնի Ս. Խաչի	14	14	2013-11-03		position	auto	
+Չորեքտասանե րորդ տա րե դարձ օծ ման Ծայ րա գոյն Պատ րի ար քի եւ Սր բազ նա գոյն Կա թո ղի կո սի Ամե նայն Հա յոց	1	1	2013-11-03		none	review	after the rubrics; suggest: decided, no id
+Քսա նե րորդ տա րե դարձ օծ ման եւ գահակալութեան Ն. Ս. Օ. Տ. Տ. ԳԱՐԵԳՆԻ Բ Ծայ րա գոյն Պատ րիար քի եւ Սր բազ նա գոյն Կա թո ղի կո սի Ա մե նայն Հա յոց	1	1	2019-11-03		none	review	after the rubrics; suggest: decided, no id
+Քսանեւհինգերորդ տարեդարձ օծման Ն. Ս. Օ. Տ. Տ. ԳԱՐԵԳՆԻ Բ Ծայրագոյն Պատրիարքի եւ Սրբազնագոյն Կաթողիկոսի Ամենայն Հայոց	1	1	2024-11-03		none	review	after the rubrics; suggest: decided, no id
 Սրբոցն Ստեփաննոսի Հռով մայ Հայրապետին եւ քահանայիցն, սարկաւագացն եւ ժողովրդոցն	14	14	2013-11-04	stephen_bishop_of_rome	proposed	review	near 0.99; its words 1.00
+Իննեւտասաներորդ տարեդարձ օծման Ն. Ս. Օ. Տ. Տ. ԳԱՐԵԳՆԻ Բ Ծայրագոյն Պատրիարքի եւ Սրբազնագոյն Կաթողիկոսի Ամենայն Հայոց	1	1	2018-11-04		none	review	after the rubrics; suggest: decided, no id
 Սրբոցն Ակիփսիմեայ եպիս կոպոսին, Յովսեփայ քահանային, Այիթալայ սարկաւագին եւ Պղատո նի վկային	14	14	2013-11-05	akepsimas_the_bishop_joseph	proposed	review	near 0.99; its words 1.00
+Ութեւտա սա նե րորդ տա րե դարձ օծ ման Ն. Ս. Օ. Տ. Տ. ԳԱՐԵԳՆԻ Բ Ծայ րա գոյն Պատ րիար քի եւ Սր բազ նա գոյն Կա թո ղի կո սի Ա մե նայն Հա յոց	1	1	2017-11-05		none	review	after the rubrics; suggest: decided, no id
+Քսանչորսերորդ տարեդարձ օծման Ն. Ս. Օ. Տ. Տ. ԳԱՐԵԳՆԻ Բ. Ծայրագոյն Պատրիարքի եւ Սրբազնագոյն Կաթողիկոսի Ամենայն Հայոց	1	1	2023-11-05		none	review	after the rubrics; suggest: decided, no id
+Եօթեւտա սա նե րորդ տա րե դարձ օծ ման Ն. Ս. Օ. Տ. Տ. ԳԱՐԵԳՆԻ Բ Ծայ րա գոյն Պատ րիար քի եւ Սր բազ նա գոյն Կա թո ղի կո սի Ա մե նայն Հա յոց	1	1	2016-11-06		none	review	after the rubrics; suggest: decided, no id
+Քսաներեքերորդ տարեդարձ օծման Ն. Ս. Օ. Տ. Տ. ԳԱՐԵԳՆԻ Բ Ծայրագոյն Պատրիարքի եւ Սրբազնագոյն Կաթողիկոսի Ամենայն Հայոց	1	1	2022-11-06		none	review	after the rubrics; suggest: decided, no id
 Սրբոց հայրապետացն` Մետ րոփանոսի, Աղէքսանդրոսի, Պօղոսի խոստովանողին եւ սրբոց նօտարացն Մարկիանոսի եւ Մարտիրոնի	14	14	2013-11-07	metrophanes_alexander_and_paul	proposed	review	near 0.98; its words 1.00
+Քսանեւութերորդ տարեդարձ օծման Ն. Ս. Օ. Տ. Տ. ԳԱՐԵԳՆԻ Բ Ծայրագոյն Պատրիարքի եւ Սրբազնագոյն Կաթողիկոսի Ամենայն Հայոց	1	1	2027-11-07		none	review	after the rubrics; suggest: decided, no id
 Սր բոց հրեշ տա կա պե տացն` Գաբ րիէ լի, Մի քա յէ լի եւ ա մե նայն երկ նա յին զօ րացն	14	14	2013-11-09	archangels_gabriel_and_michael	proposed	review	near 0.95; its words 1.00
 Թ կիր. զկնի Ս. Խաչի	14	14	2013-11-10		position	auto	
 Սրբոցն Մելիտոսի Անտիո քայ հայրապետին, Մինասայ Եգիպ տացւոյն, միւս Մելիտոսի եպիս կոպոսին, Բուրայ քահանային եւ Շինու սարկաւագին	14	14	2013-11-11	meletius_bishop_of_antioch	proposed	review	near 0.98; its words 1.00

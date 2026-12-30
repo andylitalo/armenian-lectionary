@@ -30,19 +30,52 @@ rubrics":
 - the Remembrance of the Dead, in capitals after the Liturgy («ՅԻՇԱՏԱԿ ՄԵՌԵԼՈՑ», 70 days);
 - a Barekendan, last in the day («Բարեկենդան Յիսնակաց պահոց»; its rubric «…, բայց տօնք
   լինին» is not kept);
-- any other part opening with «Տօն» or «Յիշատակ», cut where a symbol (the moon's phase) or the
-  evening's cue follows without a colon. Swept over the fourteen editions, these are the
-  Remembrance of the Dead on Vartanants Thursday («Յիշատակ մեռելոց եւ տօն ազգային», 14 days)
-  and the national, civil and local days: «Տօն ազգային» (Ascension, the Holy Translators; 28
-  days, 42 with the Vartanants note), «Տօն ազգային եւ եկեղեցական` ի յիշատակ գիւտի
-  նշանագրացն …» (the October Translators, 14), the Catholicos's name day («Տօն
-  անուանակոչութեան Նորին Վեհափառութեան …», on Vartanants Thursday, 14, in three wordings), the transfer and the
-  re-establishment of the Holy See at Etchmiadzin in 1441 (Ascension; 8 days to 2020, then 6),
-  the soldiers of the Great Patriotic and Second World Wars and of Artsakh (May 9; 13, in two
-  wordings), Sardarapat (May 22, 13) and Independence (September 21, 14).
+- a part that opens as a day's observance does: «Տօն …», «Յիշատակ …», «Ոգեկոչումն …», an
+  ordinal anniversary («Քսաներեքերորդ տարեդարձ օծման …»), or the Genocide's anniversary as
+  2013–2015 print it («98-րդ տարելից Մեծի Եղեռնի …»). A running head glued to its start
+  («ՄԱ ՅԻՍ») is dropped, and it is cut where a symbol (the moon's phase), the evening's cue,
+  an office's abbreviation or a reading's citation follows without a colon. Only the last
+  two fire in these editions, cutting the Catholicos's birthdays in 2026 and 2027; the first
+  two are a defensive guard.
+
+Swept over the fourteen editions, these are:
+
+- the Remembrance of the Dead on Vartanants Thursday («Յիշատակ մեռելոց եւ տօն ազգային», 14
+  days);
+- the Genocide's anniversary on April 24, 2013–2015 («98-րդ / 99-րդ / 100րդ տարելից Մեծի
+  Եղեռնի բիւրաւոր նահատակացն մերոց …», 3; the later editions name the martyrs in the heading);
+- the national, civil and local days:
+  - «Տօն ազգային» (Ascension, the Holy Translators; 28 days, 42 with the Vartanants note);
+  - «Տօն ազգային եւ եկեղեցական` ի յիշատակ գիւտի նշանագրացն …» (the October Translators, 14);
+  - the Catholicos's name day («Տօն անուանակոչութեան Նորին Վեհափառութեան …», on Vartanants
+    Thursday, 14, in three wordings);
+  - the anniversary of his consecration («… տարեդարձ օծման …», one November Sunday a year,
+    14, one row each since the ordinal changes);
+  - his birthday (2026-08-19, 2027-08-22);
+  - the transfer and the re-establishment of the Holy See at Etchmiadzin in 1441 (Ascension;
+    8 days to 2020, then 6);
+  - the soldiers of the Great Patriotic and Second World Wars and of Artsakh (May 9; 13, in
+    two wordings);
+  - Sardarapat (May 22, 14);
+  - the proclamation of the Republic of 1918 («Ոգեկոչումն հռչակման Հայաստանի Հանրապետութեան
+    1918 թ», May 28, 14);
+  - Independence (September 21, 14).
 
 A note that names no catalog observance is `none` with "suggest: decided, no id": the
-maintainer decides (section 3).
+maintainer decides (section 3). The Genocide's anniversary is proposed as
+`remembrance_of_the_armenian_genocide`: no catalog form is near its words, but it shares
+«բիւրաւոր նահատակացն» with the id's `source_hy` («Յիշատակ Հայոց ցեղասպանութեան (1915)
+բիւրաւոր նահատակացն»), and the drafter proposes it by name (`NOTE_PROPOSALS`).
+
+What follows the rubrics is otherwise not read, deliberately:
+
+- the day's services and cues («Զկնի Սրբոյ Պատարագի կատարի …», «Կատարի հոգեհանգիստ …»);
+- the moon's phases;
+- local church festivals («Եկեղեցական հանդէս ի վանս …», «Հանդէս ի Ս. Էջմիածին»);
+- the pictures' captions, such as the anniversaries of past Catholicoi or of foundations
+  («… տարելից», «… ամեակ»).
+
+None of these is an observance of the day.
 
 **The fold.** Case folded, «և» as «եւ», a Latin «O» set for «Օ» (2013's «ՏOՆ») as «Օ», and only
 letters kept: spaces (the extracted text breaks a word wherever the print wraps a line,
@@ -94,15 +127,15 @@ the proposals taken (a proposal's id, and no id where a row suggests none).
 
 ## 2. Counts
 
-**The register**: 428 distinct components over 6,089 component-days (`--counts` prints these
+**The register**: 446 distinct components over 6,123 component-days (`--counts` prints these
 tables from the register; `tests/test_see_observance_names.py` holds that this doc shows them).
 
 | match | check | rows | days |
 |---|---|---:|---:|
 | exact | auto | 42 | 576 |
 | fold | auto | 64 | 794 |
-| proposed | review | 106 | 1,059 |
-| none | review | 14 | 137 |
+| proposed | review | 107 | 1,062 |
+| none | review | 31 | 168 |
 | position | auto | 200 | 2,422 |
 | fast | auto | 2 | 1,101 |
 
@@ -111,17 +144,17 @@ proposed.
 
 **The days** (14 editions, 5,113 days):
 
-| | As drafted (`exact`, `fold`) | The register as drafted, proposals taken |
+| | As drafted (`exact`, `fold`, `decided`) | Proposals taken |
 |---|---:|---:|
-| Same set as the default | 3,995 | 5,052 |
-| Differ | 1,118 | 61 |
+| Same set as the default | 3,963 | 5,053 |
+| Differ | 1,150 | 60 |
 | an id added | 2 | 17 |
-| an id dropped | 5 | 6 |
-| a component unresolved | 1,113 | 41 |
-| Dated observance, before its first year | 0 | 0 |
+| an id dropped | 4 | 5 |
+| a component unresolved | 1,146 | 41 |
+| Dated observance, before its first year | 0 | 2 |
 
 As drafted, almost every difference is a component awaiting review (76 to 83 days an edition).
-With the proposals taken, 61 days differ:
+With the proposals taken, 60 days differ:
 
 - **The Remembrance of the Dead on Vartanants Thursday** (14 of the 17 days with an id added,
   one in every edition). Etchmiadzin names «Յիշատակ մեռելոց եւ տօն ազգային» after the day's rubrics;
@@ -136,26 +169,31 @@ With the proposals taken, 61 days differ:
   `gregory_and_nicholas_wonderworkers` and the calendar agrees. So either the serving PR treats
   that id as the same as the two (a stated equivalence, not in the catalog today), or the
   engine's December 5 packing is a question of its own.
-- **Dated observances the calendar does not name** (three days dropped, from their first
-  year): 2015-04-24, whose heading is only «Ի օր Յինանց» (the 2015 edition was printed before
-  the Genocide martyrs' canonization, `oratsoyts.md` §8.8; every later edition names them),
-  and the Pomegranates on 2017-01-01 (a Sunday, «Զ կիր. Յիսնակի» only) and 2018-01-01 (a
-  Monday, «Գ օր Ս. Ծննդեան պահոց» only). No edition names the Pomegranates.
+- **The Pomegranates, which no edition names** (two days dropped, from their first year):
+  2017-01-01 (a Sunday, «Զ կիր. Յիսնակի» only) and 2018-01-01 (a Monday, «Գ օր Ս. Ծննդեան
+  պահոց» only).
+- **The Genocide martyrs** agree on every April 24. 2015's heading is only «Ի օր Յինանց»
+  (the edition was printed before the canonization, `oratsoyts.md` §8.8), but after the
+  rubrics it names «100րդ տարելից Մեծի Եղեռնի …», proposed as the id. The later editions name
+  the martyrs in the heading.
 - **41 days unresolved**: «Կաղանդ, Տարեմուտ» (12 days; the declined form, below),
   «Տօն գիւտի տփոյ Սրբուհւոյ Աստուածածնի» (14, the proposals disagree), «Սկիզբն Յարութեան
   Կիւրակէից» (14) and Etchmiadzin 2018-06-03's caption fragment (1). If «Կաղանդ, Տարեմուտ» is
   decided with no id, its ten days from 2015 on become days the see drops the Pomegranates.
 - The national, civil and local notes change no day once decided with no id, as suggested.
-- **No day before 2015 names a dated observance**, so none is counted apart: 2013-01-01 and
-  2014-01-01 print «Կաղանդ, Տարեմուտ», no longer read as the Pomegranates.
+- **Two days are counted apart as dated**: 2013-04-24 and 2014-04-24, whose anniversary
+  notes («98-րդ», «99-րդ …») name the Genocide martyrs before the engine serves them (2015).
+  The engine's first-year rule governs them. 2013-01-01 and 2014-01-01 print «Կաղանդ,
+  Տարեմուտ», which is no longer read as the Pomegranates.
 
 ## 3. The review queue
 
-120 rows (106 `proposed`, 14 `none`), 1,196 component-days, proposing 90 ids (split on
+138 rows (107 `proposed`, 31 `none`), 1,230 component-days, proposing 90 ids (split on
 « — »). [`see-observance-names-review.md`](see-observance-names-review.md) lists them by kind
 and then by the id proposed, each beside the id's `approved_hy` and `approved_en`, so one
 decision covers every variant; `python dev/see_observance_names.py --decide-kind KIND` marks a
-whole kind decided as proposed, for the maintainer to run after a look.
+whole kind decided as proposed, for the maintainer to run after a look. It refuses `noid`,
+whose rows propose nothing: those are decided one by one in the register.
 
 | kind | | rows | days |
 |---|---|---:|---:|
@@ -164,7 +202,7 @@ whole kind decided as proposed, for the maintainer to run after a look.
 | `begins` | a catalog form begins with it | 3 | 29 |
 | `reordered` | the catalog form's words, reordered | 1 | 1 |
 | `noid` | no id: ambiguous, id-less or declined | 4 | 41 |
-| `notes` | after the rubrics: the new notes | 12 | 124 |
+| `notes` | after the rubrics: the new notes | 30 | 158 |
 
 The `near95` kind differs from a catalog form by an ending, a comma or a joined word («Սրբոյն
 Անտօնի ճգնաւորին» → `hermit_st_anton`, ratio 0.95, its words 1.00), and is the natural first
@@ -183,7 +221,8 @@ Representative rows:
 | «Սրբոցն Կիրակոսի եւ մօրն Յուղիտայի, եւ սրբոյն Վահանայ Գողթնացւոյն եւ սրբոց վկայիցն …» (2) | `cyricus_and_his_mother — vahan_of_goghtn — gordius_polyeuctus_and_grigoris` | ratio 0.98; two other joined rows as runners-up |
 | «Բարեկենդան Յիսնակաց պահոց» (13) | `eve_of_fast_of_advent` | ratio 0.91; the Nisibis and Elijah eves as runners-up |
 | «Յիշատակ մեռելոց եւ տօն ազգային» (14) | `remembrance_of_the_dead` | after the rubrics on Vartanants Thursday; it begins with the catalog's form |
-| «Տօն Անկախութեան» (14) and ten other national, civil or local notes | none | after the rubrics; suggest: decided, no id |
+| «98-րդ տարելից Մեծի Եղեռնի բիւրաւոր նահատակացն մերոց …» (3) | `remembrance_of_the_armenian_genocide` | after the rubrics, April 24, 2013–2015; proposed by name (section 1) |
+| «Տօն Անկախութեան» (14) and 27 other national, civil or local notes | none | after the rubrics; suggest: decided, no id |
 | «Տօն գիւտի տփոյ Սրբուհւոյ Աստուածածնի» (14) | none | the ratio says `discovery_of_the_belt` (0.94), its words `feast_of_the_discovery_of_st_mary_box`: the box (տուփ), not the belt (գօտի), so the ratio alone would be wrong here |
 | «Սկիզբն Յարութեան Կիւրակէից» (14) | none | the first Sunday after Pentecost: "the beginning of the Resurrection Sundays", a note rather than an observance; probably `decided` with no id |
 | «Կաղանդ, Տարեմուտ» (12) | none | the catalog's `source_hy` for the Pomegranates («Կաղանդ. տարեմուտ», sacredtradition.am's Armenian for the day), which the engine declines: the words are the civil New Year's. Etchmiadzin prints them in 2013 and 2014 too, before the engine serves the Pomegranates (2015), and never prints the Pomegranates. Whether they name the Pomegranates is the maintainer's call |
@@ -245,9 +284,10 @@ days). The engine names only `vartan_the_general` there. That row is under revie
 
 With the register decided as proposed, that is the Remembrance of the Dead added on
 Vartanants Thursday, the December 5 day if it is not decided as the engine's two ids, and the
-dated observances on the days the calendar does not name them (2015-04-24, and the
-Pomegranates' January 1 from 2015 on, depending on «Կաղանդ, Տարեմուտ»). Whether a see's
-silence drops a dated observance in its own years is the maintainer's call.
+Pomegranates on the January 1 days the calendar does not name them (2017 and 2018, and the
+other ten from 2015 on if «Կաղանդ, Տարեմուտ» is decided as no id). Whether a see's silence
+drops a dated observance in its own years is the maintainer's call. The Genocide martyrs
+agree on every April 24 from 2015 on.
 
 ## 6. Limits
 
@@ -255,8 +295,8 @@ silence drops a dated observance in its own years is the maintainer's call.
   other abbreviations) and are left to the PR that serves them.
 - A heading cue the list above does not know would carry a rubric into a component; the
   rows were read for this, and `tests/test_see_observance_names.py` holds that no row
-  opens a rubric. A note after the rubrics that opens otherwise than «Տօն», «Յիշատակ» or
-  «Բարեկենդան» is not read.
+  opens a rubric. After the rubrics only the notes section 1 lists are read; an observance
+  printed there in other words would be missed. The fourteen editions were swept for this.
 - The register keeps each component's text, which is a name (decision 15 allows names and
   brief quotes); nothing else of a day is kept.
 

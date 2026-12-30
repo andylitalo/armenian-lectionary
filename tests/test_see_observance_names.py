@@ -113,6 +113,20 @@ class TestNotes(unittest.TestCase):
                                          "Յիշատակ Ե", "Տօն Զ"])
         self.assertEqual(s.day_components(text)[:2], ["Սրբոյն Ա", "Տօն Բ"])
 
+    def test_a_running_head_glued_to_a_note_is_dropped(self):
+        self.assertEqual(s.notes("Սրբոյն Ա: Օրհ. Բ: ՄԱ ՅԻՍ Յիշատակ Գ եւ Դ: Ե"),
+                         ["Յիշատակ Գ եւ Դ"])
+
+    def test_the_genocide_anniversary_and_an_ordinal_anniversary(self):
+        text = ("Սրբոյն Ա: Օրհ. Բ: 98-րդ տա րե լից Մեծի Եղեռնի բիւ րաւոր նահատակացն Գ: "
+                "Քսաներեքերորդ տարեդարձ օծման Դ Ժմտ. Ե: "
+                "Եօթանասունեւհինգերորդ տարեդարձ ծննդեան Զ Ղուկ. 1.39-56): "
+                "Զկնի Է (Քսանեւհինգերորդ տարեդարձ օծման) Ը: Եկեղեցական հանդէս Թ")
+        self.assertEqual(s.notes(text),
+                         ["98-րդ տա րե լից Մեծի Եղեռնի բիւ րաւոր նահատակացն Գ",
+                          "Քսաներեքերորդ տարեդարձ օծման Դ",
+                          "Եօթանասունեւհինգերորդ տարեդարձ ծննդեան Զ"])
+
     def test_a_note_the_heading_holds_is_not_repeated(self):
         self.assertEqual(s.day_components("ԲՈՒՆ ԲԱՐԵԿԵՆԴԱՆ: Օրհ. Ա"), ["ԲՈՒՆ ԲԱՐԵԿԵՆԴԱՆ"])
         self.assertEqual(s.day_components("Բարեկենդան Ա պահոց: Օրհ. Բ"), ["Բարեկենդան Ա պահոց"])
@@ -241,6 +255,14 @@ class TestDraft(unittest.TestCase):
             "after the rubrics; it begins with a catalog form"))
         self.assertNotIn("after", notes["Սրբոյն Միայն"][2])
 
+    def test_the_genocide_anniversary_is_proposed_by_name(self):
+        rows = s.draft_rows(self.seen("Սրբոյն Միայն: Օրհ. Ա: 99-րդ տարելից Մեծի Եղեռնի "
+                                      "բիւրաւոր նահատակացն մերոց Բ"), CATALOG, [])
+        note = next(r for r in rows if r["text"].startswith("99"))
+        self.assertEqual((note["id"], note["match"], note["check"]),
+                         ("remembrance_of_the_armenian_genocide", "proposed", "review"))
+        self.assertEqual(s.kind(note), "notes")
+
     def test_render_round_trips(self):
         rows = s.draft_rows(self.seen("Յիշատակ Յովնանու մարգարէին: Պահք: Օրհ. Ա"), CATALOG, [])
         text = s.render(rows)
@@ -321,6 +343,12 @@ class TestReview(unittest.TestCase):
         self.assertEqual([s.kind(r) for r in self.rows()],
                          ["near95", "near95", "near80", "begins", "reordered", "noid",
                           "notes", "notes", "near80", None])
+
+    def test_a_kind_without_proposals_is_not_decided(self):
+        rows = self.rows()
+        with self.assertRaises(ValueError):
+            s.decide_kind(rows, "noid")
+        self.assertEqual(rows[5]["check"], "review")
 
     def test_decide_kind(self):
         rows = self.rows()
