@@ -125,11 +125,15 @@ DECIDED_CUES = {
                                  "p505.070", "p510.086")},
 }
 
-# Cues a rubric gives for several days, each of which prints its own: declined, with the
-# reason. The cue's lines -> why.
+# Cues not served: declined, with the reason. The cue's lines -> why. A cue a rubric gives
+# for several days, each of which prints its own; a cue sung with a reading the engine does
+# not serve (the maintainer, 2026-12-29), which would otherwise fall to IR-14's Midday.
 DECLINED_CUES = {
     "p458.048-049": "the Nativity octave's rubric («Յայս ութ օրս», p458.045-049) names the "
                     "morning psalm of the eight days; each octave day prints its own cue",
+    "p466.040": "the Bun Barekendan's night-office psalm (Ps 4:7-8), sung before the "
+                "uncited Gospel of the Crucifixion («Աւետարան Խաչելութեան», p466.039-043), "
+                "which is not served; served with it after 3.1.0 (#85)",
 }
 
 # Cues whose sung verse the print gives after the cue's full stop: the cue's lines -> the
