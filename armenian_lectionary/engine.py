@@ -39,6 +39,8 @@ from .non_scripture_readings import NonScriptureReadings
 from .office_gospels import OfficeGospels
 from .psalm_cues import PsalmCues
 from .reading_services import ReadingServices, groups, load_catalog
+from . import sees as _sees
+from .sees import SUPPORTED_SEES, SeeCalendars
 
 DATA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                          "data", "lectionary_data.json")
@@ -4126,6 +4128,283 @@ def _serve_book_names(result: dict) -> dict:
 
 
 # --------------------------------------------------------------------------- #
+# A see's calendar (3.1.0, #171; docs/sources/traditions-design.md)
+#
+# Under ``see``, in a year whose Օրացոյց is held or projected (sees.py), the day follows
+# what that calendar lists: its Liturgy readings set the ``midday`` group, and its fast
+# mark governs ``is_fast``. Everything else stays the print's. The overlay is a post-pass,
+# not a tier: it runs after the psalms and office Gospels are placed (so their items keep
+# their places, decision 18) and before ``Basis``, the alignment and ``ReadingsRefs``.
+# With no ``see`` nothing here runs, and the response is the default's byte for byte
+# (tests/test_sees.py).
+# --------------------------------------------------------------------------- #
+
+_SEES = SeeCalendars.load()
+# A see's name as the Note spells it.
+_SEE_NAMES = {"etchmiadzin": "Etchmiadzin", "antelias": "Antelias",
+              "constantinople": "Constantinople"}
+# Where a calendar misprint is written up, per edition (oratsoyts-errata.md's anchors).
+_ERRATA = "docs/verification/oratsoyts-errata.md"
+
+
+@dataclass
+class _SeeDay:
+    """What the overlay did to a day, for its ``Basis`` entry and its ``Source``."""
+    read: object                     # sees.Reading
+    changes: list
+    classes: list
+    omitted: list
+
+
+def _see_reading(see: str, d: datetime.date):
+    """Where ``d`` is read from under ``see`` (sees.Reading)."""
+    return _SEES.read(see, d, _year_type(d.year))
+
+
+def _misprint_correction(read, cited: str) -> dict:
+    """A calendar misprint's ``correction`` (design section 4, decision 19): the calendar's
+    citation, its page and its edition's errata section. Only in the held year: a projected
+    year gets what is meant, with no correction (decision 4)."""
+    name = _SEE_NAMES.get(read.see, read.see).lower()
+    return {"how": "calendar-misprint", "status": "printed", "as_printed": cited,
+            "lines": [read.line] if read.line else [],
+            "ref": f"{_ERRATA}#{name}-{read.date.year}"}
+
+
+def _midday_slots(items: list) -> tuple:
+    """The default Midday's reading items as slots, each with the items sung before and
+    after it (a psalm, a reading that is not scripture), and the items of a group that
+    holds no reading. A non-reading item belongs to the reading that follows it, or, at
+    the end, to the one before it."""
+    slots, pending = [], []
+    for it in items:
+        if it["type"] == "reading":
+            slots.append({"item": it, "before": pending, "after": []})
+            pending = []
+        else:
+            pending.append(it)
+    if slots:
+        slots[-1]["after"] = pending
+        return slots, []
+    return slots, pending
+
+
+def _calendar_item(index: int, read) -> dict:
+    return {"type": "reading", "index": index, "part": None, "basis": "calendar",
+            "status": "calendar", "rules": [], "lines": [read.line] if read.line else []}
+
+
+def _see_midday(services: list, printed: list, day, read) -> Optional[tuple]:
+    """The Midday the calendar lists: ``(items, new citations)``, or None where the day's
+    list is the default's. Each listed citation is a reading the day already serves (its
+    index, repeated where an earlier office reads it, decision 10) or a new one, indexed
+    after the day's. The default's psalm items keep their places relative to the reading
+    slots the calendar's readings fill (decision 18): a reading fills the slot of the
+    same reading, else of the one it replaces (a span), else the next free slot. A slot
+    left free is dropped where the drop is clear (no rubric beside the citations, decision
+    11), its psalms joining the next slot; beside a rubric it keeps its reading."""
+    group = next((g for g in services if g["id"] == "midday"), None)
+    slots, lead = _midday_slots(group["items"] if group else [])
+    first = {}
+    for k, c in enumerate(printed):
+        first.setdefault(c, k)
+    listed, new = [], []
+    for it in day.items:
+        if it.serve is None:
+            continue
+        index = first.get(it.serve)
+        if index is None:
+            if it.serve not in new:
+                new.append(it.serve)
+            index = len(printed) + new.index(it.serve)
+        replaces = first.get(it.default) if it.default and it.default != it.serve else None
+        listed.append((index, replaces))
+    free = list(range(len(slots)))
+    fill = {}
+    for p, (index, _) in enumerate(listed):
+        s = next((s for s in free if slots[s]["item"]["index"] == index), None)
+        if s is not None:
+            fill[p] = s
+            free.remove(s)
+    for p, (_, replaces) in enumerate(listed):
+        if p in fill or replaces is None:
+            continue
+        s = next((s for s in free if slots[s]["item"]["index"] == replaces), None)
+        if s is not None:
+            fill[p] = s
+            free.remove(s)
+    clear = not day.rubric
+    if clear:
+        for p in range(len(listed)):
+            if p not in fill and free:
+                fill[p] = free.pop(0)
+        carry = []
+        for s, slot in enumerate(slots):
+            if s in free:
+                carry += slot["before"] + slot["after"]
+            else:
+                slot["before"] = carry + slot["before"]
+                carry = []
+        if carry:
+            kept = [s for s in range(len(slots)) if s not in free]
+            if kept:
+                slots[kept[-1]]["after"] = slots[kept[-1]]["after"] + carry
+            else:
+                lead = lead + carry
+    # The filled slots take the listed readings in the calendar's order.
+    assign = dict(zip(sorted(fill.values()), sorted(fill)))
+    tokens = []                       # (listed position or None, slot or None)
+    for s in range(len(slots)):
+        if s in assign:
+            tokens.append((assign[s], s))
+        elif not clear:
+            tokens.append((None, s))
+    for p in range(len(listed)):
+        if p in fill:
+            continue
+        at = next((k + 1 for k in range(len(tokens) - 1, -1, -1)
+                   if tokens[k][0] is not None and tokens[k][0] < p), None)
+        if at is None:
+            at = next((k for k, t in enumerate(tokens) if t[0] is not None and t[0] > p),
+                      len(tokens))
+        tokens.insert(at, (p, None))
+    items = list(lead)
+    for p, s in tokens:
+        slot = slots[s] if s is not None else {"before": [], "after": []}
+        reading = (_calendar_item(listed[p][0], read) if p is not None else slot["item"])
+        items += slot["before"] + [reading] + slot["after"]
+    old = [it["index"] for it in (group["items"] if group else []) if it["type"] == "reading"]
+    now = [it["index"] for it in items if it["type"] == "reading"]
+    if old == now and not new:
+        return None
+    return items, new
+
+
+def _serve_see(result: dict, read, printed: list, corrections: list,
+               language: str) -> tuple:
+    """Apply the calendar's day to ``result``, in place: its fast mark to ``Observances``,
+    its Liturgy list to the ``midday`` group and to ``ReadingsList`` (a reading only the
+    default's Midday read and the calendar drops leaves the list; a new one joins it at the
+    end). Returns ``(printed, corrections, _SeeDay)``, the print-form citations and the
+    corrections of the readings now served. On a day the calendar's list holds a misprint
+    the record gives no meant reading for, the default is served."""
+    day = read.day
+    out = _SeeDay(read, [], [], [])
+    if day is None:
+        return printed, corrections, out
+    out.classes = list(dict.fromkeys(i.klass for i in day.items
+                                     if i.klass in _sees.CHANGE_CLASSES))
+    held = read.status == "held"
+    if day.unmark:
+        obs = result.get("Observances") or []
+        if any(o["id"] in day.unmark and o["is_fast"] for o in obs):
+            result["Observances"] = [dict(o, is_fast=False) if o["id"] in day.unmark else o
+                                     for o in obs]
+            out.changes.append("fast")
+    corrections = list(corrections)
+    first = {}
+    for k, c in enumerate(printed):
+        first.setdefault(c, k)
+    if not day.items:                 # only its fast mark changes anything
+        return printed, corrections, out
+    if day.unresolved:
+        if held:
+            for it in day.items:
+                k = first.get(it.default) if it.serve is None else None
+                if k is not None and it.klass in _sees.MISPRINT_CLASSES and not corrections[k]:
+                    corrections[k] = _misprint_correction(read, it.cited)
+        return printed, corrections, out
+    services = result["Services"]
+    built = _see_midday(services, printed, day, read)
+    if held:
+        for it in day.items:
+            k = first.get(it.serve) if it.serve and it.serve == it.default else None
+            if (k is not None and it.klass in _sees.MISPRINT_CLASSES and it.cited != it.serve
+                    and not corrections[k]):
+                corrections[k] = _misprint_correction(read, it.cited)
+    if built is None:
+        return printed, corrections, out
+    items, new = built
+    group = next((g for g in services if g["id"] == "midday"), None)
+    before = [it["index"] for it in (group["items"] if group else []) if it["type"] == "reading"]
+    if group is None:
+        group = {**_named("services", "midday", language), "hour": None, "items": items}
+        services.insert(_new_group_place(services, "midday"), group)
+    else:
+        group["items"] = items
+    after = {it["index"] for it in items if it["type"] == "reading"}
+    # A default reading the calendar reads otherwise (its span) is replaced, not dropped.
+    replaced = {it.default for it in day.items if it.serve and it.default != it.serve}
+    out.omitted = list(dict.fromkeys(printed[k] for k in before
+                                     if k not in after and printed[k] not in replaced))
+    listed = printed + new
+    read_now = {it["index"] for g in services for it in g["items"] if it["type"] == "reading"}
+    keep = [k for k in range(len(listed)) if k in read_now]
+    remap = {k: n for n, k in enumerate(keep)}
+    for g in services:
+        for it in g["items"]:
+            if it["type"] == "reading":
+                it["index"] = remap[it["index"]]
+    readings = list(result.get("ReadingsList", [])) + [source_citation(c) for c in new]
+    result["ReadingsList"] = [readings[k] for k in keep]
+    corrections = corrections + [None] * len(new)
+    out.changes.insert(0, "readings" if new or len(keep) < len(listed) else "services")
+    return [listed[k] for k in keep], [corrections[k] for k in keep], out
+
+
+def _see_entry(see_day) -> dict:
+    """The day's ``Basis`` entry of ``kind`` ``calendar`` (design section 4)."""
+    read = see_day.read
+    if read.status == "not-held":
+        status = "not-held"
+    elif see_day.changes:
+        status = "projected" if read.status == "projected" else "overrides"
+    elif not read.printed:
+        status = "silent"
+    else:
+        status = "projected" if read.status == "projected" else "agrees"
+    entry = {"kind": "calendar", "see": read.see, "edition": read.edition}
+    if read.status == "projected":
+        entry["year"] = read.date.isoformat()
+    entry.update({"page": read.page, "status": status, "changes": list(see_day.changes),
+                  "classes": list(see_day.classes)})
+    if see_day.omitted:
+        entry["omitted"] = list(see_day.omitted)
+    return entry
+
+
+def _see_source(result: dict, see_day) -> dict:
+    """On a day whose readings the see changed, ``Source`` ``oratsoyts`` and a ``Note``
+    naming the edition and page, with no ``Confidence`` (#161 decision 13, #81 decision
+    23): the tier no longer served the list. Other days keep the tier's."""
+    if "readings" not in see_day.changes:
+        return result
+    read = see_day.read
+    note = (f"The Liturgy's readings are those of the {_SEE_NAMES.get(read.see, read.see)} "
+            f"Օրացոյց for {read.date.year} (PDF page {read.page})")
+    note += (", the held edition of this year's type (Easter date and leap year)."
+             if read.status == "projected" else ".")
+    ordered = {}
+    for key, value in result.items():
+        if key in ("Confidence", "Note"):
+            continue
+        ordered[key] = "oratsoyts" if key == "Source" else value
+        if key == "Source":
+            ordered["Note"] = note
+    return ordered
+
+
+def _with_see(result: dict, see: str) -> dict:
+    """``result`` with ``See`` echoed right after ``Language``."""
+    ordered = {}
+    for key, value in result.items():
+        ordered[key] = value
+        if key == "Language":
+            ordered["See"] = see
+    return ordered
+
+
+# --------------------------------------------------------------------------- #
 # The basis of each reading (3.1.0, #81; docs/sources/basis-design.md)
 #
 # Each Services item says what it rests on: ``rules`` (the inferred rules of any of its
@@ -4212,10 +4491,13 @@ def _items(services: list):
         yield from g["items"]
 
 
-def _rests_on(it: dict, group: Optional[str], items) -> bool:
+def _rests_on(it: dict, group: Optional[str], items, calendar: bool = False) -> bool:
     """Whether item ``it``, of the service ``group``, is among ``_Found.items``. An
-    office Gospel never is: its rules are its own (IR-29 to IR-31)."""
+    office Gospel never is: its rules are its own (IR-29 to IR-31). Nor is an item a see's
+    calendar set (``basis`` ``calendar``), unless ``calendar``: no rule of ours reaches it."""
     if items is None or it["type"] == "office_gospel":
+        return False
+    if it.get("basis") == "calendar" and not calendar:
         return False
     if items == _EVERY_ITEM:
         return True
@@ -4248,14 +4530,24 @@ def _entry_correction(result: dict, corrections: list, it: dict) -> Optional[dic
 
 
 def _serve_basis(result: dict, d: datetime.date, printed: list, entries: list,
-                 corrections: list, language: str) -> Optional[list]:
+                 corrections: list, language: str, see_day=None) -> Optional[list]:
     """Set each ``Services`` item's ``status`` (and the day's rules on the items they
     concern) and return the day's ``Basis``: ``None`` on an install without
-    ``basis_cases.json``, ``[]`` on a day served from the print alone."""
+    ``basis_cases.json``, ``[]`` on a day served from the print alone.
+
+    Under ``see`` (``see_day``, from :func:`_serve_see`), an item the calendar set keeps
+    ``status`` ``calendar`` and ``rules`` ``[]``; a case found for items, all of which the
+    calendar set, is dropped with them; and the calendar's entry comes last."""
     day = _Day(d, tuple(result.get("ObservanceIds") or ()), tuple(printed), result,
                tuple(entries))
     found = [f for finder in _BASIS_FINDERS for f in finder(day)] if _BASIS else []
     services = result["Services"]
+    if see_day is not None:
+        # A case whose items the calendar replaced goes with them (basis-design.md §3).
+        found = [f for f in found if f.items is None
+                 or any(_rests_on(it, g["id"], f.items) for g in services for it in g["items"])
+                 or not any(_rests_on(it, g["id"], f.items, calendar=True)
+                            for g in services for it in g["items"])]
     # The rules a finder names reach the items they concern.
     for f in found:
         rule = _BASIS.cases[f.case]["rule"]
@@ -4269,7 +4561,7 @@ def _serve_basis(result: dict, d: datetime.date, printed: list, entries: list,
     sv_lines = _second_volume_lines(d, day.ids) if _BASIS else ()
     named = {_BASIS.cases[f.case]["rule"] for f in found}
     for it in _items(services):
-        if it["rules"] is None:
+        if it["rules"] is None or it.get("basis") == "calendar":
             continue
         it["rules"].sort(key=rule_number)
         if sv_lines and it["type"] != "office_gospel":
@@ -4285,6 +4577,8 @@ def _serve_basis(result: dict, d: datetime.date, printed: list, entries: list,
         return None
     out = [_BASIS.entry(f.case, language, f.lines, f.observances, f.omitted) for f in found]
     out.sort(key=_BASIS.sort_key)
+    if see_day is not None:
+        out.append(_see_entry(see_day))
     return out
 
 
@@ -4300,7 +4594,7 @@ def _day_heading(day: _Day) -> tuple:
     """The printed heading of the day the first reading item's row stands under: the last
     of its ``lines`` (() where it has none)."""
     for it in _items(day.result["Services"]):
-        if it["type"] == "reading" and it["lines"]:
+        if it["type"] == "reading" and it["lines"] and it.get("basis") != "calendar":
             return tuple(it["lines"][-1:])
     return ()
 
@@ -5338,7 +5632,7 @@ def _serve_joined_days(result: dict, tables=None) -> dict:
 
 
 def compute_armenian_lectionary(target_date: datetime.date,
-                                language: str = "en") -> dict:
+                                language: str = "en", see: Optional[str] = None) -> dict:
     """Return the liturgical day and readings for ``target_date``.
 
     Thin wrapper over :func:`_compute_lectionary` that re-anchors fixed civil-date
@@ -5442,6 +5736,7 @@ def compute_armenian_lectionary(target_date: datetime.date,
         raise ValueError(
             f"unsupported language {language!r}; expected one of "
             f"{', '.join(SUPPORTED_LANGUAGES)}")
+    see = _sees.canonical_see(see)
     if not MIN_YEAR <= target_date.year <= MAX_YEAR:
         raise ValueError(
             f"date {target_date.isoformat()} is outside the supported range "
@@ -5487,13 +5782,20 @@ def compute_armenian_lectionary(target_date: datetime.date,
         result["Services"], printed, result["ObservanceIds"], target_date,
         result["Mode"]["Number"], language)
     corrections = _entry_corrections(entries, len(printed))
+    see_day = None
+    if see is not None:
+        # The see's calendar (#171): after the psalms and office Gospels, before Basis.
+        printed, corrections, see_day = _serve_see(
+            result, _see_reading(see, target_date), printed, corrections, language)
     result["Basis"] = _serve_basis(result, target_date, printed, entries, corrections,
-                                   language)
+                                   language, see_day)
     aligned = _serve_print_alignment(result, printed)
     result["ReadingsRefs"] = _readings_refs(
         [a.citation if a else p for p, a in zip(printed, aligned)], printed, aligned,
         language, corrections)
     result = _serve_book_names(_localize(result, language))
+    if see_day is not None:
+        result = _with_see(_see_source(result, see_day), see)
     # The package version, on every response, so a client of the hosted API can tell which
     # release served it. Imported here, not at module level: the package's __init__
     # imports this module before it sets __version__.

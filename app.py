@@ -12,8 +12,9 @@ from flask import Flask, jsonify, request
 from flask_limiter import Limiter
 
 from armenian_lectionary import (
-    compute_armenian_lectionary, MAX_YEAR, MIN_YEAR, SUPPORTED_LANGUAGES,
+    compute_armenian_lectionary, MAX_YEAR, MIN_YEAR, SUPPORTED_LANGUAGES, SUPPORTED_SEES,
 )
+from armenian_lectionary.sees import canonical_see
 
 # Supported date range: 1924 (the Armenian Church's adoption of the Gregorian calendar)
 # onward, with no upper limit unless LECTIONARY_MAX_YEAR sets one. Both ends are
@@ -83,6 +84,8 @@ def index():
         "query_params": {
             "date": "YYYY-MM-DD (optional; defaults to today)",
             "language": "en (default) or hy for Armenian (optional; alias: lang)",
+            "see": ("etchmiadzin for the Etchmiadzin Օրացոյց's Liturgy readings and fast "
+                    "marks (optional; default: the Տօնացոյց as served)"),
         },
         "supported_range": _SUPPORTED_RANGE,
         "example": "/readings?date=2026-04-05&language=hy"
@@ -126,7 +129,17 @@ def readings():
             "supported_languages": list(SUPPORTED_LANGUAGES),
         }), 400
 
-    result = compute_armenian_lectionary(target_date, language=language)
+    see = request.args.get("see")
+    if see is not None:
+        try:
+            see = canonical_see(see)
+        except ValueError as exc:
+            return jsonify({
+                "error": str(exc),
+                "supported_sees": list(SUPPORTED_SEES),
+            }), 400
+
+    result = compute_armenian_lectionary(target_date, language=language, see=see)
     # Season is an internal tier-provenance label ("which resolution mechanism served
     # this day"), not a liturgical fact about the date, and it isn't derived consistently
     # across tiers yet -- so it stays in the package-level dict for internal/dev use but

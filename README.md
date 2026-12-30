@@ -275,7 +275,10 @@ scripture book names come back in Armenian (`?date=2026-04-05&language=hy` →
 `"ՅԱՐՈՒԹԻՒՆ ՏԵԱՌՆ ՄԵՐՈՅ ՅԻՍՈՒՍԻ ՔՐԻՍՏՈՍԻ (Զատիկ)"`, `"Աւետարան ըստ Յովհաննէսի
 20.1-18"`); provenance fields stay English: every id, `kind`, `case`, `rule`, `status`,
 `about`, `ref`, `lines`, `basis` and `omitted` (whose citations keep the English NKJV heads,
-as `printed` does). `Basis[].text` (since 3.1.0) follows `language`. Example:
+as `printed` does). `Basis[].text` (since 3.1.0) follows `language`.
+`see` is optional (since 3.1.0): `etchmiadzin` serves the Etchmiadzin Օրացոյց's Liturgy
+readings and fast marks ([`see`](#see-a-sees-calendar)); any other value returns HTTP 400
+with `supported_sees`. Example:
 
 ```bash
 curl "https://lectionary.andylitalo.com/readings?date=2026-06-01"
@@ -843,7 +846,7 @@ where the sources disagree. The facts live where they apply:
 |---|---|
 | `lines` | the print's lines the item rests on, as the registers write them (`p546.053-054`): its own line, the rubric that sets its service, its part's rubric, the heading of its day, and on a day the Second Volume lays down, its row. A repeat cites the line it reads again. An office Gospel cites its Ժամագիրք passage (`text_lines`), then the rubric or heading that sets its slot. `[]` only for a reading printed nowhere (1 Samuel 25.1 for the Holy Forefathers, by [IR-21](docs/sources/inferred-rules.md#ir-21)) |
 | `rules` | the inferred rules the item rests on, in any facet: that it is read today, its verses or number, its service or part. `[]` if none |
-| `status` | `printed` (no rule), `inferred` (some rule, or a correction another book settles), `provisional` (a rule the register calls provisional, IR-10 today); the strongest claim of ours wins: `provisional`, then `inferred`, then `printed`. A `see` (#171) will add `calendar` |
+| `status` | `printed` (no rule), `inferred` (some rule, or a correction another book settles), `provisional` (a rule the register calls provisional, IR-10 today); the strongest claim of ours wins: `provisional`, then `inferred`, then `printed`. Under `see` (below), `calendar`: the see's Օրացոյց sets the reading, with `basis` `calendar`, `rules` `[]` and `lines` its page (`E2027:p22`) |
 
 `correction` is `{how, status, as_printed, lines, ref}`: `how` is `misprint` (the print's
 number is a slip, [errata](docs/verification/tonatsooyts-errata.md) §1, and the psalm
@@ -922,6 +925,70 @@ reads the morning's four again (IR-26):
 engine's mechanisms served the list ([Gating](#gating-on-source--confidence)), and
 `Basis` says what the list rests on. The design, its decisions and the alternatives are in
 [`docs/sources/basis-design.md`](docs/sources/basis-design.md).
+
+#### `see`: a see's calendar
+
+A parish reads its see's yearly Օրացոյց, not the Տօնացոյց directly. With `see=etchmiadzin`
+(since 3.1.0; `compute_armenian_lectionary(date, see="etchmiadzin")`) the day follows what
+the Etchmiadzin Օրացոյց lists for it, where we hold an edition: its Liturgy readings, at
+Midday, and its fast mark. Nothing else changes; observance names are not changed in
+3.1.0. With no `see` the response is the default, byte for byte, and has no `See` key.
+
+- **Which years.** The twelve editions with readings (2013–2016, 2019–2020, 2022–2027) are
+  held; 2017 and 2018 are held for their fast marks only. Any other year is read from the
+  held edition of its **year type** (Easter's date and leap year), the nearest one by year,
+  a tie to the more recent: 131 more years of 1924–2532, so 143 years carry the see's
+  readings. The other 464 years' types are in no held edition, and the day is served as
+  the default with a `not-held` entry. The type, not the taregir, because the Օրացոյց
+  follows the Gregorian calendar and the taregir the Julian.
+- **Readings.** The see's list replaces the default's Midday readings, in its order; a
+  psalm keeps its place by the reading slot it is sung at, and none is dropped. A reading
+  the default reads at Midday and the see does not list is dropped (in `omitted`), unless
+  the calendar prints a rubric beside its citations, which keeps it. A reading no other
+  service reads leaves `ReadingsList` and `ReadingsRefs`; a reading the see adds joins
+  their end. A see's item may point at a reading another office of the day already reads
+  (the same `index`), as a repeat does.
+- **Misprints.** A citation the calendar misprints is served as the reading it means. In
+  the held year it carries `correction` `{how: "calendar-misprint", status: "printed",
+  as_printed, lines, ref}` (`as_printed` the calendar's citation, `lines` its page, `ref`
+  the edition's section of [`oratsoyts-errata.md`](docs/verification/oratsoyts-errata.md));
+  a projected year has none. Where the class record gives a misprint no meant reading, the
+  day is served as the default.
+- **Fast marks.** Where the default marks a fast and the see does not (Lazarus Saturday in
+  every edition, and 2013-02-14), the observance's `is_fast` is `false`. A fast the see
+  marks where no observance of the day is one is not served (it waits for
+  `Calendar.is_fast_day`).
+- **`See`**, right after `Language`, echoes the parameter.
+- **`Basis`** ends with one entry of `kind` `calendar` on every day under `see`: `{kind,
+  see, edition, [year], page, status, changes, classes, [omitted]}`. `edition`
+  (`etchmiadzin-2027`) and `page` (the PDF page of the edition) name where the day was
+  read; on a projected day `year` is the full date that edition printed. `status` is
+  `overrides` (a held edition changed something), `projected` (read from another year's
+  edition, changed or not), `agrees` (printed, nothing changed), `silent` (the edition
+  prints no readings that day, and its fast mark changed nothing) or `not-held`. `changes`
+  lists what changed: `readings` (the list), `services` (only where they are read: the
+  see reads a Liturgy where the default has none, or another office's readings again),
+  `fast`. `classes` names the register classes behind it (`practice`, `question`,
+  `oratsoyts-misprint`, `tonatsooyts-misprint`); `omitted` the default's citations the see
+  drops. Where the see changed the readings, the rule cases that placed the dropped
+  readings (IR-14, say) go with them; a psalm's (IR-9) stays.
+- **`Source`** is `oratsoyts` on a day whose readings the see changed, with a `Note`
+  naming the edition and page and no `Confidence`.
+
+`see=etchmiadzin`, 2027-01-01: the edition reads the Nativity fast's third day's set on its
+Friday (`practice`), so the Midday serves Hebrews 12.5-17 and Luke 20.41-21.4 after
+IR-9's psalm, and the calendar entry is `{"kind": "calendar", "see": "etchmiadzin",
+"edition": "etchmiadzin-2027", "page": 22, "status": "overrides", "changes": ["readings"],
+"classes": ["practice"], "omitted": ["Hebrews 13.10-16", "Luke 21.34-38"]}`. 2100-01-01,
+of 2027's type, serves the same with `"status": "projected"` and `"year": "2027-01-01"`.
+
+Over 1924–2532, `see=etchmiadzin` changes the readings on 1,277 days (115 in the held
+years), where they are read on 2,215 more (171), and a fast mark on 165 (15); it drops
+1,543 readings (143). What it serves is the register
+[`docs/sources/oratsoyts-serve.tsv`](docs/sources/oratsoyts-serve.tsv) (citations,
+classes, fast marks and PDF pages; never the publisher's text). The design and its
+decisions are in [`docs/sources/traditions-design.md`](docs/sources/traditions-design.md).
+`antelias` (alias `cilicia`) and `constantinople` are refused until their data ships.
 
 ### Observances: the day as a list, with its marks
 
@@ -1093,7 +1160,7 @@ python -m armenian_lectionary.cli 2026-04-05   # equivalent
 ### Gating on `Source` / `Confidence`
 
 `compute_armenian_lectionary(date)` returns a `dict` and never makes a network call. It
-raises `ValueError` for an unsupported `language`, or for a date before **1924**
+raises `ValueError` for an unsupported `language` or `see`, or for a date before **1924**
 (`MIN_YEAR`; both ends are exported and overridable via `LECTIONARY_MIN_YEAR` /
 `LECTIONARY_MAX_YEAR`, and `REFERENCE_MIN_YEAR`–`REFERENCE_MAX_YEAR`, 2001–2027, name the
 years checked day by day).
@@ -1117,7 +1184,8 @@ rests on, read [`Basis`](#basis-what-each-reading-rests-on) (since 3.1.0).
 - `generative-composite` — two observances on one day, combined by an inferred rule.
 - `algorithmic-estimate` — no readings; not served on any day from 1924 to 2532.
 - `oratsoyts` — a see's Օրացոյց set the day's readings; only under the opt-in `see`
-  parameter (#171, not yet served), so no client that does not ask for a see meets it.
+  parameter (since 3.1.0, [`see`](#see-a-sees-calendar)), so no client that does not ask
+  for a see meets it. Its `Note` names the edition and page, and it has no `Confidence`.
 
 `Confidence`, where present, is `"source-derived"` (the print states it for this year
 type), `"inferred-rule"` (see [How the readings are derived](#how-the-readings-are-derived);
@@ -1159,7 +1227,8 @@ Scales to zero (~$0/month at < 1000 req/day). A custom domain is attached via
 | `armenian_lectionary/reading_services.py` | Which service and part each reading is read in (`Services`). |
 | `armenian_lectionary/non_scripture_readings.py` | The readings the print appoints that are not scripture, and where they are read (`NonScriptureReadings`, and their items in `Services[].items`). |
 | `armenian_lectionary/book_names.py` | The NKJV's English book heads, applied at output. |
-| `armenian_lectionary/data/` | The shipped data, all in the wheel: `lectionary_data.json` (the validated table), `second_volume_cycles.json`, `saint_readings.json` and `saint_schedule.json` (the Second Volume's saints), `observance_catalog.json` and `observance_readings_index.json`, `renamed_ids.json` (the old → new id map), `book_names_hy.json`, and the projections of the registers in `docs/sources/`: `print_citations.json`, `print_alignment.json`, `reading_services.json`, `service_catalog.json`, `non_scripture_readings.json`. |
+| `armenian_lectionary/sees.py` | The `see` parameter: which held Օրացոյց edition a date is read from, and what it lists (`data/see_overrides.json`). |
+| `armenian_lectionary/data/` | The shipped data, all in the wheel: `lectionary_data.json` (the validated table), `second_volume_cycles.json`, `saint_readings.json` and `saint_schedule.json` (the Second Volume's saints), `observance_catalog.json` and `observance_readings_index.json`, `renamed_ids.json` (the old → new id map), `book_names_hy.json`, and the projections of the registers in `docs/sources/`: `print_citations.json`, `print_alignment.json`, `reading_services.json`, `service_catalog.json`, `non_scripture_readings.json`, `see_overrides.json` (the see register `oratsoyts-serve.tsv`). |
 | `app.py` | Flask app (`/readings`, `/health`, `/`); imports the package. |
 | `Dockerfile` | Container image for Cloud Run (`pip install .` + gunicorn). |
 | `dev/` | **Dev-only** tooling: table and catalog builds, audits, the source-correction registries. Not used at runtime; not shipped in the package. |

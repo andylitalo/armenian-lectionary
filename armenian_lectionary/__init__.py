@@ -25,6 +25,7 @@ from .engine import (
     REFERENCE_MAX_YEAR,
     REFERENCE_MIN_YEAR,
     SUPPORTED_LANGUAGES,
+    SUPPORTED_SEES,
 )
 
 __version__ = "3.0.0"
@@ -38,5 +39,6 @@ __all__ = [
     "REFERENCE_MIN_YEAR",
     "REFERENCE_MAX_YEAR",
     "SUPPORTED_LANGUAGES",
+    "SUPPORTED_SEES",
     "__version__",
 ]

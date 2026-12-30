@@ -134,6 +134,17 @@ class TestReadingsAPI(unittest.TestCase):
                 self.assertEqual(first["citation"], "John 20.1-18")
                 self.assertIs(type(first["start_chapter"]), int)
 
+    def test_see_is_served_and_an_unserved_see_is_a_400(self):
+        body = self.client.get("/readings?date=2027-01-01&see=etchmiadzin").get_json()
+        self.assertEqual(body["See"], "etchmiadzin")
+        self.assertEqual(body["Basis"][-1]["edition"], "etchmiadzin-2027")
+        self.assertNotIn("See", self.client.get("/readings?date=2027-01-01").get_json())
+        for see in ("antelias", "cilicia", "rome"):
+            with self.subTest(see=see):
+                response = self.client.get(f"/readings?date=2027-01-01&see={see}")
+                self.assertEqual(response.status_code, 400)
+                self.assertEqual(response.get_json()["supported_sees"], ["etchmiadzin"])
+
 
 if __name__ == "__main__":
     unittest.main()

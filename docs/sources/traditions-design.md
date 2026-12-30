@@ -558,3 +558,42 @@ collated.
 1. **A see's fast mark on a day with no fast observance** (the 56 "see marks a fast" days in
    the twenty editions): not served until PR #16's `Calendar.is_fast_day` lands (section 3,
    Fast marks).
+
+### As built for 3.1.0 (#171): where the build departs
+
+1. **`See` is absent with no `see`,** not null (section 4), so a response without `see` stays
+   byte-identical to the build before it (the brief of #171). Under `see` it follows
+   `Language`.
+2. **The register's `default`, not `index_of`** (section 7): a `reading` row names the
+   default's citation it is or replaces, as the print cites it, not an index. A citation
+   reads the same in every year projected from the edition, where an index depends on the
+   day's other offices. Rows are written for every printed day whose list is not the
+   default's Midday or holds a non-exact class, and `what` adds `edition` (the SHA-256),
+   `printed`, `pages` and `rubric` (no text).
+3. **Names are not built** (section 3, Observance names; decision 2). Matching the
+   calendars' headings to catalog ids exactly reaches few of them: most differ in the
+   calendars' own wording, and no reviewed register from that wording to ids exists. So
+   `changes` never holds `observances` in 3.1.0, and `Observances` changes only by its fast
+   marks.
+4. **A misprint with no meant reading.** Where the class record gives a misprinted citation
+   no reading it stands for, the whole day is served as the default (section 3, "misprint
+   day, default served"), its fast mark still applied, with `status` `agrees` and the class
+   in `classes`. In the held year the misprint's `correction` goes on the default's reading
+   of the same book where exactly one is left unlisted (Isaiah 19.8-19 for 9.8-19, decision
+   19).
+5. **2017 and 2018 are not projected.** They print no readings, so the types list only the
+   twelve editions with readings (143 years, section 8); their fast marks serve in their own
+   years.
+6. **The size, measured** (section 3, Size; `python dev/oratsoyts_serve.py --counts`). Held
+   years: 1,503 printed days, 115 change readings and 171 only services, as estimated; 56
+   are misprint days with the default served (estimated 39), counting the 28 with no meant
+   reading, 21 whose misprint is read as meant with nothing else changed, and 7 that copy
+   the print's misprint; 143 clear drops; 15 fast marks with 2017–2018. Held and projected:
+   1,277 readings, 2,215 services only, 516 misprint days, 1,543 clear drops, 165 fast marks
+   (163 and the two fast-only years).
+7. **`cilicia` is refused** with `antelias`, which is not served yet (section 7's test asks
+   for the alias to be accepted once Antelias ships).
+8. **No alignment rows were added.** Nine see-only spans have none and serve
+   `alignment: null` (section 7, Work first): 1 Kings 7.40-51, Isaiah 1.2-15, 22.15-24,
+   22.20-24, 54.1-14, 63.7-9, Luke 8.49-56, 8.49-57, Romans 8.31-10.4.
+9. **The CLI is unchanged**: the design names only the engine and the API.

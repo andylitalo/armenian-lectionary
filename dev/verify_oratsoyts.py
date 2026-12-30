@@ -276,9 +276,31 @@ class OutOfOrder(ValueError):
     """The edition's printed day numbers disagree with the sequence's dates."""
 
 
+# A text extracted with ``dev/oratsoyts_pdf.py --pages`` opens each PDF page with this line.
+PAGE_MARK = "\f\n"
+# The page mark while the pages are counted: no regex here reads it as space or a letter.
+_PAGE_TOKEN = "\ue000\n"
+
+
 def parse(text: str, year: int) -> list[dict]:
     """One dict per day of ``year``, dated by sequence from Jan 1. Raises
-    ``OutOfOrder`` when more than ``MAX_MISNUMBERED`` days print another number."""
+    ``OutOfOrder`` when more than ``MAX_MISNUMBERED`` days print another number.
+
+    A text with page marks (``dev/oratsoyts_pdf.py --pages``) is parsed with the marks
+    taken out, so the days are as from the plain text, and each day gets ``page``, the
+    PDF page its header is printed on (1-based); ``page`` is ``None`` without marks."""
+    if PAGE_MARK not in text:
+        return _parse(text, year)
+    days = _parse(text.replace(PAGE_MARK, ""), year)
+    paged = _parse(text.replace(PAGE_MARK, _PAGE_TOKEN), year, pages=True)
+    if [d["date"] for d in paged] != [d["date"] for d in days]:
+        raise ValueError("the page marks moved the day headers; extract the text again")
+    for d, p in zip(days, paged):
+        d["page"] = p["page"]
+    return days
+
+
+def _parse(text: str, year: int, pages: bool = False) -> list[dict]:
     text = clean(text)
     heads = list(_DAY.finditer(text))
     heads = heads[_year_start(heads, year):]
@@ -304,7 +326,8 @@ def parse(text: str, year: int) -> list[dict]:
         cut = _RUBRIC.search(head)
         days.append({"date": date, "tone": t1 + t2, "great": bool(m.group(2)),
                      "name": head[: cut.start() if cut else 200].strip(" :"), "text": head.strip(),
-                     "readings": readings, "rubrics": rubrics, "problems": problems})
+                     "readings": readings, "rubrics": rubrics, "problems": problems,
+                     "page": text.count(_PAGE_TOKEN[0], 0, m.start()) if pages else None})
         date += datetime.timedelta(days=1)
     misnumbered = [str(d["date"]) for d in days
                    if any(p.startswith("printed day") for p in d["problems"])]

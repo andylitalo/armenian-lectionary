@@ -12,7 +12,10 @@ can mix the two. A landscape sheet holding two pages side by side (Etchmiadzin
     python dev/oratsoyts_pdf.py ~/church/resources/oratsoyts/Անթիլիաս/*.pdf
 
 writes ``<name>.txt`` beside each PDF (``-o DIR`` writes ``DIR/<name>.txt``
-instead). The PDFs and their text are the publishers' and are never committed.
+instead). With ``--pages`` each PDF page begins with a line holding only a form feed
+(``PAGE_MARK``), which ``dev/verify_oratsoyts.py`` counts to give each day the PDF page
+it is printed on (a landscape sheet is one page). The PDFs and their text are the
+publishers' and are never committed.
 """
 from __future__ import annotations
 
@@ -64,9 +67,15 @@ def _halves(page: fitz.Page) -> list[fitz.Rect | None]:
     return [fitz.Rect(r.x0, r.y0, mid, r.y1), fitz.Rect(mid, r.y0, r.x1, r.y1)]
 
 
-def extract(pdf: Path) -> str:
+# The line that opens each PDF page in a text extracted with ``pages=True``.
+PAGE_MARK = "\f\n"
+
+
+def extract(pdf: Path, pages: bool = False) -> str:
     out = []
     for page in fitz.open(pdf):
+        if pages:
+            out.append(PAGE_MARK)
         for clip in _halves(page):
             lines = [[s["text"] for s in line["spans"]]
                      for block in page.get_text("dict", clip=clip)["blocks"]
@@ -82,10 +91,12 @@ def main() -> None:
     ap.add_argument("pdfs", type=Path, nargs="+")
     ap.add_argument("-o", "--out-dir", type=Path,
                     help="write the text here instead of beside each PDF")
+    ap.add_argument("--pages", action="store_true",
+                    help="open each PDF page with a form-feed line (for dev/oratsoyts_serve.py)")
     args = ap.parse_args()
     for pdf in args.pdfs:
         out = (args.out_dir / pdf.name if args.out_dir else pdf).with_suffix(".txt")
-        out.write_text(extract(pdf), encoding="utf-8")
+        out.write_text(extract(pdf, pages=args.pages), encoding="utf-8")
         print(f"{pdf} -> {out}")
 
 
