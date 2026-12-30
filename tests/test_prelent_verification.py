@@ -74,12 +74,13 @@ class TestTheCohortCanonsAreThePrinted(unittest.TestCase):
 class TestTheSecondVolumeMovesTheCohort(unittest.TestCase):
     """Each case is one Second Volume day row, quoted in the verification document."""
 
-    def _cohort(self, d, *ids, readings_of, confidence="source-derived"):
+    def _cohort(self, d, *ids, readings_of, confidence="source-derived",
+                source="first-volume-cohort"):
         # By observance id, resolved to its current name through the catalog, not by a
         # quoted name: a rename of a canon must not break the claim that the Second
         # Volume moved it here.
         res = _day(d)
-        self.assertEqual(res["Source"], "first-volume-cohort", d)
+        self.assertEqual(res["Source"], source, d)
         self.assertEqual(res["Confidence"], confidence, d)
         for sid in ids:
             self.assertIn(engine._OBSERVANCE_CATALOG[sid]["en"], res["Liturgical Day"], d)
@@ -88,9 +89,13 @@ class TestTheSecondVolumeMovesTheCohort(unittest.TestCase):
     def test_sarkis_joins_the_atomians_when_john_takes_his_saturday(self):
         # Ա p557.021-029 (Easter Mar 22: 2285) and Գ p562.011-018 (Easter Mar 24: 2391,
         # and the January of a leap year with Easter Mar 23: 2008). Բ p560.034-041 prints
-        # the same, but no year of 2001-2532 follows it.
-        for d in (D(2285, 1, 19), D(2008, 1, 21), D(2391, 1, 21)):
-            self._cohort(d, "sarkis", "atom", readings_of="sarkis")
+        # the same, but no year of 2001-2532 follows it. The rows are in the laydown, so
+        # in the year types no cached year has (2285, 2391) the Second Volume's tier
+        # serves them; the cohort serves the same day (tests/test_second_volume_row.py).
+        self._cohort(D(2008, 1, 21), "sarkis", "atom", readings_of="sarkis")
+        for d in (D(2285, 1, 19), D(2391, 1, 21)):
+            self._cohort(d, "sarkis", "atom", readings_of="sarkis",
+                         source="second-volume-cycle")
 
     def test_the_atomians_move_to_the_sukiasians_when_feb_14_is_their_monday(self):
         # Ջ p615.032-035: "14. Բշ. Տեառնընդառաջ։ 15. Գշ. Ատովմեանց, - և Սուքիասանց։

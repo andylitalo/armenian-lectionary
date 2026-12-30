@@ -1185,7 +1185,8 @@ class TestPackedDaysAreNamedByTheYearsSecondVolumeRow(unittest.TestCase):
             served = engine.compute_armenian_lectionary(d)["Liturgical Day"]
             self.assertEqual(pool(served), pool(site), d.isoformat())
             checked += 1
-        self.assertEqual(checked, 282)
+        # 284 since Sahak's January 31 row in section Ն (p603.064-066), on 2004 and 2009.
+        self.assertEqual(checked, 284)
 
 
 class TestDavidAndJamesReadEzekiel34From23(unittest.TestCase):

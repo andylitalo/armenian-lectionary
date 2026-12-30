@@ -17,7 +17,7 @@ keys are those of [`basis-design.md`](basis-design.md) (#81).
 The package serves the 1915 Jerusalem Տօնացոյց, read with the inferred rules the maintainer
 has adopted ([`inferred-rules.md`](inferred-rules.md)). A parish does not read the Տօնացոյց
 directly. It reads its see's yearly Օրացոյց, and the sees differ from the print and from one
-another. The twenty editions differ from the engine on 675 of their 4,384 printed days
+another. The twenty editions differ from the engine on 682 of their 4,384 printed days
 (`oratsoyts.md` §2), and Etchmiadzin differs from itself on December 9 on a Wednesday
 (2015 and 2020 against 2026, `oratsoyts.md` §9.5). The aim, after the Armenian Liturgical
 Companion, is to publish what each authority prints as faithfully as we can, add as little
@@ -171,7 +171,7 @@ An Օրացոյց prints the Liturgy's readings («Ճշ. ընթ.») and nothing 
 | `practice`: the see's own reading | 212 items | the see's reading. Example: Etchmiadzin 2027-01-01 (section 4) |
 | `question`: the print does not settle it | 26 items | the see's reading. Example: the second canon's Gospel on the joined days of Antelias 2020 and 2024 (IR-2, #136) |
 | `numbering`: the same words under another number | 380 items | the engine's citation; not an override |
-| `oratsoyts-misprint`, `tonatsooyts-misprint` | 177 and 44 items | what is meant, with a `calendar-misprint` correction on the reading (decision 9; section 4) |
+| `oratsoyts-misprint`, `tonatsooyts-misprint` | 177 and 51 items | what is meant, with a `calendar-misprint` correction on the reading (decision 9; section 4) |
 | A reading the see's list leaves out | 311 readings, clear (below) | dropped, by the rule below |
 | A reading the see lists at the Liturgy that the default reads in another office, or the see's other order (mostly Eastertide, where the calendar lists the morning's Gospel among the Liturgy's) | 514 days | the see's list and order, repeating an index already read in an earlier office (decided, section 9) |
 | An uncited rubric, alone or beside the citations | — | never turned into a citation or an item, and it drops nothing (decided, section 9) |
@@ -704,10 +704,11 @@ collated.
    `print-serve.tsv` rows are all the rule `excerpt`, read as several readings) stands for all of them,
    so the Holy Forefathers' Genesis 4.1-50.26 and 1 Samuel 15.34-16.13 (IR-21) drop
    nothing; no Օրացոյց row changes. Measured (`--counts`, `supplements`): 241 held days,
-   13 change readings, 3 misprint days served as the default (09-25 and 12-30 copy a
+   12 change readings, 3 misprint days served as the default (09-25 and 12-30 copy a
    Տօնացոյց misprint; 10-26's 2 Timothy 2.3-14 is read as the list's slip for 2.3-10,
-   question 3), 225 unchanged, 5 clear drops (01-21's Gordius, 06-16's Song of Solomon
+   question 3), 226 unchanged, 5 clear drops (01-21's Gordius, 06-16's Song of Solomon
    3.1-4, question 5), 29 whole days and 1 span unserved (05-25's Mark 11.12-25); held and
-   projected, 1,687 days, 91 changing readings, 35 drops, 203 whole days, 7 spans unserved.
-   No fast mark changes. Ten new see spans have alignment rows (item 12). The open
-   questions 2-6 are built as recommended and are pending the maintainer.
+   projected, 1,687 days, 84 changing readings, 35 drops, 203 whole days, 7 spans unserved.
+   No fast mark changes. Nine new see spans have alignment rows (item 12). The open
+   questions 2, 3, 5 and 6 are built as recommended and are pending the maintainer;
+   question 4 is settled for the default (ST-23), so 03-24 agrees.

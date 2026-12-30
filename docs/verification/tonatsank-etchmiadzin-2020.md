@@ -78,7 +78,7 @@ and weekday is the date's, and the tone agrees with the engine's on all 366 days
 text it extracts is the earlier extraction's, line for line.
 
 The classes the register's own citations need, with their evidence, are reviewed by hand in
-[`tonatsank-classes.tsv`](tonatsank-classes.tsv) (15 rows, in `oratsoyts-classes.tsv`'s
+[`tonatsank-classes.tsv`](tonatsank-classes.tsv) (14 rows, in `oratsoyts-classes.tsv`'s
 columns), which the drafter reads before `oratsoyts-classes.tsv`. The register's `service`
 column names every office that reads the engine's reading («morning midday evening» on
 Eastertide's Luke 24.13-35, 2020-04-14). `--write` and `--check` refuse a text with a parse
@@ -101,10 +101,10 @@ offices; every hand-made class used where it says); with `TONATSANK_SOURCE` and
 
 | Exact | Within the engine's | Other order | Disagree |
 |---:|---:|---:|---:|
-| 262 | 48 | 8 | 44 |
+| 263 | 48 | 8 | 43 |
 
-Against the engine's Midday group alone, 269 days are exact, 4 within and 89 differ; 36 of
-the 89 are exact against the whole day, the Holy Week and Fifty Days lists of section 1.
+Against the engine's Midday group alone, 270 days are exact, 4 within and 88 differ; 36 of
+the 88 are exact against the whole day, the Holy Week and Fifty Days lists of section 1.
 
 **Against the Etchmiadzin 2020 Օրացոյց**, which prints readings on 121 days (52 Saturdays,
 52 Sundays and 17 other days):
@@ -123,20 +123,19 @@ see's fast detector (`dev/oratsoyts_serve.py`'s `fast_mark`) gives the same mark
 days, and on February 2 it reads the note on the Catechumens' fast (section 1) as a mark;
 the day's heading has none.
 
-**Citations by class**, as `oratsoyts-cross-edition.md` classes an Օրացոյց's (44 days show
+**Citations by class**, as `oratsoyts-cross-edition.md` classes an Օրացոյց's (43 days show
 a class):
 
 | Class | Citations | Distinct | Of them, on days the Օրացոյց is silent |
 |---|---:|---:|---:|
-| served by the engine as listed | 1,226 | | |
+| served by the engine as listed | 1,227 | | |
 | `numbering` | 26 | 20 | 21 |
 | `practice` | 16 | 15 | 12 |
-| `question` | 1 | 1 | 1 |
 | `tonatsooyts-misprint` | 3 | 3 | 2 |
 | `oratsoyts-misprint` (a slip of the list) | 2 | 2 | 1 |
 
 No difference is shown to be the engine's error by the print, and none changes what the
-default serves. One, Isaiah 7.10-8.10, reopens a question of the print itself (4.3); every other is
+default serves. Every one is
 settled by the print for the engine, follows a recorded decision, or is the Տօնացանկ's own
 reading.
 
@@ -201,18 +200,18 @@ The first six rows apply a convention the calendars already show (Nahum 2.2-7 in
 2026, Job 38.2 and Isaiah 1.2 in every edition): a span is cut to the whole verses the
 print's words cover. The Տօնացանկ applies it at both ends.
 
-### 4.3 A question of the print (1)
+### 4.3 A question of the print, settled (0)
 
-**Isaiah 7.10-8.10** (03-24, the Tuesday of Lent's fifth week). The print reads «Մարգարէ
-Եսայ. Ը. 5. Եւ յաւել տէր. վ. 10. տէր աստուած է» (p469.091-092), and 3.0.0 serves Isaiah
-8.5-10, its number (ST-23 in [`sacredtradition-discrepancies.md`](sacredtradition-discrepancies.md),
-the maintainer, 2026-12-19). But the incipit is 7:10's words, not 8:5's: in the 1895 7:10
+**Isaiah 7.10-8.10** (03-24, the Tuesday of Lent's fifth week) now agrees. The print reads
+«Մարգարէ Եսայ. Ը. 5. Եւ յաւել տէր. վ. 10. տէր աստուած է» (p469.091-092), and 3.0.0 served
+Isaiah 8.5-10, its number. But the incipit is 7:10's words, not 8:5's: in the 1895 7:10
 opens «Եւ յաւել Տէր խօսել ընդ Աքազու», 8:5 «Եւ յաւել եւս խօսել ընդ իս Տէր». The 1967
 Ճաշոց heads the day's reading 7.10, and its words run to 8:10 (PDF p143.025-p144.036, under the Tuesday's heading and the same Midday Մեսեդի as the print), sacredtradition.am
-served 7.10-8.10, and the Տօնացանկ lists 7.10-8.10. Antelias 2020–2025 and Constantinople
-2021 print 8.5-10; Antelias 2026's «Ես 7.10։ 8.10», classed as a broken citation for 8.5-10,
-may be 7.10-8.10. So «Ը. 5» may be the print's misprint for «Է. 10»; the explicit fits
-either reading. Classed `question` (the print does not settle it), and open question 4.
+served 7.10-8.10, and the Տօնացանկ lists 7.10-8.10. The maintainer decided on 2026-12-30
+that «Ը. 5» is the print's misprint for «Է. 10» ([`tonatsooyts-errata.md`](tonatsooyts-errata.md)
+§1; ST-23 in [`sacredtradition-discrepancies.md`](sacredtradition-discrepancies.md), now
+kept), so the default serves 7.10-8.10 and the list's citation is served as listed.
+Antelias 2020–2025 and Constantinople 2021, which print 8.5-10, copy the misprint.
 
 ### 4.4 Misprints
 
@@ -254,19 +253,18 @@ the Օրացոյց lists the same:
   list in the same order, slip included. For `see=etchmiadzin` in 2020 there is nothing to
   choose between them: the Տօնացանկ extends the Օրացոյց to the weekdays and contradicts it
   nowhere.
-- **The weekdays.** Served by the see code as it reads the Օրացոյց (section 6), 225 of the
-  241 days it alone covers serve the default's readings and 13 change them: 10 by its own
-  spans or the question (4.2, 4.3), 05-19 by its own span in a whole-day list's Midday
-  part, and 2 by a drop (4.5). On 3 days a misprint is read as meant: 2 copy a Տօնացոյց
-  misprint the engine already corrects (09-25, 12-30), and 10-26 is the list's own slip
-  (4.4). Its 29 Fifty Days lists are whole days; 05-25's own span is in the evening, which
-  stays the print's.
+- **The weekdays.** Served by the see code as it reads the Օրացոյց (section 6), 226 of the
+  241 days it alone covers serve the default's readings and 12 change them: 9 by its own
+  spans (4.2), 05-19 by its own span in a whole-day list's Midday part, and 2 by a drop
+  (4.5). On 3 days a misprint is read as meant: 2 copy a Տօնացոյց misprint the engine
+  already corrects (09-25, 12-30), and 10-26 is the list's own slip (4.4). Its 29 Fifty
+  Days lists are whole days; 05-25's own span is in the evening, which stays the print's.
 - **The conventions hold.** The weekday spans are the ones the Օրացոյցներ print on Liturgy
   days: the whole verses of the print's span, the incipit after the heading verse, the
   print's own number against the 1895 base. Etchmiadzin's yearly spans (Isaiah 22.20-24,
-  Luke 8.49-56, Romans 8.31-10.4) recur. Of the 48 classed citations, 19 are the print's
+  Luke 8.49-56, Romans 8.31-10.4) recur. Of the 47 classed citations, 19 are the print's
   number against the base (no row needed), 13 are classed by rows of `oratsoyts-classes.tsv`,
-  and 16 by the 15 rows of `tonatsank-classes.tsv`.
+  and 15 by the 14 rows of `tonatsank-classes.tsv`.
 - **Fast marks.** The Տօնացանկ changes no fast mark: its marks are the Օրացոյց's, which
   the see code already serves.
 
@@ -325,21 +323,20 @@ register's `T20` rows):
 
 | Days | Rows | What the see serves |
 |---:|---:|---|
-| 197 | 0 | the default: the list is the default's Midday (194); the print's excerpts by their outer bounds (07-30, item 3); no Midday (04-06, 04-08, item 4) |
+| 198 | 0 | the default: the list is the default's Midday (195); the print's excerpts by their outer bounds (07-30, item 3); no Midday (04-06, 04-08, item 4) |
 | 28 | 168 | the default, from a whole day's list whose Midday part is the default's (the Fifty Days' weekdays 04-20 to 05-29 but 05-19). One of them, 05-25, lists its own Mark 11.12-25 for the evening's 11.12-26: the span is unserved (item 2) |
 | 3 | 8 | the default, a misprint read as meant: 09-25 and 12-30 copy a Տօնացոյց misprint the engine already corrects; 10-26's 2 Timothy 2.3-14 is the list's slip for 2.3-10 (4.4), with the `calendar-misprint` correction in 2020 |
-| 13 | 44 | other readings: the table below, and 05-19 (1 John 3.11-20 for 3.10-20 in a whole day's Midday part; 6 rows) |
+| 12 | 43 | other readings: the table below, and 05-19 (1 John 3.11-20 for 3.10-20 in a whole day's Midday part; 6 rows) |
 
-That is 44 days and 220 rows, and 5 clear drops (01-21's four and 06-16's one). No reading
+That is 43 days and 219 rows, and 5 clear drops (01-21's four and 06-16's one). No reading
 moves between offices and no fast mark changes. Over the held and projected years
-(2020 and six others) the Տօնացանկ's days are 1,687: 91 change readings, 21 are misprint
+(2020 and six others) the Տօնացանկ's days are 1,687: 84 change readings, 21 are misprint
 days, 35 readings drop, 203 are whole days, and 7 spans are unserved.
 
 | Day | Page | What changes | Class |
 |---|---:|---|---|
 | 01-21 | 8 | drops Wisdom 2.23-3.8, Isaiah 16.9-12, 2 Corinthians 5.1-5, Luke 21.12-19 | (drop) |
 | 03-17 | 14 | Job 38.2-39.35 for 38.1-39.35 | `practice` |
-| 03-24 | 14 | Isaiah 7.10-8.10 for 8.5-10 | `question` |
 | 06-11 | 24 | Isaiah 22.20-24 for 22.20-25 | `practice` |
 | 06-16 | 25 | drops Song of Solomon 3.1-4 | (drop) |
 | 07-06 | 27 | Proverbs 1.2-9 for 1.1-9 | `practice` |
@@ -350,7 +347,7 @@ days, 35 readings drop, 203 are whole days, and 7 spans are unserved.
 | 12-03 | 44 | Proverbs 21.15-24 for 21.15-25 | `practice` |
 | 12-10 | 45 | Proverbs 1.2-9 for 1.1-9; Nahum 2.1-6 for 2.1-7 | `practice` |
 
-The ten spans new to the see (Job 38.2-39.35, Isaiah 7.10-8.10, 1 John 3.11-20, Proverbs
+The nine spans new to the see (Job 38.2-39.35, 1 John 3.11-20, Proverbs
 1.2-9, Zephaniah 3.14-17, Mark 11.12-25, Mark 11.15-25, Nahum 2.2-6, Nahum 2.1-6,
 Colossians 3.16-4.4) have alignment rows in `print-alignment.tsv`, mapped by their numbers
 and `confirmed` (design §9, As built, item 12).
@@ -363,7 +360,8 @@ reading does.
 
 ## 7. Open questions for the maintainer
 
-Questions 2 to 6 are built as recommended and are **pending the maintainer**. Each is one
+Questions 2, 3, 5 and 6 are built as recommended and are **pending the maintainer**
+(question 4 is settled, for the default). Each is one
 value to flip, then `python dev/oratsoyts_serve.py --draft DIR --tonatsank T20` and
 `python dev/oratsoyts_serve.py`:
 
@@ -385,14 +383,9 @@ value to flip, then `python dev/oratsoyts_serve.py --draft DIR --tonatsank T20` 
    `["oratsoyts-misprint"]`. To flip: its class in `tonatsank-classes.tsv` back to
    `practice`, then `python dev/tonatsank.py … --write`; 10-26 would then serve 2.3-14 (and
    its 6 projected days).
-4. **Isaiah 7.10-8.10 on Lent's fifth Tuesday** (4.3): the print's incipit and the 1967
-   Ճաշոց support 7:10, its number 8:5. *Recommendation, built:* serve the Տօնացանկ's
-   7.10-8.10 under the see (class `question`), with its alignment row (ISA 7:10-8:10, KJV =
-   NE = 1895), and reopen ST-23 for the default in its own change (a row in
-   `tonatsooyts-errata.md` and `unresolved-conflicts.md`), with the line image read first.
-   *Served effect:* 03-24 (and 6 projected days) serves Isaiah 7.10-8.10 for 8.5-10,
-   `Source: "oratsoyts"`. To flip: add `"03-24"` to `SUPPLEMENTS["T20"]["skip"]`; the day
-   is then the Օրացոյց's silent day, the default.
+4. **Isaiah 7.10-8.10 on Lent's fifth Tuesday** (4.3; decided, 2026-12-30): «Ը. 5» is a
+   misprint for «Է. 10» (`tonatsooyts-errata.md` §1), so the default serves 7.10-8.10 and
+   the list agrees.
 5. **The drops** (01-21, Gordius's four under IR-24; 06-16, Song of Solomon 3.1-4 by
    decision 7, IR-33): the drop rule applies them without review (decision 3).
    *Recommendation, built:* applied as built; both agree with what other calendars print.
@@ -403,7 +396,7 @@ value to flip, then `python dev/oratsoyts_serve.py --draft DIR --tonatsank T20` 
 6. **Editions and projection**: an edition per code, merged per day with the Օրացոյց's for
    2020 (section 6), and projection with Etchmiadzin 2020 to the year type's other years.
    *Recommendation, built:* projected, as decision 4 projects a held edition. *Served
-   effect:* 1,446 days of 1936, 2172, 2240, 2308, 2392 and 2476 read the Տօնացանկ (78 of
+   effect:* 1,446 days of 1936, 2172, 2240, 2308, 2392 and 2476 read the Տօնացանկ (72 of
    them change readings). To flip: `SUPPLEMENTS["T20"]["projects"]` `False`; those days
    are then the Օրացոյց's silent days, the default.
 7. **Record only**: the 1967 Ճաշոց ends both Mark 11 readings at 11:25 (4.2). The print's

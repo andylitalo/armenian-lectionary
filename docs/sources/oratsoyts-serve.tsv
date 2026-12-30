@@ -1513,7 +1513,6 @@ T20	2020-01-21	8	reading	Isaiah 60.8-9	Isaiah 60.8-9	Isaiah 60.8-9
 T20	2020-01-21	8	reading	Hebrews 2.14-18	Hebrews 2.14-18	Hebrews 2.14-18		
 T20	2020-01-21	8	reading	Luke 9.44-48	Luke 9.44-48	Luke 9.44-48		
 T20	2020-03-17	14	reading	Job 38.2-39.35	Job 38.2-39.35	Job 38.1-39.35	practice	begins at the incipit «Ո՞վ է դա» (38:2), after the heading verse, and ends at 39:35, where the print's words end; the engine keeps the print's heading verse (maintainer ruling, print-alignment.tsv). Antelias 2020-2025 print the print's 38.1-39.36
-T20	2020-03-24	14	reading	Isaiah 7.10-8.10	Isaiah 7.10-8.10	Isaiah 8.5-10	question	the print's incipit «Եւ յաւել տէր» is 7:10's words (8:5 opens «Եւ յաւել եւս»), its number «Ը. 5» 8:5 (p469.091-092); the 1967 Ճաշոց heads 7.10 and its words run to 8:10 (PDF p143.025-p144.036), as sacredtradition.am read it (ST-23); Antelias 2020-2025 and Constantinople 2021 print 8.5-10, Antelias 2026 «Ես 7.10։ 8.10»
 T20	2020-04-20	18	reading	Luke 4.31-41	Luke 4.31-41	Luke 4.31-41	numbering	the print's number; the engine serves its 1895 base
 T20	2020-04-20	18	reading	Acts 6.8-7.29	Acts 6.8-7.29	Acts 6.8-7.29		
 T20	2020-04-20	18	reading	James 3.13-4.6	James 3.13-4.6	James 3.13-4.6		

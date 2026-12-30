@@ -1104,6 +1104,7 @@ _SECOND_VOLUME_FEAST_CANONS = {
     "sarkis": ("cohort",),                                          # p464.011-025
     "atom": ("cohort",),                                            # p464.046-059
     "sukiasian": ("cohort",),                                       # p464.060-073
+    "ghevond": ("cohort",),                                         # p465.042-057
     "vartan_the_general": ("table", "E", -52),                      # p465.065-080
     "cyril_of_jerusalem_cyril_and_anna": ("table", "E", -36),       # p468.030-043
     "gregory_the_illuminator_descent": ("table", "E", -15),         # p470.020-042

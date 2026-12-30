@@ -400,17 +400,17 @@ class TestTheTonatsank(unittest.TestCase):
         self.assertEqual(len(ed["printed"]), 362)
 
     def test_a_weekday_reads_the_tonatsank(self):
-        r = c(D(2020, 3, 24), see=SEE)
-        self.assertIn("Isaiah 7.10-8.10", r["ReadingsList"])
-        self.assertNotIn("Isaiah 8.5-10", r["ReadingsList"])
+        r = c(D(2020, 3, 17), see=SEE)
+        self.assertEqual(r["ReadingsList"], ["Job 38.2-39.35"])
         entry = calendar_entry(r)
         self.assertEqual((entry["edition"], entry["page"], entry["status"], entry["classes"]),
-                         (TONATSANK, 14, "overrides", ["question"]))
+                         (TONATSANK, 14, "overrides", ["practice"]))
         self.assertIn("Etchmiadzin Տօնացանկ for 2020 (PDF page 14)", r["Note"])
         lines = [it["lines"] for it in readings_at(r, "midday") if it["basis"] == "calendar"]
         self.assertEqual(lines, [["T2020:p14"]])
-        ref = r["ReadingsRefs"][r["ReadingsList"].index("Isaiah 7.10-8.10")]
-        self.assertIsNotNone(ref["alignment"])
+        self.assertIsNotNone(r["ReadingsRefs"][0]["alignment"])
+        # Lent's fifth Tuesday lists the default's Isaiah 7.10-8.10 (ST-23): it agrees.
+        self.assertEqual(calendar_entry(c(D(2020, 3, 24), see=SEE))["status"], "agrees")
 
     def test_the_oratsoyts_keeps_its_own_days(self):
         # Question 2: where both print, the Օրացոյց's rows serve (in 2020 the two agree).
@@ -486,7 +486,7 @@ class TestTheTonatsank(unittest.TestCase):
         self.assertTrue(serve.projection(rows[:1] + rows[2:]))
 
     def test_a_projected_days_note_names_the_supplement(self):
-        r = c(D(2172, 3, 24), see=SEE)
+        r = c(D(2172, 3, 17), see=SEE)
         self.assertIn("Etchmiadzin Տօնացանկ for 2020 (PDF page 14), which supplements the "
                       "held Օրացոյց of this year's type", r["Note"])
 
@@ -519,11 +519,11 @@ class TestTheTonatsank(unittest.TestCase):
         # Question 6: 2172 is 2020's type (Easter April 12, leap).
         self.assertEqual(engine._SEES.edition_for(SEE, 2172, engine._year_type(2172)),
                          ("projected", f"{SEE}-2020"))
-        r, held = c(D(2172, 3, 24), see=SEE), c(D(2020, 3, 24), see=SEE)
+        r, held = c(D(2172, 3, 17), see=SEE), c(D(2020, 3, 17), see=SEE)
         self.assertEqual(r["ReadingsList"], held["ReadingsList"])
         entry = calendar_entry(r)
         self.assertEqual((entry["status"], entry["edition"], entry["year"]),
-                         ("projected", TONATSANK, "2020-03-24"))
+                         ("projected", TONATSANK, "2020-03-17"))
 
     def test_the_flips(self):
         """Each open question is one value of the supplement: ``fills``, ``projects``,

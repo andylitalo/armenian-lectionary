@@ -170,7 +170,6 @@ NOTES = {
                     "«Քաջալերեաց, դուստր») is read with the Jairus episode; its incipit «նա "
                     "խօսէր» is 8:49, and the Ճաշոց heads the reading «Ը. 49» "
                     "(maintainer, 2026-12-21)",
-    "p469.091-092": "the engine's 7.10-8.4 is dropped (maintainer, 2026-12-19)",
     "p507.026": "a Zohrab-type division: the reading ends inside its 1:23 (errata section 4)",
     "p468.077-078": "a Zohrab-type division (errata section 4); the Ճաշոց heads it «ԽԵ. 17»",
     "p465.002-003": "a Zohrab-type division: «Փութասջիր գալ» closes its 4:8 (errata section 4)",
@@ -221,8 +220,6 @@ _REGION = 45            # lines within which a day's readings count as one prope
 # twice (p545.046-050 and p461.007-012); only the Fathers' Proverbs runs to 21:25.
 OWN_DAY = {
     ("p545.046-047", "Proverbs 21.15-24"): ("fathers_of_egypt_paul",),
-    # The sixth Tuesday of Lent serves one reading, so no other reading places the day.
-    ("p469.091-092", "Isaiah 7.10-8.10"): ("thirtieth_day_of_great_lent",),
     ("p469.036-037", "Job 38.2-40.5"): ("twenty_third_day_of_great_lent",),
     # A half-verse start the source serves as printed (Mark 6.7-13), registered for its
     # partial verse.

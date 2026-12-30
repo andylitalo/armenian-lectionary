@@ -1,7 +1,7 @@
 {
  "meta": {
   "source": "docs/sources/print-serve.tsv (python -m dev.print_pass.serve)",
-  "substitutions": 87
+  "substitutions": 86
  },
  "substitutions": [
   {
@@ -123,14 +123,6 @@
    ],
    "from": "Job 38.2-40.5",
    "to": "Job 38.1-39.35"
-  },
-  {
-   "line": "p469.091-092",
-   "ids": [
-    "thirtieth_day_of_great_lent"
-   ],
-   "from": "Isaiah 7.10-8.10",
-   "to": "Isaiah 8.5-10"
   },
   {
    "line": "p470.004-005",
