@@ -8,9 +8,8 @@ lines, ref}``.
   ``text.MISPRINTS``, which ``print-citations.tsv`` marks ``how`` ``misprint``) or
   ``decided`` (a number its own words disagree with, errata section 4: the ``decided``
   rows of ``print-serve.tsv``);
-- ``status``: ``printed`` where the print's own words settle the number, ``inferred`` where
-  another book settles it or the misprint is inferred (``text.INFERRED_MISPRINTS``,
-  ``serve.INFERRED_DECISIONS``);
+- ``status``: ``printed`` where the print's own words settle the number, as for every
+  misprint, ``inferred`` where another book settles it (``serve.INFERRED_DECISIONS``);
 - ``as_printed``: the citation as printed, ``print-citations.tsv``'s ``citation`` (not
   ``print-serve.tsv``'s ``from``, which is sacredtradition.am's), in the served (NKJV) book
   heads, as ``printed`` is;
@@ -20,8 +19,8 @@ lines, ref}``.
 ``reading-services.tsv``'s ``correction`` cell is ``how status`` on the row of the printed
 line (``cell``); its projection serves the whole object on that row's items
 (``services._value``). A row's line is keyed with the served citation, since one line may
-stand for several (the Holy Forefathers' excerpts): 1 Samuel 25.1, which no line prints, has
-none. The psalm numbers the print gives wrongly (P1-P12) are ``psalms.RENUMBERED``'s, and
+stand for several (the Holy Forefathers' excerpts, inferred rule IR-21, which are no
+correction). The psalm numbers the print gives wrongly (P1-P12) are ``psalms.RENUMBERED``'s, and
 ``psalm_cues.json`` carries their corrections.
 """
 from __future__ import annotations
@@ -34,7 +33,6 @@ from armenian_lectionary.book_names import served_citation
 
 from . import __main__ as cli
 from . import serve
-from .text import INFERRED_MISPRINTS
 
 ERRATA = os.path.join(cli.REPO, "docs", "verification", "tonatsooyts-errata.md")
 _ERRATA_REF = "docs/verification/tonatsooyts-errata.md"
@@ -81,10 +79,9 @@ def corrections() -> dict[tuple[str, str], dict]:
     for r in rows:
         if r["how"] != "misprint":
             continue
-        start = serve._span(r["line"])[0]
         out[(r["line"], r["served"])] = {
             "how": "misprint",
-            "status": "inferred" if start in INFERRED_MISPRINTS else "printed",
+            "status": "printed",
             "as_printed": served_citation(r["citation"]),
             "lines": [r["line"]],
             "ref": REF_MARGIN_SLIP if any(_overlaps(r["line"], s) for s in slips)

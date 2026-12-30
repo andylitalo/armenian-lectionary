@@ -50,7 +50,7 @@ on two leaves bound out of order ([`scan-pages.md`](scan-pages.md)).
 | IR-18 | A feast of the Mother of God on a Saturday, or December 9 on a Monday, Tuesday or Thursday, is read alone | adopted 2026-12-22; changes no reading (521 days in 1924–2532); Constantinople 2021-12-09 reviewed 2026-12-23: an uncited contrary entry, kept because IR-18 rests on the print's structure and Antelias reads the feast alone that day; Antelias 2026-11-21 prints another day's pair before the feast, classed as a misprint |
 | IR-19 | The Conception (December 9) on a Wednesday is read alone, without the Wednesday's pair | adopted 2026-12-23; **withdrawn** 2026-12-27: the maintainer follows the canon's unconditional rubric and Etchmiadzin 2026, which reads the pair; the 88 Wednesdays in 1924–2532 read the pair again, as in 2.2.1; never reuse the number |
 | IR-20 | Palm Sunday's two Song of Songs readings are served as the Ճաշոց's excerpts, not as the printed spans | adopted 2026-12-22; changes the served pieces, not which readings are read (Song 1.1-2.3 and 2.8-6.11 stay `printed`); from the Ճաշոց alone; for the Midday reading against a plain printed span |
-| IR-21 | The Holy Forefathers' Genesis and 1 Samuel readings are served as the Ճաշոց's excerpts, one entry each | adopted 2026-12-23, registering the decisions of 2026-12-11 (Genesis) and 2026-12-18 (1 Samuel); twelve entries, each with `printed` its excerpt, not the print's span; changes nothing served |
+| IR-21 | The Holy Forefathers' Genesis and 1 Samuel readings are served as the Ճաշոց's excerpts, one entry each | adopted 2026-12-23, registering the decisions of 2026-12-11 (Genesis) and 2026-12-18 (1 Samuel); twelve entries, each with `printed` its excerpt, not the print's span; changes nothing served; 1 Samuel restated 2026-12-29: 25.1 is inferred from the Ճաշոց, not a misprint |
 | IR-22 | The Nativity fast's four numbered days are read, in order, on its days that are not a Friday, Saturday or Sunday; a Wednesday December 23 before the first great feast, and a Wednesday, Friday or Sunday December 29 after the last, read the "among the great feasts" sets | adopted 2026-12-23; changes no reading (2,433 days in 1924–2532); Antelias 2020–2026 place the sets the same way |
 | IR-23 | When the First Sunday after the octave falls on the Barekendan of the Catechumens, both Middays are read, the First Sunday's first | adopted 2026-12-23; adds the First Sunday's Midday three (126 days in 1924–2532); served from 3.0.0 as `inferred-rule` |
 | IR-24 | On a day that names Sts. Gordius, Polyeuctus and Grigoris after another canon, both sets are read whole at Midday, the first-named canon's first | adopted 2026-12-23; adds their four (609 days in 1924–2532); for Gordius only, IR-2 stays for the other joined days; served from 3.0.0 as `inferred-rule` |
@@ -62,6 +62,7 @@ on two leaves bound out of order ([`scan-pages.md`](scan-pages.md)).
 | IR-30 | On the Sundays of Lent, Matthew's burial part is 27.57–61, the Bun Barekendan's (the Ժամագիրք prints no Matthew burial) | adopted 2026-12-27; 609 Sundays in 1924–2532 (Easter−21) |
 | IR-31 | Pentecost keeps the Fifty Days' form of the Myrrhbearers' Gospel, the resurrection part | adopted 2026-12-27; 609 Sundays in 1924–2532 (Luke 24.1–12) |
 | IR-32 | The Healing Gospel gives way to any morning Gospel the Տօնացոյց prints for the day, and on the feasts of the Cross (not the Church's); on the dominical feasts it is printed | adopted 2026-12-27 (#128); 13,792 Sundays in 1924–2532 rest on it (610 in 2001–2027): 11,356 (502) on the morning Gospel alone and 2,436 (108) on a feast of the Cross; the item keeps `basis: "rubric"` |
+| IR-33 | A reading the source serves on a day whose print does not give it is kept, unless the print drops it or reads it inside another of the day's readings: the virgins Nune and Mane's Song of Solomon 3.1-4 | adopted 2026-12-22 (the keep-readings rule, `../verification/chashots.md` §1a); registered 2026-12-29; keeps one reading (609 days in 1924–2532, 27 in 2001–2027), served `inferred` from 3.1.0 |
 
 Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
@@ -75,7 +76,8 @@ changes a reading. [IR-27](#ir-27) is proposed,
 not adopted, and records a placement the validated table already serves. [IR-29](#ir-29) to
 [IR-31](#ir-31) choose the Sunday morning office's Myrrhbearers' Gospel, and
 [IR-32](#ir-32) where the Healing Gospel gives way; both are served as `office_gospel`
-items, never as readings, and change no reading.
+items, never as readings, and change no reading. [IR-33](#ir-33) keeps a reading of the
+source's that the print does not give its day.
 
 
 ## Reading order: the order of the offices
@@ -1703,11 +1705,16 @@ reading is excerpted, but names no excerpt. For 1 Samuel it gives one run, 15:34
 - The ten Genesis pieces. The print names none. They are the Ճաշոց's, under one heading
   (printed pp. 168–171; [`../verification/chashots.md`](../verification/chashots.md) §1).
 - The 1 Samuel pieces. The line image reads «ԺԶ. 13» clearly, and 16:13, the close of the
-  anointing of David, does end on the print's last word, «յարիմաթեմ». The reading is taken
-  as 15:34-35 and 25:1, Samuel's death, which ends on the same word. The print's «ԺԶ. 13» is read as the compiler's
-  misprint for 25.1 ([`../verification/tonatsooyts-errata.md`](../verification/tonatsooyts-errata.md)
-  §1). So `1 Samuel 25.1` is the one served citation the print gives nowhere
-  ([`print-citations.tsv`](print-citations.tsv), match `none`).
+  anointing of David, does end on the print's last word, «յարիմաթեմ». The print marks no
+  excerpt here, as it does for Genesis on the same page. The Ճաշոց's 1 Samuel (printed
+  pp. 170–171; [`../verification/chashots.md`](../verification/chashots.md) §1) is an
+  excerpt: it opens «Եւ գնաց Սամուէլ» (15:34) and reads 15:34-35 and then 25:1, Samuel's
+  death, stopping on «յԱրիմաթեմ» inside 25:1, cut before "and David arose". It opens and
+  closes on the print's words, and the print's line is taken to refer to that excerpted
+  reading. So 25:1 is inferred from the Ճաշոց, not printed: `1 Samuel 25.1` is the one served
+  citation the print gives nowhere ([`print-citations.tsv`](print-citations.tsv), match
+  `none`), and its item cites the line of the run it is taken from, p518.016-017
+  (maintainer, 2026-12-29).
 - The shape: one entry per excerpt, as sacredtradition.am serves them, kept when 3.0.0 began
   serving the print's citations.
 
@@ -1716,10 +1723,21 @@ reading is excerpted, but names no excerpt. For 1 Samuel it gives one run, 15:34
 1. Neither reading's pieces are printed (above).
 2. For Genesis the book's own note says the reading is excerpted, and the Ճաշոց's pieces lie
    inside the printed bounds: they open on the print's incipit (4:1) and close on its
-   explicit (50:26). For 1 Samuel the book's evidence is in the errata: the feast names
-   Samuel, not David, among the forefathers (p517.084–091); its readings follow the list in
-   order, and each gives the death of those it names; and on other Old Testament saints'
-   days the print reads the saint's death.
+   explicit (50:26). For 1 Samuel the book's evidence is the feast's own:
+   - it names Samuel, not David, among the forefathers (p517.084–091). Its readings follow
+     the list in order, and each gives the death of those it names: Abel, Adam, Seth, Enos,
+     Noah, Abraham, Isaac, Jacob, Joseph, Aaron, Moses, Joshua and Eleazar. Only Enoch and
+     Melchizedek have another scene, and Scripture records no death for either. Samuel's
+     death is 25:1; 16:1-13 is the anointing of David, whom the feast does not name;
+   - its Epistle and Gospel are about those deaths: Hebrews 11.1-31 says "These all died in
+     faith" (11:13), and Luke 20.34-40 answers that "all live unto him";
+   - on other Old Testament saints' days the print reads the saint's death: David's day
+     «Մահ Դաւթի», 1 Kings 2.1-11 (p548.038–039), and Elisha's his last illness and death,
+     2 Kings 13.14-21 (p512.041–042). It reads David's anointing as king from 2 Samuel 5 on
+     his own day (p548.037), and 1 Samuel 16 nowhere else but 16.12-14 in Pentecost week
+     (p505.019);
+   - every other reading that day closes on the Ճաշոց's last words, some of them inside a
+     verse.
 3. The Ճաշոց prints the pieces; sacredtradition.am serves the same twelve, and Vemkar
    (2019-08-08) reads the same 1 Samuel. **Against:** the Antelias Օրացոյց (2020–2023, 2025)
    prints the print's bounds, Genesis 4.1-50.26 and 1 Samuel 15.34-16.13
@@ -1729,8 +1747,9 @@ reading is excerpted, but names no excerpt. For 1 Samuel it gives one run, 15:34
    «ԺԶ. 13».
 
 So the Genesis pieces clarify a print that says the reading is excerpted, as IR-20's
-morning reading does, and the 1 Samuel pieces rest on a misprint inferred from the print's
-own evidence. The incipit and the last word are the print's in both.
+morning reading does, and the 1 Samuel pieces take the print's run for the Ճաշոց's excerpted
+reading, which the print does not mark. The incipit and the last word are the print's in
+both; 25:1 is the Ճաշոց's, not the print's.
 
 **What the rule decides.** Which verses of the two printed readings are served, and that each
 excerpt is its own entry. It does not add or drop a reading, and it does not change a
@@ -1741,8 +1760,8 @@ the rule: the engine served these twelve before 3.0.0, from the source.
 2001–2027, twelve entries each.
 
 **Applied.** [`print-serve.tsv`](print-serve.tsv): the ten Genesis rows, rule `excerpt`
-(`serve.EXCERPT`); 1 Samuel is a misprint row of `dev/print_pass/text.py`, with 25.1 an alias
-of its line (`services.ALIASES`). [`print-alignment.tsv`](print-alignment.tsv): the ten
+(`serve.EXCERPT`), and the 1 Samuel row (p518.016-017, `1 Samuel 15.34-35`); 25.1, which no
+line prints, is an alias of that line (`services.ALIASES`), so its item cites it. [`print-alignment.tsv`](print-alignment.tsv): the ten
 Genesis rows (p518.008-009), the 1 Samuel row (p518.016-017) and the `1 Samuel 25.1` row,
 `check` `decided`, whose notes name this rule. The [`reading-services.tsv`](reading-services.tsv)
 rows for the two readings name it in their note and `rules` (`services.IR21_EXCERPTS`), and
@@ -1755,7 +1774,9 @@ decision to serve each reading as one entry with several `ranges` and `printed` 
 span, as IR-20 does, would change the shape and not the verses.
 
 **Status.** Adopted by the maintainer, 2026-12-23, registering the serving decided on
-2026-12-11 (Genesis) and 2026-12-18 (1 Samuel).
+2026-12-11 (Genesis) and 2026-12-18 (1 Samuel). 1 Samuel restated 2026-12-29: the print's
+line refers to the Ճաշոց's excerpted reading, and 25:1 is inferred from the Ճաշոց; neither
+end is read as a misprint, and the 25.1 item cites p518.016-017.
 
 ---
 
@@ -2617,3 +2638,57 @@ Myrrhbearers' citation), or where the day's ids meet `healing_yields_to`
   Gospel.
 
 **Status.** Adopted by the maintainer, 2026-12-27 (#128).
+
+## A reading kept beside the print, decided 2026-12-22
+
+<a id="ir-33"></a>
+
+### IR-33. A day's reading the print does not give is kept unless the print drops it
+
+**Rule.** Where the source (sacredtradition.am's validated table, which the engine serves
+before the print pass) reads on a day a reading that the day's print does not give, the
+reading is kept, unless the print drops it or reads it inside another of the day's readings.
+The one such reading served is the virgins Nune and Mane's (`virgins_nune_and_mane`) Song of
+Solomon 3.1-4, read at the Midday after the print's Song of Solomon 8.14 and the Armenian
+addition (served as 9.1-6).
+
+**Why it is not printed.** The day's heading «Երեքշաբաթ. ակ. Սրբոց կուսանացն՝ Նունեայ եւ
+Մանեայ» (p509.019–020) and its Midday («Ճաշու ժամամուտ», p509.022) give one Song of Songs
+reading, «Երգ երգոց Ը. 14. Փախիր եղբօրորդի. վ. 24 …» (p509.024–025): 8:14 and the
+whole addition after it. No line of the day gives 3:1-4, and no rubric drops it. So the
+item cites only the Midday's rubric and the day's heading (p509.022, p509.019), not
+p509.024-025, which prints another reading.
+
+**Printed precedent.** The print drops a source's reading only where it says so or reads it
+already: Palm Sunday's Song 4.16 and 6.9-11 lie inside the printed cento 2.8-6.11
+(p471.058–061) and are not served apart (`print-serve.tsv`, rule `piece`). 3:1-4 lies inside
+no reading of Nune and Mane's day.
+
+**Precedent outside the book.**
+- sacredtradition.am serves 3.1-4 on the day beside 8.14 ([`../verification/sacredtradition-discrepancies.md`](../verification/sacredtradition-discrepancies.md)
+  ST-31).
+- The Ճաշոց reads 3:1-4 on the day, inside its one Song reading: 8:14, then 3:1-4, then the
+  addition's verses 3-6 (Ճաշոց PDF p524.024-054; `../verification/chashots.md` §1a).
+- **Against:** no Օրացոյց compared prints it
+  (`../verification/oratsoyts.md`, "Readings the engine serves at Midday that no calendar
+  prints").
+
+**What the rule decides.** That 3.1-4 is read, at the Midday after the print's reading. It is
+the source's reading, kept; the print's citation governs the Song reading it prints
+(`print-serve.tsv`, p509.024-025, `decided`).
+
+**Applies to.** Every Nune and Mane: 609 days in 1924–2532 and 27 in 2001–2027, one
+reading each.
+
+**Applied.** `dev/print_pass/services.py`: `ALIASES` pairs 3.1-4 with the row of
+p509.024-025, so it takes that row's service, and `KEPT` gives its item IR-33 and only the
+rubric and the day's heading as `lines`. The item is `inferred`, and the day's `Basis` has
+the case `IR-33.nune-and-mane-song` (`basis-cases.tsv`).
+
+**Would confirm or overturn.** An Օրացոյց of a Mother See that prints 3.1-4 for the day, or
+prints the day's Song reading without it; a Տօնացոյց of another edition that cites 3:1-4 on
+the day.
+
+**Status.** Adopted by the maintainer, 2026-12-22, as the keep-readings rule
+(`../verification/chashots.md` §1a: "the source's separate Song of Solomon 3.1-4, kept under
+the keep-readings rule"); registered as IR-33 on 2026-12-29.

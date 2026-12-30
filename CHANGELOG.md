@@ -103,14 +103,14 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   design `docs/sources/basis-design.md`). Every `Services` item, of every type, carries
   `lines` (the print's lines it rests on: its own, its rubrics, its day's heading, and the
   Second Volume row on a day the Second Volume lays down), `rules` (the inferred rules it
-  rests on, in any facet) and `status` (`printed` 1,335,289 items (59,196), `inferred`
-  160,335 (7,113), `provisional` 249 (10)). `correction` gives the print's number where a
+  rests on, in any facet) and `status` (`printed` 1,334,680 items (59,169), `inferred`
+  160,944 (7,140), `provisional` 249 (10)). `correction` gives the print's number where a
   misprint or a decision is served otherwise: misprints on 69,472 reading entries (3,080)
   and 7,308 psalm entries (324), decided numbers on 3,045 (135), and inferred ones, which
-  make the item `inferred`, on 1,827 (81). `Basis` lists the day's cases from
-  `docs/sources/basis-cases.tsv`: 61,137 days (2,700) have one, a `rule` entry on 57,767
-  (2,560), a `print` entry on 4,282 (192) and a `conflict` entry on 4,995 (212); the
-  other 161,297 days (7,161) are served from the print alone, `"Basis": []`. Every
+  make the item `inferred`, on 1,218 (54). `Basis` lists the day's cases from
+  `docs/sources/basis-cases.tsv`: 61,746 days (2,727) have one, a `rule` entry on 58,376
+  (2,587), a `print` entry on 4,282 (192) and a `conflict` entry on 4,995 (212); the
+  other 160,688 days (7,134) are served from the print alone, `"Basis": []`. Every
   adopted inferred rule that bears on a served day is now named on it (but IR-0 and IR-6,
   on which no served day rests), including the eight the response never named: IR-2
   (3,184 days), IR-12 (356), IR-15 (7,917), IR-18 (521), IR-20 and IR-21 (609 each), IR-22
@@ -120,8 +120,8 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   under `language="hy"` every `Basis` entry serves the English `text`, with
   `"text_language": "en"`. Nothing is machine-translated. Every other key of the entry is
   the same in both languages.
-- `docs/sources/basis-cases.tsv`, the register of the cases a `Basis` entry names (67:
-  6 `print`, 44 `rule`, 17 `conflict`), each with its lines, its days in 1924–2532 and its
+- `docs/sources/basis-cases.tsv`, the register of the cases a `Basis` entry names (68:
+  6 `print`, 45 `rule`, 17 `conflict`), each with its lines, its days in 1924–2532 and its
   explanation (English only: its `hy` column is empty in 3.1.0), projected to `armenian_lectionary/data/basis_cases.json` by
   `python -m dev.print_pass.basis` (`--check`, `--counts`, `--days`).
 - `docs/sources/second_volume_feast_rows.tsv`: the Second Volume's printed row for
@@ -129,6 +129,13 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   (237 rows), the rows `Basis` cites that no laydown row holds.
 - `tests/test_basis.py`, and `tests/data/basis_prebuild_digests.json`, the per-year
   digests of the responses before #81 that it holds the stripped responses to.
+- **Inferred rule IR-33**, the keep-readings rule (maintainer, 2026-12-22): a reading the
+  source serves on a day whose print does not give it is kept, unless the print drops it
+  or reads it inside another of the day's readings. It keeps the virgins Nune and Mane's
+  Song of Solomon 3.1-4 (609 days, 27), whose item is now `inferred` with `rules:
+  ["IR-33"]` and cites only the Midday's rubric and the day's heading (p509.022,
+  p509.019), not p509.024-025, which prints 8.14 and the Armenian addition; the day's
+  `Basis` has the case `IR-33.nune-and-mane-song`.
 
 ### Changed
 
@@ -147,6 +154,17 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   IR-14's default. `psalm-cues.tsv` declines it
   (`psalms.DECLINED_CUES`) until that Gospel is served with it, after 3.1.0 (#85). IR-14
   is now on 7,051 items (315) on 2,612 days (117).
+- **The Holy Forefathers' 1 Samuel is IR-21's excerpts, not a misprint** (maintainer,
+  2026-12-29). The print gives one run, «ԺԵ. 34 … վ. ԺԶ. 13. յարիմաթեմ» (p518.016–017), with
+  no excerpt note; its line is taken to refer to the Ճաշոց's excerpted reading, 15.34-35 and
+  25.1, and 25.1 is inferred from the Ճաշոց, not printed. On its 609 days (27):
+  `1 Samuel 15.34-35`'s `correction` is `null` (it was an inferred misprint), and the
+  `1 Samuel 25.1` item cites p518.016-017, its rubric and the day's heading (it cited no
+  line, or only the Second Volume row). Nothing else served changes. The errata's §1 drops
+  the row, so the print has 116 misprinted citations; `text.MISPRINTS` and
+  `INFERRED_MISPRINTS` lose it (the latter is gone: every misprint's correction is
+  `printed`), `serve.EXCERPT` gains the line (a `print-serve.tsv` row, rule `excerpt`), and
+  `print-citations.tsv` matches 15.34-35 to it as `same start`.
 
 ## [3.0.0] — 2026-12-27
 

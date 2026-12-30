@@ -1333,15 +1333,6 @@
   "1 Samuel 15.34-35": [
    {
     "basis": "rubric",
-    "correction": {
-     "as_printed": "1 Samuel 15.34-16.13",
-     "how": "misprint",
-     "lines": [
-      "p518.016-017"
-     ],
-     "ref": "docs/verification/tonatsooyts-errata.md#1-misprints-in-a-citation",
-     "status": "inferred"
-    },
     "hour": null,
     "lines": [
      "p518.016-017",
@@ -1373,7 +1364,11 @@
    {
     "basis": "rubric",
     "hour": null,
-    "lines": [],
+    "lines": [
+     "p518.016-017",
+     "p518.005",
+     "p517.084"
+    ],
     "part": null,
     "rules": [
      "IR-21"
@@ -21791,12 +21786,13 @@
     "basis": "rubric",
     "hour": null,
     "lines": [
-     "p509.024-025",
      "p509.022",
      "p509.019"
     ],
     "part": null,
-    "rules": [],
+    "rules": [
+     "IR-33"
+    ],
     "service": "midday"
    }
   ],
