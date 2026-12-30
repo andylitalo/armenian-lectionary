@@ -1232,21 +1232,6 @@
   "1 Peter 5.1-7": [
    {
     "any": [
-     "john_the_forerunner_baptist"
-    ],
-    "basis": "rubric",
-    "hour": null,
-    "lines": [
-     "p507.078",
-     "p507.071",
-     "p507.063"
-    ],
-    "part": null,
-    "rules": [],
-    "service": "midday"
-   },
-   {
-    "any": [
      "athenogenes_the_bishop_disciples_martyrs"
     ],
     "basis": "rubric",
@@ -1276,12 +1261,28 @@
     "service": "midday"
    },
    {
+    "any": [
+     "gregory_and_nicholas_wonderworkers",
+     "gregory_the_wonderworker"
+    ],
     "basis": "rubric",
     "hour": null,
     "lines": [
      "p544.010",
      "p544.005",
      "p544.001"
+    ],
+    "part": null,
+    "rules": [],
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "lines": [
+     "p507.078",
+     "p507.071",
+     "p507.063"
     ],
     "part": null,
     "rules": [],
@@ -15584,21 +15585,6 @@
   "Malachi 2.5-7": [
    {
     "any": [
-     "athenogenes_the_bishop_disciples_martyrs"
-    ],
-    "basis": "rubric",
-    "hour": null,
-    "lines": [
-     "p517.071-072",
-     "p517.067",
-     "p517.064"
-    ],
-    "part": null,
-    "rules": [],
-    "service": "midday"
-   },
-   {
-    "any": [
      "patriarchs_barlaam_anthimus_irenaeus"
     ],
     "basis": "rubric",
@@ -15613,12 +15599,28 @@
     "service": "midday"
    },
    {
+    "any": [
+     "gregory_and_nicholas_wonderworkers",
+     "gregory_the_wonderworker"
+    ],
     "basis": "rubric",
     "hour": null,
     "lines": [
      "p544.008-009",
      "p544.005",
      "p544.001"
+    ],
+    "part": null,
+    "rules": [],
+    "service": "midday"
+   },
+   {
+    "basis": "rubric",
+    "hour": null,
+    "lines": [
+     "p517.071-072",
+     "p517.067",
+     "p517.064"
     ],
     "part": null,
     "rules": [],
@@ -22325,14 +22327,15 @@
   "Wisdom 10.9-12": [
    {
     "any": [
-     "patriarchs_barlaam_anthimus_irenaeus"
+     "gregory_and_nicholas_wonderworkers",
+     "gregory_the_wonderworker"
     ],
     "basis": "rubric",
     "hour": null,
     "lines": [
-     "p535.041-042",
-     "p535.039",
-     "p535.036"
+     "p544.006-007",
+     "p544.005",
+     "p544.001"
     ],
     "part": null,
     "rules": [],
@@ -22342,9 +22345,9 @@
     "basis": "rubric",
     "hour": null,
     "lines": [
-     "p544.006-007",
-     "p544.005",
-     "p544.001"
+     "p535.041-042",
+     "p535.039",
+     "p535.036"
     ],
     "part": null,
     "rules": [],

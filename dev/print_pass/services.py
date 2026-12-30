@@ -1498,7 +1498,10 @@ def projection(paired: dict) -> dict:
         by_value: dict[str, list] = defaultdict(list)
         for (key, nth), idss in occ[c].items():
             by_value[key].extend((nth, s) for s in idss)
-        for default in sorted(by_value, key=lambda k: (-len(by_value[k]), k)):
+        # The default needs no condition, so a day of OWN_DAYS, which is paired only under
+        # its ids, is never it where another value can be.
+        candidates = [k for k in by_value if not _on_own_day(k)] or list(by_value)
+        for default in sorted(candidates, key=lambda k: (-len(by_value[k]), k)):
             try:
                 out = _rules_for(by_value, default)
                 break
@@ -1546,6 +1549,12 @@ def projection(paired: dict) -> dict:
     extras.sort(key=lambda x: (_ordinal(_start(x["line"])),
                                _ordinal(_start(x["of"])) if "of" in x else 0))
     return {"rules": rules, "extras": extras}
+
+
+def _on_own_day(key: str) -> bool:
+    """True if the assignment ``key`` (``projection``'s JSON) cites a day of ``OWN_DAYS``."""
+    value = json.loads(key)
+    return bool(value) and any(line in OWN_DAYS for line in value.get("lines") or ())
 
 
 def _is_last(readings, after) -> bool:

@@ -195,8 +195,9 @@ WHOLE_DAY_REPLACED = {
                  "... - և Յակովկայ», p568.035-037 and its fellows): " + _IR2),
     "p544.001": (65, {"p545.060": 65}, DECIDED,
                  "Gregory the Wonderworker, named after St. Nicholas of Myra on December 5 "
-                 "in the other four sections («Նիկողայոսի, - եւ Գրիգորի», p559.070-071, "
-                 "p575.024-025, p590.016-017, p605.021-022): Nicholas's set, by " + _IR2),
+                 "in the other four sections, naming Nicholas first («Նիկողայոսի … "
+                 "Գրիգորի», p559.070-071, p575.024-025, p590.016-017, p605.021-022): "
+                 "Nicholas's set, by " + _IR2),
     "p545.060": (108, {"p544.001": 108}, DECIDED,
                  "St. Nicholas of Myra, named after Gregory the Wonderworker on November 25 "
                  "and on December 5 in section Ս («Գրիգորի եւ Նիկողայոսի», p568.018-021, "
@@ -506,6 +507,17 @@ class TestEveryServedReading(unittest.TestCase):
         self.assertEqual(shipped, services.outputs(_days())[services.SERVICES_JSON],
                          "run python -m dev.print_pass.services")
 
+    def test_no_rule_without_a_condition_cites_an_own_day(self):
+        # services.OWN_DAYS: a proper's own day is paired only under its ids, so the rule a
+        # citation applies when no condition holds never cites it.
+        with open(READING_SERVICES_PATH, encoding="utf-8") as f:
+            rules = json.load(f)["rules"]
+        conditions = {"any", "all", "none", "nth", "last"}
+        own = set(services.OWN_DAYS)
+        found = sorted(c for c, rs in rules.items() for r in rs
+                       if not conditions & set(r) and set(r.get("lines") or ()) & own)
+        self.assertEqual(found, [])
+
     def test_the_shipped_rules_give_each_day_its_pairing(self):
         data = ReadingServices.load()
         wrong = []
@@ -596,11 +608,9 @@ class TestEveryServedReading(unittest.TestCase):
     def test_a_joined_id_lists_its_canons_first_named_first(self):
         # names.canons: each canon a printed day of the register, two at least, and the
         # first the one the joined id's own kinds of day read (IR-2: the first-named
-        # canon's readings), itself or through its twin; no other canon is read there.
+        # canon's readings); no other canon is read there.
         register = services.Register()
         pairs = own_days.pairings(_days(), register)
-        twin = {d: how.split()[1] for d, how in own_days.unserved(_days())["ungoverned"].items()
-                if how.startswith("twin ")}
         canons = names.canons()
         own, _ = own_days.own_kinds(pairs, register)
         self.assertEqual(len(canons), 7)
@@ -608,14 +618,13 @@ class TestEveryServedReading(unittest.TestCase):
             with self.subTest(joined):
                 self.assertGreaterEqual(len(days), 2)
                 # Every canon after the first gives the joined id an id to carry, so the
-                # guard sees it replaced (the first is read: Gregory's, p544.001, has no
-                # kind of day of its own and gives none).
+                # guard sees it replaced (the first is the canon read and needs none).
                 for day in days[1:]:
                     self.assertTrue(own_days.canon_ids(own, day, canons), day)
                 self.assertLessEqual(set(days), set(register.blocks))
                 read = {register.rows[i].day for key, p in pairs.items() if joined in key[1]
                         for i in own_days._placed(p)[1]}
-                self.assertIn(twin.get(days[0], days[0]), read)
+                self.assertIn(days[0], read)
                 self.assertFalse(read & set(days[1:]))
 
     def test_the_listed_rows_say_why(self):
