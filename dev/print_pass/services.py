@@ -230,14 +230,19 @@ NOT_READINGS = {
     "p642.023": "the preface's example of how citations are shortened",
 }
 
-# Served citations no line of the print gives (``print-citations.tsv``'s row with no line),
-# read on an alias's line: their items cite no line (#81).
-UNPRINTED = frozenset({"1 Samuel 25.1"})
-
 # Served citations read on a printed line under another reading: citation -> lines.
 ALIASES: dict[str, tuple[str, ...]] = {
     "Song of Solomon 3.1-4": ("p509.024-025",),      # Nune and Mane, kept beside the print's
-    "1 Samuel 25.1": ("p518.016-017",),              # errata section 1: «and 25.1»
+    "1 Samuel 25.1": ("p518.016-017",),              # IR-21: the run's second excerpt
+}
+
+# Served citations the print does not give on their day, kept there by an inferred rule and
+# read beside an alias's line (ALIASES): citation -> the rule. Their items cite the rubric and
+# the day's heading, not the alias's line, which prints another reading (#81).
+KEPT = {
+    # Inferred rule IR-33: the source's Song of Solomon 3.1-4 for the virgins Nune and Mane,
+    # whose print reads only «Ը. 14 … վ. 24» (p509.024-025); the keep-readings rule.
+    "Song of Solomon 3.1-4": "IR-33",
 }
 
 # Rubrics that have a service read again what is printed elsewhere: (rubric line, lines read
@@ -544,9 +549,10 @@ IR20_CENTOS = frozenset({"p471.058-059", "p471.086-087"})
 
 # Inferred rule IR-21 (docs/sources/inferred-rules.md#ir-21): the Holy Forefathers' Genesis
 # «Դ. 1 … վ. Ծ. 26», which the print marks as excerpted without naming the pieces
-# (p518.008-010), and 1 Samuel «ԺԵ. 34 … վ. ԺԶ. 13», read as 15:34-35 and 25:1 (p518.016-017,
-# tonatsooyts-errata.md section 1), are served as the Ճաշոց's excerpts, one entry each. It
-# decides the reading, not its service; the rows' notes name it.
+# (p518.008-010), and 1 Samuel «ԺԵ. 34 … վ. ԺԶ. 13», which the print gives as one run with no
+# such note (p518.016-017), are served as the Ճաշոց's excerpts, one entry each: 1 Samuel's
+# are 15:34-35 and 25:1, which no line prints. It decides the reading, not its service; the
+# rows' notes name it.
 IR21_EXCERPTS = frozenset({"p518.008-009", "p518.016-017"})
 
 
@@ -600,12 +606,18 @@ def item_lines(own: str, rubric: str, part_rubric: str, part: str, day: str) -> 
 
 def row_lines(row: Row, citation: str | None = None) -> list[str]:
     """``item_lines`` of a register row as paired: a repeat cites the line it reads again.
-    A citation no line prints (1 Samuel 25.1, served on the row of its alias,
-    ``citation`` the served one) cites none."""
-    if not row.reread and (citation or row.citation) in UNPRINTED:
-        return []
+    A citation ``KEPT`` on the row of its alias (``citation`` the served one) cites the
+    rubric and the day's heading only: the row's line prints another reading."""
     own = row.repeat_of if row.reread else (row.own or row.line)
+    if not row.reread and (citation or row.citation) in KEPT:
+        own = ""
     return item_lines(own, row.rubric, row.part_rubric, row.part, row.day)
+
+
+def row_rules(row: Row, citation: str | None = None) -> list[str]:
+    """A register row's ``rules`` as paired: a citation ``KEPT`` on it adds its rule."""
+    kept = KEPT.get(citation or row.citation) if not row.reread else None
+    return list(dict.fromkeys((*row.rules, *((kept,) if kept else ()))))
 
 
 def _either(names: list[str]) -> str:
@@ -1278,7 +1290,8 @@ def _value(row: Row | None, citation: str | None = None) -> dict | None:
     if row is None:
         return None
     out = {"service": row.service, "part": row.part or None, "hour": row.hour,
-           "basis": row.basis, "rules": list(row.rules), "lines": row_lines(row, citation)}
+           "basis": row.basis, "rules": row_rules(row, citation),
+           "lines": row_lines(row, citation)}
     if row.correction and not row.reread and citation is not None:
         found = _correction(row, citation)
         if found:

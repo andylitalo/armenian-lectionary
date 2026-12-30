@@ -29,7 +29,7 @@ or `reread`); 796 do in 2001–2027 (16,272 and 718 before #167's psalms, whose 
 items are IR-9's, 2,612, and IR-28's, 609). Eight adopted rules that bear on served days
 carry no mark at all: IR-2 (the joined days), IR-12 (356 days), IR-15 (the Andastan's
 bounds), IR-18 (521), IR-20 and IR-21 (609 each), IR-22 (2,433) and IR-25 (fast marks). The
-117 misprints the print pass corrects (`print-citations.tsv`, `how` `misprint`) and the 12
+116 misprints the print pass corrects (`print-citations.tsv`, `how` `misprint`) and the 12
 psalm numbers it reads as meant (`psalm-cues.tsv`, P1–P12) are marked nowhere in the
 response. #168 adds IR-29 to IR-32: IR-29 to IR-31 show as `basis: "inferred"` on the
 Myrrhbearers' Gospel's `office_gospel` item, and IR-32 only as the Healing Gospel's absence.
@@ -83,9 +83,12 @@ A fact is marked where it lives, using one vocabulary:
   Palm Sunday's John 12.44-50 cites p499.056, where the print gives it, with IR-17 in
   `rules`; IR-9's Nativity-fast psalm cites the cue where the print gives it (Friday's
   p543.082-083), the rubric «ըստ աւուր պատշաճին» (p549.037, the register's cell) and the
-  day's heading (p549.059 on Friday 2027-01-01). `lines` is empty only for a reading
-  printed nowhere. One served citation is, 1 Samuel 25.1 for the Holy Forefathers, and its
-  item rests on IR-21.
+  day's heading (p549.059 on Friday 2027-01-01). A reading the print gives nowhere cites
+  the line of the printed reading it is taken from: the Holy Forefathers' 1 Samuel 25.1,
+  which the Ճաշոց supplies by IR-21, cites p518.016-017, the run it excerpts. A reading
+  kept on a day whose print does not give it cites only its rubric and the day's heading:
+  Nune and Mane's Song of Solomon 3.1-4 (IR-33) cites p509.022 and p509.019, not
+  p509.024-025, which prints another reading. No item's `lines` is empty.
 
   For an `office_gospel` (decided, 2026-12-28): the entry's `text_lines` first (the passage
   as printed), then the Ժամագիրք rubric or heading line that sets the slot. For the Healing
@@ -96,7 +99,7 @@ A fact is marked where it lives, using one vocabulary:
   a research OCR without a reviewed layout and may move by a line or two; they are bare ids,
   since the Ժամագիրք is in the same PDF as the Տօնացոյց (scans 179–452, #168).
 - `rules`: the inferred rules the item rests on, in any facet: that it is read today
-  (IR-1, IR-2, IR-3, IR-4, IR-5, IR-7, IR-9, IR-10, IR-11, IR-22, IR-23, IR-24, IR-29), its
+  (IR-1, IR-2, IR-3, IR-4, IR-5, IR-7, IR-9, IR-10, IR-11, IR-22, IR-23, IR-24, IR-29, IR-33), its
   verses or number (IR-20, IR-21, IR-28, IR-30, IR-31), its service or part (IR-13 to IR-17,
   IR-26). `[]` if none. IR-32 is never on an item: it decides where the Healing Gospel is
   not read, so it is a day's `Basis` entry (below).
@@ -131,9 +134,8 @@ A fact is marked where it lives, using one vocabulary:
   ["p532.012-013"], "ref": "docs/sources/psalm-cues.tsv"}`.
 - `status`: `printed` where the print's own words settle the number, as for P1–P12 (the
   cue's words, or, for P2, P10 and P11, the print's own course of psalms). `inferred` where
-  another book settles it or the misprint is inferred:
-  - Exodus 15.22-27 and 1 Corinthians 1.1-9, settled by the Ճաշոց;
-  - 1 Samuel for the Holy Forefathers, which errata §1 marks "inferred, not seen".
+  another book settles it: Exodus 15.22-27 and 1 Corinthians 1.1-9, settled by the Ճաշոց.
+  Every misprint's is `printed`.
 - `ref`: a repository path with its anchor; for a psalm, the register, whose row the line
   id in `lines` names.
 - **A see's calendar misprint** (#161 decision 9; decided, 2026-12-28): `{how:
@@ -145,7 +147,8 @@ A fact is marked where it lives, using one vocabulary:
 - `OfficeGospels[i].correction` is `null` on every Sunday today: no office Gospel's number
   is corrected.
 
-IR-20 and IR-21 excerpts are rule cases with `about: "citation"`, not corrections. So is
+IR-20 and IR-21 excerpts are rule cases with `about: "citation"`, not corrections (the Holy
+Forefathers' 1 Samuel 15.34-35 has `correction: null`, as each Genesis excerpt has). So is
 IR-28: its cue prints no number, so `Psalms[i].printed`, `Psalms 50.3`, is the rule's number,
 and the entry's `correction` is `null`; the item has `rules: ["IR-28"]`.
 
@@ -561,9 +564,10 @@ The alternatives are kept for the record.
     why the reading is read today. Alternative: only the reading's line and
     rubrics.
 12. **A correction states its own `status`.** `printed` where the print's words settle the
-    number. `inferred` where the Ճաշոց settles it (Exodus 15.22-27, 1 Corinthians 1.1-9) or
-    the misprint is inferred (1 Samuel for the Holy Forefathers), and then the item is
-    `inferred` too. Alternative: every correction `printed`.
+    number. `inferred` where the Ճաշոց settles it (Exodus 15.22-27, 1 Corinthians 1.1-9),
+    and then the item is `inferred` too. Alternative: every correction `printed`. The Holy
+    Forefathers' 1 Samuel, first counted here as an inferred misprint, is IR-21's excerpts
+    and carries no correction (maintainer, 2026-12-29).
 13. **`Basis` keys are stated per `kind`.** A calendar entry keeps #161's `status` values,
     since #161 is decided, and the other kinds use `printed`/`inferred`/`provisional`.
     Alternative: rename one of the two `status` keys.

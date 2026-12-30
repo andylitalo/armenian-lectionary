@@ -170,8 +170,8 @@ An Օրացոյց prints the Liturgy's readings («Ճշ. ընթ.») and nothing 
 |---|---:|---|
 | `practice`: the see's own reading | 212 items | the see's reading. Example: Etchmiadzin 2027-01-01 (section 4) |
 | `question`: the print does not settle it | 26 items | the see's reading. Example: the second canon's Gospel on the joined days of Antelias 2020 and 2024 (IR-2, #136) |
-| `numbering`: the same words under another number | 372 items | the engine's citation; not an override |
-| `oratsoyts-misprint`, `tonatsooyts-misprint` | 177 and 52 items | what is meant, with a `calendar-misprint` correction on the reading (decision 9; section 4) |
+| `numbering`: the same words under another number | 380 items | the engine's citation; not an override |
+| `oratsoyts-misprint`, `tonatsooyts-misprint` | 177 and 44 items | what is meant, with a `calendar-misprint` correction on the reading (decision 9; section 4) |
 | A reading the see's list leaves out | 311 readings, clear (below) | dropped, by the rule below |
 | A reading the see lists at the Liturgy that the default reads in another office, or the see's other order (mostly Eastertide, where the calendar lists the morning's Gospel among the Liturgy's) | 514 days | the see's list and order, repeating an index already read in an earlier office (decided, section 9) |
 | An uncited rubric, alone or beside the citations | — | never turned into a citation or an item, and it drops nothing (decided, section 9) |
@@ -392,7 +392,7 @@ IR-20 and IR-21 (609 each), IR-22 (2,433) and IR-25 (fast marks). #81 closes tha
 - The Ճաշոց: only Jerusalem 1967 (`resources/Ճաշոց Գիրք.pdf`; grabar-ocr book `chashots`,
   live in the labeler). Its machine draft is private and cited by line id only. It has been
   read by hand only on the pages in [`../verification/chashots.md`](../verification/chashots.md)
-  (four differences from the print; IR-17, IR-20 and IR-21 rest partly on it). No other Ճաշոց
+  (five differences from the print; IR-17, IR-20, IR-21 and IR-33 rest partly on it). No other Ճաշոց
   edition is held.
 
 **What it would take.** Another Տօնացոյց printing is grabar-ocr's pipeline again (scan,
