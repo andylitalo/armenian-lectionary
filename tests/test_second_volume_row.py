@@ -383,6 +383,46 @@ class TestPrintedTransfersAndJoinedDays(unittest.TestCase):
             self._assert(D(year, 2, 16), ("atom", "sarkis"), self.ATOM)
             self.assertEqual(D(year, 2, 16), self._kept_once(year, "sarkis"))
 
+    def test_sections_a_b_g_sargis_joins_the_atomians_on_their_monday(self):
+        # Ա p557.021-029, Բ p560.034-041, Գ p562.011-018: John the Forerunner on Sargis's
+        # Saturday, "Mon. Sargis and his son ..., - and the Atomian Generals". Year types
+        # no cached year has: Easter March 22 (2285), March 22 in a leap year, which reads
+        # January from Բ (2972), March 23 (2600) and March 24 (2391).
+        for d in (D(2285, 1, 19), D(2972, 1, 20), D(2600, 1, 20), D(2391, 1, 21)):
+            self._assert(d, ("sarkis", "atom"), self.SARKIS)
+            self.assertEqual(d, self._kept_once(d.year, "sarkis"))
+            self.assertEqual(d, self._kept_once(d.year, "atom"))
+
+    def test_section_j_the_atomians_join_the_sukiasians_on_their_tuesday(self):
+        # Ջ p615.032-035: "14. Mon. The Presentation. 15. Tue. The Atomians, - and the
+        # Sukiasians." 2028 is a leap year with Easter April 16, which reads February
+        # from Ջ.
+        self._assert(D(2028, 2, 15), ("atom", "sukiasian"), self.ATOM)
+        self.assertEqual(D(2028, 2, 15), self._kept_once(2028, "atom"))
+        self.assertEqual(D(2028, 2, 15), self._kept_once(2028, "sukiasian"))
+
+    def test_the_cohort_rows_are_cited_where_the_ladder_already_serves_them(self):
+        """The rows added 2026-12-30 change no reading: where a lower tier serves the day
+        as printed, the day keeps its Source and its items cite the row's lines."""
+        cases = {
+            D(2008, 1, 21): ("p562.015", "p562.016", "p562.017", "p562.018"),  # Գ
+            D(2023, 2, 6): ("p597.046", "p597.047", "p597.048"),               # Ճ
+            D(2023, 2, 13): ("p597.049",),                                     # Ճ
+            D(2039, 2, 7): ("p599.042", "p599.043"),                           # Մ
+            D(2017, 2, 13): ("p613.004",),                                     # Պ
+            D(2022, 2, 15): ("p615.033", "p615.034", "p615.035"),              # Ջ
+            D(2009, 1, 31): ("p603.064", "p603.065", "p603.066"),              # Ն
+        }
+        for d, lines in cases.items():
+            with self.subTest(date=d.isoformat()):
+                served = engine.compute_armenian_lectionary(d)
+                self.assertNotEqual(SOURCE, served["Source"])
+                items = [it for g in served["Services"] for it in g["items"]
+                         if it["type"] != "office_gospel"]
+                self.assertTrue(items)
+                for it in items:
+                    self.assertTrue(set(lines) <= set(it["lines"]), it)
+
     def test_section_r_the_pit_moves_and_the_annunciation_stands_alone(self):
         # Ր p628.017-025 (Easter April 22, both parities; printed "7. Sat." for the
         # 17th): Cyril with the patriarchs John on March 17, the Descent into the Pit on
