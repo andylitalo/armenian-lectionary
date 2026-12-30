@@ -374,7 +374,7 @@ governs, and its item key `rules` (a list, in place of the reserved `rule`;
 1924–2532 carry `Confidence: "inferred-rule"` (45 in 2001–2027). Of the reading and
 non-scripture items, `Services` marks 33,478 `office_items` (IR-13), 6,442 `default` (IR-14)
 and 3,426 `inferred` (IR-16, IR-17, IR-26); of the psalm items (#167), 12,772
-`office_items`, 1,218 `default` and 3,221 `inferred` (IR-9, IR-28). 18,011 of 222,434 days
+`office_items`, 609 `default` and 3,221 `inferred` (IR-9, IR-28). 18,011 of 222,434 days
 (8.1%) carry some mark (16,272 before the psalms). Several rules carry none yet: IR-2 (the
 joined days), IR-12 (356 days), IR-15 (the Andastan's bounds), IR-18 (521),
 IR-20 and IR-21 (609 each), IR-22 (2,433) and IR-25 (fast marks). #81 closes that gap.

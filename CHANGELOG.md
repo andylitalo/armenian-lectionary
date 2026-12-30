@@ -20,7 +20,7 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
 
 - **Skip a `Services` item whose `type` you do not know.** A client that loops over
   `items` and assumes every item is a `reading` or a `non_scripture_reading` breaks: most
-  days now have `psalm` items, 475,879 in all (21,097).
+  days now have `psalm` items, 475,270 in all (21,070).
 - **`Psalms` is a new top-level list**, `[]` on a day that sings none. Its entries have
   `ReadingsRefs`' keys, with `kind` `psalm` or `mesedi`, plus `extent` and `cue`. They are
   not readings: do not persist them as `Reading` rows.
@@ -59,14 +59,14 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
 - `docs/sources/reading-cycles.md`, the reading cycles (#147), and inferred rule IR-27, proposed; nothing served changes.
 - `dev/reading_cycle_coverage.py`, and in `reading-cycles.md` the coverage it measures (the share of served readings in a series per season, and the skipped passages no day reads) and each interval's length as the Second Volume prints it per year letter (#147); nothing served changes.
 - `Psalms` and the `psalm` item (README, "`Psalms`: the psalms sung in each service").
-  Psalm items per service: Midday 320,058 (14,190), evening 75,516 (3,348), morning
+  Psalm items per service: Midday 319,449 (14,163), evening 75,516 (3,348), morning
   42,547 (1,885), the absolution of penitents 12,180 (540), night 9,744 (432), the
   lamplighting 5,481 (243), the Crucifixion 4,872 (216), the Burial 1,827 (81), the
   washing of feet 1,218 (54), the elevation of the Cross 1,218 (54), the blessings of water
   and of grapes 609 (27) each.
 - `docs/sources/psalm-cues.tsv`, the register of the print's psalm and Մեսեդի cues (896
   rows), and its projection `armenian_lectionary/data/psalm_cues.json` (`python -m
-  dev.print_pass.psalms`, `--check`): 793 entries, of which 758 are sung on some day. 31
+  dev.print_pass.psalms`, `--check`): 792 entries, of which 757 are sung on some day. 31
   are placed nowhere, 29 Մեսեդի and 2 psalms of printed days whose own service reads
   nothing there; 4 are placed only on printed days no kind of day is paired with. 9 are
   served with `check` `review`: 6 at Ps 37:22, whose Nor Ejmiatsin start no neighbour
@@ -104,7 +104,7 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   `lines` (the print's lines it rests on: its own, its rubrics, its day's heading, and the
   Second Volume row on a day the Second Volume lays down), `rules` (the inferred rules it
   rests on, in any facet) and `status` (`printed` 1,335,289 items (59,196), `inferred`
-  160,944 (7,140), `provisional` 249 (10)). `correction` gives the print's number where a
+  160,335 (7,113), `provisional` 249 (10)). `correction` gives the print's number where a
   misprint or a decision is served otherwise: misprints on 69,472 reading entries (3,080)
   and 7,308 psalm entries (324), decided numbers on 3,045 (135), and inferred ones, which
   make the item `inferred`, on 1,827 (81). `Basis` lists the day's cases from
@@ -139,6 +139,14 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   `non-scripture-readings.tsv` gains `rules`. `reading_services.json`,
   `non_scripture_readings.json`, `office_gospels.json` and `psalm_cues.json` carry each
   item's `rules`, `lines` and correction.
+- The Bun Barekendan no longer sings Ps 4:7-8 «Նշանեցաւ» (p466.040) at the head of its
+  Midday (609 days, 27). The print gives it before the uncited Gospel of the Crucifixion
+  (p466.039–043), which is not served, and names no service there; the night office is
+  inferred from the Kanonaglukh before it (p466.020) and the Blessing «Ահ.» after it
+  (p466.044). With no night reading to be sung with, it had fallen to the Midday by
+  IR-14's default. `psalm-cues.tsv` declines it
+  (`psalms.DECLINED_CUES`) until that Gospel is served with it, after 3.1.0 (#85). IR-14
+  is now on 7,051 items (315) on 2,612 days (117).
 
 ### Fixed
 

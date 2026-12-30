@@ -31,8 +31,10 @@ BASIS_CASES_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dat
                                 "basis_cases.json")
 
 # A served print line id: ``p546.005``, a range on one page ``p546.053-054``, or across pages
-# ``p474.093-p475.001`` (the 1915 PDF's scans; the Ժամագիրք's research-OCR ids alike).
-LINE_ID = r"p\d{3}\.\d{3}(-(p\d{3}\.)?\d{3})?"
+# ``p474.093-p475.001`` (the 1915 PDF's scans; the Ժամագիրք's research-OCR ids alike). A
+# range names its second page only where it is another page (not ``p546.053-p546.054``).
+# Its named group ``page`` means it can be embedded only once in a larger pattern.
+LINE_ID = r"p(?P<page>\d{3})\.\d{3}(?:-(?:(?!p(?P=page)\.)p\d{3}\.)?\d{3})?"
 
 # The order of the kinds in ``Basis``.
 KINDS = ("print", "rule", "conflict", "calendar")

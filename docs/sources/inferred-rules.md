@@ -1169,7 +1169,14 @@ before it would also be `midday` (`rule` `default`). No row is labelled that way
 
 **Applied.** `dev/print_pass/services.py` (`_LITURGY`, `_State.clear`): 12 register rows
 with `rule` `default`, no `rubric` and the note «inferred rule IR-14: the service»: p525.058–065 (4) and p549.043–063 (8). 2,612 days and
-6,442 entries in 1924–2532; 117 days and 288 entries in 2001–2027.
+6,442 entries in 1924–2532; 117 days and 288 entries in 2001–2027. A psalm row takes its
+service from its day the same way: one, p525.057–058, sung before that day's readings (609
+items, 27), so IR-14 is on 7,051 items (315), on the same 2,612 days (117). The Bun
+Barekendan's psalm «Նշանեցաւ» (p466.040) is printed before the uncited Gospel of the
+Crucifixion (p466.039–043), with no service named; it is the night office's by inference,
+after the Kanonaglukh (p466.020) and before the Blessing «Ահ.» (p466.044). With no night
+reading served, it fell to the Midday by this default. It is declined until that Gospel is served, after 3.1.0 (#85; the
+maintainer, 2026-12-29).
 
 **Would confirm or overturn.** The Ճաշոց for these days, once it is read; an Օրացոյց that
 heads the services of a day of the Fast of the Nativity and Theophany.
