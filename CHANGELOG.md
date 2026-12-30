@@ -11,9 +11,10 @@ type `psalm` in its `Services` group, at its printed place, pointing into a new 
 `Psalms`. It serves the Sunday office Gospels (#85, #128), and it says what each reading
 rests on (#81): every `Services` item carries `status`, `rules` and `lines`, every entry
 with `printed` a `correction`, and the day a top-level `Basis`. Nothing else in the
-response changes: on every day of 1924–2532, in both languages, dropping `Psalms`,
-`OfficeGospels`, `Basis`, their items and the new keys gives 3.0.0's response
-(`tests/test_basis.py` holds the last step to a recorded sweep). Counts are for 1924–2532,
+response changes but one reading, Easter−19's Isaiah (Changed, below): on every other day
+of 1924–2532, in both languages, dropping `Psalms`, `OfficeGospels`, `Basis`, their items
+and the new keys gives 3.0.0's response (`tests/test_basis.py` holds the last step to a
+recorded sweep). Counts are for 1924–2532,
 with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the same items.
 
 ### For bahk
@@ -53,6 +54,9 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   served as `rules`, a list, since one item can rest on two rules (an Andastan reading at a
   morning office rests on IR-13 and IR-15), and `lines` as reserved. `Psalms`, reserved
   too, is the top-level list above. `Calendar` stays reserved.
+- **One reading's span changes.** On the Tuesday of Lent's fifth week (Easter−19, 609 days,
+  27) Isaiah 8.5-10 is now Isaiah 7.10-8.10 (Changed, below): a `Reading` stored for that
+  day under the old span, and a passage cached for it, are stale.
 
 ### Added
 
@@ -178,6 +182,28 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   Barekendan's Isaiah 61.10–62.9, 2 Timothy 2.15–26 and John 6.15–21 at Midday, `Source`
   `generative-composite`, `Confidence` `inferred-rule`, with IR-4's `Note` and `Basis`
   case `IR-4.seventh-day-on-barekendan`. 56 days, the first 2600-01-12; none in 1924–2532.
+- **Nine more printed pre-Lent cohort rows are in the Second Volume laydown**
+  (maintainer, 2026-12-30): Sargis joined to the Atomians on their Monday in sections Ա,
+  Բ and Գ (p557.026–029, p560.038–041, p562.015–018), the Atomians with Mark in Ճ and Մ
+  (p597.046–048, p599.042–043), the Ghevondians on Mark's Monday in Ճ (p597.049), the
+  Atomians with the Sukiasians in Պ and Ջ (p613.004, p615.033–035), and Sahak on January 31
+  in Ն (p603.064–066). The engine already served each of these days as printed, so no
+  reading, name or id changes on any day to 9998. The rows' line ids are now in the day's
+  `Basis` and its `Services` items' `lines`, on 139 days of 1924–2532 (10 of 2001–2027);
+  `Source` becomes `second-volume-cycle`, with its `Note`, on five dates:
+  - January 19 with Easter March 22, and January 21 with Easter March 24 (6 days of
+    1924–2532);
+  - February 15 in a leap year with Easter April 16 (6; the first 2028-02-15);
+  - past 2532, January 20 with Easter March 22 in a leap year, or with Easter March 23 in
+    a common one.
+
+  These year types have no cached year. The cohort's own label for these dates also
+  names Mark, and a later overlay drops him, so the Second Volume's tier serves the
+  row. In the other uncached cells the day keeps its `Source`, because the tier below
+  already serves the row's name and readings: the cohort on Մ's February 7, and the
+  validated table on Պ's February 13 in a leap year with Easter April 15 (the row tier
+  leaves every February 13 to the tiers below). `engine._SECOND_VOLUME_FEAST_CANONS`
+  gains `ghevond` (p465.042–057).
 - `docs/sources/reading-services.tsv`'s `rule` column, which holds the served basis, is
   `basis`, as in the other registers, and the register gains `rules` (the inferred rules a
   row rests on, which its `note` names; a psalm row's add IR-13 or IR-14 as its basis
@@ -200,15 +226,30 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   `1 Samuel 15.34-35`'s `correction` is `null` (it was an inferred misprint), and the
   `1 Samuel 25.1` item cites p518.016-017, its rubric and the day's heading (it cited no
   line, or only the Second Volume row). Nothing else served changes. The errata's §1 drops
-  the row, so the print has 116 misprinted citations; `text.MISPRINTS` and
+  the row, so the print had 116 misprinted citations (117 with Isaiah 8.5-10, below); `text.MISPRINTS` and
   `INFERRED_MISPRINTS` lose it (the latter is gone: every misprint's correction is
   `printed`), `serve.EXCERPT` gains the line (a `print-serve.tsv` row, rule `excerpt`), and
   `print-citations.tsv` matches 15.34-35 to it as `same start`.
 - `docs/verification/oratsoyts-classes.tsv` classes the calendars' 1 Samuel 15.34-16.13
   `numbering`, as the Genesis beside it (the print's own citation for IR-21's excerpts;
   maintainer, 2026-12-30), not `tonatsooyts-misprint`. In `oratsoyts-cross-edition.md` the
-  twenty editions now copy 44 Տօնացոյց misprints (16 in Constantinople 2021) and print 380
-  citations in another numbering.
+  twenty editions then copied 44 Տօնացոյց misprints (16 in Constantinople 2021; 51 and 17
+  with Isaiah 8.5-10, below) and print 380 citations in another numbering.
+- **Lent's fifth Tuesday (Easter−19) reads Isaiah 7.10-8.10** (maintainer, 2026-12-30;
+  ST-23, reversing the decision of 2026-12-19 behind 3.0.0's Isaiah 8.5-10). The print's
+  «Ը. 5 … վ. 10» (p469.091–092) is a misprint for «Է. 10»: its incipit «Եւ յաւել տէր» is
+  7:10's words, as the print gives 7:10 at p523.022 and p550.050, its explicit closes 8:10,
+  and the 1967 Ճաշոց reads 7:10-8:10 on the same Tuesday, under the same Mesedi. On its 609
+  days (27) `ReadingsList` and the entry's `citation`, `printed`, `start_chapter`,
+  `start_verse`, `ranges` and `alignment` are Isaiah 7.10-8.10 (KJV and Nor Ejmiatsin
+  ISA 7:10-8:10, `exact`), and its `correction` is a `misprint` (`status` `printed`, `as_printed` Isaiah 8.5-10, p469.091-092); the
+  `Services` item and its psalm are unchanged. Nothing else changes, under `see` too. The
+  errata's §1 has 117 misprints (`text.MISPRINTS`); `print-serve.tsv` loses the row, so
+  `print_citations.json` has 86 substitutions. The Օրացոյցներ that print 8.5-10 (Antelias
+  2020–2025, Constantinople 2021) now copy a Տօնացոյց misprint: the twenty editions
+  disagree on 682 of their 4,384 printed days, and 51 of their 847 classed citations are
+  copied misprints (17 in Constantinople 2021). The Etchmiadzin 2020 Տօնացանկ's 7.10-8.10
+  (03-24) is served as listed, no longer a `question`.
 
 ### Fixed
 

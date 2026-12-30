@@ -1,5 +1,6 @@
 taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ա	03-22	both	01-17	Sat	feast_of_the_birth_of_st_john_the_forerunner	p557.021 p557.022	printed	not a pool canon: the Nativity of John the Forerunner, kept on the Saturday after the Fast of the Catechumens, which holds January 14 (p557.015)
+Ա	03-22	both	01-19	Mon	sarkis+atom	p557.026 p557.027 p557.028 p557.029	printed	not pool canons: Sargis, displaced from his Saturday by John the Forerunner (p557.021-022), joined to the Atomians on their Monday
 Ա	03-22	both	02-21	Sat	cyril_of_jerusalem_cyril_and_anna+john_the_patriarch_of_jerusalem	p557.039 p557.040 p557.041 p557.042 p557.043 p557.044	printed	not pool canons: Cyril's own Saturday is February 14, the Presentation (p557.038), so he is joined to the patriarchs John on theirs
 Ա	03-22	both	07-06	Mon	cyprian_martyrs_and_virgins	p558.016 p558.017 p558.018 p558.019 p558.020 p558.021	printed	
 Ա	03-22	both	07-07	Tue	athenogenes_the_bishop_disciples_martyrs	p558.022 p558.023 p558.024 p558.025	printed	
@@ -21,6 +22,7 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ա	03-22	both	08-04	Tue	andrew_the_general_and_martyrs	p558.075 p558.076	printed	
 Ա	03-22	both	08-06	Thu	adrian_and_his_wife	p558.079 p558.080	printed	
 Ա	03-22	both	08-08	Sat	200_fathers_ephesus	p558.081 p558.082	printed	
+Բ	03-23	both	01-20	Mon	sarkis+atom	p560.038 p560.039 p560.040 p560.041	printed	not pool canons: Sargis, displaced from his Saturday by John the Forerunner (p560.034-035), joined to the Atomians on their Monday
 Բ	03-23	both	07-07	Mon	cyprian_martyrs_and_virgins	p558.016 p558.017 p558.018 p558.019 p558.020 p558.021	cross-reference p561.002-006: as in Ա, dates +1	
 Բ	03-23	both	07-08	Tue	athenogenes_the_bishop_disciples_martyrs	p558.022 p558.023 p558.024 p558.025	cross-reference p561.002-006: as in Ա, dates +1	
 Բ	03-23	both	07-10	Thu	forefathers_adam_abel_seth	p558.028 p558.029	cross-reference p561.002-006: as in Ա, dates +1	
@@ -41,6 +43,7 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Բ	03-23	both	08-05	Tue	andrew_the_general_and_martyrs	p558.075 p558.076	cross-reference p561.002-006: as in Ա, dates +1	
 Բ	03-23	both	08-07	Thu	adrian_and_his_wife	p558.079 p558.080	cross-reference p561.002-006: as in Ա, dates +1	
 Բ	03-23	both	08-09	Sat	200_fathers_ephesus	p558.081 p558.082	cross-reference p561.002-006: as in Ա, dates +1	
+Գ	03-24	both	01-21	Mon	sarkis+atom	p562.015 p562.016 p562.017 p562.018	printed	not pool canons: Sargis, displaced from his Saturday by John the Forerunner (p562.011-012), joined to the Atomians on their Monday
 Գ	03-24	both	07-08	Mon	cyprian_martyrs_and_virgins	p558.016 p558.017 p558.018 p558.019 p558.020 p558.021	cross-reference p562.049-053: as in Ա, dates +2	
 Գ	03-24	both	07-09	Tue	athenogenes_the_bishop_disciples_martyrs	p558.022 p558.023 p558.024 p558.025	cross-reference p562.049-053: as in Ա, dates +2	
 Գ	03-24	both	07-11	Thu	forefathers_adam_abel_seth	p558.028 p558.029	cross-reference p562.049-053: as in Ա, dates +2	
@@ -266,6 +269,8 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ճ	04-09	both	01-24	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p597.037 p597.038	printed	
 Ճ	04-09	both	01-26	Thu	eugenius_macarius_valerius_candidus	p597.039	printed	
 Ճ	04-09	both	01-28	Sat	gregory_the_theologian	p597.040	printed	
+Ճ	04-09	both	02-06	Mon	atom+mark_the_bishop_pionius	p597.046 p597.047 p597.048	printed	not pool canons: Mark's own Monday, February 13, is given to the Ghevondians (p597.049)
+Ճ	04-09	both	02-13	Mon	ghevond	p597.049	printed	not a pool canon: the Ghevondians' own Tuesday is February 14, the Presentation (p597.050); they take Mark's Monday
 Ճ	04-09	both	09-04	Mon	andrew_the_general_and_martyrs	p598.030 p598.031	printed	
 Ճ	04-09	both	09-05	Tue	adrian_and_his_wife	p598.032 p598.033 p598.034	printed	
 Ճ	04-09	both	09-07	Thu	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p598.035 p598.036 p598.037 p598.038	printed	
@@ -277,6 +282,7 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Մ	04-10	both	01-25	Tue	vahan_of_goghtn+eugenia_the_virgin_and_family	p597.037 p597.038	cross-reference p599.034-037: as in Ճ, own dates (+1)	
 Մ	04-10	both	01-27	Thu	eugenius_macarius_valerius_candidus	p597.039	cross-reference p599.034-037: as in Ճ, own dates (+1)	
 Մ	04-10	both	01-29	Sat	gregory_the_theologian	p597.040	cross-reference p599.034-037: as in Ճ, own dates (+1)	
+Մ	04-10	both	02-07	Mon	atom+mark_the_bishop_pionius	p599.042 p599.043	printed	not pool canons: Mark's own Monday is February 14, the Presentation (p599.044)
 Մ	04-10	both	11-14	Mon	abraham_and_khoren_moneyless+asdvadzadour_the_martyr	p600.063 p600.064 p600.065 p600.066	printed	
 Մ	04-10	both	11-15	Tue	andrew_the_general_and_martyrs	p600.067 p600.068	printed	
 Մ	04-10	both	11-17	Thu	adrian_and_his_wife	p600.071 p600.072 p600.073	printed	
@@ -303,6 +309,7 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ն	04-12	leap	01-27	Tue	eugenia_the_virgin_and_family	p603.051 p603.052 p603.053 p603.054 p603.055 p603.056 p603.057 p603.058 p603.059 p603.060 p603.061 p603.062 p603.063	leap note ՆՅ	
 Ն	04-12	both	01-29	Thu	adrian_and_his_wife	p603.051 p603.052 p603.053 p603.054 p603.055 p603.056 p603.057 p603.058 p603.059 p603.060 p603.061 p603.062 p603.063	printed	
 Ն	04-12	leap	01-29	Thu	eugenius_macarius_valerius_candidus	p603.051 p603.052 p603.053 p603.054 p603.055 p603.056 p603.057 p603.058 p603.059 p603.060 p603.061 p603.062 p603.063	leap note ՆՅ	
+Ն	04-12	both	01-31	Sat	sahak_i_the_parthian	p603.064 p603.065 p603.066	printed	Sahak's own day is February 14, the Presentation: «Զի յաւուր տօնի սորա Տեառնընդառաջ է» (p603.065-066, p603.071). Section Ն's leap rule (p603.052-063) covers only January 26-29.
 Շ	04-13	both	01-16	Thu	peter_the_patriarch_blaise	p605.065 p605.066	printed	
 Շ	04-13	both	01-18	Sat	hermit_st_anton+hermit_sts_tryphon_barsauma	p605.067 p605.068	printed	printed weekday does not fit the section grid (print typo); date kept
 Շ	04-13	both	01-20	Mon	theodosius_and_the_children	p606.001 p606.002	printed	
@@ -358,6 +365,7 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Պ	04-16	both	01-31	Tue	twelve_prophets_hosea_amos	p612.066 p612.067	printed	
 Պ	04-16	both	02-02	Thu	sophia_and_her_three_daughters	p612.069	printed	
 Պ	04-16	both	02-04	Sat	gregory_the_illuminator_sons_and_grandsons	p612.070 p612.071	printed	
+Պ	04-16	both	02-13	Mon	atom+sukiasian	p613.004	printed	not pool canons: the Sukiasians' own Tuesday is February 14, the Presentation (p613.005), so they join the Atomians on their Monday
 Պ	04-16	both	08-05	Sat	200_fathers_ephesus	p613.028 p613.029	printed	
 Պ	04-16	both	09-04	Mon	andrew_the_general_and_martyrs	p613.049 p613.050	printed	
 Պ	04-16	both	09-05	Tue	adrian_and_his_wife	p613.051 p613.052 p613.053	printed	
@@ -374,6 +382,7 @@ taregir	easter_md	parity	date	weekday	canons	line_ids	basis	note
 Ջ	04-17	both	02-01	Tue	twelve_prophets_hosea_amos	p615.019 p615.020	printed	
 Ջ	04-17	both	02-03	Thu	sophia_and_her_three_daughters	p615.021 p615.022	printed	
 Ջ	04-17	both	02-05	Sat	gregory_the_illuminator_sons_and_grandsons	p615.023 p615.024	printed	
+Ջ	04-17	both	02-15	Tue	atom+sukiasian	p615.033 p615.034 p615.035	printed	not pool canons: the Atomians' own Monday is February 14, the Presentation (p615.032), so they join the Sukiasians on their Tuesday; the line names the Atomians first
 Ջ	04-17	both	08-06	Sat	200_fathers_ephesus	p615.069 p615.070	printed	
 Ջ	04-17	both	11-14	Mon	andrew_the_general_and_martyrs	p616.038 p616.039	printed	
 Ջ	04-17	both	11-15	Tue	adrian_and_his_wife	p616.040 p616.041 p616.042	printed	

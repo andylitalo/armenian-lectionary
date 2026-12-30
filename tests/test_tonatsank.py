@@ -157,7 +157,7 @@ class TestTheRegister(unittest.TestCase):
         cited = [r for r in self.rows if r["cited"]]
         self.assertEqual(len(cited), 1274)
         self.assertEqual(len({r["date"] for r in cited}), 362)
-        self.assertEqual(sum(1 for r in cited if r["class"]), 48)
+        self.assertEqual(sum(1 for r in cited if r["class"]), 47)
         self.assertEqual(len({r["date"] for r in cited if r["oratsoyts"] == "silent"}), 241)
         self.assertEqual({r["oratsoyts"] for r in cited}, {"=", "silent"})
 

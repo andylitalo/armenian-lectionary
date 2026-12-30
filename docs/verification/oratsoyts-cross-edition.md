@@ -29,12 +29,12 @@ Classes:
 
 | Edition | our-error | tonatsooyts-misprint | oratsoyts-misprint | practice | question | numbering | rubric | Items |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| A20 |  | 2 | 10 | 14 | 5 | 39 |  | 70 |
-| A21 |  | 3 | 18 | 20 | 2 | 40 |  | 83 |
-| A22 |  | 3 | 9 | 24 | 6 | 38 |  | 80 |
-| A23 |  | 3 | 9 | 18 |  | 39 |  | 69 |
-| A24 |  | 4 | 9 | 17 | 3 | 38 |  | 71 |
-| A25 |  | 3 | 11 | 15 | 2 | 39 |  | 70 |
+| A20 |  | 3 | 10 | 14 | 5 | 39 |  | 71 |
+| A21 |  | 4 | 18 | 20 | 2 | 40 |  | 84 |
+| A22 |  | 4 | 9 | 24 | 6 | 38 |  | 81 |
+| A23 |  | 4 | 9 | 18 |  | 39 |  | 70 |
+| A24 |  | 5 | 9 | 17 | 3 | 38 |  | 72 |
+| A25 |  | 4 | 11 | 15 | 2 | 39 |  | 71 |
 | A26 |  | 3 | 15 | 11 |  | 28 |  | 57 |
 | E13 |  | 1 | 13 | 9 |  | 10 |  | 33 |
 | E14 |  | 1 | 20 | 6 |  | 12 |  | 39 |
@@ -48,8 +48,8 @@ Classes:
 | E25 |  |  | 1 | 5 |  | 6 |  | 12 |
 | E26 |  |  | 1 | 5 |  | 6 |  | 12 |
 | E27 |  |  | 1 | 7 |  | 6 |  | 14 |
-| C21 |  | 16 | 15 | 2 | 5 | 35 | 1 | 74 |
-| **All** | **0** | **44** | **177** | **212** | **26** | **380** | **1** | **840** |
+| C21 |  | 17 | 15 | 2 | 5 | 35 | 1 | 75 |
+| **All** | **0** | **51** | **177** | **212** | **26** | **380** | **1** | **847** |
 
 ## Days by edition and class
 
@@ -57,12 +57,12 @@ A day counts once in each class its citations show (a day can show two).
 
 | Edition | our-error | tonatsooyts-misprint | oratsoyts-misprint | practice | question | numbering | rubric | Disagreeing days |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| A20 |  | 2 | 8 | 14 | 4 | 34 |  | 59 |
-| A21 |  | 3 | 12 | 15 | 2 | 35 |  | 64 |
-| A22 |  | 3 | 8 | 17 | 5 | 33 |  | 64 |
-| A23 |  | 3 | 8 | 17 |  | 34 |  | 59 |
-| A24 |  | 4 | 7 | 16 | 2 | 33 |  | 58 |
-| A25 |  | 3 | 9 | 14 | 1 | 34 |  | 58 |
+| A20 |  | 3 | 8 | 14 | 4 | 34 |  | 60 |
+| A21 |  | 4 | 12 | 15 | 2 | 35 |  | 65 |
+| A22 |  | 4 | 8 | 17 | 5 | 33 |  | 65 |
+| A23 |  | 4 | 8 | 17 |  | 34 |  | 60 |
+| A24 |  | 5 | 7 | 16 | 2 | 33 |  | 59 |
+| A25 |  | 4 | 9 | 14 | 1 | 34 |  | 59 |
 | A26 |  | 3 | 10 | 9 |  | 26 |  | 46 |
 | E13 |  | 1 | 12 | 5 |  | 9 |  | 26 |
 | E14 |  | 1 | 13 | 4 |  | 11 |  | 27 |
@@ -76,13 +76,14 @@ A day counts once in each class its citations show (a day can show two).
 | E25 |  |  | 1 | 5 |  | 6 |  | 12 |
 | E26 |  |  | 1 | 5 |  | 6 |  | 12 |
 | E27 |  |  | 1 | 6 |  | 6 |  | 13 |
-| C21 |  | 16 | 12 | 2 | 5 | 29 | 1 | 60 |
+| C21 |  | 17 | 12 | 2 | 5 | 29 | 1 | 61 |
 
-## tonatsooyts-misprint (21)
+## tonatsooyts-misprint (22)
 
 | Calendar | Print | Ours | Note | A20 | A21 | A22 | A23 | A24 | A25 | A26 | E13 | E14 | E15 | E16 | E19 | E20 | E22 | E23 | E24 | E25 | E26 | E27 | C21 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 Corinthians 12.5-11 | p537.057-058 | 1 Corinthians 12.4-11 | the print's «ԺԲ. 5» (tonatsooyts-errata.md §1) | 10-10 | 10-09 | 10-08 | 10-14 | 10-12 | 10-11 | = | 10-12 | 10-11 | 10-10 | 10-08 | 10-12 | 10-10 | = | = | = | = | = | = | 10-09 |
+| Isaiah 8.5-10 | p469.091-092 | Isaiah 7.10-8.10 | the print's «Ը. 5» for «Է. 10»: its incipit «Եւ յաւել տէր» is 7:10's, its explicit closes 8:10; Antelias 2026 prints «Ես 7.10։ 8.10» (7.10-8.10) (tonatsooyts-errata.md §1) | 03-24 | 03-16 | 03-29 | 03-21 | 03-12 | 04-01 | ≠ | · | · | · | · | · | · | · | · | · | · | · | · | 03-16 |
 | Job 38.1-39.36 | p469.036-037 | Job 38.1-39.35 | the print's «ԼԹ. 36» (tonatsooyts-errata.md §1) | 03-17 | 03-09 | 03-22 | 03-14 | 03-05 | 03-25 | ≠ | · | · | · | · | · | · | · | · | · | · | · | · | 03-09 |
 | Mark 10.28-33 | p535.053 | Mark 10.28-34 | the print's «վ. 33» (tonatsooyts-errata.md §1) | = | 09-24 | 09-23 | 09-29 | 09-27 | 09-26 | = | · | · | · | · | · | · | · | · | · | · | · | · | = |
 | 2 Timothy 3.10-16 | p511.010-011 | 2 Timothy 3.10-15 | the print's «վ. 16» (tonatsooyts-errata.md §1) | = | = | = | = | = | = | 06-22 | = | = | ≠ | = | = | = | = | · | = | = | = | = | 06-21 |
@@ -188,8 +189,8 @@ A day counts once in each class its citations show (a day can show two).
 | Isaiah 62.1-12 | p460.032-033 | Isaiah 62.1-11 | a slip (#72 §4.1) | = | ≠ | 01-30 | = | ≠ | ≠ | ≠ | = | = | ≠ | = | = | = | = | = | = | = | = | = | = |
 | Isaiah 63.7 | p464.029-030 | Isaiah 63.7-18 | the explicit dropped | ≠ | = | ≠ | ≠ | = | = | = | ≠ | = | ≠ | 01-24 | = | = | = | = | = | = | = | = | = |
 | Isaiah 63.7-9 |  | the day's: Isaiah 61.10-62.9; 2 Timothy 2.15-26; John 6.15-21 | the Barekendan of the Catechumens prints the following Sunday's readings (p464.026), printed again on 02-16 | ≠ | = | = | ≠ | = | = | ≠ | · | 02-09 | ≠ | · | = | ≠ | = | = | = | = | = | · | = |
-| Isaiah 7.10 | p469.091-092 | the day's: Isaiah 8.5-10 | «Ես 7.10։ 8.10», a broken citation for the print's «Ը. 5 … վ. 10», Isaiah 8.5-10, which Antelias 2020-2025 print | = | = | = | = | = | = | 03-17 | · | · | · | · | · | · | · | · | · | · | · | · | = |
-| Isaiah 8.10 | p469.091-092 | Isaiah 8.5-10 | «Ես 7.10։ 8.10», a broken citation for the print's «Ը. 5 … վ. 10», Isaiah 8.5-10, which Antelias 2020-2025 print | = | = | = | = | = | = | 03-17 | · | · | · | · | · | · | · | · | · | · | · | · | = |
+| Isaiah 7.10 | p469.091-092 | Isaiah 7.10-8.10 | «Ես 7.10։ 8.10», a colon for the dash: Isaiah 7.10-8.10, the reading as served (the print's «Ը. 5» a misprint for «Է. 10»), where Antelias 2020-2025 print the print's number, 8.5-10 | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | 03-17 | · | · | · | · | · | · | · | · | · | · | · | · | ≠ |
+| Isaiah 8.10 | p469.091-092 | Isaiah 7.10-8.10 | «Ես 7.10։ 8.10», a colon for the dash: Isaiah 7.10-8.10, the reading as served (the print's «Ը. 5» a misprint for «Է. 10»), where Antelias 2020-2025 print the print's number, 8.5-10 | ≠ | ≠ | ≠ | ≠ | ≠ | ≠ | 03-17 | · | · | · | · | · | · | · | · | · | · | · | · | ≠ |
 | James 1.13-27 | p485.072-073 | the day's: Acts 3.22-4.12; James 1.1-12; Luke 24.36-40 | the next day's readings (#72 errata) | = | = | = | = | = | 04-23 | = | · | ≠ | ≠ | · | ≠ | · | · | · | · | · | = | · | = |
 | James 1.13-27 | p485.072-073 | the day's: Acts 4.32-5.11; James 2.1-13; John 21.1-14 | the previous day's readings repeated | = | = | = | = | = | = | = | · | 04-25 | ≠ | · | ≠ | · | · | · | · | · | = | · | = |
 | James 1.13-27 | p485.072-073 | the day's: Acts 11.27-12.24; 1 Peter 4.1-11; John 4.43-54 | the Fifth day of Easter's readings (p485.062-075), April 24's in 2014, carried to April 24, 2015 (the Genocide martyrs' day), where the engine reads the day's | = | = | = | = | = | = | = | · | ≠ | 04-24 | · | ≠ | · | · | · | · | · | = | · | = |
