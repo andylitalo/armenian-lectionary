@@ -335,6 +335,43 @@ their `Source`:
 | Ջ Feb 15 Tue: Atomians, — and the Sukiasians | p615.033–035 | Apr 16 leap*, Apr 17 | 258 (21) |
 | Ն Jan 31 Sat: Sahak | p603.064–066 | Apr 11 leap, Apr 12 | 258 (18) |
 
+Added 2026-12-30 (maintainer): 114 rows the First Volume's grid and rubrics do not give,
+and two of John the Forerunner, all days the engine already served as printed, laid down
+so that their lines are cited. Each was re-read on the book-wide text and the draft: the
+lines, the printed day and weekday (Չ's December 4 is printed «4. Դշ.», a Wednesday, on a
+Tuesday: errata §2), the canons and the joins. None heads a pool canon, so each head has
+its canon in `engine._SECOND_VOLUME_FEAST_CANONS`, the validated table's entry at the
+canon's own coordinate, with its First Volume lines. A row that packs a companion onto
+the head's line is served as the one joined id 3.0.0 serves, with the head's readings.
+
+| Rows | Sections | Canon (First Volume) |
+|---|---|---|
+| Aug 26 Sat: Thomas alone; Sep 2 Sat: James and Simon, «Զգիրք և զաւետարանն սուրբ Յակոբայ պահոց երեքշաբաթի աւուրն կարդա» (Լ «երեքշաբաթ», Ճ «զաւետարանն,»); Sep 9 Sat: the Council of Nicaea | Ե, Լ, Ճ, Պ, Ց | p525.053; p546.037 (the Tuesday of St. James's fast, by the rubric); p526.065 |
+| Nov 25 Sat: Gregory and Nicholas | Ե, Լ, Ճ, Պ, Ց | p544.001 |
+| Nov 25 Mon: Juliana and Basilla, — and Abraham and Khoren, — and Asdvadzadour | Գ, Ժ, Ձ, Ո, Տ | p544.023 |
+| Nov 29 Mon: Juliana and Basilla, — and Indes and Domna | Է, Ծ, Յ, Ռ, Փ | p544.023 |
+| Monday: Gennaro and Mercurius, — and Hakovik and Themistocles (Dec 1 to 6) | 30 sections | p545.007 |
+| Tuesday after: Cornelius (Dec 2), Menas (Dec 3), the Fathers of Egypt (Dec 7) or Abgar (Dec 4 to 6) | 30 sections | p546.037, p546.024, p545.036, p547.065 |
+| Dec 5 Sat: Nicholas, then Gregory | Ա, Ը, Կ, Ն | p545.060 |
+| Dec 20 Mon: Ignatius, Addai and Maruta, — and Theopemptus; Dec 21 Tue: Abgar | Է, Ծ, Յ, Ռ, Փ | p547.010, p547.065 |
+| Dec 22 Mon: Abraham and Khoren, — and Asdvadzadour | Բ, Թ, Հ, Շ, Վ | p547.090 |
+| Dec 22 Sat: Basil (the Nativity fast, Dec 30 to Jan 5, holds no Saturday before the eve) | Դ, Ի, Ղ, Չ, Ր | p549.065 |
+| Jan 18 or 19 Sat: John the Forerunner, on the Saturday after the Fast of the Catechumens | Բ, Գ | p460.056 |
+
+Fourteen of the Abgar rows print after his name that the book and Gospel are Theodosius's
+(«Գիրք և աւետարան Թէոդոսինն են», p612.009, and its variants). Theodosius's canon
+(p461.017–031) and Abgar's (p547.065–078) print the same Wisdom 6.2–10, 1 Timothy 2.1–7
+and Luke 7.1–10, and differ only in the last verse of Isaiah 45 (v. 2, p461.026; v. 3,
+p547.074). Abgar's own readings are served, as before.
+
+No reading, name, id, `Source` or `Confidence` changes on any day of 1924–9998, in
+English, or of 2001–2027 in Armenian (a sweep of every response against `main`). The rows'
+lines are in the `Services` items' `lines` on 26,158 days of 1924–9998 (1,967 of
+1924–2532, 87 of 2001–2027), in 231 cells: 17 dates of 68 year types. On 13,398 of those
+days (1,010; 46) a `Basis` entry cites the row too: 117 cells, where the day keeps two or
+more canons and IR-2's entry cites their lines. In every year type the ladder below the
+tier already serves the row, so the tier stands aside (rule 4 of 6.4).
+
 | Row | Days in 2001–2532 | Readings | Changed |
 |---|--:|---|---|
 | Ա Feb 21: Cyril, — and the patriarchs John | 4 | Cyril's (p468.030–043) | name and readings |
@@ -388,8 +425,8 @@ weakened: no day of 2001–2027 changes. In all, 618 days of 2028–2532 changed
 
 Not done: the laydown was not extended to every printed row (about 1,800 more, most of
 them Sundays and fixed feasts that need no rule). It holds the saint pools and the rows
-of 6.3 (twelve, then December 5 and the nine cohort rows of 2026-12-30). The survey
-behind 6.3 compared some forty non-pool feasts by name and did not compare a leap year's
+of 6.3 (twelve, then December 5, the nine cohort rows and the 116 saint rows of
+2026-12-30). The survey behind 6.3 compared some forty non-pool feasts by name and did not compare a leap year's
 January and February; a transfer outside that survey would still be
 served from the table. Two leap pairs with a cached year (ԷԶ, 2016; ԻԺ, 2024) are not
 touched by this tier, so their IR-1 days are served as before: July 23 and 30 by the cycle

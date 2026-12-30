@@ -1109,10 +1109,34 @@ _SECOND_VOLUME_FEAST_CANONS = {
     "cyril_of_jerusalem_cyril_and_anna": ("table", "E", -36),       # p468.030-043
     "gregory_the_illuminator_descent": ("table", "E", -15),         # p470.020-042
     "annunciation_to_the_virgin": ("annunciation",),                # p486.055-p487.041
+    # Thomas alone reads the canon of Thomas, James and Simon.
+    "apostle_thomas": ("table", "AsSaintMD", "apostles_thomas_james:08-26"),  # p525.053-072
+    "318_fathers_nicea": ("table", "AsSaintMD", "318_fathers_of:09-07"),  # p526.065-078
     "gregory_and_nicholas_wonderworkers": ("table", "AdvSatL", "48:0:Sat"),  # p544.001-013
     # Juliana alone, on November 25 in pair ՂՁ (inferred rule IR-1): her companions are
     # kept on August 5 by the ՂՁ note (p593.046-056). Her own readings, as on her day alone.
     "virgins_juliana_and_basilla": ("table", "AdvSat", "1:Mon"),           # p544.023-034
+    # The joined ids below read their first-named canon's readings.
+    "virgins_juliana_and_basilla_with_abraham_and_khoren":
+        ("table", "AdvSatL", "50:1:Mon"),                                  # p544.023-034
+    "virgins_juliana_and_basilla_with_indes_domna_and_clericus":
+        ("table", "AdvSatL", "46:1:Mon"),                                  # p544.023-034
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles":
+        ("table", "AdvSatL", "48:2:Mon"),                                  # p545.007-018
+    "fathers_of_egypt_paul": ("table", "AdvSatL", "48:2:Thu"),             # p545.036-053
+    "nicholas_wonderworker_the_bishop": ("table", "AdvSatL", "47:2:Sat"),  # p545.060-071
+    "menas_hermogenes_eugraphus_and_poor_men": ("table", "AdvSatL", "48:3:Mon"),  # p546.024-036
+    "cornelius_the_centurion_simeon": ("table", "AdvSatL", "48:3:Tue"),    # p546.037-050
+    # James and Simon kept apart from Thomas read the Tuesday of St. James's fast (Cornelius's
+    # proper, p546.037-050), as the Second Volume's rubric says (p567.068-071, p583.018-021,
+    # p598.023-026, p613.042-045, p631.043-046).
+    "apostles_james_and_simon": ("table", "AsSaintMD", "318_fathers_of:09-02"),
+    "patriarchs_ignatius_the_bishop_and_companions":
+        ("table", "AdvSatL", "46:4:Mon"),                                  # p547.010-025
+    "abgar_the_witness_and_king": ("table", "AdvSatL", "50:4:Sat"),        # p547.065-080
+    "abraham_and_khoren_moneyless_with_asdvadzadour":
+        ("table", "AdvSatL", "51:5:Mon"),                                  # p547.090-p548.009
+    "basil_gregory_sylvester_ephrem": ("table", "AdvSatL", "49:4:Sat"),    # p549.065-079
 }
 
 

@@ -423,6 +423,44 @@ class TestPrintedTransfersAndJoinedDays(unittest.TestCase):
                 for it in items:
                     self.assertTrue(set(lines) <= set(it["lines"]), it)
 
+    def test_the_saint_rows_are_cited_where_the_ladder_already_serves_them(self):
+        """The Assumption-season, Advent and John the Forerunner rows added 2026-12-30
+        change no reading, name or Source: the ladder below already serves each day as
+        printed, and its items cite the row's lines. One day per canon that heads a row,
+        each in a year type the reference cache does not hold, where the row tier is asked."""
+        cases = {
+            D(2285, 12, 5): ("p559.070", "p559.071", "p559.072", "p559.073"),  # Ա Nicholas
+            D(2600, 12, 1): ("p561.047", "p561.048", "p561.049"),            # Բ Gennaro
+            D(2600, 12, 2): ("p561.050", "p561.051", "p561.052", "p561.053"),  # Բ Cornelius
+            D(2600, 12, 22): ("p561.068", "p561.069", "p561.070", "p561.071",
+                              "p561.072"),                                   # Բ Abraham
+            D(1940, 11, 25): ("p563.055", "p563.056", "p563.057", "p563.058",
+                              "p563.059"),                                   # Գ Juliana
+            D(1940, 12, 3): ("p563.066", "p563.067", "p563.068", "p563.069"),  # Գ Menas
+            D(1951, 12, 4): ("p566.023",),                                   # Դ Abgar
+            D(1951, 12, 22): ("p566.033", "p566.034"),                       # Դ Basil
+            D(1967, 8, 26): ("p567.063",),                                   # Ե Thomas
+            D(1967, 9, 2): ("p567.068", "p567.069", "p567.070", "p567.071"),  # Ե James, Simon
+            D(1967, 9, 9): ("p567.086", "p567.087", "p567.088"),             # Ե Nicaea
+            D(1967, 11, 25): ("p568.018", "p568.019", "p568.020", "p568.021",
+                              "p568.022", "p568.023"),                       # Ե Gregory
+            D(2027, 11, 29): ("p572.076", "p572.077", "p572.078", "p572.079"),  # Է Juliana
+            D(2027, 12, 7): ("p573.001", "p573.002"),                        # Է Egypt
+            D(2027, 12, 20): ("p573.013", "p573.014", "p573.015", "p573.016"),  # Է Ignatius
+            D(2488, 12, 21): ("p588.010", "p588.011"),                       # Ծ Abgar
+            D(2600, 1, 18): ("p560.034", "p560.035"),                        # Բ John
+            D(2391, 1, 19): ("p562.011", "p562.012"),                        # Գ John
+        }
+        for d, lines in cases.items():
+            with self.subTest(date=d.isoformat()):
+                served = engine.compute_armenian_lectionary(d)
+                self.assertNotEqual(SOURCE, served["Source"])
+                items = [it for g in served["Services"] for it in g["items"]
+                         if it["type"] != "office_gospel"]
+                self.assertTrue(items)
+                for it in items:
+                    self.assertTrue(set(lines) <= set(it["lines"]), it)
+
     def test_section_r_the_pit_moves_and_the_annunciation_stands_alone(self):
         # Ր p628.017-025 (Easter April 22, both parities; printed "7. Sat." for the
         # 17th): Cyril with the patriarchs John on March 17, the Descent into the Pit on
