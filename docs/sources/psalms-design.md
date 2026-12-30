@@ -33,8 +33,8 @@ psalms a rubric carries to other days), `office_items` (the morning office's ite
 [IR-13](inferred-rules.md#ir-13)), `default` ([IR-14](inferred-rules.md#ir-14)), `reread` (a
 rubric that has a service sing another's psalm again) and `inferred` (an inferred rule names
 the psalm: [IR-9](inferred-rules.md#ir-9) and [IR-28](inferred-rules.md#ir-28)). In 2001–2027
-the 21,097 psalm items are 20,105 `rubric`, 565 `office_items`, 228 `reread`, 145 `inferred`
-(118 IR-9, 27 IR-28) and 54 `default`.
+the 21,070 psalm items are 20,105 `rubric`, 565 `office_items`, 228 `reread`, 145 `inferred`
+(118 IR-9, 27 IR-28) and 27 `default`.
 
 ### Why one ordered list
 
@@ -417,8 +417,8 @@ where the print is silent, the role decision 1 gives it. This is the role the Ճ
 plays in IR-20 and IR-21. Those two were registered as inferred rules because there the
 Ճաշոց's excerpts depart from a span the print states. Here the print states no span, so this
 is a sourcing convention, recorded in this doc and in the register's `note`. It is not an
-inferred rule. Of the 580 entries served at a verse, 458 take their bounds from a Ճաշոց
-printing (82 distinct citations), and 155 start or end inside a verse.
+inferred rule. Of the 579 entries served at a verse, 457 take their bounds from a Ճաշոց
+printing (82 distinct citations), and 154 start or end inside a verse.
 
 **p505.035 «Վասն այսորիկ»**, the evening's first psalm on the Wednesday after Pentecost
 (p505.014), is **Ps 44:8**, decided by the maintainer (2026-12-28), served from 3.1.0
@@ -558,8 +558,8 @@ rule, which adds no psalm.
 
 | File | What |
 |---|---|
-| `docs/sources/psalm-cues.tsv` | One row per (printed cue, psalm), and one per marker that is no cue (`check` `declined`, with the reason). Columns: [`docs/README.md`, Register columns](../README.md#register-columns). 896 rows: 645 `auto`, 139 `decided`, 9 `review`, 103 `declined`, none `doubtful`. The 793 served are 580 `verse`, 2 `part` and 211 `whole`; 662 psalms and 131 Մեսեդի. |
-| `docs/sources/reading-services.tsv` | Its psalm rows (`item` `psalm`), beside the reading rows, so a psalm's service, part, hour and rubric come from the same rules (#88's comment). `at` gives the reading row of the psalm's day and service it is sung by: `before LINE` (the first reading after the cue) or `after LINE` (none follows: the last before it), `LINE` a reading row's line or `RUBRIC of LINE` for a reading a rubric reads again. 777 rows: 738 `rubric`, 21 `office_items`, 8 `carried`, 7 `reread`, 2 `default`, 1 `inferred`. 762 of the 793 served cues are placed; the other 31 are `UNPLACED` (§5). |
+| `docs/sources/psalm-cues.tsv` | One row per (printed cue, psalm), and one per marker that is no cue (`check` `declined`, with the reason). Columns: [`docs/README.md`, Register columns](../README.md#register-columns). 896 rows: 644 `auto`, 139 `decided`, 9 `review`, 104 `declined`, none `doubtful`. The 792 served are 579 `verse`, 2 `part` and 211 `whole`; 661 psalms and 131 Մեսեդի. |
+| `docs/sources/reading-services.tsv` | Its psalm rows (`item` `psalm`), beside the reading rows, so a psalm's service, part, hour and rubric come from the same rules (#88's comment). `at` gives the reading row of the psalm's day and service it is sung by: `before LINE` (the first reading after the cue) or `after LINE` (none follows: the last before it), `LINE` a reading row's line or `RUBRIC of LINE` for a reading a rubric reads again. 776 rows: 738 `rubric`, 21 `office_items`, 8 `carried`, 7 `reread`, 1 `default`, 1 `inferred`. 761 of the 792 served cues are placed; the other 31 are `UNPLACED` (§5). |
 | `armenian_lectionary/data/psalm_cues.json` | The served entries by id (`psalms`: ranges, `printed`, `mid_verse`, alignment per language, kind, extent and cue) and IR-9's weekday psalms (`ir9`: the day-id prefix and the Advent fast's row for each weekday). |
 | `armenian_lectionary/data/reading_services.json` | `psalms`, beside the reading rules, in printed order: `{psalm, service, part, basis, at: [citation, nth], where}`, `psalm` an entry id of `psalm_cues.json`, `at` the served citation of the entry it is sung by and its occurrence among the day's entries, `where` `before` or `after` it, and the conditions (`any`, `all`, `none` on `ObservanceIds`) that pick out the kinds of day that sing it. 805 placements of 758 entries: a cue placed only on printed days no kind of day is paired with is sung on no day. |
 
