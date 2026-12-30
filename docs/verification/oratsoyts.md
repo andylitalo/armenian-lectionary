@@ -1201,4 +1201,6 @@ Etchmiadzin also published, for 2020, a list of every day's readings «ըստ Հ
 here; its citations, pages and classes are in
 [`tonatsank-etchmiadzin-2020.tsv`](tonatsank-etchmiadzin-2020.tsv). It lists the same
 readings as the Օրացոյց on all 121 days the Օրացոյց prints, and adds 241 weekdays. It is not
-one of the twenty editions above, and it changes none of their counts.
+one of the twenty editions above, and it changes none of their counts. Since 3.1.0 it serves
+those 241 days under `see=etchmiadzin`, as a supplement of the 2020 Օրացոյց
+([`tonatsank-etchmiadzin-2020.md`](tonatsank-etchmiadzin-2020.md) section 6).

@@ -11,6 +11,7 @@ import datetime
 import os
 import sys
 import unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -368,11 +369,199 @@ class TestProjection(unittest.TestCase):
         self.assertEqual(cal.edition_for("x", 2015, ("04-01", True)), ("not-held", None))
 
 
+TONATSANK = f"{SEE}-2020-tonatsank"
+
+
+def without_supplements():
+    """The projection without its supplements: the build before the Տօնացանկ."""
+    data = {"sees": {see: {"editions": {eid: ed for eid, ed in s["editions"].items()
+                                        if not ed.get("of")}, "types": s["types"]}
+                     for see, s in engine._SEES.sees.items()}}
+    return sees.SeeCalendars(data)
+
+
+class TestTheTonatsank(unittest.TestCase):
+    """The Etchmiadzin 2020 Տօնացանկ, a supplement of the 2020 Օրացոյց: it serves the days
+    the Օրացոյց prints no readings on, in 2020 and in the years projected from it
+    (docs/verification/tonatsank-etchmiadzin-2020.md section 6)."""
+
+    def test_it_is_a_supplement_not_an_edition_of_its_own(self):
+        s = engine._SEES.sees[SEE]
+        ed = s["editions"][TONATSANK]
+        self.assertEqual((ed["code"], ed["prefix"], ed["of"], ed["book"]),
+                         ("T20", "T2020", f"{SEE}-2020", "Տօնացանկ"))
+        self.assertEqual(ed["sha256"], "1c51b286f8300e7503650bd4326b75794194652dbb8179cedb69"
+                                       "fc92d8f6c1c9")
+        self.assertNotIn(TONATSANK, [e for eids in s["types"].values() for e in eids])
+        self.assertEqual(engine._SEES.edition_for(SEE, 2020, engine._year_type(2020)),
+                         ("held", f"{SEE}-2020"))
+        # The Օրացոյց's own SHA-256, printed days and pages are untouched.
+        self.assertEqual(len(s["editions"][f"{SEE}-2020"]["printed"]), 121)
+        self.assertEqual(len(ed["printed"]), 362)
+
+    def test_a_weekday_reads_the_tonatsank(self):
+        r = c(D(2020, 3, 17), see=SEE)
+        self.assertEqual(r["ReadingsList"], ["Job 38.2-39.35"])
+        entry = calendar_entry(r)
+        self.assertEqual((entry["edition"], entry["page"], entry["status"], entry["classes"]),
+                         (TONATSANK, 14, "overrides", ["practice"]))
+        self.assertIn("Etchmiadzin Տօնացանկ for 2020 (PDF page 14)", r["Note"])
+        lines = [it["lines"] for it in readings_at(r, "midday") if it["basis"] == "calendar"]
+        self.assertEqual(lines, [["T2020:p14"]])
+        self.assertIsNotNone(r["ReadingsRefs"][0]["alignment"])
+        # Lent's fifth Tuesday lists the default's Isaiah 7.10-8.10 (ST-23): it agrees.
+        self.assertEqual(calendar_entry(c(D(2020, 3, 24), see=SEE))["status"], "agrees")
+
+    def test_the_oratsoyts_keeps_its_own_days(self):
+        # Question 2: where both print, the Օրացոյց's rows serve (in 2020 the two agree).
+        for d in (D(2020, 1, 1), D(2020, 4, 25), D(2020, 7, 5)):
+            with self.subTest(d=d):
+                self.assertEqual(calendar_entry(c(d, see=SEE))["edition"], f"{SEE}-2020")
+        # February 3-6 list no citation: the Օրացոյց's silent day stands.
+        entry = calendar_entry(c(D(2020, 2, 4), see=SEE))
+        self.assertEqual((entry["edition"], entry["status"]), (f"{SEE}-2020", "silent"))
+
+    def test_only_the_days_it_serves_change(self):
+        before = without_supplements()
+        served = {d for d in days(2020) if engine._SEES.read(
+            SEE, d, engine._year_type(2020)).edition == TONATSANK}
+        self.assertEqual(len(served), 241)
+        changed = set()
+        for d in days(2020):
+            now = c(d, see=SEE)
+            with mock.patch.object(engine, "_SEES", before):
+                then = c(d, see=SEE)
+            if now != then:
+                changed.add(d)
+        self.assertEqual(changed, served)
+
+    def test_the_whole_days_evening_span_is_unserved(self):
+        # 05-25: the Fifty Days' list; its Mark 11.12-25 is the evening's 11.12-26, which
+        # stays the print's (section 6, item 2).
+        r = c(D(2020, 5, 25), see=SEE)
+        self.assertEqual(r["ReadingsList"], c(D(2020, 5, 25))["ReadingsList"])
+        self.assertEqual(calendar_entry(r)["unserved"], ["Mark 11.12-25"])
+
+    def test_the_holy_forefathers_drop_nothing(self):
+        # 07-30 cites the print's outer bounds, Genesis 4.1-50.26 and 1 Samuel 15.34-16.13,
+        # which stand for every excerpt IR-21 serves (section 6, item 3).
+        d = D(2020, 7, 30)
+        r, plain = c(d, see=SEE), c(d)
+        self.assertEqual(r["ReadingsList"], plain["ReadingsList"])
+        self.assertEqual(r["Services"], plain["Services"])
+        entry = calendar_entry(r)
+        self.assertEqual((entry["edition"], entry["status"]), (TONATSANK, "agrees"))
+        self.assertNotIn("omitted", entry)
+        self.assertEqual(len(serve.excerpts(plain, ("Genesis", 4, 1, 50, 26))), 10)
+        self.assertEqual(serve.excerpts(plain, ("1 Samuel", 15, 34, 16, 13)),
+                         ["1 Samuel 15.34-35", "1 Samuel 25.1"])
+        self.assertEqual(serve.excerpts(plain, ("Hebrews", 11, 1, 11, 31)), [])
+
+    def test_only_an_excerpt_line_stands_for_its_readings(self):
+        """A line read as two readings stands for both only where print-serve.tsv's rows
+        for it are the rule ``excerpt``."""
+        def day(line, cites):
+            return {"ReadingsRefs": [{"printed": c} for c in cites],
+                    "Services": [{"id": "midday", "items": [
+                        {"type": "reading", "index": n, "lines": [line]}
+                        for n in range(len(cites))]}]}
+        self.assertIn("p518.008-009", serve.excerpt_lines())
+        self.assertEqual(serve.excerpts(day("p518.008-009", ["Genesis 4.1-8", "Genesis 5.32"]),
+                                        ("Genesis", 4, 1, 50, 26)),
+                         ["Genesis 4.1-8", "Genesis 5.32"])
+        # Luke 2.8-14 (p457.016-017) has no excerpt rule: two readings on it are not its.
+        self.assertNotIn("p457.016-017", serve.excerpt_lines())
+        self.assertEqual(serve.excerpts(day("p457.016-017", ["Luke 2.8-10", "Luke 2.11-14"]),
+                                        ("Luke", 2, 8, 2, 14)), [])
+
+    def test_a_supplement_changes_no_fast_mark(self):
+        rows = [{"edition": "E20", "date": "", "page": "", "what": "printed", "cited": "01-01",
+                 "serve": "", "default": "", "class": "", "note": ""},
+                {"edition": "E20", "date": "2020-01-02", "page": "1", "what": "fast",
+                 "cited": "", "serve": "", "default": "f", "class": "practice", "note": ""},
+                {"edition": "T20", "date": "", "page": "", "what": "printed",
+                 "cited": "01-01 01-02", "serve": "", "default": "", "class": "", "note": ""}]
+        with self.assertRaisesRegex(ValueError, "changes a fast mark"):
+            serve.projection(rows)
+        self.assertTrue(serve.projection(rows[:1] + rows[2:]))
+
+    def test_a_projected_days_note_names_the_supplement(self):
+        r = c(D(2172, 3, 17), see=SEE)
+        self.assertIn("Etchmiadzin Տօնացանկ for 2020 (PDF page 14), which supplements the "
+                      "held Օրացոյց of this year's type", r["Note"])
+
+    def test_the_drops(self):
+        # Question 5: applied as built, by the drop rule.
+        self.assertEqual(calendar_entry(c(D(2020, 1, 21), see=SEE))["omitted"],
+                         ["Wisdom 2.23-3.8", "Isaiah 16.9-12", "2 Corinthians 5.1-5",
+                          "Luke 21.12-19"])
+        self.assertEqual(calendar_entry(c(D(2020, 6, 16), see=SEE))["omitted"],
+                         ["Song of Solomon 3.1-4"])
+
+    def test_its_slip_is_served_as_meant_with_its_correction(self):
+        # Question 3: 2 Timothy 2.3-14 on 10-26, a slip of the list for 2.3-10.
+        r = c(D(2020, 10, 26), see=SEE)
+        self.assertEqual(r["ReadingsList"], c(D(2020, 10, 26))["ReadingsList"])
+        ref = next(x for x in r["ReadingsRefs"] if x["printed"] == "2 Timothy 2.3-10")
+        self.assertEqual(ref["correction"], {
+            "how": "calendar-misprint", "status": "printed", "as_printed": "2 Timothy 2.3-14",
+            "lines": ["T2020:p38"],
+            "ref": "docs/verification/tonatsank-etchmiadzin-2020.md#44-misprints"})
+        self.assertEqual(calendar_entry(r)["classes"], ["oratsoyts-misprint"])
+        # A projected year gets what is meant, with no correction and no class.
+        p = c(D(2172, 10, 26), see=SEE)
+        self.assertEqual(p["ReadingsList"], r["ReadingsList"])
+        self.assertIsNone(next(x for x in p["ReadingsRefs"]
+                               if x["printed"] == "2 Timothy 2.3-10")["correction"])
+        self.assertEqual(calendar_entry(p)["classes"], [])
+
+    def test_a_projected_year_reads_it(self):
+        # Question 6: 2172 is 2020's type (Easter April 12, leap).
+        self.assertEqual(engine._SEES.edition_for(SEE, 2172, engine._year_type(2172)),
+                         ("projected", f"{SEE}-2020"))
+        r, held = c(D(2172, 3, 17), see=SEE), c(D(2020, 3, 17), see=SEE)
+        self.assertEqual(r["ReadingsList"], held["ReadingsList"])
+        entry = calendar_entry(r)
+        self.assertEqual((entry["status"], entry["edition"], entry["year"]),
+                         ("projected", TONATSANK, "2020-03-17"))
+
+    def test_the_flips(self):
+        """Each open question is one value of the supplement: ``fills``, ``projects``,
+        ``skip``."""
+        def cal(**change):
+            data = {"sees": {"x": {"editions": {
+                "x-2020": {"year": 2020, "code": "E20", "prefix": "E2020", "printed": ["01-01"],
+                           "pages": [["01-01", 5]], "days": {"01-02": {"unmark": ["f"]}}},
+                "x-2020-t": dict({"year": 2020, "code": "T20", "prefix": "T2020",
+                                  "of": "x-2020", "book": "Տօնացանկ", "errata": None,
+                                  "fills": "silent", "projects": True, "skip": [],
+                                  "printed": ["01-01", "01-02", "01-03"],
+                                  "pages": [["01-01", 7]],
+                                  "days": {"01-01": {"items": [["A 1.1", "A 1.1", "A 1.2",
+                                                                "practice"]]},
+                                           "01-02": {"items": [["B 1.1", "B 1.1", "B 1.2",
+                                                                "practice"]]}}},
+                                 **change)},
+                "types": {"04-12 leap": ["x-2020"]}}}}
+            return sees.SeeCalendars(data)
+        read = lambda k, y, md: k.read("x", D(y, 1, md), ("04-12", True))
+        k = cal()
+        self.assertEqual(read(k, 2020, 1).edition, "x-2020")          # the Օրացոյց's day
+        self.assertEqual(read(k, 2020, 2).edition, "x-2020-t")
+        self.assertEqual(read(k, 2020, 2).day.unmark, ("f",))         # its fast marks
+        self.assertIsNone(read(k, 2020, 3).day)                       # agrees
+        self.assertEqual(read(k, 2172, 2).edition, "x-2020-t")
+        self.assertEqual(read(cal(fills="all"), 2020, 1).edition, "x-2020-t")
+        self.assertEqual(read(cal(projects=False), 2172, 2).edition, "x-2020")
+        self.assertEqual(read(cal(projects=False), 2020, 2).edition, "x-2020-t")
+        self.assertEqual(read(cal(skip=["01-02"]), 2020, 2).edition, "x-2020")
+
+
 class TestHeldYears(unittest.TestCase):
-    """Every day of two held years, the Midday is the calendar's list."""
+    """Every day of three held years, the Midday is the calendar's list."""
 
     def test_midday_is_the_calendar_list_and_the_response_is_whole(self):
-        for year in (2016, 2027):
+        for year in (2016, 2020, 2027):
             for d in days(year):
                 plain, r = c(d), c(d, see=SEE)
                 read = engine._SEES.read(SEE, d, engine._year_type(year))
