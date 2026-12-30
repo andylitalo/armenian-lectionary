@@ -29,7 +29,7 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-01-13	8	Colossians 2.8-15	Colossians 2.8-15	midday	=		
 2020-01-13	8	Luke 2.21	Luke 2.21	midday	=		
 2020-01-14	8	Proverbs 8.4-11	Proverbs 8.4-11	midday	silent		
-2020-01-14	8	Malachi 4.4-6	Malachi 4.5-7	midday	silent	numbering	Nor Ejmiatsin's numbering (4:4-6) of the print's 1895 4:5-6 then 4:4 (print-alignment.tsv); the 1967 Ճաշոց heads 4.5 (PDF p43.066-067)
+2020-01-14	8	Malachi 4.4-6	Malachi 4.5-7	midday	silent	numbering	Nor Ejmiatsin's numbering (4:4-6) of the print's 1895 4:5-6 then 4:4 (p460.066-067; print-alignment.tsv); the 1967 Ճաշոց heads 4.5 (PDF p43.066-067)
 2020-01-14	8	Isaiah 40.3-5	Isaiah 40.3-5	midday	silent		
 2020-01-14	8	Acts 13.25-33	Acts 13.25-33	midday	silent		
 2020-01-14	8	Luke 1.57-80	Luke 1.57-80	midday	silent		
@@ -224,7 +224,7 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-03-22	14	Philippians 3.1-4.9	Philippians 3.1-4.9	midday	=		
 2020-03-22	14	Luke 17.20-18.14	Luke 17.20-18.14	midday	=		
 2020-03-23	14	Hebrews 1.1-14	Hebrews 1.1-14	midday	silent		
-2020-03-24	14	Isaiah 7.10-8.10	Isaiah 8.5-10	midday	silent	question	the print's incipit «Եւ յաւել տէր» is 7:10's words (8:5 opens «Եւ յաւել եւս»), its number «Ը. 5» 8:5 (p469.091-092); the 1967 Ճաշոց reads 7.10-8.10 (PDF p143.025-p144.036), as sacredtradition.am did (ST-23); Antelias 2020-2025 and Constantinople 2021 print 8.5-10, Antelias 2026 «Ես 7.10։ 8.10»
+2020-03-24	14	Isaiah 7.10-8.10	Isaiah 8.5-10	midday	silent	question	the print's incipit «Եւ յաւել տէր» is 7:10's words (8:5 opens «Եւ յաւել եւս»), its number «Ը. 5» 8:5 (p469.091-092); the 1967 Ճաշոց heads 7.10 and its words run to 8:10 (PDF p143.025-p144.036), as sacredtradition.am read it (ST-23); Antelias 2020-2025 and Constantinople 2021 print 8.5-10, Antelias 2026 «Ես 7.10։ 8.10»
 2020-03-25	14	Exodus 4.1-21	Exodus 4.1-21	midday	silent		
 2020-03-25	14	Joel 3.9-22	Joel 3.9-21	midday	silent		
 2020-03-26	15	Isaiah 53.1-54.5	Isaiah 53.1-54.5	midday	silent		
@@ -250,7 +250,7 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-04-03	16	Job 21.1-34	Job 21.1-34	midday	silent		
 2020-04-03	16	Isaiah 46.3-47.4	Isaiah 46.3-47.4	midday	silent		
 2020-04-04	16	Proverbs 14.27-35	Proverbs 14.27-35	midday	=		
-2020-04-04	16	1 Thessalonians 4.12-17	1 Thessalonians 4.12-17	midday	=		
+2020-04-04	16	1 Thessalonians 4.12-17	1 Thessalonians 4.12-17	morning midday	=		
 2020-04-04	16	John 11.55-12.11	John 11.55-12.11	midday	=		
 2020-04-05	16	Song of Solomon 1.1-2.3	Song of Solomon 1.1-2.3	midday	=	numbering	the print's number; the engine serves its 1895 base
 2020-04-05	16	Zechariah 9.9-15	Zechariah 9.9-15	midday	=		
@@ -261,13 +261,13 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-04-06	16	Proverbs 1.1-9	Proverbs 1.1-9	evening	silent		
 2020-04-06	16	Isaiah 40.1-8	Isaiah 40.1-8	evening	silent		
 2020-04-06	16	Matthew 20.17-28	Matthew 20.17-28	evening	silent		
-2020-04-07	16	Song of Solomon 1.1-11	Song of Solomon 1.1-11	midday	=		
-2020-04-07	16	Proverbs 11.30-12.4	Proverbs 11.30-12.4	midday	=		
-2020-04-07	16	Isaiah 52.7-10	Isaiah 52.7-10	midday	=		
-2020-04-07	16	Zechariah 2.10-13	Zechariah 2.10-13	midday	=		
-2020-04-07	16	Malachi 3.1-2	Malachi 3.1-2	midday	=		
-2020-04-07	16	2 Corinthians 6.16-7.1	2 Corinthians 6.16-7.1	midday	=		
-2020-04-07	16	Luke 1.26-38	Luke 1.26-38	midday	=		
+2020-04-07	16	Song of Solomon 1.1-11	Song of Solomon 1.1-11	morning midday	=		
+2020-04-07	16	Proverbs 11.30-12.4	Proverbs 11.30-12.4	morning midday	=		
+2020-04-07	16	Isaiah 52.7-10	Isaiah 52.7-10	morning midday	=		
+2020-04-07	16	Zechariah 2.10-13	Zechariah 2.10-13	morning midday	=		
+2020-04-07	16	Malachi 3.1-2	Malachi 3.1-2	morning midday	=		
+2020-04-07	16	2 Corinthians 6.16-7.1	2 Corinthians 6.16-7.1	morning midday	=		
+2020-04-07	16	Luke 1.26-38	Luke 1.26-38	morning midday	=		
 2020-04-08	16	Mark 14.1-11	Mark 14.1-11	morning	silent		
 2020-04-08	16	Genesis 18.1-19.30	Genesis 18.1-19.30	evening	silent		
 2020-04-08	16	Proverbs 1.10-19	Proverbs 1.10-19	evening	silent		
@@ -308,23 +308,23 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-04-11	17	1 Corinthians 15.1-11	1 Corinthians 15.1-11	lamplighting	=		
 2020-04-11	17	Matthew 28.1-20	Matthew 28.1-20	lamplighting	=		
 2020-04-12	17	Acts 1.15-26	Acts 1.15-26	midday	=		
-2020-04-12	17	Mark 16.2-8	Mark 16.2-8	midday	=		
+2020-04-12	17	Mark 16.2-8	Mark 16.2-8	morning midday	=		
 2020-04-13	17	Acts 2.22-41	Acts 2.22-41	midday	=		
-2020-04-13	17	Luke 24.1-12	Luke 24.1-12	evening	=		
+2020-04-13	17	Luke 24.1-12	Luke 24.1-12	morning midday evening	=		
 2020-04-14	17	Acts 2.42-3.21	Acts 2.42-3.21	midday	silent		
-2020-04-14	17	Luke 24.13-35	Luke 24.13-35	evening	silent		
+2020-04-14	17	Luke 24.13-35	Luke 24.13-35	morning midday evening	silent		
 2020-04-15	17	Acts 3.22-4.12	Acts 3.22-4.12	midday	silent		
 2020-04-15	17	James 1.1-12	James 1.1-12	midday	silent		
-2020-04-15	17	Luke 24.36-40	Luke 24.36-40	evening	silent		
+2020-04-15	17	Luke 24.36-40	Luke 24.36-40	morning midday evening	silent		
 2020-04-16	17	Acts 4.13-31	Acts 4.13-31	midday	silent		
 2020-04-16	17	James 1.13-27	James 1.13-27	midday	silent		
-2020-04-16	17	Matthew 5.1-12	Matthew 5.1-12	evening	silent		
+2020-04-16	17	Matthew 5.1-12	Matthew 5.1-12	morning midday evening	silent		
 2020-04-17	17	Acts 4.32-5.11	Acts 4.32-5.11	midday	silent		
 2020-04-17	17	James 2.1-13	James 2.1-13	midday	silent		
-2020-04-17	17	John 21.1-14	John 21.1-14	evening	silent		
+2020-04-17	17	John 21.1-14	John 21.1-14	morning midday evening	silent		
 2020-04-18	17	Acts 5.12-33	Acts 5.12-33	midday	=		
 2020-04-18	17	James 2.14-26	James 2.14-26	midday	=		
-2020-04-18	17	John 21.15-25	John 21.15-25	evening	=		
+2020-04-18	17	John 21.15-25	John 21.15-25	midday evening	=		
 2020-04-19	18	Acts 5.34-6.7	Acts 5.34-6.7	midday	=		
 2020-04-19	18	James 3.1-12	James 3.1-12	midday	=		
 2020-04-19	18	John 1.1-17	John 1.1-17	midday	=		
@@ -508,7 +508,7 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-05-18	21	Mark 9.13-28	Mark 9.13-28	evening	silent		
 2020-05-19	22	Luke 17.1-19	Luke 17.1-19	morning	silent		
 2020-05-19	22	Acts 21.15-26	Acts 21.15-26	midday	silent		
-2020-05-19	22	1 John 3.11-20	1 John 3.10-20	midday	silent	practice	begins at 3:11, the first whole verse; the print's words begin inside 3:10 (p494.056-057), and the 1967 Ճաշոց heads 3.10 (PDF p417.018)
+2020-05-19	22	1 John 3.11-20	1 John 3.10-20	midday	silent	practice	begins at 3:11, the first whole verse; the print's words begin inside 3:10, and so do the 1967 Ճաշոց's, which heads 3.10 (PDF p417.017-018)
 2020-05-19	22	John 10.22-42	John 10.22-42	midday	silent		
 2020-05-19	22	Matthew 17.21-18.9	Matthew 17.21-18.9	evening	silent		
 2020-05-19	22	Mark 9.29-49	Mark 9.29-49	evening	silent		
@@ -519,7 +519,7 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-05-20	22	Matthew 18.10-35	Matthew 18.10-35	evening	silent		
 2020-05-20	22	Mark 10.1-12	Mark 10.1-12	evening	silent		
 2020-05-21	22	Luke 18.1-14	Luke 18.1-14	morning	=		
-2020-05-21	22	Acts 1.1-14	Acts 1.1-14	evening	=		
+2020-05-21	22	Acts 1.1-14	Acts 1.1-14	morning midday evening	=		
 2020-05-21	22	Matthew 28.16-20	Matthew 28.16-20	midday	=		
 2020-05-21	22	Matthew 19.1-15	Matthew 19.1-15	evening	=		
 2020-05-21	22	Mark 10.13-27	Mark 10.13-27	evening	=		
@@ -546,7 +546,7 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-05-25	22	2 John 1.1-13	2 John 1.1-13	midday	silent		
 2020-05-25	22	John 12.24-26	John 12.24-26	midday	silent		
 2020-05-25	22	Matthew 21.18-32	Matthew 21.18-32	evening	silent		
-2020-05-25	22	Mark 11.12-25	Mark 11.12-26	evening	silent	practice	ends at 11:25, as the 1967 Ճաշոց reads (PDF p449.053-p450.010); 11:25 and 11:26 end in the same words as the print's explicit «վ. 26. զյանցանս ձեր» (p499.022-023), and Nor Ejmiatsin has no 11:26
+2020-05-25	22	Mark 11.12-25	Mark 11.12-26	evening	silent	practice	ends at 11:25: the 1967 Ճաշոց's words end with 11:25 (PDF p449.053-p450.010); 11:25 and 11:26 end in the same words as the print's explicit «վ. 26. զյանցանս ձեր» (p499.022-023), and Nor Ejmiatsin has no 11:26
 2020-05-26	22	Luke 20.9-19	Luke 20.9-19	morning	silent		
 2020-05-26	22	Acts 24.27-25.12	Acts 24.27-25.12	midday	silent		
 2020-05-26	22	3 John 1.1-15	3 John 1.1-15	midday	silent		
@@ -577,7 +577,7 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-05-30	23	John 13.31-14.13	John 13.31-14.13	midday	=		
 2020-05-30	23	Matthew 24.1-26.2	Matthew 24.1-26.2	evening	=		
 2020-05-30	23	Mark 14.1-26	Mark 14.1-26	evening	=		
-2020-05-31	23	Acts 2.1-21	Acts 2.1-21	evening	=		
+2020-05-31	23	Acts 2.1-21	Acts 2.1-21	morning midday evening	=		
 2020-05-31	23	John 14.25-31	John 14.25-31	midday	=		
 2020-06-01	24	Romans 1.1-17	Romans 1.1-17	midday	silent		
 2020-06-01	24	Matthew 7.28-8.4	Matthew 7.28-8.4	midday	silent		
@@ -617,10 +617,10 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-06-13	25	Isaiah 60.20-61.7	Isaiah 60.20-61.7	midday	=		
 2020-06-13	25	Hebrews 13.17-21	Hebrews 13.17-21	midday	=		
 2020-06-13	25	Matthew 19.27-29	Matthew 19.27-29	midday	=		
-2020-06-14	25	Proverbs 9.1-6	Proverbs 9.1-6	evening	=		
-2020-06-14	25	Zechariah 3.7-4.9	Zechariah 3.7-4.9	evening	=		
-2020-06-14	25	Hebrews 9.1-10	Hebrews 9.1-10	evening	=		
-2020-06-14	25	John 10.22-30	John 10.22-30	midday	=		
+2020-06-14	25	Proverbs 9.1-6	Proverbs 9.1-6	morning midday evening	=		
+2020-06-14	25	Zechariah 3.7-4.9	Zechariah 3.7-4.9	morning midday evening	=		
+2020-06-14	25	Hebrews 9.1-10	Hebrews 9.1-10	morning midday evening	=		
+2020-06-14	25	John 10.22-30	John 10.22-30	morning midday	=		
 2020-06-15	25	Proverbs 29.2-7	Proverbs 29.2-7	midday	silent		
 2020-06-15	25	Isaiah 18.7	Isaiah 18.7	midday	silent		
 2020-06-15	25	Hebrews 2.14-18	Hebrews 2.14-18	midday	silent		
@@ -688,7 +688,7 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-07-05	27	Isaiah 2.5-11	Isaiah 2.5-11	midday	=		
 2020-07-05	27	Romans 8.31-10.4	Romans 9.30-10.4	midday	=	practice	Etchmiadzin's span every year
 2020-07-05	27	Matthew 13.24-30	Matthew 13.24-30	midday	=		
-2020-07-06	27	Proverbs 1.2-9	Proverbs 1.1-9	midday	silent	practice	begins at the incipit's words (1:2), as the 1967 Ճաշոց reads (PDF p182.055); the engine keeps the print's number with its heading verse (decided 2026-12-11), as for Isaiah 1.2-15
+2020-07-06	27	Proverbs 1.2-9	Proverbs 1.1-9	midday	silent	practice	begins at the incipit's words (1:2; p512.005-006); the 1967 Ճաշոց heads 1.1, the engine's number, and its words, like the print's, begin at 1:2 (PDF p182.055-056); the engine keeps the print's number with its heading verse (decided 2026-12-11), as for Isaiah 1.2-15
 2020-07-06	27	Isaiah 41.1-3	Isaiah 41.1-3	midday	silent		
 2020-07-06	27	Hebrews 12.1-7	Hebrews 12.1-7	midday	silent		
 2020-07-06	27	Mark 13.9-13	Mark 13.9-13	midday	silent		
@@ -729,14 +729,14 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-07-19	28	Zechariah 14.16-21	Zechariah 14.16-21	midday	=		
 2020-07-19	28	1 John 1.1-7	1 John 1.1-7	midday	=		
 2020-07-19	28	Matthew 16.13-17.13	Matthew 16.13-17.13	midday	=		
-2020-07-20	28	Exodus 19.9-13	Exodus 19.9-13	midday	=		
-2020-07-20	28	2 Kings 2.9-12	2 Kings 2.9-12	midday	=		
-2020-07-20	28	1 John 5.9-12	1 John 5.9-12	midday	=		
-2020-07-20	28	John 1.1-17	John 1.1-17	midday	=		
-2020-07-21	28	Exodus 19.16-20	Exodus 19.16-20	midday	silent		
-2020-07-21	28	1 Kings 19.11-16	1 Kings 19.11-16	midday	silent		
-2020-07-21	28	Hebrews 12.18-27	Hebrews 12.18-27	midday	silent		
-2020-07-21	28	Luke 9.27-36	Luke 9.27-36	midday	silent		
+2020-07-20	28	Exodus 19.9-13	Exodus 19.9-13	morning midday	=		
+2020-07-20	28	2 Kings 2.9-12	2 Kings 2.9-12	morning midday	=		
+2020-07-20	28	1 John 5.9-12	1 John 5.9-12	morning midday	=		
+2020-07-20	28	John 1.1-17	John 1.1-17	morning midday	=		
+2020-07-21	28	Exodus 19.16-20	Exodus 19.16-20	morning midday	silent		
+2020-07-21	28	1 Kings 19.11-16	1 Kings 19.11-16	morning midday	silent		
+2020-07-21	28	Hebrews 12.18-27	Hebrews 12.18-27	morning midday	silent		
+2020-07-21	28	Luke 9.27-36	Luke 9.27-36	morning midday	silent		
 2020-07-22	28	1 Corinthians 1.1-9	1 Corinthians 1.1-9	midday	silent		
 2020-07-22	28	Matthew 17.21-18.4	Matthew 17.21-18.4	midday	silent		
 2020-07-23	28	Isaiah 6.1-10	Isaiah 6.1-10	midday	silent		
@@ -822,9 +822,9 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-08-15	31	Ezekiel 40.3-10	Ezekiel 40.3-10	midday	=		
 2020-08-15	31	1 Peter 2.1-10	1 Peter 2.1-10	midday	=		
 2020-08-15	31	Matthew 16.13-19	Matthew 16.13-19	midday	=		
-2020-08-16	31	Song of Solomon 4.9-15	Song of Solomon 4.9-15, Song of Solomon 9.6	evening	=		
-2020-08-16	31	Isaiah 7.10-16	Isaiah 7.10-16	evening	=		
-2020-08-16	31	Galatians 3.29-4.7	Galatians 3.29-4.7	evening	=		
+2020-08-16	31	Song of Solomon 4.9-15	Song of Solomon 4.9-15, Song of Solomon 9.6	morning midday evening	=		
+2020-08-16	31	Isaiah 7.10-16	Isaiah 7.10-16	morning midday evening	=		
+2020-08-16	31	Galatians 3.29-4.7	Galatians 3.29-4.7	morning midday evening	=		
 2020-08-16	31	Luke 2.1-7	Luke 2.1-7	midday	=		
 2020-08-17	31	Proverbs 11.30-12.4	Proverbs 11.30-12.4	midday	=		
 2020-08-17	31	Zechariah 2.10-13	Zechariah 2.10-13	midday	=		
@@ -835,7 +835,7 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-08-18	31	Galatians 3.24-29	Galatians 3.24-29	midday	silent		
 2020-08-18	31	Luke 2.1-7	Luke 2.1-7	midday	silent		
 2020-08-19	31	Song of Solomon 4.9-15	Song of Solomon 4.9-15, Song of Solomon 9.6	midday	silent		
-2020-08-19	31	Song of Solomon 8.14			silent	numbering	the Assumption's addition cited by its place after 8:14, served as 9.6
+2020-08-19	31	Song of Solomon 8.14	Song of Solomon 4.9-15, Song of Solomon 9.6	midday	silent	numbering	the Assumption's addition cited by its place after 8:14, served as 9.6
 2020-08-19	31	Isaiah 7.10-16	Isaiah 7.10-16	midday	silent		
 2020-08-19	31	Galatians 3.29-4.7	Galatians 3.29-4.7	midday	silent		
 2020-08-19	31	Luke 2.1-7	Luke 2.1-7	midday	silent		
@@ -848,7 +848,7 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-08-21	32	Galatians 3.24-29	Galatians 3.24-29	midday	silent		
 2020-08-21	32	Luke 2.1-7	Luke 2.1-7	midday	silent		
 2020-08-22	32	Song of Solomon 4.9-15	Song of Solomon 4.9-15, Song of Solomon 9.6	midday	=		
-2020-08-22	32	Song of Solomon 8.14			=	numbering	the Assumption's addition cited by its place after 8:14, served as 9.6
+2020-08-22	32	Song of Solomon 8.14	Song of Solomon 4.9-15, Song of Solomon 9.6	midday	=	numbering	the Assumption's addition cited by its place after 8:14, served as 9.6
 2020-08-22	32	Isaiah 7.10-16	Isaiah 7.10-16	midday	=		
 2020-08-22	32	Galatians 3.29-4.7	Galatians 3.29-4.7	midday	=		
 2020-08-22	32	Luke 2.1-7	Luke 2.1-7	midday	=		
@@ -921,14 +921,14 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-09-12	34	John 10.22-42	John 10.22-42	midday	=		
 2020-09-13	34	Isaiah 49.13-23	Isaiah 49.13-23	midday	=		
 2020-09-13	34	Galatians 6.14-18	Galatians 6.14-18	midday	=		
-2020-09-13	34	John 3.13-21	John 3.13-21	elevation_of_the_cross	=		
+2020-09-13	34	John 3.13-21	John 3.13-21	midday elevation_of_the_cross	=		
 2020-09-14	34	Isaiah 65.22-25	Isaiah 65.22-25	midday	=		
 2020-09-14	34	1 Corinthians 2.6-10	1 Corinthians 2.6-10	midday	=		
 2020-09-14	34	John 3.22-36	John 3.22-36	midday	=		
 2020-09-15	34	Baruch 4.36-5.9	Baruch 4.36-5.9	midday	silent		
 2020-09-15	34	Hebrews 3.1-6	Hebrews 3.1-6	midday	silent		
 2020-09-15	34	John 2.12-22	John 2.12-22	midday	silent		
-2020-09-16	34	Zephaniah 3.14-17	Zephaniah 3.14-18	midday	silent	practice	ends at 3:17, the last whole verse; the print's words and the 1967 Ճաշոց end inside 3:18 (p534.011-012; PDF p671.057-074)
+2020-09-16	34	Zephaniah 3.14-17	Zephaniah 3.14-18	midday	silent	practice	ends at 3:17, the last whole verse; the print's words and the 1967 Ճաշոց's end inside 3:18 (p534.011-012; PDF p671.057-074)
 2020-09-16	34	Hebrews 9.11-15	Hebrews 9.11-15	midday	silent		
 2020-09-16	34	Matthew 16.13-19	Matthew 16.13-19	midday	silent		
 2020-09-17	34	Isaiah 2.1-6	Isaiah 2.1-6	midday	silent		
@@ -963,10 +963,10 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-09-26	35	Isaiah 42.1-8	Isaiah 42.1-8	midday	=		
 2020-09-26	35	2 Corinthians 1.3-7	2 Corinthians 1.3-7	midday	=		
 2020-09-26	35	Luke 12.2-9	Luke 12.2-9	midday	=		
-2020-09-27	35	Proverbs 3.18-26	Proverbs 3.18-26	midday	=		
-2020-09-27	35	Isaiah 65.22-25	Isaiah 65.22-25	midday	=		
-2020-09-27	35	Galatians 6.14-18	Galatians 6.14-18	midday	=		
-2020-09-27	35	Matthew 24.30-36	Matthew 24.30-36	midday	=		
+2020-09-27	35	Proverbs 3.18-26	Proverbs 3.18-26	morning midday	=		
+2020-09-27	35	Isaiah 65.22-25	Isaiah 65.22-25	morning midday	=		
+2020-09-27	35	Galatians 6.14-18	Galatians 6.14-18	morning midday	=		
+2020-09-27	35	Matthew 24.30-36	Matthew 24.30-36	morning midday	=		
 2020-09-28	35	Proverbs 13.1-7	Proverbs 13.1-7	midday	silent		
 2020-09-28	35	Micah 7.18-20	Micah 7.18-20	midday	silent		
 2020-09-28	35	Hebrews 12.1-7	Hebrews 12.1-7	midday	silent		
@@ -981,7 +981,7 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-10-01	36	Romans 8.18-26	Romans 8.18-26	midday	silent		
 2020-10-01	36	John 16.1-4	John 16.1-4	midday	silent		
 2020-10-02	36	2 Corinthians 12.19-13.4	2 Corinthians 12.19-13.4	midday	silent		
-2020-10-02	36	Mark 11.15-25	Mark 11.15-26	midday	silent	practice	ends at 11:25, as the 1967 Ճաշոց reads (PDF p689.026-065); 11:25 and 11:26 end in the same words as the print's explicit «վ. 26. զյանցանս ձեր» (p536.059-060), and Nor Ejmiatsin has no 11:26
+2020-10-02	36	Mark 11.15-25	Mark 11.15-26	midday	silent	practice	ends at 11:25: the 1967 Ճաշոց's words end with 11:25 (PDF p689.026-065); 11:25 and 11:26 end in the same words as the print's explicit «վ. 26. զյանցանս ձեր» (p536.059-060), and Nor Ejmiatsin has no 11:26
 2020-10-03	36	Wisdom 9.9-10.2	Wisdom 9.9-10.2	midday	=		
 2020-10-03	36	Exodus 15.27-16.1	Exodus 15.27-16.1	midday	=		
 2020-10-03	36	2 Corinthians 2.14-3.3	2 Corinthians 2.14-3.3	midday	=		
@@ -1055,13 +1055,13 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-10-24	38	Isaiah 61.3-7	Isaiah 61.3-7	midday	=		
 2020-10-24	38	Hebrews 13.7-9	Hebrews 13.7-9	midday	=		
 2020-10-24	38	John 16.33-17.8	John 16.33-17.8	midday	=		
-2020-10-25	38	Wisdom 14.1-8	Wisdom 14.1-8	midday	=		
-2020-10-25	38	Isaiah 33.22-34.1	Isaiah 33.22-34.1	midday	=		
-2020-10-25	38	1 Corinthians 1.18-24	1 Corinthians 1.18-24	midday	=		
-2020-10-25	38	Matthew 24.27-36	Matthew 24.27-36	midday	=		
+2020-10-25	38	Wisdom 14.1-8	Wisdom 14.1-8	morning midday	=		
+2020-10-25	38	Isaiah 33.22-34.1	Isaiah 33.22-34.1	morning midday	=		
+2020-10-25	38	1 Corinthians 1.18-24	1 Corinthians 1.18-24	morning midday	=		
+2020-10-25	38	Matthew 24.27-36	Matthew 24.27-36	morning midday	=		
 2020-10-26	38	Proverbs 3.1-6	Proverbs 3.1-6	midday	silent		
 2020-10-26	38	Jeremiah 17.7-8	Jeremiah 17.7-8	midday	silent		
-2020-10-26	38	2 Timothy 2.3-14	2 Timothy 2.3-10	midday	silent	practice	a span the print and the 1967 Ճաշոց do not read here: both end at 2:10 (p540.004-005; PDF p718.008-028); 2.3-14 is the print's span on another day (p460.027-028, January); possibly a slip (tonatsank-etchmiadzin-2020.md, question 3)
+2020-10-26	38	2 Timothy 2.3-14	2 Timothy 2.3-10	midday	silent	practice	a span the print and the 1967 Ճաշոց do not read here: both end at 2:10 (p540.004-005; PDF p718.008-028); 2.3-14 is the print's span on another day (p460.027-028, January); possibly a slip
 2020-10-26	38	Matthew 19.27-29	Matthew 19.27-29	midday	silent		
 2020-10-27	39	Proverbs 12.8-13	Proverbs 12.8-13	midday	silent		
 2020-10-27	39	Isaiah 49.8-11	Isaiah 49.8-11	midday	silent		
@@ -1086,7 +1086,7 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-11-02	40	Ephesians 3.1-10	Ephesians 3.1-10	midday	silent		
 2020-11-02	40	John 10.11-16	John 10.11-16	midday	silent		
 2020-11-03	40	Proverbs 8.12-21	Proverbs 8.12-21	midday	silent		
-2020-11-03	40	Nahum 2.2-6	Nahum 2.1-7	midday	silent	practice	the whole verses of the print's span, which begins inside 2:1 and ends inside 2:7 (p541.003-004); the 1967 Ճաշոց reads 2.2-6 (PDF p726.063-085)
+2020-11-03	40	Nahum 2.2-6	Nahum 2.1-7	midday	silent	practice	the whole verses of the print's span, which begins inside 2:1 and ends inside 2:7 (p541.003-004); the 1967 Ճաշոց heads 2.2 and its words, like the print's, end inside 2:7 (PDF p726.063-085)
 2020-11-03	40	1 Timothy 5.17-21	1 Timothy 5.17-21	midday	silent		
 2020-11-03	40	Luke 9.23-27	Luke 9.23-27	midday	silent		
 2020-11-04	40	Ephesians 1.15-2.3	Ephesians 1.15-2.3	midday	silent		
@@ -1135,17 +1135,17 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-11-17	41	Luke 11.27-32	Luke 11.27-32	midday	silent		
 2020-11-18	41	Colossians 1.24-2.7	Colossians 1.24-2.7	midday	silent		
 2020-11-18	41	Luke 11.33-42	Luke 11.33-42	midday	silent		
-2020-11-19	42	Colossians 3.16-4.4	Colossians 3.15-4.4	midday	silent	practice	begins at 3:16, the first whole verse; the print begins with 3:15's last clause (p543.077-078); the 1967 Ճաշոց reads 3.16-4.4 (PDF p749.064); Etchmiadzin 2024 prints 3.15-4.4 on 11-21
+2020-11-19	42	Colossians 3.16-4.4	Colossians 3.15-4.4	midday	silent	practice	begins at 3:16, the first whole verse; the print begins with 3:15's last clause (p543.077-078), and so does the 1967 Ճաշոց, which heads 3.16 (PDF p749.063-065); Etchmiadzin 2024 prints 3.15-4.4 on 11-21
 2020-11-19	42	Luke 11.49-54	Luke 11.49-54	midday	silent		
 2020-11-20	42	Colossians 4.5-18	Colossians 4.5-18	midday	silent		
 2020-11-20	42	Luke 12.1-12	Luke 12.1-12	midday	silent		
-2020-11-21	42	Song of Solomon 1.1-11	Song of Solomon 1.1-11	midday	=		
-2020-11-21	42	Proverbs 11.30-12.4	Proverbs 11.30-12.4	midday	=		
-2020-11-21	42	Isaiah 52.7-10	Isaiah 52.7-10	midday	=		
-2020-11-21	42	Zechariah 2.10-13	Zechariah 2.10-13	midday	=		
-2020-11-21	42	Malachi 3.1-2	Malachi 3.1-2	midday	=		
-2020-11-21	42	2 Corinthians 6.16-7.1	2 Corinthians 6.16-7.1	midday	=		
-2020-11-21	42	Luke 1.39-56	Luke 1.39-56	midday	=		
+2020-11-21	42	Song of Solomon 1.1-11	Song of Solomon 1.1-11	morning midday	=		
+2020-11-21	42	Proverbs 11.30-12.4	Proverbs 11.30-12.4	morning midday	=		
+2020-11-21	42	Isaiah 52.7-10	Isaiah 52.7-10	morning midday	=		
+2020-11-21	42	Zechariah 2.10-13	Zechariah 2.10-13	morning midday	=		
+2020-11-21	42	Malachi 3.1-2	Malachi 3.1-2	morning midday	=		
+2020-11-21	42	2 Corinthians 6.16-7.1	2 Corinthians 6.16-7.1	morning midday	=		
+2020-11-21	42	Luke 1.39-56	Luke 1.39-56	morning midday	=		
 2020-11-22	42	Isaiah 36.1-9	Isaiah 36.1-9	midday	=		
 2020-11-22	42	1 Thessalonians 1.1-10	1 Thessalonians 1.1-10	midday	=		
 2020-11-22	42	Luke 12.13-31	Luke 12.13-31	midday	=		
@@ -1205,8 +1205,8 @@ date	page	cited	engine	service	oratsoyts	class	note
 2020-12-09	45	Malachi 3.1-2	Malachi 3.1-2	morning	=		
 2020-12-09	45	Galatians 3.24-29	Galatians 3.24-29	morning	=		
 2020-12-09	45	Luke 1.39-56	Luke 1.39-56	morning	=		
-2020-12-10	45	Proverbs 1.2-9	Proverbs 1.1-9	midday	silent	practice	begins at the incipit's words (1:2), as the 1967 Ճաշոց reads (PDF p182.055); the engine keeps the print's number with its heading verse (decided 2026-12-11), as for Isaiah 1.2-15
-2020-12-10	45	Nahum 2.1-6	Nahum 2.1-7	midday	silent	practice	ends at 2:6, the last whole verse of the print's span (p546.063-064); begins at the print's number, where the 1967 Ճաշոց heads 2.2 (PDF p774.019-042)
+2020-12-10	45	Proverbs 1.2-9	Proverbs 1.1-9	midday	silent	practice	begins at the incipit's words (1:2; p546.061-062); the 1967 Ճաշոց heads 1.1, the engine's number, and its words, like the print's, begin at 1:2 (PDF p773.083-084); the engine keeps the print's number with its heading verse (decided 2026-12-11), as for Isaiah 1.2-15
+2020-12-10	45	Nahum 2.1-6	Nahum 2.1-7	midday	silent	practice	ends at 2:6, the last whole verse of the print's span (p546.063-064), and begins at the print's number; the 1967 Ճաշոց heads 2.2 and its words, like the print's, end inside 2:7 (PDF p774.019-042)
 2020-12-10	45	Romans 5.1-5	Romans 5.1-5	midday	silent		
 2020-12-10	45	Matthew 5.1-12	Matthew 5.1-12	midday	silent		
 2020-12-11	45	2 Thessalonians 3.1-18	2 Thessalonians 3.1-18	midday	silent		

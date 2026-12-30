@@ -27,9 +27,11 @@ that looks like a citation is read as one, so none is dropped silently.
 The register, ``docs/verification/tonatsank-etchmiadzin-2020.tsv``, has one row per
 citation, in the list's order, on every day that lists any; a day with no citation has
 one row with ``cited`` empty. The class of a citation the engine does not serve comes
-from the register's own rows (keyed by the citation and the engine citation it meets, as
-``oratsoyts-classes.tsv`` is), else from ``oratsoyts-classes.tsv`` where a row there
-names no edition; a citation with neither is unclassified, and ``--write`` stops.
+from ``docs/verification/tonatsank-classes.tsv``, reviewed by hand (rows as
+``oratsoyts-classes.tsv``'s, ``days`` as ``T20:MM-DD``), else from
+``oratsoyts-classes.tsv`` where a row there names no edition; a citation with neither is
+unclassified, and ``--write`` stops. So does a parse fault (``faults``): a part read as no
+citation, a garbled book, a day out of sequence, or a repair not in ``REPAIRS``.
 """
 from __future__ import annotations
 
@@ -57,6 +59,7 @@ YEAR = 2020
 CODE = "T20"                     # the register's name for this source
 SHA256 = "1c51b286f8300e7503650bd4326b75794194652dbb8179cedb69fc92d8f6c1c9"
 REGISTER = ROOT / "docs" / "verification" / "tonatsank-etchmiadzin-2020.tsv"
+CLASSES_TSV = ROOT / "docs" / "verification" / "tonatsank-classes.tsv"
 COLUMNS = ("date", "page", "cited", "engine", "service", "oratsoyts", "class", "note")
 
 # The line that opens each PDF page in a text from ``extract`` (``dev/oratsoyts_pdf.py
@@ -202,13 +205,14 @@ def _ranges(ref: dict) -> list[tuple]:
 
 
 def _services(e: dict) -> list[str]:
-    """The service id of each of the engine's readings, by index."""
-    out = [""] * len(e["ReadingsRefs"])
+    """The offices that read each of the engine's readings, by index, in the day's order
+    and space-separated («morning midday evening» for a reading read three times)."""
+    out: list[list[str]] = [[] for _ in e["ReadingsRefs"]]
     for s in e.get("Services") or []:
         for it in s["items"]:
-            if it["type"] == "reading":
-                out[it["index"]] = s["id"]
-    return out
+            if it["type"] == "reading" and s["id"] not in out[it["index"]]:
+                out[it["index"]].append(s["id"] or "")
+    return [" ".join(x) for x in out]
 
 
 def midday(e: dict) -> list[int]:
@@ -245,6 +249,12 @@ def match(r: dict, e: dict) -> tuple[str, str, str]:
     for i, ref in enumerate(refs):
         if any(v._overlaps(k, kk) for kk in cross.keys_of(ref["printed"])):
             return ref["printed"], svc[i], "overlap"
+    if k[:3] == ("Song of Solomon", 8, 14):
+        # The Song of Songs' Armenian addition cited by its place after 8:14: the reading
+        # that serves it as chapter 9 («Song of Solomon 4.9-15, Song of Solomon 9.6»).
+        for i, ref in enumerate(refs):
+            if any(x[0] == "Song of Solomon" and x[1] == 9 for x in _ranges(ref)):
+                return ref["printed"], svc[i], "overlap"
     return "", "", "none"
 
 
@@ -281,22 +291,35 @@ def load_register(path: Path = REGISTER) -> list[dict]:
         return [r for r in csv.DictReader(f, delimiter="\t") if not r["date"].startswith("#")]
 
 
-def _own_classes(rows: list[dict]) -> dict:
-    """(cited, engine, date) and (cited, engine, "") -> (class, note) from the register's
-    rows: a row's class applies to its own date first, then to the same pair elsewhere."""
-    out = {}
-    for r in rows:
-        if r["class"]:
-            out[(r["cited"], r["engine"], r["date"])] = (r["class"], r["note"])
-            out.setdefault((r["cited"], r["engine"], ""), (r["class"], r["note"]))
+# The repairs the text needs, each seen on the page image: (date, the part as printed).
+REPAIRS = {("2020-08-04", "Յովն,")}
+
+
+def faults(days: list[dict]) -> list[str]:
+    """What the parse left unread or unexplained: a part with a chapter and verse read as
+    no citation, a garbled book, a day out of sequence, a repair not in ``REPAIRS``."""
+    out = []
+    for d in days:
+        date = d["date"].isoformat()
+        out += [f"{date} PARSE {p}" for p in d["problems"]]
+        out += [f"{date} UNREAD {u!r}" for u in d["unread"]]
+        out += [f"{date} REPAIRED {u!r}" for u in d["repaired"] if (date, u) not in REPAIRS]
+        out += [f"{date} BOOK? {r['raw']!r}" for r in d["readings"] or []
+                if "book" not in r or r["book"].startswith("?")]
     return out
 
 
-def draft(days: list[dict], e20: dict, own: dict | None = None,
+def load_classes(path: Path = CLASSES_TSV) -> list[dict]:
+    """This source's own class rows, then ``oratsoyts-classes.tsv``'s rows that name no
+    edition (a row naming days wins over one that does not, as ``cross.classify`` sorts)."""
+    own = cross.load_classes(path)
+    return own + [r for r in cross.load_classes() if r["days"] is None]
+
+
+def draft(days: list[dict], e20: dict,
           classes: list[dict] | None = None) -> tuple[list[list[str]], list[str]]:
     """The register's rows, and the unclassified citations."""
-    classes = cross.load_classes() if classes is None else classes
-    own = own or {}
+    classes = load_classes() if classes is None else classes
     rows, unclassified = [], []
     for d in days:
         e = compute_armenian_lectionary(d["date"])
@@ -321,11 +344,9 @@ def draft(days: list[dict], e20: dict, own: dict | None = None,
             if how == "base":
                 klass, note = "numbering", "the print's number; the engine serves its 1895 base"
             elif how in ("overlap", "none"):
-                hit = own.get((cited, eng, date)) or own.get((cited, eng, ""))
-                if hit is None:
-                    row = cross.classify({"cal": cited, "engine": eng or None},
-                                         f"{CODE}:{d['date']:%m-%d}", classes)
-                    hit = (row["class"], row["note"]) if row and row["days"] is None else None
+                row = cross.classify({"cal": cited, "engine": eng or None},
+                                     f"{CODE}:{d['date']:%m-%d}", classes)
+                hit = (row["class"], row["note"]) if row else None
                 if hit is None:
                     unclassified.append(f"{date} {cited!r} (engine {eng!r})")
                     hit = ("", "")
@@ -422,22 +443,24 @@ def main(argv: list[str] | None = None) -> int:
     days = parse(text)
     if not whole_year(days):
         sys.exit(f"{args.source.name}: {len(days)} days parsed for {YEAR}, not the whole year")
+    problems = faults(days)
     if args.oratsoyts is None:
         ap.error("--oratsoyts is needed")
     e20 = oratsoyts_days(v.read_edition(args.oratsoyts))
     if not (args.write or args.check):
         report(days, e20)
         return 0
-    own = _own_classes(load_register()) if REGISTER.exists() else {}
-    rows, unclassified = draft(days, e20, own)
+    for p in problems:
+        print("FAULT", p, file=sys.stderr)
+    rows, unclassified = draft(days, e20)
     for u in unclassified:
         print("UNCLASSIFIED", u, file=sys.stderr)
     out = render(rows, sha)
     if args.check:
         same = REGISTER.exists() and REGISTER.read_text(encoding="utf-8") == out
         print("register is current" if same else f"{REGISTER.name} differs from a redraft")
-        return 0 if same and not unclassified else 1
-    if unclassified:
+        return 0 if same and not unclassified and not problems else 1
+    if unclassified or problems:
         return 1
     REGISTER.write_text(out, encoding="utf-8")
     print(f"wrote {REGISTER.relative_to(ROOT)}")

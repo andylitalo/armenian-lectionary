@@ -93,6 +93,12 @@ class TestTheLayout(unittest.TestCase):
     def test_a_range_broken_at_the_line_end(self):
         self.assertEqual(self.cited(6), ["Isaiah 61.10-62.9", "2 Timothy 2.15-26"])
 
+    def test_faults_name_what_the_parse_left_unread(self):
+        # The test's comma is on January 2, so it is not the repair REPAIRS lists.
+        self.assertEqual(t.faults(self.days), ["2020-01-02 REPAIRED 'Յովն,'",
+                                               "2020-01-06 UNREAD 'Ժողովոյն 381.4 թ.'"])
+        self.assertFalse(t.faults([d for d in self.days if d["date"].day not in (2, 6)]))
+
     def test_a_text_without_page_marks_has_no_pages(self):
         days = t.parse(PAGES.replace(M, ""), 2020)
         self.assertEqual(len(days), 7)
@@ -155,6 +161,16 @@ class TestTheRegister(unittest.TestCase):
         self.assertEqual(len({r["date"] for r in cited if r["oratsoyts"] == "silent"}), 241)
         self.assertEqual({r["oratsoyts"] for r in cited}, {"=", "silent"})
 
+    def test_every_hand_made_class_is_used_where_it_says(self):
+        """Each row of tonatsank-classes.tsv classes the register's citation on each of its
+        days, so no row is stale."""
+        cited = {(r["date"][5:], r["cited"], r["engine"]): r["class"] for r in self.rows}
+        for c in t.cross.load_classes(t.CLASSES_TSV):
+            for day in sorted(c["days"]):
+                with self.subTest(day=day, cited=c["calendar"]):
+                    self.assertEqual(cited.get((day[4:], c["calendar"], c["engine"])),
+                                     c["class"])
+
     def test_the_sha256_is_the_one_read(self):
         with open(t.REGISTER, encoding="utf-8") as f:
             self.assertIn(f"sha256:{t.SHA256}", f.read())
@@ -191,8 +207,9 @@ class TestTheRedraft(unittest.TestCase):
     def test_the_register_is_the_redraft(self):
         days = t.parse(t.read_source(Path(SOURCE)))
         self.assertTrue(t.whole_year(days))
+        self.assertEqual(t.faults(days), [])
         e20 = t.oratsoyts_days(v.read_edition(Path(E20)))
-        rows, unclassified = t.draft(days, e20, t._own_classes(t.load_register()))
+        rows, unclassified = t.draft(days, e20)
         self.assertEqual(unclassified, [])
         self.assertEqual(t.render(rows), t.REGISTER.read_text(encoding="utf-8"))
 

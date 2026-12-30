@@ -30,12 +30,21 @@ There is no «Ճշ. ընթ.» label and no psalm. On February 2 a note says that
 read on the four days of the Fast of the Catechumens («… Ճաշու գիրք չի կարդացւում»), and
 February 3–6 list no citation, as the engine serves none.
 
-The list is the Ճաշոց's for the day, not the Liturgy's alone. In Holy Week and the Fifty
-Days it lists the morning and evening Gospels as well, in the engine's order of the offices
-(Easter+8, 2020-04-20: Luke 4.31-41, then Acts 6.8-7.29, James 3.13-4.6, John 1.18-28, then
-Matthew 4.12-25 and Mark 1.14-20); on Great Monday it lists the morning's Gospel and the
-evening's four, as the engine serves them, the day having no Midday. Elsewhere, the Nativity
-octave included, it lists what an Օրացոյց lists, the Liturgy's readings.
+In Holy Week and the Fifty Days the list holds the morning and evening Gospels as well as
+the Liturgy's readings, in the engine's order of the offices (Easter+8, 2020-04-20: Luke
+4.31-41, then Acts 6.8-7.29, James 3.13-4.6, John 1.18-28, then Matthew 4.12-25 and Mark
+1.14-20). On Great Monday and Great Wednesday, which have no Midday in the engine, it lists
+the morning's Gospel and the evening's four. Elsewhere, the Nativity octave included, it
+lists the Liturgy's readings only. The Օրացոյց does the same: on the Eastertide Saturdays
+and Sundays it prints, its «Ճշ. ընթ.» parenthesis holds the same run, morning Luke to
+evening Mark (2020-04-25, 04-26).
+
+The list marks no office. The only marks within a day are «Կարգ Ոտնլուայի» on Great
+Thursday and «Կարգ Թաղման» on Great Friday, before the rites' readings, where the Օրացոյց
+has the same rites after «Յերեկոյին». The Տօնացանկ never prints «Յերեկոյին». On January 5
+and Great Saturday the Օրացոյց's only «Ճշ. ընթ.» comes after «Յերեկոյին» (the Ճրագալոյց);
+the Տօնացանկ lists the same readings with no mark. All four days are days the Օրացոյց
+prints.
 
 The Antelias 2021 Տօնացանկ and the Venice 1793 calendar in the same repository cite no
 readings. Their text layers were confirmed on rendered pages: Antelias 2021 (PDF pages 11
@@ -66,12 +75,18 @@ but is not a citation, so that nothing is dropped silently. There is none. One c
 printed for an abbreviation's period is repaired and reported: 2020-08-04 «Յովն, 4.2»
 (Jonah 4.2), seen on the page image. Every day of 2020 parses, every printed day number
 and weekday is the date's, and the tone agrees with the engine's on all 366 days. The
-text it extracts is the earlier extraction's, line for line. A citation's class is the
-register's own (section 4) or, where it names no edition, `oratsoyts-classes.tsv`'s.
+text it extracts is the earlier extraction's, line for line.
+
+The classes the register's own citations need, with their evidence, are reviewed by hand in
+[`tonatsank-classes.tsv`](tonatsank-classes.tsv) (15 rows, in `oratsoyts-classes.tsv`'s
+columns), which the drafter reads before `oratsoyts-classes.tsv`. The register's `service`
+column names every office that reads the engine's reading («morning midday evening» on
+Eastertide's Luke 24.13-35, 2020-04-14). `--write` and `--check` refuse a text with a parse
+fault: an unread part, a garbled book, a day out of sequence, or a repair not listed.
 
 `tests/test_tonatsank.py` checks the layout on synthetic pages, the comparisons, and the
 committed register against the engine (every row's engine citation still served, in its
-office); with `TONATSANK_SOURCE` and `ORATSOYTS_E20` set to the maintainer's copies it
+offices; every hand-made class used where it says); with `TONATSANK_SOURCE` and `ORATSOYTS_E20` set to the maintainer's copies it
 redrafts the register byte for byte.
 
 ## 3. Results
@@ -136,7 +151,7 @@ edition is a witness to the Ճաշոց's tradition, not to the list's own source
 The same words as the engine's reading, under another number. Fourteen print the
 Տօնացոյց's number where the engine serves the 1895 base, as the Օրացոյցներ do
 (`oratsoyts.md` §3): Isaiah 48.17-21 (01-28), Lamentations 3.22-56 (six saints' days),
-Isaiah 41.1-3 (02-08, 07-06), Song of Solomon 1.1-2.3 (04-05), Luke 4.31-41 (04-20), Luke
+Isaiah 41.1-3 (02-08), Song of Solomon 1.1-2.3 (04-05), Luke 4.31-41 (04-20), Luke
 8.22-56 (05-01), Isaiah 61.6-9 (07-02), Romans 16.17-27 (07-17), 1 Samuel 6.18-7.2 (07-18),
 Numbers 20.23-30 (07-30), Haggai 2.7-10 (08-04), Hosea 14.6-9 (08-06), Isaiah 61.9 (09-08)
 and Isaiah 28.16-19 (12-28). Besides them:
@@ -165,15 +180,15 @@ New, all on days the Օրացոյց is silent:
 
 | Day | Listed | The engine (the print) | What it is |
 |---|---|---|---|
-| 05-19 | 1 John 3.11-20 | 3.10-20 (p494.056-057) | begins at the first whole verse; the print's words begin inside 3:10; the 1967 Ճաշոց heads 3.10 (PDF p417.018) |
-| 07-06, 12-10 | Proverbs 1.2-9 | 1.1-9 (p512.005-006, p546.061-062) | begins at the incipit's words, as the 1967 Ճաշոց reads (PDF p182.055); the engine keeps the print's number with its heading verse (decided 2026-12-11), as for Isaiah 1.2-15 |
+| 05-19 | 1 John 3.11-20 | 3.10-20 (p494.056-057) | begins at the first whole verse; the print's words begin inside 3:10, and so do the 1967 Ճաշոց's, which heads 3.10 (PDF p417.017-018) |
+| 07-06, 12-10 | Proverbs 1.2-9 | 1.1-9 (p512.005-006, p546.061-062) | begins at the incipit's words, 1:2's; the 1967 Ճաշոց heads 1.1, the engine's number, and its words, like the print's, begin at 1:2 (PDF p182.055-056, p773.083-084). The engine keeps the print's number with its heading verse (decided 2026-12-11), as for Isaiah 1.2-15 |
 | 09-16 | Zephaniah 3.14-17 | 3.14-18 (p534.011-012) | ends at the last whole verse; the print's words and the 1967 Ճաշոց (PDF p671.057-074) end inside 3:18 |
-| 11-03 | Nahum 2.2-6 | 2.1-7 (p541.003-004) | the whole verses of the print's span, which begins inside 2:1 and ends inside 2:7; the 1967 Ճաշոց reads 2.2-6 (PDF p726.063-085) |
-| 12-10 | Nahum 2.1-6 | 2.1-7 (p546.063-064) | ends at 2:6 as above, begins at the print's number; the 1967 Ճաշոց heads 2.2 (PDF p774.019-042) |
-| 11-19 | Colossians 3.16-4.4 | 3.15-4.4 (p543.077-078) | the print begins with 3:15's last clause; the 1967 Ճաշոց reads 3.16-4.4 (PDF p749.064). Etchmiadzin 2024 prints 3.15-4.4 on 11-21 |
-| 05-25, 10-02 | Mark 11.12-25, Mark 11.15-25 | 11.12-26, 11.15-26 (p499.022-023, p536.059-060) | end at 11:25, as the 1967 Ճաշոց reads both (PDF p449.053-p450.010, p689.026-065). 11:25 and 11:26 end in the same words as the print's explicit «վ. 26. զյանցանս ձեր», and Nor Ejmiatsin has no 11:26. On 05-25 the reading is the evening's (the Fifty Days' list, section 1) |
+| 11-03 | Nahum 2.2-6 | 2.1-7 (p541.003-004) | the whole verses of the print's span, which begins inside 2:1 and ends inside 2:7; the 1967 Ճաշոց heads 2.2, and its words, like the print's, end inside 2:7 (PDF p726.063-085) |
+| 12-10 | Nahum 2.1-6 | 2.1-7 (p546.063-064) | ends at 2:6 as above, begins at the print's number; the 1967 Ճաշոց heads 2.2, and its words end inside 2:7 (PDF p774.019-042) |
+| 11-19 | Colossians 3.16-4.4 | 3.15-4.4 (p543.077-078) | the print begins with 3:15's last clause, and so does the 1967 Ճաշոց, which heads 3.16 (PDF p749.063-065). Etchmiadzin 2024 prints 3.15-4.4 on 11-21 |
+| 05-25, 10-02 | Mark 11.12-25, Mark 11.15-25 | 11.12-26, 11.15-26 (p499.022-023, p536.059-060) | end at 11:25; the 1967 Ճաշոց's words end with 11:25 in both (PDF p449.053-p450.010, p689.026-065). 11:25 and 11:26 end in the same words as the print's explicit «վ. 26. զյանցանս ձեր», and Nor Ejmiatsin has no 11:26. On 05-25 the reading is the evening's (the Fifty Days' list, section 1) |
 | 12-03 | Proverbs 21.15-24 | 21.15-25 (p545.046-047) | the January canon's span (01-18, where the day lists the same four readings); here the print and the 1967 Ճաշոց (PDF p764.072-p765.009) read to 21:25 |
-| 10-26 | 2 Timothy 2.3-14 | 2.3-10 (p540.004-005) | a span the print and the 1967 Ճաշոց (PDF p718.008-028) do not read here: both end at 2:10. 2.3-14 is the print's span on another day (p460.027-028, January 24 in 2020). Perhaps a slip; question 3 |
+| 10-26 | 2 Timothy 2.3-14 | 2.3-10 (p540.004-005) | a span the print and the 1967 Ճաշոց (PDF p718.008-028) do not read here: both end at 2:10. 2.3-14 is the print's span on another day (p460.027-028, January 24 in 2020). Perhaps a slip; question 4 |
 
 The first six rows apply a convention the calendars already show (Nahum 2.2-7 in Antelias
 2026, Job 38.2 and Isaiah 1.2 in every edition): a span is cut to the whole verses the
@@ -186,12 +201,11 @@ print's words cover. The Տօնացանկ applies it at both ends.
 8.5-10, its number (ST-23 in [`sacredtradition-discrepancies.md`](sacredtradition-discrepancies.md),
 the maintainer, 2026-12-19). But the incipit is 7:10's words, not 8:5's: in the 1895 7:10
 opens «Եւ յաւել Տէր խօսել ընդ Աքազու», 8:5 «Եւ յաւել եւս խօսել ընդ իս Տէր». The 1967
-Ճաշոց heads the day's reading at chapter 7, verse 10, and reads it to 8:10 (PDF
-p143.025-p144.036, under the Tuesday's heading and the same Midday Մեսեդի as the print), sacredtradition.am
+Ճաշոց heads the day's reading 7.10, and its words run to 8:10 (PDF p143.025-p144.036, under the Tuesday's heading and the same Midday Մեսեդի as the print), sacredtradition.am
 served 7.10-8.10, and the Տօնացանկ lists 7.10-8.10. Antelias 2020–2025 and Constantinople
 2021 print 8.5-10; Antelias 2026's «Ես 7.10։ 8.10», classed as a broken citation for 8.5-10,
 may be 7.10-8.10. So «Ը. 5» may be the print's misprint for «Է. 10»; the explicit fits
-either reading. Classed `question` (the print does not settle it), and open question 4.
+either reading. Classed `question` (the print does not settle it), and open question 5.
 
 ### 4.4 Misprints (5)
 
@@ -228,88 +242,136 @@ the Օրացոյց lists the same:
   list in the same order, slip included. For `see=etchmiadzin` in 2020 there is nothing to
   choose between them: the Տօնացանկ extends the Օրացոյց to the weekdays and contradicts it
   nowhere.
-- **The weekdays.** Of the 241 days only it covers, 223 change nothing the default serves,
-  read as the day's readings (section 1), and 18 do: 13 by its own spans or the question
-  (4.2, 4.3), 3 by a Տօնացոյց misprint it copies (served as meant, decision 9, so only the
-  `calendar-misprint` correction changes) and 2 by a clear drop (4.5: 01-21, 06-16). One
-  of the misprint days, the Holy Forefathers' (07-30), also cites Genesis by the print's
-  outer bounds, which stand for the excerpts the engine serves.
+- **The weekdays.** Read by #175's rules, as the Օրացոյց is read (section 6), 194 of the
+  241 days it alone covers change nothing the default serves and 47 do. 31 of the 47 change
+  only where the readings are placed, in Holy Week and the Fifty Days, as the same rules
+  place them on the Օրացոյց's own Saturdays and Sundays. 16 change what is read: 11 by its
+  own spans or the question (4.2, 4.3), 3 by a Տօնացոյց misprint it copies (served as meant,
+  decision 9, so only the `calendar-misprint` correction changes) and 2 by a clear drop
+  (4.5: 01-21, 06-16). Two of the 31 also carry its own span (05-19, 05-25).
 - **The conventions hold.** The weekday spans are the ones the Օրացոյցներ print on Liturgy
   days: the whole verses of the print's span, the incipit after the heading verse, the
   print's own number against the 1895 base. Etchmiadzin's yearly spans (Isaiah 22.20-24,
   Luke 8.49-56, Romans 8.31-10.4) recur. Of the 48 classed citations, 19 are the print's
-  number against the base (no row needed), 15 are classed by rows of `oratsoyts-classes.tsv`,
-  and 14 by the register's own classes (13 distinct).
+  number against the base (no row needed), 13 are classed by rows of `oratsoyts-classes.tsv`,
+  and 16 by the 15 rows of `tonatsank-classes.tsv`.
 - **Fast marks.** The Տօնացանկ changes no fast mark: its marks are the Օրացոյց's, which
   #175 already serves.
 
 ## 6. What the follow-up would add (after #175 merges)
 
-Nothing is wired into the served API here. The follow-up, on #175's `oratsoyts-serve.tsv`:
+Nothing is wired into the served API here. The follow-up applies #175's rules for an
+Օրացոյց to the Տօնացանկ's days unchanged, since on the 121 days both print the two are
+one text (section 3). The rules are those the maintainer has decided for #175, whose second
+round is in progress:
 
-1. **An edition entry** for the Տօնացանկ with its own code (proposed `T20`; #175's register
-   reads a code as see letter plus two-digit year, so `T` would be registered for
-   Etchmiadzin): `edition` `sha256:1c51b286…c1c9`,
-   `printed` the 241 dates of section 3 (the days the Օրացոյց is silent), and `pages`.
-2. **Reading rows on 18 days** (65 rows, every citation of each day in the list's order, as
-   #175 writes a changed day); the other 223 days need none:
+- only the Liturgy block of a day is read, cut at «Կարգ …» and «Յերեկոյին»;
+- the block governs the `midday` group (design §3), in the see's order (decision 10);
+- a listed reading the default reads at a later office moves to Midday and leaves that
+  office;
+- a listed reading the default reads at an earlier office stays there and is read again at
+  Midday (decision 10);
+- a Midday reading the list leaves out is dropped (the drop rule).
 
-   | Day | Page | What changes | Class |
-   |---|---:|---|---|
-   | 01-21 | 8 | drops Wisdom 2.23-3.8, Isaiah 16.9-12, 2 Corinthians 5.1-5, Luke 21.12-19 | (drop) |
-   | 03-17 | 14 | Job 38.2-39.35 for 38.1-39.35 | `practice` |
-   | 03-24 | 14 | Isaiah 7.10-8.10 for 8.5-10 | `question` |
-   | 05-19 | 22 | 1 John 3.11-20 for 3.10-20 | `practice` |
-   | 05-25 | 22 | Mark 11.12-25 for 11.12-26 (the evening's) | `practice` |
-   | 06-11 | 24 | Isaiah 22.20-24 for 22.20-25 | `practice` |
-   | 06-16 | 25 | drops Song of Solomon 3.1-4 | (drop) |
-   | 07-06 | 27 | Proverbs 1.2-9 for 1.1-9 | `practice` |
-   | 07-30 | 29 | 1 Samuel 15.34-16.13, served as meant | `tonatsooyts-misprint` |
-   | 09-16 | 34 | Zephaniah 3.14-17 for 3.14-18 | `practice` |
-   | 09-25 | 35 | Mark 10.28-33, served as meant | `tonatsooyts-misprint` |
-   | 10-02 | 36 | Mark 11.15-25 for 11.15-26 | `practice` |
-   | 10-26 | 38 | 2 Timothy 2.3-14 for 2.3-10 | `practice` (question 3) |
-   | 11-03 | 40 | Nahum 2.2-6 for 2.1-7 | `practice` |
-   | 11-19 | 42 | Colossians 3.16-4.4 for 3.15-4.4 | `practice` |
-   | 12-03 | 44 | Proverbs 21.15-24 for 21.15-25 | `practice` |
-   | 12-10 | 45 | Proverbs 1.2-9 for 1.1-9; Nahum 2.1-6 for 2.1-7 | `practice` |
-   | 12-30 | 47 | Hebrews 7.20-8.13, served as meant | `tonatsooyts-misprint` |
+**The Տօնացանկ's blocks.** On the 241 days only the Տօնացանկ covers, it prints neither
+«Կարգ» nor «Յերեկոյին» (section 1), so each day's list is one block. Its Holy Week and Fifty
+Days lists hold the morning and evening Gospels in that block, as the Օրացոյց's «Ճշ. ընթ.»
+does on the same season's Saturdays and Sundays.
 
-3. **The drafter**: read the list with `dev/tonatsank.py`; compare it with the default's
-   whole day, not its Midday (question 1); take Genesis 4.1-50.26 on 07-30 for IR-21's
-   excerpts, not for Genesis 4.1-8 alone (#175's resolver maps a `numbering` row to the one
-   citation it overlaps, and would drop the other eleven); and take this register's classes
-   with `oratsoyts-classes.tsv`'s.
-4. **Projection**: the rows project with Etchmiadzin 2020 to the other years of its type
-   (Easter April 12, leap), unless the maintainer limits them to 2020 (question 6).
+**Counts under those rules.** These come from a sweep with #175's resolver as of 1b6b245
+and the placement above. They depend on its final code, so they are to be recomputed after
+it merges.
+
+| Days | Rows | What changes |
+|---:|---:|---|
+| 194 | 0 | nothing |
+| 31 | 184 | placement only, Holy Week and the Fifty Days: 66 evening readings move to Midday and leave the evening (Matthew and Mark on each of 29 weekdays, 04-20 to 05-29; the evening's four on Great Monday and Great Wednesday, 04-06 and 04-08), and the morning Gospel is read again at Midday on all 31. Two also carry a span of the Տօնացանկ's own (05-19, 05-25) |
+| 16 | 53 | what is read (the table below) |
+
+A row is every citation of a changed day, in the list's order, as #175 writes a changed day.
+Applied to the Օրացոյց's own 121 days, the same rules move 24 evening readings on 12
+Eastertide Saturdays and Sundays. The 31 weekdays are their counterpart.
+
+| Day | Page | What changes | Class |
+|---|---:|---|---|
+| 01-21 | 8 | drops Wisdom 2.23-3.8, Isaiah 16.9-12, 2 Corinthians 5.1-5, Luke 21.12-19 | (drop) |
+| 03-17 | 14 | Job 38.2-39.35 for 38.1-39.35 | `practice` |
+| 03-24 | 14 | Isaiah 7.10-8.10 for 8.5-10 | `question` |
+| 06-11 | 24 | Isaiah 22.20-24 for 22.20-25 | `practice` |
+| 06-16 | 25 | drops Song of Solomon 3.1-4 | (drop) |
+| 07-06 | 27 | Proverbs 1.2-9 for 1.1-9 | `practice` |
+| 07-30 | 29 | 1 Samuel 15.34-16.13, served as meant | `tonatsooyts-misprint` |
+| 09-16 | 34 | Zephaniah 3.14-17 for 3.14-18 | `practice` |
+| 09-25 | 35 | Mark 10.28-33, served as meant | `tonatsooyts-misprint` |
+| 10-02 | 36 | Mark 11.15-25 for 11.15-26 | `practice` |
+| 10-26 | 38 | 2 Timothy 2.3-14 for 2.3-10 | `practice` (question 4) |
+| 11-03 | 40 | Nahum 2.2-6 for 2.1-7 | `practice` |
+| 11-19 | 42 | Colossians 3.16-4.4 for 3.15-4.4 | `practice` |
+| 12-03 | 44 | Proverbs 21.15-24 for 21.15-25 | `practice` |
+| 12-10 | 45 | Proverbs 1.2-9 for 1.1-9; Nahum 2.1-6 for 2.1-7 | `practice` |
+| 12-30 | 47 | Hebrews 7.20-8.13, served as meant | `tonatsooyts-misprint` |
+
+05-19 (1 John 3.11-20 for 3.10-20) and 05-25 (Mark 11.12-25 for 11.12-26, the evening's
+reading, which then moves to Midday) are among the 31.
+
+**What the follow-up needs beyond rows.**
+
+1. **An edition per code, and two sources for one year.** #175 keys an edition by see and
+   year (`edition_id`: `etchmiadzin-2020`). Its `projection` takes a row's edition dict with
+   `setdefault` on that id, and `edition_for` returns one edition per year. So rows coded
+   `T20` would land on the Օրացոյց's edition: its `edition`, `printed` and `pages` rows would
+   overwrite the Օրացոյց's SHA-256, printed dates and pages, and its 121 days would read as
+   silent. The follow-up needs editions keyed by code (for example `etchmiadzin-2020` and
+   `etchmiadzin-2020-tonatsank`), each with its own SHA-256, printed dates, pages and line
+   prefix. It also needs a per-day merge of two sources for one year, in `edition_for` and
+   `read`: the Օրացոյց on the days it prints, the Տօնացանկ on its other 241, and the same
+   merge when the year is projected. The new code, `T`, also needs a letter in #175's
+   `LETTERS`, which maps one letter per see.
+2. **The drafter**: read the list with `dev/tonatsank.py`. Take its classes from
+   `tonatsank-classes.tsv`, then `oratsoyts-classes.tsv`. Take Genesis 4.1-50.26 on 07-30
+   for IR-21's excerpts, not for Genesis 4.1-8 alone: #175's resolver maps a `numbering` row
+   to the one citation it overlaps, and would drop the other eleven.
+3. **Projection**: the rows project with Etchmiadzin 2020 to the other years of its type
+   (Easter April 12, leap), unless the maintainer limits them to 2020 (question 7).
+
+**Another reading, not proposed.** Read as the day's readings across the offices, each
+listed reading staying in the office the default reads it in and only Midday readings left
+out being dropped, the list would change 18 days with 65 rows: the 16 above, 05-19 and
+05-25. That would reopen design §3 (an Օրացոյց governs the Midday group only) and decision
+10. Because the Տօնացանկ is the Օրացոյց's own text, it would have to be reopened for the
+Օրացոյց too, not for the Տօնացանկ alone.
 
 ## 7. Open questions for the maintainer
 
-1. **Is the list the day's readings or the Midday's?** It is the Ճաշոց's whole day (section
-   1). Read as a Midday list, as #175 reads an Օրացոյց, 31 days of Holy Week and the Fifty
-   Days would move the morning and evening Gospels into Midday (47 changed days, 237 rows,
-   instead of 18 and 65). *Recommendation:* the whole day: a listed reading the default
-   serves in any office stays there, and only a Midday reading the list leaves out is
-   dropped. Where a listed span differs from an evening reading (05-25), the see's span is
-   served there.
-2. **Which source wins where both list a day?** In 2020 the two never differ. *Recommendation:*
-   keep the Օրացոյց's rows (#175) on its 121 days and take the Տօնացանկ on the 241 others only.
-3. **2 Timothy 2.3-14 on 10-26**: the Տօնացանկ's reading, or a slip for 2.3-10? The print
+1. **The 31 Holy Week and Fifty Days days.** Under #175's rules the Տօնացանկ's weekday
+   lists move the evening Gospels to Midday and read the morning Gospel again there, as the
+   Օրացոյց's lists do on 12 Saturdays and Sundays. *Recommendation:* apply #175's final
+   rules unchanged, so the two sources of one see and year are read alike. Whatever #175
+   settles for the Օրացոյց's Eastertide days then holds for these weekdays.
+2. **Great Monday and Great Wednesday** (04-06, 04-08). The default has no Midday on either.
+   The Տօնացանկ lists the morning's Gospel and the evening's four, and the rules would make
+   a Midday of them. The Օրացոյց is silent on both, so #175 never meets the case.
+   *Recommendation:* where the default has no Midday group, the list changes nothing: there
+   is no Liturgy block to govern. That leaves 45 changed days.
+3. **Which source wins where both list a day?** In 2020 the two never differ.
+   *Recommendation:* keep the Օրացոյց's rows (#175) on its 121 days and take the Տօնացանկ
+   on the 241 others only.
+4. **2 Timothy 2.3-14 on 10-26**: the Տօնացանկ's reading, or a slip for 2.3-10? The print
    and the 1967 Ճաշոց end at 2:10, and 2.3-14 is the print's span on another day.
    *Recommendation:* class it `oratsoyts-misprint` (serve 2.3-10) unless the 1872 Ճաշոց is
    found to read 2:14.
-4. **Isaiah 7.10-8.10 on Lent's fifth Tuesday** (4.3): the print's incipit and the 1967
+5. **Isaiah 7.10-8.10 on Lent's fifth Tuesday** (4.3): the print's incipit and the 1967
    Ճաշոց support 7:10, its number 8:5. *Recommendation:* serve the Տօնացանկ's 7.10-8.10
    under the see (class `question`), and reopen ST-23 for the default in its own change
    (a row in `tonatsooyts-errata.md` and `unresolved-conflicts.md`), with the line image
    read first.
-5. **The two drops** (01-21, Gordius's four under IR-24; 06-16, Song of Solomon 3.1-4 by
+6. **The two drops** (01-21, Gordius's four under IR-24; 06-16, Song of Solomon 3.1-4 by
    decision 7): the drop rule applies them without review (decision 3). *Recommendation:*
-   apply them as built; both join what other calendars print.
-6. **Code and projection**: a separate code `T20` (recommended, as its pages are another
-   PDF's), and projection with Etchmiadzin 2020 to the year type's other years
+   apply them as built; both agree with what other calendars print.
+7. **Editions and projection**: an edition per code, merged per day with the Օրացոյց's for
+   2020 (section 6), and projection with Etchmiadzin 2020 to the year type's other years
    (recommended, as decision 4 projects a held edition).
-7. **Record only**: the 1967 Ճաշոց ends both Mark 11 readings at 11:25 (4.2). The print's
+8. **Record only**: the 1967 Ճաշոց ends both Mark 11 readings at 11:25 (4.2). The print's
    «վ. 26» stands, and nothing is asked here; it is noted for the print pass.
 
 Licensed CC BY-NC 4.0, like the rest of `docs/verification/`; see [`LICENSE`](LICENSE).
