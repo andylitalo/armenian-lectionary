@@ -301,7 +301,10 @@ validated table's. A winter Wednesday or Friday reads the borrowed week's only a
 three of pp.459–460 are spent: the headings count the weekdays ("Third Wednesday"), not the
 weeks. That is decided in
 [`verification-verify-decisions.md`](verification-verify-decisions.md), Q3b, which marks the
-count as inferred, not printed in a sentence. So in 40 four-Sunday winters the Wednesday
+count as inferred, not printed in a sentence, and registered as
+[IR-34](inferred-rules.md#ir-34) (adopted 2026-12-30). Past 2532 the same rule reads the
+Cyprian week's Wednesday too: in an Easter April 25 leap year (first 3784) February 4 and 6
+read 1 Corinthians 2.12-3.10 and 5.9-6.10 (p517.077–083, p518.023–028). So in 40 four-Sunday winters the Wednesday
 before the Barekendan reads the Third Wednesday (2 Timothy 2.20-26, John 6.48-55), not
 1 Corinthians 7.25-35. In 20 five-Sunday winters the Friday before the Fourth Sunday reads the
 Third Friday (2 Timothy 3.1-7, John 6.64-72), not 1 Corinthians 5.9-6.10. In winter,
@@ -343,8 +346,9 @@ Three more placements are **inferred**:
     Wednesday and Friday after the Fourth Sunday after the Assumption: «որք գտանին ի ճաշոցի
     զկնի վերափոխման Դ. Կիրակիի ԴՇ. յաւուր».
 
-  It is registered as a **proposed** rule,
-  [IR-27](inferred-rules.md#ir-27); the maintainer has not decided it (§6, item 1).
+  It is registered as [IR-27](inferred-rules.md#ir-27), adopted by the maintainer
+  2026-12-30 (§6, item 1): the days keep their `Source` and `Confidence`, and `Basis`
+  names the rule.
 
 **What it means for a series.** A date-ordered series jumps in many years. In summer, a 1–2
 Timothy and John week can sit between 1 Corinthians and Mark. In winter, the after-Vardavar
@@ -582,14 +586,15 @@ gives it.
 
 1. **The added Holy Cross week's Wednesday and Friday** (§1.5): the Assumption's fourth-week
    pair, from the engine's table, in 174 weeks (348 days). Antelias 2021 and 2022 and
-   Constantinople 2021 read it too. Registered here as a **proposed** rule,
-   [IR-27](inferred-rules.md#ir-27), not yet decided.
+   Constantinople 2021 read it too. Registered as [IR-27](inferred-rules.md#ir-27),
+   adopted 2026-12-30.
 2. **A borrowed Wednesday or Friday already read in January**: the next unread one (IR-3,
    registered and confirmed by Antelias 2021).
 3. **Which winter Wednesday and Friday read the borrowed after-Vardavar week** (§1.5): only
    those after the three of pp.459–460, counted by weekday. This was decided in
    `verification-verify-decisions.md` Q3b, which records the count as inferred, not printed
-   in a sentence. It is not in the inferred-rules register.
+   in a sentence. It is registered as [IR-34](inferred-rules.md#ir-34), adopted
+   2026-12-30.
 4. **The Nativity fast's numbered days** (IR-22, registered).
 5. **Lent course steps on the Presentation or the Annunciation** are dropped (IR-12,
    registered).
@@ -769,6 +774,7 @@ shape. From this note it needs:
    saints (p570.031–039, p572.056–065), with Antelias 2021, 2022 and Constantinople 2021
    reading the pair.
    *Recommend:* adopt IR-27 before #148 is built. Nothing served changes.
+   *Decided* 2026-12-30: adopted, option (a), the days keep their labels.
 2. **Eastertide's Gospels: their own series, or the year's?** Luke 4.14 to 22.30 is read in
    both, in different steps, services and seasons.
    *Recommend:* separate series (`eastertide_luke` beside `gospel_luke`). Join them under

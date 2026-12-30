@@ -56,13 +56,14 @@ on two leaves bound out of order ([`scan-pages.md`](scan-pages.md)).
 | IR-24 | On a day that names Sts. Gordius, Polyeuctus and Grigoris after another canon, both sets are read whole at Midday, the first-named canon's first | adopted 2026-12-23; adds their four (609 days in 1924–2532); for Gordius only, IR-2 stays for the other joined days; served from 3.0.0 as `inferred-rule` |
 | IR-25 | Where the weekly fast is marked: a named fast or Lent stands through any feast (printed); the festal seasons lift the weekly fast (marked again from Easter+45); on an ordinary Wednesday or Friday the Presentation, the Birth and Conception of the Mother of God and the Exaltation's Wednesday and Friday lift it; nothing else does | adopted 2026-12-24 (option a′); the print gives no decision on a feast on an ordinary Wed/Fri, and Etchmiadzin is followed; changes names and `is_fast` marks, no reading |
 | IR-26 | On IR-18's days (a feast of the Mother of God on a Saturday, or December 9 on a Monday, Tuesday or Thursday) the Midday reads the feast's morning readings again | adopted 2026-12-27; changes no reading, only `Services` (521 days in 1924–2532; 2,348 readings read again) |
-| IR-27 | In the week an eight-week Holy Cross interval adds, the Wednesday and Friday read the Assumption's fourth-week pair | **proposed** 2026-12-27; changes nothing served (the validated table already reads it on 348 days in 1924–2532); Antelias 2021 and 2022 and Constantinople 2021 read it |
+| IR-27 | In the week an eight-week Holy Cross interval adds, the Wednesday and Friday read the Assumption's fourth-week pair | adopted 2026-12-30, option (a) (proposed 2026-12-27): changes no reading, its days keep their `Source` and `Confidence` and `Basis` names it (348 days in 1924–2532, all `validated-table`); Antelias 2021 and 2022 and Constantinople 2021 read it |
 | IR-28 | Great Thursday's Absolution opens with Ps 50: the unnumbered «Սաղ. թիւ, Ողորմեա ինձ աստուած» (p474.093) is 50:3 | adopted 2026-12-27; a psalm, no reading (609 days in 1924–2532, 27 in 2001–2027), `basis: "inferred"` |
 | IR-29 | The Sunday morning office reads one Myrrhbearers' Gospel, by the tone: `Mode.Number % 4` 1 John, 2 Luke, 3 Mark, 0 Matthew | adopted 2026-12-27; an `office_gospel` item, never a reading; 30,558 Sundays in 1924–2532, the other 1,218 (Easter, the Bun Barekendan) cite it as a reading |
 | IR-30 | On the Sundays of Lent, Matthew's burial part is 27.57–61, the Bun Barekendan's (the Ժամագիրք prints no Matthew burial) | adopted 2026-12-27; 609 Sundays in 1924–2532 (Easter−21) |
 | IR-31 | Pentecost keeps the Fifty Days' form of the Myrrhbearers' Gospel, the resurrection part | adopted 2026-12-27; 609 Sundays in 1924–2532 (Luke 24.1–12) |
 | IR-32 | The Healing Gospel gives way to any morning Gospel the Տօնացոյց prints for the day, and on the feasts of the Cross (not the Church's); on the dominical feasts it is printed | adopted 2026-12-27 (#128); 13,792 Sundays in 1924–2532 rest on it (610 in 2001–2027): 11,356 (502) on the morning Gospel alone and 2,436 (108) on a feast of the Cross; the item keeps `basis: "rubric"` |
 | IR-33 | A reading the source serves on a day whose print does not give it is kept, unless the print drops it or reads it inside another of the day's readings: the virgins Nune and Mane's Song of Solomon 3.1-4 | adopted 2026-12-22 (the keep-readings rule, `../verification/chashots.md` §1a); registered 2026-12-29; keeps one reading (609 days in 1924–2532, 27 in 2001–2027), served `inferred` from 3.1.0 |
+| IR-34 | A winter's borrowed week reads its Wednesday and Friday only once the winter's own are spent | adopted 2026-12-30; changes no reading in 1924–2532 (266 days, which keep their `Source` and `Confidence`; `Basis` names it); in an Easter April 25 leap year (first 3784) February 4 and 6 read the borrowed week's pair, `inferred-rule` (24 days through 9998) |
 
 Questions the print does not settle and the
 sources answer differently are listed in [`unresolved-conflicts.md`](unresolved-conflicts.md).
@@ -72,8 +73,9 @@ verses of a printed reading are served, and not its service. [IR-22](#ir-22) dec
 date reads which of the Nativity fast's numbered sets, and changes no reading. [IR-25](#ir-25)
 decides where the weekly fast is marked, and changes no reading. [IR-9](#ir-9) decides
 which psalm the Midday sings, and [IR-28](#ir-28) which psalm opens the Absolution; neither
-changes a reading. [IR-27](#ir-27) is proposed,
-not adopted, and records a placement the validated table already serves. [IR-29](#ir-29) to
+changes a reading. [IR-27](#ir-27) records a placement the validated table already serves,
+and changes no reading. [IR-34](#ir-34) places the winter's borrowed Wednesdays and Fridays;
+it changes no reading in 1924–2532. [IR-29](#ir-29) to
 [IR-31](#ir-31) choose the Sunday morning office's Myrrhbearers' Gospel, and
 [IR-32](#ir-32) where the Healing Gospel gives way; both are served as `office_gospel`
 items, never as readings, and change no reading. [IR-33](#ir-33) keeps a reading of the
@@ -299,7 +301,9 @@ Tryphon. A note to its author is held until the author answers the follow-up of
 
 IR-2 to IR-7, IR-10, IR-11, IR-23 and IR-24 are adopted and built (IR-10 provisionally);
 IR-8 and IR-19 were withdrawn; IR-12 is adopted and changes no reading (its days keep their
-`Source` and `Confidence`, and since 3.1.0 their `Basis` names it: #81). The rules that read a day's own readings beside a feast (IR-4,
+`Source` and `Confidence`, and since 3.1.0 their `Basis` names it: #81). So do IR-27 and, in
+1924–2532, IR-34 (adopted 2026-12-30); IR-34's days past 2532 that it changes carry
+`Confidence: "inferred-rule"`. The rules that read a day's own readings beside a feast (IR-4,
 IR-5, IR-7, IR-10, IR-11) were reviewed again by the maintainer on 2026-12-21 and
 2026-12-22, and all are kept as served: IR-10 provisionally, IR-11 by default. A day the engine serves by IR-3, IR-4, IR-5, IR-7, IR-10, IR-11,
 IR-23 or IR-24 carries `Confidence: "inferred-rule"` and a `Note` that names the rule
@@ -2364,7 +2368,7 @@ the Absolution's opening.
 
 **Status.** Adopted by the maintainer, 2026-12-27.
 
-## Proposed with the reading cycles (#147), 2026-12-27
+## Adopted with the reading cycles (#147), 2026-12-30
 
 <a id="ir-27"></a>
 
@@ -2416,12 +2420,13 @@ not list its Friday.
 2001–2027 these are the weeks of 2004, 2005, 2010, 2011, 2016, 2021, 2022 and 2027. The
 first was 1926-11-17 and 19.
 
-**Applied.** Nowhere by this rule. The readings are the validated table's, built from the
-source, and the days keep their `Source` and `Confidence`. Adopting it changes no reading.
-The maintainer would also decide whether the days then say `Confidence: "inferred-rule"`,
-as the register's adopted rules do, or keep their labels, as IR-12's days do (named in
-`Basis` from 3.1.0, #81). See
-[`reading-cycles.md`](reading-cycles.md) §1.5.
+**Applied.** The readings are the validated table's, built from the source, and the days
+keep their `Source` and `Confidence`, as IR-12's do (the maintainer's option (a),
+2026-12-30). Adopting it changes no reading. Their `Basis` names the case
+`IR-27.added-holy-cross-week` (`basis-cases.tsv`), and the pair's items, under p527.030 and
+p527.042, carry IR-27 in `rules`: `engine._find_ir27`, on a day after the Exaltation whose
+items stand under those lines (in September they are the Assumption's own fourth week,
+printed). See [`reading-cycles.md`](reading-cycles.md) §1.5.
 
 **Would confirm or overturn.**
 - Would confirm: a Ճաշոց or Տօնացոյց rubric for the added week's Wednesday and Friday, or
@@ -2429,8 +2434,8 @@ as the register's adopted rules do, or keep their labels, as IR-12's days do (na
 - Would overturn: a calendar of an eight-week year that reads anything else there, for
   example the Eleventh Sunday's week or a repeat of the Tenth's.
 
-**Status.** Proposed, 2026-12-27. Not adopted: the maintainer decides, and nothing served
-changes.
+**Status.** Proposed 2026-12-27. Adopted by the maintainer, 2026-12-30, option (a): the days
+keep `Source` and `Confidence`, and `Basis` names the rule.
 
 ## The Sunday office Gospels (#85, #128), decided 2026-12-27
 
@@ -2722,3 +2727,107 @@ the day.
 **Status.** Adopted by the maintainer, 2026-12-22, as the keep-readings rule
 (`../verification/chashots.md` §1a: "the source's separate Song of Solomon 3.1-4, kept under
 the keep-readings rule"); registered as IR-33 on 2026-12-29.
+
+## The winter's borrowed weeks, decided 2026-12-30
+
+<a id="ir-34"></a>
+
+### IR-34. A winter's borrowed week reads its Wednesday and Friday only once the winter's own are spent
+
+**Rule.** In a winter longer than the print's own weeks after the Nativity octave, the weeks
+are borrowed from the First Volume's weeks after Vardavar. In such a winter:
+- the octave's numbered Wednesdays and Fridays are read first, by their numbers, «Առաջին
+  չորեքշաբաթ» to «Երրորդ ուրբաթ» (p459.091–p460.051: 1 and 2 Timothy, with John);
+- once all three pairs are read, a Wednesday or Friday reads the borrowed week's own pair.
+  That is the week whose saints the Second Volume lays on the same days.
+
+**What is printed.**
+- p460.052–054, after the third Friday: «Եթէ աստ ըստ ցուցանելոյ տարեգրոյն Չորրորդ կիւրակէ
+  հարկաւորեսցի, տես զկնի Վարդավառի երկրորդ կիւրակէն. բայց զՀարցն ՚ի տարեգիրն տես».
+  "If here, as the taregir shows, a Fourth Sunday is needed, see the Second Sunday after
+  Vardavar; but see the hymns in the taregir."
+- The Second Volume's sections say the same for their weekdays, for example section Ք on
+  January 31 (p638.054–059): «Ի Թադէոս առաքելոյս սկսեալ՝ զի ներքոյ եդեալդ յԱռաջին հատորն
+  զկնի Վարդավառին տես. բայց զհարցսն եւ զձայնսն աստ տեսցես». "From the Apostle Thaddeus on,
+  see the days set below in the First Volume after Vardavar; but see the hymns and tones here."
+  The section then lays that week's saints (Cyprian, Athenogenes, the Forefathers, the
+  Illuminator's sons; p638.065–p639.013). Other sections say it too: p627.034–038,
+  p630.033–038, p633.007–012, p635.054–059; the four-Sunday sections borrow one week, «Զի
+  ներքոյ եդեալ մի շաբաթդ» (p612.060–063, p617.037–040, p619.049–052, p622.041–045).
+- The First Volume's week after the Second Sunday after Vardavar prints a Wednesday and a
+  Friday (p517.077–083, p518.023–028), and the next week does too (p519.017–023,
+  p519.035–040).
+
+The print does not say whether "see the Second Sunday after Vardavar" reaches that week's
+Wednesday and Friday. If it does, it does not say whether they come before the octave's
+numbered ones or after them. The sections lay no Wednesday or Friday in those weeks.
+[`verification-verify-decisions.md`](verification-verify-decisions.md) Q3b read the count
+from the headings' ordinals and recorded it as inferred, not printed in a sentence.
+
+**What is inferred.** The octave's numbered pairs keep their numbers and are read first. A
+borrowed week's pair is read only on a Wednesday or Friday the pattern has none left for.
+
+**Basis in the book.**
+- The numbered pairs are the winter's own, and they are numbered for reading in order. Read
+  "pattern first", none of them is skipped in any year.
+- The rubric's reference sits after the third Friday, so it begins where the pattern ends.
+- The borrowed weeks include their fast days: section Ձ (p630.033–038) keeps "the hymns of
+  the Sundays and of the fasts, and the tones" for itself, «բայց զհարցս կիւրակէից և պահոց,
+  և զձայնսն աստ տես», so the borrowed week's Wednesdays and Fridays are read, with the
+  section's hymns.
+- The sections borrow the week's saints «զի ներքոյ եդեալդ»: what the First Volume sets in
+  that week. Its Wednesday and Friday are set there too, so a day the pattern leaves free
+  takes that week's pair, as [IR-27](#ir-27) reads the Assumption's fourth week with its
+  saints.
+
+**Precedent outside the book.** What 3.0.0 serves on these days comes from the validated
+table, built from sacredtradition.am, and from the First Volume's continua where the table
+holds no key. sacredtradition.am reads pattern first on every cached day of the kind (Q3b:
+166 days, none against):
+- in 2011 (Easter April 24), February 2, the third Wednesday, reads the pattern's Third
+  Wednesday (p460.040), and February 4, the fourth Friday, the borrowed week's (p518.023);
+- in 2022 (Easter April 17), February 2 reads the Third Wednesday, and February 4 the
+  borrowed week's Friday (p519.035);
+- in 2003 (Easter April 20), the three are read, so February 5 reads the borrowed week's
+  Wednesday (p519.017).
+
+**Applies to.** In 1924–2532, 266 days read a borrowed week's pair (12 in 2001–2027):
+
+| Day (from Easter) | Days | Proper |
+|---|--:|---|
+| Easter−74, Wednesday | 105 | p519.017 |
+| Easter−72, Friday | 145 | p519.035 |
+| Easter−79, Friday | 16 | p518.023 |
+| Easter−81, Wednesday | 0 | p517.077 |
+
+- Easter−81 first reads in 3784 (Easter April 25 in a leap year, February 4).
+- Every other winter Wednesday and Friday reads the pattern.
+
+**Applied.**
+- No reading changes in 1924–2532, and those days keep `Source` and `Confidence`. Their
+  `Basis` names the case `IR-34.borrowed-week` (`basis-cases.tsv`), and the pair's items
+  carry IR-34 in `rules`: `engine._find_ir34`, on a day before the Barekendan of the
+  Catechumens whose items stand under p517.077, p518.023, p519.017 or p519.035 (in the
+  summer those are the weeks' own, printed).
+- `engine._FV_WINTER_CONTINUA` holds the four pairs by Easter offset, and
+  `_first_volume_continua` serves a weekday only when it is at least the fourth of its kind
+  after the octave.
+- In an Easter April 25 leap year no year of the type is in the reference calendar, and the
+  validated table replays on February 4 and 6 the keys it learned at Easter−74 and −72,
+  1 Corinthians 7.25-35 with Matthew 19.13-26 and 1 Corinthians 11.1-16 with Mark 1.35-45
+  (p519.017, p519.035), which are read again on February 11 and 13. There
+  `_tier_second_volume_row` serves the borrowed week's pair instead (`_borrowed_weekday`):
+  February 4 reads 1 Corinthians 2.12-3.10 and Matthew 18.15-22 (p517.077–083), February 6
+  reads 1 Corinthians 5.9-6.10 and Matthew 18.23-35 (p518.023–028), as `Source:
+  "first-volume-continua"`, `Confidence: "inferred-rule"`, with a `Note` naming this rule.
+  That is 24 days through 9998 (3784, 4088, 4156, 4224, 4376, 4528, 4680, 4748, 5120, 9288,
+  9660, 9880). Pinned by `tests/test_second_volume_row.py`
+  (`TestTheBorrowedWinterWeekday`).
+
+**Would confirm or overturn.**
+- Would confirm: a Ճաշոց or Օրացոյց of a five-Sunday winter that reads the after-Vardavar
+  pair on the days the pattern leaves free.
+- Would overturn: one that reads the borrowed week's pair before the pattern's third, or
+  the pattern's pairs again.
+
+**Status.** Adopted by the maintainer, 2026-12-30.

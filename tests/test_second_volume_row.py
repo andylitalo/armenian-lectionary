@@ -516,5 +516,72 @@ class TestTheCanonsBehindTheRows(unittest.TestCase):
         self.assertIsNone(engine._cycle_saint(D(2057, 3, 24)))
 
 
+class TestTheBorrowedWinterWeekday(unittest.TestCase):
+    """Inferred rule IR-34 (docs/sources/inferred-rules.md): once the octave's three
+    numbered Wednesdays and Fridays are spent, a winter Wednesday or Friday reads the pair
+    of the week the year type's section borrows from after Vardavar. Only an Easter April
+    25 leap year (section Ք for January and February, p638.054-p639.032) reaches the
+    Cyprian week's Wednesday, and there the table replays the Maccabees week's pair, read
+    again on February 11 and 13."""
+
+    YEARS = (3784, 4088, 4156, 4224, 4376, 4528, 4680, 4748, 5120, 9288, 9660, 9880)
+    PAIRS = {
+        (2, 4): ["1 Corinthians 2.12-3.10", "Matthew 18.15-22"],      # p517.077-083
+        (2, 6): ["1 Corinthians 5.9-6.10", "Matthew 18.23-35"],       # p518.023-028
+        (2, 11): ["1 Corinthians 7.25-35", "Matthew 19.13-26"],       # p519.017-023
+    }
+    HEADINGS = {(2, 4): "p517.077", (2, 6): "p518.023", (2, 11): "p519.017"}
+
+    def test_the_years_of_the_type(self):
+        self.assertEqual(self.YEARS, tuple(y for y in range(1924, 9999)
+                                           if engine._year_type(y) == ("04-25", True)))
+
+    def test_february_4_and_6_read_the_cyprian_week(self):
+        for year in self.YEARS:
+            for md in ((2, 4), (2, 6)):
+                d = D(year, *md)
+                with self.subTest(date=d.isoformat()):
+                    r = engine.compute_armenian_lectionary(d)
+                    self.assertEqual(self.PAIRS[md], r["ReadingsList"])
+                    self.assertEqual(("first-volume-continua", "inferred-rule"),
+                                     (r["Source"], r["Confidence"]))
+                    self.assertIn("IR-34", r["Note"])
+                    self.assertIn("docs/sources/inferred-rules.md", r["Note"])
+                    self.assertEqual([engine._WEEKLY_FAST_IDS[d.weekday()]],
+                                     r["ObservanceIds"])
+
+    def test_the_maccabees_week_keeps_its_days(self):
+        # February 11 and 13 read it as 3.0.0 does (the 13th with the Presentation's eve).
+        for year in self.YEARS:
+            r = engine.compute_armenian_lectionary(D(year, 2, 11))
+            self.assertEqual(self.PAIRS[(2, 11)], r["ReadingsList"])
+            self.assertEqual("source-derived", r["Confidence"])
+            r = engine.compute_armenian_lectionary(D(year, 2, 13))
+            self.assertEqual(["1 Corinthians 11.1-16", "Mark 1.35-45"], r["ReadingsList"][:2])
+            self.assertEqual("first-volume-composite", r["Source"])
+
+    def test_the_items_stand_under_the_week_and_name_the_rule(self):
+        for md, heading in self.HEADINGS.items():
+            r = engine.compute_armenian_lectionary(D(3784, *md))
+            items = [it for g in r["Services"] for it in g["items"]]
+            self.assertTrue(items)
+            for it in items:
+                self.assertEqual(heading, it["lines"][-1], md)
+                self.assertEqual((["IR-34"], "inferred"), (it["rules"], it["status"]), md)
+            self.assertEqual(["IR-34.borrowed-week"], [e["case"] for e in r["Basis"]], md)
+
+    def test_no_other_weekday_to_2532_is_served_by_the_rule(self):
+        """In 1924-2532 the ladder below already reads the borrowed pair wherever the rule
+        gives one, so the days keep their Source and Confidence."""
+        for year in range(1924, LAST_YEAR + 1):
+            if engine._year_type(year) in engine._REFERENCE_CACHE_YEAR_TYPES:
+                continue
+            d = D(year, 1, 14)
+            while d < engine.calculate_gregorian_easter(year) - datetime.timedelta(days=70):
+                if d.weekday() in (2, 4):
+                    self.assertIsNone(engine._borrowed_weekday(d), d)
+                d += datetime.timedelta(days=1)
+
+
 if __name__ == "__main__":
     unittest.main()

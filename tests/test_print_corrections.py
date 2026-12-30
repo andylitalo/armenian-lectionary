@@ -853,7 +853,8 @@ class TestInferredRuleDaysSayWhichRule(unittest.TestCase):
     Note names the rule and the register. Counts are over 2001-2532. The tiers label IR-1,
     IR-3, IR-4 (January 13), IR-5, IR-7, IR-10 and IR-11; the joined-day post-pass
     (engine._serve_joined_days) labels IR-4 (January 11; January 12 has no day in
-    2001-2532), IR-23 and IR-24."""
+    2001-2532), IR-23 and IR-24. IR-34 labels no day here: its 24 are past 2532
+    (tests/test_second_volume_row.py, TestTheBorrowedWinterWeekday)."""
 
     # IR-1 has sixteen days in all; five fall in the months this scan visits (the summer).
     EXPECTED = {"IR-1": 5, "IR-3": 156, "IR-4": 7, "IR-5": 20, "IR-7": 26, "IR-10": 50,
