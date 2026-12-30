@@ -125,6 +125,36 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   6 `print`, 45 `rule`, 17 `conflict`), each with its lines, its days in 1924–2532 and its
   explanation (English only: its `hy` column is empty in 3.1.0), projected to `armenian_lectionary/data/basis_cases.json` by
   `python -m dev.print_pass.basis` (`--check`, `--counts`, `--days`).
+- **The `see` parameter** (#171; README, "`see`: a see's calendar"; design
+  `docs/sources/traditions-design.md`). `see="etchmiadzin"` (engine) and
+  `/readings?see=etchmiadzin` (API) serve the Etchmiadzin Օրացոյց's Liturgy readings and
+  fast marks in its twelve editions with readings (2013–2016, 2019–2020, 2022–2027) and
+  2017–2018 (fast marks only), and in the 131 other years of 1924–2532 whose year type
+  (Easter's date and leap year) a held edition has, read from the nearest such edition:
+  143 years in all. Only the calendar's Liturgy list is read (not a rite's or the
+  evening's readings); a list that is the whole day's readings of several offices in
+  their order (Eastertide, Great Thursday) is read for its Midday part only, the other
+  offices staying the print's; elsewhere a listed reading the default reads at a later
+  office moves to Midday. Over 1924–2532 it changes the readings on 1,243 days (111 in
+  the held years) and a fast mark on 165 (15: Lazarus Saturday and 2013-02-14), and drops
+  1,423 readings (131). Observance names do not change. The response gains `See`, a `Basis` entry of `kind` `calendar` on every day,
+  items with `basis` and `status` `calendar`, `Source` `oratsoyts` with a `Note` on a day
+  whose readings changed, and `correction.how` `calendar-misprint` on a reading the
+  calendar misprints in its own year. `antelias`, its alias `cilicia`, and
+  `constantinople` are refused (HTTP 400) until their data ships. **With no `see` every
+  response is unchanged**, byte for byte, on every day of 1924–2532 (en) and 2001–2027
+  (hy).
+- `docs/sources/oratsoyts-serve.tsv`, the see register (1,505 rows: per edition its PDF's
+  SHA-256, printed days and pages, 1,437 citation rows, 11 rubric rows and 15 fast rows;
+  citations, classes and the class record's notes, brief quotes among them, never the
+  publisher's text), drafted by `python
+  dev/oratsoyts_serve.py --draft DIR` from the maintainer's copies (`--check-draft DIR`)
+  and projected to `armenian_lectionary/data/see_overrides.json` (`--check`; `--counts`
+  prints the counts above). `dev/oratsoyts_pdf.py --pages` marks each PDF page, and
+  `dev/verify_oratsoyts.py` gives each parsed day its `page`.
+- Alignment rows for the eight spans only the see serves (`print-alignment.tsv`, line
+  empty; `dev/print_pass/align.see_spans`), so no see reading serves `alignment: null`.
+- `tests/test_sees.py`.
 - `docs/sources/second_volume_feast_rows.tsv`: the Second Volume's printed row for
   February 14, April 7, September 8, November 21, December 9, 23 and 29 in each year type
   (237 rows), the rows `Basis` cites that no laydown row holds.
