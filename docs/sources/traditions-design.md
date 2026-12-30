@@ -587,33 +587,58 @@ collated.
 4. **A whole day's list governs only its Midday** (option B, the maintainer, 2026-12-30).
    Some lists are the day's readings of several offices in their order under one heading:
    Eastertide's morning Gospel, the Liturgy's readings and the evening's Gospel pair;
-   Great Thursday's morning Gospel, (absolution,) Liturgy; the morning Gospel and the
+   Great Thursday's morning Gospel and Liturgy; the morning Gospel and the
    Liturgy on some Sundays. `engine._see_whole_day` reads such a list as the whole day.
    The test: the list's citations split into three consecutive runs, (1) readings the
    default reads at offices before the Midday, the offices in the day's order, (2) the
    Midday part, non-empty, of readings the default reads at Midday or does not read at
    all, (3) readings the default reads at offices after the Midday, in the day's order,
-   with at least one citation outside the Midday part. Each citation is placed by the
-   default's reading it is or replaces, and every group of `Services` is an office, a
-   rite's too. Only the Midday part is read (replace, drop and add as usual); the other
-   offices stay the print's, with no repeat at Midday and no move. A see span for another
-   office's reading in such a run is not served and is listed in the calendar entry's
-   `unserved` (none in the held editions). 133 held days are whole-day lists (1,723 held
-   and projected): 111 Eastertide days of morning, Liturgy and evening, 10 of morning,
-   Liturgy and the evening's pair without the Passion Gospel, 3 Second Palm Sundays, 3
-   Great Thursdays (2015, 2019, 2020), 3 Sundays of morning and Liturgy (2015-05-17, the
-   Second Sunday of Lent 2019 and 2020) and Lazarus Saturday 2013 to 2015, whose Wisdom
-   10.9-20 is the morning's: its Midday part (1 Thessalonians 4.12-17, John 11.55-12.11)
-   drops the Midday's Proverbs 14.27-35.
+   with at least one citation outside the Midday part, and run (1) ending with its last
+   office's last reading: a whole day lists the earlier office's tail. Each citation is
+   placed by the default's reading it is or replaces, and every group of `Services` is an
+   office, a rite's too. Only the Midday part is read (replace, drop and add as usual); the
+   other offices stay the print's, with no repeat at Midday and no move. A see span for
+   another office's reading in such a run is not served and is listed in the calendar
+   entry's `unserved` (none in the held editions). The order within an office is not
+   checked, and the Midday part alone gives the corrections and classes.
+
+   130 held days are whole-day lists (1,696 held and projected; `--counts`), by the day's
+   first observance id:
+   - 114 Eastertide days of the morning's last reading, the Liturgy's three and two
+     evening readings. 71 list the evening's two readings: the Fourteenth, Twenty First,
+     Twenty Eighth, Thirty Fifth, Forty Second and Forty Ninth days of Eastertide (10
+     each), `third_sunday_of_eastertide` «Կանաչ կիւրակէ», Green Sunday (10; 2019-05-05,
+     2020-04-26 and 2022-05-01 list all five of the morning's readings), and the Twenty
+     Fifth day (2013-04-24). 43 list the evening's pair without its Passion Gospel:
+     `fourth_sunday_red_sunday` 10, `seventh_sunday_of_eastertide` «Երկրորդ ծաղկազարդ»,
+     Second Palm Sunday, 10, `sixth_sunday_of_eastertide` 9, `fifth_sunday_of_eastertide`
+     9, `octave_of_easter_new` 5;
+   - 10 `fortieth_day_of_eastertide`: the morning's last reading, the Liturgy's two and
+     the evening's last two of its seven;
+   - 3 `great_thursday` (2015, 2019, 2020): the morning's one reading and the Liturgy's
+     six (the draft cuts the rites' readings);
+   - 3 of the morning's last reading and the Liturgy's: `second_sunday_of_great_lent`
+     2019 and 2020, and `seventh_sunday_of_eastertide` 2015-05-17 (so 11 Second Palm
+     Sundays in all).
+
+   The later offices' run may start anywhere in its office (the Fortieth day lists the
+   evening's last two of seven), so it has no such condition. Lazarus Saturday 2013 to
+   2015 is not a whole day: its list «Իմս. 10.9-20։ Ա. Թս. 4.12-17։ Յհ. 11.55-12.11»
+   is the Liturgy's shape (Old Testament, Epistle, Gospel), and Wisdom 10.9-20 is the
+   morning's first reading, not its last (the calendar names the morning only «Գիրք,
+   Աւետարան»). So its Midday is Wisdom 10.9-20 (read again, as the morning's), 1
+   Thessalonians 4.12-17 and John 11.55-12.11, and Proverbs 14.27-35 drops; so on 24
+   projected days too.
 
    Outside a whole day, a listed reading the default reads only at a later office
    (`evening`, `prefeast`) moves to Midday and leaves that office (the maintainer,
    2026-12-29), and one an earlier office reads is read again (decision 10). After B no
-   held day moves a reading, and 27 repeat an earlier office's: September 8 (11 days),
-   November 21 (7), April 7 (4) and December 9 (4), whose list is the feast's readings
-   alone, which the default reads at the morning office (decision 4), and 2013-04-07, whose
-   list is the Annunciation's 2 Corinthians 6.16-7.1 and Luke 1.26-38. None is a whole
-   day: each list holds one office's readings, with no Midday part.
+   held day moves a reading, and 30 repeat an earlier office's (348 held and projected;
+   `--counts`): September 8 (11 days), November 21 (7), April 7 (4) and December 9 (4),
+   whose list is the feast's readings alone, which the default reads at the morning
+   office (decision 4), 2013-04-07, whose list is the Annunciation's 2 Corinthians
+   6.16-7.1 and Luke 1.26-38, and Lazarus Saturday 2013 to 2015 (above). None is a whole
+   day.
 5. **A reading in place of the default's takes its place** in `ReadingsList`, after it
    where the default's is still read; only a new reading is appended (2027-06-06: Isaiah
    1.2-15, Romans 6.12-23, Matthew 12.1-8).
@@ -639,9 +664,11 @@ collated.
    years: 1,503 printed days, 111 change readings and none only services (estimated 115
    and 171, which counted the rite and evening lists and the repeats B leaves to the
    print); 60 are printed days whose list holds a misprint, served as the default; 1,332
-   unchanged; 131 clear drops; no reading moved; 15 fast marks with 2017–2018. Held and
-   projected: 1,243 readings, 578 misprint days, 16,014 unchanged, 1,423 clear drops, 165
-   fast marks (163 and the two fast-only years).
+   unchanged; 131 clear drops; 130 whole days, with no span unserved; 30 days repeating an
+   earlier office's reading; no reading moved; 15 fast marks with 2017–2018. Held and
+   projected: 1,243 readings, 578 misprint days, 16,014 unchanged, 1,423 clear drops,
+   1,696 whole days, 348 repeating days, 165 fast marks (163 and the two fast-only
+   years).
 11. **`cilicia` is refused** with `antelias`, which is not served yet (section 7's test asks
    for the alias to be accepted once Antelias ships).
 12. **The see-only spans have alignment rows** (section 7, Work first): Isaiah 1.2-15,

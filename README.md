@@ -947,9 +947,9 @@ Midday, and its fast mark. Nothing else changes; observance names are not change
   its place by the reading slot it is sung at, and none is dropped. A reading the default
   reads at Midday and the see does not list is dropped (in `omitted`), unless the calendar
   prints a rubric beside its citations, which keeps it. Where the list is the whole day's
-  readings of several offices in their order (Eastertide's morning Gospel, Liturgy and
-  evening Gospels; Great Thursday's morning Gospel and Liturgy), only its Midday part is
-  read, and the other offices stay the print's; a see's span for another office's reading
+  readings of several offices in their order, starting with an earlier office's last
+  reading (Eastertide's morning Gospel, Liturgy and evening Gospels; Great Thursday's
+  morning Gospel and Liturgy), only its Midday part is read, and the other offices stay the print's; a see's span for another office's reading
   there is not served (`unserved`). Otherwise a listed reading the default reads at a
   later office moves to Midday and leaves that office, and one an earlier office reads is
   read again (the same `index`, as a repeat: September 8's list of the feast's morning
@@ -994,8 +994,8 @@ IR-9's psalm, and the calendar entry is `{"kind": "calendar", "see": "etchmiadzi
 of 2027's type, serves the same with `"status": "projected"` and `"year": "2027-01-01"`.
 
 Over 1924–2532, `see=etchmiadzin` changes the readings on 1,243 days (111 in the held
-years) and a fast mark on 165 (15), and drops 1,423 readings (131); 1,723 days' lists
-(133) are whole days, read for their Midday part. What it serves is the register
+years) and a fast mark on 165 (15), and drops 1,423 readings (131); 1,696 days' lists
+(130) are whole days, read for their Midday part. What it serves is the register
 [`docs/sources/oratsoyts-serve.tsv`](docs/sources/oratsoyts-serve.tsv) (citations,
 classes, fast marks, PDF pages and the class record's notes, brief quotes among them;
 never the publisher's text). The design and its

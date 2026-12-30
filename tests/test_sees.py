@@ -196,12 +196,18 @@ class TestHeldDay(unittest.TestCase):
                 self.assertEqual((r["ReadingsList"], r["Services"]),
                                  (plain["ReadingsList"], plain["Services"]))
                 self.assertEqual(calendar_entry(r)["changes"], [])
-        # Lazarus Saturday 2013: the list's Wisdom 10.9-20 is the morning's; its Midday
-        # part (1 Thessalonians, John) drops the Midday's Proverbs 14.27-35.
-        r = c(D(2013, 3, 23), see=SEE)
-        cites = [r["ReadingsRefs"][it["index"]]["printed"] for it in readings_at(r, "midday")]
-        self.assertEqual(cites, ["1 Thessalonians 4.12-17", "John 11.55-12.11"])
-        self.assertEqual(calendar_entry(r)["omitted"], ["Proverbs 14.27-35"])
+        # Lazarus Saturday 2013 to 2015: the list's Wisdom 10.9-20 is the morning's FIRST
+        # reading, not its last, so the list is the Liturgy's own (OT, Epistle, Gospel):
+        # Wisdom is read again at Midday, in place of Proverbs 14.27-35.
+        for d in (D(2013, 3, 23), D(2014, 4, 12), D(2015, 3, 28)):
+            with self.subTest(d=d):
+                r = c(d, see=SEE)
+                cites = [r["ReadingsRefs"][it["index"]]["printed"]
+                         for it in readings_at(r, "midday")]
+                self.assertEqual(cites, ["Wisdom 10.9-20", "1 Thessalonians 4.12-17",
+                                         "John 11.55-12.11"])
+                self.assertEqual(calendar_entry(r)["omitted"], ["Proverbs 14.27-35"])
+                self.assertNotIn("unserved", calendar_entry(r))
 
     def test_a_list_of_one_offices_readings_is_the_liturgys(self):
         # September 8: the feast's readings alone, which the default reads at the morning
@@ -214,9 +220,9 @@ class TestHeldDay(unittest.TestCase):
     def test_the_whole_day_test(self):
         item = lambda serve, default=None: sees.Item(serve, serve, default or serve, "")
         services = [{"id": i, "items": [{"type": "reading", "index": k} for k in ks]}
-                    for i, ks in (("morning", [0]), ("midday", [1, 2, 3]),
-                                  ("evening", [4, 5]))]
-        printed = ["M", "A", "B", "C", "E1", "E2"]
+                    for i, ks in (("morning", [0, 1]), ("midday", [2, 3, 4]),
+                                  ("evening", [5, 6]))]
+        printed = ["W", "M", "A", "B", "C", "E1", "E2"]
         whole = lambda names: engine._see_whole_day(tuple(item(*n) for n in names),
                                                     services, printed)
         self.assertEqual(whole([("M",), ("A",), ("B",), ("C",), ("E1",), ("E2",)]), (1, 4))
@@ -231,6 +237,12 @@ class TestHeldDay(unittest.TestCase):
         self.assertIsNone(whole([("M",)]))
         self.assertIsNone(whole([("E1",), ("A",)]))
         self.assertIsNone(whole([("A",), ("E1",), ("B",)]))
+        # The earlier offices' run must end with its office's last reading (Lazarus
+        # Saturday's Wisdom is the morning's first): else the list is the Liturgy's own.
+        self.assertIsNone(whole([("W",), ("A",), ("B",)]))
+        self.assertEqual(whole([("W",), ("M",), ("A",)]), (2, 3))
+        # The later offices' run may start anywhere in its office (the Fortieth day).
+        self.assertEqual(whole([("M",), ("A",), ("E2",)]), (1, 2))
 
     def test_a_see_span_for_another_office_is_unserved(self):
         read = engine._SEES.read(SEE, D(2013, 4, 13), engine._year_type(2013))
@@ -430,6 +442,14 @@ class TestDraftTools(unittest.TestCase):
         self.assertTrue(serve.fast_mark("Սկիզբն պա - հոց։ Օրհ. ակ."))
         self.assertFalse(serve.fast_mark("Բարեկենդան Առաջաւորաց պահոց։ Օրհ. ակ."))
         self.assertFalse(serve.fast_mark("Սրբոյն օր։ Օրհ. ակ. Պահք"))  # past its heading
+
+    def test_the_rite_heading(self):
+        self.assertTrue(serve._RITE_HEAD.search("Կարգ Ոտնլուայի -"))
+        # Its ArmSCII-8 look-alikes, where a heading's font is not converted.
+        self.assertTrue(serve._RITE_HEAD.search("x: Î³ñ· àïÝÉáõ³ÛÇ - "))
+        self.assertTrue(serve._RITE_HEAD.search("Ï³ñ· -"))
+        self.assertFalse(serve._RITE_HEAD.search("Կարգ Ոտնլուայի - Ճշ. ընթ. (Յհ. 13.1-11)"))
+        self.assertFalse(serve._RITE_HEAD.search("Ճշ. ընթ. -"))
 
 
 if __name__ == "__main__":

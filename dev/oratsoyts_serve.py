@@ -433,13 +433,22 @@ def render_json(data: dict) -> str:
 
 # ------------------------------------------------------------------ counts
 
+COUNT_ROWS = ("printed days", "readings change", "services only",
+              "misprint day, default served", "unchanged", "clear drops", "whole days",
+              "unserved spans", "days repeating an earlier office's reading",
+              "days moving a later office's reading", "readings moved", "fast marks change")
+
+
 def counts() -> dict:
     """The design's tables, from the engine under ``see``: per see, the held and the held
-    and projected years' printed days by what the see changes, the clear drops, the
-    readings moved to Midday from a later office, and the fast marks changed; and the years
-    covered, projected and not held in 1924-2532. A misprint day is a printed day the
-    edition's list leaves as the default's because of a misprint (no correction is served
-    in a projected year, nor its class named, but the day is the same)."""
+    and projected years' printed days by what the see changes, the clear drops, the whole
+    days (``engine._see_whole_day``) and their unserved spans, the days whose Midday reads
+    again a reading an earlier office reads (beyond the default's own), the readings moved
+    to Midday from a later office, and the fast marks changed, every row in
+    ``COUNT_ROWS`` (a zero too); and the years covered, projected and not held in
+    1924-2532. A misprint day is a printed day the edition's list leaves as the default's
+    because of a misprint (no correction is served in a projected year, nor its class
+    named, but the day is the same)."""
     out = {}
     for see in sees.SUPPORTED_SEES:
         tally = {"held": collections.Counter(), "all": collections.Counter()}
@@ -452,11 +461,17 @@ def counts() -> dict:
             d = datetime.date(y, 1, 1)
             while d.year == y:
                 e = engine.compute_armenian_lectionary(d, see=see)
+                plain = engine.compute_armenian_lectionary(d)
                 cal = e["Basis"][-1]
                 read = engine._SEES.read(see, d, engine._year_type(y))
                 misprint = bool(read.day) and any(
                     i.klass in sees.MISPRINT_CLASSES for i in read.day.items)
-                moved = _moved(e)
+                moved = _moved(plain, e)
+                whole = (read.day is not None and bool(read.day.items)
+                         and not read.day.unresolved and engine._see_whole_day(
+                             read.day.items, plain["Services"],
+                             [x["printed"] for x in plain["ReadingsRefs"]]) is not None)
+                repeats = _repeats(e) > _repeats(plain)
                 for k in ["all"] + (["held"] if status == "held" else []):
                     t = tally[k]
                     if read.printed:
@@ -471,20 +486,34 @@ def counts() -> dict:
                         else:
                             t["unchanged"] += 1
                         t["clear drops"] += len(cal.get("omitted", ()))
+                        t["whole days"] += whole
+                        t["unserved spans"] += len(cal.get("unserved", ()))
+                        t["days repeating an earlier office's reading"] += repeats
                         if moved:
                             t["days moving a later office's reading"] += 1
                             t["readings moved"] += moved
                     if "fast" in cal["changes"]:
                         t["fast marks change"] += 1
                 d += datetime.timedelta(days=1)
-        out[see] = {"years": dict(years), "held": dict(tally["held"]),
-                    "held and projected": dict(tally["all"])}
+        out[see] = {"years": dict(years),
+                    "held": {k: tally["held"][k] for k in COUNT_ROWS},
+                    "held and projected": {k: tally["all"][k] for k in COUNT_ROWS}}
     return out
 
 
-def _moved(e: dict) -> int:
+def _repeats(r: dict) -> int:
+    """How many of the Midday's readings an office before it reads too."""
+    ids = [g["id"] for g in r["Services"]]
+    if "midday" not in ids:
+        return 0
+    cites = [{r["ReadingsRefs"][it["index"]]["printed"] for it in g["items"]
+              if it["type"] == "reading"} for g in r["Services"]]
+    m = ids.index("midday")
+    return len(cites[m] & set().union(*cites[:m]))
+
+
+def _moved(plain: dict, e: dict) -> int:
     """How many of the day's readings are at Midday and no longer at a later office."""
-    plain = engine.compute_armenian_lectionary(datetime.date.fromisoformat(e["Date"]))
     def later(r):
         return sorted(r["ReadingsRefs"][it["index"]]["printed"] for g in r["Services"]
                       if g["id"] in engine._SEE_LATER_OFFICES

@@ -4164,14 +4164,18 @@ def _see_whole_day(items: tuple, services: list, printed: list) -> Optional[tupl
     The list is a whole day when its items with a ``serve`` split into three consecutive
     runs: first, each a reading the default reads at an office before the Midday, the
     offices in the day's order (non-decreasing); then the Midday part, non-empty, each a
-    reading the default reads at Midday or one it does not read at all; then, each a
-    reading the default reads at an office after the Midday, again in the day's order; and
-    at least one item outside the Midday part. Every group of ``Services`` is an office
-    here, a rite's too (Great Thursday's list runs morning, absolution, Liturgy; the draft
-    lists a rite's own readings only where they are printed in such a run). An item is
-    placed by its ``default`` (the default's citation it is or replaces), so a see span for
-    another office's reading belongs to that office. A list that names a later office's
-    reading among the Liturgy's own is not a whole day (the reading moves)."""
+    reading the default reads at Midday or one it does not read at all; then, each a reading
+    the default reads at an office after the Midday, again in the day's order; and at least
+    one item outside the Midday part, and the earlier offices' run ends with its last
+    office's last reading: a whole day lists the earlier office's tail, so a list that
+    starts with a morning office's first reading (Lazarus Saturday's Wisdom 10.9-20) is the
+    Liturgy's own. The later offices' run need not start with its office's first reading
+    (the Fortieth day of Eastertide lists the evening's last two). Every group of
+    ``Services`` is an office here, a rite's too (Great Thursday's list runs morning,
+    Liturgy; the draft cuts a rite's own readings). An item is placed by its ``default``
+    (the default's citation it is or replaces), so a see span for another office's reading
+    belongs to that office. A list that names a later office's reading among the Liturgy's
+    own is not a whole day (the reading moves)."""
     ids = [g["id"] for g in services]
     if "midday" not in ids:
         return None
@@ -4194,6 +4198,8 @@ def _see_whole_day(items: tuple, services: list, printed: list) -> Optional[tupl
         b += 1
     if b == a or (a == 0 and b == n):
         return None
+    if a and items[pos[a - 1]].default != _see_last(services[cur], printed):
+        return None
     cur = m
     for k in range(b, n):
         nxt = [x for x in cands[k] if x > m and x >= cur]
@@ -4201,11 +4207,13 @@ def _see_whole_day(items: tuple, services: list, printed: list) -> Optional[tupl
             return None
         cur = min(nxt)
     # Back to positions in ``items``: a piece with no ``serve`` goes with what follows it.
-    start = pos[a] if a < n else len(items)
-    end = pos[b] if b < n else len(items)
-    if a and pos[a - 1] >= start:
-        return None
-    return start, end
+    return (pos[a] if a < n else len(items)), (pos[b] if b < n else len(items))
+
+
+def _see_last(group: dict, printed: list) -> Optional[str]:
+    """The last reading of a ``Services`` group."""
+    cites = [printed[it["index"]] for it in group["items"] if it["type"] == "reading"]
+    return cites[-1] if cites else None
 
 
 # The offices a reading the calendar lists at the Liturgy is moved from, where the default
