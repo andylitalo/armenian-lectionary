@@ -305,15 +305,17 @@ the 121 days both print the two are one text (section 3):
    the calendar entry lists it in `unserved`, and the evening keeps the print's 11.12-26.
 3. **The Holy Forefathers (07-30).** A calendar citation that is the print's own outer
    bounds of a set of excerpts stands for all of them (`oratsoyts_serve.excerpts`: a line
-   whose printed citation it is, which the engine serves as several readings,
-   `print-serve.tsv`'s rule `excerpt`). So Genesis 4.1-50.26 stands for the ten Genesis
+   whose printed citation it is, whose `print-serve.tsv` rows are all the rule `excerpt`,
+   and which the day reads as several readings; a line read as several readings for
+   another reason does not count). So Genesis 4.1-50.26 stands for the ten Genesis
    excerpts and 1 Samuel 15.34-16.13 for both 1 Samuel readings, 15.34-35 and 25.1 (IR-21),
    and 07-30 drops nothing. The rule is the resolver's, for every edition; no Օրացոյց row
    changes.
 4. **The drafter** reads the list with `dev/tonatsank.py` (`python dev/oratsoyts_serve.py
    --draft DIR --tonatsank T20`, or `$TONATSANK_SOURCE`), its classes from
    `tonatsank-classes.tsv`, then `oratsoyts-classes.tsv`, and skips a day whose default has
-   no Midday (04-06, 04-08), where the engine makes none. It writes no fast row for it.
+   no Midday (04-06, 04-08), where the engine makes none, once it has checked the list is
+   the day's readings as read (else it stops). It writes no fast row for it.
 5. **Projection**: in the years projected from 2020 (Easter April 12, leap: 1936, 2172,
    2240, 2308, 2392 and 2476), the Տօնացանկ serves the same days (`projects`), with no
    misprint correction.

@@ -698,9 +698,10 @@ collated.
    `dev/tonatsank.py` (`--tonatsank` or `$TONATSANK_SOURCE`), its classes from
    `tonatsank-classes.tsv` then `oratsoyts-classes.tsv`, as one Liturgy block (it prints
    no «Կարգ» or «Յերեկոյին» on the days it serves), and skips a day whose default has no
-   Midday (Great Monday and Great Wednesday). A calendar citation that is the print's own
-   outer bounds of a set of excerpts (`oratsoyts_serve.excerpts`: a printed line the engine
-   serves as several readings, `print-serve.tsv`'s rule `excerpt`) stands for all of them,
+   Midday (Great Monday and Great Wednesday) once it has checked the list is that day's
+   readings. A calendar citation that is the print's own
+   outer bounds of a set of excerpts (`oratsoyts_serve.excerpts`: a printed line whose
+   `print-serve.tsv` rows are all the rule `excerpt`, read as several readings) stands for all of them,
    so the Holy Forefathers' Genesis 4.1-50.26 and 1 Samuel 15.34-16.13 (IR-21) drop
    nothing; no Օրացոյց row changes. Measured (`--counts`, `supplements`): 241 held days,
    13 change readings, 3 misprint days served as the default (09-25 and 12-30 copy a

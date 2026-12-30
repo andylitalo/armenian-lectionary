@@ -260,26 +260,37 @@ def resolve_list(day: dict, e: dict, code: str, classes: list) -> tuple:
 
 
 PRINT_CITATIONS = ROOT / "docs" / "sources" / "print-citations.tsv"
-_PRINT_CITATION = {}
+PRINT_SERVE = ROOT / "docs" / "sources" / "print-serve.tsv"
+_EXCERPT_LINES: dict = {}
 
 
-def _print_citation(line: str):
-    """The print's citation on ``line`` (``print-citations.tsv``), or None."""
-    if not _PRINT_CITATION:
+def excerpt_lines() -> dict:
+    """``{printed line: its citations}`` for the lines the engine serves as excerpts: every
+    row of the line in ``print-serve.tsv`` has the rule ``excerpt`` (the outer bounds of a
+    set of excerpts, served one entry each), and its citations are ``print-citations.tsv``'s
+    for the line."""
+    if not _EXCERPT_LINES:
+        rules: dict = {}
+        with open(PRINT_SERVE, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+                rules.setdefault(r["line"], set()).add(r["rule"])
         with open(PRINT_CITATIONS, encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
-                if r["line"]:
-                    _PRINT_CITATION.setdefault(r["line"], r["citation"])
-    return _PRINT_CITATION.get(line)
+                if r["line"] and rules.get(r["line"]) == {"excerpt"}:
+                    _EXCERPT_LINES.setdefault(r["line"], set()).add(r["citation"])
+    return _EXCERPT_LINES
 
 
 def excerpts(e: dict, k: tuple) -> list:
     """The readings a calendar citation stands for when it is the print's outer bounds of
-    a set of excerpts: where a printed line's own citation is ``k`` and the engine serves
-    that line as several readings (``print-serve.tsv``'s rule ``excerpt``; the Holy
-    Forefathers' Genesis «Դ. 1 … Ծ. 26», p518.008-009, and 1 Samuel «ԺԵ. 34 … ԺԶ. 13»,
-    p518.016-017, under IR-21), the citations read on that line, in the day's order. A
-    calendar that cites the print's bounds cites all of them. Else ``[]``."""
+    a set of excerpts: where a printed line the engine serves as excerpts
+    (``excerpt_lines``: ``print-serve.tsv``'s rule ``excerpt``; the Holy Forefathers'
+    Genesis «Դ. 1 … Ծ. 26», p518.008-009, and 1 Samuel «ԺԵ. 34 … ԺԶ. 13», p518.016-017,
+    under IR-21) cites ``k``, and the day reads two or more readings on it, the citations
+    read on that line, in the day's order. A calendar that cites the print's bounds cites
+    all of them. Else ``[]``: a line read as several readings for another reason does not
+    make its citation stand for them."""
+    lines = excerpt_lines()
     line_of = {}
     for g in e["Services"]:
         for it in g["items"]:
@@ -287,8 +298,8 @@ def excerpts(e: dict, k: tuple) -> list:
                 line_of.setdefault(it["index"], it["lines"][0])
     on = []
     for n, ref in enumerate(e["ReadingsRefs"]):
-        cite = _print_citation(line_of.get(n, ""))
-        if cite and k in cross.keys_of(cite) and ref["printed"] not in on:
+        cites = lines.get(line_of.get(n, ""), ())
+        if any(k in cross.keys_of(c) for c in cites) and ref["printed"] not in on:
             on.append(ref["printed"])
     return on if len(on) > 1 else []
 
@@ -444,10 +455,16 @@ def draft_supplement(source: Path, code: str, primary: list) -> list:
             # stands; only the Օրացոյց's own days (Great Thursday, Great Friday) have one.
             raise ValueError(f"{code}:{md}: a rite's mark; cut its readings before serving")
         e = engine.compute_armenian_lectionary(d["date"])
-        if not _midday(e):
-            continue
         items, rubric = resolve_list({"date": d["date"], "readings": d["readings"],
                                       "rubrics": []}, e, code, classes)
+        if not _midday(e):
+            # The engine makes no Midday here, so the day is recorded as agreeing: only
+            # where the list is the day's readings, as read (04-06, 04-08).
+            if ([i[1] for i in items] != [x["printed"] for x in e["ReadingsRefs"]]
+                    or any(i[3] for i in items)):
+                raise ValueError(f"{code}:{md}: no Midday, and the list is not the day's "
+                                 "readings")
+            continue
         if items and not _changes_nothing(items, e):
             date, page = d["date"].isoformat(), str(d["page"])
             rows += [[code, date, page, "reading", *i] for i in items]
@@ -538,6 +555,15 @@ def projection(rows: list[dict]) -> dict:
                 day.setdefault("deferred", ["fast"])
     for see, s in out.items():
         for eid, ed in s["editions"].items():
+            of = s["editions"].get(ed.get("of"))
+            # A supplement's day takes its edition's fast marks; its Basis entry names the
+            # supplement, so no day it serves may change one (none does).
+            clash = sorted(md for md, day in (of or {}).get("days", {}).items()
+                           if day.get("unmark") and md in ed["printed"]
+                           and (ed.get("fills") == "all" or md not in of["printed"])
+                           and md not in ed.get("skip", ()))
+            if clash:
+                raise ValueError(f"{eid}: serves {clash}, where {ed['of']} changes a fast mark")
             if ed["printed"] and not ed.get("of"):     # a supplement is read through its edition
                 key = sees.type_key(engine._year_type(ed["year"]))
                 s["types"].setdefault(key, []).append(eid)

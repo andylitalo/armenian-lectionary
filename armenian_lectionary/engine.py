@@ -4490,8 +4490,13 @@ def _see_source(result: dict, see_day) -> dict:
     read = see_day.read
     note = (f"The Liturgy's readings are those of the {_SEE_NAMES.get(read.see, read.see)} "
             f"{read.book} for {read.date.year} (PDF page {read.page})")
-    note += (", the held edition of this year's type (Easter date and leap year)."
-             if read.status == "projected" else ".")
+    if read.status != "projected":
+        note += "."
+    elif read.of:
+        note += (", which supplements the held Օրացոյց of this year's type (Easter date and "
+                 "leap year).")
+    else:
+        note += ", the held edition of this year's type (Easter date and leap year)."
     ordered = {}
     for key, value in result.items():
         if key in ("Confidence", "Note"):

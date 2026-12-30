@@ -457,6 +457,39 @@ class TestTheTonatsank(unittest.TestCase):
                          ["1 Samuel 15.34-35", "1 Samuel 25.1"])
         self.assertEqual(serve.excerpts(plain, ("Hebrews", 11, 1, 11, 31)), [])
 
+    def test_only_an_excerpt_line_stands_for_its_readings(self):
+        """A line read as two readings stands for both only where print-serve.tsv's rows
+        for it are the rule ``excerpt``."""
+        def day(line, cites):
+            return {"ReadingsRefs": [{"printed": c} for c in cites],
+                    "Services": [{"id": "midday", "items": [
+                        {"type": "reading", "index": n, "lines": [line]}
+                        for n in range(len(cites))]}]}
+        self.assertIn("p518.008-009", serve.excerpt_lines())
+        self.assertEqual(serve.excerpts(day("p518.008-009", ["Genesis 4.1-8", "Genesis 5.32"]),
+                                        ("Genesis", 4, 1, 50, 26)),
+                         ["Genesis 4.1-8", "Genesis 5.32"])
+        # Luke 2.8-14 (p457.016-017) has no excerpt rule: two readings on it are not its.
+        self.assertNotIn("p457.016-017", serve.excerpt_lines())
+        self.assertEqual(serve.excerpts(day("p457.016-017", ["Luke 2.8-10", "Luke 2.11-14"]),
+                                        ("Luke", 2, 8, 2, 14)), [])
+
+    def test_a_supplement_changes_no_fast_mark(self):
+        rows = [{"edition": "E20", "date": "", "page": "", "what": "printed", "cited": "01-01",
+                 "serve": "", "default": "", "class": "", "note": ""},
+                {"edition": "E20", "date": "2020-01-02", "page": "1", "what": "fast",
+                 "cited": "", "serve": "", "default": "f", "class": "practice", "note": ""},
+                {"edition": "T20", "date": "", "page": "", "what": "printed",
+                 "cited": "01-01 01-02", "serve": "", "default": "", "class": "", "note": ""}]
+        with self.assertRaisesRegex(ValueError, "changes a fast mark"):
+            serve.projection(rows)
+        self.assertTrue(serve.projection(rows[:1] + rows[2:]))
+
+    def test_a_projected_days_note_names_the_supplement(self):
+        r = c(D(2172, 3, 24), see=SEE)
+        self.assertIn("Etchmiadzin Տօնացանկ for 2020 (PDF page 14), which supplements the "
+                      "held Օրացոյց of this year's type", r["Note"])
+
     def test_the_drops(self):
         # Question 5: applied as built, by the drop rule.
         self.assertEqual(calendar_entry(c(D(2020, 1, 21), see=SEE))["omitted"],

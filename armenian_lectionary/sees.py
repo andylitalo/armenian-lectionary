@@ -107,8 +107,11 @@ class Reading:
     (``E27``, ``T20``), ``date`` the date the edition printed (the requested date re-dated
     by MM-DD), ``page`` its PDF page, ``printed`` whether it prints readings that day,
     ``day`` its register entry (``None`` where it changes nothing), ``book`` what the
-    edition is (``Օրացոյց``, ``Տօնացանկ``) and ``errata`` where its own slips are written
-    up (``None``: ``oratsoyts-errata.md``'s section for the see and year)."""
+    edition is (``Օրացոյց``, ``Տօնացանկ``), ``errata`` where its own slips are written
+    up (``None``: ``oratsoyts-errata.md``'s section for the see and year) and ``of``, for a
+    supplement, the edition it supplements. A supplement's day never carries a fast change
+    (``dev/oratsoyts_serve.projection`` refuses one), so the entry it names is always the
+    one the day's changes rest on."""
     see: str
     status: str
     edition: Optional[str] = None
@@ -121,6 +124,7 @@ class Reading:
     day: Optional[Day] = None
     book: str = "Օրացոյց"
     errata: Optional[str] = None
+    of: Optional[str] = None
 
     @property
     def line(self) -> Optional[str]:
@@ -218,4 +222,4 @@ class SeeCalendars:
         return Reading(see, status, eid, ed["code"], ed["prefix"],
                        datetime.date(ed["year"], date.month, date.day), page,
                        md in self._printed[eid], bool(ed["printed"]), day,
-                       ed.get("book", "Օրացոյց"), ed.get("errata"))
+                       ed.get("book", "Օրացոյց"), ed.get("errata"), ed.get("of"))
