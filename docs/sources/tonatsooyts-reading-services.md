@@ -913,6 +913,23 @@ readings from it. Two or more readings from another printed day are that day's L
 read as well (the Advent weekday's on Nov 21, the Nisibis Friday's on Dec 9), and keep
 its service.
 
+Four propers print the same readings as another day, so they could be paired with that day's
+rows. `OWN_DAYS` in `dev/print_pass/services.py` names their printed days and ids. Such a day
+is paired only with a kind of day carrying one of its ids, and is preferred to any other
+printed day that holds as many of that kind's readings. So each proper cites its own lines:
+
+- St. Stephen's second feast (p548.048), not the second day of the Nativity (p458.063).
+- St. Jeremiah's Thursday (p525.034), not the seventh day of Pentecost (p506.012).
+- The Twelve Doctors' Saturday (p539.034), not Athanasius and Cyril's (p461.071).
+- Gregory the Wonderworker's Saturday (p544.001), not the hierarchs Barlaam, Anthimus and
+  Irenaeus' Thursday (p535.036). This also applies where he is joined with Nicholas under
+  one id (`gregory_and_nicholas_wonderworkers`).
+
+Each psalm item takes the cue as its proper prints it: Stephen's «Սաղ. Ե. Տէր որպէս զինու»
+(p548.053), where January 7 prints «Սաղ. Ե. կց. Տէր որպէս զինու. փոխ. Բանից իմոց». On the
+joined Gregory-and-Nicholas Saturday the items stand under Gregory's day (p544.001), the
+first canon, which IR-2 reads, so they carry IR-2.
+
 ## The first reading of a day with no rubric
 
 Some days print their first Gospel without a service word. Where the book
