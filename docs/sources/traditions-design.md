@@ -1,7 +1,8 @@
 # Design: choosing a see's calendar and the source books
 
 Status: **design, decided** (section 9: the maintainer's decisions of 2026-12-27 and
-2026-12-28; one item deferred). Nothing here is built. The counts of sections 2, 3 and 7
+2026-12-28; one item deferred). Built for 3.1.0 as `see=etchmiadzin` (#171); where the
+build departs from this design is at the end, "As built for 3.1.0". The counts of sections 2, 3 and 7
 are from the engine at `release/3.0.0` (fb7d8cd, after IR-19's withdrawal and IR-26),
 swept over 1924–2532, and from `dev/verify_oratsoyts.py` on the twenty editions of
 [`../verification/oratsoyts.md`](../verification/oratsoyts.md) (Antelias 2026 is §10). The
@@ -558,3 +559,126 @@ collated.
 1. **A see's fast mark on a day with no fast observance** (the 56 "see marks a fast" days in
    the twenty editions): not served until PR #16's `Calendar.is_fast_day` lands (section 3,
    Fast marks).
+
+### As built for 3.1.0 (#171): where the build departs
+
+1. **`See` is absent with no `see`,** not null (section 4), so a response without `see` stays
+   byte-identical to the build before it (the brief of #171). Under `see` it follows
+   `Language`.
+2. **The register's `default`, not `index_of`** (section 7): a `reading` row names the
+   default's citation it is or replaces, as the print cites it, not an index. A citation
+   reads the same in every year projected from the edition, where an index depends on the
+   day's other offices. Rows are written for every printed day whose Liturgy list is not
+   the default's Midday or holds a non-exact class, and `what` adds `edition` (the
+   SHA-256), `printed`, `pages` and `rubric` (no text). The `note` column carries the class
+   record's note, brief quotes among them.
+3. **Only the Liturgy's list is read.** A calendar day can print the readings of several
+   offices. The draft (`dev/oratsoyts_serve.blocks`) keeps the Liturgy's block and cuts:
+   - a rite's group («Կարգ Խաչելութեան», «Կարգ Թաղման», «Կարգ Ոտնլուայի»: Great Friday
+     and Great Thursday in the labelled editions, 2019–2020 and 2022–2027);
+   - an inline run after «Յերեկոյին» (Great Monday to Wednesday 2013 and 2014), unless
+     what it reads is the default's Midday (the cue is a hymn's there: 2015-04-25,
+     2016-05-01);
+   - a citation that is, or replaces, a reading the default reads only in a rite (the 2015
+     inline list prints the washing of feet's readings after the Liturgy, and the
+     absolution's with it).
+   The engine makes no Midday of readings the day reads elsewhere (January 5 and Holy
+   Saturday: the list is the lamplighting Liturgy's own readings, read there).
+4. **A whole day's list governs only its Midday** (option B, the maintainer, 2026-12-30).
+   Some lists are the day's readings of several offices in their order under one heading:
+   Eastertide's morning Gospel, the Liturgy's readings and the evening's Gospel pair;
+   Great Thursday's morning Gospel and Liturgy; the morning Gospel and the
+   Liturgy on some Sundays. `engine._see_whole_day` reads such a list as the whole day.
+   The test: the list's citations split into three consecutive runs, (1) readings the
+   default reads at offices before the Midday, the offices in the day's order, (2) the
+   Midday part, non-empty, of readings the default reads at Midday or does not read at
+   all, (3) readings the default reads at offices after the Midday, in the day's order,
+   with at least one citation outside the Midday part, and run (1) ending with its last
+   office's last reading: a whole day lists the earlier office's tail. Each citation is
+   placed by the default's reading it is or replaces, and every group of `Services` is an
+   office, a rite's too. Only the Midday part is read (replace, drop and add as usual); the
+   other offices stay the print's, with no repeat at Midday and no move. A see span for
+   another office's reading in such a run is not served and is listed in the calendar
+   entry's `unserved` (none in the held editions). The order within an office is not
+   checked, and the Midday part alone gives the corrections and classes.
+
+   130 held days are whole-day lists (1,696 held and projected; `--counts`), by the day's
+   first observance id:
+   - 114 Eastertide days of the morning's last reading, the Liturgy's three and two
+     evening readings. 71 list the evening's two readings: the Fourteenth, Twenty First,
+     Twenty Eighth, Thirty Fifth, Forty Second and Forty Ninth days of Eastertide (10
+     each), `third_sunday_of_eastertide` «Կանաչ կիւրակէ», Green Sunday (10; 2019-05-05,
+     2020-04-26 and 2022-05-01 list all five of the morning's readings), and the Twenty
+     Fifth day (2013-04-24). 43 list the evening's pair without its Passion Gospel:
+     `fourth_sunday_red_sunday` 10, `seventh_sunday_of_eastertide` «Երկրորդ ծաղկազարդ»,
+     Second Palm Sunday, 10, `sixth_sunday_of_eastertide` 9, `fifth_sunday_of_eastertide`
+     9, `octave_of_easter_new` 5;
+   - 10 `fortieth_day_of_eastertide`: the morning's last reading, the Liturgy's two and
+     the evening's last two of its seven;
+   - 3 `great_thursday` (2015, 2019, 2020): the morning's one reading and the Liturgy's
+     six (the draft cuts the rites' readings);
+   - 3 of the morning's last reading and the Liturgy's: `second_sunday_of_great_lent`
+     2019 and 2020, and `seventh_sunday_of_eastertide` 2015-05-17 (so 11 Second Palm
+     Sundays in all).
+
+   The later offices' run may start anywhere in its office (the Fortieth day lists the
+   evening's last two of seven), so it has no such condition. Lazarus Saturday 2013 to
+   2015 is not a whole day: its list «Իմս. 10.9-20։ Ա. Թս. 4.12-17։ Յհ. 11.55-12.11»
+   is the Liturgy's shape (Old Testament, Epistle, Gospel), and Wisdom 10.9-20 is the
+   morning's first reading, not its last (the calendar names the morning only «Գիրք,
+   Աւետարան»). So its Midday is Wisdom 10.9-20 (read again, as the morning's), 1
+   Thessalonians 4.12-17 and John 11.55-12.11, and Proverbs 14.27-35 drops; so on 24
+   projected days too.
+
+   Outside a whole day, a listed reading the default reads only at a later office
+   (`evening`, `prefeast`) moves to Midday and leaves that office (the maintainer,
+   2026-12-29), and one an earlier office reads is read again (decision 10). After B no
+   held day moves a reading, and 30 repeat an earlier office's (348 held and projected;
+   `--counts`): September 8 (11 days), November 21 (7), April 7 (4) and December 9 (4),
+   whose list is the feast's readings alone, which the default reads at the morning
+   office (decision 4), 2013-04-07, whose list is the Annunciation's 2 Corinthians
+   6.16-7.1 and Luke 1.26-38, and Lazarus Saturday 2013 to 2015 (above). None is a whole
+   day.
+5. **A reading in place of the default's takes its place** in `ReadingsList`, after it
+   where the default's is still read; only a new reading is appended (2027-06-06: Isaiah
+   1.2-15, Romans 6.12-23, Matthew 12.1-8).
+6. **The Midday's Book named without a citation** («Ի Ճաշուն … Գիրք», Great Thursday) is
+   read as a rubric beside the list (decision 11): nothing is dropped.
+7. **Names are not built** (section 3, Observance names; decision 2). Matching the
+   calendars' headings to catalog ids exactly reaches few of them: most differ in the
+   calendars' own wording, and no reviewed register from that wording to ids exists. So
+   `changes` never holds `observances` in 3.1.0, and `Observances` changes only by its fast
+   marks. A heading-to-id register is drafted for review in a follow-up PR.
+8. **A misprint with no meant reading.** Where the class record gives a misprinted citation
+   no reading it stands for, the whole day is served as the default (section 3, "misprint
+   day, default served"), its fast mark still applied, with `status` `agrees` and the class
+   in `classes`. In the held year the misprint's `correction` goes on the default's reading
+   of the same book where exactly one is left unlisted (Isaiah 19.8-19 for 9.8-19, decision
+   19), on a day served as the default too (2023-05-14: Luke 13.25-14.32 for
+   14.25-15.32). In a projected year no correction is served and the misprint's class is
+   not listed in `classes`: the misprint belongs to the held edition's printing.
+9. **2017 and 2018 are not projected.** They print no readings, so the types list only the
+   twelve editions with readings (143 years, section 8); their fast marks serve in their own
+   years.
+10. **The size, measured** (section 3, Size; `python dev/oratsoyts_serve.py --counts`). Held
+   years: 1,503 printed days, 111 change readings and none only services (estimated 115
+   and 171, which counted the rite and evening lists and the repeats B leaves to the
+   print); 60 are printed days whose list holds a misprint, served as the default; 1,332
+   unchanged; 131 clear drops; 130 whole days, with no span unserved; 30 days repeating an
+   earlier office's reading; no reading moved; 15 fast marks with 2017–2018. Held and
+   projected: 1,243 readings, 578 misprint days, 16,014 unchanged, 1,423 clear drops,
+   1,696 whole days, 348 repeating days, 165 fast marks (163 and the two fast-only
+   years).
+11. **`cilicia` is refused** with `antelias`, which is not served yet (section 7's test asks
+   for the alias to be accepted once Antelias ships).
+12. **The see-only spans have alignment rows** (section 7, Work first): Isaiah 1.2-15,
+   22.15-24, 22.20-24, 54.1-14, 63.7-9, Luke 8.49-56, 8.49-57 and Romans 8.31-10.4, line
+   empty in `print-alignment.tsv` (printed nowhere in the Տօնացոյց), mapped by their
+   numbers and `confirmed`; `dev/print_pass/align.see_spans` calls for them. Luke 8.49-56
+   is `decided` (the maintainer, 2026-12-30) and served as Luke 8.49-57: Etchmiadzin prints
+   8.49-57 to 2015 and 8.49-56 from 2016, the same passage to the chapter's end. The change
+   of number is perhaps because the compiler then followed another Bible's numbering
+   (modern, Nor Ejmiatsin, where Luke 8 has 56 verses); that is a likely explanation, not a
+   fact. 1895 8:54-55 is KJV 8:54, so 1895 8:49-57 is KJV and NE 8:49-56. No see reading
+   serves `alignment: null`.
+13. **The CLI is unchanged**: the design names only the engine and the API.

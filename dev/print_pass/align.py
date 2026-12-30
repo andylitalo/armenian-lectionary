@@ -91,6 +91,8 @@ from . import serve
 from .align_witness import BOOKS
 
 REGISTER = os.path.join(cli.REPO, "docs", "sources", "print-alignment.tsv")
+# The see register (#171): a see's calendar may serve a span the print reads nowhere.
+SEE_REGISTER = os.path.join(cli.REPO, "docs", "sources", "oratsoyts-serve.tsv")
 COLUMNS = ("line", "served", "ids", "words", "grabar", "to", "flags", "kjv", "kjv_fit", "ne",
            "ne_fit", "check", "note")
 FITS = ("exact", "partial", "approximate")
@@ -209,14 +211,31 @@ def _served_rows() -> list[dict]:
                 if r["served"]]
 
 
+def see_spans() -> list[str]:
+    """The citations a see's calendar serves (``oratsoyts-serve.tsv``'s ``serve``), in
+    register order, the print's served citations among them."""
+    if not os.path.exists(SEE_REGISTER):
+        return []
+    with open(SEE_REGISTER, encoding="utf-8", newline="") as f:
+        rows = csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
+        return list(dict.fromkeys(r["serve"] for r in rows
+                                  if r["what"] == "reading" and r["serve"]))
+
+
 def expected_keys(rows: list[dict] | None = None) -> list[tuple[str, str]]:
     """``(line, served sub-reference)`` for every register row ``print-citations.tsv``
     calls for, in its order: each printed line paired with a served citation, and each
-    served sub-reference printed nowhere (line ``""``)."""
+    served sub-reference printed nowhere (line ``""``); then each sub-reference only a
+    see's calendar serves (``see_spans``), line ``""`` too."""
     keys: dict = {}
     for r in rows if rows is not None else _served_rows():
         for ref in sub_references(r["served"]):
             keys.setdefault((r["line"], ref["label"]), None)
+    labels = {lab for _, lab in keys}
+    for c in see_spans():
+        for ref in sub_references(c):
+            if ref["label"] not in labels:
+                keys.setdefault(("", ref["label"]), None)
     return list(keys)
 
 
@@ -482,6 +501,9 @@ def draft(keep: list[dict] | None = None) -> tuple[list[dict], list[str]]:
     printed = _printed_by_line()
     reg = {r["line"]: r for r in serve.read()}
     refs = {(r["line"], x["label"]): x for r in served_rows for x in sub_references(r["served"])}
+    for c in see_spans():
+        for x in sub_references(c):
+            refs.setdefault(("", x["label"]), x)
     rows = []
     for key in expected_keys(served_rows):
         line, _served = key
