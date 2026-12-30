@@ -1,16 +1,15 @@
 text	editions	days	first	id	match	check	note
 Գ օր Ս. Ծննդեան պահոց	12	12	2013-01-01	nativity_fast_day_3	position	auto	resolves (exact)
-Կաղանդ, Տարեմուտ	12	12	2013-01-01	blessing_of_the_pomegranates	fold	auto	
+Կաղանդ, Տարեմուտ	12	12	2013-01-01		none	review	a source form the engine declines (observance_ids._DECLINED_SOURCE_HY)
 Դ օր Ս. Ծննդեան պահոց	13	13	2013-01-02	nativity_fast_day_4	position	auto	resolves (exact)
 Ե օր Ս. Ծննդեան պահոց	12	12	2013-01-03	nativity_fast_day_5	position	auto	resolves (exact)
 Զ օր Ս. Ծննդեան պահոց	12	12	2013-01-04	nativity_fast_day_6	position	auto	resolves (exact)
 Սրբոցն Բարսղի Հայրապետին եւ եղբօր նորին Գրիգորի Նիւսացւոյն, Սեղբեստրոսի Հռովմայ Հայրապե տին եւ Աբբայ Եփրեմի Խուրին Ասոր ւոյ	11	13	2014-01-04	basil_gregory_sylvester_ephrem	fold	auto	
 Է կիր. Յիսնակի	4	4	2015-01-04		position	auto	
 Ճրագալոյց Ս. Ծննդեան եւ Աստուածայայտնութեան Տեառն մերոյ Յիսուսի Քրիստոսի	14	14	2013-01-05	eve_of_the_nativity	exact	auto	
-ՏOՆ ՍՈՒՐԲ ԾՆՆ ԴԵ ԱՆ ԵՒ ԱՍՏՈՒԱ ԾԱ ՅԱՅՏ ՆՈՒ ԹԵ ԱՆ ՏԵԱՌՆ ՄԵ ՐՈՅ ՅԻ ՍՈՒ ՍԻ ՔՐԻՍ ՏՈՍԻ	1	1	2013-01-06	nativity_and_theophany	proposed	review	near 0.94; also eve_of_the_nativity; its words 1.00
-ՏՕՆ ՍՈՒՐԲ ԾՆՆԴԵԱՆ ԵՒ ԱՍՏՈՒԱԾԱՅԱՅՏՆՈՒԹԵԱՆ ՏԵԱՌՆ ՄԵՐՈՅ ՅԻՍՈՒՍԻ ՔՐԻՍ ՏՈՍԻ	13	13	2014-01-06	nativity_and_theophany	proposed	review	near 0.96; also eve_of_the_nativity; its words 1.00
+ՏՕՆ ՍՈՒՐԲ ԾՆՆԴԵԱՆ ԵՒ ԱՍՏՈՒԱԾԱՅԱՅՏՆՈՒԹԵԱՆ ՏԵԱՌՆ ՄԵՐՈՅ ՅԻՍՈՒՍԻ ՔՐԻՍ ՏՈՍԻ	14	14	2013-01-06	nativity_and_theophany	proposed	review	near 0.96; also eve_of_the_nativity; its words 1.00
 Բ օր Ս. Ծննդեան	14	14	2013-01-07	second_day_of_nativity	position	auto	resolves (exact)
-ՅԻՇԱՏԱԿ ՄԵՌԵԼՈՑ	14	70	2013-01-07	remembrance_of_the_dead	fold	auto	
+ՅԻՇԱՏԱԿ ՄԵՌԵԼՈՑ	14	70	2013-01-07	remembrance_of_the_dead	fold	auto	after the rubrics
 Գ օր Ս. Ծննդեան	14	14	2013-01-08	third_day_of_nativity	position	auto	resolves (exact)
 Դ օր Ս. Ծննդեան	14	14	2013-01-09	fourth_day_of_nativity	position	auto	resolves (exact)
 Ե օր Ս. Ծննդեան	14	14	2013-01-10	fifth_day_of_nativity	position	auto	resolves (exact)
@@ -26,7 +25,7 @@ text	editions	days	first	id	match	check	note
 Սրբոցն Թէոդոսի թագաւո րին եւ մանկանցն Եփեսոսի	14	14	2013-01-19	theodosius_and_the_children	fold	auto	
 Ա կիր. զկնի Ս. Ծննդեան	13	13	2014-01-19		position	auto	
 Ա կիր. զկ նի Ծնն դե ան	1	1	2013-01-20		position	auto	
-Բարեկենդան Առաջաւորաց պահոց	14	14	2013-01-20	eve_of_fast_of_catechumens	exact	auto	
+Բարեկենդան Առաջաւորաց պահոց	14	14	2013-01-20	eve_of_fast_of_catechumens	exact	auto	after the rubrics
 Ա օր Առաջաւորաց պահոց	14	14	2013-01-21	catechumens_fast_day_1	position	auto	resolves (exact)
 Բ կիր. զկնի Ս. Ծնըն դեան	1	1	2018-01-21		position	auto	
 Բ օր Առաջաւորաց պահոց	14	14	2013-01-22	catechumens_fast_day_2	position	auto	resolves (exact)
@@ -46,12 +45,15 @@ text	editions	days	first	id	match	check	note
 Դ կիր. զկնի Ս. Ծնըն դեան	1	1	2018-02-04		position	auto	
 Սրբոց Ղեւոնդեանց քահա նայիցն	14	14	2013-02-05	ghevond	exact	auto	
 Սրբոց Ատովմեանց զօրա վարացն եւ սրբոցն Մարկոսի եպիս կոպոսին, Պիոնի քահանային, Կիւր ղի եւ Բենիամինի սարկաւագացն, եւ սրբոց վկայիցն Աբդլմսեհի, Որմզ դանայ եւ Սայենի	1	1	2023-02-06	atom — mark_the_bishop_pionius	fold	auto	
+Յիշատակ մեռելոց եւ տօն ազգային	14	14	2013-02-07	remembrance_of_the_dead	proposed	review	after the rubrics; it begins with a catalog form, 12 letters left over
 Սրբոց Վարդանանց զօ րավարացն մերոց` հազար երեսուն եւ վեց վկայիցն, որք կատարեցան ի մեծի պատերազմին	14	14	2013-02-07	vartan_the_general	fold	auto	
+Տօն ա նուա նա կո չու թեան Նո րին Վե հա փա ռու թեան Տ. Տ. ԳԱՐԵԳՆԻ ԵՐԿՐՈՐԴԻ Սր բազ նա գոյն Կա թո ղի կո սի Ա մե նայն Հա յոց	11	11	2013-02-07		none	review	after the rubrics; suggest: decided, no id
 Կոստանդնուպոլսոյ Ս. Ժո ղովոյն` հարիւր յիսուն Հայրապե տացն (381 թ.)	13	13	2013-02-09	150_fathers_constantinople	fold	auto	
 Դ կիր. զկնի Ս. Ծննդեան	10	10	2014-02-09		position	auto	
 ԲՈՒՆ ԲԱՐԵԿԵՆԴԱՆ	14	14	2013-02-10	eve_of_great_lent	fold	auto	
 Ա օր Մեծի Պահոց	14	14	2013-02-11	first_day_of_great_lent	position	auto	resolves (fold)
 Բ օր Մեծի Պահոց	14	14	2013-02-12	second_day_of_great_lent	position	auto	resolves (fold)
+Տօն անուանակոչութեան Նորին Վեհափառութեան Ն. Ս. Օ. Տ. Տ. ԳԱՐԵԳՆԻ ԵՐԿՐՈՐԴԻ Սրբազնագոյն Կաթողիկոսի Ամենայն Հայոց	2	2	2026-02-12		none	review	after the rubrics; suggest: decided, no id
 Գ օր Մեծի Պահոց	14	14	2013-02-13	third_day_of_great_lent	position	auto	resolves (fold)
 Սրբոց Ատովմեանց զօրա վարացն եւ Սուքիասեանց վկայիցն	2	2	2017-02-13	atom — sukiasian	fold	auto	
 ՏԵԱՌՆԸՆԴԱՌԱՋ	14	14	2013-02-14	presentation_of_our_lord	proposed	review	a catalog form begins with it
@@ -60,6 +62,7 @@ text	editions	days	first	id	match	check	note
 Զ օր Մեծի Պահոց	14	14	2013-02-16	sixth_day_of_great_lent	position	auto	resolves (fold)
 Սրբոյն Թէոդորոսի զօրավարին	14	14	2013-02-16	theodore_the_general	exact	auto	
 Ե կիր. զկնի Ս. Ծննդեան	7	7	2014-02-16		position	auto	
+Տօն անուանակոչութեան Նորին Վեհափառութեան Տ. Տ. ԳԱՐԵԳՆԻ Բ. Սրբազնագոյն Կաթողիկոսի Ամենայն Հայոց	1	1	2023-02-16		none	review	after the rubrics; suggest: decided, no id
 Բ կիր. Քառասնորդական Պահոց (Արտաքսման)	14	14	2013-02-17		position	auto	
 Ը օր Մեծի Պահոց	14	14	2013-02-18	eighth_day_of_great_lent	position	auto	resolves (fold)
 Թ օր Մեծի Պահոց	14	14	2013-02-19	ninth_day_of_great_lent	position	auto	resolves (fold)
@@ -154,6 +157,10 @@ text	editions	days	first	id	match	check	note
 ԼԹ օր Յինանց	14	14	2013-05-08	thirty_ninth_day_of_eastertide	position	auto	resolves (exact)
 Խ օր Յինանց	14	14	2013-05-09	fortieth_day_of_eastertide	position	auto	resolves (exact)
 ՀԱՄԲԱՐ ՁՈՒՄՆ Քրիստոսի Աստուծոյ մերոյ	14	14	2013-05-09	ascension_of_our_lord	fold	auto	
+Յի շա տակ փո խադ րու թեան Հայ րա պե տա կան Ա թո ռոյն Ա մե նայն Հա յոց ի Ս սոյ ի Ս. Էջ միա ծին, յա մի Տեառն 1441	8	8	2013-05-09		none	review	after the rubrics; suggest: decided, no id
+Տօն ազգային	14	28	2013-05-09		none	review	after the rubrics; suggest: decided, no id
+Յի շա տակ զի նա ւո րաց, աշ խար հա զօ րաց եւ զօ րա վա րացն հա յոց, որք կա տա րե ցան ի Մե ծի Հայ րե նա կան պա տե րազ մին եւ յԱր ցա խեան գո յա մար տին վասն հա ւա տոյ եւ հայ րե նեաց	2	2	2014-05-09		none	review	after the rubrics; suggest: decided, no id
+Յիշատակ զինաւորաց, աշխարհազօրաց եւ զօրավարացն հայոց, որք կատարեցան յԵրկրորդ Համաշխարհային պատերազմին եւ յԱրցախեան գոյամարտին վասն հաւատոյ եւ հայրենեաց	11	11	2016-05-09		none	review	after the rubrics; suggest: decided, no id
 ԽԱ. օր Յինանց	14	14	2013-05-10	forty_first_day_of_eastertide	position	auto	resolves (fold)
 Սկիզբն պահոց	14	14	2013-05-10	beginning_of_the_fast	fast	auto	resolves (exact)
 ԽԲ. օր Յինանց	14	14	2013-05-11	forty_second_day_of_eastertide	position	auto	resolves (fold)
@@ -164,11 +171,12 @@ text	editions	days	first	id	match	check	note
 ԽԷ օր Յինանց	14	14	2013-05-16	forty_seventh_day_of_eastertide	position	auto	resolves (exact)
 ԽԸ օր Յինանց	14	14	2013-05-17	forty_eighth_day_of_eastertide	position	auto	resolves (exact)
 ԽԹ օր Յինանց	14	14	2013-05-18	forty_ninth_day_of_eastertide	position	auto	resolves (exact)
-Բարեկենդան Եղիական պահոց	14	14	2013-05-19	eve_of_fast_of_prophet_elijah	exact	auto	
+Բարեկենդան Եղիական պահոց	14	14	2013-05-19	eve_of_fast_of_prophet_elijah	exact	auto	after the rubrics
 ՀՈԳԵԳԱԼՈՒՍՏ Պենտե կոստէ (Յիսներորդ օր ի Ս. Զատկէն)	13	13	2013-05-19	pentecost	proposed	review	near 0.99; its words 1.00
 Բ օր Հոգեգալստեան	14	14	2013-05-20	second_day_of_pentecost	position	auto	resolves (exact)
 Գ օր Հոգեգալստեան	14	14	2013-05-21	third_day_of_pentecost	position	auto	resolves (exact)
 Դ օր Հոգեգալստեան	14	14	2013-05-22	fourth_day_of_pentecost	position	auto	resolves (exact)
+Յիշատակ աշխարհազօրաց եւ զօրավարացն հայոց, որք կատարեցան ի հերոսամարտին Սարդարապատի 1918 ամի, վասն հաւատոյ եւ հայրենեաց	13	13	2014-05-22		none	review	after the rubrics; suggest: decided, no id
 Ե օր Հոգեգալստեան	14	14	2013-05-23	fifth_day_of_pentecost	position	auto	resolves (exact)
 Զ օր Հոգեգալստեան	14	14	2013-05-24	sixth_day_of_pentecost	position	auto	resolves (exact)
 Է օր Հոգեգալստեան	14	14	2013-05-25	seventh_day_of_pentecost	position	auto	resolves (exact)
@@ -176,6 +184,7 @@ text	editions	days	first	id	match	check	note
 Յիշատակ Եղիայի մարգարէին	14	14	2013-05-26	remembrance_of_prophet_elijah	exact	auto	
 Սկիզբն Յարութեան Կիւրա կէից	14	14	2013-05-26		none	review	
 Տօն Սր բոցն Յով հան նու Կարա պե տին եւ Ա թա նա գի նեայ ե պիսԼ կո պո սին	1	1	2016-05-26	john_the_forerunner_baptist	proposed	review	near 0.97
+Յիշատակ վերահաստատութեան Հայրապետական Աթոռոյն Ամենայն Հայոց ի Սսոյ ի Ս. Էջմիածին, յամի Տեառն 1441	6	6	2022-05-26		none	review	after the rubrics; suggest: decided, no id
 Սրբոց կուսանացն Հռիփսի մեանց	14	14	2013-05-27	hripsime_and_her_companions	fold	auto	
 Ա կիր. զկնի Հոգեգալըս տեան	1	1	2018-05-27		position	auto	
 Սրբոց կուսանացն Գայիա նեանց	14	14	2013-05-28	gayane_and_her_companions	fold	auto	
@@ -189,7 +198,7 @@ text	editions	days	first	id	match	check	note
 Սրբոց կուսանացն Նունեայ եւ Մանեայ	14	14	2013-06-04	virgins_nune_and_mane	exact	auto	
 Սրբոց իշխանացն Սահակայ եւ Յովսեփայ, սրբոց վկայիցն Սարգ սի եւ Բագոսի	14	14	2013-06-06	princes_sahak_and_joseph	proposed	review	near 0.98; its words 1.00
 Սրբոյն Ներսիսի Մեծի Հայ րապետին մերոյ եւ Խադայ եպիս կոպոսին	14	14	2013-06-08	nerses_the_great_patriarch	fold	auto	
-Բարեկենդան Ս. Գրիգոր Լուսաւորչի պահոց	14	14	2013-06-09	eve_of_fast_of_illuminator	proposed	review	near 0.91
+Բարեկենդան Ս. Գրիգոր Լուսաւորչի պահոց	14	14	2013-06-09	eve_of_fast_of_illuminator	proposed	review	after the rubrics; near 0.91
 Գ կիր. զկնի Հոգեգա լըստեան	3	3	2013-06-09		position	auto	
 Սրբոցն Եպիփանու Կիպրացւոյն, Բաբելայ հայրապե տին եւ երից աշակերտաց նորին	14	14	2013-06-10	epiphanius_bishop_of_cyprus	exact	auto	
 Սրբոցն Կոստանդիա նոսի թագաւորին եւ մօրն նորա Հե ղինեայ	14	14	2013-06-11	constantine_and_helen	exact	auto	
@@ -210,7 +219,7 @@ text	editions	days	first	id	match	check	note
 Սրբոյն Եղիսէի մարգարէին	14	14	2013-06-27	elisha_the_prophet	exact	auto	
 Ե կիր. զկնի Հոգեգա լստեան	11	11	2015-06-28		position	auto	
 Սրբոց երկոտասանից առա քելոցն Քրիստոսի եւ Սրբոյն Պօղոսի երեքտասաներորդ առաքելոյն	14	14	2013-06-29	twelve_apostles_and_paul	proposed	review	near 0.99; its words 1.00
-Բարեկենդան Վարդավառի պահոց	14	14	2013-06-30	eve_of_fast_of_transfiguration	exact	auto	
+Բարեկենդան Վարդավառի պահոց	14	14	2013-06-30	eve_of_fast_of_transfiguration	exact	auto	after the rubrics
 Զ կիր. զկնի Հոգեգալս տեան	13	13	2013-06-30		position	auto	
 Ա օր Վարդավառի պահոց	14	14	2013-07-01	transfiguration_fast_day_1	position	auto	resolves (exact)
 Զ կիր. զկնի Հոգեգալըս տեան	1	1	2018-07-01		position	auto	
@@ -254,7 +263,7 @@ text	editions	days	first	id	match	check	note
 Ե կիր. զկնի Վարդավաոի	3	3	2015-08-09		position	auto	
 Դ. կիր. զկնի Վարդավաոի	2	2	2020-08-09		position	auto	
 Եփեսոսի Ս. Ժողովոյն երկե րիւր հայրապետացն (431 թ.)	14	14	2013-08-10	200_fathers_ephesus	proposed	review	near 0.93
-Բարեկենդան Ս. Աստուածածնի պահոց	14	14	2013-08-11	eve_of_fast_of_assumption	proposed	review	near 0.93
+Բարեկենդան Ս. Աստուածածնի պահոց	14	14	2013-08-11	eve_of_fast_of_assumption	proposed	review	after the rubrics; near 0.93
 Զ կիր. զկնի Վար դավաոի	3	3	2013-08-11		position	auto	
 Ա օր Աս տուա ծած նի պա հոց	14	14	2013-08-12	assumption_fast_day_1	position	auto	resolves (exact)
 Բ օր Աստուածածնի պահոց	14	14	2013-08-13	assumption_fast_day_2	position	auto	resolves (exact)
@@ -287,7 +296,7 @@ text	editions	days	first	id	match	check	note
 Բ օր Խաչի պահոց	10	10	2016-09-06		position	auto	
 Նիկիոյ Սուրբ Ժողովոյն երեք հարիւր եւ ութուտասան Հայ րապետացն (325 թ.)	14	14	2013-09-07	318_fathers_nicea	proposed	review	near 0.95; its words 1.00
 Գ օր Ս. Խաչի պահոց	10	10	2016-09-07	holy_cross_fast_day_3	position	auto	resolves (exact)
-Բարեկենդան Ս. Խաչի պահոց	14	14	2013-09-08	eve_of_fast_of_exaltation	exact	auto	
+Բարեկենդան Ս. Խաչի պահոց	14	14	2013-09-08	eve_of_fast_of_exaltation	exact	auto	after the rubrics
 Դ կիր. զկնի Վերափոխ ման	14	14	2013-09-08		position	auto	
 Տօն Ծնն դեան Սր բուհ ւոյ Կու սին Մա րիա մու յԱն նա յէ	14	14	2013-09-08	feast_of_the_birth_of_st_mary	fold	auto	
 Ա օր Ս. Խաչի պահոց	14	14	2013-09-09	holy_cross_fast_day_1	position	auto	resolves (exact)
@@ -300,8 +309,9 @@ text	editions	days	first	id	match	check	note
 ԽԱՉՎԵՐԱՑ	14	14	2013-09-15	exaltation_of_the_holy_cross	exact	auto	
 Տօն է Ս. Խաչի	14	42	2013-09-16	feast_of_the_holy_cross	exact	auto	
 Տօն է Ս. Եկեղեցւոյ	14	42	2013-09-17	feast_of_the_holy_church	exact	auto	
-Բարեկենդան Վարագայ Սրբոյ Խաչին	11	11	2016-09-18	eve_of_fast_of_holy_cross_of_varag	proposed	review	near 0.90; its words 1.00
-Բա րե կեն դան Վա րա գայ Սր բոյ Խա չի	3	3	2013-09-22	eve_of_fast_of_holy_cross_of_varag	proposed	review	near 0.92; its words 1.00
+Բարեկենդան Վարագայ Սրբոյ Խաչին	11	11	2016-09-18	eve_of_fast_of_holy_cross_of_varag	proposed	review	after the rubrics; near 0.90; its words 1.00
+Տօն Անկախութեան	14	14	2013-09-21		none	review	after the rubrics; suggest: decided, no id
+Բա րե կեն դան Վա րա գայ Սր բոյ Խա չի	3	3	2013-09-22	eve_of_fast_of_holy_cross_of_varag	proposed	review	after the rubrics; near 0.92; its words 1.00
 Բ կիր. զկնի Ս. Խաչի	14	14	2013-09-22		position	auto	
 Սրբոցն Մամասայ, Փիլիկտիմոնի եւ Սիմէօնի Սիւնա կեցւոյն	13	13	2014-09-22	mamas_philectimon_and_simeon	proposed	review	near 0.97
 Սրբոցն Մամասայ, Փիլիկտիմոնի եւ Միմէօնի Սիւնակեցւոյն	1	1	2013-09-23	mamas_philectimon_and_simeon	proposed	review	near 0.94
@@ -319,6 +329,7 @@ text	editions	days	first	id	match	check	note
 Սրբոց կուսանացն Թեկ ղի, Վառվառեայ եւ Պեղիգեայ	14	14	2013-10-08	virgins_thecla_barbara_and_pelagia	exact	auto	
 Սրբոցն Պանդալէոնի բժշկին, Երմողեայ քահանային եւ Եւպրաք սեայ կուսին	14	14	2013-10-10	pantaleimon_the_physician_hermolaus	proposed	review	near 0.98; its words 1.00
 Սրբոց թարգմանչաց վարդա պետացն մերոց` Մեսրովբայ, Եղիշէի, Մովսիսի Քերթողին, Դաւթի Անյաղթ փիլիսոփային, Գրիգորի Նարեկաց ւոյն եւ Ներսիսի Կլայեցւոյն	14	14	2013-10-12	translators_mesrop_yeghishe_moses	proposed	review	a catalog form begins with it
+Տօն ազգային եւ եկեղեցական` ի յիշատակ գիւտի նշանագրացն հայոց եւ թարգմանութեանն Սուրբ Գրոց	14	14	2013-10-12		none	review	after the rubrics; suggest: decided, no id
 Ե կիր. զկնի Ս. Խաչի	14	14	2013-10-13		position	auto	
 Գիւտ նշխարաց Սրբոյն Գրի գորիսի Աղուանից կաթողիկոսին, եւ սրբոց հարցն` Թաթլոյ, Վարոսի, Թումասու, Անտօնի, Կրօնիդեայ եւ եօթն խոտաճարակացն, որք յԻն նակնեայ վանսն կատարեցան	14	14	2013-10-14	discovery_of_relics_of_st_grigoris	proposed	review	near 0.99; its words 1.00
 Սրբոց առաքելոցն` Անանիա յի, Մատթէի, Բառնաբայ, Փիլիպպո սի, Յովհաննու, Շիղայի եւ Սիւղիա նոսի	10	10	2013-10-15	apostles_ananias_matthias_barnabas	fold	auto	
@@ -352,8 +363,8 @@ text	editions	days	first	id	match	check	note
 Սրբոցն Դեմետրեայ վկային եւ Բասիլիսկոսի քահանային	14	14	2013-11-12	demetrius_the_martyr_and_basiliscus	exact	auto	
 Սրբոցն Գուրիասայ, Սամու նասայ, Աբիբայ սարկաւագին, Ռո մանոսի միայնակեցւոյն, Մանկանն Խոստովանողին եւ Հիւսիքոսի զի նաւորին	14	14	2013-11-14	gurias_samonas_and_habibus	proposed	review	near 0.98
 Սրբոց առաքելոցն Անդրէի եւ Փիլիպպոսի	14	14	2013-11-16	apostles_andrew_and_philip	exact	auto	
-Բարեկենդան Յիսնակաց պահոց	13	13	2014-11-16	eve_of_fast_of_advent	proposed	review	near 0.91; also eve_of_fast_of_nisibis, eve_of_fast_of_prophet_elijah
-Բարեկենդան Յիսնակի պահոց	1	1	2013-11-17	eve_of_fast_of_advent	proposed	review	a catalog form begins with it
+Բարեկենդան Յիսնակաց պահոց	13	13	2014-11-16	eve_of_fast_of_advent	proposed	review	after the rubrics; near 0.91; also eve_of_fast_of_nisibis, eve_of_fast_of_prophet_elijah
+Բարեկենդան Յիսնակի պահոց	1	1	2013-11-17	eve_of_fast_of_advent	proposed	review	after the rubrics; a catalog form begins with it
 Ժ կիր. զկնի Ս. Խաչի	14	14	2013-11-17		position	auto	
 Ա օր Յիս նա կաց պա հոց	13	13	2014-11-17		position	auto	
 Սրբոցն Աբրահամու եւ Խորե նայ եւ անարծաթ բժշկացն` Կոզմայի եւ Դամիանոսի եւ Աստուածատրոյ վկային	7	7	2016-11-17	abraham_and_khoren_moneyless_with_asdvadzadour	fold	auto	
@@ -389,7 +400,7 @@ text	editions	days	first	id	match	check	note
 Սր բոցն Նի կո ղա յո սի եւ Գ րի գո րի Ս քան չե լա գոր ծ հայրապետացն, եւ միւս Նի կո ղա յո սի հայ րա պե տին եւ Միւ ռո նայ ե պիս կո պո սին	1	1	2015-12-05	gregory_and_nicholas_wonderworkers	fold	auto	
 Սրբոյն Նիկողայոսի եւ Գրիգորի Սքանչելագործ հայրապե տացն, եւ միւս Նիկողայոսի հայրա պետին եւ Միւռոնայ եպիսկոպոսին	1	1	2026-12-05	gregory_and_nicholas_wonderworkers	proposed	review	near 0.99; also gregory_the_wonderworker; its words 1.00
 Սրբոյն Նիկողայոսի Զմիւռնացւոյ Սքանչելագործ հայրապետին	4	4	2013-12-07	nicholas_wonderworker_the_bishop	fold	auto	
-Բարեկենդան Ս. Յակովբայ պահոց	14	14	2013-12-08	eve_of_fast_of_nisibis	exact	auto	
+Բարեկենդան Ս. Յակովբայ պահոց	14	14	2013-12-08	eve_of_fast_of_nisibis	exact	auto	after the rubrics
 Գ կիր. Յիսնակի	14	14	2013-12-08		position	auto	
 Սրբոյն Նիկողայոսի Սքան չելագործ հայրապետին	5	5	2018-12-08	nicholas_wonderworker_the_bishop	proposed	review	near 0.87
 Յղութիւն Ս. Աս տուածածնի յԱննայէ	14	14	2013-12-09	feast_of_the_conception_of_st_mary	proposed	review	near 0.87
@@ -412,7 +423,7 @@ text	editions	days	first	id	match	check	note
 Սրբոյն Ստեփաննոսի Նա խավկային եւ առաջին մարտիրոսին	14	14	2013-12-24	stephen_the_proto_deacon	fold	auto	
 Սրբոց առաքելոցն Պետրո սի եւ Պօղոսի	14	14	2013-12-26	peter_and_paul_apostles	exact	auto	
 Սրբոց որդւոցն Որոտման` Յակովբայ առաքելոյն եւ Յովհան նու աւետարանչին	14	14	2013-12-28	james_and_john	fold	auto	
-Բարեկենդան Ս. Ծննդեան պահոց	14	14	2013-12-29	eve_of_fast_of_nativity	proposed	review	near 0.92; also eve_of_fast_of_prophet_elijah
+Բարեկենդան Ս. Ծննդեան պահոց	14	14	2013-12-29	eve_of_fast_of_nativity	proposed	review	after the rubrics; near 0.92; also eve_of_fast_of_prophet_elijah
 Զ կիր. Յիսնակի	12	14	2013-12-29		position	auto	
 Ա օր Ս. Ծննդեան պահոց	13	13	2013-12-30	nativity_fast_day_1	position	auto	resolves (exact)
 Բ օր Ս. Ծննդեան պահոց	12	12	2013-12-31	nativity_fast_day_2	position	auto	resolves (exact)

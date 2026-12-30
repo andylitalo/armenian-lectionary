@@ -2,9 +2,10 @@
 item 7). Nothing is served from it yet: it is the register a later PR serves from, once
 reviewed.
 
-    python dev/see_observance_names.py --draft DIR        # redraft the register from DIR
+    python dev/see_observance_names.py --draft DIR        # redraft the register and its view
     python dev/see_observance_names.py --check-draft DIR  # exit 1 if the redraft differs
-    python dev/see_observance_names.py --counts DIR       # the measurement (JSON)
+    python dev/see_observance_names.py --counts DIR       # the doc's tables (--json: JSON)
+    python dev/see_observance_names.py --decide-kind KIND # decide a kind of review row
 
 ``DIR`` is the maintainer's folder of one see's editions, named for its publisher
 (``Էջմիածին``): ``<year>.txt`` (``dev/oratsoyts_pdf.py``'s text) or ``<year>.pdf``. The
@@ -19,8 +20,10 @@ below; the days' ``is_comm`` sets are then compared with the default's. Position
 fast words are marked and not compared.
 
 A day's components (``day_components``) are its heading's, which ends at the first rubric
-(``heading``), and two observances Etchmiadzin names after the rubrics instead (``notes``):
-the Remembrance of the Dead and a Barekendan.
+(``heading``), and what Etchmiadzin names after the rubrics instead (``notes``): the
+Remembrance of the Dead, a Barekendan, and the national and civil days (a part opening with
+«Տօն» or «Յիշատակ»). Their rows' notes say "after the rubrics"; one that names no catalog
+observance suggests it be decided with no id.
 
 ``docs/verification/see-observance-names.tsv``, one row per distinct component (by its
 fold, not per day), columns ``text editions days first id match check note``:
@@ -46,13 +49,17 @@ fold, not per day), columns ``text editions days first id match check note``:
   served observance);
 - ``note``: how a proposed match was found, and its candidates.
 
+``docs/verification/see-observance-names-review.md``, written with the register, lists the
+``review`` rows only, by ``KINDS`` and then by proposed id beside the id's ``approved_hy`` and
+``approved_en``. ``--decide-kind KIND`` marks a kind's rows ``decided`` as proposed.
+
 ``--counts`` compares, day by day over the held editions, the ``is_comm`` ids the register
-resolves (``exact``, ``fold``, ``decided``; with ``--accept-proposed`` a proposal with an id
-too) with the default's ``Observances`` (no ``see``): days whose sets differ by an id the
-see adds, an id it drops, or a component left unresolved. Position ids
-(``engine._POSITION_IDS``, ``is_comm`` or not) are left out on both sides, and the two
-observances the engine dates (``dated_ids``) are counted apart. A measurement only:
-nothing is served.
+resolves (``exact``, ``fold``, ``decided``; and again with the proposals taken: a
+proposal's id, and no id where a row suggests none) with the default's ``Observances`` (no
+``see``): days whose sets differ by an id the see adds, an id it drops, or a component left
+unresolved. Position ids (``engine._POSITION_IDS``, ``is_comm`` or not) are left out on both
+sides, and the two observances the engine dates (``dated_ids``) are counted apart in the
+years before their first. A measurement only: nothing is served.
 """
 from __future__ import annotations
 
@@ -73,11 +80,15 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "dev"))
 
 import verify_oratsoyts as v  # noqa: E402
+from observance_ids import _DECLINED_SOURCE_HY  # noqa: E402
 
 REGISTER = ROOT / "docs" / "verification" / "see-observance-names.tsv"
+REVIEW_VIEW = ROOT / "docs" / "verification" / "see-observance-names-review.md"
 REVIEW_TSV = ROOT / "dev" / "observance_name_review.tsv"
 COLUMNS = ("text", "editions", "days", "first", "id", "match", "check", "note")
 SEP = " — "
+AFTER = "after the rubrics"      # a note's mark: the component is printed after the rubrics
+NO_ID = "suggest: decided, no id"  # a note after the rubrics that names no catalog observance
 SERVED = ("exact", "fold")          # the matches the register resolves without review
 EXCLUDED = ("position", "fast")     # not compared (design section 3, step 2)
 
@@ -98,8 +109,9 @@ def fold(text: str) -> str:
     (the extracted text's line breaks), punctuation («՝», «`», «.», «,») and digits do not
     count. The Armenian counterpart of ``dev/hy_discrepancy.normalized`` (space and case),
     with punctuation: ``dev/observance_names.py``'s folds are the English position and eve
-    strippers, which the Armenian forms do not need (positions are marked here instead)."""
-    t = text.casefold().replace("և", "եւ")
+    strippers, which the Armenian forms do not need (positions are marked here instead).
+    A Latin «O» set for «Օ» (Etchmiadzin 2013, «ՏOՆ») is read as «Օ»."""
+    t = text.casefold().replace("և", "եւ").replace("o", "օ")
     return "".join(ch for ch in t if ch.isalpha())
 
 
@@ -158,28 +170,42 @@ def heading(text: str) -> list[str]:
     return out
 
 
-# Two observances Etchmiadzin names after the day's rubrics, not in its heading: the
-# Remembrance of the Dead, in capitals after the Liturgy's («ՅԻՇԱՏԱԿ ՄԵՌԵԼՈՑ»), and a
-# Barekendan, last in the day («Բարեկենդան Յիսնակաց պահոց»), whose rubric after a comma
-# («…, բայց տօնք լինին») is not kept.
+# What Etchmiadzin names after the day's rubrics, not in its heading (``notes``): the
+# Remembrance of the Dead, in capitals after the Liturgy («ՅԻՇԱՏԱԿ ՄԵՌԵԼՈՑ»), a Barekendan,
+# last in the day («Բարեկենդան Յիսնակաց պահոց»; its rubric after a comma, «…, բայց տօնք
+# լինին», is not kept), and any other part that opens with «Տօն» or «Յիշատակ»: the national
+# and civil days («Տօն ազգային», «Տօն Անկախութեան»), the Remembrance of the Dead on
+# Vartanants Thursday («Յիշատակ մեռելոց եւ տօն ազգային»), the Catholicos's name day.
 _DEAD = re.compile(r"Յ\s?Ի\s?Շ\s?Ա\s?Տ\s?Ա\s?Կ\s+Մ\s?Ե\s?Ռ\s?Ե\s?Լ\s?Ո\s?Ց")
+_NOTE_WORDS = ("տօն", "յիշատակ")
+# Where a note ends without a colon: a symbol font's glyph (the moon's phase), or the
+# evening's cue.
+_NOTE_END = re.compile(r"[\ue000-\uf8ff]|\sՅ\s?ե\s?ր\s?ե\s?կ\s?ո\s?յ\s?ի\s?ն")
 
 
 def notes(text: str) -> list[str]:
-    """The observances a day's text names after its rubrics (``_DEAD``, a Barekendan)."""
+    """What a day's text names after its rubrics (``_DEAD``, a Barekendan, a part opening
+    with «Տօն» or «Յիշատակ»), in order; a part of the heading is not a note."""
+    head = {fold(c) for c in heading(text)}
     out = ["ՅԻՇԱՏԱԿ ՄԵՌԵԼՈՑ"] if _DEAD.search(text) else []
+    started = False
     for part in re.split(r"[:։]", text.replace(" — ", " եւ ")):
         s = _collapse(part).strip(" ,.")
-        if fold(s).startswith("բարեկենդան"):
+        if not started:
+            started = _opens_rubric(s) or bool(_RUBRIC_INSIDE.search(" " + s))
+            continue
+        f = fold(s)
+        if f.startswith("բարեկենդան"):
             out.append(s.split(",")[0].strip())
-    return out
+        elif f.startswith(_NOTE_WORDS) and not _DEAD.search(s):
+            m = _NOTE_END.search(s)
+            out.append((s[:m.start()] if m else s).strip(" ,."))
+    return [c for c in out if fold(c) not in head]
 
 
 def day_components(text: str) -> list[str]:
-    """The heading's components, then the ``notes`` it does not already hold."""
-    head = heading(text)
-    seen = {fold(c) for c in head}
-    return head + [c for c in notes(text) if fold(c) not in seen]
+    """The heading's components, then its ``notes``."""
+    return heading(text) + notes(text)
 
 
 def kind_of(component: str) -> str | None:
@@ -196,7 +222,9 @@ def kind_of(component: str) -> str | None:
 class Forms:
     """Every Armenian form the catalog knows, by fold: ``index`` maps a fold to the id
     tuples it names, with the forms as printed in ``exact``; ``idless`` maps the fold of an
-    id-less review row's form to its ``source_en``; ``is_comm`` is the commemorated ids."""
+    id-less review row's form to its ``source_en``; ``is_comm`` is the commemorated ids.
+    A ``source_hy`` the engine declines (``observance_ids._DECLINED_SOURCE_HY``: the civil
+    New Year, «Կաղանդ. տարեմուտ», which is the Pomegranates' row's) is not a form."""
 
     def __init__(self, rows: list[dict]):
         self.index: dict[str, set] = collections.defaultdict(set)
@@ -205,8 +233,9 @@ class Forms:
         self.is_comm = {r["id"] for r in rows if r["id"] and r.get("is_comm") == "x"}
         for r in rows:
             if r["id"]:
-                for form in (r["approved_hy"], r["source_hy"]):
-                    self._add(form, (r["id"],))
+                self._add(r["approved_hy"], (r["id"],))
+                if r["source_hy"] not in _DECLINED_SOURCE_HY:
+                    self._add(r["source_hy"], (r["id"],))
             elif r.get("component_ids"):
                 ids = tuple(r["component_ids"].split(SEP))
                 parts = r["approved_hy"].split(SEP)
@@ -232,10 +261,15 @@ class Forms:
             self.index[fold(form)].add(ids)
             self.exact[_collapse(form)].add(ids)
 
+    @staticmethod
+    def catalog(path: Path = REVIEW_TSV) -> list[dict]:
+        """The rows of ``dev/observance_name_review.tsv``."""
+        with open(path, encoding="utf-8", newline="") as f:
+            return list(csv.DictReader(f, delimiter="\t"))
+
     @classmethod
     def load(cls, path: Path = REVIEW_TSV) -> "Forms":
-        with open(path, encoding="utf-8", newline="") as f:
-            return cls(list(csv.DictReader(f, delimiter="\t")))
+        return cls(cls.catalog(path))
 
     def near(self, folded: str, threshold: float) -> list[tuple[float, str]]:
         """The folds within ``threshold`` of ``folded`` (``difflib`` ratio), best first."""
@@ -281,6 +315,9 @@ def resolve(text: str, variants, forms: Forms) -> tuple[str, str, str]:
         return "", "proposed", f"{how}, ambiguous: {_ids(hit)}"
     if folded in forms.idless:
         return "", "none", f"the id-less review row «{forms.idless[folded]}»"
+    if folded in {fold(f) for f in _DECLINED_SOURCE_HY}:
+        return "", "none", ("a source form the engine declines "
+                            "(observance_ids._DECLINED_SOURCE_HY)")
     begun = {t for f, ts in forms.index.items() if len(folded) >= 10
              and f.startswith(folded) for t in ts}
     if len(begun) == 1:
@@ -309,6 +346,15 @@ def resolve(text: str, variants, forms: Forms) -> tuple[str, str, str]:
     if split:
         ids, worst = split
         return ids, "proposed", f"split into {ids.count(SEP) + 1} names, worst part {worst:.2f}"
+    # The other way round, for a component that runs on past an observance («Յիշատակ
+    # մեռելոց եւ տօն ազգային»): it begins with one catalog form, the longest that it does.
+    starts = sorted((f for f in forms.index if len(f) >= 10 and folded.startswith(f)
+                     and len(forms.index[f]) == 1), key=len, reverse=True)
+    if starts and not (len(starts) > 1 and len(starts[1]) == len(starts[0])):
+        rest = len(folded) - len(starts[0])
+        if rest < len(starts[0]):
+            return (SEP.join(next(iter(forms.index[starts[0]]))), "proposed",
+                    f"it begins with a catalog form, {rest} letters left over")
     return "", "none", ""
 
 
@@ -396,13 +442,16 @@ def editions(path_dir: Path) -> dict[int, list[dict]]:
 
 
 def components(eds: dict[int, list[dict]]) -> dict[str, dict]:
-    """``{fold: {variants, editions, days, first}}`` over every heading component."""
+    """``{fold: {variants, editions, days, first, after}}`` over every day's components;
+    ``after``: printed after the rubrics (``notes``) on some day."""
     seen: dict[str, dict] = {}
     for y, days in eds.items():
         for d in days:
-            for c in day_components(d["text"]):
-                e = seen.setdefault(fold(c), {"variants": collections.Counter(),
+            head = heading(d["text"])
+            for c in head + notes(d["text"]):
+                e = seen.setdefault(fold(c), {"variants": collections.Counter(), "after": False,
                                               "editions": set(), "days": 0, "first": d["date"]})
+                e["after"] = e["after"] or c not in head
                 e["variants"][c] += 1
                 e["editions"].add(y)
                 e["days"] += 1
@@ -415,8 +464,11 @@ def components(eds: dict[int, list[dict]]) -> dict[str, dict]:
 def read(path: Path = REGISTER) -> list[dict]:
     if not path.exists():
         return []
-    with open(path, encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f, delimiter="\t"))
+    return read_rows(path.read_text(encoding="utf-8"))
+
+
+def read_rows(text: str) -> list[dict]:
+    return list(csv.DictReader(io.StringIO(text, newline=""), delimiter="\t"))
 
 
 def _most_common(variants: collections.Counter) -> str:
@@ -436,6 +488,8 @@ def draft_rows(seen: dict[str, dict], forms: Forms, previous: list[dict]) -> lis
         else:
             ident, match, note = resolve(text, e["variants"], forms)
             check = "review" if match in ("proposed", "none") else "auto"
+            if e["after"]:
+                note = "; ".join(filter(None, [AFTER, note, NO_ID if match == "none" else ""]))
         rows.append({"text": text, "editions": str(len(e["editions"])), "days": str(e["days"]),
                      "first": e["first"].isoformat(), "id": ident, "match": match,
                      "check": check, "note": note})
@@ -460,23 +514,134 @@ def draft(path_dir: Path, forms: Forms | None = None,
     return render(draft_rows(components(editions(path_dir)), forms, previous))
 
 
+# ------------------------------------------------------------------ the review
+
+# The review rows by the kind of evidence behind them, in the review view's order: a
+# ``--decide-kind`` decision covers a whole kind. ``notes`` is the components printed after
+# the rubrics that no similarity proposes (the national and civil days, the Remembrance of
+# the Dead on Vartanants Thursday); a Barekendan there falls in its similarity's kind.
+KINDS = {
+    "near95": "near 0.95 or more, with the words agreeing or silent",
+    "near80": "near 0.80 to 0.94",
+    "begins": "a catalog form begins with it",
+    "reordered": "the catalog form's words, reordered",
+    "split": "split into names",
+    "noid": "no id: ambiguous, id-less or declined",
+    "notes": "after the rubrics: the new notes",
+}
+_NEAR_NOTE = re.compile(r"near (\d\.\d\d)")
+
+
+def kind(row: dict) -> str | None:
+    """The ``KINDS`` key of a ``review`` row, else ``None``."""
+    if row["check"] != "review":
+        return None
+    note = row["note"]
+    if AFTER in note and (NO_ID in note or "it begins with a catalog form" in note):
+        return "notes"
+    if not row["id"]:
+        return "noid"
+    if note.startswith("split into") or "; split into" in note:
+        return "split"
+    if "a catalog form begins with it" in note:
+        return "begins"
+    m = _NEAR_NOTE.search(note)
+    if m:
+        return "near95" if float(m.group(1)) >= 0.95 else "near80"
+    return "reordered"
+
+
+def decide_kind(rows: list[dict], which: str) -> int:
+    """Mark every review row of kind ``which`` decided as proposed (its id, or none);
+    returns how many."""
+    n = 0
+    for r in rows:
+        if kind(r) == which:
+            r["check"] = "decided"
+            n += 1
+    return n
+
+
+def register_tables(rows: list[dict]) -> str:
+    """The doc's two register tables, from the register: rows and days by match and check,
+    and the review rows by kind."""
+    by = collections.defaultdict(lambda: [0, 0])
+    for r in rows:
+        by[(r["match"], r["check"])][0] += 1
+        by[(r["match"], r["check"])][1] += int(r["days"])
+    out = ["| match | check | rows | days |", "|---|---|---:|---:|"]
+    order = ("exact", "fold", "proposed", "none", "position", "fast")
+    for (m, c), (n, d) in sorted(by.items(), key=lambda kv: (order.index(kv[0][0]), kv[0][1])):
+        out.append(f"| {m} | {c} | {n} | {d:,} |")
+    out += ["", "| kind | | rows | days |", "|---|---|---:|---:|"]
+    for k, label in KINDS.items():
+        rs = [r for r in rows if kind(r) == k]
+        if rs:
+            out.append(f"| `{k}` | {label} | {len(rs)} | {sum(int(r['days']) for r in rs):,} |")
+    return "\n".join(out) + "\n"
+
+
+def _cell(text: str) -> str:
+    return text.replace("|", "\\|")
+
+
+def review_view(rows: list[dict], catalog: list[dict]) -> str:
+    """The review rows only, by kind and then by proposed id, each id's ``approved_hy`` and
+    ``approved_en`` beside the components that propose it."""
+    names = {r["id"]: (r["approved_hy"], r["approved_en"]) for r in catalog if r["id"]}
+    out = ["# Etchmiadzin heading register: the review view", "",
+           "Generated by `python dev/see_observance_names.py --draft DIR` from",
+           "[`see-observance-names.tsv`](see-observance-names.tsv): its `review` rows only,",
+           "by the kind of evidence behind each proposal, then by the id proposed, so one",
+           "decision covers every variant. To accept a whole kind as proposed (its id, or no",
+           "id), after a look: `python dev/see_observance_names.py --decide-kind KIND`, then",
+           "`--draft DIR` to refresh this view. To overrule a row, edit it in the register",
+           "(`id`, and `check` to `decided`). The method is in",
+           "[`see-observance-names.md`](see-observance-names.md).", ""]
+    for k, label in KINDS.items():
+        rs = [r for r in rows if kind(r) == k]
+        if not rs:
+            continue
+        days = sum(int(r["days"]) for r in rs)
+        out += [f"## `{k}`: {label}", "", f"{len(rs)} rows, {days:,} days.", ""]
+        groups = collections.defaultdict(list)
+        for r in rs:
+            groups[r["id"]].append(r)
+        for ident in sorted(groups, key=lambda i: (i == "", i)):
+            if ident:
+                parts = ident.split(SEP)
+                hy = SEP.join(names.get(i, ("?", "?"))[0] for i in parts)
+                en = SEP.join(names.get(i, ("?", "?"))[1] for i in parts)
+                out += [f"### `{ident}`", "", f"{hy} / {en}", ""]
+            else:
+                out += ["### no id proposed", ""]
+            out += ["| component | days | first | note |", "|---|---:|---|---|"]
+            for r in groups[ident]:
+                out.append(f"| {_cell(r['text'])} | {r['days']} | {r['first']} | "
+                           f"{_cell(r['note'])} |")
+            out.append("")
+    return "\n".join(out).rstrip("\n") + "\n"
+
+
 # ------------------------------------------------------------------ the measurement
 
 def see_ids(heads: list[str], register: dict[str, dict], forms: Forms,
             accept_proposed: bool = False) -> tuple[list[str], list[str]]:
-    """The commemorated ids a day's heading resolves to through the register, and its
-    unresolved components. With ``accept_proposed``, a proposal with an id counts as
-    resolved (the register as drafted, before review)."""
+    """The commemorated ids a day's components resolve to through the register, and its
+    unresolved components. A ``decided`` row resolves to its ``id`` (none if empty),
+    whatever its ``match``; otherwise an excluded kind is skipped, and ``exact`` and
+    ``fold`` resolve. With ``accept_proposed``, the register as drafted, before review: a
+    proposal with an id resolves to it, and a row that suggests no id (``NO_ID``) to none."""
     ids, unresolved = [], []
     for c in heads:
         r = register.get(fold(c))
         if r is None:
             unresolved.append(c)
             continue
-        if r["match"] in EXCLUDED:
+        if r["check"] != "decided" and r["match"] in EXCLUDED:
             continue
         ok = r["check"] == "decided" or r["match"] in SERVED or (
-            accept_proposed and r["match"] == "proposed" and r["id"] and "|" not in r["id"])
+            accept_proposed and (r["match"] == "proposed" and r["id"] or NO_ID in r["note"]))
         if not ok:
             unresolved.append(c)
             continue
@@ -493,13 +658,15 @@ def position_ids() -> frozenset:
     return frozenset(i for d in engine._POSITION_IDS.values() for i in d.values())
 
 
-def dated_ids() -> frozenset:
-    """The observances the engine dates by the year they were instituted (the Pomegranates,
-    the Genocide martyrs): the engine's first-year rule governs them, not the calendar
-    (design section 7, "Projection by year type")."""
+def dated_ids() -> dict:
+    """``{id: first year}`` for the observances the engine dates by the year they were
+    instituted (the Pomegranates, the Genocide martyrs): before that year the engine's
+    first-year rule governs them, not the calendar (design section 7, "Projection by year
+    type"). From it on they are compared like any other."""
     from armenian_lectionary import engine
-    return frozenset([sid for sid, _, _ in engine._FIXED_DATE_OBSERVANCES.values()]
-                     + [engine._GENOCIDE_REMEMBRANCE_ID])
+    out = {sid: first for sid, _, first in engine._FIXED_DATE_OBSERVANCES.values()}
+    out[engine._GENOCIDE_REMEMBRANCE_ID] = engine._GENOCIDE_REMEMBRANCE_FIRST_YEAR
+    return out
 
 
 def measure(eds: dict[int, list[dict]], rows: list[dict], forms: Forms,
@@ -524,12 +691,13 @@ def measure(eds: dict[int, list[dict]], rows: list[dict], forms: Forms,
             see = list(dict.fromkeys(i for i in see if i not in positions))
             added = [i for i in see if i not in default]
             dropped = [i for i in default if i not in see] if not unresolved else []
-            if any(i in dated for i in added + dropped):
+            early = {i for i in added + dropped if y < dated.get(i, y)}
+            if early:
                 out["dated"] += 1
                 ex["dated"].append({"date": d["date"].isoformat(), "default": default,
                                     "see": see})
-                added = [i for i in added if i not in dated]
-                dropped = [i for i in dropped if i not in dated]
+                added = [i for i in added if i not in early]
+                dropped = [i for i in dropped if i not in early]
             if not (added or dropped or unresolved):
                 out["same"] += 1
                 continue
@@ -556,6 +724,18 @@ def measure(eds: dict[int, list[dict]], rows: list[dict], forms: Forms,
     return out
 
 
+def days_table(drafted: dict, accepted: dict) -> str:
+    """The doc's table of days, from ``measure`` as drafted and with ``accept_proposed``."""
+    rows = [("Same set as the default", "same"), ("Differ", "differ"),
+            ("an id added", "added"), ("an id dropped", "dropped"),
+            ("a component unresolved", "unresolved"),
+            ("Dated observance, before its first year", "dated")]
+    out = ["| | As drafted (`exact`, `fold`) | The register as drafted, proposals taken |",
+           "|---|---:|---:|"]
+    out += [f"| {label} | {drafted[k]:,} | {accepted[k]:,} |" for label, k in rows]
+    return "\n".join(out) + "\n"
+
+
 # ------------------------------------------------------------------ the CLI
 
 def main(argv: list[str] | None = None) -> int:
@@ -564,23 +744,43 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--check-draft", type=Path, metavar="DIR",
                     help="exit 1 if a redraft from DIR differs from the register")
     ap.add_argument("--counts", type=Path, metavar="DIR",
-                    help="compare the days' is_comm ids with the default's (JSON)")
-    ap.add_argument("--accept-proposed", action="store_true",
-                    help="with --counts: count a proposal with one id as resolved")
+                    help="print the doc's tables: the register's, and the days' is_comm ids "
+                         "against the default's, as drafted and with the proposals taken")
+    ap.add_argument("--json", action="store_true",
+                    help="with --counts: print both measurements as JSON, with examples")
+    ap.add_argument("--decide-kind", choices=KINDS, metavar="KIND",
+                    help="mark every review row of KIND decided as proposed "
+                         f"({', '.join(KINDS)})")
     args = ap.parse_args(argv)
     if args.draft or args.check_draft:
         text = draft(args.draft or args.check_draft)
+        view = review_view(read_rows(text), Forms.catalog())
         if args.check_draft:
-            same = REGISTER.exists() and REGISTER.read_text(encoding="utf-8") == text
-            print("see-observance-names.tsv is current" if same else
-                  f"{REGISTER} differs from a redraft: run --draft and review the diff")
+            same = (REGISTER.exists() and REGISTER.read_text(encoding="utf-8") == text
+                    and REVIEW_VIEW.exists() and REVIEW_VIEW.read_text(encoding="utf-8") == view)
+            print("see-observance-names.tsv and its review view are current" if same else
+                  f"{REGISTER.name} or {REVIEW_VIEW.name} differs from a redraft: run "
+                  "--draft and review the diff")
             return 0 if same else 1
         REGISTER.write_text(text, encoding="utf-8")
-        print(f"wrote {REGISTER.relative_to(ROOT)}")
+        REVIEW_VIEW.write_text(view, encoding="utf-8")
+        print(f"wrote {REGISTER.relative_to(ROOT)} and {REVIEW_VIEW.relative_to(ROOT)}")
+        return 0
+    if args.decide_kind:
+        rows = read()
+        n = decide_kind(rows, args.decide_kind)
+        REGISTER.write_text(render(rows), encoding="utf-8")
+        REVIEW_VIEW.write_text(review_view(rows, Forms.catalog()), encoding="utf-8")
+        print(f"decided {n} rows of kind {args.decide_kind}")
         return 0
     if args.counts:
-        print(json.dumps(measure(editions(args.counts), read(), Forms.load(),
-                                 args.accept_proposed), ensure_ascii=False, indent=1))
+        rows, forms, eds = read(), Forms.load(), editions(args.counts)
+        both = [measure(eds, rows, forms, accept) for accept in (False, True)]
+        if args.json:
+            print(json.dumps(dict(zip(("drafted", "accepted"), both)), ensure_ascii=False,
+                             indent=1))
+        else:
+            print(register_tables(rows) + "\n" + days_table(*both), end="")
         return 0
     ap.print_help()
     return 2

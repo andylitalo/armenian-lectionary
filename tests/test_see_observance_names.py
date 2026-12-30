@@ -32,6 +32,7 @@ CATALOG = s.Forms([
     row("basil", "Սրբոցն Բարսղի հայրապետին եւ եղբօր նորին Գրիգորի Նիւսացւոյն"),
     row("jonah", "Յիշատակ Յովնանու մարգարէին"),
     row("pomegranates", "Նռնօրհնէք", source_hy="Կաղանդ. տարեմուտ"),
+    row("dead", "Յիշատակ մեռելոց", source_hy="Յիշատակ ննջեցելոց"),
     row("nativity_fast_day_3", "Գ օր Ս. Ծննդեան պահոց", is_comm=""),
     row("box", "Գիւտ տփոյ սրբուհւոյ Աստուածածնի"),
     row("belt", "Տօն գիւտի գօտւոյ Սրբուհւոյ Աստուածածնի"),
@@ -54,6 +55,9 @@ def resolve(text):
 
 
 class TestFold(unittest.TestCase):
+    def test_a_latin_o_is_read_as_oh(self):
+        self.assertEqual(s.fold("ՏOՆ Ա"), s.fold("ՏՕՆ Ա"))
+
     def test_case_space_punctuation_and_the_ligature(self):
         self.assertEqual(s.fold("Յովհան նու`, Կարա-պետին."), s.fold("յովհաննուկարապետին"))
         self.assertEqual(s.fold("Սուրբ և Յոբ"), s.fold("ՍՈՒՐԲ ԵՒ ՅՈԲ"))
@@ -64,29 +68,27 @@ class TestFold(unittest.TestCase):
 
 class TestHeading(unittest.TestCase):
     def test_the_heading_ends_at_the_first_rubric(self):
-        text = ("Ե օր Ս. Ծննդեան պահոց: Սրբոցն Բարսղի հայրապե տին: Օրհ. գձ. Որ համանման: "
-                "Ճշ. ընթ. (Առակ. 11.2-11)")
+        text = "Ե օր Ս. Ծննդեան պահոց: Սրբոցն Բարսղի հայրապե տին: Օրհ. գձ. Ա: Ճշ. Բ"
         self.assertEqual(s.heading(text), ["Ե օր Ս. Ծննդեան պահոց", "Սրբոցն Բարսղի հայրապե տին"])
 
     def test_an_abbreviation_without_its_period_and_a_tone_open_a_rubric(self):
-        self.assertEqual(s.heading("Յիշատակ Ա: Օրհ գձ. Որ համանման: Յիշատակ Բ"), ["Յիշատակ Ա"])
-        self.assertEqual(s.heading("Յիշատակ Ա: աձ. Եր գես ցուք: Յիշատակ Բ"), ["Յիշատակ Ա"])
+        self.assertEqual(s.heading("Յիշատակ Ա: Օրհ գձ. Բ: Յիշատակ Գ"), ["Յիշատակ Ա"])
+        self.assertEqual(s.heading("Յիշատակ Ա: աձ. Բ: Յիշատակ Գ"), ["Յիշատակ Ա"])
 
     def test_a_letter_spaced_cue_opens_a_rubric(self):
-        self.assertEqual(s.heading("Բ կիր. Քառասնորդական Պահոց: Ի տե ղի Հանգս տեան: Ետուն"),
+        self.assertEqual(s.heading("Բ կիր. Քառասնորդական Պահոց: Ի տե ղի Ա: Բ"),
                          ["Բ կիր. Քառասնորդական Պահոց"])
-        self.assertEqual(s.heading("Յիշատակ Ա: Աւտրն. Խա չե լու թեան: Երգ` Տրտմահաղորդ"),
-                         ["Յիշատակ Ա"])
+        self.assertEqual(s.heading("Յիշատակ Ա: Աւտրն. Բ: Երգ` Գ"), ["Յիշատակ Ա"])
 
     def test_a_rubric_inside_a_component_cuts_it(self):
-        self.assertEqual(s.heading("Սրբոյն Թէոդորոսի զօրավարին Օրհ. Ապշ. գկ. Քրիստոս"),
+        self.assertEqual(s.heading("Սրբոյն Թէոդորոսի զօրավարին Օրհ. Ապշ. գկ. Ա"),
                          ["Սրբոյն Թէոդորոսի զօրավարին"])
 
     def test_the_fast_word_is_kept_as_a_component(self):
         self.assertEqual(s.heading("Պահք: Սրբոյն Ա: Օրհ. գկ. Բ"), ["Պահք", "Սրբոյն Ա"])
 
     def test_a_running_head_and_a_part_with_no_letter_are_left_out(self):
-        self.assertEqual(s.heading("ՅՈՒ ՆՈՒԱՐ Մասնատուփ: .: Յիշատակ Ա: Օրհ. Բ"), ["Յիշատակ Ա"])
+        self.assertEqual(s.heading("ՅՈՒ ՆՈՒԱՐ Ա: .: Յիշատակ Բ: Օրհ. Գ"), ["Յիշատակ Բ"])
 
     def test_2013s_dash_is_read_as_the_ligature(self):
         self.assertEqual(s.heading("Սրբոցն Ա — Բ: Օրհ. Գ"), ["Սրբոցն Ա եւ Բ"])
@@ -98,11 +100,18 @@ class TestHeading(unittest.TestCase):
 
 class TestNotes(unittest.TestCase):
     def test_the_remembrance_of_the_dead_and_a_barekendan_after_the_rubrics(self):
-        text = ("Բ օր Ս. Ծննդեան: Օրհ. դկ. Այսօր: Ճշ. ընթ. (Գործ. 6.8-8.2): ՅԻ ՇԱ ՏԱԿ ՄԵ ՌԵ "
-                "ԼՈՑ Յերեկոյին` Քրզ. Մայր: Բարեկենդան Ս. Յակովբայ պահոց, բայց տօնք լինին:")
+        text = ("Բ օր Ս. Ծննդեան: Օրհ. դկ. Ա: Ճշ. Բ: ՅԻ ՇԱ ՏԱԿ ՄԵ ՌԵ ԼՈՑ Յերեկոյին` Քրզ. Գ: "
+                "Բարեկենդան Ս. Յակովբայ պահոց, բայց Դ:")
         self.assertEqual(s.notes(text), ["ՅԻՇԱՏԱԿ ՄԵՌԵԼՈՑ", "Բարեկենդան Ս. Յակովբայ պահոց"])
         self.assertEqual(s.day_components(text), ["Բ օր Ս. Ծննդեան", "ՅԻՇԱՏԱԿ ՄԵՌԵԼՈՑ",
                                                   "Բարեկենդան Ս. Յակովբայ պահոց"])
+
+    def test_a_feast_or_remembrance_after_the_rubrics(self):
+        text = ("Սրբոյն Ա: Տօն Բ: Օրհ. դկ. Գ: Տօն ազ գա յին: Յիշատակ մեռելոց եւ տօն Դ: "
+                "Յիշատակ Ե \uf044 Ծնունդ լուսնի: Տօն Զ Յե րե կո յին` Է")
+        self.assertEqual(s.notes(text), ["Տօն ազ գա յին", "Յիշատակ մեռելոց եւ տօն Դ",
+                                         "Յիշատակ Ե", "Տօն Զ"])
+        self.assertEqual(s.day_components(text)[:2], ["Սրբոյն Ա", "Տօն Բ"])
 
     def test_a_note_the_heading_holds_is_not_repeated(self):
         self.assertEqual(s.day_components("ԲՈՒՆ ԲԱՐԵԿԵՆԴԱՆ: Օրհ. Ա"), ["ԲՈՒՆ ԲԱՐԵԿԵՆԴԱՆ"])
@@ -131,7 +140,12 @@ class TestResolve(unittest.TestCase):
         self.assertEqual(s.resolve("Յիշատակ Յովնանու մարգա րէին", variants, CATALOG)[1], "exact")
 
     def test_source_hy_is_a_form(self):
-        self.assertEqual(resolve("Կաղանդ, Տարեմուտ"), ("pomegranates", "fold", ""))
+        self.assertEqual(resolve("Յիշատակ ննջեցելոց"), ("dead", "exact", ""))
+
+    def test_a_declined_source_hy_is_not_a_form(self):
+        self.assertEqual(resolve("Կաղանդ, Տարեմուտ")[:2], ("", "none"))
+        self.assertIn("_DECLINED_SOURCE_HY", resolve("Կաղանդ, Տարեմուտ")[2])
+        self.assertEqual(resolve("Նռնօրհնէք")[0], "pomegranates")
 
     def test_a_joined_rows_halves_and_whole(self):
         self.assertEqual(resolve("Սրբոյն Վահանայ Գողթնացւոյն")[0], "vahan")
@@ -175,6 +189,11 @@ class TestResolve(unittest.TestCase):
         self.assertEqual((ident, match), ("jonah — vahan", "proposed"))
         self.assertTrue(note.startswith("split into 2 names"), note)
 
+    def test_it_begins_with_a_catalog_form(self):
+        ident, match, note = resolve("Յիշատակ մեռելոց եւ տօն ազգային")
+        self.assertEqual((ident, match), ("dead", "proposed"))
+        self.assertEqual(note, "it begins with a catalog form, 12 letters left over")
+
     def test_nothing_near(self):
         self.assertEqual(resolve("Սկիզբն Յարութեան Կիւրակէից"), ("", "none", ""))
 
@@ -211,6 +230,17 @@ class TestDraft(unittest.TestCase):
                            "2"),
                           ("Յիշատակ Ոչ", "decided", "names no observance", "0")])
 
+    def test_a_note_after_the_rubrics_is_marked(self):
+        rows = s.draft_rows(self.seen("Սրբոյն Միայն: Օրհ. Ա: Տօն Անկախութեան: "
+                                      "Յիշատակ մեռելոց եւ տօն ազգային"), CATALOG, [])
+        notes = {r["text"]: (r["id"], r["check"], r["note"]) for r in rows}
+        self.assertEqual(notes["Տօն Անկախութեան"],
+                         ("", "review", "after the rubrics; suggest: decided, no id"))
+        self.assertEqual(notes["Յիշատակ մեռելոց եւ տօն ազգային"][:2], ("dead", "review"))
+        self.assertTrue(notes["Յիշատակ մեռելոց եւ տօն ազգային"][2].startswith(
+            "after the rubrics; it begins with a catalog form"))
+        self.assertNotIn("after", notes["Սրբոյն Միայն"][2])
+
     def test_render_round_trips(self):
         rows = s.draft_rows(self.seen("Յիշատակ Յովնանու մարգարէին: Պահք: Օրհ. Ա"), CATALOG, [])
         text = s.render(rows)
@@ -220,28 +250,98 @@ class TestDraft(unittest.TestCase):
 
 class TestSeeIds(unittest.TestCase):
     REGISTER = {s.fold(r["text"]): r for r in [
-        {"text": "Յիշատակ Ա", "id": "jonah", "match": "fold", "check": "auto"},
-        {"text": "Յիշատակ Բ", "id": "vahan", "match": "proposed", "check": "review"},
-        {"text": "Յիշատակ Գ", "id": "", "match": "none", "check": "decided"},
-        {"text": "Պահք", "id": "", "match": "fast", "check": "auto"},
+        {"text": "Յիշատակ Ա", "id": "jonah", "match": "fold", "check": "auto", "note": ""},
+        {"text": "Յիշատակ Բ", "id": "vahan", "match": "proposed", "check": "review",
+         "note": ""},
+        {"text": "Յիշատակ Գ", "id": "", "match": "none", "check": "decided", "note": ""},
+        {"text": "Տօն Ե", "id": "", "match": "none", "check": "review",
+         "note": "after the rubrics; suggest: decided, no id"},
+        {"text": "Դ օր Ս. Ծննդեան պահոց", "id": "jonah", "match": "position",
+         "check": "decided"},
+        {"text": "Պահք", "id": "", "match": "fast", "check": "auto", "note": ""},
         {"text": "Գ օր Ս. Ծննդեան պահոց", "id": "nativity_fast_day_3", "match": "position",
-         "check": "auto"},
+         "check": "auto", "note": ""},
     ]}
 
     def test_only_resolved_commemorations(self):
         heads = ["Պահք", "Գ օր Ս. Ծննդեան պահոց", "Յիշատակ Ա", "Յիշատակ Բ", "Յիշատակ Գ",
-                 "Յիշատակ Դ"]
+                 "Յիշատակ Դ", "Տօն Ե"]
         self.assertEqual(s.see_ids(heads, self.REGISTER, CATALOG),
-                         (["jonah"], ["Յիշատակ Բ", "Յիշատակ Դ"]))
+                         (["jonah"], ["Յիշատակ Բ", "Յիշատակ Դ", "Տօն Ե"]))
         self.assertEqual(s.see_ids(heads, self.REGISTER, CATALOG, accept_proposed=True),
                          (["jonah", "vahan"], ["Յիշատակ Դ"]))
+
+    def test_a_decided_row_is_taken_before_its_kind_is_excluded(self):
+        self.assertEqual(s.see_ids(["Դ օր Ս. Ծննդեան պահոց"], self.REGISTER, CATALOG),
+                         (["jonah"], []))
 
     def test_the_excluded_ids_are_the_engines(self):
         self.assertIn("second_sunday_of_great_lent", s.position_ids())
         self.assertIn("twenty_fourth_day_of_great_lent", s.position_ids())
         self.assertNotIn("palm_sunday", s.position_ids())
-        self.assertEqual(s.dated_ids(), {"blessing_of_the_pomegranates",
-                                         "remembrance_of_the_armenian_genocide"})
+        self.assertEqual(s.dated_ids(), {"blessing_of_the_pomegranates": 2015,
+                                         "remembrance_of_the_armenian_genocide": 2015})
+
+
+class TestMeasure(unittest.TestCase):
+    FORMS = s.Forms([row("blessing_of_the_pomegranates", "Նռնօրհնէք"),
+                     row("nativity_fast_day_3", "Գ օր Ս. Ծննդեան պահոց", is_comm="")])
+    ROWS = [{"text": "Նռնօրհնէք", "id": "blessing_of_the_pomegranates", "match": "exact",
+             "check": "auto", "note": ""},
+            {"text": "Գ օր Ս. Ծննդեան պահոց", "id": "nativity_fast_day_3",
+             "match": "position", "check": "auto", "note": ""}]
+
+    def test_a_dated_observance_is_apart_only_before_its_first_year(self):
+        day = "Գ օր Ս. Ծննդեան պահոց: Օրհ. Ա"
+        eds = {2014: [{"date": datetime.date(2014, 1, 1), "text": "Նռնօրհնէք: " + day}],
+               2016: [{"date": datetime.date(2016, 1, 1), "text": day}]}
+        m = s.measure(eds, self.ROWS, self.FORMS)
+        self.assertEqual({k: m[k] for k in ("days", "same", "dated", "dropped", "added")},
+                         {"days": 2, "same": 1, "dated": 1, "dropped": 1, "added": 0})
+        self.assertEqual(m["by_edition"], {"2014": {}, "2016": {"differ": 1, "dropped": 1}})
+
+
+class TestReview(unittest.TestCase):
+    def r(self, ident, note, check="review", days="1"):
+        return {"text": note or ident or "x", "editions": "1", "days": days,
+                "first": "2026-01-01", "id": ident, "match": "proposed" if ident else "none",
+                "check": check, "note": note}
+
+    def rows(self):
+        return [self.r("jonah", "near 0.97"), self.r("jonah", "near 0.97; its words 1.00"),
+                self.r("vahan", "near 0.88"), self.r("basil", "a catalog form begins with it"),
+                self.r("cyricus", "its words 0.92"), self.r("", "near 0.9; ambiguous: a | b"),
+                self.r("dead", "after the rubrics; it begins with a catalog form, 3 letters "
+                               "left over"),
+                self.r("", "after the rubrics; suggest: decided, no id", days="14"),
+                self.r("jonah", "after the rubrics; near 0.91"),
+                self.r("jonah", "", check="auto")]
+
+    def test_kinds(self):
+        self.assertEqual([s.kind(r) for r in self.rows()],
+                         ["near95", "near95", "near80", "begins", "reordered", "noid",
+                          "notes", "notes", "near80", None])
+
+    def test_decide_kind(self):
+        rows = self.rows()
+        self.assertEqual(s.decide_kind(rows, "notes"), 2)
+        self.assertEqual([r["check"] for r in rows if r["note"].startswith("after")],
+                         ["decided", "decided", "review"])
+        self.assertEqual(rows[7]["id"], "")
+
+    def test_the_view_groups_by_id_beside_its_names(self):
+        catalog = [{"id": "jonah", "approved_hy": "Յիշատակ Յովնանու", "approved_en": "Jonah"}]
+        view = s.review_view(self.rows(), catalog)
+        self.assertIn("## `near95`", view)
+        self.assertEqual(view.count("### `jonah`"), 2)       # near95 and near80
+        self.assertIn("Յիշատակ Յովնանու / Jonah", view)
+        self.assertIn("### no id proposed", view)
+        self.assertNotIn("## `split`", view)
+
+    def test_the_tables(self):
+        tables = s.register_tables(self.rows())
+        self.assertIn("| `notes` | after the rubrics: the new notes | 2 | 15 |", tables)
+        self.assertIn("| proposed | review | 7 | 7 |", tables)
 
 
 class TestTheRegister(unittest.TestCase):
@@ -279,6 +379,11 @@ class TestTheRegister(unittest.TestCase):
                 self.assertEqual(s.resolve(r["text"], collections.Counter([r["text"]]),
                                            forms)[0], r["id"], r["text"])
 
+    def test_the_doc_shows_the_registers_tables(self):
+        doc = (s.REGISTER.parent / "see-observance-names.md").read_text(encoding="utf-8")
+        for table in s.register_tables(self.rows).split("\n\n"):
+            self.assertTrue(table.strip() in doc, "run --counts; copy its tables into the doc")
+
     def test_no_row_is_a_rubric(self):
         for r in self.rows:
             self.assertFalse(s._opens_rubric(r["text"]), r["text"])
@@ -291,9 +396,18 @@ DIR = os.environ.get("ORATSOYTS_ETCHMIADZIN")
 @unittest.skipUnless(DIR and os.path.isdir(DIR),
                      "set ORATSOYTS_ETCHMIADZIN to the maintainer's Էջմիածին folder")
 class TestTheRegisterIsTheDraft(unittest.TestCase):
-    def test_a_redraft_is_the_register(self):
-        self.assertEqual(s.draft(Path(DIR)), s.REGISTER.read_text(encoding="utf-8"),
+    def test_a_redraft_is_the_register_and_its_view(self):
+        text = s.draft(Path(DIR))
+        self.assertEqual(text, s.REGISTER.read_text(encoding="utf-8"),
                          "run python dev/see_observance_names.py --draft DIR and review the diff")
+        self.assertEqual(s.review_view(s.read_rows(text), s.Forms.catalog()),
+                         s.REVIEW_VIEW.read_text(encoding="utf-8"))
+
+    def test_the_doc_shows_the_days(self):
+        rows, forms, eds = s.read(), s.Forms.load(), s.editions(Path(DIR))
+        table = s.days_table(*[s.measure(eds, rows, forms, a) for a in (False, True)])
+        doc = (s.REGISTER.parent / "see-observance-names.md").read_text(encoding="utf-8")
+        self.assertTrue(table.strip() in doc, "run --counts; copy its tables into the doc")
 
 
 if __name__ == "__main__":
