@@ -309,8 +309,19 @@ draft. Ghevond heads a row, so `engine._SECOND_VOLUME_FEAST_CANONS` holds his ca
 1924–9998. The rows' lines are in `Basis` and the `Services` items' `lines` on 1,820 days
 of 1924–9998 (139 of 1924–2532, 10 of 2001–2027), on 17 dates of 15 year types; on the
 Ghevondians' and Sahak's days only the items' `lines` change (no `Basis` entry cites a
-row there). Where the year type has no cached year, the tier of 6.4 now serves the row and
-the day's `Source` becomes `second-volume-cycle` (marked * below).
+row there). The tier of 6.4 serves a row on five dates of year types with no cached year,
+and there the day's `Source` becomes `second-volume-cycle` (marked * below). On these
+dates the cohort's own label also names Mark, as the cohort names him beside the Atomians
+in every year. `_drop_owned_companions` drops him later, so the served name is the
+row's either way. The label below the tier still differs from the row's, though, so
+rule 4 of 6.4 does not hold and the tier serves the day. Two other uncached cells keep
+their `Source`:
+
+- Մ February 7 (Easter April 10, and April 9 in a leap year): the cohort already serves
+  the row's name and readings, so the tier stands aside.
+- Պ February 13 in a leap year with Easter April 15: `_second_volume_row` leaves every
+  February 13 to the tiers below it, and the validated table serves the row's name and
+  readings there.
 
 | Row | Lines | Year types (dates) | Days 1924–9998 (1924–2532) |
 |---|---|---|---|

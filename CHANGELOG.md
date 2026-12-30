@@ -186,11 +186,20 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   in Ն (p603.064–066). The engine already served each of these days as printed, so no
   reading, name or id changes on any day to 9998. The rows' line ids are now in the day's
   `Basis` and its `Services` items' `lines`, on 139 days of 1924–2532 (10 of 2001–2027);
-  `Source` becomes `second-volume-cycle`, with its `Note`, where the year type has no
-  cached year: January 19 with Easter March 22 and January 21 with Easter March 24 (6 days
-  of 1924–2532), February 15 in a leap year with Easter April 16 (6; the first
-  2028-02-15), and, past 2532, January 20 with Easter March 22 in a leap year or March 23
-  in a common one. `engine._SECOND_VOLUME_FEAST_CANONS` gains `ghevond` (p465.042–057).
+  `Source` becomes `second-volume-cycle`, with its `Note`, on five dates:
+  - January 19 with Easter March 22, and January 21 with Easter March 24 (6 days of
+    1924–2532);
+  - February 15 in a leap year with Easter April 16 (6; the first 2028-02-15);
+  - past 2532, January 20 with Easter March 22 in a leap year, or with Easter March 23 in
+    a common one.
+
+  These year types have no cached year. The cohort's own label for these dates also
+  names Mark, and a later overlay drops him, so the Second Volume's tier serves the
+  row. In the other uncached cells the day keeps its `Source`, because the tier below
+  already serves the row's name and readings: the cohort on Մ's February 7, and the
+  validated table on Պ's February 13 in a leap year with Easter April 15 (the row tier
+  leaves every February 13 to the tiers below). `engine._SECOND_VOLUME_FEAST_CANONS`
+  gains `ghevond` (p465.042–057).
 - `docs/sources/reading-services.tsv`'s `rule` column, which holds the served basis, is
   `basis`, as in the other registers, and the register gains `rules` (the inferred rules a
   row rests on, which its `note` names; a psalm row's add IR-13 or IR-14 as its basis
