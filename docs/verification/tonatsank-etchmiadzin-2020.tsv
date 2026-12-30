@@ -1,0 +1,1280 @@
+date	page	cited	engine	service	oratsoyts	class	note
+# The Etchmiadzin 2020 Տօնացանկ (PDF sha256:1c51b286f8300e7503650bd4326b75794194652dbb8179cedb69fc92d8f6c1c9), against the engine and the Etchmiadzin 2020 Օրացոյց; written by dev/tonatsank.py --write. cited = the citation as read (NKJV heads); engine = the engine's citation it is or meets, empty if none; service = that reading's office; oratsoyts = '=' the Օրացոյց lists it that day, '-' it lists the day otherwise, 'silent' it lists none, 'lists' (on a row with no citation) it lists readings; class = empty where the engine serves the citation itself							
+2020-01-01	7	Hebrews 12.5-17	Hebrews 12.5-17	midday	=		
+2020-01-01	7	Luke 20.41-21.4	Luke 20.41-21.4	midday	=		
+2020-01-02	7	Hebrews 12.25-13.6	Hebrews 12.25-13.6	midday	silent		
+2020-01-02	7	Luke 21.20-33	Luke 21.20-33	midday	silent		
+2020-01-03	7	Hebrews 13.10-16	Hebrews 13.10-16	midday	silent		
+2020-01-03	7	Luke 21.34-38	Luke 21.34-38	midday	silent		
+2020-01-04	7	Proverbs 11.2-11	Proverbs 11.2-11	midday	=		
+2020-01-04	7	Isaiah 4.2-6	Isaiah 4.2-6	midday	=		
+2020-01-04	7	Colossians 1.21-29	Colossians 1.21-29	midday	=		
+2020-01-04	7	John 10.11-16	John 10.11-16	midday	=		
+2020-01-05	7	Titus 2.11-15	Titus 2.11-15	lamplighting	=		
+2020-01-05	7	Matthew 2.1-12	Matthew 2.1-12	lamplighting	=		
+2020-01-06	7	Titus 2.11-15	Titus 2.11-15	midday	=		
+2020-01-06	7	Matthew 1.18-25	Matthew 1.18-25	midday	=		
+2020-01-07	7	Acts 6.8-8.2	Acts 6.8-8.2	midday	=		
+2020-01-07	7	John 12.24-26	John 12.24-26	midday	=		
+2020-01-08	7	Hebrews 1.1-12	Hebrews 1.1-12	midday	silent		
+2020-01-08	7	Matthew 2.13-23	Matthew 2.13-23	midday	silent		
+2020-01-09	7	Galatians 4.1-7	Galatians 4.1-7	midday	silent		
+2020-01-09	7	Luke 1.26-38	Luke 1.26-38	midday	silent		
+2020-01-10	7	Hebrews 12.18-27	Hebrews 12.18-27	midday	silent		
+2020-01-10	7	Luke 1.39-56	Luke 1.39-56	midday	silent		
+2020-01-11	8	1 Thessalonians 4.12-17	1 Thessalonians 4.12-17	midday	=		
+2020-01-11	8	John 11.1-46	John 11.1-46	midday	=		
+2020-01-12	8	Romans 1.1-7	Romans 1.1-7	midday	=		
+2020-01-12	8	Luke 2.1-7	Luke 2.1-7	midday	=		
+2020-01-13	8	Colossians 2.8-15	Colossians 2.8-15	midday	=		
+2020-01-13	8	Luke 2.21	Luke 2.21	midday	=		
+2020-01-14	8	Proverbs 8.4-11	Proverbs 8.4-11	midday	silent		
+2020-01-14	8	Malachi 4.4-6	Malachi 4.5-7	midday	silent	numbering	Nor Ejmiatsin's numbering (4:4-6) of the print's 1895 4:5-6 then 4:4 (p460.066-067; print-alignment.tsv); the 1967 Ճաշոց heads 4.5 (PDF p43.066-067)
+2020-01-14	8	Isaiah 40.3-5	Isaiah 40.3-5	midday	silent		
+2020-01-14	8	Acts 13.25-33	Acts 13.25-33	midday	silent		
+2020-01-14	8	Luke 1.57-80	Luke 1.57-80	midday	silent		
+2020-01-15	8	1 Timothy 2.8-3.13	1 Timothy 2.8-3.13	midday	silent		
+2020-01-15	8	John 2.12-22	John 2.12-22	midday	silent		
+2020-01-16	8	Wisdom 5.1-8	Wisdom 5.1-8	midday	silent		
+2020-01-16	8	Baruch 3.31-4.4	Baruch 3.31-4.4	midday	silent		
+2020-01-16	8	Romans 8.28-39	Romans 8.28-39	midday	silent		
+2020-01-16	8	John 10.11-16	John 10.11-16	midday	silent		
+2020-01-17	8	1 Timothy 4.1-12	1 Timothy 4.1-12	midday	silent		
+2020-01-17	8	John 2.23-3.12	John 2.23-3.12	midday	silent		
+2020-01-18	8	Proverbs 21.15-24	Proverbs 21.15-24	midday	=		
+2020-01-18	8	Isaiah 19.19-21	Isaiah 19.19-21	midday	=		
+2020-01-18	8	Hebrews 11.32-40	Hebrews 11.32-40	midday	=		
+2020-01-18	8	Matthew 10.37-42	Matthew 10.37-42	midday	=		
+2020-01-19	8	Isaiah 54.1-13	Isaiah 54.1-13	midday	=		
+2020-01-19	8	1 Timothy 1.1-11	1 Timothy 1.1-11	midday	=		
+2020-01-19	8	John 2.1-11	John 2.1-11	midday	=		
+2020-01-20	8	Wisdom 6.2-10	Wisdom 6.2-10	midday	silent		
+2020-01-20	8	Isaiah 45.1-2	Isaiah 45.1-2	midday	silent		
+2020-01-20	8	1 Timothy 2.1-7	1 Timothy 2.1-7	midday	silent		
+2020-01-20	8	Luke 7.1-10	Luke 7.1-10	midday	silent		
+2020-01-21	8	Proverbs 14.1-6	Proverbs 14.1-6	midday	silent		
+2020-01-21	8	Zechariah 8.4-5	Zechariah 8.4-5	midday	silent		
+2020-01-21	8	Isaiah 60.8-9	Isaiah 60.8-9	midday	silent		
+2020-01-21	8	Hebrews 2.14-18	Hebrews 2.14-18	midday	silent		
+2020-01-21	8	Luke 9.44-48	Luke 9.44-48	midday	silent		
+2020-01-22	8	1 Timothy 5.17-6.5	1 Timothy 5.17-6.5	midday	silent		
+2020-01-22	8	John 3.22-36	John 3.22-36	midday	silent		
+2020-01-23	9	Proverbs 7.1-7	Proverbs 7.1-7	midday	silent		
+2020-01-23	9	Ezekiel 12.17-19	Ezekiel 12.17-19	midday	silent		
+2020-01-23	9	Romans 8.12-27	Romans 8.12-27	midday	silent		
+2020-01-23	9	Luke 9.23-27	Luke 9.23-27	midday	silent		
+2020-01-24	9	2 Timothy 2.3-14	2 Timothy 2.3-14	midday	silent		
+2020-01-24	9	John 5.31-47	John 5.31-47	midday	silent		
+2020-01-25	9	Proverbs 11.2-11	Proverbs 11.2-11	midday	=		
+2020-01-25	9	Isaiah 61.3-7	Isaiah 61.3-7	midday	=		
+2020-01-25	9	Hebrews 13.7-9	Hebrews 13.7-9	midday	=		
+2020-01-25	9	John 16.33-17.8	John 16.33-17.8	midday	=		
+2020-01-26	9	Isaiah 58.13-59.7	Isaiah 58.13-59.7	midday	=		
+2020-01-26	9	1 Timothy 4.12-5.10	1 Timothy 4.12-5.10	midday	=		
+2020-01-26	9	John 3.13-21	John 3.13-21	midday	=		
+2020-01-27	9	Zephaniah 3.19-20	Zephaniah 3.19-20	midday	silent		
+2020-01-27	9	2 Corinthians 10.3-6	2 Corinthians 10.3-6	midday	silent		
+2020-01-27	9	Matthew 10.23-33	Matthew 10.23-33	midday	silent		
+2020-01-28	9	Proverbs 4.10-27	Proverbs 4.10-27	midday	silent		
+2020-01-28	9	Isaiah 48.17-21	Isaiah 48.17-21	midday	silent	numbering	the print's number; the engine serves its 1895 base
+2020-01-28	9	2 Corinthians 10.3-6	2 Corinthians 10.3-6	midday	silent		
+2020-01-28	9	Matthew 10.37-42	Matthew 10.37-42	midday	silent		
+2020-01-29	9	2 Timothy 2.20-26	2 Timothy 2.20-26	midday	silent		
+2020-01-29	9	John 6.48-55	John 6.48-55	midday	silent		
+2020-01-30	9	Lamentations 3.22-56	Lamentations 3.22-56	midday	silent	numbering	the print's number; the engine serves its 1895 base
+2020-01-30	9	Romans 8.18-27	Romans 8.18-27	midday	silent		
+2020-01-30	9	John 16.1-4	John 16.1-5	midday	silent		
+2020-01-31	9	2 Timothy 3.1-7	2 Timothy 3.1-7	midday	silent		
+2020-01-31	9	John 6.64-72	John 6.64-72	midday	silent		
+2020-02-01	10	Proverbs 8.33-36	Proverbs 8.33-36	midday	=		
+2020-02-01	10	Hosea 10.12	Hosea 10.12	midday	=		
+2020-02-01	10	Amos 5.10-14	Amos 5.10-14	midday	=		
+2020-02-01	10	Acts 20.25-32	Acts 20.25-32	midday	=		
+2020-02-01	10	John 10.11-16	John 10.11-16	midday	=		
+2020-02-02	10	Isaiah 61.10-62.9	Isaiah 61.10-62.9	midday	=		
+2020-02-02	10	2 Timothy 2.15-26	2 Timothy 2.15-26	midday	=		
+2020-02-02	10	John 6.15-21	John 6.15-21	midday	=		
+2020-02-03	10				silent		
+2020-02-04	10				silent		
+2020-02-05	10				silent		
+2020-02-06	10				silent		
+2020-02-07	10	Jonah 1.1-4.11	Jonah 1.1-4.11	midday	silent		
+2020-02-08	10	Proverbs 3.13-17	Proverbs 3.13-17	midday	=		
+2020-02-08	10	Isaiah 41.1-3	Isaiah 41.1-3	midday	=	numbering	the print's number; the engine serves its 1895 base
+2020-02-08	10	Ephesians 6.10-17	Ephesians 6.10-17	midday	=		
+2020-02-08	10	Luke 21.10-19	Luke 21.10-19	midday	=		
+2020-02-09	10	Isaiah 63.7-18	Isaiah 63.7-18	midday	=		
+2020-02-09	10	2 Timothy 3.1-12	2 Timothy 3.1-12	midday	=		
+2020-02-09	10	John 6.22-32	John 6.22-38	midday	=	oratsoyts-misprint	«32» for 38
+2020-02-10	10	Wisdom 6.12-21	Wisdom 6.12-21	midday	silent		
+2020-02-10	10	Isaiah 18.7-19.7	Isaiah 18.7-19.7	midday	silent		
+2020-02-10	10	2 Corinthians 4.10-5.5	2 Corinthians 4.10-5.5	midday	silent		
+2020-02-10	10	John 16.1-4	John 16.1-5	midday	silent		
+2020-02-11	10	Proverbs 22.1-12	Proverbs 22.1-12	midday	silent		
+2020-02-11	10	Isaiah 56.6-7	Isaiah 56.6-7	midday	silent		
+2020-02-11	10	Hebrews 11.32-40	Hebrews 11.32-40	midday	silent		
+2020-02-11	10	Luke 12.4-8	Luke 12.4-8	midday	silent		
+2020-02-12	11	2 Timothy 3.16-4.8	2 Timothy 3.16-4.8	midday	silent		
+2020-02-12	11	John 7.1-13	John 7.1-13	midday	silent		
+2020-02-13	11	Proverbs 24.1-12	Proverbs 24.1-12	midday	silent		
+2020-02-13	11	Jeremiah 30.18-22	Jeremiah 30.18-22	midday	silent		
+2020-02-13	11	2 Timothy 3.10-12	2 Timothy 3.10-12	midday	silent		
+2020-02-13	11	Matthew 5.1-12	Matthew 5.1-12	midday	silent		
+2020-02-14	11	Isaiah 24.21-25.8	Isaiah 24.21-25.8	midday	=		
+2020-02-14	11	Acts 7.47-50	Acts 7.47-50	midday	=		
+2020-02-14	11	Galatians 4.1-7	Galatians 4.1-7	midday	=		
+2020-02-14	11	Luke 2.41-52	Luke 2.41-52	midday	=		
+2020-02-15	11	Wisdom 7.12-18	Wisdom 7.12-18	midday	=		
+2020-02-15	11	Isaiah 61.3-7	Isaiah 61.3-7	midday	=		
+2020-02-15	11	Hebrews 13.17-21	Hebrews 13.17-21	midday	=		
+2020-02-15	11	John 10.11-16	John 10.11-16	midday	=		
+2020-02-16	11	Isaiah 63.18-64.12	Isaiah 63.18-64.12	midday	=		
+2020-02-16	11	Titus 1.1-11	Titus 1.1-11	midday	=		
+2020-02-16	11	John 7.37-52	John 7.37-52	midday	=		
+2020-02-17	11	Zechariah 8.1-3	Zechariah 8.1-3	midday	silent		
+2020-02-17	11	Romans 8.28-39	Romans 8.28-39	midday	silent		
+2020-02-17	11	John 15.17-21	John 15.17-21	midday	silent		
+2020-02-18	11	Wisdom 5.16-23	Wisdom 5.16-23	midday	=		
+2020-02-18	11	Isaiah 35.1-2	Isaiah 35.1-2	midday	=		
+2020-02-18	11	Isaiah 61.6-7	Isaiah 61.6-7	midday	=		
+2020-02-18	11	1 Peter 1.3-9	1 Peter 1.3-9	midday	=		
+2020-02-18	11	Luke 12.4-10	Luke 12.4-10	midday	=		
+2020-02-19	11	Titus 1.12-2.10	Titus 1.12-2.10	midday	silent		
+2020-02-19	11	John 8.12-20	John 8.12-20	midday	silent		
+2020-02-20	11	Wisdom 3.1-8	Wisdom 3.1-8	midday	=		
+2020-02-20	11	Isaiah 49.8-9	Isaiah 49.8-9	midday	=		
+2020-02-20	11	Hebrews 12.1-7	Hebrews 12.1-7	midday	=		
+2020-02-20	11	Luke 6.20-26	Luke 6.20-26	midday	=		
+2020-02-21	11	Titus 3.1-15	Titus 3.1-15	midday	silent		
+2020-02-21	11	John 8.21-30	John 8.21-30	midday	silent		
+2020-02-22	11	Ezekiel 3.16-19	Ezekiel 3.16-19	midday	=		
+2020-02-22	11	2 Corinthians 6.1-14	2 Corinthians 6.1-14	midday	=		
+2020-02-22	11	Matthew 12.22-32	Matthew 12.22-32	midday	=		
+2020-02-23	12	Isaiah 58.1-14	Isaiah 58.1-14	midday	=		
+2020-02-23	12	Romans 13.11-14.25	Romans 13.11-14.25	midday	=		
+2020-02-23	12	Matthew 6.1-21	Matthew 6.1-21	midday	=		
+2020-02-24	12	Isaiah 1.16-20	Isaiah 1.16-20	midday	silent		
+2020-02-25	12	Ezekiel 18.20-23	Ezekiel 18.20-23	midday	silent		
+2020-02-26	12	Exodus 1.1-2.10	Exodus 1.1-2.10	midday	silent		
+2020-02-26	12	Joel 1.14-20	Joel 1.14-20	midday	silent		
+2020-02-27	12	Romans 6.3-14	Romans 6.3-14	midday	silent		
+2020-02-28	12	Deuteronomy 6.4-7.10	Deuteronomy 6.4-7.10	midday	silent		
+2020-02-28	12	Job 6.2-7.13	Job 6.2-7.13	midday	silent		
+2020-02-28	12	Isaiah 40.1-8	Isaiah 40.1-8	midday	silent		
+2020-02-29	12	Wisdom 8.19-9.5	Wisdom 8.19-9.5	midday	=		
+2020-02-29	12	Isaiah 62.6-9	Isaiah 62.6-9	midday	=		
+2020-02-29	12	Romans 8.28-39	Romans 8.28-39	midday	=		
+2020-02-29	12	Matthew 10.16-22	Matthew 10.16-22	midday	=		
+2020-03-01	13	Luke 4.43-5.11	Luke 4.42-5.11	morning	=		
+2020-03-01	13	Isaiah 33.2-22	Isaiah 33.2-22	midday	=		
+2020-03-01	13	Romans 12.1-13.10	Romans 12.1-13.10	midday	=		
+2020-03-01	13	Matthew 5.17-48	Matthew 5.17-48	midday	=		
+2020-03-02	13	1 Samuel 1.1-23	1 Samuel 1.1-23	midday	silent		
+2020-03-02	13	Proverbs 1.1-33	Proverbs 1.1-33	midday	silent		
+2020-03-02	13	Jeremiah 1.1-10	Jeremiah 1.1-10	midday	silent		
+2020-03-03	13	1 Samuel 1.23-2.26	1 Samuel 1.23-2.26	midday	silent		
+2020-03-03	13	Proverbs 2.1-3.10	Proverbs 2.1-3.10	midday	silent		
+2020-03-03	13	Jeremiah 1.11-2.3	Jeremiah 1.11-2.3	midday	silent		
+2020-03-04	13	Exodus 2.11-22	Exodus 2.11-22	midday	silent		
+2020-03-04	13	Joel 2.1-11	Joel 2.1-11	midday	silent		
+2020-03-04	13	Micah 4.1-7	Micah 4.1-7	midday	silent		
+2020-03-05	13	1 Samuel 3.21-4.18	1 Samuel 3.21-4.18	midday	silent		
+2020-03-05	13	Proverbs 3.11-4.14	Proverbs 3.11-4.14	midday	silent		
+2020-03-05	13	Jeremiah 2.31-3.16	Jeremiah 2.31-3.16	midday	silent		
+2020-03-06	13	Deuteronomy 7.11-8.1	Deuteronomy 7.11-8.1	midday	silent		
+2020-03-06	13	Job 9.1-10.2	Job 9.1-10.2	midday	silent		
+2020-03-06	13	Isaiah 40.9-17	Isaiah 40.9-17	midday	silent		
+2020-03-07	13	Proverbs 11.2-11	Proverbs 11.2-11	midday	=		
+2020-03-07	13	Isaiah 61.3-7	Isaiah 61.3-7	midday	=		
+2020-03-07	13	2 Timothy 4.1-8	2 Timothy 4.1-8	midday	=		
+2020-03-07	13	John 10.11-16	John 10.11-16	midday	=		
+2020-03-08	13	Isaiah 54.11-55.13	Isaiah 54.11-55.13	midday	=		
+2020-03-08	13	2 Corinthians 6.1-7.1	2 Corinthians 6.1-7.1	midday	=		
+2020-03-08	13	Luke 15.1-32	Luke 15.1-32	midday	=		
+2020-03-09	13	Colossians 2.8-3.4	Colossians 2.8-3.4	midday	silent		
+2020-03-10	13	Hebrews 11.1-31	Hebrews 11.1-31	midday	silent		
+2020-03-11	13	Exodus 2.23-3.15	Exodus 2.23-3.15	midday	silent		
+2020-03-11	13	Joel 2.21-32	Joel 2.21-32	midday	silent		
+2020-03-12	13	Isaiah 45.17-25	Isaiah 45.16-26	midday	silent		
+2020-03-12	13	Ephesians 3.14-4.13	Ephesians 3.14-4.13	midday	silent		
+2020-03-13	14	Deuteronomy 8.11-9.10	Deuteronomy 8.11-9.10	midday	silent		
+2020-03-13	14	Job 12.1-13.6	Job 12.1-13.6	midday	silent		
+2020-03-13	14	Isaiah 42.1-8	Isaiah 42.1-8	midday	silent		
+2020-03-14	14	Proverbs 20.6-22	Proverbs 20.6-22	midday	=		
+2020-03-14	14	Baruch 4.21-24	Baruch 4.21-24	midday	=		
+2020-03-14	14	2 Corinthians 4.1-11	2 Corinthians 4.1-11	midday	=		
+2020-03-14	14	John 9.39-10.10	John 9.39-10.10	midday	=		
+2020-03-15	14	Isaiah 56.1-57.21	Isaiah 56.1-57.21	midday	=		
+2020-03-15	14	Ephesians 4.17-5.14	Ephesians 4.17-5.14	midday	=		
+2020-03-15	14	Luke 16.1-31	Luke 16.1-31	midday	=		
+2020-03-16	14	Jeremiah 32.19-44	Jeremiah 32.19-44	midday	silent		
+2020-03-17	14	Job 38.2-39.35	Job 38.1-39.35	midday	silent	practice	begins at the incipit «Ո՞վ է դա» (38:2), after the heading verse, and ends at 39:35, where the print's words end; the engine keeps the print's heading verse (maintainer ruling, print-alignment.tsv). Antelias 2020-2025 print the print's 38.1-39.36
+2020-03-18	14	Exodus 3.16-22	Exodus 3.16-22	midday	silent		
+2020-03-18	14	Joel 3.1-8	Joel 3.1-8	midday	silent		
+2020-03-19	14	1 Corinthians 8.5-9.23	1 Corinthians 8.5-9.23	midday	silent		
+2020-03-20	14	Deuteronomy 9.11-23	Deuteronomy 9.11-23	midday	silent		
+2020-03-20	14	Job 16.1-17.16	Job 16.1-17.16	midday	silent		
+2020-03-20	14	Isaiah 43.22-44.8	Isaiah 43.22-44.8	midday	silent		
+2020-03-21	14	Wisdom 3.1-8	Wisdom 3.1-8	midday	=		
+2020-03-21	14	Nahum 2.1-4	Nahum 2.1-4	midday	=		
+2020-03-21	14	Isaiah 43.1-3	Isaiah 43.1-3	midday	=		
+2020-03-21	14	Ephesians 6.10-18	Ephesians 6.10-18	midday	=		
+2020-03-21	14	Matthew 13.43-52	Matthew 13.43-52	midday	=		
+2020-03-22	14	Isaiah 65.8-25	Isaiah 65.8-25	midday	=		
+2020-03-22	14	Philippians 3.1-4.9	Philippians 3.1-4.9	midday	=		
+2020-03-22	14	Luke 17.20-18.14	Luke 17.20-18.14	midday	=		
+2020-03-23	14	Hebrews 1.1-14	Hebrews 1.1-14	midday	silent		
+2020-03-24	14	Isaiah 7.10-8.10	Isaiah 8.5-10	midday	silent	question	the print's incipit «Եւ յաւել տէր» is 7:10's words (8:5 opens «Եւ յաւել եւս»), its number «Ը. 5» 8:5 (p469.091-092); the 1967 Ճաշոց heads 7.10 and its words run to 8:10 (PDF p143.025-p144.036), as sacredtradition.am read it (ST-23); Antelias 2020-2025 and Constantinople 2021 print 8.5-10, Antelias 2026 «Ես 7.10։ 8.10»
+2020-03-25	14	Exodus 4.1-21	Exodus 4.1-21	midday	silent		
+2020-03-25	14	Joel 3.9-22	Joel 3.9-21	midday	silent		
+2020-03-26	15	Isaiah 53.1-54.5	Isaiah 53.1-54.5	midday	silent		
+2020-03-26	15	1 Corinthians 15.1-28	1 Corinthians 15.1-28	midday	silent		
+2020-03-27	15	Deuteronomy 10.1-15	Deuteronomy 10.1-15	midday	silent		
+2020-03-27	15	Job 19.1-29	Job 19.1-29	midday	silent		
+2020-03-27	15	Isaiah 45.1-13	Isaiah 45.1-13	midday	silent		
+2020-03-28	15	Wisdom 1.15-2.22	Wisdom 1.15-2.22	midday	=		
+2020-03-28	15	Micah 7.7-10	Micah 7.7-10	midday	=		
+2020-03-28	15	Philippians 1.12-21	Philippians 1.12-21	midday	=		
+2020-03-28	15	Matthew 16.24-28	Matthew 16.24-28	midday	=		
+2020-03-29	15	Isaiah 66.1-24	Isaiah 66.1-24	midday	=		
+2020-03-29	15	Colossians 2.8-3.17	Colossians 2.8-3.17	midday	=		
+2020-03-29	15	Matthew 22.34-23.39	Matthew 22.34-23.39	midday	=		
+2020-03-30	15	Daniel 7.2-27	Daniel 7.2-27	midday	silent		
+2020-03-30	15	1 Corinthians 12.1-7	1 Corinthians 12.1-7	midday	silent		
+2020-03-31	15	1 Corinthians 12.8-27	1 Corinthians 12.8-27	midday	silent		
+2020-04-01	16	Exodus 4.21-5.3	Exodus 4.21-5.3	midday	silent		
+2020-04-01	16	Zechariah 9.9-16	Zechariah 9.9-16	midday	silent		
+2020-04-02	16	Ezekiel 37.1-14	Ezekiel 37.1-14	midday	silent		
+2020-04-02	16	1 Timothy 3.14-16	1 Timothy 3.14-16	midday	silent		
+2020-04-03	16	Deuteronomy 11.10-25	Deuteronomy 11.10-25	midday	silent		
+2020-04-03	16	Job 21.1-34	Job 21.1-34	midday	silent		
+2020-04-03	16	Isaiah 46.3-47.4	Isaiah 46.3-47.4	midday	silent		
+2020-04-04	16	Proverbs 14.27-35	Proverbs 14.27-35	midday	=		
+2020-04-04	16	1 Thessalonians 4.12-17	1 Thessalonians 4.12-17	morning midday	=		
+2020-04-04	16	John 11.55-12.11	John 11.55-12.11	midday	=		
+2020-04-05	16	Song of Solomon 1.1-2.3	Song of Solomon 1.1-2.3	midday	=	numbering	the print's number; the engine serves its 1895 base
+2020-04-05	16	Zechariah 9.9-15	Zechariah 9.9-15	midday	=		
+2020-04-05	16	Philippians 4.4-7	Philippians 4.4-7	midday	=		
+2020-04-05	16	Matthew 20.29-21.17	Matthew 20.29-21.17	midday	=		
+2020-04-06	16	Matthew 21.18-22.14	Matthew 21.18-22.14	morning	silent		
+2020-04-06	16	Genesis 1.1-3.24	Genesis 1.1-3.24	evening	silent		
+2020-04-06	16	Proverbs 1.1-9	Proverbs 1.1-9	evening	silent		
+2020-04-06	16	Isaiah 40.1-8	Isaiah 40.1-8	evening	silent		
+2020-04-06	16	Matthew 20.17-28	Matthew 20.17-28	evening	silent		
+2020-04-07	16	Song of Solomon 1.1-11	Song of Solomon 1.1-11	morning midday	=		
+2020-04-07	16	Proverbs 11.30-12.4	Proverbs 11.30-12.4	morning midday	=		
+2020-04-07	16	Isaiah 52.7-10	Isaiah 52.7-10	morning midday	=		
+2020-04-07	16	Zechariah 2.10-13	Zechariah 2.10-13	morning midday	=		
+2020-04-07	16	Malachi 3.1-2	Malachi 3.1-2	morning midday	=		
+2020-04-07	16	2 Corinthians 6.16-7.1	2 Corinthians 6.16-7.1	morning midday	=		
+2020-04-07	16	Luke 1.26-38	Luke 1.26-38	morning midday	=		
+2020-04-08	16	Mark 14.1-11	Mark 14.1-11	morning	silent		
+2020-04-08	16	Genesis 18.1-19.30	Genesis 18.1-19.30	evening	silent		
+2020-04-08	16	Proverbs 1.10-19	Proverbs 1.10-19	evening	silent		
+2020-04-08	16	Zechariah 11.11-14	Zechariah 11.11-14	evening	silent		
+2020-04-08	16	Matthew 26.3-16	Matthew 26.3-16	evening	silent		
+2020-04-09	16	John 12.27-43	John 12.27-43	morning	=		
+2020-04-09	16	Isaiah 60.20-22	Isaiah 60.20-22	absolution_of_penitents	=		
+2020-04-09	16	Ezekiel 36.24-31	Ezekiel 36.24-31	absolution_of_penitents	=		
+2020-04-09	16	Hebrews 10.19-31	Hebrews 10.19-31	absolution_of_penitents	=		
+2020-04-09	16	Luke 7.36-50	Luke 7.36-50	absolution_of_penitents	=		
+2020-04-09	16	Genesis 22.1-18	Genesis 22.1-18	midday	=		
+2020-04-09	16	Isaiah 61.1-7	Isaiah 61.1-7	midday	=		
+2020-04-09	16	Acts 1.15-26	Acts 1.15-26	midday	=		
+2020-04-09	16	Mark 14.1-26	Mark 14.1-26	midday	=		
+2020-04-09	16	1 Corinthians 11.23-32	1 Corinthians 11.23-32	midday	=		
+2020-04-09	16	Matthew 26.17-30	Matthew 26.17-30	midday	=		
+2020-04-09	16	Exodus 30.17-21	Exodus 30.17-21	washing_of_feet	=		
+2020-04-09	16	1 Kings 7.38-40	1 Kings 7.38-40	washing_of_feet	=		
+2020-04-09	16	2 Chronicles 4.2-6	2 Chronicles 4.2-6	washing_of_feet	=		
+2020-04-09	16	Isaiah 44.2-6	Isaiah 44.2-6	washing_of_feet	=		
+2020-04-09	16	1 Corinthians 10.1-4	1 Corinthians 10.1-4	washing_of_feet	=		
+2020-04-09	16	1 John 4.7-21	1 John 4.7-21	washing_of_feet	=		
+2020-04-09	16	John 13.1-11	John 13.1-11	washing_of_feet	=		
+2020-04-09	16	John 13.12-15	John 13.12-15	washing_of_feet	=		
+2020-04-10	17	John 13.16-18.1	John 13.16-18.1	night	=		
+2020-04-10	17	Luke 22.1-65	Luke 22.1-65	night	=		
+2020-04-10	17	Mark 14.27-72	Mark 14.27-72	night	=		
+2020-04-10	17	Matthew 26.31-56	Matthew 26.31-56	night	=		
+2020-04-10	17	Matthew 26.57-75	Matthew 26.57-75	night	=		
+2020-04-10	17	John 18.2-27	John 18.2-27	night	=		
+2020-04-10	17	John 18.28-19.16	John 18.28-19.16	morning	=		
+2020-04-10	17	Jeremiah 11.18-12.8	Jeremiah 11.18-12.8	crucifixion	=		
+2020-04-10	17	Isaiah 52.13-53.12	Isaiah 52.13-53.12	crucifixion	=		
+2020-04-10	17	Wisdom 2.1-22	Wisdom 2.1-22	burial	=		
+2020-04-10	17	Zechariah 12.8-14	Zechariah 12.8-14	burial	=		
+2020-04-10	17	1 Peter 3.17-20	1 Peter 3.17-20	burial	=		
+2020-04-10	17	Matthew 27.57-61	Matthew 27.57-61	burial	=		
+2020-04-11	17	1 Corinthians 15.1-11	1 Corinthians 15.1-11	lamplighting	=		
+2020-04-11	17	Matthew 28.1-20	Matthew 28.1-20	lamplighting	=		
+2020-04-12	17	Acts 1.15-26	Acts 1.15-26	midday	=		
+2020-04-12	17	Mark 16.2-8	Mark 16.2-8	morning midday	=		
+2020-04-13	17	Acts 2.22-41	Acts 2.22-41	midday	=		
+2020-04-13	17	Luke 24.1-12	Luke 24.1-12	morning midday evening	=		
+2020-04-14	17	Acts 2.42-3.21	Acts 2.42-3.21	midday	silent		
+2020-04-14	17	Luke 24.13-35	Luke 24.13-35	morning midday evening	silent		
+2020-04-15	17	Acts 3.22-4.12	Acts 3.22-4.12	midday	silent		
+2020-04-15	17	James 1.1-12	James 1.1-12	midday	silent		
+2020-04-15	17	Luke 24.36-40	Luke 24.36-40	morning midday evening	silent		
+2020-04-16	17	Acts 4.13-31	Acts 4.13-31	midday	silent		
+2020-04-16	17	James 1.13-27	James 1.13-27	midday	silent		
+2020-04-16	17	Matthew 5.1-12	Matthew 5.1-12	morning midday evening	silent		
+2020-04-17	17	Acts 4.32-5.11	Acts 4.32-5.11	midday	silent		
+2020-04-17	17	James 2.1-13	James 2.1-13	midday	silent		
+2020-04-17	17	John 21.1-14	John 21.1-14	morning midday evening	silent		
+2020-04-18	17	Acts 5.12-33	Acts 5.12-33	midday	=		
+2020-04-18	17	James 2.14-26	James 2.14-26	midday	=		
+2020-04-18	17	John 21.15-25	John 21.15-25	midday evening	=		
+2020-04-19	18	Acts 5.34-6.7	Acts 5.34-6.7	midday	=		
+2020-04-19	18	James 3.1-12	James 3.1-12	midday	=		
+2020-04-19	18	John 1.1-17	John 1.1-17	midday	=		
+2020-04-20	18	Luke 4.31-41	Luke 4.31-41	morning	silent	numbering	the print's number; the engine serves its 1895 base
+2020-04-20	18	Acts 6.8-7.29	Acts 6.8-7.29	midday	silent		
+2020-04-20	18	James 3.13-4.6	James 3.13-4.6	midday	silent		
+2020-04-20	18	John 1.18-28	John 1.18-28	midday	silent		
+2020-04-20	18	Matthew 4.12-25	Matthew 4.12-25	evening	silent		
+2020-04-20	18	Mark 1.14-20	Mark 1.14-20	evening	silent		
+2020-04-21	18	Luke 4.43-5.11	Luke 4.42-5.11	morning	silent		
+2020-04-21	18	Acts 7.30-8.2	Acts 7.30-8.2	midday	silent		
+2020-04-21	18	James 4.7-17	James 4.7-17	midday	silent		
+2020-04-21	18	John 1.29-34	John 1.29-34	midday	silent		
+2020-04-21	18	Matthew 5.1-16	Matthew 5.1-16	evening	silent		
+2020-04-21	18	Mark 1.21-34	Mark 1.21-34	evening	silent		
+2020-04-22	18	Luke 5.12-16	Luke 5.12-16	morning	silent		
+2020-04-22	18	Acts 8.3-13	Acts 8.3-13	midday	silent		
+2020-04-22	18	James 5.1-11	James 5.1-11	midday	silent		
+2020-04-22	18	John 1.35-42	John 1.35-42	midday	silent		
+2020-04-22	18	Matthew 5.17-48	Matthew 5.17-48	evening	silent		
+2020-04-22	18	Mark 1.35-45	Mark 1.35-45	evening	silent		
+2020-04-23	18	Luke 5.17-26	Luke 5.17-26	morning	silent		
+2020-04-23	18	Acts 8.14-25	Acts 8.14-25	midday	silent		
+2020-04-23	18	James 5.12-20	James 5.12-20	midday	silent		
+2020-04-23	18	John 1.43-51	John 1.43-51	midday	silent		
+2020-04-23	18	Matthew 6.1-21	Matthew 6.1-21	evening	silent		
+2020-04-23	18	Mark 2.1-12	Mark 2.1-12	evening	silent		
+2020-04-24	18	Luke 5.27-39	Luke 5.27-39	morning	silent		
+2020-04-24	18	Acts 8.26-40	Acts 8.26-40	midday	silent		
+2020-04-24	18	1 Peter 1.1-12	1 Peter 1.1-12	midday	silent		
+2020-04-24	18	John 2.1-11	John 2.1-11	midday	silent		
+2020-04-24	18	Matthew 6.22-34	Matthew 6.22-34	evening	silent		
+2020-04-24	18	Mark 2.13-22	Mark 2.13-22	evening	silent		
+2020-04-25	18	Luke 6.1-11	Luke 6.1-11	morning	=		
+2020-04-25	18	Acts 9.1-22	Acts 9.1-22	midday	=		
+2020-04-25	18	1 Peter 1.13-25	1 Peter 1.13-25	midday	=		
+2020-04-25	18	John 2.12-22	John 2.12-22	midday	=		
+2020-04-25	18	Matthew 7.1-8.17	Matthew 7.1-8.17	evening	=		
+2020-04-25	18	Mark 2.23-3.5	Mark 2.23-3.5	evening	=		
+2020-04-26	18	Proverbs 3.9-17	Proverbs 3.9-17	morning	=		
+2020-04-26	18	Isaiah 66.12-16	Isaiah 66.12-16	morning	=		
+2020-04-26	18	1 Timothy 3.14-16	1 Timothy 3.14-16	morning	=		
+2020-04-26	18	Matthew 16.13-19	Matthew 16.13-19	morning	=		
+2020-04-26	18	Luke 6.12-49	Luke 6.12-49	morning	=		
+2020-04-26	18	Acts 9.23-31	Acts 9.23-31	midday	=		
+2020-04-26	18	1 Peter 2.1-10	1 Peter 2.1-10	midday	=		
+2020-04-26	18	John 2.23-3.12	John 2.23-3.12	midday	=		
+2020-04-26	18	Matthew 8.18-9.8	Matthew 8.18-9.8	evening	=		
+2020-04-26	18	Mark 3.6-12	Mark 3.6-12	evening	=		
+2020-04-27	19	Luke 7.1-10	Luke 7.1-10	morning	silent		
+2020-04-27	19	Acts 9.32-43	Acts 9.32-43	midday	silent		
+2020-04-27	19	1 Peter 2.11-17	1 Peter 2.11-17	midday	silent		
+2020-04-27	19	John 3.13-21	John 3.13-21	midday	silent		
+2020-04-27	19	Matthew 9.9-17	Matthew 9.9-17	evening	silent		
+2020-04-27	19	Mark 3.13-19	Mark 3.13-19	evening	silent		
+2020-04-28	19	Luke 7.11-35	Luke 7.11-35	morning	silent		
+2020-04-28	19	Acts 10.1-23	Acts 10.1-23	midday	silent		
+2020-04-28	19	1 Peter 2.18-25	1 Peter 2.18-25	midday	silent		
+2020-04-28	19	John 3.22-36	John 3.22-36	midday	silent		
+2020-04-28	19	Matthew 9.18-26	Matthew 9.18-26	evening	silent		
+2020-04-28	19	Mark 3.20-30	Mark 3.20-30	evening	silent		
+2020-04-29	19	Luke 7.36-50	Luke 7.36-50	morning	silent		
+2020-04-29	19	Acts 10.24-48	Acts 10.24-48	midday	silent		
+2020-04-29	19	1 Peter 3.1-9	1 Peter 3.1-9	midday	silent		
+2020-04-29	19	John 4.1-23	John 4.1-23	midday	silent		
+2020-04-29	19	Matthew 9.27-34	Matthew 9.27-34	evening	silent		
+2020-04-29	19	Mark 3.31-35	Mark 3.31-35	evening	silent		
+2020-04-30	19	Luke 8.1-21	Luke 8.1-21	morning	silent		
+2020-04-30	19	Acts 11.1-26	Acts 11.1-26	midday	silent		
+2020-04-30	19	1 Peter 3.10-22	1 Peter 3.10-22	midday	silent		
+2020-04-30	19	John 4.24-42	John 4.24-42	midday	silent		
+2020-04-30	19	Matthew 9.35-10.15	Matthew 9.35-10.15	evening	silent		
+2020-04-30	19	Mark 4.1-9	Mark 4.1-9	evening	silent		
+2020-05-01	20	Luke 8.22-56	Luke 8.22-56	morning	silent	numbering	the print's number; the engine serves its 1895 base
+2020-05-01	20	Acts 11.27-12.24	Acts 11.27-12.24	midday	silent		
+2020-05-01	20	1 Peter 4.1-11	1 Peter 4.1-11	midday	silent		
+2020-05-01	20	John 4.43-54	John 4.43-54	midday	silent		
+2020-05-01	20	Matthew 10.16-40	Matthew 10.16-40	evening	silent		
+2020-05-01	20	Mark 4.10-20	Mark 4.10-20	evening	silent		
+2020-05-02	20	Luke 9.1-17	Luke 9.1-17	morning	=		
+2020-05-02	20	Acts 12.25-13.15	Acts 12.25-13.15	midday	=		
+2020-05-02	20	1 Peter 4.12-19	1 Peter 4.12-19	midday	=		
+2020-05-02	20	John 5.1-18	John 5.1-18	midday	=		
+2020-05-02	20	Matthew 11.1-24	Matthew 11.1-24	evening	=		
+2020-05-02	20	Mark 4.21-25	Mark 4.21-25	evening	=		
+2020-05-03	20	Luke 9.18-36	Luke 9.18-36	morning	=		
+2020-05-03	20	Acts 13.16-43	Acts 13.16-43	midday	=		
+2020-05-03	20	1 Peter 5.1-14	1 Peter 5.1-14	midday	=		
+2020-05-03	20	John 5.19-30	John 5.19-30	midday	=		
+2020-05-03	20	Matthew 11.25-30	Matthew 11.25-30	evening	=		
+2020-05-03	20	Mark 4.26-34	Mark 4.26-34	evening	=		
+2020-05-04	20	Luke 9.37-50	Luke 9.37-50	morning	silent		
+2020-05-04	20	Acts 13.44-14.6	Acts 13.44-14.6	midday	silent		
+2020-05-04	20	2 Peter 1.1-11	2 Peter 1.1-11	midday	silent		
+2020-05-04	20	John 5.31-47	John 5.31-47	midday	silent		
+2020-05-04	20	Matthew 12.1-21	Matthew 12.1-21	evening	silent		
+2020-05-04	20	Mark 4.35-5.20	Mark 4.35-5.20	evening	silent		
+2020-05-05	20	Luke 9.51-62	Luke 9.51-62	morning	silent		
+2020-05-05	20	Acts 14.7-17	Acts 14.7-17	midday	silent		
+2020-05-05	20	2 Peter 1.12-19	2 Peter 1.12-19	midday	silent		
+2020-05-05	20	John 6.1-14	John 6.1-14	midday	silent		
+2020-05-05	20	Matthew 12.22-37	Matthew 12.22-37	evening	silent		
+2020-05-05	20	Mark 5.21-34	Mark 5.21-34	evening	silent		
+2020-05-06	20	Luke 10.1-24	Luke 10.1-24	morning	silent		
+2020-05-06	20	Acts 14.18-27	Acts 14.18-27	midday	silent		
+2020-05-06	20	2 Peter 1.20-2.8	2 Peter 1.20-2.8	midday	silent		
+2020-05-06	20	John 6.15-21	John 6.15-21	midday	silent		
+2020-05-06	20	Matthew 12.38-50	Matthew 12.38-50	evening	silent		
+2020-05-06	20	Mark 5.35-43	Mark 5.35-43	evening	silent		
+2020-05-07	20	Luke 10.25-42	Luke 10.25-42	morning	silent		
+2020-05-07	20	Acts 15.1-29	Acts 15.1-29	midday	silent		
+2020-05-07	20	2 Peter 2.9-22	2 Peter 2.9-22	midday	silent		
+2020-05-07	20	John 6.22-38	John 6.22-38	midday	silent		
+2020-05-07	20	Matthew 13.1-23	Matthew 13.1-23	evening	silent		
+2020-05-07	20	Mark 6.1-6	Mark 6.1-6	evening	silent		
+2020-05-08	20	Luke 11.1-13	Luke 11.1-13	morning	silent		
+2020-05-08	20	Acts 15.30-16.5	Acts 15.30-16.5	midday	silent		
+2020-05-08	20	2 Peter 3.1-9	2 Peter 3.1-9	midday	silent		
+2020-05-08	20	John 6.39-72	John 6.39-71	midday	silent		
+2020-05-08	20	Matthew 13.24-35	Matthew 13.24-35	evening	silent		
+2020-05-08	20	Mark 6.6-13	Mark 6.7-13	evening	silent		
+2020-05-09	20	Luke 11.14-32	Luke 11.14-32	morning	=		
+2020-05-09	20	Acts 16.6-40	Acts 16.6-40	midday	=		
+2020-05-09	20	2 Peter 3.10-18	2 Peter 3.10-18	midday	=		
+2020-05-09	20	John 7.1-13	John 7.1-13	midday	=		
+2020-05-09	20	Matthew 13.36-52	Matthew 13.36-52	evening	=		
+2020-05-09	20	Mark 6.14-29	Mark 6.14-29	evening	=		
+2020-05-10	21	Luke 11.33-12.12	Luke 11.33-12.12	morning	=		
+2020-05-10	21	Acts 17.1-15	Acts 17.1-15	midday	=		
+2020-05-10	21	1 John 1.1-10	1 John 1.1-10	midday	=		
+2020-05-10	21	John 7.14-23	John 7.14-23	midday	=		
+2020-05-10	21	Matthew 13.53-58	Matthew 13.53-58	evening	=		
+2020-05-10	21	Mark 6.30-44	Mark 6.30-44	evening	=		
+2020-05-11	21	Luke 12.13-31	Luke 12.13-31	morning	silent		
+2020-05-11	21	Acts 17.16-34	Acts 17.16-34	midday	silent		
+2020-05-11	21	1 John 2.1-6	1 John 2.1-6	midday	silent		
+2020-05-11	21	John 7.24-36	John 7.24-36	midday	silent		
+2020-05-11	21	Matthew 14.1-12	Matthew 14.1-12	evening	silent		
+2020-05-11	21	Mark 6.45-56	Mark 6.45-56	evening	silent		
+2020-05-12	21	Luke 12.32-48	Luke 12.32-48	morning	silent		
+2020-05-12	21	Acts 18.1-11	Acts 18.1-11	midday	silent		
+2020-05-12	21	1 John 2.7-17	1 John 2.7-17	midday	silent		
+2020-05-12	21	John 7.37-8.11	John 7.37-8.11	midday	silent		
+2020-05-12	21	Matthew 14.13-21	Matthew 14.13-21	evening	silent		
+2020-05-12	21	Mark 7.1-16	Mark 7.1-16	evening	silent		
+2020-05-13	21	Luke 12.49-13.9	Luke 12.49-13.9	morning	silent		
+2020-05-13	21	Acts 18.12-28	Acts 18.12-28	midday	silent		
+2020-05-13	21	1 John 2.18-23	1 John 2.18-23	midday	silent		
+2020-05-13	21	John 8.12-20	John 8.12-20	midday	silent		
+2020-05-13	21	Matthew 14.22-36	Matthew 14.22-36	evening	silent		
+2020-05-13	21	Mark 7.17-30	Mark 7.17-30	evening	silent		
+2020-05-14	21	Luke 13.10-21	Luke 13.10-21	morning	silent		
+2020-05-14	21	Acts 19.1-20	Acts 19.1-20	midday	silent		
+2020-05-14	21	1 John 2.24-25	1 John 2.24-25	midday	silent		
+2020-05-14	21	John 8.21-30	John 8.21-30	midday	silent		
+2020-05-14	21	Matthew 15.1-20	Matthew 15.1-20	evening	silent		
+2020-05-14	21	Mark 7.31-37	Mark 7.31-37	evening	silent		
+2020-05-15	21	Luke 13.22-35	Luke 13.22-35	morning	silent		
+2020-05-15	21	Acts 19.21-40	Acts 19.21-40	midday	silent		
+2020-05-15	21	1 John 2.26-28	1 John 2.26-28	midday	silent		
+2020-05-15	21	John 8.31-59	John 8.31-59	midday	silent		
+2020-05-15	21	Matthew 15.21-28	Matthew 15.21-28	evening	silent		
+2020-05-15	21	Mark 8.1-9	Mark 8.1-9	evening	silent		
+2020-05-16	21	Luke 14.1-24	Luke 14.1-24	morning	=		
+2020-05-16	21	Acts 20.1-16	Acts 20.1-16	midday	=		
+2020-05-16	21	1 John 2.28-3.1	1 John 2.28-3.1	midday	=		
+2020-05-16	21	John 9.1-38	John 9.1-38	midday	=		
+2020-05-16	21	Matthew 15.29-16.12	Matthew 15.29-16.12	evening	=		
+2020-05-16	21	Mark 8.10-26	Mark 8.10-26	evening	=		
+2020-05-17	21	Luke 14.25-15.32	Luke 14.25-15.32	morning	=		
+2020-05-17	21	Acts 20.17-38	Acts 20.17-38	midday	=		
+2020-05-17	21	1 John 3.2-6	1 John 3.2-6	midday	=		
+2020-05-17	21	John 9.39-10.10	John 9.39-10.10	midday	=		
+2020-05-17	21	Matthew 16.13-17.13	Matthew 16.13-17.13	evening	=		
+2020-05-17	21	Mark 8.27-9.12	Mark 8.27-9.12	evening	=		
+2020-05-18	21	Luke 16.1-31	Luke 16.1-31	morning	silent		
+2020-05-18	21	Acts 21.1-14	Acts 21.1-14	midday	silent		
+2020-05-18	21	1 John 3.7-10	1 John 3.7-10	midday	silent		
+2020-05-18	21	John 10.11-21	John 10.11-21	midday	silent		
+2020-05-18	21	Matthew 17.14-20	Matthew 17.14-20	evening	silent		
+2020-05-18	21	Mark 9.13-28	Mark 9.13-28	evening	silent		
+2020-05-19	22	Luke 17.1-19	Luke 17.1-19	morning	silent		
+2020-05-19	22	Acts 21.15-26	Acts 21.15-26	midday	silent		
+2020-05-19	22	1 John 3.11-20	1 John 3.10-20	midday	silent	practice	begins at 3:11, the first whole verse; the print's words begin inside 3:10, and so do the 1967 Ճաշոց's, which heads 3.10 (PDF p417.017-018)
+2020-05-19	22	John 10.22-42	John 10.22-42	midday	silent		
+2020-05-19	22	Matthew 17.21-18.9	Matthew 17.21-18.9	evening	silent		
+2020-05-19	22	Mark 9.29-49	Mark 9.29-49	evening	silent		
+2020-05-20	22	Luke 17.20-37	Luke 17.20-37	morning	silent		
+2020-05-20	22	Acts 21.27-36	Acts 21.27-36	midday	silent		
+2020-05-20	22	1 John 3.21-4.6	1 John 3.21-4.6	midday	silent		
+2020-05-20	22	John 11.1-46	John 11.1-46	midday	silent		
+2020-05-20	22	Matthew 18.10-35	Matthew 18.10-35	evening	silent		
+2020-05-20	22	Mark 10.1-12	Mark 10.1-12	evening	silent		
+2020-05-21	22	Luke 18.1-14	Luke 18.1-14	morning	=		
+2020-05-21	22	Acts 1.1-14	Acts 1.1-14	morning midday evening	=		
+2020-05-21	22	Matthew 28.16-20	Matthew 28.16-20	midday	=		
+2020-05-21	22	Matthew 19.1-15	Matthew 19.1-15	evening	=		
+2020-05-21	22	Mark 10.13-27	Mark 10.13-27	evening	=		
+2020-05-22	22	Luke 18.15-34	Luke 18.15-34	morning	silent		
+2020-05-22	22	Acts 21.37-22.29	Acts 21.37-22.29	midday	silent		
+2020-05-22	22	1 John 4.7-21	1 John 4.7-21	midday	silent		
+2020-05-22	22	John 11.47-54	John 11.47-54	midday	silent		
+2020-05-22	22	Matthew 19.16-20.16	Matthew 19.16-20.16	evening	silent		
+2020-05-22	22	Mark 10.28-32	Mark 10.28-32	evening	silent		
+2020-05-23	22	Luke 18.35-19.28	Luke 18.35-19.28	morning	=		
+2020-05-23	22	Acts 22.30-23.11	Acts 22.30-23.11	midday	=		
+2020-05-23	22	1 John 5.1-12	1 John 5.1-12	midday	=		
+2020-05-23	22	John 11.55-12.11	John 11.55-12.11	midday	=		
+2020-05-23	22	Matthew 20.17-28	Matthew 20.17-28	evening	=		
+2020-05-23	22	Mark 10.32-45	Mark 10.33-45	evening	=		
+2020-05-24	22	Luke 19.29-48	Luke 19.29-48	morning	=		
+2020-05-24	22	Acts 23.12-35	Acts 23.12-35	midday	=		
+2020-05-24	22	1 John 5.13-21	1 John 5.13-21	midday	=		
+2020-05-24	22	John 12.12-23	John 12.12-23	midday	=		
+2020-05-24	22	Matthew 20.29-21.17	Matthew 20.29-21.17	evening	=		
+2020-05-24	22	Mark 10.46-11.11	Mark 10.46-11.11	evening	=		
+2020-05-25	22	Luke 20.1-8	Luke 20.1-8	morning	silent		
+2020-05-25	22	Acts 24.1-26	Acts 24.1-26	midday	silent		
+2020-05-25	22	2 John 1.1-13	2 John 1.1-13	midday	silent		
+2020-05-25	22	John 12.24-26	John 12.24-26	midday	silent		
+2020-05-25	22	Matthew 21.18-32	Matthew 21.18-32	evening	silent		
+2020-05-25	22	Mark 11.12-25	Mark 11.12-26	evening	silent	practice	ends at 11:25: the 1967 Ճաշոց's words end with 11:25 (PDF p449.053-p450.010); 11:25 and 11:26 end in the same words as the print's explicit «վ. 26. զյանցանս ձեր» (p499.022-023), and Nor Ejmiatsin has no 11:26
+2020-05-26	22	Luke 20.9-19	Luke 20.9-19	morning	silent		
+2020-05-26	22	Acts 24.27-25.12	Acts 24.27-25.12	midday	silent		
+2020-05-26	22	3 John 1.1-15	3 John 1.1-15	midday	silent		
+2020-05-26	22	John 12.27-43	John 12.27-43	midday	silent		
+2020-05-26	22	Matthew 21.33-46	Matthew 21.33-46	evening	silent		
+2020-05-26	22	Mark 11.27-12.17	Mark 11.27-12.17	evening	silent		
+2020-05-27	22	Luke 20.20-26	Luke 20.20-26	morning	silent		
+2020-05-27	22	Acts 25.13-22	Acts 25.13-22	midday	silent		
+2020-05-27	22	Jude 1.1-7	Jude 1.1-7	midday	silent		
+2020-05-27	22	John 12.44-50	John 12.44-50	midday	silent		
+2020-05-27	22	Matthew 22.1-14	Matthew 22.1-14	evening	silent		
+2020-05-27	22	Mark 12.18-34	Mark 12.18-34	evening	silent		
+2020-05-28	23	Luke 20.27-21.4	Luke 20.27-21.4	morning	silent		
+2020-05-28	23	Acts 25.23-26.32	Acts 25.23-26.32	midday	silent		
+2020-05-28	23	Jude 1.8-15	Jude 1.8-15	midday	silent		
+2020-05-28	23	John 13.1-15	John 13.1-15	midday	silent		
+2020-05-28	23	Matthew 22.15-46	Matthew 22.15-46	evening	silent		
+2020-05-28	23	Mark 12.35-44	Mark 12.35-44	evening	silent		
+2020-05-29	23	Luke 21.5-38	Luke 21.5-38	morning	silent		
+2020-05-29	23	Acts 27.1-28.16	Acts 27.1-28.16	midday	silent		
+2020-05-29	23	Jude 1.16	Jude 1.16	midday	silent		
+2020-05-29	23	John 13.16-30	John 13.16-30	midday	silent		
+2020-05-29	23	Matthew 23.1-39	Matthew 23.1-39	evening	silent		
+2020-05-29	23	Mark 13.1-37	Mark 13.1-37	evening	silent		
+2020-05-30	23	Luke 22.1-30	Luke 22.1-30	morning	=		
+2020-05-30	23	Acts 28.17-32	Acts 28.17-32	midday	=		
+2020-05-30	23	Jude 1.17-25	Jude 1.17-25	midday	=		
+2020-05-30	23	John 13.31-14.13	John 13.31-14.13	midday	=		
+2020-05-30	23	Matthew 24.1-26.2	Matthew 24.1-26.2	evening	=		
+2020-05-30	23	Mark 14.1-26	Mark 14.1-26	evening	=		
+2020-05-31	23	Acts 2.1-21	Acts 2.1-21	morning midday evening	=		
+2020-05-31	23	John 14.25-31	John 14.25-31	midday	=		
+2020-06-01	24	Romans 1.1-17	Romans 1.1-17	midday	silent		
+2020-06-01	24	Matthew 7.28-8.4	Matthew 7.28-8.4	midday	silent		
+2020-06-02	24	Romans 1.18-25	Romans 1.18-25	midday	silent		
+2020-06-02	24	Matthew 8.5-13	Matthew 8.5-13	midday	silent		
+2020-06-03	24	Romans 2.2-11	Romans 2.2-11	midday	silent		
+2020-06-03	24	Matthew 8.18-27	Matthew 8.18-27	midday	silent		
+2020-06-04	24	Romans 2.12-24	Romans 2.12-24	midday	silent		
+2020-06-04	24	Matthew 8.28-34	Matthew 8.28-34	midday	silent		
+2020-06-05	24	Romans 2.25-3.9	Romans 2.25-3.9	midday	silent		
+2020-06-05	24	Matthew 9.1-8	Matthew 9.1-8	midday	silent		
+2020-06-06	24	Jeremiah 1.1-10	Jeremiah 1.1-10	midday	=		
+2020-06-06	24	Jeremiah 38.1-13	Jeremiah 38.1-13	midday	=		
+2020-06-06	24	2 Peter 2.9-22	2 Peter 2.9-22	midday	=		
+2020-06-06	24	Matthew 2.16-18	Matthew 2.16-18	midday	=		
+2020-06-07	24	1 Kings 18.29-46	1 Kings 18.29-46	midday	=		
+2020-06-07	24	2 Kings 2.1-15	2 Kings 2.1-15	midday	=		
+2020-06-07	24	James 5.16-20	James 5.16-20	midday	=		
+2020-06-07	24	Luke 4.25-30	Luke 4.25-30	midday	=		
+2020-06-08	24	Proverbs 31.29-31	Proverbs 31.29-31	midday	silent		
+2020-06-08	24	Isaiah 61.10-62.3	Isaiah 61.10-62.3	midday	silent		
+2020-06-08	24	Romans 15.30-16.2	Romans 15.30-16.2	midday	silent		
+2020-06-08	24	Matthew 10.26-33	Matthew 10.26-33	midday	silent		
+2020-06-09	24	Proverbs 1.20-22	Proverbs 1.20-23	midday	silent		
+2020-06-09	24	Baruch 4.36-5.4	Baruch 4.36-5.4	midday	silent		
+2020-06-09	24	2 Corinthians 6.16-7.1	2 Corinthians 6.16-7.1	midday	silent		
+2020-06-09	24	John 16.1-4	John 16.1-5	midday	silent		
+2020-06-10	24	Romans 3.19-31	Romans 3.19-31	midday	silent		
+2020-06-10	24	Matthew 9.9-15	Matthew 9.9-15	midday	silent		
+2020-06-11	24	Proverbs 15.21-26	Proverbs 15.21-26	midday	silent		
+2020-06-11	24	Isaiah 22.20-24	Isaiah 22.20-25	midday	silent	practice	Etchmiadzin's span every year from 2016
+2020-06-11	24	1 Peter 5.1-7	1 Peter 5.1-7	midday	silent		
+2020-06-11	24	Matthew 11.2-14	Matthew 11.2-14	midday	silent		
+2020-06-12	25	Romans 4.1-12	Romans 4.1-12	midday	silent		
+2020-06-12	25	Matthew 9.27-34	Matthew 9.27-34	midday	silent		
+2020-06-13	25	Wisdom 5.1-8	Wisdom 5.1-8	midday	=		
+2020-06-13	25	Isaiah 60.20-61.7	Isaiah 60.20-61.7	midday	=		
+2020-06-13	25	Hebrews 13.17-21	Hebrews 13.17-21	midday	=		
+2020-06-13	25	Matthew 19.27-29	Matthew 19.27-29	midday	=		
+2020-06-14	25	Proverbs 9.1-6	Proverbs 9.1-6	morning midday evening	=		
+2020-06-14	25	Zechariah 3.7-4.9	Zechariah 3.7-4.9	morning midday evening	=		
+2020-06-14	25	Hebrews 9.1-10	Hebrews 9.1-10	morning midday evening	=		
+2020-06-14	25	John 10.22-30	John 10.22-30	morning midday	=		
+2020-06-15	25	Proverbs 29.2-7	Proverbs 29.2-7	midday	silent		
+2020-06-15	25	Isaiah 18.7	Isaiah 18.7	midday	silent		
+2020-06-15	25	Hebrews 2.14-18	Hebrews 2.14-18	midday	silent		
+2020-06-15	25	Matthew 2.16-18	Matthew 2.16-18	midday	silent		
+2020-06-16	25	Song of Solomon 8.14	Song of Solomon 8.14, Song of Solomon 9.1-6	midday	silent		
+2020-06-16	25	Isaiah 27.11-13	Isaiah 27.11-13	midday	silent		
+2020-06-16	25	1 Peter 5.8-11	1 Peter 5.8-11	midday	silent		
+2020-06-16	25	John 12.24-26	John 12.24-26	midday	silent		
+2020-06-17	25	Romans 4.13-22	Romans 4.13-22	midday	silent		
+2020-06-17	25	Matthew 10.34-42	Matthew 10.34-42	midday	silent		
+2020-06-18	25	Proverbs 6.1-5	Proverbs 6.1-5	midday	silent		
+2020-06-18	25	Isaiah 33.5-8	Isaiah 33.5-8	midday	silent		
+2020-06-18	25	Romans 8.18-27	Romans 8.18-27	midday	silent		
+2020-06-18	25	Luke 21.12-19	Luke 21.12-19	midday	silent		
+2020-06-19	25	Romans 5.12-21	Romans 5.12-21	midday	silent		
+2020-06-19	25	Matthew 11.25-30	Matthew 11.25-30	midday	silent		
+2020-06-20	25	Wisdom 2.23-3.8	Wisdom 2.23-3.8	midday	=		
+2020-06-20	25	Isaiah 57.15-16	Isaiah 57.15-16	midday	=		
+2020-06-20	25	Hebrews 13.7-9	Hebrews 13.7-9	midday	=		
+2020-06-20	25	Matthew 10.16-22	Matthew 10.16-22	midday	=		
+2020-06-21	25	Isaiah 1.2-15	Isaiah 1.1-15	midday	=	practice	the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11)
+2020-06-21	25	Romans 6.12-23	Romans 6.12-23	midday	=		
+2020-06-21	25	Matthew 12.1-8	Matthew 12.1-8	midday	=		
+2020-06-22	25	Wisdom 8.7-10	Wisdom 8.7-10	midday	silent		
+2020-06-22	25	Nahum 1.7-9	Nahum 1.7-9	midday	silent		
+2020-06-22	25	1 Corinthians 12.4-11	1 Corinthians 12.4-11	midday	silent		
+2020-06-22	25	Mark 6.45-52	Mark 6.45-52	midday	silent		
+2020-06-23	26	Proverbs 16.9-17	Proverbs 16.9-17	midday	silent		
+2020-06-23	26	Baruch 3.31-4.4	Baruch 3.31-4.4	midday	silent		
+2020-06-23	26	1 Timothy 2.1-7	1 Timothy 2.1-7	midday	silent		
+2020-06-23	26	Luke 7.1-10	Luke 7.1-10	midday	silent		
+2020-06-24	26	Romans 7.1-11	Romans 7.1-11	midday	silent		
+2020-06-24	26	Matthew 12.9-15	Matthew 12.9-15	midday	silent		
+2020-06-25	26	Wisdom 6.11-21	Wisdom 6.11-21	midday	silent		
+2020-06-25	26	2 Corinthians 6.1-10	2 Corinthians 6.1-10	midday	silent		
+2020-06-25	26	John 16.1-4	John 16.1-5	midday	silent		
+2020-06-26	26	Romans 7.12-25	Romans 7.12-25	midday	silent		
+2020-06-26	26	Matthew 12.15-21	Matthew 12.15-21	midday	silent		
+2020-06-27	26	Wisdom 4.7-15	Wisdom 4.7-15	midday	=		
+2020-06-27	26	Micah 7.7-10	Micah 7.7-10	midday	=		
+2020-06-27	26	Acts 20.22-32	Acts 20.22-32	midday	=		
+2020-06-27	26	John 10.11-16	John 10.11-16	midday	=		
+2020-06-28	26	Isaiah 1.21-31	Isaiah 1.21-31	midday	=		
+2020-06-28	26	Romans 7.25-8.11	Romans 7.25-8.11	midday	=		
+2020-06-28	26	Matthew 12.38-45	Matthew 12.38-45	midday	=		
+2020-06-29	26	Wisdom 3.1-8	Wisdom 3.1-8	midday	silent		
+2020-06-29	26	Isaiah 48.16-17	Isaiah 48.16-17	midday	silent		
+2020-06-29	26	2 Timothy 3.10-15	2 Timothy 3.10-15	midday	silent		
+2020-06-29	26	John 15.11-16	John 15.11-16	midday	silent		
+2020-06-30	26	Daniel 2.1-49	Daniel 2.1-49	midday	silent		
+2020-06-30	26	Hebrews 11.32-40	Hebrews 11.32-40	midday	silent		
+2020-06-30	26	Matthew 24.9-15	Matthew 24.9-15	midday	silent		
+2020-07-01	27	Romans 9.1-16	Romans 9.1-16	midday	silent		
+2020-07-01	27	Matthew 13.1-8	Matthew 13.1-8	midday	silent		
+2020-07-02	27	Wisdom 8.7-10	Wisdom 8.7-10	midday	silent		
+2020-07-02	27	Isaiah 61.6-9	Isaiah 61.6-9	midday	silent	numbering	the print's number; the engine serves its 1895 base
+2020-07-02	27	1 Corinthians 12.4-11	1 Corinthians 12.4-11	midday	silent		
+2020-07-02	27	Luke 12.32-40	Luke 12.32-40	midday	silent		
+2020-07-03	27	Romans 9.17-27	Romans 9.17-27	midday	silent		
+2020-07-03	27	Matthew 13.16-23	Matthew 13.16-23	midday	silent		
+2020-07-04	27	Wisdom 6.2-10	Wisdom 6.2-10	midday	=		
+2020-07-04	27	Isaiah 45.1-3	Isaiah 45.1-3	midday	=		
+2020-07-04	27	1 Timothy 2.1-7	1 Timothy 2.1-7	midday	=		
+2020-07-04	27	Luke 11.14-23	Luke 11.14-23	midday	=		
+2020-07-05	27	Isaiah 2.5-11	Isaiah 2.5-11	midday	=		
+2020-07-05	27	Romans 8.31-10.4	Romans 9.30-10.4	midday	=	practice	Etchmiadzin's span every year
+2020-07-05	27	Matthew 13.24-30	Matthew 13.24-30	midday	=		
+2020-07-06	27	Proverbs 1.2-9	Proverbs 1.1-9	midday	silent	practice	begins at the incipit's words (1:2; p512.005-006); the 1967 Ճաշոց heads 1.1, the engine's number, and its words, like the print's, begin at 1:2 (PDF p182.055-056); the engine keeps the print's number with its heading verse (decided 2026-12-11), as for Isaiah 1.2-15
+2020-07-06	27	Isaiah 41.1-3	Isaiah 41.1-3	midday	silent		
+2020-07-06	27	Hebrews 12.1-7	Hebrews 12.1-7	midday	silent		
+2020-07-06	27	Mark 13.9-13	Mark 13.9-13	midday	silent		
+2020-07-07	27	Zechariah 3.7-4.9	Zechariah 3.7-4.9	midday	silent		
+2020-07-07	27	1 Corinthians 12.28-13.3	1 Corinthians 12.28-13.3	midday	silent		
+2020-07-07	27	Matthew 23.34-39	Matthew 23.34-39	midday	silent		
+2020-07-08	27	Romans 10.5-17	Romans 10.5-17	midday	silent		
+2020-07-08	27	Matthew 13.31-42	Matthew 13.31-42	midday	silent		
+2020-07-09	27	2 Kings 13.14-21	2 Kings 13.14-21	midday	silent		
+2020-07-09	27	1 Corinthians 2.6-10	1 Corinthians 2.6-10	midday	silent		
+2020-07-09	27	Luke 4.25-30	Luke 4.25-30	midday	silent		
+2020-07-10	27	Romans 11.1-12	Romans 11.1-12	midday	silent		
+2020-07-10	27	Matthew 13.43-52	Matthew 13.43-52	midday	silent		
+2020-07-11	27	Wisdom 9.9-10.2	Wisdom 9.9-10.2	midday	=		
+2020-07-11	27	Exodus 15.23-27	Exodus 15.23-27	midday	=		
+2020-07-11	27	1 Thessalonians 2.9-16	1 Thessalonians 2.9-16	midday	=		
+2020-07-11	27	Matthew 9.36-10.7	Matthew 9.36-10.7	midday	=		
+2020-07-12	28	Isaiah 3.1-11	Isaiah 3.1-11	midday	=		
+2020-07-12	28	Romans 11.13-24	Romans 11.13-24	midday	=		
+2020-07-12	28	Matthew 14.13-21	Matthew 14.13-21	midday	=		
+2020-07-13	28	Romans 11.25-36	Romans 11.25-36	midday	silent		
+2020-07-13	28	Matthew 14.22-36	Matthew 14.22-36	midday	silent		
+2020-07-14	28	Romans 15.1-13	Romans 15.1-13	midday	silent		
+2020-07-14	28	Matthew 15.1-20	Matthew 15.1-20	midday	silent		
+2020-07-15	28	Romans 15.14-29	Romans 15.14-29	midday	silent		
+2020-07-15	28	Matthew 15.21-28	Matthew 15.21-28	midday	silent		
+2020-07-16	28	Romans 15.30-16.16	Romans 15.30-16.16	midday	silent		
+2020-07-16	28	Matthew 15.29-38	Matthew 15.29-38	midday	silent		
+2020-07-17	28	Romans 16.17-27	Romans 16.17-27	midday	silent	numbering	the print's number; the engine serves its 1895 base
+2020-07-17	28	Matthew 15.39-16.12	Matthew 15.39-16.12	midday	silent		
+2020-07-18	28	Exodus 25.10-14	Exodus 25.10-14	midday	=		
+2020-07-18	28	Joshua 3.14-4.18	Joshua 3.14-4.18	midday	=		
+2020-07-18	28	1 Samuel 6.18-7.2	1 Samuel 6.18-7.2	midday	=	numbering	the print's number; the engine serves its 1895 base
+2020-07-18	28	2 Samuel 6.12-19	2 Samuel 6.12-19	midday	=		
+2020-07-18	28	Hebrews 9.1-10	Hebrews 9.1-10	midday	=		
+2020-07-18	28	Matthew 5.17-20	Matthew 5.17-20	midday	=		
+2020-07-19	28	Wisdom 7.25-8.4	Wisdom 7.25-8.4	midday	=		
+2020-07-19	28	Zechariah 14.16-21	Zechariah 14.16-21	midday	=		
+2020-07-19	28	1 John 1.1-7	1 John 1.1-7	midday	=		
+2020-07-19	28	Matthew 16.13-17.13	Matthew 16.13-17.13	midday	=		
+2020-07-20	28	Exodus 19.9-13	Exodus 19.9-13	morning midday	=		
+2020-07-20	28	2 Kings 2.9-12	2 Kings 2.9-12	morning midday	=		
+2020-07-20	28	1 John 5.9-12	1 John 5.9-12	morning midday	=		
+2020-07-20	28	John 1.1-17	John 1.1-17	morning midday	=		
+2020-07-21	28	Exodus 19.16-20	Exodus 19.16-20	morning midday	silent		
+2020-07-21	28	1 Kings 19.11-16	1 Kings 19.11-16	morning midday	silent		
+2020-07-21	28	Hebrews 12.18-27	Hebrews 12.18-27	morning midday	silent		
+2020-07-21	28	Luke 9.27-36	Luke 9.27-36	morning midday	silent		
+2020-07-22	28	1 Corinthians 1.1-9	1 Corinthians 1.1-9	midday	silent		
+2020-07-22	28	Matthew 17.21-18.4	Matthew 17.21-18.4	midday	silent		
+2020-07-23	28	Isaiah 6.1-10	Isaiah 6.1-10	midday	silent		
+2020-07-23	28	Hebrews 11.32-40	Hebrews 11.32-40	midday	silent		
+2020-07-23	28	Luke 4.14-22	Luke 4.14-22	midday	silent		
+2020-07-24	28	1 Corinthians 1.10-18	1 Corinthians 1.10-18	midday	silent		
+2020-07-24	28	Matthew 18.2-9	Matthew 18.2-9	midday	silent		
+2020-07-25	29	Wisdom 1.1-7	Wisdom 1.1-7	midday	=		
+2020-07-25	29	Jeremiah 16.16-21	Jeremiah 16.16-21	midday	=		
+2020-07-25	29	1 Corinthians 12.28-13.10	1 Corinthians 12.28-13.10	midday	=		
+2020-07-25	29	Luke 9.1-6	Luke 9.1-6	midday	=		
+2020-07-26	29	Isaiah 3.16-4.1	Isaiah 3.16-4.1	midday	=		
+2020-07-26	29	1 Corinthians 1.25-30	1 Corinthians 1.25-30	midday	=		
+2020-07-26	29	Matthew 18.10-14	Matthew 18.10-14	midday	=		
+2020-07-27	29	Isaiah 46.12-13	Isaiah 46.12-13	midday	silent		
+2020-07-27	29	Galatians 3.13-22	Galatians 3.13-22	midday	silent		
+2020-07-27	29	Luke 15.1-10	Luke 15.1-10	midday	silent		
+2020-07-28	29	Proverbs 8.1-4	Proverbs 8.1-4	midday	silent		
+2020-07-28	29	Malachi 2.5-7	Malachi 2.5-7	midday	silent		
+2020-07-28	29	1 Peter 5.1-7	1 Peter 5.1-7	midday	silent		
+2020-07-28	29	John 16.33-17.8	John 16.33-17.8	midday	silent		
+2020-07-29	29	1 Corinthians 2.12-3.10	1 Corinthians 2.12-3.10	midday	silent		
+2020-07-29	29	Matthew 18.15-22	Matthew 18.15-22	midday	silent		
+2020-07-30	29	Genesis 4.1-50.26	Genesis 4.1-8	midday	silent	numbering	the print's own citation «Դ. 1 վ. Ծ. 26» for the Holy Forefathers' excerpts, which the engine serves one by one
+2020-07-30	29	Numbers 20.23-30	Numbers 20.23-30	midday	silent	numbering	the print's number; the engine serves its 1895 base
+2020-07-30	29	Deuteronomy 34.5-12	Deuteronomy 34.5-12	midday	silent		
+2020-07-30	29	Joshua 24.29-33	Joshua 24.29-33	midday	silent		
+2020-07-30	29	1 Samuel 15.34-16.13	1 Samuel 15.34-35	midday	silent	numbering	the print's own citation «ԺԵ. 34 վ. ԺԶ. 13» for the Holy Forefathers' excerpts, served under IR-21
+2020-07-30	29	Hebrews 11.1-31	Hebrews 11.1-31	midday	silent		
+2020-07-30	29	Luke 20.34-40	Luke 20.34-40	midday	silent		
+2020-07-31	29	1 Corinthians 5.9-6.10	1 Corinthians 5.9-6.10	midday	silent		
+2020-07-31	29	Matthew 18.23-35	Matthew 18.23-35	midday	silent		
+2020-08-01	30	Jeremiah 17.7-8	Jeremiah 17.7-8	midday	=		
+2020-08-01	30	Isaiah 61.3-7	Isaiah 61.3-7	midday	=		
+2020-08-01	30	2 Timothy 1.6-14	2 Timothy 1.6-14	midday	=		
+2020-08-01	30	Luke 11.29-32	Luke 11.29-32	midday	=		
+2020-08-02	30	Isaiah 5.1-10	Isaiah 5.1-10	midday	=		
+2020-08-02	30	1 Corinthians 6.18-7.11	1 Corinthians 6.18-7.11	midday	=		
+2020-08-02	30	Matthew 19.3-12	Matthew 19.3-12	midday	=		
+2020-08-03	30	Proverbs 29.2-7	Proverbs 29.2-7	midday	silent		
+2020-08-03	30	2 Maccabees 6.18-7.42	2 Maccabees 6.18-7.42	midday	silent		
+2020-08-03	30	Hebrews 11.32-40	Hebrews 11.32-40	midday	silent		
+2020-08-03	30	Matthew 5.17-20	Matthew 5.17-20	midday	silent		
+2020-08-04	30	Hosea 10.11-12	Hosea 10.11-12	midday	silent		
+2020-08-04	30	Amos 5.10-14	Amos 5.10-14	midday	silent		
+2020-08-04	30	Micah 7.7-9	Micah 7.7-9	midday	silent		
+2020-08-04	30	Joel 2.12-13	Joel 2.12-13	midday	silent		
+2020-08-04	30	Obadiah 1.20-21	Obadiah 1.21	midday	silent	numbering	the print's number; the 1895 base is 1:21
+2020-08-04	30	Jonah 4.2	Jonah 4.2	midday	silent		
+2020-08-04	30	Nahum 1.7-9	Nahum 1.7-9	midday	silent		
+2020-08-04	30	Habakkuk 1.1-3	Habakkuk 1.1-3	midday	silent		
+2020-08-04	30	Zephaniah 1.7-8	Zephaniah 1.7-8	midday	silent		
+2020-08-04	30	Haggai 2.7-10	Haggai 2.7-10	midday	silent	numbering	the print's number; the engine serves its 1895 base
+2020-08-04	30	Zechariah 7.9-13	Zechariah 7.9-13	midday	silent		
+2020-08-04	30	Malachi 1.4-6	Malachi 1.4-6	midday	silent		
+2020-08-04	30	Romans 11.2-5	Romans 11.2-5	midday	silent		
+2020-08-04	30	Luke 13.31-35	Luke 13.31-35	midday	silent		
+2020-08-05	30	1 Corinthians 7.25-35	1 Corinthians 7.25-35	midday	silent		
+2020-08-05	30	Matthew 19.13-26	Matthew 19.13-26	midday	silent		
+2020-08-06	30	Proverbs 11.30-12.4	Proverbs 11.30-12.4	midday	silent		
+2020-08-06	30	Hosea 14.6-9	Hosea 14.6-9	midday	silent	numbering	the print's number; the engine serves its 1895 base
+2020-08-06	30	2 Corinthians 4.6-14	2 Corinthians 4.6-14	midday	silent		
+2020-08-06	30	Luke 12.2-10	Luke 12.2-10	midday	silent		
+2020-08-07	30	1 Corinthians 11.1-16	1 Corinthians 11.1-16	midday	silent		
+2020-08-07	30	Mark 1.35-45	Mark 1.35-45	midday	silent		
+2020-08-08	30	Ezekiel 3.16-19	Ezekiel 3.16-19	midday	=		
+2020-08-08	30	2 Timothy 1.6-14	2 Timothy 1.6-14	midday	=		
+2020-08-08	30	Luke 10.16-20	Luke 10.16-20	midday	=		
+2020-08-09	31	Isaiah 7.1-9	Isaiah 7.1-9	midday	=		
+2020-08-09	31	1 Corinthians 13.11-14.5	1 Corinthians 13.11-14.5	midday	=		
+2020-08-09	31	Mark 2.1-12	Mark 2.1-12	midday	=		
+2020-08-10	31	1 Corinthians 14.18-25	1 Corinthians 14.18-25	midday	silent		
+2020-08-10	31	Mark 2.13-20	Mark 2.13-20	midday	silent		
+2020-08-11	31	1 Corinthians 14.26-40	1 Corinthians 14.26-40	midday	silent		
+2020-08-11	31	Mark 2.23-3.5	Mark 2.23-3.5	midday	silent		
+2020-08-12	31	1 Corinthians 15.20-33	1 Corinthians 15.20-33	midday	silent		
+2020-08-12	31	Mark 3.6-12	Mark 3.6-12	midday	silent		
+2020-08-13	31	1 Corinthians 15.34-49	1 Corinthians 15.34-49	midday	silent		
+2020-08-13	31	Mark 3.20-30	Mark 3.20-30	midday	silent		
+2020-08-14	31	1 Corinthians 15.50-57	1 Corinthians 15.50-57	midday	silent		
+2020-08-14	31	Mark 3.31-4.8	Mark 3.31-4.8	midday	silent		
+2020-08-15	31	Proverbs 3.19-26	Proverbs 3.19-26	midday	=		
+2020-08-15	31	Ezekiel 40.3-10	Ezekiel 40.3-10	midday	=		
+2020-08-15	31	1 Peter 2.1-10	1 Peter 2.1-10	midday	=		
+2020-08-15	31	Matthew 16.13-19	Matthew 16.13-19	midday	=		
+2020-08-16	31	Song of Solomon 4.9-15	Song of Solomon 4.9-15, Song of Solomon 9.6	morning midday evening	=		
+2020-08-16	31	Isaiah 7.10-16	Isaiah 7.10-16	morning midday evening	=		
+2020-08-16	31	Galatians 3.29-4.7	Galatians 3.29-4.7	morning midday evening	=		
+2020-08-16	31	Luke 2.1-7	Luke 2.1-7	midday	=		
+2020-08-17	31	Proverbs 11.30-12.4	Proverbs 11.30-12.4	midday	=		
+2020-08-17	31	Zechariah 2.10-13	Zechariah 2.10-13	midday	=		
+2020-08-17	31	2 Corinthians 6.16-7.1	2 Corinthians 6.16-7.1	midday	=		
+2020-08-17	31	Luke 1.39-56	Luke 1.39-56	midday	=		
+2020-08-18	31	Song of Solomon 6.3-8	Song of Solomon 6.3-8	midday	silent		
+2020-08-18	31	Malachi 3.1-2	Malachi 3.1-2	midday	silent		
+2020-08-18	31	Galatians 3.24-29	Galatians 3.24-29	midday	silent		
+2020-08-18	31	Luke 2.1-7	Luke 2.1-7	midday	silent		
+2020-08-19	31	Song of Solomon 4.9-15	Song of Solomon 4.9-15, Song of Solomon 9.6	midday	silent		
+2020-08-19	31	Song of Solomon 8.14	Song of Solomon 4.9-15, Song of Solomon 9.6	midday	silent	numbering	the Assumption's addition cited by its place after 8:14, served as 9.6
+2020-08-19	31	Isaiah 7.10-16	Isaiah 7.10-16	midday	silent		
+2020-08-19	31	Galatians 3.29-4.7	Galatians 3.29-4.7	midday	silent		
+2020-08-19	31	Luke 2.1-7	Luke 2.1-7	midday	silent		
+2020-08-20	31	Proverbs 11.30-12.4	Proverbs 11.30-12.4	midday	silent		
+2020-08-20	31	Zechariah 2.10-13	Zechariah 2.10-13	midday	silent		
+2020-08-20	31	2 Corinthians 6.16-7.1	2 Corinthians 6.16-7.1	midday	silent		
+2020-08-20	31	Luke 1.39-56	Luke 1.39-56	midday	silent		
+2020-08-21	32	Song of Solomon 6.3-8	Song of Solomon 6.3-8	midday	silent		
+2020-08-21	32	Malachi 3.1-2	Malachi 3.1-2	midday	silent		
+2020-08-21	32	Galatians 3.24-29	Galatians 3.24-29	midday	silent		
+2020-08-21	32	Luke 2.1-7	Luke 2.1-7	midday	silent		
+2020-08-22	32	Song of Solomon 4.9-15	Song of Solomon 4.9-15, Song of Solomon 9.6	midday	=		
+2020-08-22	32	Song of Solomon 8.14	Song of Solomon 4.9-15, Song of Solomon 9.6	midday	=	numbering	the Assumption's addition cited by its place after 8:14, served as 9.6
+2020-08-22	32	Isaiah 7.10-16	Isaiah 7.10-16	midday	=		
+2020-08-22	32	Galatians 3.29-4.7	Galatians 3.29-4.7	midday	=		
+2020-08-22	32	Luke 2.1-7	Luke 2.1-7	midday	=		
+2020-08-23	32	Proverbs 11.30-12.4	Proverbs 11.30-12.4	midday	=		
+2020-08-23	32	Zechariah 2.10-13	Zechariah 2.10-13	midday	=		
+2020-08-23	32	2 Corinthians 6.16-7.1	2 Corinthians 6.16-7.1	midday	=		
+2020-08-23	32	Luke 1.39-56	Luke 1.39-56	midday	=		
+2020-08-24	32	Song of Solomon 6.3-8	Song of Solomon 6.3-8	midday	silent		
+2020-08-24	32	Malachi 3.1-2	Malachi 3.1-2	midday	silent		
+2020-08-24	32	Galatians 3.24-29	Galatians 3.24-29	midday	silent		
+2020-08-24	32	Luke 2.1-7	Luke 2.1-7	midday	silent		
+2020-08-25	32	Wisdom 9.9-10.2	Wisdom 9.9-10.2	midday	silent		
+2020-08-25	32	Esther 10.4-9	Esther 10.4-9	midday	silent		
+2020-08-25	32	Judith 15.8-16.4	Judith 15.8-16.4	midday	silent		
+2020-08-25	32	Ephesians 1.3-12	Ephesians 1.3-12	midday	silent		
+2020-08-25	32	Matthew 1.17-21	Matthew 1.17-21	midday	silent		
+2020-08-26	32	1 Corinthians 15.58-16.11	1 Corinthians 15.58-16.11	midday	silent		
+2020-08-26	32	Mark 4.10-20	Mark 4.10-20	midday	silent		
+2020-08-27	32	Jeremiah 1.1-10	Jeremiah 1.1-10	midday	silent		
+2020-08-27	32	Jeremiah 38.1-13	Jeremiah 38.1-13	midday	silent		
+2020-08-27	32	2 Peter 2.9-22	2 Peter 2.9-22	midday	silent		
+2020-08-27	32	Matthew 2.16-18	Matthew 2.16-18	midday	silent		
+2020-08-28	32	1 Corinthians 16.12-24	1 Corinthians 16.12-24	midday	silent		
+2020-08-28	32	Mark 4.26-34	Mark 4.26-34	midday	silent		
+2020-08-29	32	Wisdom 9.13-10.3	Wisdom 9.13-10.3	midday	=		
+2020-08-29	32	Micah 7.18-20	Micah 7.18-20	midday	=		
+2020-08-29	32	1 Corinthians 12.28-13.3	1 Corinthians 12.28-13.3	midday	=		
+2020-08-29	32	John 20.24-31	John 20.24-31	midday	=		
+2020-08-30	32	Isaiah 9.8-19	Isaiah 9.8-19	midday	=		
+2020-08-30	32	2 Corinthians 1.1-11	2 Corinthians 1.1-11	midday	=		
+2020-08-30	32	Mark 4.35-40	Mark 4.35-40	midday	=		
+2020-08-31	32	Proverbs 10.1-7	Proverbs 10.1-7	midday	silent		
+2020-08-31	32	Isaiah 44.24-26	Isaiah 44.24-26	midday	silent		
+2020-08-31	32	Hebrews 4.11-15	Hebrews 4.11-15	midday	silent		
+2020-08-31	32	Matthew 5.1-12	Matthew 5.1-12	midday	silent		
+2020-09-01	33	Ezekiel 18.30-32	Ezekiel 18.30-32	midday	silent		
+2020-09-01	33	1 Corinthians 2.6-10	1 Corinthians 2.6-10	midday	silent		
+2020-09-01	33	Matthew 23.34-39	Matthew 23.34-39	midday	silent		
+2020-09-02	33	2 Corinthians 3.4-17	2 Corinthians 3.4-17	midday	silent		
+2020-09-02	33	Mark 6.45-56	Mark 6.45-56	midday	silent		
+2020-09-03	33	Proverbs 20.6-22	Proverbs 20.6-22	midday	silent		
+2020-09-03	33	Job 42.12-17	Job 42.12-16	midday	silent		
+2020-09-03	33	Lamentations 3.22-56	Lamentations 3.22-56	midday	silent	numbering	the print's number; the engine serves its 1895 base
+2020-09-03	33	Acts 13.25-33	Acts 13.25-33	midday	silent		
+2020-09-03	33	James 5.7-11	James 5.7-11	midday	silent		
+2020-09-03	33	Matthew 14.1-12	Matthew 14.1-12	midday	silent		
+2020-09-04	33	2 Corinthians 5.6-18	2 Corinthians 5.6-18	midday	silent		
+2020-09-04	33	Mark 7.24-30	Mark 7.24-30	midday	silent		
+2020-09-05	33	Ezekiel 44.23-24	Ezekiel 44.23-24	midday	=		
+2020-09-05	33	Hebrews 12.1-7	Hebrews 12.1-7	midday	=		
+2020-09-05	33	John 14.25-31	John 14.25-31	midday	=		
+2020-09-06	33	Isaiah 13.1-11	Isaiah 13.1-11	midday	=		
+2020-09-06	33	2 Corinthians 7.4-16	2 Corinthians 7.4-16	midday	=		
+2020-09-06	33	Mark 7.31-37	Mark 7.31-37	midday	=		
+2020-09-07	33	2 Corinthians 8.1-15	2 Corinthians 8.1-15	midday	silent		
+2020-09-07	33	Mark 8.1-9	Mark 8.1-9	midday	silent		
+2020-09-08	33	Proverbs 31.29-31	Proverbs 31.29-31	morning	=		
+2020-09-08	33	Isaiah 61.9	Isaiah 61.9	morning	=	numbering	the print's number; the engine serves its 1895 base
+2020-09-08	33	Galatians 3.24-29	Galatians 3.24-29	morning	=		
+2020-09-08	33	Matthew 1.1-17	Matthew 1.1-17	morning	=		
+2020-09-09	33	2 Corinthians 9.1-9	2 Corinthians 9.1-9	midday	silent		
+2020-09-09	33	Mark 8.22-26	Mark 8.22-26	midday	silent		
+2020-09-10	33	2 Corinthians 9.10-10.6	2 Corinthians 9.10-10.6	midday	silent		
+2020-09-10	33	Mark 9.13-26	Mark 9.13-26	midday	silent		
+2020-09-11	33	2 Corinthians 10.7-17	2 Corinthians 10.7-17	midday	silent		
+2020-09-11	33	Mark 9.37-49	Mark 9.37-49	midday	silent		
+2020-09-12	34	Proverbs 3.9-17	Proverbs 3.9-17	midday	=		
+2020-09-12	34	Isaiah 66.12-16	Isaiah 66.12-16	midday	=		
+2020-09-12	34	1 Timothy 3.14-16	1 Timothy 3.14-16	midday	=		
+2020-09-12	34	John 10.22-42	John 10.22-42	midday	=		
+2020-09-13	34	Isaiah 49.13-23	Isaiah 49.13-23	midday	=		
+2020-09-13	34	Galatians 6.14-18	Galatians 6.14-18	midday	=		
+2020-09-13	34	John 3.13-21	John 3.13-21	midday elevation_of_the_cross	=		
+2020-09-14	34	Isaiah 65.22-25	Isaiah 65.22-25	midday	=		
+2020-09-14	34	1 Corinthians 2.6-10	1 Corinthians 2.6-10	midday	=		
+2020-09-14	34	John 3.22-36	John 3.22-36	midday	=		
+2020-09-15	34	Baruch 4.36-5.9	Baruch 4.36-5.9	midday	silent		
+2020-09-15	34	Hebrews 3.1-6	Hebrews 3.1-6	midday	silent		
+2020-09-15	34	John 2.12-22	John 2.12-22	midday	silent		
+2020-09-16	34	Zephaniah 3.14-17	Zephaniah 3.14-18	midday	silent	practice	ends at 3:17, the last whole verse; the print's words and the 1967 Ճաշոց's end inside 3:18 (p534.011-012; PDF p671.057-074)
+2020-09-16	34	Hebrews 9.11-15	Hebrews 9.11-15	midday	silent		
+2020-09-16	34	Matthew 16.13-19	Matthew 16.13-19	midday	silent		
+2020-09-17	34	Isaiah 2.1-6	Isaiah 2.1-6	midday	silent		
+2020-09-17	34	Hebrews 12.18-27	Hebrews 12.18-27	midday	silent		
+2020-09-17	34	Matthew 21.12-17	Matthew 21.12-17	midday	silent		
+2020-09-18	34	Zechariah 14.5-11	Zechariah 14.5-11	midday	silent		
+2020-09-18	34	Philippians 2.5-11	Philippians 2.5-11	midday	silent		
+2020-09-18	34	John 19.16-22	John 19.16-22	midday	silent		
+2020-09-19	34	Isaiah 51.4-11	Isaiah 51.4-11	midday	=		
+2020-09-19	34	1 Timothy 6.13-16	1 Timothy 6.13-16	midday	=		
+2020-09-19	34	John 7.37-52	John 7.37-52	midday	=		
+2020-09-20	34	Isaiah 14.3-17	Isaiah 14.3-17	midday	=		
+2020-09-20	34	2 Corinthians 10.18-11.10	2 Corinthians 10.18-11.10	midday	=		
+2020-09-20	34	Mark 10.1-12	Mark 10.1-12	midday	=		
+2020-09-21	34	Proverbs 8.9-11	Proverbs 8.9-11	midday	silent		
+2020-09-21	34	Isaiah 55.10-13	Isaiah 55.10-13	midday	silent		
+2020-09-21	34	2 Corinthians 5.1-5	2 Corinthians 5.1-5	midday	silent		
+2020-09-21	34	Luke 21.12-19	Luke 21.12-19	midday	silent		
+2020-09-22	34	Proverbs 23.15-25	Proverbs 23.15-25	midday	silent		
+2020-09-22	34	Hosea 14.6-8	Hosea 14.6-8	midday	silent		
+2020-09-22	34	2 Corinthians 6.16-7.1	2 Corinthians 6.16-7.1	midday	silent		
+2020-09-22	34	Luke 6.20-23	Luke 6.20-23	midday	silent		
+2020-09-23	34	2 Corinthians 11.10-23	2 Corinthians 11.10-23	midday	silent		
+2020-09-23	34	Mark 10.17-23	Mark 10.17-23	midday	silent		
+2020-09-24	34	Wisdom 10.9-12	Wisdom 10.9-12	midday	silent		
+2020-09-24	34	Malachi 2.5-7	Malachi 2.5-7	midday	silent		
+2020-09-24	34	1 Peter 5.1-7	1 Peter 5.1-7	midday	silent		
+2020-09-24	34	John 10.11-16	John 10.11-16	midday	silent		
+2020-09-25	35	2 Corinthians 11.30-12.9	2 Corinthians 11.30-12.9	midday	silent		
+2020-09-25	35	Mark 10.28-33	Mark 10.28-34	midday	silent	tonatsooyts-misprint	the print's «վ. 33»
+2020-09-26	35	Wisdom 8.19-9.5	Wisdom 8.19-9.5	midday	=		
+2020-09-26	35	Isaiah 42.1-8	Isaiah 42.1-8	midday	=		
+2020-09-26	35	2 Corinthians 1.3-7	2 Corinthians 1.3-7	midday	=		
+2020-09-26	35	Luke 12.2-9	Luke 12.2-9	midday	=		
+2020-09-27	35	Proverbs 3.18-26	Proverbs 3.18-26	morning midday	=		
+2020-09-27	35	Isaiah 65.22-25	Isaiah 65.22-25	morning midday	=		
+2020-09-27	35	Galatians 6.14-18	Galatians 6.14-18	morning midday	=		
+2020-09-27	35	Matthew 24.30-36	Matthew 24.30-36	morning midday	=		
+2020-09-28	35	Proverbs 13.1-7	Proverbs 13.1-7	midday	silent		
+2020-09-28	35	Micah 7.18-20	Micah 7.18-20	midday	silent		
+2020-09-28	35	Hebrews 12.1-7	Hebrews 12.1-7	midday	silent		
+2020-09-28	35	Luke 13.22-30	Luke 13.22-30	midday	silent		
+2020-09-29	35	Lamentations 3.22-56	Lamentations 3.22-56	midday	silent	numbering	the print's number; the engine serves its 1895 base
+2020-09-29	35	2 Timothy 3.10-15	2 Timothy 3.10-15	midday	silent		
+2020-09-29	35	Matthew 5.1-12	Matthew 5.1-12	midday	silent		
+2020-09-30	35	2 Corinthians 12.10-18	2 Corinthians 12.10-18	midday	silent		
+2020-09-30	35	Mark 10.35-45	Mark 10.35-45	midday	silent		
+2020-10-01	36	Wisdom 6.11-21	Wisdom 6.11-21	midday	silent		
+2020-10-01	36	Jeremiah 17.7-8	Jeremiah 17.7-8	midday	silent		
+2020-10-01	36	Romans 8.18-26	Romans 8.18-26	midday	silent		
+2020-10-01	36	John 16.1-4	John 16.1-4	midday	silent		
+2020-10-02	36	2 Corinthians 12.19-13.4	2 Corinthians 12.19-13.4	midday	silent		
+2020-10-02	36	Mark 11.15-25	Mark 11.15-26	midday	silent	practice	ends at 11:25: the 1967 Ճաշոց's words end with 11:25 (PDF p689.026-065); 11:25 and 11:26 end in the same words as the print's explicit «վ. 26. զյանցանս ձեր» (p536.059-060), and Nor Ejmiatsin has no 11:26
+2020-10-03	36	Wisdom 9.9-10.2	Wisdom 9.9-10.2	midday	=		
+2020-10-03	36	Exodus 15.27-16.1	Exodus 15.27-16.1	midday	=		
+2020-10-03	36	2 Corinthians 2.14-3.3	2 Corinthians 2.14-3.3	midday	=		
+2020-10-03	36	Luke 10.1-9	Luke 10.1-9	midday	=		
+2020-10-04	36	Isaiah 17.7-14	Isaiah 17.7-14	midday	=		
+2020-10-04	36	2 Corinthians 13.5-13	2 Corinthians 13.5-13	midday	=		
+2020-10-04	36	Mark 11.27-33	Mark 11.27-33	midday	=		
+2020-10-05	36	Proverbs 27.1-6	Proverbs 27.1-6	midday	silent		
+2020-10-05	36	Isaiah 43.16-21	Isaiah 43.16-21	midday	silent		
+2020-10-05	36	2 Corinthians 11.21-29	2 Corinthians 11.21-29	midday	silent		
+2020-10-05	36	Mark 6.45-56	Mark 6.45-56	midday	silent		
+2020-10-06	36	Song of Solomon 8.14	Song of Solomon 8.14, Song of Solomon 9.1-6	midday	silent		
+2020-10-06	36	Isaiah 61.9-11	Isaiah 61.9-11	midday	silent		
+2020-10-06	36	1 Peter 5.8-11	1 Peter 5.8-11	midday	silent		
+2020-10-06	36	Luke 12.32-40	Luke 12.32-40	midday	silent		
+2020-10-07	36	Galatians 1.1-10	Galatians 1.1-10	midday	silent		
+2020-10-07	36	Mark 12.1-12	Mark 12.1-12	midday	silent		
+2020-10-08	36	Proverbs 4.20-27	Proverbs 4.20-27	midday	silent		
+2020-10-08	36	Jeremiah 15.19-20	Jeremiah 15.19-20	midday	silent		
+2020-10-08	36	1 Corinthians 12.1-7	1 Corinthians 12.1-7	midday	silent		
+2020-10-08	36	Matthew 9.35-10.1	Matthew 9.35-10.1	midday	silent		
+2020-10-09	36	Galatians 1.11-24	Galatians 1.11-24	midday	silent		
+2020-10-09	36	Mark 12.18-34	Mark 12.18-34	midday	silent		
+2020-10-10	36	Wisdom 8.7-10	Wisdom 8.7-10	midday	=		
+2020-10-10	36	Amos 5.10-14	Amos 5.10-14	midday	=		
+2020-10-10	36	1 Corinthians 12.5-11	1 Corinthians 12.4-11	midday	=	tonatsooyts-misprint	the print's «ԺԲ. 5»
+2020-10-10	36	Matthew 7.6-12	Matthew 7.6-12	midday	=		
+2020-10-11	37	Isaiah 19.1-11	Isaiah 19.1-11	midday	=		
+2020-10-11	37	Galatians 2.1-10	Galatians 2.1-10	midday	=		
+2020-10-11	37	Mark 12.35-44	Mark 12.35-44	midday	=		
+2020-10-12	37	Jeremiah 33.14-22	Jeremiah 33.14-22	midday	silent		
+2020-10-12	37	Isaiah 18.7	Isaiah 18.7	midday	silent		
+2020-10-12	37	Hebrews 10.32-36	Hebrews 10.32-36	midday	silent		
+2020-10-12	37	Luke 10.21-24	Luke 10.21-24	midday	silent		
+2020-10-13	37	Zechariah 8.1-3	Zechariah 8.1-3	midday	silent		
+2020-10-13	37	Acts 9.1-22	Acts 9.1-22	midday	silent		
+2020-10-13	37	Luke 9.1-6	Luke 9.1-6	midday	silent		
+2020-10-14	37	Galatians 2.11-20	Galatians 2.11-20	midday	silent		
+2020-10-14	37	Mark 13.14-23	Mark 13.14-23	midday	silent		
+2020-10-15	37	Isaiah 33.2-6	Isaiah 33.2-6	midday	silent		
+2020-10-15	37	Acts 17.16-34	Acts 17.16-34	midday	silent		
+2020-10-15	37	2 Thessalonians 1.1-12	2 Thessalonians 1.1-12	midday	silent		
+2020-10-15	37	Luke 10.1-7	Luke 10.1-7	midday	silent		
+2020-10-16	37	Galatians 2.20-3.12	Galatians 2.20-3.12	midday	silent		
+2020-10-16	37	Mark 13.24-37	Mark 13.24-37	midday	silent		
+2020-10-17	37	Wisdom 9.13-10.2	Wisdom 9.13-10.2	midday	=		
+2020-10-17	37	Ezekiel 1.3-11	Ezekiel 1.3-11	midday	=		
+2020-10-17	37	Zechariah 6.1-8	Zechariah 6.1-8	midday	=		
+2020-10-17	37	Ephesians 4.7-13	Ephesians 4.7-13	midday	=		
+2020-10-17	37	Luke 6.13-19	Luke 6.13-19	midday	=		
+2020-10-18	37	Isaiah 20.2-21.6	Isaiah 20.2-21.6	midday	=		
+2020-10-18	37	Galatians 4.3-18	Galatians 4.3-18	midday	=		
+2020-10-18	37	Luke 4.14-23	Luke 4.14-23	midday	=		
+2020-10-19	37	Proverbs 15.27-32	Proverbs 15.27-32	midday	silent		
+2020-10-19	37	Joel 2.12-13	Joel 2.12-13	midday	silent		
+2020-10-19	37	1 Timothy 1.12-17	1 Timothy 1.12-17	midday	silent		
+2020-10-19	37	Matthew 27.50-61	Matthew 27.50-61	midday	silent		
+2020-10-20	38	Wisdom 1.11-15	Wisdom 1.11-15	midday	silent		
+2020-10-20	38	Lamentations 3.22-56	Lamentations 3.22-56	midday	silent	numbering	the print's number; the engine serves its 1895 base
+2020-10-20	38	1 Timothy 5.17-21	1 Timothy 5.17-21	midday	silent		
+2020-10-20	38	Matthew 10.26-33	Matthew 10.26-33	midday	silent		
+2020-10-21	38	Galatians 4.19-5.1	Galatians 4.19-5.1	midday	silent		
+2020-10-21	38	Luke 4.31-41	Luke 4.31-40	midday	silent		
+2020-10-22	38	Wisdom 3.11-17	Wisdom 3.11-17	midday	silent		
+2020-10-22	38	Isaiah 51.22-52.3	Isaiah 51.22-52.3	midday	silent		
+2020-10-22	38	1 Thessalonians 2.13-16	1 Thessalonians 2.13-16	midday	silent		
+2020-10-22	38	John 15.11-16	John 15.11-16	midday	silent		
+2020-10-23	38	Galatians 5.2-15	Galatians 5.2-15	midday	silent		
+2020-10-23	38	Luke 5.17-26	Luke 5.17-26	midday	silent		
+2020-10-24	38	Proverbs 11.2-11	Proverbs 11.2-11	midday	=		
+2020-10-24	38	Isaiah 61.3-7	Isaiah 61.3-7	midday	=		
+2020-10-24	38	Hebrews 13.7-9	Hebrews 13.7-9	midday	=		
+2020-10-24	38	John 16.33-17.8	John 16.33-17.8	midday	=		
+2020-10-25	38	Wisdom 14.1-8	Wisdom 14.1-8	morning midday	=		
+2020-10-25	38	Isaiah 33.22-34.1	Isaiah 33.22-34.1	morning midday	=		
+2020-10-25	38	1 Corinthians 1.18-24	1 Corinthians 1.18-24	morning midday	=		
+2020-10-25	38	Matthew 24.27-36	Matthew 24.27-36	morning midday	=		
+2020-10-26	38	Proverbs 3.1-6	Proverbs 3.1-6	midday	silent		
+2020-10-26	38	Jeremiah 17.7-8	Jeremiah 17.7-8	midday	silent		
+2020-10-26	38	2 Timothy 2.3-14	2 Timothy 2.3-10	midday	silent	practice	a span the print and the 1967 Ճաշոց do not read here: both end at 2:10 (p540.004-005; PDF p718.008-028); 2.3-14 is the print's span on another day (p460.027-028, January); possibly a slip
+2020-10-26	38	Matthew 19.27-29	Matthew 19.27-29	midday	silent		
+2020-10-27	39	Proverbs 12.8-13	Proverbs 12.8-13	midday	silent		
+2020-10-27	39	Isaiah 49.8-11	Isaiah 49.8-11	midday	silent		
+2020-10-27	39	2 Corinthians 4.6-14	2 Corinthians 4.6-14	midday	silent		
+2020-10-27	39	Luke 10.21-24	Luke 10.21-24	midday	silent		
+2020-10-28	39	Galatians 5.16-26	Galatians 5.16-26	midday	silent		
+2020-10-28	39	Luke 7.36-48	Luke 7.36-48	midday	silent		
+2020-10-29	39	Isaiah 49.1-6	Isaiah 49.1-6	midday	silent		
+2020-10-29	39	Acts 20.25-38	Acts 20.25-38	midday	silent		
+2020-10-29	39	John 15.17-25	John 15.17-25	midday	silent		
+2020-10-30	39	Galatians 6.1-13	Galatians 6.1-13	midday	silent		
+2020-10-30	39	Luke 8.4-16	Luke 8.4-16	midday	silent		
+2020-10-31	39	Wisdom 3.1-8	Wisdom 3.1-8	midday	=		
+2020-10-31	39	Isaiah 33.5-8	Isaiah 33.5-8	midday	=		
+2020-10-31	39	Hebrews 11.32-12.2	Hebrews 11.32-12.2	midday	=		
+2020-10-31	39	Luke 12.4-9	Luke 12.4-9	midday	=		
+2020-11-01	40	Isaiah 22.15-24	Isaiah 22.15-25	midday	=	practice	Etchmiadzin's span every year from 2016
+2020-11-01	40	Ephesians 1.1-14	Ephesians 1.1-14	midday	=		
+2020-11-01	40	Luke 8.17-21	Luke 8.17-21	midday	=		
+2020-11-02	40	Wisdom 5.1-8	Wisdom 5.1-8	midday	silent		
+2020-11-02	40	Amos 3.12-15	Amos 3.12-15	midday	silent		
+2020-11-02	40	Ephesians 3.1-10	Ephesians 3.1-10	midday	silent		
+2020-11-02	40	John 10.11-16	John 10.11-16	midday	silent		
+2020-11-03	40	Proverbs 8.12-21	Proverbs 8.12-21	midday	silent		
+2020-11-03	40	Nahum 2.2-6	Nahum 2.1-7	midday	silent	practice	the whole verses of the print's span, which begins inside 2:1 and ends inside 2:7 (p541.003-004); the 1967 Ճաշոց heads 2.2 and its words, like the print's, end inside 2:7 (PDF p726.063-085)
+2020-11-03	40	1 Timothy 5.17-21	1 Timothy 5.17-21	midday	silent		
+2020-11-03	40	Luke 9.23-27	Luke 9.23-27	midday	silent		
+2020-11-04	40	Ephesians 1.15-2.3	Ephesians 1.15-2.3	midday	silent		
+2020-11-04	40	Luke 8.22-25	Luke 8.22-25	midday	silent		
+2020-11-05	40	Wisdom 6.22-26	Wisdom 6.22-26	midday	silent		
+2020-11-05	40	Zechariah 12.6-10	Zechariah 12.6-10	midday	silent		
+2020-11-05	40	Hebrews 13.7-9	Hebrews 13.7-9	midday	silent		
+2020-11-05	40	Matthew 4.23-25	Matthew 4.23-25	midday	silent		
+2020-11-06	40	Ephesians 2.4-22	Ephesians 2.4-22	midday	silent		
+2020-11-06	40	Luke 8.40-48	Luke 8.40-48	midday	silent		
+2020-11-07	40	Genesis 18.33-19.2	Genesis 18.33-19.2	midday	=		
+2020-11-07	40	Job 38.4-7	Job 38.4-7	midday	=		
+2020-11-07	40	Isaiah 6.1-7	Isaiah 6.1-7	midday	=		
+2020-11-07	40	Ezekiel 1.1-20	Ezekiel 1.1-20	midday	=		
+2020-11-07	40	Hebrews 1.6-14	Hebrews 1.6-14	midday	=		
+2020-11-07	40	Matthew 18.10-14	Matthew 18.10-14	midday	=		
+2020-11-08	40	Isaiah 24.1-12	Isaiah 24.1-13	midday	=		
+2020-11-08	40	Ephesians 5.15-33	Ephesians 5.15-33	midday	=		
+2020-11-08	40	Luke 8.49-56	Luke 8.48-57	midday	=	practice	as Luke 8.49-57: Etchmiadzin prints 8.49-57 to 2015 and 8.49-56 from 2016, the same passage to the chapter's end; perhaps the compiler then followed another Bible's numbering (modern, Nor Ejmiatsin, where Luke 8 has 56 verses), a likely explanation, not a fact (maintainer, 2026-12-30); served as Luke 8.49-57
+2020-11-09	41	Wisdom 4.7-15	Wisdom 4.7-15	midday	silent		
+2020-11-09	41	Isaiah 12.1-6	Isaiah 12.1-6	midday	silent		
+2020-11-09	41	1 John 5.1-6	1 John 5.1-6	midday	silent		
+2020-11-09	41	Luke 9.23-27	Luke 9.23-27	midday	silent		
+2020-11-10	41	Proverbs 15.33-16.7	Proverbs 15.33-16.7	midday	silent		
+2020-11-10	41	Hosea 14.9-10	Hosea 14.9-10	midday	silent		
+2020-11-10	41	Titus 3.3-8	Titus 3.3-8	midday	silent		
+2020-11-10	41	Mark 13.9-13	Mark 13.9-13	midday	silent		
+2020-11-11	41	Ephesians 6.1-9	Ephesians 6.1-9	midday	silent		
+2020-11-11	41	Luke 9.10-17	Luke 9.10-17	midday	silent		
+2020-11-12	41	Proverbs 28.10-18	Proverbs 28.10-18	midday	silent		
+2020-11-12	41	Baruch 3.31-4.4	Baruch 3.31-4.4	midday	silent		
+2020-11-12	41	2 Timothy 1.6-12	2 Timothy 1.6-12	midday	silent		
+2020-11-12	41	Matthew 19.27-29	Matthew 19.27-29	midday	silent		
+2020-11-13	41	Ephesians 6.13-24	Ephesians 6.13-24	midday	silent		
+2020-11-13	41	Luke 9.37-44	Luke 9.37-44	midday	silent		
+2020-11-14	41	Wisdom 9.13-10.2	Wisdom 9.13-10.2	midday	=		
+2020-11-14	41	Jeremiah 16.16-19	Jeremiah 16.16-19	midday	=		
+2020-11-14	41	Acts 8.26-40	Acts 8.26-40	midday	=		
+2020-11-14	41	John 1.35-51	John 1.35-51	midday	=		
+2020-11-15	41	Isaiah 25.9-26.7	Isaiah 25.9-26.7	midday	=		
+2020-11-15	41	Philippians 1.1-11	Philippians 1.1-11	midday	=		
+2020-11-15	41	Luke 9.44-50	Luke 9.44-50	midday	=		
+2020-11-16	41	Colossians 1.1-11	Colossians 1.1-11	midday	silent		
+2020-11-16	41	Luke 11.14-23	Luke 11.14-23	midday	silent		
+2020-11-17	41	Colossians 1.12-23	Colossians 1.12-23	midday	silent		
+2020-11-17	41	Luke 11.27-32	Luke 11.27-32	midday	silent		
+2020-11-18	41	Colossians 1.24-2.7	Colossians 1.24-2.7	midday	silent		
+2020-11-18	41	Luke 11.33-42	Luke 11.33-42	midday	silent		
+2020-11-19	42	Colossians 3.16-4.4	Colossians 3.15-4.4	midday	silent	practice	begins at 3:16, the first whole verse; the print begins with 3:15's last clause (p543.077-078), and so does the 1967 Ճաշոց, which heads 3.16 (PDF p749.063-065); Etchmiadzin 2024 prints 3.15-4.4 on 11-21
+2020-11-19	42	Luke 11.49-54	Luke 11.49-54	midday	silent		
+2020-11-20	42	Colossians 4.5-18	Colossians 4.5-18	midday	silent		
+2020-11-20	42	Luke 12.1-12	Luke 12.1-12	midday	silent		
+2020-11-21	42	Song of Solomon 1.1-11	Song of Solomon 1.1-11	morning midday	=		
+2020-11-21	42	Proverbs 11.30-12.4	Proverbs 11.30-12.4	morning midday	=		
+2020-11-21	42	Isaiah 52.7-10	Isaiah 52.7-10	morning midday	=		
+2020-11-21	42	Zechariah 2.10-13	Zechariah 2.10-13	morning midday	=		
+2020-11-21	42	Malachi 3.1-2	Malachi 3.1-2	morning midday	=		
+2020-11-21	42	2 Corinthians 6.16-7.1	2 Corinthians 6.16-7.1	morning midday	=		
+2020-11-21	42	Luke 1.39-56	Luke 1.39-56	morning midday	=		
+2020-11-22	42	Isaiah 36.1-9	Isaiah 36.1-9	midday	=		
+2020-11-22	42	1 Thessalonians 1.1-10	1 Thessalonians 1.1-10	midday	=		
+2020-11-22	42	Luke 12.13-31	Luke 12.13-31	midday	=		
+2020-11-23	42	Song of Solomon 8.14-24	Song of Solomon 8.14, Song of Solomon 9.1-6	midday	silent	numbering	the print's «Ը. 14 … վ. 24»: the Armenian addition after 8:14, served as chapter 9
+2020-11-23	42	Hosea 14.6-8	Hosea 14.6-8	midday	silent		
+2020-11-23	42	2 Corinthians 6.16-7.1	2 Corinthians 6.16-7.1	midday	silent		
+2020-11-23	42	Luke 8.1-3	Luke 8.1-3	midday	silent		
+2020-11-24	42	Wisdom 9.9-12	Wisdom 9.9-12	midday	silent		
+2020-11-24	42	Isaiah 41.15-19	Isaiah 41.15-19	midday	silent		
+2020-11-24	42	2 Corinthians 2.14-17	2 Corinthians 2.14-17	midday	silent		
+2020-11-24	42	Luke 6.13-20	Luke 6.13-20	midday	silent		
+2020-11-25	42	1 Thessalonians 2.1-12	1 Thessalonians 2.1-12	midday	silent		
+2020-11-25	42	Luke 12.41-48	Luke 12.41-48	midday	silent		
+2020-11-26	42	Proverbs 8.33-36	Proverbs 8.33-36	midday	silent		
+2020-11-26	42	Isaiah 66.18-21	Isaiah 66.18-21	midday	silent		
+2020-11-26	42	Philippians 4.1-7	Philippians 4.1-7	midday	silent		
+2020-11-26	42	Luke 9.1-6	Luke 9.1-6	midday	silent		
+2020-11-27	42	1 Thessalonians 2.17-19	1 Thessalonians 2.17-19	midday	silent		
+2020-11-27	42	Luke 12.49-59	Luke 12.49-59	midday	silent		
+2020-11-28	42	Wisdom 9.13-10.2	Wisdom 9.13-10.2	midday	=		
+2020-11-28	42	Jeremiah 16.16-19	Jeremiah 16.16-19	midday	=		
+2020-11-28	42	1 Corinthians 12.26-13.10	1 Corinthians 12.26-13.10	midday	=		
+2020-11-28	42	Matthew 9.35-10.7	Matthew 9.35-10.7	midday	=		
+2020-11-29	43	Isaiah 36.22-37.11	Isaiah 36.22-37.11	midday	=		
+2020-11-29	43	1 Thessalonians 4.1-11	1 Thessalonians 4.1-11	midday	=		
+2020-11-29	43	Luke 13.1-9	Luke 13.1-9	midday	=		
+2020-11-30	43	Isaiah 35.4-8	Isaiah 35.4-8	midday	silent		
+2020-11-30	43	2 Corinthians 3.18-4.6	2 Corinthians 3.18-4.6	midday	silent		
+2020-11-30	43	Luke 21.12-19	Luke 21.12-19	midday	silent		
+2020-12-01	44	Proverbs 12.9-17	Proverbs 12.9-17	midday	silent		
+2020-12-01	44	Lamentations 3.22-56	Lamentations 3.22-56	midday	silent	numbering	the print's number; the engine serves its 1895 base
+2020-12-01	44	Romans 5.1-5	Romans 5.1-5	midday	silent		
+2020-12-01	44	Luke 12.2-9	Luke 12.2-9	midday	silent		
+2020-12-02	44	1 Thessalonians 5.1-11	1 Thessalonians 5.1-11	midday	silent		
+2020-12-02	44	Luke 13.10-17	Luke 13.10-17	midday	silent		
+2020-12-03	44	Proverbs 21.15-24	Proverbs 21.15-25	midday	silent	practice	the January canon's span (01-18, the same four readings); here the print and the 1967 Ճաշոց read to 21:25 (p545.046-047; PDF p764.072-p765.009)
+2020-12-03	44	Isaiah 19.19-21	Isaiah 19.19-21	midday	silent		
+2020-12-03	44	Hebrews 11.32-40	Hebrews 11.32-40	midday	silent		
+2020-12-03	44	Matthew 10.37-42	Matthew 10.37-42	midday	silent		
+2020-12-04	44	1 Thessalonians 5.12-28	1 Thessalonians 5.12-28	midday	silent		
+2020-12-04	44	Luke 14.1-11	Luke 14.1-11	midday	silent		
+2020-12-05	44	Ezekiel 3.16-19	Ezekiel 3.16-19	midday	=		
+2020-12-05	44	2 Timothy 3.10-15	2 Timothy 3.10-15	midday	=		
+2020-12-05	44	John 10.11-16	John 10.11-16	midday	=		
+2020-12-06	44	Isaiah 37.14-38	Isaiah 37.14-38	midday	=		
+2020-12-06	44	2 Thessalonians 1.1-12	2 Thessalonians 1.1-12	midday	=		
+2020-12-06	44	Luke 14.12-24	Luke 14.12-24	midday	=		
+2020-12-07	44	Proverbs 15.33-16.7	Proverbs 15.33-16.7	midday	silent		
+2020-12-07	44	Isaiah 18.7	Isaiah 18.7	midday	silent		
+2020-12-07	44	Philippians 1.27-2.4	Philippians 1.27-2.4	midday	silent		
+2020-12-07	44	Matthew 10.37-42	Matthew 10.37-42	midday	silent		
+2020-12-08	44	Wisdom 1.1-7	Wisdom 1.1-7	midday	silent		
+2020-12-08	44	Jeremiah 16.16-21	Jeremiah 16.16-21	midday	silent		
+2020-12-08	44	Acts 1.12-14	Acts 1.12-14	midday	silent		
+2020-12-08	44	Mark 6.6-13	Mark 6.6-13	midday	silent		
+2020-12-09	45	Song of Solomon 6.3-8	Song of Solomon 6.3-8	morning	=		
+2020-12-09	45	Malachi 3.1-2	Malachi 3.1-2	morning	=		
+2020-12-09	45	Galatians 3.24-29	Galatians 3.24-29	morning	=		
+2020-12-09	45	Luke 1.39-56	Luke 1.39-56	morning	=		
+2020-12-10	45	Proverbs 1.2-9	Proverbs 1.1-9	midday	silent	practice	begins at the incipit's words (1:2; p546.061-062); the 1967 Ճաշոց heads 1.1, the engine's number, and its words, like the print's, begin at 1:2 (PDF p773.083-084); the engine keeps the print's number with its heading verse (decided 2026-12-11), as for Isaiah 1.2-15
+2020-12-10	45	Nahum 2.1-6	Nahum 2.1-7	midday	silent	practice	ends at 2:6, the last whole verse of the print's span (p546.063-064), and begins at the print's number; the 1967 Ճաշոց heads 2.2 and its words, like the print's, end inside 2:7 (PDF p774.019-042)
+2020-12-10	45	Romans 5.1-5	Romans 5.1-5	midday	silent		
+2020-12-10	45	Matthew 5.1-12	Matthew 5.1-12	midday	silent		
+2020-12-11	45	2 Thessalonians 3.1-18	2 Thessalonians 3.1-18	midday	silent		
+2020-12-11	45	Luke 15.1-7	Luke 15.1-7	midday	silent		
+2020-12-12	45	Wisdom 7.12-20	Wisdom 7.12-20	midday	=		
+2020-12-12	45	Isaiah 44.1-5	Isaiah 44.1-5	midday	=		
+2020-12-12	45	Hebrews 13.17-21	Hebrews 13.17-21	midday	=		
+2020-12-12	45	John 9.39-10.10	John 9.39-10.10	midday	=		
+2020-12-13	45	Isaiah 38.1-8	Isaiah 38.1-8	midday	=		
+2020-12-13	45	Hebrews 1.1-14	Hebrews 1.1-14	midday	=		
+2020-12-13	45	Luke 17.1-10	Luke 17.1-10	midday	=		
+2020-12-14	45	Wisdom 5.1-8	Wisdom 5.1-8	midday	silent		
+2020-12-14	45	Jeremiah 6.16-21	Jeremiah 6.16-21	midday	silent		
+2020-12-14	45	1 Corinthians 4.9-16	1 Corinthians 4.9-16	midday	silent		
+2020-12-14	45	Mark 9.32-36	Mark 9.32-36	midday	silent		
+2020-12-15	45	Proverbs 24.1-12	Proverbs 24.1-12	midday	silent		
+2020-12-15	45	Jeremiah 15.19-20	Jeremiah 15.19-20	midday	silent		
+2020-12-15	45	Hebrews 12.1-7	Hebrews 12.1-7	midday	silent		
+2020-12-15	45	Matthew 10.26-33	Matthew 10.26-33	midday	silent		
+2020-12-16	45	Hebrews 2.1-10	Hebrews 2.1-10	midday	silent		
+2020-12-16	45	Luke 17.11-19	Luke 17.11-19	midday	silent		
+2020-12-17	45	Wisdom 3.1-8	Wisdom 3.1-8	midday	silent		
+2020-12-17	45	Jeremiah 30.18-22	Jeremiah 30.18-22	midday	silent		
+2020-12-17	45	1 Peter 4.12-19	1 Peter 4.12-19	midday	silent		
+2020-12-17	45	John 15.17-25	John 15.17-25	midday	silent		
+2020-12-18	46	Hebrews 3.12-4.10	Hebrews 3.12-4.10	midday	silent		
+2020-12-18	46	Luke 18.1-8	Luke 18.1-8	midday	silent		
+2020-12-19	46	Wisdom 6.2-10	Wisdom 6.2-10	midday	=		
+2020-12-19	46	Isaiah 45.1-3	Isaiah 45.1-3	midday	=		
+2020-12-19	46	1 Timothy 2.1-7	1 Timothy 2.1-7	midday	=		
+2020-12-19	46	Luke 7.1-10	Luke 7.1-10	midday	=		
+2020-12-20	46	Isaiah 40.18-31	Isaiah 40.18-31	midday	=		
+2020-12-20	46	Hebrews 4.16-5.10	Hebrews 4.16-5.10	midday	=		
+2020-12-20	46	Luke 18.9-14	Luke 18.9-14	midday	=		
+2020-12-21	46	Wisdom 5.16-18	Wisdom 5.16-18	midday	silent		
+2020-12-21	46	Lamentations 3.22-56	Lamentations 3.22-56	midday	silent	numbering	the print's number; the engine serves its 1895 base
+2020-12-21	46	2 Timothy 3.10-15	2 Timothy 3.10-15	midday	silent		
+2020-12-21	46	Luke 12.32-40	Luke 12.32-40	midday	silent		
+2020-12-22	46	Proverbs 10.1-6	Proverbs 10.1-6	midday	silent		
+2020-12-22	46	Isaiah 56.3-8	Isaiah 56.3-8	midday	silent		
+2020-12-22	46	2 Timothy 2.3-10	2 Timothy 2.3-10	midday	silent		
+2020-12-22	46	Matthew 10.16-22	Matthew 10.16-22	midday	silent		
+2020-12-23	46	Hebrews 5.11-6.8	Hebrews 5.11-6.8	midday	silent		
+2020-12-23	46	Luke 18.18-27	Luke 18.18-27	midday	silent		
+2020-12-24	46	2 Samuel 5.1-10	2 Samuel 5.1-10	midday	silent		
+2020-12-24	46	1 Kings 2.1-11	1 Kings 2.1-11	midday	silent		
+2020-12-24	46	Ezekiel 34.23-27	Ezekiel 34.23-27	midday	silent		
+2020-12-24	46	James 1.1-12	James 1.1-12	midday	silent		
+2020-12-24	46	Matthew 22.41-46	Matthew 22.41-46	midday	silent		
+2020-12-25	46	Hebrews 6.9-7.10	Hebrews 6.9-7.10	midday	silent		
+2020-12-25	46	Luke 19.1-10	Luke 19.1-10	midday	silent		
+2020-12-26	46	Acts 6.8-8.2	Acts 6.8-8.2	midday	=		
+2020-12-26	46	John 12.24-26	John 12.24-26	midday	=		
+2020-12-27	46	Isaiah 41.4-14	Isaiah 41.4-14	midday	=		
+2020-12-27	46	Hebrews 7.11-25	Hebrews 7.11-25	midday	=		
+2020-12-27	46	Luke 19.12-28	Luke 19.12-28	midday	=		
+2020-12-28	47	Wisdom 9.13-10.2	Wisdom 9.13-10.2	midday	silent		
+2020-12-28	47	Isaiah 28.16-19	Isaiah 28.16-19	midday	silent	numbering	the print's number; the engine serves its 1895 base
+2020-12-28	47	2 Peter 1.12-19	2 Peter 1.12-19	midday	silent		
+2020-12-28	47	2 Timothy 4.1-8	2 Timothy 4.1-8	midday	silent		
+2020-12-28	47	John 21.15-22	John 21.15-22	midday	silent		
+2020-12-29	47	Wisdom 7.21-24	Wisdom 7.21-24	midday	silent		
+2020-12-29	47	Jeremiah 16.16-21	Jeremiah 16.16-21	midday	silent		
+2020-12-29	47	Acts 12.1-11	Acts 12.1-11	midday	silent		
+2020-12-29	47	James 1.1-10	James 1.1-10	midday	silent		
+2020-12-29	47	1 John 1.1-7	1 John 1.1-7	midday	silent		
+2020-12-29	47	John 21.20-25	John 21.20-25	midday	silent		
+2020-12-30	47	Hebrews 7.20-8.13	Hebrews 7.26-8.13	midday	silent	tonatsooyts-misprint	the print's «Է. 20» (tonatsooyts-errata.md §1)
+2020-12-30	47	Luke 20.1-8	Luke 20.1-8	midday	silent		
+2020-12-31	47	Hebrews 10.1-18	Hebrews 10.1-18	midday	silent		
+2020-12-31	47	Luke 20.9-18	Luke 20.9-18	midday	silent		
