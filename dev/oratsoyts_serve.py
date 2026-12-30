@@ -2,8 +2,8 @@
 
     python dev/oratsoyts_serve.py                       # see_overrides.json from the register
     python dev/oratsoyts_serve.py --check               # exit 1 if the JSON is not current
-    python dev/oratsoyts_serve.py --draft DIR           # redraft the register from DIR
-    python dev/oratsoyts_serve.py --check-draft DIR     # exit 1 if the redraft differs
+    python dev/oratsoyts_serve.py --draft DIR [--tonatsank T20]   # redraft the register
+    python dev/oratsoyts_serve.py --check-draft DIR [--tonatsank T20]  # exit 1 if it differs
     python dev/oratsoyts_serve.py --counts              # the counts of the design's tables
 
 ``DIR`` is the maintainer's folder of one see's editions, named for its publisher as
@@ -14,9 +14,18 @@ text are the publishers' and are never committed; the register holds facts only 
 section 7, decision 15): citations as the checker reads them, classes, fast marks,
 resolved ids, PDF pages and each PDF's SHA-256.
 
+A see may hold a **supplement** to one edition (``SUPPLEMENTS``): the Etchmiadzin 2020
+Տօնացանկ, code ``T20``, which lists every day's readings and fills the days the 2020
+Օրացոյց prints none on (``docs/verification/tonatsank-etchmiadzin-2020.md`` section 6).
+``--tonatsank`` (else ``$TONATSANK_SOURCE``) is its PDF, or the text ``dev/tonatsank.py
+--extract`` writes; it is read with ``dev/tonatsank.py``, its classes from
+``tonatsank-classes.tsv`` and then ``oratsoyts-classes.tsv``. Its rows are written for the
+days it serves (``fills``), as an edition's are, with no fast rows: the edition, which
+prints every day's heading, keeps the fast marks.
+
 ``docs/sources/oratsoyts-serve.tsv`` is the register, one row per fact, columns ``edition
 date page what cited serve default class note``. ``edition`` is the register code
-(``E27``). ``what``:
+(``E27``, ``T20``). ``what``:
 
 - ``edition``: the edition (``cited`` its PDF's SHA-256); one per edition held;
 - ``printed``: the dates (MM-DD) on which the edition prints Liturgy readings, in
@@ -53,6 +62,7 @@ import datetime
 import hashlib
 import io
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -72,11 +82,28 @@ COLUMNS = ("edition", "date", "page", "what", "cited", "serve", "default", "clas
 
 # Publisher folder -> (see, register letter, the edition id's and errata's name).
 SEES = {"Էջմիածին": ("etchmiadzin", "E")}
+
+# Another list of a see's for one year, beside its Օրացոյց (register code -> facts). ``of``
+# is the edition it supplements; ``name`` the edition id's suffix; ``book`` what the Note
+# calls it; ``errata`` where its slips are written up; ``fills`` the days it serves:
+# ``silent``, those the edition prints no readings on (the Օրացոյց keeps its own days,
+# tonatsank-etchmiadzin-2020.md question 2), or ``all``, every day it lists (the drafter
+# then also needs its rites cut, which it refuses to guess: see ``draft_supplement``);
+# ``projects`` whether it serves the years projected from the edition (question 6); ``skip``
+# the MM-DD it does not serve (there the edition, silent, gives the default).
+SUPPLEMENTS = {
+    "T20": {"see": "etchmiadzin", "of": "E20", "name": "tonatsank", "book": "Տօնացանկ",
+            "errata": "docs/verification/tonatsank-etchmiadzin-2020.md#44-misprints",
+            "fills": "silent", "projects": True, "skip": ()},
+}
 LETTERS = {letter: see for see, letter in SEES.values()}
+LETTERS.update({code[0]: sup["see"] for code, sup in SUPPLEMENTS.items()})
 
 
-def edition_id(see: str, year: int) -> str:
-    return f"{see}-{year}"
+def edition_id(see: str, year: int, code: str = "") -> str:
+    """``etchmiadzin-2027``; a supplement's ``etchmiadzin-2020-tonatsank``."""
+    sup = SUPPLEMENTS.get(code)
+    return f"{see}-{year}-{sup['name']}" if sup else f"{see}-{year}"
 
 
 # ------------------------------------------------------------------ the fast detector
@@ -217,11 +244,64 @@ def resolve(day: dict, e: dict, code: str, classes: list) -> tuple:
 
     liturgy = [x for kind, ps in blocks(day) if is_liturgy(kind, ps) for x in ps]
     day = only(liturgy)
+    items, rubric = resolve_list(day, e, code, classes)
+    return items, rubric or names_the_book(day)
+
+
+def resolve_list(day: dict, e: dict, code: str, classes: list) -> tuple:
+    """A Liturgy list already cut (``day``'s ``readings`` and ``rubrics``) as register
+    items, without a citation that is or replaces a reading the default reads only in a
+    rite, and whether a rubric is printed beside it."""
+    where = _where(e)
     items, rubric = _resolve(day, e, code, classes)
-    rubric = rubric or names_the_book(day)
     keep = [i for i in items
             if not (i[2] and where.get(i[2]) and set(where[i[2]]) <= RITES)]
     return keep, rubric
+
+
+PRINT_CITATIONS = ROOT / "docs" / "sources" / "print-citations.tsv"
+PRINT_SERVE = ROOT / "docs" / "sources" / "print-serve.tsv"
+_EXCERPT_LINES: dict = {}
+
+
+def excerpt_lines() -> dict:
+    """``{printed line: its citations}`` for the lines the engine serves as excerpts: every
+    row of the line in ``print-serve.tsv`` has the rule ``excerpt`` (the outer bounds of a
+    set of excerpts, served one entry each), and its citations are ``print-citations.tsv``'s
+    for the line."""
+    if not _EXCERPT_LINES:
+        rules: dict = {}
+        with open(PRINT_SERVE, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+                rules.setdefault(r["line"], set()).add(r["rule"])
+        with open(PRINT_CITATIONS, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+                if r["line"] and rules.get(r["line"]) == {"excerpt"}:
+                    _EXCERPT_LINES.setdefault(r["line"], set()).add(r["citation"])
+    return _EXCERPT_LINES
+
+
+def excerpts(e: dict, k: tuple) -> list:
+    """The readings a calendar citation stands for when it is the print's outer bounds of
+    a set of excerpts: where a printed line the engine serves as excerpts
+    (``excerpt_lines``: ``print-serve.tsv``'s rule ``excerpt``; the Holy Forefathers'
+    Genesis «Դ. 1 … Ծ. 26», p518.008-009, and 1 Samuel «ԺԵ. 34 … ԺԶ. 13», p518.016-017,
+    under IR-21) cites ``k``, and the day reads two or more readings on it, the citations
+    read on that line, in the day's order. A calendar that cites the print's bounds cites
+    all of them. Else ``[]``: a line read as several readings for another reason does not
+    make its citation stand for them."""
+    lines = excerpt_lines()
+    line_of = {}
+    for g in e["Services"]:
+        for it in g["items"]:
+            if it["type"] == "reading" and it.get("lines"):
+                line_of.setdefault(it["index"], it["lines"][0])
+    on = []
+    for n, ref in enumerate(e["ReadingsRefs"]):
+        cites = lines.get(line_of.get(n, ""), ())
+        if any(k in cross.keys_of(c) for c in cites) and ref["printed"] not in on:
+            on.append(ref["printed"])
+    return on if len(on) > 1 else []
 
 
 def _resolve(day: dict, e: dict, code: str, classes: list) -> tuple:
@@ -258,8 +338,10 @@ def _resolve(day: dict, e: dict, code: str, classes: list) -> tuple:
         c, eng = row["class"], item["engine"]
         if c in ("numbering", "rubric"):
             # The same words as a reading the day serves; with no counterpart, a piece of
-            # one already listed (the Song of Songs' addition after 8:14).
-            out.append([cal, eng or "", eng or "", c, row["note"]])
+            # one already listed (the Song of Songs' addition after 8:14). The print's
+            # outer bounds of a set of excerpts stand for every excerpt (``excerpts``).
+            for p in (excerpts(e, k) if c == "numbering" else []) or [eng or ""]:
+                out.append([cal, p, p, c, row["note"]])
         elif c in sees.MISPRINT_CLASSES:
             out.append([cal, eng or "", eng or "", c, row["note"]])
         else:                                  # practice, question: the see's reading
@@ -333,13 +415,79 @@ def draft_edition(path_dir: Path, year: int, code: str, classes: list) -> list:
     return rows
 
 
-def draft(path_dir: Path) -> str:
+def draft_supplement(source: Path, code: str, primary: list) -> list:
+    """The register rows of a supplement (``SUPPLEMENTS``), read from ``source`` with
+    ``dev/tonatsank.py``: its edition, printed days and pages, and the reading rows of the
+    days it serves (``fills``, less ``skip``) whose list is not the default's Midday. A day
+    whose default has no Midday is skipped: the engine makes none there (Great Monday and
+    Great Wednesday, whose list is the morning's and the evening's Gospels). ``primary``
+    is the supplemented edition's rows (its ``printed``)."""
+    import tonatsank as t  # noqa: E402
+    sup = SUPPLEMENTS[code]
+    year = _year_of(code)
+    days = t.parse(t.read_source(source), year)
+    problems = t.faults(days)
+    if not t.whole_year(days) or problems:
+        raise ValueError(f"{source.name}: not the whole of {year}, or parse faults: "
+                         f"{problems[:5]}")
+    sha = (hashlib.sha256(source.read_bytes()).hexdigest()
+           if source.suffix.lower() == ".pdf" else t.SHA256)
+    if sha != t.SHA256:
+        raise ValueError(f"{source.name}: SHA-256 {sha}, not the register's {t.SHA256}")
+    own = next(r for r in primary if r[0] == sup["of"] and r[3] == "printed")[4].split()
+    classes = t.load_classes()
+    rows = [[code, "", "", "edition", f"sha256:{sha}", "", "", "", ""]]
+    printed = [f"{d['date']:%m-%d}" for d in days if d["readings"] is not None]
+    rows.append([code, "", "", "printed", " ".join(printed), "", "", "", ""])
+    pages, last = [], None
+    for d in days:
+        if d["page"] != last:
+            pages.append(f"{d['date']:%m-%d}:{d['page']}")
+            last = d["page"]
+    rows.append([code, "", "", "pages", " ".join(pages), "", "", "", ""])
+    for d in days:
+        md = f"{d['date']:%m-%d}"
+        if d["readings"] is None or md in sup["skip"] or (
+                sup["fills"] == "silent" and md in own):
+            continue
+        if any(w.startswith("Կարգ") for w in d["words"]):
+            # A rite's readings follow the mark, and the parse does not keep where it
+            # stands; only the Օրացոյց's own days (Great Thursday, Great Friday) have one.
+            raise ValueError(f"{code}:{md}: a rite's mark; cut its readings before serving")
+        e = engine.compute_armenian_lectionary(d["date"])
+        items, rubric = resolve_list({"date": d["date"], "readings": d["readings"],
+                                      "rubrics": []}, e, code, classes)
+        if not _midday(e):
+            # The engine makes no Midday here, so the day is recorded as agreeing: only
+            # where the list is the day's readings, as read (04-06, 04-08).
+            if ([i[1] for i in items] != [x["printed"] for x in e["ReadingsRefs"]]
+                    or any(i[3] for i in items)):
+                raise ValueError(f"{code}:{md}: no Midday, and the list is not the day's "
+                                 "readings")
+            continue
+        if items and not _changes_nothing(items, e):
+            date, page = d["date"].isoformat(), str(d["page"])
+            rows += [[code, date, page, "reading", *i] for i in items]
+    return rows
+
+
+def supplements_of(see: str) -> list:
+    return [code for code, sup in SUPPLEMENTS.items() if sup["see"] == see]
+
+
+def draft(path_dir: Path, sources: dict | None = None) -> str:
+    """The register from the see's folder, and each supplement's source (code -> path)."""
     see, letter = SEES[path_dir.name]
     classes = cross.load_classes()
     years = sorted(int(p.stem) for p in path_dir.glob("*.pdf") if p.stem.isdigit())
     rows = []
     for y in years:
         rows += draft_edition(path_dir, y, f"{letter}{y % 100:02d}", classes)
+    for code in supplements_of(see):
+        source = (sources or {}).get(code)
+        if source is None:
+            raise SystemExit(f"{code} needs its source: --tonatsank PATH or $TONATSANK_SOURCE")
+        rows += draft_supplement(Path(source), code, rows)
     return render(rows)
 
 
@@ -365,17 +513,28 @@ def _year_of(code: str) -> int:
 
 def projection(rows: list[dict]) -> dict:
     """``see_overrides.json``: per see, each edition (its year, codes, SHA-256, printed
-    dates, page runs and changed days) and the year types its editions with readings hold
-    (type -> edition ids), from which a year not held is projected."""
+    dates, page runs and changed days; a supplement also its ``of``, ``book``, ``errata``,
+    ``fills``, ``projects`` and ``skip``) and the year types its editions with readings hold
+    (type -> edition ids, supplements not among them), from which a year not held is
+    projected."""
     out: dict = {}
     for r in rows:
-        see = LETTERS[r["edition"][0]]
-        year = _year_of(r["edition"])
+        code = r["edition"]
+        see = LETTERS[code[0]]
+        year = _year_of(code)
         s = out.setdefault(see, {"editions": {}, "types": {}})
-        eid = edition_id(see, year)
-        ed = s["editions"].setdefault(eid, {
-            "year": year, "code": r["edition"], "prefix": f"{r['edition'][0]}{year}",
-            "sha256": None, "printed": [], "pages": [], "days": {}})
+        eid = edition_id(see, year, code)
+        if eid not in s["editions"]:
+            ed = {"year": year, "code": code, "prefix": f"{code[0]}{year}"}
+            sup = SUPPLEMENTS.get(code)
+            if sup:
+                ed.update({"of": edition_id(see, _year_of(sup["of"]), sup["of"]),
+                           "book": sup["book"], "errata": sup["errata"],
+                           "fills": sup["fills"], "projects": sup["projects"],
+                           "skip": list(sup["skip"])})
+            ed.update({"sha256": None, "printed": [], "pages": [], "days": {}})
+            s["editions"][eid] = ed
+        ed = s["editions"][eid]
         what = r["what"]
         if what == "edition":
             ed["sha256"] = r["cited"].removeprefix("sha256:")
@@ -396,7 +555,16 @@ def projection(rows: list[dict]) -> dict:
                 day.setdefault("deferred", ["fast"])
     for see, s in out.items():
         for eid, ed in s["editions"].items():
-            if ed["printed"]:
+            of = s["editions"].get(ed.get("of"))
+            # A supplement's day takes its edition's fast marks; its Basis entry names the
+            # supplement, so no day it serves may change one (none does).
+            clash = sorted(md for md, day in (of or {}).get("days", {}).items()
+                           if day.get("unmark") and md in ed["printed"]
+                           and (ed.get("fills") == "all" or md not in of["printed"])
+                           and md not in ed.get("skip", ()))
+            if clash:
+                raise ValueError(f"{eid}: serves {clash}, where {ed['of']} changes a fast mark")
+            if ed["printed"] and not ed.get("of"):     # a supplement is read through its edition
                 key = sees.type_key(engine._year_type(ed["year"]))
                 s["types"].setdefault(key, []).append(eid)
         s["types"] = dict(sorted(s["types"].items()))
@@ -448,10 +616,12 @@ def counts() -> dict:
     ``COUNT_ROWS`` (a zero too); and the years covered, projected and not held in
     1924-2532. A misprint day is a printed day the edition's list leaves as the default's
     because of a misprint (no correction is served in a projected year, nor its class
-    named, but the day is the same)."""
+    named, but the day is the same). ``supplements`` counts the same rows over the days a
+    supplement serves (the Տօնացանկ's), which the totals include."""
     out = {}
     for see in sees.SUPPORTED_SEES:
-        tally = {"held": collections.Counter(), "all": collections.Counter()}
+        tally = {"held": collections.Counter(), "all": collections.Counter(),
+                 "sup held": collections.Counter(), "sup all": collections.Counter()}
         years = collections.Counter()
         for y in range(1924, 2533):
             status, eid = engine._SEES.edition_for(see, y, engine._year_type(y))
@@ -472,7 +642,10 @@ def counts() -> dict:
                              read.day.items, plain["Services"],
                              [x["printed"] for x in plain["ReadingsRefs"]]) is not None)
                 repeats = _repeats(e) > _repeats(plain)
-                for k in ["all"] + (["held"] if status == "held" else []):
+                keys = ["all"] + (["held"] if status == "held" else [])
+                if engine._SEES.sees[see]["editions"][read.edition].get("of"):
+                    keys += ["sup " + k for k in keys]
+                for k in keys:
                     t = tally[k]
                     if read.printed:
                         t["printed days"] += 1
@@ -497,7 +670,10 @@ def counts() -> dict:
                 d += datetime.timedelta(days=1)
         out[see] = {"years": dict(years),
                     "held": {k: tally["held"][k] for k in COUNT_ROWS},
-                    "held and projected": {k: tally["all"][k] for k in COUNT_ROWS}}
+                    "held and projected": {k: tally["all"][k] for k in COUNT_ROWS},
+                    "supplements": {
+                        "held": {k: tally["sup held"][k] for k in COUNT_ROWS},
+                        "held and projected": {k: tally["sup all"][k] for k in COUNT_ROWS}}}
     return out
 
 
@@ -529,10 +705,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--draft", type=Path, metavar="DIR", help="redraft the register from DIR")
     ap.add_argument("--check-draft", type=Path, metavar="DIR",
                     help="exit 1 if a redraft from DIR differs from the register")
+    ap.add_argument("--tonatsank", type=Path, metavar="T20",
+                    help="the Etchmiadzin 2020 Տօնացանկ (PDF, or dev/tonatsank.py --extract's "
+                         "text); default $TONATSANK_SOURCE")
     ap.add_argument("--counts", action="store_true", help="print the design's counts")
     args = ap.parse_args(argv)
     if args.draft or args.check_draft:
-        text = draft(args.draft or args.check_draft)
+        source = args.tonatsank or os.environ.get("TONATSANK_SOURCE")
+        text = draft(args.draft or args.check_draft, {"T20": source} if source else {})
         if args.check_draft:
             same = REGISTER.read_text(encoding="utf-8") == text
             print("oratsoyts-serve.tsv is current" if same else
