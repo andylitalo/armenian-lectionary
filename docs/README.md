@@ -126,7 +126,7 @@ psalm verse, a Մեսեդի, a psalm said whole; a course of psalms is one row p
 | `chashots` | where the Ճաշոց prints the same cue and ends it, by PDF line id and verse only; never its text |
 | `refrain` | the verse of the «փոխ» (refrain) the print gives, where it helps pick the psalm; not served |
 | `mid_verse`, `kjv`, `kjv_fit`, `ne`, `ne_fit` | as in `print-alignment.tsv` |
-| `check` | `auto`, `decided` (a ruling in `dev/print_pass/psalms.py`, kept on a redraft), `review` (served, at the incipit's verse or a range the witnesses do not settle), `doubtful` (not served: listed for the maintainer) or `declined` (not a psalm the service sings, with the reason) |
+| `check` | `auto`, `decided` (a ruling in `dev/print_pass/psalms.py`, kept on a redraft), `review` (served, at the incipit's verse or a range the witnesses do not settle), `doubtful` (not served: listed for the maintainer) or `declined` (not a psalm the service sings, or a cue held back until the reading it is sung with is served, `DECLINED_CUES`; with the reason) |
 | `note` | the evidence; required unless `auto` |
 
 [`service-catalog.tsv`](sources/service-catalog.tsv) has one row per id: `id`, `kind`

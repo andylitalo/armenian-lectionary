@@ -11,9 +11,9 @@ their explanations are ``docs/sources/basis-cases.tsv``, projected to
 ``TestEveryDay`` sweeps every day of 1924-2532 (English) and 2001-2027 (Armenian) once, in
 parallel: the shape, the status rule, one case per rule, every inferred-rule day and every
 rule of an item named in ``Basis``, the Healing Gospel's IR-32, each case's ``days`` (and
-that a case a finder yields is served on its finder's days only), and
+that a case a finder yields is served on its finder's days only, in both languages), and
 that dropping ``Basis`` and the new keys gives the responses ``main`` served before the
-build (``tests/data/basis_prebuild_digests.json``). ``TestThinInstalls`` and
+build, re-recorded with p466.040 declined (#176; ``tests/data/basis_prebuild_digests.json``). ``TestThinInstalls`` and
 ``TestTheDays`` pin the degraded installs and the design's five days.
 
 The pre-build digests are a record of 3.1.0's other changes too: a change that alters what
@@ -365,19 +365,27 @@ class TestEveryDay(unittest.TestCase):
 
     def test_a_found_case_is_served_on_its_finders_days_only(self):
         # The reverse of the days test: a case a finder yields is served on exactly the
-        # days it yields it (never from an item alone), and those are its register days.
-        by_finder, unfound = Counter(), Counter()
-        for *_, f, u in self.en.values():
-            by_finder.update(f)
-            unfound.update(u)
+        # days it yields it (never from an item alone), in both languages. In English those
+        # are its register days (1924-2532); in Armenian, English's days of 2001-2027.
         want = {r["case"]: int(r["days"]) for r in register.read()}
-        self.assertEqual({c: unfound[c] for c in by_finder if unfound[c]}, {})
-        self.assertEqual({c: n for c, n in by_finder.items()},
-                         {c: want[c] for c in by_finder})
-        # A case no finder yields comes from an item's rule: the rule's only case.
-        for c in unfound:
-            rule = engine._BASIS.cases[c]["rule"]
-            self.assertEqual(engine._BASIS.only_case(rule), c)
+        en_years = Counter()
+        for y, (*_, f, _u) in self.en.items():
+            if HY_FIRST <= y <= HY_LAST:
+                en_years.update(f)
+        for language, found, days in (("en", self.en, want), ("hy", self.hy, en_years)):
+            by_finder, unfound = Counter(), Counter()
+            for *_, f, u in found.values():
+                by_finder.update(f)
+                unfound.update(u)
+            self.assertEqual({c: unfound[c] for c in by_finder if unfound[c]}, {}, language)
+            # In Armenian, every case English's finders yield in 2001-2027, on its days.
+            keys = set(by_finder) | (set(days) if language == "hy" else set())
+            self.assertEqual({c: by_finder[c] for c in keys}, {c: days[c] for c in keys},
+                             language)
+            # A case no finder yields comes from an item's rule: the rule's only case.
+            for c in unfound:
+                rule = engine._BASIS.cases[c]["rule"]
+                self.assertEqual(engine._BASIS.only_case(rule), c, language)
 
     def test_without_the_basis_every_response_is_as_before(self):
         for language, found in (("en", self.en), ("hy", self.hy)):
@@ -520,6 +528,8 @@ class TestTheDays(unittest.TestCase):
         self.assertTrue(re.fullmatch(LINE_ID, "p474.093-p475.001"))
         self.assertTrue(re.fullmatch(LINE_ID, "p546.053-054"))
         self.assertFalse(re.fullmatch(LINE_ID, "p279.061-280.055"))
+        # A range on one page names the page once.
+        self.assertFalse(re.fullmatch(LINE_ID, "p546.053-p546.054"))
         r = self.r(2026, 11, 1)
         self.assertEqual(r["OfficeGospels"][0]["text_lines"], ["p279.061-p280.055"])
 
