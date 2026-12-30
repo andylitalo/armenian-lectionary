@@ -938,7 +938,12 @@ Midday, and its fast mark. Nothing else changes; observance names are not change
 3.1.0. With no `see` the response is the default, byte for byte, and has no `See` key.
 
 - **Which years.** The twelve editions with readings (2013–2016, 2019–2020, 2022–2027) are
-  held; 2017 and 2018 are held for their fast marks only. Any other year is read from the
+  held; 2017 and 2018 are held for their fast marks only. For 2020 the see also published
+  a **Տօնացանկ**, a list of every day's readings, weekdays included: it serves the 241 days
+  the 2020 Օրացոյց prints no readings on (edition `etchmiadzin-2020-tonatsank`, lines
+  `T2020:p14`), in 2020 and in the years projected from 2020; the Օրացոյց keeps its own 121
+  days and every day's fast mark
+  ([`tonatsank-etchmiadzin-2020.md`](docs/verification/tonatsank-etchmiadzin-2020.md)). Any other year is read from the
   held edition of its **year type** (Easter's date and leap year), the nearest one by year,
   a tie to the more recent: 131 more years of 1924–2532, so 143 years carry the see's
   readings. The other 464 years' types are in no held edition, and the day is served as
@@ -964,7 +969,8 @@ Midday, and its fast mark. Nothing else changes; observance names are not change
 - **Misprints.** A citation the calendar misprints is served as the reading it means. In
   the held year it carries `correction` `{how: "calendar-misprint", status: "printed",
   as_printed, lines, ref}` (`as_printed` the calendar's citation, `lines` its page, `ref`
-  the edition's section of [`oratsoyts-errata.md`](docs/verification/oratsoyts-errata.md));
+  the edition's section of [`oratsoyts-errata.md`](docs/verification/oratsoyts-errata.md),
+  or for the Տօնացանկ its own file);
   a projected year has none, and does not list the misprint's class. Where the class
   record gives a misprint no meant reading, the day is served as the default (with the
   correction on its other misprints in the held year).
@@ -988,7 +994,7 @@ Midday, and its fast mark. Nothing else changes; observance names are not change
   left to the print. Where the see changed the readings, the rule cases that placed the dropped
   readings (IR-14, say) go with them; a psalm's (IR-9) stays.
 - **`Source`** is `oratsoyts` on a day whose readings the see changed, with a `Note`
-  naming the edition and page and no `Confidence`.
+  naming the edition (the Օրացոյց, or the Տօնացանկ) and page and no `Confidence`.
 
 `see=etchmiadzin`, 2027-01-01: the edition reads the Nativity fast's third day's set on its
 Friday (`practice`), so the Midday serves Hebrews 12.5-17 and Luke 20.41-21.4 after
@@ -997,9 +1003,11 @@ IR-9's psalm, and the calendar entry is `{"kind": "calendar", "see": "etchmiadzi
 "classes": ["practice"], "omitted": ["Hebrews 13.10-16", "Luke 21.34-38"]}`. 2100-01-01,
 of 2027's type, serves the same with `"status": "projected"` and `"year": "2027-01-01"`.
 
-Over 1924–2532, `see=etchmiadzin` changes the readings on 1,243 days (111 in the held
-years) and a fast mark on 165 (15), and drops 1,423 readings (131); 1,696 days' lists
-(130) are whole days, read for their Midday part. What it serves is the register
+Over 1924–2532, `see=etchmiadzin` changes the readings on 1,327 days (123 in the held
+years) and a fast mark on 165 (15), and drops 1,458 readings (136); 1,899 days' lists
+(159) are whole days, read for their Midday part, with 7 spans unserved (1). Of these the
+Տօնացանկ's days give 84 changed days (12), 35 drops (5), 203 whole days (29) and the 7
+unserved spans (1). What it serves is the register
 [`docs/sources/oratsoyts-serve.tsv`](docs/sources/oratsoyts-serve.tsv) (citations,
 classes, fast marks, PDF pages and the class record's notes, brief quotes among them;
 never the publisher's text). The design and its
