@@ -245,8 +245,8 @@ prints no rule for which Midday is read. The cache (2008) reads Luke 2.8-14, 2.1
 superset stays `generative-composite`/best-guess. The same open question covers the Sunday
 of Jan 11 (Ա) and Jan 12 (Բ), where the engine serves the sixth/seventh day's proper alone.
 (Since settled by inferred rule IR-4 (iii), both sets whole, the octave day's first: January 13
-from 2026-12-09, January 11 in type Ա from 2026-12-23. January 12 at −70 does not occur in
-1924–2532.)
+from 2026-12-09, January 11 in type Ա from 2026-12-23, January 12 in type Բ from 2026-12-30;
+January 12 at −70 does not occur in 1924–2532.)
 
 ### John the Forerunner, moved out of the fast
 

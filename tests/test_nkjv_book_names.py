@@ -126,7 +126,7 @@ class TestServedOutput(unittest.TestCase):
         while d <= end:
             en = engine.compute_armenian_lectionary(d, language="en")
             # The source's list in its own heads, with a joined day's second proper
-            # (engine._serve_joined_days: IR-4 on January 11, IR-23, IR-24), with the
+            # (engine._serve_joined_days: IR-4 on January 11 and 12, IR-23, IR-24), with the
             # print's citations where it numbers a reading otherwise (print_citations.py),
             # which come first, then each at its 1895 base (alignment.py), still in the
             # source's heads.

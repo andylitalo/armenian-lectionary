@@ -185,7 +185,7 @@ Difference. Engine now (January 13, type Գ): the octave's five readings and the
 
 Status: planned, not built.
 
-**Superseded.** The maintainer adopted candidate (iii), both sets whole with the octave day's first, as inferred rule IR-4 (`inferred-rules.md`): for January 13 in type Գ on 2026-12-09, and for January 11 in type Ա on 2026-12-23 (the sixth day's three, then the Barekendan's three; 2285, 2353, 2437, 2505). Plan (c) below is not built for either day. January 12 at Easter−70 (type Բ) does not occur in 1924–2532.
+**Superseded.** The maintainer adopted candidate (iii), both sets whole with the octave day's first, as inferred rule IR-4 (`inferred-rules.md`): for January 13 in type Գ on 2026-12-09, and for January 11 in type Ա on 2026-12-23 (the sixth day's three, then the Barekendan's three; 2285, 2353, 2437, 2505). Plan (c) below is not built for either day. January 12 at Easter−70 (type Բ) does not occur in 1924–2532; it follows the rule too from 2026-12-30 (the seventh day's three, then the Barekendan's three; the first is 2600).
 
 For the maintainer. Resolved by analogy, not by a printed sentence, and it departs from sacredtradition's only year of the type (2008, in the served range). Confirm before building: (c) octave day's readings only (recommended); (b) follow 2008; (a) keep the superset as best-guess. What to build if (c): in the Nativity-octave tier let the octave day own Easter−70 when January 13 (or 11, 12) falls there, dropping the Barekendan's three readings and keeping its name; branch verify/presentation-eve plan B.
 

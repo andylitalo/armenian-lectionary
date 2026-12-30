@@ -852,7 +852,8 @@ class TestInferredRuleDaysSayWhichRule(unittest.TestCase):
     """A day that rests on an adopted inferred rule is labelled ``inferred-rule`` and its
     Note names the rule and the register. Counts are over 2001-2532. The tiers label IR-1,
     IR-3, IR-4 (January 13), IR-5, IR-7, IR-10 and IR-11; the joined-day post-pass
-    (engine._serve_joined_days) labels IR-4 (January 11), IR-23 and IR-24."""
+    (engine._serve_joined_days) labels IR-4 (January 11; January 12 has no day in
+    2001-2532), IR-23 and IR-24."""
 
     # IR-1 has sixteen days in all; five fall in the months this scan visits (the summer).
     EXPECTED = {"IR-1": 5, "IR-3": 156, "IR-4": 7, "IR-5": 20, "IR-7": 26, "IR-10": 50,
@@ -906,7 +907,7 @@ class TestInferredRuleDaysSayWhichRule(unittest.TestCase):
             "2026-08-05", "2026-08-07", "2027-01-17", "2027-02-14", "2027-07-29"])
 
 
-# Where the joined days of engine._serve_joined_days fall: January 11 (IR-4), January 14-20
+# Where the joined days of engine._serve_joined_days fall: January 11 and 12 (IR-4), January 14-20
 # (IR-23), January 21-24 and July 26 to August 2 (IR-24). Windows with a margin.
 _JOINED_DAY_WINDOWS = ((1, 10, 31), (7, 20, 31), (8, 1, 10))
 
@@ -955,6 +956,40 @@ class TestTheSixthDayOnTheBarekendanReadsBothSets(unittest.TestCase):
                 continue
             self.assertEqual(res["ReadingsList"][:3], self.SIXTH, y)
             self.assertNotEqual(res.get("Confidence"), "inferred-rule", y)
+
+
+class TestTheSeventhDayOnTheBarekendanReadsBothSets(unittest.TestCase):
+    """Inferred rule IR-4 (iii), widened on 2026-12-30 to January 12 in type Բ: section Բ
+    names the Barekendan of the Catechumens and the seventh day of the octave on the Sunday
+    (p560.026-028), as Ա names the sixth on January 11, and gives no order of readings. The
+    seventh day's three (p459.032-043), then the Barekendan's three (p462.038-049). No day
+    in 1924-2532; the first two are 2600-01-12 and 2972-01-12."""
+
+    SEVENTH = ["John 1.35-51", "Romans 1.1-7", "Luke 2.1-7"]
+    BAREKENDAN = TestTheSixthDayOnTheBarekendanReadsBothSets.BAREKENDAN
+
+    def test_the_first_two_days(self):
+        for y in (2600, 2972):
+            res = engine.compute_armenian_lectionary(datetime.date(y, 1, 12))
+            self.assertEqual(res["ObservanceIds"],
+                             ["eve_of_fast_of_catechumens", "seventh_day_of_nativity"], y)
+            self.assertEqual(res["ReadingsList"], self.SEVENTH + self.BAREKENDAN, y)
+            self.assertEqual((res["Source"], res["Confidence"]),
+                             ("generative-composite", "inferred-rule"), y)
+            self.assertIn("inferred rule IR-4", res["Note"])
+            self.assertIn("seventh day of the Nativity octave (Jan 12)", res["Note"])
+            self.assertEqual([(g["id"], [r["index"] for r in readings_of(g)])
+                              for g in res["Services"]],
+                             [("morning", [0]), ("midday", [1, 2, 3, 4, 5])], y)
+            self.assertEqual(res["Basis"][0]["case"], "IR-4.seventh-day-on-barekendan", y)
+            self.assertEqual(res["Basis"][0]["lines"], ["p560.026-028"], y)
+
+    def test_every_january_12_in_the_range_is_the_seventh_day_alone(self):
+        for y in range(1924, 2533):
+            res = engine.compute_armenian_lectionary(datetime.date(y, 1, 12))
+            self.assertEqual(res["ReadingsList"][:3], self.SEVENTH, y)
+            self.assertNotEqual(res.get("Confidence"), "inferred-rule", y)
+            self.assertNotIn("eve_of_fast_of_catechumens", res["ObservanceIds"], y)
 
 
 class TestTheFirstSundayOnTheBarekendanReadsBothMiddays(unittest.TestCase):

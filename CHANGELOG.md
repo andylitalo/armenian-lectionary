@@ -170,6 +170,14 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
 
 ### Changed
 
+- **January 12 on the Barekendan Sunday of the Catechumens reads both sets** (IR-4,
+  widened; maintainer, 2026-12-30). In type Բ (Easter−70 on January 12) section Բ names the
+  Barekendan and the seventh day of the octave on the Sunday and gives no order of readings
+  (p560.026–028), as Ա does on January 11 and Գ on January 13. The day served the seventh
+  day's three alone; it now serves them (John 1.35–51, Romans 1.1–7, Luke 2.1–7), then the
+  Barekendan's Isaiah 61.10–62.9, 2 Timothy 2.15–26 and John 6.15–21 at Midday, `Source`
+  `generative-composite`, `Confidence` `inferred-rule`, with IR-4's `Note` and `Basis`
+  case `IR-4.seventh-day-on-barekendan`. 56 days, the first 2600-01-12; none in 1924–2532.
 - `docs/sources/reading-services.tsv`'s `rule` column, which holds the served basis, is
   `basis`, as in the other registers, and the register gains `rules` (the inferred rules a
   row rests on, which its `note` names; a psalm row's add IR-13 or IR-14 as its basis

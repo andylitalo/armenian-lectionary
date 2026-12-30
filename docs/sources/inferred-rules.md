@@ -33,7 +33,7 @@ on two leaves bound out of order ([`scan-pages.md`](scan-pages.md)).
 | IR-1 | In a leap year no pooled saint is kept twice and none is omitted | adopted 2026-12-09; kept 2026-12-19; confirmed by Etchmiadzin 2016 (a) and by Etchmiadzin and Antelias 2024 (b), 2026-12-22 |
 | IR-2 | On a day printed "A, — and B" the first-named canon's readings are read | adopted 2026-12-09, confirmed by the Antelias Օրացոյց; the counter-precedent (the second canon's Gospel) corrected 2026-12-23: not dropped, Antelias 2024 and Constantinople 2021 read it, and Antelias 2021 and 2022 on some days only; kept 2026-12-25 with the Mother See (issue #136); Antelias 2026 reads the first canon's set on every joined day |
 | IR-3 | In the borrowed summer week, a Wednesday or Friday already read in January gives way to the next unread one | adopted 2026-12-09 |
-| IR-4 | The Nativity octave day on the Barekendan Sunday of the Catechumens | adopted 2026-12-09; the 2008 Օրացոյց is still wanted; reviewed again and kept 2026-12-22; widened 2026-12-23 to the sixth day, January 11 in type Ա (4 days; verify-decisions Q2b's plan (c) superseded) |
+| IR-4 | The Nativity octave day on the Barekendan Sunday of the Catechumens | adopted 2026-12-09; the 2008 Օրացոյց is still wanted; reviewed again and kept 2026-12-22; widened 2026-12-23 to the sixth day, January 11 in type Ա (4 days; verify-decisions Q2b's plan (c) superseded); widened 2026-12-30 to the seventh day, January 12 in type Բ (no day in 1924–2532) |
 | IR-5 | The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel and its Midday readings | adopted 2026-12-09; re-examined against the print and kept 2026-12-13; kept 2026-12-22, though Etchmiadzin 2019 drops the Sunday's Midday three |
 | IR-6 | The Great Paschal table's two cells for 1956 and 2040 are corrected by its pattern | adopted 2026-12-09 |
 | IR-7 | The Presentation on a Barekendan Sunday reads the feast's Midday and then the Sunday's | adopted 2026-12-09, on the Antelias Օրացոյց; extended the same day to the Barekendan of the Catechumens; re-examined against the print and kept 2026-12-13; the Bun Barekendan's morning Gospel kept 2026-12-15 and dropped 2026-12-16, decided not read 2026-12-22 (`unresolved-conflicts.md` §12); the Bun Barekendan case kept 2026-12-22, Antelias 2021 printing what the engine serves; the extension unchanged; Constantinople 2021 reads the feast alone at Midday, reviewed 2026-12-23: kept as served (keep-by-default; the 2021 calendars split, Antelias for, Constantinople against) |
@@ -424,7 +424,9 @@ again. The same logic as IR-1.
 
 **Not printed.** Section Գ names both on January 13 (p562.006–008), and section Ա names
 both on January 11, the sixth day of the octave: «11. Կիր. ԱՁ. Բարեկենդան Առաջաւորի
-պահոցն։ Վեցերորդ օր Ծննդեան Քրիստոսի։» (p557.008–010). Neither gives an order of readings.
+պահոցն։ Վեցերորդ օր Ծննդեան Քրիստոսի։» (p557.008–010), and section Բ both on January 12, the
+seventh day: «12. Կիր. ԱՁ. Բարեկենդան Առաջաւորի պահոցն։ - Է. օր ծննդեան Քրիստոսի։»
+(p560.026–028). None gives an order of readings.
 **Two candidates.** (i) By analogy with a dominical day on another Sunday, the octave
 day's five readings alone. (ii) What sacredtradition.am serves on 2008-01-13: the octave's
 three Gospels and the Barekendan's three readings.
@@ -447,19 +449,33 @@ those four days the Barekendan's Isaiah 61.10–62.9 and 2 Timothy 2.15–26 wer
 day of the year. The maintainer decided to read both sets there too, the sixth day's first.
 This supersedes the plan (c) of `verification-verify-decisions.md` Q2b (the octave day's
 readings alone, "as the engine already serves January 11 in type Ա"). That plan was never
-built for January 13, and January 11 now follows the adopted rule too. The calendars have no year of type
-Ա to hand (the next is 2285).
+built for January 13, and January 11 now follows the adopted rule too. The calendars have
+no year of type Ա to hand (the next is 2285).
+**Widened to January 12 in type Բ (2026-12-30).** Section Բ sets out January 12 as Ա sets
+out January 11 and Գ January 13: the Barekendan Sunday of the Catechumens, then the seventh
+day of the octave, with no order of readings (p560.026–028). Until this widening the day
+served the seventh day's three alone (John 1.35–51, Romans 1.1–7, Luke 2.1–7;
+p459.032–043), from the validated table, which stores the seventh day of every year, and
+the Barekendan's Isaiah 61.10–62.9 and 2 Timothy 2.15–26 were read on no day of the year.
+The maintainer decided to read both sets there too in the default (no `see`), as on the
+other two days, the seventh day's first; a see overrides it only where its calendar says
+otherwise. Type Բ at Easter−70 is Easter on March 22 in a leap year or March 23 in a
+common year: no year of 1924–2532 (the first is 2600), so no calendar of the type is to
+hand.
 **Status.** Adopted by the maintainer, 2026-12-09, as candidate (iii): both sets whole, the
 octave's first. No dated calendar yet stands behind it; the 2008 Օրացոյց is still wanted.
 Reviewed again and kept unchanged by the maintainer, 2026-12-22. Widened to January 11 in
-type Ա by the maintainer, 2026-12-23.
+type Ա by the maintainer, 2026-12-23, and to January 12 in type Բ, 2026-12-30.
 **Applied.** January 13 (type Գ, Easter−70): `engine._nativity_octave_composite`: Luke
 2.8–14, Luke 2.15–20, Luke 3.1–4.13, Colossians 2.8–15, Luke 2.21, then Isaiah 61.10–62.9,
 2 Timothy 2.15–26, John 6.15–21; seven days in 2001–2532. January 11 (type Ա, Easter−70):
 `engine._sixth_day_on_barekendan`, a post-pass of `engine._serve_joined_days`: John
 1.29–34, 1 Thessalonians 4.12–17, John 11.1–46, then the Barekendan's three; four days in
 1924–2532 (2285, 2353, 2437, 2505), none in 2001–2027. All eleven are served
-`generative-composite`, labelled `inferred-rule`.
+`generative-composite`, labelled `inferred-rule`. January 12 (type Բ, Easter−70):
+`engine._seventh_day_on_barekendan`, the same post-pass: John 1.35–51, Romans 1.1–7, Luke
+2.1–7, then the Barekendan's three, served the same way; no day in 1924–2532 (0 days), the
+first 2600-01-12 and 2972-01-12 (56 days in 1924–9998).
 
 ### IR-5. The Annunciation on the Sixth Sunday of Lent keeps the Sunday's morning Gospel
 
