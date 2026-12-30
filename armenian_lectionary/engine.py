@@ -4228,12 +4228,13 @@ def _see_reading(see: str, d: datetime.date):
 
 def _misprint_correction(read, cited: str) -> dict:
     """A calendar misprint's ``correction`` (design section 4, decision 19): the calendar's
-    citation, its page and its edition's errata section. Only in the held year: a projected
-    year gets what is meant, with no correction (decision 4)."""
+    citation, its page and its edition's errata section (a supplement names its own, the
+    Տօնացանկ's verification file). Only in the held year: a projected year gets what is
+    meant, with no correction (decision 4)."""
     name = _SEE_NAMES.get(read.see, read.see).lower()
     return {"how": "calendar-misprint", "status": "printed", "as_printed": cited,
             "lines": [read.line] if read.line else [],
-            "ref": f"{_ERRATA}#{name}-{read.date.year}"}
+            "ref": read.errata or f"{_ERRATA}#{name}-{read.date.year}"}
 
 
 def _midday_slots(items: list) -> tuple:
@@ -4488,7 +4489,7 @@ def _see_source(result: dict, see_day) -> dict:
         return result
     read = see_day.read
     note = (f"The Liturgy's readings are those of the {_SEE_NAMES.get(read.see, read.see)} "
-            f"Օրացոյց for {read.date.year} (PDF page {read.page})")
+            f"{read.book} for {read.date.year} (PDF page {read.page})")
     note += (", the held edition of this year's type (Easter date and leap year)."
              if read.status == "projected" else ".")
     ordered = {}

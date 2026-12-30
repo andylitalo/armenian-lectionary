@@ -135,24 +135,33 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   evening's readings); a list that is the whole day's readings of several offices in
   their order (Eastertide, Great Thursday) is read for its Midday part only, the other
   offices staying the print's; elsewhere a listed reading the default reads at a later
-  office moves to Midday. Over 1924–2532 it changes the readings on 1,243 days (111 in
-  the held years) and a fast mark on 165 (15: Lazarus Saturday and 2013-02-14), and drops
-  1,423 readings (131). Observance names do not change. The response gains `See`, a `Basis` entry of `kind` `calendar` on every day,
+  office moves to Midday. For 2020 the see's **Տօնացանկ**, its list of every day's
+  readings, serves the 241 days the 2020 Օրացոյց prints none on, in 2020 and the six
+  years projected from it (edition `etchmiadzin-2020-tonatsank`, lines `T2020:p…`; the
+  Օրացոյց keeps its own days and the fast marks; its open questions are built as
+  recommended, pending the maintainer: `docs/verification/tonatsank-etchmiadzin-2020.md`
+  §7). Over 1924–2532 it changes the readings on 1,334 days (124 in the held years; 91 and
+  13 of them the Տօնացանկ's) and a fast mark on 165 (15: Lazarus Saturday and
+  2013-02-14), and drops 1,458 readings (136). Observance names do not change. The response gains `See`, a `Basis` entry of `kind` `calendar` on every day,
   items with `basis` and `status` `calendar`, `Source` `oratsoyts` with a `Note` on a day
   whose readings changed, and `correction.how` `calendar-misprint` on a reading the
   calendar misprints in its own year. `antelias`, its alias `cilicia`, and
   `constantinople` are refused (HTTP 400) until their data ships. **With no `see` every
   response is unchanged**, byte for byte, on every day of 1924–2532 (en) and 2001–2027
   (hy).
-- `docs/sources/oratsoyts-serve.tsv`, the see register (1,505 rows: per edition its PDF's
-  SHA-256, printed days and pages, 1,437 citation rows, 11 rubric rows and 15 fast rows;
+- `docs/sources/oratsoyts-serve.tsv`, the see register (1,728 rows: per edition its PDF's
+  SHA-256, printed days and pages, 1,657 citation rows (220 of them the Տօնացանկ's, `T20`),
+  11 rubric rows and 15 fast rows;
   citations, classes and the class record's notes, brief quotes among them, never the
   publisher's text), drafted by `python
-  dev/oratsoyts_serve.py --draft DIR` from the maintainer's copies (`--check-draft DIR`)
+  dev/oratsoyts_serve.py --draft DIR --tonatsank T20` from the maintainer's copies
+  (`--check-draft DIR`; the Տօնացանկ read by `dev/tonatsank.py`; a citation that is the
+  print's outer bounds of a set of excerpts stands for all of them, so the Holy
+  Forefathers drop nothing)
   and projected to `armenian_lectionary/data/see_overrides.json` (`--check`; `--counts`
   prints the counts above). `dev/oratsoyts_pdf.py --pages` marks each PDF page, and
   `dev/verify_oratsoyts.py` gives each parsed day its `page`.
-- Alignment rows for the eight spans only the see serves (`print-alignment.tsv`, line
+- Alignment rows for the eighteen spans only the see serves (`print-alignment.tsv`, line
   empty; `dev/print_pass/align.see_spans`), so no see reading serves `alignment: null`.
 - `tests/test_sees.py`.
 - `docs/sources/second_volume_feast_rows.tsv`: the Second Volume's printed row for

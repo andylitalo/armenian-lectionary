@@ -214,5 +214,19 @@ class TestTheRedraft(unittest.TestCase):
         self.assertEqual(t.render(rows), t.REGISTER.read_text(encoding="utf-8"))
 
 
+@unittest.skipUnless(SOURCE and os.path.exists(SOURCE),
+                     "TONATSANK_SOURCE (the maintainer's copy) not set")
+class TestTheSeeRegistersRows(unittest.TestCase):
+    """The see register's T20 rows (``docs/sources/oratsoyts-serve.tsv``) are the
+    drafter's, from the Տօնացանկ and the Օրացոյց's printed days the register holds."""
+
+    def test_the_t20_rows_are_the_redraft(self):
+        import oratsoyts_serve as serve  # noqa: E402
+        held = [[r[c] for c in serve.COLUMNS] for r in serve.read()]
+        primary = [r for r in held if r[0] != "T20"]
+        rows = serve.draft_supplement(Path(SOURCE), "T20", primary)
+        self.assertEqual(rows, [r for r in held if r[0] == "T20"])
+
+
 if __name__ == "__main__":
     unittest.main()

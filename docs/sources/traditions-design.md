@@ -493,8 +493,9 @@ collated.
   follows Etchmiadzin, and 2026 and 2027 are held.
 - **Then, from the same build:** `antelias` (2020–2026, with 2026 from the 3.0.0 comparison)
   and `constantinople` (2021).
-- **Later:** `books` values as sources are digitized; the Etchmiadzin 2020 Տօնացանկ for
-  weekdays, if taken in; `see=jerusalem` once a Jerusalem calendar and Julian reckoning exist.
+- **Then, in 3.1.0:** the Etchmiadzin 2020 Տօնացանկ for the weekdays the 2020 Օրացոյց
+  leaves without readings (section 9, As built, item 14).
+- **Later:** `books` values as sources are digitized; `see=jerusalem` once a Jerusalem calendar and Julian reckoning exist.
 
 ## 9. Decisions
 
@@ -599,11 +600,12 @@ collated.
    office, a rite's too. Only the Midday part is read (replace, drop and add as usual); the
    other offices stay the print's, with no repeat at Midday and no move. A see span for
    another office's reading in such a run is not served and is listed in the calendar
-   entry's `unserved` (none in the held editions). The order within an office is not
-   checked, and the Midday part alone gives the corrections and classes.
+   entry's `unserved` (none in the held editions; one in the Տօնացանկ, item 14). The
+   order within an office is not checked, and the Midday part alone gives the corrections
+   and classes.
 
-   130 held days are whole-day lists (1,696 held and projected; `--counts`), by the day's
-   first observance id:
+   130 held Օրացոյց days are whole-day lists (1,696 held and projected; `--counts`, before
+   the Տօնացանկ's 29 and 203 of item 14), by the day's first observance id:
    - 114 Eastertide days of the morning's last reading, the Liturgy's three and two
      evening readings. 71 list the evening's two readings: the Fourteenth, Twenty First,
      Twenty Eighth, Thirty Fifth, Forty Second and Forty Ninth days of Eastertide (10
@@ -660,7 +662,9 @@ collated.
 9. **2017 and 2018 are not projected.** They print no readings, so the types list only the
    twelve editions with readings (143 years, section 8); their fast marks serve in their own
    years.
-10. **The size, measured** (section 3, Size; `python dev/oratsoyts_serve.py --counts`). Held
+10. **The size, measured** (section 3, Size; `python dev/oratsoyts_serve.py --counts`), for
+   the Օրացոյց editions (`--counts` adds the Տօնացանկ's days, item 14, to its totals and
+   gives them apart under `supplements`). Held
    years: 1,503 printed days, 111 change readings and none only services (estimated 115
    and 171, which counted the rite and evening lists and the repeats B leaves to the
    print); 60 are printed days whose list holds a misprint, served as the default; 1,332
@@ -682,3 +686,27 @@ collated.
    fact. 1895 8:54-55 is KJV 8:54, so 1895 8:49-57 is KJV and NE 8:49-56. No see reading
    serves `alignment: null`.
 13. **The CLI is unchanged**: the design names only the engine and the API.
+14. **The Etchmiadzin 2020 Տօնացանկ is a supplement of the 2020 Օրացոյց** (decision 16;
+   [`tonatsank-etchmiadzin-2020.md`](../verification/tonatsank-etchmiadzin-2020.md) sections
+   6 and 7). It is its own edition, `etchmiadzin-2020-tonatsank` (register code `T20`, line
+   prefix `T2020`, its own SHA-256, printed days and pages), with `of: etchmiadzin-2020`,
+   and is in no year type: `SeeCalendars.read` takes a day from it where the Օրացոյց prints
+   no readings and the Տօնացանկ lists some (`fills: silent`, question 2), in 2020 and in
+   the six years projected from 2020 (`projects`, question 6: 1936, 2172, 2240, 2308,
+   2392, 2476), but for its `skip` days (none); the fast marks stay the Օրացոյց's, which
+   prints every day's heading, and the `Note` names the Տօնացանկ. The drafter reads it with
+   `dev/tonatsank.py` (`--tonatsank` or `$TONATSANK_SOURCE`), its classes from
+   `tonatsank-classes.tsv` then `oratsoyts-classes.tsv`, as one Liturgy block (it prints
+   no «Կարգ» or «Յերեկոյին» on the days it serves), and skips a day whose default has no
+   Midday (Great Monday and Great Wednesday). A calendar citation that is the print's own
+   outer bounds of a set of excerpts (`oratsoyts_serve.excerpts`: a printed line the engine
+   serves as several readings, `print-serve.tsv`'s rule `excerpt`) stands for all of them,
+   so the Holy Forefathers' Genesis 4.1-50.26 and 1 Samuel 15.34-16.13 (IR-21) drop
+   nothing; no Օրացոյց row changes. Measured (`--counts`, `supplements`): 241 held days,
+   13 change readings, 3 misprint days served as the default (09-25 and 12-30 copy a
+   Տօնացոյց misprint; 10-26's 2 Timothy 2.3-14 is read as the list's slip for 2.3-10,
+   question 3), 225 unchanged, 5 clear drops (01-21's Gordius, 06-16's Song of Solomon
+   3.1-4, question 5), 29 whole days and 1 span unserved (05-25's Mark 11.12-25); held and
+   projected, 1,687 days, 91 changing readings, 35 drops, 203 whole days, 7 spans unserved.
+   No fast mark changes. Ten new see spans have alignment rows (item 12). The open
+   questions 2-6 are built as recommended and are pending the maintainer.
