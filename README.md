@@ -947,16 +947,17 @@ Midday, and its fast mark. Nothing else changes; observance names are not change
   its place by the reading slot it is sung at, and none is dropped. A reading the default
   reads at Midday and the see does not list is dropped (in `omitted`), unless the calendar
   prints a rubric beside its citations, which keeps it. Where the list is the whole day's
-  readings of several offices in their order, starting with an earlier office's last
-  reading (Eastertide's morning Gospel, Liturgy and evening Gospels; Great Thursday's
-  morning Gospel and Liturgy), only its Midday part is read, and the other offices stay the print's; a see's span for another office's reading
-  there is not served (`unserved`). Otherwise a listed reading the default reads at a
-  later office moves to Midday and leaves that office, and one an earlier office reads is
-  read again (the same `index`, as a repeat: September 8's list of the feast's morning
-  readings). No Midday is made of readings the day reads elsewhere (January 5, Holy
-  Saturday). A reading no service reads any more leaves `ReadingsList` and `ReadingsRefs`;
-  a reading the see reads in place of one of the default's takes that one's place in the
-  list, and only a new one joins their end.
+  readings of several offices in their order, the earlier offices' run ending with that
+  office's last reading (Eastertide's morning Gospel, Liturgy and evening Gospels; Great
+  Thursday's morning Gospel and Liturgy), only its Midday part is read, and the other
+  offices stay the print's; a see's span for another office's reading there is not served
+  (`unserved`). Otherwise a listed reading the default reads at a later office moves to
+  Midday and leaves that office, and one an earlier office reads is read again (the same
+  `index`, as a repeat: September 8's list of the feast's morning readings). No Midday is
+  made of readings the day reads elsewhere (January 5, Holy Saturday). A reading no
+  service reads any more leaves `ReadingsList` and `ReadingsRefs`; a reading the see reads
+  in place of one of the default's takes that one's place in the list, and only a new one
+  joins their end.
 - **Misprints.** A citation the calendar misprints is served as the reading it means. In
   the held year it carries `correction` `{how: "calendar-misprint", status: "printed",
   as_printed, lines, ref}` (`as_printed` the calendar's citation, `lines` its page, `ref`
