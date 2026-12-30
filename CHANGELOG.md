@@ -204,6 +204,24 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   validated table on Պ's February 13 in a leap year with Easter April 15 (the row tier
   leaves every February 13 to the tiers below). `engine._SECOND_VOLUME_FEAST_CANONS`
   gains `ghevond` (p465.042–057).
+- **116 more printed Second Volume rows are in the laydown** (maintainer, 2026-12-30): the
+  saints the First Volume's grid and rubrics do not place. In five sections Thomas is
+  alone on August 26, James and Simon on September 2 (reading the Tuesday of St. James's
+  fast, by the rubric) and the Council of Nicaea on September 9. In the Advent weeks:
+  - the joined Mondays: Gennaro with Hakovik, Juliana with Abraham and Khoren or with
+    Indes, Ignatius with Theopemptus, and Abraham and Khoren with Asdvadzadour on
+    December 22;
+  - the Tuesdays after them: Cornelius, Menas, the Fathers of Egypt, Abgar;
+  - Gregory and Nicholas on November 25, Nicholas and Gregory on December 5, and Basil on
+    December 22.
+
+  Also John the Forerunner on the Saturday after the Fast of the Catechumens in sections
+  Բ and Գ (p560.034–035, p562.011–012). The engine already served each of these days as
+  printed, so no reading, name, id, `Source` or `Confidence` changes on any day to 9998 in
+  English, or of 2001–2027 in Armenian.
+  The rows' line ids are now in the `Services` items' `lines` on 1,967 days of 1924–2532
+  (87 of 2001–2027), and in IR-2's `Basis` entry on 1,010 of them (46).
+  `engine._SECOND_VOLUME_FEAST_CANONS` gains the 14 canons that head the new rows.
 - `docs/sources/reading-services.tsv`'s `rule` column, which holds the served basis, is
   `basis`, as in the other registers, and the register gains `rules` (the inferred rules a
   row rests on, which its `note` names; a psalm row's add IR-13 or IR-14 as its basis

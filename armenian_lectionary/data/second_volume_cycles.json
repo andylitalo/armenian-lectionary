@@ -10,6 +10,16 @@
    ],
    "leap": null
   },
+  "01-18": {
+   "common": null,
+   "leap": [
+    "FV",
+    "feast_of_the_birth_of_st_john_the_forerunner",
+    [
+     "feast_of_the_birth_of_st_john_the_forerunner"
+    ]
+   ]
+  },
   "01-19": {
    "common": [
     "FV",
@@ -183,9 +193,37 @@
    [
     "200_fathers_ephesus"
    ]
+  ],
+  "12-05": [
+   "FV",
+   "nicholas_wonderworker_the_bishop",
+   [
+    "nicholas_wonderworker_the_bishop",
+    "gregory_the_wonderworker"
+   ]
   ]
  },
  "03-23": {
+  "01-18": {
+   "common": [
+    "FV",
+    "feast_of_the_birth_of_st_john_the_forerunner",
+    [
+     "feast_of_the_birth_of_st_john_the_forerunner"
+    ]
+   ],
+   "leap": null
+  },
+  "01-19": {
+   "common": null,
+   "leap": [
+    "FV",
+    "feast_of_the_birth_of_st_john_the_forerunner",
+    [
+     "feast_of_the_birth_of_st_john_the_forerunner"
+    ]
+   ]
+  },
   "01-20": {
    "common": [
     "FV",
@@ -348,9 +386,40 @@
    [
     "200_fathers_ephesus"
    ]
+  ],
+  "12-01": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-02": [
+   "FV",
+   "cornelius_the_centurion_simeon",
+   [
+    "cornelius_the_centurion_simeon"
+   ]
+  ],
+  "12-22": [
+   "FV",
+   "abraham_and_khoren_moneyless_with_asdvadzadour",
+   [
+    "abraham_and_khoren_moneyless_with_asdvadzadour"
+   ]
   ]
  },
  "03-24": {
+  "01-19": {
+   "common": [
+    "FV",
+    "feast_of_the_birth_of_st_john_the_forerunner",
+    [
+     "feast_of_the_birth_of_st_john_the_forerunner"
+    ]
+   ],
+   "leap": null
+  },
   "01-20": {
    "common": null,
    "leap": [
@@ -523,6 +592,27 @@
    [
     "200_fathers_ephesus"
    ]
+  ],
+  "11-25": [
+   "FV",
+   "virgins_juliana_and_basilla_with_abraham_and_khoren",
+   [
+    "virgins_juliana_and_basilla_with_abraham_and_khoren"
+   ]
+  ],
+  "12-02": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-03": [
+   "FV",
+   "menas_hermogenes_eugraphus_and_poor_men",
+   [
+    "menas_hermogenes_eugraphus_and_poor_men"
+   ]
   ]
  },
  "03-25": {
@@ -633,6 +723,27 @@
    [
     "abraham_and_khoren_moneyless_with_asdvadzadour"
    ]
+  ],
+  "12-03": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-04": [
+   "FV",
+   "abgar_the_witness_and_king",
+   [
+    "abgar_the_witness_and_king"
+   ]
+  ],
+  "12-22": [
+   "FV",
+   "basil_gregory_sylvester_ephrem",
+   [
+    "basil_gregory_sylvester_ephrem"
+   ]
   ]
  },
  "03-26": {
@@ -702,6 +813,20 @@
     "200_fathers_ephesus"
    ]
   ],
+  "08-26": [
+   "FV",
+   "apostle_thomas",
+   [
+    "apostle_thomas"
+   ]
+  ],
+  "09-02": [
+   "FV",
+   "apostles_james_and_simon",
+   [
+    "apostles_james_and_simon"
+   ]
+  ],
   "09-04": [
    "As",
    "andrew_the_general",
@@ -721,6 +846,34 @@
    "abraham_and_khoren",
    [
     "abraham_and_khoren_moneyless_with_asdvadzadour"
+   ]
+  ],
+  "09-09": [
+   "FV",
+   "318_fathers_nicea",
+   [
+    "318_fathers_nicea"
+   ]
+  ],
+  "11-25": [
+   "FV",
+   "gregory_and_nicholas_wonderworkers",
+   [
+    "gregory_and_nicholas_wonderworkers"
+   ]
+  ],
+  "12-04": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-05": [
+   "FV",
+   "abgar_the_witness_and_king",
+   [
+    "abgar_the_witness_and_king"
    ]
   ]
  },
@@ -841,6 +994,20 @@
    [
     "abraham_and_khoren_moneyless_with_asdvadzadour"
    ]
+  ],
+  "12-05": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-06": [
+   "FV",
+   "abgar_the_witness_and_king",
+   [
+    "abgar_the_witness_and_king"
+   ]
   ]
  },
  "03-28": {
@@ -959,6 +1126,41 @@
    "abraham_and_khoren",
    [
     "abraham_and_khoren_moneyless_with_asdvadzadour"
+   ]
+  ],
+  "11-29": [
+   "FV",
+   "virgins_juliana_and_basilla_with_indes_domna_and_clericus",
+   [
+    "virgins_juliana_and_basilla_with_indes_domna_and_clericus"
+   ]
+  ],
+  "12-06": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-07": [
+   "FV",
+   "fathers_of_egypt_paul",
+   [
+    "fathers_of_egypt_paul"
+   ]
+  ],
+  "12-20": [
+   "FV",
+   "patriarchs_ignatius_the_bishop_and_companions",
+   [
+    "patriarchs_ignatius_the_bishop_and_companions"
+   ]
+  ],
+  "12-21": [
+   "FV",
+   "abgar_the_witness_and_king",
+   [
+    "abgar_the_witness_and_king"
    ]
   ]
  },
@@ -1108,6 +1310,14 @@
    [
     "200_fathers_ephesus"
    ]
+  ],
+  "12-05": [
+   "FV",
+   "nicholas_wonderworker_the_bishop",
+   [
+    "nicholas_wonderworker_the_bishop",
+    "gregory_the_wonderworker"
+   ]
   ]
  },
  "03-30": {
@@ -1244,6 +1454,27 @@
    [
     "200_fathers_ephesus"
    ]
+  ],
+  "12-01": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-02": [
+   "FV",
+   "cornelius_the_centurion_simeon",
+   [
+    "cornelius_the_centurion_simeon"
+   ]
+  ],
+  "12-22": [
+   "FV",
+   "abraham_and_khoren_moneyless_with_asdvadzadour",
+   [
+    "abraham_and_khoren_moneyless_with_asdvadzadour"
+   ]
   ]
  },
  "03-31": {
@@ -1371,6 +1602,27 @@
    "200_fathers_of",
    [
     "200_fathers_ephesus"
+   ]
+  ],
+  "11-25": [
+   "FV",
+   "virgins_juliana_and_basilla_with_abraham_and_khoren",
+   [
+    "virgins_juliana_and_basilla_with_abraham_and_khoren"
+   ]
+  ],
+  "12-02": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-03": [
+   "FV",
+   "menas_hermogenes_eugraphus_and_poor_men",
+   [
+    "menas_hermogenes_eugraphus_and_poor_men"
    ]
   ]
  },
@@ -1501,6 +1753,27 @@
    [
     "abraham_and_khoren_moneyless_with_asdvadzadour"
    ]
+  ],
+  "12-03": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-04": [
+   "FV",
+   "abgar_the_witness_and_king",
+   [
+    "abgar_the_witness_and_king"
+   ]
+  ],
+  "12-22": [
+   "FV",
+   "basil_gregory_sylvester_ephrem",
+   [
+    "basil_gregory_sylvester_ephrem"
+   ]
   ]
  },
  "04-02": {
@@ -1619,6 +1892,20 @@
     "200_fathers_ephesus"
    ]
   ],
+  "08-26": [
+   "FV",
+   "apostle_thomas",
+   [
+    "apostle_thomas"
+   ]
+  ],
+  "09-02": [
+   "FV",
+   "apostles_james_and_simon",
+   [
+    "apostles_james_and_simon"
+   ]
+  ],
   "09-04": [
    "As",
    "andrew_the_general",
@@ -1638,6 +1925,34 @@
    "abraham_and_khoren",
    [
     "abraham_and_khoren_moneyless_with_asdvadzadour"
+   ]
+  ],
+  "09-09": [
+   "FV",
+   "318_fathers_nicea",
+   [
+    "318_fathers_nicea"
+   ]
+  ],
+  "11-25": [
+   "FV",
+   "gregory_and_nicholas_wonderworkers",
+   [
+    "gregory_and_nicholas_wonderworkers"
+   ]
+  ],
+  "12-04": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-05": [
+   "FV",
+   "abgar_the_witness_and_king",
+   [
+    "abgar_the_witness_and_king"
    ]
   ]
  },
@@ -1795,6 +2110,20 @@
    "abraham_and_khoren",
    [
     "abraham_and_khoren_moneyless_with_asdvadzadour"
+   ]
+  ],
+  "12-05": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-06": [
+   "FV",
+   "abgar_the_witness_and_king",
+   [
+    "abgar_the_witness_and_king"
    ]
   ]
  },
@@ -1965,6 +2294,41 @@
    [
     "abraham_and_khoren_moneyless_with_asdvadzadour"
    ]
+  ],
+  "11-29": [
+   "FV",
+   "virgins_juliana_and_basilla_with_indes_domna_and_clericus",
+   [
+    "virgins_juliana_and_basilla_with_indes_domna_and_clericus"
+   ]
+  ],
+  "12-06": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-07": [
+   "FV",
+   "fathers_of_egypt_paul",
+   [
+    "fathers_of_egypt_paul"
+   ]
+  ],
+  "12-20": [
+   "FV",
+   "patriarchs_ignatius_the_bishop_and_companions",
+   [
+    "patriarchs_ignatius_the_bishop_and_companions"
+   ]
+  ],
+  "12-21": [
+   "FV",
+   "abgar_the_witness_and_king",
+   [
+    "abgar_the_witness_and_king"
+   ]
   ]
  },
  "04-05": {
@@ -2116,6 +2480,14 @@
    "200_fathers_of",
    [
     "200_fathers_ephesus"
+   ]
+  ],
+  "12-05": [
+   "FV",
+   "nicholas_wonderworker_the_bishop",
+   [
+    "nicholas_wonderworker_the_bishop",
+    "gregory_the_wonderworker"
    ]
   ]
  },
@@ -2295,6 +2667,27 @@
    "200_fathers_of",
    [
     "200_fathers_ephesus"
+   ]
+  ],
+  "12-01": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-02": [
+   "FV",
+   "cornelius_the_centurion_simeon",
+   [
+    "cornelius_the_centurion_simeon"
+   ]
+  ],
+  "12-22": [
+   "FV",
+   "abraham_and_khoren_moneyless_with_asdvadzadour",
+   [
+    "abraham_and_khoren_moneyless_with_asdvadzadour"
    ]
   ]
  },
@@ -2507,7 +2900,13 @@
    ]
   ],
   "11-25": {
-   "common": null,
+   "common": [
+    "FV",
+    "virgins_juliana_and_basilla_with_abraham_and_khoren",
+    [
+     "virgins_juliana_and_basilla_with_abraham_and_khoren"
+    ]
+   ],
    "leap": [
     "FV",
     "virgins_juliana_and_basilla",
@@ -2516,7 +2915,21 @@
     ],
     "IR-1"
    ]
-  }
+  },
+  "12-02": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-03": [
+   "FV",
+   "menas_hermogenes_eugraphus_and_poor_men",
+   [
+    "menas_hermogenes_eugraphus_and_poor_men"
+   ]
+  ]
  },
  "04-08": {
   "01-16": [
@@ -2699,6 +3112,27 @@
    "abraham_and_khoren",
    [
     "abraham_and_khoren_moneyless_with_asdvadzadour"
+   ]
+  ],
+  "12-03": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-04": [
+   "FV",
+   "abgar_the_witness_and_king",
+   [
+    "abgar_the_witness_and_king"
+   ]
+  ],
+  "12-22": [
+   "FV",
+   "basil_gregory_sylvester_ephrem",
+   [
+    "basil_gregory_sylvester_ephrem"
    ]
   ]
  },
@@ -2893,6 +3327,20 @@
    ],
    "leap": null
   },
+  "08-26": [
+   "FV",
+   "apostle_thomas",
+   [
+    "apostle_thomas"
+   ]
+  ],
+  "09-02": [
+   "FV",
+   "apostles_james_and_simon",
+   [
+    "apostles_james_and_simon"
+   ]
+  ],
   "09-04": [
    "As",
    "andrew_the_general",
@@ -2912,6 +3360,34 @@
    "abraham_and_khoren",
    [
     "abraham_and_khoren_moneyless_with_asdvadzadour"
+   ]
+  ],
+  "09-09": [
+   "FV",
+   "318_fathers_nicea",
+   [
+    "318_fathers_nicea"
+   ]
+  ],
+  "11-25": [
+   "FV",
+   "gregory_and_nicholas_wonderworkers",
+   [
+    "gregory_and_nicholas_wonderworkers"
+   ]
+  ],
+  "12-04": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-05": [
+   "FV",
+   "abgar_the_witness_and_king",
+   [
+    "abgar_the_witness_and_king"
    ]
   ]
  },
@@ -3103,6 +3579,20 @@
    "adrian_and_his",
    [
     "adrian_and_his_wife"
+   ]
+  ],
+  "12-05": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-06": [
+   "FV",
+   "abgar_the_witness_and_king",
+   [
+    "abgar_the_witness_and_king"
    ]
   ]
  },
@@ -3304,6 +3794,41 @@
    [
     "adrian_and_his_wife"
    ]
+  ],
+  "11-29": [
+   "FV",
+   "virgins_juliana_and_basilla_with_indes_domna_and_clericus",
+   [
+    "virgins_juliana_and_basilla_with_indes_domna_and_clericus"
+   ]
+  ],
+  "12-06": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-07": [
+   "FV",
+   "fathers_of_egypt_paul",
+   [
+    "fathers_of_egypt_paul"
+   ]
+  ],
+  "12-20": [
+   "FV",
+   "patriarchs_ignatius_the_bishop_and_companions",
+   [
+    "patriarchs_ignatius_the_bishop_and_companions"
+   ]
+  ],
+  "12-21": [
+   "FV",
+   "abgar_the_witness_and_king",
+   [
+    "abgar_the_witness_and_king"
+   ]
   ]
  },
  "04-12": {
@@ -3487,7 +4012,15 @@
      "gregory_the_theologian"
     ]
    ]
-  }
+  },
+  "12-05": [
+   "FV",
+   "nicholas_wonderworker_the_bishop",
+   [
+    "nicholas_wonderworker_the_bishop",
+    "gregory_the_wonderworker"
+   ]
+  ]
  },
  "04-13": {
   "01-15": {
@@ -3697,7 +4230,28 @@
      "voskian"
     ]
    ]
-  }
+  },
+  "12-01": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-02": [
+   "FV",
+   "cornelius_the_centurion_simeon",
+   [
+    "cornelius_the_centurion_simeon"
+   ]
+  ],
+  "12-22": [
+   "FV",
+   "abraham_and_khoren_moneyless_with_asdvadzadour",
+   [
+    "abraham_and_khoren_moneyless_with_asdvadzadour"
+   ]
+  ]
  },
  "04-14": {
   "01-15": {
@@ -3926,7 +4480,28 @@
     ]
    ],
    "leap": null
-  }
+  },
+  "11-25": [
+   "FV",
+   "virgins_juliana_and_basilla_with_abraham_and_khoren",
+   [
+    "virgins_juliana_and_basilla_with_abraham_and_khoren"
+   ]
+  ],
+  "12-02": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-03": [
+   "FV",
+   "menas_hermogenes_eugraphus_and_poor_men",
+   [
+    "menas_hermogenes_eugraphus_and_poor_men"
+   ]
+  ]
  },
  "04-15": {
   "01-16": [
@@ -4182,6 +4757,27 @@
    "abraham_and_khoren",
    [
     "abraham_and_khoren_moneyless_with_asdvadzadour"
+   ]
+  ],
+  "12-03": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-04": [
+   "FV",
+   "abgar_the_witness_and_king",
+   [
+    "abgar_the_witness_and_king"
+   ]
+  ],
+  "12-22": [
+   "FV",
+   "basil_gregory_sylvester_ephrem",
+   [
+    "basil_gregory_sylvester_ephrem"
    ]
   ]
  },
@@ -4449,6 +5045,20 @@
     "200_fathers_ephesus"
    ]
   ],
+  "08-26": [
+   "FV",
+   "apostle_thomas",
+   [
+    "apostle_thomas"
+   ]
+  ],
+  "09-02": [
+   "FV",
+   "apostles_james_and_simon",
+   [
+    "apostles_james_and_simon"
+   ]
+  ],
   "09-04": [
    "As",
    "andrew_the_general",
@@ -4468,6 +5078,34 @@
    "abraham_and_khoren",
    [
     "abraham_and_khoren_moneyless_with_asdvadzadour"
+   ]
+  ],
+  "09-09": [
+   "FV",
+   "318_fathers_nicea",
+   [
+    "318_fathers_nicea"
+   ]
+  ],
+  "11-25": [
+   "FV",
+   "gregory_and_nicholas_wonderworkers",
+   [
+    "gregory_and_nicholas_wonderworkers"
+   ]
+  ],
+  "12-04": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-05": [
+   "FV",
+   "abgar_the_witness_and_king",
+   [
+    "abgar_the_witness_and_king"
    ]
   ]
  },
@@ -4742,6 +5380,20 @@
    "abraham_and_khoren",
    [
     "abraham_and_khoren_moneyless_with_asdvadzadour"
+   ]
+  ],
+  "12-05": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-06": [
+   "FV",
+   "abgar_the_witness_and_king",
+   [
+    "abgar_the_witness_and_king"
    ]
   ]
  },
@@ -5035,6 +5687,41 @@
    "abraham_and_khoren",
    [
     "abraham_and_khoren_moneyless_with_asdvadzadour"
+   ]
+  ],
+  "11-29": [
+   "FV",
+   "virgins_juliana_and_basilla_with_indes_domna_and_clericus",
+   [
+    "virgins_juliana_and_basilla_with_indes_domna_and_clericus"
+   ]
+  ],
+  "12-06": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-07": [
+   "FV",
+   "fathers_of_egypt_paul",
+   [
+    "fathers_of_egypt_paul"
+   ]
+  ],
+  "12-20": [
+   "FV",
+   "patriarchs_ignatius_the_bishop_and_companions",
+   [
+    "patriarchs_ignatius_the_bishop_and_companions"
+   ]
+  ],
+  "12-21": [
+   "FV",
+   "abgar_the_witness_and_king",
+   [
+    "abgar_the_witness_and_king"
    ]
   ]
  },
@@ -5601,6 +6288,27 @@
    [
     "200_fathers_ephesus"
    ]
+  ],
+  "12-01": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-02": [
+   "FV",
+   "cornelius_the_centurion_simeon",
+   [
+    "cornelius_the_centurion_simeon"
+   ]
+  ],
+  "12-22": [
+   "FV",
+   "abraham_and_khoren_moneyless_with_asdvadzadour",
+   [
+    "abraham_and_khoren_moneyless_with_asdvadzadour"
+   ]
   ]
  },
  "04-21": {
@@ -5901,6 +6609,27 @@
    "200_fathers_of",
    [
     "200_fathers_ephesus"
+   ]
+  ],
+  "11-25": [
+   "FV",
+   "virgins_juliana_and_basilla_with_abraham_and_khoren",
+   [
+    "virgins_juliana_and_basilla_with_abraham_and_khoren"
+   ]
+  ],
+  "12-02": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-03": [
+   "FV",
+   "menas_hermogenes_eugraphus_and_poor_men",
+   [
+    "menas_hermogenes_eugraphus_and_poor_men"
    ]
   ]
  },
@@ -6246,6 +6975,27 @@
    [
     "abraham_and_khoren_moneyless_with_asdvadzadour"
    ]
+  ],
+  "12-03": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-04": [
+   "FV",
+   "abgar_the_witness_and_king",
+   [
+    "abgar_the_witness_and_king"
+   ]
+  ],
+  "12-22": [
+   "FV",
+   "basil_gregory_sylvester_ephrem",
+   [
+    "basil_gregory_sylvester_ephrem"
+   ]
   ]
  },
  "04-23": {
@@ -6566,6 +7316,20 @@
     "200_fathers_ephesus"
    ]
   ],
+  "08-26": [
+   "FV",
+   "apostle_thomas",
+   [
+    "apostle_thomas"
+   ]
+  ],
+  "09-02": [
+   "FV",
+   "apostles_james_and_simon",
+   [
+    "apostles_james_and_simon"
+   ]
+  ],
   "09-04": [
    "As",
    "andrew_the_general",
@@ -6585,6 +7349,34 @@
    "abraham_and_khoren",
    [
     "abraham_and_khoren_moneyless_with_asdvadzadour"
+   ]
+  ],
+  "09-09": [
+   "FV",
+   "318_fathers_nicea",
+   [
+    "318_fathers_nicea"
+   ]
+  ],
+  "11-25": [
+   "FV",
+   "gregory_and_nicholas_wonderworkers",
+   [
+    "gregory_and_nicholas_wonderworkers"
+   ]
+  ],
+  "12-04": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-05": [
+   "FV",
+   "abgar_the_witness_and_king",
+   [
+    "abgar_the_witness_and_king"
    ]
   ]
  },
@@ -6924,6 +7716,20 @@
    "abraham_and_khoren",
    [
     "abraham_and_khoren_moneyless_with_asdvadzadour"
+   ]
+  ],
+  "12-05": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-06": [
+   "FV",
+   "abgar_the_witness_and_king",
+   [
+    "abgar_the_witness_and_king"
    ]
   ]
  },
@@ -7283,6 +8089,41 @@
    "abraham_and_khoren",
    [
     "abraham_and_khoren_moneyless_with_asdvadzadour"
+   ]
+  ],
+  "11-29": [
+   "FV",
+   "virgins_juliana_and_basilla_with_indes_domna_and_clericus",
+   [
+    "virgins_juliana_and_basilla_with_indes_domna_and_clericus"
+   ]
+  ],
+  "12-06": [
+   "FV",
+   "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles",
+   [
+    "gennaro_the_bishop_and_mercurius_with_hakovik_and_themistocles"
+   ]
+  ],
+  "12-07": [
+   "FV",
+   "fathers_of_egypt_paul",
+   [
+    "fathers_of_egypt_paul"
+   ]
+  ],
+  "12-20": [
+   "FV",
+   "patriarchs_ignatius_the_bishop_and_companions",
+   [
+    "patriarchs_ignatius_the_bishop_and_companions"
+   ]
+  ],
+  "12-21": [
+   "FV",
+   "abgar_the_witness_and_king",
+   [
+    "abgar_the_witness_and_king"
    ]
   ]
  }
