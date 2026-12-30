@@ -9234,9 +9234,18 @@
     "service": "lamplighting"
    }
   ],
-  "Isaiah 8.5-10": [
+  "Isaiah 7.10-8.10": [
    {
     "basis": "rubric",
+    "correction": {
+     "as_printed": "Isaiah 8.5-10",
+     "how": "misprint",
+     "lines": [
+      "p469.091-092"
+     ],
+     "ref": "docs/verification/tonatsooyts-errata.md#1-misprints-in-a-citation",
+     "status": "printed"
+    },
     "hour": null,
     "lines": [
      "p469.091-092",
@@ -28429,7 +28438,7 @@
     "thirtieth_day_of_great_lent"
    ],
    "at": [
-    "Isaiah 8.5-10",
+    "Isaiah 7.10-8.10",
     0
    ],
    "basis": "rubric",
