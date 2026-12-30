@@ -536,7 +536,8 @@ where the day has no morning Gospel of the Տօնացոյց's and is not a domin
 served).** A second uncited Gospel on the same day, apart from the Myrrhbearers'. It is a
 reading the print names without a citation, not a disagreement: no source cites the
 passage, and none contradicts the print (maintainer, 2026-12-29). Serving it, by the tone,
-comes after 3.1.0 (#85).
+comes after 3.1.0 (#85). Its psalm «Նշանեցաւ» (p466.040) waits with it: `psalm-cues.tsv`
+declines it until the Gospel is served (maintainer, 2026-12-29).
 - **Print.** After the Kanonaglukh, the night office reads «Այսօր անճառ», the psalm
   «Նշանեցաւ» and «Աւետարան Խաչելութեան», "the Gospel of the Crucifixion", then a song and
   the Hogwots. The «զի» clause after them gives the reason for the song and the Hogwots: in

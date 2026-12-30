@@ -27235,27 +27235,6 @@
     "Isaiah 58.1-14",
     0
    ],
-   "basis": "default",
-   "lines": [
-    "p466.040",
-    "p466.016"
-   ],
-   "part": null,
-   "psalm": "p466.040#1",
-   "rules": [
-    "IR-14"
-   ],
-   "service": "midday",
-   "where": "before"
-  },
-  {
-   "any": [
-    "eve_of_great_lent"
-   ],
-   "at": [
-    "Isaiah 58.1-14",
-    0
-   ],
    "basis": "rubric",
    "lines": [
     "p466.060",
