@@ -258,6 +258,7 @@ wording variant is not a difference. The comparison goes through our ids, not te
 
 The count of days whose observances differ comes with the matcher; it was not swept for this
 doc.
+The matcher's draft register, for review, and its count: [`../verification/see-observance-names.md`](../verification/see-observance-names.md).
 
 ### Size
 
