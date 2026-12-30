@@ -1,6 +1,6 @@
 {
 "meta": {
-"source": "main bf1e13d (3.0.0 with the psalms and office Gospels), before #81",
+"source": "main bf1e13d (3.0.0 with the psalms and office Gospels), before #81, re-recorded with p466.040 declined (#176)",
 "digest": "per year: sha256 of the lines 'YYYY-MM-DD<TAB>h<LF>', h the first 20 hex digits of the sha256 of json.dumps(response, ensure_ascii=False) with Version, Basis, the entries' correction and the items' status, rules and lines removed"
 },
 "en": {

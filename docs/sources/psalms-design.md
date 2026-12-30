@@ -561,7 +561,7 @@ rule, which adds no psalm.
 | `docs/sources/psalm-cues.tsv` | One row per (printed cue, psalm), and one per marker that is no cue (`check` `declined`, with the reason). Columns: [`docs/README.md`, Register columns](../README.md#register-columns). 896 rows: 644 `auto`, 139 `decided`, 9 `review`, 104 `declined`, none `doubtful`. The 792 served are 579 `verse`, 2 `part` and 211 `whole`; 661 psalms and 131 Մեսեդի. |
 | `docs/sources/reading-services.tsv` | Its psalm rows (`item` `psalm`), beside the reading rows, so a psalm's service, part, hour and rubric come from the same rules (#88's comment). `at` gives the reading row of the psalm's day and service it is sung by: `before LINE` (the first reading after the cue) or `after LINE` (none follows: the last before it), `LINE` a reading row's line or `RUBRIC of LINE` for a reading a rubric reads again. 776 rows: 738 `rubric`, 21 `office_items`, 8 `carried`, 7 `reread`, 1 `default`, 1 `inferred`. 761 of the 792 served cues are placed; the other 31 are `UNPLACED` (§5). |
 | `armenian_lectionary/data/psalm_cues.json` | The served entries by id (`psalms`: ranges, `printed`, `mid_verse`, alignment per language, kind, extent and cue) and IR-9's weekday psalms (`ir9`: the day-id prefix and the Advent fast's row for each weekday). |
-| `armenian_lectionary/data/reading_services.json` | `psalms`, beside the reading rules, in printed order: `{psalm, service, part, basis, at: [citation, nth], where}`, `psalm` an entry id of `psalm_cues.json`, `at` the served citation of the entry it is sung by and its occurrence among the day's entries, `where` `before` or `after` it, and the conditions (`any`, `all`, `none` on `ObservanceIds`) that pick out the kinds of day that sing it. 805 placements of 758 entries: a cue placed only on printed days no kind of day is paired with is sung on no day. |
+| `armenian_lectionary/data/reading_services.json` | `psalms`, beside the reading rules, in printed order: `{psalm, service, part, basis, at: [citation, nth], where}`, `psalm` an entry id of `psalm_cues.json`, `at` the served citation of the entry it is sung by and its occurrence among the day's entries, `where` `before` or `after` it, and the conditions (`any`, `all`, `none` on `ObservanceIds`) that pick out the kinds of day that sing it. 804 placements of 757 entries: a cue placed only on printed days no kind of day is paired with is sung on no day. |
 
 #88's decision 4 holds: the psalm comes from the paired printed day and its own printed
 line, not from the readings. The readings only pick the printed day, as they do for
@@ -598,7 +598,8 @@ rule's number, not the print's.
 - **`TestTheRegister`:** the columns, every `check` known and no `doubtful` row (`DOUBTFUL`
   is empty), unique ids, no Ճաշոց text in the register, every served row with a citation and
   its alignments, the projection current, and (with the book text) the draft reproducing it.
-  A cue that is no psalm the service sings is a `declined` row with its reason.
+  A cue that is no psalm the service sings, or a cue held back until the reading it is
+  sung with is served (`DECLINED_CUES`), is a `declined` row with its reason.
 - **`TestWhereTheyAreSung`:** every psalm row is a served cue and names `before` or `after`,
   every placement names an entry, the 31 unplaced cues are exactly `UNPLACED`, and every
   psalm row of a paired printed day is sung.

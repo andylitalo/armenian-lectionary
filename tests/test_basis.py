@@ -13,7 +13,7 @@ parallel: the shape, the status rule, one case per rule, every inferred-rule day
 rule of an item named in ``Basis``, the Healing Gospel's IR-32, each case's ``days`` (and
 that a case a finder yields is served on its finder's days only, in both languages), and
 that dropping ``Basis`` and the new keys gives the responses ``main`` served before the
-build (``tests/data/basis_prebuild_digests.json``). ``TestThinInstalls`` and
+build, re-recorded with p466.040 declined (#176; ``tests/data/basis_prebuild_digests.json``). ``TestThinInstalls`` and
 ``TestTheDays`` pin the degraded installs and the design's five days.
 
 The pre-build digests are a record of 3.1.0's other changes too: a change that alters what

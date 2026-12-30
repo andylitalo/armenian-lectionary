@@ -140,9 +140,11 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   `non_scripture_readings.json`, `office_gospels.json` and `psalm_cues.json` carry each
   item's `rules`, `lines` and correction.
 - The Bun Barekendan no longer sings Ps 4:7-8 «Նշանեցաւ» (p466.040) at the head of its
-  Midday (609 days, 27). The print sings it in the night office, before the uncited Gospel
-  of the Crucifixion (p466.039–043), which is not served; with no night reading to be sung
-  with, it had fallen to the Midday by IR-14's default. `psalm-cues.tsv` declines it
+  Midday (609 days, 27). The print gives it before the uncited Gospel of the Crucifixion
+  (p466.039–043), which is not served, and names no service there; the night office is
+  inferred from the Kanonaglukh before it (p466.020) and the Blessing «Ահ.» after it
+  (p466.044). With no night reading to be sung with, it had fallen to the Midday by
+  IR-14's default. `psalm-cues.tsv` declines it
   (`psalms.DECLINED_CUES`) until that Gospel is served with it, after 3.1.0 (#85). IR-14
   is now on 7,051 items (315) on 2,612 days (117).
 
