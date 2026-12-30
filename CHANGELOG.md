@@ -178,6 +178,19 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   Barekendan's Isaiah 61.10–62.9, 2 Timothy 2.15–26 and John 6.15–21 at Midday, `Source`
   `generative-composite`, `Confidence` `inferred-rule`, with IR-4's `Note` and `Basis`
   case `IR-4.seventh-day-on-barekendan`. 56 days, the first 2600-01-12; none in 1924–2532.
+- **Nine more printed pre-Lent cohort rows are in the Second Volume laydown**
+  (maintainer, 2026-12-30): Sargis joined to the Atomians on their Monday in sections Ա,
+  Բ and Գ (p557.026–029, p560.038–041, p562.015–018), the Atomians with Mark in Ճ and Մ
+  (p597.046–048, p599.042–043), the Ghevondians on Mark's Monday in Ճ (p597.049), the
+  Atomians with the Sukiasians in Պ and Ջ (p613.004, p615.033–035), and Sahak on January 31
+  in Ն (p603.064–066). The engine already served each of these days as printed, so no
+  reading, name or id changes on any day to 9998. The rows' line ids are now in the day's
+  `Basis` and its `Services` items' `lines`, on 139 days of 1924–2532 (10 of 2001–2027);
+  `Source` becomes `second-volume-cycle`, with its `Note`, where the year type has no
+  cached year: January 19 with Easter March 22 and January 21 with Easter March 24 (6 days
+  of 1924–2532), February 15 in a leap year with Easter April 16 (6; the first
+  2028-02-15), and, past 2532, January 20 with Easter March 22 in a leap year or March 23
+  in a common one. `engine._SECOND_VOLUME_FEAST_CANONS` gains `ghevond` (p465.042–057).
 - `docs/sources/reading-services.tsv`'s `rule` column, which holds the served basis, is
   `basis`, as in the other registers, and the register gains `rules` (the inferred rules a
   row rests on, which its `note` names; a psalm row's add IR-13 or IR-14 as its basis

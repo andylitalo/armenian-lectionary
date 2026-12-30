@@ -301,6 +301,29 @@ Served as printed in the 23 Easter-April-19 years of 1924–2532; the table keep
 Nicholas-first correction for the other four (`docs/sources/inferred-rules.md`, "IR-2
 applied to December 5").
 
+Added 2026-12-30 (maintainer): nine rows of the pre-Lent cohort that the engine already
+served as printed (`verification-verify-prelent.md`, `verification-verify-presentation-eve.md`),
+laid down so that their lines are cited. Each was re-read on the book-wide text and the
+draft. Ghevond heads a row, so `engine._SECOND_VOLUME_FEAST_CANONS` holds his canon
+(p465.042–057, the cohort's readings). No reading, name or id changes on any day of
+1924–9998. The rows' lines are in `Basis` and the `Services` items' `lines` on 1,820 days
+of 1924–9998 (139 of 1924–2532, 10 of 2001–2027), on 17 dates of 15 year types; on the
+Ghevondians' and Sahak's days only the items' `lines` change (no `Basis` entry cites a
+row there). Where the year type has no cached year, the tier of 6.4 now serves the row and
+the day's `Source` becomes `second-volume-cycle` (marked * below).
+
+| Row | Lines | Year types (dates) | Days 1924–9998 (1924–2532) |
+|---|---|---|---|
+| Ա Jan 19 Mon: Sargis, — and the Atomians | p557.026–029 | Mar 22* | 29 (4) |
+| Բ Jan 20 Mon: Sargis, — and the Atomians | p560.038–041 | Mar 22 leap*, Mar 23* | 56 (0) |
+| Գ Jan 21 Mon: Sargis, — and the Atomians | p562.015–018 | Mar 23 leap, Mar 24* | 111 (7) |
+| Ճ Feb 6 Mon: Atomians, — and Mark | p597.046–048 | Apr 8 leap, Apr 9 | 281 (22) |
+| Ճ Feb 13 Mon: the Ghevondians, on Mark's Monday | p597.049 | Apr 8 leap, Apr 9 | 281 (22) |
+| Մ Feb 7 Mon: Atomians, — and Mark | p599.042–043 | Apr 9 leap, Apr 10 | 269 (22) |
+| Պ Feb 13 Mon: Atomians, — and the Sukiasians | p613.004 | Apr 15 leap, Apr 16 | 277 (23) |
+| Ջ Feb 15 Tue: Atomians, — and the Sukiasians | p615.033–035 | Apr 16 leap*, Apr 17 | 258 (21) |
+| Ն Jan 31 Sat: Sahak | p603.064–066 | Apr 11 leap, Apr 12 | 258 (18) |
+
 | Row | Days in 2001–2532 | Readings | Changed |
 |---|--:|---|---|
 | Ա Feb 21: Cyril, — and the patriarchs John | 4 | Cyril's (p468.030–043) | name and readings |
@@ -353,9 +376,10 @@ Year-types the cache has seen keep the table untouched, so "0 wrong table hits" 
 weakened: no day of 2001–2027 changes. In all, 618 days of 2028–2532 changed.
 
 Not done: the laydown was not extended to every printed row (about 1,800 more, most of
-them Sundays and fixed feasts that need no rule). It holds the saint pools and the twelve
-rows of 6.3. The survey behind 6.3 compared some forty non-pool feasts by name and did not
-compare a leap year's January and February; a transfer outside that survey would still be
+them Sundays and fixed feasts that need no rule). It holds the saint pools and the rows
+of 6.3 (twelve, then December 5 and the nine cohort rows of 2026-12-30). The survey
+behind 6.3 compared some forty non-pool feasts by name and did not compare a leap year's
+January and February; a transfer outside that survey would still be
 served from the table. Two leap pairs with a cached year (ԷԶ, 2016; ԻԺ, 2024) are not
 touched by this tier, so their IR-1 days are served as before: July 23 and 30 by the cycle
 tier as `source-derived`, January 18 by the table.
