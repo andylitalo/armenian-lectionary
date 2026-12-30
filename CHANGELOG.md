@@ -131,11 +131,12 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   2017–2018 (fast marks only), and in the 131 other years of 1924–2532 whose year type
   (Easter's date and leap year) a held edition has, read from the nearest such edition:
   143 years in all. Only the calendar's Liturgy list is read (not a rite's or the
-  evening's readings); a listed reading the default reads at a later office moves to
-  Midday. Over 1924–2532 it changes the readings on 1,243 days (111 in the held years),
-  only where they are read on 1,696 (130), and a fast mark on 165 (15: Lazarus Saturday
-  and 2013-02-14); it drops 1,423 readings (131) and moves 3,268 (248). Observance names do
-  not change. The response gains `See`, a `Basis` entry of `kind` `calendar` on every day,
+  evening's readings); a list that is the whole day's readings of several offices in
+  their order (Eastertide, Great Thursday) is read for its Midday part only, the other
+  offices staying the print's; elsewhere a listed reading the default reads at a later
+  office moves to Midday. Over 1924–2532 it changes the readings on 1,243 days (111 in
+  the held years) and a fast mark on 165 (15: Lazarus Saturday and 2013-02-14), and drops
+  1,423 readings (131). Observance names do not change. The response gains `See`, a `Basis` entry of `kind` `calendar` on every day,
   items with `basis` and `status` `calendar`, `Source` `oratsoyts` with a `Note` on a day
   whose readings changed, and `correction.how` `calendar-misprint` on a reading the
   calendar misprints in its own year. `antelias`, its alias `cilicia`, and

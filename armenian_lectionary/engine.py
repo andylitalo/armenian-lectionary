@@ -26,7 +26,7 @@ import hashlib
 import json
 import os
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace as _replace
 from typing import Optional
 
 from . import alignment as _alignment
@@ -4154,7 +4154,59 @@ class _SeeDay:
     changes: list
     classes: list
     omitted: list
-    moved: list = None               # readings moved to Midday from a later office
+    unserved: list = None            # the see's spans for another office's readings
+
+def _see_whole_day(items: tuple, services: list, printed: list) -> Optional[tuple]:
+    """Where a calendar's list is the whole day's readings (option B, the maintainer,
+    2026-12-30), ``(a, b)``: ``items[a:b]`` is its Midday part, and the items before and
+    after it are the earlier and the later offices' readings, left to the print. Else None.
+
+    The list is a whole day when its items with a ``serve`` split into three consecutive
+    runs: first, each a reading the default reads at an office before the Midday, the
+    offices in the day's order (non-decreasing); then the Midday part, non-empty, each a
+    reading the default reads at Midday or one it does not read at all; then, each a
+    reading the default reads at an office after the Midday, again in the day's order; and
+    at least one item outside the Midday part. Every group of ``Services`` is an office
+    here, a rite's too (Great Thursday's list runs morning, absolution, Liturgy; the draft
+    lists a rite's own readings only where they are printed in such a run). An item is
+    placed by its ``default`` (the default's citation it is or replaces), so a see span for
+    another office's reading belongs to that office. A list that names a later office's
+    reading among the Liturgy's own is not a whole day (the reading moves)."""
+    ids = [g["id"] for g in services]
+    if "midday" not in ids:
+        return None
+    m = ids.index("midday")
+    where: dict = {}
+    for n, g in enumerate(services):
+        for it in g["items"]:
+            if it["type"] == "reading":
+                where.setdefault(printed[it["index"]], set()).add(n)
+    pos = [k for k, it in enumerate(items) if it.serve]
+    cands = [where.get(items[k].default) or {m} for k in pos]
+    n, a, cur = len(cands), 0, -1
+    while a < n and m not in cands[a]:
+        nxt = [x for x in cands[a] if cur <= x < m]
+        if not nxt:
+            return None
+        cur, a = min(nxt), a + 1
+    b = a
+    while b < n and m in cands[b]:
+        b += 1
+    if b == a or (a == 0 and b == n):
+        return None
+    cur = m
+    for k in range(b, n):
+        nxt = [x for x in cands[k] if x > m and x >= cur]
+        if not nxt:
+            return None
+        cur = min(nxt)
+    # Back to positions in ``items``: a piece with no ``serve`` goes with what follows it.
+    start = pos[a] if a < n else len(items)
+    end = pos[b] if b < n else len(items)
+    if a and pos[a - 1] >= start:
+        return None
+    return start, end
+
 
 # The offices a reading the calendar lists at the Liturgy is moved from, where the default
 # reads it later in the day; never a rite's own readings (the draft does not list them).
@@ -4293,16 +4345,27 @@ def _see_midday(services: list, printed: list, day, read) -> Optional[tuple]:
 def _serve_see(result: dict, read, printed: list, corrections: list,
                language: str) -> tuple:
     """Apply the calendar's day to ``result``, in place: its fast mark to ``Observances``,
-    its Liturgy list to the ``midday`` group and to ``ReadingsList`` (a reading only the
-    default's Midday read and the calendar drops leaves the list; a new one joins it at the
-    end). Returns ``(printed, corrections, _SeeDay)``, the print-form citations and the
-    corrections of the readings now served. On a day the calendar's list holds a misprint
-    the record gives no meant reading for, the default is served."""
+    its Liturgy list to the ``midday`` group and to ``ReadingsList``. Where the list is the
+    whole day's (``_see_whole_day``), only its Midday part is read, the other offices stay
+    the print's, and a see span for one of their readings is ``unserved``. A listed reading
+    the default reads only at a later office moves to Midday. A reading only the default's
+    Midday read and the calendar drops leaves the list; one read in place of the default's
+    takes its position, and a new one joins the end. Returns ``(printed, corrections,
+    _SeeDay)``, the print-form citations and the corrections of the readings now served. On
+    a day the calendar's list holds a misprint the record gives no meant reading for, the
+    default is served."""
     day = read.day
     out = _SeeDay(read, [], [], [], [])
     if day is None:
         return printed, corrections, out
     held = read.status == "held"
+    if day.items and not day.unresolved:
+        whole = _see_whole_day(day.items, result["Services"], printed)
+        if whole is not None:
+            a, b = whole
+            out.unserved = [i.serve for i in day.items[:a] + day.items[b:]
+                            if i.serve and i.serve != i.default]
+            day = _replace(day, items=day.items[a:b])
     # A misprint is the held edition's printing: a projected year serves what is meant and
     # names no misprint class (decision 4).
     out.classes = list(dict.fromkeys(
@@ -4356,7 +4419,6 @@ def _serve_see(result: dict, read, printed: list, corrections: list,
         moved = [it for it in g["items"] if it["type"] == "reading"
                  and it["index"] in after and it["index"] not in earlier]
         if moved:
-            out.moved += [printed[it["index"]] for it in moved]
             g["items"] = [it for it in g["items"] if not any(it is m for m in moved)]
     # A default reading the calendar reads otherwise (its span) is replaced, not dropped.
     replaced = {it.default for it in day.items if it.serve and it.default != it.serve}
@@ -4405,6 +4467,8 @@ def _see_entry(see_day) -> dict:
                   "classes": list(see_day.classes)})
     if see_day.omitted:
         entry["omitted"] = list(see_day.omitted)
+    if see_day.unserved:
+        entry["unserved"] = list(see_day.unserved)
     return entry
 
 

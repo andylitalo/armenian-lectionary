@@ -6,6 +6,7 @@ The register (``docs/sources/oratsoyts-serve.tsv``) and its projection
 (``armenian_lectionary/data/see_overrides.json``) are committed, so these need no cache.
 The publishers' text is not: the parser and detector tests use synthetic calendars.
 """
+import dataclasses
 import datetime
 import os
 import sys
@@ -183,19 +184,65 @@ class TestHeldDay(unittest.TestCase):
                 self.assertEqual(midday & washing, set())
         self.assertNotIn("1 Kings 7.40-51", c(D(2015, 4, 2), see=SEE)["ReadingsList"])
 
-    def test_a_later_offices_reading_moves_to_midday(self):
-        d = D(2013, 4, 13)                 # Eastertide: the list holds the evening's pair
-        plain, r = c(d), c(d, see=SEE)
-        cites = lambda res, g: [res["ReadingsRefs"][it["index"]]["printed"]
-                                for it in readings_at(res, g)]
-        self.assertEqual(cites(plain, "evening"), ["Matthew 7.1-8.17", "Mark 2.23-3.5"])
-        self.assertEqual(cites(r, "midday"), [
-            "Luke 6.1-11", "Acts 9.1-22", "1 Peter 1.13-25", "John 2.12-22",
-            "Matthew 7.1-8.17", "Mark 2.23-3.5"])
-        self.assertEqual(cites(r, "evening"), [])
-        self.assertEqual(cites(r, "morning"), ["Luke 6.1-11"])   # an earlier office repeats
-        self.assertEqual(r["ReadingsList"], plain["ReadingsList"])
-        self.assertEqual(calendar_entry(r)["changes"], ["services"])
+    def test_a_whole_days_list_governs_only_its_midday(self):
+        # Option B (2026-12-30): Eastertide lists the morning Gospel, the Liturgy's readings
+        # and the evening's; Great Thursday morning, (absolution,) Liturgy; the Second
+        # Sunday of Lent the morning Gospel and the Liturgy. The other offices stay the
+        # print's: no repeat at Midday, no move.
+        for d in (D(2013, 4, 13), D(2024, 4, 27), D(2015, 4, 2), D(2019, 4, 18),
+                  D(2019, 3, 10)):
+            with self.subTest(d=d):
+                plain, r = c(d), c(d, see=SEE)
+                self.assertEqual((r["ReadingsList"], r["Services"]),
+                                 (plain["ReadingsList"], plain["Services"]))
+                self.assertEqual(calendar_entry(r)["changes"], [])
+        # Lazarus Saturday 2013: the list's Wisdom 10.9-20 is the morning's; its Midday
+        # part (1 Thessalonians, John) drops the Midday's Proverbs 14.27-35.
+        r = c(D(2013, 3, 23), see=SEE)
+        cites = [r["ReadingsRefs"][it["index"]]["printed"] for it in readings_at(r, "midday")]
+        self.assertEqual(cites, ["1 Thessalonians 4.12-17", "John 11.55-12.11"])
+        self.assertEqual(calendar_entry(r)["omitted"], ["Proverbs 14.27-35"])
+
+    def test_a_list_of_one_offices_readings_is_the_liturgys(self):
+        # September 8: the feast's readings alone, which the default reads at the morning
+        # office; no Midday part, so not a whole day (decision 4: the see is followed).
+        r = c(D(2027, 9, 8), see=SEE)
+        cites = [r["ReadingsRefs"][it["index"]]["printed"] for it in readings_at(r, "midday")]
+        self.assertEqual(cites, ["Proverbs 31.29-31", "Isaiah 61.9", "Galatians 3.24-29",
+                                 "Matthew 1.1-17"])
+
+    def test_the_whole_day_test(self):
+        item = lambda serve, default=None: sees.Item(serve, serve, default or serve, "")
+        services = [{"id": i, "items": [{"type": "reading", "index": k} for k in ks]}
+                    for i, ks in (("morning", [0]), ("midday", [1, 2, 3]),
+                                  ("evening", [4, 5]))]
+        printed = ["M", "A", "B", "C", "E1", "E2"]
+        whole = lambda names: engine._see_whole_day(tuple(item(*n) for n in names),
+                                                    services, printed)
+        self.assertEqual(whole([("M",), ("A",), ("B",), ("C",), ("E1",), ("E2",)]), (1, 4))
+        self.assertEqual(whole([("M",), ("A",), ("B",)]), (1, 3))
+        # A see span for an evening reading belongs to the evening: left to the print.
+        self.assertEqual(whole([("A",), ("C",), ("X", "E2")]), (0, 2))
+        # A new reading belongs to the Midday part.
+        self.assertEqual(whole([("M",), ("A",), ("N", "")]), (1, 3))
+        # Not a whole day: the Midday's alone, one office's alone, out of the day's
+        # order, or a later office's reading among the Liturgy's (it moves).
+        self.assertIsNone(whole([("A",), ("B",), ("C",)]))
+        self.assertIsNone(whole([("M",)]))
+        self.assertIsNone(whole([("E1",), ("A",)]))
+        self.assertIsNone(whole([("A",), ("E1",), ("B",)]))
+
+    def test_a_see_span_for_another_office_is_unserved(self):
+        read = engine._SEES.read(SEE, D(2013, 4, 13), engine._year_type(2013))
+        day = read.day
+        mark = sees.Item("Mark 2.23-3.6", "Mark 2.23-3.6", "Mark 2.23-3.5", "practice")
+        items = tuple(mark if i.serve == "Mark 2.23-3.5" else i for i in day.items)
+        fake = dataclasses.replace(read, day=sees.Day(items=items))
+        plain = c(D(2013, 4, 13))
+        r = engine._serve_see(plain, fake, [x["printed"] for x in plain["ReadingsRefs"]],
+                              [None] * len(plain["ReadingsRefs"]), "en")[2]
+        self.assertEqual((r.changes, r.unserved), ([], ["Mark 2.23-3.6"]))
+        self.assertEqual(engine._see_entry(r)["unserved"], ["Mark 2.23-3.6"])
 
     def test_a_reading_in_place_of_the_defaults_takes_its_place(self):
         for d, order in ((D(2027, 6, 6), ["Isaiah 1.2-15", "Romans 6.12-23", "Matthew 12.1-8"]),
@@ -327,7 +374,12 @@ class TestHeldYears(unittest.TestCase):
                     if not read.printed or day is None or not day.items or day.unresolved:
                         self.assertEqual(r["ReadingsList"], plain["ReadingsList"])
                         continue
-                    listed = [i.serve for i in day.items if i.serve]
+                    items = day.items
+                    whole = engine._see_whole_day(
+                        items, plain["Services"], [x["printed"] for x in plain["ReadingsRefs"]])
+                    if whole:                # only the Midday part of a whole day's list
+                        items = items[whole[0]:whole[1]]
+                    listed = [i.serve for i in items if i.serve]
                     served = [r["ReadingsRefs"][it["index"]]["printed"]
                               for it in readings_at(r, "midday")]
                     if not readings_at(plain, "midday") and not served:

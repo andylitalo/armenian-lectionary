@@ -575,7 +575,7 @@ collated.
 3. **Only the Liturgy's list is read.** A calendar day can print the readings of several
    offices. The draft (`dev/oratsoyts_serve.blocks`) keeps the Liturgy's block and cuts:
    - a rite's group («Կարգ Խաչելութեան», «Կարգ Թաղման», «Կարգ Ոտնլուայի»: Great Friday
-     and Great Thursday, 2019–2027);
+     and Great Thursday in the labelled editions, 2019–2020 and 2022–2027);
    - an inline run after «Յերեկոյին» (Great Monday to Wednesday 2013 and 2014), unless
      what it reads is the default's Midday (the cue is a hymn's there: 2015-04-25,
      2016-05-01);
@@ -584,14 +584,36 @@ collated.
      absolution's with it).
    The engine makes no Midday of readings the day reads elsewhere (January 5 and Holy
    Saturday: the list is the lamplighting Liturgy's own readings, read there).
-4. **A later office's reading is moved** (the maintainer, 2026-12-29). Where the Liturgy
-   list names a reading the default reads only at a later office of the day (`evening`,
-   `prefeast`), it is served at Midday in the calendar's order and taken out of that
-   office. One an earlier office reads is read again (decision 10). In the held years this
-   moves 248 readings on 124 days, all in Eastertide, whose lists hold the evening's
-   Gospel pair (2013-04-13: Matthew 7.1-8.17 and Mark 2.23-3.5). 160 days repeat an
-   earlier office's reading, mostly Eastertide's morning Gospel (130 days, one each) and
-   the feasts whose list holds their morning's (September 8, November 21, December 9).
+4. **A whole day's list governs only its Midday** (option B, the maintainer, 2026-12-30).
+   Some lists are the day's readings of several offices in their order under one heading:
+   Eastertide's morning Gospel, the Liturgy's readings and the evening's Gospel pair;
+   Great Thursday's morning Gospel, (absolution,) Liturgy; the morning Gospel and the
+   Liturgy on some Sundays. `engine._see_whole_day` reads such a list as the whole day.
+   The test: the list's citations split into three consecutive runs, (1) readings the
+   default reads at offices before the Midday, the offices in the day's order, (2) the
+   Midday part, non-empty, of readings the default reads at Midday or does not read at
+   all, (3) readings the default reads at offices after the Midday, in the day's order,
+   with at least one citation outside the Midday part. Each citation is placed by the
+   default's reading it is or replaces, and every group of `Services` is an office, a
+   rite's too. Only the Midday part is read (replace, drop and add as usual); the other
+   offices stay the print's, with no repeat at Midday and no move. A see span for another
+   office's reading in such a run is not served and is listed in the calendar entry's
+   `unserved` (none in the held editions). 133 held days are whole-day lists (1,723 held
+   and projected): 111 Eastertide days of morning, Liturgy and evening, 10 of morning,
+   Liturgy and the evening's pair without the Passion Gospel, 3 Second Palm Sundays, 3
+   Great Thursdays (2015, 2019, 2020), 3 Sundays of morning and Liturgy (2015-05-17, the
+   Second Sunday of Lent 2019 and 2020) and Lazarus Saturday 2013 to 2015, whose Wisdom
+   10.9-20 is the morning's: its Midday part (1 Thessalonians 4.12-17, John 11.55-12.11)
+   drops the Midday's Proverbs 14.27-35.
+
+   Outside a whole day, a listed reading the default reads only at a later office
+   (`evening`, `prefeast`) moves to Midday and leaves that office (the maintainer,
+   2026-12-29), and one an earlier office reads is read again (decision 10). After B no
+   held day moves a reading, and 27 repeat an earlier office's: September 8 (11 days),
+   November 21 (7), April 7 (4) and December 9 (4), whose list is the feast's readings
+   alone, which the default reads at the morning office (decision 4), and 2013-04-07, whose
+   list is the Annunciation's 2 Corinthians 6.16-7.1 and Luke 1.26-38. None is a whole
+   day: each list holds one office's readings, with no Midday part.
 5. **A reading in place of the default's takes its place** in `ReadingsList`, after it
    where the default's is still read; only a new reading is appended (2027-06-06: Isaiah
    1.2-15, Romans 6.12-23, Matthew 12.1-8).
@@ -614,18 +636,22 @@ collated.
    twelve editions with readings (143 years, section 8); their fast marks serve in their own
    years.
 10. **The size, measured** (section 3, Size; `python dev/oratsoyts_serve.py --counts`). Held
-   years: 1,503 printed days, 111 change readings and 130 only services (estimated 115 and
-   171, which counted the rite and evening lists); 55 are printed days whose list holds a
-   misprint, served as the default; 131 clear drops; 124 days move 248 readings from a
-   later office; 15 fast marks with 2017–2018. Held and projected: 1,243 readings, 1,696
-   services only, 513 misprint days, 1,423 clear drops, 1,634 days moving 3,268 readings,
-   165 fast marks (163 and the two fast-only years).
+   years: 1,503 printed days, 111 change readings and none only services (estimated 115
+   and 171, which counted the rite and evening lists and the repeats B leaves to the
+   print); 60 are printed days whose list holds a misprint, served as the default; 1,332
+   unchanged; 131 clear drops; no reading moved; 15 fast marks with 2017–2018. Held and
+   projected: 1,243 readings, 578 misprint days, 16,014 unchanged, 1,423 clear drops, 165
+   fast marks (163 and the two fast-only years).
 11. **`cilicia` is refused** with `antelias`, which is not served yet (section 7's test asks
    for the alias to be accepted once Antelias ships).
 12. **The see-only spans have alignment rows** (section 7, Work first): Isaiah 1.2-15,
    22.15-24, 22.20-24, 54.1-14, 63.7-9, Luke 8.49-56, 8.49-57 and Romans 8.31-10.4, line
    empty in `print-alignment.tsv` (printed nowhere in the Տօնացոյց), mapped by their
-   numbers and `confirmed`; `dev/print_pass/align.see_spans` calls for them. Luke 8.49-56,
-   Etchmiadzin's from 2016 for its 8.49-57, is read as the chapter's end in the KJV's and
-   NE's numbering (1895 8:49-57). No see reading serves `alignment: null`.
+   numbers and `confirmed`; `dev/print_pass/align.see_spans` calls for them. Luke 8.49-56
+   is `decided` (the maintainer, 2026-12-30) and served as Luke 8.49-57: Etchmiadzin prints
+   8.49-57 to 2015 and 8.49-56 from 2016, the same passage to the chapter's end. The change
+   of number is perhaps because the compiler then followed another Bible's numbering
+   (modern, Nor Ejmiatsin, where Luke 8 has 56 verses); that is a likely explanation, not a
+   fact. 1895 8:54-55 is KJV 8:54, so 1895 8:49-57 is KJV and NE 8:49-56. No see reading
+   serves `alignment: null`.
 13. **The CLI is unchanged**: the design names only the engine and the API.

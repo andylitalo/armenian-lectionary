@@ -119,8 +119,12 @@ def _letters(word: str) -> str:
     return r"[\s-]*".join(word)
 
 
-# A labelled group the calendar heads with a rite's order («Կարգ Ոտնլուայի - Ճշ. ընթ.»).
-_RITE_HEAD = re.compile(r"[Կկ]" + _letters("արգ") + r"[^:։]*-\s*$")
+# A labelled group the calendar heads with a rite's order («Կարգ Ոտնլուայի - Ճշ. ընթ.»),
+# Great Thursday and Great Friday in the labelled editions (2019-2020, 2022-2027). The word
+# is matched in Unicode and as its ArmSCII-8 look-alikes («Î³ñ·»), in case a heading's
+# font is not converted (dev/oratsoyts_pdf.py converts per span).
+_RITE_HEAD = re.compile(r"(?:[Կկ]" + _letters("արգ") + r"|[ÎÏ]" + _letters("³ñ·")
+                        + r")[^:։]*-\s*$")
 # The evening office's cue, and the cues of a Liturgy that may follow it on the same day
 # (the lamplighting Liturgy of January 5 and Holy Saturday: «Ժմտ.», «Ճշ. շրկ.»).
 _EVENING = re.compile(_letters("Յերեկոյին"))
