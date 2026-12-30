@@ -4958,6 +4958,9 @@ def _find_ir4(day: _Day):
         yield _Found("IR-4.octave-day-on-barekendan", items=_headed(_CATECHUMENS_BAREKENDAN_DAY))
     elif _md(day.date) == (1, 11):
         yield _Found("IR-4.sixth-day-on-barekendan", items=_headed(_CATECHUMENS_BAREKENDAN_DAY))
+    elif _md(day.date) == (1, 12):
+        yield _Found("IR-4.seventh-day-on-barekendan",
+                     items=_headed(_CATECHUMENS_BAREKENDAN_DAY))
 
 
 def _find_ir5(day: _Day):
@@ -5639,7 +5642,8 @@ def _is_octave_day_component(part) -> bool:
 # inferred rule, and each of these reads it (docs/sources/inferred-rules.md):
 #
 #   IR-4 (iii)  the sixth day of the Nativity octave (Jan 11) on the Barekendan Sunday of
-#               the Catechumens, type Ա (section Ա, p557.008-010): the octave day's three,
+#               the Catechumens, type Ա (section Ա, p557.008-010), and the seventh day
+#               (Jan 12) on it, type Բ (section Բ, p560.026-028): the octave day's three,
 #               then the Barekendan's three (p462.038-049). January 13 in type Գ, the same
 #               rule, is served by _tier_nativity_octave.
 #   IR-23       the First Sunday after the octave on that Barekendan (types Դ to Ժ): the
@@ -5681,15 +5685,28 @@ def _joined_with(first: list, then) -> list:
     return list(first) + [r for r in then if r not in first]
 
 
-def _sixth_day_on_barekendan(ids, readings, tables):
-    """IR-4 (iii) on January 11 in type Ա: the sixth day's three, then the Barekendan's
-    three. None on any other day, or where the Barekendan's are already read."""
-    if set(ids) != {_BAREKENDAN_OF_CATECHUMENS, "sixth_day_of_nativity"}:
+def _octave_day_on_barekendan(octave_day, ids, readings, tables):
+    """IR-4 (iii) where ``octave_day`` falls on the Barekendan Sunday of the Catechumens:
+    the octave day's three, then the Barekendan's three. None on any other day, or where
+    the Barekendan's are already read."""
+    if set(ids) != {_BAREKENDAN_OF_CATECHUMENS, octave_day}:
         return None
     eve = _eve_of_fast_readings(tables)
     if not eve or set(eve) <= set(readings):
         return None
     return _joined_with(readings, eve)
+
+
+def _sixth_day_on_barekendan(ids, readings, tables):
+    """IR-4 (iii) on January 11 in type Ա: the sixth day's three, then the Barekendan's
+    three."""
+    return _octave_day_on_barekendan("sixth_day_of_nativity", ids, readings, tables)
+
+
+def _seventh_day_on_barekendan(ids, readings, tables):
+    """IR-4 (iii) on January 12 in type Բ (widened 2026-12-30): the seventh day's three,
+    then the Barekendan's three. No day in 1924-2532; the first is 2600-01-12."""
+    return _octave_day_on_barekendan("seventh_day_of_nativity", ids, readings, tables)
 
 
 def _first_sunday_on_barekendan(ids, readings, tables):
@@ -5713,7 +5730,7 @@ def _gordius_after_the_first_canon(ids, readings, tables):
 
 def _serve_joined_days(result: dict, tables=None) -> dict:
     """Add, in place, the second proper an inferred rule reads on a joined day (IR-4 on
-    January 11, IR-23, IR-24; see the section note). The day is then served
+    January 11 and 12, IR-23, IR-24; see the section note). The day is then served
     ``generative-composite`` and ``inferred-rule``, with the rule's Note."""
     if tables is None:
         tables = _TABLES
@@ -6101,6 +6118,14 @@ _NOTE_SIXTH_DAY_ON_BAREKENDAN = (
     "octave day's first and then the Barekendan's. Not cross-year validated. Filter on "
     "Source/Confidence if you need only validated readings.")
 
+_NOTE_SEVENTH_DAY_ON_BAREKENDAN = (
+    "Readings by inferred rule IR-4 (docs/sources/inferred-rules.md). In this "
+    "extreme-early-Easter year the seventh day of the Nativity octave (Jan 12) falls on the "
+    "Barekendan Sunday of the Fast of the Catechumens (Easter-70). The Tōnats'oyts names "
+    "both on the day and gives no order of readings; both sets are read whole, the "
+    "octave day's first and then the Barekendan's. Not cross-year validated. Filter on "
+    "Source/Confidence if you need only validated readings.")
+
 _NOTE_FIRST_SUNDAY_ON_BAREKENDAN = (
     "Readings by inferred rule IR-23 (docs/sources/inferred-rules.md). The First Sunday "
     "after the octave of the Nativity falls on the Barekendan Sunday of the Fast of the "
@@ -6120,6 +6145,7 @@ _NOTE_GORDIUS = (
 # In order; the first that applies serves the day (no day in 1924-2532 meets two).
 _JOINED_DAY_RULES = (
     (_sixth_day_on_barekendan, _NOTE_SIXTH_DAY_ON_BAREKENDAN),
+    (_seventh_day_on_barekendan, _NOTE_SEVENTH_DAY_ON_BAREKENDAN),
     (_first_sunday_on_barekendan, _NOTE_FIRST_SUNDAY_ON_BAREKENDAN),
     (_gordius_after_the_first_canon, _NOTE_GORDIUS),
 )
