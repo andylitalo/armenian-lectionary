@@ -2131,9 +2131,10 @@ python dev/audit_source_anomalies.py     # hunt for NEW errors in the source
 python dev/audit_hy_variants.py          # catalog entries serving a minority Armenian form
 ```
 
-A day where the source glued several commemorations is reviewed canon by canon: each
-canon has its own row (a canon the source never prints alone is a `status = split` row),
-and the glued row states its halves in `component_ids`. The atomic view
+A day where the source glued several commemorations is reviewed canon by canon, on each
+canon's own row. Most glued rows name their halves in `component_ids`. The merged-day rows
+recomposed by hand ([section 0](#0-300--clearer-wording-from-the-achrct-companion)) have
+none, so a reviewer finds their halves through each canon's own row. The atomic view
 `dev/observance_name_review_atomic.py` once derived for this was retired with the
 sacredtradition.am tooling.
 

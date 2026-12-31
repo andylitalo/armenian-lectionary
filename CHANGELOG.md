@@ -325,8 +325,9 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   - `dev/second_volume_resolve.py`, a one-off measurement of the Second Volume against
     the cache, superseded by `docs/sources/second_volume_laydown.tsv`.
   - `dev/observance_name_review_atomic.py`, a one-saint-per-row view of
-    `dev/observance_name_review.tsv` built from the cache. Each canon already has its own
-    row, and a glued row names its halves in `component_ids`.
+    `dev/observance_name_review.tsv` built from the cache. A glued row is reviewed through
+    its canons' own rows: most name their halves in `component_ids`, and the merged-day
+    rows recomposed by hand have none.
 
 ### Fixed
 

@@ -825,7 +825,7 @@ Working rules:
 - Instances are immutable — every operation returns a new name. The overlays chain, so a
   mutating operation would corrupt the stage before it.
 
-`dev/` still spells the separator out in 15 files; adopting the module there is a
+`dev/` still spells the separator out in several files; adopting the module there is a
 follow-up. `dev/fetch_translations.py` keeps its own copy on purpose — it collapses the
 source's `<br>`-delimited HTML onto it before this package sees the text, as the retired
 fetcher did when it wrote `dev/reference_data/`.

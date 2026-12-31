@@ -1,8 +1,7 @@
 # Blank-day sourcing dossier (2001–2026)
 
 > Companion to `reports/lectionary_disagreements.md`. Records, for every day the engine
-> currently ships **blank** (empty `ReadingsList` while the GT cache carries readings —
-> the retired `dev/residue_classifier.py`, l.45-47), the target readings and where they come from in the
+> currently ships **blank** (an empty `ReadingsList` where the GT cache has readings), the target readings and where they come from in the
 > Tōnats'oyts, so the engine fix (Phase 2) has a complete, checkable target list.
 >
 > **Current residue (post-merge):** 9473 MATCH · 0 WRONG · 5 MISS · **17 BLANK** (9495 days).
