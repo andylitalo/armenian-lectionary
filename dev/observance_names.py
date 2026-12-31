@@ -217,8 +217,8 @@ def commemoration_of(feast_str):
     """
     if not feast_str:
         return ""
-    # The fetch layer now joins the source's <br>-delimited components with " — " (see
-    # fetch_reference.OBSERVANCE_SEP); the engine emits the same. Re-mash to the separatorless
+    # The cache joins the source's <br>-delimited components with " — " (the engine's
+    # _OBSERVANCE_SEP); the engine emits the same. Re-mash to the separatorless
     # form this extractor's position/eve stripping expects -- and so a legacy mashed string
     # (no separator) canonicalizes identically. The separator carries no commemoration.
     s = feast_str.replace(" — ", "")

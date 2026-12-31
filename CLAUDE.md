@@ -93,8 +93,8 @@ cache. See "The build asks for the declaration" below for what it exists to catc
 The full-dataset regression tests (`test_regression`, `test_full_dataset`,
 `test_table_build`, `test_observance`, `test_observance_name_raw`) need the git-ignored
 `dev/reference_data/` ground-truth cache; they SKIP without it (`@requires_reference_cache`).
-The cache is the maintainer's and is not rebuilt: never run `dev/bulk_fetch.py` or anything
-else that fetches sacredtradition.am. Rebuilds start from the committed artifacts.
+The cache is the maintainer's and is never re-fetched: the sacredtradition.am fetchers were
+retired, and nothing may fetch that site. Rebuilds start from the committed artifacts.
 
 The feast/fast NAME (`"Liturgical Day"`) — the value bahk persists into `Feast.name` — is
 locked by **six** tests at different strengths. Keep all six; each covers what the
@@ -831,10 +831,10 @@ Working rules:
 - Instances are immutable — every operation returns a new name. The overlays chain, so a
   mutating operation would corrupt the stage before it.
 
-`dev/` still spells the separator out in 15 files; adopting the module there is a
-follow-up. `dev/fetch_reference.py` and `dev/fetch_translations.py` keep their own copy on
-purpose — they collapse the source's `<br>`-delimited HTML onto it before this package
-sees the text.
+`dev/` still spells the separator out in several files; adopting the module there is a
+follow-up. `dev/fetch_translations.py` keeps its own copy on purpose — it collapses the
+source's `<br>`-delimited HTML onto it before this package sees the text, as the retired
+fetcher did when it wrote `dev/reference_data/`.
 
 ### A generated label's id is declared, not recovered from its text
 

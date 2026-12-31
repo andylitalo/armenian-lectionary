@@ -2127,14 +2127,17 @@ component was ever going to supply it — but the composition never occurs.
 ```bash
 python dev/observance_name_review.py          # refresh the table (never discards edits)
 python dev/observance_name_review.py --check  # report rows the engine does not yet serve
-python dev/observance_name_review_atomic.py   # one saint per row, for reviewing them singly
 python dev/audit_source_anomalies.py     # hunt for NEW errors in the source
 python dev/audit_hy_variants.py          # catalog entries serving a minority Armenian form
 ```
 
-`observance_name_review_atomic.py` splits the rows where the SOURCE glued two independent
-commemorations onto one day, so a reviewer sees each saint once instead of once per
-combination. Its output is derived and therefore not committed — run it when you want it.
+A day where the source glued several commemorations is reviewed canon by canon, on each
+canon's own row. Most glued rows (12) name their halves in `component_ids`. Six merged-day
+rows have none, among them the four recomposed by hand in
+[section 0](#0-300--clearer-wording-from-the-achrct-companion), so a reviewer finds their
+halves through each canon's own row. The atomic view
+`dev/observance_name_review_atomic.py` once derived for this was retired with the
+sacredtradition.am tooling.
 
 Edit `approved_en` in `dev/observance_name_review.tsv`, say why in `note`, and
 `tests/test_observance_name_review.py` will fail until the artifacts are rebuilt (CLAUDE.md

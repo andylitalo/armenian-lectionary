@@ -93,7 +93,8 @@ leap day** (plus Poon Paregentan, the eve of Great Lent — flagged as identical
 both share the same Easter). All 36 sections are now mapped to pages.
 
 ## Resolution result — the cycle gives the correct floating saint
-Running the full chain (`dev/second_volume_resolve.py`) over the engine's 22 residual
+Running the full chain (a one-off script, `dev/second_volume_resolve.py`, since retired;
+see git history) over the engine's 22 residual
 **floating-saint** days (2014–2026), checked against ground truth (`dev/reference_data/`):
 
 | | days |

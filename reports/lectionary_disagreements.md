@@ -5,7 +5,8 @@
 > + 17 blanks** (was 4 + 26). A DISCREPANCY is *not incorrect*: it is a rubric-derived
 > best-guess superset (GT ⊆ output) whose byte-exact form the flat slots cannot express,
 > not an error. Reproduce any figure with the commands noted per section
-> (`dev/residue_classifier.py`).
+> (`dev/residue_classifier.py`, since retired: use `python dev/compare_app.py` and
+> `tests/test_full_dataset.py`).
 >
 > **Nativity-octave January encroachment resolved (2026-07-05, G2).** The 2008
 > extreme-early-Easter year (eve of the Fast of Catechumens on Jan 13) empties the

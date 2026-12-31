@@ -331,6 +331,29 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   the other days fall in year types with no held edition that prints readings
   (`not-held`); the see's counts do not change.
 
+### Removed
+
+- **Dev tools of the sacredtradition.am era that nothing runs any more.** The project is
+  moving fully off that site, and these are either fetchers or one-off investigations
+  against its cache that no build, test, CI step or documented procedure runs. Nothing
+  served changes. They stay in git history.
+  - `dev/fetch_reference.py` and `dev/bulk_fetch.py`, which fetched the English cache
+    `dev/reference_data/` from sacredtradition.am. The cache is never re-fetched.
+    `dev/fetch_translations.py` stays: it rebuilds the Armenian maps offline from
+    `dev/reference_data_hy/` and fetches nothing.
+  - `dev/residue_classifier.py`, which tallied the engine against the cache. It repeated
+    `dev/compare_app.py` and `tests/test_full_dataset.py`, and no longer ran on the raw cache.
+    The reports that cited it now point to those two.
+  - `dev/composite_probe.py`, `dev/continua_probe.py` and `dev/embedded_diag.py`, probes
+    from the 2026-06 winter-hinge work, and `dev/WINTER_HINGE_PROGRESS.md`, that work's
+    handoff note.
+  - `dev/second_volume_resolve.py`, a one-off measurement of the Second Volume against
+    the cache, superseded by `docs/sources/second_volume_laydown.tsv`.
+  - `dev/observance_name_review_atomic.py`, a one-saint-per-row view of
+    `dev/observance_name_review.tsv` built from the cache. A glued row is reviewed through
+    its canons' own rows: most (12) name their halves in `component_ids`, and six
+    merged-day rows, among them those recomposed by hand, have none.
+
 ### Fixed
 
 - **February 5 in a leap year with Easter April 25 keeps the Holy Forefathers alone**, as
