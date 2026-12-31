@@ -22,7 +22,7 @@ year-types were laid out by the wrong section or by no leap rule.
 
 - `docs/sources/second_volume_laydown.tsv` (new) is the digitization: one row per printed
   day that names a canon of the movable saint pools, in each of the 36 sections, with the
-  line ids it was read from, 533 rows. It is hand-maintained.
+  line ids it was read from, 533 rows at the time. It is hand-maintained.
 - `dev/build_cycles_from_laydown.py` (new) lays those rows onto year-types and writes the
   artifact. It reads nothing else. `dev/build_second_volume_cycles.py` and
   `dev/saint_schedule.py` were not run; the first was marked superseded and has since

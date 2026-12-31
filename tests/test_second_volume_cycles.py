@@ -35,6 +35,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARTIFACT = os.path.join(REPO, "armenian_lectionary", "data", "second_volume_cycles.json")
 LAYDOWN = os.path.join(REPO, "docs", "sources", "second_volume_laydown.tsv")
 INFERRED_RULES = os.path.join(REPO, "docs", "sources", "inferred-rules.md")
+SECTION_INDEX = os.path.join(REPO, "docs", "sources", "second_volume_index.csv")
 
 
 class TestCycleSelectionIsGregorianNotTrueTaregir(unittest.TestCase):
@@ -121,6 +122,22 @@ class TestSecondVolumeCyclesReproduce(unittest.TestCase):
                     rule = re.match(r"not printed: inferred rule (IR-\d+)", row["basis"]).group(1)
                     self.assertIn(f"## {rule}.", register)
                     self.assertTrue(row["note"])
+
+    def test_every_row_names_its_section_as_the_index_does(self):
+        """Each row's section, its ``taregir`` and the Easter month-day it prints, is a
+        row of docs/sources/second_volume_index.csv (``taregir``, ``easter_md_julian``).
+        Section Ք prints no Easter of its own, so both sides leave it blank."""
+        with open(SECTION_INDEX, encoding="utf-8", newline="") as fh:
+            index = {r["taregir"]: r["easter_md_julian"] for r in csv.DictReader(fh)}
+        self.assertEqual(36, len(index))
+        self.assertEqual("", index["Ք"])
+        with open(LAYDOWN, encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh, delimiter="\t"))
+        self.assertTrue(rows)
+        for row in rows:
+            with self.subTest(taregir=row["taregir"], date=row["date"], parity=row["parity"]):
+                self.assertIn(row["taregir"], index)
+                self.assertEqual(index[row["taregir"]], row["easter_md"])
 
 
 def _day(y, m, d):

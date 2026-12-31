@@ -56,7 +56,6 @@ cycle(pos) = ((11 - pos) % 7) + 1          # anchored on Ի (pos 11) = 1
 Verified against every printed heading Ա..Ի (4, 3, 2, 1, 7, 6, 5, 4, 3, 2, 1) and the later
 detected sections (Ծ, Կ, Ճ, Մ, Ս). The `cycle` column is filled by this formula for all 36.
 
-
 ### Verifying / maintaining it
 - **Read pages from the scan, not a translation.** The `page` column points to the page
   scan. The English translation the CSV was first checked against is regenerable OCR,
@@ -67,7 +66,8 @@ detected sections (Ծ, Կ, Ճ, Մ, Ս). The `cycle` column is filled by this for
   whose heading prints cycle 4 = `Ս`, not `Վ`/cycle 3; the page was moved to `Ս`
   accordingly.
 - The laydown's `taregir` and `easter_md` columns agree with this CSV's `taregir` and
-  `easter_md_julian` on every row.
+  `easter_md_julian` on every row (`Ք` blank in both), which
+  `tests/test_second_volume_cycles.py` asserts.
 
 **On row `Ք`:** it intentionally has no Easter date. `Ք` is the **leap-year twin of `Փ`**
 (both have Easter at the latest possible, Apr 25); the Julian Easter range itself is only
@@ -91,7 +91,13 @@ development and for defending the algorithm to Church authorities:
    not merely unvalidated.** It lays the summer/January saints in one canonical order
    every year; their real placement shifts by year-type. On the 22 residual floating-saint
    days of 2014–2026 (the earlier derivation's resolution run) the engine's best guess
-   disagreed with ground truth on **19**. The cycle returns the correct saint. So this is a **correctness** fix, not just a coverage fix.
+   disagreed with ground truth on **19**. The laydown-built cycle returns the saint the
+   print names. In the cached years 2001–2026 it gives a pool saint to 345 days, and on
+   all 345 that saint's readings are the ones the reference cache records (58 of them
+   served by the cycle tier itself, the rest by the validated table or a composite;
+   measured 2026-12-31). How the laydown was checked against the print:
+   [`verification-verify-second-volume.md`](verification-verify-second-volume.md). So
+   this is a **correctness** fix, not just a coverage fix.
 
 3. **The shifting feasts are a known, named, finite set** (preface §7): the post-Nativity
    penitential saints; the post-Vardavar (week 2+) saints; and the Assumption-tail —

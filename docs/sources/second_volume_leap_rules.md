@@ -107,7 +107,7 @@ Verified against ground truth and the live engine:
 
 Three clusters of the §1 "sequence-compression" residue turned out to be
 **cross-validatable** (multiple ground-truth years of one type carry byte-identical
-readings), so they are not unpredictable — the correct laydown *repeats*. All three are
+readings), so they are not unpredictable — the correct laydown *repeats*. All three were
 then derived from the canon source and shipped through the cycle tier (by the earlier
 build, `dev/build_second_volume_cycles.py`, since removed), validated by its
 parity-partitioned drop-guard.

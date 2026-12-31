@@ -83,7 +83,7 @@ PORT=8090 gunicorn --bind "0.0.0.0:$PORT" --workers 2 --threads 4 --timeout 60 a
 # self-contained, no cache needed:
 python -m unittest tests.test_calendar tests.test_language \
                    tests.test_observance_contract tests.test_build_registration \
-                   tests.test_tier_ladder
+                   tests.test_tier_ladder tests.test_second_volume_cycles
 python -m unittest discover -s tests -t .                  # everything
 ```
 `test_build_registration` is the only test that drives the shipped-artifact **build**
