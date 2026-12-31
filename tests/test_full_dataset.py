@@ -21,8 +21,9 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from dev.analyze import load_all  # noqa: E402
-from dev.source_corrections import apply_cohort_corrections  # noqa: E402
-from armenian_lectionary.engine import compute_armenian_lectionary  # noqa: E402
+from dev.source_corrections import (apply_cohort_corrections,  # noqa: E402
+                                    apply_second_volume_reads)
+from armenian_lectionary.engine import _proper_ids, compute_armenian_lectionary  # noqa: E402
 from armenian_lectionary.print_citations import served_readings  # noqa: E402
 from tests._reference_cache import requires_reference_cache  # noqa: E402
 
@@ -104,7 +105,8 @@ class TestFullDataset(unittest.TestCase):
         for iso, day in self.days.items():
             if not day["readings"] and not day["feast"]:
                 continue
-            res = compute_armenian_lectionary(datetime.date.fromisoformat(iso))
+            d = datetime.date.fromisoformat(iso)
+            res = compute_armenian_lectionary(d)
             src = res["Source"]
             if src == "algorithmic-estimate":
                 blank += 1
@@ -115,9 +117,12 @@ class TestFullDataset(unittest.TestCase):
                 # Engine serves the source verse-ranges; reconcile the cache oracle with
                 # the reviewed source-vs-cache corrections (scoped to this tier).
                 expected = apply_cohort_corrections(expected)
-            # The cache keeps the source's citations and book heads; the engine serves
-            # the print's citations and the NKJV's heads.
-            expected = served_readings(expected, res["ObservanceIds"])
+            # Abgar's Tuesday reads Theodosius's Book and Gospel by the Second Volume's
+            # rubric (dev/source_corrections.SECOND_VOLUME_READS_DAYS). The cache keeps the
+            # source's citations and book heads; the engine serves the print's citations
+            # and the NKJV's heads, keyed as the engine keys it (engine._proper_ids).
+            expected = served_readings(apply_second_volume_reads(iso, expected),
+                                       _proper_ids(d, res["ObservanceIds"]))
             match = res["ReadingsList"] == expected
             if src in VALIDATED:
                 if match:

@@ -1,7 +1,9 @@
 """Corrections decided from the printed Տօնացոյց: on 2026-12-09 where the official Օրացոյց
 agrees with it; on 2026-12-10 from the day-by-day check of seven Օրացոյցներ (Ezekiel for
 David and James, James and Simon on September 2); and on 2026-12-11 where the print's own
-words settle a clear misprint (Pentecost week). One class pins behaviour the engine already
+words settle a clear misprint (Pentecost week); and on 2026-12-30 where a Second Volume
+rubric reads another canon's Book and Gospel against every source (Abgar's Tuesday). One
+class pins behaviour the engine already
 had: the Marian feasts' Midday rubric keeps the day's pair on a fast weekday, which the
 withdrawal of inferred rule IR-8 (2026-12-11) left unchanged from 2.2.0.
 
@@ -16,6 +18,7 @@ Where a correction departs from sacredtradition.am it is registered in
 ``dev/source_corrections.py``, so the oracle tests compare against the corrected source
 and nothing passes silently.
 """
+import collections
 import datetime
 import json
 import os
@@ -1242,6 +1245,149 @@ class TestJamesAndSimonReadTheTuesdayOfStJamessFast(unittest.TestCase):
     @requires_reference_cache
     def test_the_source_has_thomass_canon(self):
         self.assertEqual(_raw_source("2023-09-02")["readings"][-1], "John 20.24-31")
+
+
+class TestAbgarsMovedTuesdayReadsTheodosiussBookAndGospel(unittest.TestCase):
+    """Second Volume: where 14 sections move Abgar from his Saturday (p547.065) to a
+    Tuesday, his row adds «Գիրք և աւետարան Թէոդոսինն են», "the Book and Gospel are
+    Theodosius's" (p612.009 and variants). Theodosius's canon (p461.017-031) ends Isaiah
+    at 45:2 (p461.026), Abgar's at 45:3 (p547.074). The psalm, which the rubric does not
+    name, stays Abgar's (p547.070). The six sections that move him without the rubric and
+    his own Saturdays read his own canon. Decided 2026-12-30: printed, no inferred rule."""
+
+    THEODOSIUS = ["Wisdom 6.2-10", "Isaiah 45.1-2", "1 Timothy 2.1-7", "Luke 7.1-10"]
+    ABGAR = ["Wisdom 6.2-10", "Isaiah 45.1-3", "1 Timothy 2.1-7", "Luke 7.1-10"]
+    THEODOSIUS_LINES = ["p461.023-024", "p461.025-026", "p461.027-028", "p461.030-031"]
+    # Gregorian Easter of the section -> (letter, Abgar's date, the rubric's lines).
+    RUBRIC = {
+        "04-02": ("Լ", "12-05", ("p583.078",)),
+        "04-03": ("Խ", "12-06", ("p586.013", "p586.014")),
+        "04-04": ("Ծ", "12-21", ("p588.011",)),
+        "04-08": ("Ղ", "12-04", ("p596.082",)),
+        "04-10": ("Մ", "12-06", ("p601.009",)),
+        "04-11": ("Յ", "12-21", ("p603.009",)),
+        "04-15": ("Չ", "12-04", ("p612.009",)),
+        "04-16": ("Պ", "12-05", ("p614.018", "p614.019")),
+        "04-17": ("Ջ", "12-06", ("p616.071",)),
+        "04-18": ("Ռ", "12-21", ("p618.081",)),
+        "04-22": ("Ր", "12-04", ("p629.055",)),
+        "04-23": ("Ց", "12-05", ("p632.017",)),
+        "04-24": ("Ւ", "12-06", ("p634.083",)),
+        "04-25": ("Փ", "12-21", ("p637.051",)),
+    }
+
+    @classmethod
+    def setUpClass(cls):
+        # Every day of December 1-25 in 1924-2532 that serves Abgar alone.
+        cls.days = {}
+        for year in range(1924, 2533):
+            for day in range(1, 26):
+                d = datetime.date(year, 12, day)
+                res = engine.compute_armenian_lectionary(d)
+                if res["ObservanceIds"] == ["abgar_the_witness_and_king"]:
+                    cls.days[d] = res
+
+    def test_the_rubric_days_read_theodosiuss_book_and_gospel(self):
+        n = 0
+        for d, res in self.days.items():
+            easter = engine._year_type(d.year)[0]
+            if easter not in self.RUBRIC:
+                continue
+            letter, md, rubric = self.RUBRIC[easter]
+            if f"{d.month:02d}-{d.day:02d}" != md:
+                continue
+            n += 1
+            with self.subTest(date=d.isoformat(), section=letter):
+                self.assertEqual(d.weekday(), 1)
+                self.assertEqual(res["ReadingsList"], self.THEODOSIUS)
+                self.assertEqual(res["Source"], "validated-table")
+                self.assertEqual(res["Basis"], [])
+                items = [it for g in res["Services"] for it in g["items"]]
+                readings = [it for it in items if it["type"] == "reading"]
+                self.assertEqual([it["lines"][0] for it in readings], self.THEODOSIUS_LINES)
+                psalm = [it for it in items if it["type"] == "psalm"]
+                self.assertEqual([it["lines"][0] for it in psalm], ["p547.070"])
+                for it in items:
+                    self.assertEqual(it["status"], "printed")
+                    self.assertTrue(set(rubric) <= set(it["lines"]), it)
+        self.assertEqual(n, 244)
+
+    def test_every_other_abgar_day_reads_his_own(self):
+        """His Saturdays (262 days in 1924-2532), and the Tuesdays of Դ, Ե, Զ, Է, Ի and Ճ,
+        which print no rubric (103)."""
+        n = collections.Counter()
+        for d, res in self.days.items():
+            if engine._second_volume_reads(d) is not None:
+                continue
+            n[d.weekday()] += 1
+            self.assertEqual(res["ReadingsList"], self.ABGAR, d)
+            psalm = [it for g in res["Services"] for it in g["items"] if it["type"] == "psalm"]
+            self.assertEqual(psalm[0]["lines"][0], "p547.070", d)
+            self.assertEqual(engine._proper_ids(d, res["ObservanceIds"]),
+                             res["ObservanceIds"], d)
+        self.assertEqual(dict(n), {5: 262, 1: 103})
+
+    def test_the_laydown_rows_that_read_it_are_the_rubric_rows(self):
+        reads = {}
+        for easter in sorted({engine._year_type(y)[0] for y in range(1924, 2533)}):
+            for d, res in self.days.items():
+                if engine._year_type(d.year)[0] == easter and engine._second_volume_reads(d):
+                    reads[easter] = (f"{d.month:02d}-{d.day:02d}",
+                                     engine._second_volume_reads(d))
+        self.assertEqual({e: md for e, (md, _r) in reads.items()},
+                         {e: md for e, (_l, md, _r) in self.RUBRIC.items()})
+        for _md, (canons, read) in reads.values():
+            self.assertEqual((canons, read),
+                             (["abgar_the_witness_and_king"], "theodosius_and_the_children"))
+
+    def test_the_cached_days_are_registered_against_the_source(self):
+        """``source_corrections.SECOND_VOLUME_READS_DAYS`` is exactly the cached days the
+        rubric reaches, each with its section."""
+        cached = {d.isoformat(): self.RUBRIC[engine._year_type(d.year)[0]][0]
+                  for d, res in self.days.items()
+                  if engine.REFERENCE_MIN_YEAR <= d.year <= 2026
+                  and engine._proper_ids(d, res["ObservanceIds"])
+                  != res["ObservanceIds"]}
+        self.assertEqual(cached, source_corrections.SECOND_VOLUME_READS_DAYS)
+        self.assertEqual(
+            source_corrections.apply_second_volume_reads(
+                "2021-12-21", list(source_corrections.ABGAR_READINGS)),
+            list(source_corrections.THEODOSIUS_READINGS))
+        self.assertEqual(
+            source_corrections.apply_second_volume_reads(
+                "2020-12-19", list(source_corrections.ABGAR_READINGS)),
+            list(source_corrections.ABGAR_READINGS))
+
+    def test_the_see_keeps_them_where_its_calendar_is_silent(self):
+        """Etchmiadzin's held 2017 and 2022 print no readings on the day (2017-12-05, Պ;
+        2022-12-06, Ջ), so ``see=etchmiadzin`` serves the default there, and in the 14 years
+        projected from 2022; the other days fall in year types with no held edition that
+        prints readings (2017 prints none, so it is never projected)."""
+        for iso, edition in (("2017-12-05", "etchmiadzin-2017"),
+                             ("2022-12-06", "etchmiadzin-2022"),
+                             ("1927-12-06", "etchmiadzin-2022"),
+                             ("2021-12-21", None)):
+            d = datetime.date.fromisoformat(iso)
+            for language in ("en", "hy"):
+                with self.subTest(date=iso, language=language):
+                    served = engine.compute_armenian_lectionary(d, language=language,
+                                                                see="etchmiadzin")
+                    default = engine.compute_armenian_lectionary(d, language=language)
+                    self.assertEqual(served["ReadingsList"], default["ReadingsList"])
+                    if language == "en":
+                        self.assertEqual(served["ReadingsList"], self.THEODOSIUS)
+                    see = [b for b in served["Basis"] if b.get("kind") == "calendar"]
+                    self.assertEqual([(b["edition"], b["status"]) for b in see],
+                                     [(edition, "silent" if edition else "not-held")])
+
+    @requires_reference_cache
+    def test_the_source_has_abgars_canon_on_those_days(self):
+        for iso in source_corrections.SECOND_VOLUME_READS_DAYS:
+            source = _raw_source(iso)["readings"]
+            self.assertEqual(sorted(source), sorted(source_corrections.ABGAR_READINGS), iso)
+            self.assertEqual(
+                _as_served(source_corrections.apply_second_volume_reads(iso, source), iso),
+                _served(iso)["ReadingsList"], iso)
 
 
 class TestTheMarianFeastsKeepTheDaysPairAtMidday(unittest.TestCase):

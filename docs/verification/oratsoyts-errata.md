@@ -15,8 +15,8 @@ The same lists are kept beside each edition's PDF on the maintainer's machine, a
 | Edition | Misprints | Spans that differ every year | Practice |
 |---|---:|---:|---:|
 | Antelias 2020 | 16 | 14 | 3 |
-| Antelias 2021 | 21 | 12 | 3 |
-| Antelias 2022 | 15 | 13 | 5 |
+| Antelias 2021 | 21 | 12 | 4 |
+| Antelias 2022 | 15 | 13 | 6 |
 | Antelias 2023 | 15 | 14 | 2 |
 | Antelias 2025 | 15 | 12 | 2 |
 | Etchmiadzin 2020 | 1 | 1 | 1 |
@@ -40,7 +40,7 @@ are days, each counted once for every class it shows:
 | Etchmiadzin 2023 | 1 | 0 | 6 | 0 |
 | Etchmiadzin 2024 | 2 | 0 | 5 | 0 |
 | Antelias 2024 | 7 | 5 | 16 | 2 |
-| Constantinople 2021 | 12 | 17 | 2 | 5 |
+| Constantinople 2021 | 12 | 17 | 3 | 5 |
 
 Etchmiadzin 2026 and 2027, compared on 2026-12-26 (`oratsoyts.md` §9), are listed last, in
 the same way:
@@ -138,7 +138,7 @@ with what each edition prints on the day, is in
 
 ## Antelias 2021
 
-21 misprints; 12 spans that differ from the Տօնացոյց every year; 3 practices that differ from its logic.
+21 misprints; 12 spans that differ from the Տօնացոյց every year; 4 practices that differ from its logic.
 
 ### Punctuation in a citation
 
@@ -205,10 +205,11 @@ with what each edition prints on the day, is in
 | 2021-01-18, 2021-12-06 | On a packed saints' day, the second canon's Gospel | oratsoyts.md §5.1 (IR-2) |
 | 2021-09-05, 2021-12-26 | On a Barekendan Sunday, or the last Sunday before a fast, the numbered Sunday's readings | oratsoyts.md §5.2 |
 | 2021-11-27 | On the joined Saturday before Advent, St. Nicholas's canon | oratsoyts.md §5.3 |
+| 2021-12-21 | On Abgar's Tuesday in a section whose Second Volume row gives him Theodosius's Book and Gospel (Ծ, p588.011), Abgar's own «Ես 45.1-3», under the note «(Գիրք եւ Աւետարան Թէոդոսինն է)», where Theodosius's Isaiah ends at 45:2 (p461.025-026) | sacredtradition-discrepancies.md §1 |
 
 ## Antelias 2022
 
-15 misprints; 13 spans that differ from the Տօնացոյց every year; 5 practices that differ from its logic.
+15 misprints; 13 spans that differ from the Տօնացոյց every year; 6 practices that differ from its logic.
 
 ### Punctuation in a citation
 
@@ -272,6 +273,7 @@ with what each edition prints on the day, is in
 | 2022-08-07, 2022-09-04, 2022-12-25 | On a Barekendan Sunday, or the last Sunday before a fast, the numbered Sunday's readings | oratsoyts.md §5.2 |
 | 2022-12-09 | The Conception on a Friday of Advent: the feast's four alone, without the day's pair that the canon's Midday rubric keeps (p546.015-017) | oratsoyts.md §5.4 |
 | 2022-11-26 | On the joined Saturday before Advent, St. Nicholas's canon | oratsoyts.md §5.3 |
+| 2022-12-06 | On Abgar's Tuesday in a section whose Second Volume row gives him Theodosius's Book and Gospel (Ջ, p616.071), Abgar's own «Ես 45.1-3», under the note «(Գիրք եւ Աւետարան Թէոդոսինն է)», where Theodosius's Isaiah ends at 45:2 (p461.025-026) | sacredtradition-discrepancies.md §1 |
 
 ## Antelias 2023
 
@@ -769,7 +771,7 @@ Days: 7 with a misprint; 5 that copy a Տօնացոյց misprint; 16 of the publ
 
 ## Constantinople 2021
 
-Days: 12 with a misprint; 17 that copy a Տօնացոյց misprint; 2 of the publisher's own reading; 5 with a question the print does not settle; 29 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
+Days: 12 with a misprint; 17 that copy a Տօնացոյց misprint; 3 of the publisher's own reading; 5 with a question the print does not settle; 29 with the same reading in another numbering (not listed here; `oratsoyts-cross-edition.md`, `numbering`).
 
 ### Misprints
 
@@ -816,6 +818,7 @@ Days: 12 with a misprint; 17 that copy a Տօնացոյց misprint; 2 of the pub
 |---|---|---|---|
 | 2021-04-01 | «Գ. Թգ. 7.40-51» | 1 Kings 7.38-40 | follows the print's opening words (7:40), not its number, which stands (#72 §4.1) |
 | 2021-06-13 | «Եսյ. 1.2-15» | Isaiah 1.1-15 | the calendars begin at the incipit's words; the engine keeps the print's number with its heading verse (decided 2026-12-11) (print-serve.tsv) |
+| 2021-12-21 | «Եսյ. 45.1-3» | Isaiah 45.1-2 | Abgar's own Isaiah, on a Tuesday whose Second Volume row gives him Theodosius's Book and Gospel (Ծ, p588.011), which end at 45:2 (p461.025-026) (sacredtradition-discrepancies.md §1) |
 
 ### A question the print does not settle
 

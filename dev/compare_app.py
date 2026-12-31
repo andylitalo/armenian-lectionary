@@ -20,8 +20,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from dev.analyze import load_all  # noqa: E402
+from dev.source_corrections import apply_second_volume_reads  # noqa: E402
 from armenian_lectionary.print_citations import served_readings  # noqa: E402
-from armenian_lectionary.engine import compute_armenian_lectionary  # noqa: E402
+from armenian_lectionary.engine import _proper_ids, compute_armenian_lectionary  # noqa: E402
 
 VALIDATED = {"validated-table", "validated-composite"}
 RESOLVED = {"holy-week-composite"}
@@ -42,8 +43,11 @@ def tally(days):
         res = compute_armenian_lectionary(d)
         src = res["Source"]
         # The cache keeps the source's citations and book heads; the engine serves the
-        # print's citations and the NKJV's heads.
-        truth = served_readings(day["readings"], res["ObservanceIds"])
+        # print's citations and the NKJV's heads, and on Abgar's Tuesday in 14 sections
+        # Theodosius's Book and Gospel (source_corrections.SECOND_VOLUME_READS_DAYS),
+        # keyed as the engine keys it (engine._proper_ids).
+        truth = served_readings(apply_second_volume_reads(iso, day["readings"]),
+                                _proper_ids(d, res["ObservanceIds"]))
         if src == "algorithmic-estimate":
             blank += 1
             blank_by_month[d.month] += 1

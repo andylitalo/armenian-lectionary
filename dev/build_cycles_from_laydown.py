@@ -22,6 +22,12 @@ Two variants of the record:
 * a row the print does not have, resting on an inferred rule (``basis`` starts ``not
   printed: inferred rule IR-n``), carries the rule's id as a fourth element, so the engine
   can say what the day rests on.
+* a feast row whose rubric reads another canon's Book and Gospel (the laydown's ``reads``,
+  empty on every other row) carries that canon as a fifth element, after the fourth
+  (``null`` on a printed row): ``["FV", "abgar_the_witness_and_king",
+  ["abgar_the_witness_and_king"], null, "theodosius_and_the_children"]``. The engine serves
+  its readings in every year type (``engine._serve_second_volume_reads``). The canon must be
+  one ``engine._SECOND_VOLUME_FEAST_CANONS`` holds.
 
 How a year-type is assembled (preface, Third, p555.057-073; section Ք, p639.042-046):
 
@@ -93,12 +99,17 @@ def _feast_record(canons):
     return [FEAST_ZONE, head, list(canons)]
 
 
-def _record(date, canons, rule=None):
-    for canon in canons:
+def _record(date, canons, rule=None, reads=None):
+    for canon in [*canons, *([reads] if reads else [])]:
         if canon not in L._OBSERVANCE_CATALOG:
             raise SystemExit(f"laydown canon {canon!r} is not an observance id")
     rec = (_pool_record(date, canons)
            if canons[0] in SID or canons[0] == "hermit_st_anton" else _feast_record(canons))
+    if reads:
+        if rec[0] != FEAST_ZONE or reads not in L._SECOND_VOLUME_FEAST_CANONS:
+            raise SystemExit(f"laydown row {date} reads {reads!r}: not a canon "
+                             f"engine._SECOND_VOLUME_FEAST_CANONS can read")
+        return rec + [rule, reads]
     return rec + [rule] if rule else rec
 
 
@@ -133,7 +144,7 @@ def _rule(basis):
 
 
 def load_laydown(path=LAYDOWN):
-    """{section easter md: {"both": {date: (canons, rule)}, "leap": {date: (canons, rule)}}}"""
+    """{section easter md: {"both": {date: (canons, rule, reads)}, "leap": {...}}}"""
     sections = {}
     with open(path, encoding="utf-8", newline="") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
@@ -143,7 +154,7 @@ def load_laydown(path=LAYDOWN):
                 raise SystemExit(f"duplicate laydown row: {row['taregir']} {row['date']} "
                                  f"{row['parity']}")
             sec[row["parity"]][row["date"]] = (row["canons"].split("+"),
-                                               _rule(row["basis"]))
+                                               _rule(row["basis"]), row["reads"] or None)
     return sections
 
 

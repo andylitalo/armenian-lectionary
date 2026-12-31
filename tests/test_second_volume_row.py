@@ -25,6 +25,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from armenian_lectionary import engine  # noqa: E402
+from dev import build_cycles_from_laydown as build  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARTIFACT = os.path.join(REPO, "armenian_lectionary", "data", "second_volume_cycles.json")
@@ -262,7 +263,8 @@ class TestRowsThatRestOnAnInferredRule(unittest.TestCase):
         for section in artifact.values():
             for rec in section.values():
                 for one in (rec.values() if isinstance(rec, dict) else (rec,)):
-                    if one and len(one) > 3:
+                    # A printed row with a fifth element (``reads``) has None here.
+                    if one and len(one) > 3 and one[3] is not None:
                         rules.add(one[3])
         self.assertEqual({"IR-1"}, rules)
         self.assertEqual(rules, set(engine._NOTE_SECOND_VOLUME_INFERRED_RULES))
@@ -425,9 +427,11 @@ class TestPrintedTransfersAndJoinedDays(unittest.TestCase):
 
     def test_the_saint_rows_are_cited_where_the_ladder_already_serves_them(self):
         """The Assumption-season, Advent and John the Forerunner rows added 2026-12-30
-        change no reading, name or Source: the ladder below already serves each day as
-        printed, and its items cite the row's lines. One day per canon that heads a row,
-        each in a year type the reference cache does not hold, where the row tier is asked."""
+        change no name or Source: the ladder below already serves each day as printed, and
+        its items cite the row's lines. One day per canon that heads a row, each in a year
+        type the reference cache does not hold, where the row tier is asked. (On Abgar's
+        rubric rows, Ծ here, the post-pass then reads Theodosius's Book and Gospel:
+        tests/test_print_corrections.TestAbgarsMovedTuesdayReadsTheodosiussBookAndGospel.)"""
         cases = {
             D(2285, 12, 5): ("p559.070", "p559.071", "p559.072", "p559.073"),  # Ա Nicholas
             D(2600, 12, 1): ("p561.047", "p561.048", "p561.049"),            # Բ Gennaro
@@ -500,15 +504,34 @@ class TestTheCanonsBehindTheRows(unittest.TestCase):
                              engine._second_volume_feast_readings(canon, D(2057, 3, 24)))
 
     def test_every_feast_row_is_headed_by_a_canon_the_engine_can_read(self):
+        """Every canon the engine holds heads a feast row or is read by one's rubric (the
+        fifth element, the laydown's ``reads``), and each such canon is held."""
         with open(ARTIFACT, encoding="utf-8") as fh:
             artifact = json.load(fh)
-        heads = set()
+        heads, read = set(), set()
         for section in artifact.values():
             for rec in section.values():
                 for one in (rec.values() if isinstance(rec, dict) else (rec,)):
                     if one and one[0] == engine._SECOND_VOLUME_FEAST_ZONE:
                         heads.add(one[1])
-        self.assertEqual(heads, set(engine._SECOND_VOLUME_FEAST_CANONS))
+                        if len(one) > 4:
+                            read.add(one[4])
+        self.assertEqual({"theodosius_and_the_children"}, read)
+        self.assertEqual(heads | read, set(engine._SECOND_VOLUME_FEAST_CANONS))
+
+    def test_a_pool_row_reads_no_other_canon(self):
+        """``reads`` is a feast row's: the build refuses it on a pool row, and on a canon
+        the engine does not hold."""
+        with self.assertRaises(SystemExit):
+            build._record("01-19", ["theodosius_and_the_children"], None,
+                          "theodosius_and_the_children")
+        with self.assertRaises(SystemExit):
+            build._record("12-21", ["abgar_the_witness_and_king"], None, "cyricus_and_his_mother")
+        self.assertEqual(
+            ["FV", "abgar_the_witness_and_king", ["abgar_the_witness_and_king"], None,
+             "theodosius_and_the_children"],
+            build._record("12-21", ["abgar_the_witness_and_king"], None,
+                          "theodosius_and_the_children"))
 
     def test_the_older_cycle_tier_does_not_read_a_feast_row(self):
         """``_cycle_saint`` knows the saint pools only; a feast row means nothing to it."""

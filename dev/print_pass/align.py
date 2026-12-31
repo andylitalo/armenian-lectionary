@@ -626,15 +626,17 @@ def counts(rows: list[dict]) -> dict:
 
 def _one_year_changes(args) -> list[tuple]:
     year, rows = args
-    from armenian_lectionary.engine import compute_armenian_lectionary
+    from armenian_lectionary.engine import _proper_ids, compute_armenian_lectionary
     ents = entries(rows)
     out = []
     d = datetime.date(year, 1, 1)
     while d.year == year:
         r = compute_armenian_lectionary(d)
+        # The ids the engine keys the alignment on (engine._proper_ids).
+        ids = _proper_ids(d, r["ObservanceIds"])
         for c in (x["printed"] for x in r["ReadingsRefs"]):
             for ref in sub_references(c):
-                e = entry_for(ents, ref["label"], r["ObservanceIds"])
+                e = entry_for(ents, ref["label"], ids)
                 if e is None:
                     out.append((d.isoformat(), ref["label"], None))
                 elif e["to"]:

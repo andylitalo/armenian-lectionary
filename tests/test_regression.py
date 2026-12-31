@@ -12,7 +12,8 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from dev.analyze import load_all  # noqa: E402
-from dev.source_corrections import apply_cohort_corrections  # noqa: E402
+from dev.source_corrections import (apply_cohort_corrections,  # noqa: E402
+                                    apply_second_volume_reads)
 from armenian_lectionary import engine  # noqa: E402
 from armenian_lectionary.engine import compute_armenian_lectionary  # noqa: E402
 from tests._catalog_expectations import text  # noqa: E402
@@ -38,10 +39,15 @@ def _served(readings, iso):
 def _expected(res, readings):
     """Cache readings normalized for comparison: on a first-volume-cohort day the engine
     serves the source verse-ranges, so apply the reviewed source-vs-cache corrections to
-    the oracle first (scoped to that tier). Then serve them as the engine does."""
+    the oracle first (scoped to that tier). Where a Second Volume row reads another
+    canon's Book and Gospel (Abgar's Tuesday, ``apply_second_volume_reads``), the source's
+    list is the canon's. Then serve them as the engine does, keyed on the ids it keys the
+    print's citations on (``engine._proper_ids``)."""
     if res["Source"] == "first-volume-cohort":
         readings = apply_cohort_corrections(list(readings))
-    return served_readings(readings, res["ObservanceIds"])
+    readings = apply_second_volume_reads(res["Date"], readings)
+    d = datetime.date.fromisoformat(res["Date"])
+    return served_readings(readings, engine._proper_ids(d, res["ObservanceIds"]))
 
 # Current baseline; regressions below this fail. Overridable via env so a
 # pre-backfill checkout (smaller cache) can lower it without editing source.

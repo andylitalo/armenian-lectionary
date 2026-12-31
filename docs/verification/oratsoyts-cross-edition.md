@@ -30,8 +30,8 @@ Classes:
 | Edition | our-error | tonatsooyts-misprint | oratsoyts-misprint | practice | question | numbering | rubric | Items |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A20 |  | 3 | 10 | 14 | 5 | 39 |  | 71 |
-| A21 |  | 4 | 18 | 20 | 2 | 40 |  | 84 |
-| A22 |  | 4 | 9 | 24 | 6 | 38 |  | 81 |
+| A21 |  | 4 | 18 | 21 | 2 | 40 |  | 85 |
+| A22 |  | 4 | 9 | 25 | 6 | 38 |  | 82 |
 | A23 |  | 4 | 9 | 18 |  | 39 |  | 70 |
 | A24 |  | 5 | 9 | 17 | 3 | 38 |  | 72 |
 | A25 |  | 4 | 11 | 15 | 2 | 39 |  | 71 |
@@ -48,8 +48,8 @@ Classes:
 | E25 |  |  | 1 | 5 |  | 6 |  | 12 |
 | E26 |  |  | 1 | 5 |  | 6 |  | 12 |
 | E27 |  |  | 1 | 7 |  | 6 |  | 14 |
-| C21 |  | 17 | 15 | 2 | 5 | 35 | 1 | 75 |
-| **All** | **0** | **51** | **177** | **212** | **26** | **380** | **1** | **847** |
+| C21 |  | 17 | 15 | 3 | 5 | 35 | 1 | 76 |
+| **All** | **0** | **51** | **177** | **215** | **26** | **380** | **1** | **850** |
 
 ## Days by edition and class
 
@@ -58,8 +58,8 @@ A day counts once in each class its citations show (a day can show two).
 | Edition | our-error | tonatsooyts-misprint | oratsoyts-misprint | practice | question | numbering | rubric | Disagreeing days |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A20 |  | 3 | 8 | 14 | 4 | 34 |  | 60 |
-| A21 |  | 4 | 12 | 15 | 2 | 35 |  | 65 |
-| A22 |  | 4 | 8 | 17 | 5 | 33 |  | 65 |
+| A21 |  | 4 | 12 | 16 | 2 | 35 |  | 66 |
+| A22 |  | 4 | 8 | 18 | 5 | 33 |  | 66 |
 | A23 |  | 4 | 8 | 17 |  | 34 |  | 60 |
 | A24 |  | 5 | 7 | 16 | 2 | 33 |  | 59 |
 | A25 |  | 4 | 9 | 14 | 1 | 34 |  | 59 |
@@ -76,7 +76,7 @@ A day counts once in each class its citations show (a day can show two).
 | E25 |  |  | 1 | 5 |  | 6 |  | 12 |
 | E26 |  |  | 1 | 5 |  | 6 |  | 12 |
 | E27 |  |  | 1 | 6 |  | 6 |  | 13 |
-| C21 |  | 17 | 12 | 2 | 5 | 29 | 1 | 61 |
+| C21 |  | 17 | 12 | 3 | 5 | 29 | 1 | 62 |
 
 ## tonatsooyts-misprint (22)
 
@@ -234,7 +234,7 @@ A day counts once in each class its citations show (a day can show two).
 | Առակ. 2-11 |  | the day's: Proverbs 11.2-11; Isaiah 61.3-7; Hebrews 13.7-9; John 16.33-17.8 | «Առակ. 2-11»: the chapter dropped | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | = | 01-23 |
 | Յհ 3 |  | the day's: 1 Timothy 5.17-6.5; John 3.22-36 | a broken citation (#72 errata) | = | 08-04 | = | = | = | = | = | · | · | · | · | · | · | · | · | · | · | · | · | = |
 
-## practice (54)
+## practice (55)
 
 | Calendar | Print | Ours | Note | A20 | A21 | A22 | A23 | A24 | A25 | A26 | E13 | E14 | E15 | E16 | E19 | E20 | E22 | E23 | E24 | E25 | E26 | E27 | C21 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -266,6 +266,7 @@ A day counts once in each class its citations show (a day can show two).
 | Mark 6.30-44 | p492.074-075, p527.005-006 | the day's: Isaiah 13.1-11; 2 Corinthians 7.4-16; Mark 7.31-37 | the Fourth Sunday's readings on the Barekendan of the Holy Cross fast (p526.079-089) (#72 §5.2) | = | 09-05 | 09-04 | = | ≠ | ≠ | = | ≠ | 09-07 | 09-06 | = | ≠ | = | = | = | = | = | = | = | ≠ |
 | 1 Timothy 1.1-11 | p459.086-087 | the day's: Isaiah 58.13-59.7; 1 Timothy 4.12-5.10; John 3.13-21 | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) | = | = | = | = | = | = | = | 07-28 | = | 08-02 | 07-24 | = | = | = | = | = | = | = | = | = |
 | Isaiah 13.2-11 | p527.055-056 | Isaiah 13.1-11 | begins at the incipit's words, after the heading verse; the engine keeps the print's number with it, as for Isaiah 1.1-15 (Antelias from 2023) (#72 §3) | = | ≠ | ≠ | 09-10 | 09-08 | 09-07 | = | ≠ | ≠ | ≠ | = | ≠ | = | = | = | = | = | = | = | ≠ |
+| Isaiah 45.1-3 | p461.025-026 p588.011 p616.071 | Isaiah 45.1-2 | Abgar's Tuesday in a section whose Second Volume row reads Theodosius's Book and Gospel (Ծ p588.011, Ջ p616.071), which end Isaiah at 45:2 (p461.026): Antelias prints «(Գիրք եւ Աւետարան Թէոդոսինն է)» on every Abgar day of 2020-2026 and cites his own 45.1-3; Constantinople cites 45.1-3 without the note (sacredtradition-discrepancies.md §1) | = | 12-21 | 12-06 | = | = | = | = | = | = | = | · | = | = | · | · | = | = | = | · | 12-21 |
 | Isaiah 54.1-13 | p459.085 | the day's: Isaiah 58.13-59.7; 1 Timothy 4.12-5.10; John 3.13-21 | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) | = | = | · | = | = | · | = | 07-28 | · | 08-02 | 07-24 | · | = | · | = | · | · | = | = | = |
 | 1 Timothy 4.12-5.10 | p460.016-017 | the day's: Isaiah 62.1-11; 2 Timothy 2.15-19; John 6.39-47 | the Sundays after the Transfiguration read by the six-Sunday arrangement in a year of four or five (p519.041-049) | ≠ | = | ≠ | ≠ | = | = | = | 08-04 | = | = | 07-31 | = | = | = | = | = | = | = | = | = |
 | Hebrews 12.5-17 | p549.048-049 | the day's: Hebrews 13.10-16; Luke 21.34-38 | the third day of the Nativity fast's readings on its Friday, which has its own (p549.059-064), when saints' days take the Monday and Tuesday after the last Sunday of Advent; the edition heads the day with the Friday's «Հրց. Հնգ.» (p549.059). Printed in 2016 and 2027, the two Friday January 1sts in the Etchmiadzin editions; Antelias and Constantinople 2021 read the Friday's set (unresolved-conflicts.md §15, IR-22) | = | = | = | · | = | = | = | ≠ | = | = | 01-01 | ≠ | = | = | · | · | = | = | 01-01 | = |

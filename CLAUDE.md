@@ -165,7 +165,9 @@ Working rules:
   the ladder below serves the plain weekly fast without that pair: only February 4 and 6
   of an Easter April 25 leap year (24 days, first 3784).
   A row headed by a canon outside the saint pools needs an entry in
-  `_SECOND_VOLUME_FEAST_CANONS`, or the build refuses it. Stated per year type and per
+  `_SECOND_VOLUME_FEAST_CANONS`, or the build refuses it; so does a canon a row's rubric
+  reads (the laydown's `reads`, the record's fifth element), which
+  `_serve_second_volume_reads` serves after the ladder in every year type, cached or not. Stated per year type and per
   row in `tests/test_second_volume_row.py`; `dev/audit_shadowed_tiers.py` holds each of
   its win days to the laydown (verdicts `printed` / `inferred-rule`), not to the table; plan and counts in
   `docs/sources/verification-verify-second-volume.md` section 6.4.
@@ -443,7 +445,13 @@ day whose second proper a rule adds (IR-4 on January 11 and 12, IR-23, IR-24) is
 `engine._serve_joined_days`, a post-pass in `compute_armenian_lectionary` keyed on the day's
 `ObservanceIds` (after the overlays, before `_serve_print_citations`): so
 `_compute_lectionary` does not show those days as `inferred-rule`, and a test or dev script
-that rebuilds the served list from it runs the post-pass too. IR-12 is the stated exception (and IR-27, and IR-34 in 1924-2532, adopted so, 2026-12-30): it changes no reading,
+that rebuilds the served list from it runs the post-pass too. The same holds for
+`engine._serve_second_volume_reads`, run right after it on printed rows (Abgar's Tuesday
+reads Theodosius's Book and Gospel, `SECOND_VOLUME_READS_DAYS` above): it returns the ids
+the registers behind `Services` (the print's citations, the reading services, the
+alignment) are keyed on, `engine._proper_ids(d, ObservanceIds)`, and a dev sweep that keys
+one of those registers on a response uses `_proper_ids` too. The psalm and the office
+Gospels stay keyed on `ObservanceIds`. IR-12 is the stated exception (and IR-27, and IR-34 in 1924-2532, adopted so, 2026-12-30): it changes no reading,
 and its days keep their `Source` and `Confidence`; since 3.1.0 its `Basis` entry names it
 (#81 added `Basis` and redefined nothing). Where such a rule adds readings to a day the source
 publishes, the addition is listed in `dev/source_corrections.INFERRED_RULE_ADDITIONS` (what
@@ -453,7 +461,7 @@ sources answer differently is recorded in `docs/sources/unresolved-conflicts.md`
 
 ### Departing from the source's readings
 
-Three registries in `dev/source_corrections.py`, each read by the table build or by the
+Four registries in `dev/source_corrections.py`, each read by the table build or by the
 oracle tests, so a reading that differs from sacredtradition.am is always stated:
 
 - `CITATION_CORRECTIONS`, `apply_nicholas_joined_saturday` and
@@ -465,6 +473,12 @@ oracle tests, so a reading that differs from sacredtradition.am is always stated
 - `WITHHELD_TABLE_KEYS`: a key the source states consistently is kept out of the table,
   so a rule of the engine serves the day under its own `Source`.
 - `INFERRED_RULE_ADDITIONS`: readings an inferred rule adds; not applied on read.
+- `SECOND_VOLUME_READS_DAYS`: the cached days where a Second Volume row's rubric reads
+  another canon's Book and Gospel (Abgar's Tuesday in 14 sections reads Theodosius's; the
+  laydown's `reads` column). Not applied on read, because the day's table key is shared
+  with sections that print no rubric; the engine serves it by the post-pass
+  `engine._serve_second_volume_reads`, and the oracle tests apply it through
+  `apply_second_volume_reads`. A test pins the dates to the cached days the post-pass reaches.
 
 Every discrepancy found between our sources (the print, the official Օրացոյցներ, the
 Ճաշոց, sacredtradition.am) is written up under `docs/verification/`, and the README's
