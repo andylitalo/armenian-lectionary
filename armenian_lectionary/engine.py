@@ -748,9 +748,10 @@ def _load_cycle_saints():
     """Per-year-type saint placements distilled from the Tonatsoyts Second Volume,
     keyed by Julian Easter date -> {"MM-DD": [zone, saint_id, [canon ids]]} (see
     dev/build_cycles_from_laydown.py and docs/sources/second_volume_laydown.tsv). A record
-    whose zone is _SECOND_VOLUME_FEAST_ZONE names a canon outside the saint pools, and a
-    fourth element names the inferred rule a row rests on; only _second_volume_row reads
-    either. A Gregorian year is matched to the cycle whose
+    whose zone is _SECOND_VOLUME_FEAST_ZONE names a canon outside the saint pools, a
+    fourth element names the inferred rule a row rests on (null on a printed row that has a
+    fifth), and a fifth names the canon whose proper the row's rubric reads
+    (_second_volume_reads). A Gregorian year is matched to the cycle whose
     Julian Easter equals its Gregorian Easter date -- valid because Easter (a Sunday)
     fixes the year's weekday grid for post-Feb-29 dates. Absent in a thin checkout ->
     {} -> the cycle tier is inert and the engine behaves exactly as before."""
@@ -996,7 +997,9 @@ def _cycle_label(canons):
 def _cycle_record(d: datetime.date):
     """The laydown record for ``d`` in the Second Volume section of its year type --
     ``[zone, saint_id, [canon ids]]``, with the inferred rule's id as a fourth element
-    where the row rests on one -- or None where that section has no row for the date."""
+    where the row rests on one, and the canon whose proper its rubric reads as a fifth
+    (the fourth then ``None`` on a printed row) -- or None where that section has no row
+    for the date."""
     e = calculate_gregorian_easter(d.year)
     cyc = _CYCLE_SAINTS.get(f"{e.month:02d}-{e.day:02d}")
     if not cyc:
@@ -1094,7 +1097,8 @@ _REFERENCE_CACHE_YEAR_TYPES = frozenset(_year_type(y) for y in _REFERENCE_CACHE_
 _SECOND_VOLUME_FEAST_ZONE = "FV"
 
 # Canon id -> where the engine holds that canon's readings. Every canon that heads a
-# non-pool laydown row is here (dev/build_cycles_from_laydown.py refuses a row otherwise):
+# non-pool laydown row is here, and every canon a row's rubric reads (the laydown's
+# `reads`; dev/build_cycles_from_laydown.py refuses a row otherwise):
 #   ("table", keyspace, key)  the validated table's entry at the canon's usual coordinate
 #   ("cohort",)               the pre-Lent cohort's First Volume proper (_PRELENT_COHORT)
 #   ("annunciation",)         the Canon of the Annunciation for the day April 7 falls on
@@ -1137,6 +1141,9 @@ _SECOND_VOLUME_FEAST_CANONS = {
     "abraham_and_khoren_moneyless_with_asdvadzadour":
         ("table", "AdvSatL", "51:5:Mon"),                                  # p547.090-p548.009
     "basil_gregory_sylvester_ephrem": ("table", "AdvSatL", "49:4:Sat"),    # p549.065-079
+    # Read by a row's rubric, heading none: Abgar's Tuesday in 14 sections, «Գիրք և
+    # աւետարան Թէոդոսինն են» (p612.009 and its variants; _second_volume_reads).
+    "theodosius_and_the_children": ("table", "PnSaint", "theodosius_and_the"),  # p461.017-031
 }
 
 
@@ -1157,6 +1164,70 @@ def _second_volume_feast_readings(canon: str, d: datetime.date):
         return next((list(reads) for sid, _off, _shift, _label, reads in _PRELENT_COHORT
                      if sid == canon), None)
     return _annunciation_composite(d)
+
+
+# --------------------------------------------------------------------------- #
+# A Second Volume row that reads another canon's Book and Gospel
+#
+# Where the Second Volume moves Abgar from his Saturday (p547.065) to a Tuesday, 14 of the
+# 20 sections that do so print after his name that the Book and the Gospel are
+# Theodosius's: «Գիրք և աւետարան Թէոդոսինն են» (p612.009), and its variants at p583.078,
+# p586.013-014, p588.011, p596.082, p601.009, p603.009, p614.018-019, p616.071, p618.081,
+# p629.055, p632.017, p634.083, p637.051. Theodosius's canon (p461.017-031) and Abgar's
+# (p547.065-078) print the same Wisdom 6.2-10, 1 Timothy 2.1-7 and Luke 7.1-10, and differ
+# in Isaiah 45: v. 1-2 (p461.026) against v. 1-3 (p547.074). The rubric names the Book and
+# the Gospel only, so the psalm (Ps 20 in both) stays Abgar's. Decided by the maintainer,
+# 2026-12-30: printed, no inferred rule. The six sections that move him without the
+# rubric (Դ, Ե, Զ, Է, Ի, Ճ) and his own Saturdays read his own canon.
+#
+# The validated table cannot hold it: each Tuesday's key (AdvSatL 46:4:Tue to 49:2:Tue) is
+# shared by sections with the rubric and without, and the reference cache has Abgar's
+# canon on the 10 cached days (dev/source_corrections.SECOND_VOLUME_READS_DAYS). Nor can the
+# row tier, which never fires in a cached year type. So the laydown row states it (its
+# `reads` column, the fifth element of the record), and a post-pass serves it in every year
+# type: _serve_second_volume_reads, after the tiers and the joined days. The day keeps its
+# name, ids and Source; the registers behind Services (the print's citations, the reading
+# services, the alignment) are keyed on the ids of the proper read (_proper_ids), so the
+# day is, to them, Theodosius's day. Dev tooling that keys a register on a response does
+# the same.
+# --------------------------------------------------------------------------- #
+
+def _second_volume_reads(d: datetime.date):
+    """``(the row's canon ids, the canon whose proper it reads)`` where the Second Volume
+    row of ``d``'s year type reads another canon's Book and Gospel (the laydown's
+    ``reads``); None elsewhere. Every year type, cached or not."""
+    rec = _cycle_record(d)
+    if not rec or rec[0] != _SECOND_VOLUME_FEAST_ZONE or len(rec) < 5 or not rec[4]:
+        return None
+    return list(rec[2]), rec[4]
+
+
+def _proper_ids(d: datetime.date, ids) -> list:
+    """The observance ids the registers behind ``Services`` are keyed on for a day that
+    serves ``ids`` on ``d``: ``ids`` themselves, except on a day whose Second Volume row
+    reads another canon's proper (:func:`_second_volume_reads`) and which serves exactly
+    the row's canons, where they are the canon read. Takes only the date and the ids, so a
+    dev sweep keys a register on a response with ``_proper_ids(d, r["ObservanceIds"])``."""
+    reads = _second_volume_reads(d)
+    if reads is None or list(ids) != reads[0]:
+        return list(ids)
+    return [reads[1]]
+
+
+def _serve_second_volume_reads(result: dict, d: datetime.date) -> list:
+    """Serve, in place, the readings of the canon a Second Volume row's rubric reads, on a
+    day :func:`_proper_ids` names it (Abgar's Tuesday in 14 sections: Theodosius's); return
+    the ids the registers behind ``Services`` are keyed on. ``Source``, ``Confidence``,
+    ``Note``, the name and the ids are the day's own."""
+    ids = result.get("ObservanceIds") or []
+    proper = _proper_ids(d, ids)
+    if proper == list(ids):
+        return proper
+    refs = _second_volume_feast_readings(proper[0], d)
+    if not refs:
+        return list(ids)
+    result["ReadingsList"] = refs
+    return proper
 
 
 def _second_volume_row(d: datetime.date):
@@ -4105,20 +4176,21 @@ _ANNUNCIATION_PROPER_SERVED = frozenset(
                                                          ["annunciation_to_the_virgin"])))
 
 
-def _serve_print_citations(result: dict) -> dict:
+def _serve_print_citations(result: dict, ids=None) -> dict:
     """Replace, in ``ReadingsList`` and in place, each citation the printed Տօնացոյց
-    numbers otherwise on this day's proper (``_PRINT_CITATIONS``, keyed on
-    ``ObservanceIds``). Runs on the source's book heads, after every step that reads the
-    source's citations and before ``ReadingsRefs``, ``_localize`` and the NKJV rename.
+    numbers otherwise on this day's proper (``_PRINT_CITATIONS``, keyed on ``ids``, by
+    default ``ObservanceIds``; :func:`_proper_ids`). Runs on the source's book heads, after
+    every step that reads the source's citations and before ``ReadingsRefs``,
+    ``_localize`` and the NKJV rename.
     A substitution may add a second piece of the same book (the Song of Songs' chapter 9),
     or drop a reading the print reads inside another of the day's (an empty citation)."""
     if "ReadingsList" in result:
-        result["ReadingsList"] = _PRINT_CITATIONS.apply(result["ReadingsList"],
-                                                        result.get("ObservanceIds", []))
+        result["ReadingsList"] = _PRINT_CITATIONS.apply(
+            result["ReadingsList"], result.get("ObservanceIds", []) if ids is None else ids)
     return result
 
 
-def _serve_print_alignment(result: dict, printed: list) -> list:
+def _serve_print_alignment(result: dict, printed: list, ids=None) -> list:
     """Serve each reading of ``ReadingsList`` at its 1895 base, in place, and return each
     one's :class:`alignment.Aligned` (``None`` where the register has no entry for it).
 
@@ -4127,8 +4199,10 @@ def _serve_print_alignment(result: dict, printed: list) -> list:
     before ``ReadingsRefs``, ``_localize`` and the NKJV rename, so both languages and every
     field carry the base. A citation whose base is its own is left as it is; one that moves
     is written in the source's heads, which ``_localize`` translates. A reading's place in
-    the list never moves, so ``Services``' indexes still point at it."""
-    ids = result.get("ObservanceIds", [])
+    the list never moves, so ``Services``' indexes still point at it. ``ids`` are the ids
+    the register is keyed on (by default ``ObservanceIds``; :func:`_proper_ids`)."""
+    if ids is None:
+        ids = result.get("ObservanceIds", [])
     aligned = [_PRINT_ALIGNMENT.align(p, ids) for p in printed]
     if "ReadingsList" in result:
         result["ReadingsList"] = [
@@ -5925,12 +5999,16 @@ def compute_armenian_lectionary(target_date: datetime.date,
     # A joined day's second proper, by an inferred rule (IR-4, IR-23, IR-24): keyed on the
     # ids, and read by every register after it.
     _serve_joined_days(result)
-    _serve_print_citations(result)
+    # A Second Volume row that reads another canon's Book and Gospel (Abgar's Tuesday in 14
+    # sections): its readings, and the ids of the proper read, which the registers behind
+    # Services are keyed on. The psalm, which the rubric does not name, stays the day's.
+    proper = _serve_second_volume_reads(result, target_date)
+    _serve_print_citations(result, proper)
     # The print's citations (NKJV heads): what every register behind Services is keyed on.
     printed = [served_citation(r) for r in result.get("ReadingsList", [])]
-    entries = _READING_SERVICES.entries(printed, result["ObservanceIds"])
+    entries = _READING_SERVICES.entries(printed, proper)
     result["Services"], result["NonScriptureReadings"] = _services(
-        printed, result["ObservanceIds"], language, entries)
+        printed, proper, language, entries)
     result["Psalms"] = _serve_psalms(result["Services"], printed, result["ObservanceIds"],
                                      target_date.weekday(), language, entries)
     result["OfficeGospels"] = _serve_office_gospels(
@@ -5944,7 +6022,7 @@ def compute_armenian_lectionary(target_date: datetime.date,
             result, _see_reading(see, target_date), printed, corrections, language)
     result["Basis"] = _serve_basis(result, target_date, printed, entries, corrections,
                                    language, see_day)
-    aligned = _serve_print_alignment(result, printed)
+    aligned = _serve_print_alignment(result, printed, proper)
     result["ReadingsRefs"] = _readings_refs(
         [a.citation if a else p for p, a in zip(printed, aligned)], printed, aligned,
         language, corrections)

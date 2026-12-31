@@ -520,6 +520,53 @@ def apply_james_and_simon_readings(day):
 
 
 # --------------------------------------------------------------------------- #
+# Abgar's moved Tuesday reads Theodosius's Book and Gospel
+#
+# In 14 of the 20 Second Volume sections that move Abgar from his Saturday (p547.065) to a
+# Tuesday, his row adds «Գիրք և աւետարան Թէոդոսինն են», "the Book and Gospel are
+# Theodosius's" (p612.009; p583.078, p586.013-014, p588.011, p596.082, p601.009,
+# p603.009, p614.018-019, p616.071, p618.081, p629.055, p632.017, p634.083, p637.051).
+# Theodosius's canon (p461.017-031) differs from Abgar's (p547.065-078) only in Isaiah 45:
+# it ends at v. 2 (p461.026), Abgar's at v. 3 (p547.074). So on those days the engine
+# serves Isaiah 45.1-2 (engine._serve_second_volume_reads, from the laydown's `reads`).
+# Decided by the maintainer, 2026-12-30: printed, no inferred rule.
+#
+# sacredtradition.am has Abgar's canon on the 10 cached days. No calendar serves 45.1-2 on
+# Abgar's day: Antelias prints «(Գիրք եւ Աւետարան Թէոդոսինն է)» on every Abgar day of
+# 2020-2026, his Saturdays included, and cites Isaiah 45.1-3 (2021-12-21, 2022-12-06 are
+# rubric days); Constantinople 2021-12-21 cites 45.1-3 with no note; the ACHRCT Companion
+# serves 45:1-3 under "St. Abgar" on 2021-12-21. The Ճաշոց (Jerusalem, 1967) ends
+# Theodosius's Isaiah at 45:2 (Ճաշոց PDF p48.034), as the print does.
+#
+# NOT applied on read: the table key of each Tuesday (AdvSatL 46:4:Tue to 49:2:Tue) is
+# shared by sections with the rubric and without, so dev/build_table keeps the source's
+# list there, and the engine serves the print's per year type. The oracle tests (and
+# dev/compare_app) apply it to the source's day first, so the day stays validated-table
+# and the difference is stated here. tests/test_print_corrections pins the dates to the
+# cached days where engine._proper_ids reads Theodosius's proper.
+# --------------------------------------------------------------------------- #
+ABGAR_READINGS = ("Wisdom 6.1-9", "Isaiah 45.1-3",
+                  "St. Paul's First Epistle to Timothy 2.1-7", "Luke 7.1-10")
+THEODOSIUS_READINGS = ("Wisdom 6.1-9", "Isaiah 45.1-2",
+                       "St. Paul's First Epistle to Timothy 2.1-7", "Luke 7.1-10")
+# The cached days, with the section each year reads.
+SECOND_VOLUME_READS_DAYS = {
+    "2001-12-04": "Չ", "2004-12-21": "Յ", "2006-12-05": "Պ", "2007-12-04": "Ղ",
+    "2010-12-21": "Ծ", "2011-12-06": "Ւ", "2012-12-04": "Ղ", "2017-12-05": "Պ",
+    "2021-12-21": "Ծ", "2022-12-06": "Ջ",
+}
+
+
+def apply_second_volume_reads(date_iso, readings):
+    """The source's readings for ``date_iso`` as the engine serves them where a Second
+    Volume row reads another canon's Book and Gospel (SECOND_VOLUME_READS_DAYS): Abgar's
+    list becomes Theodosius's. Any other day or list is returned unchanged (a copy)."""
+    if date_iso in SECOND_VOLUME_READS_DAYS and sorted(readings) == sorted(ABGAR_READINGS):
+        return list(THEODOSIUS_READINGS)
+    return list(readings)
+
+
+# --------------------------------------------------------------------------- #
 # Readings an adopted inferred rule adds to the source's day
 #
 # Where a feast of the Lord or of the Mother of God meets a day that has readings of its
