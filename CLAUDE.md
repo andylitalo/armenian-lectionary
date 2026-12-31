@@ -159,7 +159,7 @@ Working rules:
   replays a coordinate. It returns `None` in every cached year type, and wherever the
   ladder below already serves the row, so its pins lie past `MAX_YEAR`. A row resting on
   an inferred rule is served as `Confidence: "inferred-rule"` with a Note naming the rule.
-  On a winter Wednesday or Friday the section lays no row for, it serves the week the
+  On a winter Wednesday or Friday the section has no laydown row for, it serves the week the
   section borrows from after Vardavar by inferred rule IR-34 (`_borrowed_weekday`: the
   pair of `_FV_WINTER_CONTINUA`, `Source: "first-volume-continua"`, `inferred-rule`), where
   the ladder below serves the plain weekly fast without that pair: only February 4 and 6

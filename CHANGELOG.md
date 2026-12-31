@@ -188,8 +188,8 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   IR-27 in `rules` (`engine._find_ir27`).
 - **Inferred rule IR-34** (maintainer, 2026-12-30): in a winter longer than the print's own
   weeks after the Nativity octave, a Wednesday or Friday reads the pair of the week its
-  Second Volume section borrows from after Vardavar only once the octave's three numbered
-  pairs are spent. In 1924–2532 it changes no reading: its 266 days (12) keep their
+  Second Volume section borrows from after Vardavar only once the three numbered pairs
+  after the octave are spent. In 1924–2532 it changes no reading: its 266 days (12) keep their
   `Source` and `Confidence`, their `Basis` has the case `IR-34.borrowed-week`, and the
   pair's items name IR-34 in `rules` (`engine._find_ir34`). Past 2532 it changes 24 days
   (Changed, below).
@@ -198,7 +198,7 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
 
 - **February 4 and 6 of an Easter April 25 leap year read the Cyprian week's pair** (IR-34,
   adopted 2026-12-30). Section Ք borrows the First Volume's weeks after Vardavar «Ի Թադէոս
-  առաքելոյս սկսեալ» (p638.054–059); the octave's three numbered pairs are read by January
+  առաքելոյս սկսեալ» (p638.054–059); the three numbered pairs after the octave are read by January
   30, so the fourth Wednesday and Friday read the Cyprian week's: 1 Corinthians 2.12-3.10
   and Matthew 18.15-22 (p517.077–083) on February 4, 1 Corinthians 5.9-6.10 and Matthew
   18.23-35 (p518.023–028) on February 6. They served the Maccabees week's pair, the

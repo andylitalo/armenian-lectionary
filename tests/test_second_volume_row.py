@@ -517,9 +517,9 @@ class TestTheCanonsBehindTheRows(unittest.TestCase):
 
 
 class TestTheBorrowedWinterWeekday(unittest.TestCase):
-    """Inferred rule IR-34 (docs/sources/inferred-rules.md): once the octave's three
-    numbered Wednesdays and Fridays are spent, a winter Wednesday or Friday reads the pair
-    of the week the year type's section borrows from after Vardavar. Only an Easter April
+    """Inferred rule IR-34 (docs/sources/inferred-rules.md): once the three numbered
+    Wednesdays and Fridays after the octave are spent, a winter Wednesday or Friday reads
+    the pair of the week the year type's section borrows from after Vardavar. Only an Easter April
     25 leap year (section Ք for January and February, p638.054-p639.032) reaches the
     Cyprian week's Wednesday, and there the table replays the Maccabees week's pair, read
     again on February 11 and 13."""

@@ -2736,8 +2736,9 @@ the keep-readings rule"); registered as IR-33 on 2026-12-29.
 
 **Rule.** In a winter longer than the print's own weeks after the Nativity octave, the weeks
 are borrowed from the First Volume's weeks after Vardavar. In such a winter:
-- the octave's numbered Wednesdays and Fridays are read first, by their numbers, «Առաջին
-  չորեքշաբաթ» to «Երրորդ ուրբաթ» (p459.091–p460.051: 1 and 2 Timothy, with John);
+- the three numbered Wednesdays and Fridays after the octave are read first, by their
+  numbers, «Առաջին չորեքշաբաթ» to «Երրորդ ուրբաթ» (p459.091–p460.051: 1 and 2 Timothy,
+  with John);
 - once all three pairs are read, a Wednesday or Friday reads the borrowed week's own pair.
   That is the week whose saints the Second Volume lays on the same days.
 
@@ -2760,18 +2761,21 @@ are borrowed from the First Volume's weeks after Vardavar. In such a winter:
 
 The print does not say whether "see the Second Sunday after Vardavar" reaches that week's
 Wednesday and Friday. If it does, it does not say whether they come before the octave's
-numbered ones or after them. The sections lay no Wednesday or Friday in those weeks.
+numbered ones or after them. The sections give no readings for a Wednesday or Friday in
+those weeks: their Wednesday rows give only hymns (for example p630.046, p633.019,
+p639.027), and they lay no Friday.
 [`verification-verify-decisions.md`](verification-verify-decisions.md) Q3b read the count
 from the headings' ordinals and recorded it as inferred, not printed in a sentence.
 
-**What is inferred.** The octave's numbered pairs keep their numbers and are read first. A
-borrowed week's pair is read only on a Wednesday or Friday the pattern has none left for.
+**What is inferred.** The numbered pairs after the octave keep their numbers and are read
+first. A borrowed week's pair is read only on a Wednesday or Friday the pattern has none left
+for.
 
 **Basis in the book.**
 - The numbered pairs are the winter's own, and they are numbered for reading in order. Read
   "pattern first", none of them is skipped in any year.
 - The rubric's reference sits after the third Friday, so it begins where the pattern ends.
-- The borrowed weeks include their fast days: section Ձ (p630.033–038) keeps "the hymns of
+- The borrowed weeks include their fast days: section Ց (p630.033–038) keeps "the hymns of
   the Sundays and of the fasts, and the tones" for itself, «բայց զհարցս կիւրակէից և պահոց,
   և զձայնսն աստ տես», so the borrowed week's Wednesdays and Fridays are read, with the
   section's hymns.
@@ -2782,8 +2786,9 @@ borrowed week's pair is read only on a Wednesday or Friday the pattern has none 
 
 **Precedent outside the book.** What 3.0.0 serves on these days comes from the validated
 table, built from sacredtradition.am, and from the First Volume's continua where the table
-holds no key. sacredtradition.am reads pattern first on every cached day of the kind (Q3b:
-166 days, none against):
+holds no key. sacredtradition.am's 166 cached January days read the pattern's n-th in order
+(Q3b). Where a borrowed week holds an unread pattern day it is read first (2011-02-02,
+2022-02-02), and once the pattern is spent the borrowed pair follows (2003-02-05):
 - in 2011 (Easter April 24), February 2, the third Wednesday, reads the pattern's Third
   Wednesday (p460.040), and February 4, the fourth Friday, the borrowed week's (p518.023);
 - in 2022 (Easter April 17), February 2 reads the Third Wednesday, and February 4 the

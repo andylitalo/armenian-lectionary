@@ -5081,7 +5081,7 @@ def _find_ir27(day: _Day):
 
 # IR-34: the after-Vardavar Wednesdays and Fridays a winter borrows (the Cyprian week's,
 # p517.077 and p518.023; the Maccabees week's, p519.017 and p519.035), read once the
-# octave's numbered ones are spent; in the summer they are the weeks' own, printed.
+# numbered ones after the octave are spent; in the summer they are the weeks' own, printed.
 _IR34_DAYS = ("p517.077", "p518.023", "p519.017", "p519.035")
 
 
@@ -6057,9 +6057,9 @@ _NOTE_BORROWED_WEEKDAY = (
     "Readings by inferred rule IR-34 (docs/sources/inferred-rules.md). This winter has "
     "more weeks after the Nativity octave than the Tōnats'oyts First Volume prints, and "
     "this year type's Second Volume section reads them from the First Volume's weeks after "
-    "Vardavar. The octave's three numbered Wednesdays and Fridays (pp.459-460) are read "
-    "first; once they are spent, a Wednesday or Friday reads its borrowed week's own pair "
-    "(pp.517-519). The Tōnats'oyts does not state this. No year of this type is in the "
+    "Vardavar. The three numbered Wednesdays and Fridays after the octave (pp.459-460) are "
+    "read first; once they are spent, a Wednesday or Friday reads its borrowed week's own "
+    "pair (pp.517-519). The Tōnats'oyts does not state this. No year of this type is in the "
     "reference calendar, so the rule is served in place of the validated table's entry. "
     "Not printed and not cross-year cache-validated; filter on Source/Confidence if you "
     "need only printed or validated days.")
@@ -6289,8 +6289,8 @@ def _tier_second_volume_row(d):
     # only replay a coordinate it was never compared on. First on the ladder for that
     # reason, and above the pre-Lent cohort because the rows that join or move a cohort
     # feast are the Second Volume's too. See _second_volume_row. On a winter Wednesday or
-    # Friday its section lays no row for, in the weeks it borrows from after Vardavar, the
-    # borrowed week's pair by inferred rule IR-34 (_borrowed_weekday).
+    # Friday its section has no laydown row for, in the weeks it borrows from after
+    # Vardavar, the borrowed week's pair by inferred rule IR-34 (_borrowed_weekday).
     row = _second_volume_row(d)
     if row is None:
         return _borrowed_weekday(d)
