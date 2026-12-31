@@ -1357,6 +1357,27 @@ class TestAbgarsMovedTuesdayReadsTheodosiussBookAndGospel(unittest.TestCase):
                 "2020-12-19", list(source_corrections.ABGAR_READINGS)),
             list(source_corrections.ABGAR_READINGS))
 
+    def test_the_see_keeps_them_where_its_calendar_is_silent(self):
+        """Etchmiadzin's held 2017 and 2022 print no readings on the day (2017-12-05, Պ;
+        2022-12-06, Ջ), so ``see=etchmiadzin`` serves the default there, and in the years
+        projected from 2022; no edition of the other twelve sections' year types is held."""
+        for iso, edition in (("2017-12-05", "etchmiadzin-2017"),
+                             ("2022-12-06", "etchmiadzin-2022"),
+                             ("1927-12-06", "etchmiadzin-2022"),
+                             ("2021-12-21", None)):
+            d = datetime.date.fromisoformat(iso)
+            for language in ("en", "hy"):
+                with self.subTest(date=iso, language=language):
+                    served = engine.compute_armenian_lectionary(d, language=language,
+                                                                see="etchmiadzin")
+                    default = engine.compute_armenian_lectionary(d, language=language)
+                    self.assertEqual(served["ReadingsList"], default["ReadingsList"])
+                    if language == "en":
+                        self.assertEqual(served["ReadingsList"], self.THEODOSIUS)
+                    see = [b for b in served["Basis"] if b.get("kind") == "calendar"]
+                    self.assertEqual([(b["edition"], b["status"]) for b in see],
+                                     [(edition, "silent" if edition else "not-held")])
+
     @requires_reference_cache
     def test_the_source_has_abgars_canon_on_those_days(self):
         for iso in source_corrections.SECOND_VOLUME_READS_DAYS:

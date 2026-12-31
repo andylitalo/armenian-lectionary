@@ -300,7 +300,10 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   «(Գիրք եւ Աւետարան Թէոդոսինն է)» on every Abgar day yet cites 45.1-3, as Constantinople
   2021 and the Companion (2021-12-21) do; the 1967 Ճաշոց's Theodosius ends at 45:2
   (Ճաշոց PDF p48.034). The twenty Օրացոյցներ now disagree on 685 of their 4,384 printed
-  days, and 215 of their 850 classed citations are the publisher's practice.
+  days, and 215 of their 850 classed citations are the publisher's practice. Under
+  `see=etchmiadzin` the same Isaiah 45.1-2 is served: the held 2017 and 2022 print no
+  readings on the day (`status` `silent`, as in the 15 years projected from 2022), and no
+  edition of the other sections' year types is held; the see's counts do not change.
 
 ### Fixed
 
