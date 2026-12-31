@@ -81,7 +81,7 @@ PORT=8090 gunicorn --bind "0.0.0.0:$PORT" --workers 2 --threads 4 --timeout 60 a
 ### Tests
 ```bash
 # self-contained, no cache needed:
-python -m unittest tests.test_calendar tests.test_parser tests.test_language \
+python -m unittest tests.test_calendar tests.test_language \
                    tests.test_observance_contract tests.test_build_registration \
                    tests.test_tier_ladder
 python -m unittest discover -s tests -t .                  # everything
@@ -494,12 +494,8 @@ day's `Source` and season as well as its names.
 `second_volume_cycles.json` is built by `dev/build_cycles_from_laydown.py` from
 `docs/sources/second_volume_laydown.tsv` (one row per printed Second Volume day, with line
 ids); `tests/test_second_volume_cycles.py` keeps the two in step. To change what the cycle
-tier serves, edit the laydown row and rebuild. `dev/build_second_volume_cycles.py` is the
-superseded generator (it parsed the old OCR's English translation) and must not be run: it
-would overwrite the artifact. It read the grabar-ocr translation rather than anything in
-this repo. It refuses to run without `dev/reference_data/`: the cache-consistency filter
-is the only thing keeping the tier honest, and it used to skip silently and ship ~269
-entries ground truth contradicts.
+tier serves, edit the laydown row and rebuild. (The generator it replaced, which parsed
+grabar-ocr's old English translation, has been removed.)
 
 `dev/saint_schedule.py` **is** still excluded, and measurably so: regenerating it changes 155
 days' tier or name and 72 days' readings. That drift predates this work and needs its own

@@ -58,9 +58,10 @@ from tests._reference_cache import requires_reference_cache           # noqa: E4
 # The fix is NAME-ONLY: all five days already serve the correct readings, because the
 # source keys its propers to the HEAD canon and does not change them when it names more
 # companions (every Cyricus-headed packing ships the same four readings, every Vahan-headed
-# one the same four). What makes it a separate commit is not the packing data but the
-# generator that would have to emit it -- dev/build_second_volume_cycles.py, which CLAUDE.md
-# records as not reproducing its checked-in artifact from the present cache.
+# one the same four). What made it a separate commit was not the packing data but the
+# generator that would have had to emit it, which did not reproduce its checked-in
+# artifact. The Second Volume laydown (docs/sources/second_volume_laydown.tsv) now names
+# each row's canons, and that generator has been removed.
 OMISSION_FLOOR = int(os.environ.get("FEAST_OMISSION_FLOOR", "5"))
 
 # Days serving a DECLARED fixed-date observance the source's English never names. Jan 1's

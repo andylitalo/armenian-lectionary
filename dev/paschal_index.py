@@ -51,8 +51,8 @@ import os
 
 # Armenian alphabet, in order; position k (1-based) == Julian Easter on Mar 21 + k.
 ALPHA = "ԱԲԳԴԵԶԷԸԹԺԻԼԽԾԿՀՁՂՃՄՅՆՇՈՉՊՋՌՍՎՏՐՑՒՓ"
-# The 36 calendar letters (as dev/second_volume_index.py): ALPHA plus Ք, which is never an
-# Easter-date code, only the first letter of the leap pair whose second is Փ.
+# The 36 calendar letters (as docs/sources/second_volume_index.csv): ALPHA plus Ք, which
+# is never an Easter-date code, only the first letter of the leap pair whose second is Փ.
 LEAP_ALPHA = ALPHA + "Ք"
 
 CSV_PATH = os.path.join(os.path.dirname(__file__), os.pardir,
@@ -79,16 +79,16 @@ def taregir_for(year: int) -> str:
     """The Easter-date Taregir letter for `year` (the second letter in leap years),
     computed from the Julian Easter date — a closed form for the whole table.
 
-    Do NOT use this to pick which Second Volume SECTION a civil year serves for the
-    dev/build_second_volume_cycles.py floating-saint schedule -- that answers a different
+    Do NOT use this to pick which Second Volume SECTION a civil year serves (the laydown,
+    docs/sources/second_volume_laydown.tsv) -- that answers a different
     question and gives a different letter in EVERY supported year (0/27 agree, checked).
     `taregir_for` reports what the OLD Julian perpetual table (printed p.637; p.641 of the scanned PDF) would have called
     `year`; the engine serves the REFORMED Gregorian Easter instead (Armenian since 1923,
     see engine.calculate_gregorian_easter), so the section to use is the one whose OWN
     printed Easter label -- itself just an alphabetic encoding of "days after March 21"
     (see ALPHA above) -- matches `year`'s REFORMED Easter, not its Julian one. That is what
-    build_second_volume_cycles.py's Easter-md string keys already do; see its module
-    docstring."""
+    the laydown's ``easter_md`` keys do (dev/build_cycles_from_laydown.py,
+    engine._cycle_record); see docs/observance-name-corrections.md section 7d."""
     k = (julian_easter(year) - datetime.date(year, 3, 21)).days
     return ALPHA[k - 1]
 
