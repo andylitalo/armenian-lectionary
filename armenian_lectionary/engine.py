@@ -1020,7 +1020,7 @@ def _cycle_saint(d: datetime.date, on_presentation_eve: bool = False):
     the floating-saint days), this reads the per-year-type calendar directly: the year's
     Gregorian Easter date selects the cycle, and the cycle gives the saint identity for
     d's civil date. Identity -> readings reuses dev/saint_readings.json. Validated
-    against ground truth (dev/second_volume_resolve.py).
+    against ground truth by a one-off script, since retired.
 
     Deliberately Gregorian, not the year's true (Julian-computed) Taregir letter --
     dev/paschal_index.taregir_for answers a different question and disagrees with the
@@ -1404,7 +1404,7 @@ def _movable_coords(d: datetime.date) -> dict:
 # CO-CELEBRATES with a Sunday / ferial-fast / post-feast continua slot (proper
 # readings ++ that slot's readings). Saturday (a saint/vigil day) is always
 # displaced. The proper blocks below are the cross-year-invariant prefix mined
-# from ground truth (see dev/composite_probe.py). Only feasts whose composite
+# from ground truth (by a one-off probe, since retired). Only feasts whose composite
 # is deterministic under this rule are listed; the Annunciation (Apr 7) and the eve
 # of the Presentation (Feb 13) follow their own canons and have their own resolvers
 # (_annunciation_composite, _presentation_eve_composite).
@@ -1606,10 +1606,11 @@ def _collision_base_observance(d, tables=None):
 
 
 # Separator between the components the source packs into one feast name (calendar-position
-# label, commemoration, eve/status note). The source delimits them with <br>; the fetch
-# layer (dev/fetch_reference._strip) preserves that boundary as this string, so the shipped
-# table and every served label carry the components already split -- the engine never has
-# to re-derive the boundary. Keep in sync with dev/fetch_reference.OBSERVANCE_SEP.
+# label, commemoration, eve/status note). The source delimits them with <br>; the retired
+# fetcher wrote that boundary into dev/reference_data/ as this string (as
+# dev/fetch_translations._strip still does for the Armenian pages), so the shipped table and
+# every served label carry the components already split -- the engine never has to
+# re-derive the boundary. Keep in sync with dev/fetch_translations.OBSERVANCE_SEP.
 #
 # Defined by armenian_lectionary.observance_name, which owns the encoding; re-exported
 # under the engine's own name because dev tooling and tests import it from here.

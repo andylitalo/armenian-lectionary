@@ -130,7 +130,7 @@ hardcode.
 
 | Mechanism family | Days | Zones | Recovers via |
 |---|---:|---|---|
-| **Continua / merge, multi-variant** | 136 | `AS` (53), `PnFerB` (24), `HEp` (22), `TrSatL` (20), `PnSat*` (7), `TrSat` (7) | Continua-position engine: key on the running fast-day index, not a raw offset. (`WINTER_HINGE_PROGRESS.md` idea #1.) |
+| **Continua / merge, multi-variant** | 136 | `AS` (53), `PnFerB` (24), `HEp` (22), `TrSatL` (20), `PnSat*` (7), `TrSat` (7) | Continua-position engine: key on the running fast-day index, not a raw offset. (`dev/WINTER_HINGE_PROGRESS.md` idea #1, retired; in git history at 9294b39.) |
 | **Singleton continua / saint-merge** | 10 | `PnSaint` etc. | Bidirectional saint merge-folding for split years (2004/2019). |
 | **Fixed-feast displacement** | 1 | `E=-61` (2022-02-15) | A saint-transfer rule (see below). |
 

@@ -2,11 +2,13 @@
 
 > Companion to `reports/lectionary_disagreements.md`. Records, for every day the engine
 > currently ships **blank** (empty `ReadingsList` while the GT cache carries readings —
-> `dev/residue_classifier.py:45-47`), the target readings and where they come from in the
+> the retired `dev/residue_classifier.py`, l.45-47), the target readings and where they come from in the
 > Tōnats'oyts, so the engine fix (Phase 2) has a complete, checkable target list.
 >
 > **Current residue (post-merge):** 9473 MATCH · 0 WRONG · 5 MISS · **17 BLANK** (9495 days).
-> Reproduce: `venv/bin/python dev/residue_classifier.py`.
+> Reproduce: `dev/residue_classifier.py` has been retired; `python dev/compare_app.py`
+> (validated, resolved, generative and blank days) and `tests/test_full_dataset.py` (the
+> 0-wrong contract) make the same comparison; both need `dev/reference_data/`.
 >
 > **Headline:** all 17 blanks are already-digitized composites/positions — **none require
 > manuscript transcription.** They fall in two families, resolved by engine coverage:

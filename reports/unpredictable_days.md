@@ -200,7 +200,7 @@ Nativity (19), Easter/Summer (14).
   offset carries a different reading almost every year.
 - **`HEp=54` … `HEp=59` — the Fast of Nativity tail** (late Dec → Jan 5): pure
   Hebrews/Luke continua; modal 4–10/26, 6–7 distinct sets. Documented in
-  `dev/WINTER_HINGE_PROGRESS.md` idea #1.
+  `dev/WINTER_HINGE_PROGRESS.md` idea #1 (retired; in git history at 9294b39).
 - **`PnFerB=0:Wed`, `1:Fri`, …** (post-Nativity Wed/Fri ferial, backward index):
   the same continua viewed from the Lenten end; still drifts.
 

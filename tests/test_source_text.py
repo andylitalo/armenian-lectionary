@@ -6,9 +6,10 @@ turns each of the source's own typos into a name the engine serves. This test cl
 gap from the other side: it runs ``dev/audit_source_anomalies``'s detectors over the
 corrected source and requires them to stay silent.
 
-That matters most on a re-fetch. ``dev/bulk_fetch.py`` can pull the corpus again at any
-time, and sacredtradition.am is a live site: it can gain a day, fix a name, or introduce a
-new slip. Without this, a new typo would land in the cache, rebuild into the shipped
+It was written for a re-fetch: sacredtradition.am is a live site, and a fresh pull could
+gain a day, fix a name, or introduce a new slip. The fetchers have since been retired and
+the cache is never re-fetched, but the guard holds for any change to the cache or to the
+corrections: without it, a new typo would land in the cache, rebuild into the shipped
 artifacts, pass every oracle test (the engine would match the source perfectly) and reach
 the client. Here it fails instead.
 

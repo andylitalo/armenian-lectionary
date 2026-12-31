@@ -25,9 +25,9 @@ Instances are immutable; every operation returns a new name.
 
 # The join between components. THE mention of it: everything else asks this module.
 #
-# ``dev/`` still spells it out in places, and ``dev/fetch_reference.py`` and
-# ``dev/fetch_translations.py`` must keep their own copy on purpose -- they collapse the
-# source's ``<br>``-delimited HTML onto it before this package ever sees the text.
+# ``dev/`` still spells it out in places, and ``dev/fetch_translations.py`` must keep its
+# own copy on purpose -- it collapses the source's ``<br>``-delimited HTML onto it before
+# this package ever sees the text, as the retired fetcher did for ``dev/reference_data/``.
 OBSERVANCE_SEP = " — "
 
 

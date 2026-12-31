@@ -70,12 +70,12 @@ BOOK_MAP_PATH = os.path.join(DATA_DIR, "book_names_hy.json")
 
 # Where each cached hy page came from. Never requested here: printed only, to name a page
 # the cache lacks. iL=0 -> Classical Armenian (iL=2 is English, iL=1 Russian). Everything
-# else in the query string mirrors dev/fetch_reference.py (the identical calendar page).
+# else in the query string is the English cache's (the identical calendar page).
 URL = ("https://www.sacredtradition.am/Calendar/nter.php"
        "?NM=0&iM=1103&iA=0&iL=0&ymd={ymd}")
 
 # Must match the engine's join convention (armenian_lectionary.engine._OBSERVANCE_SEP) and
-# dev/fetch_reference.py so feast components split/rejoin identically across languages.
+# the English cache's so feast components split/rejoin identically across languages.
 OBSERVANCE_SEP = " — "
 
 # A citation is "<book head> <chapter.verse tail>"; the tail is language-independent.
@@ -83,8 +83,8 @@ _REF_RE = re.compile(r"^(.*?)(\d+\.\d.*)$")
 
 
 def _strip(s: str) -> str:
-    """Collapse the source's <br>-delimited components onto OBSERVANCE_SEP (mirrors
-    dev/fetch_reference.py so the Armenian feast splits into the same components)."""
+    """Collapse the source's <br>-delimited components onto OBSERVANCE_SEP (as the
+    English cache was written, so the Armenian feast splits into the same components)."""
     import html as _html
     s = re.sub(r"\s*<br\s*/?>\s*", "\x00", s)
     s = re.sub(r"<[^>]+>", "", s)
