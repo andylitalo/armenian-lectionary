@@ -2132,9 +2132,10 @@ python dev/audit_hy_variants.py          # catalog entries serving a minority Ar
 ```
 
 A day where the source glued several commemorations is reviewed canon by canon, on each
-canon's own row. Most glued rows name their halves in `component_ids`. The merged-day rows
-recomposed by hand ([section 0](#0-300--clearer-wording-from-the-achrct-companion)) have
-none, so a reviewer finds their halves through each canon's own row. The atomic view
+canon's own row. Most glued rows (12) name their halves in `component_ids`. Six merged-day
+rows have none, among them the four recomposed by hand in
+[section 0](#0-300--clearer-wording-from-the-achrct-companion), so a reviewer finds their
+halves through each canon's own row. The atomic view
 `dev/observance_name_review_atomic.py` once derived for this was retired with the
 sacredtradition.am tooling.
 

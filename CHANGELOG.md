@@ -326,8 +326,8 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
     the cache, superseded by `docs/sources/second_volume_laydown.tsv`.
   - `dev/observance_name_review_atomic.py`, a one-saint-per-row view of
     `dev/observance_name_review.tsv` built from the cache. A glued row is reviewed through
-    its canons' own rows: most name their halves in `component_ids`, and the merged-day
-    rows recomposed by hand have none.
+    its canons' own rows: most (12) name their halves in `component_ids`, and six
+    merged-day rows, among them those recomposed by hand, have none.
 
 ### Fixed
 
