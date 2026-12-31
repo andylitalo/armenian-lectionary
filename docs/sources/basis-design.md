@@ -99,7 +99,8 @@ A fact is marked where it lives, using one vocabulary:
   a research OCR without a reviewed layout and may move by a line or two; they are bare ids,
   since the Ժամագիրք is in the same PDF as the Տօնացոյց (scans 179–452, #168).
 - `rules`: the inferred rules the item rests on, in any facet: that it is read today
-  (IR-1, IR-2, IR-3, IR-4, IR-5, IR-7, IR-9, IR-10, IR-11, IR-22, IR-23, IR-24, IR-29, IR-33), its
+  (IR-1, IR-2, IR-3, IR-4, IR-5, IR-7, IR-9, IR-10, IR-11, IR-22, IR-23, IR-24, IR-27, IR-29,
+  IR-33, IR-34), its
   verses or number (IR-20, IR-21, IR-28, IR-30, IR-31), its service or part (IR-13 to IR-17,
   IR-26). `[]` if none. IR-32 is never on an item: it decides where the Healing Gospel is
   not read, so it is a day's `Basis` entry (below).
@@ -495,9 +496,10 @@ The Sunday's morning office also reads the Myrrhbearers' Gospel (IR-29), and the
     item, and the day's entry is that rule's only case;
   - every other case is found by a predicate over the date, the `ObservanceIds`, the
     Second Volume row and the response so far (`engine._BASIS_FINDERS`): the rules that
-    change no reading the engine serves (IR-2, IR-12, IR-18, IR-22, IR-25's tiers), the
-    days a tier or `_serve_joined_days` serves by a rule (IR-1, IR-3 to IR-5, IR-7, IR-10,
-    IR-11, IR-23, IR-24), and the conflicts. `_TierResult` is not changed;
+    change no reading the engine serves (IR-2, IR-12, IR-18, IR-22, IR-25's tiers, IR-27,
+    and IR-34 in 1924-2532), the days a tier or `_serve_joined_days` serves by a rule (IR-1,
+    IR-3 to IR-5, IR-7, IR-10, IR-11, IR-23, IR-24, and IR-34's past 2532), and the
+    conflicts. `_TierResult` is not changed;
   - `tests/test_basis.py` holds each found case to its register `days` (IR-12 356, IR-18
     521, IR-22 2,433), holds that it is served on its finder's days only, and that every
     day whose `Note` names a rule has that rule's entry.

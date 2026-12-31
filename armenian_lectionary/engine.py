@@ -2574,6 +2574,7 @@ def _presentation_eve_composite(d, tables=None):
 # Sundays (Չ ... Տ) borrow that second week only (e.g. Ջ, p615.013-024).
 #
 # So, once the three Wednesdays and three Fridays of pp.459-460 are spent:
+#   Easter-81  Wednesday of the Cyprian week     p517.077-083  (five-Sunday winters)
 #   Easter-79  Friday of the Cyprian week        p518.023-028  (five-Sunday winters)
 #   Easter-77  the Fourth Sunday                 p517.037-047  (five-Sunday winters)
 #   Easter-74  Wednesday of the Maccabees week   p519.017-023  (four or five Sundays)
@@ -2582,18 +2583,23 @@ def _presentation_eve_composite(d, tables=None):
 # The table is keyed by Easter offset because the Barekendan is Easter-70, and each row
 # carries the two conditions that make the offset the position named: how many Sundays
 # the winter has, and that the weekday is at least the fourth of its kind since the
-# octave. (Whether a borrowed week's Wednesday or Friday yields to a still-unread "Third
-# Wednesday/Friday" of p.460 the book does not say outright; sacredtradition.am reads the
-# unread one first. The second condition keeps this tier to the days where both readings
-# of the rubric give the same answer, which is every day it has ever served.)
-# These days are reached only in the latest-Easter winters, so the cache saw each at
-# most twice; the readings are the print's, checked on the line images. See
-# docs/sources/verification-verify-prelent.md.
+# octave. The weekdays are not printed: the rubric names the Sunday, not its Wednesday
+# and Friday, and does not say whether a borrowed week's Wednesday or Friday comes before
+# or after a still-unread "Third Wednesday/Friday" of p.460. Inferred rule IR-34
+# (docs/sources/inferred-rules.md) reads the borrowed week's pair, and only once the
+# three are spent, as sacredtradition.am does; the second condition is that rule. Easter-81
+# is reached only in an Easter April 25 leap year (first 3784), where the validated table
+# replays another coordinate, so it is served by _tier_second_volume_row (see
+# _borrowed_weekday). These days are reached only in the latest-Easter winters, so the
+# cache saw each at most twice; the readings are the print's, checked on the line images.
+# See docs/sources/verification-verify-prelent.md.
 # --------------------------------------------------------------------------- #
 
 _FV_WINTER_CONTINUA = {
     # Easter offset -> (fewest Sundays the winter must count up to and including the
     #                   Barekendan of the Catechumens, First-Volume readings in GT format)
+    -81: (5, ["St. Paul's First Epistle to the Corinthians 2.12-3.10",    # p517.077-083
+              "Matthew 18.15-22"]),
     -79: (5, ["St. Paul's First Epistle to the Corinthians 5.9-6.10",    # p518.023-028
               "Matthew 18.23-35"]),
     -77: (5, ["Isaiah 3.16-4.1",                                         # p517.037-047
@@ -2640,7 +2646,7 @@ def _first_volume_continua(d):
     min_sundays, refs = entry
     if _winter_sundays(d.year) < min_sundays:
         return None
-    # A Wednesday/Friday is a borrowed one only after the three of pp.459-460.
+    # A Wednesday/Friday is a borrowed one only after the three of pp.459-460 (IR-34).
     if d.weekday() != 6 and (d - octave - datetime.timedelta(days=1)).days // 7 + 1 < 4:
         return None
     return list(refs)
@@ -5128,6 +5134,36 @@ def _find_ir23_ir24(day: _Day):
                      lines=_second_volume_lines(day.date, day.ids))
 
 
+def _headed_day(day: _Day, headings) -> bool:
+    """Whether any item of the day stands under one of the printed day lines ``headings``
+    (the last of its ``lines``), as ``_headed`` reads them."""
+    return any(it["lines"] and it["lines"][-1] in headings and it.get("basis") != "calendar"
+               for it in _items(day.result["Services"]))
+
+
+# IR-27: the Assumption's fourth-week Wednesday and Friday (p527.030, p527.042), read after
+# the Exaltation in the week an eight-week Holy Cross interval adds; in September they are
+# the Assumption's own week, printed.
+_IR27_DAYS = ("p527.030", "p527.042")
+
+
+def _find_ir27(day: _Day):
+    if (day.date > sunday_closest_to(day.date.year, 9, 14)
+            and _headed_day(day, _IR27_DAYS)):
+        yield _Found("IR-27.added-holy-cross-week", items=_headed(*_IR27_DAYS))
+
+
+# IR-34: the after-Vardavar Wednesdays and Fridays a winter borrows (the Cyprian week's,
+# p517.077 and p518.023; the Maccabees week's, p519.017 and p519.035), read once the
+# numbered ones after the octave are spent; in the summer they are the weeks' own, printed.
+_IR34_DAYS = ("p517.077", "p518.023", "p519.017", "p519.035")
+
+
+def _find_ir34(day: _Day):
+    if day.date.month <= 2 and day.offset < -70 and _headed_day(day, _IR34_DAYS):
+        yield _Found("IR-34.borrowed-week", items=_headed(*_IR34_DAYS))
+
+
 def _find_aliturgical(day: _Day):
     if -69 <= day.offset <= -66 and not day.readings:
         yield _Found("print.aliturgical-day")
@@ -5135,7 +5171,8 @@ def _find_aliturgical(day: _Day):
 
 _BASIS_FINDERS = (_find_aliturgical, _find_ir1, _find_ir2, _find_ir3, _find_ir4, _find_ir5,
                   _find_ir7_ir10, _find_ir11, _find_ir12, _find_ir16, _find_ir18, _find_ir22,
-                  _find_ir23_ir24, _find_ir25, _find_ir32, _find_conflicts)
+                  _find_ir23_ir24, _find_ir25, _find_ir27, _find_ir32, _find_ir34,
+                  _find_conflicts)
 
 
 # --------------------------------------------------------------------------- #
@@ -6094,6 +6131,17 @@ _NOTE_SECOND_VOLUME_IR_1 = (
 # Inferred rule id (the fourth element of a laydown record) -> the Note that names it.
 _NOTE_SECOND_VOLUME_INFERRED_RULES = {"IR-1": _NOTE_SECOND_VOLUME_IR_1}
 
+_NOTE_BORROWED_WEEKDAY = (
+    "Readings by inferred rule IR-34 (docs/sources/inferred-rules.md). This winter has "
+    "more weeks after the Nativity octave than the Tōnats'oyts First Volume prints, and "
+    "this year type's Second Volume section reads them from the First Volume's weeks after "
+    "Vardavar. The three numbered Wednesdays and Fridays after the octave (pp.459-460) are "
+    "read first; once they are spent, a Wednesday or Friday reads its borrowed week's own "
+    "pair (pp.517-519). The Tōnats'oyts does not state this. No year of this type is in the "
+    "reference calendar, so the rule is served in place of the validated table's entry. "
+    "Not printed and not cross-year cache-validated; filter on Source/Confidence if you "
+    "need only printed or validated days.")
+
 _NOTE_PRELENT_COHORT = (
     "Readings from the Tōnats'oyts First Volume (pp.464-465); the Second Volume "
     "names this feast per year-type and defers its readings there. Verse ranges "
@@ -6284,18 +6332,48 @@ def _tier_presentation_with_day(d):
         source="generative-composite", confidence="inferred-rule", note=note)
 
 
+def _below_second_volume_row(d):
+    """What the ladder below _tier_second_volume_row serves on ``d``."""
+    return next(r for r in (tier(d) for tier in _TIERS[_TIERS.index(
+        _tier_second_volume_row) + 1:]) if r is not None)
+
+
+def _borrowed_weekday(d):
+    """Inferred rule IR-34 on a winter Wednesday or Friday of a week the year type's
+    section borrows from after Vardavar, in a year type with no year in the reference
+    cache, where the ladder below serves the weekly fast without that week's pair: the
+    pair, by the rule. None elsewhere, and wherever the ladder below already reads the
+    pair (the day keeps its provenance). Only Easter April 25 in a leap year meets it
+    (Easter-81 and -79, first 3784), where the table replays the coordinates it learned
+    at Easter-74 and -72."""
+    if d.weekday() not in _WEEKLY_FAST_IDS or _year_type(d.year) in _REFERENCE_CACHE_YEAR_TYPES:
+        return None
+    refs = _first_volume_continua(d)
+    if refs is None:
+        return None
+    below = _below_second_volume_row(d)
+    if (_observance_ids(below.label) != [_WEEKLY_FAST_IDS[d.weekday()]]
+            or set(refs) <= set(below.readings)):
+        return None
+    return _TierResult(
+        label=below.label, season=below.season, readings=refs,
+        source="first-volume-continua", confidence="inferred-rule",
+        note=_NOTE_BORROWED_WEEKDAY)
+
+
 def _tier_second_volume_row(d):
     # The Second Volume's own row for the date, in a year type (Easter month-day and leap
     # parity) with no year in the reference cache -- where the validated table below can
     # only replay a coordinate it was never compared on. First on the ladder for that
     # reason, and above the pre-Lent cohort because the rows that join or move a cohort
-    # feast are the Second Volume's too. See _second_volume_row.
+    # feast are the Second Volume's too. See _second_volume_row. On a winter Wednesday or
+    # Friday its section has no laydown row for, in the weeks it borrows from after
+    # Vardavar, the borrowed week's pair by inferred rule IR-34 (_borrowed_weekday).
     row = _second_volume_row(d)
     if row is None:
-        return None
+        return _borrowed_weekday(d)
     label, refs, season, rule = row
-    below = next(r for r in (tier(d) for tier in _TIERS[_TIERS.index(
-        _tier_second_volume_row) + 1:]) if r is not None)
+    below = _below_second_volume_row(d)
     if rule is not None:
         # A row the print does not have: never passed off as the table's or the print's.
         return _TierResult(

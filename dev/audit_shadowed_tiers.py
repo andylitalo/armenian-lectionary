@@ -23,7 +23,9 @@ and classifies what it serves against the validated table:
               first canon of the row that file has for the year type and date.
   inferred-rule  the same, for a row the print does not have: it rests on an inferred
               rule registered in ``docs/sources/inferred-rules.md``, and the day is served
-              with ``Confidence: inferred-rule``.
+              with ``Confidence: inferred-rule``. Also a winter Wednesday or Friday the
+              laydown has no row for, served the First Volume's pair of the week the
+              section borrows from after Vardavar (IR-34), held to the printed pair.
   unverified  none of the above: the tier serving a reading nothing attests.
 
 Run this after a change to the tier ladder or its data, ``--to`` well past ``PROBE_TO``
@@ -207,10 +209,24 @@ def _laydown_record(d):
     return rec or None
 
 
+# Inferred rule IR-34: the First Volume's pair for each borrowed winter weekday, by Easter
+# offset, as the print cites it (p517.077-083, p518.023-028, p519.017-023, p519.035-040).
+_BORROWED_WEEKDAYS = {
+    -81: ("1 Corinthians 2.12-3.10", "Matthew 18.15-22"),
+    -79: ("1 Corinthians 5.9-6.10", "Matthew 18.23-35"),
+    -74: ("1 Corinthians 7.25-35", "Matthew 19.13-26"),
+    -72: ("1 Corinthians 11.1-16", "Mark 1.35-45"),
+}
+
+
 def _classify_second_volume_row(claim, win):
     """Judge a day the Second Volume row tier served against the laydown."""
     rec = _laydown_record(claim.date)
     if rec is None:
+        offset = (claim.date - engine.calculate_gregorian_easter(claim.date.year)).days
+        if claim.date.month <= 2 and claim.readings == _BORROWED_WEEKDAYS.get(offset):
+            return win("inferred-rule", f"no laydown row; the borrowed week's pair for "
+                                        f"Easter{offset}, resting on IR-34")
         return win("unverified", "the laydown has no row for this year type and date")
     served = engine._observance_ids(claim.name)
     if rec[2][0] not in served:

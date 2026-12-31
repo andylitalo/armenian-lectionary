@@ -63,7 +63,7 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
 
 ### Added
 
-- `docs/sources/reading-cycles.md`, the reading cycles (#147), and inferred rule IR-27, proposed; nothing served changes.
+- `docs/sources/reading-cycles.md`, the reading cycles (#147), and inferred rule IR-27 (proposed 2026-12-27; adopted 2026-12-30, below); nothing served changes.
 - `dev/reading_cycle_coverage.py`, and in `reading-cycles.md` the coverage it measures (the share of served readings in a series per season, and the skipped passages no day reads) and each interval's length as the Second Volume prints it per year letter (#147); nothing served changes.
 - `Psalms` and the `psalm` item (README, "`Psalms`: the psalms sung in each service").
   Psalm items per service: Midday 319,449 (14,163), evening 75,516 (3,348), morning
@@ -110,26 +110,27 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   design `docs/sources/basis-design.md`). Every `Services` item, of every type, carries
   `lines` (the print's lines it rests on: its own, its rubrics, its day's heading, and the
   Second Volume row on a day the Second Volume lays down), `rules` (the inferred rules it
-  rests on, in any facet) and `status` (`printed` 1,334,680 items (59,169), `inferred`
-  160,944 (7,140), `provisional` 249 (10)). `correction` gives the print's number where a
+  rests on, in any facet) and `status` (`printed` 1,332,298 items (59,070), `inferred`
+  163,326 (7,239), `provisional` 249 (10)). `correction` gives the print's number where a
   misprint or a decision is served otherwise: misprints on 69,472 reading entries (3,080)
   and 7,308 psalm entries (324), all `printed`, and decided numbers (`how: "decided"`) on
   3,045 (135) `printed` and 1,218 (54) `inferred`, where another book settles the number;
   an inferred correction makes the item `inferred`. `Basis` lists the day's cases from
-  `docs/sources/basis-cases.tsv`: 61,746 days (2,727) have one, a `rule` entry on 58,376
-  (2,587), a `print` entry on 4,282 (192) and a `conflict` entry on 4,995 (212); the
-  other 160,688 days (7,134) are served from the print alone, `"Basis": []`. Every
+  `docs/sources/basis-cases.tsv`: 62,360 days (2,755) have one, a `rule` entry on 58,990
+  (2,615), a `print` entry on 4,282 (192) and a `conflict` entry on 4,995 (212); the
+  other 160,074 days (7,106) are served from the print alone, `"Basis": []`. Every
   adopted inferred rule that bears on a served day is now named on it (but IR-0 and IR-6,
-  on which no served day rests), including the eight the response never named: IR-2
+  on which no served day rests), including the ten the response never named: IR-2
   (3,184 days), IR-12 (356), IR-15 (7,917), IR-18 (521), IR-20 and IR-21 (609 each), IR-22
-  (2,433) and IR-25 (12,340, every tier but its printed first, which is a `print` entry on
-  1,626, and including tier 4, the weekly fast a Barekendan keeps, on 171).
+  (2,433), IR-25 (12,340, every tier but its printed first, which is a `print` entry on
+  1,626, and including tier 4, the weekly fast a Barekendan keeps, on 171), IR-27 (348)
+  and IR-34 (266).
 - **The `Basis` texts are English only in 3.1.0.** No case has its Armenian text yet:
   under `language="hy"` every `Basis` entry serves the English `text`, with
   `"text_language": "en"`. Nothing is machine-translated. Every other key of the entry is
   the same in both languages.
-- `docs/sources/basis-cases.tsv`, the register of the cases a `Basis` entry names (68:
-  6 `print`, 45 `rule`, 17 `conflict`), each with its lines, its days in 1924–2532 and its
+- `docs/sources/basis-cases.tsv`, the register of the cases a `Basis` entry names (71:
+  6 `print`, 48 `rule`, 17 `conflict`), each with its lines, its days in 1924–2532 and its
   explanation (English only: its `hy` column is empty in 3.1.0), projected to `armenian_lectionary/data/basis_cases.json` by
   `python -m dev.print_pass.basis` (`--check`, `--counts`, `--days`).
 - **The `see` parameter** (#171; README, "`see`: a see's calendar"; design
@@ -182,9 +183,33 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   ["IR-33"]` and cites only the Midday's rubric and the day's heading (p509.022,
   p509.019), not p509.024-025, which prints 8.14 and the Armenian addition; the day's
   `Basis` has the case `IR-33.nune-and-mane-song`.
+- **Inferred rule IR-27 adopted** (maintainer, 2026-12-30, option (a)): in the week an
+  eight-week Holy Cross interval adds, the Wednesday and Friday read the Assumption's
+  fourth-week pair (p527.030–036, p527.042–047). No reading changes: its 174 Wednesdays and
+  174 Fridays (16 days in 2001–2027) keep their `Source` and `Confidence`, as IR-12's do;
+  their `Basis` has the case `IR-27.added-holy-cross-week`, and the pair's items name
+  IR-27 in `rules` (`engine._find_ir27`).
+- **Inferred rule IR-34** (maintainer, 2026-12-30): in a winter longer than the print's own
+  weeks after the Nativity octave, a Wednesday or Friday reads the pair of the week its
+  Second Volume section borrows from after Vardavar only once the three numbered pairs
+  after the octave are spent. In 1924–2532 it changes no reading: its 266 days (12) keep their
+  `Source` and `Confidence`, their `Basis` has the case `IR-34.borrowed-week`, and the
+  pair's items name IR-34 in `rules` (`engine._find_ir34`). Past 2532 it changes 24 days
+  (Changed, below).
 
 ### Changed
 
+- **February 4 and 6 of an Easter April 25 leap year read the Cyprian week's pair** (IR-34,
+  adopted 2026-12-30). Section Ք borrows the First Volume's weeks after Vardavar «Ի Թադէոս
+  առաքելոյս սկսեալ» (p638.054–059); the three numbered pairs after the octave are read by January
+  30, so the fourth Wednesday and Friday read the Cyprian week's: 1 Corinthians 2.12-3.10
+  and Matthew 18.15-22 (p517.077–083) on February 4, 1 Corinthians 5.9-6.10 and Matthew
+  18.23-35 (p518.023–028) on February 6. They served the Maccabees week's pair, the
+  validated table's keys for Easter−74 and −72 replayed, which the days read again on
+  February 11 and 13 (p519.017, p519.035). Now `Source` `first-volume-continua`,
+  `Confidence` `inferred-rule`, with IR-34's `Note` and `Basis` case
+  `IR-34.borrowed-week`, served by `_tier_second_volume_row` (`_borrowed_weekday`). 24
+  days in 12 years, 3784 to 9880; none in 1924–2532.
 - **January 12 on the Barekendan Sunday of the Catechumens reads both sets** (IR-4,
   widened; maintainer, 2026-12-30). In type Բ (Easter−70 on January 12) section Բ names the
   Barekendan and the seventh day of the octave on the Sunday and gives no order of readings

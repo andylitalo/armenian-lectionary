@@ -138,10 +138,11 @@ written up in [`docs/sources/inferred-rules.md`](docs/sources/inferred-rules.md)
 basis and what would confirm or overturn it. A day served by IR-3, IR-4, IR-5, IR-7, IR-10,
 IR-11, IR-23 or IR-24 carries `Confidence: "inferred-rule"` and a `Note` naming the rule, and so
 does a day of IR-1 served from the Second Volume's printed row (24 days in 1924–2532; its
-other days keep their tier's label). The other rules are not named in `Confidence`: IR-2's
-days are served `source-derived` (for example 2022-02-15 and 2023-02-06), and the rules that
-change no reading (IR-12, IR-18, IR-22, IR-25 and the service rules) keep their days'
-`Source` and `Confidence`. Since 3.1.0 every rule but IR-0 and IR-6 is named where it
+other days keep their tier's label), and a day of IR-34 whose readings it changes (24 days
+past 2532, in Easter April 25 leap years). The other rules are not named in `Confidence`:
+IR-2's days are served `source-derived` (for example 2022-02-15 and 2023-02-06), and the
+rules that change no reading (IR-12, IR-18, IR-22, IR-25, IR-27, IR-34 in 1924–2532 and the
+service rules) keep their days' `Source` and `Confidence`. Since 3.1.0 every rule but IR-0 and IR-6 is named where it
 applies: in the `rules` of the `Services` items it decides, and in the day's
 [`Basis`](#basis-what-each-reading-rests-on), whose entry explains it. IR-0 and IR-6 correct
 the Paschal table, which the engine does not read, so no served day rests on them.
@@ -168,11 +169,13 @@ the Paschal table, which the engine does not read, so no served day rests on the
 | IR-24 | Sts. Gordius, Polyeuctus and Grigoris, always named after another canon: the first-named canon's readings, then theirs, at Midday (609 days). For them only; IR-2 stays for the other joined days | none reads both sets. Antelias 2020, 2022, 2024 and Constantinople 2021 read their Gospel after the first canon's books; sacredtradition.am, Antelias 2021, 2023, 2025, 2026 and the Companion the first canon's alone |
 | IR-25 | Where the weekly fast is marked (`is_fast`): a named fast or Lent stands through any feast, as printed; the festal seasons lift the weekly fast, which returns on Easter+45 and +47; on an ordinary Wednesday or Friday the Presentation, the Birth and Conception of the Mother of God and the Exaltation's Wednesday and Friday lift it. The print gives no decision on those five, so Etchmiadzin is followed. Changes names and marks, no reading | Etchmiadzin 2013–2027; the Companion outside the named fasts. Against: Antelias, Constantinople 2021 and sacredtradition.am keep the weekly fast on the five feasts; Antelias 2022–2026, Constantinople 2021 and sacredtradition.am mark the Assumption octave's Wednesday and Friday |
 | IR-26 | On IR-18's days the Midday reads the feast's readings again (521 days; `Services` only). Changes no reading | the Ճաշոց's Birth, Presentation and Conception canons (on a Saturday, and on the days the Conception's list names); the Օրացոյցներ cite the feast's readings at the Liturgy on these days. Tuesday rests on IR-18 and the calendars, not the Ճաշոց |
+| IR-27 | In the week an eight-week Holy Cross interval adds, the Wednesday and Friday read the Assumption's fourth-week pair (348 days). Changes no reading; named in `Basis` | sacredtradition.am (14 cached days); Antelias 2021 and 2022; Constantinople 2021, which names the Ճաշոց's week |
 | IR-29 | One Myrrhbearers' Gospel each Sunday, chosen by the tone (`Mode.Number % 4`: 1 John, 2 Luke, 3 Mark, 0 Matthew); an `office_gospel` item, never a reading (30,558 Sundays) | the 2016 Etchmiadzin Ժամագիրք; the Companion on the 7 Sundays it shows one (2026-12-13 to 2027-01-31) |
 | IR-30 | Matthew's burial part on the Sundays of Lent is 27.57–61, the Bun Barekendan's (609 Sundays) | The book's own Bun Barekendan |
 | IR-31 | Pentecost keeps the Fifty Days' form, the resurrection part (609 Sundays) | Etchmiadzin 2013, 2023, 2027 start the whole form on the Sunday after Pentecost |
 | IR-32 | The Healing Gospel gives way to any morning Gospel the Տօնացոյց prints, and on the feasts of the Cross; on the dominical feasts it is printed (13,792 Sundays rest on the inference: 11,356 where a morning Gospel is printed, 2,436 on a feast of the Cross) | none found. Against: the Companion 2027-01-17 |
 | IR-33 | A reading the source serves on a day whose print does not give it is kept, unless the print drops it or reads it inside another of the day's readings: the virgins Nune and Mane's Song of Solomon 3.1-4, after the print's Song reading (609 days) | sacredtradition.am; the Ճաշոց reads 3:1-4 on the day, inside its one Song reading. Against: no Օրացոյց compared prints it |
+| IR-34 | A winter's borrowed after-Vardavar week reads its Wednesday and Friday only once the three numbered pairs after the octave are spent (266 days in 1924–2532, which keep their readings; named in `Basis`). In an Easter April 25 leap year (first 3784) February 4 and 6 read the Cyprian week's pair, not the next week's, which is read again on February 11 and 13 (24 days through 9998) | sacredtradition.am: its 166 cached January days read the pattern's n-th in order (`verification-verify-decisions.md` Q3b), where a borrowed week holds an unread pattern day it is read first (2011-02-02, 2022-02-02), and once the pattern is spent the borrowed pair follows (2003-02-05) |
 
 Questions the print leaves open and the sources answer differently are listed, with what
 would settle each, in
