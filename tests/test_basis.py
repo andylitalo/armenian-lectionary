@@ -293,13 +293,13 @@ class TestTheRegister(unittest.TestCase):
 
     def test_every_adopted_rule_has_a_case_and_its_status(self):
         table = rules_table()
-        self.assertEqual(len(table), 34)
+        self.assertEqual(len(table), 35)
         for rule, status in table.items():
             cases = self.by_rule.get(rule, [])
             if (rule in ("IR-0", "IR-6") or not status.startswith("adopted")
                     or "**withdrawn**" in status):
                 # No served day rests on IR-0 or IR-6; a withdrawn (IR-8, IR-19) or
-                # proposed (IR-27) rule ships nothing.
+                # proposed rule (none since IR-27's adoption) ships nothing.
                 self.assertEqual(cases, [], rule)
                 continue
             self.assertTrue(cases, rule)

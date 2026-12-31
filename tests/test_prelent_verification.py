@@ -179,6 +179,12 @@ class TestWinterContinua(unittest.TestCase):
         self.assertIsNone(engine._first_volume_continua(D(2001, 2, 2)))    # Easter-72
         # A three-Sunday winter borrows nothing.
         self.assertIsNone(engine._first_volume_continua(D(2007, 1, 26)))   # Easter-72
+        # The Cyprian week's Wednesday (Easter-81) is the third Wednesday in every
+        # five-Sunday winter but an Easter April 25 leap year's (IR-34).
+        self.assertIsNone(engine._first_volume_continua(D(2011, 2, 2)))    # Easter-81
+        self.assertIsNone(engine._first_volume_continua(D(2038, 2, 3)))    # Easter-81
+        self.assertEqual(engine._first_volume_continua(D(3784, 2, 4)),    # p517.077-083
+                         [f"{COR1} 2.12-3.10", "Matthew 18.15-22"])
 
 
 if __name__ == "__main__":

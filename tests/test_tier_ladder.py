@@ -80,6 +80,12 @@ PRECEDENCE_PINS = (
     ("2032-01-17", "second_volume_row", "generative_saint", "second-volume-cycle"),
     ("2057-04-07", "second_volume_row", "annunciation", "second-volume-cycle"),
     ("2032-01-17", "second_volume_row", "fallback", "second-volume-cycle"),
+    # 3784 (leap, Easter April 25): February 4 is the fourth Wednesday after the octave,
+    # in the Cyprian week the section borrows, and reads its pair by inferred rule IR-34
+    # (p517.077-083) where the table replays the Easter-74 key it learned.
+    ("3784-02-04", "second_volume_row", "validated_table", "first-volume-continua"),
+    ("3784-02-04", "second_volume_row", "first_volume_winter_continua",
+     "first-volume-continua"),
     # The Presentation on a Barekendan Sunday (inferred rule IR-7) or on another Sunday
     # with readings of its own (IR-10) adds the Sunday's readings to the table's entry for
     # February 14; n=2 (IR-7: 2010, 2021) and n=2 (IR-10: 2016, 2027) in range.

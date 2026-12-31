@@ -183,7 +183,8 @@ week's Wednesday/Friday yields to a still-unread "Third Wednesday/Friday" of p.4
 sacredtradition.am reads the unread one first (e.g. 2011-02-02 and 2022-02-02: 2 Timothy
 2.20–26, John 6.48–54, in the Cyprian and Maccabees weeks); a literal reading of "see the
 week below after Vardavar" would give that week's own Wednesday. Those days are the
-validated table's and are left as they are.
+validated table's and are left as they are. The maintainer adopted the unread-first reading
+as inferred rule [IR-34](inferred-rules.md#ir-34), 2026-12-30.
 
 ## 3. Versification and print errors recorded (none changed)
 
