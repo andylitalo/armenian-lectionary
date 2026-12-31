@@ -18,7 +18,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from armenian_lectionary.print_citations import served_readings  # noqa: E402
-from armenian_lectionary.engine import compute_armenian_lectionary  # noqa: E402
+from armenian_lectionary.engine import _proper_ids, compute_armenian_lectionary  # noqa: E402
 from dev.source_corrections import (apply_cohort_corrections,  # noqa: E402
                                     apply_second_volume_reads)
 
@@ -54,9 +54,9 @@ def main() -> None:
         # Abgar's Tuesday in 14 sections reads Theodosius's Book and Gospel
         # (source_corrections.SECOND_VOLUME_READS_DAYS). The cache keeps the source's
         # citations and book heads; the engine serves the print's citations and the
-        # NKJV's heads.
+        # NKJV's heads, keyed as the engine keys it (engine._proper_ids).
         gt_readings = served_readings(apply_second_volume_reads(d.isoformat(), gt_readings),
-                                      got["ObservanceIds"])
+                                      _proper_ids(d, got["ObservanceIds"]))
         if _norm(refs) == _norm(gt_readings):
             # Exact agreement -- including the case where both are empty (a day
             # GT itself carries no readings), which is a correct match, not a

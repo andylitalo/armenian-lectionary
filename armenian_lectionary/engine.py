@@ -4179,8 +4179,9 @@ _ANNUNCIATION_PROPER_SERVED = frozenset(
 def _serve_print_citations(result: dict, ids=None) -> dict:
     """Replace, in ``ReadingsList`` and in place, each citation the printed Տօնացոյց
     numbers otherwise on this day's proper (``_PRINT_CITATIONS``, keyed on ``ids``, by
-    default ``ObservanceIds``; :func:`_proper_ids`). Runs on the source's book heads, after every step that reads the
-    source's citations and before ``ReadingsRefs``, ``_localize`` and the NKJV rename.
+    default ``ObservanceIds``; :func:`_proper_ids`). Runs on the source's book heads, after
+    every step that reads the source's citations and before ``ReadingsRefs``,
+    ``_localize`` and the NKJV rename.
     A substitution may add a second piece of the same book (the Song of Songs' chapter 9),
     or drop a reading the print reads inside another of the day's (an empty citation)."""
     if "ReadingsList" in result:

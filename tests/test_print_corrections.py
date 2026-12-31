@@ -1359,8 +1359,9 @@ class TestAbgarsMovedTuesdayReadsTheodosiussBookAndGospel(unittest.TestCase):
 
     def test_the_see_keeps_them_where_its_calendar_is_silent(self):
         """Etchmiadzin's held 2017 and 2022 print no readings on the day (2017-12-05, Պ;
-        2022-12-06, Ջ), so ``see=etchmiadzin`` serves the default there, and in the years
-        projected from 2022; no edition of the other twelve sections' year types is held."""
+        2022-12-06, Ջ), so ``see=etchmiadzin`` serves the default there, and in the 14 years
+        projected from 2022; the other days fall in year types with no held edition that
+        prints readings (2017 prints none, so it is never projected)."""
         for iso, edition in (("2017-12-05", "etchmiadzin-2017"),
                              ("2022-12-06", "etchmiadzin-2022"),
                              ("1927-12-06", "etchmiadzin-2022"),

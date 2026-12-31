@@ -41,11 +41,13 @@ def _expected(res, readings):
     serves the source verse-ranges, so apply the reviewed source-vs-cache corrections to
     the oracle first (scoped to that tier). Where a Second Volume row reads another
     canon's Book and Gospel (Abgar's Tuesday, ``apply_second_volume_reads``), the source's
-    list is the canon's. Then serve them as the engine does."""
+    list is the canon's. Then serve them as the engine does, keyed on the ids it keys the
+    print's citations on (``engine._proper_ids``)."""
     if res["Source"] == "first-volume-cohort":
         readings = apply_cohort_corrections(list(readings))
     readings = apply_second_volume_reads(res["Date"], readings)
-    return served_readings(readings, res["ObservanceIds"])
+    d = datetime.date.fromisoformat(res["Date"])
+    return served_readings(readings, engine._proper_ids(d, res["ObservanceIds"]))
 
 # Current baseline; regressions below this fail. Overridable via env so a
 # pre-backfill checkout (smaller cache) can lower it without editing source.

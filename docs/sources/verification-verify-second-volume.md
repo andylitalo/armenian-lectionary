@@ -370,8 +370,9 @@ where the source has Abgar's canon (`dev/source_corrections.SECOND_VOLUME_READS_
 six sections that move him without the rubric (Դ, Ե, Զ, Է, Ի, Ճ), and his Saturdays, read
 his own.
 
-No reading, name, id, `Source` or `Confidence` changes on any day of 1924–9998, in
-English, or of 2001–2027 in Armenian (a sweep of every response against `main`). The rows'
+Laying down the rows themselves changed no reading, name, id, `Source` or `Confidence` on
+any day of 1924–9998, in English, or of 2001–2027 in Armenian (a sweep of every response
+against `main`); the only readings changed since are the Abgar Tuesdays above. The rows'
 lines are in the `Services` items' `lines` on 26,158 days of 1924–9998 (1,967 of
 1924–2532, 87 of 2001–2027), in 231 cells: 17 dates of 68 year types. On 13,398 of those
 days (1,010; 46) a `Basis` entry cites the row too: 117 cells, where the day keeps two or
