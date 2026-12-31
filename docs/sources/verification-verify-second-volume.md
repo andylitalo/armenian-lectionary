@@ -22,10 +22,11 @@ year-types were laid out by the wrong section or by no leap rule.
 
 - `docs/sources/second_volume_laydown.tsv` (new) is the digitization: one row per printed
   day that names a canon of the movable saint pools, in each of the 36 sections, with the
-  line ids it was read from, 533 rows. It is hand-maintained.
+  line ids it was read from, 533 rows at the time. It is hand-maintained.
 - `dev/build_cycles_from_laydown.py` (new) lays those rows onto year-types and writes the
   artifact. It reads nothing else. `dev/build_second_volume_cycles.py` and
-  `dev/saint_schedule.py` were not run; the first is now marked superseded.
+  `dev/saint_schedule.py` were not run; the first was marked superseded and has since
+  been removed.
 - Each artifact record gained a third element, the canons the line names in order, and the
   served name is built from it. The engine's one-pair companion override
   (`_TR_SAINT_COMPANION_OVERRIDES`) is removed: the data now says it.
@@ -34,8 +35,9 @@ year-types were laid out by the wrong section or by no leap rule.
 ## 2. How a year-type reads the Second Volume
 
 A civil year uses the section whose printed Easter month-day equals the year's Gregorian
-Easter. `dev/second_volume_index.py validate` reports 0 mismatches between the 36 section
-headings and `second_volume_index.csv`; the 320 cached days the tier serves agree with the
+Easter. `dev/second_volume_index.py validate` (since removed: it read the old OCR's English
+translation) reported 0 mismatches between the 36 section headings and
+`second_volume_index.csv`; the 320 cached days the tier serves agree with the
 printed rows of the section chosen this way.
 
 **Leap years** carry two letters. The first serves January and February, the last serves

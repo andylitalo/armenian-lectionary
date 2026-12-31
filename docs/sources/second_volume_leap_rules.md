@@ -15,8 +15,9 @@
 >
 > **Status: partially wired (2026-07-03).** The one in-window leap taregir that produces a
 > genuine leap/non-leap *divergence* on a shared Gregorian Easter date — **ՍՌ** (Easter
-> 03-27, served by leap 2016 and non-leap 2005) — is now encoded as a leap-parity summer
-> override in `dev/build_second_volume_cycles.py` (`_LEAP_SUMMER`), shipped through the
+> 03-27, served by leap 2016 and non-leap 2005) — was then encoded as a leap-parity summer
+> override in the earlier build, `dev/build_second_volume_cycles.py` (`_LEAP_SUMMER`; since
+> removed), shipped through the
 > cycle tier's leap-conditional `{ "common": …, "leap": … }` records. The other rules
 > govern leap-*only* Easter dates in-window (no non-leap counterpart to diverge from) or
 > out-of-window taregirs, so they create no cache divergence to resolve and remain
@@ -106,9 +107,10 @@ Verified against ground truth and the live engine:
 
 Three clusters of the §1 "sequence-compression" residue turned out to be
 **cross-validatable** (multiple ground-truth years of one type carry byte-identical
-readings), so they are not unpredictable — the correct laydown *repeats*. All three are
-now derived from the canon source and shipped through the cycle tier
-(`dev/build_second_volume_cycles.py`), validated by the parity-partitioned drop-guard.
+readings), so they are not unpredictable — the correct laydown *repeats*. All three were
+then derived from the canon source and shipped through the cycle tier (by the earlier
+build, `dev/build_second_volume_cycles.py`, since removed), validated by its
+parity-partitioned drop-guard.
 Keying note: the cycle tier selects by **Gregorian** Easter, so each canon's march is
 stored under the Gregorian Easter md its taregir-years query — *not* the canon's own
 Julian label (they differ; e.g. taregir Ր = Julian 04-22 = Gregorian 03-31).

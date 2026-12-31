@@ -353,6 +353,18 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
     `dev/observance_name_review.tsv` built from the cache. A glued row is reviewed through
     its canons' own rows: most (12) name their halves in `component_ids`, and six
     merged-day rows, among them those recomposed by hand, have none.
+- **The Second Volume tools of the English-translation era.** The Second Volume is now read
+  from `docs/sources/second_volume_laydown.tsv`, built by `dev/build_cycles_from_laydown.py`;
+  these read grabar-ocr's old English translation instead. Nothing served changes. They stay
+  in git history.
+  - `dev/build_second_volume_cycles.py`, the superseded generator of
+    `second_volume_cycles.json`, which would have overwritten the laydown's artifact if
+    run, and `tests/test_parser.py`, which tested only its English-name matching. The
+    release workflow's cache-free tests run `tests.test_second_volume_cycles` in its place.
+  - `dev/second_volume_index.py`, which built and checked
+    `docs/sources/second_volume_index.csv` against the translation. The CSV is complete
+    and stays; `docs/sources/second_volume_index.md` keeps the preface's rules, the CSV and
+    the durable findings, without the earlier derivation's coverage, resolution and build.
 
 ### Fixed
 

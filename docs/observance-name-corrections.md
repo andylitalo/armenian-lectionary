@@ -1282,6 +1282,12 @@ and keep the head canon's readings, which is what the source itself does.
 
 Both are out of scope for this branch, and scoped for a later one.
 
+> **Since replaced (2026-12).** The generator described below, up to the
+> `dev/saint_schedule.py` paragraph, was replaced by the laydown build,
+> `dev/build_cycles_from_laydown.py` from `docs/sources/second_volume_laydown.tsv`, and
+> removed (2026-12-31); see `docs/sources/verification-verify-second-volume.md`. What
+> follows is the state at the time.
+
 **The generator no longer blocks it.** `dev/build_second_volume_cycles.py` was the reason
 this was deferred: CLAUDE.md recorded that re-running it did not reproduce its checked-in
 artifact, and that regenerating moved 2016-07-30 from `second-volume-cycle` to
@@ -1293,13 +1299,13 @@ is byte-idempotent.
 
 Two things keep it that way:
 
-- the build now **refuses to run without `dev/reference_data/`**. `_drop_cache_contradicted`
-  is the only thing making the tier cache-consistent, and it used to return 0 silently when
+- the build **refused to run without `dev/reference_data/`**. `_drop_cache_contradicted`
+  was the only thing making the tier cache-consistent, and it used to return 0 silently when
   the cache was absent — shipping ~269 entries ground truth contradicts, in an artifact that
   looked exactly like a valid one. That silence is how the artifact drifted from its
   generator in the first place;
-- `tests/test_second_volume_cycles.py` re-runs the build and asserts the committed file
-  comes back identical.
+- `tests/test_second_volume_cycles.py` re-ran the build and asserted the committed file
+  came back identical. It now re-runs `dev/build_cycles_from_laydown.py` the same way.
 
 `dev/saint_schedule.py` is **still** in that state and stays on the do-not-run list:
 regenerating it changes 155 days' tier or name and **72 days' readings**. Measured, not
@@ -1549,7 +1555,7 @@ component the source prints on those days is unchanged).
 
 Two duplicates were left standing here, both from the `03-28` cycle (2027, the only
 supported year of that type — `build_second_volume_cycles._drop_cache_contradicted`, whose
-validation loop is `range(2001, 2027)`, has zero cache years to test either entry against).
+validation loop was `range(2001, 2027)`, had zero cache years to test either entry against).
 Neither is a packing: in both, the duplicated component is the **head** of its line, which
 is why no packing rule reaches them.
 
@@ -1648,9 +1654,9 @@ Anton:
 > p.571: "24. Saturday. **Anthony the Hermit.** · 26. Monday. **King Theodosius, and the
 > Children of Ephesus.**"
 
-`build_second_volume_cycles._drop_cache_contradicted` — the only filter that could catch
-this — validates each cycle entry against the cached years of its own Easter date
-(`range(2001, 2027)`); 2027 (`03-28`) has none, so it cannot see the contradiction. The
+`build_second_volume_cycles._drop_cache_contradicted` — then the only filter that could
+catch this — validated each cycle entry against the cached years of its own Easter date
+(`range(2001, 2027)`); 2027 (`03-28`) has none, so it could not see the contradiction. The
 `03-28` cycle correctly serves Anton on 07-24 regardless — the table simply wins first, at
 07-26, before the cycle tier is ever consulted for that day.
 

@@ -5,8 +5,8 @@ Tonatsoyts Second Volume (pp.557-639) that names a canon of the movable saint po
 the line ids it was read from (grabar-ocr book-wide run, 2026-12-04), and the printed rows
 that move or join a feast outside the pools (verification-verify-second-volume.md, section
 6.3). That table is the digitization; this script only lays it onto year-types. It reads nothing else, so it needs
-neither the OCR nor the ground-truth cache, and it supersedes
-``dev/build_second_volume_cycles.py`` (which read the old OCR's English translation).
+neither the OCR nor the ground-truth cache. (The build it replaced read the old OCR's
+English translation; it has been removed.)
 
 Output shape, per Easter month-day (the engine matches a civil year's Gregorian Easter to
 the section printing that Easter date)::
