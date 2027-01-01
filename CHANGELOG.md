@@ -50,7 +50,7 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   item; `correction` on every `ReadingsRefs`, `Psalms` and `OfficeGospels` entry, right
   after `printed`; the top-level `Basis`. `readings_from_refs` copies the span keys by
   name, so nothing bahk persists changes. `Source`, `Confidence` and `Note` keep their
-  3.0.0 meaning, and their text but the Second Volume row's `Note` (Fixed, below).
+  3.0.0 meaning and, except the Second Volume row's `Note` (Fixed, below), their text.
 - **Two of 3.0.0's reserved names are now served.** The item key reserved as `rule` is
   served as `rules`, a list, since one item can rest on two rules (an Andastan reading at a
   morning office rests on IR-13 and IR-15), and `lines` as reserved. `Psalms`, reserved
@@ -225,7 +225,7 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   Atomians with the Sukiasians in Պ and Ջ (p613.004, p615.033–035), and Sahak on January 31
   in Ն (p603.064–066). The engine already served each of these days as printed, so no
   reading, name or id changes on any day to 9998. The rows' line ids are now in the day's
-  `Basis` and its `Services` items' `lines`, on 139 days of 1924–2532 (10 of 2001–2027);
+  `Basis` and its `Services` items' `lines` (on the row's own canons' items, below), on 139 days of 1924–2532 (10 of 2001–2027);
   `Source` becomes `second-volume-cycle`, with its `Note`, on five dates:
   - January 19 with Easter March 22, and January 21 with Easter March 24 (6 days of
     1924–2532);
@@ -380,11 +380,13 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   rubric reads another canon's Book and Gospel (Abgar's moved Tuesday), still cites the
   row on all the day's items. Nothing else changes.
 - **The Second Volume row's `Note` no longer names the validated table** (#186). It said
-  the printed line is served "in place of the validated table's entry for the day"; on
-  121 of its 727 days in 1924–2532 the tier below is the pre-Lent cohort, and on 16 (April 7
-  with Easter April 22) the Annunciation composite. It now says "in place of what the
-  engine would otherwise serve for the day, which no year of this type was compared on".
-  The `Note` changes on those 727 days (none in 2001–2027); nothing else does.
+  "No year of this type is in the reference calendar, so the printed line is served in
+  place of the validated table's entry for the day"; on 121 of its 727 days in 1924–2532
+  the tier below is the pre-Lent cohort, and on 16 (April 7 with Easter April 22) the
+  Annunciation composite. It now says "No year of this type was checked against the
+  reference calendar, so the printed line is served in place of what the engine would
+  otherwise serve for the day." The `Note` changes on those 727 days (none in
+  2001–2027); nothing else does.
 - **February 5 in a leap year with Easter April 25 keeps the Holy Forefathers alone**, as
   section Ք prints it (p639.001–009). The Աբրահամու in the Forefathers' list is the
   patriarch, and the laydown row had added Sts. Abraham and Khoren with Cosmas and Damian,

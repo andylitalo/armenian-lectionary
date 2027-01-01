@@ -4715,10 +4715,10 @@ def _of_the_row(it: dict) -> bool:
     """Whether item ``it`` is of the canons its day's Second Volume row names, so the row's
     lines say why it is read today (basis-design.md decision 11): every item but those of
     the Presentation's eve (``_PRESENTATION_EVE_DAY``), the one proper a row's day reads
-    beside the row's canons (in 1924-3200; ``tests/test_basis.py`` holds it). A row that
-    joins two canons both read (Cyricus's with Gordius's, p461.032 and p461.084), or whose
-    rubric reads another canon's Book and Gospel (Abgar's moved Tuesday, Theodosius's
-    p461.017), is the row's on all of them."""
+    beside the row's canons (in 1924-3200, swept once; ``tests/test_basis.py`` holds
+    1924-2532). A row that joins two canons both read (Cyricus's with Gordius's, p461.032
+    and p461.084), or whose rubric reads another canon's Book and Gospel (Abgar's moved
+    Tuesday, Theodosius's p461.017), is the row's on all of them."""
     return not (it["lines"] and it["lines"][-1] == _PRESENTATION_EVE_DAY)
 
 
@@ -6135,9 +6135,9 @@ _NOTE_SECOND_VOLUME_ROW = (
     "year's Easter date; a leap year reads January and February from the next section, as "
     "the book directs): the observance the printed line names, with its own proper "
     "readings -- on a line that joins two, those of the first named. No year of this type "
-    "is in the reference calendar, so the printed line is served in place of what the "
-    "engine would otherwise serve for the day, which no year of this type was compared on. "
-    "Source-derived, not cross-year cache-validated.")
+    "was checked against the reference calendar, so the printed line is served in place of "
+    "what the engine would otherwise serve for the day. Source-derived, not cross-year "
+    "cache-validated.")
 
 _NOTE_SECOND_VOLUME_IR_1 = (
     "Day set by inferred rule IR-1 (docs/sources/inferred-rules.md), not by a printed "

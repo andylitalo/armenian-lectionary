@@ -80,7 +80,7 @@ A fact is marked where it lives, using one vocabulary:
     on the items of the canons the row names (#186): not on February 13's eve of the
     Presentation (p462.050–083), which the day reads beside the row's saint and no row
     names. A row that joins two canons both read, or whose rubric reads another canon's
-    Book and Gospel, is on every item (`engine._of_the_row`).
+    Book and Gospel, is on every item but an office Gospel (`engine._of_the_row`).
 
   For a repeat: the reading's line, the rubric that reads it again, and the day's heading. A
   reading an inferred rule places on a day that does not print it still cites its own line:

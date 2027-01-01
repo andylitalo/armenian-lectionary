@@ -185,10 +185,11 @@ def check_day(d: datetime.date, r: dict, cases: BasisCases, language: str) -> li
                 and not headings <= set(e["lines"]):
             out.append(f"{d}: {e['case']} lines {e['lines']} miss {sorted(headings)}")
     # A Second Volume row's lines are on its canons' items only (#186): on every item but
-    # an office Gospel and the eve of the Presentation's (p462.050), and under several
-    # printed days only where the row joins canons read together or its rubric reads
-    # another canon's Book and Gospel. A new day that reads another proper beside a row's
-    # single canon fails here.
+    # an office Gospel and the eve of the Presentation's (p462.050), and under no more
+    # printed days than the row's canons (those it names and the one its rubric reads)
+    # account for: each canon's own days (IR-2's ``canon_days``) where the register holds
+    # them, else one day per canon it does not hold. A new day that reads another proper
+    # beside a row's canons fails here.
     if sv:
         rec = engine._cycle_record(d)
         cited = set()
@@ -202,8 +203,11 @@ def check_day(d: datetime.date, r: dict, cases: BasisCases, language: str) -> li
                     out.append(f"{d}: Second Volume row lines {sorted(sv)} on {it}")
                 if has:
                     cited.add(own[-1])
-        if len(cited) > 1 and len(rec[2]) < 2 and not (len(rec) > 4 and rec[4]):
-            out.append(f"{d}: one canon's row cited under {sorted(cited)}")
+        canons = [*rec[2], *([rec[4]] if len(rec) > 4 and rec[4] else [])]
+        known = {x for c in canons for x in cases.canon_days.get(c, ())}
+        unknown = sum(c not in cases.canon_days for c in canons)
+        if len(cited - known) > unknown:
+            out.append(f"{d}: the row of {canons} cited under {sorted(cited)}")
     # Every inferred-rule day names its Note's rule.
     if r.get("Confidence") == "inferred-rule":
         rule = re.search(r"IR-\d+", r["Note"]).group(0)
