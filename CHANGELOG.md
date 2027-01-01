@@ -6,7 +6,7 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 
 ## [Unreleased]
 
-## [3.1.0] — 2026-12-31
+## [3.1.0] — 2027-01-01
 
 The engine serves the psalms the Տօնացոյց cues in each service (#88): each is an item of
 type `psalm` in its `Services` group, at its printed place, pointing into a new top-level
@@ -393,6 +393,10 @@ once: the 3.0.0 section's For bahk applies first. On top of it:
   readings on the day (`status` `silent`, in 2022 and the 14 years projected from it), and
   the other days fall in year types with no held edition that prints readings
   (`not-held`); the see's counts do not change.
+- **The README has a newcomer's path** (#196): a "Start here" table and contents, the
+  Armenian lectionary in brief with a glossary of its terms, what this project adds, where
+  the errata, decisions and checks are kept, tables of the parameters and the response keys,
+  and a checklist for using the engine in another project.
 
 ### Removed
 
