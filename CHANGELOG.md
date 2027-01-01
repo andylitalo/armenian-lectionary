@@ -50,7 +50,7 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   item; `correction` on every `ReadingsRefs`, `Psalms` and `OfficeGospels` entry, right
   after `printed`; the top-level `Basis`. `readings_from_refs` copies the span keys by
   name, so nothing bahk persists changes. `Source`, `Confidence` and `Note` keep their
-  3.0.0 meaning and text.
+  3.0.0 meaning, and their text but the Second Volume row's `Note` (Fixed, below).
 - **Two of 3.0.0's reserved names are now served.** The item key reserved as `rule` is
   served as `rules`, a list, since one item can rest on two rules (an Andastan reading at a
   morning office rests on IR-13 and IR-15), and `lines` as reserved. `Psalms`, reserved
@@ -368,6 +368,23 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
 
 ### Fixed
 
+- **A Second Volume row's lines are on its own canons' items only** (#186; basis-design
+  decision 11: an item's `lines` say why it is read today). February 13 also reads the eve
+  of the Presentation (p462.050–083) beside the saint the row names, and the row's line ids
+  were on the eve's items too. Now they are on the saint's items only, and the eve's keep
+  their own lines: the Ghevondians in Ճ (p597.049; Easter April 9, and April 8 in a leap
+  year), the Atomians and Sukiasians in Պ (p613.004; Easter April 16, and April 15 in a
+  leap year) and Thaddeus and Sandoukht in Փ (p636.015–016; Easter April 25). 51 days of
+  1924–2532 (4 of 2001–2027: 2006, 2012, 2017 and 2023) lose the row's lines on their 8
+  eve items. A row that joins two canons both read (Cyricus with Gordius), or whose
+  rubric reads another canon's Book and Gospel (Abgar's moved Tuesday), still cites the
+  row on all the day's items. Nothing else changes.
+- **The Second Volume row's `Note` no longer names the validated table** (#186). It said
+  the printed line is served "in place of the validated table's entry for the day"; on
+  121 of its 727 days in 1924–2532 the tier below is the pre-Lent cohort, and on 16 (April 7
+  with Easter April 22) the Annunciation composite. It now says "in place of what the
+  engine would otherwise serve for the day, which no year of this type was compared on".
+  The `Note` changes on those 727 days (none in 2001–2027); nothing else does.
 - **February 5 in a leap year with Easter April 25 keeps the Holy Forefathers alone**, as
   section Ք prints it (p639.001–009). The Աբրահամու in the Forefathers' list is the
   patriarch, and the laydown row had added Sts. Abraham and Khoren with Cosmas and Damian,

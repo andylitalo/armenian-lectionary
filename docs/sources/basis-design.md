@@ -76,7 +76,11 @@ A fact is marked where it lives, using one vocabulary:
   - the rubric that sets its service, and the part's rubric;
   - the printed heading of its day (the `line`, `rubric`, `part_rubric` and `day` columns
     of `reading-services.tsv`);
-  - on a day the Second Volume lays down, its row (`second_volume_laydown.tsv` `line_ids`).
+  - on a day the Second Volume lays down, its row (`second_volume_laydown.tsv` `line_ids`),
+    on the items of the canons the row names (#186): not on February 13's eve of the
+    Presentation (p462.050–083), which the day reads beside the row's saint and no row
+    names. A row that joins two canons both read, or whose rubric reads another canon's
+    Book and Gospel, is on every item (`engine._of_the_row`).
 
   For a repeat: the reading's line, the rubric that reads it again, and the day's heading. A
   reading an inferred rule places on a day that does not print it still cites its own line:
@@ -563,7 +567,8 @@ The alternatives are kept for the record.
 10. **Every item type carries the keys** (`reading`, `non_scripture_reading`, `psalm`, and
     #168's `office_gospel`). Alternative: readings only.
 11. **Item `lines` include the day's printed heading and its Second Volume row**, so they say
-    why the reading is read today. Alternative: only the reading's line and
+    why the reading is read today. The row is on its own canons' items only, so another
+    proper sharing the day keeps its own lines (#186). Alternative: only the reading's line and
     rubrics.
 12. **A correction states its own `status`.** `printed` where the print's words settle the
     number. `inferred` where the Ճաշոց settles it (Exodus 15.22-27, 1 Corinthians 1.1-9),

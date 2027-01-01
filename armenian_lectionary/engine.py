@@ -4704,6 +4704,24 @@ def _second_volume_lines(d: datetime.date, ids) -> tuple:
     return tuple(row or ())
 
 
+# The Presentation's printed day in the First Volume (p462.050), which heads the eve's
+# office and its Blessing of the Fields (p462.057-083). February 13 reads that eve beside
+# the day it keeps (_presentation_eve_composite); no Second Volume row for February 13
+# names it (p597.049, p613.004, p636.015-016 print the saint alone).
+_PRESENTATION_EVE_DAY = "p462.050"
+
+
+def _of_the_row(it: dict) -> bool:
+    """Whether item ``it`` is of the canons its day's Second Volume row names, so the row's
+    lines say why it is read today (basis-design.md decision 11): every item but those of
+    the Presentation's eve (``_PRESENTATION_EVE_DAY``), the one proper a row's day reads
+    beside the row's canons (in 1924-3200; ``tests/test_basis.py`` holds it). A row that
+    joins two canons both read (Cyricus's with Gordius's, p461.032 and p461.084), or whose
+    rubric reads another canon's Book and Gospel (Abgar's moved Tuesday, Theodosius's
+    p461.017), is the row's on all of them."""
+    return not (it["lines"] and it["lines"][-1] == _PRESENTATION_EVE_DAY)
+
+
 def _items(services: list):
     """Every item of the day, in order."""
     for g in services:
@@ -4783,7 +4801,7 @@ def _serve_basis(result: dict, d: datetime.date, printed: list, entries: list,
         if it["rules"] is None or it.get("basis") == "calendar":
             continue
         it["rules"].sort(key=rule_number)
-        if sv_lines and it["type"] != "office_gospel":
+        if sv_lines and it["type"] != "office_gospel" and _of_the_row(it):
             it["lines"] = list(dict.fromkeys((*it["lines"], *sv_lines)))
         it["status"] = _status(it["rules"], _entry_correction(result, corrections, it))
         for rule in it["rules"]:
@@ -6117,8 +6135,9 @@ _NOTE_SECOND_VOLUME_ROW = (
     "year's Easter date; a leap year reads January and February from the next section, as "
     "the book directs): the observance the printed line names, with its own proper "
     "readings -- on a line that joins two, those of the first named. No year of this type "
-    "is in the reference calendar, so the printed line is served in place of the validated "
-    "table's entry for the day. Source-derived, not cross-year cache-validated.")
+    "is in the reference calendar, so the printed line is served in place of what the "
+    "engine would otherwise serve for the day, which no year of this type was compared on. "
+    "Source-derived, not cross-year cache-validated.")
 
 _NOTE_SECOND_VOLUME_IR_1 = (
     "Day set by inferred rule IR-1 (docs/sources/inferred-rules.md), not by a printed "

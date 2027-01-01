@@ -69,6 +69,13 @@ def _served_ids(d):
         engine._drop_owned_companions(_day(d)["Liturgical Day"], d))
 
 
+def _of_the_eve(it, row_lines=()):
+    """Whether item ``it`` stands under the Presentation's printed day (p462.050), the
+    eve February 13 reads beside its own day: the last of its lines but the row's."""
+    own = [x for x in it["lines"] if x not in row_lines]
+    return bool(own) and own[-1] == "p462.050"
+
+
 class TestOnlyYearTypesTheCacheNeverSaw(unittest.TestCase):
     def test_the_reference_cache_has_twenty_year_types(self):
         self.assertEqual(range(2001, 2027), engine._REFERENCE_CACHE_YEARS)
@@ -405,7 +412,9 @@ class TestPrintedTransfersAndJoinedDays(unittest.TestCase):
 
     def test_the_cohort_rows_are_cited_where_the_ladder_already_serves_them(self):
         """The rows added 2026-12-30 change no reading: where a lower tier serves the day
-        as printed, the day keeps its Source and its items cite the row's lines."""
+        as printed, the day keeps its Source and its items cite the row's lines. On
+        February 13 only the row's canon's items do: the eve of the Presentation's
+        (p462.050) are cited by their own lines (TestTheRowsLinesAreItsCanonsOwn)."""
         cases = {
             D(2008, 1, 21): ("p562.015", "p562.016", "p562.017", "p562.018"),  # Գ
             D(2023, 2, 6): ("p597.046", "p597.047", "p597.048"),               # Ճ
@@ -420,7 +429,7 @@ class TestPrintedTransfersAndJoinedDays(unittest.TestCase):
                 served = engine.compute_armenian_lectionary(d)
                 self.assertNotEqual(SOURCE, served["Source"])
                 items = [it for g in served["Services"] for it in g["items"]
-                         if it["type"] != "office_gospel"]
+                         if it["type"] != "office_gospel" and not _of_the_eve(it, lines)]
                 self.assertTrue(items)
                 for it in items:
                     self.assertTrue(set(lines) <= set(it["lines"]), it)
@@ -489,6 +498,60 @@ class TestPrintedTransfersAndJoinedDays(unittest.TestCase):
         self.assertEqual(13, len(years))
         for year in years:
             self._assert(D(year, 4, 7), ("annunciation_to_the_virgin",), self.ANNUNCIATION)
+
+
+class TestTheRowsLinesAreItsCanonsOwn(unittest.TestCase):
+    """A Second Volume row's lines say why its canons' readings are read today
+    (basis-design.md decision 11), so they go on the items of those canons only. On
+    February 13 the day also reads the eve of the Presentation (p462.050-083), which no
+    row names: its items cite their own lines and not the row's (#186). A row that joins
+    two canons both read, or whose rubric reads another canon's Book and Gospel, is cited
+    on all the day's items."""
+
+    def _items(self, d):
+        served = engine.compute_armenian_lectionary(d)
+        return [it for g in served["Services"] for it in g["items"]
+                if it["type"] != "office_gospel"]
+
+    def test_february_13_cites_the_row_on_the_saints_items_only(self):
+        cases = {
+            D(2023, 2, 13): ("p597.049",),             # Ճ, the Ghevondians
+            D(2012, 2, 13): ("p597.049",),             # Ճ read in a leap year (04-08L)
+            D(2017, 2, 13): ("p613.004",),             # Պ, the Atomians and Sukiasians
+            D(2038, 2, 13): ("p636.015", "p636.016"),  # Փ, Thaddeus and Sandoukht
+        }
+        for d, lines in cases.items():
+            with self.subTest(date=d.isoformat()):
+                items = self._items(d)
+                eve = [it for it in items if _of_the_eve(it, lines)]
+                own = [it for it in items if not _of_the_eve(it, lines)]
+                self.assertTrue(eve)
+                self.assertTrue(own)
+                for it in own:
+                    self.assertEqual(list(lines), it["lines"][-len(lines):], it)
+                for it in eve:
+                    self.assertFalse(set(lines) & set(it["lines"]), it)
+                    self.assertEqual("p462.050", it["lines"][-1], it)
+
+    def test_a_row_of_two_read_canons_is_cited_on_both(self):
+        # Ճ p597.034-036 (Easter April 9): Cyricus and Julitta with Gordius, Polyeuctus
+        # and Grigoris, each canon's proper read (p461.032, p461.084).
+        lines = ("p597.034", "p597.035", "p597.036")
+        items = self._items(D(2023, 1, 23))
+        days = {[x for x in it["lines"] if x not in lines][-1] for it in items}
+        self.assertEqual({"p461.032", "p461.084"}, days)
+        for it in items:
+            self.assertEqual(list(lines), it["lines"][-3:], it)
+
+    def test_a_row_whose_rubric_reads_another_canon_is_cited_on_its_readings(self):
+        # Չ p612.008-009 (Easter April 15): Abgar on Tuesday, «Գիրք և աւետարան Թէոդոսինն
+        # են»: the Book and the Gospel are Theodosius's (p461.017), the psalm Abgar's.
+        lines = ("p612.008", "p612.009")
+        items = self._items(D(2001, 12, 4))
+        days = {[x for x in it["lines"] if x not in lines][-1] for it in items}
+        self.assertEqual({"p547.065", "p461.017"}, days)
+        for it in items:
+            self.assertEqual(list(lines), it["lines"][-2:], it)
 
 
 class TestTheCanonsBehindTheRows(unittest.TestCase):
