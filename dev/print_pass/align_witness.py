@@ -5,13 +5,14 @@ Each witness is ``{(chapter, verse): Verse}`` in that witness's own numbering:
 - ``arak``: the Grabar Bible of 1895, as arak29.am pages (the Armenian cells only, by their own
   ``c:v`` label). Each word keeps its arak29 English gloss, which bridges it to the KJV.
 - ``ne``: Nor Ejmiatsin (1994), bahk's ``hub/data/bible_hy`` corpus: the ``ne`` ranges must
-  match the text bahk serves. shavigh.am's Etchmiadzin translation (its WordPress category 168,
-  dumped 2026-12-31 and kept beside ``shavigh_raw``) is the same text and was checked as a
-  second witness: pointing ``NE_BIBLE_DIR`` at a cleaned copy of it changes no
-  ``print-alignment.tsv`` or ``office-gospels.tsv`` row. It agrees with bahk's numbering of
-  Mark 9, 1 Thess 4, 2 Thess 2 and Romans 14, has the Ps 9, 113 and 151 verses bahk's copy
-  lost (bahk PR #644's numbers), and gives Ps 16 fifteen verses where bahk's copy has 14.
-  Its own verse markers are faulty in about 48 chapters, so it is not used as is.
+  match the text bahk serves. shavigh.am's copy of the same translation (dumped 2026-12-31 to
+  ``docs/versification-tools/shavigh_ne_raw/``, parsed beside it) was checked as a second
+  witness: pointing ``NE_BIBLE_DIR`` at a cleaned copy of it changes no
+  ``print-alignment.tsv`` row, nor the machine's reading of a reviewed one. It numbers Mark 9,
+  1 Thess 4, 2 Thess 2 and Romans 14 as bahk's copy does, has the Ps 9, 113 and 151 verses
+  bahk's copy lost (the source of bahk PR #644's fill, so not a second confirmation of it),
+  and gives Ps 16 fifteen verses where bahk's copy has 14. Its own verse markers are faulty
+  in about 50 chapters, so it is not used as is.
 - ``kjv``: eBible's ``eng-kjv`` USFM with the Apocrypha (the zip itself, not unpacked).
 - ``shav``: shavigh.am's Grabar (``/gl/``), WordPress API dumps. A supporting witness for the
   review sheet; it covers only some books.
