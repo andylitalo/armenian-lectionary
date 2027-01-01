@@ -36,9 +36,9 @@ same items.
 written to the README's forward-compatibility rules keeps working. Check these:
 
 - **Skip a `Services` item whose `type` you do not know.** The new types are `psalm`
-  (into `Psalms`) and `office_gospel` (into `OfficeGospels`). A Sunday whose only group was
-  `midday` gains a `morning` group for its office Gospels, ahead of it, so find a group by
-  its `id`, not by its position.
+  (into `Psalms`) and `office_gospel` (into `OfficeGospels`). A Sunday with no `morning` group
+  gains one for its office Gospels, ahead of the others (15,459 Sundays, 686), so find a
+  group by its `id`, not by its position.
 - **New keys.** The top-level `Psalms`, `OfficeGospels` and `Basis`; `status`, `rules` and
   `lines` on every `Services` item; `correction` on every `ReadingsRefs`, `Psalms` and
   `OfficeGospels` entry. `See` is served only on a `see` request. A client that rejects
@@ -61,7 +61,7 @@ once: the 3.0.0 section's For bahk applies first. On top of it:
   not readings: do not persist them as `Reading` rows.
 - **Only a rubric's reread shares an index.** Where a rubric reads another service's
   psalm again, the item has that psalm's `index` and `basis: "reread"`, as a repeated
-  reading does (5,123 items, 228). A psalm the print cues again is a new entry: Ps 46:6 is
+  reading does: 5,123 items (228). A psalm the print cues again is a new entry: Ps 46:6 is
   three entries on 2026-05-15, and Ps 41 two in the Absolution of 2026-04-02.
 - **`alignment` follows `language`** here too: KJV ranges under `en`, Nor Ejmiatsin's
   under `hy`.
@@ -95,7 +95,8 @@ once: the 3.0.0 section's For bahk applies first. On top of it:
   day's name, ids and `Source` (`validated-table`) do not change.
 - **`OfficeGospels` is a new top-level list** (#85, #128), `[]` on every day but a Sunday,
   and its items, of type `office_gospel`, are in the `morning` group: 46,017 items (2,040).
-  A Sunday whose only group was `midday` gains a `morning` group. Like `Psalms`, they are
+  A Sunday with no `morning` group gains one, ahead of the others: 15,406 Sundays (684)
+  that had only `midday`, and 53 (2) that had `midday` and `evening`. Like `Psalms`, they are
   not readings: do not persist them as `Reading` rows. Their text is cited by line only.
 - **`Basis[].text` is English under `language="hy"` as well**, with
   `"text_language": "en"`: no case has its Armenian text yet. Show it as English, or not
@@ -154,8 +155,8 @@ once: the 3.0.0 section's For bahk applies first. On top of it:
   Barekendan, 1,218, cite it as a reading already) and 15,459 a Healing Gospel. Inferred
   rules IR-29 (the tone key), IR-30 (Matthew's Lenten burial part is 27.57–61), IR-31
   (Pentecost keeps the Fifty Days' form) and IR-32, adopted 2026-12-27. `ReadingsList` and
-  `ReadingsRefs` do not change on any day; a Sunday with only a `midday` group gains a
-  `morning` group. Register `docs/sources/office-gospels.tsv`, projected to
+  `ReadingsRefs` do not change on any day; a Sunday with no `morning` group gains one,
+  ahead of the others (15,459 Sundays, 686). Register `docs/sources/office-gospels.tsv`, projected to
   `armenian_lectionary/data/office_gospels.json` by `python -m dev.print_pass.office_gospels`.
 - **The basis of each reading** (#81, #174; README, "`Basis`: what each reading rests on";
   design `docs/sources/basis-design.md`). Every `Services` item, of every type, carries
@@ -190,7 +191,7 @@ once: the 3.0.0 section's For bahk applies first. On top of it:
   fast marks in its twelve editions with readings (2013–2016, 2019–2020, 2022–2027) and
   2017–2018 (fast marks only), and in the 131 other years of 1924–2532 whose year type
   (Easter's date and leap year) a held edition has, read from the nearest such edition:
-  143 years in all. Only the calendar's Liturgy list is read (not a rite's or the
+  143 years with the see's readings in all (145 with 2017–2018's fast marks). Only the calendar's Liturgy list is read (not a rite's or the
   evening's readings); a list that is the whole day's readings of several offices in
   their order (Eastertide, Great Thursday) is read for its Midday part only, the other
   offices staying the print's; elsewhere a listed reading the default reads at a later
@@ -204,7 +205,9 @@ once: the 3.0.0 section's For bahk applies first. On top of it:
   items with `basis` and `status` `calendar`, `Source` `oratsoyts` with a `Note` on a day
   whose readings changed, and `correction.how` `calendar-misprint` on a reading the
   calendar misprints in its own year. `antelias`, its alias `cilicia`, and
-  `constantinople` are refused (HTTP 400) until their data ships. **With no `see` every
+  `constantinople` are refused (a `ValueError` in the engine; HTTP 400 from the API, whose body
+  lists the served sees under `supported_sees`) until their data ships. The package exports
+  `SUPPORTED_SEES`, the sees it serves (`("etchmiadzin",)`). **With no `see` every
   response is unchanged**, byte for byte, on every day of 1924–2532 (en) and 2001–2027
   (hy).
 - `docs/sources/oratsoyts-serve.tsv`, the see register (#175, #184; 1,727 rows: per edition its PDF's
