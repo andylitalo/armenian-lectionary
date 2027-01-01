@@ -49,7 +49,8 @@ curl "https://lectionary.andylitalo.com/readings?date=2026-04-05" # any date fro
   [the sources, in order of authority](#how-the-readings-are-derived),
   [how far they agree](#how-far-the-sources-agree),
   [where the engine differs from each](#where-the-engine-differs-from-each-source),
-  [feast names](#feast-name-accuracy), [the eight modes](#eight-mode-cycle)
+  [feast names](#feast-name-accuracy), [the eight modes](#eight-mode-cycle),
+  [source fidelity](#source-fidelity--known-typos)
 - [Setup & run](#setup--run)
 - [Endpoint](#endpoint): [`Services`](#services-what-is-read-in-each-service)
   ([forward compatibility](#forward-compatibility)),
@@ -73,9 +74,10 @@ curl "https://lectionary.andylitalo.com/readings?date=2026-04-05" # any date fro
 
 Which scripture is read on a day depends on much more than the date. The book that appoints
 it, the Տօնացոյց, is a 1915 print in Classical Armenian, in two volumes. Most of its year
-is counted from Easter, which falls on any of 35 dates, and from three feasts kept on the
-Sunday nearest a date; a few feasts keep a fixed date, and where one lands on a movable day
-the print's canons say how the two are read together, where they say. A day has several
+is counted from Easter, which falls on any of 35 dates, from two feasts kept on the Sunday
+nearest a date, and from the Sunday nearest November 18, which opens Advent. Other feasts
+keep a fixed date, and where one lands on a movable day the print's canons say how the two
+are read together, where they say. A day has several
 services, each with its own readings. And each see of the Church publishes a yearly
 calendar that does not always agree with the print, or with the other sees. The engine
 serves the print; where the print is silent it follows an inferred rule and says so; and
@@ -84,19 +86,19 @@ every difference from the other sources is recorded.
 | Term | What it means here | Detail |
 |---|---|---|
 | **Տօնացոյց** (Tōnatsooyts) | The book of the feasts and their readings. The engine serves the 4th edition (St. James Press, Jerusalem, 1915), read from a line-by-line transcription checked against the page images. The one source of truth | [How the readings are derived](#how-the-readings-are-derived) |
-| **First Volume** | The canons: for each feast, and each day of the movable cycle, its readings and the rubrics that give each reading its service | [`docs/README.md`](docs/README.md) |
-| **Canon** | The print's set of propers for one feast or saint. One observance is one canon | [Observances](#observances-the-day-as-a-list-with-its-marks) |
+| **First Volume** | The canons: for each feast, and each day of the movable cycle, its readings and the rubrics that give each reading its service | [`scan-pages.md`](docs/sources/scan-pages.md) |
+| **Canon** | The print's set of propers for one feast or saint. A printed line may join several canons, each its own observance id; a day's other observances are calendar positions ("Third day of Nativity", "Wednesday Fast"), with `is_comm` false | [Observances](#observances-the-day-as-a-list-with-its-marks) |
 | **Second Volume** | One calendar per year letter (36 sections), setting the movable saints, the transfers and the joined days onto the dates of that year. It prints no readings: those are the First Volume's | [`second_volume_index.md`](docs/sources/second_volume_index.md), [`second_volume_laydown.tsv`](docs/sources/second_volume_laydown.tsv) |
 | **Taregir** (year letter) | The letter the print's 532-year table gives each year. It codes the Julian Easter date, one letter for each of the 35 dates, with Ք, a leap-only 36th | [`great_paschal_cycle_index.md`](docs/sources/great_paschal_cycle_index.md) |
 | **Year type** | What fixes which Second Volume rows a year reads: the date of Easter and whether the year is leap. The print is Julian, and the Armenian Church has kept Easter by the Gregorian calendar since 1924, so the engine reads the section whose Easter date is the year's Gregorian Easter, not the letter the table names (a leap year reads January and February from the next section) | [Coverage](#coverage-1924-onward) |
-| **Movable and fixed** | The movable cycle runs from Easter (Pre-Lent to the Transfiguration, Easter + 98) and from the Sundays nearest August 15, September 14 and November 18; Theophany (January 6), the Presentation (February 14) and the Annunciation (April 7) keep their dates | [How it works](#how-it-works) |
+| **Movable and fixed** | The movable cycle runs from Easter (Pre-Lent to the Transfiguration, Easter + 98), from the Assumption and the Exaltation of the Cross (the Sundays nearest August 15 and September 14), and from Heesnak, the Sunday nearest November 18, which opens Advent. Other feasts keep their dates, among them Theophany (January 6), the Presentation (February 14), the Annunciation (April 7), and the Birth, Presentation and Conception of the Mother of God (September 8, November 21, December 9) | [How it works](#how-it-works) |
 | **Services and hours** | A day's readings are read in its services: the night and morning offices, the Midday (Ճաշու ժամ: the third, sixth and ninth hours, then the Liturgy's readings on a day with a Liturgy), the evening, and rites such as the Washing of Feet | [`Services`](#services-what-is-read-in-each-service) |
-| **Ճաշոց** (Chashots) | The lectionary, Jerusalem, 1967. A second opinion on how to read the Տօնացոյց where it is unclear, not a source of readings | [`chashots.md`](docs/verification/chashots.md) |
+| **Ճաշոց** (Chashots) | The lectionary, Jerusalem, 1967. A second opinion on how to read the Տօնացոյց where it is unclear, not a source of readings. Where the print is unclear or mistyped its reading is served, each case registered: inferred rules [IR-20](docs/sources/inferred-rules.md#ir-20) and [IR-21](docs/sources/inferred-rules.md#ir-21), and three readings in [errata §4](docs/verification/tonatsooyts-errata.md#4-a-printed-number-its-own-words-disagree-with) | [`chashots.md`](docs/verification/chashots.md) |
 | **Օրացոյց** (Oratsooyts) | A see's calendar for one year; most editions cite each day's Liturgy readings. Twenty editions are compared with the engine day by day | [`oratsoyts.md`](docs/verification/oratsoyts.md) |
 | **See** | A seat of the Church with its own calendar: Etchmiadzin (the Mother See), Antelias (Cilicia), Constantinople, Jerusalem. The default response is the print's; `see=etchmiadzin` serves Etchmiadzin's calendar | [`see`](#see-a-sees-calendar) |
 | **Versification** | The print numbers verses as the Armenian Bible of its day. A reading is served at the range of the 1895 Grabar Bible that holds the print's words (`citation`), with the print's own number (`printed`) and the KJV's or Nor Ejmiatsin's ranges to fetch the text by (`alignment`) | [Versification](#versification-the-1895-base-the-print-and-the-alignment) |
 | **Inferred rule** (IR-n) | An answer the engine follows where the print does not state the case, drawn from the book's own logic and published precedent and adopted by the maintainer. Never presented as printed | [`inferred-rules.md`](docs/sources/inferred-rules.md) |
-| **Line id** | A place in the print: `p518.016` is line 16 of page 518 of the scanned 1915 PDF, not of the number printed on the page | [`scan-pages.md`](docs/sources/scan-pages.md) |
+| **Line id** | A place in the print: `p518.016` is line 16 of page 518 of the scanned 1915 PDF (printed page 514) | [`scan-pages.md`](docs/sources/scan-pages.md) |
 | **Mode** (tone) | The eight-mode cycle, one mode a day | [Eight-mode cycle](#eight-mode-cycle) |
 
 ### What this project adds
@@ -129,12 +131,12 @@ anyone can read:
 
 | Looking for | Where |
 |---|---|
-| A misprint in the Տօնացոյց, and what is served for it | [`tonatsooyts-errata.md`](docs/verification/tonatsooyts-errata.md) (§1 the misprints; §4 the printed numbers the print's own words contradict); the transcription's typos: grabar-ocr's [`corpus/TYPOS.md`](https://github.com/andylitalo/grabar-ocr/blob/main/corpus/TYPOS.md) |
-| Where the print's citation is served in place of the source's | [`print-serve.tsv`](docs/sources/print-serve.tsv) |
+| A misprint in the Տօնացոյց, and what is served for it | [`tonatsooyts-errata.md`](docs/verification/tonatsooyts-errata.md) (§1 the misprints in citations, §2 in the calendar; §4 the printed numbers the print's own words contradict; §5 where the transcription, not the print, is wrong). grabar-ocr keeps the same misprints in [`corpus/TYPOS.md`](https://github.com/andylitalo/grabar-ocr/blob/main/corpus/TYPOS.md) |
+| Where the print's citation is served in place of sacredtradition.am's | [`print-serve.tsv`](docs/sources/print-serve.tsv) |
 | A rule the print does not state | [`inferred-rules.md`](docs/sources/inferred-rules.md), summarized under [How the readings are derived](#how-the-readings-are-derived) |
 | A question the sources answer differently, and where the engine departs from each source | [`unresolved-conflicts.md`](docs/sources/unresolved-conflicts.md), and its [table of departures](docs/sources/unresolved-conflicts.md#where-the-engine-departs-from-each-source) |
 | A misprint or a departure in an Օրացոյց | [`oratsoyts-errata.md`](docs/verification/oratsoyts-errata.md); every difference classed in [`oratsoyts-classes.tsv`](docs/verification/oratsoyts-classes.tsv) and [`oratsoyts-cross-edition.md`](docs/verification/oratsoyts-cross-edition.md) |
-| The day-by-day check of the Օրացոյց editions | [`oratsoyts.md`](docs/verification/oratsoyts.md); the Etchmiadzin 2020 Տօնացանկ in [`tonatsank-etchmiadzin-2020.md`](docs/verification/tonatsank-etchmiadzin-2020.md); the targeted checks in [`calendar-checks.md`](docs/sources/calendar-checks.md) |
+| The day-by-day check of the Օրացոյց editions | [`oratsoyts.md`](docs/verification/oratsoyts.md); the Etchmiadzin 2020 Տօնացանկ, a list of every day's readings, weekdays included, which `see` reads where the 2020 Օրացոյց prints none, in [`tonatsank-etchmiadzin-2020.md`](docs/verification/tonatsank-etchmiadzin-2020.md); the targeted checks in [`calendar-checks.md`](docs/sources/calendar-checks.md) |
 | Where the Ճաշոց differs from the print | [`chashots.md`](docs/verification/chashots.md) |
 | Where sacredtradition.am differs from the print | [`sacredtradition-discrepancies.md`](docs/verification/sacredtradition-discrepancies.md); each reading the engine serves otherwise is registered in [`dev/source_corrections.py`](dev/source_corrections.py) |
 | A feast name served otherwise than the source | [`observance-name-corrections.md`](docs/observance-name-corrections.md), with the approved names in [`dev/observance_name_review.tsv`](dev/observance_name_review.tsv); what each day of 2026 and 2027 is called in [`observance-names-2026.tsv`](docs/observance-names-2026.tsv) and [`observance-names-2027.tsv`](docs/observance-names-2027.tsv) |
@@ -1063,10 +1065,8 @@ reads the morning's four again (IR-26):
 
 `Source`, `Confidence` and `Note` keep their 3.0.0 meaning: they say which of the engine's
 mechanisms served the list ([Gating](#gating-on-source--confidence)), and `Basis` says what
-the list rests on. They keep their 3.0.0 text too, except where the 3.1.0
-[CHANGELOG](CHANGELOG.md) says otherwise: the Second Volume row's `Note` is reworded (727
-days in 1924–2532, none in 2001–2027), and 12 of those days now serve the row, `Source`
-`second-volume-cycle` in place of `first-volume-cohort`. The design, its decisions and the alternatives are in
+the list rests on. Their text is 3.0.0's but for the changes the 3.1.0
+[CHANGELOG](CHANGELOG.md) lists. The design, its decisions and the alternatives are in
 [`docs/sources/basis-design.md`](docs/sources/basis-design.md).
 
 #### `see`: a see's calendar
@@ -1260,7 +1260,8 @@ The shortest safe path, with where each point is detailed:
    runs offline with no third-party dependencies
    ([Python package](#use-the-engine-offline-python-package)). Both give the same
    response, but for the package's `Season` key and the order of the keys.
-2. **Pin a release.** `Version` says which served the response; a 3.x release only adds
+2. **Pin the package's release**; the hosted API serves the latest. `Version` says which
+   release served the response, and a 3.x release only adds
    ([forward compatibility](#forward-compatibility)).
 3. **Show the readings by service**: loop over `Services` and its `items`, and skip an item
    `type` you do not know ([`Services`](#services-what-is-read-in-each-service)). For a flat
@@ -1432,7 +1433,7 @@ Scales to zero (~$0/month at < 1000 req/day). A custom domain is attached via
 | `docs/README.md` | The index of the docs: every record and register, with its columns. |
 | `docs/observance-names-<year>.tsv` | What every day of 2026 and 2027 is called, in English and Armenian, and by which ids. |
 | `reports/` | Working reports from building the table from the 2001–2026 reference cache. |
-| `tests/` | The `unittest` suite; `tests/data/` holds the verse counts and digests it checks against without the witnesses. |
+| `tests/` | The `unittest` suite; `tests/data/` holds the verse counts it checks the alignment against without the witnesses, and the response digests `test_basis` holds. |
 | `.github/` | CI, the PyPI release on a `v*` tag, and the correction issue template. |
 
 ### Rebuilding the shipped data (dev)
