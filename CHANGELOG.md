@@ -6,19 +6,52 @@ based on [Keep a Changelog](https://keepachangelog.com/), and this project adher
 
 ## [Unreleased]
 
+## [3.1.0] — 2027-01-01
+
 The engine serves the psalms the Տօնացոյց cues in each service (#88): each is an item of
 type `psalm` in its `Services` group, at its printed place, pointing into a new top-level
 `Psalms`. It serves the Sunday office Gospels (#85, #128), and it says what each reading
 rests on (#81): every `Services` item carries `status`, `rules` and `lines`, every entry
-with `printed` a `correction`, and the day a top-level `Basis`. Nothing else in the
-response changes but two readings, Easter−19's Isaiah and Abgar's Isaiah on the Tuesdays
-the Second Volume gives him Theodosius's Book and Gospel (Changed, below): on every other day
-of 1924–2532, in both languages, dropping `Psalms`, `OfficeGospels`, `Basis`, their items
-and the new keys gives 3.0.0's response (`tests/test_basis.py` holds the last step to a
-recorded sweep). Counts are for 1924–2532,
-with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the same items.
+with `printed` a `correction`, and the day a top-level `Basis`. On request it serves a
+see's calendar, `see="etchmiadzin"` (#171); with no `see` nothing of it runs.
+
+Without `see`, nothing else in the response changes in 1924–2532 but:
+
+- two readings, Easter−19's Isaiah and Abgar's Isaiah on the Tuesdays the Second Volume
+  gives him Theodosius's Book and Gospel, on 853 days (37) (Changed, below);
+- the Second Volume row's `Note`, on 727 days (none in 2001–2027; Fixed, below);
+- `Source`, on 12 of those days, which now serve the row (none in 2001–2027; Changed,
+  below).
+
+On every other day, in both languages, dropping `Psalms`, `OfficeGospels`, `Basis`, their
+items and the new keys gives 3.0.0's response. A day-by-day comparison of 3.0.0 with this
+release found exactly these differences, and `tests/test_basis.py` holds the last step to a
+recorded sweep. Past 2532 a few more days change (Changed and Fixed, below). Counts are for
+1924–2532, with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the
+same items.
+
+### Upgrading from 3.0
+
+3.1.0 removes and renames nothing: no key, no `type` value, no observance id. A client
+written to the README's forward-compatibility rules keeps working. Check these:
+
+- **Skip a `Services` item whose `type` you do not know.** The new types are `psalm`
+  (into `Psalms`) and `office_gospel` (into `OfficeGospels`). A Sunday with no `morning` group
+  gains one for its office Gospels, ahead of the others (15,459 Sundays, 686), so find a
+  group by its `id`, not by its position.
+- **New keys.** The top-level `Psalms`, `OfficeGospels` and `Basis`; `status`, `rules` and
+  `lines` on every `Services` item; `correction` on every `ReadingsRefs`, `Psalms` and
+  `OfficeGospels` entry. `See` is served only on a `see` request. A client that rejects
+  unknown keys must accept them.
+- **Two readings change their span** on 853 days (37): re-sync a stored reading for those
+  days (For bahk, below).
+- **Don't key on a `Note`'s text.** It changes on 727 days (none in 2001–2027).
+- **A `Basis` entry's `text` is English under `language="hy"` too** (`text_language: "en"`).
 
 ### For bahk
+
+bahk main still pins `armenian-lectionary>=2.1.0,<2.2.0`, so it takes 2.2.0 to 3.1.0 at
+once: the 3.0.0 section's For bahk applies first. On top of it:
 
 - **Skip a `Services` item whose `type` you do not know.** A client that loops over
   `items` and assumes every item is a `reading` or a `non_scripture_reading` breaks: most
@@ -28,7 +61,7 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   not readings: do not persist them as `Reading` rows.
 - **Only a rubric's reread shares an index.** Where a rubric reads another service's
   psalm again, the item has that psalm's `index` and `basis: "reread"`, as a repeated
-  reading does (5,123 items, 228). A psalm the print cues again is a new entry: Ps 46:6 is
+  reading does: 5,123 items (228). A psalm the print cues again is a new entry: Ps 46:6 is
   three entries on 2026-05-15, and Ps 41 two in the Absolution of 2026-04-02.
 - **`alignment` follows `language`** here too: KJV ranges under `en`, Nor Ejmiatsin's
   under `hy`.
@@ -60,12 +93,31 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   sections (244 days, 10) Isaiah 45.1-3 is now Isaiah 45.1-2 (Changed, below): a `Reading`
   stored for those days under the old span, and a passage cached for it, are stale. The
   day's name, ids and `Source` (`validated-table`) do not change.
+- **`OfficeGospels` is a new top-level list** (#85, #128), `[]` on every day but a Sunday,
+  and its items, of type `office_gospel`, are in the `morning` group: 46,017 items (2,040).
+  A Sunday with no `morning` group gains one, ahead of the others: 15,406 Sundays (684)
+  that had only `midday`, and 53 (2) that had `midday` and `evening`. Like `Psalms`, they are
+  not readings: do not persist them as `Reading` rows. Their text is cited by line only.
+- **`Basis[].text` is English under `language="hy"` as well**, with
+  `"text_language": "en"`: no case has its Armenian text yet. Show it as English, or not
+  at all, in an Armenian view.
+- **`Note` and `Source` change past the reference years.** The Second Volume row's `Note`
+  is reworded on 727 days (none in 2001–2027), and 12 of them now serve the row (`Source`
+  `second-volume-cycle`, once `first-volume-cohort`; none in 2001–2027). A
+  `Feast` or cache keyed on either is stale there.
+- **Past 2532 some readings, ids and `Source`s change** (Changed and Fixed, below), which a
+  `MIN_YEAR`–`MAX_YEAR` sweep (to 9998) sees: February 4 and 6 of an Easter April 25 leap
+  year (24 days) and January 12 on the Barekendan of the Catechumens in type Բ (56 days)
+  read other readings, and February 5 of an Easter April 25 leap year drops
+  `abraham_and_khoren_moneyless` from its `ObservanceIds` (12 days).
+- **`see` is opt-in.** bahk passes none, so nothing of it is served and no response has a
+  `See` key.
 
 ### Added
 
-- `docs/sources/reading-cycles.md`, the reading cycles (#147), and inferred rule IR-27 (proposed 2026-12-27; adopted 2026-12-30, below); nothing served changes.
-- `dev/reading_cycle_coverage.py`, and in `reading-cycles.md` the coverage it measures (the share of served readings in a series per season, and the skipped passages no day reads) and each interval's length as the Second Volume prints it per year letter (#147); nothing served changes.
-- `Psalms` and the `psalm` item (README, "`Psalms`: the psalms sung in each service").
+- `docs/sources/reading-cycles.md`, the reading cycles (#147, #166), and inferred rule IR-27 (proposed 2026-12-27; adopted 2026-12-30, below); nothing served changes.
+- `dev/reading_cycle_coverage.py`, and in `reading-cycles.md` the coverage it measures (the share of served readings in a series per season, and the skipped passages no day reads) and each interval's length as the Second Volume prints it per year letter (#147, #173); nothing served changes.
+- `Psalms` and the `psalm` item (#88, #167; README, "`Psalms`: the psalms sung in each service").
   Psalm items per service: Midday 319,449 (14,163), evening 75,516 (3,348), morning
   42,547 (1,885), the absolution of penitents 12,180 (540), night 9,744 (432), the
   lamplighting 5,481 (243), the Crucifixion 4,872 (216), the Burial 1,827 (81), the
@@ -81,7 +133,7 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   այսորիկ» (p505.035–036) is decided as 44:8, mid-verse (KJV 45:7, Nor Ejmiatsin 44:8),
   on 609 days (27): the cue's words are in 44:3 and 44:8, the day's Alleluia reads «Վասն
   այսորիկ էօծ» (p505.024–025), and the Ճաշոց prints the evening's first psalm as 44:8
-  (PDF p502.038–041) and the Alleluia as 44:8 (PDF p501.028–031).
+  (PDF p502.038–041) and the Alleluia as 44:8 (PDF p501.028–031; #169).
 - Psalm rows in `docs/sources/reading-services.tsv` (`item` `psalm`, and `at`, the reading
   each is sung before or after) and `psalms` in `reading_services.json`.
 - Inferred rules IR-9 and IR-28 in `docs/sources/inferred-rules.md`. IR-28 (adopted
@@ -90,7 +142,7 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   with that refrain at p475.050.
 - `tests/test_psalms.py`, and `tests/data/psalm_verse_counts.json` for its bounds
   (`python -m dev.print_pass.psalms --verse-counts`).
-- `OfficeGospels` (#85, #128): the Sunday morning office's Myrrhbearers' and Healing
+- `OfficeGospels` (#85, #128, #168): the Sunday morning office's Myrrhbearers' and Healing
   Gospels, from the Ժամագիրք, as a top-level list and items of type `office_gospel` in the
   `morning` group (the Myrrhbearers' first, the Healing last). One of each a Sunday, by the
   tone (`Mode.Number % 4`: 1 John, 2 Luke, 3 Mark, 0 Matthew); the Myrrhbearers' Gospel's
@@ -103,16 +155,16 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   Barekendan, 1,218, cite it as a reading already) and 15,459 a Healing Gospel. Inferred
   rules IR-29 (the tone key), IR-30 (Matthew's Lenten burial part is 27.57–61), IR-31
   (Pentecost keeps the Fifty Days' form) and IR-32, adopted 2026-12-27. `ReadingsList` and
-  `ReadingsRefs` do not change on any day; a Sunday with only a `midday` group gains a
-  `morning` group. Register `docs/sources/office-gospels.tsv`, projected to
+  `ReadingsRefs` do not change on any day; a Sunday with no `morning` group gains one,
+  ahead of the others (15,459 Sundays, 686). Register `docs/sources/office-gospels.tsv`, projected to
   `armenian_lectionary/data/office_gospels.json` by `python -m dev.print_pass.office_gospels`.
-- **The basis of each reading** (#81; README, "`Basis`: what each reading rests on";
+- **The basis of each reading** (#81, #174; README, "`Basis`: what each reading rests on";
   design `docs/sources/basis-design.md`). Every `Services` item, of every type, carries
   `lines` (the print's lines it rests on: its own, its rubrics, its day's heading, and the
   Second Volume row on a day the Second Volume lays down), `rules` (the inferred rules it
   rests on, in any facet) and `status` (`printed` 1,332,298 items (59,070), `inferred`
   163,326 (7,239), `provisional` 249 (10)). `correction` gives the print's number where a
-  misprint or a decision is served otherwise: misprints on 69,472 reading entries (3,080)
+  misprint or a decision is served otherwise: misprints on 70,081 reading entries (3,107)
   and 7,308 psalm entries (324), all `printed`, and decided numbers (`how: "decided"`) on
   3,045 (135) `printed` and 1,218 (54) `inferred`, where another book settles the number;
   an inferred correction makes the item `inferred`. `Basis` lists the day's cases from
@@ -129,22 +181,22 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   under `language="hy"` every `Basis` entry serves the English `text`, with
   `"text_language": "en"`. Nothing is machine-translated. Every other key of the entry is
   the same in both languages.
-- `docs/sources/basis-cases.tsv`, the register of the cases a `Basis` entry names (71:
+- `docs/sources/basis-cases.tsv`, the register of the cases a `Basis` entry names (#174; 71:
   6 `print`, 48 `rule`, 17 `conflict`), each with its lines, its days in 1924–2532 and its
   explanation (English only: its `hy` column is empty in 3.1.0), projected to `armenian_lectionary/data/basis_cases.json` by
   `python -m dev.print_pass.basis` (`--check`, `--counts`, `--days`).
-- **The `see` parameter** (#171; README, "`see`: a see's calendar"; design
+- **The `see` parameter** (#171, #175; README, "`see`: a see's calendar"; design
   `docs/sources/traditions-design.md`). `see="etchmiadzin"` (engine) and
   `/readings?see=etchmiadzin` (API) serve the Etchmiadzin Օրացոյց's Liturgy readings and
   fast marks in its twelve editions with readings (2013–2016, 2019–2020, 2022–2027) and
   2017–2018 (fast marks only), and in the 131 other years of 1924–2532 whose year type
   (Easter's date and leap year) a held edition has, read from the nearest such edition:
-  143 years in all. Only the calendar's Liturgy list is read (not a rite's or the
+  143 years with the see's readings in all (145 with 2017–2018's fast marks). Only the calendar's Liturgy list is read (not a rite's or the
   evening's readings); a list that is the whole day's readings of several offices in
   their order (Eastertide, Great Thursday) is read for its Midday part only, the other
   offices staying the print's; elsewhere a listed reading the default reads at a later
   office moves to Midday. For 2020 the see's **Տօնացանկ**, its list of every day's
-  readings, serves the 241 days the 2020 Օրացոյց prints none on, in 2020 and the six
+  readings (#184), serves the 241 days the 2020 Օրացոյց prints none on, in 2020 and the six
   years projected from it (edition `etchmiadzin-2020-tonatsank`, lines `T2020:p…`; the
   Օրացոյց keeps its own days and the fast marks; its questions decided by the
   maintainer on 2026-12-30: `docs/verification/tonatsank-etchmiadzin-2020.md` §7). Over 1924–2532 it changes the readings on 1,327 days (123 in the held years; 84 and
@@ -153,10 +205,12 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   items with `basis` and `status` `calendar`, `Source` `oratsoyts` with a `Note` on a day
   whose readings changed, and `correction.how` `calendar-misprint` on a reading the
   calendar misprints in its own year. `antelias`, its alias `cilicia`, and
-  `constantinople` are refused (HTTP 400) until their data ships. **With no `see` every
+  `constantinople` are refused (a `ValueError` in the engine; HTTP 400 from the API, whose body
+  lists the served sees under `supported_sees`) until their data ships. The package exports
+  `SUPPORTED_SEES`, the sees it serves (`("etchmiadzin",)`). **With no `see` every
   response is unchanged**, byte for byte, on every day of 1924–2532 (en) and 2001–2027
   (hy).
-- `docs/sources/oratsoyts-serve.tsv`, the see register (1,727 rows: per edition its PDF's
+- `docs/sources/oratsoyts-serve.tsv`, the see register (#175, #184; 1,727 rows: per edition its PDF's
   SHA-256, printed days and pages, 1,656 citation rows (219 of them the Տօնացանկ's, `T20`),
   11 rubric rows and 15 fast rows;
   citations, classes and the class record's notes, brief quotes among them, never the
@@ -168,39 +222,48 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   and projected to `armenian_lectionary/data/see_overrides.json` (`--check`; `--counts`
   prints the counts above). `dev/oratsoyts_pdf.py --pages` marks each PDF page, and
   `dev/verify_oratsoyts.py` gives each parsed day its `page`.
-- Alignment rows for the seventeen spans only the see serves (`print-alignment.tsv`, line
+- Alignment rows for the seventeen spans only the see serves (#175; `print-alignment.tsv`, line
   empty; `dev/print_pass/align.see_spans`), so no see reading serves `alignment: null`.
-- `tests/test_sees.py`.
+- `tests/test_sees.py` (#175).
 - `docs/sources/second_volume_feast_rows.tsv`: the Second Volume's printed row for
   February 14, April 7, September 8, November 21, December 9, 23 and 29 in each year type
-  (237 rows), the rows `Basis` cites that no laydown row holds.
+  (237 rows), the rows `Basis` cites that no laydown row holds (#174).
 - `tests/test_basis.py`, and `tests/data/basis_prebuild_digests.json`, the per-year
-  digests of the responses before #81 that it holds the stripped responses to.
-- **Inferred rule IR-33**, the keep-readings rule (maintainer, 2026-12-22): a reading the
+  digests of the responses before #81 that it holds the stripped responses to (#174).
+- **Inferred rule IR-33**, the keep-readings rule (maintainer, 2026-12-22; #180): a reading the
   source serves on a day whose print does not give it is kept, unless the print drops it
   or reads it inside another of the day's readings. It keeps the virgins Nune and Mane's
   Song of Solomon 3.1-4 (609 days, 27), whose item is now `inferred` with `rules:
   ["IR-33"]` and cites only the Midday's rubric and the day's heading (p509.022,
   p509.019), not p509.024-025, which prints 8.14 and the Armenian addition; the day's
   `Basis` has the case `IR-33.nune-and-mane-song`.
-- **Inferred rule IR-27 adopted** (maintainer, 2026-12-30, option (a)): in the week an
+- **Inferred rule IR-27 adopted** (maintainer, 2026-12-30, option (a); #189): in the week an
   eight-week Holy Cross interval adds, the Wednesday and Friday read the Assumption's
   fourth-week pair (p527.030–036, p527.042–047). No reading changes: its 174 Wednesdays and
   174 Fridays (16 days in 2001–2027) keep their `Source` and `Confidence`, as IR-12's do;
   their `Basis` has the case `IR-27.added-holy-cross-week`, and the pair's items name
   IR-27 in `rules` (`engine._find_ir27`).
-- **Inferred rule IR-34** (maintainer, 2026-12-30): in a winter longer than the print's own
+- **Inferred rule IR-34** (maintainer, 2026-12-30; #189): in a winter longer than the print's own
   weeks after the Nativity octave, a Wednesday or Friday reads the pair of the week its
   Second Volume section borrows from after Vardavar only once the three numbered pairs
   after the octave are spent. In 1924–2532 it changes no reading: its 266 days (12) keep their
   `Source` and `Confidence`, their `Basis` has the case `IR-34.borrowed-week`, and the
   pair's items name IR-34 in `rules` (`engine._find_ir34`). Past 2532 it changes 24 days
   (Changed, below).
+- **Docs.** Design notes for the psalms (`docs/sources/psalms-design.md`, #152), the basis
+  of each reading (`basis-design.md`, #165) and a see's calendar (`traditions-design.md`,
+  #161). The Etchmiadzin 2020 Տօնացանկ compared with the engine day by day
+  (`docs/verification/tonatsank-etchmiadzin-2020.md`, its register and
+  `tonatsank-classes.tsv`, read by `dev/tonatsank.py`; #178): none of its classed citations
+  is the engine's error by the print. A draft register from the Etchmiadzin calendars'
+  headings to observance ids (`docs/verification/see-observance-names.tsv`, drafted by
+  `dev/see_observance_names.py`; #183), for review: nothing is served from it, and a `see`
+  still changes no observance name.
 
 ### Changed
 
 - **February 4 and 6 of an Easter April 25 leap year read the Cyprian week's pair** (IR-34,
-  adopted 2026-12-30). Section Ք borrows the First Volume's weeks after Vardavar «Ի Թադէոս
+  adopted 2026-12-30; #189). Section Ք borrows the First Volume's weeks after Vardavar «Ի Թադէոս
   առաքելոյս սկսեալ» (p638.054–059); the three numbered pairs after the octave are read by January
   30, so the fourth Wednesday and Friday read the Cyprian week's: 1 Corinthians 2.12-3.10
   and Matthew 18.15-22 (p517.077–083) on February 4, 1 Corinthians 5.9-6.10 and Matthew
@@ -211,7 +274,7 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   `IR-34.borrowed-week`, served by `_tier_second_volume_row` (`_borrowed_weekday`). 24
   days in 12 years, 3784 to 9880; none in 1924–2532.
 - **January 12 on the Barekendan Sunday of the Catechumens reads both sets** (IR-4,
-  widened; maintainer, 2026-12-30). In type Բ (Easter−70 on January 12) section Բ names the
+  widened; maintainer, 2026-12-30; #182). In type Բ (Easter−70 on January 12) section Բ names the
   Barekendan and the seventh day of the octave on the Sunday and gives no order of readings
   (p560.026–028), as Ա does on January 11 and Գ on January 13. The day served the seventh
   day's three alone; it now serves them (John 1.35–51, Romans 1.1–7, Luke 2.1–7), then the
@@ -219,7 +282,7 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   `generative-composite`, `Confidence` `inferred-rule`, with IR-4's `Note` and `Basis`
   case `IR-4.seventh-day-on-barekendan`. 56 days, the first 2600-01-12; none in 1924–2532.
 - **Nine more printed pre-Lent cohort rows are in the Second Volume laydown**
-  (maintainer, 2026-12-30): Sargis joined to the Atomians on their Monday in sections Ա,
+  (maintainer, 2026-12-30; #185): Sargis joined to the Atomians on their Monday in sections Ա,
   Բ and Գ (p557.026–029, p560.038–041, p562.015–018), the Atomians with Mark in Ճ and Մ
   (p597.046–048, p599.042–043), the Ghevondians on Mark's Monday in Ճ (p597.049), the
   Atomians with the Sukiasians in Պ and Ջ (p613.004, p615.033–035), and Sahak on January 31
@@ -240,7 +303,7 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   validated table on Պ's February 13 in a leap year with Easter April 15 (the row tier
   leaves every February 13 to the tiers below). `engine._SECOND_VOLUME_FEAST_CANONS`
   gains `ghevond` (p465.042–057).
-- **116 more printed Second Volume rows are in the laydown** (maintainer, 2026-12-30): the
+- **116 more printed Second Volume rows are in the laydown** (maintainer, 2026-12-30; #188): the
   saints the First Volume's grid and rubrics do not place. In five sections Thomas is
   alone on August 26, James and Simon on September 2 (reading the Tuesday of St. James's
   fast, by the rubric) and the Council of Nicaea on September 9. In the Advent weeks:
@@ -259,14 +322,14 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   (87 of 2001–2027), and in IR-2's `Basis` entry on 1,010 of them (46).
   `engine._SECOND_VOLUME_FEAST_CANONS` gains the 14 canons that head the new rows.
 - `docs/sources/reading-services.tsv`'s `rule` column, which holds the served basis, is
-  `basis`, as in the other registers, and the register gains `rules` (the inferred rules a
+  `basis` (#174), as in the other registers, and the register gains `rules` (the inferred rules a
   row rests on, which its `note` names; a psalm row's add IR-13 or IR-14 as its basis
   says) and `correction` (`how status` where the row's served number is not the print's).
   `non-scripture-readings.tsv` gains `rules`. `reading_services.json`,
   `non_scripture_readings.json`, `office_gospels.json` and `psalm_cues.json` carry each
   item's `rules`, `lines` and correction.
 - The Bun Barekendan no longer sings Ps 4:7-8 «Նշանեցաւ» (p466.040) at the head of its
-  Midday (609 days, 27). The print gives it before the uncited Gospel of the Crucifixion
+  Midday (609 days, 27; #176). The print gives it before the uncited Gospel of the Crucifixion
   (p466.039–043), which is not served, and names no service there; the night office is
   inferred from the Kanonaglukh before it (p466.020) and the Blessing «Ահ.» after it
   (p466.044). With no night reading to be sung with, it had fallen to the Midday by
@@ -274,7 +337,7 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   (`psalms.DECLINED_CUES`) until that Gospel is served with it, after 3.1.0 (#85). IR-14
   is now on 7,051 items (315) on 2,612 days (117).
 - **The Holy Forefathers' 1 Samuel is IR-21's excerpts, not a misprint** (maintainer,
-  2026-12-29). The print gives one run, «ԺԵ. 34 … վ. ԺԶ. 13. յարիմաթեմ» (p518.016–017), with
+  2026-12-29; #180). The print gives one run, «ԺԵ. 34 … վ. ԺԶ. 13. յարիմաթեմ» (p518.016–017), with
   no excerpt note; its line is taken to refer to the Ճաշոց's excerpted reading, 15.34-35 and
   25.1, and 25.1 is inferred from the Ճաշոց, not printed. On its 609 days (27):
   `1 Samuel 15.34-35`'s `correction` is `null` (it was an inferred misprint), and the
@@ -286,10 +349,10 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   `print-citations.tsv` matches 15.34-35 to it as `same start`.
 - `docs/verification/oratsoyts-classes.tsv` classes the calendars' 1 Samuel 15.34-16.13
   `numbering`, as the Genesis beside it (the print's own citation for IR-21's excerpts;
-  maintainer, 2026-12-30), not `tonatsooyts-misprint`. In `oratsoyts-cross-edition.md` the
+  maintainer, 2026-12-30; #180), not `tonatsooyts-misprint`. In `oratsoyts-cross-edition.md` the
   twenty editions then copied 44 Տօնացոյց misprints (16 in Constantinople 2021; 51 and 17
   with Isaiah 8.5-10, below) and print 380 citations in another numbering.
-- **Lent's fifth Tuesday (Easter−19) reads Isaiah 7.10-8.10** (maintainer, 2026-12-30;
+- **Lent's fifth Tuesday (Easter−19) reads Isaiah 7.10-8.10** (maintainer, 2026-12-30; #187;
   ST-23, reversing the decision of 2026-12-19 behind 3.0.0's Isaiah 8.5-10). The print's
   «Ը. 5 … վ. 10» (p469.091–092) is a misprint for «Է. 10»: its incipit «Եւ յաւել տէր» is
   7:10's words, as the print gives 7:10 at p523.022 and p550.050, its explicit closes 8:10,
@@ -304,7 +367,7 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   disagree on 682 of their 4,384 printed days, and 51 of their 847 classed citations are
   copied misprints (17 in Constantinople 2021). The Etchmiadzin 2020 Տօնացանկ's 7.10-8.10
   (03-24) is served as listed, no longer a `question`.
-- **Abgar's moved Tuesday reads Theodosius's Book and Gospel** (maintainer, 2026-12-30;
+- **Abgar's moved Tuesday reads Theodosius's Book and Gospel** (maintainer, 2026-12-30; #190;
   printed, no inferred rule). Where the Second Volume moves Abgar from his Saturday to a
   Tuesday, 14 of the 20 sections add «Գիրք և աւետարան Թէոդոսինն են», "the Book and Gospel
   are Theodosius's" (Լ p583.078, Խ p586.013–014, Ծ p588.011, Ղ p596.082, Մ p601.009,
@@ -330,10 +393,14 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   readings on the day (`status` `silent`, in 2022 and the 14 years projected from it), and
   the other days fall in year types with no held edition that prints readings
   (`not-held`); the see's counts do not change.
+- **The README has a newcomer's path** (#196): a "Start here" table and contents, the
+  Armenian lectionary in brief with a glossary of its terms, what this project adds, where
+  the errata, decisions and checks are kept, tables of the parameters and the response keys,
+  and a checklist for using the engine in another project.
 
 ### Removed
 
-- **Dev tools of the sacredtradition.am era that nothing runs any more.** The project is
+- **Dev tools of the sacredtradition.am era that nothing runs any more** (#191). The project is
   moving fully off that site, and these are either fetchers or one-off investigations
   against its cache that no build, test, CI step or documented procedure runs. Nothing
   served changes. They stay in git history.
@@ -353,7 +420,7 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
     `dev/observance_name_review.tsv` built from the cache. A glued row is reviewed through
     its canons' own rows: most (12) name their halves in `component_ids`, and six
     merged-day rows, among them those recomposed by hand, have none.
-- **The Second Volume tools of the English-translation era.** The Second Volume is now read
+- **The Second Volume tools of the English-translation era** (#192). The Second Volume is now read
   from `docs/sources/second_volume_laydown.tsv`, built by `dev/build_cycles_from_laydown.py`;
   these read grabar-ocr's old English translation instead. Nothing served changes. They stay
   in git history.
@@ -368,7 +435,7 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
 
 ### Fixed
 
-- **A Second Volume row's lines are on its own canons' items only** (#186; basis-design
+- **A Second Volume row's lines are on its own canons' items only** (#186, #193; basis-design
   decision 11: an item's `lines` say why it is read today). February 13 also reads the eve
   of the Presentation (p462.050–083) beside the saint the row names, and the row's line ids
   were on the eve's items too. Now they are on the saint's items only, and the eve's keep
@@ -379,7 +446,7 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   eve items. A row that joins two canons both read (Cyricus with Gordius), or whose
   rubric reads another canon's Book and Gospel (Abgar's moved Tuesday), still cites the
   row on all the day's items. Nothing else changes.
-- **The Second Volume row's `Note` no longer names the validated table** (#186). It said
+- **The Second Volume row's `Note` no longer names the validated table** (#186, #193). It said
   "No year of this type is in the reference calendar, so the printed line is served in
   place of the validated table's entry for the day"; on 121 of its 727 days in 1924–2532
   the tier below is the pre-Lent cohort, and on 16 (April 7 with Easter April 22) the
@@ -387,12 +454,12 @@ with 2001–2027 in parentheses, and are per language: `en` and `hy` serve the s
   reference calendar, so the printed line is served in place of what the engine would
   otherwise serve for the day." The `Note` changes on those 727 days (none in
   2001–2027); nothing else does.
-- **February 5 in a leap year with Easter April 25 keeps the Holy Forefathers alone**, as
+- **February 5 in a leap year with Easter April 25 keeps the Holy Forefathers alone** (#179), as
   section Ք prints it (p639.001–009). The Աբրահամու in the Forefathers' list is the
   patriarch, and the laydown row had added Sts. Abraham and Khoren with Cosmas and Damian,
   who are kept on November 18 that year. Only the name, `ObservanceIds` and `Observances`
   change; the readings do not. 12 days, the first 3784-02-05; none in 1924–2532.
-- **Four propers cite their own printed lines.** Each of these prints the same readings as
+- **Four propers cite their own printed lines** (#181). Each of these prints the same readings as
   another day, and their `Services` items cited that other day's lines:
   - St. Stephen cited the second day of the Nativity (p458.063); his own is p548.048.
   - St. Jeremiah cited the seventh day of Pentecost (p506.012); his own is p525.034.

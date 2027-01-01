@@ -7,7 +7,7 @@
 > image. The Ճաշոց is private: this file names its lines and quotes at most a few words.
 > Verse numbers are the 1895 Grabar Bible's (arak29), mapped by the words.
 >
-> **Status:** 3.1.0 (unreleased) serves what this note describes; it is built in #167 and #169. The
+> **Status:** 3.1.0 serves what this note describes; it is built in #167 and #169. The
 > note records what is served and what was decided, with the reasons. 3.0.0 serves
 > `Services` as one ordered list of items per service; 3.1.0 adds items of `type: "psalm"` to
 > those lists and a top-level `Psalms` they point into. Counts are for 2001–2027 unless they

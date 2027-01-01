@@ -480,7 +480,7 @@ curl "https://lectionary.andylitalo.com/readings?date=2026-06-01"
   "ObservanceIds": ["hripsime_and_her_companions"],
   "Source": "validated-table",
   "Language": "en",
-  "Version": "3.0.0"
+  "Version": "3.1.0"
 }
 ```
 
@@ -755,7 +755,7 @@ The item is `{type: "non_scripture_reading", index, part, basis}`: `index` its p
 
 #### `OfficeGospels`: the Sunday office Gospels
 
-Unreleased (#85, #128). The Sunday morning office reads two Gospels that are not the day's
+Since 3.1.0 (#85, #128). The Sunday morning office reads two Gospels that are not the day's
 lectionary readings, both printed in the Ժամագիրք (the Book of Hours, Jerusalem, 1915): the
 **Myrrhbearers' Gospel**, the burial and resurrection of one of the four Evangelists, and
 the **Healing Gospel**, after Psalm 112. They are never entries of `ReadingsList` or
@@ -1313,7 +1313,7 @@ for s in reading["Services"]:      # morning, midday, evening
             ref = reading["ReadingsRefs"][it["index"]]
             print(s["name"], it["part"] and it["part"]["name"], ref["citation"])
 print(reading["ObservanceIds"])    # ['resurrection_of_our_lord'] -- stable across renames
-print(reading["Version"])          # '3.0.0', the same as armenian_lectionary.__version__
+print(reading["Version"])          # '3.1.0', the same as armenian_lectionary.__version__
 
 # Armenian: pass language="hy" (default "en"). ReadingsList and the names are in Armenian;
 # in ReadingsRefs only `alignment` changes (Nor Ejmiatsin's numbering), and in Services only
